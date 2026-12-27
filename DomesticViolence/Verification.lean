@@ -1506,7 +1506,8 @@ example : DomesticRelationshipEstablished {
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 /-- The cohabitingInNatureOfMarriage route accepts its own statutory factual limb. -/
 example : DomesticRelationshipEstablished {
@@ -1521,7 +1522,8 @@ example : DomesticRelationshipEstablished {
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 /-- The parentOrParentalResponsibility route accepts its own statutory factual limb. -/
 example : DomesticRelationshipEstablished {
@@ -1536,7 +1538,8 @@ example : DomesticRelationshipEstablished {
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 /-- The familyConsanguinityAffinityAdoption route accepts its own statutory factual limb. -/
 example : DomesticRelationshipEstablished {
@@ -1551,7 +1554,8 @@ example : DomesticRelationshipEstablished {
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 /-- The engagedDatingOrCustomaryOrIntimate route accepts its own statutory factual limb. -/
 example : DomesticRelationshipEstablished {
@@ -1566,7 +1570,8 @@ example : DomesticRelationshipEstablished {
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 /-- The close-relationship route qualifies when both the court
 assessment and shared/formerly-shared residence conditions hold. -/
@@ -1597,7 +1602,8 @@ example : DomesticRelationshipEstablished {
     sharedOrFormerlySharedResidence := True } := by
   simp [DomesticRelationshipEstablished,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 /-- The close-relationship domestic route is not established merely by
 asserting closeness: the court-assessment condition remains necessary. -/
@@ -1613,7 +1619,8 @@ example : ¬ DomesticRelationshipEstablished {
     sharedOrFormerlySharedResidence := True } := by
   simp [DomesticRelationshipEstablished,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 /-- The close-relationship domestic route also requires shared or formerly
 shared residence; the related-person route's different rule is not imported. -/
@@ -1644,7 +1651,8 @@ example : ¬ DomesticRelationshipEstablished {
     sharedOrFormerlySharedResidence := False } := by
   simp [DomesticRelationshipEstablished,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 /-- Reusable evidence fixture for the section 4 marriage-route
 complainant regressions. -/
@@ -3329,7 +3337,8 @@ example :
   simp [DomesticRelationshipResidenceDefinitionLinked,
     DomesticRelationshipEstablished, IsDvaResidence,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 example :
     ¬ DomesticRelationshipResidenceDefinitionLinked
@@ -3363,7 +3372,8 @@ example :
   simp [DomesticRelationshipResidenceDefinitionLinked,
     DomesticRelationshipEstablished, IsDvaResidence,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 example :
     DomesticRelationshipResidenceDefinitionLinked
@@ -11735,7 +11745,8 @@ example :
   simp [DomesticRelationshipResidenceDefinitionLinked,
     DomesticRelationshipEstablished, IsDvaResidence,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 
 
@@ -18069,7 +18080,8 @@ example :
         courtDeterminesRelationshipClose := True }
     assessment.Valid := by
   simp [CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 
 /-- The statutory criteria are not five cumulative prerequisites: one
@@ -18085,7 +18097,8 @@ example :
         courtDeterminesRelationshipClose := True }
     assessment.Valid := by
   simp [CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 /-- Each statutory factor is independently represented; none is
 silently made dependent on consideration of the other four. -/
@@ -18100,7 +18113,8 @@ example :
         courtDeterminesRelationshipClose := True }
     a.Valid := by
   simp [CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 example :
     let a : CloseRelationshipJudicialAssessment :=
@@ -18113,7 +18127,8 @@ example :
         courtDeterminesRelationshipClose := True }
     a.Valid := by
   simp [CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 example :
     let a : CloseRelationshipJudicialAssessment :=
@@ -18126,7 +18141,8 @@ example :
         courtDeterminesRelationshipClose := True }
     a.Valid := by
   simp [CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 example :
     let a : CloseRelationshipJudicialAssessment :=
@@ -18139,7 +18155,8 @@ example :
         courtDeterminesRelationshipClose := True }
     a.Valid := by
   simp [CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 /-- A court conclusion with no recorded consideration of any listed
 criterion does not satisfy the model's provisional assessment gateway. -/
@@ -18154,7 +18171,8 @@ example :
         courtDeterminesRelationshipClose := True }
     ¬ assessment.Valid := by
   simp [CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 example (r : CloseRelationshipDomesticRoute) (h : r.Qualifies) :
     r.sharedOrFormerSharedResidence :=
@@ -18188,7 +18206,8 @@ example :
   simp [DomesticRelationshipCloseBasisSupported,
     CloseRelationshipDomesticRoute.Qualifies,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 example (relationship : DomesticRelationship)
     (route : CloseRelationshipDomesticRoute)
@@ -27793,7 +27812,8 @@ example :
             courtDeterminesRelationshipClose := True } } := by
   simp [IsRelatedPersonByStatutoryDefinition,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 example :
     ¬ IsRelatedPersonByStatutoryDefinition
@@ -27827,7 +27847,8 @@ example :
             courtDeterminesRelationshipClose := True } } := by
   simp [IsRelatedPersonByStatutoryDefinition,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 example (e : RelatedPersonDefinitionEvidence)
     (h : IsRelatedPersonByStatutoryDefinition e)
@@ -34412,7 +34433,8 @@ example : Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
     Section7AddressProtectionCompliant,
     IsRelatedPersonByStatutoryDefinition,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 example : ¬ Section7RelatedPersonAddressProtectionDefinitionLinkedCompliant
     { addressProtection :=
@@ -34614,7 +34636,8 @@ example : Section9RelatedPersonSeizureDefinitionLinkedCompliant
     Section9SeizureDuty, Section9RelatedPersonEvidenceMatchesComplainant,
     IsRelatedPersonByStatutoryDefinition,
     CloseRelationshipJudicialAssessment.Valid,
-    CloseRelationshipJudicialAssessment.CriteriaConsidered]
+    CloseRelationshipJudicialAssessment.CriteriaConsidered,
+    CloseRelationshipJudicialAssessment.ConcernsParties]
 
 example : ¬ Section9RelatedPersonSeizureDefinitionLinkedCompliant
     { facts :=
