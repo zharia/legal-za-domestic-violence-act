@@ -8935,3 +8935,6 @@ A further actor-qualification gap was found in the newly typed expiry-report ide
 
 
 **Typed-definition refinement:** delegate membership is not left as an untyped Boolean. The delegate branch now carries an optional `SAPSMemberQualification` and requires `IsDvaSAPSMember`; the station-commander branch must carry no delegate qualification. Regressions reject both an absent qualification and a supplied qualification that fails the Act's section 1 SAPS-member definition. This consumes the repository's canonical statutory definition rather than duplicating it locally.
+
+
+**Delegation-record continuity refinement:** the delegate's positive delegation and delegation-artifact identities must now each match their corresponding identity inside the delegation record. The station-commander branch carries neither identity. Regressions reject a substituted delegation record identity and a substituted written-authority artifact identity. This closes the model-level detached-token gap; authenticity and legal sufficiency of the actual written authorisation remain matters for source evidence and external validation.
