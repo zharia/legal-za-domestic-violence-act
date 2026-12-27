@@ -21387,6 +21387,7 @@ def regulation30ValidApplicationSource : Regulation30ApplicationSourceEvidence :
     form38ArtifactIdentityInClerkRecord := 30002
     forwardedCopyDocumentIdentity := 30003
     forwardedCopyDocumentIdentityInForwardingRecord := 30003
+    forwardedCopyOfForm38DocumentIdentity := 30001
     forwardedCopyArtifactIdentity := 30004
     forwardedCopyArtifactIdentityInForwardingRecord := 30004
     caseIdentity := 303
@@ -21411,6 +21412,17 @@ def regulation30ValidApplicationSource : Regulation30ApplicationSourceEvidence :
 
 example : Regulation30ApplicationSourceEvidenceLinked
     regulation30ValidApplication regulation30ValidApplicationSource := by
+  simp [Regulation30ApplicationSourceEvidenceLinked,
+    Regulation30Compliant, Regulation30IdentityLinked,
+    Regulation30Form38ContentComplete, regulation30ValidApplication,
+    regulation30ValidForm38, regulation30ValidApplicationSource]
+
+/-- The document forwarded to the other party must be a copy of
+the actual Form 38 filed with the clerk, not an unrelated application. -/
+example : ¬ Regulation30ApplicationSourceEvidenceLinked
+    regulation30ValidApplication
+    { regulation30ValidApplicationSource with
+      forwardedCopyOfForm38DocumentIdentity := 30007 } := by
   simp [Regulation30ApplicationSourceEvidenceLinked,
     Regulation30Compliant, Regulation30IdentityLinked,
     Regulation30Form38ContentComplete, regulation30ValidApplication,
