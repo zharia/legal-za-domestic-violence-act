@@ -28224,6 +28224,7 @@ def section4ATestExpiryReportIdentityEvidence :
   { noticeIdentity := 900
     noticeIdentityInExpiryRecord := 900
     expiryEventIdentity := 911
+    expiryEventIdentityInExpiryRecord := 911
     expiryEventIdentityInReport := 911
     reportIdentity := 912
     reportDocumentIdentity := 913
@@ -28259,6 +28260,21 @@ example : ¬ Section4AExpiryReportIdentityEvidenceLinked
     section4ATestNoticeClerkAdministration
     { section4ATestExpiryReportIdentityEvidence with
       noticeIdentityInExpiryRecord := 999 } := by
+  simp [Section4AExpiryReportIdentityEvidenceLinked,
+    Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
+    IsDvaClerkOfCourt, section4ATestNoticeIssuance,
+    section4ATestExpiryReport, section4ATestNoticeClerkAdministration,
+    section4ATestExpiryReportIdentityEvidence,
+    ReasonableBeliefAssessment.CourtDetermined,
+    ReasonableSuspicionAssessment.CourtDetermined]
+
+/-- The report cannot invent an expiry event absent from the
+underlying notice-expiry record. -/
+example : ¬ Section4AExpiryReportIdentityEvidenceLinked
+    section4ATestNoticeIssuance section4ATestExpiryReport
+    section4ATestNoticeClerkAdministration
+    { section4ATestExpiryReportIdentityEvidence with
+      expiryEventIdentityInExpiryRecord := 912 } := by
   simp [Section4AExpiryReportIdentityEvidenceLinked,
     Section4AExpiryReportDuty, Section4AClerkAdministrationCompliant,
     IsDvaClerkOfCourt, section4ATestNoticeIssuance,
