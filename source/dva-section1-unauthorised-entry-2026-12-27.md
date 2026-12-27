@@ -25,3 +25,8 @@ Positive/negative fixtures cover all four premises classes, absence/presence of 
 ## Verification
 
 The module is integrated into `DomesticViolenceActCore`; the executable reports four premises classes. Exact-head full CI is pending.
+
+
+## Verification acceptance
+
+The module is integrated into `DomesticViolenceActCore`; the executable reports four premises classes. Exact-head full CI [52173302218](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52173302218) passed at code head `9525024b37c868185ad802f9889dbae55e7f2d76`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
