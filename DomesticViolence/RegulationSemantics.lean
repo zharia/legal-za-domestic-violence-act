@@ -4622,6 +4622,53 @@ def Regulation35CivilLegalAidAssessmentLinked
   (assessment.civilProceedingInvolvesChild →
     ∃ child, child ∈ scope.persons ∧ child.isChild)
 
+/-- Legal Aid Regulation 11(12) limits a person to one civil legal-aid
+matter at a time unless Legal Aid South Africa approves more than one and is
+satisfied that the cases have good prospects and their costs are justified
+by the benefit to the applicant. -/
+structure Regulation35ConcurrentCivilMatterDecision where
+  caseIdentity : Nat
+  applicantIdentity : Nat
+  primaryDVAMatterIdentity : Nat
+  activeCivilMatterIdentities : List Nat
+  approvalIdentity : Option Nat
+  approvalIdentityInRecord : Option Nat
+  approvalRecorded : Prop
+  allMattersHaveGoodProspects : Prop
+  aggregateCostsJustifiedByBenefit : Prop
+
+def Regulation35ConcurrentCivilMatterDecisionCompliant
+    (decision : Regulation35ConcurrentCivilMatterDecision) : Prop :=
+  0 < decision.caseIdentity ∧
+  0 < decision.applicantIdentity ∧
+  0 < decision.primaryDVAMatterIdentity ∧
+  decision.activeCivilMatterIdentities ≠ [] ∧
+  List.Nodup decision.activeCivilMatterIdentities ∧
+  decision.primaryDVAMatterIdentity ∈ decision.activeCivilMatterIdentities ∧
+  (∀ matterIdentity, matterIdentity ∈ decision.activeCivilMatterIdentities →
+    0 < matterIdentity) ∧
+  (1 < decision.activeCivilMatterIdentities.length →
+    (∃ approval, decision.approvalIdentity = some approval ∧
+      0 < approval ∧
+      decision.approvalIdentityInRecord = some approval ∧
+      decision.approvalRecorded ∧
+      decision.allMattersHaveGoodProspects ∧
+      decision.aggregateCostsJustifiedByBenefit)) ∧
+  (decision.activeCivilMatterIdentities.length ≤ 1 →
+    (decision.approvalIdentity = none ∧
+     decision.approvalIdentityInRecord = none ∧
+     ¬ decision.approvalRecorded))
+
+def Regulation35ConcurrentCivilMatterDecisionLinked
+    (scope : Regulation35CaseScope)
+    (application : Regulation35LegalAidApplication)
+    (decision : Regulation35ConcurrentCivilMatterDecision) : Prop :=
+  Regulation35LegalAidApplicationLinked scope application ∧
+  Regulation35ConcurrentCivilMatterDecisionCompliant decision ∧
+  decision.caseIdentity = application.caseIdentity ∧
+  decision.applicantIdentity = application.applicantIdentity ∧
+  decision.primaryDVAMatterIdentity = application.caseIdentity
+
 /-- General policy under Legal Aid Regulation 2, which remains
 relevant to the Regulation 35 incorporation where the DVA proceeding is a
 civil matter. The child-resident route is distinct from the ordinary
