@@ -62,7 +62,7 @@ A textual hit is **not** automatically a legally operative use of the defined te
 | respondent | 3 (4); 4 (2); 4A (7); 5 (12); 5B (6); 5C (1); 6 (19); 7 (14); 8 (12); 9 (9); 10 (3); 11 (1); 12 (1); 13 (3); 15 (1); 19 (2) |
 | sexual abuse | No textual hit outside s 1 in this comparison text |
 | sexual harassment | No textual hit outside s 1 in this comparison text |
-| sheriff | 5 (1); 6 (1); 13 (1) |
+| sheriff | 5(3)(a)(iii); 6(5)(b); 13(1)(a) |
 | social worker | 2A (1); 2B (2); 5 (1) |
 | spiritual abuse | No textual hit outside s 1 in this comparison text |
 | third party actor | No textual hit outside s 1 in this comparison text |
@@ -410,3 +410,8 @@ The 3 April 2024 comparison snapshot's literal hits are classified in `source/se
 ## Third-party actor — s 1(2)(a)–(b) consumer composition update (27 December 2026)
 
 The section 1(2)(a) preserved remedy now composes the third-party actor outsider definition, the same respondent's DVA respondent-definition/protection-order link, and the respondent-attribution link for the same actor and complainant. The actor and respondent identities, complainant identity, six outsider routes and statutory OR alternatives are cross-bound. Section 1(2)(b) consumes the actual qualifying paragraph (a) remedy and requires a simultaneous s 4 application for the same complainant. This is a same-section operative consumer link; the inventory's “no textual hit outside s 1” observation remains accurate. Exact-head full legacy verification 52157767061 passed.
+
+
+## Sheriff definition — corrected operative-use locators and consumer links (27 December 2026)
+
+The text-use row is corrected to the exact operative units: s 5(3)(a)(iii) (service of the interim protection-order packet on the respondent), s 6(5)(b) (service of the final order and warrant on the complainant), and s 13(1)(a) (general service of documents). The s 5 and s 6 consumers use DvaServiceActorDefinitionLink through Section5InterimServiceDefinitionLink and Section6FinalOrderServiceDefinitionLink; s 13 uses Section13SheriffDefinitionLink. Each selected sheriff route requires IsDvaSheriff; clerk and peace-officer routes retain their own qualifications. This is an operative-use locator correction, not a change to the statutory text.
