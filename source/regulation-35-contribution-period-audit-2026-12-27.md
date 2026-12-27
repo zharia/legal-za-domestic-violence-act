@@ -40,3 +40,8 @@ The preceding scope-correction note in this file was itself incorrect because it
 The current model therefore correctly permits civil and criminal partial-aid contribution streams and includes civil-matter finalisation as a stopping event. The temporary narrowing in commits `e38f5387` and `1abe9c91` has been reversed in semantics commit `a26ce2fc` and verification commit `7e5684a6`. Regressions now explicitly protect the amended civil route, accept civil finalisation as a stopping event, and reject attaching that civil-finalisation event to a criminal matter.
 
 This correction supersedes the immediately preceding scope-correction note; it does not supersede the original contribution-period identity join. The authoritative amendment is the official Gazette R.680, GG 44936, 6 August 2021, sections 9 and 10. See the South African Government's official [Legal Aid Regulations amendment notice](https://www.justice.gov.za/legislation/notices/notice2021.html) and the Gazette copy linked from the [Legal Aid South Africa documents page](https://legal-aid.co.za/legal-aid-manual-and-regulations/). Exact-head full CI for the restored amended model is pending.
+
+
+## Matter-classification integrity
+
+The contribution event now also requires exactly one matter classification: civil or criminal. This prevents a record from simultaneously invoking the civil-finalisation and criminal-trial/conviction routes, and rejects an unclassified contribution stream. Positive and negative regressions cover the valid civil fixture, dual classification and missing classification. This is an internal consistency requirement on the model's case classification, not a new statutory eligibility test.
