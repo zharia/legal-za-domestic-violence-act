@@ -11,16 +11,16 @@ Instructions, delegated-instrument registers and external-statute models.
 
 The imported whole-Act core represents DVA provisions. References which the
 Act itself makes to external enactments remain opaque inputs; this target
-does not import or formalise those enactments. The DVA Schedule and amendment
-chronology are not imported here because their existing modules contain
-collateral external-law effects or non-permitted commencement-source claims
-and must first be split into Act-text-only representations.
+does not import or formalise those enactments. The DVA Schedule is included
+only as its literal four-entry amendment-instruction inventory; no target
+Act is formalised. The amendment chronology remains excluded until
+proclamation-derived commencement claims are removed or marked unresolved.
 -/ 
 
 namespace DomesticViolenceAct
 
-/-- The first isolated build boundary includes the Act component and
-subsection registers without loading the external-instrument aggregate. -/
+/-- The isolated build boundary includes the Act component, subsection and
+DVA Schedule text inventories without loading the external-instrument aggregate. -/
 theorem act_only_core_component_inventory :
     allActComponents.length = 35 := all_act_components_count
 
