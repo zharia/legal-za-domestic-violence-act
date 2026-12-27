@@ -9812,3 +9812,14 @@ Source record: source/dva-section2a-2b-reporting-protections-2026-12-27.md.
 ## Reporting protection proof correction and accepted core build — 27 December 2026
 
 The first core build with DVAActOnly.ReportingProtection imported compiled the Lean library but failed at the executable inventory because the concrete protection predicates needed explicit unfolding before computation. Updated the four good-faith/confidentiality regression proofs to unfold their definitions; exact-head workflow 52162180165 passed at commit 0f14770ca508716c904be2e4f3b497b7229d9e57, including whitespace, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. Added further regressions to reject a mismatched reporter identity under s 2A(3) and a mismatched report identity under s 2B(3); exact-head run 52162218704 pending.
+
+
+## DVA section 2A(1) designation routes and section 1 relationship proof corrections — 27 December 2026
+
+Formalised the two alternatives in DVA s 2A(1): a person belonging to a class/category of persons, or a person employed by a class/category of entities. Both routes require the Minister's designation by notice in the Gazette. DVASection2A1DesignationFacts and the closed DVASection2A1DesignationRoute type now feed the section 1 functionary definition and s 2A trigger. Added positive regressions for both alternatives and negative regressions for absent Gazette publication and absent Ministerial designation. Added a two-route theorem, core inventory and executable inventory output.
+
+Corrected stale s 2A designation fixtures and section 1 relationship examples. The relationship model uses Prop-valued evidence fields, so the relevant tests now unfold the DVA predicates explicitly instead of asking Lean to synthesize Decidable instances. The first failed workflows exposed these mechanical issues; they are recorded here rather than represented as accepted work.
+
+Code commits: 2e6247067240750566c45f59ad7139b37d95dbd9 (two designation routes); 9bb859e9dc03599d856b753102d95bcf5800231a (positive/negative designation regressions); 8a4b0d0db21ef998b7f647a0ba2e8cadaeb37ece (route theorem); 24499a5967adfa69c2efe6f3ec966d53aa0eb027 (core inventory); 0e731b9f9d0f920b222b8563bbd240c988328b67 (executable inventory); 77b274731a8e5dec0f9f97261b8a374408f3d8c8 (stale fixture correction); 8fc10161aac1dc84785be0d9b07569f5efe21ca3 (relationship proof corrections). Source record: source/dva-section2a1-designation-routes-2026-12-27.md.
+
+Exact-head full CI run 52162964542 is in progress at code head 8fc10161aac1dc84785be0d9b07569f5efe21ca3. No acceptance claim until the full Lean build and executable inventory pass.
