@@ -5326,6 +5326,12 @@ structure Regulation35MeansTestAssessment where
   combinedNetImmovableAndMovableAssets : Nat
   residesInOwnedImmovableProperty : Prop
   legalAidSAResidenceException : Prop
+  legalAidSAResidenceExceptionDecisionIdentity : Option Nat
+  legalAidSAResidenceExceptionDecisionRecorded : Prop
+  legalAidSAResidenceExceptionMadeByLegalAidSouthAfrica : Prop
+  legalAidSAResidenceExceptionSourceLocator : String
+  legalAidSAResidenceExceptionSourceOriginRecorded : Prop
+  legalAidSAResidenceExceptionAuthenticityAssessed : Prop
   childFamilyMeansTestRecorded : Prop
   householdStatusAssessmentRecorded : Prop
   incomeAssessmentRecorded : Prop
@@ -5350,6 +5356,16 @@ def Regulation35MeansTestAssessmentLinked
   assessment.householdStatusAssessmentRecorded ∧
   assessment.incomeAssessmentRecorded ∧
   assessment.assetAssessmentRecorded ∧
+  (assessment.legalAidSAResidenceException →
+    (∃ decisionIdentity,
+      assessment.legalAidSAResidenceExceptionDecisionIdentity =
+        some decisionIdentity ∧
+      0 < decisionIdentity ∧
+      assessment.legalAidSAResidenceExceptionDecisionRecorded ∧
+      assessment.legalAidSAResidenceExceptionMadeByLegalAidSouthAfrica ∧
+      assessment.legalAidSAResidenceExceptionSourceLocator ≠ "" ∧
+      assessment.legalAidSAResidenceExceptionSourceOriginRecorded ∧
+      assessment.legalAidSAResidenceExceptionAuthenticityAssessed)) ∧
   (policy.applicantIsChild → assessment.childFamilyMeansTestRecorded) ∧
   ((assessment.isHouseholdMember ∧
       assessment.householdMonthlyIncomeAfterTax <
