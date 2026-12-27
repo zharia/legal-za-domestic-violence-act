@@ -1,6 +1,7 @@
 import DVAActOnly.Preamble
 import DVAActOnly.Offences
 import DVAActOnly.ReportingProtection
+import DVAActOnly.Section18BDirectives
 import DVAActOnly.Relationships
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.AmendmentChronology
@@ -77,6 +78,22 @@ theorem act_only_core_s1_domestic_relationship_route_inventory :
 theorem act_only_core_s1_protected_class_inventory :
     dvaSection1ProtectedClasses.length = 3 :=
   dva_s1_has_three_protected_person_classes
+
+theorem act_only_core_s18b_director_general_inventory :
+    dvaSection18BResponsibleDirectorGenerals.length = 5 :=
+  dva_s18b_has_five_responsible_director_general_classes
+
+theorem act_only_core_s18b_cabinet_consultation_inventory :
+    dvaSection18BCabinetPortfolios.length = 7 :=
+  dva_s18b_has_seven_cabinet_consultation_portfolios
+
+theorem act_only_core_s18b_other_consultation_inventory :
+    dvaSection18BConsultationOffices.length = 3 :=
+  dva_s18b_has_three_other_consultation_offices
+
+theorem act_only_core_s18b_minimum_topic_inventory :
+    dvaSection18BRequiredDirectiveTopics.length = 8 :=
+  dva_s18b_has_eight_required_minimum_topics
 
 theorem act_only_core_s2a1_designation_route_inventory :
     dvaSection2A1DesignationRoutes.length = 2 :=
