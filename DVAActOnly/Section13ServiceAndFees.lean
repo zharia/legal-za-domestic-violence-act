@@ -62,7 +62,6 @@ structure DVASection13ServiceFeeFacts where
   beneficiaryRole : DVASection13FeeBeneficiary
   beneficiaryIdentity : Nat
   beneficiaryLacksMeansToPayFee : Prop
-  stateFinancialAssistanceProvided : Prop
 
 def DVASection13ServiceFeeAssistanceCompliant
     (scheme : DVASection13FinancialAssistanceSchemeFacts)
@@ -73,8 +72,7 @@ def DVASection13ServiceFeeAssistanceCompliant
       f.beneficiaryLacksMeansToPayFee →
       (match f.beneficiaryRole with
        | .complainant => scheme.complainantWithoutMeansCovered
-       | .respondent => scheme.respondentWithoutMeansCovered) ∧
-        f.stateFinancialAssistanceProvided)
+       | .respondent => scheme.respondentWithoutMeansCovered))
 
 theorem dva_s13_1_a_requires_same_affected_recipient
     (f : DVASection13AffectedRecipientFacts)
@@ -88,15 +86,17 @@ theorem dva_s13_2_requires_both_party_classes_in_assistance_scheme
     f.complainantWithoutMeansCovered ∧ f.respondentWithoutMeansCovered :=
   h
 
-theorem dva_s13_2_triggered_fee_requires_state_assistance
+theorem dva_s13_2_triggered_fee_requires_scheme_coverage
     (scheme : DVASection13FinancialAssistanceSchemeFacts)
     (f : DVASection13ServiceFeeFacts)
     (h : DVASection13ServiceFeeAssistanceCompliant scheme f)
     (hService : f.serviceIsUnderThisAct)
     (hFee : f.feeForServiceIsPayable)
     (hNoMeans : f.beneficiaryLacksMeansToPayFee) :
-    f.stateFinancialAssistanceProvided :=
-  (h.2 ⟨hService,hFee,hNoMeans⟩).2
+    (match f.beneficiaryRole with
+     | .complainant => scheme.complainantWithoutMeansCovered
+     | .respondent => scheme.respondentWithoutMeansCovered) :=
+  h.2 ⟨hService,hFee,hNoMeans⟩
 
 private def s13Clerk : DVASection1ClerkOfCourtFacts :=
   { personIdentity := 13
@@ -158,8 +158,7 @@ example : DVASection13ServiceFeeAssistanceCompliant
       feeForServiceIsPayable := True
       beneficiaryRole := .respondent
       beneficiaryIdentity := 2
-      beneficiaryLacksMeansToPayFee := True
-      stateFinancialAssistanceProvided := True } := by
+      beneficiaryLacksMeansToPayFee := True } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant]
 
@@ -171,8 +170,7 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
       feeForServiceIsPayable := True
       beneficiaryRole := .respondent
       beneficiaryIdentity := 2
-      beneficiaryLacksMeansToPayFee := True
-      stateFinancialAssistanceProvided := False } := by
+      beneficiaryLacksMeansToPayFee := True } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant]
 
