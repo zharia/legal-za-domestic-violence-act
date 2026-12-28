@@ -65,6 +65,8 @@ private def providerServiceFixture (identity : Nat)
     (wholly mainly broadcasting : Prop) :
     DVASection1ElectronicCommunicationsServiceFacts :=
   { serviceIdentity := identity
+    serviceNetworkIdentity := identity + 100
+    networkFacts := { networkIdentity := identity + 100, route := .computerSystem }
     whollyConsistsOfConveyance := wholly
     mainlyConsistsOfConveyance := mainly
     conveyanceByAnyMeans := True
