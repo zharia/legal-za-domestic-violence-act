@@ -4522,3 +4522,14 @@ Code commit `372ebbed1f7c75dbfca96a7983b586dde1426086`; exact-head CI [523719483
 - [x] Exact-head full CI acceptance, including executable model inventory.
 
 Code commit `be70853bda98f28857e4b78dae985e0e0fb41ffd`; exact-head CI [52372345579](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52372345579) passed. Source: `source/dva-section6-3-b-cross-examination-initiator-identity-2026-12-28.md`.
+
+
+## DVA section 6 evidence-consideration continuity — verification pending
+
+- [x] Bind the further-evidence record consideration fact to the final-order hearing consideration fact.
+- [x] Require agreement whenever evidence is adduced under s 6(1A) or s 6(2).
+- [x] Preserve the s 6(1) route exclusion.
+- [x] Add a negative regression for inconsistent consideration facts.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code commit `bff81d33b4b6c6bf1bdac0e3d46f1ecc03d91842`; CI [52372796957](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52372796957) pending. Source: `source/dva-section6-evidence-consideration-continuity-2026-12-28.md`.
