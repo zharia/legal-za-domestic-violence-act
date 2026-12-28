@@ -34,6 +34,10 @@ The DVA s 18A(1), (3) statutory requirements consume the section 1 clerk definit
 
 `DVASection18DPPConsultationCoverageComplete` now requires an evidenced complete, nonempty DPP identity set and consultation of every identity in that set. `DVASection18CompleteConsultationQualifies` composes this with the DVA-defined Minister consultation and requires DPP consultation before policy determination and Minister consultation as part of that determination, without imposing a relative order between the consultation stages. The external DPP set remains opaque; no names, fixed count or NPA Act content is imported. Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head full CI [52337458977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52337458977) passed; accepted.
 
+## Section 4(3) on-behalf application — DVA complainant identity
+
+`DVASection4OnBehalfComplainantDefinitionLinked` composes the section 4(3) application/consent route with the section 1 complainant predicate and binds the actual complainant identity. For the child-in-care extension, the complainant identity is the child; the qualifying primary complainant remains separately identifiable. Positive and mismatch regressions passed exact-head CI [52338145063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338145063). Source: `source/dva-section1-complainant-section4-3-identity-link-2026-12-28.md`.
+
 ## Current execution
 
 1. Continue the Act-only formalisation on main; no branches or pull requests.
