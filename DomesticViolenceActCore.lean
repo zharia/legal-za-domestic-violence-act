@@ -37,6 +37,7 @@ import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.ElectronicNetwork
 import DVAActOnly.ElectronicService
 import DVAActOnly.ElectronicServiceProvider
+import DVAActOnly.Section5BRemovalOrderLink
 import DVAActOnly.EmergencyMonetaryRelief
 import DVAActOnly.Section7EmergencyMonetaryRelief
 import DVAActOnly.Section7ChildSafeguards
@@ -263,6 +264,14 @@ theorem act_only_core_s5b_origin_number_binds_same_communication
     f.originatingIdentityNumberCommunicationIdentity =
       f.directionGateway.communicationFacts.communicationIdentity :=
   dva_s5b_particulars_bind_origin_number_to_disclosed_communication f h
+
+theorem act_only_core_s5b6_order_target_requires_typed_communication_and_provider
+    (f : DVASection5BRemovalOrderTargetFacts)
+    (h : DVASection5BRemovalOrderTargetQualifies f) :
+    DVASection1ElectronicCommunicationQualifies f.communicationFacts ∧
+    DVASection1ElectronicCommunicationsServiceProviderQualifies f.providerFacts :=
+  ⟨dva_s5b6_order_target_requires_typed_communication f h,
+   dva_s5b6_order_target_requires_DVA_provider f h⟩
 
 theorem act_only_core_s5b_complainant_number_is_destination
     (f : DVASection5BDirectedParticularsFacts)
