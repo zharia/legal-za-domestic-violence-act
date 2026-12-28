@@ -73,6 +73,16 @@ theorem dva_s11_support_for_respondent_is_limited_to_three
   rw [hSupport] at hAllowed
   exact hAllowed.2
 
+theorem dva_s11_other_attendee_requires_permission_from_DVA_court
+    (f : DVASection11AttendanceFacts)
+    (h : DVASection11AttendanceCompliant f)
+    (hOther : f.attendanceClass = .otherPerson) :
+    f.courtPermitsOtherPerson ∧ DVASection1CourtQualifies f.courtFacts := by
+  unfold DVASection11AttendanceCompliant at h
+  rcases h with ⟨hAllowed, _⟩
+  rw [hOther] at hAllowed
+  exact hAllowed
+
 theorem dva_s11_exclusion_requires_interests_of_justice
     (f : DVASection11AttendanceFacts)
     (h : DVASection11AttendanceCompliant f)
