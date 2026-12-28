@@ -53,22 +53,22 @@ inductive DVASection1DomesticViolenceEvidence
 
 def DVASection1DomesticViolenceEvidenceForm :
     DVASection1DomesticViolenceEvidence → DVASection1DomesticViolenceForm
-  | .physicalAbuse facts => facts.form
-  | .sexualAbuse facts => facts.form
-  | .emotionalVerbalPsychologicalAbuse facts => facts.form
-  | .economicAbuse evidence => evidence.form
-  | .intimidation facts => facts.form
-  | .harassment facts => facts.form
-  | .sexualHarassment facts => facts.form
-  | .relatedPersonAbuse facts => facts.form
-  | .spiritualAbuse facts => facts.form
-  | .damageToProperty facts => facts.form
-  | .elderAbuse facts => facts.form
-  | .coerciveBehaviour facts => facts.form
-  | .controllingBehaviour facts => facts.form
-  | .exposingChildToDomesticViolence facts => facts.form
-  | .unauthorisedEntry facts => facts.form
-  | .residualConduct facts => facts.form
+  | .physicalAbuse _ => .physicalAbuse
+  | .sexualAbuse _ => .sexualAbuse
+  | .emotionalVerbalPsychologicalAbuse _ => .emotionalVerbalPsychologicalAbuse
+  | .economicAbuse _ => .economicAbuse
+  | .intimidation _ => .intimidation
+  | .harassment _ => .harassment
+  | .sexualHarassment _ => .sexualHarassment
+  | .relatedPersonAbuse _ => .relatedPersonAbuse
+  | .spiritualAbuse _ => .spiritualAbuse
+  | .damageToProperty _ => .damageToProperty
+  | .elderAbuse _ => .elderAbuse
+  | .coerciveBehaviour _ => .coerciveBehaviour
+  | .controllingBehaviour _ => .controllingBehaviour
+  | .exposingChildToDomesticViolence _ => .exposingChildToDomesticViolence
+  | .unauthorisedEntry _ => .unauthorisedEntry
+  | .residualConduct _ => .residualConduct
 
 def DVASection1DomesticViolenceEvidenceComplainantIdentity :
     DVASection1DomesticViolenceEvidence → Nat
