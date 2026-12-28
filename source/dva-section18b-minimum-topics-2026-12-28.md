@@ -52,3 +52,6 @@ Added `DVASection18BDirectiveFailureFacts` and `DVASection18BSubsection3Complian
 
 
 The first subsection 18B(3) build exposed an invalid projection in two negative examples: compliance is an implication, so the tests must first apply it to the failure hypothesis before projecting the resulting conjunction. The tests now do so. Corrected code head: `f1a7506b04b3f638cb789b0aac773be1b724b762`; exact-head full CI pending.
+
+
+The next regression run showed that `Nat.noConfusion` did not close the arithmetic contradiction between the literal identities 42 and 41. The wrong-person regression now uses the arithmetic decision procedure on the derived equality. Corrected code head: `7d9dcc9bfaa0e1305a5a1535aa3cd03cbed1bd11`; exact-head full CI pending.
