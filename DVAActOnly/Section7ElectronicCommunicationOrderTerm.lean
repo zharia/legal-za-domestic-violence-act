@@ -1,0 +1,142 @@
+import DVAActOnly.ElectronicCommunication
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 7(1)(gA): specified communication prohibition
+
+The two statutory alternatives are kept distinct: disclosure of an electronic
+communication, and making available a communication. The electronic branch
+uses the DVA section 1 electronic-communication definition and its disclosure
+predicate. The second branch carries only an opaque communication identity;
+this module does not import the harassment-specific section 1 definition of
+"communication" into section 7.
+-/
+
+inductive DVASection7GAProhibitedCommunication
+  | discloseElectronicCommunication
+      (facts : DVASection1ElectronicCommunicationFacts)
+  | makeAvailableCommunication (communicationIdentity : Nat)
+
+structure DVASection7GAProtectionOrderTermFacts where
+  protectionOrderIdentity : Nat
+  termProtectionOrderIdentity : Nat
+  respondentIdentity : Nat
+  termRespondentIdentity : Nat
+  specifiedCommunicationIdentity : Nat
+  termSpecifiedInProtectionOrder : Prop
+  prohibitedCommunication : DVASection7GAProhibitedCommunication
+
+def DVASection7GAProtectionOrderTermQualifies
+    (f : DVASection7GAProtectionOrderTermFacts) : Prop :=
+  f.protectionOrderIdentity = f.termProtectionOrderIdentity ∧
+  f.respondentIdentity = f.termRespondentIdentity ∧
+  f.termSpecifiedInProtectionOrder ∧
+  match f.prohibitedCommunication with
+  | .discloseElectronicCommunication communicationFacts =>
+      communicationFacts.communicationIdentity =
+        f.specifiedCommunicationIdentity ∧
+      DVASection1ElectronicCommunicationQualifies communicationFacts
+  | .makeAvailableCommunication communicationIdentity =>
+      communicationIdentity = f.specifiedCommunicationIdentity
+
+theorem dva_s7_1_ga_term_requires_same_protection_order_and_respondent
+    (f : DVASection7GAProtectionOrderTermFacts)
+    (h : DVASection7GAProtectionOrderTermQualifies f) :
+    f.protectionOrderIdentity = f.termProtectionOrderIdentity ∧
+    f.respondentIdentity = f.termRespondentIdentity :=
+  ⟨h.1,h.2.1⟩
+
+theorem dva_s7_1_ga_electronic_disclosure_requires_typed_communication
+    (f : DVASection7GAProtectionOrderTermFacts)
+    (h : DVASection7GAProtectionOrderTermQualifies f)
+    (hElectronic : ∃ communicationFacts,
+      f.prohibitedCommunication =
+        .discloseElectronicCommunication communicationFacts) :
+    ∃ communicationFacts,
+      f.prohibitedCommunication =
+        .discloseElectronicCommunication communicationFacts ∧
+      communicationFacts.communicationIdentity =
+        f.specifiedCommunicationIdentity ∧
+      DVASection1ElectronicCommunicationQualifies communicationFacts := by
+  rcases hElectronic with ⟨communicationFacts, hKind⟩
+  subst f.prohibitedCommunication
+  exact ⟨communicationFacts,rfl,h.2.2.1,h.2.2.2⟩
+
+example : DVASection7GAProtectionOrderTermQualifies
+    { protectionOrderIdentity := 1
+      termProtectionOrderIdentity := 1
+      respondentIdentity := 10
+      termRespondentIdentity := 10
+      specifiedCommunicationIdentity := 700
+      termSpecifiedInProtectionOrder := True
+      prohibitedCommunication :=
+        .discloseElectronicCommunication {
+          communicationIdentity := 700
+          representationKind := .text
+          representsInformation := True
+          disclosureFacts :=
+            { communicationIdentity := 700
+              serviceFacts :=
+                { serviceIdentity := 701
+                  whollyConsistsOfConveyance := True
+                  mainlyConsistsOfConveyance := False
+                  conveyanceByAnyMeans := True
+                  conveysElectronicCommunication := True
+                  overElectronicCommunicationNetwork := True
+                  isBroadcastingServiceUnderReferencedDefinition := False }
+              route := .sentToPerson 20 .intendedRecipient } } } := by
+  simp [DVASection7GAProtectionOrderTermQualifies,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+example : DVASection7GAProtectionOrderTermQualifies
+    { protectionOrderIdentity := 2
+      termProtectionOrderIdentity := 2
+      respondentIdentity := 11
+      termRespondentIdentity := 11
+      specifiedCommunicationIdentity := 800
+      termSpecifiedInProtectionOrder := True
+      prohibitedCommunication := .makeAvailableCommunication 800 } := by
+  simp [DVASection7GAProtectionOrderTermQualifies]
+
+example : ¬ DVASection7GAProtectionOrderTermQualifies
+    { protectionOrderIdentity := 1
+      termProtectionOrderIdentity := 2
+      respondentIdentity := 10
+      termRespondentIdentity := 10
+      specifiedCommunicationIdentity := 700
+      termSpecifiedInProtectionOrder := True
+      prohibitedCommunication := .makeAvailableCommunication 700 } := by
+  simp [DVASection7GAProtectionOrderTermQualifies]
+
+example : ¬ DVASection7GAProtectionOrderTermQualifies
+    { protectionOrderIdentity := 1
+      termProtectionOrderIdentity := 1
+      respondentIdentity := 10
+      termRespondentIdentity := 10
+      specifiedCommunicationIdentity := 701
+      termSpecifiedInProtectionOrder := True
+      prohibitedCommunication :=
+        .discloseElectronicCommunication {
+          communicationIdentity := 700
+          representationKind := .text
+          representsInformation := True
+          disclosureFacts :=
+            { communicationIdentity := 700
+              serviceFacts :=
+                { serviceIdentity := 702
+                  whollyConsistsOfConveyance := True
+                  mainlyConsistsOfConveyance := False
+                  conveyanceByAnyMeans := True
+                  conveysElectronicCommunication := True
+                  overElectronicCommunicationNetwork := True
+                  isBroadcastingServiceUnderReferencedDefinition := False }
+              route := .sentToPerson 20 .intendedRecipient } } } := by
+  simp [DVASection7GAProtectionOrderTermQualifies,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+end DomesticViolenceAct
