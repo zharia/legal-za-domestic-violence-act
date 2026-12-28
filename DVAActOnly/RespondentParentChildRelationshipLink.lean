@@ -54,7 +54,7 @@ theorem dva_s1_respondent_parent_child_link_requires_same_child_and_parties
         f.parentChildRelationshipFacts.relationshipFacts.complainantIdentity ∧
     f.respondentFacts.respondentIdentity =
         f.parentChildRelationshipFacts.relationshipFacts.respondentIdentity := by
-  have hRelationship := h.1.1.2.1
+  have hRelationship := h.1.1
   have hSameChild := dva_s1_parent_child_relationship_requires_DVA_child_and_same_child
     f.parentChildRelationshipFacts h.2.1
   have hSameEvidence := h.2.2
