@@ -2231,20 +2231,41 @@ structure DVASection6Section5_3NoShowClerkLinkFacts where
   clerkIdentity : Nat
   clerkFacts : DVASection1ClerkOfCourtFacts
   notificationClerkIdentity : Nat
+  complainantNotificationRecipientIdentity : Nat
+  respondentNotificationRecipientIdentity : Nat
 
 def DVASection6Section5_3NoShowClerkLinked
     (f : DVASection6Section5_3NoShowClerkLinkFacts) : Prop :=
   DVASection6Section5_3NoShowLifecycleCompliant f.lifecycle ∧
   DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
   f.clerkFacts.personIdentity = f.clerkIdentity ∧
-  f.notificationClerkIdentity = f.clerkIdentity
+  f.notificationClerkIdentity = f.clerkIdentity ∧
+  f.complainantNotificationRecipientIdentity =
+    f.lifecycle.complainantIdentity ∧
+  (match f.lifecycle.noShowFacts.route with
+   | .respondentAppearsComplainantAbsent => True
+   | .bothAbsent =>
+       f.respondentNotificationRecipientIdentity =
+         f.lifecycle.respondentIdentity)
 
 theorem dva_s6_2_a_notification_is_by_same_DVA_defined_clerk
     (f : DVASection6Section5_3NoShowClerkLinkFacts)
     (h : DVASection6Section5_3NoShowClerkLinked f) :
     DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
-    f.clerkFacts.personIdentity = f.notificationClerkIdentity :=
-  ⟨h.2.1,h.2.2.1.trans h.2.2.2.symm⟩
+    f.clerkFacts.personIdentity = f.notificationClerkIdentity := by
+  rcases h with ⟨_,hQualified,hClerkIdentity,hNotificationClerk,_,_⟩
+  exact ⟨hQualified,hClerkIdentity.trans hNotificationClerk.symm⟩
+
+theorem dva_s6_2_a_notification_recipients_follow_absence_route
+    (f : DVASection6Section5_3NoShowClerkLinkFacts)
+    (h : DVASection6Section5_3NoShowClerkLinked f)
+    (hBothAbsent : f.lifecycle.noShowFacts.route = .bothAbsent) :
+    f.complainantNotificationRecipientIdentity =
+      f.lifecycle.complainantIdentity ∧
+    f.respondentNotificationRecipientIdentity =
+      f.lifecycle.respondentIdentity := by
+  have hRecipients := h.2.2.2.2
+  simpa [hBothAbsent] using hRecipients
 
 private def s6Section5_3NoShowClerkLinkFixture :
     DVASection6Section5_3NoShowClerkLinkFacts :=
@@ -2254,7 +2275,9 @@ private def s6Section5_3NoShowClerkLinkFixture :
       personIdentity := 60
       role := .clerk
       appointedUnderReferencedMagistratesCourtsActSection13 := True }
-    notificationClerkIdentity := 60 }
+    notificationClerkIdentity := 60
+    complainantNotificationRecipientIdentity := 20
+    respondentNotificationRecipientIdentity := 10 }
 
 example : DVASection6Section5_3NoShowClerkLinked
     s6Section5_3NoShowClerkLinkFixture := by
@@ -2321,6 +2344,8 @@ structure DVASection6Section5_4NoShowClerkLinkFacts where
   clerkIdentity : Nat
   clerkFacts : DVASection1ClerkOfCourtFacts
   notificationClerkIdentity : Nat
+  complainantNotificationRecipientIdentity : Nat
+  respondentNotificationRecipientIdentity : Nat
 
 def DVASection6Section5_4NoShowClerkLinked
     (f : DVASection6Section5_4NoShowClerkLinkFacts) : Prop :=
@@ -2329,7 +2354,11 @@ def DVASection6Section5_4NoShowClerkLinked
    | .setNewReturnDateForOralEvidence =>
        DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
        f.clerkFacts.personIdentity = f.clerkIdentity ∧
-       f.notificationClerkIdentity = f.clerkIdentity
+       f.notificationClerkIdentity = f.clerkIdentity ∧
+       f.complainantNotificationRecipientIdentity =
+         f.applicationLink.applicationComplainantIdentity ∧
+       f.respondentNotificationRecipientIdentity =
+         f.applicationLink.applicationRespondentIdentity
    | .dischargeMatter => True)
 
 theorem dva_s6_2_b_new_date_notification_uses_DVA_defined_clerk
@@ -2343,9 +2372,34 @@ theorem dva_s6_2_b_new_date_notification_uses_DVA_defined_clerk
   have hActor :
       DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
       f.clerkFacts.personIdentity = f.clerkIdentity ∧
-      f.notificationClerkIdentity = f.clerkIdentity := by
+      f.notificationClerkIdentity = f.clerkIdentity ∧
+      f.complainantNotificationRecipientIdentity =
+        f.applicationLink.applicationComplainantIdentity ∧
+      f.respondentNotificationRecipientIdentity =
+        f.applicationLink.applicationRespondentIdentity := by
     simpa [hNewDate] using h.2
-  exact ⟨hActor.1,hActor.2.1.trans hActor.2.2.symm⟩
+  exact ⟨hActor.1,hActor.2.1.trans hActor.2.2.1.symm⟩
+
+theorem dva_s6_2_b_new_date_notification_recipients_are_same_application_parties
+    (f : DVASection6Section5_4NoShowClerkLinkFacts)
+    (h : DVASection6Section5_4NoShowClerkLinked f)
+    (hNewDate :
+      f.applicationLink.noShowFacts.decision =
+        .setNewReturnDateForOralEvidence) :
+    f.complainantNotificationRecipientIdentity =
+      f.applicationLink.applicationComplainantIdentity ∧
+    f.respondentNotificationRecipientIdentity =
+      f.applicationLink.applicationRespondentIdentity := by
+  have hRecipients :
+      DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity ∧
+      f.notificationClerkIdentity = f.clerkIdentity ∧
+      f.complainantNotificationRecipientIdentity =
+        f.applicationLink.applicationComplainantIdentity ∧
+      f.respondentNotificationRecipientIdentity =
+        f.applicationLink.applicationRespondentIdentity := by
+    simpa [hNewDate] using h.2
+  exact ⟨hRecipients.2.2.2.1,hRecipients.2.2.2.2⟩
 
 private def s6Section5_4NoShowClerkLinkFixture :
     DVASection6Section5_4NoShowClerkLinkFacts :=
@@ -2355,7 +2409,9 @@ private def s6Section5_4NoShowClerkLinkFixture :
       personIdentity := 70
       role := .clerk
       appointedUnderReferencedMagistratesCourtsActSection13 := True }
-    notificationClerkIdentity := 70 }
+    notificationClerkIdentity := 70
+    complainantNotificationRecipientIdentity := 20
+    respondentNotificationRecipientIdentity := 10 }
 
 example : DVASection6Section5_4NoShowClerkLinked
     s6Section5_4NoShowClerkLinkFixture := by
