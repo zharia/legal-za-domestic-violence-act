@@ -10806,4 +10806,4 @@ Source: `source/dva-section4-7-a-capture-lifecycle-2026-12-28.md`. Initial CI [5
 
 Extended `DVAActOnly/Section4CaptureLifecycle.lean` with `DVASection4ACaptureLifecycleCompliant`. The model binds the monitoring application, monitoring notices, respondent returns, station-commander returns and opaque prescribed-information identities to the DVA section 4A lodgement route, one qualified clerk and one repository. It checks category-specific inventory correspondence and cross-document uniqueness. Positive and negative regressions cover the distinct service-return classes and duplicate identities. No prescribed content or delegated instruments are imported.
 
-Source: `source/dva-section4a-9-b-monitoring-capture-lifecycle-2026-12-28.md`. Code commit `94228c4b34374a94e818f4f831439cd74ae3bf80`; exact-head full CI pending. **Not yet accepted.**
+Source: `source/dva-section4a-9-b-monitoring-capture-lifecycle-2026-12-28.md`. Code commit `94228c4b34374a94e818f4f831439cd74ae3bf80`; exact-head full CI [52344386961](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344386961) passed, including executable model inventory. **Accepted.**
