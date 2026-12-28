@@ -4326,4 +4326,4 @@ Initial CI [52340947188](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Regress wrong application and wrong court identities.
 - [ ] Exact-head full CI acceptance.
 
-Initial CI [52341654319](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341654319) caught a conditional-duty projection error, now corrected. Code commit `b93c7e1ac3cde9ae74f0daebc8580ffaaae99084`; exact-head CI [52341921383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341921383) pending. Source: `source/dva-section4-7-b-clerk-submission-application-link-2026-12-28.md`.
+Initial CI [52341654319](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341654319) caught a conditional-duty projection error, now corrected. Code commit `b93c7e1ac3cde9ae74f0daebc8580ffaaae99084`; exact-head CI [52341921383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341921383) passed, including executable model inventory. Source: `source/dva-section4-7-b-clerk-submission-application-link-2026-12-28.md`.
