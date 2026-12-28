@@ -1,5 +1,12 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — A5 economic abuse (29 December 2026)
+
+**Accepted:** the Act-only economic-abuse predicate now preserves the non-exhaustive “includes” wording via `.otherIncluded`, with an explicit external-characterisation input rather than an invented test. The domestic-violence umbrella maps the route and preserves complainant identity; positive/negative regressions cover unsupported residual conduct and identity mismatch. A new s 5(2) regression proves the open route reaches the interim-order prima-facie evidence gateway. Direct-symbol search found no separate economic-abuse-specific statutory consumer beyond the umbrella; generic operative pathways are complainant/respondent qualification, s 4 application qualification and ss 5–6 protection-order evidence.
+
+Exact-head full CI [52411522322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52411522322) passed all stages at code head `2827de4e1a608a5c9e7653202f4793faa738f425`. Source: `source/dva-section1-economic-abuse-open-includes-act-only-link-2026-12-29.md`. A5 remains partial. Next: continue source-first review of the remaining typed-abuse definitions and actual Act-only consumers; do not infer a consumer from a generic module import.
+
+
 ## Milestone — section 4A Act-only lifecycle complete (29 December 2026)
 
 **All twelve subsections of DVA s 4A are now represented in the Act-only Lean core.** The exact subsection-to-module map is in `source/section-4a-exact-gazette-collation.md`. The lifecycle now connects application windows, filing, optional supporting affidavits, clerk submission, prompt court consideration, the conjunctive discretionary issuance threshold, three selectable monitoring directions, dual-recipient service and Annexure confidentiality, complainant notifications and repository capture, prescribed visit/entry execution, expiry reporting and National Instructions.
