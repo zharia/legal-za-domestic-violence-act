@@ -26,3 +26,10 @@ The broadcasting-services classification remains an opaque external qualificatio
 ## Verification
 
 Core integration and executable inventory passed exact-head full CI [52180589278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52180589278) at code head `2e52b8c06cc10d483a123207c5f2bfb40a733d1d`. The singular network wording remains an open cross-definition audit item.
+
+
+## Typed disclosure integration — 28 December 2026
+
+The service fact record now carries a service-network identity token, which is joined by identity (not by assumed definitional equivalence) to the network token appearing in the DVA disclosure definition's storage and link alternatives. The service's enacted singular wording remains distinct from the DVA's separately defined plural network term. The model does not assert that the two phrases are synonymous and does not import the Electronic Communications Act.
+
+The disclosure model's storage theorem now exposes the network identity equality as a conclusion, rather than merely proving accessibility. Exact-head full CI [52206775596](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52206775596) passed at 05c46f730b6340fd5121e08c818af5b619bc6f89. The singular/plural cross-definition question remains open.
