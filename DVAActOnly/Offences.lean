@@ -1,3 +1,4 @@
+import DVAActOnly.Section11AttendancePublication
 import DVAActOnly.Section17ECSP
 import DVAActOnly.Section5AWitness
 import DVAActOnly.Reporting
@@ -310,9 +311,8 @@ paragraph (d) condition is selected by the enacted text version.
 structure DVASection17Subsection1Facts where
   paragraph : DVASection17Subsection1Paragraph
   section7ContraventionEstablished : Prop
-  identityRevealingPublicationOccurred : Prop
-  publicationMayIdentifyParty : Prop
-  section11_2_bCourtDirectionIssued : Prop
+  identityPublicationFacts : DVASection11IdentityPublicationFacts
+  section11DirectionFacts : DVASection11CourtPublicationDirectionFacts
   failureToComplyWithSection11_2_bDirection : Prop
   paragraphDFacts : DVASection17ParagraphDFacts
 
@@ -322,10 +322,11 @@ def DVASection17Subsection1OffenceCommitted
   match f.paragraph with
   | .paragraphA => f.section7ContraventionEstablished
   | .paragraphB =>
-      f.identityRevealingPublicationOccurred ∧
-        f.publicationMayIdentifyParty
+      f.identityPublicationFacts.publicationOccurs ∧
+        ¬ DVASection11IdentityPublicationCompliant f.identityPublicationFacts
   | .paragraphC =>
-      f.section11_2_bCourtDirectionIssued ∧
+      DVASection11CourtPublicationDirectionCompliant f.section11DirectionFacts ∧
+        DVASection11PublicationDirectionApplies f.section11DirectionFacts ∧
         f.failureToComplyWithSection11_2_bDirection
   | .paragraphD => DVASection17ParagraphDTextSatisfied
       (match version with
@@ -342,20 +343,22 @@ theorem dva_s17_1_a_offence_projects_to_s7_contravention
     f.section7ContraventionEstablished := by
   simpa [DVASection17Subsection1OffenceCommitted,hParagraph] using h
 
-theorem dva_s17_1_b_requires_publication_and_identification_risk
+theorem dva_s17_1_b_requires_section11_2_a_publication_breach
     (version : DVASection17TextVersion)
     (f : DVASection17Subsection1Facts)
     (h : DVASection17Subsection1OffenceCommitted version f)
     (hParagraph : f.paragraph = .paragraphB) :
-    f.identityRevealingPublicationOccurred ∧ f.publicationMayIdentifyParty := by
+    f.identityPublicationFacts.publicationOccurs ∧
+      ¬ DVASection11IdentityPublicationCompliant f.identityPublicationFacts := by
   simpa [DVASection17Subsection1OffenceCommitted,hParagraph] using h
 
-theorem dva_s17_1_c_requires_issued_direction_and_noncompliance
+theorem dva_s17_1_c_requires_valid_section11_2_b_direction_and_noncompliance
     (version : DVASection17TextVersion)
     (f : DVASection17Subsection1Facts)
     (h : DVASection17Subsection1OffenceCommitted version f)
     (hParagraph : f.paragraph = .paragraphC) :
-    f.section11_2_bCourtDirectionIssued ∧
+    DVASection11CourtPublicationDirectionCompliant f.section11DirectionFacts ∧
+      DVASection11PublicationDirectionApplies f.section11DirectionFacts ∧
       f.failureToComplyWithSection11_2_bDirection := by
   simpa [DVASection17Subsection1OffenceCommitted,hParagraph] using h
 
@@ -389,52 +392,102 @@ def dvaSection17TextVersions : List DVASection17TextVersion :=
 theorem dva_s17_has_three_text_versions :
     dvaSection17TextVersions.length = 3 := by decide
 
+private def s17CourtFacts : DVASection1CourtFacts :=
+  { courtIdentity := 17
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+private def s17NoIdentityRisk : DVASection11IdentityPublicationFacts :=
+  { publicationOccurs := True
+    informationMightDirectlyRevealPartyIdentity := False
+    informationMightIndirectlyRevealPartyIdentity := False }
+
+private def s17IdentityRisk : DVASection11IdentityPublicationFacts :=
+  { publicationOccurs := True
+    informationMightDirectlyRevealPartyIdentity := False
+    informationMightIndirectlyRevealPartyIdentity := True }
+
+private def s17ValidPublicationDirection :
+    DVASection11CourtPublicationDirectionFacts :=
+  { publicationDateYYYYMMDD := 20230414
+    informationRelatesToDVAProceedings := True
+    informationIsFurtherToIdentityProhibition := False
+    courtFacts := s17CourtFacts
+    courtDirectedNoPublication := True
+    courtSatisfiedInterestsOfJustice := True
+    publicationOccurs := True
+    bonaFideLawReport := False
+    lawReportMentionsPartyNames := False
+    lawReportRevealsPartyIdentities := False
+    lawReportRevealsWitnessIdentities := False }
+
+private def s17NoParagraphDFacts : DVASection17ParagraphDFacts :=
+  { affidavitReferredToInSection8_4_a := False
+    declarationRelatingToApplicationContemplatedInAct := False
+    statementFalseInMaterialRespect := False
+    statementMadeWilfully := False }
+
 example :
     DVASection17Subsection1OffenceCommitted .originalAct116
       { paragraph := .paragraphA
         section7ContraventionEstablished := True
-        identityRevealingPublicationOccurred := False
-        publicationMayIdentifyParty := False
-        section11_2_bCourtDirectionIssued := False
+        identityPublicationFacts := s17NoIdentityRisk
+        section11DirectionFacts := s17ValidPublicationDirection
         failureToComplyWithSection11_2_bDirection := False
-        paragraphDFacts := {
-          affidavitReferredToInSection8_4_a := False
-          declarationRelatingToApplicationContemplatedInAct := False
-          statementFalseInMaterialRespect := False
-          statementMadeWilfully := False } } := by
+        paragraphDFacts := s17NoParagraphDFacts } := by
   simp [DVASection17Subsection1OffenceCommitted]
 
 example :
     ¬ DVASection17Subsection1OffenceCommitted .act14Of2021Section22
       { paragraph := .paragraphB
         section7ContraventionEstablished := False
-        identityRevealingPublicationOccurred := True
-        publicationMayIdentifyParty := False
-        section11_2_bCourtDirectionIssued := False
+        identityPublicationFacts := s17NoIdentityRisk
+        section11DirectionFacts := s17ValidPublicationDirection
         failureToComplyWithSection11_2_bDirection := False
-        paragraphDFacts := {
-          affidavitReferredToInSection8_4_a := False
-          declarationRelatingToApplicationContemplatedInAct := False
-          statementFalseInMaterialRespect := False
-          statementMadeWilfully := False } } := by
-  simp [DVASection17Subsection1OffenceCommitted]
+        paragraphDFacts := s17NoParagraphDFacts } := by
+  simp [DVASection17Subsection1OffenceCommitted,
+    DVASection11IdentityPublicationCompliant,s17NoIdentityRisk]
+
+example :
+    DVASection17Subsection1OffenceCommitted .act15Of2023Section19
+      { paragraph := .paragraphB
+        section7ContraventionEstablished := False
+        identityPublicationFacts := s17IdentityRisk
+        section11DirectionFacts := s17ValidPublicationDirection
+        failureToComplyWithSection11_2_bDirection := False
+        paragraphDFacts := s17NoParagraphDFacts } := by
+  simp [DVASection17Subsection1OffenceCommitted,
+    DVASection11IdentityPublicationCompliant,s17IdentityRisk]
 
 example :
     DVASection17Subsection1OffenceCommitted .act15Of2023Section19
       { paragraph := .paragraphC
         section7ContraventionEstablished := False
-        identityRevealingPublicationOccurred := False
-        publicationMayIdentifyParty := False
-        section11_2_bCourtDirectionIssued := True
+        identityPublicationFacts := s17NoIdentityRisk
+        section11DirectionFacts := s17ValidPublicationDirection
         failureToComplyWithSection11_2_bDirection := True
-        paragraphDFacts := {
-          affidavitReferredToInSection8_4_a := False
-          declarationRelatingToApplicationContemplatedInAct := False
-          statementFalseInMaterialRespect := False
-          statementMadeWilfully := False } } := by
-  simp [DVASection17Subsection1OffenceCommitted]
+        paragraphDFacts := s17NoParagraphDFacts } := by
+  simp [DVASection17Subsection1OffenceCommitted,
+    DVASection11CourtPublicationDirectionCompliant,
+    DVASection11PublicationDirectionApplies,
+    DVASection11LawReportException,s17ValidPublicationDirection,
+    s17CourtFacts,DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
-
+example :
+    ¬ DVASection17Subsection1OffenceCommitted .act15Of2023Section19
+      { paragraph := .paragraphC
+        section7ContraventionEstablished := False
+        identityPublicationFacts := s17NoIdentityRisk
+        section11DirectionFacts :=
+          { s17ValidPublicationDirection with bonaFideLawReport := True }
+        failureToComplyWithSection11_2_bDirection := True
+        paragraphDFacts := s17NoParagraphDFacts } := by
+  simp [DVASection17Subsection1OffenceCommitted,
+    DVASection11CourtPublicationDirectionCompliant,
+    DVASection11PublicationDirectionApplies,
+    DVASection11LawReportException,s17ValidPublicationDirection,
+    s17CourtFacts,DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 /-- The penalty actor is taken from the identity-linked actor record, not
 from an independent caller-supplied label. -/
