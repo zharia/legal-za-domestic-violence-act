@@ -10272,3 +10272,8 @@ Added `DVAActOnly/MedicalPractitioner.lean`. It requires registration as a medic
 ## DVA section 1(1) member of the South African Police Service — accepted — 28 December 2026
 
 Added `DVAActOnly/MemberOfSAPS.lean`. The definition requires any member as defined in the expressly referenced external Act. That classification remains opaque; no rank, appointment, employment or active-service requirement is invented. Exact-head full CI [52187568814](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52187568814) passed at `011f3a8b4707b5e3d06edd1c060c3db1b70858a5`.
+
+
+## DVA s 1(1) functionary — public-health official nested route accepted — 28 December 2026
+
+Corrected the detailed functionary branch to consume `DVASection1PublicHealthEstablishmentOfficialFacts`, bind its person identity to the functionary identity, and require both conditions in the DVA definition: employment by an establishment qualifying under the expressly referenced definition AND DG: Health designation of the person's category/class as a functionary under a DVA s 18B directive. Neither external establishment law nor directive content is imported. Positive and negative regressions reject either missing conjunct. Exact-head full CI [52191541882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52191541882) passed at `a7f3b314d22ecf5b2bed4786f23bc8bdb4dd3e48`.
