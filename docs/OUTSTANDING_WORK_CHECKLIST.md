@@ -4682,3 +4682,14 @@ Module `DVAActOnly/Section13ResidenceDefinitionLink.lean`; corrected module head
 - [x] Exact-head full CI [52402218045](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402218045) passed, including executable model inventory.
 
 Module `DVAActOnly/Section3APrivateResidenceEntry.lean`; core integration `ca617032949ad4a1625403dfcd19d6b73b7bb728`. Source: `source/dva-section3a-act-only-private-residence-entry-2026-12-29.md`.
+
+
+## DVA section 1 residence — domestic-relationship sixth route — accepted
+
+- [x] Bind the close-relationship/shared-or-formerly-shared route to a qualifying DVA section 1 residence.
+- [x] Bind the same complainant and respondent identities to the residence relation.
+- [x] Preserve the other five domestic-relationship routes without a residence requirement.
+- [x] Preserve the separate related-person definition without importing shared residence.
+- [x] Exact-head full CI [52402274795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402274795) and core integration [52402300853](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402300853) passed.
+
+Module `DVAActOnly/Section1DomesticRelationshipResidenceLink.lean`; core integration `2658b9dc02505836a399df903e39d3cfa84a7658`. Source: `source/dva-section1-residence-domestic-relationship-consumer-link-2026-12-29.md`.
