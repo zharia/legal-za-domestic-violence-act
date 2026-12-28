@@ -4,7 +4,7 @@
 
 **Accepted:** s 4A(11) expiry report. The model binds the report to the same notice and period; requires expiry, prescribed information, filing with a DVA-qualified clerk at expiry and prescribed manner; and distinguishes the same station commander from that commander's delegate without inventing a written-delegation rule. Exact-head full CI [52410493364](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410493364) passed all stages at `00e9c5b99758ac55d789b1e3062e4a2cbf829795`. Source: `source/dva-section4a-11-expiry-report-2026-12-29.md`.
 
-**In progress:** s 4A(12) National Commissioner / Director-General consultation and s 18(3) issuance cross-reference. Formalisation is being integrated into the DVA-only core; exact-head CI pending. Source: `source/dva-section4a-12-national-instructions-2026-12-29.md`.
+**In progress:** s 4A(12) National Commissioner / Director-General consultation and s 18(3) issuance cross-reference. Integrated at `21f66db9aa26bb9edf65544e6cba0ed3e8203389`; exact-head full CI [52410819727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410819727) is queued. The core conjunction proof uses explicit decomposition. Source: `source/dva-section4a-12-national-instructions-2026-12-29.md`.
 
 
 ## Continuation update — 29 December 2026 (section 4A(7)–(11))
