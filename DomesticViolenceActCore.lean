@@ -324,6 +324,13 @@ theorem act_only_core_s5_2_interim_order_requires_typed_DVA_respondent_evidence
       f.respondentDomesticViolenceEvidenceLink :=
   dva_s5_2_interim_order_duty_requires_DVA_respondent_and_domestic_violence f h
 
+theorem act_only_core_s6_2_c_no_dispute_paper_route
+    (f : DVASection6NoDisputePaperDecisionFacts)
+    (h : DVASection6NoDisputePaperDecisionRouteQualifies f) :
+    f.respondentAppearsAndOpposesApplication ∧
+      f.noDisputeOfFact ∧ f.courtDecidesMatterOnPapers :=
+  h
+
 theorem act_only_core_s6_2_c_dispute_requires_interim_order_extension
     (f : DVASection6DisputedFactExtensionFacts)
     (hDuty : DVASection6DisputedFactExtensionDutyApplies f)
