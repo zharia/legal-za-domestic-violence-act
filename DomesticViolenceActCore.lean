@@ -1016,4 +1016,11 @@ theorem act_only_core_s1_close_relationship_requires_nonempty_consideration_and_
   dva_s1_close_relationship_requires_nonempty_criteria_and_court_evaluation
     assessment h
 
+
+theorem act_only_core_s1_coercive_behaviour_does_not_impose_actor_identity
+    (facts : DVASection1CoerciveBehaviourFacts) :
+    DVASection1DomesticViolenceEvidenceActorIdentity
+      (.coerciveBehaviour facts) = none :=
+  dva_s1_coercive_behaviour_form_does_not_supply_actor_identity facts
+
 end DomesticViolenceAct
