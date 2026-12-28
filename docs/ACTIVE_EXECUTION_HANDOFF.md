@@ -114,6 +114,12 @@ Source: `source/dva-section7-additional-conditions-2026-12-28.md`. Exact-head fu
 
 Source: `source/dva-section7-shared-residence-housing-payments-2026-12-28.md`. Exact-head full CI [52290204158](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290204158) passed at code head `1f42348d5e5bca91e258d388513683cce2a3fc79`.
 
+
+
+## Latest accepted A5 increment — complainant → s 4(3)
+
+`DVASection1ComplainantPersonIdentity` distinguishes the actual complainant from the primary complainant supporting the child-in-care route. `DVASection4OnBehalfComplainantDefinitionLinked` now composes the DVA s 1 complainant predicate with s 4(3) applicant/consent requirements and binds the actual complainant identity; the child-in-care application is bound to the child's identity. Exact-head full CI [52338145063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338145063) passed at `085c3c1588e3a527db8d924cd252c17978df3dd7`. Source: `source/dva-section1-complainant-section4-3-identity-link-2026-12-28.md`.
+
 ## Execution priority
 
 Continue the DVA-only source-first definition-to-operative-use audit (A5) in enacted order. The 52-term matrix remains partial. Reconcile each definition with its actual DVA consumers and identity joins; do not treat an indirect module import as closure. Continue formalising remaining operative DVA provisions with positive, negative and boundary regressions.
