@@ -1,0 +1,292 @@
+import DVAActOnly.DirectorGeneral
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 6A: integrated electronic repository
+
+This module formalises only the duties imposed by section 6A of Act 116,
+inserted by section 12 of the Domestic Violence Amendment Act 14 of 2021.
+
+The section's commencement is represented as an opaque status input. This
+module does not model proclamations or other commencement instruments.
+When section 6A is operative, it preserves the Director-General's repository
+duty, administrator appointment and duties, and the duty to issue directives
+after consultation with the administrator and Information Regulator.
+
+The actual directives, their subject-matter specifications, technical
+contents, procedures and external legal sources are not formalised.
+-/
+
+/-- Whether the statutory duties in section 6A are operative. The value is
+an input: no proclamation or other external commencement instrument is
+modelled here. -/
+inductive DVASection6ACommencementStatus
+  | notOperative
+  | operative
+  deriving DecidableEq, Repr
+
+/-- Section 6A(1): the DVA-defined Director-General must develop, establish
+and maintain the repository for domestic violence protection orders. -/
+structure DVASection6ARepositoryDutyFacts where
+  directorGeneralOffice : DVASection1DirectorGeneralOffice
+  repositoryIdentity : Nat
+  developed : Prop
+  established : Prop
+  maintained : Prop
+
+def DVASection6ARepositoryDutySatisfied
+    (f : DVASection6ARepositoryDutyFacts) : Prop :=
+  f.directorGeneralOffice = dvaSection1DirectorGeneralOffice ∧
+  f.developed ∧ f.established ∧ f.maintained
+
+theorem dva_s6a1_repository_requires_development_establishment_and_maintenance
+    (f : DVASection6ARepositoryDutyFacts)
+    (h : DVASection6ARepositoryDutySatisfied f) :
+    f.developed ∧ f.established ∧ f.maintained :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
+
+/-- Section 6A(2)(a): appointment and designation are alternative statutory
+routes. -/
+inductive DVASection6AAdministratorAppointmentMode
+  | appointed
+  | designated
+  deriving DecidableEq, Repr
+
+structure DVASection6AAdministratorAppointmentFacts where
+  directorGeneralOffice : DVASection1DirectorGeneralOffice
+  administratorIdentity : Nat
+  appointmentMode : DVASection6AAdministratorAppointmentMode
+  appointedOrDesignatedByDirectorGeneral : Prop
+  fitAndProper : Prop
+  relevantExpertiseConsidered : Prop
+  experienceConsidered : Prop
+  conscientiousnessConsidered : Prop
+  integrityConsidered : Prop
+
+def DVASection6AAdministratorAppointmentCompliant
+    (f : DVASection6AAdministratorAppointmentFacts) : Prop :=
+  f.directorGeneralOffice = dvaSection1DirectorGeneralOffice ∧
+  f.appointedOrDesignatedByDirectorGeneral ∧
+  f.fitAndProper ∧
+  f.relevantExpertiseConsidered ∧
+  f.experienceConsidered ∧
+  f.conscientiousnessConsidered ∧
+  f.integrityConsidered
+
+theorem dva_s6a2a_requires_actual_appointment_or_designation
+    (f : DVASection6AAdministratorAppointmentFacts)
+    (h : DVASection6AAdministratorAppointmentCompliant f) :
+    f.appointedOrDesignatedByDirectorGeneral :=
+  h.2.1
+
+theorem dva_s6a2a_requires_fit_and_proper_administrator
+    (f : DVASection6AAdministratorAppointmentFacts)
+    (h : DVASection6AAdministratorAppointmentCompliant f) :
+    f.fitAndProper :=
+  h.2.2.1
+
+theorem dva_s6a2a_requires_due_regard_to_all_four_criteria
+    (f : DVASection6AAdministratorAppointmentFacts)
+    (h : DVASection6AAdministratorAppointmentCompliant f) :
+    f.relevantExpertiseConsidered ∧
+      f.experienceConsidered ∧
+      f.conscientiousnessConsidered ∧
+      f.integrityConsidered :=
+  ⟨h.2.2.2.1, h.2.2.2.2.1,
+    h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
+
+/-- Section 6A(2)(b)(i)–(iv): the four duties of the appointed administrator.
+The content of any directives remains an opaque statutory reference. -/
+structure DVASection6AAdministratorDutyFacts where
+  administratorIdentity : Nat
+  administrativeDutiesPerformed : Prop
+  repositoryManaged : Prop
+  administrativeControlExercised : Prop
+  complianceWithSection6A3DirectivesEnsured : Prop
+  accountableToDirectorGeneral : Prop
+
+def DVASection6AAdministratorDutiesCompliant
+    (f : DVASection6AAdministratorDutyFacts) : Prop :=
+  f.administrativeDutiesPerformed ∧
+  f.repositoryManaged ∧
+  f.administrativeControlExercised ∧
+  f.complianceWithSection6A3DirectivesEnsured ∧
+  f.accountableToDirectorGeneral
+
+/-- Section 6A(3): the Director-General must issue the statutory directives
+in consultation with both the appointed administrator and the Information
+Regulator. Their identities are represented without importing the external
+statute that establishes the Information Regulator. -/
+structure DVASection6ADirectiveIssuanceFacts where
+  directorGeneralOffice : DVASection1DirectorGeneralOffice
+  administratorConsultedIdentity : Nat
+  informationRegulatorIdentity : Nat
+  administratorConsulted : Prop
+  informationRegulatorConsulted : Prop
+  directivesIssuedAsRequiredBySection6A3 : Prop
+
+def DVASection6ADirectivesCompliant
+    (f : DVASection6ADirectiveIssuanceFacts) : Prop :=
+  f.directorGeneralOffice = dvaSection1DirectorGeneralOffice ∧
+  f.administratorConsulted ∧
+  f.informationRegulatorConsulted ∧
+  f.directivesIssuedAsRequiredBySection6A3
+
+structure DVASection6AImplementationFacts where
+  repositoryDuty : DVASection6ARepositoryDutyFacts
+  administratorAppointment : DVASection6AAdministratorAppointmentFacts
+  administratorDuties : DVASection6AAdministratorDutyFacts
+  directiveIssuance : DVASection6ADirectiveIssuanceFacts
+
+/-- Section 6A's statutory duties are activated only when the section is
+operative. Once operative, the same appointed administrator must be the
+person whose duties are modelled and the administrator consulted under
+subsection (3). -/
+def DVASection6AImplementationCompliant
+    (status : DVASection6ACommencementStatus)
+    (f : DVASection6AImplementationFacts) : Prop :=
+  match status with
+  | .notOperative => True
+  | .operative =>
+      DVASection6ARepositoryDutySatisfied f.repositoryDuty ∧
+      DVASection6AAdministratorAppointmentCompliant f.administratorAppointment ∧
+      DVASection6AAdministratorDutiesCompliant f.administratorDuties ∧
+      DVASection6ADirectivesCompliant f.directiveIssuance ∧
+      f.administratorDuties.administratorIdentity =
+        f.administratorAppointment.administratorIdentity ∧
+      f.directiveIssuance.administratorConsultedIdentity =
+        f.administratorAppointment.administratorIdentity
+
+theorem dva_s6a_not_operative_does_not_activate_implementation_duties
+    (f : DVASection6AImplementationFacts) :
+    DVASection6AImplementationCompliant .notOperative f :=
+  True.intro
+
+theorem dva_s6a_operative_requires_repository_duty
+    (f : DVASection6AImplementationFacts)
+    (h : DVASection6AImplementationCompliant .operative f) :
+    DVASection6ARepositoryDutySatisfied f.repositoryDuty :=
+  h.1
+
+theorem dva_s6a_operative_requires_administrator_appointment
+    (f : DVASection6AImplementationFacts)
+    (h : DVASection6AImplementationCompliant .operative f) :
+    DVASection6AAdministratorAppointmentCompliant f.administratorAppointment :=
+  h.2.1
+
+theorem dva_s6a_operative_binds_administrator_duties_to_appointed_person
+    (f : DVASection6AImplementationFacts)
+    (h : DVASection6AImplementationCompliant .operative f) :
+    f.administratorDuties.administratorIdentity =
+      f.administratorAppointment.administratorIdentity :=
+  h.2.2.2.2.1
+
+theorem dva_s6a_operative_binds_consultation_to_appointed_administrator
+    (f : DVASection6AImplementationFacts)
+    (h : DVASection6AImplementationCompliant .operative f) :
+    f.directiveIssuance.administratorConsultedIdentity =
+      f.administratorAppointment.administratorIdentity :=
+  h.2.2.2.2.2
+
+theorem dva_s6a_operative_requires_consultation_and_directive_issuance
+    (f : DVASection6AImplementationFacts)
+    (h : DVASection6AImplementationCompliant .operative f) :
+    DVASection6ADirectivesCompliant f.directiveIssuance :=
+  h.2.2.2.1
+
+private def s6aFixture : DVASection6AImplementationFacts :=
+  { repositoryDuty :=
+      { directorGeneralOffice := dvaSection1DirectorGeneralOffice
+        repositoryIdentity := 1
+        developed := True
+        established := True
+        maintained := True }
+    administratorAppointment :=
+      { directorGeneralOffice := dvaSection1DirectorGeneralOffice
+        administratorIdentity := 2
+        appointmentMode := .appointed
+        appointedOrDesignatedByDirectorGeneral := True
+        fitAndProper := True
+        relevantExpertiseConsidered := True
+        experienceConsidered := True
+        conscientiousnessConsidered := True
+        integrityConsidered := True }
+    administratorDuties :=
+      { administratorIdentity := 2
+        administrativeDutiesPerformed := True
+        repositoryManaged := True
+        administrativeControlExercised := True
+        complianceWithSection6A3DirectivesEnsured := True
+        accountableToDirectorGeneral := True }
+    directiveIssuance :=
+      { directorGeneralOffice := dvaSection1DirectorGeneralOffice
+        administratorConsultedIdentity := 2
+        informationRegulatorIdentity := 3
+        administratorConsulted := True
+        informationRegulatorConsulted := True
+        directivesIssuedAsRequiredBySection6A3 := True } }
+
+example : DVASection6AImplementationCompliant .operative s6aFixture := by
+  simp [DVASection6AImplementationCompliant,
+    DVASection6ARepositoryDutySatisfied,
+    DVASection6AAdministratorAppointmentCompliant,
+    DVASection6AAdministratorDutiesCompliant,
+    DVASection6ADirectivesCompliant,s6aFixture]
+
+example : DVASection6AImplementationCompliant .notOperative s6aFixture :=
+  True.intro
+
+example : ¬ DVASection6AImplementationCompliant .operative
+    { s6aFixture with
+      repositoryDuty := { s6aFixture.repositoryDuty with maintained := False } } := by
+  simp [DVASection6AImplementationCompliant,
+    DVASection6ARepositoryDutySatisfied,
+    DVASection6AAdministratorAppointmentCompliant,
+    DVASection6AAdministratorDutiesCompliant,
+    DVASection6ADirectivesCompliant,s6aFixture]
+
+example : ¬ DVASection6AImplementationCompliant .operative
+    { s6aFixture with
+      administratorAppointment :=
+        { s6aFixture.administratorAppointment with
+          appointedOrDesignatedByDirectorGeneral := False } } := by
+  simp [DVASection6AImplementationCompliant,
+    DVASection6ARepositoryDutySatisfied,
+    DVASection6AAdministratorAppointmentCompliant,
+    DVASection6AAdministratorDutiesCompliant,
+    DVASection6ADirectivesCompliant,s6aFixture]
+
+example : ¬ DVASection6AImplementationCompliant .operative
+    { s6aFixture with
+      administratorDuties :=
+        { s6aFixture.administratorDuties with administratorIdentity := 99 } } := by
+  simp [DVASection6AImplementationCompliant,
+    DVASection6ARepositoryDutySatisfied,
+    DVASection6AAdministratorAppointmentCompliant,
+    DVASection6AAdministratorDutiesCompliant,
+    DVASection6ADirectivesCompliant,s6aFixture]
+
+example : ¬ DVASection6AImplementationCompliant .operative
+    { s6aFixture with
+      directiveIssuance :=
+        { s6aFixture.directiveIssuance with
+          administratorConsultedIdentity := 99 } } := by
+  simp [DVASection6AImplementationCompliant,
+    DVASection6ARepositoryDutySatisfied,
+    DVASection6AAdministratorAppointmentCompliant,
+    DVASection6AAdministratorDutiesCompliant,
+    DVASection6ADirectivesCompliant,s6aFixture]
+
+example : ¬ DVASection6AImplementationCompliant .operative
+    { s6aFixture with
+      directiveIssuance :=
+        { s6aFixture.directiveIssuance with
+          informationRegulatorConsulted := False } } := by
+  simp [DVASection6AImplementationCompliant,
+    DVASection6ARepositoryDutySatisfied,
+    DVASection6AAdministratorAppointmentCompliant,
+    DVASection6AAdministratorDutiesCompliant,
+    DVASection6ADirectivesCompliant,s6aFixture]
+
+end DomesticViolenceAct
