@@ -10365,3 +10365,13 @@ The residual paragraph (j) route continues to require behaviour towards the comp
 Regressions: positive physical-abuse composition without a global residual harm gate; negative claimed-form mismatch; negative complainant-identity mismatch; negative residual route without harm/reasonable belief; positive residual route with reasonable belief. Each constituent module retains its own route-specific regressions.
 
 Code commits: `b873d4b7157b47d4c9b0ea166aa39a9da2efcc0b`, `3f7be34656d5099a89d9ac07643e7645cce760e9`. Exact-head full CI [52210318016](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52210318016) passed at code head `eaec8f53011d084ed00d61ebc5f7022b3724eba2`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Status: **Accepted**.
+
+## DVA s 1 respondent definition → typed domestic-violence evidence link — 28 December 2026
+
+Added `DVAActOnly/RespondentDomesticViolenceEvidenceLink.lean` and imported it into `DomesticViolenceActCore.lean`. The bridge requires the respondent facts and typed domestic-violence evidence to name the same complainant; the respondent to satisfy the DVA respondent definition; the selected typed form predicate to qualify; and, where the constituent form carries an actor identity, that identity to be the respondent on the direct-act route or the same qualifying third-party actor carried by the respondent facts.
+
+Forms that do not supply an actor identity do not acquire one. The s 1(2)(c) personal-deeming consequence remains separate: this bridge does not automatically deem every third-party actor route to be a respondent's personal act. The “uses a third-party actor to commit” condition remains necessary for that distinct consequence. No event-level act identity has been invented where the statutory facts do not supply one.
+
+Regressions cover a direct respondent/physical-abuse route, a third-party child-exposure route with the same actor identity, a mismatched third-party actor and a mismatched complainant.
+
+Code commits: `93ad991656303103a77f590de48f335f379fa3e4`, `15eae873d9a4c8024d41e96f3cb141140009ac6b`, `7c521b34a87d3d046ba37188e006cb42921120aa`. Exact-head full CI [52210823441](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52210823441) was queued when this entry was written. Status: **Pending exact-head acceptance**.
