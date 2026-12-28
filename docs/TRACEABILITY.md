@@ -3446,3 +3446,10 @@ Full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/a
 | DVA anchor | Permitted text | Lean representation | Status / source |
 |---|---|---|---|
 | s 1(1), "clerk of the court" | Act 116/1998 s 1; Act 14/2021 s 2 retains current definition | `DVASection1ClerkOfCourtFacts`; `DVASection1ClerkOfCourtQualifies` in `DVAActOnly/ClerkOfCourt.lean` | Clerk OR included assistant clerk; both require appointment under referenced Magistrates' Courts Act s 13. External appointment content opaque. Exact-head full CI [52194164712](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52194164712) passed. Fresh Act-only consumer identity-link audit remains open. | `source/dva-section1-clerk-of-the-court-2026-12-28.md`; `source/b1-primary-source-reconciliation-section-1-clerk-of-the-court-2026-12-25.md` |
+
+
+## Current Act-only source-to-Lean additions — 28 December 2026
+
+| DVA anchor | Permitted text | Lean representation | Status / source |
+|---|---|---|---|
+| s 1(1), "court" | Act 116/1998 s 1(iv); Act 31/2008 Sch 1 item 1; Act 14/2021 s 2 | `DVASection1CourtTextVersion`; `DVASection1CourtQualifiesForVersion`; current `DVASection1CourtQualifies` in `DVAActOnly/Court.lean` | Three distinct text states. Original: Magistrates' Courts Act court OR family court established by Act. 2008: district magistrates' court only; family alternative deleted. 2021: same substantive class, citation-only deletion. External classification opaque. Current amendment-aware CI pending. | `source/dva-section1-court-2026-12-28.md`; `source/b1-primary-source-reconciliation-section-1-court-2026-12-28.md`; exact collation and lineage records |
