@@ -1,0 +1,179 @@
+import DVAActOnly.ClerkConsumersSections7To13
+import DVAActOnly.PeaceOfficer
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 13(1)(a)–(b), (2): service identity and fee assistance
+
+This module closes the affected-recipient and DVA-defined peace-officer
+identity links for ordinary service, and models the retained subsection (2)
+scheme duty. Prescribed manner and any external sheriff qualification remain
+opaque; no regulations or external enactments are imported.
+-/
+
+/-- The section 13 service actor's peace-officer route consumes the DVA's
+section 1 definition and binds the status evidence to the actual actor. -/
+structure DVASection13ServiceActorDefinitionLink where
+  actorFacts : DVASection13ServiceActorFacts
+  peaceOfficerFacts : Option DVASection1PeaceOfficerFacts
+
+def DVASection13ServiceActorDefinitionLinkedQualifies
+    (f : DVASection13ServiceActorDefinitionLink) : Prop :=
+  DVASection13ServiceActorQualifies f.actorFacts ∧
+    (f.actorFacts.route = .peaceOfficer →
+      ∃ peaceFacts,
+        f.peaceOfficerFacts = some peaceFacts ∧
+        peaceFacts.personIdentity = f.actorFacts.actorIdentity ∧
+        DVASection1PeaceOfficerQualifies peaceFacts)
+
+/-- Section 13(1)(a): the person actually served must be the person affected
+by the particular document. -/
+structure DVASection13AffectedRecipientFacts where
+  serviceFacts : DVASection13ServiceFacts
+  servedPersonIdentity : Option Nat
+
+def DVASection13AffectedRecipientCompliant
+    (f : DVASection13AffectedRecipientFacts) : Prop :=
+  DVASection13ServiceCompliant f.serviceFacts ∧
+    f.servedPersonIdentity = some f.serviceFacts.personAffectedIdentity
+
+/-- The retained section 13(2) duty requires the regulation-making scheme
+to provide State financial assistance for service fees for both statutory
+beneficiary classes where they lack means. The model does not formalise the
+regulations or create a direct individual payment order. -/
+structure DVASection13FinancialAssistanceSchemeFacts where
+  complainantWithoutMeansCovered : Prop
+  respondentWithoutMeansCovered : Prop
+
+def DVASection13FinancialAssistanceSchemeCompliant
+    (f : DVASection13FinancialAssistanceSchemeFacts) : Prop :=
+  f.complainantWithoutMeansCovered ∧ f.respondentWithoutMeansCovered
+
+inductive DVASection13FeeBeneficiary
+  | complainant
+  | respondent
+  deriving DecidableEq, Repr
+
+structure DVASection13ServiceFeeFacts where
+  serviceDocumentIdentity : Nat
+  serviceIsUnderThisAct : Prop
+  feeForServiceIsPayable : Prop
+  beneficiaryRole : DVASection13FeeBeneficiary
+  beneficiaryIdentity : Nat
+  beneficiaryLacksMeansToPayFee : Prop
+  StateFinancialAssistanceProvided : Prop
+
+def DVASection13ServiceFeeAssistanceCompliant
+    (scheme : DVASection13FinancialAssistanceSchemeFacts)
+    (f : DVASection13ServiceFeeFacts) : Prop :=
+  DVASection13FinancialAssistanceSchemeCompliant scheme ∧
+    (f.serviceIsUnderThisAct ∧
+      f.feeForServiceIsPayable ∧
+      f.beneficiaryLacksMeansToPayFee →
+      (match f.beneficiaryRole with
+       | .complainant => scheme.complainantWithoutMeansCovered
+       | .respondent => scheme.respondentWithoutMeansCovered) ∧
+        f.StateFinancialAssistanceProvided)
+
+theorem dva_s13_1_a_requires_same_affected_recipient
+    (f : DVASection13AffectedRecipientFacts)
+    (h : DVASection13AffectedRecipientCompliant f) :
+    f.servedPersonIdentity = some f.serviceFacts.personAffectedIdentity :=
+  h.2
+
+theorem dva_s13_2_requires_both_party_classes_in_assistance_scheme
+    (f : DVASection13FinancialAssistanceSchemeFacts)
+    (h : DVASection13FinancialAssistanceSchemeCompliant f) :
+    f.complainantWithoutMeansCovered ∧ f.respondentWithoutMeansCovered :=
+  h
+
+theorem dva_s13_2_triggered_fee_requires_state_assistance
+    (scheme : DVASection13FinancialAssistanceSchemeFacts)
+    (f : DVASection13ServiceFeeFacts)
+    (h : DVASection13ServiceFeeAssistanceCompliant scheme f)
+    (hService : f.serviceIsUnderThisAct)
+    (hFee : f.feeForServiceIsPayable)
+    (hNoMeans : f.beneficiaryLacksMeansToPayFee) :
+    f.StateFinancialAssistanceProvided :=
+  (h.2 ⟨hService,hFee,hNoMeans⟩).2
+
+private def s13Clerk : DVASection1ClerkOfCourtFacts :=
+  { personIdentity := 13
+    role := .clerk
+    appointedUnderReferencedMagistratesCourtsActSection13 := True }
+
+private def s13OrdinaryService : DVASection13ServiceFacts :=
+  { serviceActorFacts :=
+      { route := .clerk
+        actorIdentity := 13
+        clerkFacts := some s13Clerk }
+    personAffectedIdentity := 21
+    documentIdentity := 31
+    serviceLocation := .residence
+    serviceEffectedImmediately := True
+    serviceInPrescribedManner := True }
+
+example : DVASection13AffectedRecipientCompliant
+    { serviceFacts := s13OrdinaryService
+      servedPersonIdentity := some 21 } := by
+  simp [DVASection13AffectedRecipientCompliant,
+    DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
+    s13OrdinaryService,s13Clerk,DVASection1ClerkOfCourtQualifies]
+
+example : ¬ DVASection13AffectedRecipientCompliant
+    { serviceFacts := s13OrdinaryService
+      servedPersonIdentity := some 22 } := by
+  simp [DVASection13AffectedRecipientCompliant,
+    DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
+    s13OrdinaryService,s13Clerk,DVASection1ClerkOfCourtQualifies]
+
+example : DVASection13ServiceActorDefinitionLinkedQualifies
+    { actorFacts :=
+        { route := .peaceOfficer
+          actorIdentity := 40
+          clerkFacts := none }
+      peaceOfficerFacts := some
+        { personIdentity := 40
+          qualifiesAsPeaceOfficerUnderReferencedSection1 := True } } := by
+  simp [DVASection13ServiceActorDefinitionLinkedQualifies,
+    DVASection13ServiceActorQualifies,DVASection1PeaceOfficerQualifies]
+
+example : ¬ DVASection13ServiceActorDefinitionLinkedQualifies
+    { actorFacts :=
+        { route := .peaceOfficer
+          actorIdentity := 40
+          clerkFacts := none }
+      peaceOfficerFacts := some
+        { personIdentity := 41
+          qualifiesAsPeaceOfficerUnderReferencedSection1 := True } } := by
+  simp [DVASection13ServiceActorDefinitionLinkedQualifies,
+    DVASection13ServiceActorQualifies,DVASection1PeaceOfficerQualifies]
+
+example : DVASection13ServiceFeeAssistanceCompliant
+    { complainantWithoutMeansCovered := True
+      respondentWithoutMeansCovered := True }
+    { serviceDocumentIdentity := 1
+      serviceIsUnderThisAct := True
+      feeForServiceIsPayable := True
+      beneficiaryRole := .respondent
+      beneficiaryIdentity := 2
+      beneficiaryLacksMeansToPayFee := True
+      StateFinancialAssistanceProvided := True } := by
+  simp [DVASection13ServiceFeeAssistanceCompliant,
+    DVASection13FinancialAssistanceSchemeCompliant]
+
+example : ¬ DVASection13ServiceFeeAssistanceCompliant
+    { complainantWithoutMeansCovered := True
+      respondentWithoutMeansCovered := False }
+    { serviceDocumentIdentity := 1
+      serviceIsUnderThisAct := True
+      feeForServiceIsPayable := True
+      beneficiaryRole := .respondent
+      beneficiaryIdentity := 2
+      beneficiaryLacksMeansToPayFee := True
+      StateFinancialAssistanceProvided := False } := by
+  simp [DVASection13ServiceFeeAssistanceCompliant,
+    DVASection13FinancialAssistanceSchemeCompliant]
+
+end DomesticViolenceAct
