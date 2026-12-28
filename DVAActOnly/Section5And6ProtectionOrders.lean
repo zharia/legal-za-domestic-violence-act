@@ -413,7 +413,7 @@ def DVASection6FinalOrderEffectQualifies
   f.subjectToSection5C3cAndSection7_7b ∧
   f.existenceAndContentServedOnRespondent ∧
   f.effectiveFromTime = f.serviceTime ∧
-  (¬ f.orderSetAside → f.orderRemainsInForce) ∧
+  (f.orderRemainsInForce ↔ ¬ f.orderSetAside) ∧
   (f.appealNoted → ¬ f.executionAutomaticallySuspendedUponAppeal)
 
 theorem dva_s6_7_final_order_effective_from_service_time
@@ -428,6 +428,14 @@ theorem dva_s6_7_appeal_does_not_automatically_suspend_execution
     (hAppeal : f.appealNoted) :
     ¬ f.executionAutomaticallySuspendedUponAppeal :=
   h.2.2.2.2.2 hAppeal
+
+theorem dva_s6_7_order_ceases_to_remain_in_force_after_set_aside
+    (f : DVASection6FinalOrderEffectFacts)
+    (h : DVASection6FinalOrderEffectQualifies f)
+    (hSetAside : f.orderSetAside) :
+    ¬ f.orderRemainsInForce := by
+  intro hInForce
+  exact ((h.2.2.2.2.1).mp hInForce) hSetAside
 
 structure DVASection6CrossExaminationRestrictionFacts where
   respondentIdentity : Nat
