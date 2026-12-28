@@ -166,6 +166,80 @@ theorem dva_s6_compliance_issues_final_order_when_duty_applies
     f.finalProtectionOrderIssued :=
   hCompliant hDuty
 
+inductive DVASection6Section5_3NoShowRoute
+  | respondentAppearsComplainantAbsent
+  | bothAbsent
+  deriving DecidableEq, Repr
+
+structure DVASection6Section5_3NoShowFacts where
+  route : DVASection6Section5_3NoShowRoute
+  interimProtectionOrderInForce : Prop
+  interimProtectionOrderExtended : Prop
+  returnDateExtended : Prop
+  complainantNotifiedOfExtendedDate : Prop
+  respondentNotifiedOfExtendedDate : Prop
+  notificationInPrescribedFormAndManner : Prop
+
+def DVASection6Section5_3NoShowDutySatisfied
+    (f : DVASection6Section5_3NoShowFacts) : Prop :=
+  f.interimProtectionOrderInForce ∧
+  f.interimProtectionOrderExtended ∧
+  f.returnDateExtended ∧
+  f.complainantNotifiedOfExtendedDate ∧
+  (match f.route with
+   | .respondentAppearsComplainantAbsent => True
+   | .bothAbsent => f.respondentNotifiedOfExtendedDate) ∧
+  f.notificationInPrescribedFormAndManner
+
+theorem dva_s6_2_a_both_absent_requires_respondent_notification
+    (f : DVASection6Section5_3NoShowFacts)
+    (h : DVASection6Section5_3NoShowDutySatisfied f)
+    (hRoute : f.route = .bothAbsent) :
+    f.respondentNotifiedOfExtendedDate := by
+  simpa [DVASection6Section5_3NoShowDutySatisfied,hRoute] using h.2.2.2.2.1
+
+structure DVASection6ExtendedDateDischargeFacts where
+  complainantAbsentOnExtendedDate : Prop
+  courtDischargesInterimProtectionOrder : Prop
+
+def DVASection6ExtendedDateDischargePermitted
+    (f : DVASection6ExtendedDateDischargeFacts) : Prop :=
+  f.complainantAbsentOnExtendedDate ∧
+  f.courtDischargesInterimProtectionOrder
+
+inductive DVASection6Section5_4NoShowRoute
+  | respondentAppearsComplainantAbsent
+  | bothAbsent
+  deriving DecidableEq, Repr
+
+inductive DVASection6Section5_4NoShowDecision
+  | setNewReturnDateForOralEvidence
+  | dischargeMatter
+  deriving DecidableEq, Repr
+
+structure DVASection6Section5_4NoShowFacts where
+  route : DVASection6Section5_4NoShowRoute
+  previousSection5_1EvidenceConsidered : Prop
+  decision : DVASection6Section5_4NoShowDecision
+  newReturnDateSet : Prop
+  oralEvidenceHearingSet : Prop
+  matterDischarged : Prop
+  complainantNotifiedOfExtendedDate : Prop
+  respondentNotifiedOfExtendedDate : Prop
+  notificationInPrescribedFormAndManner : Prop
+
+def DVASection6Section5_4NoShowRouteQualifies
+    (f : DVASection6Section5_4NoShowFacts) : Prop :=
+  f.previousSection5_1EvidenceConsidered ∧
+  match f.decision with
+  | .setNewReturnDateForOralEvidence =>
+      f.newReturnDateSet ∧
+      f.oralEvidenceHearingSet ∧
+      f.complainantNotifiedOfExtendedDate ∧
+      f.respondentNotifiedOfExtendedDate ∧
+      f.notificationInPrescribedFormAndManner
+  | .dischargeMatter => f.matterDischarged
+
 structure DVASection6NoDisputePaperDecisionFacts where
   respondentAppearsAndOpposesApplication : Prop
   noDisputeOfFact : Prop
