@@ -27,18 +27,18 @@ The DVA definition is “a person under the age of 18 years”. The model is `DV
 
 These occurrences are deliberately not formalised as child consumers:
 
-- **s 18B(2)(a), (b), (d):** they specify subject matter to be included in directives. The binding mandate excludes directives and directive content. The earlier topic/content model has been removed from `DVAActOnly/Section18BDirectives.lean`, `DomesticViolenceActCore.lean` and the executable inventory. The DVA own s 18B(1) issuance requirements and s 18B(4) submission-before-effect requirement remain distinct DVA duties.
-- **s 19(1)(c):** it refers to Legal Aid for a child. The binding mandate excludes Legal Aid material and this reference is not formalised as a child consumer.
+- **Actual s 18B directives and their text/procedures:** excluded. The Act's own s 18B(2) command and its three child-related minimum-topic categories are now represented; this is not a model of any directive instrument.
+- **Actual s 19 regulations and Legal Aid South Africa rules:** excluded. The DVA's s 19(1)(c) statutory child beneficiary class is represented only as part of the Act's regulation-making subject; no legal-aid rule or regulation is modelled.
 - **Preamble/long-title mention of women and children:** contextual text, not an operative use of the section 1 defined term.
 
 No Children Act, Maintenance Act, Mediation in Certain Divorce Matters Act, Legal Aid enactment, regulation, directive, procedure or external child-law test is imported.
 
 ## Audit conclusion and remaining acceptance work
 
-The identified in-scope child consumers in ss 1, 2A, 2B, 4, 5 and 7 have corresponding Act-only models. This is a bounded consumer inventory based on the current DVA transcription, not proof that the entire section 1 definition-use audit or whole Act is complete.
+The identified in-scope child consumers in ss 1, 2A, 2B, 4, 5, 7, 18B(2) and 19(1)(c) have corresponding Act-only models. This is a bounded consumer inventory based on the current DVA transcription, not proof that the entire section 1 definition-use audit or whole Act is complete.
 
 Remaining acceptance work: verify each consumer operative version/effective interval from permitted Act/amending-Act text; reconcile source hierarchy and exact text under A1/B1; inspect downstream identity joins and tests; and obtain independent legal review. Effective dates dependent on external proclamations remain unresolved. The term remains **Partial** until these controls are satisfied.
 
 ## Verification state
 
-The latest code increment is `8147b92f70e75cf57fd56e28ead60650d8365ca7`. CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) exposed constructor-case equality reduction errors in the first proof attempt; the proof was corrected. Exact-head full CI [52225648242](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225648242) passed at the corrected code head, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+The original child-consumer tranche passed exact-head full CI [52225648242](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225648242). The later s 18B(2) statutory topic link passed [52330056198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52330056198). The s 19(1)(c) child beneficiary link, including same-recipient age evidence, passed [52332505303](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52332505303) at code head `4827c0575369b4f009acc018cc244c07128733c8` and documentation-head CI [52332553136](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52332553136).
