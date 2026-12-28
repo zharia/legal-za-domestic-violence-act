@@ -166,6 +166,46 @@ theorem dva_s6_compliance_issues_final_order_when_duty_applies
     f.finalProtectionOrderIssued :=
   hCompliant hDuty
 
+structure DVASection6DisputedFactExtensionFacts where
+  respondentAppearsAndOpposesApplication : Prop
+  disputeOfFactExists : Prop
+  interimProtectionOrderInForce : Prop
+  interimProtectionOrderExtended : Prop
+
+def DVASection6DisputedFactExtensionDutyApplies
+    (f : DVASection6DisputedFactExtensionFacts) : Prop :=
+  f.respondentAppearsAndOpposesApplication ∧
+  f.disputeOfFactExists ∧
+  f.interimProtectionOrderInForce
+
+def DVASection6DisputedFactExtensionCompliant
+    (f : DVASection6DisputedFactExtensionFacts) : Prop :=
+  DVASection6DisputedFactExtensionDutyApplies f →
+    f.interimProtectionOrderExtended
+
+theorem dva_s6_2_c_dispute_of_fact_requires_extension
+    (f : DVASection6DisputedFactExtensionFacts)
+    (hDuty : DVASection6DisputedFactExtensionDutyApplies f)
+    (hCompliant : DVASection6DisputedFactExtensionCompliant f) :
+    f.interimProtectionOrderExtended :=
+  hCompliant hDuty
+
+example : DVASection6DisputedFactExtensionCompliant
+    { respondentAppearsAndOpposesApplication := True
+      disputeOfFactExists := True
+      interimProtectionOrderInForce := True
+      interimProtectionOrderExtended := True } := by
+  simp [DVASection6DisputedFactExtensionCompliant,
+    DVASection6DisputedFactExtensionDutyApplies]
+
+example : ¬ DVASection6DisputedFactExtensionCompliant
+    { respondentAppearsAndOpposesApplication := True
+      disputeOfFactExists := True
+      interimProtectionOrderInForce := True
+      interimProtectionOrderExtended := False } := by
+  simp [DVASection6DisputedFactExtensionCompliant,
+    DVASection6DisputedFactExtensionDutyApplies]
+
 private def s5s6DomesticRelationshipEvidence :
     DVASection1DomesticRelationshipEvidence :=
   { complainantIdentity := 20
