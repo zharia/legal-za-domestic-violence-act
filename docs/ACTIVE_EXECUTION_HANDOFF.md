@@ -2159,3 +2159,8 @@ The discretionary adjournment and mandatory interim-order extension are now link
 ## Current continuation — DVA section 6(3)(b)
 
 The residual cross-examination restriction now binds each initiation route to the requesting party: court own-accord has no requester, complainant request matches the complainant, and witness request matches the DVA domestic-relationship witness and same respondent. Existing external-statute opacity and safeguards are preserved. Code head `be70853bda98f28857e4b78dae985e0e0fb41ffd`; exact-head full CI [52372345579](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52372345579) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section6-3-b-cross-examination-initiator-identity-2026-12-28.md`.
+
+
+## Current continuation — DVA section 6 evidence-consideration continuity
+
+The further-evidence record model now requires the evidence-consideration fact to agree with the final-order hearing consideration fact whenever evidence is adduced under s 6(1A) or s 6(2). The s 6(1) exclusion remains. A negative mismatch regression is included. Code head `bff81d33b4b6c6bf1bdac0e3d46f1ecc03d91842`; exact-head CI [52372796957](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52372796957) pending. Source: `source/dva-section6-evidence-consideration-continuity-2026-12-28.md`.
