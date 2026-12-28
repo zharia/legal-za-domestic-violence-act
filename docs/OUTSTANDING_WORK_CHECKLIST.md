@@ -4079,3 +4079,17 @@ The three enacted text states for the DVA definition of court are formalised and
 ## Latest accepted increment — DVA Director-General (28 December 2026)
 
 The s 1-defined Director-General office is formalised as Justice and Constitutional Development and linked to the s 18B(1)(b) consultation entry. The five specifically named departmental Directors-General remain distinct. Exact-head full CI [52198886411](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198886411) passed. Continue with the next incomplete DVA definition/consumer in enacted order; no non-DVA material is in scope.
+
+
+## DVA section 1 electronic communication / service / disclosure — 28 December 2026
+
+- [x] Model the three statutory disclosure routes as distinct alternatives.
+- [x] Require a qualifying DVA electronic communications service for each route.
+- [x] Keep view/copy/download capability limited to storage and link routes.
+- [x] Bind link target communication identity to the communication disclosed.
+- [x] Expose storage-route network identity equality in a theorem.
+- [x] Bind electronic-communication facts to the disclosure facts and require communication identity continuity.
+- [x] Bind harassment electronic-communication evidence to the typed DVA electronic-communication facts and event identity.
+- [x] Exact-head full CI [52206775596](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52206775596) passed at 05c46f730b6340fd5121e08c818af5b619bc6f89.
+- [ ] Resolve the singular “electronic communication network” / plural “electronic communications network” wording using DVA text only; no equivalence may be assumed.
+- [ ] Audit every DVA consumer of the plural network definition for correct identity linkage.
