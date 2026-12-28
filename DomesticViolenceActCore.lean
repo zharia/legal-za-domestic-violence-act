@@ -2,6 +2,7 @@ import DVAActOnly.Preamble
 import DVAActOnly.Capture
 import DVAActOnly.ClerkOfCourt
 import DVAActOnly.ClerkConsumers
+import DVAActOnly.ClerkConsumersSections5And6
 import DVAActOnly.CaptureConsumers
 import DVAActOnly.Section4Applications
 import DVAActOnly.Section5ChildInvestigation
@@ -866,5 +867,72 @@ theorem act_only_core_s4a_9_a_notifications_require_same_qualified_clerk
     DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
       f.clerkFacts.personIdentity = f.clerkIdentity :=
   dva_s4a_9_a_notifications_require_same_qualified_clerk f h
+
+
+theorem act_only_core_s5_s6_clerk_service_route_uses_DVA_definition
+    (f : DVASection5And6DirectedServiceFacts)
+    (h : DVASection5And6DirectedServiceCompliant f)
+    (hClerkRoute : f.serviceActorFacts.route = .clerk) :
+    ∃ clerkFacts,
+      f.serviceActorFacts.clerkFacts = some clerkFacts ∧
+      clerkFacts.personIdentity = f.serviceActorFacts.actorIdentity ∧
+      DVASection1ClerkOfCourtQualifies clerkFacts :=
+  dva_s5_s6_directed_service_clerk_route_requires_same_DVA_clerk f h hClerkRoute
+
+theorem act_only_core_s5_3_c_requires_same_qualified_clerk
+    (f : DVASection5ClerkInterimOrderNotificationFacts)
+    (h : DVASection5ClerkInterimOrderNotificationSatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  dva_s5_3_c_notification_requires_same_qualified_clerk f h
+
+theorem act_only_core_s5_4_b_requires_same_qualified_clerk
+    (f : DVASection5ClerkNoInterimOrderNotificationFacts)
+    (h : DVASection5ClerkNoInterimOrderNotificationSatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  ⟨h.1,h.2.1⟩
+
+theorem act_only_core_s5_4_a_requires_same_qualified_clerk
+    (f : DVASection5ClerkCauseServiceFacts)
+    (h : DVASection5ClerkCauseRespondentServiceSatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  ⟨h.1,h.2.1⟩
+
+theorem act_only_core_s5_7_requires_same_qualified_clerk
+    (f : DVASection5ClerkPostRespondentServiceFacts)
+    (h : DVASection5ClerkPostRespondentServiceSatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  ⟨h.1,h.2.1⟩
+
+theorem act_only_core_s5_8_b_requires_same_qualified_clerk
+    (f : DVASection5ClerkForwardCopiesFacts)
+    (h : DVASection5ClerkForwardCopiesSatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  ⟨h.1,h.2.1⟩
+
+theorem act_only_core_s6_2a_requires_same_qualified_clerk
+    (f : DVASection6ClerkReturnDateNotificationFacts)
+    (h : DVASection6_2AClerkReturnDateNotificationSatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  ⟨h.1,h.2.1⟩
+
+theorem act_only_core_s6_2b_requires_same_qualified_clerk
+    (f : DVASection6ClerkNewReturnDateNotificationFacts)
+    (h : DVASection6_2BClerkNewReturnDateNotificationSatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  ⟨h.1,h.2.1⟩
+
+theorem act_only_core_s6_6_a_requires_same_qualified_clerk
+    (f : DVASection6ClerkForwardCopiesFacts)
+    (h : DVASection6ClerkForwardCopiesSatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  ⟨h.1,h.2.1⟩
 
 end DomesticViolenceAct
