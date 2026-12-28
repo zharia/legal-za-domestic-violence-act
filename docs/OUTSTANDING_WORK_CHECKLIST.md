@@ -4376,3 +4376,15 @@ Code commit `5f5aaec410be858457dbba280f3e24aac1603e0f`; CI [52344823812](https:/
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
 Initial CI [52345222099](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52345222099) passed Lean build but failed executable inventory on an invalid implication projection; corrected in code head `f6c4a9a272e26353c3ae46cce498db0cca388200`; exact-head CI [52345545274](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52345545274) passed, including executable model inventory. Source: `source/dva-section4a-4-clerk-submission-application-link-2026-12-28.md`.
+
+
+## DVA section 5(3)(c) interim-order capture — verification pending
+
+- [x] Compose s 5(2) interim-order gateway and issuance with s 5(3)(c) clerk duty.
+- [x] Bind same order, complainant and clerk identities.
+- [x] Preserve immediate notification and opaque prescribed form/manner.
+- [x] Require DVA section 1 capture of the interim order.
+- [x] Add positive and negative identity/order-kind regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Integrated code head `14fe00d801bd80f3f0b4009f5a896912c762eb5f`. Source: `source/dva-section5-3-c-interim-order-capture-notification-link-2026-12-28.md`.
