@@ -22,6 +22,16 @@ The 52-term active denominator and per-term scope status are recorded in `source
 
 **Next:** source-check the remaining DVA “Minister” candidate consumers in ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2), excluding all external tariff, regulation, directive and other-instrument work. Then continue the 52-term A5 audit in enacted order.
 
+### A5 accepted increment — capture, care giver and section 4 child applications
+
+The capture definition now binds each stored document to the identity of the qualified DVA integrated electronic repository. A typed consumer bridge covers 17 named document kinds in ss 4, 4A, 5 and 6, binding the same document and DVA-defined clerk. Directive manner/format and prescribed “other information” remain opaque.
+
+The care-giver definition is linked through the section 1 functionary definition to the same reporter in s 2A(2) and the same functionary applicant in s 4(3)(a).
+
+Added `DVAActOnly/Section4Applications.lean`. Section 4(3) models the functionary/material-interest applicant routes and written-consent exceptions. Section 4(4) separately models child self-application and application by any person on behalf of a child without a parent/guardian/other-person consent or assistance prerequisite. Child age and complainant identity are bound to the DVA definition.
+
+Exact-head full CI [52217169903](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52217169903) passed at code head `0e4ce947798db8012212a5af6002e004b0d4537e`. The care-giver consumer path is closed. The child consumer audit remains partial; s 5(1A) remains outstanding.
+
 ### Section 1 “Minister” consumer tranche — verification pending
 
 Added `DVAActOnly/MinisterConsumers.lean` and integrated ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2) with the section 1 Minister definition. Together with the accepted s 2A(1) link, the Minister's identified DVA consumers in the current consolidated text are now represented in the Act-only core.
