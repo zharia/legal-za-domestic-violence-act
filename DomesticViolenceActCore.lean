@@ -39,6 +39,7 @@ import DVAActOnly.ElectronicService
 import DVAActOnly.ElectronicServiceProvider
 import DVAActOnly.Section5BProviderDuties
 import DVAActOnly.Section5BProviderRegisterAndCosts
+import DVAActOnly.Section5And6ProtectionOrders
 import DVAActOnly.Section17ECSP
 import DVAActOnly.Section5BRemovalOrderLink
 import DVAActOnly.Section7ElectronicCommunicationOrderTerm
@@ -308,6 +309,20 @@ theorem act_only_core_s17_notification_offence_actor_matches_notification_provid
     link.offenceFacts.notificationFacts.notificationProviderFacts.providerIdentity =
       link.actorIdentity.relevantServiceProviderIdentity :=
   dva_s17_3_notification_failure_binds_actor_to_notification_provider link h hFailure
+
+theorem act_only_core_s5_2_interim_order_requires_typed_DVA_respondent_evidence
+    (f : DVASection5InterimProtectionOrderFacts)
+    (h : DVASection5InterimProtectionOrderDutyApplies f) :
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+      f.respondentDomesticViolenceEvidenceLink :=
+  dva_s5_2_interim_order_duty_requires_DVA_respondent_and_domestic_violence f h
+
+theorem act_only_core_s6_final_order_requires_typed_DVA_respondent_evidence
+    (f : DVASection6FinalProtectionOrderFacts)
+    (h : DVASection6FinalProtectionOrderDutyApplies f) :
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+      f.respondentDomesticViolenceEvidenceLink :=
+  dva_s6_final_order_duty_requires_same_DVA_respondent_and_domestic_violence f h
 
 theorem act_only_core_s5b8_provider_register_requires_qualified_entries
     (f : DVASection5BProviderRegisterFacts)
