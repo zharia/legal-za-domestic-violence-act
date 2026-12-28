@@ -1,0 +1,242 @@
+import DVAActOnly.ResidenceDefinition
+import DVAActOnly.Section7SharedResidenceHousingPayments
+import DVAActOnly.Section7ProhibitionRoutes
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 1 "residence" — section 7(1)(c)–(e) consumer links
+
+The section 1 residence definition is consumed by shared-residence
+prohibition (c), specified-part prohibition (d), and complainant-residence
+prohibition (e). The shared routes bind the same complainant, respondent
+and residence. The complainant-only route does not invent a shared-occupancy
+condition. The natural-person residential-use condition applies to each
+place. No external property or housing law is imported.
+-/
+
+structure DVASection7_1_CResidenceDefinitionLinkFacts where
+  prohibitionFacts : DVASection7_1_CSharedResidenceProhibitionFacts
+  residenceFacts : DVASection1ResidenceFacts
+  relationFacts : DVASection1ResidenceRelationFacts
+
+def DVASection7_1_CResidenceDefinitionLinked
+    (f : DVASection7_1_CResidenceDefinitionLinkFacts) : Prop :=
+  DVASection7_1_CSharedResidenceProhibitionPermitted f.prohibitionFacts ∧
+  DVASection1ResidenceQualifies f.residenceFacts ∧
+  f.residenceFacts.residenceIdentity =
+    f.prohibitionFacts.sharedResidenceIdentity ∧
+  f.relationFacts.residenceIdentity = f.residenceFacts.residenceIdentity ∧
+  f.relationFacts.complainantIdentity =
+    f.prohibitionFacts.complainantIdentity ∧
+  f.relationFacts.respondentIdentity =
+    f.prohibitionFacts.respondentIdentity ∧
+  f.relationFacts.sharedByComplainantAndRespondent ∧
+  f.prohibitionFacts.sharedByComplainantAndRespondent
+
+theorem dva_s7_1_c_shared_residence_uses_DVA_definition_and_same_parties
+    (f : DVASection7_1_CResidenceDefinitionLinkFacts)
+    (h : DVASection7_1_CResidenceDefinitionLinked f) :
+    DVASection1ResidenceQualifies f.residenceFacts ∧
+    f.residenceFacts.residenceIdentity =
+      f.prohibitionFacts.sharedResidenceIdentity ∧
+    f.relationFacts.complainantIdentity =
+      f.prohibitionFacts.complainantIdentity ∧
+    f.relationFacts.respondentIdentity =
+      f.prohibitionFacts.respondentIdentity :=
+  ⟨h.2.1,h.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1⟩
+
+structure DVASection7_1_DResidenceDefinitionLinkFacts where
+  prohibitionFacts : DVASection7_1DSpecifiedPartProhibitionFacts
+  residenceFacts : DVASection1ResidenceFacts
+  relationFacts : DVASection1ResidenceRelationFacts
+
+def DVASection7_1_DResidenceDefinitionLinked
+    (f : DVASection7_1_DResidenceDefinitionLinkFacts) : Prop :=
+  DVASection7_1DSpecifiedPartProhibitionPermitted f.prohibitionFacts ∧
+  DVASection1ResidenceQualifies f.residenceFacts ∧
+  f.residenceFacts.residenceIdentity =
+    f.prohibitionFacts.sharedResidenceIdentity ∧
+  f.relationFacts.residenceIdentity = f.residenceFacts.residenceIdentity ∧
+  f.relationFacts.complainantIdentity =
+    f.prohibitionFacts.context.complainantIdentity ∧
+  f.relationFacts.respondentIdentity =
+    f.prohibitionFacts.context.respondentIdentity ∧
+  f.relationFacts.sharedByComplainantAndRespondent ∧
+  f.prohibitionFacts.sharedByComplainantAndRespondent
+
+theorem dva_s7_1_d_specified_part_uses_DVA_residence_without_c_best_interests
+    (f : DVASection7_1_DResidenceDefinitionLinkFacts)
+    (h : DVASection7_1_DResidenceDefinitionLinked f) :
+    DVASection1ResidenceQualifies f.residenceFacts ∧
+    f.residenceFacts.residenceIdentity =
+      f.prohibitionFacts.sharedResidenceIdentity ∧
+    f.relationFacts.sharedByComplainantAndRespondent ∧
+    f.prohibitionFacts.specifiedPartBelongsToSharedResidence :=
+  ⟨h.2.1,h.2.2.1,h.2.2.2.2.2.2.1,
+    (h.1 (by
+      rcases h.1 with hPermitted
+      exact hPermitted)).2.2⟩
+
+structure DVASection7_1_EResidenceDefinitionLinkFacts where
+  prohibitionFacts : DVASection7_1EComplainantResidenceProhibitionFacts
+  residenceFacts : DVASection1ResidenceFacts
+  relationFacts : DVASection1ResidenceRelationFacts
+
+def DVASection7_1_EResidenceDefinitionLinked
+    (f : DVASection7_1_EResidenceDefinitionLinkFacts) : Prop :=
+  DVASection7_1EComplainantResidenceProhibitionPermitted
+    f.prohibitionFacts ∧
+  DVASection1ResidenceQualifies f.residenceFacts ∧
+  f.residenceFacts.residenceIdentity =
+    f.prohibitionFacts.complainantResidenceIdentity ∧
+  f.relationFacts.residenceIdentity = f.residenceFacts.residenceIdentity ∧
+  f.relationFacts.complainantIdentity =
+    f.prohibitionFacts.context.complainantIdentity ∧
+  f.relationFacts.complainantUsesResidence ∧
+  f.prohibitionFacts.identifiedAsComplainantResidence
+
+theorem dva_s7_1_e_complainant_residence_uses_DVA_definition_without_sharedness
+    (f : DVASection7_1_EResidenceDefinitionLinkFacts)
+    (h : DVASection7_1_EResidenceDefinitionLinked f) :
+    DVASection1ResidenceQualifies f.residenceFacts ∧
+    f.residenceFacts.residenceIdentity =
+      f.prohibitionFacts.complainantResidenceIdentity ∧
+    f.relationFacts.complainantIdentity =
+      f.prohibitionFacts.context.complainantIdentity ∧
+    f.relationFacts.complainantUsesResidence :=
+  ⟨h.2.1,h.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1⟩
+
+private def s7ResidenceCourt : DVASection1CourtFacts :=
+  { courtIdentity := 1
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+private def s7ResidenceEvidence : DVASection1ResidenceFacts :=
+  { residenceIdentity := 40
+    kind := .boat
+    usedAsPlaceOfResidenceByNaturalPerson := True }
+
+private def s7SharedResidenceRelation : DVASection1ResidenceRelationFacts :=
+  { residenceIdentity := 40
+    complainantIdentity := 2
+    respondentIdentity := 3
+    sharedByComplainantAndRespondent := True
+    complainantUsesResidence := True
+    complainantOrdinarilyLivesOrLivedInResidence := True }
+
+private def s7SharedResidenceLink : DVASection7_1_CResidenceDefinitionLinkFacts :=
+  { prohibitionFacts := {
+      protectionOrderIdentity := 10
+      protectionOrderSource := .section6
+      courtIdentity := 1
+      courtFacts := s7ResidenceCourt
+      complainantIdentity := 2
+      respondentIdentity := 3
+      sharedResidenceIdentity := 40
+      sharedByComplainantAndRespondent := True
+      courtSatisfiedBestInterestsOfComplainant := True
+      prohibitionImposed := True }
+    residenceFacts := s7ResidenceEvidence
+    relationFacts := s7SharedResidenceRelation }
+
+private def s7SpecifiedPartResidenceLink : DVASection7_1_DResidenceDefinitionLinkFacts :=
+  { prohibitionFacts := {
+      context := {
+        protectionOrderIdentity := 10
+        protectionOrderSource := .section6
+        courtIdentity := 1
+        courtFacts := s7ResidenceCourt
+        complainantIdentity := 2
+        respondentIdentity := 3 }
+      sharedResidenceIdentity := 40
+      sharedByComplainantAndRespondent := True
+      specifiedPartIdentity := 41
+      specifiedPartBelongsToSharedResidence := True
+      prohibitionImposed := True }
+    residenceFacts := s7ResidenceEvidence
+    relationFacts := s7SharedResidenceRelation }
+
+private def s7ComplainantResidenceLink : DVASection7_1_EResidenceDefinitionLinkFacts :=
+  { prohibitionFacts := {
+      context := {
+        protectionOrderIdentity := 11
+        protectionOrderSource := .section5
+        courtIdentity := 1
+        courtFacts := s7ResidenceCourt
+        complainantIdentity := 2
+        respondentIdentity := 3 }
+      complainantResidenceIdentity := 42
+      identifiedAsComplainantResidence := True
+      prohibitionImposed := True }
+    residenceFacts := {
+      residenceIdentity := 42
+      kind := .room
+      usedAsPlaceOfResidenceByNaturalPerson := True }
+    relationFacts := {
+      residenceIdentity := 42
+      complainantIdentity := 2
+      respondentIdentity := 3
+      sharedByComplainantAndRespondent := False
+      complainantUsesResidence := True
+      complainantOrdinarilyLivesOrLivedInResidence := True } }
+
+example : DVASection7_1_CResidenceDefinitionLinked s7SharedResidenceLink := by
+  simp [DVASection7_1_CResidenceDefinitionLinked,
+    DVASection7_1_CSharedResidenceProhibitionPermitted,
+    DVASection1ResidenceQualifies,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion,s7SharedResidenceLink,
+    s7ResidenceEvidence,s7SharedResidenceRelation,s7ResidenceCourt]
+
+example : DVASection7_1_DResidenceDefinitionLinked
+    s7SpecifiedPartResidenceLink := by
+  simp [DVASection7_1_DResidenceDefinitionLinked,
+    DVASection7_1DSpecifiedPartProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection1ResidenceQualifies,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion,s7SpecifiedPartResidenceLink,
+    s7ResidenceEvidence,s7SharedResidenceRelation,s7ResidenceCourt]
+
+example : DVASection7_1_EResidenceDefinitionLinked
+    s7ComplainantResidenceLink := by
+  simp [DVASection7_1_EResidenceDefinitionLinked,
+    DVASection7_1EComplainantResidenceProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection1ResidenceQualifies,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion,s7ComplainantResidenceLink,
+    s7ResidenceCourt]
+
+example : ¬ DVASection7_1_CResidenceDefinitionLinked
+    { s7SharedResidenceLink with
+      relationFacts := {
+        s7SharedResidenceRelation with residenceIdentity := 99 } } := by
+  simp [DVASection7_1_CResidenceDefinitionLinked,
+    DVASection7_1_CSharedResidenceProhibitionPermitted,
+    DVASection1ResidenceQualifies,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion,s7SharedResidenceLink,
+    s7ResidenceEvidence,s7SharedResidenceRelation,s7ResidenceCourt]
+
+example : ¬ DVASection7_1_CResidenceDefinitionLinked
+    { s7SharedResidenceLink with
+      residenceFacts := {
+        s7ResidenceEvidence with usedAsPlaceOfResidenceByNaturalPerson := False } } := by
+  simp [DVASection7_1_CResidenceDefinitionLinked,
+    DVASection7_1_CSharedResidenceProhibitionPermitted,
+    DVASection1ResidenceQualifies,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion,s7SharedResidenceLink,
+    s7ResidenceEvidence,s7SharedResidenceRelation,s7ResidenceCourt]
+
+example : DVASection7_1_EResidenceDefinitionLinked
+    { s7ComplainantResidenceLink with
+      relationFacts := {
+        s7ComplainantResidenceLink.relationFacts with
+        sharedByComplainantAndRespondent := False } } := by
+  simp [DVASection7_1_EResidenceDefinitionLinked,
+    DVASection7_1EComplainantResidenceProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection1ResidenceQualifies,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion,s7ComplainantResidenceLink,
+    s7ResidenceCourt]
+
+end DomesticViolenceAct
