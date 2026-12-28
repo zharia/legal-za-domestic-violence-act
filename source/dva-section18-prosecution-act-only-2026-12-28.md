@@ -57,6 +57,6 @@ Implementation commits:
 - `d3da95a301bb96f5f1fbcc42374304a2747d7578` — continuation proof correction.
 - `99539f2f651c04372ed444d38ec522e67713400a` — Act-only core integration.
 
-Exact-head full CI pending. Acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Exact-head full CI [52336423117](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52336423117) passed at code head `befcc5b9523620a38f61ff8f868eb340129ec4bd`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted as an Act-only model; U-096 remains open for legal interpretation.**
 
 The first full regression run after adding the positive DPP-authorisation decision fixture found that the executable proof had not unfolded the named fixture. The simplification set now unfolds `s18DppAuthorisationFixture`; no statutory predicate changed. Corrected code head: `befcc5b9523620a38f61ff8f868eb340129ec4bd`. Exact-head full CI pending.
