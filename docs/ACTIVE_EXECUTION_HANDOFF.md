@@ -2005,6 +2005,6 @@ Exact-head full CI remains pending. Continue on `main`; no branches or pull requ
 
 ## Current continuation — section 18B(2) statutory minimum topics
 
-The current `main` work now enumerates the eight mandatory minimum subject-matter categories in DVA s 18B(2), without treating them as an exhaustive limit. The three child-related topics consume the DVA s 1 under-18 predicate. Only the statutory command is modelled; actual directive text, procedures and operational content remain excluded. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI is pending for the combined head; do not mark accepted until the full gate passes.
+The current `main` work now enumerates the eight mandatory minimum subject-matter categories in DVA s 18B(2), without treating them as an exhaustive limit. The three child-related topics consume the DVA s 1 under-18 predicate. Only the statutory command is modelled; actual directive text, procedures and operational content remain excluded. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI [52330056198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52330056198) passed; accepted.
 
 **Next:** after exact-head verification, continue the Act-only section 1 A5 audit in enacted order. The child entry now includes the s 18B(2) statutory topic link; reconcile remaining definition consumers against the exact DVA text and retain all external cross-references as opaque.
