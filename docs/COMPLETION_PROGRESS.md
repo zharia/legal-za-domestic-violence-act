@@ -10977,7 +10977,7 @@ Source: `source/dva-section1-member-of-saps-section8-consumer-link-2026-12-28.md
 
 Added `DVAActOnly/Section18BFunctionaryConsumer.lean` and integrated it into the Act-only core. The s 18B(3) functionary branch consumes the DVA seven-route section 1 functionary definition. The health-care-personnel route explicitly retains both cumulative DVA conditions: opaque external-definition qualification and DVA s 18B directive designation. The "any other person" branch remains distinct and does not inherit functionary-only conditions. Positive and negative regressions cover same-actor discipline, wrong identity, missing designation and the other-person route.
 
-Source: `source/dva-section1-health-care-personnel-section18b-consumer-link-2026-12-28.md`. Module commit `be900e9ed593f8d30b9bc7428b2d911b20a8e148`; theorem refinement `caae26f57cf7f53706895ca6ca2ed989dfd2d4c9`; core integration `036a23716a77fffe0fde71052b9110b6ee230935`; exact-head full CI pending. **Not yet accepted.**
+Source: `source/dva-section1-health-care-personnel-section18b-consumer-link-2026-12-28.md`. Module commit `be900e9ed593f8d30b9bc7428b2d911b20a8e148`; theorem refinement `caae26f57cf7f53706895ca6ca2ed989dfd2d4c9`; core integration `036a23716a77fffe0fde71052b9110b6ee230935`; exact-head full CI [52391706416](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52391706416) passed all gates, including executable model inventory. **Accepted.**
 
 
 ## DVA section 1 Director-General → s 18A / s 19A reporting authority — 28 December 2026
