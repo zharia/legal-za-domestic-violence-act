@@ -56,19 +56,19 @@ def DVASection12BasisAllowed
   | .complainantStudy | .respondentStudy => dateYYYYMMDD ≥ 20230414
   | _ => True
 
-/-- The no-specific-minimum-period rule originally applied to s 12(1)(a)
-only; substituted s 12(2) extends it to both party-connection paragraphs
-(a) and (b). -/
-def DVASection12NoMinimumResidencePeriodApplies
-    (dateYYYYMMDD : Nat) (party : DVASection12JurisdictionBasis) : Prop :=
-  (dateYYYYMMDD < 20230414 ∧
-      (party = .complainantPermanentResidence ∨
-        party = .complainantTemporaryResidence)) ∨
+inductive DVASection12ConnectedParty
+  | complainant
+  | respondent
+  deriving DecidableEq, Repr
+
+/-- The no-specific-minimum-period rule originally applied to the
+complainant connection in s 12(1)(a) only; substituted s 12(2) extends it
+to both complainant and respondent connections in paragraphs (a) and (b). -/
+def DVASection12NoMinimumPeriodRuleApplies
+    (dateYYYYMMDD : Nat) (party : DVASection12ConnectedParty) : Prop :=
+  (dateYYYYMMDD < 20230414 ∧ party = .complainant) ∨
     (dateYYYYMMDD ≥ 20230414 ∧
-      (party = .complainantPermanentResidence ∨
-        party = .complainantTemporaryResidence ∨
-        party = .respondentPermanentResidence ∨
-        party = .respondentTemporaryResidence))
+      (party = .complainant ∨ party = .respondent))
 
 /-- A DVA-defined court has section 12 jurisdiction where its area matches
 at least one connection allowed by the applicable text version. Residence
@@ -157,17 +157,17 @@ example : DVASection12CourtHasJurisdiction (s12StudyConnection 20230414) := by
     s12StudyConnection,s12Court,DVASection1CourtQualifies,
     DVASection1CourtQualifiesForVersion]
 
-example : DVASection12NoMinimumResidencePeriodApplies
-    20230413 .complainantTemporaryResidence := by
-  simp [DVASection12NoMinimumResidencePeriodApplies]
+example : DVASection12NoMinimumPeriodRuleApplies
+    20230413 .complainant := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
 
-example : ¬ DVASection12NoMinimumResidencePeriodApplies
-    20230413 .respondentTemporaryResidence := by
-  simp [DVASection12NoMinimumResidencePeriodApplies]
+example : ¬ DVASection12NoMinimumPeriodRuleApplies
+    20230413 .respondent := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
 
-example : DVASection12NoMinimumResidencePeriodApplies
-    20230414 .respondentTemporaryResidence := by
-  simp [DVASection12NoMinimumResidencePeriodApplies]
+example : DVASection12NoMinimumPeriodRuleApplies
+    20230414 .respondent := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
 
 example : DVASection12CourtHasJurisdiction
     s12ComplainantTemporaryResidence := by
