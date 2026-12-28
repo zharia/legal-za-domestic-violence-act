@@ -314,7 +314,7 @@ theorem act_only_core_s15_mandatory_cost_order_requires_all_enumerated_categorie
       f.costOrderAgainstRespondentIdentity = f.respondentIdentity ∧
       ∀ category, category ∈ dvaSection15MandatoryCostCategories →
         category ∈ f.costCategories :=
-  dva_s15_2_mandatory_costs_include_all_four_enumerated_categories
+  dva_s15_2_mandatory_costs_requires_final_protection_order_trigger
     f h hCurrent hFinal
 
 theorem act_only_core_s7_1_ga_electronic_disclosure_requires_typed_communication
