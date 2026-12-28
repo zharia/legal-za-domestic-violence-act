@@ -111,6 +111,7 @@ theorem dva_s1_disclosure_storage_requires_same_network_and_access_capability
   | mk communicationIdentity serviceFacts route =>
       rcases hRoute with ⟨networkIdentity, canBeViewed, canBeCopied,
         canBeDownloaded, hRoute⟩
+      change route = .storedOnNetwork networkIdentity canBeViewed canBeCopied canBeDownloaded at hRoute
       subst route
       simp [DVASection1DisclosureQualifies] at h
       exact ⟨canBeViewed, canBeCopied, canBeDownloaded, h.2.2⟩
@@ -131,6 +132,8 @@ theorem dva_s1_disclosure_link_requires_same_communication_network_and_access_ca
       rcases hRoute with ⟨recipientIdentity, linkIdentity, action,
         storedCommunicationIdentity, storedNetworkIdentity, canBeViewed,
         canBeCopied, canBeDownloaded, hRoute⟩
+      change route = .linkToStoredCommunication recipientIdentity linkIdentity action
+        storedCommunicationIdentity storedNetworkIdentity canBeViewed canBeCopied canBeDownloaded at hRoute
       subst route
       simp [DVASection1DisclosureQualifies] at h
       exact ⟨storedCommunicationIdentity, storedNetworkIdentity, canBeViewed,
