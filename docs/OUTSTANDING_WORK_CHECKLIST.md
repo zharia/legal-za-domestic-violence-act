@@ -4568,3 +4568,15 @@ Initial CI [52374532504](https://github.com/zharia/legal-za-domestic-violence-ac
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
 Code commit `3bde826c475452bcbd02d67750ab5f19792b4f3a`. Source: `source/dva-section6-2a-interim-order-extension-identity-link-2026-12-28.md`.
+
+
+## DVA section 6(2B) no-interim disposition party continuity — verification pending
+
+- [x] Preserve the s 5(4) no-interim return-date track and prior-evidence consideration.
+- [x] Preserve the new oral-evidence date and discharge alternatives.
+- [x] Require both-party notice only on the new-date route.
+- [x] Bind complainant/respondent identities to the same DVA section 1 application/evidence parties.
+- [x] Add positive new-date/discharge and negative party-identity regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code commit `53d4820f187bd671c98db5e3212957fe3370737c`. Source: `source/dva-section6-2b-no-interim-disposition-party-link-2026-12-28.md`.
