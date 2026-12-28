@@ -731,6 +731,22 @@ theorem act_only_core_s18b_other_consultation_inventory :
     dvaSection18BConsultationOffices.length = 3 :=
   dva_s18b_has_three_other_consultation_offices
 
+theorem act_only_core_s18b_required_topic_inventory :
+    dvaSection18BRequiredDirectiveTopics.length = 8 :=
+  dva_s18b_has_eight_required_minimum_topics
+
+theorem act_only_core_s18b_child_topic_inventory :
+    dvaSection18BChildRelatedTopics.length = 3 :=
+  dva_s18b_has_three_child_related_minimum_topics
+
+theorem act_only_core_s18b_child_topics_consume_DVA_child_definition
+    (f : DVASection18BDirectiveContentFacts)
+    (h : DVASection18BSubsection2Compliant f)
+    (ageInYears : Nat)
+    (hChild : DVASection1Child ageInYears) :
+    DVASection18BChildTopicCoverageForDVAChildClass f ageInYears :=
+  dva_s18b_subsection2_child_topics_use_DVA_child_definition f h ageInYears hChild
+
 theorem act_only_core_s2a1_designation_route_inventory :
     dvaSection2A1DesignationRoutes.length = 2 :=
   dva_s2a1_has_two_designation_routes
