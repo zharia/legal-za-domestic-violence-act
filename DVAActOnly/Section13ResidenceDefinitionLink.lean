@@ -41,8 +41,7 @@ theorem dva_s13_1_a_residence_service_requires_DVA_defined_residence
 
 theorem dva_s13_1_a_non_residence_service_location_does_not_require_residence_evidence
     (f : DVASection13ResidenceServiceDefinitionLinkFacts)
-    (h : DVASection13ResidenceServiceDefinitionLinked f)
-    (hOtherLocation : f.serviceFacts.serviceLocation ≠ .residence) :
+    (h : DVASection13ResidenceServiceDefinitionLinked f) :
     DVASection13ServiceCompliant f.serviceFacts :=
   h.1
 
@@ -75,8 +74,11 @@ theorem dva_s13_1_b_shared_residence_service_uses_DVA_definition_and_same_partie
       DVASection1ResidenceQualifies residence ∧
       f.relationFacts.complainantIdentity = f.serviceFacts.complainantIdentity ∧
       f.relationFacts.respondentIdentity = f.serviceFacts.respondentIdentity ∧
-      f.relationFacts.sharedByComplainantAndRespondent :=
-  h.2 hShared
+      f.relationFacts.sharedByComplainantAndRespondent := by
+  rcases h.2 hShared with
+    ⟨residence,hEvidence,hIdentity,hQualifies,_,hComplainant,hRespondent,hSharedRelation⟩
+  exact ⟨residence,hEvidence,hIdentity,hQualifies,
+    hComplainant,hRespondent,hSharedRelation⟩
 
 private def s13ResidenceClerk : DVASection1ClerkOfCourtFacts :=
   { personIdentity := 13
