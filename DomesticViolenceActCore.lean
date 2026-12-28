@@ -586,4 +586,11 @@ theorem act_only_core_s1_respondent_typed_evidence_binds_complainant
       f.domesticViolenceFacts.complainantIdentity :=
   dva_s1_respondent_typed_link_requires_same_complainant f h
 
+
+theorem act_only_core_s1_2_c_typed_evidence_link_yields_personal_deeming
+    (f : DVASection1ThirdPartyDeemingEvidenceLinkFacts)
+    (h : DVASection1ThirdPartyDeemingEvidenceLinkQualifies f) :
+    DVASection1RespondentPersonallyDeemedToHaveCommitted f.deemingFacts :=
+  dva_s1_2_c_typed_evidence_link_yields_personal_deeming f h
+
 end DomesticViolenceAct
