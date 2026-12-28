@@ -19,6 +19,13 @@ Added `DVAActOnly/Section7EmergencyMonetaryRelief.lean` and imported it into `Do
 
 For compensation, s 1 does not supply a respondent identity within the compensation facts, so no extra respondent-identity condition is invented for that limb. For maintenance, the section 1 definition expressly identifies the respondent owing the duty of care; that identity is bound to the respondent in the s 7(4) order facts. The pending maintenance-proceedings condition remains opaque under the DVA's external cross-reference. No Maintenance Act content is imported.
 
+
+### Child definition projection
+
+The section 1 maintenance-beneficiary model now exposes the child branch directly: when the beneficiary class is `.child`, the qualifying evidence must be `.child age` with age below 18. The theorem is `dva_s1_emergency_maintenance_child_beneficiary_requires_under_18`; a negative age-18 regression is included. This supplements the existing s 7(4) order composition without adding a new s 7(4) condition.
+
+Exact-head CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) pending.
+
 ## Regressions
 
 Positive cases cover compensation and maintenance orders. The maintenance beneficiary regressions cover all three DVA classes: under-18 child, qualifying disability and opaque older-person qualification. Negative cases reject age 18, absent functional limitation, an unqualified older-person input and a class/evidence mismatch. Other negative cases reject a mismatched complainant, a mismatched maintenance respondent, and failure to have regard to the financial needs/resources of both parties. Separate boundaries show that a court may decline to order relief despite a qualifying candidate, and that a no-order/no-evidence case does not require a relief category. An attempted order without relief evidence is rejected. The issued-order effect is proved.
