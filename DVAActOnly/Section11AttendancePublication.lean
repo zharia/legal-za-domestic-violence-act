@@ -189,6 +189,12 @@ private def s11RespondentSupport : DVASection11AttendanceFacts :=
     courtExcludesPersonFromPart := False
     courtSatisfiedExclusionInInterestsOfJustice := False }
 
+
+example : ¬ DVASection11AttendanceCompliant
+    { s11ComplainantSupport with
+      complainantSupportPersonsPresent := 0 } := by
+  simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
+
 example : DVASection11AttendanceCompliant s11ComplainantSupport := by
   simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
@@ -223,10 +229,6 @@ example : ¬ DVASection11AttendanceCompliant
     { s11ComplainantSupport with
       attendanceClass := .otherPerson
       courtPermitsOtherPerson := False
-    courtFacts := { courtIdentity := 11
-      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-      familyCourtEstablishedInTermsOfAnActOfParliament := False
-      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
  } := by
   simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
