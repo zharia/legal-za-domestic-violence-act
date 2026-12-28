@@ -18,4 +18,4 @@ The clerk qualification remains the DVA's own section 1 definition, with externa
 
 ## Verification
 
-Code commit: `18a98e242e7e5711ced868cacc5256c2e6cad495`. Exact-head full CI was queued at the time of this note. Acceptance is pending all gates, including executable model inventory.
+Initial run [52341654319](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341654319) caught an incorrect projection of the conditional immediate-submission duty: the proof attempted to apply the conjunction containing the duty rather than the duty implication itself. Corrected by projecting the implication explicitly. Corrected code commit: `b93c7e1ac3cde9ae74f0daebc8580ffaaae99084`. Exact-head full CI [52341921383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341921383) pending.
