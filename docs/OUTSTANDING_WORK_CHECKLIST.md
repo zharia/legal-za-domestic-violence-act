@@ -4446,4 +4446,4 @@ Initial CI [52365565604](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Add positive and negative continuation/set-aside regressions.
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
-Initial CI [52366391664](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52366391664) found a reversed contradiction projection, now corrected. Code head `c04f53c95404d3c2fdb6d36d5de616d897b3b1b5`; exact-head CI pending. Source: `source/dva-section5-9-interim-order-duration-2026-12-28.md`.
+Initial CI [52366391664](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52366391664) found a reversed contradiction projection, now corrected. Code head `c04f53c95404d3c2fdb6d36d5de616d897b3b1b5`; exact-head CI [52366662374](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52366662374) passed, including executable model inventory. Source: `source/dva-section5-9-interim-order-duration-2026-12-28.md`.
