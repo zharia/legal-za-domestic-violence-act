@@ -96,6 +96,9 @@ structure DVASection5BRespondentNotificationFacts where
   respondentNotifiedAtHour : Option Nat
   respondentIdentity : Nat
   notificationProviderFacts : DVASection1ElectronicCommunicationsServiceProviderFacts
+  /-- Identity of the provider that furnished the information to the court;
+  s 5B(7) requires that same provider to notify the respondent. -/
+  informationProviderIdentity : Nat
   electronicCommunicationRecipientIdentity : Nat
   electronicCommunicationUsed : Prop
   electronicCommunicationFacts : Option DVASection1ElectronicCommunicationFacts
@@ -124,7 +127,9 @@ def DVASection5BRespondentNotificationDutySatisfied
     f.issuingCourtAddressIncluded ∧
     DVASection5BRespondentNotificationElectronicCommunicationQualifies f ∧
     DVASection1ElectronicCommunicationsServiceProviderQualifies
-      f.notificationProviderFacts
+      f.notificationProviderFacts ∧
+    f.informationProviderIdentity =
+      f.notificationProviderFacts.providerIdentity
 
 def DVASection5BRespondentNotificationFailure
     (f : DVASection5BRespondentNotificationFacts) : Prop :=
@@ -192,6 +197,13 @@ private def s5bRespondentNotificationCommunicationFixture :
             isBroadcastingServiceUnderReferencedDefinition := False }
         route := .sentToPerson 20 .intendedRecipient } }
 
+theorem dva_s5b_notification_duty_requires_same_information_and_notification_provider
+    (f : DVASection5BRespondentNotificationFacts)
+    (h : DVASection5BRespondentNotificationDutySatisfied f) :
+    f.informationProviderIdentity =
+      f.notificationProviderFacts.providerIdentity :=
+  h.2.2.2.2.2.2.2.2
+
 def dvaSection5BProviderOffenceRoutes : List String :=
   ["s5B(11)(a): response failure",
    "s5B(11)(b): materially false affidavit",
@@ -238,6 +250,7 @@ example :
         respondentNotifiedAtHour := some 149
         respondentIdentity := 20
         notificationProviderFacts := s5bRespondentNotificationProviderFixture
+        informationProviderIdentity := 1510
         electronicCommunicationRecipientIdentity := 20
         electronicCommunicationUsed := True
         electronicCommunicationFacts := some s5bRespondentNotificationCommunicationFixture
@@ -292,6 +305,7 @@ example :
         respondentNotifiedAtHour := some 148
         respondentIdentity := 20
         notificationProviderFacts := s5bRespondentNotificationProviderFixture
+        informationProviderIdentity := 1510
         electronicCommunicationRecipientIdentity := 20
         electronicCommunicationUsed := True
         electronicCommunicationFacts := some s5bRespondentNotificationCommunicationFixture
@@ -316,6 +330,7 @@ example :
         respondentNotifiedAtHour := some 148
         respondentIdentity := 20
         notificationProviderFacts := s5bRespondentNotificationProviderFixture
+        informationProviderIdentity := 1510
         electronicCommunicationRecipientIdentity := 20
         electronicCommunicationUsed := True
         electronicCommunicationFacts := none
@@ -333,6 +348,7 @@ example :
         respondentNotifiedAtHour := some 148
         respondentIdentity := 20
         notificationProviderFacts := s5bRespondentNotificationProviderFixture
+        informationProviderIdentity := 1510
         electronicCommunicationRecipientIdentity := 21
         electronicCommunicationUsed := True
         electronicCommunicationFacts := some s5bRespondentNotificationCommunicationFixture
@@ -347,6 +363,30 @@ example :
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     s5bRespondentNotificationProviderFixture,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies]
+
+example :
+    ¬ DVASection5BRespondentNotificationDutySatisfied
+      { informationFurnishedToCourt := True
+        informationFurnishedToCourtAtHour := 100
+        respondentNotifiedAtHour := some 148
+        respondentIdentity := 20
+        notificationProviderFacts := s5bRespondentNotificationProviderFixture
+        informationProviderIdentity := 999
+        electronicCommunicationRecipientIdentity := 20
+        electronicCommunicationUsed := True
+        electronicCommunicationFacts := some s5bRespondentNotificationCommunicationFixture
+        electronicCommunicationDisclosedToRespondent := True
+        informationProvidedToRespondent := True
+        directionReferenceNumberIncluded := True
+        issuingCourtAddressIncluded := True } := by
+  simp [DVASection5BRespondentNotificationDutySatisfied,
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
+    s5bRespondentNotificationCommunicationFixture,
+    s5bRespondentNotificationProviderFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationsServiceProviderQualifies]
 
 end DomesticViolenceAct
