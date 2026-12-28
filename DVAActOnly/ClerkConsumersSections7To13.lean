@@ -256,7 +256,9 @@ example : DVASection7_4ARecordCertificationQualifies
   simp [DVASection7_4ARecordCertificationQualifies]
 
 example : ¬ DVASection7_4ARecordCertificationQualifies
-    { route := .electronicTranscriber
+    { hearingIdentity := 10
+      recordIdentity := 11
+      route := .electronicTranscriber
       clerkIdentity := 0
       clerkFacts := none
       recordRecordedElectronically := True
