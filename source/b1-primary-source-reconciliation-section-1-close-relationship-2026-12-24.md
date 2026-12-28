@@ -113,3 +113,10 @@ A present `Valid` assessment and shared/formerly-shared residence are both
 required. Verification now rejects absence of that typed assessment despite
 otherwise valid residence evidence. This removes the possibility of
 contradictory Boolean and typed-assessment inputs. Exact-head full CI passed in [run 51655691226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51655691226) for code head `20c983461e9a83604d9fe38384dc367f8bdc2268`, including the executable model inventory.
+
+
+## DVA-only Lean alignment — 28 December 2026
+
+`DVAActOnly/Relationships.lean` now uses a five-constructor criterion type, combining paragraph (b)'s dependence and commitment language into one criterion. The assessment records criterion evidence separately, records a non-empty selection of criteria considered, and retains the court's evaluative conclusion. This is the provisional U-083 approach described above; it does not require all five criteria to be considered or positive evidence for each. The s 1(1)(f) shared/former-shared residence requirement remains outside the close-relationship definition itself and is imposed only by the domestic-relationship consumer. The related-person consumer does not acquire that residence condition.
+
+Core projection and executable inventory were added. Exact-head full CI [52227809782](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227809782) passed at code head `80da50a78da224a1a2af8b9eab8ee598f556ef81`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. U-083 remains open; this is not a legal determination of the exact scope of judicial consideration.
