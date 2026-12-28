@@ -4555,3 +4555,16 @@ Initial CI [52373350579](https://github.com/zharia/legal-za-domestic-violence-ac
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
 Initial CI [52374532504](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52374532504) found missing actor-predicate unfolding in lifecycle fixtures, corrected in `8dc14dcf3c46fbb6e2d049a0bc1cb5288aa70fe7`; sheriff route regression added in `951f7decce546fdf46673ccd6ea2e616ebef24be`; exact-head full CI [52374837706](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52374837706) and [52374897029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52374897029) passed all gates, including executable model inventory. Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`.
+
+
+## DVA section 6(2A)(a) same interim-order identity — verification pending
+
+- [x] Compose the s 6(2A)(a) no-show duty with the s 5(9) duration model and its s 5(6)/s 5(2) dependencies.
+- [x] Bind the extended interim order to the same order identity.
+- [x] Bind complainant and respondent to the underlying s 5 application identities.
+- [x] Bind the no-show in-force condition to the established interim-order state.
+- [x] Preserve both absence routes and route-specific respondent notification.
+- [x] Add positive and negative order/party identity regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code commit `3bde826c475452bcbd02d67750ab5f19792b4f3a`. Source: `source/dva-section6-2a-interim-order-extension-identity-link-2026-12-28.md`.
