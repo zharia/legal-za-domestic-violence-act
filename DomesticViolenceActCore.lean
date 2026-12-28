@@ -220,8 +220,20 @@ theorem act_only_core_s5b_directed_particulars_require_DVA_provider
     (f : DVASection5BDirectedParticularsFacts)
     (h : DVASection5BDirectedParticularsQualify f) :
     DVASection1ElectronicCommunicationsServiceProviderQualifies
-      f.directedProviderFacts :=
+      f.directionGateway.directedProviderFacts :=
   dva_s5b_particulars_require_DVA_service_provider f h
+
+theorem act_only_core_s5b_gateway_requires_section4_application
+    (f : DVASection5BDirectionGatewayFacts)
+    (h : DVASection5BDirectionGatewayQualifies f) :
+    f.section4ProtectionOrderApplicationMade :=
+  dva_s5b_gateway_requires_section4_application f h
+
+theorem act_only_core_s5b_gateway_requires_necessity
+    (f : DVASection5BDirectionGatewayFacts)
+    (h : DVASection5BDirectionGatewayQualifies f) :
+    f.necessaryToDetermineWhetherDisclosedByRespondent :=
+  dva_s5b_gateway_requires_necessity_to_determine_disclosure_by_respondent f h
 
 theorem act_only_core_s5b_origin_number_binds_assigned_person
     (f : DVASection5BDirectedParticularsFacts)
