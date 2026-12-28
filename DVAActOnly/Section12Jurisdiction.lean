@@ -186,9 +186,11 @@ example : DVASection12NoMinimumPeriodRuleApplies
 
 example : DVASection12CourtHasJurisdiction
     s12ComplainantTemporaryResidence := by
-  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
-    s12ComplainantTemporaryResidence,s12Court]
+  constructor
+  · simp [DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+      s12ComplainantTemporaryResidence,s12Court]
+  · refine ⟨.complainantTemporaryResidence, rfl, ?_⟩
+    simp [DVASection12BasisAllowed]
 
 example : ¬ DVASection12CourtHasJurisdiction
     { s12ComplainantTemporaryResidence with
