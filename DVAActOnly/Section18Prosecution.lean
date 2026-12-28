@@ -475,6 +475,6 @@ example : DVASection18DecisionPermittedBroad
     DVASection18ActionProhibited,
     DVASection18ProtectedProsecutionQualifies,
     s18Section17ProtectedFixture,s18NoAggravators,
-    DVASection18AuthorisationValid]
+    DVASection18AuthorisationValid,s18DppAuthorisationFixture]
 
 end DomesticViolenceAct
