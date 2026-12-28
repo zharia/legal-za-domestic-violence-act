@@ -20,4 +20,4 @@ The model limits subsection (10) to the subsection (7)(b) joint-residence visit 
 
 No prescribed manner or external SAPS operational instruction is imported. The module addresses only the DVA execution clause.
 
-Integration commit: `f8a562a11b598931deefcf48dfb66e3fd41368e5`. Exact-head full CI pending; this increment is not yet accepted.
+The first inventory attempt exposed conjunction projections one level too deep; both were corrected. Exact-head full CI [52410339226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410339226) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at corrected integrated code head `0ef21d6494b0c4eef9a4e031c02360f20a34ccab`. Accepted.
