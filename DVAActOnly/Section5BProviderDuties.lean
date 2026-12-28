@@ -251,7 +251,8 @@ example :
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsServiceProviderQualifies]
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicServiceProviderQualifies]
 
 
 example :
@@ -303,7 +304,8 @@ example :
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsServiceProviderQualifies]
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicServiceProviderQualifies]
 
 
 example :
@@ -329,6 +331,7 @@ example :
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := some 148
         respondentIdentity := 20
+        notificationProviderFacts := s5bRespondentNotificationProviderFixture
         electronicCommunicationRecipientIdentity := 21
         electronicCommunicationUsed := True
         electronicCommunicationFacts := some s5bRespondentNotificationCommunicationFixture
@@ -342,6 +345,7 @@ example :
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsServiceProviderQualifies]
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicServiceProviderQualifies]
 
 end DomesticViolenceAct
