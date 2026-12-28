@@ -857,4 +857,96 @@ example : ¬ DVASection6Section5_4NoShowRouteQualifies
       notificationInPrescribedFormAndManner := False } := by
   simp [DVASection6Section5_4NoShowRouteQualifies]
 
+example : DVASection6FinalOrderServiceDutySatisfied
+    { finalProtectionOrderIssued := True
+      serviceActor := .peaceOfficerIdentifiedByCourt
+      originalOrderServedOnRespondent := True
+      originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible := True
+      certifiedCopyServedOnComplainant := True
+      originalWarrantServedOnComplainant := True
+      serviceInPrescribedManner := True } := by
+  simp [DVASection6FinalOrderServiceDutySatisfied]
+
+example : ¬ DVASection6FinalOrderServiceDutySatisfied
+    { finalProtectionOrderIssued := True
+      serviceActor := .clerkOfCourt
+      originalOrderServedOnRespondent := True
+      originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible := True
+      certifiedCopyServedOnComplainant := True
+      originalWarrantServedOnComplainant := False
+      serviceInPrescribedManner := True } := by
+  simp [DVASection6FinalOrderServiceDutySatisfied]
+
+example : DVASection6PoliceForwardingDutySatisfied
+    { finalProtectionOrderIssued := True
+      complainantChosenPoliceStationIdentity := 30
+      forwardedToPoliceStationIdentity := 30
+      certifiedOrderAndWarrantForwardedByClerk := True
+      forwardedImmediately := True
+      forwardingInPrescribedManner := True } := by
+  simp [DVASection6PoliceForwardingDutySatisfied]
+
+example : ¬ DVASection6PoliceForwardingDutySatisfied
+    { finalProtectionOrderIssued := True
+      complainantChosenPoliceStationIdentity := 30
+      forwardedToPoliceStationIdentity := 31
+      certifiedOrderAndWarrantForwardedByClerk := True
+      forwardedImmediately := True
+      forwardingInPrescribedManner := True } := by
+  simp [DVASection6PoliceForwardingDutySatisfied]
+
+example : DVASection6RepositoryCaptureDutySatisfied
+    { finalProtectionOrderIssued := True
+      integratedRepositoryIdentity := 1
+      finalProtectionOrderCaptured := True
+      section8_1_aWarrantCaptured := True
+      returnOfServiceOriginalOrderOnRespondentCaptured := True
+      returnOfServiceCopyAndWarrantOnComplainantCaptured := True } := by
+  simp [DVASection6RepositoryCaptureDutySatisfied]
+
+example : ¬ DVASection6RepositoryCaptureDutySatisfied
+    { finalProtectionOrderIssued := True
+      integratedRepositoryIdentity := 1
+      finalProtectionOrderCaptured := True
+      section8_1_aWarrantCaptured := True
+      returnOfServiceOriginalOrderOnRespondentCaptured := False
+      returnOfServiceCopyAndWarrantOnComplainantCaptured := True } := by
+  simp [DVASection6RepositoryCaptureDutySatisfied]
+
+example : DVASection6FinalOrderEffectQualifies
+    { finalProtectionOrderIssued := True
+      subjectToSection5C3cAndSection7_7b := True
+      existenceAndContentServedOnRespondent := True
+      serviceTime := 100
+      effectiveFromTime := 100
+      orderSetAside := False
+      orderRemainsInForce := True
+      appealNoted := True
+      executionAutomaticallySuspendedUponAppeal := False } := by
+  simp [DVASection6FinalOrderEffectQualifies]
+
+example : ¬ DVASection6FinalOrderEffectQualifies
+    { finalProtectionOrderIssued := True
+      subjectToSection5C3cAndSection7_7b := True
+      existenceAndContentServedOnRespondent := True
+      serviceTime := 100
+      effectiveFromTime := 101
+      orderSetAside := False
+      orderRemainsInForce := True
+      appealNoted := True
+      executionAutomaticallySuspendedUponAppeal := False } := by
+  simp [DVASection6FinalOrderEffectQualifies]
+
+example : ¬ DVASection6FinalOrderEffectQualifies
+    { finalProtectionOrderIssued := True
+      subjectToSection5C3cAndSection7_7b := True
+      existenceAndContentServedOnRespondent := True
+      serviceTime := 100
+      effectiveFromTime := 100
+      orderSetAside := False
+      orderRemainsInForce := True
+      appealNoted := True
+      executionAutomaticallySuspendedUponAppeal := True } := by
+  simp [DVASection6FinalOrderEffectQualifies]
+
 end DomesticViolenceAct
