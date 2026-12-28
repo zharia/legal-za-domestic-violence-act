@@ -1,3 +1,4 @@
+import DVAActOnly.ClerkOfCourt
 import DVAActOnly.RespondentDomesticViolenceEvidenceLink
 import DVAActOnly.IntegratedElectronicRepository
 
@@ -320,6 +321,9 @@ inductive DVASection6FinalOrderServiceActor
 structure DVASection6FinalOrderServiceFacts where
   finalProtectionOrderIssued : Prop
   serviceActor : DVASection6FinalOrderServiceActor
+  serviceActorIdentity : Nat
+  serviceActorClerkFacts : Option DVASection1ClerkOfCourtFacts
+  serviceActorIdentifiedByCourt : Prop
   respondentIdentity : Nat
   complainantIdentity : Nat
   respondentServiceRecipientIdentity : Nat
@@ -330,11 +334,24 @@ structure DVASection6FinalOrderServiceFacts where
   originalWarrantServedOnComplainant : Prop
   serviceInPrescribedManner : Prop
 
+def DVASection6FinalOrderServiceActorQualifies
+    (f : DVASection6FinalOrderServiceFacts) : Prop :=
+  match f.serviceActor with
+  | .clerkOfCourt =>
+      ∃ clerkFacts,
+        f.serviceActorClerkFacts = some clerkFacts ∧
+        clerkFacts.personIdentity = f.serviceActorIdentity ∧
+        DVASection1ClerkOfCourtQualifies clerkFacts
+  | .sheriff => f.serviceActorClerkFacts = none
+  | .peaceOfficerIdentifiedByCourt =>
+      f.serviceActorClerkFacts = none ∧ f.serviceActorIdentifiedByCourt
+
 def DVASection6FinalOrderServiceDutySatisfied
     (f : DVASection6FinalOrderServiceFacts) : Prop :=
   f.finalProtectionOrderIssued →
     (f.respondentServiceRecipientIdentity = f.respondentIdentity ∧
       f.complainantServiceRecipientIdentity = f.complainantIdentity ∧
+      DVASection6FinalOrderServiceActorQualifies f ∧
       f.originalOrderServedOnRespondent ∧
       f.originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible ∧
       f.certifiedCopyServedOnComplainant ∧
@@ -347,7 +364,7 @@ theorem dva_s6_5_final_order_service_requires_respondent_service_and_time
     (hIssued : f.finalProtectionOrderIssued) :
     f.originalOrderServedOnRespondent ∧
       f.originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible :=
-  ⟨(h hIssued).2.2.1,(h hIssued).2.2.2.1⟩
+  ⟨(h hIssued).2.2.2.1,(h hIssued).2.2.2.2.1⟩
 
 theorem dva_s6_5_final_order_service_binds_both_recipient_identities
     (f : DVASection6FinalOrderServiceFacts)
@@ -356,6 +373,18 @@ theorem dva_s6_5_final_order_service_binds_both_recipient_identities
     f.respondentServiceRecipientIdentity = f.respondentIdentity ∧
       f.complainantServiceRecipientIdentity = f.complainantIdentity :=
   ⟨(h hIssued).1,(h hIssued).2.1⟩
+
+theorem dva_s6_5_service_actor_is_DVA_qualified_clerk_when_clerk_route
+    (f : DVASection6FinalOrderServiceFacts)
+    (h : DVASection6FinalOrderServiceDutySatisfied f)
+    (hIssued : f.finalProtectionOrderIssued)
+    (hClerk : f.serviceActor = .clerkOfCourt) :
+    ∃ clerkFacts,
+      f.serviceActorClerkFacts = some clerkFacts ∧
+      clerkFacts.personIdentity = f.serviceActorIdentity ∧
+      DVASection1ClerkOfCourtQualifies clerkFacts := by
+  have hActor := (h hIssued).2.2.1
+  simpa [DVASection6FinalOrderServiceActorQualifies,hClerk] using hActor
 
 structure DVASection6PoliceForwardingFacts where
   finalProtectionOrderIssued : Prop
