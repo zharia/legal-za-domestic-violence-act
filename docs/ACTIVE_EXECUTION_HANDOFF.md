@@ -16,27 +16,27 @@ The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
 
 ## Latest accepted code milestone
 
-Latest accepted substantive code head: `89bfbd77cca7cf9f191846a5e8f7c2c88a3b25ef`. Exact-head full CI [52299325433](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299325433) passed the full Act-only gate for section 10. Documentation-only follow-up CI [52299483060](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299483060) also passed.
+Latest accepted substantive code head: `9656bfd1ff7d0a81781c7c676070dffac26eea74`. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at `9656bfd1ff7d0a81781c7c676070dffac26eea74`. This exact-head run also verified the integrated sections 11–16 modules.
 
-## Section 16 increment — verification pending
+## Accepted increment — DVA section 16
 
-`DVAActOnly/Section16AppealReviewCrossReference.lean` preserves the original/current s 16 named Acts by effective date, and models only the DVA cross-reference. External statutory contents and appeal/review tests remain opaque and excluded. Source: `source/dva-section16-appeal-review-cross-reference-2026-12-28.md`. Exact-head full CI pending.
+`DVAActOnly/Section16AppealReviewCrossReference.lean` preserves the original/current s 16 named Acts by effective date, and models only the DVA cross-reference. External statutory contents and appeal/review tests remain opaque and excluded. Source: `source/dva-section16-appeal-review-cross-reference-2026-12-28.md`. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at `9656bfd1ff7d0a81781c7c676070dffac26eea74`.
 
-## Section 15 increment — verification pending
+## Accepted increment — DVA section 15
 
-The s 15 costs model is versioned across the original and substituted text. Current s 15(1) includes the relevant-conduct consideration; current s 15(2) imposes mandatory respondent costs on a final s 6 protection order across four categories, independently of s 15(1). The s 5B(7) reference remains literal. Source: `source/dva-section15-costs-2026-12-28.md`. Exact-head full CI pending.
+The s 15 costs model is versioned across the original and substituted text. Current s 15(1) includes the relevant-conduct consideration; current s 15(2) imposes mandatory respondent costs on a final s 6 protection order across four categories, independently of s 15(1). The s 5B(7) reference remains literal. Source: `source/dva-section15-costs-2026-12-28.md`. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at `9656bfd1ff7d0a81781c7c676070dffac26eea74`.
 
-## Section 14 increment — verification pending
+## Accepted increment — DVA section 14
 
-`DVAActOnly/Section14LegalRepresentation.lean` models the retained s 14 entitlement to representation by a legal representative. It is permissive, conditional on representation occurring, and linked to the same party identity. External professional-regulation and Legal Aid content remain excluded. Source: `source/dva-section14-legal-representation-2026-12-28.md`. Exact-head full CI pending.
+`DVAActOnly/Section14LegalRepresentation.lean` models the retained s 14 entitlement to representation by a legal representative. It is permissive, conditional on representation occurring, and linked to the same party identity. External professional-regulation and Legal Aid content remain excluded. Source: `source/dva-section14-legal-representation-2026-12-28.md`. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at `9656bfd1ff7d0a81781c7c676070dffac26eea74`.
 
-## Section 13 increment — verification pending
+## Accepted increment — DVA section 13
 
-The existing section 13(1)(a)–(b) ordinary and shared-residence service predicates remain in `ClerkConsumersSections7To13.lean`. New modules cover s 13(1)(c)'s court-authorised alternative service and retained s 13(2)'s requirement that the scheme provide for State financial assistance for both complainant and respondent classes without means, without assuming automatic individual payment. Regulations and fee schedules themselves remain excluded. Source: `source/dva-section13-alternative-service-2026-12-28.md`. Exact-head full CI pending.
+The existing section 13(1)(a)–(b) ordinary and shared-residence service predicates remain in `ClerkConsumersSections7To13.lean`. New modules cover s 13(1)(c)'s court-authorised alternative service and retained s 13(2)'s requirement that the scheme provide for State financial assistance for both complainant and respondent classes without means, without assuming automatic individual payment. Regulations and fee schedules themselves remain excluded. Sources: `source/dva-section13-alternative-service-2026-12-28.md`; `source/dva-section13-service-and-fees-2026-12-28.md`. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at `9656bfd1ff7d0a81781c7c676070dffac26eea74`.
 
-## Next increment — DVA section 12 (verification pending)
+## Accepted increment — DVA section 12
 
-`DVAActOnly/Section12Jurisdiction.lean` and its core integration preserve the original/substituted territorial bases and no-specific-minimum-period scope, and model Republic-wide enforceability in s 12(3). The original text's respondent-residence connection is version-specific; the substituted text adds study for both parties and respondent permanent/temporary residence. The DVA section 1 court definition is consumed; external court legislation remains opaque. Source: `source/dva-section12-jurisdiction-2026-12-28.md`. Exact-head full CI is pending; do not mark accepted.
+`DVAActOnly/Section12Jurisdiction.lean` and its core integration preserve the original/substituted territorial bases and no-specific-minimum-period scope, and model Republic-wide enforceability in s 12(3). The original text's respondent-residence connection is version-specific; the substituted text adds study for both parties and respondent permanent/temporary residence. The DVA section 1 court definition is consumed; external court legislation remains opaque. Source: `source/dva-section12-jurisdiction-2026-12-28.md`. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at `9656bfd1ff7d0a81781c7c676070dffac26eea74`.
 
 ## Accepted increment — DVA section 11
 
