@@ -1,5 +1,12 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026
+
+The exact-head push workflow for documentation head `2bb516f3179c2b7099e71d3cdf0aab174b0b21c2` passed (run [52403905118](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52403905118)). A new Act-only section 4A(1) application-window model has since been added in `DVAActOnly/Section4AApplicationWindow.lean` and integrated into `DomesticViolenceActCore.lean` at `aa0bfad2a66fc149aec69a9ef8bb7d7ba921af00`. It distinguishes simultaneous s 4(1) filing, pre-final filing only where no interim order has issued and the matter is not finalised/discharged, and filing while an interim/final order is in force with the prescribed form/manner condition. The existing DVA complainant/respondent/joint-residence link remains mandatory. Positive projections and negative regressions are included. Source: `source/dva-section4a-1-application-window-routes-2026-12-29.md`.
+
+**Current verification:** exact-head full CI for the code integration and subsequent source/documentation commits is pending; do not claim acceptance yet. Next work: check exact-head CI, correct any failures, then continue s 4A(3)–(12) Act-only integration in statutory order.
+
+
 
 ## Current continuation — 29 December 2026
 
