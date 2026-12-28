@@ -10700,6 +10700,10 @@ No cost tariffs, external cost law, regulations or other instruments are importe
 
 Source note: `source/dva-section15-costs-2026-12-28.md`.
 
+## DVA section 18B(2) — statutory minimum topics and child-definition link — 28 December 2026
+
+Expanded `DVAActOnly/Section18BDirectives.lean` to enumerate all eight statutory minimum subject matters in s 18B(2), and to require each in the statutory compliance predicate. Three topics expressly encompass children: services to a child complainant, protective treatment of a child complainant, and assistance to affected children at an incident scene. The child-class projection consumes the DVA's own s 1 definition (under 18); age 18 is excluded. The eight-item list is a minimum, not an exhaustive limit, preserving the subsection's opening words “without limiting the scope”. No actual directive text, procedure, regulation or external legal content is modelled. Integrated core theorems and regression examples cover complete topic provision, omitted topic, 17/18 age boundary and omitted child-related topic. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI pending; not yet accepted.
+
 ## DVA section 16 — appeal and review cross-references — 28 December 2026
 
 Added `DVAActOnly/Section16AppealReviewCrossReference.lean` and integrated it into `DomesticViolenceActCore.lean`. The original s 16 cross-references the Magistrates' Courts Act 1944 and Supreme Court Act 1959; the substituted s 16, effective 14 April 2023, references the Magistrates' Courts Act 1944 and Superior Courts Act 2013. The model versions only those named references and requires the applicable pair to apply to proceedings under the DVA.
