@@ -28,9 +28,9 @@ Negative: designating-Minister identity mismatch; actor not satisfying the defin
 
 ## Verification status
 
-Code commits: `c5a056e8e5bb44707c717c21c389b57eb2ae97c5`, `9b56c60ec8c048be0a18825ea06c348fc411f5c6`, `0149106cb92febd2296ac194d9ca7dfedb59c891`, `2e336bdc167cb068ecc4207612e1f237f10c91c9`.
+Code commits: `c5a056e8e5bb44707c717c21c389b57eb2ae97c5`, `9b56c60ec8c048be0a18825ea06c348fc411f5c6`, `0149106cb92febd2296ac194d9ca7dfedb59c891`, `2e336bdc167cb068ecc4207612e1f237f10c91c9`, `64272c6a1b24b022c25fd50d845419243e6cb862`.
 
-Exact-head full CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) was queued when this note was written. **Acceptance is pending** until the full Act-only build and executable inventory pass.
+Initial exact-head CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) compiled the full Lean build but failed the executable inventory because the negative designated-person regression accidentally changed both sides of the identity comparison. The regression now changes only the designated-person identity, leaving the functionary identity unchanged. Corrected code head: `64272c6a1b24b022c25fd50d845419243e6cb862`. Exact-head full CI [52214835334](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214835334) is queued. **Acceptance remains pending** until all stages pass.
 
 ## Remaining Minister consumer audit
 
