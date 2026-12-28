@@ -170,13 +170,14 @@ def DVASection1SexualHarassmentQualifies
 theorem dva_s1_sexual_harassment_electronic_route_requires_typed_disclosure
     (f : DVASection1SexualHarassmentFacts)
     (h : DVASection1SexualHarassmentQualifies f)
+    (hRoute : f.mechanism = .unwelcomeSexualConductOrCommunication)
     (hKind : f.conductKind = some .electronicCommunicationDisclosed) :
     ∃ communicationFacts,
       f.electronicCommunicationEvidence = some communicationFacts ∧
       DVASection1ElectronicCommunicationQualifies communicationFacts ∧
       f.electronicCommunicationDisclosedToComplainant := by
   have hEvidence := h.2.1
-  simpa [DVASection1SexualHarassmentElectronicDisclosureQualifies,hKind]
+  simpa [DVASection1SexualHarassmentElectronicDisclosureQualifies,hRoute,hKind]
     using hEvidence
 
 def DVASection1SexualHarassmentFacts.form
