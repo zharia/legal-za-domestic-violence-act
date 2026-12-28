@@ -23,4 +23,4 @@ This models subsection (7) notice terms, not proof that a member actually perfor
 
 ## Verification
 
-Integration commit: `de6a81c26cbecadaba2724ba116647cfe2160006`. Exact-head full CI pending; this increment is not yet accepted.
+The first executable-inventory attempt exposed two projection errors; both were corrected by explicit decomposition and exact action-field selection. Exact-head full CI [52410339226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410339226) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at corrected integrated code head `0ef21d6494b0c4eef9a4e031c02360f20a34ccab`. Accepted.
