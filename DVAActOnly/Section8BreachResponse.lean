@@ -75,6 +75,23 @@ structure DVASection8HarmSubjectFacts where
   role : DVASection8HarmSubjectRole
   relatedPersonEvidence : Option DVASection1RelatedPersonEvidence
 
+theorem dva_s8_4_a_warrant_handover_requires_prescribed_breach_affidavit
+    (f : DVASection8WarrantHandoverFacts)
+    (h : DVASection8WarrantHandoverCompliant f)
+    (hHanded : f.warrantHandedToSAPSMember) :
+    f.memberIsSAPSMember ∧
+      f.affidavitHandedToMember ∧
+      f.affidavitFacts.protectionOrderIdentity = f.protectionOrderIdentity ∧
+      f.affidavitFacts.complainantIdentity = f.complainantIdentity ∧
+      f.affidavitFacts.respondentIdentity = f.respondentIdentity ∧
+      f.affidavitFacts.affidavitInPrescribedForm ∧
+      f.affidavitFacts.affidavitStatesRespondentContravenedProtectionOrderTerm := by
+  rcases h hHanded with
+    ⟨hMember, _, _, _, _, _, hAffidavit, hOrder, hComplainant,
+      hRespondent, hForm, hContravention⟩
+  exact ⟨hMember,hAffidavit,hOrder,hComplainant,hRespondent,
+    hForm,hContravention⟩
+
 def DVASection8HarmSubjectQualifies
     (f : DVASection8HarmSubjectFacts) : Prop :=
   match f.role with
@@ -186,6 +203,17 @@ structure DVASection8ComplainantChargeRightsFacts where
   simultaneousChargeApplicable : Prop
   memberInformedComplainantOfSimultaneousChargeRight : Prop
   memberExplainedHowToLaySimultaneousCharge : Prop
+
+theorem dva_s8_4_d_duplicate_original_has_prima_facie_effect
+    (f : DVASection8NoticeFacts)
+    (h : DVASection8NoticeCompliant f)
+    (hIssued : f.noticeIssued)
+    (hProduced : f.duplicateOriginalProducedInCourt) :
+    f.duplicateOriginalProductionIsPrimaFacieProofOriginalHandedToRespondent := by
+  rcases h hIssued with
+    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+      hPrimaFacie⟩
+  exact hPrimaFacie hProduced
 
 def DVASection8ComplainantChargeRightsCompliant
     (f : DVASection8ComplainantChargeRightsFacts) : Prop :=
