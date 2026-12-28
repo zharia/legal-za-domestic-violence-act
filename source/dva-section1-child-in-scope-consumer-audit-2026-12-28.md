@@ -11,6 +11,7 @@ The DVA definition is “a person under the age of 18 years”. The model is `DV
 | DVA provision | Use of “child” | Existing Act-only model |
 |---|---|---|
 | s 1(1), “complainant” | Includes any child in the care of a qualifying complainant | `DVASection1ComplainantEvidence.childInCare` in `DVAActOnly/Complainant.lean`; requires the child under 18 and in the primary complainant care without inventing separate relationship/DV evidence for the child. |
+| s 1(1), “care giver” | The defined care-recipient class includes a child | `DVASection1CareRecipientQualifies` consumes `DVASection1ProtectedPersonQualifies`; its `.child` branch consumes `DVASection1Child`. `DVASection1CareGiverQualifies` binds the same care-recipient identity and separately requires the caregiver to be older than 18 and either daily-needs responsibility or substantial contact. |
 | s 1(1), “domestic relationship” | Parties are parents of a child or have/had parental responsibility for that child | `DVASection1ParentChildRelationshipEvidence` in `DVAActOnly/Relationships.lean`, composed through `DVAActOnly/RespondentParentChildRelationshipLink.lean`; same child identity for both parties, DVA under-18 status, and each party parent/parental-responsibility evidence. |
 | s 1(1), “expose a child to domestic violence” | Intentional causation of a child to see, hear or experience effects of domestic violence | `DVASection1ChildExposureQualifies` in `DVAActOnly/ChildExposure.lean`, integrated into the sixteen-form domestic-violence umbrella; same child and underlying DVA event are bound. |
 | s 1(1), “emergency monetary relief” | Maintenance beneficiary may be a child in the complainant care, with respondent duty of care and pending proceedings under the named external Act | `DVASection1EmergencyMaintenanceQualifies` in `DVAActOnly/EmergencyMonetaryRelief.lean`; class/evidence match and under-18 predicate. `dva_s1_emergency_maintenance_child_beneficiary_requires_under_18` now exposes the child constructor and strict age boundary. The external maintenance proceedings remain opaque. |
@@ -35,7 +36,7 @@ No Children Act, Maintenance Act, Mediation in Certain Divorce Matters Act, Lega
 
 ## Audit conclusion and remaining acceptance work
 
-The identified in-scope child consumers in ss 1, 2A, 2B, 4, 5, 7, 18B(2) and 19(1)(c) have corresponding Act-only models. This is a bounded consumer inventory based on the current DVA transcription, not proof that the entire section 1 definition-use audit or whole Act is complete.
+The identified in-scope child consumers in the section 1 care-giver, complainant, domestic-relationship, exposure and emergency-maintenance definitions, and in ss 2A, 2B, 4, 5, 7, 18B(2) and 19(1)(c), have corresponding Act-only models. This is a bounded consumer inventory based on the current DVA transcription, not proof that the entire section 1 definition-use audit or whole Act is complete.
 
 Remaining acceptance work: verify each consumer operative version/effective interval from permitted Act/amending-Act text; reconcile source hierarchy and exact text under A1/B1; inspect downstream identity joins and tests; and obtain independent legal review. Effective dates dependent on external proclamations remain unresolved. The term remains **Partial** until these controls are satisfied.
 
