@@ -10302,3 +10302,8 @@ Added `DVAActOnly/ClerkOfCourt.lean`. It preserves the clerk and expressly inclu
 ## DVA s 1(1) court — three amendment text states modelled — 28 December 2026
 
 The DVA-only model now distinguishes original Act 116/1998, Act 31/2008 Schedule 1 item 1 and Act 14/2021 s 2. It preserves the original Magistrates' Courts Act court OR family-court alternatives; the 2008 amendment's district-magistrates'-court-only restriction; and the 2021 citation-only deletion with no further substantive change. External court classification remains opaque. Exact-head CI for the amendment-aware replacement is pending; an earlier, simpler current-text-only version passed CI but does not verify this new version model.
+
+
+## DVA s 1(1) court — core theorem reference correction — 28 December 2026
+
+The amendment-aware three-text-state model in `DVAActOnly/Court.lean` compiled, but `DomesticViolenceActCore.lean` still referenced a theorem name from the superseded current-text-only model. Exact-head CI runs on the intermediate documentation commits consequently failed at the core theorem application with an unknown identifier; the failure was not a defect in the Court module itself. Corrected the core alias to use the current theorem `dva_s1_court_2021_text_requires_district_magistrates_court`. Correction commit: `4c2a445695fc59b69b3dcda35fc280c162ade22a`. Exact-head full CI is pending; do not mark the amendment-aware court model accepted until it passes.
