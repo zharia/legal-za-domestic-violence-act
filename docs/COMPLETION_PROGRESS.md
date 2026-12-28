@@ -1,3 +1,27 @@
+## 28 December 2026 — section 6(6)(b) correction and section 6A repository governance
+
+### Section 6(6)(b) repository-capture theorem correction — accepted
+
+The exact-head CI failure at the prior section 5/6 increment was traced to the repository-capture projection theorem: the compliance predicate returned the qualified repository together with the four captured records, while the theorem claimed only the four records. Corrected the projection to select the right-hand conjunction. Commit: `425172f0d684c850f739314972b7b3846dd49741`. Exact-head full CI [52288656126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288656126) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+### Section 6A repository governance — implementation complete, exact-head verification pending
+
+Added `DVAActOnly/Section6ARepositoryGovernance.lean` and integrated it into `DomesticViolenceActCore.lean`.
+
+- s 6A(1): Director-General development, establishment and maintenance duties.
+- s 6A(2)(a): appointment/designation, fit-and-proper status and due regard to all four statutory criteria.
+- s 6A(2)(b)(i)–(iv): administrative duties, management/control, compliance with subsection (3) directives and accountability to the Director-General.
+- s 6A(3): directive issuance and consultation with the appointed administrator and an opaque Information Regulator identity.
+- The section 1 integrated-repository definition is bound to the same repository identity, DVA purpose and s 6A establishment condition.
+- The same administrator identity is required across appointment, performance of duties and consultation.
+- Commencement is an opaque status input. No proclamation, external statute, actual directive, directive content, technical specification or external administrative instrument is modelled.
+
+Source record: `source/dva-section6a-repository-governance-2026-12-28.md`.
+
+Implementation commits: `b7940134205f8d281685ced97f0b3a3e570b27b2`, `5499097ce6122e53d2fd85900dbb3c632d731a94`, `28894f1034174f1f74b96a5f8de6d59e0f756fab`, `0a9cb4264b3141e5073059a7a55b24a37bbd570d`. Core integration/projection commits: `8a170c9c6235b41f2e49023ba5987bc9210bc028`, `ee900ff5aa9e97bf9d2007cda2ccb37f857828dd`, `ed91ad6acb1b3596fdf9e58358855b05cbe10a96`.
+
+Verification history: initial module-only run [52288898052](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288898052) passed before the repository-definition identity join. Runs [52289031357](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289031357), [52289051651](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289051651), [52289070002](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289070002) and [52289113477](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289113477) exposed incorrect conjunction projections and a fixture that did not unfold the repository-definition link. The projections now use explicit conjunction destructuring and the fixture unfolds the link predicate. Exact-head full CI for integrated code head `ed91ad6acb1b3596fdf9e58358855b05cbe10a96` is pending in [run 52289240994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289240994). Do not count s 6A as accepted until that run passes the executable model inventory.
+
 
 
 ## Amendment chronology corrected to permitted Act text — 27 December 2026
