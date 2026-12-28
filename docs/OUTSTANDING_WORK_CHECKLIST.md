@@ -4432,6 +4432,6 @@ Initial proof issues (equivalence direction and coercive-behaviour predicate unf
 - [x] Bind both captures and both clerk duties to one qualified clerk and repository.
 - [x] Preserve interim-order, warrant and complainant-chosen police-station identity.
 - [x] Add positive, wrong-station and wrong-return-kind regressions.
-- [ ] Exact-head full CI acceptance, including executable model inventory.
+- [x] Exact-head full CI acceptance, including executable model inventory.
 
-Code head `3760f1ed6d82072855135befa7dc8cd78f4a0dfe`; exact-head CI [52365565604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52365565604) pending. Source: `source/dva-section5-7-8-service-return-lifecycle-2026-12-28.md`.
+Initial CI [52365565604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52365565604) caught dependent-elimination failures in theorem projections; corrected code head `33f378170d98963102c1dc8e4f5e3258acaf56b5`; exact-head CI [52365902561](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52365902561) passed. Source: `source/dva-section5-7-8-service-return-lifecycle-2026-12-28.md`.
