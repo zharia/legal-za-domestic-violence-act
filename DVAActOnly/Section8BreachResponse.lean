@@ -633,8 +633,10 @@ theorem dva_s8_5_6_same_member_identity_flows_through_response
   rcases hResponse with
     ⟨_,_,hHarmMember,_,_,_,_,hNotice,hChargeMember,_,_⟩
   have hMember := (h.2 hHanded).1
-  exact ⟨hHarmMember.trans hMember,hChargeMember.trans hMember,
-    fun hInsufficient => (hNotice hInsufficient).2.2.1.trans hMember⟩
+  exact ⟨hHarmMember.trans hMember.symm,
+    hChargeMember.trans hMember.symm,
+    fun hInsufficient =>
+      (hNotice hInsufficient).2.2.1.trans hMember.symm⟩
 
 private def s8BreachResponseMemberLinkFixture :
     DVASection8BreachResponseMemberDefinitionLinkFacts :=
