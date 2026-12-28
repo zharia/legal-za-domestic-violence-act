@@ -141,13 +141,6 @@ theorem dva_s11_publication_direction_requires_interests_of_justice
         f.informationIsFurtherToIdentityProhibition) :=
   h hDirected
 
-theorem dva_s11_direction_does_not_apply_to_qualifying_bona_fide_law_report
-    (f : DVASection11CourtPublicationDirectionFacts)
-    (hReport : DVASection11LawReportException f) :
-    ¬ DVASection11PublicationDirectionApplies f := by
-  intro hApplies
-  exact hApplies.2.2.2 hReport
-
 /-- Full publication compliance keeps the general party-identity prohibition
 independent of the court's additional subsection (2)(b) direction. -/
 structure DVASection11PublicationFacts where
