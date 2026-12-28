@@ -1,5 +1,6 @@
 import DVAActOnly.Functionary
 import DVAActOnly.Complainant
+import DVAActOnly.ClerkConsumers
 
 namespace DomesticViolenceAct
 
@@ -472,6 +473,49 @@ private def section4ChildInCareEvidence :
     primaryComplainantFacts := section4PrimaryComplainant 10 20
     childInCareOfPrimaryComplainant := True }
 
+/-- Section 4(2) distinguishes the complainant from the person
+applying on the complainant's behalf under subsection (3). Only the
+complainant-recipient branch consumes the section 1 complainant definition;
+the subsection (3) applicant branch is kept separate. -/
+inductive DVASection4ClerkInformationRecipientEvidence
+  | complainant (evidence : DVASection1ComplainantEvidence)
+  | subsection3Applicant
+
+structure DVASection4ClerkInformationComplainantLinkFacts where
+  informationFacts : DVASection4ClerkInformationFacts
+  recipientEvidence : DVASection4ClerkInformationRecipientEvidence
+
+def DVASection4ClerkInformationComplainantLinked
+    (f : DVASection4ClerkInformationComplainantLinkFacts) : Prop :=
+  DVASection4ClerkInformationDutySatisfied f.informationFacts ∧
+  match f.recipientEvidence with
+  | .complainant evidence =>
+      f.informationFacts.recipientRole = .complainant ∧
+      DVASection1ComplainantQualifies evidence ∧
+      DVASection1ComplainantPersonIdentity evidence =
+        f.informationFacts.complainantIdentity
+  | .subsection3Applicant =>
+      f.informationFacts.recipientRole = .subsection3Applicant
+
+theorem dva_s4_2_complainant_information_recipient_uses_DVA_definition
+    (f : DVASection4ClerkInformationComplainantLinkFacts)
+    (h : DVASection4ClerkInformationComplainantLinked f)
+    (evidence : DVASection1ComplainantEvidence)
+    (hEvidence : f.recipientEvidence = .complainant evidence) :
+    DVASection1ComplainantQualifies evidence ∧
+    DVASection1ComplainantPersonIdentity evidence =
+      f.informationFacts.complainantIdentity := by
+  cases hEvidence
+  exact ⟨h.2.2.1,h.2.2.2⟩
+
+theorem dva_s4_2_subsection3_applicant_branch_does_not_impose_complainant_status
+    (f : DVASection4ClerkInformationComplainantLinkFacts)
+    (h : DVASection4ClerkInformationComplainantLinked f)
+    (hApplicant : f.recipientEvidence = .subsection3Applicant) :
+    f.informationFacts.recipientRole = .subsection3Applicant := by
+  cases hApplicant
+  exact h.2
+
 private def section4ChildOnBehalfLink :
     DVASection4OnBehalfComplainantDefinitionLinkFacts :=
   { applicationFacts := {
@@ -585,6 +629,75 @@ example : ¬ DVASection4DirectApplicationPermitted
     DVASection1Child,DVASection1ComplainantPersonIdentity,
     section4ChildInCareEvidence,section4PrimaryComplainant,
     section4ComplainantRelationship,section4ComplainantDV]
+
+
+
+private def section4ClerkInformationFixture
+    (recipientIdentity complainantIdentity : Nat) :
+    DVASection4ClerkInformationFacts :=
+  { clerkIdentity := 50
+    clerkFacts := {
+      personIdentity := 50
+      role := .clerk
+      appointedUnderReferencedMagistratesCourtsActSection13 := True }
+    recipientRole := .complainant
+    recipientIdentity := recipientIdentity
+    complainantIdentity := complainantIdentity
+    subsection3ApplicantIdentity := 60
+    recipientNotRepresentedByLegalRepresentative := True
+    respondentCommittedCriminalOffence := True
+    informedOfReliefAvailableUnderThisAct := True
+    informedOfRightToLayCriminalComplaint := True
+    informationProvidedInPrescribedManner := True }
+
+example : DVASection4ClerkInformationComplainantLinked
+    { informationFacts := section4ClerkInformationFixture 90 90
+      recipientEvidence := .complainant section4ChildInCareEvidence } := by
+  simp [DVASection4ClerkInformationComplainantLinked,
+    DVASection4ClerkInformationDutySatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4ClerkInformationFixture,section4ChildInCareEvidence,
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
+
+example : ¬ DVASection4ClerkInformationComplainantLinked
+    { informationFacts := section4ClerkInformationFixture 91 90
+      recipientEvidence := .complainant section4ChildInCareEvidence } := by
+  simp [DVASection4ClerkInformationComplainantLinked,
+    DVASection4ClerkInformationDutySatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4ClerkInformationFixture,section4ChildInCareEvidence,
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
+
+example : DVASection4ClerkInformationComplainantLinked
+    { informationFacts :=
+        { section4ClerkInformationFixture 60 90 with
+          recipientRole := .subsection3Applicant
+          recipientIdentity := 60 }
+      recipientEvidence := .subsection3Applicant } := by
+  simp [DVASection4ClerkInformationComplainantLinked,
+    DVASection4ClerkInformationDutySatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    section4ClerkInformationFixture]
 
 
 end DomesticViolenceAct
