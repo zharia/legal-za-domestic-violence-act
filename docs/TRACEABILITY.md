@@ -2739,7 +2739,7 @@ Service scopes now carry a shelter identity and must belong to the directive's d
 
 ## Section 18B shelter identity proof projection correction (25 December 2026)
 
-The new shelter governance predicate adds a designated-class membership conjunct between designation and the standards/minimum-condition predicates. The positive literal fixture proof now explicitly discharges that membership proposition before the two service-record predicates. This is a proof-shape correction; the service/shelter identity requirements are unchanged. Exact-head full CI pending.
+The new shelter governance predicate adds a designated-class membership conjunct between designation and the standards/minimum-condition predicates. The positive literal fixture proof now explicitly discharges that membership proposition before the two service-record predicates. This is a proof-shape correction; the service/shelter identity requirements are unchanged. Initial CI [52347067480](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52347067480) caught omitted complainant-identity unfolding in fixtures; corrected code head `35c37e32718ba83c14a606b8876357cec8183d12` has exact-head CI pending.
 
 ## Section 18B shelter coverage predicate refinement (25 December 2026)
 
