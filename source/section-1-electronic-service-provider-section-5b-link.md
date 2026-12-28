@@ -27,3 +27,12 @@ No ECA-wide model, provider registry, or assumption about the contents of the Di
 Code commit: `fd704eb9d774e297aa27dc89eea8e1aaaeb0296c` (model); `eeb4f8220ba5df634411d1d673addb78fb5f1fdd` (regressions). Exact-head workflow [50564565908](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50564565908) was queued at the time this note was written; this increment must not be described as CI-verified until that run completes successfully.
 
 **Status:** bounded A5 cross-reference increment implemented; A5 remains **Partial**. The 52-term cross-section reconciliation, incorporated-enactment version intervals, historical definitions, A1/A2 source reconstruction, A3 commencement qualification and independent legal review remain open.
+
+
+## Act-only core integration update — 28 December 2026
+
+The Act-only model now has an explicit s 5B(1) direction gateway in `DVAActOnly/Section5BDirectedParticulars.lean`. It requires the section 4 application, a qualifying DVA electronic communication used to commit domestic violence, necessity to determine whether it was disclosed by the respondent, and a DVA-defined provider believed able to furnish the particulars. The directed-particulars record binds the destination identity number to the same complainant identity in that gateway. It separately requires the originating label to match the assigned person's technical label and retains the listed particulars/capability assessment.
+
+The section 1 provider definition is also linked to the s 17(3) provider/employee actor route through `Section17ECSPDefinedProviderLink`. For an employee, the employing provider identity must be the same provider identity whose section 1 qualification is proved. The Chapter 3 licence/exemption test remains opaque.
+
+Exact-head full CI [52209573090](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52209573090) passed at code head `c00d5a1ab0c26a8c58d5933159a854148656846d`, including full Lean build and executable model inventory. No external ECA content or licensing test is imported.
