@@ -43,7 +43,7 @@ def DVASection7_4ARecordCertificationQualifies
   | .electronicTranscriber =>
       f.recordRecordedElectronically ∧
       f.transcriberIdentity = f.personWhoTranscribedIdentity ∧
-      f.certifiedOrPurportingAsTrueCopy
+      (f.certifiedAsTrueCopy ∨ f.purportsToBeCertifiedAsTrueCopy)
 
 structure DVASection8FurtherWarrantFacts where
   clerkIdentity : Nat
@@ -229,24 +229,30 @@ private def clerk713Fixture (identity : Nat) : DVASection1ClerkOfCourtFacts :=
     appointedUnderReferencedMagistratesCourtsActSection13 := True }
 
 example : DVASection7_4ARecordCertificationQualifies
-    { route := .clerk
+    { hearingIdentity := 10
+      recordIdentity := 11
+      route := .clerk
       clerkIdentity := 1
       clerkFacts := some (clerk713Fixture 1)
       recordRecordedElectronically := False
       transcriberIdentity := 0
       personWhoTranscribedIdentity := 0
-      certifiedAsTrueCopy := True } := by
+      certifiedAsTrueCopy := True
+      purportsToBeCertifiedAsTrueCopy := False } := by
   simp [DVASection7_4ARecordCertificationQualifies,clerk713Fixture,
     DVASection1ClerkOfCourtQualifies]
 
 example : DVASection7_4ARecordCertificationQualifies
-    { route := .electronicTranscriber
+    { hearingIdentity := 10
+      recordIdentity := 11
+      route := .electronicTranscriber
       clerkIdentity := 0
       clerkFacts := none
       recordRecordedElectronically := True
       transcriberIdentity := 2
       personWhoTranscribedIdentity := 2
-      certifiedAsTrueCopy := True } := by
+      certifiedAsTrueCopy := False
+      purportsToBeCertifiedAsTrueCopy := True } := by
   simp [DVASection7_4ARecordCertificationQualifies]
 
 example : ¬ DVASection7_4ARecordCertificationQualifies
@@ -256,7 +262,8 @@ example : ¬ DVASection7_4ARecordCertificationQualifies
       recordRecordedElectronically := True
       transcriberIdentity := 2
       personWhoTranscribedIdentity := 3
-      certifiedAsTrueCopy := True } := by
+      certifiedAsTrueCopy := True
+      purportsToBeCertifiedAsTrueCopy := False } := by
   simp [DVASection7_4ARecordCertificationQualifies]
 
 example : DVASection8FurtherWarrantDutySatisfied
