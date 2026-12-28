@@ -33,9 +33,8 @@ The prescribed application and notice manners remain opaque. No external court r
 
 ## Verification
 
-Implementation commits: `c3291a4e8b4471b3699837dea3928535a47f45e0`, `0994073d190092cf20d58b1d6120e24ea15f3ba0`.  
-Core integration commit: `649633bc44ae2c74e9150643b95a740e718d60de`.  
-Exact-head full CI is pending. Acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Implementation commits: `c3291a4e8b4471b3699837dea3928535a47f45e0`, `0994073d190092cf20d58b1d6120e24ea15f3ba0`, `812a0e5d26f98925b301576e3b28fe53eb0a3322`, and `89bfbd77cca7cf9f191846a5a8e7f2c88a3b25ef`. Core integration commit: `649633bc44ae2c74e9150643b95a740e718d60de`.  
+Exact-head full CI [52299325433](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299325433) passed at code head `89bfbd77cca7cf9f191846a5a8e7f2c88a3b25ef`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Primary source
 
