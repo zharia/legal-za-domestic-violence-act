@@ -634,4 +634,103 @@ example : ¬ DVASection4AClerkNotificationComplainantLinked
     s4CaptureComplainantEvidence,s4CaptureRelationship,
     s4CaptureDomesticViolence]
 
+
+/-!
+# DVA section 4A(4): clerk submission of the same monitoring application
+
+The clerk's submission duty is joined to the application captured under
+section 4A(9)(b). The same DVA-defined clerk and application identity must
+continue through the lifecycle; the statutory "as soon as is reasonably
+possible" standard remains the timing condition.
+-/
+
+structure DVASection4AClerkSubmissionApplicationLinkFacts where
+  submissionFacts : DVASection4AClerkSubmissionFacts
+  captureLifecycle : DVASection4ACaptureLifecycleFacts
+  submissionApplicationIdentity : Nat
+
+def DVASection4AClerkSubmissionApplicationLinked
+    (f : DVASection4AClerkSubmissionApplicationLinkFacts) : Prop :=
+  DVASection4AClerkSubmissionDutySatisfied f.submissionFacts ∧
+  f.submissionFacts.applicationReferredUnderSection4A2 ∧
+  f.submissionFacts.clerkIdentity =
+    f.captureLifecycle.captureClerkIdentity ∧
+  f.submissionApplicationIdentity =
+    f.captureLifecycle.applicationIdentity ∧
+  DVASection4ACaptureLifecycleCompliant f.captureLifecycle
+
+theorem dva_s4a_4_submission_binds_same_application_and_clerk
+    (f : DVASection4AClerkSubmissionApplicationLinkFacts)
+    (h : DVASection4AClerkSubmissionApplicationLinked f) :
+    f.submissionFacts.clerkIdentity =
+      f.captureLifecycle.captureClerkIdentity ∧
+    f.submissionApplicationIdentity =
+      f.captureLifecycle.applicationIdentity :=
+  ⟨h.2.2.1,h.2.2.2.1⟩
+
+theorem dva_s4a_4_submission_is_timely_for_same_application
+    (f : DVASection4AClerkSubmissionApplicationLinkFacts)
+    (h : DVASection4AClerkSubmissionApplicationLinked f) :
+    f.submissionFacts.applicationSubmittedToCourt ∧
+    f.submissionFacts.submittedAsSoonAsReasonablyPossible :=
+  (h.1).2.2.2 (h.2.1)
+
+private def s4aSubmissionLinkFixture :
+    DVASection4AClerkSubmissionApplicationLinkFacts :=
+  { submissionFacts := {
+      clerkIdentity := 50
+      clerkFacts := (s4CaptureConsumerFixture
+        .section4AMonitoringApplication 500).clerkFacts
+      applicationReferredUnderSection4A2 := True
+      applicationSubmittedToCourt := True
+      submittedAsSoonAsReasonablyPossible := True }
+    captureLifecycle := s4aCaptureLifecycleFixture
+    submissionApplicationIdentity := 500 }
+
+example : DVASection4AClerkSubmissionApplicationLinked
+    s4aSubmissionLinkFixture := by
+  simp [DVASection4AClerkSubmissionApplicationLinked,
+    DVASection4AClerkSubmissionDutySatisfied,
+    DVASection4ACaptureLifecycleCompliant,
+    DVASection4ACaptureUsesSameClerkAndRepository,
+    DVASection4AMonitoringApplicationLodgementQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s4aSubmissionLinkFixture,s4aCaptureLifecycleFixture,
+    s4CaptureConsumerFixture]
+
+example : ¬ DVASection4AClerkSubmissionApplicationLinked
+    { s4aSubmissionLinkFixture with
+      submissionApplicationIdentity := 999 } := by
+  simp [DVASection4AClerkSubmissionApplicationLinked,
+    DVASection4AClerkSubmissionDutySatisfied,
+    DVASection4ACaptureLifecycleCompliant,
+    DVASection4ACaptureUsesSameClerkAndRepository,
+    DVASection4AMonitoringApplicationLodgementQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s4aSubmissionLinkFixture,s4aCaptureLifecycleFixture,
+    s4CaptureConsumerFixture]
+
+example : ¬ DVASection4AClerkSubmissionApplicationLinked
+    { s4aSubmissionLinkFixture with
+      submissionFacts := {
+        s4aSubmissionLinkFixture.submissionFacts with
+        submittedAsSoonAsReasonablyPossible := False } } := by
+  simp [DVASection4AClerkSubmissionApplicationLinked,
+    DVASection4AClerkSubmissionDutySatisfied,
+    DVASection4ACaptureLifecycleCompliant,
+    DVASection4ACaptureUsesSameClerkAndRepository,
+    DVASection4AMonitoringApplicationLodgementQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s4aSubmissionLinkFixture,s4aCaptureLifecycleFixture,
+    s4CaptureConsumerFixture]
+
 end DomesticViolenceAct
