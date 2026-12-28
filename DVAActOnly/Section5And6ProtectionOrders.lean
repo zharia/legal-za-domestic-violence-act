@@ -1095,6 +1095,52 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1EconomicAbuseQualifies]
 
+
+/- Physical abuse's non-exhaustive "includes" route is also carried through
+the s 1 umbrella and respondent link into the s 5(2) interim-order gateway. -/
+private def s5s6PhysicalAbuseOpenRouteDomesticViolenceFacts :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .physicalAbuse
+    evidence := .physicalAbuse {
+      complainantIdentity := 20
+      mechanism := .otherIncluded
+      directedAtComplainant := False
+      substanceClass := none
+      substanceAdministrationWithoutConsent := False
+      otherConductFallsWithinPhysicalAbuseMeaning := True } }
+
+private def s5s6PhysicalAbuseOpenRouteRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6PhysicalAbuseOpenRouteDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6PhysicalAbuseOpenRouteRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6PhysicalAbuseOpenRouteRespondentDomesticViolenceLink,
+    s5s6PhysicalAbuseOpenRouteDomesticViolenceFacts,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies]
+
 private def s5s6ControllingBehaviourFacts :
     DVASection1ControllingBehaviourFacts :=
   { respondentIdentity := 10
