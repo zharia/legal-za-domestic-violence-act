@@ -50,6 +50,7 @@ import DVAActOnly.Section7EmergencyMonetaryRelief
 import DVAActOnly.Section7SharedResidenceHousingPayments
 import DVAActOnly.Section7ProhibitionRoutes
 import DVAActOnly.Section8WarrantLifecycle
+import DVAActOnly.Section8BreachResponse
 import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7AddressProtection
 import DVAActOnly.Section7OtherRemedies
@@ -1542,5 +1543,49 @@ theorem act_only_core_s8_3_affidavit_requires_further_warrant_for_same_parties
       f.furtherWarrantProtectionOrderIdentity = f.protectionOrderIdentity ∧
       f.baseFacts.furtherWarrantIssued :=
   dva_s8_3_affidavit_triggers_further_warrant_for_same_parties f h hTrigger
+
+
+theorem act_only_core_s8_5_requires_all_harm_assessment_factors
+    (f : DVASection8HarmAssessmentFacts)
+    (h : DVASection8HarmAssessmentComplete f) :
+    f.riskToSafetyHealthWellbeingOrPropertyDamageConsidered ∧
+      f.seriousnessOfAllegedBreachConsidered ∧
+      f.lengthOfTimeSinceAllegedBreachConsidered ∧
+      f.natureAndExtentOfPriorHarmInDomesticRelationshipConsidered :=
+  dva_s8_5_requires_all_four_harm_factors_to_be_considered f h
+
+theorem act_only_core_s8_4_b_reasonable_grounds_require_immediate_arrest
+    (f : DVASection8BreachResponseFacts)
+    (h : DVASection8BreachResponseCompliant f)
+    (hHandover : f.handoverFacts.warrantHandedToSAPSMember)
+    (hGrounds : f.reasonableGroundsToSuspectHarm) :
+    f.immediateArrestOccurred ∧
+      f.arrestedRespondentIdentity = f.handoverFacts.respondentIdentity ∧
+      f.arrestIsForSection17_1_aOffence :=
+  dva_s8_4_b_reasonable_grounds_require_immediate_arrest f h hHandover hGrounds
+
+theorem act_only_core_s8_4_c_insufficient_grounds_require_notice
+    (f : DVASection8BreachResponseFacts)
+    (h : DVASection8BreachResponseCompliant f)
+    (hHandover : f.handoverFacts.warrantHandedToSAPSMember)
+    (hInsufficient : f.insufficientGroundsForArrest) :
+    f.noticeFacts.noticeIssued ∧
+      DVASection8NoticeCompliant f.noticeFacts ∧
+      f.noticeFacts.memberIdentity = f.handoverFacts.memberIdentity ∧
+      f.noticeFacts.respondentIdentity =
+        f.handoverFacts.respondentIdentity ∧
+      f.noticeFacts.courtIdentity =
+        f.handoverFacts.warrantLifecycleFacts.authorisationFacts.courtIdentity :=
+  dva_s8_4_c_insufficient_grounds_require_immediate_notice f h hHandover hInsufficient
+
+theorem act_only_core_s8_6_requires_simultaneous_charge_right_explanation
+    (f : DVASection8BreachResponseFacts)
+    (h : DVASection8BreachResponseCompliant f)
+    (hHandover : f.handoverFacts.warrantHandedToSAPSMember)
+    (hApplicable : f.chargeRightsFacts.simultaneousChargeApplicable) :
+    f.chargeRightsFacts.memberInformedComplainantOfSimultaneousChargeRight ∧
+      f.chargeRightsFacts.memberExplainedHowToLaySimultaneousCharge :=
+  dva_s8_6_warrant_handover_triggers_charge_rights_explanation
+    f h hHandover hApplicable
 
 end DomesticViolenceAct
