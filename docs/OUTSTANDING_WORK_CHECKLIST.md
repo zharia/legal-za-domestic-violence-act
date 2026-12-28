@@ -4260,3 +4260,13 @@ Sources: `source/dva-section18a-clerk-directives-2026-12-28.md`; `source/dva-sec
 - [x] Regress omitted DPP, incomplete set evidence and DPP consultation after policy determination.
 
 Exact-head full CI [52337458977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52337458977) passed at `ef98b0d44fe3f4c48301949d76dda20a63fc60cb`. Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`.
+
+
+## A5 complainant — s 4(3) identity link — accepted 28 December 2026
+
+- [x] Expose the identity of the actual DVA-defined complainant separately from the primary complainant supporting the child-in-care extension.
+- [x] Compose s 4(3) on-behalf application/consent conditions with the DVA section 1 complainant predicate.
+- [x] Bind the application record to the actual complainant; for child-in-care route, bind to child identity.
+- [x] Add positive child-in-care and negative identity-mismatch regressions.
+
+Exact-head full CI [52338145063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338145063) passed at `085c3c1588e3a527db8d924cd252c17978df3dd7`. Source: `source/dva-section1-complainant-section4-3-identity-link-2026-12-28.md`.
