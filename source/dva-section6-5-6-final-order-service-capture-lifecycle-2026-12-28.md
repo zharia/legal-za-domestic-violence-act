@@ -24,4 +24,4 @@ Only DVA ss 6(5)–(6), the DVA section 1 clerk/capture/repository definitions, 
 
 ## Verification
 
-Code commits: `692ae87662ea54b41bfd067d4b8ae2cedaae1f8f` (new lifecycle module) and `f94638b77c774076c24d35018fc8ebf0ecfc1e39` (core integration). Exact-head full CI [52367258023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367258023) is queued; acceptance remains pending all gates, including executable model inventory.
+Code commits: `692ae87662ea54b41bfd067d4b8ae2cedaae1f8f` (new lifecycle module) and `f94638b77c774076c24d35018fc8ebf0ecfc1e39` (core integration). Exact-head full CI [52367258023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367258023) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
