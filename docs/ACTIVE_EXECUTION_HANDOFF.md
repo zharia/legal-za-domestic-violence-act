@@ -2139,3 +2139,8 @@ The final-order effect/duration predicate is now linked to the s 6(5)–(6) life
 ## Current continuation — DVA sections 6(1A)(b) and 6(2)(b)
 
 Further evidence directed and adduced under s 6(1A)(b) or s 6(2)(b) is now required to be considered and included in the proceedings record, bound to the corresponding final-order route and respondent identity. The s 6(1) route remains separate. Positive and negative regressions are present. Exact-head CI [52368314457](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52368314457) in progress. Source: `source/dva-section6-further-evidence-record-2026-12-28.md`.
+
+
+## Current continuation — DVA sections 6(1A)(b) and 6(2)(b), evidence identity refinement
+
+The further-evidence model now binds the respondent identity carried by the evidence record independently to the same respondent in the final-order facts. A route-specific theorem derives that, for s 6(1A) and s 6(2), adduced further evidence must have been directed, considered and included in the proceedings record; s 6(1) is excluded. A negative regression rejects a substituted evidence respondent. Code head `86e31e548484dca45ceb7f528240460904b96121`; exact-head full CI [52370593837](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52370593837) queued. Do not accept until all gates pass. Source: `source/dva-section6-further-evidence-record-2026-12-28.md`.
