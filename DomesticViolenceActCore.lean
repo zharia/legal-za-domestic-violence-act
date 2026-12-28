@@ -53,6 +53,7 @@ import DVAActOnly.Section8WarrantLifecycle
 import DVAActOnly.Section8BreachResponse
 import DVAActOnly.Section9WeaponSeizure
 import DVAActOnly.Section10Variation
+import DVAActOnly.Section11AttendancePublication
 import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7AddressProtection
 import DVAActOnly.Section7OtherRemedies
@@ -1724,5 +1725,21 @@ theorem act_only_core_s10_3_clerk_notice_requires_same_order_and_parties
         f.decisionFacts.proceedingsFacts.applicationFacts.respondentIdentity :=
   dva_s10_3_clerk_notice_is_for_same_order_and_both_parties
     f h hVariedOrSetAside
+
+
+theorem act_only_core_s11_attendance_limits_support_persons
+    (f : DVASection11AttendanceFacts)
+    (h : DVASection11AttendanceCompliant f)
+    (hSupport : f.attendanceClass = .supportPersonForComplainant) :
+    f.complainantSupportPersonsPresent ≤ 3 :=
+  dva_s11_support_for_complainant_is_limited_to_three f h hSupport
+
+theorem act_only_core_s11_publication_prohibits_direct_or_indirect_party_identification
+    (f : DVASection11IdentityPublicationFacts)
+    (h : DVASection11IdentityPublicationCompliant f)
+    (hPublished : f.publicationOccurs) :
+    ¬ f.informationMightDirectlyRevealPartyIdentity ∧
+      ¬ f.informationMightIndirectlyRevealPartyIdentity :=
+  h hPublished
 
 end DomesticViolenceAct
