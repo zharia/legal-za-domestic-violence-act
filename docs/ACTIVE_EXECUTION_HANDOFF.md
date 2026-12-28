@@ -2114,3 +2114,8 @@ The ordinary ten-day route and anticipated-date route are distinct. The anticipa
 ## Current continuation — DVA section 5(6)
 
 The interim-order effect model now composes s 5(2) issuance with same-order/same-respondent identity joins. Effectiveness is equivalent to issuance plus service on the respondent of notice of both existence and content; the effective date equals the service date. Positive and negative service/effectiveness regressions are present. Initial proof issues were corrected in code head `7ac058727db8c9abcb08a15f2a5e642a73c25a00`; exact-head CI pending. Source: `source/dva-section5-6-interim-order-effect-service-2026-12-28.md`.
+
+
+## Current continuation — DVA sections 5(7)–(8)
+
+The service-return lifecycle now composes the existing clerk duties with distinct respondent-service and complainant-service capture records. Both records and both clerk duties are bound to one DVA-defined clerk and repository; interim-order, warrant and complainant-chosen police-station identities remain continuous. Positive and negative regressions are present. Exact-head full CI [52365565604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52365565604) pending. Source: `source/dva-section5-7-8-service-return-lifecycle-2026-12-28.md`.
