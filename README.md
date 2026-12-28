@@ -20,7 +20,7 @@ The fourth category preserves the literal reference to section 5B(7); it is not 
 
 ### Source reconciliation finding — section 15(2)(d) cross-reference anomaly (28 December 2026)
 
-The same Act's s 5B(6)(a) concerns removal/disabling access, while s 5B(7) concerns the provider's 48-hour electronic notification to the respondent. Yet s 15(2)(d) refers to removal/disabling access to an electronic communication “contemplated in section 5B(7)”. This internal cross-reference mismatch is documented without silently changing the enacted reference or inferring legal effect.
+The same Act's s 5B(6)(a) concerns removal/disabling access, while s 5B(7) concerns the provider's 48-hour electronic notification to the respondent. Yet s 15(2)(d) refers to removal/disabling access to an electronic communication “contemplated in section 5B(7)”. The official Act 14 of 2021 Gazette text confirms that this mismatch is present in the primary amending Act itself, not introduced by consolidation transcription. The reference remains literal; its legal effect is not inferred.
 
 Detailed record: [section 15(2)(d) / section 5B cross-reference anomaly](source/section-15-2-d-s5b-cross-reference-anomaly-2026-12-28.md).
 
