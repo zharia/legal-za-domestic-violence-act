@@ -38,6 +38,7 @@ def main : IO Unit := do
   IO.println "Section 1 electronic identity number roles: origin OR destination"
   IO.println "Section 1 Minister: Cabinet member responsible for administration of justice"
   IO.println "Section 1 member of SAPS: membership under the referenced Act"
+  IO.println "Section 1 peace officer: qualification under the referenced Criminal Procedure Act definition (opaque)"
   IO.println "Section 1 capture: document stored in DVA repository using s 6A(3)(i) directive manner AND format (opaque)"
   IO.println "Section 1 medical practitioner: registration under the referenced Act"
   IO.println "Section 1 integrated electronic repository: DVA s 6A establishment AND domestic-violence protection-order purpose"
