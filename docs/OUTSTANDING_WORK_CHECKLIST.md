@@ -4626,3 +4626,14 @@ Code commit `ca6d7d34a86bd6b91144c9b4a1c39e923fd40bfa`; exact-head full CI [5238
 - [x] Exact-head full CI acceptance, including executable model inventory.
 
 Initial proof refinement exposed a reversed member-identity equality composition; corrected in code head `566be0b4fc9f3c4b9ff7666cbefdd85b75d95b64`. Exact-head full CI [52390481418](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52390481418) passed. Source: `source/dva-section1-member-of-saps-section8-consumer-link-2026-12-28.md`.
+
+
+## DVA section 1 health care personnel — s 18B(3) consumer — verification pending
+
+- [x] Compose s 18B(3) with the DVA seven-route functionary definition.
+- [x] Preserve the health-care-personnel route's two cumulative DVA conditions.
+- [x] Keep the "any other person" route distinct.
+- [x] Add positive/negative identity, designation and other-person regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Module `DVAActOnly/Section18BFunctionaryConsumer.lean`; core integration commit `036a23716a77fffe0fde71052b9110b6ee230935`; exact-head CI pending. Source: `source/dva-section1-health-care-personnel-section18b-consumer-link-2026-12-28.md`.
