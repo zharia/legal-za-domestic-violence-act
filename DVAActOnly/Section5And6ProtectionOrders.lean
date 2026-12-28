@@ -1198,6 +1198,69 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RelatedPersonAbuseRouteQualifies,
     DVASection1RelatedPersonEstablished]
 
+
+/- Child exposure is a distinct section 1 form: the child must be under 18,
+exposure intentionally caused, and the underlying domestic-violence event
+must be the same respondent/complainant event. This fixture carries it into
+the s 5(2) interim-order evidence gateway. -/
+private def s5s6ChildExposureDomesticViolenceFacts :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .exposingChildToDomesticViolence
+    evidence := .exposingChildToDomesticViolence {
+      respondentIdentity := 10
+      actorIdentity := 10
+      actorAttribution := .respondent
+      complainantIdentity := 20
+      childIdentity := 30
+      childAgeInYears := 12
+      underlyingDomesticViolenceEvent := {
+        eventIdentity := 40
+        respondentIdentity := 10
+        actorIdentity := 10
+        complainantIdentity := 20
+        form := .physicalAbuse
+        qualifiesAsDomesticViolenceUnderDVA := True }
+      exposureEvidence := {
+        childIdentity := 30
+        underlyingDomesticViolenceEventIdentity := 40
+        mode := .seeDomesticViolence
+        intentionallyCaused := True } } }
+
+private def s5s6ChildExposureRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6ChildExposureDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6ChildExposureRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6ChildExposureRespondentDomesticViolenceLink,
+    s5s6ChildExposureDomesticViolenceFacts,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1ChildExposureQualifies,
+    DVASection1ChildExposureUnderlyingEventLinked,
+    DVASection1RespondentAttributionQualifies,
+    DVASection1Child]
+
 private def s5s6ControllingBehaviourFacts :
     DVASection1ControllingBehaviourFacts :=
   { respondentIdentity := 10
