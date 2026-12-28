@@ -2218,3 +2218,8 @@ Added `DVAActOnly/Section18BFunctionaryConsumer.lean` and imported it into the A
 ## Current continuation — DVA section 1 Director-General → s 18A / s 19A
 
 Added `DVASection19ADirectorGeneralConsumer.lean` and integrated it into the Act-only core. The s 19A failure-report authority for s 18A directives is joined to the DVA-defined Director-General office already used by s 18A. The separately named responsible Directors-General under s 18B remain distinct. No incumbent identity or external appointment law is imported. Positive late-submission and negative wrong-authority regressions are included. Module `933e0123afb21f03551410253c4f42435c9df99b`; core integration `b80c2171d9efebba522c7e46fa155897b5f04e4f`; exact-head full CI [52391706416](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52391706416) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section1-director-general-s18a-s19a-consumer-link-2026-12-28.md`.
+
+
+## Current continuation — DVA section 1 peace officer/member of SAPS → s 18B(2)(d)
+
+Added `DVAActOnly/Section18BSceneAssistanceActorLink.lean` and integrated it into the Act-only core. The s 18B(2)(d) directive topic now distinguishes SAPS-member and peace-officer actor routes, each bound to the matching DVA section 1 qualification and actor identity. The external Police Service Act and Criminal Procedure Act qualification tests remain opaque. Positive both-route and negative wrong-identity/unqualified-officer regressions are included. Module `5d558d352d0e4cb743694c8953a5667bf59c573e`; core integration `d1a56544cf12ec6f5044692ebddf13f915ce4f3f`; exact-head full CI pending. Source: `source/dva-section1-peace-officer-saps-s18b-2d-consumer-link-2026-12-28.md`.
