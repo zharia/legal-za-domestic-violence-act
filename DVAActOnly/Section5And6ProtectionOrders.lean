@@ -166,6 +166,29 @@ theorem dva_s6_compliance_issues_final_order_when_duty_applies
     f.finalProtectionOrderIssued :=
   hCompliant hDuty
 
+structure DVASection6NoDisputePaperDecisionFacts where
+  respondentAppearsAndOpposesApplication : Prop
+  noDisputeOfFact : Prop
+  courtDecidesMatterOnPapers : Prop
+
+def DVASection6NoDisputePaperDecisionRouteQualifies
+    (f : DVASection6NoDisputePaperDecisionFacts) : Prop :=
+  f.respondentAppearsAndOpposesApplication ∧
+  f.noDisputeOfFact ∧
+  f.courtDecidesMatterOnPapers
+
+example : DVASection6NoDisputePaperDecisionRouteQualifies
+    { respondentAppearsAndOpposesApplication := True
+      noDisputeOfFact := True
+      courtDecidesMatterOnPapers := True } := by
+  simp [DVASection6NoDisputePaperDecisionRouteQualifies]
+
+example : ¬ DVASection6NoDisputePaperDecisionRouteQualifies
+    { respondentAppearsAndOpposesApplication := True
+      noDisputeOfFact := False
+      courtDecidesMatterOnPapers := True } := by
+  simp [DVASection6NoDisputePaperDecisionRouteQualifies]
+
 structure DVASection6DisputedFactExtensionFacts where
   respondentAppearsAndOpposesApplication : Prop
   disputeOfFactExists : Prop
