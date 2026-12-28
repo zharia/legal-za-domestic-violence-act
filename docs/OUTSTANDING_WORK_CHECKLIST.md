@@ -4212,3 +4212,9 @@ Implemented s 7(4A)(e), s 8(3), s 8(4)(d), s 9(2), s 9(4)(a), s 10(3) and s 13(1
 ## A5 close relationship — five-criterion model correction
 
 The prior DVA-only model incorrectly required six separate consideration propositions conjunctively. Corrected to five enacted criteria (paragraph (b) combined), evidence recorded separately, non-empty criterion selection and a court evaluative conclusion. The non-empty selection remains provisional under U-083; legal review of “with regard to the following criteria” and terminal “or” is outstanding. Shared/former-shared residence remains only in the s 1(1)(f) domestic-relationship route; related-person route does not acquire it. Source notes: `source/b1-primary-source-reconciliation-section-1-close-relationship-2026-12-24.md`, `source/section-1-close-relationship-definition-audit.md`. Exact-head full CI [52227809782](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227809782) passed at `80da50a78da224a1a2af8b9eab8ee598f556ef81`.
+
+## Current section 11–13 execution — 28 December 2026
+
+Section 11 attendance/publication, section 12 versioned jurisdiction and section 13 affected-recipient/peace-officer/fee-assistance refinements are integrated into the Act-only core. The latest exact-head full CI gate remains pending. Do not mark these increments accepted until whitespace, proof-hole, Lake, full Lean build and executable model inventory all pass.
+
+Source records: `source/dva-section11-attendance-publication-2026-12-28.md`; `source/dva-section12-jurisdiction-2026-12-28.md`; `source/dva-section13-service-and-fees-2026-12-28.md`.
