@@ -207,6 +207,39 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
 example : ¬ DVASection5BRemovalOrderTargetQualifies
     { protectionOrderIssued := True
       removalOrDisablingOrderIssued := True
+      removalOrderIssuedAtSameTimeAsProtectionOrder := False
+      orderedProviderIdentity := 800
+      orderedCommunicationIdentity := 600
+      communicationFacts := s5b6CommunicationFixture
+      providerFacts := s5b6DisclosureProviderFixture
+      providerUse := .usedToDisclose } := by
+  simp [DVASection5BRemovalOrderTargetQualifies,
+    s5b6CommunicationFixture,s5b6DisclosureProviderFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+example : ¬ DVASection5BRemovalOrderTargetQualifies
+    { protectionOrderIssued := True
+      removalOrDisablingOrderIssued := True
+      removalOrderIssuedAtSameTimeAsProtectionOrder := True
+      orderedProviderIdentity := 800
+      orderedCommunicationIdentity := 600
+      communicationFacts := s5b6CommunicationFixture
+      providerFacts :=
+        { s5b6DisclosureProviderFixture with
+          serviceFacts :=
+            { s5b6DisclosureProviderFixture.serviceFacts with serviceIdentity := 999 } }
+      providerUse := .usedToDisclose } := by
+  simp [DVASection5BRemovalOrderTargetQualifies,
+    s5b6CommunicationFixture,s5b6DisclosureProviderFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+example : ¬ DVASection5BRemovalOrderTargetQualifies
+    { protectionOrderIssued := True
+      removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       orderedProviderIdentity := 801
       orderedCommunicationIdentity := 600
