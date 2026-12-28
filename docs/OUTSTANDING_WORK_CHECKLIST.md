@@ -14,6 +14,12 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 The repository-capture theorem now projects the four required captured records separately from the qualified repository. Exact-head full CI [52288656126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288656126) passed at its code head.
 
+### Accepted section 7(7) other-remedy rules
+
+The DVA-only model rejects refusal merely because other legal remedies are available, while retaining distinct refusal targets and allowing other lawful grounds. When the court forms both statutory opinion elements under paragraph (b), it must keep the same protection-order provision in force for the court-determined limited period and afford the same party an opportunity to seek appropriate relief under the other law. The other-law reference remains opaque.
+
+Source: `source/dva-section7-other-remedies-2026-12-28.md`. Exact-head full CI [52291724798](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291724798) passed at `b47ccebf4ac342f482ca4c7d29acb282f317957f`.
+
 ### Accepted section 7(5)(a)–(b) address protection
 
 The DVA-only model enumerates physical, home, study and work addresses and contact details. Inclusion requires the nature-of-the-order-terms necessity exception. The discretionary directions route binds the same order, complainant and protected person, requires a DVA-defined court, and preserves safety, health and wellbeing as distinct endangerment interests. The protected person is linked to the DVA section 1 complainant or related-person definition. The child-specific s 7(5)(c) rule remains separate.

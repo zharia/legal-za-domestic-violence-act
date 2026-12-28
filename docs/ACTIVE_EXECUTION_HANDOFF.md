@@ -28,6 +28,12 @@ Source record: `source/dva-section6a-repository-governance-2026-12-28.md`.
 
 Verification: [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed all steps at `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`, including the executable model inventory. The earlier projection and fixture-unfolding failures are documented in `docs/COMPLETION_PROGRESS.md`.
 
+## Latest accepted increment — DVA section 7(7)
+
+`DVAActOnly/Section7OtherRemedies.lean` formalises the refusal bar and limited-period continuation duty. It distinguishes the protection-order refusal from refusal of a condition/other s 7 order; prohibits refusal merely because other remedies are available; and, once both opinion elements are formed, requires a court-determined limited-period order and opportunity for the same party to seek appropriate relief under other law. External law remains opaque.
+
+Source: `source/dva-section7-other-remedies-2026-12-28.md`. Exact-head full CI [52291724798](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291724798) passed at `b47ccebf4ac342f482ca4c7d29acb282f317957f`; source-note CI [52291748310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291748310) also passed.
+
 ## Latest accepted increment — DVA section 7(5)(a)–(b)
 
 `DVAActOnly/Section7AddressProtection.lean` formalises default omission of physical, home, study and work addresses and contact details, subject to the nature-of-the-order-terms necessity exception. The discretionary directions power is linked to the same order, complainant and protected person, a DVA-defined court and at least one statutory endangerment interest. The complainant/related-person route consumes the DVA section 1 definition. Section 7(5)(c)'s child-specific prohibition remains separate.

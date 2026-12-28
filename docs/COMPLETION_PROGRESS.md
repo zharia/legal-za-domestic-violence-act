@@ -1,3 +1,15 @@
+## 28 December 2026 — section 7(7) exact-head acceptance
+
+Added `DVAActOnly/Section7OtherRemedies.lean` and integrated it into `DomesticViolenceActCore.lean`.
+
+Paragraph (a) distinguishes refusal to issue a protection order from refusal to impose a condition or make another competent section 7 order. It rejects refusal merely because other legal remedies are available while preserving refusal on other grounds.
+
+Paragraph (b) is modelled as a conditional mandatory duty. When the court forms both opinion elements (the matter should be dealt with further under another relevant law, and doing so is in the interests of justice), it must order the same protection-order provision to remain in force for a court-determined limited period and afford the same party an opportunity to seek appropriate relief under that law. Protection-order/provision, limited-period and party identities are linked. External law remains opaque.
+
+Source record: `source/dva-section7-other-remedies-2026-12-28.md`.
+
+Exact-head full CI [52291724798](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291724798) passed at code head `b47ccebf4ac342f482ca4c7d29acb282f317957f`. The source-note commit passed full CI in [52291748310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291748310). Whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory passed.
+
 ## 28 December 2026 — section 7(5)(a)–(b) exact-head acceptance
 
 Added `DVAActOnly/Section7AddressProtection.lean` and integrated it into `DomesticViolenceActCore.lean`.

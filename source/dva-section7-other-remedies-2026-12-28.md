@@ -43,7 +43,7 @@ No external statute, maintenance procedure, remedy, form, tariff or administrati
 
 Implementation commits: `8e28d6c4d9b71c3c154baeab3cf7a20dc334fb7d`, `9ebe0c20e015ac64c5a12ade82eaf6dd4d6eebc4`.  
 Core integration commit: `b47ccebf4ac342f482ca4c7d29acb282f317957f`.  
-Exact-head full CI is pending. Acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Exact-head full CI [52291724798](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291724798) passed, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The source-note commit passed full CI in [52291748310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291748310).
 
 ## Primary source
 

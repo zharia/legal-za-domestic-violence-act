@@ -10,6 +10,19 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest accepted execution increment — DVA section 7(7) other-remedy rules (28 December 2026)
+
+Added `DVAActOnly/Section7OtherRemedies.lean` and integrated it into `DomesticViolenceActCore.lean`.
+
+- **s 7(7)(a):** separately tracks refusal to issue a protection order and refusal to impose a condition or make another order competent under section 7. A refusal merely because other legal remedies are available is prohibited; refusal on other grounds remains distinct.
+- **s 7(7)(b):** when the court forms both statutory opinion elements (further dealing under other relevant law, and interests of justice), the court must order the same protection-order provision to remain in force for a court-determined limited period.
+- The period identity, protection-order/provision identity and party receiving the opportunity are linked. The party concerned must receive the opportunity to seek appropriate relief under the other law.
+- External laws and the content of other remedies remain opaque DVA cross-references.
+
+Source record: [Section 7(7) other-remedy duties](source/dva-section7-other-remedies-2026-12-28.md).
+
+**Accepted:** exact-head full CI [52291724798](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291724798) passed at code head `b47ccebf4ac342f482ca4c7d29acb282f317957f`. The source-note commit also passed full CI in [52291748310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291748310).
+
 ### Latest accepted execution increment — DVA section 7(5)(a)–(b) address protection (28 December 2026)
 
 Added `DVAActOnly/Section7AddressProtection.lean` and integrated it into `DomesticViolenceActCore.lean`.
