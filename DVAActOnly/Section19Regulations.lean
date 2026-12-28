@@ -39,29 +39,35 @@ inductive DVASection19LegalAidRecipient
 def dvaSection19LegalAidRecipients : List DVASection19LegalAidRecipient :=
   [ .complainant,.respondent,.personWithDisability,.olderPerson,.child ]
 
-/-- The child-recipient branch in section 19(1)(c), using only the
-DVA's own section 1 age definition. This models the statutory beneficiary
-class in the regulation-making provision; it does not model legal-aid rules
-or any regulation. -/
-structure DVASection19LegalAidChildRecipientFacts where
-  ageInYears : Nat
-  childRecipientCovered : Prop
-
-def DVASection19LegalAidChildRecipientQualifies
-    (f : DVASection19LegalAidChildRecipientFacts) : Prop :=
-  DVASection1Child f.ageInYears ∧ f.childRecipientCovered
-
-theorem dva_s19_1_c_child_recipient_uses_DVA_child_definition
-    (f : DVASection19LegalAidChildRecipientFacts)
-    (h : DVASection19LegalAidChildRecipientQualifies f) :
-    DVASection1Child f.ageInYears :=
-  h.1
-
 structure DVASection19LegalAidProvisionFacts where
   recipientCovered : DVASection19LegalAidRecipient → Prop
   appropriateCasesOnly : Prop
   consultedLegalAidSouthAfrica : Prop
   assistsWithApplicationForProtectionOrder : Prop
+
+/-- Evidence for the child branch in section 19(1)(c). The age evidence is
+bound to the same recipient identity; the recipient class itself is taken
+from the DVA legal-aid subject facts. No external legal-aid rule is imported. -/
+structure DVASection19LegalAidChildRecipientEvidence where
+  ageInYears : Nat
+  recipientIdentity : Nat
+  ageEvidenceRecipientIdentity : Nat
+
+def DVASection19LegalAidChildRecipientQualifies
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidChildRecipientEvidence) : Prop :=
+  f.recipientCovered .child ∧
+  DVASection1Child e.ageInYears ∧
+  e.ageEvidenceRecipientIdentity = e.recipientIdentity
+
+theorem dva_s19_1_c_child_recipient_uses_DVA_child_definition_and_same_identity
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidChildRecipientEvidence)
+    (h : DVASection19LegalAidChildRecipientQualifies f e) :
+    DVASection1Child e.ageInYears ∧
+      e.ageEvidenceRecipientIdentity = e.recipientIdentity :=
+  ⟨h.2.1, h.2.2⟩
+
 
 def DVASection19LegalAidProvisionCompliant
     (f : DVASection19LegalAidProvisionFacts) : Prop :=
@@ -225,19 +231,46 @@ example : ¬ DVASection19LegalAidProvisionCompliant
   simp [DVASection19LegalAidProvisionCompliant]
 
 example : DVASection19LegalAidChildRecipientQualifies
+    { recipientCovered := fun recipient => recipient = .child
+      appropriateCasesOnly := True
+      consultedLegalAidSouthAfrica := True
+      assistsWithApplicationForProtectionOrder := True }
     { ageInYears := 17
-      childRecipientCovered := True } := by
-  exact ⟨by change 17 < 18; decide, True.intro⟩
-
-example : ¬ DVASection19LegalAidChildRecipientQualifies
-    { ageInYears := 18
-      childRecipientCovered := True } := by
+      recipientIdentity := 71
+      ageEvidenceRecipientIdentity := 71 } := by
   simp [DVASection19LegalAidChildRecipientQualifies,
     DVASection1Child]
 
 example : ¬ DVASection19LegalAidChildRecipientQualifies
+    { recipientCovered := fun recipient => recipient = .child
+      appropriateCasesOnly := True
+      consultedLegalAidSouthAfrica := True
+      assistsWithApplicationForProtectionOrder := True }
+    { ageInYears := 18
+      recipientIdentity := 71
+      ageEvidenceRecipientIdentity := 71 } := by
+  simp [DVASection19LegalAidChildRecipientQualifies,
+    DVASection1Child]
+
+example : ¬ DVASection19LegalAidChildRecipientQualifies
+    { recipientCovered := fun recipient => recipient = .child
+      appropriateCasesOnly := True
+      consultedLegalAidSouthAfrica := True
+      assistsWithApplicationForProtectionOrder := True }
     { ageInYears := 17
-      childRecipientCovered := False } := by
+      recipientIdentity := 71
+      ageEvidenceRecipientIdentity := 72 } := by
+  simp [DVASection19LegalAidChildRecipientQualifies,
+    DVASection1Child]
+
+example : ¬ DVASection19LegalAidChildRecipientQualifies
+    { recipientCovered := fun _ => False
+      appropriateCasesOnly := True
+      consultedLegalAidSouthAfrica := True
+      assistsWithApplicationForProtectionOrder := True }
+    { ageInYears := 17
+      recipientIdentity := 71
+      ageEvidenceRecipientIdentity := 71 } := by
   simp [DVASection19LegalAidChildRecipientQualifies,
     DVASection1Child]
 
