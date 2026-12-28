@@ -111,6 +111,48 @@ theorem dva_s4_1_b_lodgement_keeps_same_application_and_destination
   exact ⟨hSameApplication,hDestination⟩
 
 /-!
+# DVA section 4(7)(b): clerk submission of the lodged application
+
+The clerk's immediate submission duty is composed with the same application
+that passed the s 4(1)(b) lodgement/jurisdiction gateway. The submission
+record must name the same application and court, and all supporting
+affidavits in the application record must be forwarded.
+-/
+
+structure DVASection4ClerkSubmissionApplicationLinkFacts where
+  lodgementLink : DVASection4ApplicationLodgementDefinitionLinkFacts
+  submissionFacts : DVASection4ClerkSubmissionFacts
+  submissionApplicationIdentity : Nat
+  submissionCourtIdentity : Nat
+
+def DVASection4ClerkSubmissionApplicationLinked
+    (f : DVASection4ClerkSubmissionApplicationLinkFacts) : Prop :=
+  DVASection4ApplicationLodgementDefinitionLinked f.lodgementLink ∧
+  DVASection4ClerkSubmissionDutySatisfied f.submissionFacts ∧
+  f.submissionFacts.applicationReferredUnderSection4_1_b_i ∧
+  f.submissionApplicationIdentity = f.lodgementLink.applicationIdentity ∧
+  f.submissionCourtIdentity =
+    f.lodgementLink.destinationCourtIdentity
+
+theorem dva_s4_7_b_submission_binds_same_application_and_court
+    (f : DVASection4ClerkSubmissionApplicationLinkFacts)
+    (h : DVASection4ClerkSubmissionApplicationLinked f) :
+    f.submissionApplicationIdentity = f.lodgementLink.applicationIdentity ∧
+    f.submissionCourtIdentity =
+      f.lodgementLink.destinationCourtIdentity :=
+  ⟨h.2.2.2.1,h.2.2.2.2⟩
+
+theorem dva_s4_7_b_submission_is_immediate_and_includes_supporting_affidavits
+    (f : DVASection4ClerkSubmissionApplicationLinkFacts)
+    (h : DVASection4ClerkSubmissionApplicationLinked f) :
+    f.submissionFacts.applicationSubmittedToCourt ∧
+    f.submissionFacts.applicationSubmittedImmediately ∧
+    (∀ affidavit,
+      affidavit ∈ f.submissionFacts.supportingAffidavitIdentities →
+        affidavit ∈ f.submissionFacts.submittedSupportingAffidavitIdentities) :=
+  h.2.1.2 h.2.2.1
+
+/-!
 # DVA section 4(5): consideration outside ordinary court hours
 
 This is an eligibility power, not a duty to hear every application outside
@@ -819,6 +861,105 @@ example : ¬ DVASection4ApplicationLodgementDefinitionLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4LodgementLinkBase,section4JurisdictionFacts,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
+
+
+private def section4ClerkSubmissionFixture :
+    DVASection4ClerkSubmissionFacts :=
+  { clerkIdentity := 50
+    clerkFacts := {
+      personIdentity := 50
+      role := .clerk
+      appointedUnderReferencedMagistratesCourtsActSection13 := True }
+    applicationReferredUnderSection4_1_b_i := True
+    applicationSubmittedToCourt := True
+    applicationSubmittedImmediately := True
+    supportingAffidavitIdentities := [201,202]
+    submittedSupportingAffidavitIdentities := [201,202] }
+
+private def section4ClerkSubmissionLink :
+    DVASection4ClerkSubmissionApplicationLinkFacts :=
+  { lodgementLink := section4LodgementLinkBase .electronically
+    submissionFacts := section4ClerkSubmissionFixture
+    submissionApplicationIdentity := 100
+    submissionCourtIdentity := 70 }
+
+example : DVASection4ClerkSubmissionApplicationLinked
+    section4ClerkSubmissionLink := by
+  simp [DVASection4ClerkSubmissionApplicationLinked,
+    DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection4ClerkSubmissionDutySatisfied,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ClerkOfCourtQualifies,
+    section4ClerkSubmissionLink,section4ClerkSubmissionFixture,
+    section4LodgementLinkBase,section4JurisdictionFacts,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
+example : ¬ DVASection4ClerkSubmissionApplicationLinked
+    { section4ClerkSubmissionLink with
+      submissionApplicationIdentity := 999 } := by
+  simp [DVASection4ClerkSubmissionApplicationLinked,
+    DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection4ClerkSubmissionDutySatisfied,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ClerkOfCourtQualifies,
+    section4ClerkSubmissionLink,section4ClerkSubmissionFixture,
+    section4LodgementLinkBase,section4JurisdictionFacts,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
+example : ¬ DVASection4ClerkSubmissionApplicationLinked
+    { section4ClerkSubmissionLink with
+      submissionCourtIdentity := 999 } := by
+  simp [DVASection4ClerkSubmissionApplicationLinked,
+    DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection4ClerkSubmissionDutySatisfied,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ClerkOfCourtQualifies,
+    section4ClerkSubmissionLink,section4ClerkSubmissionFixture,
     section4LodgementLinkBase,section4JurisdictionFacts,
     section4ChildInCareEvidence,section4PrimaryComplainant,
     section4ComplainantRelationship,section4ComplainantDV]
