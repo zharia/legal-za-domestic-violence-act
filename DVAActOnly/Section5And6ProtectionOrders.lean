@@ -1051,6 +1051,50 @@ private theorem s5s6DomesticViolenceQualifies :
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     s5s6DomesticViolenceFacts,DVASection1CoerciveBehaviourQualifies]
 
+
+/- Economic abuse's open-ended "includes" route is carried through the
+section 1 umbrella and respondent link into the s 5(2) interim-order
+prima-facie evidence gateway. -/
+private def s5s6EconomicOpenRouteDomesticViolenceFacts :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .economicAbuse
+    evidence := .economicAbuse
+      (.otherIncluded {
+        complainantIdentity := 20
+        otherConductFallsWithinEconomicAbuseMeaning := True }) }
+
+private def s5s6EconomicOpenRouteRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6EconomicOpenRouteDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6EconomicOpenRouteRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6EconomicOpenRouteRespondentDomesticViolenceLink,
+    s5s6EconomicOpenRouteDomesticViolenceFacts,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1EconomicAbuseQualifies]
+
 private def s5s6ControllingBehaviourFacts :
     DVASection1ControllingBehaviourFacts :=
   { respondentIdentity := 10
