@@ -10292,3 +10292,8 @@ Added `DVAActOnly/Capture.lean`. It models the definition as document storage in
 ## DVA s 1(1) care giver — accepted with functionary/s 2A integration — 28 December 2026
 
 The DVA-only model preserves the strict age threshold (older than 18), the child/person-with-disability/older-person recipient classes, and the alternative daily-needs responsibility OR substantial-contact routes. Recipient identity is bound to the DVA qualification evidence. The functionary branch and s 2A reporting helper now consume the typed care-giver record and reject person-identity mismatch. Exact-head full CI [52193812557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52193812557) passed at `8530ceb03aefb0284bdda952318436147ef74632`.
+
+
+## DVA s 1(1) clerk of the court — integrated and CI-accepted — 28 December 2026
+
+Added `DVAActOnly/ClerkOfCourt.lean`. It preserves the clerk and expressly included assistant-clerk roles; both require appointment under the section 13 provision named by the DVA. The appointment qualification remains opaque and no Magistrates' Courts Act content is imported. Exact-head full CI [52194164712](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52194164712) passed at `6e4b4d21a0edc1b846e3a224acc496e3cb9d15f8`. A fresh DVA-only consumer identity-link audit remains outstanding.
