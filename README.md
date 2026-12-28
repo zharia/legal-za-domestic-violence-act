@@ -10,7 +10,7 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
-### Latest execution increment — section 1 A5 scope correction and s 2A(1) Minister link
+### Latest execution increment — child A5 audit and emergency-maintenance beneficiary boundary
 
 The section 1 definition-to-operative-use audit has been reopened under the binding Act-only scope. The historical 52-term candidate matrix contained legacy consumer references to regulations, prescribed forms, directives, National Instructions, Legal Aid and external instruments. Those references do not count as DVA formalisation. The matrix now carries an explicit scope warning; its “this Act” entry treats the literal regulations cross-reference as an opaque symbol only.
 
@@ -20,7 +20,7 @@ The 52-term active denominator and per-term scope status are recorded in `source
 
 **Accepted verification:** exact-head CI [52214835334](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214835334) passed at code head `64272c6a1b24b022c25fd50d845419243e6cb862` after retrying an initial installer HTTP 503. The negative identity regression had been corrected.
 
-**Next:** source-check the remaining DVA “Minister” candidate consumers in ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2), excluding all external tariff, regulation, directive and other-instrument work. Then continue the 52-term A5 audit in enacted order.
+**Next:** complete the source-first audit of the section 1 “child” definition across in-scope DVA provisions. Exclude s 18B directive content and s 19(1)(c) Legal Aid material. Then proceed to the next unresolved section 1 definition in enacted order.
 
 ### A5 accepted increment — capture, care giver and section 4 child applications
 
@@ -40,7 +40,7 @@ The parent/parental-responsibility domestic-relationship route now binds the sam
 
 Exact-head full CI [52219483645](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52219483645) passed at code head `389c5f9eeb421f7fa2ba8f3551fc5b661f358e9b`.
 
-Child A5 remains partial for s 18B child-topic class references and any further consumers identified by the source-first audit.
+Child A5 remains partial pending the full in-scope consumer inventory. Directive content under s 18B and Legal Aid under s 19(1)(c) are excluded.
 
 ### A5 child-consumer tranche — sections 4, 5(1A) and 7
 
@@ -50,7 +50,11 @@ The s 5(1A) model preserves court discretion and treats Family Advocate and desi
 
 Exact-head full CI passed: [s 5 run 52217572453](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52217572453) and [s 7 run 52217987472](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52217987472).
 
-Child A5 remains partial. The s 1 complainant/child-in-care extension, parental-responsibility relationship identity, s 18B child-topic references and complete source-first consumer audit remain open.
+Child A5 remains partial. The s 1 complainant/child-in-care extension, parental-responsibility relationship identity and s 7(4) beneficiary projection are now represented. The complete in-scope source-first consumer audit remains open; s 18B directive content and s 19(1)(c) Legal Aid material are excluded.
+
+### Child A5 — emergency-maintenance beneficiary age projection
+
+The section 1 emergency-maintenance beneficiary route now explicitly projects the child class to DVA child evidence and the under-18 threshold. Age 18 is rejected. Code head `24e26ebb8318645753d3db2a08ee452ec505e110`; exact-head full CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) pending.
 
 ### Section 1 “Minister” consumer tranche — verification pending
 
