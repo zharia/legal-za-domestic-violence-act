@@ -142,3 +142,30 @@ This identity token is a model correlation only. The broader section 4A applicat
 ## Section 4A(10) execution-to-notice/residence join — 23 December 2026
 
 The execution model now binds the member's execution record to both the issued notice and the qualifying joint residence in that notice. The new optional notice/residence correlation IDs are required when a visit/entry is directed. The wrapper composes the existing same-qualified-member link and the s 4A(5)–(6) residence-definition link. Positive and mismatched-notice/residence regressions passed exact-head CI [51414443607](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51414443607), code head `d9d3f6b4a82aeb259bedf46ac45d31e067cd4312`. Detailed note: `source/section-4a-execution-notice-residence-continuity-2026-12-23.md`.
+
+
+## 6. Act-only formalisation coverage map — 29 December 2026
+
+The complete section 4A lifecycle is now represented in the Act-only Lean core. This map records where each enacted subsection is formalised; it does not incorporate prescribed forms, regulations, National Instructions or external SAPS Act content.
+
+| DVA s 4A | Act-only module / integration | Main structural conditions |
+|---|---|---|
+| (1) | `DVAActOnly/Section4AApplicationWindow.lean`; `Section4AResidenceDefinitionLink.lean` | Three distinct application windows; simultaneous route bound to same s 4(1) application; pre-final route excludes interim-order issuance/finalisation/discharge; order-in-force route retains prescribed form/manner. All retain same complainant/respondent/joint-residence link. |
+| (2) | `DVAActOnly/Section4Applications.lean`; `ClerkConsumers.lean`; s 4A capture/lodgement links in `Section4CaptureLifecycle.lean` | Clerk/electronic filing routes and same application/jurisdiction/lodgement identity. |
+| (3) | `DVAActOnly/Section4ASupportingAffidavits.lean` | Optional affidavits; each accompanying affidavit bound to same application and affiant knowledge. |
+| (4) | `DVAActOnly/Section4CaptureLifecycle.lean` | Clerk referral/submission duty and same application link to repository capture. |
+| (5) | `DVAActOnly/Section4AConsideration.lean` | Prompt court consideration of the submitted application; optional additional evidence; considered evidence forms part of proceedings record. |
+| (6) | `DVAActOnly/Section4AIssuanceLifecycle.lean`; `Section4AResidenceDefinitionLink.lean` | Threshold linked to same considered application and court; oath/affirmation, additional-evidence consideration and both reasonable-grounds findings remain conjunctive; issuance discretionary. |
+| (7) | `DVAActOnly/Section4A7MonitoringDirections.lean` | Electronic contact, private joint-residence visits and conditional private entry; same notice/parties/residence/member; station-command, area, period and conditions; force limited to reasonable necessity. |
+| (8) | `DVAActOnly/Section4A8NoticeService.lean` | Same notice served on station commander and respondent in prescribed manner; Annexure withheld from respondent. |
+| (9)(a) | `DVAActOnly/Section4CaptureLifecycle.lean` | Clerk notification to same DVA complainant; notice/service-return notifications linked to captured notice and return; certified-copy forwarding. |
+| (9)(b) | `DVAActOnly/Section4CaptureLifecycle.lean` | Same-clerk/repository capture of application, notice, respondent/station-commander returns and other prescribed information. |
+| (10) | `DVAActOnly/Section4A10Execution.lean` | Prescribed execution applies only to (7)(b) visits and (7)(c) entry, not (7)(a) electronic contact; same notice and assigned member. |
+| (11) | `DVAActOnly/Section4A11ExpiryReport.lean` | At-expiry report with prescribed information, filed with qualified clerk in prescribed manner by same station commander or delegate. |
+| (12) | `DVAActOnly/Section4A12NationalInstructions.lean` | National Commissioner, consultation with DVA s 1 Director-General, necessity-conditioned instructions for s 4A under s 18(3), linked to the existing s 18(3) issuance model. |
+
+### Exact-head verification
+
+The latest section 4A(12) integration head `21f66db9aa26bb9edf65544e6cba0ed3e8203389` passed the complete CI workflow [52410819727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410819727): whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. This run included the earlier section 4A(1), (3), (5)–(8), (10) and (11) increments and the existing (2), (4) and (9) links.
+
+**Status:** section 4A's Act-only lifecycle formalisation is complete at this bounded statutory layer. The wider DVA formalisation, A5 definition-consumer audit and source/version reconciliation remain open.
