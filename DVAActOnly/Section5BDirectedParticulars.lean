@@ -53,10 +53,47 @@ structure DVASection5BCapabilityAssessment where
   canDisableLinkAccess : Bool
   deriving DecidableEq, Repr
 
-structure DVASection5BDirectedParticularsFacts where
+/-- Section 5B(1) gateway: a section 4 protection-order application,
+an electronic communication used to commit domestic violence, necessity to
+determine whether it was disclosed by the respondent, and a DVA-defined
+provider believed able to furnish the particulars. -/
+structure DVASection5BDirectionGatewayFacts where
+  section4ProtectionOrderApplicationMade : Prop
+  communicationFacts : DVASection1ElectronicCommunicationFacts
+  communicationUsedToCommitDomesticViolence : Prop
+  necessaryToDetermineWhetherDisclosedByRespondent : Prop
   directedProviderFacts : DVASection1ElectronicCommunicationsServiceProviderFacts
   directedProviderBelievedAbleToFurnishParticulars : Prop
-  communicationFacts : DVASection1ElectronicCommunicationFacts
+
+def DVASection5BDirectionGatewayQualifies
+    (f : DVASection5BDirectionGatewayFacts) : Prop :=
+  f.section4ProtectionOrderApplicationMade ∧
+  DVASection1ElectronicCommunicationQualifies f.communicationFacts ∧
+  f.communicationUsedToCommitDomesticViolence ∧
+  f.necessaryToDetermineWhetherDisclosedByRespondent ∧
+  DVASection1ElectronicCommunicationsServiceProviderQualifies f.directedProviderFacts ∧
+  f.directedProviderBelievedAbleToFurnishParticulars
+
+theorem dva_s5b_gateway_requires_section4_application
+    (f : DVASection5BDirectionGatewayFacts)
+    (h : DVASection5BDirectionGatewayQualifies f) :
+    f.section4ProtectionOrderApplicationMade :=
+  h.1
+
+theorem dva_s5b_gateway_requires_communication_used_to_commit_domestic_violence
+    (f : DVASection5BDirectionGatewayFacts)
+    (h : DVASection5BDirectionGatewayQualifies f) :
+    f.communicationUsedToCommitDomesticViolence :=
+  h.2.2.1
+
+theorem dva_s5b_gateway_requires_necessity_to_determine_disclosure_by_respondent
+    (f : DVASection5BDirectionGatewayFacts)
+    (h : DVASection5BDirectionGatewayQualifies f) :
+    f.necessaryToDetermineWhetherDisclosedByRespondent :=
+  h.2.2.2.1
+
+structure DVASection5BDirectedParticularsFacts where
+  directionGateway : DVASection5BDirectionGatewayFacts
   originatingIdentityNumber : DVASection1ElectronicCommunicationsIdentityNumberFacts
   assignedPerson : DVASection5BAssignedPersonFacts
   complainantIdentityNumber : DVASection5BComplainantIdentityNumberFacts
@@ -75,10 +112,7 @@ structure DVASection5BDirectedParticularsFacts where
 
 def DVASection5BDirectedParticularsQualify
     (f : DVASection5BDirectedParticularsFacts) : Prop :=
-  DVASection1ElectronicCommunicationsServiceProviderQualifies
-    f.directedProviderFacts ∧
-  f.directedProviderBelievedAbleToFurnishParticulars ∧
-  DVASection1ElectronicCommunicationQualifies f.communicationFacts ∧
+  DVASection5BDirectionGatewayQualifies f.directionGateway ∧
   f.originatingIdentityNumber.role = .origin ∧
   f.assignedPerson.assignedTechnicalIdentityLabel =
     f.originatingIdentityNumber.technicalIdentificationLabel ∧
@@ -88,14 +122,14 @@ theorem dva_s5b_particulars_require_DVA_service_provider
     (f : DVASection5BDirectedParticularsFacts)
     (h : DVASection5BDirectedParticularsQualify f) :
     DVASection1ElectronicCommunicationsServiceProviderQualifies
-      f.directedProviderFacts :=
-  h.1
+      f.directionGateway.directedProviderFacts :=
+  h.1.2.2.2.2.1
 
 theorem dva_s5b_particulars_require_provider_believed_able
     (f : DVASection5BDirectedParticularsFacts)
     (h : DVASection5BDirectedParticularsQualify f) :
-    f.directedProviderBelievedAbleToFurnishParticulars :=
-  h.2.1
+    f.directionGateway.directedProviderBelievedAbleToFurnishParticulars :=
+  h.1.2.2.2.2.2
 
 theorem dva_s5b_particulars_bind_origin_number_to_assigned_person
     (f : DVASection5BDirectedParticularsFacts)
@@ -146,9 +180,13 @@ private def s5bCommunicationFixture :
 
 private def s5bParticularsFixture :
     DVASection5BDirectedParticularsFacts :=
-  { directedProviderFacts := s5bProviderFixture
-    directedProviderBelievedAbleToFurnishParticulars := True
-    communicationFacts := s5bCommunicationFixture
+  { directionGateway :=
+      { section4ProtectionOrderApplicationMade := True
+        communicationFacts := s5bCommunicationFixture
+        communicationUsedToCommitDomesticViolence := True
+        necessaryToDetermineWhetherDisclosedByRespondent := True
+        directedProviderFacts := s5bProviderFixture
+        directedProviderBelievedAbleToFurnishParticulars := True }
     originatingIdentityNumber := { technicalIdentificationLabel := "origin-77", role := .origin }
     assignedPerson :=
       { personIdentity := 30
