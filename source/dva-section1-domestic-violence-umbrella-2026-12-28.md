@@ -32,4 +32,4 @@ The sixteen underlying modules retain their own positive, negative and boundary 
 
 ## Verification
 
-Code commits: `b873d4b7157b47d4c9b0ea166aa39a9da2efcc0b` (typed union and composition), `3f7be34656d5099a89d9ac07643e7645cce760e9` (core import and exported theorems). Exact-head full CI [52210183112](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52210183112) was queued when this record was written. No acceptance is claimed until the exact-head full build and executable model inventory pass.
+Code commits: `b873d4b7157b47d4c9b0ea166aa39a9da2efcc0b` (typed union and composition), `3f7be34656d5099a89d9ac07643e7645cce760e9` (core import and exported theorems). Exact-head full CI [52210318016](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52210318016) passed at code head `eaec8f53011d084ed00d61ebc5f7022b3724eba2`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
