@@ -3721,7 +3721,7 @@ The corrected run [52409140384](https://github.com/zharia/legal-za-domestic-viol
 
 Added `DVAActOnly/Section4A7MonitoringDirections.lean` and integrated it into `DomesticViolenceActCore.lean`. The model separates electronic contact, regular private joint-residence visits and conditional private entry. It binds each action to the same notice, complainant, respondent, joint residence and assigned member; requires the station commander to be qualified and assigned to the police station servicing the complainant's residence area; requires a DVA-qualified SAPS member under that command; and preserves the specified period/conditions. Entry is conditional on prevention from seeing the complainant; force is conditional on resistance and limited to reasonable necessity. Annexure/electronic-service details and external SAPS qualifications remain opaque. Subsection (10) execution is kept separate.
 
-Source: `source/dva-section4a-7-monitoring-directions-2026-12-29.md`. Integration head `de6a81c26cbecadaba2724ba116647cfe2160006`; exact-head full CI [52409707807](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409707807) is running. Not yet accepted.
+Source: `source/dva-section4a-7-monitoring-directions-2026-12-29.md`. The corrected integrated code head `0ef21d6494b0c4eef9a4e031c02360f20a34ccab` passed exact-head full CI [52410339226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410339226), including executable model inventory. Accepted.
 
 
 ### Section 4A(7) verification repair and section 4A(8) service increment
@@ -3741,3 +3741,10 @@ Added `DVAActOnly/Section4A10Execution.lean`, integrated into the core at `f8a56
 ### Section 4A(10) proof projection correction
 
 The s 4A(8) service module now compiles in the full model inventory. The subsequent run [52410190588](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410190588) reached s 4A(10) and found that the visit/entry and prescribed-manner theorems projected one conjunction level too far. The action-kind theorem now selects field 8; the conditional prescribed-manner theorem applies field 9 directly. Corrected at `0ef21d6494b0c4eef9a4e031c02360f20a34ccab`; exact-head full CI pending.
+
+
+## 29 December 2026 — section 4A(11) expiry report (verification pending)
+
+Added `DVAActOnly/Section4A11ExpiryReport.lean` and integrated it into `DomesticViolenceActCore.lean`. The report is bound to the same s 4A(7) notice and period; expiry, prescribed report information, filing with a DVA-qualified clerk, filing at expiry and prescribed manner are required. The submitter is the same station commander or that commander's delegate; the delegate route requires delegation by that commander. No written-delegation requirement or external qualification is invented.
+
+Source: `source/dva-section4a-11-expiry-report-2026-12-29.md`. Integration head `00e9c5b99758ac55d789b1e3062e4a2cbf829795`; exact-head full CI pending.
