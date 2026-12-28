@@ -2003,6 +2003,10 @@ Source records: `source/dva-section18a-clerk-directives-2026-12-28.md`; `source/
 
 Exact-head full CI remains pending. Continue on `main`; no branches or pull requests.
 
+## Current continuation — DVA section 18(1)
+
+`DVAActOnly/Section18Prosecution.lean` and the core now represent the s 18(1) protected offence classes, DVA-defined related-person and weapon links, refusal/withdrawal restriction and authorisation alternatives. U-096 is preserved as two competing interpretations (broad vs weapon-threat-only); do not choose without legal review. External NPA/FCA content remains opaque. Source: `source/dva-section18-prosecution-act-only-2026-12-28.md`. Add explicit related-person identity mismatch and U-096 witness regressions, then verify exact-head full CI.
+
 ## Current continuation — DVA section 18(3)–(5)
 
 The new `DVAActOnly/Section18SAPSAndReporting.lean` module covers the remaining s 18(3)–(5) statutory duties, integrated into the Act-only core. It preserves the DVA/SAPS member qualification boundary, same-instruction identity, immediate Secretariat notification, the s 18(4)(b) exception, correct s 18(5) submitting offices, relative six-month first-submission deadline, six-month reporting and the enacted s 18(5)(d)(iii)-only text. External statutes and actual policy/directive/instruction/disciplinary instruments remain excluded. Source: `source/dva-section18-saps-reporting-act-only-2026-12-28.md`. Exact-head full CI pending.
