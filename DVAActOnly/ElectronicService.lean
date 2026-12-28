@@ -15,7 +15,6 @@ boundary; no external enactment content is imported.
 
 structure DVASection1ElectronicCommunicationsServiceFacts where
   serviceIdentity : Nat
-  serviceNetworkIdentity : Nat
   whollyConsistsOfConveyance : Prop
   mainlyConsistsOfConveyance : Prop
   conveyanceByAnyMeans : Prop
@@ -56,7 +55,6 @@ theorem dva_s1_electronic_service_excludes_broadcasting
 private def whollyServiceFixture (broadcasting : Prop) :
     DVASection1ElectronicCommunicationsServiceFacts :=
   { serviceIdentity := 1
-    serviceNetworkIdentity := 11
     whollyConsistsOfConveyance := True
     mainlyConsistsOfConveyance := False
     conveyanceByAnyMeans := True
@@ -67,7 +65,6 @@ private def whollyServiceFixture (broadcasting : Prop) :
 private def mainlyServiceFixture (broadcasting : Prop) :
     DVASection1ElectronicCommunicationsServiceFacts :=
   { serviceIdentity := 2
-    serviceNetworkIdentity := 12
     whollyConsistsOfConveyance := False
     mainlyConsistsOfConveyance := True
     conveyanceByAnyMeans := True
