@@ -170,10 +170,10 @@ private def s11ComplainantSupport : DVASection11AttendanceFacts :=
     complainantSupportPersonsPresent := 3
     respondentSupportPersonsPresent := 0
     courtPermitsOtherPerson := False
-  courtFacts := { courtIdentity := 11
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
-    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+    courtFacts := { courtIdentity := 11
+      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+      familyCourtEstablishedInTermsOfAnActOfParliament := False
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
     courtExcludesPersonFromPart := False
     courtSatisfiedExclusionInInterestsOfJustice := False }
 
@@ -182,10 +182,10 @@ private def s11RespondentSupport : DVASection11AttendanceFacts :=
     complainantSupportPersonsPresent := 0
     respondentSupportPersonsPresent := 4
     courtPermitsOtherPerson := False
-  courtFacts := { courtIdentity := 11
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
-    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+    courtFacts := { courtIdentity := 11
+      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+      familyCourtEstablishedInTermsOfAnActOfParliament := False
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
     courtExcludesPersonFromPart := False
     courtSatisfiedExclusionInInterestsOfJustice := False }
 
@@ -223,10 +223,10 @@ example : ¬ DVASection11AttendanceCompliant
     { s11ComplainantSupport with
       attendanceClass := .otherPerson
       courtPermitsOtherPerson := False
-  courtFacts := { courtIdentity := 11
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
-    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+    courtFacts := { courtIdentity := 11
+      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+      familyCourtEstablishedInTermsOfAnActOfParliament := False
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
  } := by
   simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
@@ -234,10 +234,10 @@ example : ¬ DVASection11AttendanceCompliant
     { s11ComplainantSupport with
       courtExcludesPersonFromPart := True
       courtSatisfiedExclusionInInterestsOfJustice := False
-  courtFacts := { courtIdentity := 11
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
-    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+    courtFacts := { courtIdentity := 11
+      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+      familyCourtEstablishedInTermsOfAnActOfParliament := False
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
  } := by
   simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
