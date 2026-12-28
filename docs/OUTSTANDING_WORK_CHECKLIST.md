@@ -4132,3 +4132,10 @@ The capture definition now binds each stored document to the identity of the qua
 Accepted child links now include s 4(3)(b)(i), s 4(4), both s 5(1A) investigation routes, s 7(5)(c) address protection and s 7(6) contact power, alongside existing care-giver, child-exposure, s 2A/s 2B reporting and s 7(4) maintenance models. CI: [s 5 run 52217572453](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52217572453), [s 7 run 52217987472](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52217987472), both passed.
 
 Still open: DVA s 1 complainant's child-in-care extension; the parent/parental-responsibility domestic-relationship route's same-child identity; s 18B child-related minimum-topic class links; complete source-first child consumer inventory. No Children's Act, Mediation Act, Legal Aid or other external content may be imported.
+
+
+## A5 complainant and parental-child route — 28 December 2026
+
+The direct complainant definition now requires same-person domestic-relationship and typed domestic-violence evidence plus subjected/allegedly-subjected status. The child-in-care extension is separate and does not impose a second relationship/DV requirement on the child. The parent/parental-responsibility route now binds the same under-18 child for both parties and is linked to the respondent definition. Respondent/complainant composition binds the same primary complainant, respondent and relationship evidence. Exact-head full CI [52219483645](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52219483645) passed.
+
+Remaining child A5 work: s 18B child-topic class references and any further source-first consumers. Do not import external child-care, parental-responsibility or other child-law tests.
