@@ -252,8 +252,7 @@ example :
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsServiceProviderQualifies,
-    DVASection1ElectronicServiceProviderQualifies]
+    DVASection1ElectronicCommunicationsServiceProviderQualifies]
 
 
 example :
@@ -305,8 +304,7 @@ example :
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsServiceProviderQualifies,
-    DVASection1ElectronicServiceProviderQualifies]
+    DVASection1ElectronicCommunicationsServiceProviderQualifies]
 
 
 example :
@@ -346,7 +344,6 @@ example :
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsServiceProviderQualifies,
-    DVASection1ElectronicServiceProviderQualifies]
+    DVASection1ElectronicCommunicationsServiceProviderQualifies]
 
 end DomesticViolenceAct
