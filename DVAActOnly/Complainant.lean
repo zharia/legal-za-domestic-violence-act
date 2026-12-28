@@ -45,6 +45,31 @@ inductive DVASection1ComplainantEvidence
   | direct (facts : DVASection1DirectComplainantFacts)
   | childInCare (facts : DVASection1ChildInCareOfComplainantFacts)
 
+/-- Identity of the person who is the complainant under the DVA
+definition. For the child-in-care extension this is the child, not the
+primary complainant whose qualification makes the extension available. -/
+def DVASection1ComplainantPersonIdentity :
+    DVASection1ComplainantEvidence → Nat
+  | .direct facts => facts.personIdentity
+  | .childInCare facts => facts.childIdentity
+
+/-- The primary complainant whose direct qualification supports a
+child-in-care complainant remains separately identifiable. -/
+def DVASection1ComplainantPrimaryPersonIdentity :
+    DVASection1ComplainantEvidence → Nat
+  | .direct facts => facts.personIdentity
+  | .childInCare facts => facts.primaryComplainantFacts.personIdentity
+
+theorem dva_s1_complainant_person_identity_direct
+    (facts : DVASection1DirectComplainantFacts) :
+    DVASection1ComplainantPersonIdentity (.direct facts) =
+      facts.personIdentity := rfl
+
+theorem dva_s1_complainant_person_identity_child_in_care
+    (facts : DVASection1ChildInCareOfComplainantFacts) :
+    DVASection1ComplainantPersonIdentity (.childInCare facts) =
+      facts.childIdentity := rfl
+
 def DVASection1ComplainantQualifies :
     DVASection1ComplainantEvidence → Prop
   | .direct facts => DVASection1DirectComplainantQualifies facts
