@@ -213,3 +213,39 @@ private def s11AnonymousBonaFideReport :
     lawReportRevealsPartyIdentities := False
     lawReportRevealsWitnessIdentities := False }
 
+example : DVASection11LawReportException s11AnonymousBonaFideReport := by
+  simp [DVASection11LawReportException,s11AnonymousBonaFideReport]
+
+example : ¬ DVASection11PublicationDirectionApplies
+    s11AnonymousBonaFideReport := by
+  simp [DVASection11PublicationDirectionApplies,
+    DVASection11LawReportException,s11AnonymousBonaFideReport]
+
+example : ¬ DVASection11IdentityPublicationCompliant
+    { publicationOccurs := True
+      informationMightDirectlyRevealPartyIdentity := False
+      informationMightIndirectlyRevealPartyIdentity := True } := by
+  simp [DVASection11IdentityPublicationCompliant]
+
+/-- The original paragraph (b), before the 14 April 2023 substitution,
+requires the information to be "further" to the identity prohibition. -/
+example : ¬ DVASection11CourtPublicationDirectionCompliant
+    { s11AnonymousBonaFideReport with
+      publicationDateYYYYMMDD := 20230413
+      informationIsFurtherToIdentityProhibition := False } := by
+  simp [DVASection11CourtPublicationDirectionCompliant,
+    s11AnonymousBonaFideReport,s11CourtFacts,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
+/-- The substituted paragraph (b) applies from 14 April 2023 without the
+former "further information" limitation. -/
+example : DVASection11CourtPublicationDirectionCompliant
+    { s11AnonymousBonaFideReport with
+      informationIsFurtherToIdentityProhibition := False } := by
+  simp [DVASection11CourtPublicationDirectionCompliant,
+    s11AnonymousBonaFideReport,s11CourtFacts,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
+end DomesticViolenceAct
+
+end DomesticViolenceAct
