@@ -10,7 +10,7 @@ A negative regression substitutes the final-order consideration fact while leavi
 
 ## Verification
 
-Code commit: `bff81d33b4b6c6bf1bdac0e3d46f1ecc03d91842`. Exact-head full CI [52372796957](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52372796957) queued; acceptance is pending all gates, including executable model inventory.
+Code commit: `bff81d33b4b6c6bf1bdac0e3d46f1ecc03d91842`. Exact-head full CI [52372796957](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52372796957) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at code head `bff81d33b4b6c6bf1bdac0e3d46f1ecc03d91842`. **Accepted.**
 
 ## Scope boundary
 
