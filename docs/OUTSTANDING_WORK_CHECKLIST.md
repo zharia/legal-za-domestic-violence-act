@@ -4315,4 +4315,4 @@ Initial CI [52339973503](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Regress all three positive routes and reject non-urgent direct submission.
 - [ ] Exact-head full CI acceptance.
 
-Initial CI [52340947188](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340947188) caught a missing unfold of versioned court qualification in the fixtures, now corrected. Code commit `36f2fed87957c073222eb906f280d7a6a8f29041`; exact-head full CI pending. Source: `source/dva-section4-1-b-lodgement-jurisdiction-link-2026-12-28.md`.
+Initial CI [52340947188](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340947188) caught a missing unfold of versioned court qualification in the fixtures, now corrected. Code commit `36f2fed87957c073222eb906f280d7a6a8f29041`; exact-head full CI [52341232704](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341232704) passed, including executable model inventory. Source: `source/dva-section4-1-b-lodgement-jurisdiction-link-2026-12-28.md`.
