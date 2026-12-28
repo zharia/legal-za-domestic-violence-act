@@ -2862,3 +2862,8 @@ The DVA definition now distinguishes the clerk and the expressly included assist
 ### Current Act-only increment — court definition lineage (28 December 2026)
 
 The DVA-only court definition now preserves all three enacted text states: original Act 116/1998, Act 31/2008 Schedule 1 item 1 and Act 14/2021 s 2. The original family-court alternative is not carried into the later versions; the 2021 change is citation-only. External court classifications remain opaque. Exact-head CI for the expanded three-state model is pending.
+
+
+### Accepted Act-only formalisation — court definition lineage (28 December 2026)
+
+The DVA-only court definition preserves all three enacted text states: original Act 116/1998, Act 31/2008 Schedule 1 item 1 and Act 14/2021 s 2. The original family-court alternative is confined to the original text; the later versions require the district magistrates' court class. The 2021 citation deletion is represented as a separate text state without a substantive change. External classification remains opaque. Exact-head full CI [52198069379](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198069379) passed at `4c2a445695fc59b69b3dcda35fc280c162ade22a`.
