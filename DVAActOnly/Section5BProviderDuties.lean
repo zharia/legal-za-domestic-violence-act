@@ -1,4 +1,5 @@
 import DVAActOnly.Section5BDirectedParticulars
+import DVAActOnly.ElectronicCommunication
 
 namespace DomesticViolenceAct
 
@@ -92,10 +93,22 @@ structure DVASection5BRespondentNotificationFacts where
   informationFurnishedToCourt : Prop
   informationFurnishedToCourtAtHour : Nat
   respondentNotifiedAtHour : Option Nat
+  respondentIdentity : Nat
+  electronicCommunicationRecipientIdentity : Nat
   electronicCommunicationUsed : Prop
+  electronicCommunicationFacts : Option DVASection1ElectronicCommunicationFacts
+  electronicCommunicationDisclosedToRespondent : Prop
   informationProvidedToRespondent : Prop
   directionReferenceNumberIncluded : Prop
   issuingCourtAddressIncluded : Prop
+
+@[simp] def DVASection5BRespondentNotificationElectronicCommunicationQualifies
+    (f : DVASection5BRespondentNotificationFacts) : Prop :=
+  ∃ communicationFacts,
+    f.electronicCommunicationFacts = some communicationFacts ∧
+    DVASection1ElectronicCommunicationQualifies communicationFacts ∧
+    f.electronicCommunicationRecipientIdentity = f.respondentIdentity ∧
+    f.electronicCommunicationDisclosedToRespondent
 
 def DVASection5BRespondentNotificationDutySatisfied
     (f : DVASection5BRespondentNotificationFacts) : Prop :=
@@ -106,7 +119,8 @@ def DVASection5BRespondentNotificationDutySatisfied
     f.electronicCommunicationUsed ∧
     f.informationProvidedToRespondent ∧
     f.directionReferenceNumberIncluded ∧
-    f.issuingCourtAddressIncluded
+    f.issuingCourtAddressIncluded ∧
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies f
 
 def DVASection5BRespondentNotificationFailure
     (f : DVASection5BRespondentNotificationFacts) : Prop :=
@@ -133,7 +147,30 @@ theorem dva_s5b_notification_compliance_requires_electronic_notice_and_details
       f.informationProvidedToRespondent ∧
       f.directionReferenceNumberIncluded ∧
       f.issuingCourtAddressIncluded :=
-  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2⟩
+  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1⟩
+
+theorem dva_s5b_notification_compliance_requires_typed_electronic_communication
+    (f : DVASection5BRespondentNotificationFacts)
+    (h : DVASection5BRespondentNotificationDutySatisfied f) :
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies f :=
+  h.2.2.2.2.2.2
+
+private def s5bRespondentNotificationCommunicationFixture :
+    DVASection1ElectronicCommunicationFacts :=
+  { communicationIdentity := 1500
+    representationKind := .text
+    representsInformation := True
+    disclosureFacts :=
+      { communicationIdentity := 1500
+        serviceFacts :=
+          { serviceIdentity := 1501
+            whollyConsistsOfConveyance := True
+            mainlyConsistsOfConveyance := False
+            conveyanceByAnyMeans := True
+            conveysElectronicCommunication := True
+            overElectronicCommunicationNetwork := True
+            isBroadcastingServiceUnderReferencedDefinition := False }
+        route := .sentToPerson 20 .intendedRecipient } }
 
 def dvaSection5BProviderOffenceRoutes : List String :=
   ["s5B(11)(a): response failure",
@@ -179,7 +216,11 @@ example :
       { informationFurnishedToCourt := True
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := some 149
+        respondentIdentity := 20
+        electronicCommunicationRecipientIdentity := 20
         electronicCommunicationUsed := True
+        electronicCommunicationFacts := some s5bRespondentNotificationCommunicationFixture
+        electronicCommunicationDisclosedToRespondent := True
         informationProvidedToRespondent := True
         directionReferenceNumberIncluded := True
         issuingCourtAddressIncluded := True } := by
@@ -221,11 +262,51 @@ example :
       { informationFurnishedToCourt := True
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := some 148
+        respondentIdentity := 20
+        electronicCommunicationRecipientIdentity := 20
         electronicCommunicationUsed := True
+        electronicCommunicationFacts := some s5bRespondentNotificationCommunicationFixture
+        electronicCommunicationDisclosedToRespondent := True
         informationProvidedToRespondent := True
         directionReferenceNumberIncluded := True
         issuingCourtAddressIncluded := True } := by
   simp [DVASection5BRespondentNotificationDutySatisfied]
 
+
+example :
+    ¬ DVASection5BRespondentNotificationDutySatisfied
+      { informationFurnishedToCourt := True
+        informationFurnishedToCourtAtHour := 100
+        respondentNotifiedAtHour := some 148
+        respondentIdentity := 20
+        electronicCommunicationRecipientIdentity := 20
+        electronicCommunicationUsed := True
+        electronicCommunicationFacts := none
+        electronicCommunicationDisclosedToRespondent := True
+        informationProvidedToRespondent := True
+        directionReferenceNumberIncluded := True
+        issuingCourtAddressIncluded := True } := by
+  simp [DVASection5BRespondentNotificationDutySatisfied,
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies]
+
+example :
+    ¬ DVASection5BRespondentNotificationDutySatisfied
+      { informationFurnishedToCourt := True
+        informationFurnishedToCourtAtHour := 100
+        respondentNotifiedAtHour := some 148
+        respondentIdentity := 20
+        electronicCommunicationRecipientIdentity := 21
+        electronicCommunicationUsed := True
+        electronicCommunicationFacts := some s5bRespondentNotificationCommunicationFixture
+        electronicCommunicationDisclosedToRespondent := True
+        informationProvidedToRespondent := True
+        directionReferenceNumberIncluded := True
+        issuingCourtAddressIncluded := True } := by
+  simp [DVASection5BRespondentNotificationDutySatisfied,
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
+    s5bRespondentNotificationCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 end DomesticViolenceAct
