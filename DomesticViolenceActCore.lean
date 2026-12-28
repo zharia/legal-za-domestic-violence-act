@@ -1,6 +1,7 @@
 import DVAActOnly.Preamble
 import DVAActOnly.Capture
 import DVAActOnly.ClerkOfCourt
+import DVAActOnly.Court
 import DVAActOnly.CareGiver
 import DVAActOnly.Offences
 import DVAActOnly.ReportingProtection
@@ -184,6 +185,12 @@ theorem act_only_core_s1_emotional_abuse_requires_direction_and_harm
 theorem act_only_core_s1_functionary_route_inventory :
     dvaSection1FunctionaryRoutes.length = 7 :=
   dva_s1_functionary_has_seven_routes
+
+theorem act_only_core_s1_court_qualification_preserved
+    (f : DVASection1CourtFacts)
+    (h : DVASection1CourtQualifies f) :
+    f.isMagistratesCourtForDistrictUnderReferencedAct :=
+  dva_s1_court_preserves_referenced_magistrates_court_class f h
 
 theorem act_only_core_s1_clerk_of_court_role_inventory :
     dvaSection1ClerkOfCourtRoles.length = 2 :=
