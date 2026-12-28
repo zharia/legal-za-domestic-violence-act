@@ -6,9 +6,9 @@
 
 Nothing outside the enacted DVA corpus is included. Regulations, prescribed forms, actual directives, National Instructions, Legal Aid rules/manuals, other statutes, case law, policies, administrative instruments and inferred obligations are excluded. A DVA cross-reference to an external source remains only an uninterpreted qualification where necessary.
 
-## Latest accepted increment — 27 December 2026
+## Latest accepted increment — 28 December 2026
 
-**Latest accepted code increment:** domestic-violence paragraph (j), residual conduct. Exact-head run [52173764365](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52173764365) passed at code head `007a2a05028af50319d7bce516967f4f45c011c2`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
+**Latest accepted code increment:** amendment-aware DVA s 1(1) court definition. Exact-head run [52198069379](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198069379) passed at code head `4c2a445695fc59b69b3dcda35fc280c162ade22a`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
 
 ### Current formalisation coverage
 
@@ -4069,3 +4069,8 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 **Latest accepted section 1 model:** sexual abuse, including the four statutory effect routes and proof of independence from the external sexual-offence classification. Full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52165245832) passed at code head `9c53b7edbec06c5fbd31f8d7be0c8535325769ca`.
 
 **Next:** emotional, verbal or psychological abuse. Formalise the general threshold and each of the eight listed examples without treating the examples as exhaustive.
+
+
+## Latest accepted amendment-aware section 1 definition — court (28 December 2026)
+
+The three enacted text states for the DVA definition of court are formalised and CI-accepted: original Act 116/1998, Act 31/2008 Schedule 1 item 1, and Act 14/2021 s 2. The original family-court alternative is excluded from the later text states. The next execution target remains the earliest incomplete DVA section 1 definition/consumer in statutory order, followed by a DVA-only identity-link audit. No external law or instrument is to be resumed.
