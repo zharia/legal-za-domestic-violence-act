@@ -61,7 +61,7 @@ theorem dva_s7_1_ga_electronic_disclosure_requires_typed_communication
       DVASection1ElectronicCommunicationQualifies communicationFacts := by
   rcases hElectronic with ⟨communicationFacts, hKind⟩
   subst f.prohibitedCommunication
-  exact ⟨communicationFacts,rfl,h.2.2.1,h.2.2.2⟩
+  exact ⟨communicationFacts,rfl,h.2.2.2.1,h.2.2.2.2⟩
 
 example : DVASection7GAProtectionOrderTermQualifies
     { protectionOrderIdentity := 1
