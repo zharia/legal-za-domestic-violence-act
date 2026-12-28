@@ -36,7 +36,7 @@ The section 1 coercive-behaviour form is carried through the typed domestic-viol
 
 No external statute, regulation, prescribed form or policy is imported. The model does not infer content from any external statute named by the DVA.
 
-This increment does not yet formalise every procedural consequence in section 6, including the dispute-of-fact extension route and every possible condition attached to a final protection order. Those remain separate section-level gaps; they do not alter the section 5/6 domestic-violence evidence links described here.
+The section 6(2)(c)(ii) dispute-of-fact route is now separately represented: where the respondent appears and opposes, a dispute of fact exists and an interim order is in force, compliance requires extension of that interim order. The permissive no-dispute paper-decision branch in s 6(2)(c)(i) and every possible condition attached to a final protection order remain separate section-level gaps; they do not alter the section 5/6 domestic-violence evidence links described here.
 
 **Verification:** exact-head CI is pending.
 
