@@ -10638,9 +10638,10 @@ Source note: `source/dva-section11-attendance-publication-2026-12-28.md`.
 
 ## DVA section 12 — jurisdiction and nationwide enforceability — 28 December 2026
 
-Added `DVAActOnly/Section12Jurisdiction.lean` and integrated it into `DomesticViolenceActCore.lean`. The section 12(1) model enumerates eleven connecting bases: five relating to the complainant, five to the respondent, and the cause-of-action area. Jurisdiction requires a DVA-defined court and at least one matching geographic basis. Section 12(2) is represented by leaving both residence-duration values outside the jurisdiction predicate; a theorem proves that changing either value, including to zero, preserves jurisdiction. Section 12(3) is modelled separately as enforceability of a DVA protection order throughout the Republic.
+Added `DVAActOnly/Section12Jurisdiction.lean` and integrated it into `DomesticViolenceActCore.lean`. The model now preserves both enacted text states. The original s 12(1) includes complainant permanent/temporary residence, business and employment; respondent residence, business and employment; and cause of action. The substituted text adds study for each party and specifies the respondent's residence as permanent or temporary. The original respondent-residence basis is kept as a version-specific constructor; the substituted text has eleven current geographic bases.
 
-The first exact-head full build [52314369715](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314369715) exposed a redundant proof step after `simp` had already closed the section 12 positive jurisdiction example. That redundant step has been removed. Corrected section 12 module head: `c55e1da8dfda4ad8aa0de28bae8d3a44c94a95f5`. Section 11 and section 12 are being verified together; no acceptance is claimed yet.
+The no-specific-minimum-period rule is separately versioned: original s 12(2) applies to complainant paragraph (1)(a) only; substituted s 12(2) applies to both party paragraphs (a) and (b). The rule is not extended to the cause-of-action alternative and no positive minimum-period requirement is invented outside its express scope. Jurisdiction requires a DVA-defined court and at least one geographic basis permitted by the applicable text version. Section 12(3) separately models Republic-wide enforceability.
+
+The first build exposed a missing existential projection of the allowed-version condition and an omitted unfolding in the current temporary-residence fixture. Both have been corrected at code head `fcec9c94c596a9f4f965a019d53ae126d51f908b`. Exact-head full CI is pending; **not yet accepted**.
 
 Source note: `source/dva-section12-jurisdiction-2026-12-28.md`.
-
