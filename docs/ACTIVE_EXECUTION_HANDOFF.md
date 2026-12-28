@@ -2179,3 +2179,8 @@ The s 6(5) service actor alternatives are now route-qualified: DVA-defined clerk
 ## Current continuation — DVA section 6(2A)(a), same interim-order identity
 
 The s 6(2A)(a) no-show extension is now composed with the s 5(9) interim-order duration model, including its s 5(6) service-effect and s 5(2) issuance dependencies. The extended order is bound to the same interim-order identity; complainant/respondent identities are bound to the underlying s 5 application; and the no-show in-force condition is tied to the established order state. Both absence routes remain distinct, with respondent notification required only where both parties were absent. Positive and negative order/party regressions are included. Code commit `3bde826c475452bcbd02d67750ab5f19792b4f3a`; exact-head full CI pending. Source: `source/dva-section6-2a-interim-order-extension-identity-link-2026-12-28.md`.
+
+
+## Current continuation — DVA section 6(2B)(a)–(b), no-interim-order party continuity
+
+The s 6(2B) s 5(4) no-interim return-date disposition is now composed with the DVA section 1 respondent/domestic-violence evidence link. No-show complainant/respondent identities are bound to the same application/evidence parties. The new-date route retains the oral-evidence hearing and both-party notification; discharge remains a distinct alternative without the new-date notice duty. Positive new-date/discharge and negative party-identity regressions are included. Code commit `53d4820f187bd671c98db5e3212957fe3370737c`; exact-head full CI pending. Source: `source/dva-section6-2b-no-interim-disposition-party-link-2026-12-28.md`.
