@@ -157,7 +157,7 @@ private def respondentLinkChildExposure
           { childIdentity := 40
             underlyingDomesticViolenceEventIdentity := 50
             mode := .seeDomesticViolence
-            intentionallyCaused := True } }
+            intentionallyCaused := True } } }
 
 example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     { respondentFacts := respondentLinkDirectRespondent 10 20
@@ -169,6 +169,7 @@ example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     respondentLinkDirectRespondent,respondentLinkRelationship,
@@ -188,6 +189,7 @@ example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1ChildExposureQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
@@ -211,6 +213,7 @@ example : ¬ DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1ChildExposureQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
@@ -230,6 +233,7 @@ example : ¬ DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     respondentLinkDirectRespondent,respondentLinkRelationship,
