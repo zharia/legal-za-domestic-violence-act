@@ -38,7 +38,7 @@ The existing section 13(1)(a)–(b) ordinary and shared-residence service predic
 
 `DVAActOnly/Section12Jurisdiction.lean` and its core integration preserve the original/substituted territorial bases and no-specific-minimum-period scope, and model Republic-wide enforceability in s 12(3). The original text's respondent-residence connection is version-specific; the substituted text adds study for both parties and respondent permanent/temporary residence. The DVA section 1 court definition is consumed; external court legislation remains opaque. Source: `source/dva-section12-jurisdiction-2026-12-28.md`. Exact-head full CI is pending; do not mark accepted.
 
-## Current increment — DVA section 11 (verification pending)
+## Accepted increment — DVA section 11
 
 Added `DVAActOnly/Section11AttendancePublication.lean` and integrated it into `DomesticViolenceActCore.lean`.
 
@@ -48,7 +48,7 @@ Added `DVAActOnly/Section11AttendancePublication.lean` and integrated it into `D
 - s 11(2)(a): independent prohibition of publication which might directly or indirectly reveal a party's identity.
 - s 11(2)(b), substituted by Act 14 of 2021 s 17: court non-publication direction on interests-of-justice satisfaction, with the narrow bona fide law-report exception only where no party names or party/witness identities are revealed. This exception does not override s 11(2)(a).
 
-Source record: `source/dva-section11-attendance-publication-2026-12-28.md`. Progress and traceability have been recorded. Exact-head full CI for core commit `3a397f4abb6f83c8d2336f6d90b56cf0cfe14594` is running; **not accepted yet**.
+Source record: `source/dva-section11-attendance-publication-2026-12-28.md`. Progress and traceability have been recorded. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at `9656bfd1ff7d0a81781c7c676070dffac26eea74`; accepted.
 
 ## Accepted increment — DVA section 6A repository governance
 
