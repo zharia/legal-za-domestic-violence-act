@@ -23,4 +23,4 @@ The child-in-care complainant route is supported through the DVA complainant pre
 
 ## Verification
 
-Module commit: `c3e70f071351d0901cbdc2aefe34e31d52279cf6`. Core integration commit: `e7200c392a70f6792e27c4b82d6535a619ec1b04`. Exact-head full CI pending; acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Module commit: `c3e70f071351d0901cbdc2aefe34e31d52279cf6`. Core integration commit: `e7200c392a70f6792e27c4b82d6535a619ec1b04`. Exact-head full CI [52402835079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402835079) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
