@@ -2842,3 +2842,8 @@ The DVA section 1 functionary route now consumes a nested public-health-establis
 ### Latest Act-only formalisation — peace officer (28 December 2026)
 
 The DVA section 1 peace-officer definition is represented by a person-identity-bearing fact and the DVA's opaque cross-reference to CPA section 1. No CPA content is imported. Exact-head full CI [52192143066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52192143066) passed. Downstream DVA consumer identity linkage remains a separate audit.
+
+
+### Latest Act-only formalisation — capture (28 December 2026)
+
+The DVA definition of capture now requires storage of a document in the qualifying DVA integrated electronic repository, in both the manner and format provided for in DVA s 6A(3)(i) directives. Directive content remains opaque; no delegated instrument is imported. Exact-head full CI [52192542592](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52192542592) passed.
