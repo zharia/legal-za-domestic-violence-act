@@ -21,7 +21,7 @@ The predicate composes the DVA s 5(2) interim-order gateway and issuance with id
 
 The first exact-head build identified an incorrect direction when projecting the equivalence from effectiveness to the statutory service conditions; corrected to use the forward implication. The subsequent build identified missing unfolding of the DVA coercive-behaviour predicate in the respondent evidence fixture; the four s 5(6) fixture simplifier sets now unfold that predicate explicitly.
 
-Current code head: `7ac058727db8c9abcb08a15f2a5e642a73c25a00`. Exact-head full CI is pending; acceptance is not claimed until the executable model inventory and all other gates pass.
+Corrected code head: `6c26463adf4f4fe1677f8d13d11f76520dc28fef`. Exact-head full CI [52365352290](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52365352290) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
 
 ## Scope boundary
 
