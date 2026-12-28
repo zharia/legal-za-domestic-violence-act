@@ -21,4 +21,4 @@ Issuance remains discretionary. The model does not infer that satisfying the gat
 
 No prescribed notice form, external enactment or evidentiary instrument is imported. The court's evaluative findings remain explicit facts, not computed legal conclusions.
 
-Integration commit: `0002b996d01245be5aa68a4e063f502d1fbbee45`. Exact-head full CI is pending; this bridge is not yet accepted.
+The initial negative regression attempted to apply an equality as a function; it was corrected by applying the supplied inequality to the lifecycle equality. Final integrated code head `d1a056edbafd89a62e28a5fe9fae227c67cb7c51` passed exact-head full CI [52409343741](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409343741), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Accepted.
