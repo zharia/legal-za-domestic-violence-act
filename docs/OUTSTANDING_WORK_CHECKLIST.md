@@ -4786,7 +4786,7 @@ Source records: `source/dva-section4a-5-court-consideration-2026-12-29.md`; `sou
 - [x] Bind station commander to the station servicing the complainant's residence area.
 - [x] Require a DVA-qualified SAPS member under the station command and specified notice period/conditions.
 - [x] Make entry conditional on prevention and force conditional on resistance/reasonable necessity.
-- [ ] Obtain exact-head full CI for s 4A(7).
+- [x] Exact-head full CI passed for s 4A(7) (run 52410339226).
 - [ ] Continue s 4A(8) service/confidential Annexure and s 4A(9) notification/capture reconciliation.
 
 Source: `source/dva-section4a-7-monitoring-directions-2026-12-29.md`.
@@ -4809,7 +4809,7 @@ Source: `source/dva-section4a-8-notice-service-2026-12-29.md`.
 - [x] Restrict execution scope to s 4A(7)(b) and (c), excluding paragraph (a).
 - [x] Bind execution to the same notice and assigned member.
 - [x] Require prescribed manner when execution occurs.
-- [ ] Obtain exact-head full CI for s 4A(7)–(8) and s 4A(10).
+- [x] Exact-head full CI passed for s 4A(7)–(8) and s 4A(10) (run 52410339226).
 
 Source: `source/dva-section4a-10-execution-2026-12-29.md`.
 
@@ -4819,3 +4819,14 @@ Source: `source/dva-section4a-10-execution-2026-12-29.md`.
 - [x] Correct action-kind projection to select the visit/entry predicate.
 - [x] Correct prescribed-manner projection to apply the execution implication.
 - [ ] Confirm corrected exact-head full CI for `0ef21d6494b0c4eef9a4e031c02360f20a34ccab`.
+
+
+## Section 4A(11) — 29 December 2026
+
+- [x] Bind expiry report to same notice and specified period.
+- [x] Require expiry, prescribed information, clerk filing, at-expiry filing and prescribed manner.
+- [x] Distinguish station-commander and delegate submitter routes.
+- [x] Bind delegate route to the same station commander without inventing a written-authority condition.
+- [ ] Obtain exact-head full CI for s 4A(11).
+
+Source: `source/dva-section4a-11-expiry-report-2026-12-29.md`.
