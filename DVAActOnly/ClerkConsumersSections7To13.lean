@@ -218,9 +218,9 @@ def DVASection13SharedResidencePersonalServiceCompliant
     (f.serviceEffectedByHand ∧
       f.recipientPersonallyServed ∧
       (match f.documentGroup with
-       | .documentsForRespondentUnderSection5Or6 =>
+       | .documentsUnderSection5_3aOr5_4Or6_5a =>
            f.recipientIdentity = f.respondentIdentity
-       | .documentsForComplainantUnderSection5Or6 =>
+       | .documentsUnderSection5_7cOr6_5b =>
            f.recipientIdentity = f.complainantIdentity)))
 
 private def clerk713Fixture (identity : Nat) : DVASection1ClerkOfCourtFacts :=
@@ -349,7 +349,7 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
       complainantIdentity := 21
       respondentIdentity := 22
       complainantAndRespondentShareSameResidence := True
-      documentGroup := .documentsForRespondentUnderSection5Or6
+      documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
       recipientIdentity := 21
       serviceEffectedByHand := True
       recipientPersonallyServed := True } := by
