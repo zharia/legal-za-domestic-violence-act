@@ -27,3 +27,8 @@ Positive and negative examples verify that the DVA definition is exactly the opa
 ## Verification
 
 Core integration and executable inventory are committed. Exact-head full CI is pending.
+
+
+## Verification acceptance
+
+The module is integrated into `DomesticViolenceActCore` and exposed by the executable inventory. Exact-head full CI [52192143066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52192143066) passed at `7427abb0485be61cbe188485285f23039f3146f3`, including whitespace validation, proof-hole scan, Lake resolution, complete DVA-only Lean build and executable inventory.
