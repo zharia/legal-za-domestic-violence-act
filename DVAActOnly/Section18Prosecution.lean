@@ -463,11 +463,14 @@ example : ¬ DVASection18AuthorisationIdentityLinkedValid
   simp [DVASection18AuthorisationIdentityLinkedValid,
     DVASection18AuthorisationValid]
 
+private def s18DppAuthorisationFixture : DVASection18AuthorisationFacts :=
+  { office := .directorOfPublicProsecutions
+    generalOrSpecificCaseAuthority := True
+    writtenDesignationByDPP := False }
+
 example : DVASection18DecisionPermittedBroad
     s18Section17ProtectedFixture .refuseToInstituteProsecution
-    (some { office := .directorOfPublicProsecutions
-      generalOrSpecificCaseAuthority := True
-      writtenDesignationByDPP := False }) := by
+    (some s18DppAuthorisationFixture) := by
   simp [DVASection18DecisionPermittedBroad,
     DVASection18ActionProhibited,
     DVASection18ProtectedProsecutionQualifies,
