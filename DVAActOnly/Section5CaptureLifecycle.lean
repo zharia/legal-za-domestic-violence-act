@@ -566,11 +566,7 @@ theorem dva_s5_7_8_returns_capture_distinct_documents_by_same_clerk_repository
       f.captureClerkIdentity ∧
     f.respondentReturnCapture.captureFacts.repositoryFacts.repositoryIdentity =
       f.complainantReturnCapture.captureFacts.repositoryFacts.repositoryIdentity := by
-  rcases h with ⟨_,_,_,_,_,_,hRespondentKind,hRespondentId,
-    hComplainantKind,hComplainantId,hRespondentClerk,hComplainantClerk,
-    _,_,hRepository,_,_,_,_,_,_,_,_⟩
-  exact ⟨hRespondentKind,hComplainantKind,hRespondentId,hComplainantId,
-    hRespondentClerk,hComplainantClerk,hRepository⟩
+  simp_all [DVASection5ServiceReturnLifecycleCompliant]
 
 theorem dva_s5_7_8_forwarding_preserves_order_warrant_and_chosen_station
     (f : DVASection5ServiceReturnLifecycleFacts)
@@ -580,9 +576,7 @@ theorem dva_s5_7_8_forwarding_preserves_order_warrant_and_chosen_station
     f.servedOriginalWarrantIdentity = f.warrantIdentity ∧
     f.forwardedWarrantIdentity = f.warrantIdentity ∧
     f.forwardedPoliceStationIdentity = f.chosenPoliceStationIdentity := by
-  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hOrderServed,
-    hOrderForwarded,hWarrantServed,hWarrantForwarded,hStation⟩
-  exact ⟨hOrderServed,hOrderForwarded,hWarrantServed,hWarrantForwarded,hStation⟩
+  simp_all [DVASection5ServiceReturnLifecycleCompliant]
 
 private def s5ServiceReturnLifecycleFixture :
     DVASection5ServiceReturnLifecycleFacts :=
