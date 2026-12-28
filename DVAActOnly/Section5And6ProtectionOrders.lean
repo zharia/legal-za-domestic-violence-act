@@ -276,7 +276,7 @@ theorem dva_s6_5_final_order_service_requires_respondent_service_and_time
     (hIssued : f.finalProtectionOrderIssued) :
     f.originalOrderServedOnRespondent ∧
       f.originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible :=
-  (h hIssued).1
+  ⟨(h hIssued).1,(h hIssued).2.1⟩
 
 structure DVASection6PoliceForwardingFacts where
   finalProtectionOrderIssued : Prop
