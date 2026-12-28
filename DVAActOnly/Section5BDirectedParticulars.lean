@@ -167,27 +167,27 @@ theorem dva_s5b_particulars_bind_origin_number_to_assigned_person
     f.originatingIdentityNumber.role = .origin ∧
     f.assignedPerson.assignedTechnicalIdentityLabel =
       f.originatingIdentityNumber.technicalIdentificationLabel :=
-  ⟨h.2.1,h.2.2.1.1,h.2.2.1.2⟩
+  ⟨h.2.1,h.2.2.2⟩
 
 theorem dva_s5b_particulars_bind_origin_number_to_disclosed_communication
     (f : DVASection5BDirectedParticularsFacts)
     (h : DVASection5BDirectedParticularsQualify f) :
     f.originatingIdentityNumberCommunicationIdentity =
       f.directionGateway.communicationFacts.communicationIdentity :=
-  h.2.2.1.1
+  h.2.2.1
 
 theorem dva_s5b_particulars_require_complainant_destination_number
     (f : DVASection5BDirectedParticularsFacts)
     (h : DVASection5BDirectedParticularsQualify f) :
     f.complainantIdentityNumber.technicalIdentityNumber.role = .destination :=
-  h.2.2.2.1
+  h.2.2.2.2.1
 
 theorem dva_s5b_particulars_bind_complainant_identity_number
     (f : DVASection5BDirectedParticularsFacts)
     (h : DVASection5BDirectedParticularsQualify f) :
     f.complainantIdentityNumber.complainantIdentity =
       f.directionGateway.complainantIdentity :=
-  h.2.2.2.2.1
+  h.2.2.2.2.2.1
 
 private def s5bProviderFixture :
     DVASection1ElectronicCommunicationsServiceProviderFacts :=
