@@ -51,16 +51,6 @@ def DVASection1ComplainantQualifies :
       DVASection1DirectComplainantQualifies facts.primaryComplainantFacts ∧
       facts.childInCareOfPrimaryComplainant
 
-def DVASection1ComplainantIdentity :
-    DVASection1ComplainantEvidence → Nat
-  | .direct facts => facts.personIdentity
-  | .childInCare facts => facts.childIdentity
-
-def DVASection1ComplainantRespondentIdentity :
-    DVASection1ComplainantEvidence → Nat
-  | .direct facts => facts.respondentIdentity
-  | .childInCare facts => facts.primaryComplainantFacts.respondentIdentity
-
 theorem dva_s1_complainant_direct_requires_relationship_and_domestic_violence
     (facts : DVASection1DirectComplainantFacts)
     (h : DVASection1DirectComplainantQualifies facts) :
