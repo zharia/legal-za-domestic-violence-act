@@ -1300,7 +1300,7 @@ Implemented two further tasks:
 1. `Section2AFurtherServicesReportLink` now binds s 2A(2)(c) further-services/referral facts to the same report and functionary identities as the originating compliant report. The link preserves the statutory distinction: further services are not a mandatory element of the reporting duty. Positive and wrong-report regressions are present.
 2. Added a full s 2B recipient-stage regression: an individually qualified social worker receives the initial report and a separately qualified SAPS member receives the prescribed submission. The identities differ, demonstrating that each stage is qualified independently and no same-person rule is added. A wrong initial-recipient identity is rejected.
 
-Code commits: `e9c5a2feadd5428b3930a44441626c2d0e87362f` and `eb637f98db3bf00e6b8baeefcf1f1f68947945d1`. Source note: `source/section-2a-2b-recipient-and-further-services-2026-12-25.md`. Exact-head CI pending. Keep acceptance unchecked until all stages including executable inventory pass.
+Code commits: `e9c5a2feadd5428b3930a44441626c2d0e87362f` and `eb637f98db3bf00e6b8baeefcf1f1f68947945d1`. Source note: `source/section-2a-2b-recipient-and-further-services-2026-12-25.md`. Exact-head full CI [52336423117](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52336423117) passed; accepted. Keep acceptance unchecked until all stages including executable inventory pass.
 
 
 **Exact-head CI checkpoint:** workflow [51677340679](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677340679) for code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1` has passed whitespace validation, proof-hole scan, Lake workspace resolution and full Lean build. The executable model inventory is still running; the tranche is not yet accepted.
@@ -2009,7 +2009,7 @@ The s 18(2) Act-only model now checks consultation of every identity in an evide
 
 ## Current continuation — DVA section 18(1)
 
-`DVAActOnly/Section18Prosecution.lean` and the core now represent the s 18(1) protected offence classes, DVA-defined related-person and weapon links, refusal/withdrawal restriction and authorisation alternatives. U-096 is preserved as two competing interpretations (broad vs weapon-threat-only); do not choose without legal review. External NPA/FCA content remains opaque. Source: `source/dva-section18-prosecution-act-only-2026-12-28.md`. Add explicit related-person identity mismatch and U-096 witness regressions, then verify exact-head full CI.
+`DVAActOnly/Section18Prosecution.lean` and the core now represent the s 18(1) protected offence classes, DVA-defined related-person and weapon links, refusal/withdrawal restriction and authorisation alternatives. U-096 is preserved as two competing interpretations (broad vs weapon-threat-only); do not choose without legal review. External NPA/FCA content remains opaque. Source: `source/dva-section18-prosecution-act-only-2026-12-28.md`. Related-person mismatch and U-096 alternative regressions are present. Exact-head full CI [52336423117](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52336423117) passed; accepted as an Act-only model. U-096 remains open for legal interpretation.
 
 ## Current continuation — DVA section 18(3)–(5)
 
