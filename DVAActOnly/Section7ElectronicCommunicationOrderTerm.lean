@@ -27,18 +27,29 @@ structure DVASection7GAProtectionOrderTermFacts where
   termSpecifiedInProtectionOrder : Prop
   prohibitedCommunication : DVASection7GAProhibitedCommunication
 
+@[simp] def DVASection7GACommunicationIdentityQualifies
+    (f : DVASection7GAProtectionOrderTermFacts) : Prop :=
+  match f.prohibitedCommunication with
+  | .discloseElectronicCommunication communicationFacts =>
+      communicationFacts.communicationIdentity =
+        f.specifiedCommunicationIdentity
+  | .makeAvailableCommunication communicationIdentity =>
+      communicationIdentity = f.specifiedCommunicationIdentity
+
+@[simp] def DVASection7GAElectronicEvidenceQualifies
+    (f : DVASection7GAProtectionOrderTermFacts) : Prop :=
+  match f.prohibitedCommunication with
+  | .discloseElectronicCommunication communicationFacts =>
+      DVASection1ElectronicCommunicationQualifies communicationFacts
+  | .makeAvailableCommunication _ => True
+
 def DVASection7GAProtectionOrderTermQualifies
     (f : DVASection7GAProtectionOrderTermFacts) : Prop :=
   f.protectionOrderIdentity = f.termProtectionOrderIdentity ∧
   f.respondentIdentity = f.termRespondentIdentity ∧
   f.termSpecifiedInProtectionOrder ∧
-  match f.prohibitedCommunication with
-  | .discloseElectronicCommunication communicationFacts =>
-      communicationFacts.communicationIdentity =
-        f.specifiedCommunicationIdentity ∧
-      DVASection1ElectronicCommunicationQualifies communicationFacts
-  | .makeAvailableCommunication communicationIdentity =>
-      communicationIdentity = f.specifiedCommunicationIdentity
+  DVASection7GACommunicationIdentityQualifies f ∧
+  DVASection7GAElectronicEvidenceQualifies f
 
 theorem dva_s7_1_ga_term_requires_same_protection_order_and_respondent
     (f : DVASection7GAProtectionOrderTermFacts)
@@ -49,19 +60,9 @@ theorem dva_s7_1_ga_term_requires_same_protection_order_and_respondent
 
 theorem dva_s7_1_ga_electronic_disclosure_requires_typed_communication
     (f : DVASection7GAProtectionOrderTermFacts)
-    (h : DVASection7GAProtectionOrderTermQualifies f)
-    (hElectronic : ∃ communicationFacts,
-      f.prohibitedCommunication =
-        .discloseElectronicCommunication communicationFacts) :
-    ∃ communicationFacts,
-      f.prohibitedCommunication =
-        .discloseElectronicCommunication communicationFacts ∧
-      communicationFacts.communicationIdentity =
-        f.specifiedCommunicationIdentity ∧
-      DVASection1ElectronicCommunicationQualifies communicationFacts := by
-  rcases hElectronic with ⟨communicationFacts, hKind⟩
-  cases hKind
-  exact ⟨communicationFacts,rfl,h.2.2.2.1,h.2.2.2.2⟩
+    (h : DVASection7GAProtectionOrderTermQualifies f) :
+    DVASection7GAElectronicEvidenceQualifies f :=
+  h.2.2.2.2
 
 example : DVASection7GAProtectionOrderTermQualifies
     { protectionOrderIdentity := 1
