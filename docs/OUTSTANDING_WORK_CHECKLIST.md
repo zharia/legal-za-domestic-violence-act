@@ -4625,4 +4625,4 @@ Code commit `ca6d7d34a86bd6b91144c9b4a1c39e923fd40bfa`; exact-head full CI [5238
 - [x] Add positive, negative and no-handover boundary regressions.
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
-Code head `2e6b069bf1f0827c656758f92b9c4c86d1f2920a`; exact-head full CI pending. Source: `source/dva-section1-member-of-saps-section8-consumer-link-2026-12-28.md`.
+Initial proof refinement exposed a reversed member-identity equality composition; corrected in code head `566be0b4fc9f3c4b9ff7666cbefdd85b75d95b64`. Exact-head full CI pending. Source: `source/dva-section1-member-of-saps-section8-consumer-link-2026-12-28.md`.
