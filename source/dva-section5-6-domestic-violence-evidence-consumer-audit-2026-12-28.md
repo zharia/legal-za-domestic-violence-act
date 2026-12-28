@@ -43,3 +43,5 @@ Both section 6(2)(c) branches are now represented separately: where the responde
 ## Controlling behaviour consumer
 
 The same s 5(2) interim-order evidence link has a separate controlling-behaviour fixture. It exercises the DVA section 1 controlling-behaviour gateway (behaviour towards the complainant producing a dependence effect), rather than treating the four statutory “includes” illustrations as a closed list. This confirms that both coercive behaviour and controlling behaviour enter the s 5/s 6 order thresholds through the common DVA domestic-violence umbrella.
+
+The additional no-dispute paper-decision route in s 6(2)(c)(i), together with its core projection, passed exact-head full CI [run 52284590587](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52284590587) and [run 52284613541](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52284613541), including the executable model inventory.
