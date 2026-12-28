@@ -18,6 +18,10 @@ The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
 
 Latest accepted substantive code head: `89bfbd77cca7cf9f191846a5e8f7c2c88a3b25ef`. Exact-head full CI [52299325433](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299325433) passed the full Act-only gate for section 10. Documentation-only follow-up CI [52299483060](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299483060) also passed.
 
+## Section 13 increment — verification pending
+
+The existing section 13(1)(a)–(b) ordinary and shared-residence service predicates remain in `ClerkConsumersSections7To13.lean`. New modules cover s 13(1)(c)'s court-authorised alternative service and retained s 13(2)'s statutory requirement for State financial-assistance provision for complainants/respondents without means. Regulations and fee schedules themselves remain excluded. Source: `source/dva-section13-alternative-service-2026-12-28.md`. Exact-head full CI pending.
+
 ## Next increment — DVA section 12 (verification pending)
 
 `DVAActOnly/Section12Jurisdiction.lean` and its core integration preserve the original/substituted territorial bases and no-specific-minimum-period scope, and model Republic-wide enforceability in s 12(3). The original text's respondent-residence connection is version-specific; the substituted text adds study for both parties and respondent permanent/temporary residence. The DVA section 1 court definition is consumed; external court legislation remains opaque. Source: `source/dva-section12-jurisdiction-2026-12-28.md`. Exact-head full CI is pending; do not mark accepted.
