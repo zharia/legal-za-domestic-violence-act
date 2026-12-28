@@ -187,6 +187,7 @@ example : DVASection6FinalOrderCaptureLifecycleCompliant
     s6FinalOrderCaptureLifecycleFixture := by
   simp [DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection1IntegratedElectronicRepositoryQualifies,
@@ -202,6 +203,7 @@ example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
         respondentServiceRecipientIdentity := 21 } } := by
   simp [DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection1IntegratedElectronicRepositoryQualifies,
@@ -217,6 +219,7 @@ example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
         forwardedToPoliceStationIdentity := 91 } } := by
   simp [DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection1IntegratedElectronicRepositoryQualifies,
@@ -232,6 +235,7 @@ example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
         consumerKind := .section6RespondentFinalOrderReturnOfService } } := by
   simp [DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection1IntegratedElectronicRepositoryQualifies,
@@ -316,6 +320,7 @@ example : DVASection6FinalOrderEffectLifecycleCompliant
   simp [DVASection6FinalOrderEffectLifecycleCompliant,
     DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection6FinalOrderEffectQualifies,
@@ -332,6 +337,7 @@ example : ¬ DVASection6FinalOrderEffectLifecycleCompliant
   simp [DVASection6FinalOrderEffectLifecycleCompliant,
     DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection6FinalOrderEffectQualifies,
@@ -352,6 +358,7 @@ example : DVASection6FinalOrderEffectLifecycleCompliant
   simp [DVASection6FinalOrderEffectLifecycleCompliant,
     DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection6FinalOrderEffectQualifies,
@@ -372,6 +379,7 @@ example : ¬ DVASection6FinalOrderEffectLifecycleCompliant
   simp [DVASection6FinalOrderEffectLifecycleCompliant,
     DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection6FinalOrderEffectQualifies,
