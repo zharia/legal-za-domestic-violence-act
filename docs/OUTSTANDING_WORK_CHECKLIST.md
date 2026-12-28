@@ -4602,4 +4602,4 @@ Initial code head `bf321ea1418c0ee44d31163d2dde3b593493e7c5` had identity theore
 - [x] Add positive/negative actor identity and discharge boundary regressions.
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
-Code commit `468a586c646c6009633d13451405a50d5fdbbb36`. Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`.
+Initial CI [52389193754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52389193754) caught two identity-theorem projection issues, corrected in `b63520729912bd47cab48da6b2b5f234caf28e73`; exact-head full CI pending. Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`.
