@@ -22,7 +22,7 @@ def functionaryMedical (personIdentity : Nat) (qualification : Prop := True) :
     socialWorkerQualifies := False
     publicHealthEstablishmentOfficialEvidence := none
     educatorEvidence := none
-    careGiverQualifies := False
+    careGiverEvidence := none
     section2A1Designation := none }
 
 def functionarySocialWorker (personIdentity : Nat) :
@@ -31,6 +31,14 @@ def functionarySocialWorker (personIdentity : Nat) :
     route := .socialWorker
     medicalPractitionerEvidence := none
     socialWorkerQualifies := True }
+
+def functionaryCareGiver (personIdentity : Nat)
+    (careGiverFacts : DVASection1CareGiverFacts) :
+    DVASection1FunctionaryDetailedEvidence :=
+  { (functionaryMedical personIdentity) with
+    route := .careGiver
+    medicalPractitionerEvidence := none
+    careGiverEvidence := some careGiverFacts }
 
 def functionaryDesignated (personIdentity : Nat)
     (designation : DVASection2A1DesignationFacts) :
