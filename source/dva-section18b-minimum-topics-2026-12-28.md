@@ -58,3 +58,6 @@ The next regression run showed that `Nat.noConfusion` did not close the arithmet
 
 
 The arithmetic tactic initially treated the identity fields as opaque projections. The negative regression now exposes their literal values by changing the derived equality to `42 = 41` before solving the contradiction. Corrected code head: `ec079566974ec6fb784ca1e83748d7b9643fe45d`; exact-head full CI pending.
+
+
+The follow-up build clarified that the `change ... at hSteps.1` syntax cannot target a projected expression directly. The regression now names the derived equality as a local hypothesis with its concrete type `(42 : Nat) = 41`, then discharges the contradiction. Corrected code head: `72f5fd508fccca0266e5486897751fafdc2839bf`; exact-head full CI pending.
