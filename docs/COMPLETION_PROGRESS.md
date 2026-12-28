@@ -10663,3 +10663,21 @@ Added `DVAActOnly/Section14LegalRepresentation.lean` and integrated it into `Dom
 No professional-regulation statute, court rule, Legal Aid scheme or external instrument is imported. Positive/negative regressions cover party representation, non-party representation and identity mismatch. Exact-head full CI pending; **not yet accepted**.
 
 Source note: `source/dva-section14-legal-representation-2026-12-28.md`.
+
+## 28 December 2026 — section 11–13 formalisation refinements
+
+### Section 11 — attendance and publication
+
+The active `DVAActOnly/Section11AttendancePublication.lean` module is integrated into the core. The s 11(2)(b) direction is now date-versioned at 14 April 2023: the original text requires information to be “further” to the identity information, while the substituted text removes that limitation. The direction consumes the DVA section 1 court definition and requires interests-of-justice satisfaction. The law-report proviso is represented as a limit on application of the direction, not as a requirement that all directed publications be law reports. The independent s 11(2)(a) identity-publication prohibition remains separate.
+
+The support-person caps, other-person permission, exclusion condition, historical/current publication boundary, qualifying law-report exception and indirect identity disclosure have executable regressions. Source: `source/dva-section11-attendance-publication-2026-12-28.md`.
+
+### Section 12 — jurisdiction
+
+The active `DVAActOnly/Section12Jurisdiction.lean` model now distinguishes the original and substituted text. Study is admitted only from 14 April 2023; the original-only respondent-residence basis is separately retained; and the no-specific-minimum-period rule distinguishes the original complainant-only wording from the substituted complainant/respondent wording. The cause-of-action alternative remains independent. The nationwide enforceability rule remains separate from territorial jurisdiction. Source: `source/dva-section12-jurisdiction-2026-12-28.md`.
+
+### Section 13 — service identity and fee assistance
+
+Added `DVAActOnly/Section13ServiceAndFees.lean` and integrated it into the core. The actual served person is bound to the person affected by the same document. A peace-officer service route consumes the DVA section 1 peace-officer definition and requires the same actor identity. The retained s 13(2) scheme duty covers complainants and respondents without means; where a service under the Act carries a payable fee and the beneficiary lacks means, State assistance is required. Regulations, prescribed manner and external sheriff qualification remain opaque. Source: `source/dva-section13-service-and-fees-2026-12-28.md`.
+
+Exact-head full CI is pending for the latest combined code and documentation head. These increments are not marked accepted until the full Act-only gate passes.
