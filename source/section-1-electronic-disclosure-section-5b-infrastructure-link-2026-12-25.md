@@ -69,4 +69,4 @@ The provider-use alternatives remain distinct:
 
 This preserves the DVA s 5B(12) host definition and the “host OR disclose” alternatives in s 5B(6)(a). It does not force a same-provider identity across the two alternatives, and it does not presume that the provider directed under s 5B(1)(b) is the provider ordered under s 5B(6)(a).
 
-Regressions accept a disclosure-provider target and a distinct host-provider target; reject provider identity mismatch, communication identity mismatch and host storage without any accessibility capability. Exact-head CI is pending.
+Regressions accept a disclosure-provider target and a distinct host-provider target; reject provider identity mismatch, communication identity mismatch, non-simultaneous issue and host storage without any accessibility capability. The module and core integration passed exact-head full CI [run 52278366613](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52278366613), including the executable model inventory. A later service-identity mismatch regression is also included in that run. The separate section 7 term work is documented independently.
