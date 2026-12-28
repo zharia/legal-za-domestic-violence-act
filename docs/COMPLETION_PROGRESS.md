@@ -10383,3 +10383,15 @@ Extended the respondent/evidence bridge with `DVASection1ThirdPartyDeemingEviden
 The deeming trigger remains distinct and narrow: the respondent must have used the third-party actor to commit the act. Merely satisfying the third-party actor definition does not itself trigger personal deeming. Positive evidence-linked deeming and negative actor-mismatch / no-use cases are included.
 
 Code commits: `593dd3f10cd8df3ae8997c957f1cdb9db2ba01d0`, `992852b8b31ea7567755915e6a90f39a59f0815b`. Exact-head full CI [52211120818](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52211120818) passed at code head `992852b8b31ea7567755915e6a90f39a59f0815b`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Status: **Accepted**.
+
+## A5 scope-corrected pass — section 1 “Minister” → s 2A(1) — 28 December 2026
+
+Reopened the section 1 definition-to-operative-use audit under the binding DVA-only mandate. The former 52-term matrix contains historical consumer annotations for regulations, prescribed forms, directives, National Instructions, Legal Aid and other external instruments. Those annotations are not DVA progress and are now expressly quarantined by a scope warning in the matrix. The matrix's “this Act” entry has been corrected: `DVASection1ThisActExternalReference` retains the literal regulations cross-reference as an opaque symbol only; the old `DvaActIncludesRegulations` label is not an Act-only consumer.
+
+New module `DVAActOnly/Section2AMinisterDesignationLink.lean` composes the section 1 defined Minister with the DVA s 2A(1) designation power. It requires the Minister qualification, same designating identity, Gazette-notice condition, same designated-person identity, the designated-under-s 2A(1) functionary route and the same designation record in the functionary evidence. Positive and negative regressions cover actor identity, Minister qualification, Gazette publication and designated-person identity. The module is imported by `DomesticViolenceActCore.lean`.
+
+Source record: `source/dva-section2a1-minister-designation-link-2026-12-28.md`. A new scope-corrected 52-term denominator and status ledger is `source/a5-act-only-definition-consumer-audit-2026-12-28.md`. It explicitly separates declaration existence from consumer closure and leaves A5 partial.
+
+Code head: `2e336bdc167cb068ecc4207612e1f237f10c91c9`. Exact-head CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) was queued when the source record was written. Status: **Pending exact-head full CI**. Do not mark accepted until full build and executable inventory pass.
+
+Next: continue source-first Minister consumers in enacted order (ss 5B(9), 9(3)(b)(i), 18(2), 19(1), 19A(2)), excluding all former tariff/regulation/directive/other-instrument work; then continue the 52-term A5 audit in enacted order.
