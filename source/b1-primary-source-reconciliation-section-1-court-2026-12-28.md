@@ -4,7 +4,7 @@
 **Source lineage:** original Act 116/1998 s 1(iv); Act 31/2008 Schedule 1 item 1; Act 14/2021 s 2  
 **Exact source records:** `source/section-1-court-definition-exact-gazette-collation.md`; `source/section-1-court-definition-exact-lineage.md`  
 **Hierarchy:** one retained, unnumbered definition parent; no labelled paragraph children.  
-**Status:** three-version source lineage is already reconciled; amendment-aware Act-only Lean model integrated; exact-head CI for the three-state model pending.
+**Status:** three-version source lineage reconciled; amendment-aware Act-only Lean model accepted by exact-head full CI 52198069379.
 
 ## Enacted hierarchy and text states
 
@@ -27,3 +27,6 @@ Existing repository work maps the DVA court definition to numerous operative pro
 ## Verification
 
 A previous single-current-definition version passed CI, but it does not verify this amendment-aware replacement. The current three-state module's exact-head full CI is pending.
+
+
+Exact-head full CI [52198069379](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198069379) passed at `4c2a445695fc59b69b3dcda35fc280c162ade22a`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
