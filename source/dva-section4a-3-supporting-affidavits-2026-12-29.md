@@ -20,4 +20,4 @@ The model preserves the permissive wording: an application may be accompanied by
 
 No prescribed form, external evidential rule or other enactment is imported. The model addresses only the express DVA subsection.
 
-Integration commit: `d79da127c14866d40e2ba072687117d77c343534`. Exact-head full CI is pending; this increment is not yet accepted.
+Integration commit: `d79da127c14866d40e2ba072687117d77c343534`. Exact-head full CI [52408613171](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52408613171) passed all required stages: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Accepted.
