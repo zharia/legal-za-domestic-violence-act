@@ -4106,3 +4106,11 @@ The former section 1 consumer matrix includes legacy references to regulations, 
 New Act-only consumer link: DVA s 1(1) “Minister” → s 2A(1), via `DVASection2A1MinisterDesignationLinkQualifies`. It binds the defined Minister identity, Gazette-notice condition and designated functionary identity. Initial CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) failed executable inventory because its negative identity fixture altered both identities. Corrected code head `64272c6a1b24b022c25fd50d845419243e6cb862`; exact-head CI [52214835334](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214835334) queued; not yet accepted.
 
 Next: source-check remaining Minister uses in DVA ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2), excluding any external tariff/instrument content. Then continue the 52-term audit in enacted order.
+
+## A5 Minister consumer tranche — 28 December 2026
+
+The defined Minister now has Act-only consumer compositions for s 2A(1), s 5B(9), s 9(3)(b)(i), s 18(2), s 19(1) and s 19A(2). The s 19A model explicitly separates timely submission from the additional failure-reporting duty: a late failure report does not cure the failure to submit within 12 months. The late-submission validity rule in s 19A(2)(c) remains separate.
+
+No tariff amounts, Gazette determination contents, regulations, prosecution-policy instruments or external NDPP qualification are imported. Exact-head full CI [52215524823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215524823) pending.
+
+**Next A5 priority:** continue in section 1 enacted definition order, source-first. Reconcile the earliest unresolved definition and its exact DVA consumers; do not jump over definitions merely because later links are convenient.
