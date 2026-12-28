@@ -1,5 +1,6 @@
 import DVAActOnly.Definitions
 import DVAActOnly.Educator
+import DVAActOnly.CareGiver
 import DVAActOnly.HealthCarePersonnel
 import DVAActOnly.MedicalPractitioner
 import DVAActOnly.PublicHealthEstablishmentOfficial
@@ -43,7 +44,7 @@ structure DVASection1FunctionaryDetailedEvidence where
   socialWorkerQualifies : Prop
   publicHealthEstablishmentOfficialEvidence : Option DVASection1PublicHealthEstablishmentOfficialFacts
   educatorEvidence : Option DVASection1EducatorFacts
-  careGiverQualifies : Prop
+  careGiverEvidence : Option DVASection1CareGiverFacts
   section2A1Designation : Option DVASection2A1DesignationFacts
 
 def DVASection1FunctionaryDetailedQualifies
@@ -66,7 +67,10 @@ def DVASection1FunctionaryDetailedQualifies
       ∃ educator, f.educatorEvidence = some educator ∧
         educator.personIdentity = f.personIdentity ∧
         DVASection1EducatorQualifies educator
-  | .careGiver => f.careGiverQualifies
+  | .careGiver =>
+      ∃ evidence, f.careGiverEvidence = some evidence ∧
+        evidence.personIdentity = f.personIdentity ∧
+        DVASection1CareGiverQualifies evidence
   | .additionalPersonDesignatedUnderSection2A1 =>
       ∃ designation, f.section2A1Designation = some designation ∧
         DVASection2A1DesignationValid designation
@@ -100,6 +104,15 @@ theorem dva_s1_functionary_educator_uses_DVA_educator_definition
       DVASection1EducatorQualifies educator := by
   simpa [DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,hRoute] using h
 
+theorem dva_s1_functionary_care_giver_uses_DVA_care_giver_definition
+    (f : DVASection1FunctionaryDetailedEvidence)
+    (hRoute : f.route = .careGiver)
+    (h : DVASection1FunctionaryDetailedQualifies f) :
+    ∃ evidence, f.careGiverEvidence = some evidence ∧
+      evidence.personIdentity = f.personIdentity ∧
+      DVASection1CareGiverQualifies evidence := by
+  simpa [DVASection1FunctionaryDetailedQualifies,hRoute] using h
+
 theorem dva_s1_functionary_designated_route_uses_DVA_s2A1
     (f : DVASection1FunctionaryDetailedEvidence)
     (hRoute : f.route = .additionalPersonDesignatedUnderSection2A1)
@@ -127,7 +140,15 @@ private def functionaryFixture
       employedByPublicHealthEstablishmentUnderReferencedDefinition := employed
       belongsToCategoryOrClassDesignatedByDirectorGeneralHealthAsFunctionaryUnderDVASection18BDirective := official }
     educatorEvidence := none
-    careGiverQualifies := careGiver
+    careGiverEvidence := some {
+      personIdentity := 77
+      personAgeInYears := 30
+      careRecipientIdentity := 78
+      careRecipientFacts := {
+        personIdentity := 78
+        statusEvidence := .child 12 }
+      takesResponsibilityForMeetingDailyNeeds := careGiver
+      isInSubstantialContact := False }
     section2A1Designation := none }
 
 example : DVASection1FunctionaryDetailedQualifies
