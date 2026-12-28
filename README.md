@@ -10,28 +10,30 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
-### Latest accepted increment — electronic disclosure, provider and emergency-relief consumers
+### Latest accepted increment — sixteen-form domestic-violence umbrella
 
-The section 1 disclosure definition now has all three routes typed and connected through the DVA electronic-communication definition into harassment. Storage and link routes have end-to-end positive harassment regressions; a mismatched stored-communication identity is rejected. Direct sending remains free of the storage-accessibility condition.
+The section 1 domestic-violence definition now has an Act-only typed evidence union with one constructor for each of its sixteen statutory forms. The umbrella derives the selected form and complainant identity from the evidence, checks the claimed form and same-complainant identity, and delegates to the selected form's existing predicate. It does not use an opaque success flag.
 
-The DVA section 1 provider definition is linked to both s 5B's direction gateway and the s 17(3) provider/employee actor routes. The s 5B destination identity number is bound to the same complainant as the gateway; the employee route is bound to the same provider whose section 1 qualification is established. Chapter 3 licensing/exemption remains opaque.
+The residual paragraph (j) retains its own requirements: behaviour towards the complainant, other than forms (a)–(i), and actual harm or reasonable belief of harm. That threshold is not imposed globally on forms (a)–(i). Respondent/third-party attribution remains separately governed by the DVA respondent/third-party definitions and by form-specific predicates where the text requires it; no universal actor condition is invented.
 
-The section 1 emergency monetary relief definition is now consumed by the Act-only s 7(4) model. Both compensation and maintenance limbs are supported. The maintenance beneficiary is checked against the DVA child and disability definitions or an opaque older-person qualification. The model preserves court discretion, the no-order/no-evidence boundary, both parties' financial-needs/resources consideration, and the stated civil-judgment effect.
+This follows the accepted disclosure/harassment, service-provider/s 5B/s 17(3), and emergency monetary relief/s 7(4) integrations described below.
 
-**Accepted verification:** exact-head full CI [52209573090](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52209573090) passed at code head `c00d5a1ab0c26a8c58d5933159a854148656846d`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable model inventory.
+**Accepted verification:** exact-head full CI [52210318016](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52210318016) passed at code head `eaec8f53011d084ed00d61ebc5f7022b3724eba2`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable model inventory.
 
 ### Current statutory coverage
 
-- **Section 1:** all 52 current definitions have semantic declarations/models or explicit opaque cross-reference interfaces; the 16 domestic-violence forms have separate Act-only predicates. Consumer reconciliation remains an A5 workstream, not a claim that every definition's consumers are closed.
-- **Sections 2A and 2B:** functionary/adult reporting triggers, same-reporter residual-route exclusion, protected-person and age qualifications, recipient/procedure routes, good-faith immunity and identity confidentiality.
-- **Sections 5A and 5B:** witness subpoena/warning gateways and failure routes; typed provider direction gateway and particulars; provider response deadline/extension, affidavit, removal/disablement and respondent-notification routes.
-- **Section 7:** s 7(4) emergency monetary relief order conditions, discretion, beneficiary classes and civil-judgment effect.
-- **Section 17:** versioned offence text and offence classes, including s 17(3) composition with s 5B(11) and identity-linked provider/employee actors.
+- **Section 1:** all 52 current definitions have semantic declarations/models or explicit opaque interfaces; all 16 domestic-violence forms have separate predicates and are now composed through the typed Act-only umbrella. The A5 definition-to-operative-use and respondent/third-party evidence-link audit remains open.
+- **Sections 2A and 2B:** reporting triggers, recipient/procedure requirements, protected-person classes, immunity and confidentiality.
+- **Sections 5A and 5B:** witness gateways; provider direction/particulars; provider response, extension, affidavit, removal/disablement and notification routes.
+- **Section 7:** s 7(4) emergency monetary relief order model.
+- **Section 17:** versioned offence text and offence classes, including s 17(3) composition with s 5B(11) and provider/employee identity.
 - **Section 18B:** statutory issuer, consultation, Gazette publication, minimum topics, disciplinary coverage and Parliament-before-effect requirements. Actual directives and National Instructions remain outside the model.
 
 ### Current execution target
 
-Continue the section 1 A5 definition-to-operative-use audit in enacted order. For each remaining term, verify the actual DVA consumer, same-person identity joins and exact provision anchor. Keep external enactment references opaque; do not import external definitions, tests or commencement evidence. Then continue through remaining DVA operative provisions and amendment-version reconciliation.
+Continue the section 1 A5 audit by linking the DVA respondent and third-party actor definitions to the typed domestic-violence evidence without collapsing direct respondent acts, third-party commission, third-party assistance and s 1(2)(c) personal deeming. Preserve same-complainant identity and keep any event-level identity not supplied by the statutory facts explicitly unresolved. Then continue the remaining definition-to-operative-use audit and remaining DVA provisions.
+
+> **Historical material warning:** Everything below this current status section is retained as a record of prior repository work. Any item concerning regulations, prescribed forms, Legal Aid, other statutes, National Instructions, case law, manuals, policies or delegated instruments is outside the project's scope and is not an active task or DVA progress. The binding rule is docs/DVA_SCOPE_MANDATE.md.
 
 > **Historical material warning:** Everything below this current status section is retained as a record of prior repository work. Any item concerning regulations, prescribed forms, Legal Aid, other statutes, National Instructions, case law, manuals, policies or delegated instruments is outside the project's scope and is not an active task or DVA progress. The binding rule is docs/DVA_SCOPE_MANDATE.md.
 
