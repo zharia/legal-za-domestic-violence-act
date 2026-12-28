@@ -310,6 +310,13 @@ theorem act_only_core_s17_notification_offence_actor_matches_notification_provid
       link.actorIdentity.relevantServiceProviderIdentity :=
   dva_s17_3_notification_failure_binds_actor_to_notification_provider link h hFailure
 
+theorem act_only_core_s5_1_requires_prompt_application_consideration
+    (f : DVASection5ApplicationConsiderationFacts)
+    (h : DVASection5ApplicationConsiderationDutySatisfied f)
+    (hReceived : f.applicationReceived) :
+    f.courtConsideredAsSoonAsReasonablyPossible :=
+  h hReceived
+
 theorem act_only_core_s5_2_interim_order_requires_typed_DVA_respondent_evidence
     (f : DVASection5InterimProtectionOrderFacts)
     (h : DVASection5InterimProtectionOrderDutyApplies f) :
