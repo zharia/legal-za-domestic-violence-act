@@ -142,6 +142,7 @@ structure DVASection8NoticeFacts where
   respondentResidentialAddressSpecified : Prop
   respondentWorkAddressSpecified : Prop
   respondentOccupationOrStatusSpecified : Prop
+  respondentParticularsIdentifySameRespondent : Prop
   courtIdentity : Nat
   courtFacts : DVASection1CourtFacts
   appearanceDateIdentity : Option Nat
@@ -172,6 +173,7 @@ def DVASection8NoticeCompliant
       f.respondentResidentialAddressSpecified ∧
       f.respondentWorkAddressSpecified ∧
       f.respondentOccupationOrStatusSpecified ∧
+      f.respondentParticularsIdentifySameRespondent ∧
       f.courtFacts.courtIdentity = f.courtIdentity ∧
       DVASection1CourtQualifies f.courtFacts ∧
       f.appearanceDateIdentity.isSome ∧
@@ -211,7 +213,7 @@ theorem dva_s8_4_d_duplicate_original_has_prima_facie_effect
     (hProduced : f.duplicateOriginalProducedInCourt) :
     f.duplicateOriginalProductionIsPrimaFacieProofOriginalHandedToRespondent := by
   rcases h hIssued with
-    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
       hPrimaFacie⟩
   exact hPrimaFacie hProduced
 
@@ -407,6 +409,7 @@ private def s8Notice : DVASection8NoticeFacts :=
     respondentResidentialAddressSpecified := True
     respondentWorkAddressSpecified := True
     respondentOccupationOrStatusSpecified := True
+    respondentParticularsIdentifySameRespondent := True
     courtIdentity := 1
     courtFacts := s8BreachCourtFacts
     appearanceDateIdentity := some 100
@@ -570,5 +573,10 @@ example : DVASection8NoticeCompliant
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1ClerkOfCourtQualifies,
     s8Notice,s8BreachCourtFacts,s8ClerkFacts]
+
+
+example : ¬ DVASection8NoticeCompliant
+    { s8Notice with respondentParticularsIdentifySameRespondent := False } := by
+  simp [DVASection8NoticeCompliant,s8Notice]
 
 end DomesticViolenceAct
