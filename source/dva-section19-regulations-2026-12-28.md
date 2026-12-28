@@ -1,0 +1,26 @@
+# DVA section 19 — regulation-making power
+
+**Date:** 28 December 2026  
+**Provision:** DVA s 19(1)–(2), substituted by Domestic Violence Amendment Act 14 of 2021, s 25, effective 14 April 2023  
+**Primary wording:** `source/domestic-violence-act-116-of-1998.md`, section 19.
+
+## Statutory structure
+
+- **s 19(1):** the Minister *may* make regulations regarding prescribed forms; State financial assistance to complainants/respondents without means to pay service fees and to witnesses attending DVA proceedings; legal aid at State expense in appropriate cases, in consultation with Legal Aid South Africa, for the listed beneficiary classes to assist with protection-order applications; other matters required to be prescribed; and other matters the Minister deems necessary or expedient to achieve the Act's objects.
+- **s 19(2)(a):** regulations must be submitted to Parliament before Gazette publication.
+- **s 19(2)(b):** regulations which may result in State expenditure must be made in consultation with the Cabinet member responsible for finance.
+- **s 19(2)(c):** regulations may create offences for contravention or non-compliance, punishable by a fine or imprisonment not exceeding one year.
+
+## Lean implementation
+
+Added `DVAActOnly/Section19Regulations.lean` and integrated it into `DomesticViolenceActCore.lean`.
+
+The model preserves the discretionary regulation-making power and enumerates the six subject-matter categories. Legal-aid provisions require an appropriate case, consultation with Legal Aid South Africa and assistance with a protection-order application, with the five statutory beneficiary classes represented. Expenditure-triggered consultation, prior parliamentary submission before Gazette publication, and the optional offence penalty are separate predicates. Imprisonment is bounded at 12 months; no fine amount is invented.
+
+## Scope boundary
+
+No regulation text, Legal Aid South Africa rules, finance procedure or external instrument is imported. The consultation with Legal Aid South Africa and the Cabinet member responsible for finance remains an opaque statutory condition.
+
+## Verification
+
+The module and core integration are committed on `main`. Exact-head full CI is pending; this increment is not yet accepted.
