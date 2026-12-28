@@ -10700,6 +10700,10 @@ No cost tariffs, external cost law, regulations or other instruments are importe
 
 Source note: `source/dva-section15-costs-2026-12-28.md`.
 
+## A5 section 1 “clerk of the court” — section 18A consumers — 28 December 2026
+
+Completed the previously omitted DVA statutory consumer link in s 18A(1), (3). `DVASection18ADirectives.lean` already consumes `DVASection1ClerkOfCourtQualifies` for the clerk class, requires the directive obligation to apply to clerk functions under the DVA, and requires adequate disciplinary steps for every DVA-defined clerk who fails to comply. The A5 source audit now includes s 18A alongside ss 4, 4A, 5, 6, 7(4A), 8, 9, 10 and 13. Actual directives, disciplinary procedures and external employment rules remain excluded. Source: `source/dva-section1-clerk-in-scope-consumer-audit-2026-12-28.md`. Existing exact-head full CI [52227331310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227331310) passed. Documentation reconciliation CI pending.
+
 ## DVA section 19(1)(c) — child beneficiary definition link — 28 December 2026
 
 Added an explicit Act-only link from the child beneficiary class in s 19(1)(c) to the DVA's own s 1 under-18 definition. A covered 17-year-old qualifies; age 18 and an uncovered child do not. This does not import Legal Aid South Africa rules or model regulations. The legal-aid power's other statutory conditions remain in `DVAActOnly/Section19Regulations.lean`. Core integration: `act_only_core_s19_1_c_child_legal_aid_uses_DVA_child_definition`. Source: `source/dva-section19-regulations-2026-12-28.md`. Strengthened the child-age evidence to bind it to the same legal-aid recipient identity. Exact-head full CI [52332505303](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52332505303) passed at code head `4827c0575369b4f009acc018cc244c07128733c8`; documentation-head full CI [52332553136](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52332553136) also passed. **Accepted.**
