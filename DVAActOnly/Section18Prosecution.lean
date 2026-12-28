@@ -111,15 +111,34 @@ def DVASection18ActionProhibited
     (action = .refuseToInstituteProsecution ∨
       action = .withdrawCharge)
 
+structure DVASection18AuthorisationIdentityLink where
+  authorisation : DVASection18AuthorisationFacts
+  prosecutorIdentity : Nat
+  dppIdentity : Nat
+  designatedSeniorIdentity : Nat
+  designationDPPIdentity : Nat
+  designationSeniorIdentity : Nat
+
+def DVASection18AuthorisationIdentityLinkedValid
+    (f : DVASection18AuthorisationIdentityLink) : Prop :=
+  DVASection18AuthorisationValid f.authorisation ∧
+    (match f.authorisation.office with
+     | .directorOfPublicProsecutions =>
+         f.prosecutorIdentity = f.dppIdentity
+     | .seniorMemberDesignatedInWritingByDPP =>
+         f.prosecutorIdentity = f.designatedSeniorIdentity ∧
+           f.dppIdentity = f.designationDPPIdentity ∧
+           f.designatedSeniorIdentity = f.designationSeniorIdentity)
+
 /-- Broad reading of the trailing authorisation proviso: authorisation is
 required for refusal or withdrawal in any protected s 18(1) case. This is
 retained as provisional under U-096, not asserted as settled interpretation. -/
 def DVASection18DecisionPermittedBroad
     (p : DVASection18ProtectedProsecutionFacts)
     (action : DVASection18ProsecutorialAction)
-    (authorisation : Option DVASection18AuthorisationFacts) : Prop :=
+    (authorisation : Option DVASection18AuthorisationIdentityLink) : Prop :=
   ¬ DVASection18ActionProhibited p action ∨
-    ∃ a, authorisation = some a ∧ DVASection18AuthorisationValid a
+    ∃ a, authorisation = some a ∧ DVASection18AuthorisationIdentityLinkedValid a
 
 /-- Narrow reading of the trailing proviso: its authorisation gate attaches
 only to the weapon-threat aggravator in the other-offence limb. The text and
@@ -143,25 +162,6 @@ def DVASection18DecisionPermittedWeaponThreatOnly
       (action = .refuseToInstituteProsecution ∨
         action = .withdrawCharge))) ∨
     ∃ a, authorisation = some a ∧ DVASection18AuthorisationValid a
-
-structure DVASection18AuthorisationIdentityLink where
-  authorisation : DVASection18AuthorisationFacts
-  prosecutorIdentity : Nat
-  dppIdentity : Nat
-  designatedSeniorIdentity : Nat
-  designationDPPIdentity : Nat
-  designationSeniorIdentity : Nat
-
-def DVASection18AuthorisationIdentityLinkedValid
-    (f : DVASection18AuthorisationIdentityLink) : Prop :=
-  DVASection18AuthorisationValid f.authorisation ∧
-    (match f.authorisation.office with
-     | .directorOfPublicProsecutions =>
-         f.prosecutorIdentity = f.dppIdentity
-     | .seniorMemberDesignatedInWritingByDPP =>
-         f.prosecutorIdentity = f.designatedSeniorIdentity ∧
-           f.dppIdentity = f.designationDPPIdentity ∧
-           f.designatedSeniorIdentity = f.designationSeniorIdentity)
 
 theorem dva_s18_1_dpp_route_binds_same_prosecutor
     (f : DVASection18AuthorisationIdentityLink)
@@ -193,10 +193,10 @@ theorem dva_s18_1_senior_route_requires_written_designation
 theorem dva_s18_1_protected_refusal_requires_authorisation_under_broad_reading
     (p : DVASection18ProtectedProsecutionFacts)
     (hProtected : DVASection18ProtectedProsecutionQualifies p)
-    (a : Option DVASection18AuthorisationFacts)
+    (a : Option DVASection18AuthorisationIdentityLink)
     (hPermitted : DVASection18DecisionPermittedBroad p
       .refuseToInstituteProsecution a) :
-    ∃ auth, a = some auth ∧ DVASection18AuthorisationValid auth := by
+    ∃ auth, a = some auth ∧ DVASection18AuthorisationIdentityLinkedValid auth := by
   rcases hPermitted with hNotProhibited | hAuthorised
   · exact False.elim (hNotProhibited ⟨hProtected,Or.inl rfl⟩)
   · exact hAuthorised
@@ -468,13 +468,23 @@ private def s18DppAuthorisationFixture : DVASection18AuthorisationFacts :=
     generalOrSpecificCaseAuthority := True
     writtenDesignationByDPP := False }
 
+private def s18DppAuthorisationIdentityFixture :
+    DVASection18AuthorisationIdentityLink :=
+  { authorisation := s18DppAuthorisationFixture
+    prosecutorIdentity := 3
+    dppIdentity := 3
+    designatedSeniorIdentity := 0
+    designationDPPIdentity := 0
+    designationSeniorIdentity := 0 }
+
 example : DVASection18DecisionPermittedBroad
     s18Section17ProtectedFixture .refuseToInstituteProsecution
-    (some s18DppAuthorisationFixture) := by
+    (some s18DppAuthorisationIdentityFixture) := by
   simp [DVASection18DecisionPermittedBroad,
     DVASection18ActionProhibited,
     DVASection18ProtectedProsecutionQualifies,
     s18Section17ProtectedFixture,s18NoAggravators,
-    DVASection18AuthorisationValid,s18DppAuthorisationFixture]
+    DVASection18AuthorisationValid,DVASection18AuthorisationIdentityLinkedValid,
+    s18DppAuthorisationFixture,s18DppAuthorisationIdentityFixture]
 
 end DomesticViolenceAct
