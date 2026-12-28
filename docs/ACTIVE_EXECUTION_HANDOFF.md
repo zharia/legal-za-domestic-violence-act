@@ -22,11 +22,11 @@ Accepted: the sixteen-form section 1 domestic-violence umbrella; typed responden
 
 ## Current increment — A5 scope correction and s 2A(1) Minister link
 
-**Current code head:** `2e336bdc167cb068ecc4207612e1f237f10c91c9`.
+**Current code head:** `64272c6a1b24b022c25fd50d845419243e6cb862`.
 
 Added `DVAActOnly/Section2AMinisterDesignationLink.lean`, imported into `DomesticViolenceActCore.lean`. It composes the section 1 defined Minister with DVA s 2A(1), requiring the qualified Minister, same designating identity, Gazette-notice condition, same designated-person identity and the matching designated-under-s 2A(1) functionary evidence. Positive and negative regressions cover each boundary.
 
-Exact-head full CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) was queued when this handoff was refreshed. **Acceptance pending**; do not claim the increment is accepted until all CI stages pass.
+Initial CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) failed the executable inventory because the negative designated-person fixture changed both identities. The fixture was corrected to change only the designated-person identity. Exact-head full CI [52214835334](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214835334) is queued. **Acceptance pending**.
 
 The historical section 1 consumer matrix contained mixed-scope annotations for regulations, prescribed forms, directives, National Instructions, Legal Aid and external instruments. These do not count as DVA progress. The matrix now carries an explicit scope warning and its “this Act” entry treats the literal regulations cross-reference as opaque only. The active 52-term A5 ledger is `source/a5-act-only-definition-consumer-audit-2026-12-28.md`; A5 remains partial.
 
