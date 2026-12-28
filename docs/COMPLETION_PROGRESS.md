@@ -10877,3 +10877,10 @@ Source: `source/dva-section6-5-6-final-order-service-capture-lifecycle-2026-12-2
 Strengthened `DVASection6FinalOrderEffectQualifies` so the final order remains in force if and only if it has not been set aside, and added a theorem deriving cessation after set-aside. Added `DVASection6FinalOrderEffectLifecycleCompliant` to link s 6(7) to the accepted s 6(5)–(6) service/forwarding/capture lifecycle: same final-order identity, respondent identity, respondent-service event and service time. The no-automatic-suspension-on-appeal condition remains explicit. The s 6(7) references to DVA ss 5C(3)(c) and 7(7)(b) remain explicit DVA-internal qualifications.
 
 Source: `source/dva-section6-7-final-order-effect-duration-link-2026-12-28.md`. Exact-head full CI [52367817965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367817965) passed all gates, including executable model inventory. **Accepted.**
+
+
+## DVA sections 6(1A)(b) and 6(2)(b) — further evidence record requirement — 28 December 2026
+
+Added `DVASection6HearingEvidenceRecordLinked` to formalise the requirement that further affidavits/oral evidence directed and adduced under s 6(1A)(b) or s 6(2)(b) form part of the proceedings record. The s 6(1) route is kept distinct and does not acquire this further-evidence requirement. The link binds the evidence route and respondent identity to the existing final-order facts. Positive and negative regressions cover inclusion in the record and identity continuity.
+
+Source: `source/dva-section6-further-evidence-record-2026-12-28.md`. Exact-head full CI [52368314457](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52368314457) in progress; **not yet accepted**.
