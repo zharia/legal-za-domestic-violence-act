@@ -3760,3 +3760,12 @@ Source: `source/dva-section4a-12-national-instructions-2026-12-29.md`. Integrati
 ### Section 4A(12) integration and verification
 
 The s 4A(12) module and core theorem are integrated at `21f66db9aa26bb9edf65544e6cba0ed3e8203389`. The first integration draft used comma-separated conjunction terms in the core theorem; this has been replaced with explicit conjunction decomposition. Exact-head full CI [52410819727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410819727) is queued. No acceptance claim yet.
+
+
+## Section 4A lifecycle milestone — 29 December 2026
+
+**The Act-only formalisation of all twelve subsections of DVA s 4A is complete at the current statutory layer.** The complete map is recorded in `source/section-4a-exact-gazette-collation.md` and the subsection-specific source notes. It composes the existing (2), (4) and (9) filing/processing/capture/notification links with the new explicit models for (1), (3), (5)–(8), (10)–(12).
+
+The final s 4A(12) code head `21f66db9aa26bb9edf65544e6cba0ed3e8203389` passed exact-head full CI [52410819727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410819727): whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. This head included all preceding section 4A code modules and core integrations. The final full documentation-head workflow remains to be checked after this roll-up.
+
+This closes only the bounded Act-only s 4A lifecycle layer. It does not close B5's broader section 4 forms/instrument audit, A5's 52-term section 1 definition-consumer audit, Act-wide source/version reconciliation or independent legal review. Next primary work target: resume A5 from the remaining section 1 typed-abuse definitions and their actual Act-only consumers; keep source/version reconciliation open.
