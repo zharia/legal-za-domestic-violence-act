@@ -30,6 +30,10 @@ The DVA s 18A(1), (3) statutory requirements consume the section 1 clerk definit
 
 `DVAActOnly/Section18Prosecution.lean` represents the s 17(1)(a) route and the other-offence route with grievous bodily harm, dangerous wound or weapon-threat aggravators. Related-person targets consume the DVA s 1 related-person definition; weapon threats consume the DVA s 1 weapon definition. The DPP and written-designated senior-member authorisation alternatives are identity-bound. U-096 remains open: broad and weapon-threat-only readings of the trailing authorisation proviso are separately represented without selecting one. External NPA/FCA contents remain opaque. Source: `source/dva-section18-prosecution-act-only-2026-12-28.md`. Exact-head CI pending.
 
+## DVA section 18(2) — complete DPP consultation coverage
+
+`DVASection18DPPConsultationCoverageComplete` now requires an evidenced complete, nonempty DPP identity set and consultation of every identity in that set. `DVASection18CompleteConsultationQualifies` composes this with the DVA-defined Minister consultation and requires the Minister stage to precede the DPP consultation stage. The external DPP set remains opaque; no names, fixed count or NPA Act content is imported. Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head CI pending.
+
 ## Current execution
 
 1. Continue the Act-only formalisation on main; no branches or pull requests.
