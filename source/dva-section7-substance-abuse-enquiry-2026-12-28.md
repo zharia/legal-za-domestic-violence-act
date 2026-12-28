@@ -39,9 +39,9 @@ No PTSAA section 33 or 35 content, treatment criteria, clinical standard, extern
 
 ## Verification
 
-Implementation commits: `cd7072d99643eca22837e6ae8b50d53aabcd201b`, `953ca74028cb61d52aee316b1a698edf21cde7d5`, `83812d617aef40a0b66a13d2d195f30b90f4faec`, `175a3534099cd6695860561b95b0880640aac2ef`, `5f3073f3d239e5913600a575efad6431fcda0461`, `8b31a0309042c137eae67c2674033bee84126c42`, `6a877add294ff27da47ee2dc0244f94580ec2fd6`.  
-Core integration commits: `e0ac1bdaf034568a5b0f7e9bc4af014ec33a3d2a`, `cf42591b145ee1cb5913b8e98e27dfd73820e863`.  
-Exact-head full CI for the complete a–e composition is pending. Acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Implementation commits include `cd7072d99643eca22837e6ae8b50d53aabcd201b`, `953ca74028cb61d52aee316b1a698edf21cde7d5`, `83812d617aef40a0b66a13d2d195f30b90f4faec`, `175a3534099cd6695860561b95b0880640aac2ef`, `5f3073f3d239e5913600a575efad6431fcda0461`, `8b31a0309042c137eae67c2674033bee84126c42`, `6a877add294ff27da47ee2dc0244f94580ec2fd6`, `30e057d306e90fbc7c04dc22ecb2c6e89c0886c8`, `a2f5a21e63f54adc6a12339ec783faf4bf330829`, `41c9ac474b122879c4430c5e9dd42d3737a8148f`, `33da9b5862d951ec97ae19e961e804d4b981f3c7`, and `5cfeaebf5bf08cd76bee87c49b51f93dc0dfd557`.  
+Core integration commits include `e0ac1bdaf034568a5b0f7e9bc4af014ec33a3d2a`, `cf42591b145ee1cb5913b8e98e27dfd73820e863`, and `74ca5a1b6b9ba6a109466abfa2a82651056ea9f3`.  
+Exact-head full CI [52293810752](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52293810752) passed at code head `5cfeaebf5bf08cd76bee87c49b51f93dc0dfd557`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Primary source
 

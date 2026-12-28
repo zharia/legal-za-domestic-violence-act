@@ -10,6 +10,22 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest accepted execution increment — DVA section 7(4A)(a)–(e) substance-abuse enquiry (28 December 2026)
+
+The Act-only model now covers the complete DVA s 7(4A) sequence across `DVAActOnly/Section7SubstanceAbuseEnquiry.lean` and `DVAActOnly/ClerkConsumersSections7To13.lean`.
+
+- **(a):** the discretionary appearance order requires evidence from the s 6 hearing, the court's probability satisfaction under the DVA's external s 33(1) reference, a specified magistrates' court with jurisdiction, a specified place/date/time and the s 35 enquiry purpose.
+- **(b):** a warrant, if issued, is bound to the same respondent and the exact place/date/time missed; it requires a magistrate of the relevant court and a request by a prosecutor attached to that court. The external s 33(3) warrant reference remains opaque.
+- **(c):** the relevant-court prosecutor's report duty is mandatory once the paragraph (a) referral exists; the external s 33(4) report remains opaque.
+- **(d):** when the respondent appears pursuant to the order, s 35's contextual application and both statutory deeming relationships are linked to the same respondent, referral, court and report.
+- **(e):** the certification routes distinguish a copy actually certified as true from one purporting to be certified as true. Record production binds the same s 6 hearing and record identities, complies with s 7(5)(a)–(c), and observes any paragraph (a) direction. The child branch is activated by the DVA's under-18 definition.
+
+No PTSAA substantive law is imported.
+
+Source record: [Section 7(4A) substance-abuse enquiry](source/dva-section7-substance-abuse-enquiry-2026-12-28.md).
+
+**Accepted:** exact-head full CI [52293810752](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52293810752) passed at code head `5cfeaebf5bf08cd76bee87c49b51f93dc0dfd557`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
 ### Latest accepted execution increment — DVA section 7(7) other-remedy rules (28 December 2026)
 
 Added `DVAActOnly/Section7OtherRemedies.lean` and integrated it into `DomesticViolenceActCore.lean`.

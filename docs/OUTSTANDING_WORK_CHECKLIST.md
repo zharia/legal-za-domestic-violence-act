@@ -14,6 +14,14 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 The repository-capture theorem now projects the four required captured records separately from the qualified repository. Exact-head full CI [52288656126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288656126) passed at its code head.
 
+### Accepted section 7(4A)(a)–(e) substance-abuse enquiry
+
+The DVA-only model now links the s 6 hearing evidence and probability gateway to a specified magistrates' court, jurisdiction, place/date/time and s 35 enquiry. A warrant is conditional on failure at that exact place/date/time and a prosecutor request. The relevant-court prosecutor's report duty is modelled; s 35 contextual application and both deeming rules bind the same respondent and report.
+
+The s 7(4A)(e) clerk/transcriber certification routes now preserve "certified or purporting to be certified" and bind the same hearing and record identities. Record production is subject to s 7(5)(a)–(c) and any paragraph (a) direction. All PTSAA content remains opaque.
+
+Source: `source/dva-section7-substance-abuse-enquiry-2026-12-28.md`. Exact-head full CI [52293810752](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52293810752) passed at `5cfeaebf5bf08cd76bee87c49b51f93dc0dfd557`.
+
 ### Accepted section 7(7) other-remedy rules
 
 The DVA-only model rejects refusal merely because other legal remedies are available, while retaining distinct refusal targets and allowing other lawful grounds. When the court forms both statutory opinion elements under paragraph (b), it must keep the same protection-order provision in force for the court-determined limited period and afford the same party an opportunity to seek appropriate relief under the other law. The other-law reference remains opaque.

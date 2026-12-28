@@ -1,3 +1,17 @@
+## 28 December 2026 — section 7(4A)(a)–(e) exact-head acceptance
+
+The DVA-only formalisation now covers the complete section 7(4A) sequence.
+
+Paragraph (a) requires the s 6 hearing evidence and probability gateway, a specified magistrates' court with jurisdiction, place/date/time and the external s 35 enquiry purpose. Paragraph (b) binds any warrant to failure at the exact specified place/date/time and a prosecutor attached to the relevant court. Paragraph (c) imposes the relevant-court prosecutor's report duty. Paragraph (d) links the same respondent, referral, court and report to the s 35 contextual application and both deeming rules.
+
+Paragraph (e) now composes the clerk/transcriber certification routes with the same s 6 hearing and record identities, s 7(5)(a)–(c) address/child protections, and any paragraph (a) direction. The model distinguishes a copy certified as true from one purporting to be certified as true. The child branch is activated by the DVA section 1 under-18 predicate and binds the same complainant/protected person.
+
+The PTSAA s 33(1), s 33(3), s 33(4) and s 35 content remains opaque. No external statute or instrument is imported.
+
+Source record: `source/dva-section7-substance-abuse-enquiry-2026-12-28.md`.
+
+Exact-head full CI [52293810752](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52293810752) passed at code head `5cfeaebf5bf08cd76bee87c49b51f93dc0dfd557`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
 ## 28 December 2026 — section 7(7) exact-head acceptance
 
 Added `DVAActOnly/Section7OtherRemedies.lean` and integrated it into `DomesticViolenceActCore.lean`.

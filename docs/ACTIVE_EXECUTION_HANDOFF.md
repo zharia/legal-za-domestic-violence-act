@@ -28,6 +28,14 @@ Source record: `source/dva-section6a-repository-governance-2026-12-28.md`.
 
 Verification: [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed all steps at `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`, including the executable model inventory. The earlier projection and fixture-unfolding failures are documented in `docs/COMPLETION_PROGRESS.md`.
 
+## Latest accepted increment — DVA section 7(4A)(a)–(e)
+
+The s 7(4A) referral sequence is now composed across `Section7SubstanceAbuseEnquiry.lean` and `ClerkConsumersSections7To13.lean`. It covers the s 6 hearing/evidence/probability gateway, the specified magistrates' court and appearance particulars, warrant on non-appearance at the same place/date/time on prosecutor request, the relevant-court report duty, and the s 35 contextual/deeming rules.
+
+Paragraph (e) now binds actual or purported true-copy certification to the same hearing/record identities and subjects production to all applicable s 7(5) protections and any paragraph (a) direction. The PTSAA references remain opaque; no external law is imported.
+
+Source: `source/dva-section7-substance-abuse-enquiry-2026-12-28.md`. Exact-head full CI [52293810752](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52293810752) passed at `5cfeaebf5bf08cd76bee87c49b51f93dc0dfd557`.
+
 ## Latest accepted increment — DVA section 7(7)
 
 `DVAActOnly/Section7OtherRemedies.lean` formalises the refusal bar and limited-period continuation duty. It distinguishes the protection-order refusal from refusal of a condition/other s 7 order; prohibits refusal merely because other remedies are available; and, once both opinion elements are formed, requires a court-determined limited-period order and opportunity for the same party to seek appropriate relief under other law. External law remains opaque.
