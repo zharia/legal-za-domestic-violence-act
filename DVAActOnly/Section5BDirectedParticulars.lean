@@ -111,6 +111,11 @@ theorem dva_s5b_gateway_requires_provider_believed_able
 structure DVASection5BDirectedParticularsFacts where
   directionGateway : DVASection5BDirectionGatewayFacts
   originatingIdentityNumber : DVASection1ElectronicCommunicationsIdentityNumberFacts
+  /-- The communication event to which the requested origin label belongs.
+  Section 5B(1)(b)(i) asks for the identity number from where this particular
+  electronic communication was disclosed; it must not float independently
+  of the communication in the direction gateway. -/
+  originatingIdentityNumberCommunicationIdentity : Nat
   assignedPerson : DVASection5BAssignedPersonFacts
   complainantIdentityNumber : DVASection5BComplainantIdentityNumberFacts
   /-- Any information indicating whether transmission from the assigned
@@ -130,6 +135,8 @@ def DVASection5BDirectedParticularsQualify
     (f : DVASection5BDirectedParticularsFacts) : Prop :=
   DVASection5BDirectionGatewayQualifies f.directionGateway ∧
   f.originatingIdentityNumber.role = .origin ∧
+  f.originatingIdentityNumberCommunicationIdentity =
+    f.directionGateway.communicationFacts.communicationIdentity ∧
   f.assignedPerson.assignedTechnicalIdentityLabel =
     f.originatingIdentityNumber.technicalIdentificationLabel ∧
   f.complainantIdentityNumber.technicalIdentityNumber.role = .destination ∧
@@ -160,7 +167,14 @@ theorem dva_s5b_particulars_bind_origin_number_to_assigned_person
     f.originatingIdentityNumber.role = .origin ∧
     f.assignedPerson.assignedTechnicalIdentityLabel =
       f.originatingIdentityNumber.technicalIdentificationLabel :=
-  ⟨h.2.1,h.2.2.1⟩
+  ⟨h.2.1,h.2.2.1.1,h.2.2.1.2⟩
+
+theorem dva_s5b_particulars_bind_origin_number_to_disclosed_communication
+    (f : DVASection5BDirectedParticularsFacts)
+    (h : DVASection5BDirectedParticularsQualify f) :
+    f.originatingIdentityNumberCommunicationIdentity =
+      f.directionGateway.communicationFacts.communicationIdentity :=
+  h.2.2.1.1
 
 theorem dva_s5b_particulars_require_complainant_destination_number
     (f : DVASection5BDirectedParticularsFacts)
@@ -219,6 +233,7 @@ private def s5bParticularsFixture :
         directedProviderFacts := s5bProviderFixture
         directedProviderBelievedAbleToFurnishParticulars := True }
     originatingIdentityNumber := { technicalIdentificationLabel := "origin-77", role := .origin }
+    originatingIdentityNumberCommunicationIdentity := 20
     assignedPerson :=
       { personIdentity := 30
         name := "Example"
@@ -275,6 +290,17 @@ example : ¬ DVASection5BDirectedParticularsQualify
     { s5bParticularsFixture with
       originatingIdentityNumber :=
         { technicalIdentificationLabel := "origin-77", role := .destination } } := by
+  simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,
+    s5bParticularsFixture,
+    s5bProviderFixture,s5bCommunicationFixture,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies]
+
+example : ¬ DVASection5BDirectedParticularsQualify
+    { s5bParticularsFixture with
+      originatingIdentityNumberCommunicationIdentity := 99 } := by
   simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,
     s5bParticularsFixture,
     s5bProviderFixture,s5bCommunicationFixture,
