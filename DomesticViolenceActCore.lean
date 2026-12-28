@@ -1411,4 +1411,34 @@ theorem act_only_core_s7_4a_d_appearance_triggers_section35_contextual_applicati
   dva_s7_4a_d_appearance_triggers_contextual_section35_application
     f h hAppeared
 
+
+theorem act_only_core_s7_4a_e_record_production_requires_same_hearing_record_and_s7_5
+    (f : DVASection7_4ARecordProductionFacts)
+    (h : DVASection7_4ARecordProductionCompliant f)
+    (hProduced : f.recordProducedAsEvidenceAtEnquiry) :
+    f.certificationFacts.hearingIdentity =
+        f.appearanceOrderFacts.section6HearingIdentity ∧
+      f.certificationFacts.recordIdentity =
+        f.appearanceOrderFacts.section6HearingRecordIdentity ∧
+      DVASection7_5AddressProtectionCompliant f.addressProtectionFacts ∧
+      (DVASection1Child f.protectedPersonAgeInYears →
+        f.childAddressProtectionRequired) ∧
+      (f.childAddressProtectionRequired →
+        ∃ childFacts,
+          f.childAddressFacts = some childFacts ∧
+          childFacts.protectionOrderIdentity =
+            f.appearanceOrderFacts.protectionOrderIdentity ∧
+          childFacts.facts.childAgeInYears = f.protectedPersonAgeInYears ∧
+          childFacts.facts.complainantIdentity =
+            f.appearanceOrderFacts.complainantIdentity ∧
+          childFacts.facts.protectedPersonIdentity =
+            f.addressProtectionFacts.omissionFacts.protectedPerson.protectedPersonIdentity ∧
+          DVASection7ChildAddressNonDisclosureCompliant childFacts.facts) ∧
+      (f.appearanceOrderFacts.directionIssuedUnderParagraphA →
+        (f.appearanceOrderDirectionIdentity =
+            f.appearanceOrderFacts.directionIdentity ∧
+          f.recordProductionCompliesWithAppearanceOrderDirection)) :=
+  dva_s7_4a_e_record_production_requires_same_hearing_record_and_s7_5
+    f h hProduced
+
 end DomesticViolenceAct
