@@ -19,7 +19,7 @@ The consolidated section 1 inventory contains these 52 candidate terms. Listing 
 
 | # | Section 1 term | A5 status after this pass |
 |---:|---|---|
-| 1 | capture | Existing DVA-only links to ss 4, 4A, 5 and 6 require re-audit against the source-only boundary; no directive/form requirements count. |
+| 1 | capture | **Consumer bridge accepted:** same document identity, same DVA-defined clerk and same qualified repository are linked across 17 named capture-consumer kinds in ss 4, 4A, 5 and 6. Directive manner/format and prescribed “other information” remain opaque; no instrument content imported. Exact-head full CI [52216171269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52216171269) passed.
 | 2 | care giver | DVA-only definition model exists; remaining DVA consumers require source-first audit. |
 | 3 | child | DVA-only age predicate exists; ss 4, 5, 18B and 7 consumers require source-first audit; exclude s 19 Legal Aid. |
 | 4 | clerk of court | DVA-only actor model exists; DVA consumers require source-first audit; exclude directive/training consumers. |
