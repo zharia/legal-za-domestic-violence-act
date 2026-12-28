@@ -58,6 +58,6 @@ example : ¬ DVASection14LegalRepresentationPermitted
       representativeQualifiesAsLegalRepresentative := True
       representativeActsForPartyIdentity := 15 } := by
   intro h
-  exact Nat.noConfusion (h True.intro).2.2
+  cases (h True.intro).2.2
 
 end DomesticViolenceAct
