@@ -22,6 +22,7 @@ import DVAActOnly.Section18SAPSAndReporting
 import DVAActOnly.Section18Prosecution
 import DVAActOnly.Section19Regulations
 import DVAActOnly.Section19AParliamentaryDeadlines
+import DVAActOnly.Section19ADirectorGeneralConsumer
 import DVAActOnly.Relationships
 import DVAActOnly.RespondentAttribution
 import DVAActOnly.RespondentParentChildRelationshipLink
