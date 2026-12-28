@@ -436,7 +436,7 @@ private def ministerConsumerS18IncompleteUniverseFixture :
       { ministerConsumerS18CompleteFixture.dppCoverage with
         requiredDPPSetComplete := False } }
 
-private def ministerConsumerS18WrongOrderFixture :
+private def ministerConsumerS18DPPAfterDeterminationFixture :
     DVASection18CompleteConsultationFacts :=
   { ministerConsumerS18CompleteFixture with
     directorsOfPublicProsecutionsConsultedBeforePolicyDetermination := False }
@@ -551,11 +551,11 @@ example : ¬ DVASection18CompleteConsultationQualifies
     ministerConsumerMinister]
 
 example : ¬ DVASection18CompleteConsultationQualifies
-    ministerConsumerS18WrongOrderFixture := by
+    ministerConsumerS18DPPAfterDeterminationFixture := by
   simp [DVASection18CompleteConsultationQualifies,
     DVASection18MinisterConsultationQualifies,
     DVASection18DPPConsultationCoverageComplete,
-    DVASection1MinisterQualifies,ministerConsumerS18WrongOrderFixture,
+    DVASection1MinisterQualifies,ministerConsumerS18DPPAfterDeterminationFixture,
     ministerConsumerS18CompleteFixture,ministerConsumerS18Fixture,
     ministerConsumerMinister]
 
