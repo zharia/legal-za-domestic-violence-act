@@ -10,6 +10,19 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest execution increment — sections 5 and 6 domestic-violence evidence consumers (28 December 2026)
+
+Added `DVAActOnly/Section5And6ProtectionOrders.lean` and integrated it into the core.
+
+- Section 5(1): prompt consideration after receipt of a section 4(1)(b) application.
+- Section 5(2): the interim-order duty is bound to the section 1 respondent/domestic-violence evidence link, prima facie satisfaction, harm and immediate necessity. No notice-to-respondent prerequisite is invented.
+- Section 6(1), (1A) and (4): separate final-order routes preserve the different service, evidence and proof thresholds for absence after the respective section 5 routes and appearance/opposition at hearing.
+- Coercive behaviour and controlling behaviour both have typed fixtures through the common domestic-violence evidence link.
+
+The section 5/6 source audit records remaining procedural gaps, including the dispute-of-fact extension route and every possible final-order condition: [sections 5 and 6 typed domestic-violence evidence consumers](source/dva-section5-6-domestic-violence-evidence-consumer-audit-2026-12-28.md).
+
+**Verification:** exact-head CI is pending.
+
 ### Latest execution increment — section 5B(8)–(10) register, tariffs and costs (28 December 2026)
 
 Added `DVAActOnly/Section5BProviderRegisterAndCosts.lean` and integrated it into the core.
