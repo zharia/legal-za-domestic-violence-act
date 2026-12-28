@@ -20,7 +20,7 @@ Latest accepted substantive code head: `89bfbd77cca7cf9f191846a5e8f7c2c88a3b25ef
 
 ## Next increment — DVA section 12 (verification pending)
 
-`DVAActOnly/Section12Jurisdiction.lean` and its core integration cover the eleven territorial bases in s 12(1), the no-specific-minimum-period rule in s 12(2), and Republic-wide enforceability in s 12(3). The DVA section 1 court definition is consumed; external court legislation remains opaque. Source: `source/dva-section12-jurisdiction-2026-12-28.md`. Exact-head full CI is pending; do not mark accepted.
+`DVAActOnly/Section12Jurisdiction.lean` and its core integration preserve the original/substituted territorial bases and no-specific-minimum-period scope, and model Republic-wide enforceability in s 12(3). The original text's respondent-residence connection is version-specific; the substituted text adds study for both parties and respondent permanent/temporary residence. The DVA section 1 court definition is consumed; external court legislation remains opaque. Source: `source/dva-section12-jurisdiction-2026-12-28.md`. Exact-head full CI is pending; do not mark accepted.
 
 ## Current increment — DVA section 11 (verification pending)
 
