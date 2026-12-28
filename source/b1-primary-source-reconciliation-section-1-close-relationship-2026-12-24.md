@@ -3,7 +3,7 @@
 **Date:** 24 December 2026  
 **Provision:** Domestic Violence Act 116 of 1998, s 1(1), definition of “close relationship”  
 **Amending authority:** Domestic Violence Amendment Act 14 of 2021, s 2, GG 45824, printed folio 4  
-**Commencement:** 14 April 2023 under Proclamation R.117 of 2023, GG 48419, subject to its express exception for s 6A  
+**Commencement:** unresolved from the permitted Act/amending-Act text. Act 14 of 2021 s 28(1) subjects commencement to proclamation; the proclamation is outside the permitted corpus and is not used to establish an effective date.  
 **Status:** B1 parent/child hierarchy validated against the official Gazette. The exact collation matches. B2 interpretation remains reserved under U-083.
 
 ## 1. Primary-source wording and exact collation
@@ -24,7 +24,7 @@ Act 14 of 2021, s 2 substitutes s 1 and inserts the following definition:
 >
 > may consider as a close relationship of a person with the complainant;
 
-Official source: https://www.gov.za/sites/default/files/gcis_document/202203/45824gen788.pdf (printed folio 4; Act 14/2021, s 2). The existing exact-text collation records identical wording, punctuation, capitalisation and paragraph structure. This tranche reuses that collation and its Gazette-page coverage; it does not claim a fresh page-image inspection.
+Permitted source: Act 14 of 2021, s 2, GG 45824 (printed folio 4). The existing exact-text collation records identical wording, punctuation, capitalisation and paragraph structure. This tranche reuses that collation and its Gazette-page coverage; it does not claim a fresh page-image inspection. No external proclamation is used to establish commencement.
 
 ## 2. Canonical B1 hierarchy
 
@@ -76,6 +76,7 @@ Regression examples now cover (i) a single considered criterion with the remaini
 
 - [x] Confirm the definition in Act 14/2021 s 2, GG 45824, printed folio 4.
 - [x] Confirm the exact existing transcription/collation.
+- [x] Correct the commencement record: effective date unresolved from permitted Act/amending-Act text; no proclamation imported.
 - [x] Validate the definition parent and five labelled child units.
 - [x] Preserve the enacted “or” before paragraph (e) and the exact grammatical construction.
 - [x] Keep the court's evaluation distinct from positive evidence for each factor.
