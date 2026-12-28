@@ -4218,3 +4218,8 @@ The prior DVA-only model incorrectly required six separate consideration proposi
 Section 11 attendance/publication, section 12 versioned jurisdiction and section 13 affected-recipient/peace-officer/fee-assistance refinements are integrated into the Act-only core. The latest exact-head full CI gate remains pending. Do not mark these increments accepted until whitespace, proof-hole, Lake, full Lean build and executable model inventory all pass.
 
 Source records: `source/dva-section11-attendance-publication-2026-12-28.md`; `source/dva-section12-jurisdiction-2026-12-28.md`; `source/dva-section13-service-and-fees-2026-12-28.md`.
+## Current section 18A, 19 and 19A execution — 28 December 2026
+
+Section 18A clerk directives, section 19 regulation-making conditions and section 19A parliamentary deadlines/failure reports are now represented in the active core. Exact-head full CI is pending for the combined head. Do not mark these increments accepted until the full gate passes.
+
+Sources: `source/dva-section18a-clerk-directives-2026-12-28.md`; `source/dva-section19-regulations-2026-12-28.md`; `source/dva-section19a-parliamentary-deadlines-2026-12-28.md`.
