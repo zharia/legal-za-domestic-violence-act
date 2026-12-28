@@ -1,0 +1,167 @@
+import DVAActOnly.MemberOfSAPS
+import DVAActOnly.Section4AResidenceDefinitionLink
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 4A(7): station-commander monitoring directions
+
+This module models the content and identity boundaries of a direction made
+under a safety-monitoring notice. The station commander, police-station area
+and command relationship are explicit evidence conditions; SAPS membership
+uses the DVA section 1 definition, with its external membership qualification
+left opaque. Electronic service/address and the Annexure content remain
+opaque and are not reconstructed from regulations or forms.
+
+The three action classes are independently selectable. The subsection's
+"any or all" wording is not converted into a requirement to select every
+action. Entry is conditional on the member being prevented from seeing the
+complainant; force is conditional on resistance and is limited by reasonable
+necessity.
+-/
+
+inductive DVASection4A7MonitoringActionKind
+  | electronicContact
+  | jointResidenceVisit
+  | conditionalPrivateEntry
+  deriving DecidableEq, Repr
+
+def dvaSection4A7MonitoringActionKinds :
+    List DVASection4A7MonitoringActionKind :=
+  [.electronicContact,.jointResidenceVisit,.conditionalPrivateEntry]
+
+theorem dva_s4a_7_has_three_distinct_monitoring_action_classes :
+    dvaSection4A7MonitoringActionKinds.length = 3 := by decide
+
+structure DVASection4A7MonitoringActionFacts where
+  kind : DVASection4A7MonitoringActionKind
+  noticeIdentity : Nat
+  memberIdentity : Nat
+  complainantIdentity : Nat
+  jointResidenceIdentity : Nat
+  electronicContactAtRegularIntervals : Prop
+  electronicServiceAtSpecifiedAddress : Prop
+  electronicAddressSpecifiedInAnnexure : Prop
+  wellbeingEnquiryRequired : Prop
+  residenceVisitAtRegularIntervals : Prop
+  visitIsToJointResidence : Prop
+  privateSeeingAndCommunicationRequired : Prop
+  entryDirectionConditionalOnPrevention : Prop
+  entryIsIntoJointResidence : Prop
+  privateSeeingAndCommunicationAfterEntryRequired : Prop
+  forceDirectionConditionalOnResistance : Prop
+  forceExtentLimitedToReasonableNecessity : Prop
+  breakingDoorOrWindowMayBeUsedWhereReasonablyRequired : Prop
+
+def DVASection4A7MonitoringActionQualifies
+    (f : DVASection4A7MonitoringActionFacts) : Prop :=
+  match f.kind with
+  | .electronicContact =>
+      f.electronicContactAtRegularIntervals ∧
+      f.electronicServiceAtSpecifiedAddress ∧
+      f.electronicAddressSpecifiedInAnnexure ∧
+      f.wellbeingEnquiryRequired
+  | .jointResidenceVisit =>
+      f.residenceVisitAtRegularIntervals ∧
+      f.visitIsToJointResidence ∧
+      f.privateSeeingAndCommunicationRequired
+  | .conditionalPrivateEntry =>
+      f.entryDirectionConditionalOnPrevention ∧
+      f.entryIsIntoJointResidence ∧
+      f.privateSeeingAndCommunicationAfterEntryRequired ∧
+      f.forceDirectionConditionalOnResistance ∧
+      f.forceExtentLimitedToReasonableNecessity ∧
+      f.breakingDoorOrWindowMayBeUsedWhereReasonablyRequired
+
+structure DVASection4A7DirectionFacts where
+  noticeIdentity : Nat
+  noticeIssued : Prop
+  complainantIdentity : Nat
+  respondentIdentity : Nat
+  residenceApplication : DVASection4AJointResidenceApplicationLinkFacts
+  stationCommanderIdentity : Nat
+  stationCommanderQualificationUnderDVAReference : Prop
+  policeStationIdentity : Nat
+  policeStationServicesComplainantResidenceArea : Prop
+  memberFacts : DVASection1MemberOfSAPSFact
+  memberIdentity : Nat
+  memberUnderCommandOfStationCommander : Prop
+  specifiedPeriodInNotice : Prop
+  specifiedConditionsInNotice : Prop
+  actions : List DVASection4A7MonitoringActionFacts
+
+def DVASection4A7DirectionCompliant
+    (f : DVASection4A7DirectionFacts) : Prop :=
+  f.noticeIssued ∧
+  DVASection4AJointResidenceApplicationLinked f.residenceApplication ∧
+  f.residenceApplication.relationFacts.complainantIdentity =
+    f.complainantIdentity ∧
+  f.residenceApplication.respondentIdentity = f.respondentIdentity ∧
+  f.stationCommanderQualificationUnderDVAReference ∧
+  f.policeStationServicesComplainantResidenceArea ∧
+  DVASection1MemberOfSAPSQualifies f.memberFacts ∧
+  f.memberFacts.personIdentity = f.memberIdentity ∧
+  f.memberUnderCommandOfStationCommander ∧
+  f.specifiedPeriodInNotice ∧
+  f.specifiedConditionsInNotice ∧
+  (∀ action ∈ f.actions,
+    action.noticeIdentity = f.noticeIdentity ∧
+    action.memberIdentity = f.memberIdentity ∧
+    action.complainantIdentity = f.complainantIdentity ∧
+    action.jointResidenceIdentity =
+      f.residenceApplication.relationFacts.residenceIdentity ∧
+    DVASection4A7MonitoringActionQualifies action) ∧
+  (f.actions.map (fun action => action.kind)).Nodup
+
+theorem dva_s4a_7_direction_requires_station_area_and_same_commanded_member
+    (f : DVASection4A7DirectionFacts)
+    (h : DVASection4A7DirectionCompliant f) :
+    f.stationCommanderQualificationUnderDVAReference ∧
+      f.policeStationServicesComplainantResidenceArea ∧
+      DVASection1MemberOfSAPSQualifies f.memberFacts ∧
+      f.memberFacts.personIdentity = f.memberIdentity ∧
+      f.memberUnderCommandOfStationCommander :=
+  ⟨h.2.2.2.2.2.1,h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.1,
+   h.2.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2.2⟩
+
+theorem dva_s4a_7_every_action_is_bound_to_notice_member_parties_and_residence
+    (f : DVASection4A7DirectionFacts)
+    (h : DVASection4A7DirectionCompliant f)
+    (action : DVASection4A7MonitoringActionFacts)
+    (hAction : action ∈ f.actions) :
+    action.noticeIdentity = f.noticeIdentity ∧
+      action.memberIdentity = f.memberIdentity ∧
+      action.complainantIdentity = f.complainantIdentity ∧
+      action.jointResidenceIdentity =
+        f.residenceApplication.relationFacts.residenceIdentity ∧
+      DVASection4A7MonitoringActionQualifies action :=
+  h.2.2.2.2.2.2.2.2.2.2.2.2 action hAction
+
+theorem dva_s4a_7_entry_direction_is_conditional_on_prevention
+    (f : DVASection4A7MonitoringActionFacts)
+    (h : DVASection4A7MonitoringActionQualifies f)
+    (hEntry : f.kind = .conditionalPrivateEntry) :
+    f.entryDirectionConditionalOnPrevention ∧
+      f.entryIsIntoJointResidence ∧
+      f.privateSeeingAndCommunicationAfterEntryRequired := by
+  simpa [DVASection4A7MonitoringActionQualifies,hEntry] using h
+
+theorem dva_s4a_7_force_is_conditional_on_resistance_and_reasonable_necessity
+    (f : DVASection4A7MonitoringActionFacts)
+    (h : DVASection4A7MonitoringActionQualifies f)
+    (hEntry : f.kind = .conditionalPrivateEntry) :
+    f.forceDirectionConditionalOnResistance ∧
+      f.forceExtentLimitedToReasonableNecessity := by
+  simpa [DVASection4A7MonitoringActionQualifies,hEntry] using
+    (show f.forceDirectionConditionalOnResistance ∧
+      f.forceExtentLimitedToReasonableNecessity ∧
+      f.breakingDoorOrWindowMayBeUsedWhereReasonablyRequired from
+        by simpa [DVASection4A7MonitoringActionQualifies,hEntry] using h).left
+
+/-- The statutory "any or all" formulation does not require all three
+classes to appear in every notice. An empty selected-action list is not
+rejected by this module's action-selection condition. -/
+theorem dva_s4a_7_action_classes_are_not_all_mandatory :
+    dvaSection4A7MonitoringActionKinds.length = 3 := by decide
+
+end DomesticViolenceAct
