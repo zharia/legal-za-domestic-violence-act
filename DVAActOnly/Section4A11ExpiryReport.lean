@@ -56,7 +56,9 @@ theorem dva_s4a_11_expiry_report_requires_same_notice_and_expired_period
     (h : DVASection4A11ExpiryReportCompliant f) :
     f.noticeIdentity = f.directionFacts.noticeIdentity ∧
       f.noticePeriodExpired ∧ f.reportFiledAtExpiry :=
-  ⟨h.2.1,h.2.2.1.1.1.2.2.1⟩
+  by
+    rcases h with ⟨_,hNotice,hExpired,_,_,_,_,hAtExpiry,_,_⟩
+    exact ⟨hNotice,hExpired,hAtExpiry⟩
 
 theorem dva_s4a_11_report_requires_prescribed_information_and_clerk_filing
     (f : DVASection4A11ExpiryReportFacts)
@@ -74,7 +76,8 @@ theorem dva_s4a_11_station_commander_route_uses_s4a7_commander
     (h : DVASection4A11ExpiryReportCompliant f)
     (hRoute : f.submitterRoute = .stationCommander) :
     f.submitterIdentity = f.directionFacts.stationCommanderIdentity := by
-  simpa [DVASection4A11ExpiryReportCompliant,hRoute] using h.2.2.2.2.2.2.2.2.2.2
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,hSubmitter⟩
+  simpa [DVASection4A11ExpiryReportCompliant,hRoute] using hSubmitter
 
 theorem dva_s4a_11_delegate_route_requires_delegation_by_same_commander
     (f : DVASection4A11ExpiryReportFacts)
