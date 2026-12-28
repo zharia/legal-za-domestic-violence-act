@@ -24,4 +24,8 @@ External clerk appointment qualification remains an opaque cross-reference as re
 
 ## Verification
 
-Initial code commit `468a586c646c6009633d13451405a50d5fdbbb36` exposed two identity-theorem projection issues: the s 6(2A) proof needed the reverse of the notification-actor equality, and the s 6(2B) proof needed to compose the clerk identity equalities explicitly. Both corrected in code commit `b63520729912bd47cab48da6b2b5f234caf28e73`. Exact-head full CI [52389406918](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52389406918) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
+Initial code commit `468a586c646c6009633d13451405a50d5fdbbb36` exposed two identity-theorem projection issues: the s 6(2A) proof needed the reverse of the notification-actor equality, and the s 6(2B) proof needed to compose the clerk identity equalities explicitly. Both corrected in code commit `b63520729912bd47cab48da6b2b5f234caf28e73`. Exact-head full CI [52389406918](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52389406918) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted at the original actor-only milestone.**
+
+## Recipient identity refinement
+
+The s 6(2A) clerk link now binds the complainant notification recipient to the same complainant and, on the both-absent route, the respondent notification recipient to the same respondent. The s 6(2B) new-date route binds both notification recipients to the same application complainant/respondent identities; discharge remains exempt from notice requirements. Positive and negative recipient-identity regressions were added. Code commit: `ca6d7d34a86bd6b91144c9b4a1c39e923fd40bfa`. Exact-head full CI pending.
