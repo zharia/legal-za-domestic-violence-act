@@ -12,7 +12,7 @@ The operative s 7(4) rule is: the court may order the respondent to pay emergenc
 
 Added `DVAActOnly/Section7EmergencyMonetaryRelief.lean` and imported it into `DomesticViolenceActCore.lean`.
 
-- `DVASection7EmergencyMonetaryReliefOrderMayBeMade` composes the s 7(4) power with a qualifying s 1 relief item, the same complainant identity, the same respondent identity on the maintenance limb, and regard to the financial needs/resources of both parties.
+- `DVASection7EmergencyMonetaryReliefOrderMayBeMade` composes the s 7(4) power with a qualifying s 1 relief item, the same complainant identity, the same respondent identity on the maintenance limb, and regard to the financial needs/resources of both parties. The maintenance beneficiary is now also bound to a qualifying DVA section 1 protected-person class: child (under 18), person with a disability (DVA-defined impairment/severity/function limitation), or older person (opaque qualification under the referenced definition).
 - `DVASection7EmergencyMonetaryReliefOrderIssued` keeps the court's discretionary exercise separate from the conditions under which an order may be made.
 - `DVASection7EmergencyMonetaryReliefNoOrderWithoutReliefEvidence` preserves the no-order/no-relief-evidence boundary.
 - An issued order is assigned only the expressly stated effect: `civilJudgmentOfMagistratesCourt`.
@@ -21,7 +21,7 @@ For compensation, s 1 does not supply a respondent identity within the compensat
 
 ## Regressions
 
-Positive cases cover compensation and maintenance orders. Negative cases reject a mismatched complainant, a mismatched maintenance respondent, and failure to have regard to the financial needs/resources of both parties. Separate boundaries show that a court may decline to order relief despite a qualifying candidate, and that a no-order/no-evidence case does not require a relief category. An attempted order without relief evidence is rejected. The issued-order effect is proved.
+Positive cases cover compensation and maintenance orders. The maintenance beneficiary regressions cover all three DVA classes: under-18 child, qualifying disability and opaque older-person qualification. Negative cases reject age 18, absent functional limitation, an unqualified older-person input and a class/evidence mismatch. Other negative cases reject a mismatched complainant, a mismatched maintenance respondent, and failure to have regard to the financial needs/resources of both parties. Separate boundaries show that a court may decline to order relief despite a qualifying candidate, and that a no-order/no-evidence case does not require a relief category. An attempted order without relief evidence is rejected. The issued-order effect is proved.
 
 ## Verification history
 
