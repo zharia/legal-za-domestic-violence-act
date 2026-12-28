@@ -47,11 +47,7 @@ def DVASection11AttendanceCompliant
        f.respondentSupportPersonsPresent ≤ 3
    | .otherPerson => f.courtPermitsOtherPerson) ∧
   (f.courtExcludesPersonFromPart →
-    f.courtSatisfiedExclusionInInterestsOfJustice = True)
-
-/-- The subsection 11(1)(b) saving clause is represented as an opaque
-preserved-power fact; it does not import the content of another source. -/
-def DVASection11OtherInCameraOrExclusionPowerPreserved : Prop := True
+    f.courtSatisfiedExclusionInInterestsOfJustice)
 
 theorem dva_s11_support_for_complainant_is_limited_to_three
     (f : DVASection11AttendanceFacts)
@@ -73,7 +69,7 @@ theorem dva_s11_exclusion_requires_interests_of_justice
     (f : DVASection11AttendanceFacts)
     (h : DVASection11AttendanceCompliant f)
     (hExcluded : f.courtExcludesPersonFromPart) :
-    f.courtSatisfiedExclusionInInterestsOfJustice = True :=
+    f.courtSatisfiedExclusionInInterestsOfJustice :=
   h.2 hExcluded
 
 /-- Section 11(2)(a): publication is prohibited where the information might
