@@ -2193,3 +2193,8 @@ The discretionary discharge is now composed with the s 6(2A)(a) extension lifecy
 ## Current continuation — DVA section 6(2B), new-date notice theorem correction
 
 The s 6(2B) no-interim disposition remains linked to the same DVA application complainant/respondent. The new-date notice theorem now projects the prior s 5(1) evidence-consideration conjunct before deriving the date, hearing and both-party notification conditions. Corrected code head `25cf59aa59a1a1abdd75cbded9230ee87485b6ed`; exact-head CI [52388783825](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52388783825) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section6-2b-no-interim-disposition-party-link-2026-12-28.md`.
+
+
+## Current continuation — DVA sections 6(2A)(a) and 6(2B)(b), clerk notification actor identity
+
+The s 6(2A) extended-date notice actor is now bound to the DVA-defined clerk and matching identity. The s 6(2B) new-date notice actor is conditionally bound to the DVA-defined clerk; the discharge alternative does not acquire a notice duty. Positive/negative actor identity regressions and a discharge-without-notice regression are included. Code commit `468a586c646c6009633d13451405a50d5fdbbb36`; exact-head full CI pending. Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`.
