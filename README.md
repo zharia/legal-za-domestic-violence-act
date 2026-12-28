@@ -10,29 +10,29 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 Section 10's variation/setting-aside process is formalised in `DVAActOnly/Section10Variation.lean`: written application notice to the other party and court; ten-day opposition notice; material-change, good-cause and proper-service findings; the complainant's free-and-voluntary application condition; and clerk forwarding to both parties. Exact-head full CI [52299325433](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299325433) passed at `89bfbd77cca7cf9f191846a5e8f7c2c88a3b25ef`.
 
-### Section 16 increment — verification pending
+### Accepted increment — DVA section 16
 
-Original and substituted section 16 appeal/review references are modelled as opaque cross-references only. Exact-head full CI pending. Source: `source/dva-section16-appeal-review-cross-reference-2026-12-28.md`.
+Original and substituted section 16 appeal/review references are modelled as opaque cross-references only. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed. Source: `source/dva-section16-appeal-review-cross-reference-2026-12-28.md`.
 
-### Section 15 increment — verification pending
+### Accepted increment — DVA section 15
 
-Original and substituted s 15 costs rules are versioned in `DVAActOnly/Section15Costs.lean`, including the mandatory respondent cost order on a final s 6 order. Exact-head full CI pending. Source: `source/dva-section15-costs-2026-12-28.md`.
+Original and substituted s 15 costs rules are versioned in `DVAActOnly/Section15Costs.lean`, including the mandatory respondent cost order on a final s 6 order. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed. Source: `source/dva-section15-costs-2026-12-28.md`.
 
-### Section 14 increment — verification pending
+### Accepted increment — DVA section 14
 
-The retained section 14 entitlement to legal representation is formalised in `DVAActOnly/Section14LegalRepresentation.lean`, with party and represented-party identity continuity. No external professional-regulation or Legal Aid content is imported. Exact-head full CI pending. Source: `source/dva-section14-legal-representation-2026-12-28.md`.
+The retained section 14 entitlement to legal representation is formalised in `DVAActOnly/Section14LegalRepresentation.lean`, with party and represented-party identity continuity. No external professional-regulation or Legal Aid content is imported. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed. Source: `source/dva-section14-legal-representation-2026-12-28.md`.
 
-### Section 13 increment — verification pending
+### Accepted increment — DVA section 13
 
-The s 13(1)(c) alternative-service power is represented in `DVAActOnly/Section13AlternativeService.lean`. `DVAActOnly/Section13ServiceAndFees.lean` now binds the actual person served to the affected person, binds peace-officer status to the same actor under the DVA section 1 definition, and models the retained s 13(2) State fee-assistance scheme for both complainants and respondents without means. Prescribed manner and regulation content remain opaque. Exact-head full CI pending. Sources: `source/dva-section13-alternative-service-2026-12-28.md`; `source/dva-section13-service-and-fees-2026-12-28.md`.
+The s 13(1)(c) alternative-service power is represented in `DVAActOnly/Section13AlternativeService.lean`. `DVAActOnly/Section13ServiceAndFees.lean` now binds the actual person served to the affected person, binds peace-officer status to the same actor under the DVA section 1 definition, and models the retained s 13(2) State fee-assistance scheme for both complainants and respondents without means. Prescribed manner and regulation content remain opaque. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed. Sources: `source/dva-section13-alternative-service-2026-12-28.md`; `source/dva-section13-service-and-fees-2026-12-28.md`.
 
-### Next increment — DVA section 12 (verification pending)
+### Accepted increment — DVA section 12
 
 Section 12 is modelled in `DVAActOnly/Section12Jurisdiction.lean`: eleven current connecting factors, the original/current version boundary (including the study connection and respondent-residence text), the date-sensitive no-specific-minimum-period rule, and Republic-wide enforceability. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed. Source: `source/dva-section12-jurisdiction-2026-12-28.md`.
 
 ### Accepted increment — DVA section 11
 
-Attendance and publication are implemented in `DVAActOnly/Section11AttendancePublication.lean` and integrated into the Act-only core. The model preserves the separate support-person caps, court-permission and exclusion rules, the direct/indirect identity-publication prohibition, and the 14 April 2023 version boundary for the paragraph (b) direction. The bona fide law-report proviso is modelled as an exception to application of that direction, not as a condition that all directed publications must be law reports. Exact-head full CI is pending. Source: `source/dva-section11-attendance-publication-2026-12-28.md`.
+Attendance and publication are implemented in `DVAActOnly/Section11AttendancePublication.lean` and integrated into the Act-only core. The model preserves the separate support-person caps, court-permission and exclusion rules, the direct/indirect identity-publication prohibition, and the 14 April 2023 version boundary for the paragraph (b) direction. The bona fide law-report proviso is modelled as an exception to application of that direction, not as a condition that all directed publications must be law reports. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed. Source: `source/dva-section11-attendance-publication-2026-12-28.md`.
 
 ## Active formalisation path
 
