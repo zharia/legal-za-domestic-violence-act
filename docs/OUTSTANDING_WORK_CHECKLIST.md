@@ -4865,3 +4865,16 @@ This closes only the bounded Act-only s 4A lifecycle layer. It does not close B5
 - [ ] Continue A5 for remaining definition classes and complete source/version/effective-interval reconciliation.
 
 Source: `source/dva-section1-economic-abuse-open-includes-act-only-link-2026-12-29.md`.
+
+
+## A5 — physical abuse non-exhaustive route (29 December 2026)
+
+- [x] Preserve the amended definition's open “includes—” wording in the Act-only predicate.
+- [x] Retain the nine enumerated mechanisms and their existing complainant/substance qualifiers.
+- [x] Add externally supported residual characterisation without inventing a further test.
+- [x] Integrate with section 1 umbrella and same-complainant identity.
+- [x] Add positive/negative umbrella regressions and s 5(2) operative-consumer regression.
+- [x] Exact-head full CI passed (run 52412128373).
+- [ ] Continue A5 for remaining definition classes and complete source/version/effective-interval reconciliation.
+
+Source: `source/dva-section1-physical-abuse-open-includes-act-only-link-2026-12-29.md`.
