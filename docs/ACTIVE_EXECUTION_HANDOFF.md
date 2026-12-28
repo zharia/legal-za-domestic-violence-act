@@ -2003,6 +2003,10 @@ Source records: `source/dva-section18a-clerk-directives-2026-12-28.md`; `source/
 
 Exact-head full CI remains pending. Continue on `main`; no branches or pull requests.
 
+## Current continuation — DVA section 18(3)–(5)
+
+The new `DVAActOnly/Section18SAPSAndReporting.lean` module covers the remaining s 18(3)–(5) statutory duties, integrated into the Act-only core. It preserves the DVA/SAPS member qualification boundary, same-instruction identity, immediate Secretariat notification, the s 18(4)(b) exception, correct s 18(5) submitting offices, relative six-month first-submission deadline, six-month reporting and the enacted s 18(5)(d)(iii)-only text. External statutes and actual policy/directive/instruction/disciplinary instruments remain excluded. Source: `source/dva-section18-saps-reporting-act-only-2026-12-28.md`. Exact-head full CI pending.
+
 ## Current continuation — A5 clerk section 18A consumer
 
 The A5 clerk audit now includes the DVA's s 18A(1), (3) statutory consumer link. The existing module binds clerk compliance and adequate disciplinary steps to the DVA-defined clerk class. Actual directive text, disciplinary procedures and external employment rules remain excluded. Source: `source/dva-section1-clerk-in-scope-consumer-audit-2026-12-28.md`. Existing exact-head full CI [52227331310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227331310) passed; documentation reconciliation CI pending.
