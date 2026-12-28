@@ -4098,3 +4098,11 @@ The s 1-defined Director-General office is formalised as Justice and Constitutio
 - [x] Exact-head full CI [52207852636](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52207852636) passed at ca60921eb374567290c5c7744e974b1c20bc501c.
 - [x] Preserve separate singular service-network and plural disclosure-network conditions; no same-network identity requirement is imposed without enacted support.
 - [ ] Audit every DVA consumer of the plural network definition for correct identity linkage.
+
+## A5 scope-corrected audit — 28 December 2026
+
+The former section 1 consumer matrix includes legacy references to regulations, prescribed forms, directives, National Instructions, Legal Aid and other external instruments. These do not count toward DVA formalisation. See the scope warning now added to `source/section-1-definitions-coverage-matrix.md` and the active 52-term ledger `source/a5-act-only-definition-consumer-audit-2026-12-28.md`.
+
+New Act-only consumer link: DVA s 1(1) “Minister” → s 2A(1), via `DVASection2A1MinisterDesignationLinkQualifies`. It binds the defined Minister identity, Gazette-notice condition and designated functionary identity. Exact-head CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) pending; not yet accepted.
+
+Next: source-check remaining Minister uses in DVA ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2), excluding any external tariff/instrument content. Then continue the 52-term audit in enacted order.
