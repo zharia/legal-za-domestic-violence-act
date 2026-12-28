@@ -940,11 +940,12 @@ theorem act_only_core_s18_2_consults_every_DPP_in_complete_set
   dva_s18_2_requires_every_dpp_in_complete_set_to_be_consulted
     f h dppIdentity hRequired
 
-theorem act_only_core_s18_2_preserves_consultation_order
+theorem act_only_core_s18_2_preserves_statutory_consultation_conditions
     (f : DVASection18CompleteConsultationFacts)
     (h : DVASection18CompleteConsultationQualifies f) :
-    f.ministerConsultedBeforeDirectorsOfPublicProsecutions :=
-  h.2.1
+    f.directorsOfPublicProsecutionsConsultedBeforePolicyDetermination ∧
+      f.ministerConsultedInPolicyDetermination :=
+  ⟨h.2.1,h.2.2.1⟩
 
 
 theorem act_only_core_s18_1_protected_prosecution_uses_DVA_offence_gate
