@@ -8,18 +8,20 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 ## Latest accepted increment — 28 December 2026
 
-**Latest accepted code head:** `eaec8f53011d084ed00d61ebc5f7022b3724eba2`. Exact-head full CI [52210318016](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52210318016) passed whitespace validation, proof-hole scan, Lake resolution, the full DVA-only Lean build and executable model inventory.
+**Latest accepted code head:** `992852b8b31ea7567755915e6a90f39a59f0815b`. Exact-head full CI [52211120818](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52211120818) passed whitespace validation, proof-hole scan, Lake resolution, the full DVA-only Lean build and executable model inventory.
 
 ### Accepted work in this increment
 
-- Section 1 domestic violence: a typed sixteen-constructor evidence union; derived statutory form and complainant identity; exact form/evidence and same-complainant checks; delegation to the constituent predicate; paragraph (j) residual harm/reasonable-belief threshold kept local.
+- Section 1 domestic violence: typed sixteen-form evidence union; derived statutory form and complainant identity; exact form/evidence and same-complainant checks; delegation to each constituent predicate; paragraph (j) residual threshold remains local.
+- Section 1 respondent and third-party actor: respondent facts linked to typed domestic-violence evidence; same complainant and form-supplied actor identity; direct respondent and third-party actor routes remain distinct.
+- Section 1(2)(c): personal deeming linked to typed evidence; requires the separate third-party-deeming predicate, same complainant and actor, and respondent use of the actor to commit the act.
 - Section 1 electronic disclosure: all three statutory alternatives; accessibility only on storage/link routes; typed electronic communication; storage/link routes consumed by harassment paragraphs (h)/(i).
 - Section 1 electronic communications service provider: provider/employee s 17(3) actor identity bound to the same DVA-defined provider; s 5B(1) gateway and destination identity join.
 - Section 1 emergency monetary relief / s 7(4): compensation and maintenance, typed beneficiary classes, complainant/respondent identity links, financial-needs/resources consideration, court discretion, no-order/no-evidence boundary and civil-judgment effect.
 
 ### Current formalisation coverage
 
-- **Section 1:** all 52 current definitions have semantic declarations/models or explicit opaque interfaces; all 16 domestic-violence forms have separate Act-only predicates and typed umbrella composition. The A5 definition-to-operative-use and respondent/third-party evidence-link audit remains open.
+- **Section 1:** all 52 current definitions have semantic declarations/models or explicit opaque interfaces; all 16 domestic-violence forms have separate Act-only predicates and typed umbrella composition. Respondent/third-party and personal-deeming evidence links are now integrated. The A5 definition-to-operative-use audit remains open.
 - **Sections 2A and 2B:** reporting triggers, recipient/procedure requirements, protected-person classes, immunity and confidentiality.
 - **Sections 5A and 5B:** witness gateways and provider direction/response/removal/notification routes.
 - **Section 7:** s 7(4) emergency monetary relief order model.
@@ -28,14 +30,14 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 ## Next execution target
 
-Link the DVA respondent and third-party actor definitions to the typed domestic-violence evidence. Preserve direct respondent commission, third-party commission, third-party assistance and s 1(2)(c) personal deeming as distinct statutory routes. Do not invent event-level identity where the statutory facts do not supply it. Continue the remaining section 1 A5 consumer audit thereafter.
+Complete the section 1 A5 definition-to-operative-use audit in enacted order. For each definition, identify its exact DVA consumer, verify same-person/actor/provider identity joins, and establish whether the operative predicate consumes the typed definition or leaves it as an opaque reference. Resolve concrete gaps only.
 
 ## Outstanding work, in order
 
-1. Complete the respondent/third-party actor-to-typed-form evidence link and same-complainant attribution.
-2. Complete the 52-term definition-to-consumer matrix and resolve remaining A5 identity/semantic links.
-3. Continue provision-level source/version reconciliation and commencement facts using only Act 116 and its amending Acts.
-4. Continue the remaining operative DVA provisions, with positive, negative and boundary regressions; independent legal review remains separate.
+1. Complete the 52-term definition-to-consumer matrix and resolve remaining A5 identity/semantic links.
+2. Continue provision-level source/version reconciliation and commencement facts using only Act 116 and its amending Acts.
+3. Continue the remaining operative DVA provisions, with positive, negative and boundary regressions.
+4. Independent legal review and whole-Act completeness assessment remain separate from compilation success.
 
 ## Working rules
 
