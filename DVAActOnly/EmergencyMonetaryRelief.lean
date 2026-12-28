@@ -1,3 +1,4 @@
+import DVAActOnly.Definitions
 import DVAActOnly.DomesticViolenceForms
 
 namespace DomesticViolenceAct
@@ -64,14 +65,31 @@ structure DVASection1EmergencyMaintenanceFacts where
   respondentIdentity : Nat
   beneficiaryIdentity : Nat
   beneficiaryKind : DVASection1EmergencyMaintenanceBeneficiary
+  beneficiaryEvidence : DVASection1ProtectedPersonEvidence
   beneficiaryInCareOfComplainant : Prop
   respondentHasDutyOfCareToBeneficiary : Prop
   /-- Opaque cross-reference to maintenance proceedings under the Act named
   in the DVA definition; no external procedure or substantive rule is added. -/
   maintenanceProceedingsPendingUnderReferencedAct : Prop
 
+def DVASection1EmergencyMaintenanceBeneficiaryClassMatches
+    (kind : DVASection1EmergencyMaintenanceBeneficiary)
+    (evidence : DVASection1ProtectedPersonEvidence) : Prop :=
+  match evidence with
+  | .child _ => kind = .child
+  | .personWithDisability _ => kind = .personWithDisability
+  | .olderPerson _ => kind = .olderPerson
+
+def DVASection1EmergencyMaintenanceBeneficiaryQualifies
+    (kind : DVASection1EmergencyMaintenanceBeneficiary)
+    (evidence : DVASection1ProtectedPersonEvidence) : Prop :=
+  DVASection1EmergencyMaintenanceBeneficiaryClassMatches kind evidence ∧
+    DVASection1ProtectedPersonQualifies evidence
+
 def DVASection1EmergencyMaintenanceQualifies
     (f : DVASection1EmergencyMaintenanceFacts) : Prop :=
+  DVASection1EmergencyMaintenanceBeneficiaryQualifies
+    f.beneficiaryKind f.beneficiaryEvidence ∧
   f.beneficiaryInCareOfComplainant ∧
   f.respondentHasDutyOfCareToBeneficiary ∧
   f.maintenanceProceedingsPendingUnderReferencedAct
@@ -146,6 +164,7 @@ example : DVASection1EmergencyMonetaryReliefQualifies
         respondentIdentity := 6
         beneficiaryIdentity := 7
         beneficiaryKind := .olderPerson
+        beneficiaryEvidence := .olderPerson True
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -158,6 +177,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         respondentIdentity := 9
         beneficiaryIdentity := 10
         beneficiaryKind := .child
+        beneficiaryEvidence := .child 17
         beneficiaryInCareOfComplainant := False
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -170,10 +190,117 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         respondentIdentity := 12
         beneficiaryIdentity := 13
         beneficiaryKind := .personWithDisability
+        beneficiaryEvidence := .personWithDisability
+          { impairment := .physical
+            severity := .moderate
+            limitationOfFunctionOrDailyActivities := True }
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := False
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
   simp [DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies]
+
+
+example : DVASection1EmergencyMonetaryReliefQualifies
+    (.maintenance
+      { complainantIdentity := 14
+        respondentIdentity := 15
+        beneficiaryIdentity := 16
+        beneficiaryKind := .child
+        beneficiaryEvidence := .child 17
+        beneficiaryInCareOfComplainant := True
+        respondentHasDutyOfCareToBeneficiary := True
+        maintenanceProceedingsPendingUnderReferencedAct := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
+
+example : DVASection1EmergencyMonetaryReliefQualifies
+    (.maintenance
+      { complainantIdentity := 17
+        respondentIdentity := 18
+        beneficiaryIdentity := 19
+        beneficiaryKind := .personWithDisability
+        beneficiaryEvidence := .personWithDisability
+          { impairment := .sensory
+            severity := .severe
+            limitationOfFunctionOrDailyActivities := True }
+        beneficiaryInCareOfComplainant := True
+        respondentHasDutyOfCareToBeneficiary := True
+        maintenanceProceedingsPendingUnderReferencedAct := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
+
+example : ¬ DVASection1EmergencyMonetaryReliefQualifies
+    (.maintenance
+      { complainantIdentity := 20
+        respondentIdentity := 21
+        beneficiaryIdentity := 22
+        beneficiaryKind := .child
+        beneficiaryEvidence := .child 18
+        beneficiaryInCareOfComplainant := True
+        respondentHasDutyOfCareToBeneficiary := True
+        maintenanceProceedingsPendingUnderReferencedAct := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
+
+example : ¬ DVASection1EmergencyMonetaryReliefQualifies
+    (.maintenance
+      { complainantIdentity := 23
+        respondentIdentity := 24
+        beneficiaryIdentity := 25
+        beneficiaryKind := .personWithDisability
+        beneficiaryEvidence := .personWithDisability
+          { impairment := .mental
+            severity := .moderate
+            limitationOfFunctionOrDailyActivities := False }
+        beneficiaryInCareOfComplainant := True
+        respondentHasDutyOfCareToBeneficiary := True
+        maintenanceProceedingsPendingUnderReferencedAct := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
+
+example : ¬ DVASection1EmergencyMonetaryReliefQualifies
+    (.maintenance
+      { complainantIdentity := 26
+        respondentIdentity := 27
+        beneficiaryIdentity := 28
+        beneficiaryKind := .olderPerson
+        beneficiaryEvidence := .olderPerson False
+        beneficiaryInCareOfComplainant := True
+        respondentHasDutyOfCareToBeneficiary := True
+        maintenanceProceedingsPendingUnderReferencedAct := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies]
+
+example : ¬ DVASection1EmergencyMonetaryReliefQualifies
+    (.maintenance
+      { complainantIdentity := 29
+        respondentIdentity := 30
+        beneficiaryIdentity := 31
+        beneficiaryKind := .child
+        beneficiaryEvidence := .olderPerson True
+        beneficiaryInCareOfComplainant := True
+        respondentHasDutyOfCareToBeneficiary := True
+        maintenanceProceedingsPendingUnderReferencedAct := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies]
 
 end DomesticViolenceAct
