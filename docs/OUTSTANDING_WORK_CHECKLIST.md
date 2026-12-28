@@ -4149,3 +4149,8 @@ Do not formalise s 18B(2)(a), (b) or (d) directive-content categories as child c
 ### Child A5 — emergency-maintenance beneficiary age projection
 
 Added a theorem exposing that the s 1 emergency-maintenance beneficiary class `.child` requires matching DVA child evidence and age under 18; age 18 regression rejects qualification. This is a projection of the existing s 1 predicate, not an added s 7(4) condition. Source records: `source/dva-section1-emergency-monetary-relief-2026-12-28.md`, `source/dva-section7-4-emergency-monetary-relief-2026-12-28.md`. Exact-head full CI [52225648242](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225648242) passed at code head `8147b92f70e75cf57fd56e28ead60650d8365ca7`.
+
+
+## A5 clerk of the court — sections 4 and 4A tranche
+
+Implemented the clerk definition links for s 4(1)(b)(i) lodgement and urgent alternative; s 4(2) information duty; s 4(7)(b) immediate application/affidavit submission; s 4A(2) lodgement; s 4A(4) submission; and s 4A(9)(a) notification/forwarding. Capture links for s 4(7)(a) and s 4A(9)(b) already exist in `DVAActOnly/CaptureConsumers.lean`. Source note: `source/dva-section1-clerk-sections4-4a-consumers-2026-12-28.md`. Exact-head full CI pending after correcting nested s 4A(9)(a) theorem projections. Remaining clerk uses: ss 5, 6, 7(4A)(e), 8, 9, 10 and 13. Exclude s 18A directive content.
