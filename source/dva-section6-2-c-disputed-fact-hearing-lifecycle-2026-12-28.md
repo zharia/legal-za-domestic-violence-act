@@ -16,7 +16,7 @@ The linked theorem derives the paragraph (ii) extension consequence from the exi
 
 ## Verification
 
-Code commit: `372ebbed1f7c75dbfca96a7983b586dde1426086`. Exact-head full CI [52371948327](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371948327) queued; acceptance is pending all gates, including executable model inventory.
+Code commit: `372ebbed1f7c75dbfca96a7983b586dde1426086`. Exact-head full CI [52371948327](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371948327) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at code head `372ebbed1f7c75dbfca96a7983b586dde1426086`. **Accepted.**
 
 ## Scope boundary
 
