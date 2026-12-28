@@ -9,7 +9,8 @@
 - **s 12(1)(a):** jurisdiction where the complainant permanently or temporarily resides, studies, carries on business or is employed within the court's area.
 - **s 12(1)(b):** the corresponding five connecting factors for the respondent.
 - **s 12(1)(c):** jurisdiction where the cause of action arose.
-- **s 12(2):** no specific minimum period is required in relation to any of the subsection (1)(a) or (b) connections. The express wording applies to both party-connection paragraphs, not merely residence.
+- **Original s 12(1)(a)–(b):** complainant permanent/temporary residence, business or employment; respondent residence, business or employment. Original s 12(2) expressly removed a specific minimum period only for paragraph (a).
+- **Substituted s 12(1)(a)–(b):** adds study for each party and states the respondent's residence as permanent or temporary. Substituted s 12(2) removes a specific minimum-period requirement for both paragraphs (a) and (b), not merely residence.
 - **s 12(3):** a DVA protection order is enforceable throughout the Republic.
 
 ## Lean implementation
@@ -26,7 +27,7 @@ No external court jurisdiction rules, regulations, prescribed forms, case law or
 
 ## Verification
 
-The section 12 module and core integration are committed on `main`. Exact-head full CI is pending; this increment is not yet accepted.
+The first full build exposed a missing projection of the existential basis's allowed-version conjunct and an omitted unfolding of `DVASection12BasisAllowed` in the current residence fixture. Both are corrected at code head `fcec9c94c596a9f4f965a019d53ae126d51f908b`. Exact-head full CI is pending; this increment is not yet accepted.
 
 
 ## Historical/current text boundary — 28 December 2026
