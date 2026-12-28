@@ -10681,3 +10681,13 @@ The active `DVAActOnly/Section12Jurisdiction.lean` model now distinguishes the o
 Added `DVAActOnly/Section13ServiceAndFees.lean` and integrated it into the core. The actual served person is bound to the person affected by the same document. A peace-officer service route consumes the DVA section 1 peace-officer definition and requires the same actor identity. The retained s 13(2) scheme duty covers complainants and respondents without means; where a service under the Act carries a payable fee and the beneficiary lacks means, State assistance is required. Regulations, prescribed manner and external sheriff qualification remain opaque. Source: `source/dva-section13-service-and-fees-2026-12-28.md`.
 
 Exact-head full CI is pending for the latest combined code and documentation head. These increments are not marked accepted until the full Act-only gate passes.
+
+## DVA section 15 — versioned costs powers and duties — 28 December 2026
+
+Updated `DVAActOnly/Section15Costs.lean` and the Act-only core. The discretionary s 15(1) rule now preserves the original/current boundary: the original text requires the court's satisfaction that a party acted frivolously, vexatiously or unreasonably; the substituted text additionally requires regard to the conduct of the parties as far as relevant. The current rule removes the original word “only” and is not conflated with the separate mandatory rule.
+
+Substituted s 15(2), effective 14 April 2023, is modelled as a mandatory costs order against the respondent when a final protection order is issued under s 6. The order must cover all four statutory categories. This obligation operates notwithstanding s 15(1) and does not depend on the discretionary conduct finding. The s 5B(7) cross-reference in paragraph (d) is retained literally.
+
+No cost tariffs, external cost law, regulations or other instruments are imported. Exact-head full CI pending; **not yet accepted**.
+
+Source note: `source/dva-section15-costs-2026-12-28.md`.
