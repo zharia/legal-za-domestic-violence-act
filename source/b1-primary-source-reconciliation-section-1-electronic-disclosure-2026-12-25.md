@@ -66,7 +66,7 @@ The storage and link routes now consume typed DVA electronic-communications-netw
 
 The electronic-communication model now consumes this typed disclosure record and binds the disclosed communication identity to the represented communication. The harassment model's electronic-communication evidence branch consumes the same typed DVA communication facts and checks identity continuity. These are DVA-only internal links.
 
-Exact-head full CI [52206775596](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52206775596) passed at 05c46f730b6340fd5121e08c818af5b619bc6f89: whitespace check, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory all passed. This accepts the current typed model, not the unresolved singular/plural semantic question.
+Exact-head full CI [52207852636](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52207852636) passed at ca60921eb374567290c5c7744e974b1c20bc501c: whitespace check, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory all passed. This accepts the current typed model, not the unresolved singular/plural semantic question.
 
 ## 8. Remaining work
 
