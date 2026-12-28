@@ -24,7 +24,7 @@ New `Section18AuthorisationIdentityLink` / `Section18AuthorisationIdentityLinked
 - the prosecutor to the designated senior member where the senior-member route is used; and
 - the designating DPP to the same DPP whose authority is relied upon.
 
-The link does not treat a designation of one senior member as authority for a different senior member, nor a designation by one DPP as a designation by another DPP.
+The link does not treat a designation of one senior member as authority for a different senior member, nor a designation by one DPP as a designation by another DPP. The Act-only module `DVAActOnly/Section18Prosecution.lean` now includes positive/negative DPP and senior-member identity regressions and preserves both U-096 readings without selecting one.
 
 ## Regression coverage
 
