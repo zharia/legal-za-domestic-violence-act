@@ -53,7 +53,7 @@ The consolidated section 1 inventory contains these 52 candidate terms. Listing 
 | 32 | intimidation | Typed form predicate exists; DVA consumer composition requires source-first review. |
 | 33 | medical practitioner | DVA qualification model exists; external registration definition remains opaque. |
 | 34 | member of the South African Police Service | DVA actor model exists; DVA consumers require source-first review; external membership law remains opaque. |
-| 35 | Minister | **s 2A(1) closed in this pass:** defined Minister, same designating identity, Gazette-notice condition and same designated-functionary identity are composed. Other candidate DVA consumers remain open. |
+| 35 | Minister | **Consumer links implemented:** s 2A(1), 5B(9), 9(3)(b)(i), 18(2), 19(1), 19A(2). The Act-only core binds the defined Minister identity at each use; tariff amounts, Gazette determination contents, regulation contents and external NDPP qualification remain opaque/not modelled. Exact-head full regression CI [52215302692](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215302692) pending. |
 | 36 | official in the employ of a public health establishment | DVA qualification model exists; external definition remains opaque; DVA consumers require source-first review. |
 | 37 | peace officer | DVA actor model exists; DVA consumers require source-first review; external qualification remains opaque. |
 | 38 | physical abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
