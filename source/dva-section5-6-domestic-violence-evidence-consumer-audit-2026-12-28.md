@@ -45,3 +45,11 @@ Both section 6(2)(c) branches are now represented separately: where the responde
 The same s 5(2) interim-order evidence link has a separate controlling-behaviour fixture. It exercises the DVA section 1 controlling-behaviour gateway (behaviour towards the complainant producing a dependence effect), rather than treating the four statutory “includes” illustrations as a closed list. This confirms that both coercive behaviour and controlling behaviour enter the s 5/s 6 order thresholds through the common DVA domestic-violence umbrella.
 
 The additional no-dispute paper-decision route in s 6(2)(c)(i), together with its core projection, passed exact-head full CI [run 52284590587](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52284590587) and [run 52284613541](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52284613541), including the executable model inventory.
+
+## Sections 6(2A) and 6(2B): return-date non-attendance
+
+The two return-date routes are kept distinct:
+- **s 6(2A), return date under s 5(3):** where the respondent appears but the complainant does not, or both are absent, the court must extend the interim order and return date. The clerk must notify the complainant; where both are absent, the respondent must also be notified. Prescribed form and manner remain opaque statutory facts. The court's permission to discharge the interim order if the complainant is absent on the extended date is represented separately.
+- **s 6(2B), return date under s 5(4):** after due consideration of s 5(1) evidence, the court may either set a new return date for oral evidence or discharge the matter. If a new date is set, the clerk must notify both parties in the prescribed form and manner.
+
+The model includes separate route and decision constructors, with positive and negative regressions for mandatory extension, party-specific notification, prescribed manner, prior evidence consideration and discharge/return-date alternatives. It does not import prescribed forms or external procedural rules.
