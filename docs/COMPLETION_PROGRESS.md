@@ -11086,3 +11086,8 @@ Also added `DVAActOnly/Section4A8NoticeService.lean`, integrated into the core a
 Run [52409989940](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409989940) compiled the s 4A(7) direction module successfully. The run failed at s 4A(8) because the electronic-contact projection theorem omitted the Lean proof-introducing `by` before its explicit decomposition. That syntax is corrected in `DVAActOnly/Section4A8NoticeService.lean` at `e8c63be606024c4b71a15203882f4ea08baf79b7`.
 
 Added `DVAActOnly/Section4A10Execution.lean`, integrated into the core at `f8a562a11b598931deefcf48dfb66e3fd41368e5`. Subsection (10) is restricted to s 4A(7)(b) visits and (c) conditional entry, binds execution to the same notice and assigned member, and requires prescribed manner when execution occurs. It does not apply to paragraph (a) electronic contact. Source: `source/dva-section4a-10-execution-2026-12-29.md`. Exact-head full CI pending.
+
+
+### Section 4A(10) proof projection correction
+
+The s 4A(8) service module now compiles in the full model inventory. The subsequent run [52410190588](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410190588) reached s 4A(10) and found that the visit/entry and prescribed-manner theorems projected one conjunction level too far. The action-kind theorem now selects field 8; the conditional prescribed-manner theorem applies field 9 directly. Corrected at `0ef21d6494b0c4eef9a4e031c02360f20a34ccab`; exact-head full CI pending.
