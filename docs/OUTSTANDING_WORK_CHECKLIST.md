@@ -4419,9 +4419,9 @@ Initial CI [52348245530](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Make effectiveness conditional on service of notice of existence and content.
 - [x] Bind effective date to service date.
 - [x] Add positive and negative service/effectiveness regressions.
-- [ ] Exact-head full CI acceptance, including executable model inventory.
+- [x] Exact-head full CI acceptance, including executable model inventory.
 
-Initial proof issues (equivalence direction and coercive-behaviour predicate unfolding) corrected in code head `7ac058727db8c9abcb08a15f2a5e642a73c25a00`; exact-head full CI pending. Source: `source/dva-section5-6-interim-order-effect-service-2026-12-28.md`.
+Initial proof issues (equivalence direction and coercive-behaviour predicate unfolding) corrected in code head `6c26463adf4f4fe1677f8d13d11f76520dc28fef`; exact-head full CI [52365352290](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52365352290) passed. Source: `source/dva-section5-6-interim-order-effect-service-2026-12-28.md`.
 
 
 ## DVA sections 5(7)–(8) service-return lifecycle — verification pending
