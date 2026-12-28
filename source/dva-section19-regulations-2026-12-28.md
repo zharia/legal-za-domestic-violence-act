@@ -28,3 +28,9 @@ The module and core integration are committed on `main`. Exact-head full CI is p
 ## Section 1 child-definition consumer link
 
 The DVA's s 19(1)(c) beneficiary list expressly includes “a child”. Added `DVASection19LegalAidChildRecipientFacts` and `DVASection19LegalAidChildRecipientQualifies` to bind that statutory child branch to `DVASection1Child`. Regression examples accept a covered 17-year-old and reject age 18 or an uncovered child. This is only the DVA's beneficiary-class boundary; Legal Aid South Africa's rules and any regulations remain excluded. Core projection: `act_only_core_s19_1_c_child_legal_aid_uses_DVA_child_definition`. Exact-head full CI [52331734575](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52331734575) passed at code head `9b9d5f8a8c11a7812f9cba4fd1d45f7af0ada2e4`; documentation-head full CI [52331915608](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52331915608) also passed. The s 19(1)(c) child-definition link is accepted.
+
+## Same-recipient child age evidence refinement
+
+The initial child-class bridge was strengthened to bind the age evidence to the same recipient whose class is covered. `DVASection19LegalAidChildRecipientEvidence` now carries the recipient identity and age-evidence recipient identity; `DVASection19LegalAidChildRecipientQualifies` requires the DVA under-18 rule, the `.child` beneficiary branch in the section 19 legal-aid facts, and identity equality. Regressions reject age 18, identity mismatch, and a legal-aid subject that does not cover children. This does not assert that every legal-aid provision must cover every class; it tests the child branch when that class is invoked.
+
+Core projection: `act_only_core_s19_1_c_child_legal_aid_uses_DVA_child_definition_and_same_identity`. Exact-head full CI pending.
