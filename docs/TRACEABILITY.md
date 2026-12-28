@@ -3439,3 +3439,10 @@ Full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/a
 | DVA anchor | Permitted text | Lean representation | Status / source |
 |---|---|---|---|
 | s 1(1), "care giver" | Act 14/2021 s 2 | `DVASection1CareGiverFacts`; `DVASection1CareGiverQualifies` in `DVAActOnly/CareGiver.lean`; nested `careGiverEvidence` in functionary | Strict age >18; DVA recipient class; same-recipient identity binding; daily-needs responsibility OR substantial contact. Older-person cross-reference opaque. Functionary and s 2A consumer use typed evidence. Exact-head full CI [52193812557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52193812557) passed. | `source/dva-section1-care-giver-2026-12-28.md`; `source/b1-primary-source-reconciliation-section-1-care-giver-2026-12-24.md` |
+
+
+## Current accepted Act-only source-to-Lean additions — 28 December 2026
+
+| DVA anchor | Permitted text | Lean representation | Status / source |
+|---|---|---|---|
+| s 1(1), "clerk of the court" | Act 116/1998 s 1; Act 14/2021 s 2 retains current definition | `DVASection1ClerkOfCourtFacts`; `DVASection1ClerkOfCourtQualifies` in `DVAActOnly/ClerkOfCourt.lean` | Clerk OR included assistant clerk; both require appointment under referenced Magistrates' Courts Act s 13. External appointment content opaque. Exact-head full CI [52194164712](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52194164712) passed. Fresh Act-only consumer identity-link audit remains open. | `source/dva-section1-clerk-of-the-court-2026-12-28.md`; `source/b1-primary-source-reconciliation-section-1-clerk-of-the-court-2026-12-25.md` |
