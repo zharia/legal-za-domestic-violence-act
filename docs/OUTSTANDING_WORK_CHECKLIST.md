@@ -4150,6 +4150,10 @@ New Act-only consumer link: DVA s 1(1) “Minister” → s 2A(1), via `DVASecti
 
 Next: source-check remaining Minister uses in DVA ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2), excluding any external tariff/instrument content. Then continue the 52-term audit in enacted order.
 
+## A5 child — section 19(1)(c) beneficiary tranche — 28 December 2026
+
+Linked the DVA child beneficiary in the s 19(1)(c) legal-aid regulation-making subject to the DVA s 1 under-18 definition. External Legal Aid rules and all regulations remain excluded. Source: `source/dva-section19-regulations-2026-12-28.md`. Exact-head full CI pending.
+
 ## Section 18B(3) disciplinary safeguard tranche — 28 December 2026
 
 Modelled the failure-triggered duty for adequate disciplinary steps and bound those steps to the same person who failed to comply with a directive. External disciplinary codes and sanctions are excluded. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI pending.
