@@ -21,6 +21,7 @@ import DVAActOnly.MemberOfSAPS
 import DVAActOnly.Minister
 import DVAActOnly.PublicHealthEstablishmentOfficial
 import DVAActOnly.PeaceOfficer
+import DVAActOnly.DiscloseByMeansOfElectronicCommunicationsService
 import DVAActOnly.ElectronicCommunication
 import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.ElectronicNetwork
@@ -186,6 +187,10 @@ theorem act_only_core_s1_emotional_abuse_requires_direction_and_harm
 theorem act_only_core_s1_functionary_route_inventory :
     dvaSection1FunctionaryRoutes.length = 7 :=
   dva_s1_functionary_has_seven_routes
+
+theorem act_only_core_s1_disclosure_route_inventory :
+    dvaSection1DisclosureRouteKinds.length = 3 :=
+  dva_s1_disclosure_has_three_statutory_routes
 
 theorem act_only_core_s1_director_general_office :
     dvaSection1DirectorGeneralOffice =
