@@ -36,4 +36,4 @@ Section 7(1)(gA) refers to “making available any communication” as may be sp
 
 No external communications legislation, electronic-service test, regulation, prescribed form or non-DVA definition is imported. The electronic branch uses only the DVA's own electronic-communication definition and its typed disclosure predicate.
 
-**Verification:** the existing harassment model and section 7 consumer passed prior full CI; the new explicit communication/electronic-communication class regressions are awaiting exact-head CI.
+**Verification:** the new non-electronic/electronic cross-class regressions, harassment model and section 7 consumer passed exact-head full CI [run 52283035544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52283035544), including the executable model inventory.
