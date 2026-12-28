@@ -57,7 +57,7 @@ Implementation commits:
 - `d3da95a301bb96f5f1fbcc42374304a2747d7578` — continuation proof correction.
 - `99539f2f651c04372ed444d38ec522e67713400a` — Act-only core integration.
 
-Final exact-head full CI [52337458977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52337458977) passed at code head `ef98b0d44fe3f4c48301949d76dda20a63fc60cb`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Documentation-head full CI [52337098896](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52337098896) passed at `dc68131b32db1e541b85bd675f1eb2da624ae5e5`. **Accepted as an Act-only model; U-096 remains open for legal interpretation.**
+Final exact-head full CI [52338297511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338297511) passed at code head `94e4365a67a29c0c0416b2e1f24276ebcbe6186d`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. This head includes the identity-linked authorisation gate and its wrong-DPP regression. Documentation-head full CI [52338331640](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338331640) passed at `94d25857f1f7ce0f34282bbdad11ff9b1922355f`. **Accepted as an Act-only model; U-096 remains open for legal interpretation.**
 
 The first full regression run after adding the positive DPP-authorisation decision fixture found that the executable proof had not unfolded the named fixture. The simplification set now unfolds `s18DppAuthorisationFixture`; no statutory predicate changed. Corrected code head: `befcc5b9523620a38f61ff8f868eb340129ec4bd`. Exact-head full CI pending.
 
