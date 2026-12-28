@@ -171,6 +171,12 @@ private def s11CourtFacts : DVASection1CourtFacts :=
     familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
+private def s11NonQualifyingCourtFacts : DVASection1CourtFacts :=
+  { courtIdentity := 12
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
+
 private def s11ComplainantSupport : DVASection11AttendanceFacts :=
   { attendanceClass := .supportPersonForComplainant
     complainantSupportPersonsPresent := 3
@@ -226,11 +232,10 @@ example : ¬ DVASection11AttendanceCompliant
     { s11ComplainantSupport with
       courtExcludesPersonFromPart := True
       courtSatisfiedExclusionInInterestsOfJustice := True
-      courtFacts :=
-        { s11CourtFacts with
-          magistratesCourtForDistrictContemplatedUnderReferencedAct := False } } := by
+      courtFacts := s11NonQualifyingCourtFacts } := by
   simp [DVASection11AttendanceCompliant,s11ComplainantSupport,
-    s11CourtFacts,DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    s11NonQualifyingCourtFacts,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
 
 private def s11AnonymousBonaFideReport :
     DVASection11CourtPublicationDirectionFacts :=
