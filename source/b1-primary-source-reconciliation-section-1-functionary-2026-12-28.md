@@ -41,3 +41,8 @@ The nested health-care-personnel model is accepted in exact-head full CI [521863
 ## Public-health official nested qualification acceptance
 
 The dedicated `DVASection1PublicHealthEstablishmentOfficialFacts` record is consumed by the functionary route. Employment under the referenced public-health-establishment definition AND DG: Health designation under a DVA s 18B directive are cumulative. The nested person identity must equal the functionary identity. Positive and negative regressions cover both gates. Exact-head full CI [52191541882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52191541882) passed at `a7f3b314d22ecf5b2bed4786f23bc8bdb4dd3e48`.
+
+
+## Care-giver branch refinement
+
+The care-giver paragraph (a) route now consumes the nested DVA care-giver definition, including strict age, recipient class and identity, and the daily-needs/substantial-contact alternative. Section 2A reporting uses the typed functionary evidence. Exact-head full CI [52193812557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52193812557) passed.
