@@ -236,9 +236,10 @@ theorem dva_s4a_9_a_requires_outcome_and_notice_notifications
     f.complainantNotifiedOfApplicationOutcome ∧
       f.complainantNotifiedOfNoticeService ∧
       f.certifiedCopyOfNoticeForwardedToComplainant :=
+  have hNoticeDuties := h.2.2.2.1 hNotice
   ⟨h.2.2.1 hOutcome,
-   h.2.2.2.1.2 hServed,
-   h.2.2.2.1.1⟩
+   hNoticeDuties.2 hServed,
+   hNoticeDuties.1⟩
 
 private def clerkConsumerFixture (identity : Nat) : DVASection1ClerkOfCourtFacts :=
   { personIdentity := identity
