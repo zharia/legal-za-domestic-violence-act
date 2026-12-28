@@ -693,4 +693,15 @@ theorem act_only_core_s1_capture_consumer_binds_same_clerk_document_and_capture
    dva_s1_capture_consumer_binds_same_document f h,
    dva_s1_capture_consumer_requires_defined_capture f h⟩
 
+
+theorem act_only_core_s1_care_giver_to_s2a_functionary_reporter
+    (f : DVASection2AFunctionaryReportingFacts)
+    (h : DVASection2AReportingTrigger f)
+    (hRoute : f.functionaryEvidence.route = .careGiver) :
+    ∃ careGiverFacts,
+      f.functionaryEvidence.careGiverEvidence = some careGiverFacts ∧
+      careGiverFacts.personIdentity = f.reporterIdentity ∧
+      DVASection1CareGiverQualifies careGiverFacts :=
+  dva_s2a_care_giver_functionary_binds_same_reporter f h hRoute
+
 end DomesticViolenceAct
