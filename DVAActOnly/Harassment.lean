@@ -403,8 +403,7 @@ example : ¬ DVASection1HarassmentCommunicationEvidence.QualifiesFor
     harassmentElectronicCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1HarassmentQualifies
     { mechanism := .repeatedElectronicServiceContact
@@ -561,8 +560,7 @@ example : DVASection1HarassmentQualifies
     harassmentElectronicCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1HarassmentQualifies
     { mechanism := .unauthorisedAccessToCommunication
@@ -582,8 +580,7 @@ example : ¬ DVASection1HarassmentQualifies
     harassmentElectronicCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1HarassmentCommunicationEvidence.QualifiesFor
     { identity := 41
@@ -594,8 +591,7 @@ example : ¬ DVASection1HarassmentCommunicationEvidence.QualifiesFor
     harassmentElectronicCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1HarassmentQualifies
     { mechanism := .abusiveCommunicationToComplainant
@@ -617,8 +613,7 @@ example : DVASection1HarassmentQualifies
     harassmentElectronicCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1HarassmentQualifies
     { mechanism := .abusiveCommunicationMadeAvailableToAnother
@@ -640,8 +635,7 @@ example : DVASection1HarassmentQualifies
     harassmentElectronicCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1HarassmentQualifies
     { mechanism := .abusiveCommunicationMadeAvailableToAnother
@@ -663,8 +657,7 @@ example : ¬ DVASection1HarassmentQualifies
     harassmentElectronicCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 
 example : DVASection1HarassmentQualifies
@@ -715,8 +708,7 @@ example : DVASection1HarassmentQualifies
     harassmentElectronicCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1HarassmentQualifies
     { mechanism := .unauthorisedAccessToCommunication
@@ -736,8 +728,7 @@ example : DVASection1HarassmentQualifies
     harassmentElectronicCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1HarassmentQualifies
     { mechanism := .abusiveCommunicationToComplainant
@@ -759,8 +750,7 @@ example : DVASection1HarassmentQualifies
     harassmentElectronicCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1HarassmentQualifies
     { mechanism := .abusiveCommunicationMadeAvailableToAnother
@@ -782,8 +772,7 @@ example : DVASection1HarassmentQualifies
     harassmentElectronicCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 
 end DomesticViolenceAct
