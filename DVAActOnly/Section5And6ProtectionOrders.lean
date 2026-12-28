@@ -1326,6 +1326,9 @@ example : ¬ DVASection6Section5_4NoShowRouteQualifies
 example : DVASection6FinalOrderServiceDutySatisfied
     { finalProtectionOrderIssued := True
       serviceActor := .peaceOfficerIdentifiedByCourt
+      serviceActorIdentity := 50
+      serviceActorClerkFacts := none
+      serviceActorIdentifiedByCourt := True
       respondentIdentity := 10
       complainantIdentity := 20
       respondentServiceRecipientIdentity := 10
@@ -1340,6 +1343,12 @@ example : DVASection6FinalOrderServiceDutySatisfied
 example : ¬ DVASection6FinalOrderServiceDutySatisfied
     { finalProtectionOrderIssued := True
       serviceActor := .clerkOfCourt
+      serviceActorIdentity := 10
+      serviceActorClerkFacts := some {
+        personIdentity := 10
+        role := .clerk
+        appointedUnderReferencedMagistratesCourtsActSection13 := True }
+      serviceActorIdentifiedByCourt := False
       respondentIdentity := 10
       complainantIdentity := 20
       respondentServiceRecipientIdentity := 10
@@ -1350,6 +1359,62 @@ example : ¬ DVASection6FinalOrderServiceDutySatisfied
       originalWarrantServedOnComplainant := False
       serviceInPrescribedManner := True } := by
   simp [DVASection6FinalOrderServiceDutySatisfied]
+
+example : DVASection6FinalOrderServiceActorQualifies
+    { finalProtectionOrderIssued := True
+      serviceActor := .clerkOfCourt
+      serviceActorIdentity := 10
+      serviceActorClerkFacts := some {
+        personIdentity := 10
+        role := .assistantClerk
+        appointedUnderReferencedMagistratesCourtsActSection13 := True }
+      serviceActorIdentifiedByCourt := False
+      respondentIdentity := 20
+      complainantIdentity := 30
+      respondentServiceRecipientIdentity := 20
+      complainantServiceRecipientIdentity := 30
+      originalOrderServedOnRespondent := True
+      originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible := True
+      certifiedCopyServedOnComplainant := True
+      originalWarrantServedOnComplainant := True
+      serviceInPrescribedManner := True } := by
+  simp [DVASection6FinalOrderServiceActorQualifies,
+    DVASection1ClerkOfCourtQualifies]
+
+example : ¬ DVASection6FinalOrderServiceActorQualifies
+    { finalProtectionOrderIssued := True
+      serviceActor := .clerkOfCourt
+      serviceActorIdentity := 10
+      serviceActorClerkFacts := none
+      serviceActorIdentifiedByCourt := False
+      respondentIdentity := 20
+      complainantIdentity := 30
+      respondentServiceRecipientIdentity := 20
+      complainantServiceRecipientIdentity := 30
+      originalOrderServedOnRespondent := True
+      originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible := True
+      certifiedCopyServedOnComplainant := True
+      originalWarrantServedOnComplainant := True
+      serviceInPrescribedManner := True } := by
+  simp [DVASection6FinalOrderServiceActorQualifies,
+    DVASection1ClerkOfCourtQualifies]
+
+example : ¬ DVASection6FinalOrderServiceActorQualifies
+    { finalProtectionOrderIssued := True
+      serviceActor := .peaceOfficerIdentifiedByCourt
+      serviceActorIdentity := 50
+      serviceActorClerkFacts := none
+      serviceActorIdentifiedByCourt := False
+      respondentIdentity := 20
+      complainantIdentity := 30
+      respondentServiceRecipientIdentity := 20
+      complainantServiceRecipientIdentity := 30
+      originalOrderServedOnRespondent := True
+      originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible := True
+      certifiedCopyServedOnComplainant := True
+      originalWarrantServedOnComplainant := True
+      serviceInPrescribedManner := True } := by
+  simp [DVASection6FinalOrderServiceActorQualifies]
 
 example : DVASection6PoliceForwardingDutySatisfied
     { finalProtectionOrderIssued := True
