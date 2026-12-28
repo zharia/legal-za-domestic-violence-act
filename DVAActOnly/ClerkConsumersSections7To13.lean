@@ -272,7 +272,7 @@ example : ¬ DVASection8FurtherWarrantDutySatisfied
       complainantAffidavitFiledInPrescribedForm := True
       affidavitStatesFurtherWarrantRequiredForProtection := True
       existingWarrantExecutedAndCancelled := False
-      existingWarrantLostOrDestroyed := False
+      existingWarrantLostOrDestroyed := True
       furtherWarrantIssued := False } := by
   simp [DVASection8FurtherWarrantDutySatisfied,clerk713Fixture,
     DVASection1ClerkOfCourtQualifies]
