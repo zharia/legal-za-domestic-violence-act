@@ -4139,3 +4139,10 @@ Still open: DVA s 1 complainant's child-in-care extension; the parent/parental-r
 The direct complainant definition now requires same-person domestic-relationship and typed domestic-violence evidence plus subjected/allegedly-subjected status. The child-in-care extension is separate and does not impose a second relationship/DV requirement on the child. The parent/parental-responsibility route now binds the same under-18 child for both parties and is linked to the respondent definition. Respondent/complainant composition binds the same primary complainant, respondent and relationship evidence. Exact-head full CI [52219483645](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52219483645) passed.
 
 Remaining child A5 work: s 18B child-topic class references and any further source-first consumers. Do not import external child-care, parental-responsibility or other child-law tests.
+
+
+## A5 child definition — s 18B(2) minimum-topic link — 28 December 2026
+
+Implemented the three child-related topic categories in s 18B(2)(a), (b) and (d), linked to the DVA's under-18 definition. The complete eight-topic requirement entails all three. Age-17 positive and age-18 / missing-topic negative regressions added. Source: `source/dva-section1-child-section18b-consumers-2026-12-28.md`. Exact-head CI [52224698904](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52224698904) pending; do not mark accepted until full CI passes.
+
+Still open: complete source-first inventory of every DVA consumer of “child”; do not import external child-law content.
