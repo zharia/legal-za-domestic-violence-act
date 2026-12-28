@@ -16,7 +16,7 @@ DVA s 18B(3) requires the directives to ensure adequate disciplinary steps again
 
 ## Section 19(1)(c) child beneficiary and section 1 definition
 
-The DVA s 19(1)(c) legal-aid regulation-making subject includes a child beneficiary. `DVASection19LegalAidChildRecipientQualifies` links that statutory class to the DVA s 1 under-18 definition. The external Legal Aid South Africa rules and all regulations remain excluded. Source: `source/dva-section19-regulations-2026-12-28.md`. Exact-head CI pending.
+The DVA s 19(1)(c) legal-aid regulation-making subject includes a child beneficiary. `DVASection19LegalAidChildRecipientQualifies` links that statutory class to the DVA s 1 under-18 definition. The external Legal Aid South Africa rules and all regulations remain excluded. Source: `source/dva-section19-regulations-2026-12-28.md`. Exact-head full CI [52331915608](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52331915608) passed; accepted.
 
 ## Current execution
 
