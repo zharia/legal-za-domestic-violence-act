@@ -10282,3 +10282,8 @@ Corrected the detailed functionary branch to consume `DVASection1PublicHealthEst
 ## DVA s 1(1) peace officer — accepted — 28 December 2026
 
 Added and integrated `DVAActOnly/PeaceOfficer.lean`. The DVA's retained definition is represented as a person-identity-bearing fact with the CPA s 1 qualification left opaque. No CPA definition or external legal content is imported. Exact-head full CI [52192143066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52192143066) passed at `7427abb0485be61cbe188485285f23039f3146f3`. The DVA consumer identity-link audit remains open and is not claimed as complete.
+
+
+## DVA s 1(1) capture — integrated and CI-accepted — 28 December 2026
+
+Added `DVAActOnly/Capture.lean`. It models the definition as document storage in a qualifying DVA integrated electronic repository, requiring both the manner AND format provided for in directives contemplated by DVA s 6A(3)(i). The manner/format directives remain opaque; no directive content is imported. The model reuses the DVA's own integrated-repository facts. Exact-head full CI [52192542592](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52192542592) passed at `fd38fcc291d58fa6ab4afb4949420040ab835d20`. The s 6A commencement exception and directive availability remain separate; this formalisation does not assert that the repository or directives are operational.
