@@ -15,6 +15,7 @@ import DVAActOnly.ReportingProtection
 import DVAActOnly.Section18ADirectives
 import DVAActOnly.Section18BDirectives
 import DVAActOnly.Section18SAPSAndReporting
+import DVAActOnly.Section18Prosecution
 import DVAActOnly.Section19Regulations
 import DVAActOnly.Section19AParliamentaryDeadlines
 import DVAActOnly.Relationships
@@ -929,6 +930,23 @@ theorem act_only_core_s18_2_consultation_requires_defined_minister_and_policy_ou
    (dva_s18_2_preserves_consultation_sequence_and_outputs f h).1,
    (dva_s18_2_preserves_consultation_sequence_and_outputs f h).2.1,
    (dva_s18_2_preserves_consultation_sequence_and_outputs f h).2.2⟩
+
+
+theorem act_only_core_s18_1_protected_prosecution_uses_DVA_offence_gate
+    (f : DVASection18ProtectedProsecutionFacts)
+    (h : DVASection18ProtectedProsecutionQualifies f) :
+    DVASection18ProtectedProsecutionQualifies f :=
+  h
+
+theorem act_only_core_s18_1_broad_authorisation_gate_preserves_U096_alternative
+    (f : DVASection18ProtectedProsecutionFacts)
+    (hProtected : DVASection18ProtectedProsecutionQualifies f)
+    (a : Option DVASection18AuthorisationFacts)
+    (hPermitted : DVASection18DecisionPermittedBroad f
+      .refuseToInstituteProsecution a) :
+    ∃ auth, a = some auth ∧ DVASection18AuthorisationValid auth :=
+  dva_s18_1_protected_refusal_requires_authorisation_under_broad_reading
+    f hProtected a hPermitted
 
 theorem act_only_core_s18_3_issued_instruction_is_published
     (f : DVASection18NationalInstructionIssuanceFacts)
