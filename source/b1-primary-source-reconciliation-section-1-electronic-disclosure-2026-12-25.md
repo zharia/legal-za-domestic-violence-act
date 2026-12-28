@@ -83,4 +83,4 @@ Implementation: `DVAActOnly/Harassment.lean`, helper `harassmentElectronicCommun
 
 The regressions do not assert that the service's singular “electronic communication network” and the storage/link plural “electronic communications network” are the same network. The service qualification remains a separate parent-level condition; the storage/link network qualification remains local to those routes.
 
-Exact-head full CI run [52208550141](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52208550141) was in progress when this record was added. This increment remains pending acceptance until the run completes successfully on the final documentation-inclusive head.
+Exact-head full CI [52208550141](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52208550141) passed at code head `12398d1369467617ff5a859095b3c30fd4976977`, including the full Lean build and executable model inventory. This accepts the cross-layer regression increment; the subsequent provider-definition integration is tracked separately.
