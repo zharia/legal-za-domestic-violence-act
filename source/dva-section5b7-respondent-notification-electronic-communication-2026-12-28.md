@@ -29,4 +29,4 @@ The existing 49-hour failure fixture and 48-hour positive fixture now both carry
 
 No external communications statute, licensing test or prescribed notification form is imported. The model does not authenticate the notification or prove the real-world content/receipt beyond the explicit factual inputs.
 
-**Verification:** exact-head CI is pending.
+**Verification:** exact-head full CI passed in [run 52279084204](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279084204) at code head `5ee7b82f7ac7c283703b9ffe54314ec523719017`. The run included the section 5B(7) typed notification and recipient-identity regressions, the section 17 provider-offence fixture update, the section 7 core integration, and the complete executable model inventory.
