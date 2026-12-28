@@ -130,7 +130,7 @@ Added `DVASection4DirectApplicationPermitted`: a direct protection-order applica
 
 ## Current A5 work — complainant → s 4(2)
 
-The s 4(2) clerk-information duty now has a typed recipient distinction. The complainant branch consumes the DVA s 1 complainant definition and binds the actual recipient identity; the separate s 4(3) applicant branch does not inherit complainant status. Positive child-in-care, identity-mismatch and subsection (3)-applicant regressions are in place. Exact-head full CI [52339220745](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339220745) pending. Source: `source/dva-section4-2-complainant-clerk-information-link-2026-12-28.md`.
+The s 4(2) clerk-information duty now has a typed recipient distinction. The complainant branch consumes the DVA s 1 complainant definition and binds the actual recipient identity; the separate s 4(3) applicant branch does not inherit complainant status. Positive child-in-care, identity-mismatch and subsection (3)-applicant regressions are in place. Exact-head full CI [52339532083](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339532083) passed at code head `c888b93f986b5b2cc67381bdc59b8bed49a34876`, including executable model inventory. **Accepted.** Source: `source/dva-section4-2-complainant-clerk-information-link-2026-12-28.md`.
 
 ## Execution priority
 
