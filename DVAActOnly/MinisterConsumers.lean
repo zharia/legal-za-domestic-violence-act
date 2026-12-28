@@ -221,13 +221,18 @@ structure DVASection19A2ReportingFacts where
   parliamentHasDeterminedFurtherReportingIntervals : Prop
   reportsMadeAtParliamentDeterminedIntervals : Prop
 
-def DVASection19A2ReportingCompliant
+def DVASection19A2SubmissionDutySatisfied
     (f : DVASection19A2ReportingFacts) : Prop :=
   DVASection1MinisterQualifies f.ministerFacts ∧
   f.ministerFacts.personIdentity = f.reportingMinisterIdentity ∧
   (f.regulationsNecessaryOrRequiredForProperImplementationAndAdministration →
     (f.regulationsSubmittedToParliament ∧
-      f.regulationsSubmittedWithin12MonthsOfAssent)) ∧
+      f.regulationsSubmittedWithin12MonthsOfAssent))
+
+def DVASection19A2FailureReportingDutySatisfied
+    (f : DVASection19A2ReportingFacts) : Prop :=
+  DVASection1MinisterQualifies f.ministerFacts ∧
+  f.ministerFacts.personIdentity = f.reportingMinisterIdentity ∧
   ((f.regulationsNecessaryOrRequiredForProperImplementationAndAdministration ∧
       ¬ f.regulationsSubmittedWithin12MonthsOfAssent) →
     (f.failureAndReasonsReportedToParliament ∧
@@ -237,17 +242,24 @@ def DVASection19A2ReportingCompliant
       f.parliamentHasDeterminedFurtherReportingIntervals) →
     f.reportsMadeAtParliamentDeterminedIntervals)
 
+/-- Full compliance keeps the submission duty distinct from the additional
+failure-reporting duty. A failure report does not cure late submission. -/
+def DVASection19A2ReportingCompliant
+    (f : DVASection19A2ReportingFacts) : Prop :=
+  DVASection19A2SubmissionDutySatisfied f ∧
+  DVASection19A2FailureReportingDutySatisfied f
+
 theorem dva_s19a2_reporting_requires_defined_minister
     (f : DVASection19A2ReportingFacts)
     (h : DVASection19A2ReportingCompliant f) :
     DVASection1MinisterQualifies f.ministerFacts :=
-  h.1
+  h.1.1
 
 theorem dva_s19a2_reporting_binds_same_minister
     (f : DVASection19A2ReportingFacts)
     (h : DVASection19A2ReportingCompliant f) :
     f.ministerFacts.personIdentity = f.reportingMinisterIdentity :=
-  h.2.1
+  h.1.2.1
 
 theorem dva_s19a2_requires_submission_within_12_months_when_required
     (f : DVASection19A2ReportingFacts)
@@ -256,27 +268,27 @@ theorem dva_s19a2_requires_submission_within_12_months_when_required
       f.regulationsNecessaryOrRequiredForProperImplementationAndAdministration) :
     f.regulationsSubmittedToParliament ∧
       f.regulationsSubmittedWithin12MonthsOfAssent :=
-  h.2.2.1 hRequired
+  h.1.2.2 hRequired
 
 theorem dva_s19a2_requires_failure_report_when_submission_is_late_or_absent
     (f : DVASection19A2ReportingFacts)
-    (h : DVASection19A2ReportingCompliant f)
+    (h : DVASection19A2FailureReportingDutySatisfied f)
     (hRequired :
       f.regulationsNecessaryOrRequiredForProperImplementationAndAdministration)
     (hNotTimely : ¬ f.regulationsSubmittedWithin12MonthsOfAssent) :
     f.failureAndReasonsReportedToParliament ∧
       f.failureReportBeforeEndOfFollowingMonth :=
-  h.2.2.2.1 ⟨hRequired,hNotTimely⟩
+  h.2.2.1 ⟨hRequired,hNotTimely⟩
 
 theorem dva_s19a2_requires_later_reports_only_at_determined_intervals
     (f : DVASection19A2ReportingFacts)
-    (h : DVASection19A2ReportingCompliant f)
+    (h : DVASection19A2FailureReportingDutySatisfied f)
     (hRequired :
       f.regulationsNecessaryOrRequiredForProperImplementationAndAdministration)
     (hNotTimely : ¬ f.regulationsSubmittedWithin12MonthsOfAssent)
     (hIntervals : f.parliamentHasDeterminedFurtherReportingIntervals) :
     f.reportsMadeAtParliamentDeterminedIntervals :=
-  h.2.2.2.2 ⟨hRequired,hNotTimely,hIntervals⟩
+  h.2.2.2 ⟨hRequired,hNotTimely,hIntervals⟩
 
 /-- Section 19A(2)(c): late submission and subsequent making do not affect
 the validity of the regulations. This records only the DVA's stated effect;
@@ -451,16 +463,24 @@ example : DVASection19A2ReportingCompliant
     DVASection1MinisterQualifies,ministerConsumerS19ATimelyFixture,
     ministerConsumerMinister]
 
-example : DVASection19A2ReportingCompliant
+example : DVASection19A2FailureReportingDutySatisfied
     ministerConsumerS19ALateFixture := by
-  simp [DVASection19A2ReportingCompliant,
+  simp [DVASection19A2FailureReportingDutySatisfied,
     DVASection1MinisterQualifies,ministerConsumerS19ALateFixture,
     ministerConsumerMinister]
 
 example : ¬ DVASection19A2ReportingCompliant
+    ministerConsumerS19ALateFixture := by
+  simp [DVASection19A2ReportingCompliant,
+    DVASection19A2SubmissionDutySatisfied,
+    DVASection19A2FailureReportingDutySatisfied,
+    DVASection1MinisterQualifies,ministerConsumerS19ALateFixture,
+    ministerConsumerMinister]
+
+example : ¬ DVASection19A2FailureReportingDutySatisfied
     { ministerConsumerS19ALateFixture with
       failureAndReasonsReportedToParliament := False } := by
-  simp [DVASection19A2ReportingCompliant,
+  simp [DVASection19A2FailureReportingDutySatisfied,
     DVASection1MinisterQualifies,ministerConsumerS19ALateFixture,
     ministerConsumerMinister]
 
