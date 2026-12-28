@@ -4827,6 +4827,17 @@ Source: `source/dva-section4a-10-execution-2026-12-29.md`.
 - [x] Require expiry, prescribed information, clerk filing, at-expiry filing and prescribed manner.
 - [x] Distinguish station-commander and delegate submitter routes.
 - [x] Bind delegate route to the same station commander without inventing a written-authority condition.
-- [ ] Obtain exact-head full CI for s 4A(11).
+- [x] Exact-head full CI passed for s 4A(11) (run 52410493364).
 
 Source: `source/dva-section4a-11-expiry-report-2026-12-29.md`.
+
+
+## Section 4A(12) — 29 December 2026
+
+- [x] Bind issuer to National Commissioner identity.
+- [x] Bind consultation to the DVA s 1 Director-General office.
+- [x] Make issuance conditional on instructions being necessary, and purpose-bound to giving effect to s 4A.
+- [x] Preserve the express s 18(3) cross-reference and instruction identity continuity.
+- [ ] Obtain exact-head full CI for s 4A(12).
+
+Source: `source/dva-section4a-12-national-instructions-2026-12-29.md`.
