@@ -478,4 +478,160 @@ example : ¬ DVASection4ACaptureLifecycleCompliant
     DVASection1IntegratedElectronicRepositoryQualifies,
     s4aCaptureLifecycleFixture,s4CaptureConsumerFixture]
 
+
+/-!
+# DVA section 4A(9)(a): notification to the DVA-defined complainant
+
+The clerk's outcome and service notifications are bound to the same
+section 1 complainant. Where a monitoring notice is issued, its identity is
+joined to the notice capture inventory; where service/return notification
+is triggered, the respondent return is joined to the corresponding capture.
+-/
+
+structure DVASection4AClerkNotificationComplainantLinkFacts where
+  notificationFacts : DVASection4AClerkNotificationFacts
+  complainantEvidence : DVASection1ComplainantEvidence
+  captureLifecycle : DVASection4ACaptureLifecycleFacts
+  notificationNoticeIdentity : Nat
+  serviceReturnIdentity : Option Nat
+
+def DVASection4AClerkNotificationComplainantLinked
+    (f : DVASection4AClerkNotificationComplainantLinkFacts) : Prop :=
+  DVASection4AClerkNotificationDutiesSatisfied f.notificationFacts ∧
+  DVASection1ComplainantQualifies f.complainantEvidence ∧
+  DVASection1ComplainantPersonIdentity f.complainantEvidence =
+    f.notificationFacts.complainantIdentity ∧
+  f.notificationFacts.clerkIdentity =
+    f.captureLifecycle.captureClerkIdentity ∧
+  DVASection4ACaptureLifecycleCompliant f.captureLifecycle ∧
+  (f.notificationFacts.monitoringNoticeIssued →
+    f.notificationNoticeIdentity ∈
+      f.captureLifecycle.monitoringNoticeIdentities) ∧
+  (f.notificationFacts.noticeServedOnRespondentOrReturnReceived →
+    ∃ returnIdentity,
+      f.serviceReturnIdentity = some returnIdentity ∧
+      returnIdentity ∈ f.captureLifecycle.respondentReturnIdentities)
+
+theorem dva_s4a_9_a_notifications_bind_same_DVA_complainant_and_clerk
+    (f : DVASection4AClerkNotificationComplainantLinkFacts)
+    (h : DVASection4AClerkNotificationComplainantLinked f) :
+    DVASection1ComplainantQualifies f.complainantEvidence ∧
+    DVASection1ComplainantPersonIdentity f.complainantEvidence =
+      f.notificationFacts.complainantIdentity ∧
+    f.notificationFacts.clerkIdentity =
+      f.captureLifecycle.captureClerkIdentity :=
+  ⟨h.2.1,h.2.2.1,h.2.2.2.1⟩
+
+theorem dva_s4a_9_a_notice_and_service_notification_use_captured_documents
+    (f : DVASection4AClerkNotificationComplainantLinkFacts)
+    (h : DVASection4AClerkNotificationComplainantLinked f)
+    (hNotice : f.notificationFacts.monitoringNoticeIssued)
+    (hService : f.notificationFacts.noticeServedOnRespondentOrReturnReceived) :
+    f.notificationNoticeIdentity ∈
+      f.captureLifecycle.monitoringNoticeIdentities ∧
+    ∃ returnIdentity,
+      f.serviceReturnIdentity = some returnIdentity ∧
+      returnIdentity ∈ f.captureLifecycle.respondentReturnIdentities :=
+  ⟨h.2.2.2.2.2.1 hNotice,h.2.2.2.2.2.2 hService⟩
+
+private def s4aNotificationFacts :
+    DVASection4AClerkNotificationFacts :=
+  { clerkIdentity := 50
+    clerkFacts := (s4CaptureConsumerFixture
+      .section4AMonitoringApplication 500).clerkFacts
+    complainantIdentity := 90
+    applicationOutcomeKnown := True
+    complainantNotifiedOfApplicationOutcome := True
+    monitoringNoticeIssued := True
+    noticeServedOnRespondentOrReturnReceived := True
+    complainantNotifiedOfNoticeService := True
+    certifiedCopyOfNoticeForwardedToComplainant := True
+    notificationsAndForwardingInPrescribedFormAndManner := True }
+
+private def s4aNotificationLinkFixture :
+    DVASection4AClerkNotificationComplainantLinkFacts :=
+  { notificationFacts := s4aNotificationFacts
+    complainantEvidence := s4CaptureComplainantEvidence
+    captureLifecycle := s4aCaptureLifecycleFixture
+    notificationNoticeIdentity := 501
+    serviceReturnIdentity := some 502 }
+
+example : DVASection4AClerkNotificationComplainantLinked
+    s4aNotificationLinkFixture := by
+  simp [DVASection4AClerkNotificationComplainantLinked,
+    DVASection4AClerkNotificationDutiesSatisfied,
+    DVASection4ACaptureLifecycleCompliant,
+    DVASection4ACaptureUsesSameClerkAndRepository,
+    DVASection4AMonitoringApplicationLodgementQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    s4aNotificationLinkFixture,s4aNotificationFacts,
+    s4aCaptureLifecycleFixture,s4CaptureConsumerFixture,
+    s4CaptureComplainantEvidence,s4CaptureRelationship,
+    s4CaptureDomesticViolence]
+
+example : ¬ DVASection4AClerkNotificationComplainantLinked
+    { s4aNotificationLinkFixture with
+      notificationFacts := {
+        s4aNotificationFacts with complainantIdentity := 10 } } := by
+  simp [DVASection4AClerkNotificationComplainantLinked,
+    DVASection4AClerkNotificationDutiesSatisfied,
+    DVASection4ACaptureLifecycleCompliant,
+    DVASection4ACaptureUsesSameClerkAndRepository,
+    DVASection4AMonitoringApplicationLodgementQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    s4aNotificationLinkFixture,s4aNotificationFacts,
+    s4aCaptureLifecycleFixture,s4CaptureConsumerFixture,
+    s4CaptureComplainantEvidence,s4CaptureRelationship,
+    s4CaptureDomesticViolence]
+
+example : ¬ DVASection4AClerkNotificationComplainantLinked
+    { s4aNotificationLinkFixture with
+      notificationNoticeIdentity := 999 } := by
+  simp [DVASection4AClerkNotificationComplainantLinked,
+    DVASection4AClerkNotificationDutiesSatisfied,
+    DVASection4ACaptureLifecycleCompliant,
+    DVASection4ACaptureUsesSameClerkAndRepository,
+    DVASection4AMonitoringApplicationLodgementQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    s4aNotificationLinkFixture,s4aNotificationFacts,
+    s4aCaptureLifecycleFixture,s4CaptureConsumerFixture,
+    s4CaptureComplainantEvidence,s4CaptureRelationship,
+    s4CaptureDomesticViolence]
+
 end DomesticViolenceAct
