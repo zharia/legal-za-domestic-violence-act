@@ -12,7 +12,7 @@ DVA s 18B(2), inserted by Act 14 of 2021 s 24, requires eight minimum directive 
 
 ## Section 18B(3) disciplinary safeguard
 
-DVA s 18B(3) requires the directives to ensure adequate disciplinary steps against a functionary or person who fails to comply with any directive. `DVASection18BSubsection3Compliant` makes the consequence conditional on a failure and binds the disciplinary steps to the same person identity. It does not import disciplinary codes, sanctions or external employment law. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head CI pending.
+DVA s 18B(3) requires the directives to ensure adequate disciplinary steps against a functionary or person who fails to comply with any directive. `DVASection18BSubsection3Compliant` makes the consequence conditional on a failure and binds the disciplinary steps to the same person identity. It does not import disciplinary codes, sanctions or external employment law. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI [52331266365](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52331266365) passed; accepted.
 
 ## Current execution
 
