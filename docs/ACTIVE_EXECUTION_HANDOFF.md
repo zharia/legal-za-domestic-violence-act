@@ -2032,3 +2032,9 @@ Section 18B(3) is now modelled as a failure-triggered requirement for adequate d
 The current `main` work now enumerates the eight mandatory minimum subject-matter categories in DVA s 18B(2), without treating them as an exhaustive limit. The three child-related topics consume the DVA s 1 under-18 predicate. Only the statutory command is modelled; actual directive text, procedures and operational content remain excluded. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI [52330056198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52330056198) passed; accepted.
 
 **Next:** after exact-head verification, continue the Act-only section 1 A5 audit in enacted order. The child entry now includes the s 18B(2) statutory topic link; reconcile remaining definition consumers against the exact DVA text and retain all external cross-references as opaque.
+
+## Current accepted increment — section 18(2) consultation sequence
+
+The current Act-only model requires DPP consultation before policy determination and Minister consultation in the policy determination, without imposing a relative order between Minister and DPP consultation. Every identity in the evidenced complete DPP set must be consulted; the external officeholder set and NDPP qualification remain opaque. Positive and negative regressions cover omitted DPPs, incomplete set evidence and DPP consultation after determination.
+
+Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head full CI [52337458977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52337458977) passed at `ef98b0d44fe3f4c48301949d76dda20a63fc60cb`.
