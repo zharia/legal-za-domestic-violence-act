@@ -246,6 +246,122 @@ inductive DVASection6CrossExaminationRestrictionInitiator
   | domesticRelationshipWitnessRequest
       (witnessRelationshipFacts : DVASection1DomesticRelationshipEvidence)
 
+inductive DVASection6FinalOrderServiceActor
+  | clerkOfCourt
+  | sheriff
+  | peaceOfficerIdentifiedByCourt
+  deriving DecidableEq, Repr
+
+structure DVASection6FinalOrderServiceFacts where
+  finalProtectionOrderIssued : Prop
+  serviceActor : DVASection6FinalOrderServiceActor
+  originalOrderServedOnRespondent : Prop
+  originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible : Prop
+  certifiedCopyServedOnComplainant : Prop
+  originalWarrantServedOnComplainant : Prop
+  serviceInPrescribedManner : Prop
+
+def DVASection6FinalOrderServiceDutySatisfied
+    (f : DVASection6FinalOrderServiceFacts) : Prop :=
+  f.finalProtectionOrderIssued →
+    (f.originalOrderServedOnRespondent ∧
+      f.originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible ∧
+      f.certifiedCopyServedOnComplainant ∧
+      f.originalWarrantServedOnComplainant ∧
+      f.serviceInPrescribedManner)
+
+theorem dva_s6_5_final_order_service_requires_respondent_service_and_time
+    (f : DVASection6FinalOrderServiceFacts)
+    (h : DVASection6FinalOrderServiceDutySatisfied f)
+    (hIssued : f.finalProtectionOrderIssued) :
+    f.originalOrderServedOnRespondent ∧
+      f.originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible :=
+  (h hIssued).1
+
+structure DVASection6PoliceForwardingFacts where
+  finalProtectionOrderIssued : Prop
+  complainantChosenPoliceStationIdentity : Nat
+  forwardedToPoliceStationIdentity : Nat
+  certifiedOrderAndWarrantForwardedByClerk : Prop
+  forwardedImmediately : Prop
+  forwardingInPrescribedManner : Prop
+
+def DVASection6PoliceForwardingDutySatisfied
+    (f : DVASection6PoliceForwardingFacts) : Prop :=
+  f.finalProtectionOrderIssued →
+    (f.complainantChosenPoliceStationIdentity =
+      f.forwardedToPoliceStationIdentity ∧
+      f.certifiedOrderAndWarrantForwardedByClerk ∧
+      f.forwardedImmediately ∧
+      f.forwardingInPrescribedManner)
+
+theorem dva_s6_6_a_forwarding_uses_complainant_chosen_police_station
+    (f : DVASection6PoliceForwardingFacts)
+    (h : DVASection6PoliceForwardingDutySatisfied f)
+    (hIssued : f.finalProtectionOrderIssued) :
+    f.complainantChosenPoliceStationIdentity =
+      f.forwardedToPoliceStationIdentity :=
+  (h hIssued).1
+
+structure DVASection6RepositoryCaptureFacts where
+  finalProtectionOrderIssued : Prop
+  integratedRepositoryIdentity : Nat
+  finalProtectionOrderCaptured : Prop
+  section8_1_aWarrantCaptured : Prop
+  returnOfServiceOriginalOrderOnRespondentCaptured : Prop
+  returnOfServiceCopyAndWarrantOnComplainantCaptured : Prop
+
+def DVASection6RepositoryCaptureDutySatisfied
+    (f : DVASection6RepositoryCaptureFacts) : Prop :=
+  f.finalProtectionOrderIssued →
+    (f.finalProtectionOrderCaptured ∧
+      f.section8_1_aWarrantCaptured ∧
+      f.returnOfServiceOriginalOrderOnRespondentCaptured ∧
+      f.returnOfServiceCopyAndWarrantOnComplainantCaptured)
+
+theorem dva_s6_6_b_repository_capture_requires_all_four_records
+    (f : DVASection6RepositoryCaptureFacts)
+    (h : DVASection6RepositoryCaptureDutySatisfied f)
+    (hIssued : f.finalProtectionOrderIssued) :
+    f.finalProtectionOrderCaptured ∧
+      f.section8_1_aWarrantCaptured ∧
+      f.returnOfServiceOriginalOrderOnRespondentCaptured ∧
+      f.returnOfServiceCopyAndWarrantOnComplainantCaptured :=
+  h hIssued
+
+structure DVASection6FinalOrderEffectFacts where
+  finalProtectionOrderIssued : Prop
+  subjectToSection5C3cAndSection7_7b : Prop
+  existenceAndContentServedOnRespondent : Prop
+  serviceTime : Nat
+  effectiveFromTime : Nat
+  orderSetAside : Prop
+  orderRemainsInForce : Prop
+  appealNoted : Prop
+  executionAutomaticallySuspendedUponAppeal : Prop
+
+def DVASection6FinalOrderEffectQualifies
+    (f : DVASection6FinalOrderEffectFacts) : Prop :=
+  f.finalProtectionOrderIssued ∧
+  f.subjectToSection5C3cAndSection7_7b ∧
+  f.existenceAndContentServedOnRespondent ∧
+  f.effectiveFromTime = f.serviceTime ∧
+  (¬ f.orderSetAside → f.orderRemainsInForce) ∧
+  (f.appealNoted → ¬ f.executionAutomaticallySuspendedUponAppeal)
+
+theorem dva_s6_7_final_order_effective_from_service_time
+    (f : DVASection6FinalOrderEffectFacts)
+    (h : DVASection6FinalOrderEffectQualifies f) :
+    f.effectiveFromTime = f.serviceTime :=
+  h.2.2.2.1
+
+theorem dva_s6_7_appeal_does_not_automatically_suspend_execution
+    (f : DVASection6FinalOrderEffectFacts)
+    (h : DVASection6FinalOrderEffectQualifies f)
+    (hAppeal : f.appealNoted) :
+    ¬ f.executionAutomaticallySuspendedUponAppeal :=
+  h.2.2.2.2.2 hAppeal
+
 structure DVASection6CrossExaminationRestrictionFacts where
   respondentIdentity : Nat
   externalSections51A51CApply : Prop
