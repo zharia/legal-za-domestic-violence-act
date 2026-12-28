@@ -20,4 +20,4 @@ The clerk qualification remains the DVA's own s 1 definition with external appoi
 
 ## Verification
 
-Code commit: `480ca984762de9a23cf127bfe0e9c8b3b878b6c9`. Exact-head full CI [52339220745](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339220745) was in progress at the time of this note. Acceptance is pending the full Lean build and executable model inventory.
+The first regression run [52339220745](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339220745) caught two dependent-elimination proof errors in the projection theorems; the underlying model and examples built. The proofs were rewritten using explicit sum-branch cases. Corrected code commit: `c888b93f986b5b2cc67381bdc59b8bed49a34876`. Exact-head full CI [52339532083](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339532083) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
