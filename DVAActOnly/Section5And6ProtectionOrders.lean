@@ -1141,6 +1141,63 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies]
 
+
+/- Related-person abuse's four-route predicate is carried through the
+section 1 umbrella and respondent link into the s 5(2) interim-order
+prima-facie evidence gateway. -/
+private def s5s6RelatedPersonAbuseDomesticViolenceFacts :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .relatedPersonAbuse
+    evidence := .relatedPersonAbuse {
+      route := .threatenComplainantWithViolenceToOrDamageOfRelatedPersonProperty
+        True True False
+      respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      relatedPersonIdentity := 30
+      relatedPersonEvidence := {
+        complainantIdentity := 20
+        relatedPersonIdentity := 30
+        familyMemberOfComplainant := True
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := none }
+      actionsCanInCircumstancesBeRegardedAsCausingHarmToComplainant := True } }
+
+private def s5s6RelatedPersonAbuseRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6RelatedPersonAbuseDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6RelatedPersonAbuseRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6RelatedPersonAbuseRespondentDomesticViolenceLink,
+    s5s6RelatedPersonAbuseDomesticViolenceFacts,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1RelatedPersonAbuseQualifies,
+    DVASection1RelatedPersonAbuseIdentityLinked,
+    DVASection1RelatedPersonAbuseRouteQualifies,
+    DVASection1RelatedPersonEstablished]
+
 private def s5s6ControllingBehaviourFacts :
     DVASection1ControllingBehaviourFacts :=
   { respondentIdentity := 10
