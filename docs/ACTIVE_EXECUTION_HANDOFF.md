@@ -1,5 +1,12 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (section 4A(7))
+
+**In progress:** `DVAActOnly/Section4A7MonitoringDirections.lean` formalises the three selectable s 4A(7) direction classes: electronic contact at regular intervals through the Annexure-specified electronic address; regular private visits to the same joint residence; and conditional private entry when the member is prevented from seeing the complainant, with force only conditional on resistance and limited to reasonable necessity. All action records bind the same notice, complainant, respondent, residence and assigned member. Station commander/station-area assignment, DVA SAPS-member qualification, command relationship and specified period/conditions are represented. Annexure/electronic-service details and external SAPS qualifications remain opaque; actual execution remains s 4A(10), not this module.
+
+Source: `source/dva-section4a-7-monitoring-directions-2026-12-29.md`. Integration head `de6a81c26cbecadaba2724ba116647cfe2160006`; exact-head full CI [52409707807](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409707807) is running. Not yet accepted. The preceding s 4A(5)–(6) code head passed run [52409343741](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409343741), and the subsequent full documentation head passed run [52409409812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409409812).
+
+
 ## Continuation update — 29 December 2026 (section 4A(5)–(6))
 
 **In progress:** `DVAActOnly/Section4AConsideration.lean` formalises s 4A(5): same-application continuity from the clerk's s 4A(4) submission to court consideration; prompt consideration; discretionary additional evidence; and mandatory record inclusion for evidence actually considered. `DVAActOnly/Section4AIssuanceLifecycle.lean` joins the s 4A(6) threshold to the same application and court. The existing threshold remains conjunctive on oath/affirmation information, additional-evidence consideration and both reasonable-grounds findings, with notice issuance discretionary. Sources: `source/dva-section4a-5-court-consideration-2026-12-29.md`; `source/dva-section4a-5-6-consideration-issuance-continuity-2026-12-29.md`.
