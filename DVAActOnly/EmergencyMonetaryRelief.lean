@@ -169,7 +169,10 @@ example : DVASection1EmergencyMonetaryReliefQualifies
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
   simp [DVASection1EmergencyMonetaryReliefQualifies,
-    DVASection1EmergencyMaintenanceQualifies]
+    DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies]
 
 example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     (.maintenance
@@ -182,7 +185,10 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
   simp [DVASection1EmergencyMonetaryReliefQualifies,
-    DVASection1EmergencyMaintenanceQualifies]
+    DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     (.maintenance
@@ -198,7 +204,10 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         respondentHasDutyOfCareToBeneficiary := False
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
   simp [DVASection1EmergencyMonetaryReliefQualifies,
-    DVASection1EmergencyMaintenanceQualifies]
+    DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
 
 
 example : DVASection1EmergencyMonetaryReliefQualifies
