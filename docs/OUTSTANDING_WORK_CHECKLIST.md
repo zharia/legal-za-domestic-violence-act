@@ -4365,3 +4365,14 @@ Code commit `94228c4b34374a94e818f4f831439cd74ae3bf80`; CI [52344386961](https:/
 - [x] Exact-head full CI acceptance, including executable model inventory.
 
 Code commit `5f5aaec410be858457dbba280f3e24aac1603e0f`; CI [52344823812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344823812) passed. Source: `source/dva-section4a-9-a-notification-complainant-link-2026-12-28.md`.
+
+
+## DVA section 4A(4) submission link — verification pending
+
+- [x] Compose clerk submission duty with s 4A(9)(b) capture lifecycle.
+- [x] Bind same application identity and DVA-defined clerk.
+- [x] Preserve submission to court as soon as reasonably possible.
+- [x] Regress wrong application identity and missed timing standard.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Corrected code head `0d277238d96f50ea1639e606204ce3e9d33c6bcb`; CI [52345222099](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52345222099) queued. Source: `source/dva-section4a-4-clerk-submission-application-link-2026-12-28.md`.
