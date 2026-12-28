@@ -100,8 +100,9 @@ theorem dva_s12_jurisdiction_requires_DVA_defined_court
 theorem dva_s12_jurisdiction_requires_at_least_one_geographic_basis
     (f : DVASection12JurisdictionFacts)
     (h : DVASection12CourtHasJurisdiction f) :
-    ∃ basis, f.connectingBasisMatchesCourtArea basis :=
-  h.2
+    ∃ basis, f.connectingBasisMatchesCourtArea basis := by
+  rcases h.2 with ⟨basis, hMatches, _⟩
+  exact ⟨basis,hMatches⟩
 
 /-- Section 12(3): every protection order made under the DVA is enforceable
 throughout the Republic, not merely within the issuing court's area. -/
@@ -185,7 +186,7 @@ example : DVASection12NoMinimumPeriodRuleApplies
 
 example : DVASection12CourtHasJurisdiction
     s12ComplainantTemporaryResidence := by
-  simp [DVASection12CourtHasJurisdiction,
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s12ComplainantTemporaryResidence,s12Court]
 
