@@ -14,6 +14,7 @@ import DVAActOnly.Section4AIssuanceLifecycle
 import DVAActOnly.Section4A7MonitoringDirections
 import DVAActOnly.Section4A8NoticeService
 import DVAActOnly.Section4A10Execution
+import DVAActOnly.Section4A11ExpiryReport
 import DVAActOnly.Section4CaptureLifecycle
 import DVAActOnly.Section5CaptureLifecycle
 import DVAActOnly.Section6CaptureLifecycle
@@ -2249,5 +2250,14 @@ theorem act_only_core_s4a_10_execution_is_prescribed_and_same_member
       f.executionInPrescribedManner :=
   ⟨(dva_s4a_10_execution_uses_same_notice_and_assigned_member f h).2.2,
     dva_s4a_10_executed_notice_must_follow_prescribed_manner f h hExecuted⟩
+
+
+theorem act_only_core_s4a_11_expiry_report_uses_notice_and_qualified_clerk
+    (f : DVASection4A11ExpiryReportFacts)
+    (h : DVASection4A11ExpiryReportCompliant f) :
+    f.noticeIdentity = f.directionFacts.noticeIdentity ∧
+      DVASection1ClerkOfCourtQualifies f.filingClerkFacts :=
+  ⟨(dva_s4a_11_expiry_report_requires_same_notice_and_expired_period f h).1,
+    (dva_s4a_11_report_requires_prescribed_information_and_clerk_filing f h).2.2.1⟩
 
 end DomesticViolenceAct
