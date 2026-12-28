@@ -18,6 +18,7 @@ structure DVASection2A1MinisterDesignationLinkFacts where
   ministerFacts : DVASection1MinisterFacts
   designatingMinisterIdentity : Nat
   designationFacts : DVASection2A1DesignationFacts
+  designatedPersonIdentity : Nat
   designatedFunctionaryFacts : DVASection1FunctionaryDetailedEvidence
 
 def DVASection2A1MinisterDesignationLinkQualifies
@@ -25,6 +26,7 @@ def DVASection2A1MinisterDesignationLinkQualifies
   DVASection1MinisterQualifies f.ministerFacts ∧
   f.ministerFacts.personIdentity = f.designatingMinisterIdentity ∧
   DVASection2A1DesignationValid f.designationFacts ∧
+  f.designatedFunctionaryFacts.personIdentity = f.designatedPersonIdentity ∧
   f.designatedFunctionaryFacts.route =
     .additionalPersonDesignatedUnderSection2A1 ∧
   f.designatedFunctionaryFacts.section2A1Designation =
@@ -52,12 +54,16 @@ theorem dva_s2a1_designation_requires_Gazette_notice
 theorem dva_s2a1_designation_binds_same_designated_functionary
     (f : DVASection2A1MinisterDesignationLinkFacts)
     (h : DVASection2A1MinisterDesignationLinkQualifies f) :
+    f.designatedFunctionaryFacts.personIdentity = f.designatedPersonIdentity ∧
+    f.designatedFunctionaryFacts.route =
+      .additionalPersonDesignatedUnderSection2A1 ∧
+    f.designatedFunctionaryFacts.personIdentity = f.designatedPersonIdentity ∧
     f.designatedFunctionaryFacts.route =
       .additionalPersonDesignatedUnderSection2A1 ∧
     f.designatedFunctionaryFacts.section2A1Designation =
       some f.designationFacts ∧
     DVASection1FunctionaryDetailedQualifies f.designatedFunctionaryFacts :=
-  ⟨h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2⟩
+  ⟨h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1,h.2.2.2.2.2.2⟩
 
 private def s2a1DesignationFixture
     (ministerIdentity designatedIdentity : Nat) :
@@ -72,6 +78,7 @@ private def s2a1DesignationFixture
         responsibleForAdministrationOfJustice := True }
     designatingMinisterIdentity := ministerIdentity
     designationFacts := designation
+    designatedPersonIdentity := designatedIdentity
     designatedFunctionaryFacts :=
       { personIdentity := designatedIdentity
         route := .additionalPersonDesignatedUnderSection2A1
@@ -126,6 +133,7 @@ example : ¬ DVASection2A1MinisterDesignationLinkQualifies
 
 example : ¬ DVASection2A1MinisterDesignationLinkQualifies
     { (s2a1DesignationFixture 1 2) with
+      designatedPersonIdentity := 9
       designatedFunctionaryFacts := {
         personIdentity := 9
         route := .additionalPersonDesignatedUnderSection2A1
