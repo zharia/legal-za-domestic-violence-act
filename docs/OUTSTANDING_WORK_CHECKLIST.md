@@ -4473,3 +4473,14 @@ Code head `f94638b77c774076c24d35018fc8ebf0ecfc1e39`; exact-head CI [52367258023
 - [x] Exact-head full CI acceptance, including executable model inventory.
 
 Code head `b647bde052332296f21950f4358b1b1458d293fe`; exact-head CI [52367817965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367817965) passed. Source: `source/dva-section6-7-final-order-effect-duration-link-2026-12-28.md`.
+
+
+## DVA sections 6(1A)(b) and 6(2)(b) evidence record — verification pending
+
+- [x] Distinguish s 6(1) from s 6(1A) and s 6(2) evidence routes.
+- [x] Require directed further evidence that is adduced to be considered and included in the record.
+- [x] Bind the evidence route to the same final-order route and respondent identity.
+- [x] Add positive and negative record/identity regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code head `a85577032f5e77c3bd36baf824c3bd38c0980522`; exact-head CI [52368314457](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52368314457) in progress. Source: `source/dva-section6-further-evidence-record-2026-12-28.md`.
