@@ -56,6 +56,7 @@ import DVAActOnly.Section10Variation
 import DVAActOnly.Section11AttendancePublication
 import DVAActOnly.Section12Jurisdiction
 import DVAActOnly.Section13AlternativeService
+import DVAActOnly.Section13ServiceAndFees
 import DVAActOnly.Section13FinancialAssistanceRequirement
 import DVAActOnly.Section14LegalRepresentation
 import DVAActOnly.Section7AdditionalConditions
@@ -1822,5 +1823,33 @@ theorem act_only_core_s14_party_may_be_represented_by_legal_representative
       f.representativeQualifiesAsLegalRepresentative ∧
       f.representativeActsForPartyIdentity = f.partyIdentity :=
   dva_s14_representation_is_available_to_party f h hRepresentation
+
+
+theorem act_only_core_s13_1_a_service_requires_same_affected_recipient
+    (f : DVASection13AffectedRecipientFacts)
+    (h : DVASection13AffectedRecipientCompliant f) :
+    f.servedPersonIdentity = some f.serviceFacts.personAffectedIdentity :=
+  dva_s13_1_a_requires_same_affected_recipient f h
+
+theorem act_only_core_s13_1_a_peace_officer_requires_DVA_defined_status
+    (f : DVASection13ServiceActorDefinitionLink)
+    (h : DVASection13ServiceActorDefinitionLinkedQualifies f)
+    (hPeaceOfficer : f.actorFacts.route = .peaceOfficer) :
+    ∃ peaceFacts,
+      f.peaceOfficerFacts = some peaceFacts ∧
+      peaceFacts.personIdentity = f.actorFacts.actorIdentity ∧
+      DVASection1PeaceOfficerQualifies peaceFacts :=
+  h.2 hPeaceOfficer
+
+theorem act_only_core_s13_2_requires_state_assistance_when_fee_triggered
+    (scheme : DVASection13FinancialAssistanceSchemeFacts)
+    (f : DVASection13ServiceFeeFacts)
+    (h : DVASection13ServiceFeeAssistanceCompliant scheme f)
+    (hService : f.serviceIsUnderThisAct)
+    (hFee : f.feeForServiceIsPayable)
+    (hNoMeans : f.beneficiaryLacksMeansToPayFee) :
+    f.stateFinancialAssistanceProvided :=
+  dva_s13_2_triggered_fee_requires_state_assistance
+    scheme f h hService hFee hNoMeans
 
 end DomesticViolenceAct
