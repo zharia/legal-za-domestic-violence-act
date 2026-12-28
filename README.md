@@ -3225,6 +3225,10 @@ The three DVA s 1 disclosure routes are now typed and integrated with electronic
 
 The DVA's singular “electronic communication network” condition in the service definition remains separate from the plural “electronic communications network” definition used by the disclosure storage/link routes. The latter routes now consume the DVA-defined network model. No same-network identity condition is imposed without textual support. This DVA-text audit remains open.
 
+### Current Act-only increment — section 19(1)(c) child beneficiary
+
+The statutory child beneficiary class is now linked to the DVA's own under-18 definition. External Legal Aid rules and regulations remain excluded. Source: `source/dva-section19-regulations-2026-12-28.md`. Exact-head full CI pending.
+
 ### Current Act-only increment — section 18B(3) disciplinary safeguard
 
 The failure-triggered duty to ensure adequate disciplinary steps against the same person who failed to comply with a directive is now represented. External disciplinary codes and sanction content remain excluded. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI pending.
