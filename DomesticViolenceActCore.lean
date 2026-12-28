@@ -93,6 +93,7 @@ import DVAActOnly.CoerciveBehaviour
 import DVAActOnly.ControllingBehaviour
 import DVAActOnly.ChildExposure
 import DVAActOnly.UnauthorisedEntry
+import DVAActOnly.Section3APrivateResidenceEntry
 import DVAActOnly.ResidualConduct
 import DVAActOnly.DomesticViolenceUmbrella
 import DVAActOnly.Complainant
