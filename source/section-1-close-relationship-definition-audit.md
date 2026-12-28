@@ -1,6 +1,6 @@
 # Section 1 definition audit — close relationship and domestic relationship
 
-**Source version:** Justice consolidated Domestic Violence Act 116 of 1998, updated to GG 48419 of 14 April 2023, read with Act 14 of 2021.  
+**Text reference:** repository DVA transcription for navigation only, read against Act 116 of 1998 and Act 14 of 2021 s 2. The consolidated PDF is not treated as an independent permitted source. Commencement of the relevant amendment remains unresolved because Act 14 s 28(1) refers to proclamation and proclamations are outside scope.  
 **Audit date:** 19 December 2026.
 
 ## Close relationship — s 1(1)
@@ -35,10 +35,7 @@ DomesticViolence/Verification.lean includes a negative-boundary regression: no p
 
 ## Source
 
-Official Justice consolidation, section 1, lines 122–134 and 168–178:
-https://justice.gov.za/legislation/acts/1998-116.pdf
-
-The consolidated Act's section 1 definition is source text; the model records a legal determination as an input and does not decide whether the evidence justifies that conclusion in an actual case.
+Permitted enacted source: Act 14 of 2021, s 2, GG 45824, printed folio 4. The model records a judicial determination as an input and does not decide whether the evidence justifies that conclusion in an actual case. No external consolidated Act, proclamation or other instrument is relied upon.
 
 
 The route object is also bound to the complainant and respondent identities in the underlying DomesticRelationship value. The Verification suite accepts a matching-party route and rejects a route whose respondent identity differs from the relationship record. This prevents a close-relationship finding for one pair from being reused to establish the statutory relationship for another pair.
