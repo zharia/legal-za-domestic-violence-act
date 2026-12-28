@@ -54,7 +54,7 @@ Child A5 remains partial. The s 1 complainant/child-in-care extension, parental-
 
 ### Child A5 — emergency-maintenance beneficiary age projection
 
-The section 1 emergency-maintenance beneficiary route now explicitly projects the child class to DVA child evidence and the under-18 threshold. Age 18 is rejected. Code head `24e26ebb8318645753d3db2a08ee452ec505e110`; exact-head full CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) pending.
+The section 1 emergency-maintenance beneficiary route now explicitly projects the child class to DVA child evidence and the under-18 threshold. Age 18 is rejected. Corrected code head `8147b92f70e75cf57fd56e28ead60650d8365ca7`; exact-head full CI [52225648242](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225648242) passed.
 
 ### Section 1 “Minister” consumer tranche — verification pending
 
