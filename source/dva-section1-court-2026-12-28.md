@@ -33,3 +33,8 @@ The repository has prior court-definition consumer work across DVA provisions. T
 ## Verification
 
 Core and executable integration are committed. Exact-head full CI is pending.
+
+
+## Verification acceptance
+
+The amendment-aware three-state model, its core theorem projection and the executable build passed exact-head full CI [52198069379](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198069379) at code head `4c2a445695fc59b69b3dcda35fc280c162ade22a`. The run passed whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable model inventory. The stale core theorem reference found by earlier failed runs was corrected before this accepted head.
