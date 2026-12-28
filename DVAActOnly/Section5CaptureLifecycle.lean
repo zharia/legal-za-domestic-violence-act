@@ -406,6 +406,28 @@ theorem dva_s5_5_a_ordinary_return_date_requires_ten_days
     10 ≤ f.daysAfterService :=
   h.2 hOrdinary
 
+private def s5CaptureConsumerFixture
+    (kind : DVASection1CaptureConsumerKind)
+    (identity clerkIdentity : Nat) :
+    DVASection1CaptureConsumerFacts :=
+  { consumerKind := kind
+    documentIdentity := identity
+    capturingClerkIdentity := clerkIdentity
+    clerkFacts := {
+      personIdentity := clerkIdentity
+      role := .clerk
+      appointedUnderReferencedMagistratesCourtsActSection13 := True }
+    captureFacts := {
+      documentIdentity := identity
+      repositoryFacts := {
+        repositoryIdentity := 10
+        establishedInTermsOfDVASection6A := True
+        establishedForDomesticViolenceProtectionOrders := True }
+      storedRepositoryIdentity := 10
+      documentStoredInRepository := True
+      mannerProvidedForInDVASection6A3iDirective := True
+      formatProvidedForInDVASection6A3iDirective := True } }
+
 private def s5AnticipatedNoticeCaptureFixture :
     DVASection5ReturnDateNoticeCaptureFacts :=
   { daysAfterService := 0
