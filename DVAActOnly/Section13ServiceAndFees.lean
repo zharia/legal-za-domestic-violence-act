@@ -83,7 +83,7 @@ theorem dva_s13_1_a_requires_same_affected_recipient
     (f : DVASection13AffectedRecipientFacts)
     (h : DVASection13AffectedRecipientCompliant f) :
     f.servedPersonIdentity = some f.serviceFacts.personAffectedIdentity :=
-  h.2
+  h.2.2.2
 
 theorem dva_s13_2_requires_both_party_classes_in_assistance_scheme
     (f : DVASection13FinancialAssistanceSchemeFacts)
@@ -158,6 +158,40 @@ example : ¬ DVASection13ServiceActorDefinitionLinkedQualifies
           qualifiesAsPeaceOfficerUnderReferencedSection1 := True } } := by
   simp [DVASection13ServiceActorDefinitionLinkedQualifies,
     DVASection13ServiceActorQualifies,DVASection1PeaceOfficerQualifies]
+
+
+private def s13PeaceOfficerService : DVASection13ServiceFacts :=
+  { serviceActorFacts :=
+      { route := .peaceOfficer
+        actorIdentity := 40
+        clerkFacts := none }
+    personAffectedIdentity := 21
+    documentIdentity := 32
+    serviceLocation := .employment
+    serviceEffectedImmediately := True
+    serviceInPrescribedManner := True }
+
+example : DVASection13AffectedRecipientCompliant
+    { serviceFacts := s13PeaceOfficerService
+      peaceOfficerFacts := some
+        { personIdentity := 40
+          qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
+      servedPersonIdentity := some 21 } := by
+  simp [DVASection13AffectedRecipientCompliant,
+    DVASection13ServiceActorDefinitionLinkedQualifies,
+    DVASection13ServiceActorQualifies,s13PeaceOfficerService,
+    DVASection1PeaceOfficerQualifies]
+
+example : ¬ DVASection13AffectedRecipientCompliant
+    { serviceFacts := s13PeaceOfficerService
+      peaceOfficerFacts := some
+        { personIdentity := 41
+          qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
+      servedPersonIdentity := some 21 } := by
+  simp [DVASection13AffectedRecipientCompliant,
+    DVASection13ServiceActorDefinitionLinkedQualifies,
+    DVASection13ServiceActorQualifies,s13PeaceOfficerService,
+    DVASection1PeaceOfficerQualifies]
 
 example : DVASection13ServiceFeeAssistanceCompliant
     { complainantWithoutMeansCovered := True
