@@ -531,4 +531,14 @@ example : ¬ DVASection8BreachResponseCompliant
     s8HarmSubjectComplainant,s8RelatedPersonEvidence,
     s8Notice,s8BreachCourtFacts,s8ClerkFacts,s8ChargeRights]
 
+
+example : DVASection8NoticeCompliant
+    { s8Notice with
+      duplicateOriginalProducedInCourt := True
+      duplicateOriginalProductionIsPrimaFacieProofOriginalHandedToRespondent := True } := by
+  simp [DVASection8NoticeCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ClerkOfCourtQualifies,
+    s8Notice,s8BreachCourtFacts,s8ClerkFacts]
+
 end DomesticViolenceAct
