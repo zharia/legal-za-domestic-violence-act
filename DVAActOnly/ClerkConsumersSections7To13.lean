@@ -1,0 +1,347 @@
+import DVAActOnly.ClerkConsumersSections5And6
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 1 “clerk of the court” — sections 7 to 13 consumers
+
+Only the DVA's own clerk roles and service/certification/notification duties
+are represented. External appointment qualifications, prescribed form and
+manner, and the external Firearms Control Act consideration remain opaque.
+Directive content under s 18A is excluded.
+-/
+
+inductive DVASection7_4ARecordCertificationRoute
+  | clerk
+  | electronicTranscriber
+  deriving DecidableEq, Repr
+
+structure DVASection7_4ARecordCertificationFacts where
+  route : DVASection7_4ARecordCertificationRoute
+  clerkIdentity : Nat
+  clerkFacts : Option DVASection1ClerkOfCourtFacts
+  recordRecordedElectronically : Prop
+  transcriberIdentity : Nat
+  personWhoTranscribedIdentity : Nat
+  certifiedAsTrueCopy : Prop
+
+/-- Section 7(4A)(e): the hearing record is certified by the DVA-defined
+clerk, or, if electronically recorded, by the person who transcribed it. -/
+def DVASection7_4ARecordCertificationQualifies
+    (f : DVASection7_4ARecordCertificationFacts) : Prop :=
+  match f.route with
+  | .clerk =>
+      ∃ clerkFacts,
+        f.clerkFacts = some clerkFacts ∧
+        clerkFacts.personIdentity = f.clerkIdentity ∧
+        DVASection1ClerkOfCourtQualifies clerkFacts ∧
+        f.certifiedAsTrueCopy
+  | .electronicTranscriber =>
+      f.recordRecordedElectronically ∧
+      f.transcriberIdentity = f.personWhoTranscribedIdentity ∧
+      f.certifiedAsTrueCopy
+
+structure DVASection8FurtherWarrantFacts where
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  complainantAffidavitFiledInPrescribedForm : Prop
+  affidavitStatesFurtherWarrantRequiredForProtection : Prop
+  existingWarrantExecutedAndCancelled : Prop
+  existingWarrantLostOrDestroyed : Prop
+  furtherWarrantIssued : Prop
+
+/-- Section 8(3): on the complainant's qualifying affidavit and either
+stated status of the existing warrant, the clerk issues a further warrant. -/
+def DVASection8FurtherWarrantDutySatisfied
+    (f : DVASection8FurtherWarrantFacts) : Prop :=
+  DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+  f.clerkFacts.personIdentity = f.clerkIdentity ∧
+  ((f.complainantAffidavitFiledInPrescribedForm ∧
+      f.affidavitStatesFurtherWarrantRequiredForProtection ∧
+      (f.existingWarrantExecutedAndCancelled ∨
+        f.existingWarrantLostOrDestroyed)) →
+    f.furtherWarrantIssued)
+
+structure DVASection8DuplicateOriginalRecipientFacts where
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  memberForwardedDuplicateOriginalToClerk : Prop
+
+/-- Section 8(4)(d): the member forwards the duplicate original to the
+clerk concerned. This is a recipient/identity link, not a new duty imposed
+on the clerk. -/
+def DVASection8DuplicateOriginalRecipientQualifies
+    (f : DVASection8DuplicateOriginalRecipientFacts) : Prop :=
+  DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+  f.clerkFacts.personIdentity = f.clerkIdentity ∧
+  f.memberForwardedDuplicateOriginalToClerk
+
+structure DVASection9ClerkRecordReferralFacts where
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  paragraphAWeaponSeized : Prop
+  courtDirectedClerkToReferRecordCopy : Prop
+  clerkReferredRecordCopyToStationCommander : Prop
+  recordCopySubmittedToNationalCommissioner : Prop
+
+/-- Section 9(2): for the specified seized-weapon class, the court directs
+the clerk to refer the evidence-record copy to the station commander, and
+a copy is submitted to the National Commissioner. External Firearms
+Control Act consideration is not modelled. -/
+def DVASection9ClerkRecordReferralSatisfied
+    (f : DVASection9ClerkRecordReferralFacts) : Prop :=
+  DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+  f.clerkFacts.personIdentity = f.clerkIdentity ∧
+  (f.paragraphAWeaponSeized →
+    (f.courtDirectedClerkToReferRecordCopy ∧
+      f.clerkReferredRecordCopyToStationCommander ∧
+      f.recordCopySubmittedToNationalCommissioner))
+
+structure DVASection9ClerkFinalOrderNotificationFacts where
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  finalProtectionOrderIssuedAgainstRespondent : Prop
+  stationCommanderNotified : Prop
+  nationalCommissionerNotified : Prop
+  notificationAsSoonAsReasonablyPossible : Prop
+  notificationInPrescribedManner : Prop
+
+/-- Section 9(4)(a): on issue of a final protection order against the
+respondent, the clerk informs the station commander and National
+Commissioner as soon as reasonably possible. -/
+def DVASection9ClerkFinalOrderNotificationSatisfied
+    (f : DVASection9ClerkFinalOrderNotificationFacts) : Prop :=
+  DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+  f.clerkFacts.personIdentity = f.clerkIdentity ∧
+  (f.finalProtectionOrderIssuedAgainstRespondent →
+    (f.stationCommanderNotified ∧
+      f.nationalCommissionerNotified ∧
+      f.notificationAsSoonAsReasonablyPossible ∧
+      f.notificationInPrescribedManner))
+
+structure DVASection10ClerkNoticeForwardingFacts where
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  protectionOrderVariedOrSetAside : Prop
+  noticeForwardedToComplainant : Prop
+  noticeForwardedToRespondent : Prop
+  forwardingInPrescribedManner : Prop
+
+/-- Section 10(3): if the protection order is varied or set aside, the
+clerk forwards the prescribed notice to both complainant and respondent. -/
+def DVASection10ClerkNoticeForwardingSatisfied
+    (f : DVASection10ClerkNoticeForwardingFacts) : Prop :=
+  DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+  f.clerkFacts.personIdentity = f.clerkIdentity ∧
+  (f.protectionOrderVariedOrSetAside →
+    (f.noticeForwardedToComplainant ∧
+      f.noticeForwardedToRespondent ∧
+      f.forwardingInPrescribedManner))
+
+inductive DVASection13ServiceActorRoute
+  | clerk
+  | sheriff
+  | peaceOfficer
+  deriving DecidableEq, Repr
+
+structure DVASection13ServiceActorFacts where
+  route : DVASection13ServiceActorRoute
+  actorIdentity : Nat
+  clerkFacts : Option DVASection1ClerkOfCourtFacts
+
+def DVASection13ServiceActorQualifies
+    (f : DVASection13ServiceActorFacts) : Prop :=
+  match f.route with
+  | .clerk =>
+      ∃ clerkFacts,
+        f.clerkFacts = some clerkFacts ∧
+        clerkFacts.personIdentity = f.actorIdentity ∧
+        DVASection1ClerkOfCourtQualifies clerkFacts
+  | .sheriff => True
+  | .peaceOfficer => True
+
+inductive DVASection13ServiceLocation
+  | residence
+  | business
+  | employment
+  | study
+  deriving DecidableEq, Repr
+
+def dvaSection13ServiceLocations : List DVASection13ServiceLocation :=
+  [.residence,.business,.employment,.study]
+
+theorem dva_s13_1_a_has_four_service_locations :
+    dvaSection13ServiceLocations.length = 4 := by decide
+
+structure DVASection13ServiceFacts where
+  serviceActorFacts : DVASection13ServiceActorFacts
+  personAffectedIdentity : Nat
+  documentIdentity : Nat
+  serviceLocation : DVASection13ServiceLocation
+  serviceEffectedImmediately : Prop
+  serviceInPrescribedManner : Prop
+
+/-- Section 13(1)(a): immediate service on the affected person at one of
+the four stated locations by the clerk, sheriff or peace officer. -/
+def DVASection13ServiceCompliant
+    (f : DVASection13ServiceFacts) : Prop :=
+  DVASection13ServiceActorQualifies f.serviceActorFacts ∧
+  f.serviceEffectedImmediately ∧
+  f.serviceInPrescribedManner
+
+inductive DVASection13SharedResidenceDocumentGroup
+  | documentsForRespondentUnderSection5Or6
+  | documentsForComplainantUnderSection5Or6
+  deriving DecidableEq, Repr
+
+structure DVASection13SharedResidencePersonalServiceFacts where
+  serviceActorFacts : DVASection13ServiceActorFacts
+  complainantIdentity : Nat
+  respondentIdentity : Nat
+  complainantAndRespondentShareSameResidence : Prop
+  documentGroup : DVASection13SharedResidenceDocumentGroup
+  recipientIdentity : Nat
+  serviceEffectedByHand : Prop
+  recipientPersonallyServed : Prop
+
+/-- Section 13(1)(b): where the parties share a residence, the specified
+s 5/s 6 documents are served by hand on the respondent or complainant
+personally according to the statutory document group. -/
+def DVASection13SharedResidencePersonalServiceCompliant
+    (f : DVASection13SharedResidencePersonalServiceFacts) : Prop :=
+  DVASection13ServiceActorQualifies f.serviceActorFacts ∧
+  (f.complainantAndRespondentShareSameResidence →
+    (f.serviceEffectedByHand ∧
+      f.recipientPersonallyServed ∧
+      (match f.documentGroup with
+       | .documentsForRespondentUnderSection5Or6 =>
+           f.recipientIdentity = f.respondentIdentity
+       | .documentsForComplainantUnderSection5Or6 =>
+           f.recipientIdentity = f.complainantIdentity)))
+
+private def clerk713Fixture (identity : Nat) : DVASection1ClerkOfCourtFacts :=
+  { personIdentity := identity
+    role := .clerk
+    appointedUnderReferencedMagistratesCourtsActSection13 := True }
+
+example : DVASection7_4ARecordCertificationQualifies
+    { route := .clerk
+      clerkIdentity := 1
+      clerkFacts := some (clerk713Fixture 1)
+      recordRecordedElectronically := False
+      transcriberIdentity := 0
+      personWhoTranscribedIdentity := 0
+      certifiedAsTrueCopy := True } := by
+  simp [DVASection7_4ARecordCertificationQualifies,clerk713Fixture,
+    DVASection1ClerkOfCourtQualifies]
+
+example : DVASection7_4ARecordCertificationQualifies
+    { route := .electronicTranscriber
+      clerkIdentity := 0
+      clerkFacts := none
+      recordRecordedElectronically := True
+      transcriberIdentity := 2
+      personWhoTranscribedIdentity := 2
+      certifiedAsTrueCopy := True } := by
+  simp [DVASection7_4ARecordCertificationQualifies]
+
+example : ¬ DVASection7_4ARecordCertificationQualifies
+    { route := .electronicTranscriber
+      clerkIdentity := 0
+      clerkFacts := none
+      recordRecordedElectronically := True
+      transcriberIdentity := 2
+      personWhoTranscribedIdentity := 3
+      certifiedAsTrueCopy := True } := by
+  simp [DVASection7_4ARecordCertificationQualifies]
+
+example : DVASection8FurtherWarrantDutySatisfied
+    { clerkIdentity := 4
+      clerkFacts := clerk713Fixture 4
+      complainantAffidavitFiledInPrescribedForm := True
+      affidavitStatesFurtherWarrantRequiredForProtection := True
+      existingWarrantExecutedAndCancelled := True
+      existingWarrantLostOrDestroyed := False
+      furtherWarrantIssued := True } := by
+  simp [DVASection8FurtherWarrantDutySatisfied,clerk713Fixture,
+    DVASection1ClerkOfCourtQualifies]
+
+example : ¬ DVASection8FurtherWarrantDutySatisfied
+    { clerkIdentity := 5
+      clerkFacts := clerk713Fixture 5
+      complainantAffidavitFiledInPrescribedForm := True
+      affidavitStatesFurtherWarrantRequiredForProtection := True
+      existingWarrantExecutedAndCancelled := False
+      existingWarrantLostOrDestroyed := False
+      furtherWarrantIssued := False } := by
+  simp [DVASection8FurtherWarrantDutySatisfied,clerk713Fixture,
+    DVASection1ClerkOfCourtQualifies]
+
+example : DVASection8DuplicateOriginalRecipientQualifies
+    { clerkIdentity := 6
+      clerkFacts := clerk713Fixture 6
+      memberForwardedDuplicateOriginalToClerk := True } := by
+  simp [DVASection8DuplicateOriginalRecipientQualifies,clerk713Fixture,
+    DVASection1ClerkOfCourtQualifies]
+
+example : DVASection9ClerkRecordReferralSatisfied
+    { clerkIdentity := 7
+      clerkFacts := clerk713Fixture 7
+      paragraphAWeaponSeized := True
+      courtDirectedClerkToReferRecordCopy := True
+      clerkReferredRecordCopyToStationCommander := True
+      recordCopySubmittedToNationalCommissioner := True } := by
+  simp [DVASection9ClerkRecordReferralSatisfied,clerk713Fixture,
+    DVASection1ClerkOfCourtQualifies]
+
+example : DVASection9ClerkFinalOrderNotificationSatisfied
+    { clerkIdentity := 8
+      clerkFacts := clerk713Fixture 8
+      finalProtectionOrderIssuedAgainstRespondent := True
+      stationCommanderNotified := True
+      nationalCommissionerNotified := True
+      notificationAsSoonAsReasonablyPossible := True
+      notificationInPrescribedManner := True } := by
+  simp [DVASection9ClerkFinalOrderNotificationSatisfied,clerk713Fixture,
+    DVASection1ClerkOfCourtQualifies]
+
+example : DVASection10ClerkNoticeForwardingSatisfied
+    { clerkIdentity := 9
+      clerkFacts := clerk713Fixture 9
+      protectionOrderVariedOrSetAside := True
+      noticeForwardedToComplainant := True
+      noticeForwardedToRespondent := True
+      forwardingInPrescribedManner := True } := by
+  simp [DVASection10ClerkNoticeForwardingSatisfied,clerk713Fixture,
+    DVASection1ClerkOfCourtQualifies]
+
+example : DVASection13ServiceCompliant
+    { serviceActorFacts :=
+        { route := .clerk
+          actorIdentity := 10
+          clerkFacts := some (clerk713Fixture 10) }
+      personAffectedIdentity := 20
+      documentIdentity := 30
+      serviceLocation := .study
+      serviceEffectedImmediately := True
+      serviceInPrescribedManner := True } := by
+  simp [DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
+    clerk713Fixture,DVASection1ClerkOfCourtQualifies]
+
+example : ¬ DVASection13SharedResidencePersonalServiceCompliant
+    { serviceActorFacts :=
+        { route := .clerk
+          actorIdentity := 11
+          clerkFacts := some (clerk713Fixture 11) }
+      complainantIdentity := 21
+      respondentIdentity := 22
+      complainantAndRespondentShareSameResidence := True
+      documentGroup := .documentsForRespondentUnderSection5Or6
+      recipientIdentity := 21
+      serviceEffectedByHand := True
+      recipientPersonallyServed := True } := by
+  simp [DVASection13SharedResidencePersonalServiceCompliant,
+    DVASection13ServiceActorQualifies,clerk713Fixture,
+    DVASection1ClerkOfCourtQualifies]
+
+end DomesticViolenceAct
