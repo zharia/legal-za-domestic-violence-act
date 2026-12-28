@@ -297,12 +297,24 @@ theorem act_only_core_s5b_origin_number_binds_same_communication
       f.directionGateway.communicationFacts.communicationIdentity :=
   dva_s5b_particulars_bind_origin_number_to_disclosed_communication f h
 
+theorem act_only_core_s15_current_discretionary_costs_requires_regard_to_relevant_conduct
+    (f : DVASection15DiscretionaryCostsFacts)
+    (h : DVASection15DiscretionaryCostsOrderQualifies f)
+    (hCurrent : f.costsOrderDateYYYYMMDD ≥ 20230414) :
+    f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant :=
+  dva_s15_1_current_version_requires_regard_to_relevant_party_conduct f h hCurrent
+
 theorem act_only_core_s15_mandatory_cost_order_requires_all_enumerated_categories
     (f : DVASection15MandatoryCostsFacts)
-    (h : DVASection15MandatoryCostsOrderQualifies f) :
-    ∀ category, category ∈ dvaSection15MandatoryCostCategories →
-      category ∈ f.costCategories :=
-  dva_s15_2_mandatory_costs_include_all_four_enumerated_categories f h
+    (h : DVASection15MandatoryCostsOrderQualifies f)
+    (hCurrent : f.costsOrderDateYYYYMMDD ≥ 20230414)
+    (hFinal : f.finalProtectionOrderIssuedUnderSection6) :
+    f.costOrderMade ∧
+      f.costOrderAgainstRespondentIdentity = f.respondentIdentity ∧
+      ∀ category, category ∈ dvaSection15MandatoryCostCategories →
+        category ∈ f.costCategories :=
+  dva_s15_2_mandatory_costs_include_all_four_enumerated_categories
+    f h hCurrent hFinal
 
 theorem act_only_core_s7_1_ga_electronic_disclosure_requires_typed_communication
     (f : DVASection7GAProtectionOrderTermFacts)
