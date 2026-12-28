@@ -240,6 +240,96 @@ def DVASection6Section5_4NoShowRouteQualifies
       f.notificationInPrescribedFormAndManner
   | .dischargeMatter => f.matterDischarged
 
+inductive DVASection6CrossExaminationRestrictionInitiator
+  | courtOwnAccord
+  | complainantRequest
+  | domesticRelationshipWitnessRequest
+      (witnessRelationshipFacts : DVASection1DomesticRelationshipEvidence)
+
+structure DVASection6CrossExaminationRestrictionFacts where
+  respondentIdentity : Nat
+  externalSections51A51CApply : Prop
+  initiator : DVASection6CrossExaminationRestrictionInitiator
+  respondentHasLegalRepresentative : Prop
+  interestsOfJustice : Prop
+  courtOrdersRestriction : Prop
+  respondentDirectCrossExaminationPermitted : Prop
+  respondentMustPutQuestionsToCourt : Prop
+  courtRepeatsQuestionAccurately : Prop
+
+def DVASection6CrossExaminationRestrictionPermitted
+    (f : DVASection6CrossExaminationRestrictionFacts) : Prop :=
+  ¬ f.externalSections51A51CApply ∧
+  ¬ f.respondentHasLegalRepresentative ∧
+  f.interestsOfJustice ∧
+  match f.initiator with
+  | .courtOwnAccord => True
+  | .complainantRequest => True
+  | .domesticRelationshipWitnessRequest witnessRelationshipFacts =>
+      witnessRelationshipFacts.respondentIdentity = f.respondentIdentity ∧
+      DVASection1DomesticRelationshipEstablished witnessRelationshipFacts
+
+def DVASection6CrossExaminationRestrictionCompliant
+    (f : DVASection6CrossExaminationRestrictionFacts) : Prop :=
+  DVASection6CrossExaminationRestrictionPermitted f →
+    (f.courtOrdersRestriction →
+      (¬ f.respondentDirectCrossExaminationPermitted ∧
+        f.respondentMustPutQuestionsToCourt ∧
+        f.courtRepeatsQuestionAccurately))
+
+theorem dva_s6_3_b_restriction_requires_unrepresented_respondent_and_interests_of_justice
+    (f : DVASection6CrossExaminationRestrictionFacts)
+    (h : DVASection6CrossExaminationRestrictionPermitted f) :
+    ¬ f.respondentHasLegalRepresentative ∧ f.interestsOfJustice :=
+  ⟨h.2.1,h.2.2.1⟩
+
+theorem dva_s6_3_b_ordered_restriction_requires_questions_via_court
+    (f : DVASection6CrossExaminationRestrictionFacts)
+    (hPermitted : DVASection6CrossExaminationRestrictionPermitted f)
+    (hCompliant : DVASection6CrossExaminationRestrictionCompliant f)
+    (hOrdered : f.courtOrdersRestriction) :
+    ¬ f.respondentDirectCrossExaminationPermitted ∧
+      f.respondentMustPutQuestionsToCourt ∧
+      f.courtRepeatsQuestionAccurately :=
+  hCompliant hPermitted hOrdered
+
+example : DVASection6CrossExaminationRestrictionCompliant
+    { respondentIdentity := 10
+      externalSections51A51CApply := False
+      initiator := .courtOwnAccord
+      respondentHasLegalRepresentative := False
+      interestsOfJustice := True
+      courtOrdersRestriction := True
+      respondentDirectCrossExaminationPermitted := False
+      respondentMustPutQuestionsToCourt := True
+      courtRepeatsQuestionAccurately := True } := by
+  simp [DVASection6CrossExaminationRestrictionCompliant,
+    DVASection6CrossExaminationRestrictionPermitted]
+
+example : ¬ DVASection6CrossExaminationRestrictionPermitted
+    { respondentIdentity := 10
+      externalSections51A51CApply := False
+      initiator := .complainantRequest
+      respondentHasLegalRepresentative := True
+      interestsOfJustice := True
+      courtOrdersRestriction := False
+      respondentDirectCrossExaminationPermitted := True
+      respondentMustPutQuestionsToCourt := False
+      courtRepeatsQuestionAccurately := False } := by
+  simp [DVASection6CrossExaminationRestrictionPermitted]
+
+example : ¬ DVASection6CrossExaminationRestrictionPermitted
+    { respondentIdentity := 10
+      externalSections51A51CApply := True
+      initiator := .courtOwnAccord
+      respondentHasLegalRepresentative := False
+      interestsOfJustice := True
+      courtOrdersRestriction := True
+      respondentDirectCrossExaminationPermitted := False
+      respondentMustPutQuestionsToCourt := True
+      courtRepeatsQuestionAccurately := True } := by
+  simp [DVASection6CrossExaminationRestrictionPermitted]
+
 structure DVASection6NoDisputePaperDecisionFacts where
   respondentAppearsAndOpposesApplication : Prop
   noDisputeOfFact : Prop
