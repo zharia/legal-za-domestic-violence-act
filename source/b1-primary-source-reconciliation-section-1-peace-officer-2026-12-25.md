@@ -22,3 +22,8 @@ The DVA source unit is the one-sentence cross-reference. The CPA's full definiti
 ## Act-only formalisation — 28 December 2026
 
 `DVAActOnly/PeaceOfficer.lean` records the retained DVA definition as a person-identity-bearing fact with one opaque qualification predicate for the CPA s 1 cross-reference. The module adds no CPA content or extra DVA test. It is integrated into `DomesticViolenceActCore`; exact-head full CI is pending. Consumer-by-consumer identity linkage remains a separate DVA-only task.
+
+
+## Verification acceptance
+
+The module is integrated into `DomesticViolenceActCore` and exposed by the executable inventory. Exact-head full CI [52192143066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52192143066) passed at `7427abb0485be61cbe188485285f23039f3146f3`, including whitespace validation, proof-hole scan, Lake resolution, complete DVA-only Lean build and executable inventory.
