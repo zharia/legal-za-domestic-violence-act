@@ -1,6 +1,7 @@
 import DVAActOnly.Preamble
 import DVAActOnly.Capture
 import DVAActOnly.ClerkOfCourt
+import DVAActOnly.CaptureConsumers
 import DVAActOnly.Court
 import DVAActOnly.DirectorGeneral
 import DVAActOnly.CareGiver
@@ -674,5 +675,22 @@ theorem act_only_core_s19a2_late_submission_does_not_affect_validity
     validityUnaffected :=
   dva_s19a2_late_submission_does_not_affect_validity
     lateSubmissionAfter12Months regulationsMadeThereafter validityUnaffected h hLate hMade
+
+
+theorem act_only_core_s1_capture_consumer_inventory :
+    dvaSection1CaptureConsumerKinds.length = 17 :=
+  dva_s1_capture_has_seventeen_named_DVA_consumer_kinds
+
+theorem act_only_core_s1_capture_consumer_binds_same_clerk_document_and_capture
+    (f : DVASection1CaptureConsumerFacts)
+    (h : DVASection1CaptureConsumerLinked f) :
+    f.clerkFacts.personIdentity = f.capturingClerkIdentity ∧
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+    f.captureFacts.documentIdentity = f.documentIdentity ∧
+    DVASection1CaptureQualifies f.captureFacts :=
+  ⟨dva_s1_capture_consumer_binds_same_clerk f h,
+   dva_s1_capture_consumer_requires_DVA_defined_clerk f h,
+   dva_s1_capture_consumer_binds_same_document f h,
+   dva_s1_capture_consumer_requires_defined_capture f h⟩
 
 end DomesticViolenceAct
