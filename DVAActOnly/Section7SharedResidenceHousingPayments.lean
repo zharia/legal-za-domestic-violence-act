@@ -176,8 +176,7 @@ example : ¬ DVASection7_3HousingPaymentPermitted
   simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture]
 
 example : DVASection7_3HousingPaymentPermitted
-    { s7_3Fixture with obligationImposed := False,
-      paymentKinds := [] } := by
+    { s7_3Fixture with obligationImposed := False, paymentKinds := [] } := by
   simp [DVASection7_3HousingPaymentPermitted]
 
 end DomesticViolenceAct
