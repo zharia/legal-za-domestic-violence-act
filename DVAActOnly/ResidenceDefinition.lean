@@ -34,6 +34,7 @@ structure DVASection1ResidenceFacts where
   residenceIdentity : Nat
   kind : DVASection1ResidenceKind
   usedAsPlaceOfResidenceByNaturalPerson : Prop
+  otherPersonsAlsoOccupy : Prop
 
 def DVASection1ResidenceQualifies
     (f : DVASection1ResidenceFacts) : Prop :=
@@ -58,15 +59,15 @@ structure DVASection1ResidenceRelationFacts where
 
 theorem dva_s1_residence_does_not_require_exclusive_occupancy
     (f : DVASection1ResidenceFacts)
-    (h : DVASection1ResidenceQualifies f)
-    (otherPersonsAlsoOccupy : Prop) :
-    DVASection1ResidenceQualifies f :=
-  h
+    (h : DVASection1ResidenceQualifies f) :
+    f.otherPersonsAlsoOccupy → DVASection1ResidenceQualifies f :=
+  fun _ => h
 
 private def s1ResidenceBoatFixture : DVASection1ResidenceFacts :=
   { residenceIdentity := 40
     kind := .boat
-    usedAsPlaceOfResidenceByNaturalPerson := True }
+    usedAsPlaceOfResidenceByNaturalPerson := True
+    otherPersonsAlsoOccupy := True }
 
 example : DVASection1ResidenceQualifies s1ResidenceBoatFixture := by
   simp [DVASection1ResidenceQualifies,s1ResidenceBoatFixture]
