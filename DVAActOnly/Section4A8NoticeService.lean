@@ -77,7 +77,7 @@ theorem dva_s4a_8_electronic_contact_requires_annexure
     (f : DVASection4A8NoticeServiceFacts)
     (h : DVASection4A8NoticeServiceCompliant f)
     (hContact : DVASection4A7ElectronicContactSelected f.directionFacts) :
-    f.annexureIdentity.isSome :=
+    f.annexureIdentity.isSome := by
   rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hContactRequired⟩
   exact hContactRequired hContact
 
