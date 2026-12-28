@@ -132,6 +132,9 @@ private def s6FinalOrderCaptureLifecycleFixture :
   { serviceFacts := {
       finalProtectionOrderIssued := True
       serviceActor := .peaceOfficerIdentifiedByCourt
+      serviceActorIdentity := 80
+      serviceActorClerkFacts := none
+      serviceActorIdentifiedByCourt := True
       respondentIdentity := 20
       complainantIdentity := 30
       respondentServiceRecipientIdentity := 20
