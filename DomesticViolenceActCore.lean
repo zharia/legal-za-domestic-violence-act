@@ -1949,7 +1949,8 @@ theorem act_only_core_s18a_submission_precedes_effect_and_provides_discipline
     (h : DVASection18ADirectiveEventCompliant f)
     (hCommencement : f.eventDateYYYYMMDD ≥ 20230414)
     (hEvent : f.eventOccurs) :
-    f.ministerSubmittedDirectivesToParliament ∧
+    f.ministerSubmittingIdentity = f.ministerFacts.personIdentity ∧
+      f.ministerSubmittedDirectivesToParliament ∧
       f.submissionBeforeDirectivesTakeEffect ∧
       (∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
         f.disciplinaryStepsAdequateForClerk clerkFacts) :=
