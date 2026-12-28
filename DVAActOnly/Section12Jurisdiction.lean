@@ -11,7 +11,7 @@ institutional qualification of a court is consumed only through the DVA's
 section 1 definition; the referenced external Act remains opaque.
 -/
 
-/-- The six geographic connecting factors stated in section 12(1). -/
+/-- The eleven geographic connecting factors stated in section 12(1). -/
 inductive DVASection12JurisdictionBasis
   | complainantPermanentResidence
   | complainantTemporaryResidence
