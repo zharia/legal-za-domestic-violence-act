@@ -81,6 +81,70 @@ theorem dva_s5_2_compliance_issues_order_when_duty_applies
     f.interimProtectionOrderIssued :=
   hCompliant hDuty
 
+/-!
+# DVA section 5(6): interim protection order effect upon service
+
+An interim protection order takes effect when the respondent is served with
+notice of its existence and content. The model binds issuance, the order
+served, and the respondent served, and makes effectiveness equivalent to
+issuance plus service of both existence and content on the respondent. The
+effective date is the service date.
+-/
+
+structure DVASection5InterimOrderEffectFacts where
+  orderFacts : DVASection5InterimProtectionOrderFacts
+  orderIdentity : Nat
+  issuedOrderIdentity : Nat
+  servedOrderIdentity : Nat
+  servedRespondentIdentity : Nat
+  orderIssued : Prop
+  noticeOfExistenceAndContentServedOnRespondent : Prop
+  serviceDateYYYYMMDD : Nat
+  effectiveDateYYYYMMDD : Nat
+  orderEffective : Prop
+
+def DVASection5InterimOrderEffectQualifies
+    (f : DVASection5InterimOrderEffectFacts) : Prop :=
+  DVASection5InterimProtectionOrderDutyApplies f.orderFacts ∧
+  f.orderFacts.interimProtectionOrderIssued ∧
+  f.orderIssued ∧
+  f.issuedOrderIdentity = f.orderIdentity ∧
+  f.servedOrderIdentity = f.orderIdentity ∧
+  f.servedRespondentIdentity =
+    f.orderFacts.applicationRespondentIdentity ∧
+  (f.orderEffective ↔
+    (f.orderIssued ∧
+      f.noticeOfExistenceAndContentServedOnRespondent ∧
+      f.effectiveDateYYYYMMDD = f.serviceDateYYYYMMDD))
+
+theorem dva_s5_6_effective_order_is_same_issued_order_and_respondent
+    (f : DVASection5InterimOrderEffectFacts)
+    (h : DVASection5InterimOrderEffectQualifies f) :
+    f.issuedOrderIdentity = f.orderIdentity ∧
+    f.servedOrderIdentity = f.orderIdentity ∧
+    f.servedRespondentIdentity =
+      f.orderFacts.applicationRespondentIdentity :=
+  ⟨h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1⟩
+
+theorem dva_s5_6_order_effect_requires_service_of_existence_and_content
+    (f : DVASection5InterimOrderEffectFacts)
+    (h : DVASection5InterimOrderEffectQualifies f)
+    (hEffective : f.orderEffective) :
+    f.noticeOfExistenceAndContentServedOnRespondent ∧
+    f.effectiveDateYYYYMMDD = f.serviceDateYYYYMMDD := by
+  exact (h.2.2.2.2.2.2.2 hEffective).2
+
+theorem dva_s5_6_unserved_interim_order_is_not_effective
+    (f : DVASection5InterimOrderEffectFacts)
+    (h : DVASection5InterimOrderEffectQualifies f)
+    (hNotServed :
+      ¬ f.noticeOfExistenceAndContentServedOnRespondent) :
+    ¬ f.orderEffective := by
+  intro hEffective
+  exact hNotServed
+    (dva_s5_6_order_effect_requires_service_of_existence_and_content
+      f h hEffective).1
+
 inductive DVASection6FinalProtectionOrderRoute
   | respondentAbsentAfterSection5_3
   | respondentAbsentAfterSection5_4
