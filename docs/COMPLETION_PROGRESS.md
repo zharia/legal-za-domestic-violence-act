@@ -10739,3 +10739,11 @@ Added `DVAActOnly/Section19Regulations.lean` and integrated it into the core. Th
 Added `DVAActOnly/Section19AParliamentaryDeadlines.lean` and integrated it into the core. The 12-month deadline from assent is 28 January 2023; the failure-report deadline is 28 February 2023. Reporting authority is typed by instrument: the responsible Director-General for s 18A or s 18B directives, and the Minister for s 19 regulations. The regulation deadline is limited to regulations necessary or required for proper implementation and administration. Failure reports require reasons and continuing reports at Parliament-determined intervals. Late submission does not invalidate an instrument subsequently issued or made. Source: `source/dva-section19a-parliamentary-deadlines-2026-12-28.md`.
 
 Exact-head full CI remains pending for the combined current head. These increments are not marked accepted until the full Act-only gate passes.
+
+## DVA section 18(2) — consultation sequence and complete DPP coverage corrected — 28 December 2026
+
+The current s 18(2) model now distinguishes the statutory conditions without inventing an order between the two consultation stages. DPP consultation must precede policy determination; the Minister must be consulted in the policy determination. The model does not require Minister consultation to precede DPP consultation. It also retains the complete-set consultation predicate: every identity in the source-evidenced complete DPP set must be consulted, while the set itself remains opaque and no count or names are imported.
+
+The regression suite includes positive complete coverage, omitted required DPP, incomplete required-set evidence, and a negative case where DPP consultation occurs after policy determination. The earlier broad/narrow authorisation question under s 18(1) remains separate (U-096).
+
+Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head full CI [52337458977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52337458977) passed at `ef98b0d44fe3f4c48301949d76dda20a63fc60cb`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
