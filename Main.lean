@@ -88,6 +88,7 @@ def main : IO Unit := do
   IO.println s!"Section 1 functionary classes: {dvaSection1FunctionaryClasses.length}"
   IO.println s!"Section 2A(1) designation routes: {dvaSection2A1DesignationRoutes.length}"
   IO.println s!"Section 2A(2)(a) report recipients: {dvaSection2AReportRecipients.length}"
+  IO.println s!"Section 1 disclosure routes: {dvaSection1DisclosureRouteKinds.length}"
   IO.println "Section 1 defined Director-General office: Justice and Constitutional Development"
   IO.println s!"Section 18B responsible Director-General classes: {dvaSection18BResponsibleDirectorGenerals.length}"
   IO.println s!"Section 18B Cabinet consultation portfolios: {dvaSection18BCabinetPortfolios.length}"
