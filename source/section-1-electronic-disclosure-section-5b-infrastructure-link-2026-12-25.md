@@ -36,3 +36,13 @@ The identity number is required to satisfy the general DVA identity-number predi
 This is a bounded s 5B(1)(b)(i) consumer link, not an ECA-wide model. Current ECA version, licence/exemption register evidence, actual provider capability, subscriber identity, event authenticity and real-world transmission evidence remain external. The model does not assert that the direction was actually issued or that the provider furnished information.
 
 **Verification — accepted:** exact-head full CI passed for code head `f50ec5b709e695ada00b97292b165250027e7c64` in [run 51830127862](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51830127862), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. U-105 is resolved for this bounded s 5B(1)(b)(i) event join.
+
+## Current Act-only integration status — 28 December 2026
+
+The active build is `DVAActOnly`; the mixed-scope legacy `DomesticViolence` library and its `DomesticViolence/ElectronicCommunications.lean` implementation are not evidence of current Act-only closure. The active consumer is `DVAActOnly/Section5BDirectedParticulars.lean`.
+
+The DVA-only direction gateway consumes `DVASection1ElectronicCommunicationFacts`, which in turn requires the section 1 disclosure predicate and communication-identity continuity. The particulars record separately requires an origin-role identity number and binds its technical label to the assigned-person particulars. This increment adds the missing event join: `originatingIdentityNumberCommunicationIdentity` must equal the communication identity carried by the section 5B direction gateway. A theorem exposes that projection, and a negative regression rejects an origin label attached to a different communication.
+
+**Textual correction:** section 5B(1)(b)(i) asks for “the electronic communications identity number from where the electronic communication originated”. The statutory wording is origin-focused; it does not say “from where ... was disclosed”. The model and this audit use the enacted origin wording. The general section 1 identity-number definition still permits origin OR destination, while this particular consumer selects origin.
+
+This is a bounded DVA-internal consumer join. It does not establish the authenticity of the communication, the real-world assignment of a label, provider records, or external ECA qualification. Those remain evidence/opaque inputs, not imported legal tests.
