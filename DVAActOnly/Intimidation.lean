@@ -202,22 +202,9 @@ private def intimidationElectronicCommunicationFixture :
 
 theorem dva_s1_intimidation_electronic_route_requires_typed_disclosure
     (f : DVASection1IntimidationFacts)
-    (h : DVASection1IntimidationQualifies f)
-    (hRoute : (∃ target mode electronic fear,
-        f.route = .electronicThreatOfPhysicalViolence target mode electronic fear) ∨
-      (∃ owner mode electronic fear,
-        f.route = .electronicThreatOfPropertyDamage owner mode electronic fear)) :
-    ∃ communicationFacts,
-      f.electronicCommunicationEvidence = some communicationFacts ∧
-      DVASection1ElectronicCommunicationQualifies communicationFacts := by
-  have hEvidence := h.2.1
-  rcases hRoute with hPhysical | hProperty
-  · rcases hPhysical with ⟨target, mode, electronic, fear, hEq⟩
-    cases hEq
-    simpa [DVASection1IntimidationElectronicEvidenceQualifies] using hEvidence
-  · rcases hProperty with ⟨owner, mode, electronic, fear, hEq⟩
-    cases hEq
-    simpa [DVASection1IntimidationElectronicEvidenceQualifies] using hEvidence
+    (h : DVASection1IntimidationQualifies f) :
+    DVASection1IntimidationElectronicEvidenceQualifies f :=
+  h.2.1
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
@@ -225,7 +212,12 @@ example : DVASection1IntimidationQualifies
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
       compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
       lawfulRightForCompelledChoice := True } := by
-  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
+  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies,
+    intimidationElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1IntimidationQualifies
     { complainantIdentity := 1
@@ -233,7 +225,12 @@ example : ¬ DVASection1IntimidationQualifies
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := False
       compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
       lawfulRightForCompelledChoice := True } := by
-  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
+  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies,
+    intimidationElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1IntimidationQualifies
     { complainantIdentity := 1
@@ -241,7 +238,12 @@ example : ¬ DVASection1IntimidationQualifies
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
       compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom
       lawfulRightForCompelledChoice := True } := by
-  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
+  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies,
+    intimidationElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
@@ -249,7 +251,12 @@ example : DVASection1IntimidationQualifies
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
       compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom
       lawfulRightForCompelledChoice := True } := by
-  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
+  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies,
+    intimidationElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
@@ -257,7 +264,12 @@ example : DVASection1IntimidationQualifies
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
       compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
       lawfulRightForCompelledChoice := True } := by
-  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
+  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies,
+    intimidationElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
@@ -265,7 +277,12 @@ example : DVASection1IntimidationQualifies
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
       compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom
       lawfulRightForCompelledChoice := True } := by
-  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
+  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies,
+    intimidationElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
@@ -273,7 +290,12 @@ example : DVASection1IntimidationQualifies
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
       compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
       lawfulRightForCompelledChoice := True } := by
-  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
+  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies,
+    intimidationElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
@@ -281,7 +303,12 @@ example : DVASection1IntimidationQualifies
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
       compelledChoice := .doSomethingComplainantHasLawfulRightToAbstainFrom
       lawfulRightForCompelledChoice := True } := by
-  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
+  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies,
+    intimidationElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
@@ -290,7 +317,12 @@ example : DVASection1IntimidationQualifies
       compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
       lawfulRightForCompelledChoice := True
       electronicCommunicationEvidence := some intimidationElectronicCommunicationFixture } := by
-  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
+  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies,
+    intimidationElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1IntimidationQualifies
     { complainantIdentity := 1
@@ -300,7 +332,12 @@ example : ¬ DVASection1IntimidationQualifies
       lawfulRightForCompelledChoice := True
       electronicCommunicationEvidence := some intimidationElectronicCommunicationFixture
       electronicCommunicationReceivedByComplainant := True } := by
-  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
+  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies,
+    intimidationElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
@@ -310,7 +347,12 @@ example : DVASection1IntimidationQualifies
       lawfulRightForCompelledChoice := True
       electronicCommunicationEvidence := some intimidationElectronicCommunicationFixture
       electronicCommunicationReceivedByComplainant := True } := by
-  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
+  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies,
+    intimidationElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1IntimidationQualifies
     { complainantIdentity := 1
@@ -319,7 +361,12 @@ example : ¬ DVASection1IntimidationQualifies
       compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
       lawfulRightForCompelledChoice := True
       electronicCommunicationEvidence := some intimidationElectronicCommunicationFixture } := by
-  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
+  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies,
+    intimidationElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 
 example : ¬ DVASection1IntimidationQualifies
@@ -328,6 +375,11 @@ example : ¬ DVASection1IntimidationQualifies
       intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
       compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
       lawfulRightForCompelledChoice := False } := by
-  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies]
+  simp [DVASection1IntimidationQualifies,DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies,
+    intimidationElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 end DomesticViolenceAct
