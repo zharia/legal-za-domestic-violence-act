@@ -1,5 +1,6 @@
 import DVAActOnly.DomesticViolenceUmbrella
 import DVAActOnly.RespondentAttribution
+import DVAActOnly.ThirdPartyDeeming
 
 namespace DomesticViolenceAct
 
@@ -61,6 +62,40 @@ theorem dva_s1_respondent_typed_link_requires_typed_domestic_violence
     (h : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies f) :
     DVASection1DomesticViolenceQualifies f.domesticViolenceFacts :=
   h.2.2.1
+
+/-! The s 1(2)(c) personal-deeming consequence is connected to the same typed
+domestic-violence evidence, but remains conditional on the distinct
+third-party-deeming predicate (including use by the respondent). -/
+
+structure DVASection1ThirdPartyDeemingEvidenceLinkFacts where
+  deemingFacts : DVASection1ThirdPartyDeemingFacts
+  domesticViolenceFacts : DVASection1DomesticViolenceFacts
+
+def DVASection1ThirdPartyDeemingEvidenceLinkQualifies
+    (f : DVASection1ThirdPartyDeemingEvidenceLinkFacts) : Prop :=
+  DVASection1ThirdPartyDeemingQualifies f.deemingFacts ∧
+  DVASection1DomesticViolenceQualifies f.domesticViolenceFacts ∧
+  f.deemingFacts.complainantIdentity =
+    f.domesticViolenceFacts.complainantIdentity ∧
+  match DVASection1DomesticViolenceEvidenceActorIdentity
+      f.domesticViolenceFacts.evidence with
+  | none => True
+  | some actor => actor = f.deemingFacts.actorIdentity
+
+theorem dva_s1_2_c_typed_evidence_link_yields_personal_deeming
+    (f : DVASection1ThirdPartyDeemingEvidenceLinkFacts)
+    (h : DVASection1ThirdPartyDeemingEvidenceLinkQualifies f) :
+    DVASection1RespondentPersonallyDeemedToHaveCommitted f.deemingFacts :=
+  dva_s1_2_c_deeming_yields_personal_attribution f.deemingFacts h.1
+
+theorem dva_s1_2_c_typed_link_requires_same_actor_where_form_supplies_one
+    (f : DVASection1ThirdPartyDeemingEvidenceLinkFacts)
+    (h : DVASection1ThirdPartyDeemingEvidenceLinkQualifies f)
+    (actor : Nat)
+    (hActor : DVASection1DomesticViolenceEvidenceActorIdentity
+      f.domesticViolenceFacts.evidence = some actor) :
+    actor = f.deemingFacts.actorIdentity := by
+  simpa [DVASection1ThirdPartyDeemingEvidenceLinkQualifies,hActor] using h.2.2.2
 
 private def respondentLinkNoRelationshipEvidence
     (complainant actor : Nat) : DVASection1DomesticRelationshipEvidence :=
@@ -238,5 +273,97 @@ example : ¬ DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     DVASection1PhysicalAbuseQualifies,
     respondentLinkDirectRespondent,respondentLinkRelationship,
     respondentLinkPhysicalAbuse]
+
+
+private def respondentLinkDeemingFacts
+    (respondent complainant actor : Nat) :
+    DVASection1ThirdPartyDeemingFacts :=
+  { respondentFacts :=
+      respondentLinkThirdPartyRespondent respondent complainant actor
+    actorFacts := respondentLinkThirdParty respondent complainant actor
+    respondentIdentity := respondent
+    complainantIdentity := complainant
+    actorIdentity := actor }
+
+example : DVASection1ThirdPartyDeemingEvidenceLinkQualifies
+    { deemingFacts := respondentLinkDeemingFacts 10 20 30
+      domesticViolenceFacts :=
+        respondentLinkChildExposure 10 20 30
+          (respondentLinkThirdParty 10 20 30) } := by
+  simp [DVASection1ThirdPartyDeemingEvidenceLinkQualifies,
+    DVASection1ThirdPartyDeemingQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1RespondentThirdPartyRouteQualifies,
+    DVASection1ThirdPartyActorQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1ChildExposureQualifies,
+    DVASection1ChildExposureUnderlyingEventLinked,
+    DVASection1RespondentAttributionQualifies,
+    DVASection1Child,
+    respondentLinkThirdPartyRespondent,respondentLinkThirdParty,
+    respondentLinkRelationship,respondentLinkNoRelationshipEvidence,
+    respondentLinkChildExposure,respondentLinkDeemingFacts]
+
+example : ¬ DVASection1ThirdPartyDeemingEvidenceLinkQualifies
+    { deemingFacts := respondentLinkDeemingFacts 10 20 30
+      domesticViolenceFacts :=
+        respondentLinkChildExposure 10 20 31
+          (respondentLinkThirdParty 10 20 31) } := by
+  simp [DVASection1ThirdPartyDeemingEvidenceLinkQualifies,
+    DVASection1ThirdPartyDeemingQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1RespondentThirdPartyRouteQualifies,
+    DVASection1ThirdPartyActorQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1ChildExposureQualifies,
+    DVASection1ChildExposureUnderlyingEventLinked,
+    DVASection1RespondentAttributionQualifies,
+    DVASection1Child,
+    respondentLinkThirdPartyRespondent,respondentLinkThirdParty,
+    respondentLinkRelationship,respondentLinkNoRelationshipEvidence,
+    respondentLinkChildExposure,respondentLinkDeemingFacts]
+
+example : ¬ DVASection1ThirdPartyDeemingEvidenceLinkQualifies
+    { deemingFacts :=
+        { respondentFacts := respondentLinkThirdPartyRespondent 10 20 30
+          actorFacts := { (respondentLinkThirdParty 10 20 30) with
+            usedByRespondent := False }
+          respondentIdentity := 10
+          complainantIdentity := 20
+          actorIdentity := 30 }
+      domesticViolenceFacts :=
+        respondentLinkChildExposure 10 20 30
+          (respondentLinkThirdParty 10 20 30) } := by
+  simp [DVASection1ThirdPartyDeemingEvidenceLinkQualifies,
+    DVASection1ThirdPartyDeemingQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1RespondentThirdPartyRouteQualifies,
+    DVASection1ThirdPartyActorQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1ChildExposureQualifies,
+    DVASection1ChildExposureUnderlyingEventLinked,
+    DVASection1RespondentAttributionQualifies,
+    DVASection1Child,
+    respondentLinkThirdPartyRespondent,respondentLinkThirdParty,
+    respondentLinkRelationship,respondentLinkNoRelationshipEvidence,
+    respondentLinkChildExposure,respondentLinkDeemingFacts]
 
 end DomesticViolenceAct
