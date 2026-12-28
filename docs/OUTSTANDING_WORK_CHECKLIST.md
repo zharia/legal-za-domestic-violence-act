@@ -4507,6 +4507,6 @@ Code commit `ca235a72bf4403c6514efae3c37f5a682775ea20`; exact-head CI [523714562
 - [x] Bind opposed-hearing and disputed-fact state across both paragraphs.
 - [x] Derive mandatory extension when the existing extension trigger applies.
 - [x] Add positive and negative identity regressions.
-- [ ] Exact-head full CI acceptance, including executable model inventory.
+- [x] Exact-head full CI acceptance, including executable model inventory.
 
-Code commit `372ebbed1f7c75dbfca96a7983b586dde1426086`; CI [52371948327](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371948327) pending. Source: `source/dva-section6-2-c-disputed-fact-hearing-lifecycle-2026-12-28.md`.
+Code commit `372ebbed1f7c75dbfca96a7983b586dde1426086`; exact-head CI [52371948327](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371948327) passed. Source: `source/dva-section6-2-c-disputed-fact-hearing-lifecycle-2026-12-28.md`.
