@@ -40,6 +40,6 @@ Positive and negative regressions cover complete/incomplete register particulars
 
 **Verification:** the standalone module and regressions passed exact-head full CI [run 52281871483](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281871483); the core integration passed exact-head full CI [run 52281924997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281924997), including the executable model inventory.
 
-## Remaining precision item
+## Section 5B(10)(c) payment-order refinement — 28 December 2026
 
-The current s 5B(10)(c) predicate captures the State-payment alternative and its literal s 15 / available-resources conditions. It does not yet fully model the broader discretionary payment-order wording (“such order as the court deems fit”) or bind the order event to the conclusion of the inquiry. Those are retained as explicit outstanding refinements rather than treated as closed by the State-payment branch.
+The initial State-only predicate was replaced by `DVASection5BCostPaymentOrderFacts` and `DVASection5BCostPaymentOrderQualifies`. The general payment-order route now requires that the inquiry was held and concluded, that the court makes a payment order as it deems fit, and—only where the State is directed to pay—that the order is subject to s 15 and within available resources. A positive non-State payment-order example and negative regressions for an unconcluded inquiry and a State order outside available resources are included. Core projection theorems expose the inquiry-conclusion and State-payment conditions. Exact-head CI is pending.
