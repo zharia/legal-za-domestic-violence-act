@@ -273,7 +273,7 @@ def DVASection9ParagraphBWeaponCustodyCompliant
           (¬ f.respondentIsOwner →
             (f.returnRecipientKind = .owner ∧
               f.returnRecipientIdentity = f.ownerIdentity ∧
-              f.ownerIdentity ≠ f.seizureOrderFacts.respondentIdentity))) ∧
+              f.ownerIdentity ≠ f.seizureOrderFacts.respondentIdentity)))) ∧
       (f.forfeitureOrderIssued →
         (f.forfeitureToState ∧
           (f.weaponValueBelowMinisterGazettedAmount ∨
@@ -423,6 +423,7 @@ example : DVASection9WeaponSeizureOrderCompliant s9SeizureOrder := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1WeaponQualifies,
+    dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
     DVASection1RelatedPersonEstablished,
@@ -434,6 +435,7 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1WeaponQualifies,
+    dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
     DVASection1RelatedPersonEstablished,
@@ -455,6 +457,7 @@ example : DVASection9WeaponSeizureOrderCompliant
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1WeaponQualifies,
+    dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence]
@@ -476,6 +479,7 @@ example : DVASection9WeaponSeizureOrderCompliant
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1WeaponQualifies,
+    dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9BestInterestsSubjectQualifies,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence]
@@ -507,6 +511,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
     DVASection9WeaponSeizureOrderCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1WeaponQualifies,
+    dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
     DVASection1RelatedPersonEstablished,
@@ -520,6 +525,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection9WeaponSeizureOrderCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1WeaponQualifies,
+    dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
     DVASection1RelatedPersonEstablished,
@@ -570,6 +576,7 @@ example : DVASection9ParagraphAWeaponHandlingCompliant
     DVASection9WeaponSeizureOrderCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1WeaponQualifies,
+    dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
     DVASection1RelatedPersonEstablished,
@@ -585,6 +592,7 @@ example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
     DVASection9WeaponSeizureOrderCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1WeaponQualifies,
+    dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
     DVASection1RelatedPersonEstablished,
@@ -672,6 +680,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
     DVASection9WeaponSeizureOrderCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1WeaponQualifies,
+    dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
     DVASection1RelatedPersonEstablished,
@@ -687,6 +696,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
     DVASection9WeaponSeizureOrderCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1WeaponQualifies,
+    dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
     DVASection1RelatedPersonEstablished,
@@ -704,6 +714,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection9WeaponSeizureOrderCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1WeaponQualifies,
+    dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
     DVASection1RelatedPersonEstablished,
