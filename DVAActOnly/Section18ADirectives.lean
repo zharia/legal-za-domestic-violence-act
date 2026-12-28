@@ -1,0 +1,137 @@
+import DVAActOnly.DirectorGeneral
+import DVAActOnly.Minister
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 18A: directives for clerks of court
+
+Section 18A was inserted by Act 14 of 2021, s 24, with effect from
+14 April 2023. This module formalises only the duties stated in s 18A.
+Directive text and external disciplinary procedures remain opaque.
+-/
+
+inductive DVASection18ADirectiveAction
+  | issue
+  | amend
+  | withdraw
+  deriving DecidableEq, Repr
+
+structure DVASection18ADirectiveEventFacts where
+  eventDateYYYYMMDD : Nat
+  action : DVASection18ADirectiveAction
+  eventOccurs : Prop
+  directorGeneralOffice : DVASection1DirectorGeneralOffice
+  directorGeneralPerformsAction : Prop
+  directiveRequiresClerksOfCourtToComply : Prop
+  directivesPublishedInGazette : Prop
+  ministerFacts : DVASection1MinisterFacts
+  ministerSubmittedDirectivesToParliament : Prop
+  submissionBeforeDirectivesTakeEffect : Prop
+  directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance : Prop
+
+/-- The statutory regime is operative from 14 April 2023. Issue, amendment
+and withdrawal are all governed by the same statutory manner. -/
+def DVASection18ADirectiveEventCompliant
+    (f : DVASection18ADirectiveEventFacts) : Prop :=
+  f.eventDateYYYYMMDD ≥ 20230414 →
+    f.eventOccurs →
+      (f.directorGeneralOffice =
+          .justiceAndConstitutionalDevelopment ∧
+        f.directorGeneralPerformsAction ∧
+        f.directiveRequiresClerksOfCourtToComply ∧
+        f.directivesPublishedInGazette ∧
+        DVASection1MinisterQualifies f.ministerFacts ∧
+        f.ministerSubmittedDirectivesToParliament ∧
+        f.submissionBeforeDirectivesTakeEffect ∧
+        f.directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance)
+
+theorem dva_s18a_directive_event_requires_director_general_and_publication
+    (f : DVASection18ADirectiveEventFacts)
+    (h : DVASection18ADirectiveEventCompliant f)
+    (hCommencement : f.eventDateYYYYMMDD ≥ 20230414)
+    (hEvent : f.eventOccurs) :
+    f.directorGeneralOffice =
+        .justiceAndConstitutionalDevelopment ∧
+      f.directorGeneralPerformsAction ∧
+      f.directiveRequiresClerksOfCourtToComply ∧
+      f.directivesPublishedInGazette :=
+  (h hCommencement hEvent).1 |>.and (h hCommencement hEvent).2.1
+    |>.and (h hCommencement hEvent).2.2.1
+    |>.and (h hCommencement hEvent).2.2.2.1
+
+theorem dva_s18a_submission_must_precede_effect_and_include_disciplinary_provision
+    (f : DVASection18ADirectiveEventFacts)
+    (h : DVASection18ADirectiveEventCompliant f)
+    (hCommencement : f.eventDateYYYYMMDD ≥ 20230414)
+    (hEvent : f.eventOccurs) :
+    f.ministerSubmittedDirectivesToParliament ∧
+      f.submissionBeforeDirectivesTakeEffect ∧
+      f.directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance := by
+  rcases h hCommencement hEvent with
+    ⟨_, _, _, _, hMinister, hSubmitted, hBefore, hDiscipline⟩
+  exact ⟨hSubmitted,hBefore,hDiscipline⟩
+
+private def s18AMinister : DVASection1MinisterFacts :=
+  { personIdentity := 18
+    isCabinetMember := True
+    responsibleForAdministrationOfJustice := True }
+
+private def s18AIssuance : DVASection18ADirectiveEventFacts :=
+  { eventDateYYYYMMDD := 20230414
+    action := .issue
+    eventOccurs := True
+    directorGeneralOffice := .justiceAndConstitutionalDevelopment
+    directorGeneralPerformsAction := True
+    directiveRequiresClerksOfCourtToComply := True
+    directivesPublishedInGazette := True
+    ministerFacts := s18AMinister
+    ministerSubmittedDirectivesToParliament := True
+    submissionBeforeDirectivesTakeEffect := True
+    directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance := True }
+
+example : DVASection18ADirectiveEventCompliant s18AIssuance := by
+  simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
+    s18AMinister,DVASection1MinisterQualifies]
+
+example : DVASection18ADirectiveEventCompliant
+    { s18AIssuance with action := .amend } := by
+  simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
+    s18AMinister,DVASection1MinisterQualifies]
+
+example : DVASection18ADirectiveEventCompliant
+    { s18AIssuance with action := .withdraw } := by
+  simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
+    s18AMinister,DVASection1MinisterQualifies]
+
+example : ¬ DVASection18ADirectiveEventCompliant
+    { s18AIssuance with
+      ministerSubmittedDirectivesToParliament := False } := by
+  simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
+    s18AMinister,DVASection1MinisterQualifies]
+
+example : ¬ DVASection18ADirectiveEventCompliant
+    { s18AIssuance with
+      submissionBeforeDirectivesTakeEffect := False } := by
+  simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
+    s18AMinister,DVASection1MinisterQualifies]
+
+example : ¬ DVASection18ADirectiveEventCompliant
+    { s18AIssuance with
+      directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance := False } := by
+  simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
+    s18AMinister,DVASection1MinisterQualifies]
+
+example : DVASection18ADirectiveEventCompliant
+    { s18AIssuance with
+      eventDateYYYYMMDD := 20230413
+      eventOccurs := False
+      directorGeneralPerformsAction := False
+      directiveRequiresClerksOfCourtToComply := False
+      directivesPublishedInGazette := False
+      ministerSubmittedDirectivesToParliament := False
+      submissionBeforeDirectivesTakeEffect := False
+      directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance := False } := by
+  simp [DVASection18ADirectiveEventCompliant,s18AIssuance]
+
+end DomesticViolenceAct
