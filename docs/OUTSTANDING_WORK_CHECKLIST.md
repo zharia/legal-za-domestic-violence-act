@@ -4353,3 +4353,15 @@ Initial CI [52343606738](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Exact-head full CI acceptance, including executable model inventory.
 
 Code commit `94228c4b34374a94e818f4f831439cd74ae3bf80`; CI [52344386961](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344386961) passed. Source: `source/dva-section4a-9-b-monitoring-capture-lifecycle-2026-12-28.md`.
+
+
+## DVA section 4A(9)(a) complainant notification — verification pending
+
+- [x] Bind notifications to the DVA-defined complainant identity.
+- [x] Bind the notifying clerk to the s 4A(9)(b) capture clerk.
+- [x] Bind issued notice and respondent-return notification to captured document identities.
+- [x] Preserve the conditional notification and opaque prescribed form/manner requirements.
+- [x] Add positive and negative complainant/notice identity regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code commit `5f5aaec410be858457dbba280f3e24aac1603e0f`; CI [52344823812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344823812) pending. Source: `source/dva-section4a-9-a-notification-complainant-link-2026-12-28.md`.
