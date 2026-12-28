@@ -4659,3 +4659,14 @@ Module `DVAActOnly/Section19ADirectorGeneralConsumer.lean`; core integration `b8
 - [x] Exact-head full CI acceptance, including executable model inventory.
 
 Module `DVAActOnly/Section18BSceneAssistanceActorLink.lean`; core integration `d1a56544cf12ec6f5044692ebddf13f915ce4f3f`; exact-head full CI [52392132127](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52392132127) passed. Source: `source/dva-section1-peace-officer-saps-s18b-2d-consumer-link-2026-12-28.md`.
+
+
+## DVA section 1 residence — s 13(1)(a)–(b) consumer link — verification pending
+
+- [x] Link the residence service-location alternative to a qualifying DVA section 1 residence and same place identity.
+- [x] Keep business, employment and study service locations independent of residence evidence.
+- [x] Link the s 13(1)(b) shared-residence trigger to one qualifying place and same complainant/respondent identities.
+- [x] Add positive, missing-evidence, non-residence-location and identity-mismatch regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Module `DVAActOnly/Section13ResidenceDefinitionLink.lean`; core integration `d86f7226dc30a30a32d9cd4b809f5e29d1b59f6f`; exact-head CI pending. Source: `source/dva-section1-residence-act-only-section13-consumer-link-2026-12-29.md`.
