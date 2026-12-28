@@ -4770,3 +4770,10 @@ Source records: `source/dva-section4a-5-court-consideration-2026-12-29.md`; `sou
 - [x] Replace incorrect nested-conjunction projections with explicit Lean constructor decomposition.
 - [x] Remove unused compliance argument from the optional-evidence theorem and align the core inventory.
 - [ ] Confirm corrected exact-head full CI [52409140384](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409140384).
+
+
+### Section 4A(5)–(6) bridge verification correction
+
+- [x] Correct the mismatch regression to use the supplied inequality against the lifecycle equality.
+- [x] Remove unused assumptions from the regression fixtures.
+- [ ] Confirm exact-head full CI for corrected code head `d1a056edbafd89a62e28a5fe9fae227c67cb7c51`.
