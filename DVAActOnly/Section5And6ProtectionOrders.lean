@@ -1193,7 +1193,7 @@ theorem dva_s5_9_competent_set_aside_ends_interim_order_force
     (hSetAside : f.setAsideByCompetentCourt) :
     ¬ f.orderInForce := by
   intro hInForce
-  exact hSetAside ((h.2.2).mp hInForce).2
+  exact ((h.2.2).mp hInForce).2 hSetAside
 
 private def s5InterimOrderDurationFixture :
     DVASection5InterimOrderDurationFacts :=
