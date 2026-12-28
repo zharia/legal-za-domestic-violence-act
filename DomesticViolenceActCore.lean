@@ -51,6 +51,7 @@ import DVAActOnly.Section7SharedResidenceHousingPayments
 import DVAActOnly.Section7ProhibitionRoutes
 import DVAActOnly.Section8WarrantLifecycle
 import DVAActOnly.Section8BreachResponse
+import DVAActOnly.Section9WeaponSeizure
 import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7AddressProtection
 import DVAActOnly.Section7OtherRemedies
@@ -1609,5 +1610,63 @@ theorem act_only_core_s8_4_d_duplicate_original_has_prima_facie_effect
     (hProduced : f.duplicateOriginalProducedInCourt) :
     f.duplicateOriginalProductionIsPrimaFacieProofOriginalHandedToRespondent :=
   dva_s8_4_d_duplicate_original_has_prima_facie_effect f h hIssued hProduced
+
+
+theorem act_only_core_s9_1_weapon_seizure_requires_DVA_weapon_and_ground
+    (f : DVASection9WeaponSeizureOrderFacts)
+    (h : DVASection9WeaponSeizureOrderCompliant f)
+    (hOrder : f.seizureOrderMade) :
+    DVASection1WeaponQualifies f.weaponEvidence ∧
+      f.weaponInPossessionOrControlOfRespondent ∧
+      f.weaponSpecifiedInOrder ∧
+      DVASection9WeaponSeizureGroundQualifies
+        f.respondentIdentity f.complainantIdentity f.groundFacts :=
+  dva_s9_1_seizure_order_requires_weapon_and_statutory_ground f h hOrder
+
+theorem act_only_core_s9_2_paragraph_a_weapon_retention_and_record_referral
+    (f : DVASection9ParagraphAWeaponHandlingFacts)
+    (h : DVASection9ParagraphAWeaponHandlingCompliant f)
+    (hSeized : f.weaponSeized) :
+    f.weaponRetainedBySAPS ∧
+      f.clerkReferralFacts.paragraphAWeaponSeized ∧
+      DVASection9ClerkRecordReferralSatisfied f.clerkReferralFacts ∧
+      f.stationCommanderRecordCopyIdentity = f.recordIdentity ∧
+      f.nationalCommissionerRecordCopyIdentity = f.recordIdentity :=
+  dva_s9_2_paragraph_a_weapon_must_be_retained_and_record_referred
+    f h hSeized
+
+theorem act_only_core_s9_3_paragraph_b_weapon_marking_and_custody
+    (f : DVASection9ParagraphBWeaponCustodyFacts)
+    (h : DVASection9ParagraphBWeaponCustodyCompliant f)
+    (hSeized : f.weaponSeized) :
+    f.distinctiveIdentificationMarkAssigned ∧
+      f.retainedInPoliceCustody ∧
+      f.retentionPeriodDeterminedByCourt :=
+  dva_s9_3_other_object_requires_marked_police_custody f h hSeized
+
+theorem act_only_core_s9_4_a_final_order_clerk_notification
+    (f : DVASection9FinalOrderNotificationIdentityFacts)
+    (h : DVASection9FinalOrderNotificationIdentityCompliant f) :
+    DVASection9ClerkFinalOrderNotificationSatisfied f.baseFacts :=
+  h.1
+
+theorem act_only_core_s9_4_a_notification_is_for_section6_final_order
+    (f : DVASection9FinalOrderNotificationIdentityFacts)
+    (h : DVASection9FinalOrderNotificationIdentityCompliant f)
+    (hFinalOrder : f.baseFacts.finalProtectionOrderIssuedAgainstRespondent) :
+    f.finalProtectionOrderIssuedUnderSection6 :=
+  h.2.2.2.2.2 hFinalOrder
+
+theorem act_only_core_s9_4_b_station_commander_fitness_determination_and_report
+    (f : DVASection9StationCommanderDecisionFacts)
+    (h : DVASection9StationCommanderDecisionCompliant f)
+    (hFinalOrder : f.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent) :
+    f.stationCommanderReceivedNotification ∧
+      f.stationCommanderIsRelevantToProtectionOrderCourt ∧
+      f.firearmAuthorisationStatusDetermined ∧
+      f.section102FitnessDeterminationMade ∧
+      f.nationalCommissionerInformedOfFitnessDecision ∧
+      f.reportedUnfitnessDecision = f.respondentIsUnfitToPossessFirearm :=
+  dva_s9_4_b_station_commander_must_determine_and_report_fitness f h hFinalOrder
 
 end DomesticViolenceAct
