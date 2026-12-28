@@ -34,6 +34,7 @@ structure DVASection7_2WeaponSeizureTermFacts where
   protectionOrderIdentity : Nat
   respondentIdentity : Nat
   weaponEvidence : DVASection1WeaponEvidence
+  section9WeaponIdentity : Nat
   weaponInRespondentPossessionOrControl : Prop
   possessionRespondentIdentity : Nat
   section9DVAReferenceSatisfied : Prop
@@ -48,12 +49,14 @@ def DVASection7_2WeaponSeizureTermCompliant
       f.weaponInRespondentPossessionOrControl ∧
       f.possessionRespondentIdentity = expectedRespondent ∧
       DVASection1WeaponQualifies f.weaponEvidence ∧
+      f.section9WeaponIdentity = f.weaponEvidence.weaponIdentity ∧
       f.section9DVAReferenceSatisfied)
 
 structure DVASection7_2PeaceOfficerAccompanimentTermFacts where
   protectionOrderIdentity : Nat
   complainantIdentity : Nat
   peaceOfficerFacts : DVASection1PeaceOfficerFacts
+  accompanyingPeaceOfficerIdentity : Nat
   accompaniedComplainantIdentity : Nat
   specifiedPlaceIdentity : Nat
   peaceOfficerAccompaniesComplainantToSpecifiedPlace : Prop
@@ -67,6 +70,7 @@ def DVASection7_2PeaceOfficerAccompanimentTermCompliant
     (f.protectionOrderIdentity = expectedOrder ∧
       f.complainantIdentity = expectedComplainant ∧
       DVASection1PeaceOfficerQualifies f.peaceOfficerFacts ∧
+      f.peaceOfficerFacts.personIdentity = f.accompanyingPeaceOfficerIdentity ∧
       f.accompaniedComplainantIdentity = expectedComplainant ∧
       f.peaceOfficerAccompaniesComplainantToSpecifiedPlace ∧
       f.assistsWithPersonalPropertyCollectionArrangements)
@@ -207,6 +211,7 @@ private def s7_2WeaponTerm : DVASection7_2WeaponSeizureTermFacts :=
       { weaponIdentity := 20
         weaponClass := .otherObject
         likelyToInflictGrievousBodilyHarmIfUsedToCommitAssault := True }
+    section9WeaponIdentity := 20
     weaponInRespondentPossessionOrControl := True
     possessionRespondentIdentity := 3
     section9DVAReferenceSatisfied := True
@@ -218,6 +223,7 @@ private def s7_2PeaceOfficerTerm : DVASection7_2PeaceOfficerAccompanimentTermFac
     peaceOfficerFacts :=
       { personIdentity := 4
         qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
+    accompanyingPeaceOfficerIdentity := 4
     accompaniedComplainantIdentity := 2
     specifiedPlaceIdentity := 5
     peaceOfficerAccompaniesComplainantToSpecifiedPlace := True
@@ -326,6 +332,39 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
           interpretation := .bothTermsRequired
           peaceOfficerAccompanimentTerm :=
             { s7_2PeaceOfficerTerm with termImposed := False } } } := by
+  simp [DVASection7_2AdditionalConditionPermitted,
+    DVASection7_2ConditionEvidenceQualifies,
+    DVASection7_2OrderTermsCompliant,
+    DVASection7_2WeaponSeizureTermCompliant,
+    DVASection7_2PeaceOfficerAccompanimentTermCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
+    s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
+    s7_2PeaceOfficerTerm,s7_2CourtFacts]
+
+example : ¬ DVASection7_2AdditionalConditionPermitted
+    { s7_2OrderCondition with
+      conditionEvidence := .orderUnderParagraphA
+        { s7_2BothTermsOrder with
+          weaponSeizureTerm :=
+            { s7_2WeaponTerm with section9WeaponIdentity := 99 } } } := by
+  simp [DVASection7_2AdditionalConditionPermitted,
+    DVASection7_2ConditionEvidenceQualifies,
+    DVASection7_2OrderTermsCompliant,
+    DVASection7_2WeaponSeizureTermCompliant,
+    DVASection7_2PeaceOfficerAccompanimentTermCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
+    s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
+    s7_2PeaceOfficerTerm,s7_2CourtFacts]
+
+example : ¬ DVASection7_2AdditionalConditionPermitted
+    { s7_2OrderCondition with
+      conditionEvidence := .orderUnderParagraphA
+        { s7_2BothTermsOrder with
+          peaceOfficerAccompanimentTerm :=
+            { s7_2PeaceOfficerTerm with
+              accompanyingPeaceOfficerIdentity := 99 } } } := by
   simp [DVASection7_2AdditionalConditionPermitted,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2OrderTermsCompliant,
