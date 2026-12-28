@@ -747,6 +747,14 @@ theorem act_only_core_s18b_child_topics_consume_DVA_child_definition
     DVASection18BChildTopicCoverageForDVAChildClass f ageInYears :=
   dva_s18b_subsection2_child_topics_use_DVA_child_definition f h ageInYears hChild
 
+theorem act_only_core_s18b_subsection3_requires_same_person_disciplinary_steps
+    (f : DVASection18BDirectiveFailureFacts)
+    (h : DVASection18BSubsection3Compliant f)
+    (hFailure : f.failedToComplyWithAnyDirective) :
+    f.disciplinaryStepsAgainstPersonIdentity = f.personIdentity ∧
+      f.adequateDisciplinaryStepsTaken :=
+  dva_s18b_subsection3_requires_adequate_steps_against_same_person f h hFailure
+
 theorem act_only_core_s2a1_designation_route_inventory :
     dvaSection2A1DesignationRoutes.length = 2 :=
   dva_s2a1_has_two_designation_routes
