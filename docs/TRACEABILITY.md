@@ -6,6 +6,10 @@
 
 The sole legal subject is the South African Domestic Violence Act 116 of 1998, including its Schedule and every provision of an amending Act that changes Act 116. Nothing else is included. Regulations, forms, directives, Legal Aid rules, other statutes, National Instructions, case law, manuals, policies and inferred obligations are excluded. A statutory cross-reference to an external source remains an uninterpreted reference; it does not import that source.
 
+## Section 18B(2) minimum topics and section 1 child link
+
+DVA s 18B(2), inserted by Act 14 of 2021 s 24, requires eight minimum directive subject-matter categories without limiting the directives' wider scope. `DVAActOnly/Section18BDirectives.lean` now enumerates all eight, requires all eight in the statutory predicate, and identifies the three categories expressly including children. Those child routes consume `DVASection1Child` (under 18). This models the DVA's command only; actual directive content, text and procedures remain excluded. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI pending.
+
 ## Current execution
 
 1. Continue the Act-only formalisation on main; no branches or pull requests.
