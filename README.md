@@ -16,7 +16,7 @@ The retained section 14 entitlement to legal representation is formalised in `DV
 
 ### Section 13 increment — verification pending
 
-The s 13(1)(c) alternative-service power and retained s 13(2) financial-assistance regulation requirement are now represented in separate Act-only modules. Existing s 13(1)(a)–(b) service rules remain in the clerk-consumer module. No regulation or fee schedule content is imported. Exact-head full CI pending. Source: `source/dva-section13-alternative-service-2026-12-28.md`.
+The s 13(1)(c) alternative-service power and retained s 13(2) financial-assistance scheme requirement are now represented in separate Act-only modules. Existing s 13(1)(a)–(b) service rules remain in the clerk-consumer module. No regulation or fee schedule content is imported. Exact-head full CI pending. Source: `source/dva-section13-alternative-service-2026-12-28.md`.
 
 ### Next increment — DVA section 12 (verification pending)
 
