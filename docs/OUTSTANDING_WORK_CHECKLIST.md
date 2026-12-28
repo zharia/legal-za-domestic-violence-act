@@ -4751,3 +4751,15 @@ Source: `source/dva-section4a-1-application-window-routes-2026-12-29.md`.
 - [ ] s 4A(12) National Commissioner / Director-General consultation duty.
 
 Sources: `source/dva-section4a-1-application-window-routes-2026-12-29.md`; `source/dva-section4a-3-supporting-affidavits-2026-12-29.md`.
+
+
+## Section 4A(5)–(6) work — 29 December 2026
+
+- [x] Model mandatory prompt consideration after s 4A(4) submission.
+- [x] Preserve discretionary additional evidence and oral/affidavit evidence kinds.
+- [x] Require evidence actually considered to form part of the proceedings record.
+- [x] Join s 4A(6) issuance threshold to the same considered application and court.
+- [x] Preserve conjunctive reasonable-grounds findings and discretionary issuance.
+- [ ] Obtain exact-head full CI for s 4A(5)–(6) integration.
+
+Source records: `source/dva-section4a-5-court-consideration-2026-12-29.md`; `source/dva-section4a-5-6-consideration-issuance-continuity-2026-12-29.md`.
