@@ -4457,6 +4457,6 @@ Initial CI [52366391664](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Bind same order/warrant identities across service, forwarding and capture.
 - [x] Bind all capture records to one DVA-defined clerk and one qualified repository.
 - [x] Add positive, wrong-station and wrong-return-kind regressions.
-- [ ] Exact-head full CI acceptance, including executable model inventory.
+- [x] Exact-head full CI acceptance, including executable model inventory.
 
-Code head `f94638b77c774076c24d35018fc8ebf0ecfc1e39`; exact-head CI [52367258023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367258023) queued. Source: `source/dva-section6-5-6-final-order-service-capture-lifecycle-2026-12-28.md`.
+Code head `f94638b77c774076c24d35018fc8ebf0ecfc1e39`; exact-head CI [52367258023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367258023) passed. Source: `source/dva-section6-5-6-final-order-service-capture-lifecycle-2026-12-28.md`.
