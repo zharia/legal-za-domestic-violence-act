@@ -324,6 +324,13 @@ theorem act_only_core_s5_2_interim_order_requires_typed_DVA_respondent_evidence
       f.respondentDomesticViolenceEvidenceLink :=
   dva_s5_2_interim_order_duty_requires_DVA_respondent_and_domestic_violence f h
 
+theorem act_only_core_s6_2_c_dispute_requires_interim_order_extension
+    (f : DVASection6DisputedFactExtensionFacts)
+    (hDuty : DVASection6DisputedFactExtensionDutyApplies f)
+    (hCompliant : DVASection6DisputedFactExtensionCompliant f) :
+    f.interimProtectionOrderExtended :=
+  dva_s6_2_c_dispute_of_fact_requires_extension f hDuty hCompliant
+
 theorem act_only_core_s6_final_order_requires_typed_DVA_respondent_evidence
     (f : DVASection6FinalProtectionOrderFacts)
     (h : DVASection6FinalProtectionOrderDutyApplies f) :
