@@ -10,6 +10,18 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest execution increment — section 5B(8)–(10) register, tariffs and costs (28 December 2026)
+
+Added `DVAActOnly/Section5BProviderRegisterAndCosts.lean` and integrated it into the core.
+
+- **s 5B(8):** provider register entries carry the provider qualification and every statutory particular; change notifications preserve prescribed manner as opaque; the Director-General's all-courts availability duty is represented.
+- **s 5B(9):** the DVA-defined Minister, Gazette notice, reasonable tariffs and all three enacted compensation categories are represented. Tariff amounts and Gazette contents remain outside the model.
+- **s 5B(10):** complainant cost liability, discretionary ability-to-pay inquiry, consideration of means and other court-identified relevant circumstances, and State payment subject to s 15 and available resources are represented.
+
+The internal cross-references to s 5B(6)(a) and s 5B(7) are preserved as printed. Detailed audit: [section 5B(8)–(10) provider register, tariffs and costs](source/dva-section5b8-10-provider-register-tariffs-costs-2026-12-28.md).
+
+**Verification:** exact-head CI is pending.
+
 ### Latest execution increment — section 15 costs (28 December 2026)
 
 Added `DVAActOnly/Section15Costs.lean` and integrated it into the core. Section 15(1)'s discretionary costs route is separate from section 15(2)'s mandatory costs order where a final protection order is issued. The mandatory route enumerates all four enacted cost categories and binds the order to the respondent.
