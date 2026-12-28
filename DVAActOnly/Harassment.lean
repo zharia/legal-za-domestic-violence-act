@@ -774,4 +774,112 @@ example : DVASection1HarassmentQualifies
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 
+
+/-! Cross-layer regressions for the section 1 disclosure alternatives.
+These examples exercise the storage and link routes through the electronic-
+communication definition and into the two harassment communication branches,
+rather than testing the disclosure type in isolation. -/
+
+private def harassmentElectronicCommunicationFixtureWithRoute
+    (identity : Nat) (route : DVASection1DisclosureRoute) :
+    DVASection1ElectronicCommunicationFacts :=
+  { communicationIdentity := identity
+    representationKind := .text
+    representsInformation := True
+    disclosureFacts :=
+      { communicationIdentity := identity
+        serviceFacts :=
+          { serviceIdentity := identity + 1000
+            whollyConsistsOfConveyance := True
+            mainlyConsistsOfConveyance := False
+            conveyanceByAnyMeans := True
+            conveysElectronicCommunication := True
+            overElectronicCommunicationNetwork := True
+            isBroadcastingServiceUnderReferencedDefinition := False }
+        route := route } }
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .abusiveCommunicationToComplainant
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      communicationDisclosedToOrReceivedByComplainant := True
+      communicationEvidence := some {
+        identity := 111
+        communicationClass := .electronicCommunication
+          (harassmentElectronicCommunicationFixtureWithRoute 111
+            (.storedOnNetwork
+              { networkIdentity := 211, route := .computerSystem }
+              False False True))
+        event := .electronicDisclosureToComplainant }
+      communicationEventIdentity := some 111
+      disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted,
+    DVASection1HarassmentCommunicationEvidenceLinked,
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixtureWithRoute,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1DisclosureCapability,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
+
+example : DVASection1HarassmentQualifies
+    { mechanism := .abusiveCommunicationMadeAvailableToAnother
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      communicationMadeAvailableToAnotherPersonConcerningComplainant := True
+      communicationEvidence := some {
+        identity := 121
+        communicationClass := .electronicCommunication
+          (harassmentElectronicCommunicationFixtureWithRoute 121
+            (.linkToStoredCommunication 2 3 .otherwiseMadeAvailable 121
+              { networkIdentity := 221, route := .computerSystem }
+              False True False))
+        event := .electronicDisclosureToAnotherPerson }
+      communicationEventIdentity := some 121
+      disclosureEffect := some .containsInformationOfPrivateNature } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted,
+    DVASection1HarassmentCommunicationEvidenceLinked,
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixtureWithRoute,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1DisclosureCapability,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
+
+example : ¬ DVASection1HarassmentQualifies
+    { mechanism := .abusiveCommunicationMadeAvailableToAnother
+      complainantIdentity := 1
+      targetIdentity := 1
+      target := .complainant
+      communicationMadeAvailableToAnotherPersonConcerningComplainant := True
+      communicationEvidence := some {
+        identity := 131
+        communicationClass := .electronicCommunication
+          (harassmentElectronicCommunicationFixtureWithRoute 131
+            (.linkToStoredCommunication 2 3 .sent 999
+              { networkIdentity := 231, route := .computerSystem }
+              True False False))
+        event := .electronicDisclosureToAnotherPerson }
+      communicationEventIdentity := some 131
+      disclosureEffect := some .containsInformationOfPrivateNature } := by
+  simp [DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted,
+    DVASection1HarassmentCommunicationEvidenceLinked,
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixtureWithRoute,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1DisclosureCapability,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
+
 end DomesticViolenceAct
