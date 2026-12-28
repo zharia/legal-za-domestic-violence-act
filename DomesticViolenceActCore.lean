@@ -12,6 +12,7 @@ import DVAActOnly.DirectorGeneral
 import DVAActOnly.CareGiver
 import DVAActOnly.Offences
 import DVAActOnly.ReportingProtection
+import DVAActOnly.Section18ADirectives
 import DVAActOnly.Section18BDirectives
 import DVAActOnly.Relationships
 import DVAActOnly.RespondentAttribution
@@ -1926,5 +1927,29 @@ theorem act_only_core_s17_1_c_offence_requires_valid_section11_2_b_direction_and
       f.failureToComplyWithSection11_2_bDirection :=
   dva_s17_1_c_requires_valid_section11_2_b_direction_and_noncompliance
     version f h hParagraph
+
+
+theorem act_only_core_s18a_directive_event_requires_DG_publication_and_clerk_duty
+    (f : DVASection18ADirectiveEventFacts)
+    (h : DVASection18ADirectiveEventCompliant f)
+    (hCommencement : f.eventDateYYYYMMDD ≥ 20230414)
+    (hEvent : f.eventOccurs) :
+    f.directorGeneralOffice = .justiceAndConstitutionalDevelopment ∧
+      f.directorGeneralPerformsAction ∧
+      f.directiveRequiresClerksOfCourtToComply ∧
+      f.directivesPublishedInGazette :=
+  dva_s18a_directive_event_requires_director_general_and_publication
+    f h hCommencement hEvent
+
+theorem act_only_core_s18a_submission_precedes_effect_and_provides_discipline
+    (f : DVASection18ADirectiveEventFacts)
+    (h : DVASection18ADirectiveEventCompliant f)
+    (hCommencement : f.eventDateYYYYMMDD ≥ 20230414)
+    (hEvent : f.eventOccurs) :
+    f.ministerSubmittedDirectivesToParliament ∧
+      f.submissionBeforeDirectivesTakeEffect ∧
+      f.directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance :=
+  dva_s18a_submission_must_precede_effect_and_include_disciplinary_provision
+    f h hCommencement hEvent
 
 end DomesticViolenceAct
