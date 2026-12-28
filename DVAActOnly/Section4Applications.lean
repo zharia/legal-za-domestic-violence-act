@@ -1,0 +1,247 @@
+import DVAActOnly.Functionary
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 4(3)–(4): applications on behalf of complainants and child applications
+
+Section 4(3)(a) permits an application on behalf of a complainant by a
+functionary or another person with a material interest in the complainant's
+wellbeing. Section 4(3)(b) requires written consent, subject to its two
+stated exceptions. Section 4(4) separately permits any child, or any person
+on behalf of a child, to apply without consent or assistance of a parent,
+guardian or any other person.
+
+Only the DVA's own child and functionary definitions are consumed. The
+court's best-interests and inability opinions remain facts required by the
+DVA text; no external consent or guardianship law is imported.
+-/
+
+inductive DVASection4OnBehalfApplicantRoute
+  | functionary
+  | otherPersonWithMaterialInterest
+  deriving DecidableEq, Repr
+
+structure DVASection4ChildComplainantFacts where
+  complainantIdentity : Nat
+  ageInYears : Nat
+
+structure DVASection4OnBehalfApplicationFacts where
+  complainantIdentity : Nat
+  applicantIdentity : Nat
+  applicantRoute : DVASection4OnBehalfApplicantRoute
+  functionaryEvidence : Option DVASection1FunctionaryDetailedEvidence
+  otherPersonHasMaterialInterestInComplainantWellbeing : Prop
+  writtenConsentOfComplainant : Prop
+  childComplainantEvidence : Option DVASection4ChildComplainantFacts
+  courtConsidersApplicationInChildBestInterests : Prop
+  courtConsidersComplainantUnableToProvideRequiredConsent : Prop
+
+def DVASection4OnBehalfApplicantQualifies
+    (f : DVASection4OnBehalfApplicationFacts) : Prop :=
+  match f.applicantRoute with
+  | .functionary =>
+      ∃ functionaryFacts,
+        f.functionaryEvidence = some functionaryFacts ∧
+        functionaryFacts.personIdentity = f.applicantIdentity ∧
+        DVASection1FunctionaryDetailedQualifies functionaryFacts
+  | .otherPersonWithMaterialInterest =>
+      f.otherPersonHasMaterialInterestInComplainantWellbeing
+
+def DVASection4ChildBestInterestsConsentException
+    (f : DVASection4OnBehalfApplicationFacts) : Prop :=
+  ∃ childFacts,
+    f.childComplainantEvidence = some childFacts ∧
+    childFacts.complainantIdentity = f.complainantIdentity ∧
+    DVASection1Child childFacts.ageInYears ∧
+    f.courtConsidersApplicationInChildBestInterests
+
+def DVASection4OnBehalfConsentRequirementSatisfied
+    (f : DVASection4OnBehalfApplicationFacts) : Prop :=
+  f.writtenConsentOfComplainant ∨
+  DVASection4ChildBestInterestsConsentException f ∨
+  f.courtConsidersComplainantUnableToProvideRequiredConsent
+
+def DVASection4OnBehalfApplicationQualifies
+    (f : DVASection4OnBehalfApplicationFacts) : Prop :=
+  DVASection4OnBehalfApplicantQualifies f ∧
+  DVASection4OnBehalfConsentRequirementSatisfied f
+
+theorem dva_s4_3_on_behalf_requires_functionary_or_material_interest
+    (f : DVASection4OnBehalfApplicationFacts)
+    (h : DVASection4OnBehalfApplicationQualifies f) :
+    DVASection4OnBehalfApplicantQualifies f :=
+  h.1
+
+theorem dva_s4_3_on_behalf_requires_written_consent_or_statutory_exception
+    (f : DVASection4OnBehalfApplicationFacts)
+    (h : DVASection4OnBehalfApplicationQualifies f) :
+    DVASection4OnBehalfConsentRequirementSatisfied f :=
+  h.2
+
+theorem dva_s4_3_child_exception_requires_same_complainant_and_under_18
+    (f : DVASection4OnBehalfApplicationFacts)
+    (h : DVASection4ChildBestInterestsConsentException f) :
+    ∃ childFacts,
+      f.childComplainantEvidence = some childFacts ∧
+      childFacts.complainantIdentity = f.complainantIdentity ∧
+      DVASection1Child childFacts.ageInYears ∧
+      f.courtConsidersApplicationInChildBestInterests :=
+  h
+
+/-! Section 4(4) is a separate route: it does not inherit s 4(3)'s written
+consent requirement or its functionary/material-interest applicant limits. -/
+
+inductive DVASection4ChildApplicationApplicantRoute
+  | childApplyingPersonally
+  | personApplyingOnBehalfOfChild
+  deriving DecidableEq, Repr
+
+structure DVASection4ChildIndependentApplicationFacts where
+  childIdentity : Nat
+  childAgeInYears : Nat
+  applicantIdentity : Nat
+  applicantRoute : DVASection4ChildApplicationApplicantRoute
+  applicationMade : Prop
+
+def DVASection4ChildIndependentApplicationPermitted
+    (f : DVASection4ChildIndependentApplicationFacts) : Prop :=
+  DVASection1Child f.childAgeInYears ∧
+  f.applicationMade ∧
+  match f.applicantRoute with
+  | .childApplyingPersonally =>
+      f.applicantIdentity = f.childIdentity
+  | .personApplyingOnBehalfOfChild => True
+
+theorem dva_s4_4_child_application_requires_under_18
+    (f : DVASection4ChildIndependentApplicationFacts)
+    (h : DVASection4ChildIndependentApplicationPermitted f) :
+    DVASection1Child f.childAgeInYears :=
+  h.1
+
+theorem dva_s4_4_child_or_person_on_behalf_may_apply
+    (f : DVASection4ChildIndependentApplicationFacts)
+    (h : DVASection4ChildIndependentApplicationPermitted f) :
+    f.applicantRoute = .childApplyingPersonally ∧
+      f.applicantIdentity = f.childIdentity ∨
+    f.applicantRoute = .personApplyingOnBehalfOfChild := by
+  cases f.applicantRoute with
+  | childApplyingPersonally =>
+      exact Or.inl ⟨rfl,h.2.2⟩
+  | personApplyingOnBehalfOfChild =>
+      exact Or.inr rfl
+
+private def section4FunctionaryCareGiver
+    (personIdentity : Nat) : DVASection1FunctionaryDetailedEvidence :=
+  { personIdentity := personIdentity
+    route := .careGiver
+    medicalPractitionerEvidence := none
+    healthCarePersonnelEvidence := none
+    socialWorkerQualifies := False
+    publicHealthEstablishmentOfficialEvidence := none
+    educatorEvidence := none
+    careGiverEvidence := some {
+      personIdentity := personIdentity
+      personAgeInYears := 30
+      careRecipientIdentity := 90
+      careRecipientFacts := {
+        personIdentity := 90
+        statusEvidence := .child 12 }
+      takesResponsibilityForMeetingDailyNeeds := True
+      isInSubstantialContact := False }
+    section2A1Designation := none }
+
+example : DVASection4OnBehalfApplicationQualifies
+    { complainantIdentity := 90
+      applicantIdentity := 10
+      applicantRoute := .functionary
+      functionaryEvidence := some (section4FunctionaryCareGiver 10)
+      otherPersonHasMaterialInterestInComplainantWellbeing := False
+      writtenConsentOfComplainant := True
+      childComplainantEvidence := none
+      courtConsidersApplicationInChildBestInterests := False
+      courtConsidersComplainantUnableToProvideRequiredConsent := False } := by
+  simp [DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied,
+    section4FunctionaryCareGiver,
+    DVASection1FunctionaryDetailedQualifies,
+    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
+
+example : DVASection4OnBehalfApplicationQualifies
+    { complainantIdentity := 90
+      applicantIdentity := 10
+      applicantRoute := .functionary
+      functionaryEvidence := some (section4FunctionaryCareGiver 10)
+      otherPersonHasMaterialInterestInComplainantWellbeing := False
+      writtenConsentOfComplainant := False
+      childComplainantEvidence := some {
+        complainantIdentity := 90
+        ageInYears := 12 }
+      courtConsidersApplicationInChildBestInterests := True
+      courtConsidersComplainantUnableToProvideRequiredConsent := False } := by
+  simp [DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied,
+    DVASection4ChildBestInterestsConsentException,
+    section4FunctionaryCareGiver,
+    DVASection1FunctionaryDetailedQualifies,
+    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
+
+example : ¬ DVASection4OnBehalfApplicationQualifies
+    { complainantIdentity := 90
+      applicantIdentity := 10
+      applicantRoute := .functionary
+      functionaryEvidence := some (section4FunctionaryCareGiver 10)
+      otherPersonHasMaterialInterestInComplainantWellbeing := False
+      writtenConsentOfComplainant := False
+      childComplainantEvidence := none
+      courtConsidersApplicationInChildBestInterests := False
+      courtConsidersComplainantUnableToProvideRequiredConsent := False } := by
+  simp [DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied,
+    section4FunctionaryCareGiver,
+    DVASection1FunctionaryDetailedQualifies,
+    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
+
+example : DVASection4ChildIndependentApplicationPermitted
+    { childIdentity := 20
+      childAgeInYears := 17
+      applicantIdentity := 20
+      applicantRoute := .childApplyingPersonally
+      applicationMade := True } := by
+  simp [DVASection4ChildIndependentApplicationPermitted,
+    DVASection1Child]
+
+example : DVASection4ChildIndependentApplicationPermitted
+    { childIdentity := 20
+      childAgeInYears := 12
+      applicantIdentity := 99
+      applicantRoute := .personApplyingOnBehalfOfChild
+      applicationMade := True } := by
+  simp [DVASection4ChildIndependentApplicationPermitted,
+    DVASection1Child]
+
+example : ¬ DVASection4ChildIndependentApplicationPermitted
+    { childIdentity := 20
+      childAgeInYears := 18
+      applicantIdentity := 20
+      applicantRoute := .childApplyingPersonally
+      applicationMade := True } := by
+  simp [DVASection4ChildIndependentApplicationPermitted,
+    DVASection1Child]
+
+example : ¬ DVASection4ChildIndependentApplicationPermitted
+    { childIdentity := 20
+      childAgeInYears := 17
+      applicantIdentity := 99
+      applicantRoute := .childApplyingPersonally
+      applicationMade := True } := by
+  simp [DVASection4ChildIndependentApplicationPermitted,
+    DVASection1Child]
+
+end DomesticViolenceAct
