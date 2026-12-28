@@ -18,6 +18,10 @@ DVA s 18B(3) requires the directives to ensure adequate disciplinary steps again
 
 The DVA s 19(1)(c) legal-aid regulation-making subject includes a child beneficiary. `DVASection19LegalAidChildRecipientQualifies` links that statutory class to the DVA s 1 under-18 definition. The external Legal Aid South Africa rules and all regulations remain excluded. Source: `source/dva-section19-regulations-2026-12-28.md`. Exact-head full CI [52331915608](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52331915608) passed; accepted.
 
+## Section 1 “clerk of the court” → section 18A(1), (3)
+
+The DVA s 18A(1), (3) statutory requirements consume the section 1 clerk definition: clerks must comply with directives when performing DVA functions, and directives must ensure adequate disciplinary steps against a clerk who fails to comply. `DVASection18ADirectives.lean` binds this to every DVA-defined clerk. Actual directives, disciplinary procedures and external employment rules remain excluded. Source: `source/dva-section1-clerk-in-scope-consumer-audit-2026-12-28.md`. Existing accepted code CI: [52227331310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227331310).
+
 ## Current execution
 
 1. Continue the Act-only formalisation on main; no branches or pull requests.
