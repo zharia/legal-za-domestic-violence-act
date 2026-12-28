@@ -170,7 +170,7 @@ private def s11ComplainantSupport : DVASection11AttendanceFacts :=
     complainantSupportPersonsPresent := 3
     respondentSupportPersonsPresent := 0
     courtPermitsOtherPerson := False
-    courtFacts := { courtIdentity := 11
+      courtFacts := { courtIdentity := 11
       anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
       familyCourtEstablishedInTermsOfAnActOfParliament := False
       magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
