@@ -139,4 +139,32 @@ example : ¬ DVASection7GAProtectionOrderTermQualifies
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
+example : ¬ DVASection7GAProtectionOrderTermQualifies
+    { protectionOrderIdentity := 1
+      termProtectionOrderIdentity := 1
+      respondentIdentity := 10
+      termRespondentIdentity := 10
+      specifiedCommunicationIdentity := 700
+      termSpecifiedInProtectionOrder := True
+      prohibitedCommunication :=
+        .discloseElectronicCommunication {
+          communicationIdentity := 700
+          representationKind := .text
+          representsInformation := True
+          disclosureFacts :=
+            { communicationIdentity := 700
+              serviceFacts :=
+                { serviceIdentity := 701
+                  whollyConsistsOfConveyance := False
+                  mainlyConsistsOfConveyance := False
+                  conveyanceByAnyMeans := True
+                  conveysElectronicCommunication := True
+                  overElectronicCommunicationNetwork := True
+                  isBroadcastingServiceUnderReferencedDefinition := False }
+              route := .sentToPerson 20 .intendedRecipient } } } := by
+  simp [DVASection7GAProtectionOrderTermQualifies,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
 end DomesticViolenceAct
