@@ -20,7 +20,7 @@ Added `DVAActOnly/Section5BProviderRegisterAndCosts.lean` and integrated it into
 
 The internal cross-references to s 5B(6)(a) and s 5B(7) are preserved as printed. Section 5B(10)(c) now models the general court-deemed-fit payment order after conclusion of the inquiry, with the s 15 and available-resources conditions applying specifically to a State-payment order. Detailed audit: [section 5B(8)–(10) provider register, tariffs and costs](source/dva-section5b8-10-provider-register-tariffs-costs-2026-12-28.md).
 
-**Verification:** the initial standalone module and core integration passed exact-head full CI [52281871483](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281871483) and [52281924997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281924997). Additional change-notification, all-courts availability and cost-inquiry regressions have since been added; the expanded exact-head CI run is pending.
+**Verification:** the expanded module, provider-change and all-courts availability regressions, cost-inquiry regressions, general payment-order refinement and core projections passed exact-head full CI [52282599473](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52282599473), including the executable model inventory. Earlier module/core runs [52281871483](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281871483) and [52281924997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281924997) also passed.
 
 ### Latest execution increment — section 15 costs (28 December 2026)
 
