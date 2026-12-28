@@ -142,7 +142,7 @@ The s 4(5) model treats out-of-hours consideration as a permissive power and req
 
 ## Current DVA section 4(1)(b) increment — verification pending
 
-The three lodgement routes are now composed with the s 4(1)(a) DVA-defined complainant application and s 12 jurisdiction. Clerk, electronic-address and urgent direct-submission destinations are identity-bound to the same court; application date, jurisdiction date and application identity are joined. The urgent route retains urgency, outside-hours/non-ordinary-day and court-direction conditions. Exact-head full CI [52340947188](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340947188) pending. Source: `source/dva-section4-1-b-lodgement-jurisdiction-link-2026-12-28.md`.
+The three lodgement routes are now composed with the s 4(1)(a) DVA-defined complainant application and s 12 jurisdiction. Clerk, electronic-address and urgent direct-submission destinations are identity-bound to the same court; application date, jurisdiction date and application identity are joined. The urgent route retains urgency, outside-hours/non-ordinary-day and court-direction conditions. Initial CI [52340947188](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340947188) caught a missing unfold of versioned court qualification in the fixtures, now corrected. Corrected code head `36f2fed87957c073222eb906f280d7a6a8f29041`; exact-head full CI pending. Source: `source/dva-section4-1-b-lodgement-jurisdiction-link-2026-12-28.md`.
 
 ## Execution priority
 
