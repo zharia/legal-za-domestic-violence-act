@@ -1,0 +1,566 @@
+import DVAActOnly.Court
+import DVAActOnly.Relationships
+import DVAActOnly.Weapon
+import DVAActOnly.ClerkConsumersSections7To13
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 9: seizure, custody, forfeiture and firearm-status referral
+
+This module formalises the DVA's weapon-seizure and follow-on police duties.
+The Firearms Control Act definition/section 102 processes and the Minister's
+Gazette value threshold remain opaque cross-references.
+-/
+
+inductive DVASection9ThreatTargetKind
+  | respondentSelf
+  | personInDomesticRelationship
+  | relatedPerson
+  | otherPerson
+  deriving DecidableEq, Repr
+
+structure DVASection9ThreatTargetFacts where
+  respondentIdentity : Nat
+  complainantIdentity : Nat
+  targetIdentity : Nat
+  kind : DVASection9ThreatTargetKind
+  targetIsPersonInDomesticRelationship : Prop
+  relatedPersonEvidence : Option DVASection1RelatedPersonEvidence
+
+def DVASection9ThreatTargetQualifies
+    (f : DVASection9ThreatTargetFacts) : Prop :=
+  match f.kind with
+  | .respondentSelf =>
+      f.targetIdentity = f.respondentIdentity
+  | .personInDomesticRelationship =>
+      f.targetIsPersonInDomesticRelationship
+  | .relatedPerson =>
+      ∃ relatedFacts,
+        f.relatedPersonEvidence = some relatedFacts ∧
+        relatedFacts.complainantIdentity = f.complainantIdentity ∧
+        relatedFacts.relatedPersonIdentity = f.targetIdentity ∧
+        DVASection1RelatedPersonEstablished relatedFacts
+  | .otherPerson => True
+
+inductive DVASection9BestInterestsSubjectKind
+  | respondent
+  | personInDomesticRelationship
+  | relatedPerson
+  deriving DecidableEq, Repr
+
+structure DVASection9BestInterestsSubjectFacts where
+  respondentIdentity : Nat
+  complainantIdentity : Nat
+  subjectIdentity : Nat
+  kind : DVASection9BestInterestsSubjectKind
+  subjectIsPersonInDomesticRelationship : Prop
+  relatedPersonEvidence : Option DVASection1RelatedPersonEvidence
+
+def DVASection9BestInterestsSubjectQualifies
+    (f : DVASection9BestInterestsSubjectFacts) : Prop :=
+  match f.kind with
+  | .respondent =>
+      f.subjectIdentity = f.respondentIdentity
+  | .personInDomesticRelationship =>
+      f.subjectIsPersonInDomesticRelationship
+  | .relatedPerson =>
+      ∃ relatedFacts,
+        f.relatedPersonEvidence = some relatedFacts ∧
+        relatedFacts.complainantIdentity = f.complainantIdentity ∧
+        relatedFacts.relatedPersonIdentity = f.subjectIdentity ∧
+        DVASection1RelatedPersonEstablished relatedFacts
+
+inductive DVASection9PossessionRiskGround
+  | stateOfMindOrMentalCondition
+  | inclinationToViolence
+  | useOrDependenceOnIntoxicatingLiquorOrDrugs
+  deriving DecidableEq, Repr
+
+structure DVASection9ThreatGroundFacts where
+  respondentIdentity : Nat
+  targetFacts : DVASection9ThreatTargetFacts
+  respondentThreatenedOrExpressedIntentionToKillOrInjure : Prop
+  threatMadeByMeansOfThisWeapon : Prop
+
+structure DVASection9BestInterestsGroundFacts where
+  respondentIdentity : Nat
+  subjectFacts : DVASection9BestInterestsSubjectFacts
+  possessionNotInBestInterestsOfSubject : Prop
+  ground : DVASection9PossessionRiskGround
+  groundIsAttributableToRespondent : Prop
+
+inductive DVASection9WeaponSeizureGroundFacts
+  | threat (facts : DVASection9ThreatGroundFacts)
+  | notInBestInterests (facts : DVASection9BestInterestsGroundFacts)
+
+def DVASection9WeaponSeizureGroundQualifies
+    (respondentIdentity : Nat)
+    (complainantIdentity : Nat)
+    (ground : DVASection9WeaponSeizureGroundFacts) : Prop :=
+  match ground with
+  | .threat facts =>
+      facts.respondentIdentity = respondentIdentity ∧
+      facts.targetFacts.respondentIdentity = respondentIdentity ∧
+      facts.targetFacts.complainantIdentity = complainantIdentity ∧
+      DVASection9ThreatTargetQualifies facts.targetFacts ∧
+      facts.respondentThreatenedOrExpressedIntentionToKillOrInjure
+  | .notInBestInterests facts =>
+      facts.respondentIdentity = respondentIdentity ∧
+      facts.subjectFacts.respondentIdentity = respondentIdentity ∧
+      facts.subjectFacts.complainantIdentity = complainantIdentity ∧
+      DVASection9BestInterestsSubjectQualifies facts.subjectFacts ∧
+      facts.possessionNotInBestInterestsOfSubject ∧
+      facts.groundIsAttributableToRespondent
+
+/-- Section 9(1): the court's mandatory seizure order is tied to a
+DVA-defined weapon in the respondent's possession or control and one of
+the two statutory grounds. The threat limb does not require the threat to
+have been made by means of the seized weapon. -/
+structure DVASection9WeaponSeizureOrderFacts where
+  protectionOrderIdentity : Nat
+  courtIdentity : Nat
+  courtFacts : DVASection1CourtFacts
+  complainantIdentity : Nat
+  respondentIdentity : Nat
+  weaponEvidence : DVASection1WeaponEvidence
+  weaponInPossessionOrControlOfRespondent : Prop
+  weaponSpecifiedInOrder : Prop
+  evidencePlacedBeforeCourt : Prop
+  section4_1AffidavitFiled : Prop
+  section4_1AffidavitEvidenceIncluded : Prop
+  courtSatisfiedOnEvidence : Prop
+  groundFacts : DVASection9WeaponSeizureGroundFacts
+  seizureOrderMade : Prop
+  orderDirectsSAPSMemberToSeize : Prop
+  seizureOrderNotLimitedByEmploymentRequirements : Prop
+
+def DVASection9WeaponSeizureOrderCompliant
+    (f : DVASection9WeaponSeizureOrderFacts) : Prop :=
+  f.seizureOrderMade →
+    (f.courtFacts.courtIdentity = f.courtIdentity ∧
+      DVASection1CourtQualifies f.courtFacts ∧
+      f.weaponEvidence.weaponIdentity = f.weaponEvidence.weaponIdentity ∧
+      DVASection1WeaponQualifies f.weaponEvidence ∧
+      f.weaponInPossessionOrControlOfRespondent ∧
+      f.weaponSpecifiedInOrder ∧
+      f.evidencePlacedBeforeCourt ∧
+      (f.section4_1AffidavitFiled →
+        f.section4_1AffidavitEvidenceIncluded) ∧
+      f.courtSatisfiedOnEvidence ∧
+      DVASection9WeaponSeizureGroundQualifies
+        f.respondentIdentity f.complainantIdentity f.groundFacts ∧
+      f.orderDirectsSAPSMemberToSeize ∧
+      f.seizureOrderNotLimitedByEmploymentRequirements)
+
+theorem dva_s9_1_seizure_order_requires_weapon_and_statutory_ground
+    (f : DVASection9WeaponSeizureOrderFacts)
+    (h : DVASection9WeaponSeizureOrderCompliant f)
+    (hOrder : f.seizureOrderMade) :
+    DVASection1WeaponQualifies f.weaponEvidence ∧
+      f.weaponInPossessionOrControlOfRespondent ∧
+      f.weaponSpecifiedInOrder ∧
+      DVASection9WeaponSeizureGroundQualifies
+        f.respondentIdentity f.complainantIdentity f.groundFacts := by
+  rcases h hOrder with
+    ⟨_, _, _, hWeapon, hPossession, hSpecified, _, _, _, hGround, _, _⟩
+  exact ⟨hWeapon,hPossession,hSpecified,hGround⟩
+
+/-- Section 9(2): paragraph (a) weapons (the six externally classified
+classes) are retained by SAPS; the court-directed clerk referral and both
+record-copy destinations are bound to the same evidence record. -/
+structure DVASection9ParagraphAWeaponHandlingFacts where
+  seizureOrderFacts : DVASection9WeaponSeizureOrderFacts
+  weaponSeized : Prop
+  weaponRetainedBySAPS : Prop
+  clerkReferralFacts : DVASection9ClerkRecordReferralFacts
+  protectionOrderCourtIdentity : Nat
+  clerkCourtIdentity : Nat
+  clerkAttachedToProtectionOrderCourt : Prop
+  recordIdentity : Nat
+  stationCommanderIdentity : Nat
+  nationalCommissionerIdentity : Nat
+  recordCopyRecipientStationCommanderIdentity : Nat
+  recordCopyRecipientNationalCommissionerIdentity : Nat
+  stationCommanderIsRelevantForSeizingStation : Prop
+  stationCommanderRecordCopyIdentity : Nat
+  nationalCommissionerRecordCopyIdentity : Nat
+
+def DVASection9ParagraphAWeaponHandlingCompliant
+    (f : DVASection9ParagraphAWeaponHandlingFacts) : Prop :=
+  f.weaponSeized →
+    (DVASection9WeaponSeizureOrderCompliant f.seizureOrderFacts ∧
+      f.seizureOrderFacts.seizureOrderMade ∧
+      f.seizureOrderFacts.weaponEvidence.weaponClass ∈
+        dvaSection1FCAWeaponClasses ∧
+      f.weaponRetainedBySAPS ∧
+      f.clerkReferralFacts.paragraphAWeaponSeized ∧
+      DVASection9ClerkRecordReferralSatisfied f.clerkReferralFacts ∧
+      f.protectionOrderCourtIdentity =
+        f.seizureOrderFacts.courtIdentity ∧
+      f.clerkCourtIdentity = f.protectionOrderCourtIdentity ∧
+      f.clerkAttachedToProtectionOrderCourt ∧
+      f.stationCommanderIsRelevantForSeizingStation ∧
+      f.recordCopyRecipientStationCommanderIdentity =
+        f.stationCommanderIdentity ∧
+      f.recordCopyRecipientNationalCommissionerIdentity =
+        f.nationalCommissionerIdentity ∧
+      f.stationCommanderRecordCopyIdentity = f.recordIdentity ∧
+      f.nationalCommissionerRecordCopyIdentity = f.recordIdentity)
+
+inductive DVASection9ReturnRecipientKind
+  | respondent
+  | owner
+  deriving DecidableEq, Repr
+
+/-- Section 9(3): paragraph (b) weapons are the DVA's residual-object
+class. Custody, distinctive marking, court-controlled return and the three
+alternative forfeiture grounds are retained separately. -/
+structure DVASection9ParagraphBWeaponCustodyFacts where
+  seizureOrderFacts : DVASection9WeaponSeizureOrderFacts
+  weaponSeized : Prop
+  distinctiveMarkIdentity : Nat
+  distinctiveIdentificationMarkAssigned : Prop
+  retainedInPoliceCustody : Prop
+  retentionPeriodIdentity : Nat
+  retentionPeriodDeterminedByCourt : Prop
+  respondentIsOwner : Prop
+  ownerIdentity : Nat
+  returnOrderIssued : Prop
+  returnOrderMadeByCourt : Prop
+  returnRecipientKind : DVASection9ReturnRecipientKind
+  returnRecipientIdentity : Nat
+  returnConditionsDeterminedByCourt : Prop
+  forfeitureOrderIssued : Prop
+  forfeitureToState : Prop
+  weaponValueBelowMinisterGazettedAmount : Prop
+  returnNotOrderedWithin12Months : Prop
+  courtSatisfiedForfeitureIsInSafetyInterest : Prop
+
+def DVASection9ParagraphBWeaponCustodyCompliant
+    (f : DVASection9ParagraphBWeaponCustodyFacts) : Prop :=
+  f.weaponSeized →
+    (DVASection9WeaponSeizureOrderCompliant f.seizureOrderFacts ∧
+      f.seizureOrderFacts.seizureOrderMade ∧
+      f.seizureOrderFacts.weaponEvidence.weaponClass = .otherObject ∧
+      DVASection1WeaponQualifies f.seizureOrderFacts.weaponEvidence ∧
+      f.distinctiveIdentificationMarkAssigned ∧
+      f.retainedInPoliceCustody ∧
+      f.retentionPeriodDeterminedByCourt ∧
+      (f.returnOrderIssued →
+        (f.returnOrderMadeByCourt ∧
+          f.returnConditionsDeterminedByCourt ∧
+          (if f.respondentIsOwner then
+            f.returnRecipientKind = .respondent ∧
+              f.returnRecipientIdentity =
+                f.seizureOrderFacts.respondentIdentity ∧
+              f.ownerIdentity = f.seizureOrderFacts.respondentIdentity
+           else
+            f.returnRecipientKind = .owner ∧
+              f.returnRecipientIdentity = f.ownerIdentity ∧
+              f.ownerIdentity ≠ f.seizureOrderFacts.respondentIdentity))) ∧
+      (f.forfeitureOrderIssued →
+        (f.forfeitureToState ∧
+          (f.weaponValueBelowMinisterGazettedAmount ∨
+            f.returnNotOrderedWithin12Months ∨
+            f.courtSatisfiedForfeitureIsInSafetyInterest))))
+
+/-- Section 9(4)(a): compose the existing clerk notification duty with
+the s 6 final-order route and identities of the court and recipients. -/
+structure DVASection9FinalOrderNotificationIdentityFacts where
+  baseFacts : DVASection9ClerkFinalOrderNotificationFacts
+  finalProtectionOrderIssuedUnderSection6 : Prop
+  protectionOrderIdentity : Nat
+  courtIdentity : Nat
+  clerkCourtIdentity : Nat
+  clerkAttachedToProtectionOrderCourt : Prop
+  stationCommanderIdentity : Nat
+  notifiedStationCommanderIdentity : Nat
+  nationalCommissionerIdentity : Nat
+  notifiedNationalCommissionerIdentity : Nat
+
+def DVASection9FinalOrderNotificationIdentityCompliant
+    (f : DVASection9FinalOrderNotificationIdentityFacts) : Prop :=
+  DVASection9ClerkFinalOrderNotificationSatisfied f.baseFacts ∧
+    f.clerkCourtIdentity = f.courtIdentity ∧
+    f.clerkAttachedToProtectionOrderCourt ∧
+    f.notifiedStationCommanderIdentity = f.stationCommanderIdentity ∧
+    f.notifiedNationalCommissionerIdentity = f.nationalCommissionerIdentity ∧
+    (f.baseFacts.finalProtectionOrderIssuedAgainstRespondent →
+      f.finalProtectionOrderIssuedUnderSection6)
+
+inductive DVASection9FirearmAuthorisationStatus
+  | none
+  | licence
+  | permit
+  | competencyCertificate
+  | otherAuthorisation
+  deriving DecidableEq, Repr
+
+/-- Section 9(4)(b): on receipt of the clerk's final-order notification,
+the relevant station commander determines firearm authorisation status,
+makes the opaque FCA s 102 fitness determination and informs the National
+Commissioner of that same decision. -/
+structure DVASection9StationCommanderDecisionFacts where
+  notificationFacts : DVASection9FinalOrderNotificationIdentityFacts
+  stationCommanderIdentity : Nat
+  nationalCommissionerIdentity : Nat
+  stationCommanderReceivedNotification : Prop
+  stationCommanderIsRelevantToProtectionOrderCourt : Prop
+  respondentIdentity : Nat
+  firearmAuthorisationStatusDetermined : Prop
+  firearmAuthorisationStatus : DVASection9FirearmAuthorisationStatus
+  section102FitnessDeterminationMade : Prop
+  respondentIsUnfitToPossessFirearm : Prop
+  nationalCommissionerInformedOfFitnessDecision : Prop
+  reportedUnfitnessDecision : Prop
+
+def DVASection9StationCommanderDecisionCompliant
+    (f : DVASection9StationCommanderDecisionFacts) : Prop :=
+  DVASection9FinalOrderNotificationIdentityCompliant f.notificationFacts ∧
+    f.stationCommanderIdentity =
+      f.notificationFacts.stationCommanderIdentity ∧
+    f.nationalCommissionerIdentity =
+      f.notificationFacts.nationalCommissionerIdentity ∧
+    (f.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent →
+      (f.stationCommanderReceivedNotification ∧
+        f.stationCommanderIsRelevantToProtectionOrderCourt ∧
+        f.firearmAuthorisationStatusDetermined ∧
+        f.section102FitnessDeterminationMade ∧
+        f.nationalCommissionerInformedOfFitnessDecision ∧
+        f.reportedUnfitnessDecision =
+          f.respondentIsUnfitToPossessFirearm))
+
+theorem dva_s9_4_b_station_commander_must_determine_and_report_fitness
+    (f : DVASection9StationCommanderDecisionFacts)
+    (h : DVASection9StationCommanderDecisionCompliant f)
+    (hFinalOrder : f.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent) :
+    f.stationCommanderReceivedNotification ∧
+      f.stationCommanderIsRelevantToProtectionOrderCourt ∧
+      f.firearmAuthorisationStatusDetermined ∧
+      f.section102FitnessDeterminationMade ∧
+      f.nationalCommissionerInformedOfFitnessDecision ∧
+      f.reportedUnfitnessDecision =
+        f.respondentIsUnfitToPossessFirearm :=
+  (h.2.2.2.2.2.2 hFinalOrder)
+
+private def s9CourtFacts : DVASection1CourtFacts :=
+  { courtIdentity := 1
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+private def s9WeaponEvidence : DVASection1WeaponEvidence :=
+  { weaponIdentity := 50
+    weaponClass := .otherObject
+    likelyToInflictGrievousBodilyHarmIfUsedToCommitAssault := True }
+
+private def s9ThreatTarget : DVASection9ThreatTargetFacts :=
+  { respondentIdentity := 3
+    complainantIdentity := 2
+    targetIdentity := 4
+    kind := .relatedPerson
+    targetIsPersonInDomesticRelationship := False
+    relatedPersonEvidence := some
+      { complainantIdentity := 2
+        relatedPersonIdentity := 4
+        familyMemberOfComplainant := True
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := none } }
+
+private def s9SeizureOrder : DVASection9WeaponSeizureOrderFacts :=
+  { protectionOrderIdentity := 10
+    courtIdentity := 1
+    courtFacts := s9CourtFacts
+    complainantIdentity := 2
+    respondentIdentity := 3
+    weaponEvidence := s9WeaponEvidence
+    weaponInPossessionOrControlOfRespondent := True
+    weaponSpecifiedInOrder := True
+    evidencePlacedBeforeCourt := True
+    section4_1AffidavitFiled := True
+    section4_1AffidavitEvidenceIncluded := True
+    courtSatisfiedOnEvidence := True
+    groundFacts := .threat
+      { respondentIdentity := 3
+        targetFacts := s9ThreatTarget
+        respondentThreatenedOrExpressedIntentionToKillOrInjure := True
+        threatMadeByMeansOfThisWeapon := False }
+    seizureOrderMade := True
+    orderDirectsSAPSMemberToSeize := True
+    seizureOrderNotLimitedByEmploymentRequirements := True }
+
+example : DVASection9WeaponSeizureOrderCompliant s9SeizureOrder := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9WeaponSeizureOrderCompliant
+    { s9SeizureOrder with
+      weaponInPossessionOrControlOfRespondent := False } := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+example : DVASection9WeaponSeizureOrderCompliant
+    { s9SeizureOrder with
+      groundFacts := .threat
+        { respondentIdentity := 3
+          targetFacts :=
+            { respondentIdentity := 3
+              complainantIdentity := 2
+              targetIdentity := 3
+              kind := .respondentSelf
+              targetIsPersonInDomesticRelationship := False
+              relatedPersonEvidence := none }
+          respondentThreatenedOrExpressedIntentionToKillOrInjure := True
+          threatMadeByMeansOfThisWeapon := False } } := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence]
+
+example : DVASection9WeaponSeizureOrderCompliant
+    { s9SeizureOrder with
+      groundFacts := .notInBestInterests
+        { respondentIdentity := 3
+          subjectFacts :=
+            { respondentIdentity := 3
+              complainantIdentity := 2
+              subjectIdentity := 3
+              kind := .respondent
+              subjectIsPersonInDomesticRelationship := False
+              relatedPersonEvidence := none }
+          possessionNotInBestInterestsOfSubject := True
+          ground := .useOrDependenceOnIntoxicatingLiquorOrDrugs
+          groundIsAttributableToRespondent := True } } := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9BestInterestsSubjectQualifies,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence]
+
+private def s9ParagraphBWeaponCustody : DVASection9ParagraphBWeaponCustodyFacts :=
+  { seizureOrderFacts := s9SeizureOrder
+    weaponSeized := True
+    distinctiveMarkIdentity := 60
+    distinctiveIdentificationMarkAssigned := True
+    retainedInPoliceCustody := True
+    retentionPeriodIdentity := 12
+    retentionPeriodDeterminedByCourt := True
+    respondentIsOwner := False
+    ownerIdentity := 5
+    returnOrderIssued := True
+    returnOrderMadeByCourt := True
+    returnRecipientKind := .owner
+    returnRecipientIdentity := 5
+    returnConditionsDeterminedByCourt := True
+    forfeitureOrderIssued := False
+    forfeitureToState := False
+    weaponValueBelowMinisterGazettedAmount := False
+    returnNotOrderedWithin12Months := False
+    courtSatisfiedForfeitureIsInSafetyInterest := False }
+
+example : DVASection9ParagraphBWeaponCustodyCompliant
+    s9ParagraphBWeaponCustody := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      returnOrderMadeByCourt := False } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+private def s9ClerkFacts : DVASection1ClerkOfCourtFacts :=
+  { personIdentity := 30
+    role := .clerk
+    appointedUnderReferencedMagistratesCourtsActSection13 := True }
+
+private def s9FinalOrderNotificationBase : DVASection9ClerkFinalOrderNotificationFacts :=
+  { clerkIdentity := 30
+    clerkFacts := s9ClerkFacts
+    finalProtectionOrderIssuedAgainstRespondent := True
+    stationCommanderNotified := True
+    nationalCommissionerNotified := True
+    notificationAsSoonAsReasonablyPossible := True
+    notificationInPrescribedManner := True }
+
+private def s9FinalOrderNotification : DVASection9FinalOrderNotificationIdentityFacts :=
+  { baseFacts := s9FinalOrderNotificationBase
+    finalProtectionOrderIssuedUnderSection6 := True
+    protectionOrderIdentity := 10
+    courtIdentity := 1
+    clerkCourtIdentity := 1
+    clerkAttachedToProtectionOrderCourt := True
+    stationCommanderIdentity := 40
+    notifiedStationCommanderIdentity := 40
+    nationalCommissionerIdentity := 41
+    notifiedNationalCommissionerIdentity := 41 }
+
+example : DVASection9FinalOrderNotificationIdentityCompliant
+    s9FinalOrderNotification := by
+  simp [DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9FinalOrderNotification,s9FinalOrderNotificationBase,s9ClerkFacts]
+
+private def s9StationCommanderDecision : DVASection9StationCommanderDecisionFacts :=
+  { notificationFacts := s9FinalOrderNotification
+    stationCommanderIdentity := 40
+    nationalCommissionerIdentity := 41
+    stationCommanderReceivedNotification := True
+    stationCommanderIsRelevantToProtectionOrderCourt := True
+    respondentIdentity := 3
+    firearmAuthorisationStatusDetermined := True
+    firearmAuthorisationStatus := .none
+    section102FitnessDeterminationMade := True
+    respondentIsUnfitToPossessFirearm := True
+    nationalCommissionerInformedOfFitnessDecision := True
+    reportedUnfitnessDecision := True }
+
+example : DVASection9StationCommanderDecisionCompliant
+    s9StationCommanderDecision := by
+  simp [DVASection9StationCommanderDecisionCompliant,
+    DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9StationCommanderDecision,s9FinalOrderNotification,
+    s9FinalOrderNotificationBase,s9ClerkFacts]
+
+example : ¬ DVASection9StationCommanderDecisionCompliant
+    { s9StationCommanderDecision with
+      reportedUnfitnessDecision := False } := by
+  simp [DVASection9StationCommanderDecisionCompliant,
+    DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9StationCommanderDecision,s9FinalOrderNotification,
+    s9FinalOrderNotificationBase,s9ClerkFacts]
+
+end DomesticViolenceAct
