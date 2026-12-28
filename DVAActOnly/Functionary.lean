@@ -187,7 +187,7 @@ example : DVASection1FunctionaryDetailedQualifies
       socialWorkerQualifies := False
       publicHealthEstablishmentOfficialEvidence := none
       educatorEvidence := none
-      careGiverQualifies := False
+      careGiverEvidence := none
       section2A1Designation := some {
         ministerDesignatesPersonOrCategory := True
         designationRoute := .personBelongingToClassOrCategory
