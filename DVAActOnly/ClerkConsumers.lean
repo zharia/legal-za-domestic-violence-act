@@ -31,7 +31,7 @@ structure DVASection4ApplicationLodgementFacts where
   applicationUrgent : Prop
   outsideOrdinaryCourtHours : Prop
   notAnOrdinaryCourtDay : Prop
-  courtDirectionPermitsDirectSubmission : Prop
+  submissionConsistentWithAnyCourtDirection : Prop
 
 def DVASection4ApplicationLodgementQualifies
     (f : DVASection4ApplicationLodgementFacts) : Prop :=
