@@ -116,7 +116,8 @@ example : DVASection1ElectronicCommunicationQualifies
   simp [DVASection1ElectronicCommunicationQualifies,
     electronicCommunicationFixture,electronicServiceFixture,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    electronicNetworkFixture,DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1ElectronicCommunicationQualifies
     { (electronicCommunicationFixture 3 102 True
@@ -125,7 +126,8 @@ example : DVASection1ElectronicCommunicationQualifies
   simp [DVASection1ElectronicCommunicationQualifies,
     electronicCommunicationFixture,electronicServiceFixture,
     DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    electronicNetworkFixture,DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1ElectronicCommunicationQualifies
     (electronicCommunicationFixture 4 103 True
@@ -133,7 +135,8 @@ example : DVASection1ElectronicCommunicationQualifies
   simp [DVASection1ElectronicCommunicationQualifies,
     electronicCommunicationFixture,electronicServiceFixture,
     DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    electronicNetworkFixture,DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationQualifies
     (electronicCommunicationFixture 5 104 False
@@ -141,7 +144,8 @@ example : ¬ DVASection1ElectronicCommunicationQualifies
   simp [DVASection1ElectronicCommunicationQualifies,
     electronicCommunicationFixture,electronicServiceFixture,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    electronicNetworkFixture,DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationQualifies
     (electronicCommunicationFixture 6 105 True
@@ -149,7 +153,8 @@ example : ¬ DVASection1ElectronicCommunicationQualifies
   simp [DVASection1ElectronicCommunicationQualifies,
     electronicCommunicationFixture,electronicServiceFixture,
     DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    electronicNetworkFixture,DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationQualifies
     { (electronicCommunicationFixture 7 106 True
@@ -160,6 +165,7 @@ example : ¬ DVASection1ElectronicCommunicationQualifies
   simp [DVASection1ElectronicCommunicationQualifies,
     electronicCommunicationFixture,electronicServiceFixture,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    electronicNetworkFixture,DVASection1ElectronicCommunicationsNetworkQualifies]
 
 end DomesticViolenceAct
