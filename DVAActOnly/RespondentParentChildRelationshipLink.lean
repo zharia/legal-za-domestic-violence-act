@@ -90,7 +90,7 @@ private def respondentParentChildRelationshipFixture
       closeRelationshipAssessment := none
       sharedOrFormerlySharedResidence := False }
     childIdentity := child
-    childAgeAtRelevantRelationship := 12
+    childAgeInYears := 12
     complainantChildIdentity := child
     respondentChildIdentity := child
     complainantIsParentOrHadParentalResponsibilityForChild := True
