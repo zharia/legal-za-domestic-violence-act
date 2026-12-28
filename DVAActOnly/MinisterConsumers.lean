@@ -295,4 +295,178 @@ theorem dva_s19a2_late_submission_does_not_affect_validity
     validityUnaffected :=
   h ⟨hLate,hMade⟩
 
+
+private def ministerConsumerMinister (identity : Nat) :
+    DVASection1MinisterFacts :=
+  { personIdentity := identity
+    isCabinetMember := True
+    responsibleForAdministrationOfJustice := True }
+
+private def ministerConsumerProvider :
+    DVASection1ElectronicCommunicationsServiceProviderFacts :=
+  { providerIdentity := 80
+    providerKind := .entity
+    authorisationRoute := .licensed
+    licensedUnderChapter3ToProvideService := True
+    exemptedFromChapter3LicensingToProvideService := False
+    serviceFacts :=
+      { serviceIdentity := 81
+        whollyConsistsOfConveyance := True
+        mainlyConsistsOfConveyance := False
+        conveyanceByAnyMeans := True
+        conveysElectronicCommunication := True
+        overElectronicCommunicationNetwork := True
+        isBroadcastingServiceUnderReferencedDefinition := False } }
+
+private def ministerConsumerS5B9Fixture :
+    DVASection5B9MinisterTariffFacts :=
+  { ministerFacts := ministerConsumerMinister 1
+    noticeIssuerIdentity := 1
+    noticePublishedInGazette := True
+    providerClassEvidence := ministerConsumerProvider
+    tariffPrescribed := fun _ => True
+    tariffIsReasonable := fun _ => True }
+
+private def ministerConsumerS9Fixture :
+    DVASection9MinisterWeaponValueReferenceFacts :=
+  { ministerFacts := ministerConsumerMinister 2
+    determinationIssuerIdentity := 2
+    determinationReference := 900
+    determinationPublishedInGazette := True
+    weaponFacts :=
+      { weaponIdentity := 901
+        weaponClass := .otherObject
+        likelyToInflictGrievousBodilyHarmIfUsedToCommitAssault := True }
+    seizedWeaponIdentity := 901
+    courtIsOfOpinionWeaponValueBelowDeterminedAmount := True }
+
+private def ministerConsumerS18Fixture :
+    DVASection18MinisterConsultationFacts :=
+  { nationalDirectorIdentity := 3
+    nationalDirectorQualificationUnderReferencedAct := True
+    ministerFacts := ministerConsumerMinister 4
+    consultedMinisterIdentity := 4
+    directorsOfPublicProsecutionsConsulted := True
+    prosecutionPolicyDetermined := True
+    policyDirectivesIssued := True }
+
+private def ministerConsumerS19Fixture :
+    DVASection19MinisterPowerFacts :=
+  { ministerFacts := ministerConsumerMinister 5
+    exercisingMinisterIdentity := 5 }
+
+private def ministerConsumerS19ATimelyFixture :
+    DVASection19A2ReportingFacts :=
+  { ministerFacts := ministerConsumerMinister 6
+    reportingMinisterIdentity := 6
+    regulationsNecessaryOrRequiredForProperImplementationAndAdministration := True
+    regulationsSubmittedToParliament := True
+    regulationsSubmittedWithin12MonthsOfAssent := True
+    failureAndReasonsReportedToParliament := False
+    failureReportBeforeEndOfFollowingMonth := False
+    parliamentHasDeterminedFurtherReportingIntervals := False
+    reportsMadeAtParliamentDeterminedIntervals := False }
+
+private def ministerConsumerS19ALateFixture :
+    DVASection19A2ReportingFacts :=
+  { ministerFacts := ministerConsumerMinister 7
+    reportingMinisterIdentity := 7
+    regulationsNecessaryOrRequiredForProperImplementationAndAdministration := True
+    regulationsSubmittedToParliament := False
+    regulationsSubmittedWithin12MonthsOfAssent := False
+    failureAndReasonsReportedToParliament := True
+    failureReportBeforeEndOfFollowingMonth := True
+    parliamentHasDeterminedFurtherReportingIntervals := True
+    reportsMadeAtParliamentDeterminedIntervals := True }
+
+example : DVASection5B9MinisterTariffNoticeQualifies
+    ministerConsumerS5B9Fixture := by
+  simp [DVASection5B9MinisterTariffNoticeQualifies,
+    DVASection1MinisterQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    ministerConsumerS5B9Fixture,ministerConsumerMinister,
+    ministerConsumerProvider]
+
+example : ¬ DVASection5B9MinisterTariffNoticeQualifies
+    { ministerConsumerS5B9Fixture with noticeIssuerIdentity := 99 } := by
+  simp [DVASection5B9MinisterTariffNoticeQualifies,
+    DVASection1MinisterQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    ministerConsumerS5B9Fixture,ministerConsumerMinister,
+    ministerConsumerProvider]
+
+example : ¬ DVASection5B9MinisterTariffNoticeQualifies
+    { ministerConsumerS5B9Fixture with
+      tariffIsReasonable := fun purpose =>
+        purpose ≠ .informationToRespondentUnderSubsection7 } := by
+  simp [DVASection5B9MinisterTariffNoticeQualifies,
+    DVASection1MinisterQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    ministerConsumerS5B9Fixture,ministerConsumerMinister,
+    ministerConsumerProvider]
+
+example : DVASection9MinisterWeaponValueReferenceQualifies
+    ministerConsumerS9Fixture := by
+  simp [DVASection9MinisterWeaponValueReferenceQualifies,
+    DVASection1MinisterQualifies,DVASection1WeaponQualifies,
+    ministerConsumerS9Fixture,ministerConsumerMinister]
+
+example : ¬ DVASection9MinisterWeaponValueReferenceQualifies
+    { ministerConsumerS9Fixture with seizedWeaponIdentity := 902 } := by
+  simp [DVASection9MinisterWeaponValueReferenceQualifies,
+    DVASection1MinisterQualifies,DVASection1WeaponQualifies,
+    ministerConsumerS9Fixture,ministerConsumerMinister]
+
+example : DVASection18MinisterConsultationQualifies
+    ministerConsumerS18Fixture := by
+  simp [DVASection18MinisterConsultationQualifies,
+    DVASection1MinisterQualifies,ministerConsumerS18Fixture,
+    ministerConsumerMinister]
+
+example : ¬ DVASection18MinisterConsultationQualifies
+    { ministerConsumerS18Fixture with
+      directorsOfPublicProsecutionsConsulted := False } := by
+  simp [DVASection18MinisterConsultationQualifies,
+    DVASection1MinisterQualifies,ministerConsumerS18Fixture,
+    ministerConsumerMinister]
+
+example : DVASection19MinisterMayExerciseRegulationPower
+    ministerConsumerS19Fixture := by
+  simp [DVASection19MinisterMayExerciseRegulationPower,
+    DVASection1MinisterQualifies,ministerConsumerS19Fixture,
+    ministerConsumerMinister]
+
+example : ¬ DVASection19MinisterMayExerciseRegulationPower
+    { ministerConsumerS19Fixture with exercisingMinisterIdentity := 99 } := by
+  simp [DVASection19MinisterMayExerciseRegulationPower,
+    DVASection1MinisterQualifies,ministerConsumerS19Fixture,
+    ministerConsumerMinister]
+
+example : DVASection19A2ReportingCompliant
+    ministerConsumerS19ATimelyFixture := by
+  simp [DVASection19A2ReportingCompliant,
+    DVASection1MinisterQualifies,ministerConsumerS19ATimelyFixture,
+    ministerConsumerMinister]
+
+example : DVASection19A2ReportingCompliant
+    ministerConsumerS19ALateFixture := by
+  simp [DVASection19A2ReportingCompliant,
+    DVASection1MinisterQualifies,ministerConsumerS19ALateFixture,
+    ministerConsumerMinister]
+
+example : ¬ DVASection19A2ReportingCompliant
+    { ministerConsumerS19ALateFixture with
+      failureAndReasonsReportedToParliament := False } := by
+  simp [DVASection19A2ReportingCompliant,
+    DVASection1MinisterQualifies,ministerConsumerS19ALateFixture,
+    ministerConsumerMinister]
+
+example :
+    DVASection19A2LateSubmissionValidityUnaffected
+      True True True := by
+  simp [DVASection19A2LateSubmissionValidityUnaffected]
+
 end DomesticViolenceAct
