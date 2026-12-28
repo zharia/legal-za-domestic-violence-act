@@ -652,6 +652,12 @@ private def s5s6RespondentDomesticViolenceLink :
   { respondentFacts := s5s6RespondentFacts
     domesticViolenceFacts := s5s6DomesticViolenceFacts }
 
+private theorem s5s6DomesticViolenceQualifies :
+    DVASection1DomesticViolenceQualifies s5s6DomesticViolenceFacts := by
+  simp [DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    s5s6DomesticViolenceFacts,DVASection1CoerciveBehaviourQualifies]
+
 private def s5s6ControllingBehaviourFacts :
     DVASection1ControllingBehaviourFacts :=
   { respondentIdentity := 10
@@ -709,7 +715,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
-    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
@@ -733,7 +739,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
-    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
@@ -758,7 +764,7 @@ example : ¬ DVASection5InterimProtectionOrderCompliant
   simp [DVASection5InterimProtectionOrderCompliant,
     DVASection5InterimProtectionOrderDutyApplies,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
-    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
@@ -784,7 +790,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
       finalProtectionOrderIssued := False } := by
   simp [DVASection6FinalProtectionOrderDutyApplies,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
-    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
@@ -810,7 +816,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
       finalProtectionOrderIssued := False } := by
   simp [DVASection6FinalProtectionOrderDutyApplies,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
-    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
@@ -836,7 +842,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
       finalProtectionOrderIssued := False } := by
   simp [DVASection6FinalProtectionOrderDutyApplies,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
-    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
@@ -1066,7 +1072,7 @@ example : DVASection5InterimOrderEffectQualifies
     DVASection5InterimProtectionOrderDutyApplies,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
-    s5s6DomesticViolenceFacts,
+    s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
@@ -1086,7 +1092,7 @@ example : ¬ DVASection5InterimOrderEffectQualifies
     DVASection5InterimProtectionOrderDutyApplies,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
-    s5s6DomesticViolenceFacts,
+    s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
@@ -1106,7 +1112,7 @@ example : ¬ DVASection5InterimOrderEffectQualifies
     DVASection5InterimProtectionOrderDutyApplies,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
-    s5s6DomesticViolenceFacts,
+    s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
@@ -1127,7 +1133,7 @@ example : DVASection5InterimOrderEffectQualifies
     DVASection5InterimProtectionOrderDutyApplies,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
-    s5s6DomesticViolenceFacts,
+    s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
