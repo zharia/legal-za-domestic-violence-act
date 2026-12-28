@@ -2005,7 +2005,7 @@ Exact-head full CI remains pending. Continue on `main`; no branches or pull requ
 
 ## Current continuation — section 19(1)(c) child beneficiary
 
-The DVA child class in s 19(1)(c) is now linked to `DVASection1Child` (under 18) in the legal-aid regulation-making subject. This is an Act-only beneficiary-class link; actual regulations and Legal Aid South Africa's external rules remain excluded. Source: `source/dva-section19-regulations-2026-12-28.md`. Exact-head full CI [52331915608](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52331915608) passed; accepted.
+The DVA child class in s 19(1)(c) is now linked to `DVASection1Child` (under 18) in the legal-aid regulation-making subject. This is an Act-only beneficiary-class link; actual regulations and Legal Aid South Africa's external rules remain excluded. Source: `source/dva-section19-regulations-2026-12-28.md`. Exact-head full CI [52332553136](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52332553136) passed; accepted.
 
 ## Current continuation — section 18B(3) disciplinary safeguard
 
