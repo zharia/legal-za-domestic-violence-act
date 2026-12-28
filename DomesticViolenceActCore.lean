@@ -957,10 +957,10 @@ theorem act_only_core_s18_1_protected_prosecution_uses_DVA_offence_gate
 theorem act_only_core_s18_1_broad_authorisation_gate_preserves_U096_alternative
     (f : DVASection18ProtectedProsecutionFacts)
     (hProtected : DVASection18ProtectedProsecutionQualifies f)
-    (a : Option DVASection18AuthorisationFacts)
+    (a : Option DVASection18AuthorisationIdentityLink)
     (hPermitted : DVASection18DecisionPermittedBroad f
       .refuseToInstituteProsecution a) :
-    ∃ auth, a = some auth ∧ DVASection18AuthorisationValid auth :=
+    ∃ auth, a = some auth ∧ DVASection18AuthorisationIdentityLinkedValid auth :=
   dva_s18_1_protected_refusal_requires_authorisation_under_broad_reading
     f hProtected a hPermitted
 
