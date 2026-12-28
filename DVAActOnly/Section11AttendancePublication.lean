@@ -111,31 +111,40 @@ def DVASection11LawReportException
 
 def DVASection11CourtPublicationDirectionCompliant
     (f : DVASection11CourtPublicationDirectionFacts) : Prop :=
-  (f.courtDirectedNoPublication →
+  f.courtDirectedNoPublication →
     (DVASection1CourtQualifies f.courtFacts ∧
       f.courtSatisfiedInterestsOfJustice ∧
       f.informationRelatesToDVAProceedings ∧
       (f.publicationDateYYYYMMDD ≥ 20230414 ∨
-        f.informationIsFurtherToIdentityProhibition))) ∧
-  (f.publicationOccurs ∧ f.informationRelatesToDVAProceedings ∧
-      f.courtDirectedNoPublication →
-    DVASection11LawReportException f)
+        f.informationIsFurtherToIdentityProhibition))
+
+/-- The direction applies to a publication of information relating to DVA
+proceedings, except for a bona fide law report meeting every statutory
+non-identification condition. -/
+def DVASection11PublicationDirectionApplies
+    (f : DVASection11CourtPublicationDirectionFacts) : Prop :=
+  f.courtDirectedNoPublication ∧
+    f.publicationOccurs ∧
+    f.informationRelatesToDVAProceedings ∧
+    ¬ DVASection11LawReportException f
 
 theorem dva_s11_publication_direction_requires_interests_of_justice
     (f : DVASection11CourtPublicationDirectionFacts)
     (h : DVASection11CourtPublicationDirectionCompliant f)
     (hDirected : f.courtDirectedNoPublication) :
-    f.courtSatisfiedInterestsOfJustice :=
-  h.1 hDirected
+    DVASection1CourtQualifies f.courtFacts ∧
+      f.courtSatisfiedInterestsOfJustice ∧
+      f.informationRelatesToDVAProceedings ∧
+      (f.publicationDateYYYYMMDD ≥ 20230414 ∨
+        f.informationIsFurtherToIdentityProhibition) :=
+  h hDirected
 
 theorem dva_s11_direction_does_not_apply_to_qualifying_bona_fide_law_report
     (f : DVASection11CourtPublicationDirectionFacts)
-    (h : DVASection11CourtPublicationDirectionCompliant f)
-    (hPublishedInProceedings :
-      f.publicationOccurs ∧ f.informationRelatesToDVAProceedings ∧
-        f.courtDirectedNoPublication) :
-    DVASection11LawReportException f :=
-  h.2 hPublishedInProceedings
+    (hReport : DVASection11LawReportException f) :
+    ¬ DVASection11PublicationDirectionApplies f := by
+  intro hApplies
+  exact hApplies.2.2.2 hReport
 
 /-- Full publication compliance keeps the general party-identity prohibition
 independent of the court's additional subsection (2)(b) direction. -/
@@ -204,11 +213,15 @@ example : DVASection11CourtPublicationDirectionCompliant
   simp [DVASection11CourtPublicationDirectionCompliant,
     DVASection11LawReportException,s11AnonymousBonaFideReport]
 
-example : ¬ DVASection11CourtPublicationDirectionCompliant
+example : ¬ DVASection11LawReportException
     { s11AnonymousBonaFideReport with
       lawReportRevealsWitnessIdentities := True } := by
-  simp [DVASection11CourtPublicationDirectionCompliant,
-    DVASection11LawReportException,s11AnonymousBonaFideReport]
+  simp [DVASection11LawReportException,s11AnonymousBonaFideReport]
+
+example : ¬ DVASection11PublicationDirectionApplies
+    s11AnonymousBonaFideReport := by
+  apply dva_s11_direction_does_not_apply_to_qualifying_bona_fide_law_report
+  simp [DVASection11LawReportException,s11AnonymousBonaFideReport]
 
 example : ¬ DVASection11IdentityPublicationCompliant
     { publicationOccurs := True
