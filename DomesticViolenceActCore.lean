@@ -1758,6 +1758,13 @@ theorem act_only_core_s11_1_respondent_support_attendance_is_capped
     f.respondentSupportPersonsPresent ≤ 3 :=
   dva_s11_support_for_respondent_is_limited_to_three f h hParty
 
+theorem act_only_core_s11_1_other_attendee_requires_DVA_court_permission
+    (f : DVASection11AttendanceFacts)
+    (h : DVASection11AttendanceCompliant f)
+    (hOther : f.attendanceClass = .otherPerson) :
+    f.courtPermitsOtherPerson ∧ DVASection1CourtQualifies f.courtFacts :=
+  dva_s11_other_attendee_requires_permission_from_DVA_court f h hOther
+
 theorem act_only_core_s11_1_court_exclusion_requires_DVA_court_and_interests
     (f : DVASection11AttendanceFacts)
     (h : DVASection11AttendanceCompliant f)
