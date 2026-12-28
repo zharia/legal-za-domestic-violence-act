@@ -4159,3 +4159,8 @@ Implemented the clerk definition links for s 4(1)(b)(i) lodgement and urgent alt
 ## A5 clerk of the court — sections 5 and 6 tranche
 
 Implemented s 5(3)(a), 5(3)(c), 5(4)(a)–(b), 5(7)(b)–(c), 5(8)(b), s 6(2A)(a), 6(2B)(b), 6(5) and 6(6)(a) links. Capture duties remain covered by `DVAActOnly/CaptureConsumers.lean`. Source note: `source/dva-section1-clerk-sections5-6-consumers-2026-12-28.md`. Exact-head full CI [52226798134](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226798134) passed at `bcccab3a0ed642132f4e0c4ea93d0dbd1e86ea4d`. Remaining clerk uses: ss 7(4A)(e), 8, 9, 10 and 13. Exclude s 18A directive content.
+
+
+## A5 clerk of the court — sections 7 to 13 tranche
+
+Implemented s 7(4A)(e), s 8(3), s 8(4)(d), s 9(2), s 9(4)(a), s 10(3) and s 13(1)(a)–(b) links. Source note: `source/dva-section1-clerk-sections7-13-consumers-2026-12-28.md`; full consumer audit: `source/dva-section1-clerk-in-scope-consumer-audit-2026-12-28.md`. Exact-head full CI [52227331310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227331310) passed at `5e3f8d04a9ee7a7f098676aa5dc2092840138ea3`. Current transcription's in-scope clerk consumer links across ss 4, 4A, 5, 6, 7(4A), 8, 9, 10 and 13 are represented; s 18A directive content excluded. A5 remains Partial pending permitted-source version/effective-interval reconciliation and independent review.
