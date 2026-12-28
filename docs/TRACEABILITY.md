@@ -3710,3 +3710,8 @@ Regressions cover optional additional evidence, the record-inclusion condition a
 ### Verification correction — section 4A(5) projection repair
 
 The first s 4A(5) run [52408875814](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52408875814) passed whitespace, proof-hole, Lake and full Lean build but failed during executable model inventory because three nested conjunction projections selected the wrong fields; the optional-evidence theorem also carried an unused compliance argument. The proofs have been rewritten with explicit constructor decomposition, and the core inventory signature has been aligned. Corrected integration head: `098f2a6e82c43346e1ac7d33cf513a03c7e68daf`; exact-head CI run [52409140384](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409140384) is queued. No acceptance claim until that full run passes.
+
+
+### Second verification correction — section 4A(5)–(6) bridge
+
+The corrected run [52409140384](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409140384) compiled the s 4A(5) module but failed while building the s 4A(5)–(6) bridge: the negative regression applied an equality as though it were a function. The proof now applies the supplied inequality to the equality extracted from the lifecycle predicate. Unused regression assumptions have also been removed. Latest code correction: `d1a056edbafd89a62e28a5fe9fae227c67cb7c51`; exact-head CI pending.
