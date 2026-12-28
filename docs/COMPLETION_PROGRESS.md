@@ -1,3 +1,17 @@
+## 28 December 2026 — remaining section 7(1) prohibition routes accepted
+
+Added `DVAActOnly/Section7ProhibitionRoutes.lean` and integrated it into `DomesticViolenceActCore.lean`.
+
+Paragraph (a) distinguishes committing from attempting a DVA-defined act of domestic violence and binds an actor identity to the respondent where the selected DVA evidence supplies one. Paragraph (b) requires the respondent to enlist a distinct helper to commit a qualifying act, binding any supplied actor identity to the helper.
+
+Paragraph (d) requires a specified part of a residence shared by complainant and respondent. Its model deliberately does not import paragraph (c)'s express best-interests proviso. Paragraph (e) identifies the complainant's residence; paragraph (f) distinguishes workplace and place of studies; paragraph (g) requires that the complainant ordinarily lives or lived in the shared residence and that respondent prevention of entry/remain is specified as prohibited; paragraph (h) preserves an open residual act class but requires specification in the protection order.
+
+Paragraphs (c) and (gA) remain separately formalised.
+
+Source record: `source/dva-section7-remaining-prohibition-routes-2026-12-28.md`.
+
+Exact-head full CI [52294959911](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52294959911) passed at code head `61e7b7b6caea34317c8c13b6e70e5fc563fdab14`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
 ## 28 December 2026 — section 7(4A)(a)–(e) exact-head acceptance
 
 The DVA-only formalisation now covers the complete section 7(4A) sequence.

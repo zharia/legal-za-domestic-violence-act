@@ -10,6 +10,21 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest accepted execution increment — remaining DVA section 7(1) prohibitions (28 December 2026)
+
+Added `DVAActOnly/Section7ProhibitionRoutes.lean` and integrated it into `DomesticViolenceActCore.lean`, covering paragraphs (a), (b), (d), (e), (f), (g) and (h). Paragraphs (c) and (gA) remain in their dedicated modules.
+
+- **(a):** committing or attempting a DVA-defined act of domestic violence. Where the selected DVA evidence supplies an actor identity, it must match the respondent.
+- **(b):** enlisting another person to commit such an act. The helper must be distinct from the respondent; where evidence supplies an actor identity, it must match the helper.
+- **(d):** entering a specified part of a residence shared by complainant and respondent. The paragraph (c) best-interests proviso is not imported into (d).
+- **(e)–(f):** complainant's residence, workplace and place of studies are separate typed targets.
+- **(g):** the complainant must ordinarily live or have lived in the shared residence; the prohibition targets respondent prevention of entry or remaining in the residence or a specified part.
+- **(h):** the residual act remains open-ended but must be specified in the protection order.
+
+Source record: [Remaining section 7(1) prohibition routes](source/dva-section7-remaining-prohibition-routes-2026-12-28.md).
+
+**Accepted:** exact-head full CI [52294959911](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52294959911) passed at code head `61e7b7b6caea34317c8c13b6e70e5fc563fdab14`.
+
 ### Latest accepted execution increment — DVA section 7(4A)(a)–(e) substance-abuse enquiry (28 December 2026)
 
 The Act-only model now covers the complete DVA s 7(4A) sequence across `DVAActOnly/Section7SubstanceAbuseEnquiry.lean` and `DVAActOnly/ClerkConsumersSections7To13.lean`.

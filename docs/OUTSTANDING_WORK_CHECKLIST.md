@@ -14,6 +14,14 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 The repository-capture theorem now projects the four required captured records separately from the qualified repository. Exact-head full CI [52288656126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288656126) passed at its code head.
 
+### Accepted section 7(1)(a), (b), (d), (e), (f), (g) and (h) prohibitions
+
+The remaining s 7(1) routes are now formalised. Paragraph (a) consumes DVA section 1 domestic-violence evidence and distinguishes commission/attempt; paragraph (b) binds an enlisted helper as a distinct person. Paragraph (d) requires a specified part of a shared residence without importing paragraph (c)'s best-interests proviso. Paragraphs (e)–(f) distinguish complainant residence, workplace and place of studies; paragraph (g) requires ordinary residence and a specified prevention of entry/remain; paragraph (h) preserves the open residual act but requires specification in the order. Actor identity is checked only where DVA evidence supplies it.
+
+Paragraphs (c) and (gA) remain separately formalised.
+
+Source: `source/dva-section7-remaining-prohibition-routes-2026-12-28.md`. Exact-head full CI [52294959911](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52294959911) passed at `61e7b7b6caea34317c8c13b6e70e5fc563fdab14`.
+
 ### Accepted section 7(4A)(a)–(e) substance-abuse enquiry
 
 The DVA-only model now links the s 6 hearing evidence and probability gateway to a specified magistrates' court, jurisdiction, place/date/time and s 35 enquiry. A warrant is conditional on failure at that exact place/date/time and a prosecutor request. The relevant-court prosecutor's report duty is modelled; s 35 contextual application and both deeming rules bind the same respondent and report.

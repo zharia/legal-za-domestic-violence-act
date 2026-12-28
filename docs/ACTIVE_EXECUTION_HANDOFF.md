@@ -28,6 +28,12 @@ Source record: `source/dva-section6a-repository-governance-2026-12-28.md`.
 
 Verification: [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed all steps at `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`, including the executable model inventory. The earlier projection and fixture-unfolding failures are documented in `docs/COMPLETION_PROGRESS.md`.
 
+## Latest accepted increment — remaining section 7(1) prohibition routes
+
+`DVAActOnly/Section7ProhibitionRoutes.lean` formalises paragraphs (a), (b), (d), (e), (f), (g) and (h). Paragraphs (c) and (gA) remain in their dedicated modules. Actor identity is checked only where the DVA's selected section 1 evidence supplies it. The specified-part route in (d) is not burdened with the paragraph (c) best-interests proviso.
+
+Source: `source/dva-section7-remaining-prohibition-routes-2026-12-28.md`. Exact-head full CI [52294959911](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52294959911) passed at `61e7b7b6caea34317c8c13b6e70e5fc563fdab14`.
+
 ## Latest accepted increment — DVA section 7(4A)(a)–(e)
 
 The s 7(4A) referral sequence is now composed across `Section7SubstanceAbuseEnquiry.lean` and `ClerkConsumersSections7To13.lean`. It covers the s 6 hearing/evidence/probability gateway, the specified magistrates' court and appearance particulars, warrant on non-appearance at the same place/date/time on prosecutor request, the relevant-court report duty, and the s 35 contextual/deeming rules.

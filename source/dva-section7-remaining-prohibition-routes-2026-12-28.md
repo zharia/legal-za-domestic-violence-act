@@ -43,9 +43,9 @@ No external residence, employment, education, property, criminal-law or procedur
 
 ## Verification
 
-Implementation commit: `88998e67b00e4088b0c0ff740dd264a73f87b38b`.  
+Implementation commits: `88998e67b00e4088b0c0ff740dd264a73f87b38b`, `1454737f22c80b22a54c25a187f6ef48922aaab0`, `0122dc3d260f5c01671afb8455f9c2c75d0cb757`, `61e7b7b6caea34317c8c13b6e70e5fc563fdab14`.  
 Core integration commit: `756595dd67cb5b4207794ea4e8d9cb5598cb6800`.  
-Exact-head full CI is pending. Acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Exact-head full CI [52294959911](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52294959911) passed at code head `61e7b7b6caea34317c8c13b6e70e5fc563fdab14`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Earlier exact-head inventory runs exposed incomplete court-qualification reductions in the new fixtures; those were corrected before this accepted run.
 
 ## Primary source
 
