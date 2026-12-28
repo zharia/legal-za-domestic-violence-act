@@ -253,7 +253,10 @@ theorem dva_s5_4_b_c_no_order_notice_uses_same_DVA_complainant_and_captured_retu
         f.applicationFacts.complainantEvidence ∧
     f.returnCapture.documentIdentity = f.returnIdentity ∧
     DVASection1CaptureConsumerLinked f.returnCapture :=
-  ⟨h.1.1,h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2.2⟩
+  by
+    rcases h with ⟨hApplication,hNotification,hNoOrder,hComplainant,
+      hReturnExists,hKind,hReturnIdentity,hClerk,hCapture⟩
+    exact ⟨hApplication.1,hComplainant,hReturnIdentity,hCapture⟩
 
 private def s5NoOrderApplicationFacts :
     DVASection4DirectApplicationFacts :=
