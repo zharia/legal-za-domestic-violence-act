@@ -4399,3 +4399,14 @@ Initial CI [52346307945](https://github.com/zharia/legal-za-domestic-violence-ac
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
 Initial CI [52347067480](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52347067480) caught omitted complainant-identity unfolding in fixtures; corrected in code head `35c37e32718ba83c14a606b8876357cec8183d12`; exact-head CI [52347342538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52347342538) passed, including executable model inventory. Source: `source/dva-section5-4-b-c-no-interim-order-return-capture-2026-12-28.md`.
+
+
+## DVA section 5(5)(a)–(b) return-date notice capture — verification pending
+
+- [x] Preserve ordinary ten-day minimum without capture requirement.
+- [x] Require 24-hour written notice to complainant and court on anticipated route.
+- [x] Bind same notice document and DVA-defined clerk to section 1 capture.
+- [x] Add positive/negative route, document, clerk and dual-recipient regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Corrected code head `dbda35459aea1fff82cb0e0dceaa62b3ca69aca5`; CI [52348055079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52348055079) queued. Source: `source/dva-section5-5-a-b-return-date-notice-capture-2026-12-28.md`.
