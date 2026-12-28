@@ -17,9 +17,25 @@ def dvaSection19A12MonthSubmissionDeadlineYYYYMMDD : Nat := 20230128
 def dvaSection19AFailureReportDeadlineYYYYMMDD : Nat := 20230228
 
 inductive DVASection19AInstrumentKind
-  | directivesUnder18AOr18B
+  | directivesUnder18A
+  | directivesUnder18B
   | regulationsUnder19
   deriving DecidableEq, Repr
+
+inductive DVASection19AReportingAuthority
+  | directorGeneral18A
+  | directorGeneral18B (responsibleDirectorGeneral : DVASection18BResponsibleDirectorGeneral)
+  | minister
+  deriving DecidableEq, Repr
+
+def DVASection19AReportingAuthorityMatches
+    (kind : DVASection19AInstrumentKind)
+    (authority : DVASection19AReportingAuthority) : Prop :=
+  match kind, authority with
+  | .directivesUnder18A, .directorGeneral18A => True
+  | .directivesUnder18B, .directorGeneral18B _ => True
+  | .regulationsUnder19, .minister => True
+  | _, _ => False
 
 structure DVASection19AParliamentarySubmissionFacts where
   instrumentKind : DVASection19AInstrumentKind
@@ -27,7 +43,7 @@ structure DVASection19AParliamentarySubmissionFacts where
   failureReportDateYYYYMMDD : Option Nat
   failureReportSubmittedToParliament : Prop
   failureReportIncludesReasons : Prop
-  failureReportMadeByStatutoryAuthority : Prop
+  failureReportAuthority : DVASection19AReportingAuthority
   subsequentReportsAtParliamentDeterminedIntervals : Prop
   instrumentFinalisedAfterLateSubmission : Prop
   instrumentValid : Prop
@@ -46,7 +62,8 @@ def DVASection19AFailureReportCompliant
       reportDate ≤ dvaSection19AFailureReportDeadlineYYYYMMDD ∧
       f.failureReportSubmittedToParliament ∧
       f.failureReportIncludesReasons ∧
-      f.failureReportMadeByStatutoryAuthority ∧
+      DVASection19AReportingAuthorityMatches
+        f.instrumentKind f.failureReportAuthority ∧
       f.subsequentReportsAtParliamentDeterminedIntervals)
 
 def DVASection19ALateSubmissionValidityPreserved
@@ -79,23 +96,23 @@ theorem dva_s19a_late_submission_does_not_invalidate_late_issued_or_made_instrum
   h ⟨hFailure,hSubmitted,hFinalised⟩
 
 private def s19ADirectivesOnTime : DVASection19AParliamentarySubmissionFacts :=
-  { instrumentKind := .directivesUnder18AOr18B
+  { instrumentKind := .directivesUnder18A
     submissionDateYYYYMMDD := some 20230128
     failureReportDateYYYYMMDD := none
     failureReportSubmittedToParliament := False
     failureReportIncludesReasons := False
-    failureReportMadeByStatutoryAuthority := False
+    failureReportAuthority := .directorGeneral18A
     subsequentReportsAtParliamentDeterminedIntervals := False
     instrumentFinalisedAfterLateSubmission := False
     instrumentValid := True }
 
 private def s19ALateDirectives : DVASection19AParliamentarySubmissionFacts :=
-  { instrumentKind := .directivesUnder18AOr18B
+  { instrumentKind := .directivesUnder18A
     submissionDateYYYYMMDD := some 20230210
     failureReportDateYYYYMMDD := some 20230228
     failureReportSubmittedToParliament := True
     failureReportIncludesReasons := True
-    failureReportMadeByStatutoryAuthority := True
+    failureReportAuthority := .directorGeneral18A
     subsequentReportsAtParliamentDeterminedIntervals := True
     instrumentFinalisedAfterLateSubmission := True
     instrumentValid := True }
@@ -106,7 +123,7 @@ private def s19ALateRegulations : DVASection19AParliamentarySubmissionFacts :=
     failureReportDateYYYYMMDD := some 20230228
     failureReportSubmittedToParliament := True
     failureReportIncludesReasons := True
-    failureReportMadeByStatutoryAuthority := True
+    failureReportAuthority := .directorGeneral18A
     subsequentReportsAtParliamentDeterminedIntervals := True
     instrumentFinalisedAfterLateSubmission := True
     instrumentValid := True }
