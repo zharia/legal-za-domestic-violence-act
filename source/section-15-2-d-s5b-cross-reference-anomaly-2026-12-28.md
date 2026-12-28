@@ -19,7 +19,7 @@ This record does **not** correct the enacted cross-reference to s 5B(6), does no
 
 - The s 5B(6)(a) removal-order target is separately represented in `DVAActOnly/Section5BRemovalOrderLink.lean`.
 - The s 5B(7) notification duty is separately represented in `DVAActOnly/Section5BProviderDuties.lean`, now requiring typed DVA electronic-communication evidence and respondent identity continuity.
-- Section 15(2)(d)'s literal reference to s 5B(7) is not silently redirected to the s 5B(6) predicate. The new `DVAActOnly/Section15Costs.lean` models the s 15(1) discretionary route and s 15(2) mandatory categories while preserving the s 5B(7) wording as a literal opaque category. The s 15(2)(d) cross-reference anomaly remains unresolved and is not used to alter the s 5B(6) or s 5B(7) models. Exact-head CI is pending.
+- Section 15(2)(d)'s literal reference to s 5B(7) is not silently redirected to the s 5B(6) predicate. The new `DVAActOnly/Section15Costs.lean` models the s 15(1) discretionary route and s 15(2) mandatory categories while preserving the s 5B(7) wording as a literal opaque category. The s 15(2)(d) cross-reference anomaly remains unresolved and is not used to alter the s 5B(6) or s 5B(7) models. The standalone module and its regressions passed exact-head full CI [run 52279406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279406413). The subsequent core-level projection theorem is awaiting its own exact-head run.
 
 ## Primary DVA source locations
 
