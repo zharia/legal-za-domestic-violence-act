@@ -23,3 +23,12 @@ Chapter 3 status and licensing/exemption criteria remain opaque because they are
 ## Verification
 
 The module and typed provider-to-DVA-service link are integrated. Exact-head full CI [52181742744](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52181742744) passed at code head `ab6657a864b9cf562e5a5c06a1855510d2f53b95`, including the typed nested DVA service evidence and full executable inventory.
+
+
+## DVA s 17(3) actor integration — 28 December 2026
+
+The section 1 provider definition is now connected to the s 17(3) provider/employee actor model. `Section17ECSPDefinedProviderLink` requires the offence/actor identity route, binds the DVA-defined provider's `providerIdentity` to the relevant service-provider identity, and requires `DVASection1ElectronicCommunicationsServiceProviderQualifies`. For an employee, the existing actor link first binds the employee identity to the employee role and the employing-provider identity to the relevant provider identity; the new link then requires that same employing provider to satisfy the DVA section 1 definition.
+
+Positive regressions cover both a service-provider actor and an employee of that provider. Negative regressions reject a different provider identity and a provider whose nested DVA service qualification fails. Chapter 3 licensing remains opaque; no external licensing test is imported.
+
+Implementation: `DVAActOnly/Section17ECSP.lean` and the exported core theorem in `DomesticViolenceActCore.lean`. Code commits: `4796159efd5b2582232ccadcca81c31d59140b9f`, `1cf87388ddaf591694b076328eeb72d590a28fc8`. Exact-head full CI [52208758638](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52208758638) was queued when this record was added; acceptance remains pending.
