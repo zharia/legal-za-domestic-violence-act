@@ -1,6 +1,7 @@
 import DVAActOnly.Preamble
 import DVAActOnly.Capture
 import DVAActOnly.ClerkOfCourt
+import DVAActOnly.ClerkConsumers
 import DVAActOnly.CaptureConsumers
 import DVAActOnly.Section4Applications
 import DVAActOnly.Section5ChildInvestigation
@@ -830,4 +831,40 @@ theorem act_only_core_s1_respondent_complainant_link_requires_same_primary_ident
    (dva_s1_respondent_complainant_link_binds_same_primary_person_and_respondent f h).1,
    (dva_s1_respondent_complainant_link_binds_same_primary_person_and_respondent f h).2,
    dva_s1_respondent_complainant_link_binds_same_domestic_relationship f h⟩
+
+theorem act_only_core_s4_application_lodgement_route_inventory :
+    dvaSection4ApplicationLodgementRoutes.length = 3 :=
+  dva_s4_application_has_three_lodgement_routes
+
+theorem act_only_core_s4_2_clerk_information_requires_DVA_defined_clerk
+    (f : DVASection4ClerkInformationFacts)
+    (h : DVASection4ClerkInformationDutySatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts :=
+  dva_s4_2_clerk_information_requires_DVA_defined_clerk f h
+
+theorem act_only_core_s4_7_b_submission_requires_same_qualified_clerk
+    (f : DVASection4ClerkSubmissionFacts)
+    (h : DVASection4ClerkSubmissionDutySatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  dva_s4_7_b_clerk_submission_requires_same_qualified_clerk f h
+
+theorem act_only_core_s4a_lodgement_route_inventory :
+    dvaSection4AMonitoringApplicationLodgementRoutes.length = 2 :=
+  dva_s4a_has_two_application_lodgement_routes
+
+theorem act_only_core_s4a_4_submission_requires_same_qualified_clerk
+    (f : DVASection4AClerkSubmissionFacts)
+    (h : DVASection4AClerkSubmissionDutySatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  dva_s4a_4_clerk_submission_requires_same_qualified_clerk f h
+
+theorem act_only_core_s4a_9_a_notifications_require_same_qualified_clerk
+    (f : DVASection4AClerkNotificationFacts)
+    (h : DVASection4AClerkNotificationDutiesSatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  dva_s4a_9_a_notifications_require_same_qualified_clerk f h
+
 end DomesticViolenceAct
