@@ -1,4 +1,5 @@
 import DVAActOnly.ElectronicService
+import DVAActOnly.ElectronicNetwork
 
 namespace DomesticViolenceAct
 
@@ -11,17 +12,19 @@ The definition has three alternatives:
 2. store it on an electronic communications network where it can be viewed,
    copied OR downloaded; or
 3. send OR otherwise make available to a person a link to an electronic
-   communication stored on a network where it can be viewed, copied OR
-   downloaded.
+   communication stored on an electronic communications network where it can
+   be viewed, copied OR downloaded.
 
-Every route is disclosure by means of a qualifying DVA electronic
-communications service. For the storage and link routes, this model records
-identity continuity between the service's singular network reference and the
-paragraph's network reference. It does NOT assert that the singular phrase
-"electronic communication network" in the service definition is synonymous
-with the separately defined plural term "electronic communications network".
-That textual join remains an explicit audit item. No external Act content is
-imported.
+Every route requires a qualifying DVA electronic communications service.
+The storage and link routes additionally require a qualifying DVA
+"electronic communications network" as that separate DVA-defined term is
+expressly used in those paragraphs. The service definition, however, uses the
+singular phrase "electronic communication network". The DVA text does not
+expressly say that the storage network must be the same network over which the
+service conveys communication. Accordingly, this model does not impose that
+identity condition or silently equate the singular and plural terms. The
+service's singular network condition remains its own textual condition.
+No external Act content is imported.
 -/
 
 inductive DVASection1DisclosureRouteKind
@@ -51,7 +54,7 @@ inductive DVASection1DisclosureRoute
       (recipientIdentity : Nat)
       (recipientKind : DVASection1DisclosureRecipientKind)
   | storedOnNetwork
-      (networkIdentity : Nat)
+      (networkFacts : DVASection1ElectronicCommunicationsNetworkFacts)
       (canBeViewed : Prop)
       (canBeCopied : Prop)
       (canBeDownloaded : Prop)
@@ -60,7 +63,7 @@ inductive DVASection1DisclosureRoute
       (linkIdentity : Nat)
       (action : DVASection1DisclosureLinkAction)
       (storedCommunicationIdentity : Nat)
-      (storedNetworkIdentity : Nat)
+      (storedNetworkFacts : DVASection1ElectronicCommunicationsNetworkFacts)
       (canBeViewed : Prop)
       (canBeCopied : Prop)
       (canBeDownloaded : Prop)
@@ -79,13 +82,13 @@ def DVASection1DisclosureQualifies
   DVASection1ElectronicCommunicationsServiceQualifies f.serviceFacts ∧
   match f.route with
   | .sentToPerson _ _ => True
-  | .storedOnNetwork networkIdentity canBeViewed canBeCopied canBeDownloaded =>
-      networkIdentity = f.serviceFacts.serviceNetworkIdentity ∧
+  | .storedOnNetwork networkFacts canBeViewed canBeCopied canBeDownloaded =>
+      DVASection1ElectronicCommunicationsNetworkQualifies networkFacts ∧
       DVASection1DisclosureCapability canBeViewed canBeCopied canBeDownloaded
   | .linkToStoredCommunication _ _ _ storedCommunicationIdentity
-      storedNetworkIdentity canBeViewed canBeCopied canBeDownloaded =>
+      storedNetworkFacts canBeViewed canBeCopied canBeDownloaded =>
       storedCommunicationIdentity = f.communicationIdentity ∧
-      storedNetworkIdentity = f.serviceFacts.serviceNetworkIdentity ∧
+      DVASection1ElectronicCommunicationsNetworkQualifies storedNetworkFacts ∧
       DVASection1DisclosureCapability canBeViewed canBeCopied canBeDownloaded
 
 theorem dva_s1_disclosure_requires_qualifying_DVA_service
@@ -105,57 +108,60 @@ theorem dva_s1_disclosure_send_route_needs_no_storage_capability
         route := .sentToPerson recipientIdentity recipientKind } := by
   exact ⟨hService, True.intro⟩
 
-theorem dva_s1_disclosure_storage_requires_same_network_and_access_capability
+theorem dva_s1_disclosure_storage_requires_qualifying_network_and_access_capability
     (f : DVASection1DisclosureFacts)
     (h : DVASection1DisclosureQualifies f)
-    (hRoute : ∃ networkIdentity canBeViewed canBeCopied canBeDownloaded,
-      f.route = .storedOnNetwork networkIdentity canBeViewed canBeCopied canBeDownloaded) :
-    ∃ networkIdentity canBeViewed canBeCopied canBeDownloaded,
-      networkIdentity = f.serviceFacts.serviceNetworkIdentity ∧
+    (hRoute : ∃ networkFacts canBeViewed canBeCopied canBeDownloaded,
+      f.route = .storedOnNetwork networkFacts canBeViewed canBeCopied canBeDownloaded) :
+    ∃ networkFacts canBeViewed canBeCopied canBeDownloaded,
+      DVASection1ElectronicCommunicationsNetworkQualifies networkFacts ∧
       DVASection1DisclosureCapability canBeViewed canBeCopied canBeDownloaded := by
   cases f with
   | mk communicationIdentity serviceFacts route =>
-      rcases hRoute with ⟨networkIdentity, canBeViewed, canBeCopied,
+      rcases hRoute with ⟨networkFacts, canBeViewed, canBeCopied,
         canBeDownloaded, hRoute⟩
-      change route = .storedOnNetwork networkIdentity canBeViewed canBeCopied canBeDownloaded at hRoute
+      change route = .storedOnNetwork networkFacts canBeViewed canBeCopied canBeDownloaded at hRoute
       subst route
       simp [DVASection1DisclosureQualifies] at h
-      exact ⟨networkIdentity, canBeViewed, canBeCopied, canBeDownloaded,
+      exact ⟨networkFacts, canBeViewed, canBeCopied, canBeDownloaded,
         h.2.1, h.2.2⟩
 
-theorem dva_s1_disclosure_link_requires_same_communication_network_and_access_capability
+theorem dva_s1_disclosure_link_requires_same_communication_and_qualifying_network
     (f : DVASection1DisclosureFacts)
     (h : DVASection1DisclosureQualifies f)
     (hRoute : ∃ recipientIdentity linkIdentity action storedCommunicationIdentity
-      storedNetworkIdentity canBeViewed canBeCopied canBeDownloaded,
+      storedNetworkFacts canBeViewed canBeCopied canBeDownloaded,
       f.route = .linkToStoredCommunication recipientIdentity linkIdentity action
-        storedCommunicationIdentity storedNetworkIdentity canBeViewed canBeCopied canBeDownloaded) :
-    ∃ storedCommunicationIdentity storedNetworkIdentity canBeViewed canBeCopied canBeDownloaded,
+        storedCommunicationIdentity storedNetworkFacts canBeViewed canBeCopied canBeDownloaded) :
+    ∃ storedCommunicationIdentity storedNetworkFacts canBeViewed canBeCopied canBeDownloaded,
       storedCommunicationIdentity = f.communicationIdentity ∧
-      storedNetworkIdentity = f.serviceFacts.serviceNetworkIdentity ∧
+      DVASection1ElectronicCommunicationsNetworkQualifies storedNetworkFacts ∧
       DVASection1DisclosureCapability canBeViewed canBeCopied canBeDownloaded := by
   cases f with
   | mk communicationIdentity serviceFacts route =>
       rcases hRoute with ⟨recipientIdentity, linkIdentity, action,
-        storedCommunicationIdentity, storedNetworkIdentity, canBeViewed,
+        storedCommunicationIdentity, storedNetworkFacts, canBeViewed,
         canBeCopied, canBeDownloaded, hRoute⟩
       change route = .linkToStoredCommunication recipientIdentity linkIdentity action
-        storedCommunicationIdentity storedNetworkIdentity canBeViewed canBeCopied canBeDownloaded at hRoute
+        storedCommunicationIdentity storedNetworkFacts canBeViewed canBeCopied canBeDownloaded at hRoute
       subst route
       simp [DVASection1DisclosureQualifies] at h
-      exact ⟨storedCommunicationIdentity, storedNetworkIdentity, canBeViewed,
+      exact ⟨storedCommunicationIdentity, storedNetworkFacts, canBeViewed,
         canBeCopied, canBeDownloaded, h.2.1, h.2.2.1, h.2.2.2⟩
 
 private def disclosureServiceFixture :
     DVASection1ElectronicCommunicationsServiceFacts :=
   { serviceIdentity := 10
-    serviceNetworkIdentity := 20
     whollyConsistsOfConveyance := True
     mainlyConsistsOfConveyance := False
     conveyanceByAnyMeans := True
     conveysElectronicCommunication := True
     overElectronicCommunicationNetwork := True
     isBroadcastingServiceUnderReferencedDefinition := False }
+
+private def disclosureNetworkFixture (identity : Nat) :
+    DVASection1ElectronicCommunicationsNetworkFacts :=
+  { networkIdentity := identity, route := .computerSystem }
 
 example : DVASection1DisclosureQualifies
     { communicationIdentity := 1
@@ -174,65 +180,89 @@ example : DVASection1DisclosureQualifies
 example : DVASection1DisclosureQualifies
     { communicationIdentity := 3
       serviceFacts := disclosureServiceFixture
-      route := .storedOnNetwork 20 True False False } := by
+      route := .storedOnNetwork (disclosureNetworkFixture 202) True False False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
+    disclosureServiceFixture,disclosureNetworkFixture,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1DisclosureQualifies
     { communicationIdentity := 4
       serviceFacts := disclosureServiceFixture
-      route := .storedOnNetwork 20 False True False } := by
+      route := .storedOnNetwork (disclosureNetworkFixture 203) False True False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
+    disclosureServiceFixture,disclosureNetworkFixture,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1DisclosureQualifies
     { communicationIdentity := 5
       serviceFacts := disclosureServiceFixture
-      route := .storedOnNetwork 20 False False True } := by
+      route := .storedOnNetwork (disclosureNetworkFixture 204) False False True } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
+    disclosureServiceFixture,disclosureNetworkFixture,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1DisclosureQualifies
     { communicationIdentity := 6
       serviceFacts := disclosureServiceFixture
-      route := .storedOnNetwork 20 False False False } := by
+      route := .storedOnNetwork (disclosureNetworkFixture 205) False False False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
+    disclosureServiceFixture,disclosureNetworkFixture,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1DisclosureQualifies
     { communicationIdentity := 7
       serviceFacts := disclosureServiceFixture
-      route := .storedOnNetwork 99 True False False } := by
+      route := .storedOnNetwork
+        { networkIdentity := 206, route := .referencedNetworkDefinition
+          qualifiesUnderReferencedSection1Definition := False }
+        True False False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
+    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1DisclosureQualifies
     { communicationIdentity := 8
       serviceFacts := disclosureServiceFixture
-      route := .linkToStoredCommunication 102 201 .sent 8 20 True False False } := by
+      route := .linkToStoredCommunication 102 201 .sent 8
+        (disclosureNetworkFixture 207) True False False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
+    disclosureServiceFixture,disclosureNetworkFixture,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1DisclosureQualifies
     { communicationIdentity := 9
       serviceFacts := disclosureServiceFixture
-      route := .linkToStoredCommunication 103 202 .otherwiseMadeAvailable 9 20 False True False } := by
+      route := .linkToStoredCommunication 103 202 .otherwiseMadeAvailable 9
+        (disclosureNetworkFixture 208) False True False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
+    disclosureServiceFixture,disclosureNetworkFixture,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1DisclosureQualifies
     { communicationIdentity := 10
       serviceFacts := disclosureServiceFixture
-      route := .linkToStoredCommunication 104 203 .sent 11 20 True False False } := by
+      route := .linkToStoredCommunication 104 203 .sent 11
+        (disclosureNetworkFixture 209) True False False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
+    disclosureServiceFixture,disclosureNetworkFixture,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1DisclosureQualifies
     { communicationIdentity := 11
       serviceFacts := disclosureServiceFixture
-      route := .linkToStoredCommunication 105 204 .sent 11 20 False False False } := by
+      route := .linkToStoredCommunication 105 204 .sent 11
+        (disclosureNetworkFixture 210) False False False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
+    disclosureServiceFixture,disclosureNetworkFixture,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1DisclosureQualifies
     { communicationIdentity := 12
@@ -241,5 +271,16 @@ example : ¬ DVASection1DisclosureQualifies
       route := .sentToPerson 106 .intendedRecipient } := by
   simp [DVASection1DisclosureQualifies,disclosureServiceFixture,
     DVASection1ElectronicCommunicationsServiceQualifies]
+
+/-- The DVA does not textually require the stored-content network to be the
+service's singular network; these two identities may differ. -/
+example : DVASection1DisclosureQualifies
+    { communicationIdentity := 13
+      serviceFacts := disclosureServiceFixture
+      route := .storedOnNetwork (disclosureNetworkFixture 999) True False False } := by
+  simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
+    disclosureServiceFixture,disclosureNetworkFixture,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 end DomesticViolenceAct
