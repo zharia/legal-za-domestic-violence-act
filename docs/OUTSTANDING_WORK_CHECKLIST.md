@@ -4615,3 +4615,14 @@ Initial CI [52389193754](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Exact-head full CI acceptance, including executable model inventory.
 
 Code commit `ca6d7d34a86bd6b91144c9b4a1c39e923fd40bfa`; exact-head full CI [52389757040](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52389757040) passed. Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`.
+
+
+## DVA section 1 member of SAPS — s 8(4)–(6) consumer link — verification pending
+
+- [x] Bind s 8(4)(a) handover member identity to the DVA section 1 member qualification.
+- [x] Preserve same member through s 8(5) harm assessment, conditional notice and s 8(6) charge-rights explanation.
+- [x] Keep external Police Service Act membership criteria opaque.
+- [x] Add positive, negative and no-handover boundary regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code head `2e6b069bf1f0827c656758f92b9c4c86d1f2920a`; exact-head full CI pending. Source: `source/dva-section1-member-of-saps-section8-consumer-link-2026-12-28.md`.
