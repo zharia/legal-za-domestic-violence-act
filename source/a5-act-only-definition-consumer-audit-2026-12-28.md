@@ -38,7 +38,7 @@ The consolidated section 1 inventory contains these 52 candidate terms. Listing 
 | 17 | economic abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
 | 18 | educator | DVA definition model exists; only DVA consumers count; external education enactments remain opaque. |
 | 19 | elder abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
-| 20 | electronic communication | The typed definition composes the section 1 disclosure predicate and is consumed by harassment electronic-disclosure evidence. The s 5B consumer and remaining DVA uses still require source-first review. |
+| 20 | electronic communication | The typed definition composes the section 1 disclosure predicate and is consumed by harassment electronic-disclosure evidence and the s 5B(1) direction gateway. The s 5B(1)(b)(i) origin identity-number record is bound to the same communication identity. The sexual-harassment paragraph (b) electronic-disclosure route now requires typed electronic-communication evidence and a distinct disclosure-to-complainant fact. The s 5B(6)(a) removal-order provider/communication join and the intimidation paragraph (d) consumer remain open. See `source/dva-section1-sexual-harassment-electronic-communication-link-2026-12-28.md`. |
 | 21 | electronic communications identity number | Typed origin/destination distinction exists; s 5B use requires source-first review. |
 | 22 | electronic communications network | Typed DVA/opaque-external alternatives exist; s 5B use requires source-first review. |
 | 23 | electronic communications service | Typed DVA predicate exists; s 5B use requires source-first review. |
@@ -64,7 +64,7 @@ The consolidated section 1 inventory contains these 52 candidate terms. Listing 
 | 43 | residence | DVA residence model exists; DVA consumers require source-first review. |
 | 44 | respondent | `DVASection1RespondentQualifies` now composes with typed domestic-violence evidence and the DVA complainant definition; parent/parental-responsibility route binds the same child and relationship evidence. Other DVA consumers require source-first review. CI [52219483645](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52219483645) passed.
 | 45 | sexual abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
-| 46 | sexual harassment | Typed form predicate exists; DVA consumer composition requires source-first review. |
+| 46 | sexual harassment | The paragraph (b) electronic-communication-disclosed conduct kind now requires typed section 1 electronic-communication evidence and a separate fact that it was disclosed to the complainant. Ordinary communications sent/delivered do not inherit that electronic predicate. See `source/dva-section1-sexual-harassment-electronic-communication-link-2026-12-28.md`. Other sexual-harassment consumer links remain subject to source-first review. |
 | 47 | sheriff | DVA actor model exists; DVA service consumers require source-first review. |
 | 48 | social worker | DVA actor model exists; DVA consumers require source-first review; external registration/designation remains opaque. |
 | 49 | spiritual abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
