@@ -1,4 +1,5 @@
 import DVAActOnly.Minister
+import DVAActOnly.Definitions
 
 namespace DomesticViolenceAct
 
@@ -37,6 +38,24 @@ inductive DVASection19LegalAidRecipient
 
 def dvaSection19LegalAidRecipients : List DVASection19LegalAidRecipient :=
   [ .complainant,.respondent,.personWithDisability,.olderPerson,.child ]
+
+/-- The child-recipient branch in section 19(1)(c), using only the
+DVA's own section 1 age definition. This models the statutory beneficiary
+class in the regulation-making provision; it does not model legal-aid rules
+or any regulation. -/
+structure DVASection19LegalAidChildRecipientFacts where
+  ageInYears : Nat
+  childRecipientCovered : Prop
+
+def DVASection19LegalAidChildRecipientQualifies
+    (f : DVASection19LegalAidChildRecipientFacts) : Prop :=
+  DVASection1Child f.ageInYears ∧ f.childRecipientCovered
+
+theorem dva_s19_1_c_child_recipient_uses_DVA_child_definition
+    (f : DVASection19LegalAidChildRecipientFacts)
+    (h : DVASection19LegalAidChildRecipientQualifies f) :
+    DVASection1Child f.ageInYears :=
+  h.1
 
 structure DVASection19LegalAidProvisionFacts where
   recipientCovered : DVASection19LegalAidRecipient → Prop
@@ -204,5 +223,22 @@ example : ¬ DVASection19LegalAidProvisionCompliant
       consultedLegalAidSouthAfrica := False
       assistsWithApplicationForProtectionOrder := True } := by
   simp [DVASection19LegalAidProvisionCompliant]
+
+example : DVASection19LegalAidChildRecipientQualifies
+    { ageInYears := 17
+      childRecipientCovered := True } := by
+  exact ⟨by change 17 < 18; decide, True.intro⟩
+
+example : ¬ DVASection19LegalAidChildRecipientQualifies
+    { ageInYears := 18
+      childRecipientCovered := True } := by
+  simp [DVASection19LegalAidChildRecipientQualifies,
+    DVASection1Child]
+
+example : ¬ DVASection19LegalAidChildRecipientQualifies
+    { ageInYears := 17
+      childRecipientCovered := False } := by
+  simp [DVASection19LegalAidChildRecipientQualifies,
+    DVASection1Child]
 
 end DomesticViolenceAct
