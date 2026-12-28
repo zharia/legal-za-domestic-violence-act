@@ -4422,3 +4422,16 @@ Initial CI [52348245530](https://github.com/zharia/legal-za-domestic-violence-ac
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
 Initial proof issues (equivalence direction and coercive-behaviour predicate unfolding) corrected in code head `7ac058727db8c9abcb08a15f2a5e642a73c25a00`; exact-head full CI pending. Source: `source/dva-section5-6-interim-order-effect-service-2026-12-28.md`.
+
+
+## DVA sections 5(7)–(8) service-return lifecycle — verification pending
+
+- [x] Compose post-respondent-service clerk notification and service duty.
+- [x] Capture the respondent-service return under its own section 1 capture kind.
+- [x] Capture the complainant-service return under its distinct section 1 capture kind.
+- [x] Bind both captures and both clerk duties to one qualified clerk and repository.
+- [x] Preserve interim-order, warrant and complainant-chosen police-station identity.
+- [x] Add positive, wrong-station and wrong-return-kind regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code head `3760f1ed6d82072855135befa7dc8cd78f4a0dfe`; exact-head CI [52365565604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52365565604) pending. Source: `source/dva-section5-7-8-service-return-lifecycle-2026-12-28.md`.
