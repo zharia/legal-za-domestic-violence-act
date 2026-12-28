@@ -10691,3 +10691,11 @@ Substituted s 15(2), effective 14 April 2023, is modelled as a mandatory costs o
 No cost tariffs, external cost law, regulations or other instruments are imported. Exact-head full CI pending; **not yet accepted**.
 
 Source note: `source/dva-section15-costs-2026-12-28.md`.
+
+## DVA section 16 — appeal and review cross-references — 28 December 2026
+
+Added `DVAActOnly/Section16AppealReviewCrossReference.lean` and integrated it into `DomesticViolenceActCore.lean`. The original s 16 cross-references the Magistrates' Courts Act 1944 and Supreme Court Act 1959; the substituted s 16, effective 14 April 2023, references the Magistrates' Courts Act 1944 and Superior Courts Act 2013. The model versions only those named references and requires the applicable pair to apply to proceedings under the DVA.
+
+No external Act content, definitions, appeal grounds, review tests, procedures or jurisdictional rules are imported. Exact-head full CI pending; **not yet accepted**.
+
+Source note: `source/dva-section16-appeal-review-cross-reference-2026-12-28.md`.
