@@ -36,4 +36,4 @@ Implementation commits:
 - `4a65814a7398f3c4998d7bc85eb7c583f1144044` — complete-set coverage and regressions.
 - `e6f2de79418ed1a37c0ee6a4fbc287dd1ddb1fa6` — Act-only core integration.
 
-Exact-head full CI pending. No fixed DPP count or identity is assumed.
+Exact-head full CI [52336423117](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52336423117) passed at code head `befcc5b9523620a38f61ff8f868eb340129ec4bd`, including executable model inventory. No fixed DPP count or identity is assumed. **Accepted.**
