@@ -33,6 +33,6 @@ The module and core integration are committed on `main`. Exact-head full CI is p
 
 The retained subsection 13(2) requires the regulations contemplated in DVA s 19 to make provision for State financial assistance to either a complainant or respondent who lacks the means to pay fees for any service under the Act.
 
-Added `DVAActOnly/Section13FinancialAssistanceRequirement.lean` and integrated it into the Act-only core. The predicate represents only the requirement imposed by s 13(2): where either statutory party lacks the means to pay fees for a service under the Act, the regulations must provide for State financial assistance. It does not model the regulations, their procedures, fee schedules or any actual assistance decision.
+Added `DVAActOnly/Section13ServiceAndFees.lean` and integrated it into the Act-only core. The model requires the scheme to cover both statutory beneficiary classes and, for any service under the Act with a payable fee and a beneficiary lacking means, requires coverage for the relevant party class. It models the statutory requirement for the regulations to make provision; it does not assert that assistance is automatically paid to every qualifying person, and does not model regulations, procedures or fee schedules.
 
 Positive/negative regressions cover both recipient classes, the lack-means trigger and the required regulatory provision. Exact-head full CI pending.
