@@ -22,4 +22,4 @@ No affidavit contents, prescribed forms, external court tests, or delegated inst
 
 ## Verification
 
-The first full run [52339973503](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339973503) exposed two incorrect conjunction projections in the extraction theorems; the underlying model and examples compiled. The projections were corrected using explicit conjunction decomposition. Corrected code commit: `b430d82dde19be232021bf23a805cbfd4397c193`. Exact-head full CI is pending for the corrected head; acceptance remains pending.
+The first full run [52339973503](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339973503) exposed two incorrect conjunction projections in the extraction theorems; the underlying model and examples compiled. The projections were corrected using explicit conjunction decomposition. Corrected code commit: `b430d82dde19be232021bf23a805cbfd4397c193`. Exact-head full CI [52340314740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340314740) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
