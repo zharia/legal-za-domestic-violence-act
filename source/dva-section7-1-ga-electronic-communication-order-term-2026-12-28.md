@@ -21,7 +21,7 @@ For the electronic branch, the record must carry a typed `DVASection1ElectronicC
 
 ## Regression coverage
 
-Positive examples cover both alternatives. Negative examples reject a term associated with a different protection order and an electronic communication whose identity differs from the communication specified in the order. The electronic branch's typed service/disclosure qualification is evaluated through the section 1 model.
+Positive examples cover both alternatives. Negative examples reject a term associated with a different protection order, an electronic communication whose identity differs from the communication specified in the order, and an electronic representation whose service facts fail the DVA section 1 service definition. The electronic branch's typed service/disclosure qualification is evaluated through the section 1 model.
 
 ## Boundary
 
