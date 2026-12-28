@@ -113,7 +113,7 @@ def DVASection18ActionProhibited
 
 structure DVASection18AuthorisationIdentityLink where
   authorisation : DVASection18AuthorisationFacts
-  prosecutorIdentity : Nat
+  authorisingPersonIdentity : Nat
   dppIdentity : Nat
   designatedSeniorIdentity : Nat
   designationDPPIdentity : Nat
@@ -124,9 +124,9 @@ def DVASection18AuthorisationIdentityLinkedValid
   DVASection18AuthorisationValid f.authorisation ∧
     (match f.authorisation.office with
      | .directorOfPublicProsecutions =>
-         f.prosecutorIdentity = f.dppIdentity
+         f.authorisingPersonIdentity = f.dppIdentity
      | .seniorMemberDesignatedInWritingByDPP =>
-         f.prosecutorIdentity = f.designatedSeniorIdentity ∧
+         f.authorisingPersonIdentity = f.designatedSeniorIdentity ∧
            f.dppIdentity = f.designationDPPIdentity ∧
            f.designatedSeniorIdentity = f.designationSeniorIdentity)
 
@@ -163,20 +163,20 @@ def DVASection18DecisionPermittedWeaponThreatOnly
         action = .withdrawCharge))) ∨
     ∃ a, authorisation = some a ∧ DVASection18AuthorisationValid a
 
-theorem dva_s18_1_dpp_route_binds_same_prosecutor
+theorem dva_s18_1_dpp_route_binds_authorising_identity
     (f : DVASection18AuthorisationIdentityLink)
     (h : DVASection18AuthorisationIdentityLinkedValid f)
     (hOffice : f.authorisation.office =
       .directorOfPublicProsecutions) :
-    f.prosecutorIdentity = f.dppIdentity := by
+    f.authorisingPersonIdentity = f.dppIdentity := by
   simpa [DVASection18AuthorisationIdentityLinkedValid,hOffice] using h.2
 
-theorem dva_s18_1_senior_route_binds_same_member_and_dpp
+theorem dva_s18_1_senior_route_binds_authorising_identity_and_dpp
     (f : DVASection18AuthorisationIdentityLink)
     (h : DVASection18AuthorisationIdentityLinkedValid f)
     (hOffice : f.authorisation.office =
       .seniorMemberDesignatedInWritingByDPP) :
-    f.prosecutorIdentity = f.designatedSeniorIdentity ∧
+    f.authorisingPersonIdentity = f.designatedSeniorIdentity ∧
       f.dppIdentity = f.designationDPPIdentity ∧
       f.designatedSeniorIdentity = f.designationSeniorIdentity := by
   simpa [DVASection18AuthorisationIdentityLinkedValid,hOffice] using h.2
@@ -402,7 +402,7 @@ example : DVASection18AuthorisationIdentityLinkedValid
         office := .directorOfPublicProsecutions
         generalOrSpecificCaseAuthority := True
         writtenDesignationByDPP := False }
-      prosecutorIdentity := 3
+      authorisingPersonIdentity := 3
       dppIdentity := 3
       designatedSeniorIdentity := 0
       designationDPPIdentity := 0
@@ -415,7 +415,7 @@ example : ¬ DVASection18AuthorisationIdentityLinkedValid
         office := .directorOfPublicProsecutions
         generalOrSpecificCaseAuthority := True
         writtenDesignationByDPP := False }
-      prosecutorIdentity := 3
+      authorisingPersonIdentity := 3
       dppIdentity := 4
       designatedSeniorIdentity := 0
       designationDPPIdentity := 0
@@ -429,7 +429,7 @@ example : DVASection18AuthorisationIdentityLinkedValid
         office := .seniorMemberDesignatedInWritingByDPP
         generalOrSpecificCaseAuthority := True
         writtenDesignationByDPP := True }
-      prosecutorIdentity := 8
+      authorisingPersonIdentity := 8
       dppIdentity := 3
       designatedSeniorIdentity := 8
       designationDPPIdentity := 3
@@ -442,7 +442,7 @@ example : ¬ DVASection18AuthorisationIdentityLinkedValid
         office := .seniorMemberDesignatedInWritingByDPP
         generalOrSpecificCaseAuthority := True
         writtenDesignationByDPP := True }
-      prosecutorIdentity := 8
+      authorisingPersonIdentity := 8
       dppIdentity := 3
       designatedSeniorIdentity := 8
       designationDPPIdentity := 3
@@ -455,7 +455,7 @@ example : ¬ DVASection18AuthorisationIdentityLinkedValid
         office := .seniorMemberDesignatedInWritingByDPP
         generalOrSpecificCaseAuthority := True
         writtenDesignationByDPP := True }
-      prosecutorIdentity := 8
+      authorisingPersonIdentity := 8
       dppIdentity := 3
       designatedSeniorIdentity := 8
       designationDPPIdentity := 4
@@ -471,7 +471,7 @@ private def s18DppAuthorisationFixture : DVASection18AuthorisationFacts :=
 private def s18DppAuthorisationIdentityFixture :
     DVASection18AuthorisationIdentityLink :=
   { authorisation := s18DppAuthorisationFixture
-    prosecutorIdentity := 3
+    authorisingPersonIdentity := 3
     dppIdentity := 3
     designatedSeniorIdentity := 0
     designationDPPIdentity := 0
