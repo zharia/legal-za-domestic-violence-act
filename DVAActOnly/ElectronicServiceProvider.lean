@@ -82,7 +82,8 @@ example : DVASection1ElectronicCommunicationsServiceProviderQualifies
       exemptedFromChapter3LicensingToProvideService := False
       serviceFacts := providerServiceFixture 10 True False False } := by
   simp [DVASection1ElectronicCommunicationsServiceProviderQualifies,
-    providerServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
+    providerServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1ElectronicCommunicationsServiceProviderQualifies
     { providerIdentity := 2
@@ -92,7 +93,8 @@ example : DVASection1ElectronicCommunicationsServiceProviderQualifies
       exemptedFromChapter3LicensingToProvideService := True
       serviceFacts := providerServiceFixture 11 True False False } := by
   simp [DVASection1ElectronicCommunicationsServiceProviderQualifies,
-    providerServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
+    providerServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationsServiceProviderQualifies
     { providerIdentity := 3
@@ -102,7 +104,8 @@ example : ¬ DVASection1ElectronicCommunicationsServiceProviderQualifies
       exemptedFromChapter3LicensingToProvideService := False
       serviceFacts := providerServiceFixture 12 True False False } := by
   simp [DVASection1ElectronicCommunicationsServiceProviderQualifies,
-    providerServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
+    providerServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationsServiceProviderQualifies
     { providerIdentity := 4
@@ -112,6 +115,7 @@ example : ¬ DVASection1ElectronicCommunicationsServiceProviderQualifies
       exemptedFromChapter3LicensingToProvideService := True
       serviceFacts := providerServiceFixture 13 False False False } := by
   simp [DVASection1ElectronicCommunicationsServiceProviderQualifies,
-    providerServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
+    providerServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 end DomesticViolenceAct
