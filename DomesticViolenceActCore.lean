@@ -215,6 +215,27 @@ theorem act_only_core_s1_disclosure_link_requires_DVA_network_and_same_communica
       DVASection1DisclosureCapability canBeViewed canBeCopied canBeDownloaded :=
   dva_s1_disclosure_link_requires_same_communication_and_qualifying_network f h hRoute
 
+theorem act_only_core_s5b_directed_particulars_require_DVA_provider
+    (f : DVASection5BDirectedParticularsFacts)
+    (h : DVASection5BDirectedParticularsQualify f) :
+    DVASection1ElectronicCommunicationsServiceProviderQualifies
+      f.directedProviderFacts :=
+  dva_s5b_particulars_require_DVA_service_provider f h
+
+theorem act_only_core_s5b_origin_number_binds_assigned_person
+    (f : DVASection5BDirectedParticularsFacts)
+    (h : DVASection5BDirectedParticularsQualify f) :
+    f.originatingIdentityNumber.role = .origin ∧
+    f.assignedPerson.assignedTechnicalIdentityLabel =
+      f.originatingIdentityNumber.technicalIdentificationLabel :=
+  dva_s5b_particulars_bind_origin_number_to_assigned_person f h
+
+theorem act_only_core_s5b_complainant_number_is_destination
+    (f : DVASection5BDirectedParticularsFacts)
+    (h : DVASection5BDirectedParticularsQualify f) :
+    f.complainantIdentityNumber.technicalIdentityNumber.role = .destination :=
+  dva_s5b_particulars_require_complainant_destination_number f h
+
 theorem act_only_core_s1_director_general_office :
     dvaSection1DirectorGeneralOffice =
       .justiceAndConstitutionalDevelopment :=
