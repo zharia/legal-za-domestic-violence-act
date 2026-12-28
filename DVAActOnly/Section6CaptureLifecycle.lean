@@ -404,7 +404,7 @@ def DVASection6HearingEvidenceRecordLinked
   | .notApplicableUnderSection6_1 => True
   | .respondentAbsentUnderSection6_1A
   | .respondentAppearsAndOpposesUnderSection6_2 =>
-      (furtherEvidenceAdduced := f.furtherEvidenceAdduced) →
+      f.furtherEvidenceAdduced →
         (f.furtherEvidenceDirected ∧
           f.furtherEvidenceConsidered ∧
           f.furtherEvidenceFormsPartOfProceedingsRecord)
