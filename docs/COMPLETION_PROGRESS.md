@@ -10793,3 +10793,10 @@ Source: `source/dva-section4-1-b-lodgement-jurisdiction-link-2026-12-28.md`. Ini
 Added `DVASection4ClerkSubmissionApplicationLinked` to compose the existing s 4(7)(b) immediate-submission duty with the s 4(1)(b) application lodgement and s 12 jurisdiction link. The submission is bound to the same application identity and destination court, requires the statutory referral trigger, and includes every supporting affidavit recorded with the application. Positive immediate submission/all-affidavits and negative wrong-application/wrong-court regressions are included.
 
 Source: `source/dva-section4-7-b-clerk-submission-application-link-2026-12-28.md`. Initial CI [52341654319](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341654319) caught an incorrect projection of the conditional submission duty; corrected by extracting the implication explicitly. Corrected code commit `b93c7e1ac3cde9ae74f0daebc8580ffaaae99084`; exact-head full CI [52341921383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341921383) passed, including executable model inventory. **Accepted.**
+
+
+## DVA section 4(7)(a) — application and attachment capture — 28 December 2026
+
+Added and integrated `DVASection4CaptureLifecycleCompliant`. The model binds capture of the s 4(1)(b) application, each supporting affidavit and each opaque prescribed-information item to the same DVA-defined clerk and integrated electronic repository. It correlates attachment identities, retains the s 4(6) affidavit knowledge condition, requires an explicit inventory-completeness evidence predicate and rejects duplicate identities across the document set. Positive and negative regressions cover the complete capture set, duplicate application identity and repository mismatch. No prescribed content or directive content is imported.
+
+Source: `source/dva-section4-7-a-capture-lifecycle-2026-12-28.md`. Integrated code head `d944b35071f702f36e0c479d276d561647c7c6ec`; exact-head full CI pending. **Not yet accepted.**
