@@ -150,7 +150,7 @@ theorem dva_s4_7_b_submission_is_immediate_and_includes_supporting_affidavits
     (∀ affidavit,
       affidavit ∈ f.submissionFacts.supportingAffidavitIdentities →
         affidavit ∈ f.submissionFacts.submittedSupportingAffidavitIdentities) :=
-  h.2.1.2 h.2.2.1
+  h.2.1.2.2 h.2.2.1
 
 /-!
 # DVA section 4(5): consideration outside ordinary court hours
