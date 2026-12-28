@@ -40,20 +40,44 @@ def dvaSection12JurisdictionBases : List DVASection12JurisdictionBasis :=
   , .causeOfAction ]
 
 structure DVASection12JurisdictionFacts where
+  jurisdictionDateYYYYMMDD : Nat
   courtFacts : DVASection1CourtFacts
   connectingBasisMatchesCourtArea :
     DVASection12JurisdictionBasis → Prop
   complainantResidenceDurationDays : Nat
   respondentResidenceDurationDays : Nat
 
+/-- Study is admitted as a territorial connection only under the substituted
+s 12(1), operative from 14 April 2023. The other listed connections and the
+cause-of-action alternative are preserved in both text versions. -/
+def DVASection12BasisAllowed
+    (dateYYYYMMDD : Nat) (basis : DVASection12JurisdictionBasis) : Prop :=
+  match basis with
+  | .complainantStudy | .respondentStudy => dateYYYYMMDD ≥ 20230414
+  | _ => True
+
+/-- The no-specific-minimum-period rule originally applied to s 12(1)(a)
+only; substituted s 12(2) extends it to both party-connection paragraphs
+(a) and (b). -/
+def DVASection12NoMinimumResidencePeriodApplies
+    (dateYYYYMMDD : Nat) (party : DVASection12JurisdictionBasis) : Prop :=
+  (dateYYYYMMDD < 20230414 ∧
+      (party = .complainantPermanentResidence ∨
+        party = .complainantTemporaryResidence)) ∨
+    (dateYYYYMMDD ≥ 20230414 ∧
+      (party = .complainantPermanentResidence ∨
+        party = .complainantTemporaryResidence ∨
+        party = .respondentPermanentResidence ∨
+        party = .respondentTemporaryResidence))
+
 /-- A DVA-defined court has section 12 jurisdiction where its area matches
-at least one of the complainant's five, respondent's five, or cause-of-action
-connecting factors. Residence duration is intentionally not a jurisdiction
-gate under substituted subsection (2). -/
+at least one connection allowed by the applicable text version. Residence
+duration is not a threshold for the connections to which s 12(2) applies. -/
 def DVASection12CourtHasJurisdiction
     (f : DVASection12JurisdictionFacts) : Prop :=
   DVASection1CourtQualifies f.courtFacts ∧
-    ∃ basis, f.connectingBasisMatchesCourtArea basis
+    ∃ basis, f.connectingBasisMatchesCourtArea basis ∧
+      DVASection12BasisAllowed f.jurisdictionDateYYYYMMDD basis
 
 theorem dva_s12_has_eleven_jurisdiction_bases :
     dvaSection12JurisdictionBases.length = 11 := by decide
@@ -109,11 +133,41 @@ private def s12Court : DVASection1CourtFacts :=
 
 private def s12ComplainantTemporaryResidence :
     DVASection12JurisdictionFacts :=
-  { courtFacts := s12Court
+  { jurisdictionDateYYYYMMDD := 20230414
+    courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis =>
       basis = .complainantTemporaryResidence
     complainantResidenceDurationDays := 0
     respondentResidenceDurationDays := 0 }
+
+private def s12StudyConnection (date : Nat) : DVASection12JurisdictionFacts :=
+  { jurisdictionDateYYYYMMDD := date
+    courtFacts := s12Court
+    connectingBasisMatchesCourtArea := fun basis => basis = .complainantStudy
+    complainantResidenceDurationDays := 0
+    respondentResidenceDurationDays := 0 }
+
+example : ¬ DVASection12CourtHasJurisdiction (s12StudyConnection 20230413) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12StudyConnection,s12Court,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
+
+example : DVASection12CourtHasJurisdiction (s12StudyConnection 20230414) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12StudyConnection,s12Court,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
+
+example : DVASection12NoMinimumResidencePeriodApplies
+    20230413 .complainantTemporaryResidence := by
+  simp [DVASection12NoMinimumResidencePeriodApplies]
+
+example : ¬ DVASection12NoMinimumResidencePeriodApplies
+    20230413 .respondentTemporaryResidence := by
+  simp [DVASection12NoMinimumResidencePeriodApplies]
+
+example : DVASection12NoMinimumResidencePeriodApplies
+    20230414 .respondentTemporaryResidence := by
+  simp [DVASection12NoMinimumResidencePeriodApplies]
 
 example : DVASection12CourtHasJurisdiction
     s12ComplainantTemporaryResidence := by
