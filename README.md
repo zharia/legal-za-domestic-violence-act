@@ -16,7 +16,7 @@ The two electronic-threat routes in the DVA intimidation definition now require 
 
 Updated the paragraph (d) positive and negative fixtures and added a projection theorem for typed evidence. Detailed audit: [intimidation electronic communication link](source/dva-section1-intimidation-electronic-communication-link-2026-12-28.md).
 
-**Verification:** exact-head CI is pending. The earlier sexual-harassment electronic disclosure change exposed projection regressions in pre-existing theorem proofs; these are being corrected and will be reported separately, not hidden behind the new implementation.
+**Verification:** the intimidation typed-evidence predicate, paragraph (d) regressions and projection theorem passed exact-head full CI [52277751662](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277751662). The core-level projection theorem was subsequently added in `c49dc3a`; exact-head verification for that follow-on commit is pending.
 
 ### Latest execution increment — sexual-harassment electronic disclosure link (28 December 2026)
 
