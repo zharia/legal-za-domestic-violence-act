@@ -4734,3 +4734,20 @@ Audit record: `source/a5-act-only-definition-consumer-audit-2026-12-28.md`. The 
 - [ ] Continue the remaining s 4A lifecycle and the wider A5 source/version audit.
 
 Source: `source/dva-section4a-1-application-window-routes-2026-12-29.md`.
+
+
+## Section 4A lifecycle progress — 29 December 2026
+
+- [x] s 4A(1): three application-window routes formalised, integrated and exact-head CI accepted (run 52408473640).
+- [x] s 4A(3): optional affidavit packet, same-application identity and affiant-knowledge condition formalised and integrated.
+- [ ] s 4A(3) exact-head CI for the current integration.
+- [ ] s 4A(5) prompt consideration/additional evidence and record inclusion.
+- [ ] s 4A(6) notice threshold/discretionary issuance continuity.
+- [ ] s 4A(7) notice terms, assignment, period/conditions and conditional execution powers.
+- [ ] s 4A(8) service/confidential annexure.
+- [ ] s 4A(9)(a) notification and certified-copy lifecycle; reconcile existing (b) capture.
+- [ ] s 4A(10) execution and same-member continuity.
+- [ ] s 4A(11) expiry report and submitter/delegation evidence.
+- [ ] s 4A(12) National Commissioner / Director-General consultation duty.
+
+Sources: `source/dva-section4a-1-application-window-routes-2026-12-29.md`; `source/dva-section4a-3-supporting-affidavits-2026-12-29.md`.
