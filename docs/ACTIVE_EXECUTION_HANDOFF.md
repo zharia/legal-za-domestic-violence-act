@@ -2184,3 +2184,12 @@ The s 6(2A)(a) no-show extension is now composed with the s 5(9) interim-order d
 ## Current continuation — DVA section 6(2B)(a)–(b), no-interim-order party continuity
 
 The s 6(2B) s 5(4) no-interim return-date disposition is now composed with the DVA section 1 respondent/domestic-violence evidence link. No-show complainant/respondent identities are bound to the same application/evidence parties. The new-date route retains the oral-evidence hearing and both-party notification; discharge remains a distinct alternative without the new-date notice duty. Positive new-date/discharge and negative party-identity regressions are included. Code commit `53d4820f187bd671c98db5e3212957fe3370737c`; exact-head full CI pending. Source: `source/dva-section6-2b-no-interim-disposition-party-link-2026-12-28.md`.
+
+
+## Current continuation — DVA section 6(2A)(b), extended-date discharge continuity
+
+The discretionary discharge is now composed with the s 6(2A)(a) extension lifecycle. The discharged order is bound to the same extended interim order, and the absent complainant is bound to the same s 5 application complainant. Positive and negative order/complainant regressions are included. Initial theorem projection errors were corrected in code head `d42df4a392aa113498a682c625d9f05ccc598aea`; exact-head CI [52388708317](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52388708317) pending. Source: `source/dva-section6-2a-b-extended-date-discharge-identity-link-2026-12-28.md`.
+
+## Current continuation — DVA section 6(2B), new-date notice theorem correction
+
+The s 6(2B) no-interim disposition remains linked to the same DVA application complainant/respondent. The new-date notice theorem now projects the prior s 5(1) evidence-consideration conjunct before deriving the date, hearing and both-party notification conditions. Corrected code head `25cf59aa59a1a1abdd75cbded9230ee87485b6ed`; exact-head CI [52388783825](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52388783825) pending. Source: `source/dva-section6-2b-no-interim-disposition-party-link-2026-12-28.md`.
