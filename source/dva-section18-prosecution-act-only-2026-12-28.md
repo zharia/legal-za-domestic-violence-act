@@ -44,7 +44,7 @@ The external NPA Act's office definitions, appointment regime and designation ru
 
 Positive and negative examples cover the s 17(1)(a) route, the other-offence aggravator gate, complainant weapon threat with a DVA-qualified residual weapon, rejection of an unqualified weapon, the senior-member written-designation requirement, and continuation of a prosecution outside the refusal/withdrawal prohibition.
 
-Further regression work remains to add explicit related-person identity mismatch and both U-096 alternative witnesses.
+Regression coverage now also includes a related-person weapon-threat route with same-complainant identity, rejection of a substituted complainant identity, and concrete U-096 witnesses showing that the broad and weapon-threat-only readings differ for the s 17(1)(a) route but converge on the weapon-threat branch. DPP identity continuity has a positive and negative regression. The remaining gap is the full exact-head CI gate.
 
 ## Source reconciliation
 
