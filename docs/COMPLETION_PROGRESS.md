@@ -10856,3 +10856,10 @@ Source: `source/dva-section5-6-interim-order-effect-service-2026-12-28.md`. Init
 Added `DVASection5ServiceReturnLifecycleCompliant` to compose the existing post-respondent-service clerk duty and post-complainant-service forwarding duty with the two distinct section 1 capture kinds. Both return records and both clerk duties are bound to one DVA-defined clerk; both captured returns use one qualified repository. Interim-order, warrant and complainant-chosen police-station identities are continuous across service and forwarding. Regressions cover the positive lifecycle, wrong police-station destination and wrong complainant-return capture kind.
 
 Source: `source/dva-section5-7-8-service-return-lifecycle-2026-12-28.md`. Initial inventory [52365565604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52365565604) exposed dependent-elimination failures in theorem projections; corrected in code head `33f378170d98963102c1dc8e4f5e3258acaf56b5`. Exact-head full CI [52365902561](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52365902561) passed, including executable model inventory. **Accepted.**
+
+
+## DVA section 5(9) — interim order duration until competent set-aside — 28 December 2026
+
+Added `DVASection5InterimOrderDurationQualifies`, composed with the s 5(6) service-effect rule. The same issued order must be served with notice of its existence and content before becoming effective; it remains in force exactly while effective and not set aside by a competent court. Set-aside identity is bound to the same order. Positive/negative regressions cover continuing force, mismatched set-aside identity, and cessation after set-aside. External court competence tests remain opaque.
+
+Source: `source/dva-section5-9-interim-order-duration-2026-12-28.md`. Exact-head full CI [52366391664](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52366391664) queued; **not yet accepted**.
