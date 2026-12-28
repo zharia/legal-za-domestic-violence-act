@@ -10297,3 +10297,8 @@ The DVA-only model preserves the strict age threshold (older than 18), the child
 ## DVA s 1(1) clerk of the court — integrated and CI-accepted — 28 December 2026
 
 Added `DVAActOnly/ClerkOfCourt.lean`. It preserves the clerk and expressly included assistant-clerk roles; both require appointment under the section 13 provision named by the DVA. The appointment qualification remains opaque and no Magistrates' Courts Act content is imported. Exact-head full CI [52194164712](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52194164712) passed at `6e4b4d21a0edc1b846e3a224acc496e3cb9d15f8`. A fresh DVA-only consumer identity-link audit remains outstanding.
+
+
+## DVA s 1(1) court — three amendment text states modelled — 28 December 2026
+
+The DVA-only model now distinguishes original Act 116/1998, Act 31/2008 Schedule 1 item 1 and Act 14/2021 s 2. It preserves the original Magistrates' Courts Act court OR family-court alternatives; the 2008 amendment's district-magistrates'-court-only restriction; and the 2021 citation-only deletion with no further substantive change. External court classification remains opaque. Exact-head CI for the amendment-aware replacement is pending; an earlier, simpler current-text-only version passed CI but does not verify this new version model.
