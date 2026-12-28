@@ -1751,6 +1751,21 @@ theorem act_only_core_s11_attendance_limits_support_persons
     f.complainantSupportPersonsPresent ≤ 3 :=
   dva_s11_support_for_complainant_is_limited_to_three f h hSupport
 
+theorem act_only_core_s11_1_respondent_support_attendance_is_capped
+    (f : DVASection11AttendanceFacts)
+    (h : DVASection11AttendanceCompliant f)
+    (hParty : f.attendanceClass = .supportPersonForRespondent) :
+    f.respondentSupportPersonsPresent ≤ 3 :=
+  dva_s11_support_for_respondent_is_limited_to_three f h hParty
+
+theorem act_only_core_s11_1_court_exclusion_requires_DVA_court_and_interests
+    (f : DVASection11AttendanceFacts)
+    (h : DVASection11AttendanceCompliant f)
+    (hExcluded : f.courtExcludesPersonFromPart) :
+    f.courtSatisfiedExclusionInInterestsOfJustice ∧
+      DVASection1CourtQualifies f.courtFacts :=
+  dva_s11_exclusion_requires_interests_of_justice f h hExcluded
+
 theorem act_only_core_s11_publication_prohibits_direct_or_indirect_party_identification
     (f : DVASection11IdentityPublicationFacts)
     (h : DVASection11IdentityPublicationCompliant f)
