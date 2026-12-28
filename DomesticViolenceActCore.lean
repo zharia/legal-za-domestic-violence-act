@@ -1906,4 +1906,25 @@ theorem act_only_core_s16_appeal_review_cross_references_apply_by_version
       source ∈ f.externalAppealReviewSourcesApplied :=
   dva_s16_cross_references_apply_to_DVA_proceedings f h hProceedings
 
+
+theorem act_only_core_s17_1_b_offence_is_section11_2_a_publication_breach
+    (version : DVASection17TextVersion)
+    (f : DVASection17Subsection1Facts)
+    (h : DVASection17Subsection1OffenceCommitted version f)
+    (hParagraph : f.paragraph = .paragraphB) :
+    f.identityPublicationFacts.publicationOccurs ∧
+      ¬ DVASection11IdentityPublicationCompliant f.identityPublicationFacts :=
+  dva_s17_1_b_requires_section11_2_a_publication_breach f h hParagraph
+
+theorem act_only_core_s17_1_c_offence_requires_valid_section11_2_b_direction_and_failure
+    (version : DVASection17TextVersion)
+    (f : DVASection17Subsection1Facts)
+    (h : DVASection17Subsection1OffenceCommitted version f)
+    (hParagraph : f.paragraph = .paragraphC) :
+    DVASection11CourtPublicationDirectionCompliant f.section11DirectionFacts ∧
+      DVASection11PublicationDirectionApplies f.section11DirectionFacts ∧
+      f.failureToComplyWithSection11_2_bDirection :=
+  dva_s17_1_c_requires_valid_section11_2_b_direction_and_noncompliance
+    f h hParagraph
+
 end DomesticViolenceAct
