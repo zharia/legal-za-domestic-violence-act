@@ -230,7 +230,7 @@ example : ¬ DVASection18ProtectedProsecutionQualifies
       complainantIdentity := 1
       offenceAgainstPersonInDomesticRelationship := True
       aggravating := s18NoAggravators } := by
-  simp [DVASection18ProtectedProsecutionQualifies,
+  simp [DVASection18ProtectedProsecutionQualifies,s18NoAggravators,
     DVASection18RelatedPersonTargetsQualified,
     DVASection18WeaponThreatDefinitionLinked,
     DVASection18WeaponThreatEvidenceQualified,
@@ -242,7 +242,7 @@ example : DVASection18ProtectedProsecutionQualifies
       offenceAgainstPersonInDomesticRelationship := True
       aggravating := { s18NoAggravators with
         grievousBodilyHarmInflictedOnComplainant := True } } := by
-  simp [DVASection18ProtectedProsecutionQualifies,
+  simp [DVASection18ProtectedProsecutionQualifies,s18NoAggravators,
     DVASection18RelatedPersonTargetsQualified,
     DVASection18WeaponThreatDefinitionLinked,
     DVASection18WeaponThreatEvidenceQualified,
@@ -258,7 +258,7 @@ example : DVASection18ProtectedProsecutionQualifies
           weaponIdentity := 77
           weaponClass := .otherObject
           likelyToInflictDangerousWoundIfUsedToCommitAssault := True } } } := by
-  simp [DVASection18ProtectedProsecutionQualifies,
+  simp [DVASection18ProtectedProsecutionQualifies,s18NoAggravators,
     DVASection18RelatedPersonTargetsQualified,
     DVASection18WeaponThreatDefinitionLinked,
     DVASection18WeaponThreatEvidenceQualified,
@@ -276,7 +276,7 @@ example : ¬ DVASection18ProtectedProsecutionQualifies
           weaponClass := .otherObject
           likelyToInflictDangerousWoundIfUsedToCommitAssault := False
           likelyToInflictGrievousBodilyHarmIfUsedToCommitAssault := False } } } := by
-  simp [DVASection18ProtectedProsecutionQualifies,
+  simp [DVASection18ProtectedProsecutionQualifies,s18NoAggravators,
     DVASection18RelatedPersonTargetsQualified,
     DVASection18WeaponThreatDefinitionLinked,
     DVASection18WeaponThreatEvidenceQualified,
