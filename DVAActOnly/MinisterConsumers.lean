@@ -180,6 +180,53 @@ theorem dva_s18_2_preserves_consultation_sequence_and_outputs
     f.policyDirectivesIssued :=
   ⟨h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2⟩
 
+/-! ## Section 18(2): complete DPP consultation coverage
+
+The identities of the Directors of Public Prosecutions are external to the
+DVA and remain an opaque, source-evidenced set. No names or fixed count are
+invented. The DVA duty is represented as consultation with every member of
+the complete required set, after the Minister consultation.
+-/
+
+structure DVASection18DPPConsultationCoverage where
+  requiredDPPIdentities : List Nat
+  consultedDPPIdentities : List Nat
+  requiredDPPSetComplete : Prop
+
+def DVASection18DPPConsultationCoverageComplete
+    (f : DVASection18DPPConsultationCoverage) : Prop :=
+  f.requiredDPPSetComplete ∧
+  f.requiredDPPIdentities ≠ [] ∧
+  ∀ dppIdentity, dppIdentity ∈ f.requiredDPPIdentities →
+    dppIdentity ∈ f.consultedDPPIdentities
+
+structure DVASection18CompleteConsultationFacts where
+  consultationFacts : DVASection18MinisterConsultationFacts
+  dppCoverage : DVASection18DPPConsultationCoverage
+  ministerConsultedBeforeDirectorsOfPublicProsecutions : Prop
+
+def DVASection18CompleteConsultationQualifies
+    (f : DVASection18CompleteConsultationFacts) : Prop :=
+  DVASection18MinisterConsultationQualifies f.consultationFacts ∧
+  f.ministerConsultedBeforeDirectorsOfPublicProsecutions ∧
+  DVASection18DPPConsultationCoverageComplete f.dppCoverage
+
+theorem dva_s18_2_requires_complete_dpp_consultation_coverage
+    (f : DVASection18CompleteConsultationFacts)
+    (h : DVASection18CompleteConsultationQualifies f) :
+    DVASection18DPPConsultationCoverageComplete f.dppCoverage :=
+  h.2.2
+
+theorem dva_s18_2_requires_every_dpp_in_complete_set_to_be_consulted
+    (f : DVASection18CompleteConsultationFacts)
+    (h : DVASection18CompleteConsultationQualifies f)
+    (dppIdentity : Nat)
+    (hRequired : dppIdentity ∈ f.dppCoverage.requiredDPPIdentities) :
+    dppIdentity ∈ f.dppCoverage.consultedDPPIdentities :=
+  (dva_s18_2_requires_complete_dpp_consultation_coverage f h).2.2
+    dppIdentity hRequired
+
+
 /-! ## Section 19(1): discretionary regulation-making power
 
 This is only the DVA's conferral of a discretionary power on the defined
@@ -362,6 +409,23 @@ private def ministerConsumerS18Fixture :
     prosecutionPolicyDetermined := True
     policyDirectivesIssued := True }
 
+private def ministerConsumerS18CompleteFixture :
+    DVASection18CompleteConsultationFacts :=
+  { consultationFacts := ministerConsumerS18Fixture
+    dppCoverage :=
+      { requiredDPPIdentities := [10,11]
+        consultedDPPIdentities := [10,11,12]
+        requiredDPPSetComplete := True }
+    ministerConsultedBeforeDirectorsOfPublicProsecutions := True }
+
+private def ministerConsumerS18IncompleteCoverageFixture :
+    DVASection18CompleteConsultationFacts :=
+  { ministerConsumerS18CompleteFixture with
+    dppCoverage :=
+      { requiredDPPIdentities := [10,11]
+        consultedDPPIdentities := [10]
+        requiredDPPSetComplete := True } }
+
 private def ministerConsumerS19Fixture :
     DVASection19MinisterPowerFacts :=
   { ministerFacts := ministerConsumerMinister 5
@@ -443,6 +507,23 @@ example : ¬ DVASection18MinisterConsultationQualifies
       directorsOfPublicProsecutionsConsulted := False } := by
   simp [DVASection18MinisterConsultationQualifies,
     DVASection1MinisterQualifies,ministerConsumerS18Fixture,
+    ministerConsumerMinister]
+
+example : DVASection18CompleteConsultationQualifies
+    ministerConsumerS18CompleteFixture := by
+  simp [DVASection18CompleteConsultationQualifies,
+    DVASection18MinisterConsultationQualifies,
+    DVASection18DPPConsultationCoverageComplete,
+    DVASection1MinisterQualifies,ministerConsumerS18CompleteFixture,
+    ministerConsumerS18Fixture,ministerConsumerMinister]
+
+example : ¬ DVASection18CompleteConsultationQualifies
+    ministerConsumerS18IncompleteCoverageFixture := by
+  simp [DVASection18CompleteConsultationQualifies,
+    DVASection18MinisterConsultationQualifies,
+    DVASection18DPPConsultationCoverageComplete,
+    DVASection1MinisterQualifies,ministerConsumerS18IncompleteCoverageFixture,
+    ministerConsumerS18CompleteFixture,ministerConsumerS18Fixture,
     ministerConsumerMinister]
 
 example : DVASection19MinisterMayExerciseRegulationPower
