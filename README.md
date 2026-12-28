@@ -3224,3 +3224,7 @@ The DVA-defined office is formalised as Director-General: Justice and Constituti
 The three DVA s 1 disclosure routes are now typed and integrated with electronic communication and the harassment electronic-communication evidence path. Direct sending is not burdened with storage-access conditions; storage and link routes require view, copy or download capability. Communication identity is carried through the disclosure and harassment records. Exact-head full CI [52207852636](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52207852636) passed at ca60921eb374567290c5c7744e974b1c20bc501c.
 
 The DVA's singular “electronic communication network” condition in the service definition remains separate from the plural “electronic communications network” definition used by the disclosure storage/link routes. The latter routes now consume the DVA-defined network model. No same-network identity condition is imposed without textual support. This DVA-text audit remains open.
+
+### Current Act-only increment — section 18B(2) minimum topics and child definition
+
+The DVA's eight mandatory minimum subject-matter categories for departmental directives are now represented as statutory requirements. The three categories expressly involving children consume the DVA's own under-18 definition. This models the Act's command only; actual directives and their content remain excluded. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI pending.
