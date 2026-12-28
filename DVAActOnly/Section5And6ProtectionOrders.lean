@@ -438,7 +438,9 @@ theorem dva_s6_7_order_ceases_to_remain_in_force_after_set_aside
   exact ((h.2.2.2.2.1).mp hInForce) hSetAside
 
 structure DVASection6CrossExaminationRestrictionFacts where
+  complainantIdentity : Nat
   respondentIdentity : Nat
+  requestingPartyIdentity : Option Nat
   externalSections51A51CApply : Prop
   initiator : DVASection6CrossExaminationRestrictionInitiator
   respondentHasLegalRepresentative : Prop
@@ -454,9 +456,11 @@ def DVASection6CrossExaminationRestrictionPermitted
   ¬ f.respondentHasLegalRepresentative ∧
   f.interestsOfJustice ∧
   match f.initiator with
-  | .courtOwnAccord => True
-  | .complainantRequest => True
+  | .courtOwnAccord => f.requestingPartyIdentity = none
+  | .complainantRequest =>
+      f.requestingPartyIdentity = some f.complainantIdentity
   | .domesticRelationshipWitnessRequest witnessRelationshipFacts =>
+      f.requestingPartyIdentity = some witnessRelationshipFacts.complainantIdentity ∧
       witnessRelationshipFacts.respondentIdentity = f.respondentIdentity ∧
       DVASection1DomesticRelationshipEstablished witnessRelationshipFacts
 
@@ -498,7 +502,9 @@ private def s6DomesticRelationshipWitnessFacts :
     sharedOrFormerlySharedResidence := False }
 
 example : DVASection6CrossExaminationRestrictionPermitted
-    { respondentIdentity := 10
+    { complainantIdentity := 20
+      respondentIdentity := 10
+      requestingPartyIdentity := some 30
       externalSections51A51CApply := False
       initiator := .domesticRelationshipWitnessRequest s6DomesticRelationshipWitnessFacts
       respondentHasLegalRepresentative := False
@@ -512,7 +518,53 @@ example : DVASection6CrossExaminationRestrictionPermitted
     DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection6CrossExaminationRestrictionPermitted
-    { respondentIdentity := 11
+    { complainantIdentity := 20
+      respondentIdentity := 11
+      requestingPartyIdentity := some 30
+      externalSections51A51CApply := False
+      initiator := .domesticRelationshipWitnessRequest s6DomesticRelationshipWitnessFacts
+      respondentHasLegalRepresentative := False
+      interestsOfJustice := True
+      courtOrdersRestriction := True
+      respondentDirectCrossExaminationPermitted := False
+      respondentMustPutQuestionsToCourt := True
+      courtRepeatsQuestionAccurately := True } := by
+  simp [DVASection6CrossExaminationRestrictionPermitted,
+    s6DomesticRelationshipWitnessFacts,
+    DVASection1DomesticRelationshipEstablished]
+
+example : DVASection6CrossExaminationRestrictionPermitted
+    { complainantIdentity := 20
+      respondentIdentity := 10
+      requestingPartyIdentity := some 20
+      externalSections51A51CApply := False
+      initiator := .complainantRequest
+      respondentHasLegalRepresentative := False
+      interestsOfJustice := True
+      courtOrdersRestriction := True
+      respondentDirectCrossExaminationPermitted := False
+      respondentMustPutQuestionsToCourt := True
+      courtRepeatsQuestionAccurately := True } := by
+  simp [DVASection6CrossExaminationRestrictionPermitted]
+
+example : ¬ DVASection6CrossExaminationRestrictionPermitted
+    { complainantIdentity := 20
+      respondentIdentity := 10
+      requestingPartyIdentity := some 21
+      externalSections51A51CApply := False
+      initiator := .complainantRequest
+      respondentHasLegalRepresentative := False
+      interestsOfJustice := True
+      courtOrdersRestriction := True
+      respondentDirectCrossExaminationPermitted := False
+      respondentMustPutQuestionsToCourt := True
+      courtRepeatsQuestionAccurately := True } := by
+  simp [DVASection6CrossExaminationRestrictionPermitted]
+
+example : ¬ DVASection6CrossExaminationRestrictionPermitted
+    { complainantIdentity := 20
+      respondentIdentity := 10
+      requestingPartyIdentity := some 31
       externalSections51A51CApply := False
       initiator := .domesticRelationshipWitnessRequest s6DomesticRelationshipWitnessFacts
       respondentHasLegalRepresentative := False
@@ -526,7 +578,9 @@ example : ¬ DVASection6CrossExaminationRestrictionPermitted
     DVASection1DomesticRelationshipEstablished]
 
 example : DVASection6CrossExaminationRestrictionCompliant
-    { respondentIdentity := 10
+    { complainantIdentity := 20
+      respondentIdentity := 10
+      requestingPartyIdentity := none
       externalSections51A51CApply := False
       initiator := .courtOwnAccord
       respondentHasLegalRepresentative := False
@@ -539,7 +593,9 @@ example : DVASection6CrossExaminationRestrictionCompliant
     DVASection6CrossExaminationRestrictionPermitted]
 
 example : ¬ DVASection6CrossExaminationRestrictionPermitted
-    { respondentIdentity := 10
+    { complainantIdentity := 20
+      respondentIdentity := 10
+      requestingPartyIdentity := some 20
       externalSections51A51CApply := False
       initiator := .complainantRequest
       respondentHasLegalRepresentative := True
@@ -551,7 +607,9 @@ example : ¬ DVASection6CrossExaminationRestrictionPermitted
   simp [DVASection6CrossExaminationRestrictionPermitted]
 
 example : ¬ DVASection6CrossExaminationRestrictionPermitted
-    { respondentIdentity := 10
+    { complainantIdentity := 20
+      respondentIdentity := 10
+      requestingPartyIdentity := none
       externalSections51A51CApply := True
       initiator := .courtOwnAccord
       respondentHasLegalRepresentative := False
