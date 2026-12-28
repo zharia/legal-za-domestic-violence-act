@@ -26,3 +26,13 @@ No parliamentary procedure, directive content, regulation text or external admin
 ## Verification
 
 The module and core integration are committed on `main`. Exact-head full CI is pending; this increment is not yet accepted.
+
+## Authority and deadline refinement — 28 December 2026
+
+The reporting authority is typed by instrument: the s 18A Director-General,
+one of the responsible s 18B Directors-General, or the Minister for s 19
+regulations. The 12-month deadline for regulations is limited to regulations
+necessary or required for proper implementation and administration, as stated
+in s 19A(2)(a). Failure reports must occur after the 12-month period expires
+and by the end of the following month. Later directives/regulations retain
+validity where submitted after the deadline and thereafter issued/made.
