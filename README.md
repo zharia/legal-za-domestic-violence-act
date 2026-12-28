@@ -10,6 +10,14 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest execution increment — section 15 costs (28 December 2026)
+
+Added `DVAActOnly/Section15Costs.lean` and integrated it into the core. Section 15(1)'s discretionary costs route is separate from section 15(2)'s mandatory costs order where a final protection order is issued. The mandatory route enumerates all four enacted cost categories and binds the order to the respondent.
+
+The fourth category preserves the literal reference to section 5B(7); it is not silently rewritten to section 5B(6)(a). The internal cross-reference discrepancy is documented separately. Positive and negative regressions cover the discretionary conduct condition, final-order condition, respondent identity and completeness of the four categories.
+
+**Verification:** exact-head CI is pending.
+
 ### Source reconciliation finding — section 15(2)(d) cross-reference anomaly (28 December 2026)
 
 The same Act's s 5B(6)(a) concerns removal/disabling access, while s 5B(7) concerns the provider's 48-hour electronic notification to the respondent. Yet s 15(2)(d) refers to removal/disabling access to an electronic communication “contemplated in section 5B(7)”. This internal cross-reference mismatch is documented without silently changing the enacted reference or inferring legal effect.
