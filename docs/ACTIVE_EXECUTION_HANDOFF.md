@@ -132,6 +132,12 @@ Added `DVASection4DirectApplicationPermitted`: a direct protection-order applica
 
 The s 4(2) clerk-information duty now has a typed recipient distinction. The complainant branch consumes the DVA s 1 complainant definition and binds the actual recipient identity; the separate s 4(3) applicant branch does not inherit complainant status. Positive child-in-care, identity-mismatch and subsection (3)-applicant regressions are in place. Exact-head full CI [52339532083](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339532083) passed at code head `c888b93f986b5b2cc67381bdc59b8bed49a34876`, including executable model inventory. **Accepted.** Source: `source/dva-section4-2-complainant-clerk-information-link-2026-12-28.md`.
 
+
+
+## Current DVA section 4(5)–(6) increment — verification pending
+
+The s 4(5) model treats out-of-hours consideration as a permissive power and requires the application-information-based reasonable-belief/immediate-harm conditions, the same DVA-defined complainant and a qualified DVA court linked to the application. It does not add an urgent-application prerequisite. The s 4(6) model preserves optional affidavit accompaniment and requires knowledge of the matter only where an affidavit accompanies the application, bound to the same application identity. Exact-head full CI [52339973503](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339973503) pending. Source: `source/dva-section4-5-6-out-of-hours-and-affidavits-2026-12-28.md`.
+
 ## Execution priority
 
 Continue the DVA-only source-first definition-to-operative-use audit (A5) in enacted order. The 52-term matrix remains partial. Reconcile each definition with its actual DVA consumers and identity joins; do not treat an indirect module import as closure. Continue formalising remaining operative DVA provisions with positive, negative and boundary regressions.
