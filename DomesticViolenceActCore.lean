@@ -1832,15 +1832,17 @@ theorem act_only_core_s13_1_a_peace_officer_requires_DVA_defined_status
       DVASection1PeaceOfficerQualifies peaceFacts :=
   h.2 hPeaceOfficer
 
-theorem act_only_core_s13_2_requires_state_assistance_when_fee_triggered
+theorem act_only_core_s13_2_requires_scheme_coverage_when_fee_triggered
     (scheme : DVASection13FinancialAssistanceSchemeFacts)
     (f : DVASection13ServiceFeeFacts)
     (h : DVASection13ServiceFeeAssistanceCompliant scheme f)
     (hService : f.serviceIsUnderThisAct)
     (hFee : f.feeForServiceIsPayable)
     (hNoMeans : f.beneficiaryLacksMeansToPayFee) :
-    f.stateFinancialAssistanceProvided :=
-  dva_s13_2_triggered_fee_requires_state_assistance
+    (match f.beneficiaryRole with
+     | .complainant => scheme.complainantWithoutMeansCovered
+     | .respondent => scheme.respondentWithoutMeansCovered) :=
+  dva_s13_2_triggered_fee_requires_scheme_coverage
     scheme f h hService hFee hNoMeans
 
 end DomesticViolenceAct
