@@ -19,8 +19,12 @@ The model preserves the discretionary regulation-making power and enumerates the
 
 ## Scope boundary
 
-No regulation text, Legal Aid South Africa rules, finance procedure or external instrument is imported. The consultation with Legal Aid South Africa and the Cabinet member responsible for finance remains an opaque statutory condition.
+No regulation text, Legal Aid South Africa rules, finance procedure or external instrument is imported. The consultation with Legal Aid South Africa and the Cabinet member responsible for finance remains an opaque statutory condition. The s 19(1)(c) child beneficiary branch now consumes the DVA's own section 1 under-18 definition through `DVASection19LegalAidChildRecipientQualifies`; the model does not import Legal Aid rules or regulation content.
 
 ## Verification
 
 The module and core integration are committed on `main`. Exact-head full CI is pending; this increment is not yet accepted.
+
+## Section 1 child-definition consumer link
+
+The DVA's s 19(1)(c) beneficiary list expressly includes “a child”. Added `DVASection19LegalAidChildRecipientFacts` and `DVASection19LegalAidChildRecipientQualifies` to bind that statutory child branch to `DVASection1Child`. Regression examples accept a covered 17-year-old and reject age 18 or an uncovered child. This is only the DVA's beneficiary-class boundary; Legal Aid South Africa's rules and any regulations remain excluded. Core projection: `act_only_core_s19_1_c_child_legal_aid_uses_DVA_child_definition`. Exact-head full CI pending.
