@@ -10754,3 +10754,10 @@ Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-
 Added the missing Act-only definition consumer link. `DVASection1ComplainantPersonIdentity` distinguishes the actual complainant from the primary complainant who supports the child-in-care extension: the direct route returns the direct person's identity, while the child-in-care route returns the child's identity. `DVASection4OnBehalfComplainantDefinitionLinked` composes the DVA section 1 qualification with the existing s 4(3) applicant-route and consent conditions and requires the application to name that actual complainant. Positive child-in-care and negative identity-mismatch regressions are included. No external child-care, custody or guardianship test is imported.
 
 Source: `source/dva-section1-complainant-section4-3-identity-link-2026-12-28.md`. Exact-head full CI [52338145063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338145063) passed at code head `085c3c1588e3a527db8d924cd252c17978df3dd7`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
+
+
+## DVA section 4(1)(a) — direct complainant application gateway — 28 December 2026
+
+Added the Act-only s 4(1)(a) application predicate in `DVAActOnly/Section4Applications.lean`. The applicant must qualify under the DVA s 1 complainant definition, and the applicant identity must equal the actual defined complainant identity. The predicate preserves the ex parte requirement and the prescribed-form-and-manner condition as opaque statutory inputs; no form or delegated instrument content is imported. Child-in-care applicants are identified as the child, not the primary complainant. Positive child-in-care, mismatched-identity and non-ex-parte regressions are included.
+
+Source: `source/dva-section4-1-a-complainant-application-2026-12-28.md`. Code commit `7cd57aee3f1e6f301b8707c7f9c60a1130197531`; exact-head full CI [52338541562](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338541562) pending at the time of documentation. **Not yet accepted.**
