@@ -308,4 +308,174 @@ example : ¬ DVASection4CaptureLifecycleCompliant
     s4CaptureLodgementLink,s4CaptureComplainantEvidence,
     s4CaptureRelationship,s4CaptureDomesticViolence]
 
+
+/-!
+# DVA section 4A(9)(b): monitoring application and service-document capture
+
+The clerk's capture duty extends to the monitoring application, monitoring
+notice, returns of service on the respondent and station commander, and other
+prescribed information. The prescribed-information contents remain opaque.
+-/
+
+structure DVASection4ACaptureLifecycleFacts where
+  lodgementFacts : DVASection4AMonitoringApplicationLodgementFacts
+  applicationIdentity : Nat
+  captureClerkIdentity : Nat
+  applicationCapture : DVASection1CaptureConsumerFacts
+  monitoringNoticeIdentities : List Nat
+  monitoringNoticeCaptures : List DVASection1CaptureConsumerFacts
+  respondentReturnIdentities : List Nat
+  respondentReturnCaptures : List DVASection1CaptureConsumerFacts
+  stationCommanderReturnIdentities : List Nat
+  stationCommanderReturnCaptures : List DVASection1CaptureConsumerFacts
+  otherPrescribedInformationIdentities : List Nat
+  otherPrescribedInformationCaptures : List DVASection1CaptureConsumerFacts
+  prescribedInformationInventoryComplete : Prop
+
+def DVASection4ACaptureUsesSameClerkAndRepository
+    (f : DVASection4ACaptureLifecycleFacts)
+    (capture : DVASection1CaptureConsumerFacts) : Prop :=
+  capture.capturingClerkIdentity = f.captureClerkIdentity ∧
+  capture.captureFacts.repositoryFacts.repositoryIdentity =
+    f.applicationCapture.captureFacts.repositoryFacts.repositoryIdentity
+
+def DVASection4ACaptureLifecycleCompliant
+    (f : DVASection4ACaptureLifecycleFacts) : Prop :=
+  DVASection4AMonitoringApplicationLodgementQualifies f.lodgementFacts ∧
+  f.applicationCapture.consumerKind = .section4AMonitoringApplication ∧
+  f.applicationCapture.documentIdentity = f.applicationIdentity ∧
+  DVASection1CaptureConsumerLinked f.applicationCapture ∧
+  DVASection4ACaptureUsesSameClerkAndRepository f f.applicationCapture ∧
+  f.monitoringNoticeCaptures.map (fun c => c.documentIdentity) =
+    f.monitoringNoticeIdentities ∧
+  (∀ capture ∈ f.monitoringNoticeCaptures,
+    capture.consumerKind = .section4AMonitoringNotice ∧
+    DVASection1CaptureConsumerLinked capture ∧
+    DVASection4ACaptureUsesSameClerkAndRepository f capture) ∧
+  f.respondentReturnCaptures.map (fun c => c.documentIdentity) =
+    f.respondentReturnIdentities ∧
+  (∀ capture ∈ f.respondentReturnCaptures,
+    capture.consumerKind = .section4AReturnOfServiceOnRespondent ∧
+    DVASection1CaptureConsumerLinked capture ∧
+    DVASection4ACaptureUsesSameClerkAndRepository f capture) ∧
+  f.stationCommanderReturnCaptures.map (fun c => c.documentIdentity) =
+    f.stationCommanderReturnIdentities ∧
+  (∀ capture ∈ f.stationCommanderReturnCaptures,
+    capture.consumerKind = .section4AReturnOfServiceOnStationCommander ∧
+    DVASection1CaptureConsumerLinked capture ∧
+    DVASection4ACaptureUsesSameClerkAndRepository f capture) ∧
+  f.otherPrescribedInformationCaptures.map (fun c => c.documentIdentity) =
+    f.otherPrescribedInformationIdentities ∧
+  (∀ capture ∈ f.otherPrescribedInformationCaptures,
+    capture.consumerKind = .section4AOtherPrescribedInformation ∧
+    DVASection1CaptureConsumerLinked capture ∧
+    DVASection4ACaptureUsesSameClerkAndRepository f capture) ∧
+  f.prescribedInformationInventoryComplete ∧
+  (f.applicationIdentity ::
+    (f.monitoringNoticeIdentities ++ f.respondentReturnIdentities ++
+      f.stationCommanderReturnIdentities ++
+      f.otherPrescribedInformationIdentities)).Nodup
+
+theorem dva_s4a_9_b_captures_application_notice_and_both_service_returns
+    (f : DVASection4ACaptureLifecycleFacts)
+    (h : DVASection4ACaptureLifecycleCompliant f) :
+    DVASection1CaptureConsumerLinked f.applicationCapture ∧
+    (∀ capture ∈ f.monitoringNoticeCaptures,
+      DVASection1CaptureConsumerLinked capture) ∧
+    (∀ capture ∈ f.respondentReturnCaptures,
+      DVASection1CaptureConsumerLinked capture) ∧
+    (∀ capture ∈ f.stationCommanderReturnCaptures,
+      DVASection1CaptureConsumerLinked capture) := by
+  rcases h with ⟨_,_,_,hApplication,_,_,hNotices,_,hRespondentReturns,
+    _,hStationReturns,_,_,_,_⟩
+  exact ⟨hApplication,
+    fun capture hCapture => (hNotices capture hCapture).2.1,
+    fun capture hCapture => (hRespondentReturns capture hCapture).2.1,
+    fun capture hCapture => (hStationReturns capture hCapture).2.1⟩
+
+theorem dva_s4a_9_b_requires_same_clerk_and_repository_for_all_captures
+    (f : DVASection4ACaptureLifecycleFacts)
+    (h : DVASection4ACaptureLifecycleCompliant f) :
+    DVASection4ACaptureUsesSameClerkAndRepository f f.applicationCapture ∧
+    (∀ capture ∈ f.monitoringNoticeCaptures,
+      DVASection4ACaptureUsesSameClerkAndRepository f capture) ∧
+    (∀ capture ∈ f.respondentReturnCaptures,
+      DVASection4ACaptureUsesSameClerkAndRepository f capture) ∧
+    (∀ capture ∈ f.stationCommanderReturnCaptures,
+      DVASection4ACaptureUsesSameClerkAndRepository f capture) ∧
+    (∀ capture ∈ f.otherPrescribedInformationCaptures,
+      DVASection4ACaptureUsesSameClerkAndRepository f capture) := by
+  rcases h with ⟨_,_,_,_,hApplicationSame,_,hNotices,_,hRespondentReturns,
+    _,hStationReturns,_,hOtherInformation,_,_⟩
+  exact ⟨hApplicationSame,
+    fun capture hCapture => (hNotices capture hCapture).2.2,
+    fun capture hCapture => (hRespondentReturns capture hCapture).2.2,
+    fun capture hCapture => (hStationReturns capture hCapture).2.2,
+    fun capture hCapture => (hOtherInformation capture hCapture).2.2⟩
+
+private def s4aCaptureLifecycleFixture :
+    DVASection4ACaptureLifecycleFacts :=
+  { lodgementFacts := {
+      route := .withClerk
+      clerkIdentity := 50
+      clerkFacts := some {
+        personIdentity := 50
+        role := .clerk
+        appointedUnderReferencedMagistratesCourtsActSection13 := True } }
+    applicationIdentity := 500
+    captureClerkIdentity := 50
+    applicationCapture :=
+      s4CaptureConsumerFixture .section4AMonitoringApplication 500
+    monitoringNoticeIdentities := [501]
+    monitoringNoticeCaptures :=
+      [s4CaptureConsumerFixture .section4AMonitoringNotice 501]
+    respondentReturnIdentities := [502]
+    respondentReturnCaptures :=
+      [s4CaptureConsumerFixture .section4AReturnOfServiceOnRespondent 502]
+    stationCommanderReturnIdentities := [503]
+    stationCommanderReturnCaptures :=
+      [s4CaptureConsumerFixture .section4AReturnOfServiceOnStationCommander 503]
+    otherPrescribedInformationIdentities := [504]
+    otherPrescribedInformationCaptures :=
+      [s4CaptureConsumerFixture .section4AOtherPrescribedInformation 504]
+    prescribedInformationInventoryComplete := True }
+
+example : DVASection4ACaptureLifecycleCompliant
+    s4aCaptureLifecycleFixture := by
+  simp [DVASection4ACaptureLifecycleCompliant,
+    DVASection4ACaptureUsesSameClerkAndRepository,
+    DVASection4AMonitoringApplicationLodgementQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s4aCaptureLifecycleFixture,s4CaptureConsumerFixture]
+
+example : ¬ DVASection4ACaptureLifecycleCompliant
+    { s4aCaptureLifecycleFixture with
+      stationCommanderReturnCaptures :=
+        [s4CaptureConsumerFixture .section4AReturnOfServiceOnRespondent 503] } := by
+  simp [DVASection4ACaptureLifecycleCompliant,
+    DVASection4ACaptureUsesSameClerkAndRepository,
+    DVASection4AMonitoringApplicationLodgementQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s4aCaptureLifecycleFixture,s4CaptureConsumerFixture]
+
+example : ¬ DVASection4ACaptureLifecycleCompliant
+    { s4aCaptureLifecycleFixture with
+      otherPrescribedInformationIdentities := [500]
+      otherPrescribedInformationCaptures :=
+        [s4CaptureConsumerFixture .section4AOtherPrescribedInformation 500] } := by
+  simp [DVASection4ACaptureLifecycleCompliant,
+    DVASection4ACaptureUsesSameClerkAndRepository,
+    DVASection4AMonitoringApplicationLodgementQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s4aCaptureLifecycleFixture,s4CaptureConsumerFixture]
+
 end DomesticViolenceAct
