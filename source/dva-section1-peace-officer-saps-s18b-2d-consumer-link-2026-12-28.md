@@ -24,4 +24,4 @@ The two routes remain distinct. No Criminal Procedure Act or Police Service Act 
 
 ## Verification
 
-Module commit: `5d558d352d0e4cb743694c8953a5667bf59c573e`. Core integration commit: `d1a56544cf12ec6f5044692ebddf13f915ce4f3f`. Exact-head full CI pending; acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Module commit: `5d558d352d0e4cb743694c8953a5667bf59c573e`. Core integration commit: `d1a56544cf12ec6f5044692ebddf13f915ce4f3f`. Exact-head full CI [52392132127](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52392132127) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
