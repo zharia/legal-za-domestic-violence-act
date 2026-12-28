@@ -324,6 +324,17 @@ theorem act_only_core_s5_2_interim_order_requires_typed_DVA_respondent_evidence
       f.respondentDomesticViolenceEvidenceLink :=
   dva_s5_2_interim_order_duty_requires_DVA_respondent_and_domestic_violence f h
 
+theorem act_only_core_s6_3_b_ordered_restriction_requires_questions_via_court
+    (f : DVASection6CrossExaminationRestrictionFacts)
+    (hPermitted : DVASection6CrossExaminationRestrictionPermitted f)
+    (hCompliant : DVASection6CrossExaminationRestrictionCompliant f)
+    (hOrdered : f.courtOrdersRestriction) :
+    ¬ f.respondentDirectCrossExaminationPermitted ∧
+      f.respondentMustPutQuestionsToCourt ∧
+      f.courtRepeatsQuestionAccurately :=
+  dva_s6_3_b_ordered_restriction_requires_questions_via_court
+    f hPermitted hCompliant hOrdered
+
 theorem act_only_core_s6_2a_both_absent_requires_respondent_notification
     (f : DVASection6Section5_3NoShowFacts)
     (h : DVASection6Section5_3NoShowDutySatisfied f)
