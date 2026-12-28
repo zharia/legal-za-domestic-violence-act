@@ -18,6 +18,10 @@ The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
 
 Latest accepted substantive code head: `89bfbd77cca7cf9f191846a5e8f7c2c88a3b25ef`. Exact-head full CI [52299325433](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299325433) passed the full Act-only gate for section 10. Documentation-only follow-up CI [52299483060](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299483060) also passed.
 
+## Next increment — DVA section 12 (verification pending)
+
+`DVAActOnly/Section12Jurisdiction.lean` and its core integration cover the eleven territorial bases in s 12(1), the no-specific-minimum-period rule in s 12(2), and Republic-wide enforceability in s 12(3). The DVA section 1 court definition is consumed; external court legislation remains opaque. Source: `source/dva-section12-jurisdiction-2026-12-28.md`. Exact-head full CI is pending; do not mark accepted.
+
 ## Current increment — DVA section 11 (verification pending)
 
 Added `DVAActOnly/Section11AttendancePublication.lean` and integrated it into `DomesticViolenceActCore.lean`.
