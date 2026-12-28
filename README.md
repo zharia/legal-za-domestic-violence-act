@@ -18,6 +18,7 @@ Added `DVAActOnly/Section5And6ProtectionOrders.lean` and integrated it into the 
 - Section 5(2): the interim-order duty is bound to the section 1 respondent/domestic-violence evidence link, prima facie satisfaction, harm and immediate necessity. No notice-to-respondent prerequisite is invented.
 - Section 6(1), (1A) and (4): separate final-order routes preserve the different service, evidence and proof thresholds for absence after the respective section 5 routes and appearance/opposition at hearing.
 - Coercive behaviour and controlling behaviour both have typed fixtures through the common domestic-violence evidence link.
+- Section 6(2)(c)(i): where the respondent appears and opposes and there is no dispute of fact, the paper-decision route is represented as permitted.
 - Section 6(2)(c)(ii): where the respondent appears and opposes, a dispute of fact exists and an interim order is in force, the compliance predicate requires extension of the interim order.
 
 The section 5/6 source audit records remaining procedural gaps, including the dispute-of-fact extension route and every possible final-order condition: [sections 5 and 6 typed domestic-violence evidence consumers](source/dva-section5-6-domestic-violence-evidence-consumer-audit-2026-12-28.md).
