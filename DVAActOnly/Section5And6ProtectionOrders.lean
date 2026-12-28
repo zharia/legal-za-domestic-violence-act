@@ -1908,4 +1908,169 @@ example : ¬ DVASection6Section5_3NoShowLifecycleCompliant
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
+
+/-!
+# DVA section 6(2B)(a)–(b) — no-interim-order return-date disposition and party identity
+
+The s 5(4) no-interim-order track permits, after due consideration of
+previously received s 5(1) evidence, either a new oral-evidence return date
+or discharge of the matter. The clerk's notice to both parties applies only
+to the new-date route. This link binds the disposition to the same
+DVA-defined complainant/respondent identities carried by the underlying
+domestic-violence evidence.
+-/
+
+structure DVASection6Section5_4NoShowApplicationLinkFacts where
+  noShowFacts : DVASection6Section5_4NoShowFacts
+  respondentDomesticViolenceEvidenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts
+  applicationComplainantIdentity : Nat
+  applicationRespondentIdentity : Nat
+  noShowComplainantIdentity : Nat
+  noShowRespondentIdentity : Nat
+
+def DVASection6Section5_4NoShowApplicationLinked
+    (f : DVASection6Section5_4NoShowApplicationLinkFacts) : Prop :=
+  DVASection6Section5_4NoShowRouteQualifies f.noShowFacts ∧
+  DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+    f.respondentDomesticViolenceEvidenceLink ∧
+  f.applicationComplainantIdentity =
+    f.respondentDomesticViolenceEvidenceLink.domesticViolenceFacts.complainantIdentity ∧
+  f.applicationRespondentIdentity =
+    f.respondentDomesticViolenceEvidenceLink.respondentFacts.respondentIdentity ∧
+  f.noShowComplainantIdentity = f.applicationComplainantIdentity ∧
+  f.noShowRespondentIdentity = f.applicationRespondentIdentity
+
+theorem dva_s6_2_b_no_interim_disposition_keeps_same_application_parties
+    (f : DVASection6Section5_4NoShowApplicationLinkFacts)
+    (h : DVASection6Section5_4NoShowApplicationLinked f) :
+    f.noShowComplainantIdentity = f.applicationComplainantIdentity ∧
+    f.noShowRespondentIdentity = f.applicationRespondentIdentity ∧
+    f.applicationComplainantIdentity =
+      f.respondentDomesticViolenceEvidenceLink.domesticViolenceFacts.complainantIdentity ∧
+    f.applicationRespondentIdentity =
+      f.respondentDomesticViolenceEvidenceLink.respondentFacts.respondentIdentity :=
+  ⟨h.2.2.2.2.1,h.2.2.2.2.2,
+    h.2.2.1,h.2.2.2.1⟩
+
+theorem dva_s6_2_b_new_date_requires_notice_to_both_parties
+    (f : DVASection6Section5_4NoShowApplicationLinkFacts)
+    (h : DVASection6Section5_4NoShowApplicationLinked f)
+    (hNewDate :
+      f.noShowFacts.decision = .setNewReturnDateForOralEvidence) :
+    f.noShowFacts.newReturnDateSet ∧
+    f.noShowFacts.oralEvidenceHearingSet ∧
+    f.noShowFacts.complainantNotifiedOfExtendedDate ∧
+    f.noShowFacts.respondentNotifiedOfExtendedDate ∧
+    f.noShowFacts.notificationInPrescribedFormAndManner := by
+  simpa [DVASection6Section5_4NoShowRouteQualifies,hNewDate] using h.1
+
+private def s6Section5_4NoShowApplicationFixture
+    (complainantIdentity respondentIdentity : Nat) :
+    DVASection6Section5_4NoShowApplicationLinkFacts :=
+  { noShowFacts := {
+      route := .bothAbsent
+      previousSection5_1EvidenceConsidered := True
+      decision := .setNewReturnDateForOralEvidence
+      newReturnDateSet := True
+      oralEvidenceHearingSet := True
+      matterDischarged := False
+      complainantNotifiedOfExtendedDate := True
+      respondentNotifiedOfExtendedDate := True
+      notificationInPrescribedFormAndManner := True }
+    respondentDomesticViolenceEvidenceLink := s5s6RespondentDomesticViolenceLink
+    applicationComplainantIdentity := 20
+    applicationRespondentIdentity := 10
+    noShowComplainantIdentity := complainantIdentity
+    noShowRespondentIdentity := respondentIdentity }
+
+example : DVASection6Section5_4NoShowApplicationLinked
+    (s6Section5_4NoShowApplicationFixture 20 10) := by
+  simp [DVASection6Section5_4NoShowApplicationLinked,
+    DVASection6Section5_4NoShowRouteQualifies,
+    s6Section5_4NoShowApplicationFixture,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : ¬ DVASection6Section5_4NoShowApplicationLinked
+    (s6Section5_4NoShowApplicationFixture 21 10) := by
+  simp [DVASection6Section5_4NoShowApplicationLinked,
+    DVASection6Section5_4NoShowRouteQualifies,
+    s6Section5_4NoShowApplicationFixture,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : ¬ DVASection6Section5_4NoShowApplicationLinked
+    (s6Section5_4NoShowApplicationFixture 20 11) := by
+  simp [DVASection6Section5_4NoShowApplicationLinked,
+    DVASection6Section5_4NoShowRouteQualifies,
+    s6Section5_4NoShowApplicationFixture,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : DVASection6Section5_4NoShowApplicationLinked
+    { (s6Section5_4NoShowApplicationFixture 20 10) with
+      noShowFacts := {
+        (s6Section5_4NoShowApplicationFixture 20 10).noShowFacts with
+        decision := .dischargeMatter
+        newReturnDateSet := False
+        oralEvidenceHearingSet := False
+        matterDischarged := True
+        complainantNotifiedOfExtendedDate := False
+        respondentNotifiedOfExtendedDate := False
+        notificationInPrescribedFormAndManner := False } } := by
+  simp [DVASection6Section5_4NoShowApplicationLinked,
+    DVASection6Section5_4NoShowRouteQualifies,
+    s6Section5_4NoShowApplicationFixture,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
 end DomesticViolenceAct
