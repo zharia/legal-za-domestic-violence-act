@@ -155,6 +155,7 @@ example : DVASection5BRemovalOrderTargetQualifies
     s5b6CommunicationFixture,s5b6DisclosureProviderFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection5BRemovalOrderTargetQualifies
@@ -170,6 +171,7 @@ example : DVASection5BRemovalOrderTargetQualifies
     s5b6CommunicationFixture,s5b6HostProviderFixture,s5b6HostFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationsNetworkQualifies,
     DVASection1DisclosureCapability]
@@ -187,6 +189,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
     s5b6CommunicationFixture,s5b6DisclosureProviderFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection5BRemovalOrderTargetQualifies
@@ -202,6 +205,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
     s5b6CommunicationFixture,s5b6DisclosureProviderFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection5BRemovalOrderTargetQualifies
@@ -217,6 +221,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
     s5b6CommunicationFixture,s5b6DisclosureProviderFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection5BRemovalOrderTargetQualifies
@@ -235,6 +240,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
     s5b6CommunicationFixture,s5b6DisclosureProviderFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection5BRemovalOrderTargetQualifies
@@ -251,6 +257,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
     s5b6CommunicationFixture,s5b6HostProviderFixture,s5b6HostFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationsNetworkQualifies,
     DVASection1DisclosureCapability]
