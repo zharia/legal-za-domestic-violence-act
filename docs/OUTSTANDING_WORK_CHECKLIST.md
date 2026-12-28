@@ -4281,3 +4281,14 @@ Exact-head full CI [52338145063](https://github.com/zharia/legal-za-domestic-vio
 - [x] Exact-head full CI passed, including executable model inventory.
 
 Code commit `7cd57aee3f1e6f301b8707c7f9c60a1130197531`; CI [52338541562](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338541562) passed. Source: `source/dva-section4-1-a-complainant-application-2026-12-28.md`.
+
+
+## A5 complainant — s 4(2) recipient identity — verification pending
+
+- [x] Distinguish complainant recipient from subsection (3) applicant recipient.
+- [x] Consume DVA s 1 complainant definition only for the complainant recipient.
+- [x] Bind the child-in-care route to the child's recipient identity.
+- [x] Regress mismatched identity and preserve the distinct subsection (3) applicant route.
+- [ ] Exact-head full CI and executable model inventory acceptance.
+
+Code commit `480ca984762de9a23cf127bfe0e9c8b3b878b6c9`; CI [52339220745](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339220745) pending. Source: `source/dva-section4-2-complainant-clerk-information-link-2026-12-28.md`.
