@@ -10835,3 +10835,10 @@ Source: `source/dva-section5-3-c-interim-order-capture-notification-link-2026-12
 Added `DVASection5NoInterimOrderReturnCaptureLinked`. The model binds the no-interim-order notification to the DVA-defined complainant from the s 4(1)(a) application, preserves notice of non-issue and return date, and binds capture of the return of service to the same qualified clerk. Positive and negative complainant-identity regressions are included. Prescribed form/manner and capture directives remain opaque.
 
 Source: `source/dva-section5-4-b-c-no-interim-order-return-capture-2026-12-28.md`. Initial CI [52347067480](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52347067480) caught omitted complainant-identity unfolding in both fixtures; corrected in code head `35c37e32718ba83c14a606b8876357cec8183d12`. Exact-head full CI [52347342538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52347342538) passed, including executable model inventory. **Accepted.**
+
+
+## DVA section 5(5)(a)–(b) — anticipated return-date notice and capture — 28 December 2026
+
+Added `DVASection5ReturnDateNoticeCaptureCompliant`. The ordinary route requires at least ten days after service and does not require capture. The anticipated-date route requires at least 24 hours' written notice to both complainant and court, plus capture of the same notice document by the same DVA-defined clerk. The capture predicate consumes the DVA section 1 definition and retains manner/format dependencies as opaque. Positive/negative regressions cover both routes, document identity, clerk identity and dual notice.
+
+Source: `source/dva-section5-5-a-b-return-date-notice-capture-2026-12-28.md`. Corrected code head `dbda35459aea1fff82cb0e0dceaa62b3ca69aca5`; exact-head full CI pending. **Not yet accepted.**
