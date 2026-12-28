@@ -1,4 +1,4 @@
-import DVAActOnly.Definitions
+import DVAActOnly.DirectorGeneral
 
 namespace DomesticViolenceAct
 
@@ -53,14 +53,14 @@ def dvaSection18BCabinetPortfolios :
 /-- The three offices expressly named for consultation under
 section 18B(1)(b). -/
 inductive DVASection18BConsultationOffice
-  | directorGeneral
+  | directorGeneral (office : DVASection1DirectorGeneralOffice)
   | nationalDirectorOfPublicProsecutions
   | nationalCommissionerOfSAPS
   deriving DecidableEq, Repr
 
 def dvaSection18BConsultationOffices :
     List DVASection18BConsultationOffice :=
-  [ .directorGeneral
+  [ .directorGeneral dvaSection1DirectorGeneralOffice
   , .nationalDirectorOfPublicProsecutions
   , .nationalCommissionerOfSAPS ]
 
@@ -159,6 +159,11 @@ theorem dva_s18b_has_seven_cabinet_consultation_portfolios :
 
 theorem dva_s18b_has_three_other_consultation_offices :
     dvaSection18BConsultationOffices.length = 3 := by decide
+
+theorem dva_s18b_director_general_consultation_uses_DVA_defined_office :
+    dvaSection18BConsultationOffices.head? =
+      some (.directorGeneral dvaSection1DirectorGeneralOffice) := by
+  rfl
 
 theorem dva_s18b_has_eight_required_minimum_topics :
     dvaSection18BRequiredDirectiveTopics.length = 8 := by decide
