@@ -34,6 +34,7 @@ import DVAActOnly.ElectronicService
 import DVAActOnly.ElectronicServiceProvider
 import DVAActOnly.EmergencyMonetaryRelief
 import DVAActOnly.Section7EmergencyMonetaryRelief
+import DVAActOnly.Section7ChildSafeguards
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.SexualAbuse
@@ -758,5 +759,23 @@ theorem act_only_core_s5_1a_b_designated_social_worker_requires_same_DVA_child_a
    (dva_s5_1a_b_binds_same_child_and_court f h).2,
    dva_s5_1a_b_designated_social_worker_route_requires_DVA_child f h,
    dva_s5_1a_b_requires_court_opinion_of_need_for_care_and_protection f h⟩
+
+
+theorem act_only_core_s7_5_c_child_address_rule_requires_DVA_child_and_protected_person
+    (f : DVASection7ChildAddressNonDisclosureFacts)
+    (h : DVASection7ChildAddressNonDisclosureCompliant f) :
+    DVASection1Child f.childAgeInYears ∧
+    DVASection7ChildAddressProtectedPersonQualifies f :=
+  ⟨dva_s7_5_c_address_rule_requires_DVA_child f h,h.2.1⟩
+
+theorem act_only_core_s7_6_child_contact_power_requires_same_child_and_best_interests
+    (f : DVASection7ChildContactPowerFacts)
+    (h : DVASection7ChildContactPowerQualifies f) :
+    DVASection1Child f.childAgeInYears ∧
+    f.childIdentity = f.childIdentityInBestInterestsFinding ∧
+    f.courtSatisfiedBestInterestsOfChild :=
+  ⟨(dva_s7_6_contact_power_requires_DVA_child_and_same_child f h).1,
+   (dva_s7_6_contact_power_requires_DVA_child_and_same_child f h).2,
+   dva_s7_6_contact_power_requires_court_best_interests_finding f h⟩
 
 end DomesticViolenceAct
