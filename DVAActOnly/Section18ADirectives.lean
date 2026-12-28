@@ -149,11 +149,21 @@ example : ¬ DVASection18ADirectiveEventCompliant
     { s18AIssuance with
       disciplinaryStepsAdequateForClerk := fun _ => False } := by
   intro h
+  have hCommencement :
+      ( { s18AIssuance with
+          disciplinaryStepsAdequateForClerk := fun _ => False } :
+        DVASection18ADirectiveEventFacts).eventDateYYYYMMDD ≥ 20230414 := by
+    simp [s18AIssuance]
+  have hEvent :
+      ( { s18AIssuance with
+          disciplinaryStepsAdequateForClerk := fun _ => False } :
+        DVASection18ADirectiveEventFacts).eventOccurs := by
+    simp [s18AIssuance]
   have hCoverage :=
     dva_s18a_disciplinary_steps_cover_every_DVA_defined_clerk
       { s18AIssuance with
         disciplinaryStepsAdequateForClerk := fun _ => False }
-      h (by decide) (by decide)
+      h hCommencement hEvent
   have hAssistantClerk : DVASection1ClerkOfCourtQualifies
       { personIdentity := 19
         role := .assistantClerk
