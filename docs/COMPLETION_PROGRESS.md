@@ -10648,11 +10648,11 @@ Source note: `source/dva-section12-jurisdiction-2026-12-28.md`.
 
 ## DVA section 13(1)(c) and 13(2) — alternative service and financial assistance — 28 December 2026
 
-Added `DVAActOnly/Section13AlternativeService.lean` and `DVAActOnly/Section13FinancialAssistanceRequirement.lean`, both integrated into `DomesticViolenceActCore.lean`.
+Added `DVAActOnly/Section13AlternativeService.lean` and `DVAActOnly/Section13ServiceAndFees.lean`, both integrated into `DomesticViolenceActCore.lean`.
 
 Section 13(1)(c), substituted by Act 14 of 2021 s 19, is represented as a conditional discretionary court power: if an alternative-service order is made, the court must satisfy the DVA section 1 court definition, be satisfied that service cannot be effected in the prescribed manner, and specify the alternative form or manner. The prescribed manner and instrument contents remain opaque.
 
-The retained s 13(2) statutory requirement is also represented: regulations contemplated by s 19 must provide for State financial assistance to either a complainant or respondent who lacks means to pay fees for any service under the Act. This models the requirement imposed by the Act only; it does not formalise the regulations, fee schedules or actual assistance decisions.
+The retained s 13(2) statutory requirement is represented through the scheme-coverage predicate: regulations contemplated by s 19 must provide for State financial assistance to both statutory beneficiary classes where they lack means to pay fees for any service under the Act. This models the required regulatory provision only; it does not assert automatic individual payment or formalise regulations and fee schedules.
 
 Exact-head full CI pending; neither increment is accepted yet. Source: `source/dva-section13-alternative-service-2026-12-28.md`.
 
