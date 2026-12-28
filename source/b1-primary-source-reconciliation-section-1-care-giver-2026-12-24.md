@@ -77,3 +77,8 @@ The existing nested register already contains the canonical candidate `DVA:s1-de
 - Existing semantic definition note: `source/section-1-child-and-caregiver-definitions.md`
 - Existing A5 consumer note: `source/section-1-care-giver-functionary-consumer-link.md`
 - Corrected hierarchy extraction: `source/b1-nested-source-unit-register-2026-12-23.md`
+
+
+## Act-only formalisation and consumer acceptance — 28 December 2026
+
+`DVAActOnly/CareGiver.lean` now preserves the strict older-than-18 condition, the three DVA recipient classes, and daily-needs responsibility OR substantial contact. The recipient identity is bound to the same recipient's DVA class evidence. Child/disability definitions reuse DVA-only predicates; older-person qualification remains opaque. The functionary care-giver route consumes the nested typed record and binds its person identity to the functionary identity; section 2A reporting regressions cover valid and mismatched identities. Exact-head full CI [52193812557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52193812557) passed at `8530ceb03aefb0284bdda952318436147ef74632`.
