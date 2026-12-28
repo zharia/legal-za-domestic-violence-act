@@ -18,9 +18,17 @@ Added `DVAActOnly/Section2AMinisterDesignationLink.lean` and integrated it into 
 
 The 52-term active denominator and per-term scope status are recorded in `source/a5-act-only-definition-consumer-audit-2026-12-28.md`. A5 remains partial: a term declaration is not treated as proof that every operative DVA consumer is linked.
 
-**Verification pending:** corrected code head `64272c6a1b24b022c25fd50d845419243e6cb862`; exact-head CI [52214835334](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214835334) is pending. The preceding run caught a defective negative identity fixture, which has been corrected.
+**Accepted verification:** exact-head CI [52214835334](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214835334) passed at code head `64272c6a1b24b022c25fd50d845419243e6cb862` after retrying an initial installer HTTP 503. The negative identity regression had been corrected.
 
 **Next:** source-check the remaining DVA “Minister” candidate consumers in ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2), excluding all external tariff, regulation, directive and other-instrument work. Then continue the 52-term A5 audit in enacted order.
+
+### Section 1 “Minister” consumer tranche — verification pending
+
+Added `DVAActOnly/MinisterConsumers.lean` and integrated ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2) with the section 1 Minister definition. Together with the accepted s 2A(1) link, the Minister's identified DVA consumers in the current consolidated text are now represented in the Act-only core.
+
+The model leaves tariff amounts, Gazette determination contents, regulations, prosecution-policy instruments and the external NDPP qualification opaque. Section 19A(2) distinguishes the 12-month submission duty from the separate failure-reporting duty; a late report does not cure late submission.
+
+The first executable regression exposed that distinction: the late case must not satisfy full compliance even when the failure report is timely. The predicates and tests have been corrected. Exact-head full CI [52215524823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215524823) is pending.
 
 ### Latest accepted increment — respondent attribution and personal deeming
 
