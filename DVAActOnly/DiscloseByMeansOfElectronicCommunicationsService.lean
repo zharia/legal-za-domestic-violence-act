@@ -15,8 +15,13 @@ The definition has three alternatives:
    downloaded.
 
 Every route is disclosure by means of a qualifying DVA electronic
-communications service. Storage/link routes are tied to the same DVA-defined
-network instance used by that service. No external Act content is imported.
+communications service. For the storage and link routes, this model records
+identity continuity between the service's singular network reference and the
+paragraph's network reference. It does NOT assert that the singular phrase
+"electronic communication network" in the service definition is synonymous
+with the separately defined plural term "electronic communications network".
+That textual join remains an explicit audit item. No external Act content is
+imported.
 -/
 
 inductive DVASection1DisclosureRouteKind
@@ -105,7 +110,8 @@ theorem dva_s1_disclosure_storage_requires_same_network_and_access_capability
     (h : DVASection1DisclosureQualifies f)
     (hRoute : ∃ networkIdentity canBeViewed canBeCopied canBeDownloaded,
       f.route = .storedOnNetwork networkIdentity canBeViewed canBeCopied canBeDownloaded) :
-    ∃ canBeViewed canBeCopied canBeDownloaded,
+    ∃ networkIdentity canBeViewed canBeCopied canBeDownloaded,
+      networkIdentity = f.serviceFacts.serviceNetworkIdentity ∧
       DVASection1DisclosureCapability canBeViewed canBeCopied canBeDownloaded := by
   cases f with
   | mk communicationIdentity serviceFacts route =>
@@ -114,7 +120,8 @@ theorem dva_s1_disclosure_storage_requires_same_network_and_access_capability
       change route = .storedOnNetwork networkIdentity canBeViewed canBeCopied canBeDownloaded at hRoute
       subst route
       simp [DVASection1DisclosureQualifies] at h
-      exact ⟨canBeViewed, canBeCopied, canBeDownloaded, h.2.2⟩
+      exact ⟨networkIdentity, canBeViewed, canBeCopied, canBeDownloaded,
+        h.2.1, h.2.2⟩
 
 theorem dva_s1_disclosure_link_requires_same_communication_network_and_access_capability
     (f : DVASection1DisclosureFacts)
