@@ -132,7 +132,7 @@ def DVASection1SexualHarassmentContentNatureQualifies
         DVASection1RelatedPersonEstablished evidence
   | none => False
 
-def DVASection1SexualHarassmentElectronicDisclosureQualifies
+@[simp] def DVASection1SexualHarassmentElectronicDisclosureQualifies
     (f : DVASection1SexualHarassmentFacts) : Prop :=
   match f.conductKind with
   | some .electronicCommunicationDisclosed =>
