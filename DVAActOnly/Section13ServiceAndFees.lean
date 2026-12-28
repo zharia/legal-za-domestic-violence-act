@@ -105,8 +105,12 @@ theorem dva_s13_2_triggered_fee_requires_scheme_coverage
     (hFee : f.feeForServiceIsPayable)
     (hNoMeans : f.beneficiaryLacksMeansToPayFee) :
     (match f.beneficiaryRole with
-     | .complainant => scheme.complainantWithoutMeansCovered
-     | .respondent => scheme.respondentWithoutMeansCovered) :=
+     | .complainant =>
+         f.beneficiaryIdentity = f.complainantIdentity ∧
+           scheme.complainantWithoutMeansCovered
+     | .respondent =>
+         f.beneficiaryIdentity = f.respondentIdentity ∧
+           scheme.respondentWithoutMeansCovered) :=
   h.2 ⟨hService,hFee,hNoMeans⟩
 
 private def s13Clerk : DVASection1ClerkOfCourtFacts :=
@@ -205,6 +209,8 @@ example : DVASection13ServiceFeeAssistanceCompliant
     { serviceDocumentIdentity := 1
       serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
+      complainantIdentity := 3
+      respondentIdentity := 2
       beneficiaryRole := .respondent
       beneficiaryIdentity := 2
       beneficiaryLacksMeansToPayFee := True } := by
