@@ -165,13 +165,14 @@ theorem dva_s4_4_child_or_person_on_behalf_may_apply
     f.applicantRoute = .childApplyingPersonally ∧
       f.applicantIdentity = f.childIdentity ∨
     f.applicantRoute = .personApplyingOnBehalfOfChild := by
-  cases f.applicantRoute with
-  | childApplyingPersonally =>
-      have hIdentity : f.applicantIdentity = f.childIdentity := by
-        simpa [DVASection4ChildIndependentApplicationPermitted] using h.2.2
-      exact Or.inl ⟨rfl,hIdentity⟩
-  | personApplyingOnBehalfOfChild =>
-      exact Or.inr rfl
+  cases f with
+  | mk childIdentity childAgeInYears applicantIdentity applicantRoute applicationMade =>
+    cases applicantRoute with
+    | childApplyingPersonally =>
+        exact Or.inl ⟨rfl,h.2.2⟩
+    | personApplyingOnBehalfOfChild =>
+        exact Or.inr rfl
+
 
 private def section4FunctionaryCareGiver
     (personIdentity : Nat) : DVASection1FunctionaryDetailedEvidence :=
