@@ -22,4 +22,4 @@ The additional-evidence power remains discretionary. The model admits no additio
 
 No external evidentiary law, prescribed instrument or procedural rule is imported. The model captures the statutory timing standard as an explicit fact; it does not calculate what is reasonably possible in a particular real-world case.
 
-Integration commit: `cdc44e804002f89def1deb9c14712e6236cfc1d3`. Exact-head full CI is pending; this increment is not yet accepted.
+The initial s 4A(5) inventory attempt exposed incorrect nested-conjunction projections; those were replaced by explicit constructor decomposition. The linked s 4A(5)–(6) bridge also exposed a mismatch-regression proof error, which was corrected. Final integrated code head `d1a056edbafd89a62e28a5fe9fae227c67cb7c51` passed exact-head full CI [52409343741](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409343741), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Accepted.
