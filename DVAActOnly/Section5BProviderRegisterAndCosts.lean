@@ -153,17 +153,37 @@ def DVASection5BCostAbilityInquiryQualifies
       (f.courtIdentifiedOtherRelevantCircumstances →
         f.otherRelevantCircumstancesConsidered))
 
-structure DVASection5BStateCostOrderFacts where
+structure DVASection5BCostPaymentOrderFacts where
   inquiryFacts : DVASection5BCostAbilityInquiryFacts
+  inquiryConcluded : Prop
+  courtMakesPaymentOrder : Prop
+  orderAsCourtDeemsFit : Prop
   stateDirectedToPayCosts : Prop
   subjectToSection15 : Prop
   withinAvailableResources : Prop
 
-def DVASection5BStateCostOrderQualifies
-    (f : DVASection5BStateCostOrderFacts) : Prop :=
+def DVASection5BCostPaymentOrderQualifies
+    (f : DVASection5BCostPaymentOrderFacts) : Prop :=
+  f.inquiryFacts.courtHoldsInquiry ∧
   DVASection5BCostAbilityInquiryQualifies f.inquiryFacts ∧
+  f.inquiryConcluded ∧
+  f.courtMakesPaymentOrder ∧
+  f.orderAsCourtDeemsFit ∧
   (f.stateDirectedToPayCosts →
     (f.subjectToSection15 ∧ f.withinAvailableResources))
+
+theorem dva_s5b10_c_payment_order_requires_concluded_inquiry
+    (f : DVASection5BCostPaymentOrderFacts)
+    (h : DVASection5BCostPaymentOrderQualifies f) :
+    f.inquiryFacts.courtHoldsInquiry ∧ f.inquiryConcluded :=
+  ⟨h.1,h.2.2.1⟩
+
+theorem dva_s5b10_c_state_payment_is_subject_to_section15_and_resources
+    (f : DVASection5BCostPaymentOrderFacts)
+    (h : DVASection5BCostPaymentOrderQualifies f)
+    (hState : f.stateDirectedToPayCosts) :
+    f.subjectToSection15 ∧ f.withinAvailableResources := by
+  exact h.2.2.2.2.2 hState
 
 private def s5bRegisterProviderFixture :
     DVASection1ElectronicCommunicationsServiceProviderFacts :=
@@ -311,17 +331,68 @@ example : DVASection5BCostAbilityInquiryQualifies
       otherRelevantCircumstancesConsidered := True } := by
   simp [DVASection5BCostAbilityInquiryQualifies]
 
-example : DVASection5BStateCostOrderQualifies
+example : DVASection5BCostPaymentOrderQualifies
     { inquiryFacts :=
         { courtHoldsInquiry := True
           heldAtAnyTime := True
           meansOfComplainantConsidered := True
           courtIdentifiedOtherRelevantCircumstances := True
           otherRelevantCircumstancesConsidered := True }
+      inquiryConcluded := True
+      courtMakesPaymentOrder := True
+      orderAsCourtDeemsFit := True
       stateDirectedToPayCosts := True
       subjectToSection15 := True
       withinAvailableResources := True } := by
-  simp [DVASection5BStateCostOrderQualifies,
+  simp [DVASection5BCostPaymentOrderQualifies,
+    DVASection5BCostAbilityInquiryQualifies]
+
+example : DVASection5BCostPaymentOrderQualifies
+    { inquiryFacts :=
+        { courtHoldsInquiry := True
+          heldAtAnyTime := True
+          meansOfComplainantConsidered := True
+          courtIdentifiedOtherRelevantCircumstances := False
+          otherRelevantCircumstancesConsidered := False }
+      inquiryConcluded := True
+      courtMakesPaymentOrder := True
+      orderAsCourtDeemsFit := True
+      stateDirectedToPayCosts := False
+      subjectToSection15 := False
+      withinAvailableResources := False } := by
+  simp [DVASection5BCostPaymentOrderQualifies,
+    DVASection5BCostAbilityInquiryQualifies]
+
+example : ¬ DVASection5BCostPaymentOrderQualifies
+    { inquiryFacts :=
+        { courtHoldsInquiry := True
+          heldAtAnyTime := True
+          meansOfComplainantConsidered := True
+          courtIdentifiedOtherRelevantCircumstances := False
+          otherRelevantCircumstancesConsidered := False }
+      inquiryConcluded := False
+      courtMakesPaymentOrder := True
+      orderAsCourtDeemsFit := True
+      stateDirectedToPayCosts := False
+      subjectToSection15 := False
+      withinAvailableResources := False } := by
+  simp [DVASection5BCostPaymentOrderQualifies,
+    DVASection5BCostAbilityInquiryQualifies]
+
+example : ¬ DVASection5BCostPaymentOrderQualifies
+    { inquiryFacts :=
+        { courtHoldsInquiry := True
+          heldAtAnyTime := True
+          meansOfComplainantConsidered := True
+          courtIdentifiedOtherRelevantCircumstances := False
+          otherRelevantCircumstancesConsidered := False }
+      inquiryConcluded := True
+      courtMakesPaymentOrder := True
+      orderAsCourtDeemsFit := True
+      stateDirectedToPayCosts := True
+      subjectToSection15 := True
+      withinAvailableResources := False } := by
+  simp [DVASection5BCostPaymentOrderQualifies,
     DVASection5BCostAbilityInquiryQualifies]
 
 example : ¬ DVASection5BCostAbilityInquiryQualifies
