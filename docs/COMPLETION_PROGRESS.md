@@ -10777,3 +10777,12 @@ Added `DVASection4OutsideHoursConsiderationAvailable` for the court's permissive
 Added `DVASection4SupportingAffidavitMayAccompany` and `DVASection4SupportingAffidavitApplicationLinked` for s 4(6). The model preserves permissive accompaniment: no affidavit is mandatory, but an affidavit that accompanies the application must be from a person with knowledge of the matter and is linked to the same application identity.
 
 Source: `source/dva-section4-5-6-out-of-hours-and-affidavits-2026-12-28.md`. Initial full CI [52339973503](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339973503) exposed two incorrect conjunction projections in the extraction theorems; these were corrected using explicit conjunction decomposition. Corrected code commit `b430d82dde19be232021bf23a805cbfd4397c193`; exact-head full CI [52340314740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340314740) passed, including executable model inventory. **Accepted.**
+
+
+## DVA section 4(1)(b) — complainant lodgement and jurisdiction — 28 December 2026
+
+Added `DVASection4ApplicationLodgementDefinitionLinked` to compose the s 4(1)(a) application/complainant identity with the existing three statutory lodgement routes. The clerk and electronic routes are linked to the same court; urgent direct submission retains the urgent, outside-hours/non-ordinary-day and court-direction conditions. The destination court is linked to the DVA s 12 jurisdiction predicate, with application date and jurisdiction date bound, and the application identity is continuous across application and lodgement records.
+
+Positive regressions cover clerk, electronic and urgent direct routes; a negative regression rejects a non-urgent direct submission. No external court-law, form or electronic-address specification is imported.
+
+Source: `source/dva-section4-1-b-lodgement-jurisdiction-link-2026-12-28.md`. Code commit `34a59b73495e9cb0460712100996ba0caa537360`; exact-head full CI [52340947188](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340947188) pending. **Not yet accepted.**
