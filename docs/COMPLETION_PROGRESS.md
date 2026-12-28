@@ -10800,3 +10800,10 @@ Source: `source/dva-section4-7-b-clerk-submission-application-link-2026-12-28.md
 Added and integrated `DVASection4CaptureLifecycleCompliant`. The model binds capture of the s 4(1)(b) application, each supporting affidavit and each opaque prescribed-information item to the same DVA-defined clerk and integrated electronic repository. It correlates attachment identities, retains the s 4(6) affidavit knowledge condition, requires an explicit inventory-completeness evidence predicate and rejects duplicate identities across the document set. Positive and negative regressions cover the complete capture set, duplicate application identity and repository mismatch. No prescribed content or directive content is imported.
 
 Source: `source/dva-section4-7-a-capture-lifecycle-2026-12-28.md`. Initial CI [52343606738](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52343606738) caught a fixture unfolding omission for the versioned s 1 court predicate during executable inventory; the three fixtures now unfold `DVASection1CourtQualifiesForVersion`. Corrected code head `cb2a4287f54b276dccb8727ece3065dabff87a13`; exact-head full CI [52343860041](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52343860041) passed, including executable model inventory. **Accepted.**
+
+
+## DVA section 4A(9)(b) — monitoring-document capture — 28 December 2026
+
+Extended `DVAActOnly/Section4CaptureLifecycle.lean` with `DVASection4ACaptureLifecycleCompliant`. The model binds the monitoring application, monitoring notices, respondent returns, station-commander returns and opaque prescribed-information identities to the DVA section 4A lodgement route, one qualified clerk and one repository. It checks category-specific inventory correspondence and cross-document uniqueness. Positive and negative regressions cover the distinct service-return classes and duplicate identities. No prescribed content or delegated instruments are imported.
+
+Source: `source/dva-section4a-9-b-monitoring-capture-lifecycle-2026-12-28.md`. Code commit `94228c4b34374a94e818f4f831439cd74ae3bf80`; exact-head full CI pending. **Not yet accepted.**
