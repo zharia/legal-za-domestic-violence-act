@@ -65,3 +65,5 @@ The DVA-only predicate records the s 6(3)(b) conditions without importing the co
 - the initiative is the court's own accord, the complainant's request, or a request by a witness whose DVA domestic relationship with the respondent is established.
 
 If the court orders the restriction, the respondent may not cross-examine the complainant or witness directly, must put questions to the court, and the court must repeat the question accurately. The model has positive/negative regressions for own-accord, complainant-request and domestic-relationship-witness routes, representation, external-section applicability and the ordered restrictions.
+
+The s 6(3)(b) cross-examination restriction module, domestic-relationship witness regressions and core projection passed exact-head full CI [run 52285156474](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52285156474) and [run 52285211387](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52285211387), including the executable model inventory.
