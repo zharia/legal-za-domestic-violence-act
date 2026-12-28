@@ -1,5 +1,4 @@
 import DVAActOnly.DirectorGeneral
-import DVAActOnly.Definitions
 
 namespace DomesticViolenceAct
 
@@ -90,27 +89,6 @@ def dvaSection18BRequiredDirectiveTopics :
   , .standardsAndMinimumConditionsForAccreditedShelterServices
   , .riskAssessmentMannerForFurtherServices ]
 
-
-/-- The three subsection 18B(2) minimum topics that expressly include
-children: services to a child complainant; protective treatment of a child
-complainant; and scene assistance to affected children. This is a subset of
-the eight minimum topics, not a closed scope for the directives. -/
-def dvaSection18BChildRelatedTopics :
-    List DVASection18BRequiredDirectiveTopic :=
-  [ .servicesForChildDisabledOrOlderComplainant
-  , .functionaryTreatmentToProtectChildDisabledOrOlderComplainant
-  , .sceneAssistanceBySAPSOrPeaceOfficerToComplainantAndAffectedChildren ]
-
-/-- Coverage of the child class in the three express subsection 18B(2)
-minimum-topic categories. The age condition is exactly the DVA's section 1
-definition of "child"; no external child-law test is introduced. -/
-def DVASection18BChildTopicCoverageForDVAChildClass
-    (f : DVASection18BDirectiveContentFacts) (ageInYears : Nat) : Prop :=
-  DVASection1Child ageInYears ∧
-  f.requiredTopicProvided .servicesForChildDisabledOrOlderComplainant ∧
-  f.requiredTopicProvided .functionaryTreatmentToProtectChildDisabledOrOlderComplainant ∧
-  f.requiredTopicProvided .sceneAssistanceBySAPSOrPeaceOfficerToComplainantAndAffectedChildren
-
 /-- The two classes against whom section 18B(3) requires the directives
 to ensure adequate disciplinary steps for non-compliance. -/
 inductive DVASection18BNonComplierClass
@@ -189,20 +167,6 @@ theorem dva_s18b_director_general_consultation_uses_DVA_defined_office :
 
 theorem dva_s18b_has_eight_required_minimum_topics :
     dvaSection18BRequiredDirectiveTopics.length = 8 := by decide
-
-theorem dva_s18b_has_three_child_related_minimum_topics :
-    dvaSection18BChildRelatedTopics.length = 3 := by decide
-
-theorem dva_s18b_subsection2_child_topics_use_DVA_child_definition
-    (f : DVASection18BDirectiveContentFacts)
-    (h : DVASection18BSubsection2Compliant f)
-    (ageInYears : Nat)
-    (hChild : DVASection1Child ageInYears) :
-    DVASection18BChildTopicCoverageForDVAChildClass f ageInYears :=
-  ⟨hChild,
-   h .servicesForChildDisabledOrOlderComplainant,
-   h .functionaryTreatmentToProtectChildDisabledOrOlderComplainant,
-   h .sceneAssistanceBySAPSOrPeaceOfficerToComplainantAndAffectedChildren⟩
 
 theorem dva_s18b_has_two_noncomplier_classes :
     dvaSection18BNonComplierClasses.length = 2 := by decide
@@ -283,22 +247,6 @@ example : ¬ DVASection18BSubsection2Compliant
         topic ≠ .riskAssessmentMannerForFurtherServices } := by
   intro h
   exact (h .riskAssessmentMannerForFurtherServices) rfl
-
-
-example : DVASection18BChildTopicCoverageForDVAChildClass
-    { requiredTopicProvided := fun _ => True } 17 := by
-  exact ⟨by decide, True.intro, True.intro, True.intro⟩
-
-example : ¬ DVASection18BChildTopicCoverageForDVAChildClass
-    { requiredTopicProvided := fun _ => True } 18 := by
-  simp [DVASection18BChildTopicCoverageForDVAChildClass,
-    DVASection1Child]
-
-example : ¬ DVASection18BChildTopicCoverageForDVAChildClass
-    { requiredTopicProvided := fun topic =>
-        topic ≠ .functionaryTreatmentToProtectChildDisabledOrOlderComplainant } 17 := by
-  simp [DVASection18BChildTopicCoverageForDVAChildClass,
-    DVASection1Child]
 
 example : DVASection18BSubsection4Compliant
     { directivesHaveTakenEffect := True
