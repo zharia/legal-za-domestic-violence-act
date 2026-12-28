@@ -2852,3 +2852,8 @@ The DVA definition of capture now requires storage of a document in the qualifyi
 ### Latest Act-only formalisation — care giver (28 December 2026)
 
 The DVA care-giver definition is now formalised with the strict age-over-18 rule, the three DVA recipient classes, same-recipient identity binding, and daily-needs responsibility OR substantial contact. The typed definition is integrated into the functionary and s 2A reporting path. Exact-head full CI [52193812557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52193812557) passed.
+
+
+### Latest Act-only formalisation — clerk of the court (28 December 2026)
+
+The DVA definition now distinguishes the clerk and the expressly included assistant clerk, with both subject to the DVA's referenced section 13 appointment qualification. That external qualification remains opaque. Exact-head full CI [52194164712](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52194164712) passed.
