@@ -842,9 +842,11 @@ theorem act_only_core_s1_respondent_complainant_link_requires_same_primary_ident
 
 theorem act_only_core_s18b_child_related_minimum_topics_use_DVA_child_definition
     (f : DVASection18BDirectiveContentFacts)
-    (h : DVASection18BSubsection2Compliant f) :
-    DVASection18BChildTopicCoverageForDVAChildClass f :=
-  dva_s18b_subsection2_child_topics_use_DVA_child_definition f h
+    (h : DVASection18BSubsection2Compliant f)
+    (ageInYears : Nat)
+    (hChild : DVASection1Child ageInYears) :
+    DVASection18BChildTopicCoverageForDVAChildClass f ageInYears :=
+  dva_s18b_subsection2_child_topics_use_DVA_child_definition f h ageInYears hChild
 
 theorem act_only_core_s18b_child_related_minimum_topic_inventory :
     dvaSection18BChildRelatedTopics.length = 3 :=
