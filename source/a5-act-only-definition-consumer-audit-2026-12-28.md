@@ -56,7 +56,7 @@ The consolidated section 1 inventory contains these 52 candidate terms. Listing 
 | 35 | Minister | **Consumer links implemented:** s 2A(1), 5B(9), 9(3)(b)(i), 18(2), 19(1), 19A(2). Section 5B(9) now requires the DVA-defined Minister, Gazette notice, reasonable tariffs and all three enacted compensation categories; tariff amounts and Gazette contents remain opaque. The Act-only core binds the defined Minister identity at each use; regulation contents and external NDPP qualification remain opaque/not modelled. Exact-head full CI [52215733573](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215733573) passed at code head `cd02732de34c00d1cb701198bc331eb9566942b3` after correcting the s 19A(2) component-duty regression. The s 5B(9) tariff formalisation and core projection passed exact-head full CI [52281871483](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281871483) and [52281924997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281924997). |
 | 36 | official in the employ of a public health establishment | The public-health-establishment-official route is part of the seven-route functionary definition consumed by s 18B(3)'s functionary-failure branch. The external employment definition and DVA s 18B directive designation remain opaque. Exact-head full CI [52391120854](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52391120854) passed. |
 | 37 | peace officer | The s 18B(2)(d) scene-assistance directive topic now has distinct SAPS-member and peace-officer actor routes. The peace-officer route consumes `DVASection1PeaceOfficerQualifies` and binds the same actor identity; the Criminal Procedure Act definition remains opaque. Exact-head full CI [52392132127](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52392132127) passed at core head `d1a56544cf12ec6f5044692ebddf13f915ce4f3f`. |
-| 38 | physical abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
+| 38 | physical abuse | **Act-only open-texture correction integrated:** DVASection1PhysicalAbuseFacts now has an `.otherIncluded` mechanism with externally supported characterisation, preserving the amended definition's “includes—” wording while retaining the nine enumerated mechanisms and their complainant-direction/substance gates. The section 1 umbrella carries the route and same complainant identity. A positive s 5(2) regression proves it reaches the interim-order prima-facie gateway through the respondent link. Generic consumers: s 1 complainant/respondent qualification, s 4 application qualification and ss 5–6 order evidence. Direct symbol search found no separate physical-abuse-specific statutory consumer beyond the umbrella. Exact-head full CI pending. Source: source/dva-section1-physical-abuse-open-includes-act-only-link-2026-12-29.md. |
 | 39 | prescribed | The term points to excluded delegated material; retain only the DVA's literal opaque cross-reference where required. No form or regulation content is formalised. |
 | 40 | protection order | DVA order model exists; DVA consumers require source-first review. |
 | 41 | related person | DVA relationship model exists; DVA consumers require source-first review. |
@@ -135,3 +135,22 @@ The exact symbol search found no separate direct calls to DVASection1EconomicAbu
 No other statute, regulation, prescribed form or case-law test is imported to classify the open-ended route. The external characterisation remains an explicit evidence input. The explicit statutory routes and their internal disjunction/conjunction/permission conditions remain unchanged.
 
 Source note: source/dva-section1-economic-abuse-open-includes-act-only-link-2026-12-29.md. Integration head 2827de4e1a608a5c9e7653202f4793faa738f425; exact-head full CI [52411522322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52411522322) is running. Not yet accepted.
+
+
+## Continuation audit — physical abuse open-texture and operative consumer link (29 December 2026)
+
+### Source-first gap
+
+The exact Gazette collation for s 1 “physical abuse” confirms Act 14/2021 s 2 deleted “means any act or threatened act of” and inserted **“includes—”**. The Act-only predicate represented the nine enumerated mechanisms but did not preserve the inclusive opening.
+
+### Act-only correction
+
+Added .otherIncluded to the physical-abuse mechanism and otherConductFallsWithinPhysicalAbuseMeaning as an explicit externally supported characterisation. The nine-element enumerated mechanism inventory remains nine; the open route is not counted as a tenth enumerated limb. All nine existing mechanisms retain their prior complainant-direction and substance-class/no-consent gates. The residual route does not invent another test.
+
+### Operative consumer
+
+The section 1 umbrella already consumes the physical-abuse predicate and derives the same complainant identity. Positive/negative umbrella regressions now cover the residual characterisation and identity mismatch. The Act-only generic operative consumers are s 1 complainant/respondent qualification, s 4 application qualification and ss 5–6 protection-order evidence. A positive s 5(2) regression now proves that the open route reaches the interim-order prima-facie evidence gateway through the respondent link. No separate physical-abuse-specific statutory predicate was found.
+
+### Boundary and verification
+
+No external statute, regulation, prescribed form or case-law test is imported. The external residual characterisation remains an explicit evidence input. Source: source/dva-section1-physical-abuse-open-includes-act-only-link-2026-12-29.md. Integration head 94fce6dfa7fa2b8793b1baa8ce069fc3a4d14c13; exact-head full CI pending.
