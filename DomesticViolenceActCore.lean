@@ -54,6 +54,7 @@ import DVAActOnly.Section8BreachResponse
 import DVAActOnly.Section9WeaponSeizure
 import DVAActOnly.Section10Variation
 import DVAActOnly.Section11AttendancePublication
+import DVAActOnly.Section12Jurisdiction
 import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7AddressProtection
 import DVAActOnly.Section7OtherRemedies
@@ -1760,5 +1761,30 @@ theorem act_only_core_s11_2_b_direction_requires_qualified_court_and_interests
       (f.publicationDateYYYYMMDD ≥ 20230414 ∨
         f.informationIsFurtherToIdentityProhibition) := by
   exact (h.1 hDirection)
+
+
+theorem act_only_core_s12_jurisdiction_requires_DVA_court_and_geographic_basis
+    (f : DVASection12JurisdictionFacts)
+    (h : DVASection12CourtHasJurisdiction f) :
+    DVASection1CourtQualifies f.courtFacts ∧
+      ∃ basis, f.connectingBasisMatchesCourtArea basis :=
+  h
+
+theorem act_only_core_s12_residence_has_no_minimum_period
+    (f : DVASection12JurisdictionFacts)
+    (h : DVASection12CourtHasJurisdiction f)
+    (complainantDays respondentDays : Nat) :
+    DVASection12CourtHasJurisdiction
+      { f with
+        complainantResidenceDurationDays := complainantDays
+        respondentResidenceDurationDays := respondentDays } :=
+  dva_s12_no_specific_minimum_residence_period f h complainantDays respondentDays
+
+theorem act_only_core_s12_protection_order_enforceable_nationwide
+    (f : DVASection12EnforceabilityFacts)
+    (h : DVASection12EnforceabilityCompliant f)
+    (hOrder : f.protectionOrderIssuedUnderThisAct) :
+    f.enforceableThroughoutRepublic :=
+  dva_s12_3_DVA_protection_order_enforceable_throughout_republic f h hOrder
 
 end DomesticViolenceAct
