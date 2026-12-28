@@ -483,14 +483,6 @@ theorem act_only_core_s18b_other_consultation_inventory :
     dvaSection18BConsultationOffices.length = 3 :=
   dva_s18b_has_three_other_consultation_offices
 
-theorem act_only_core_s18b_noncomplier_inventory :
-    dvaSection18BNonComplierClasses.length = 2 :=
-  dva_s18b_has_two_noncomplier_classes
-
-theorem act_only_core_s18b_minimum_topic_inventory :
-    dvaSection18BRequiredDirectiveTopics.length = 8 :=
-  dva_s18b_has_eight_required_minimum_topics
-
 theorem act_only_core_s2a1_designation_route_inventory :
     dvaSection2A1DesignationRoutes.length = 2 :=
   dva_s2a1_has_two_designation_routes
