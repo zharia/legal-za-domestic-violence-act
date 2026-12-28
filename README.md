@@ -18,7 +18,7 @@ Added `DVAActOnly/Section2AMinisterDesignationLink.lean` and integrated it into 
 
 The 52-term active denominator and per-term scope status are recorded in `source/a5-act-only-definition-consumer-audit-2026-12-28.md`. A5 remains partial: a term declaration is not treated as proof that every operative DVA consumer is linked.
 
-**Verification pending:** code head `2e336bdc167cb068ecc4207612e1f237f10c91c9`; exact-head CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) must pass before this increment is accepted.
+**Verification pending:** corrected code head `64272c6a1b24b022c25fd50d845419243e6cb862`; exact-head CI [52214835334](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214835334) is pending. The preceding run caught a defective negative identity fixture, which has been corrected.
 
 **Next:** source-check the remaining DVA “Minister” candidate consumers in ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2), excluding all external tariff, regulation, directive and other-instrument work. Then continue the 52-term A5 audit in enacted order.
 
