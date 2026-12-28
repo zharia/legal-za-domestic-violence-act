@@ -347,7 +347,7 @@ theorem dva_s6_5_final_order_service_requires_respondent_service_and_time
     (hIssued : f.finalProtectionOrderIssued) :
     f.originalOrderServedOnRespondent ∧
       f.originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible :=
-  ⟨(h hIssued).1,(h hIssued).2.1⟩
+  ⟨(h hIssued).2.2.1,(h hIssued).2.2.2.1⟩
 
 theorem dva_s6_5_final_order_service_binds_both_recipient_identities
     (f : DVASection6FinalOrderServiceFacts)
@@ -1297,6 +1297,10 @@ example : ¬ DVASection6Section5_4NoShowRouteQualifies
 example : DVASection6FinalOrderServiceDutySatisfied
     { finalProtectionOrderIssued := True
       serviceActor := .peaceOfficerIdentifiedByCourt
+      respondentIdentity := 10
+      complainantIdentity := 20
+      respondentServiceRecipientIdentity := 10
+      complainantServiceRecipientIdentity := 20
       originalOrderServedOnRespondent := True
       originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible := True
       certifiedCopyServedOnComplainant := True
@@ -1307,6 +1311,10 @@ example : DVASection6FinalOrderServiceDutySatisfied
 example : ¬ DVASection6FinalOrderServiceDutySatisfied
     { finalProtectionOrderIssued := True
       serviceActor := .clerkOfCourt
+      respondentIdentity := 10
+      complainantIdentity := 20
+      respondentServiceRecipientIdentity := 10
+      complainantServiceRecipientIdentity := 20
       originalOrderServedOnRespondent := True
       originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible := True
       certifiedCopyServedOnComplainant := True
