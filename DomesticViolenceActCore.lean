@@ -28,6 +28,7 @@ import DVAActOnly.ElectronicNetwork
 import DVAActOnly.ElectronicService
 import DVAActOnly.ElectronicServiceProvider
 import DVAActOnly.EmergencyMonetaryRelief
+import DVAActOnly.Section7EmergencyMonetaryRelief
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.SexualAbuse
@@ -518,5 +519,13 @@ theorem act_only_core_s17_3_actor_requires_same_DVA_defined_service_provider
       DVASection1ElectronicCommunicationsServiceProviderQualifies
         link.providerFacts :=
   dva_s17_3_actor_route_requires_same_DVA_defined_service_provider link h
+
+
+theorem act_only_core_s7_4_issued_emergency_relief_has_civil_judgment_effect
+    (f : DVASection7EmergencyMonetaryReliefOrderFacts)
+    (h : DVASection7EmergencyMonetaryReliefOrderIssued f) :
+    DVASection7EmergencyMonetaryReliefOrderHasEffect f
+      .civilJudgmentOfMagistratesCourt :=
+  dva_s7_4_issued_emergency_relief_order_has_civil_judgment_effect f h
 
 end DomesticViolenceAct
