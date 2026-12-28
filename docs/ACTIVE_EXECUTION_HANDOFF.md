@@ -1,5 +1,12 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (section 4A(8)–(10))
+
+Run [52409989940](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409989940) compiled s 4A(7) successfully but failed at s 4A(8) due to a missing `by` before the electronic-contact proof decomposition. Corrected at `e8c63be606024c4b71a15203882f4ea08baf79b7`.
+
+Added `DVAActOnly/Section4A10Execution.lean`, integrated at `f8a562a11b598931deefcf48dfb66e3fd41368e5`. It limits s 4A(10) to visit/entry directions under s 4A(7)(b)–(c), binds the same notice and assigned member, and requires prescribed manner where execution occurs. Electronic contact under paragraph (a) is excluded. Source: `source/dva-section4a-10-execution-2026-12-29.md`. Exact-head full CI pending.
+
+
 ## Continuation update — 29 December 2026 (section 4A(7)–(8))
 
 The s 4A(7) CI run [52409707807](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409707807) passed build but failed executable inventory on conjunction projections; these are corrected in `DVAActOnly/Section4A7MonitoringDirections.lean` at `6da85e7cad0444986f89c2a19b3a5cbc7a162c84`. The action-list projection now explicitly decomposes the direction record; entry and force theorems select the correct subsets of the conditional-entry predicate. Exact-head CI pending.
