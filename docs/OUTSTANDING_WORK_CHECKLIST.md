@@ -4350,6 +4350,6 @@ Initial CI [52343606738](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Require same qualified clerk and repository across the set.
 - [x] Keep other prescribed information opaque and reject duplicate identities.
 - [x] Add positive, wrong-return-category and duplicate-identity regressions.
-- [ ] Exact-head full CI acceptance, including executable model inventory.
+- [x] Exact-head full CI acceptance, including executable model inventory.
 
-Code commit `94228c4b34374a94e818f4f831439cd74ae3bf80`; CI [52344386961](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344386961) pending. Source: `source/dva-section4a-9-b-monitoring-capture-lifecycle-2026-12-28.md`.
+Code commit `94228c4b34374a94e818f4f831439cd74ae3bf80`; CI [52344386961](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344386961) passed. Source: `source/dva-section4a-9-b-monitoring-capture-lifecycle-2026-12-28.md`.
