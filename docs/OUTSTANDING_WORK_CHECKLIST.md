@@ -4292,3 +4292,15 @@ Code commit `7cd57aee3f1e6f301b8707c7f9c60a1130197531`; CI [52338541562](https:/
 - [x] Exact-head full CI and executable model inventory passed. Initial dependent-elimination proof errors were corrected.
 
 Corrected code commit `c888b93f986b5b2cc67381bdc59b8bed49a34876`; CI [52339532083](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339532083) passed. Source: `source/dva-section4-2-complainant-clerk-information-link-2026-12-28.md`.
+
+
+## DVA sections 4(5)–(6) — verification pending
+
+- [x] Model s 4(5) as permissive eligibility, not mandatory out-of-hours hearing.
+- [x] Bind same DVA-defined court, application and complainant; preserve application-information and immediate-harm test.
+- [x] Keep s 4(1)(b)(ii) urgent direct-submission route distinct from s 4(5) hearing eligibility.
+- [x] Model s 4(6) affidavit accompaniment as optional; accompanying deponent must have knowledge of matter.
+- [x] Bind affidavit to same application identity; positive, negative and no-affidavit regressions.
+- [ ] Exact-head full CI acceptance.
+
+Code commit `9e658a48e18ef7dccbe22a251dc06b0ba4107896`; CI [52339973503](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339973503) pending. Source: `source/dva-section4-5-6-out-of-hours-and-affidavits-2026-12-28.md`.
