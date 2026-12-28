@@ -10,36 +10,30 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
-### Latest accepted increment — section 1 harassment
+### Latest accepted increment — electronic disclosure, provider and emergency-relief consumers
 
-Section 1 harassment now represents nine statutory paragraphs and ten operative mechanisms, including related-person targeting, typed communication/electronic-communication events, identity correlation, consent/permission conditions and all paragraph (h)/(i) effect alternatives. The paragraph (a) belief-clause ambiguity remains explicit under U-078. Paragraph (g)'s property nexus is restricted to property exclusively used by or in the complainant's possession; no vested-interest alternative is added.
+The section 1 disclosure definition now has all three routes typed and connected through the DVA electronic-communication definition into harassment. Storage and link routes have end-to-end positive harassment regressions; a mismatched stored-communication identity is rejected. Direct sending remains free of the storage-accessibility condition.
 
-**Accepted verification:** exact-head full CI [52168769052](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52168769052) passed at code head `93d355e199200d588cec15a605c7e341132245f4`, including full Lean build and executable inventory.
+The DVA section 1 provider definition is linked to both s 5B's direction gateway and the s 17(3) provider/employee actor routes. The s 5B destination identity number is bound to the same complainant as the gateway; the employee route is bound to the same provider whose section 1 qualification is established. Chapter 3 licensing/exemption remains opaque.
+
+The section 1 emergency monetary relief definition is now consumed by the Act-only s 7(4) model. Both compensation and maintenance limbs are supported. The maintenance beneficiary is checked against the DVA child and disability definitions or an opaque older-person qualification. The model preserves court discretion, the no-order/no-evidence boundary, both parties' financial-needs/resources consideration, and the stated civil-judgment effect.
+
+**Accepted verification:** exact-head full CI [52209573090](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52209573090) passed at code head `c00d5a1ab0c26a8c58d5933159a854148656846d`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable model inventory.
 
 ### Current statutory coverage
 
-- **Section 1:** child and disability definitions; functionary classes and the two s 2A(1) designation routes; six domestic-relationship routes; related-person routes; the 16-form domestic-violence inventory; all 16 DVA domestic-violence forms now have separate Act-only predicates, including residual paragraph (j).
-- **Sections 2A and 2B:** functionary/adult reporting triggers; same-reporter residual-route exclusion; protected-person and age qualifications; social-worker/SAPS recipient routes; report form/manner/reasons and delay requirements; risk assessment; good-faith immunity and identity confidentiality with the interests-of-justice exception.
-- **Sections 5A and 5B:** witness subpoena/warning gateways and failure routes; provider response deadline/extension, materially false affidavit, removal/disabling order and 48-hour respondent notification.
-- **Section 17:** text-versioned s 17(1)(d) variants without invented commencement dates; all four s 17(1) offence classes and conviction profiles; s 17(2) composed with s 5A(3); s 17(3) composed with all four s 5B(11) predicates and identity-linked provider/employee penalties; s 17(4) composed with s 2B(4).
-- **Section 18B:** statutory issuer, consultation, Gazette publication, eight minimum content topics, disciplinary coverage and Parliament-before-effect requirements. The content of directives and National Instructions is not modelled.
+- **Section 1:** all 52 current definitions have semantic declarations/models or explicit opaque cross-reference interfaces; the 16 domestic-violence forms have separate Act-only predicates. Consumer reconciliation remains an A5 workstream, not a claim that every definition's consumers are closed.
+- **Sections 2A and 2B:** functionary/adult reporting triggers, same-reporter residual-route exclusion, protected-person and age qualifications, recipient/procedure routes, good-faith immunity and identity confidentiality.
+- **Sections 5A and 5B:** witness subpoena/warning gateways and failure routes; typed provider direction gateway and particulars; provider response deadline/extension, affidavit, removal/disablement and respondent-notification routes.
+- **Section 7:** s 7(4) emergency monetary relief order conditions, discretion, beneficiary classes and civil-judgment effect.
+- **Section 17:** versioned offence text and offence classes, including s 17(3) composition with s 5B(11) and identity-linked provider/employee actors.
+- **Section 18B:** statutory issuer, consultation, Gazette publication, minimum topics, disciplinary coverage and Parliament-before-effect requirements. Actual directives and National Instructions remain outside the model.
 
-The 16-form inventory is not a claim that all 16 constituent tests are complete. Physical abuse, economic abuse, sexual abuse, emotional/verbal/psychological abuse, intimidation, harassment, sexual harassment, related-person abuse and spiritual abuse are the nine detailed constituent predicates accepted in the core. Seven further form-specific predicates remain; damage to property is the next module in statutory order.
+### Current execution target
 
-## Current execution target
+Continue the section 1 A5 definition-to-operative-use audit in enacted order. For each remaining term, verify the actual DVA consumer, same-person identity joins and exact provision anchor. Keep external enactment references opaque; do not import external definitions, tests or commencement evidence. Then continue through remaining DVA operative provisions and amendment-version reconciliation.
 
-Formalise the DVA section 1 third-party actor/respondent definitions and audit all 16 form predicates' attribution and umbrella composition. The paragraph (a) belief-clause ambiguity remains explicitly recorded under U-078.
-
-## Verification state
-
-- Exact-head full CI passed for the DVA-only core and relationship/functionary work at [52163060055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52163060055), code head `efdfd761702f28da648e64bd347732dd557036d7`.
-- Exact-head full CI passed for the initial 16-form inventory and physical-abuse module at [52163255021](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52163255021), code head `8bb07117544c6395afee272d474526d639649643`.
-- Subsequent section 2A recipient/procedure, section 18B core inventories and section 2A protection-link refinements are not yet accepted as a combined head. Latest exact-head run [52164359991](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52164359991) is queued at `e292fbade1d91ced75b6efe06b046304df8ffcee`. Do not claim that latest integrated head passes until CI completes.
-- Progress and source traceability are maintained in `docs/COMPLETION_PROGRESS.md` and the dated `source/dva-*.md` records.
-
-## Next execution target
-
-Complete the intimidation core import and executable inventory, then formalise harassment and the remaining section 1 forms. Preserve every statutory qualifier and actor/recipient identity link. Do not use an opaque umbrella Boolean to mark a constituent form complete. Continue through the remaining DVA sections and amendment-version traceability, using only Act 116 and its amending Acts.
+> **Historical material warning:** Everything below this current status section is retained as a record of prior repository work. Any item concerning regulations, prescribed forms, Legal Aid, other statutes, National Instructions, case law, manuals, policies or delegated instruments is outside the project's scope and is not an active task or DVA progress. The binding rule is docs/DVA_SCOPE_MANDATE.md.
 
 > **Historical material warning:** Everything below this current status section is retained as a record of prior repository work. Any item concerning DVA regulations, forms, Legal Aid, other statutes, National Instructions, case law, manuals, policies or delegated instruments is outside the project's scope and is not an active task or DVA progress. The binding rule is docs/DVA_SCOPE_MANDATE.md.
 
