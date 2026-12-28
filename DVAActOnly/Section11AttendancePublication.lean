@@ -231,4 +231,21 @@ example : ¬ DVASection11IdentityPublicationCompliant
       informationMightIndirectlyRevealPartyIdentity := True } := by
   simp [DVASection11IdentityPublicationCompliant]
 
+
+example : ¬ DVASection11CourtPublicationDirectionCompliant
+    { s11AnonymousBonaFideReport with
+      publicationDateYYYYMMDD := 20230413
+      informationIsFurtherToIdentityProhibition := False } := by
+  simp [DVASection11CourtPublicationDirectionCompliant,
+    s11AnonymousBonaFideReport,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
+example : DVASection11CourtPublicationDirectionCompliant
+    { s11AnonymousBonaFideReport with
+      publicationDateYYYYMMDD := 20230413
+      informationIsFurtherToIdentityProhibition := True } := by
+  simp [DVASection11CourtPublicationDirectionCompliant,
+    s11AnonymousBonaFideReport,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
 end DomesticViolenceAct
