@@ -90,6 +90,7 @@ theorem dva_s19a_failure_to_submit_requires_report_and_reasons
     (hFailure : DVASection19AFailureToSubmitWithin12Months f) :
     ∃ reportDate,
       f.failureReportDateYYYYMMDD = some reportDate ∧
+      dvaSection19A12MonthSubmissionDeadlineYYYYMMDD < reportDate ∧
       reportDate ≤ dvaSection19AFailureReportDeadlineYYYYMMDD ∧
       f.failureReportSubmittedToParliament ∧
       f.failureReportIncludesReasons ∧
@@ -150,6 +151,7 @@ example : DVASection19AFailureReportCompliant s19ALateDirectives := by
   simp [DVASection19AFailureReportCompliant,
     DVASection19AFailureToSubmitWithin12Months,
     DVASection19ASubmissionDeadlineApplies,
+    DVASection19AReportingAuthorityMatches,
     s19ALateDirectives,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD,
     dvaSection19AFailureReportDeadlineYYYYMMDD]
 
@@ -157,6 +159,7 @@ example : DVASection19AFailureReportCompliant s19ALateRegulations := by
   simp [DVASection19AFailureReportCompliant,
     DVASection19AFailureToSubmitWithin12Months,
     DVASection19ASubmissionDeadlineApplies,
+    DVASection19AReportingAuthorityMatches,
     s19ALateRegulations,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD,
     dvaSection19AFailureReportDeadlineYYYYMMDD]
 
@@ -165,6 +168,7 @@ example : ¬ DVASection19AFailureReportCompliant
   simp [DVASection19AFailureReportCompliant,
     DVASection19AFailureToSubmitWithin12Months,
     DVASection19ASubmissionDeadlineApplies,
+    DVASection19AReportingAuthorityMatches,
     s19ALateDirectives,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD,
     dvaSection19AFailureReportDeadlineYYYYMMDD]
 
@@ -173,6 +177,7 @@ example : ¬ DVASection19AFailureReportCompliant
   simp [DVASection19AFailureReportCompliant,
     DVASection19AFailureToSubmitWithin12Months,
     DVASection19ASubmissionDeadlineApplies,
+    DVASection19AReportingAuthorityMatches,
     s19ALateDirectives,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD,
     dvaSection19AFailureReportDeadlineYYYYMMDD]
 
@@ -202,6 +207,7 @@ example : ¬ DVASection19AFailureToSubmitWithin12Months
     s19ANonRequiredRegulations := by
   simp [DVASection19AFailureToSubmitWithin12Months,
     DVASection19ASubmissionDeadlineApplies,
+    DVASection19AReportingAuthorityMatches,
     s19ANonRequiredRegulations]
 
 
