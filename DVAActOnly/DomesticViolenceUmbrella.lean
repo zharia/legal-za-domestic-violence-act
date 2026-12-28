@@ -79,6 +79,7 @@ def DVASection1DomesticViolenceEvidenceComplainantIdentity :
   | .economicAbuse (.disposal facts) => facts.complainantIdentity
   | .economicAbuse (.useOfResources facts) => facts.complainantIdentity
   | .economicAbuse (.coercion facts) => facts.complainantIdentity
+  | .economicAbuse (.otherIncluded facts) => facts.complainantIdentity
   | .intimidation facts => facts.complainantIdentity
   | .harassment facts => facts.complainantIdentity
   | .sexualHarassment facts => facts.complainantIdentity
@@ -262,5 +263,47 @@ example : DVASection1DomesticViolenceQualifies
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1ResidualDomesticViolenceQualifies,
     DVASection1RespondentAttributionQualifies]
+
+
+/- The non-exhaustive economic-abuse route remains a typed constituent of
+the section 1 domestic-violence umbrella and retains complainant identity. -/
+private def economicAbuseOpenRouteUmbrellaFixture
+    (complainantIdentity : Nat)
+    (otherConductQualifies : Prop) :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := complainantIdentity
+    form := .economicAbuse
+    evidence := .economicAbuse
+      (.otherIncluded {
+        complainantIdentity := complainantIdentity
+        otherConductFallsWithinEconomicAbuseMeaning := otherConductQualifies }) }
+
+example : DVASection1DomesticViolenceQualifies
+    (economicAbuseOpenRouteUmbrellaFixture 20 True) := by
+  simp [DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1EconomicAbuseQualifies,
+    economicAbuseOpenRouteUmbrellaFixture]
+
+example : ¬ DVASection1DomesticViolenceQualifies
+    (economicAbuseOpenRouteUmbrellaFixture 20 False) := by
+  simp [DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1EconomicAbuseQualifies,
+    economicAbuseOpenRouteUmbrellaFixture]
+
+example : ¬ DVASection1DomesticViolenceQualifies
+    { (economicAbuseOpenRouteUmbrellaFixture 20 True) with
+      complainantIdentity := 21 } := by
+  simp [DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1EconomicAbuseQualifies,
+    economicAbuseOpenRouteUmbrellaFixture]
 
 end DomesticViolenceAct
