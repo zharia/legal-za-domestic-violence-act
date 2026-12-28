@@ -61,9 +61,9 @@ No external property, housing, tenancy, mortgage, family or financial law is imp
 
 ## Verification
 
-Implementation commits: `121085239aa8ed170a6c37a11e4044cdbeca1d1c`, `4d2536752770596a97dbea9d715763cca0c69b80`.  
+Implementation commits: `121085239aa8ed170a6c37a11e4044cdbeca1d1c`, `4d2536752770596a97dbea9d715763cca0c69b80`, `e3a74ab6aa450733d0752804417d0cec4d013165`, `1f42348d5e5bca91e258d388513683cce2a3fc79`.  
 Core integration commit: `75a287dae8fffca0ed04f49963eedfb89ee0d6d0`.  
-The first integrated run [52289891408](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289891408) found an insufficiently unfolded negative respondent-mismatch fixture and a malformed record update in the no-obligation boundary example. Both regressions were corrected. Exact-head full CI for code head `4d2536752770596a97dbea9d715763cca0c69b80` is pending in run [52290032324](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290032324); acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+The first integrated run [52289891408](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289891408) found an insufficiently unfolded negative respondent-mismatch fixture and malformed no-obligation fixture syntax. These were corrected; the no-obligation regression was simplified to change only the discretionary outcome. Exact-head full CI [52290204158](${run}) passed at code head `1f42348d5e5bca91e258d388513683cce2a3fc79`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Primary sources
 

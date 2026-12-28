@@ -1,3 +1,13 @@
+## 28 December 2026 — section 7(1)(c) and 7(3) exact-head acceptance
+
+Added `DVAActOnly/Section7SharedResidenceHousingPayments.lean` and imported it into `DomesticViolenceActCore.lean`.
+
+The s 7(1)(c) prohibition is linked to a section 5 or section 6 protection order, the DVA-defined court, the same complainant/respondent pair, a shared residence and the complainant's best interests. Section 7(3) permits rent/mortgage obligations only against that same prohibition and order, with the same parties and residence, the respondent as obligation-bearer, at least one typed payment kind, and regard to both parties' financial needs and resources. The court's discretion and no-obligation boundary are preserved.
+
+Source record: `source/dva-section7-shared-residence-housing-payments-2026-12-28.md`.
+
+Verification history: the first integrated run [52289891408](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289891408) exposed a respondent-mismatch fixture that needed the nested shared-residence fixture unfolded and a malformed no-obligation example. Run [52290032324](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290032324) exposed the no-obligation record-update syntax. The corrected implementation passed in [52290175738](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290175738); the final simplified no-obligation fixture then passed exact-head full CI [52290204158](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290204158) at code head `1f42348d5e5bca91e258d388513683cce2a3fc79`. Whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed.
+
 ## 28 December 2026 — section 6A exact-head acceptance
 
 The section 6A identity-linked implementation and core integration passed exact-head full CI [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) at code head `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`. All required stages passed: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.

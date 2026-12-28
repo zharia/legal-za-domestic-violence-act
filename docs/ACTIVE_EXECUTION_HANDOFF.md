@@ -16,7 +16,7 @@ The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
 
 ## Latest accepted code milestone
 
-Accepted code head: `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`. Exact-head full CI [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed the complete Act-only build and executable inventory. This includes the section 6(6)(b) repository-capture projection correction and the section 6A repository-governance module.
+Accepted code head: `1f42348d5e5bca91e258d388513683cce2a3fc79`. Exact-head full CI [52290204158](${run}) passed the complete Act-only build and executable inventory. This includes the section 6(6)(b) repository-capture projection correction, section 6A repository governance, and section 7(1)(c)/7(3) shared-residence housing-payment model.
 
 ## Accepted increment — DVA section 6A repository governance
 
@@ -27,6 +27,12 @@ Actual directive instruments and contents, external enactments, technical specif
 Source record: `source/dva-section6a-repository-governance-2026-12-28.md`.
 
 Verification: [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed all steps at `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`, including the executable model inventory. The earlier projection and fixture-unfolding failures are documented in `docs/COMPLETION_PROGRESS.md`.
+
+## Latest accepted increment — DVA sections 7(1)(c) and 7(3)
+
+`DVAActOnly/Section7SharedResidenceHousingPayments.lean` formalises the shared-residence prohibition and rent/mortgage payment power. It links the same s 5/s 6 protection order, DVA-defined court, complainant, respondent and residence. The best-interests condition applies to s 7(1)(c); s 7(3) additionally requires regard to both parties' financial needs and resources, and identifies the respondent as the obligation-bearer. The two payment kinds are typed; the discretionary no-obligation branch remains open.
+
+Source: `source/dva-section7-shared-residence-housing-payments-2026-12-28.md`. Exact-head full CI [52290204158](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290204158) passed at code head `1f42348d5e5bca91e258d388513683cce2a3fc79`.
 
 ## Execution priority
 

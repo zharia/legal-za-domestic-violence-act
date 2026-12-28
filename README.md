@@ -10,6 +10,20 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest accepted execution increment — DVA sections 7(1)(c) and 7(3) (28 December 2026)
+
+Added `DVAActOnly/Section7SharedResidenceHousingPayments.lean` and integrated it into `DomesticViolenceActCore.lean`.
+
+- **s 7(1)(c):** a shared-residence entry prohibition is available only through a s 5 or s 6 protection order, where the residence is shared by complainant and respondent, the DVA-defined court is linked to the order, and the court is satisfied that the prohibition is in the complainant's best interests.
+- **s 7(3):** rent/mortgage obligations are conditional on the same s 7(1)(c) prohibition, protection order, complainant, respondent and residence. The respondent is bound as the obligation-bearer, at least one statutory payment kind must be specified, and the court must have regard to both parties' financial needs and resources.
+- The court's discretion and the no-obligation boundary are preserved. The model does not invent payment amounts or external housing/property rules.
+
+The source reconciliation confirms that s 7(1)(c) forms part of the text substituted by Act 14 of 2021 s 13(a), while s 7(3) is retained original Act 116 text (GG 19537, printed folio 12).
+
+Source record: [Section 7 shared-residence and housing-payment formalisation](source/dva-section7-shared-residence-housing-payments-2026-12-28.md).
+
+**Accepted:** exact-head full CI [52290204158](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290204158) passed at code head `1f42348d5e5bca91e258d388513683cce2a3fc79`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Earlier regressions exposed a missing unfolding in the respondent-mismatch case and a malformed/overcomplicated no-obligation fixture; the final fixture and proof passed on the accepted head.
+
 ### Latest accepted execution increment — DVA section 6A repository governance (28 December 2026)
 
 Added `DVAActOnly/Section6ARepositoryGovernance.lean` and integrated it into `DomesticViolenceActCore.lean`.

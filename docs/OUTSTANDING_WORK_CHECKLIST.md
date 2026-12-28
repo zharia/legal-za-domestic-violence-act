@@ -8,11 +8,17 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 ## Latest accepted code increment — 28 December 2026
 
-**Accepted code head:** `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`. Exact-head full CI [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed whitespace validation, proof-hole scan, Lake resolution, the full DVA-only Lean build and executable model inventory.
+**Accepted code head:** `1f42348d5e5bca91e258d388513683cce2a3fc79`. Exact-head full CI [52290204158](${run}) passed whitespace validation, proof-hole scan, Lake resolution, the full DVA-only Lean build and executable model inventory.
 
 ### Accepted section 6(6)(b) correction
 
 The repository-capture theorem now projects the four required captured records separately from the qualified repository. Exact-head full CI [52288656126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288656126) passed at its code head.
+
+### Accepted section 7(1)(c) and 7(3) shared-residence/housing-payment powers
+
+Added `DVAActOnly/Section7SharedResidenceHousingPayments.lean` and integrated it into the core. The s 7(1)(c) prohibition requires a s 5/s 6 protection order, same DVA court, a shared residence and the complainant's best interests. The s 7(3) rent/mortgage obligation is bound to that same order, complainant, respondent and residence; the respondent is the obligation-bearer and both parties' financial needs/resources must be considered. The no-obligation boundary remains discretionary.
+
+Source: `source/dva-section7-shared-residence-housing-payments-2026-12-28.md`. Exact-head full CI [52290204158](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290204158) passed at `1f42348d5e5bca91e258d388513683cce2a3fc79`.
 
 ### Accepted section 6A repository governance
 
