@@ -10,6 +10,14 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest execution increment — intimidation paragraph (d) electronic communication link (28 December 2026)
+
+The two electronic-threat routes in the DVA intimidation definition now require typed section 1 electronic-communication evidence. The typed record composes the three-route disclosure/service predicate. The “causing a complainant to receive a threat” mode additionally requires the distinct complainant-receipt fact; “conveying a threat” does not inherit that recipient condition. The existing fear and section-wide compulsion-intent/lawful-right conditions remain separate. Non-electronic intimidation routes are unaffected.
+
+Updated the paragraph (d) positive and negative fixtures and added a projection theorem for typed evidence. Detailed audit: [intimidation electronic communication link](source/dva-section1-intimidation-electronic-communication-link-2026-12-28.md).
+
+**Verification:** exact-head CI is pending. The earlier sexual-harassment electronic disclosure change exposed projection regressions in pre-existing theorem proofs; these are being corrected and will be reported separately, not hidden behind the new implementation.
+
 ### Latest execution increment — sexual-harassment electronic disclosure link (28 December 2026)
 
 The DVA sexual-harassment definition's paragraph (b) expressly includes electronic communications disclosed to the complainant. That route now consumes typed `DVASection1ElectronicCommunicationFacts`, and therefore the section 1 three-route disclosure/service predicate, plus a distinct fact that the communication was disclosed to the complainant. The ordinary communication-sent-or-delivered route is not forced through the electronic predicate.
