@@ -19,6 +19,7 @@ import DVAActOnly.IntegratedElectronicRepository
 import DVAActOnly.MedicalPractitioner
 import DVAActOnly.MemberOfSAPS
 import DVAActOnly.Minister
+import DVAActOnly.Section2AMinisterDesignationLink
 import DVAActOnly.PublicHealthEstablishmentOfficial
 import DVAActOnly.PeaceOfficer
 import DVAActOnly.DiscloseByMeansOfElectronicCommunicationsService
@@ -592,5 +593,18 @@ theorem act_only_core_s1_2_c_typed_evidence_link_yields_personal_deeming
     (h : DVASection1ThirdPartyDeemingEvidenceLinkQualifies f) :
     DVASection1RespondentPersonallyDeemedToHaveCommitted f.deemingFacts :=
   dva_s1_2_c_typed_evidence_link_yields_personal_deeming f h
+
+
+theorem act_only_core_s2a1_designation_requires_defined_minister_and_same_functionary
+    (f : DVASection2A1MinisterDesignationLinkFacts)
+    (h : DVASection2A1MinisterDesignationLinkQualifies f) :
+    DVASection1MinisterQualifies f.ministerFacts ∧
+    f.ministerFacts.personIdentity = f.designatingMinisterIdentity ∧
+    f.designatedFunctionaryFacts.personIdentity = f.designatedPersonIdentity ∧
+    DVASection1FunctionaryDetailedQualifies f.designatedFunctionaryFacts :=
+  ⟨dva_s2a1_designation_requires_DVA_defined_minister f h,
+   dva_s2a1_designation_binds_same_minister_identity f h,
+   (dva_s2a1_designation_binds_same_designated_functionary f h).1,
+   (dva_s2a1_designation_binds_same_designated_functionary f h).2.2.2⟩
 
 end DomesticViolenceAct
