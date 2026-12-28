@@ -269,17 +269,9 @@ theorem act_only_core_s5b_origin_number_binds_same_communication
 
 theorem act_only_core_s7_1_ga_electronic_disclosure_requires_typed_communication
     (f : DVASection7GAProtectionOrderTermFacts)
-    (h : DVASection7GAProtectionOrderTermQualifies f)
-    (hElectronic : ∃ communicationFacts,
-      f.prohibitedCommunication =
-        .discloseElectronicCommunication communicationFacts) :
-    ∃ communicationFacts,
-      f.prohibitedCommunication =
-        .discloseElectronicCommunication communicationFacts ∧
-      communicationFacts.communicationIdentity =
-        f.specifiedCommunicationIdentity ∧
-      DVASection1ElectronicCommunicationQualifies communicationFacts :=
-  dva_s7_1_ga_electronic_disclosure_requires_typed_communication f h hElectronic
+    (h : DVASection7GAProtectionOrderTermQualifies f) :
+    DVASection7GAElectronicEvidenceQualifies f :=
+  dva_s7_1_ga_electronic_disclosure_requires_typed_communication f h
 
 theorem act_only_core_s5b7_notification_requires_typed_electronic_communication
     (f : DVASection5BRespondentNotificationFacts)
