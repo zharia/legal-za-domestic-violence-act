@@ -423,4 +423,55 @@ example : ¬ DVASection18AuthorisationIdentityLinkedValid
   simp [DVASection18AuthorisationIdentityLinkedValid,
     DVASection18AuthorisationValid]
 
+
+example : DVASection18AuthorisationIdentityLinkedValid
+    { authorisation := {
+        office := .seniorMemberDesignatedInWritingByDPP
+        generalOrSpecificCaseAuthority := True
+        writtenDesignationByDPP := True }
+      prosecutorIdentity := 8
+      dppIdentity := 3
+      designatedSeniorIdentity := 8
+      designationDPPIdentity := 3
+      designationSeniorIdentity := 8 } := by
+  simp [DVASection18AuthorisationIdentityLinkedValid,
+    DVASection18AuthorisationValid]
+
+example : ¬ DVASection18AuthorisationIdentityLinkedValid
+    { authorisation := {
+        office := .seniorMemberDesignatedInWritingByDPP
+        generalOrSpecificCaseAuthority := True
+        writtenDesignationByDPP := True }
+      prosecutorIdentity := 8
+      dppIdentity := 3
+      designatedSeniorIdentity := 8
+      designationDPPIdentity := 3
+      designationSeniorIdentity := 9 } := by
+  simp [DVASection18AuthorisationIdentityLinkedValid,
+    DVASection18AuthorisationValid]
+
+example : ¬ DVASection18AuthorisationIdentityLinkedValid
+    { authorisation := {
+        office := .seniorMemberDesignatedInWritingByDPP
+        generalOrSpecificCaseAuthority := True
+        writtenDesignationByDPP := True }
+      prosecutorIdentity := 8
+      dppIdentity := 3
+      designatedSeniorIdentity := 8
+      designationDPPIdentity := 4
+      designationSeniorIdentity := 8 } := by
+  simp [DVASection18AuthorisationIdentityLinkedValid,
+    DVASection18AuthorisationValid]
+
+example : DVASection18DecisionPermittedBroad
+    s18Section17ProtectedFixture .refuseToInstituteProsecution
+    (some { office := .directorOfPublicProsecutions
+      generalOrSpecificCaseAuthority := True
+      writtenDesignationByDPP := False }) := by
+  simp [DVASection18DecisionPermittedBroad,
+    DVASection18ActionProhibited,
+    DVASection18ProtectedProsecutionQualifies,
+    s18Section17ProtectedFixture,s18NoAggravators,
+    DVASection18AuthorisationValid]
+
 end DomesticViolenceAct
