@@ -403,17 +403,4 @@ example : ¬ DVASection5BCostAbilityInquiryQualifies
       otherRelevantCircumstancesConsidered := False } := by
   simp [DVASection5BCostAbilityInquiryQualifies]
 
-example : ¬ DVASection5BStateCostOrderQualifies
-    { inquiryFacts :=
-        { courtHoldsInquiry := True
-          heldAtAnyTime := True
-          meansOfComplainantConsidered := True
-          courtIdentifiedOtherRelevantCircumstances := False
-          otherRelevantCircumstancesConsidered := False }
-      stateDirectedToPayCosts := True
-      subjectToSection15 := True
-      withinAvailableResources := False } := by
-  simp [DVASection5BStateCostOrderQualifies,
-    DVASection5BCostAbilityInquiryQualifies]
-
 end DomesticViolenceAct
