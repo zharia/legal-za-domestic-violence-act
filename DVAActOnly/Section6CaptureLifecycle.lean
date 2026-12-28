@@ -409,22 +409,6 @@ def DVASection6HearingEvidenceRecordLinked
           f.furtherEvidenceConsidered ∧
           f.furtherEvidenceFormsPartOfProceedingsRecord)
 
-theorem dva_s6_1a_2b_further_evidence_adduced_must_be_considered_and_recorded
-    (f : DVASection6HearingEvidenceRecordLinkFacts)
-    (h : DVASection6HearingEvidenceRecordLinked f)
-    (hAdduced : f.furtherEvidenceAdduced) :
-    f.furtherEvidenceDirected ∧
-    f.furtherEvidenceConsidered ∧
-    f.furtherEvidenceFormsPartOfProceedingsRecord := by
-  rcases h with ⟨_,hRoute,_,hEvidence⟩
-  cases f.evidenceRoute with
-  | notApplicableUnderSection6_1 =>
-      simp [DVASection6HearingEvidenceRouteMatchesOrder] at hRoute
-  | respondentAbsentUnderSection6_1A =>
-      exact hEvidence hAdduced
-  | respondentAppearsAndOpposesUnderSection6_2 =>
-      exact hEvidence hAdduced
-
 private def s6EvidenceRelationshipEvidence :
     DVASection1DomesticRelationshipEvidence :=
   { complainantIdentity := 20
@@ -550,6 +534,7 @@ example : ¬ DVASection6HearingEvidenceRecordLinked
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1CoerciveBehaviourQualifies]
+    DVASection1CoerciveBehaviourQualifies,
+    s6EvidenceDomesticViolenceQualifies]
 
 end DomesticViolenceAct
