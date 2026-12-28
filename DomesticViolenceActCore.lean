@@ -350,6 +350,14 @@ theorem act_only_core_s6_6_b_capture_all_repository_records
       f.returnOfServiceCopyAndWarrantOnComplainantCaptured :=
   dva_s6_6_b_repository_capture_requires_all_four_records f h hIssued
 
+theorem act_only_core_s6_6_b_capture_uses_DVA_integrated_repository
+    (f : DVASection6RepositoryCaptureFacts)
+    (h : DVASection6RepositoryCaptureDutySatisfied f)
+    (hIssued : f.finalProtectionOrderIssued) :
+    DVASection1IntegratedElectronicRepositoryQualifies
+      f.integratedRepositoryFacts :=
+  (h hIssued).1
+
 theorem act_only_core_s6_7_effective_from_service_and_no_automatic_appeal_suspension
     (f : DVASection6FinalOrderEffectFacts)
     (h : DVASection6FinalOrderEffectQualifies f) :
