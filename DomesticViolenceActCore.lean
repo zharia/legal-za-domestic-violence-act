@@ -1164,7 +1164,7 @@ theorem act_only_core_s7_4a_record_certification_uses_DVA_clerk_route
       f.clerkFacts = some clerkFacts ∧
       clerkFacts.personIdentity = f.clerkIdentity ∧
       DVASection1ClerkOfCourtQualifies clerkFacts ∧
-      f.certifiedAsTrueCopy := by
+      (f.certifiedAsTrueCopy ∨ f.purportsToBeCertifiedAsTrueCopy) := by
   simpa [DVASection7_4ARecordCertificationQualifies,hClerk] using h
 
 theorem act_only_core_s8_3_further_warrant_requires_same_qualified_clerk
