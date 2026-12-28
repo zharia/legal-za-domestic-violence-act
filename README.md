@@ -22,7 +22,7 @@ Added `DVAActOnly/Section5And6ProtectionOrders.lean` and integrated it into the 
 
 The section 5/6 source audit records remaining procedural gaps, including the dispute-of-fact extension route and every possible final-order condition: [sections 5 and 6 typed domestic-violence evidence consumers](source/dva-section5-6-domestic-violence-evidence-consumer-audit-2026-12-28.md).
 
-**Verification:** the section 5/6 module, core integration, coercive/controlling behaviour fixtures and respondent-notice independence regressions passed exact-head full CI [52283983668](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52283983668) and [52284194195](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52284194195). The additional section 6(2)(c)(ii) dispute-of-fact extension route and core projection are awaiting exact-head CI.
+**Verification:** the section 5/6 module, core integration, coercive/controlling behaviour fixtures and respondent-notice independence regressions passed exact-head full CI [52283983668](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52283983668) and [52284194195](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52284194195). The section 6(2)(c)(ii) dispute-of-fact extension module and core projection also passed exact-head full CI [52284273552](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52284273552) and [52284296452](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52284296452), including the executable model inventory.
 
 ### Latest execution increment — section 5B(8)–(10) register, tariffs and costs (28 December 2026)
 
