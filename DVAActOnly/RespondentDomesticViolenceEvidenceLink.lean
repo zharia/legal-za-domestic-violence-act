@@ -1,0 +1,238 @@
+import DVAActOnly.DomesticViolenceUmbrella
+import DVAActOnly.RespondentAttribution
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 1: respondent and typed domestic-violence evidence link
+
+The section 1 respondent definition and the section 1 domestic-violence
+umbrella are separate statutory models. This bridge binds them to the same
+complainant and checks the actor identity where the selected form's own facts
+supply one. A form with no actor field does not acquire an invented one.
+
+For an actor recorded as the respondent, the respondent's direct-act route
+must qualify. For a different actor, that identity must be the same qualifying
+third-party actor carried by the respondent definition. The respondent's
+domestic-relationship and direct/third-party routes remain those of the DVA.
+This link does not itself grant the subsection 1(2)(c) personal-deeming
+consequence; that distinct rule remains in ThirdPartyDeeming.
+-/
+
+structure DVASection1RespondentDomesticViolenceEvidenceLinkFacts where
+  respondentFacts : DVASection1RespondentFacts
+  domesticViolenceFacts : DVASection1DomesticViolenceFacts
+
+def DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+    (f : DVASection1RespondentDomesticViolenceEvidenceLinkFacts) : Prop :=
+  f.respondentFacts.complainantIdentity =
+      f.domesticViolenceFacts.complainantIdentity ∧
+  DVASection1RespondentQualifies f.respondentFacts ∧
+  DVASection1DomesticViolenceQualifies f.domesticViolenceFacts ∧
+  match DVASection1DomesticViolenceEvidenceActorIdentity
+      f.domesticViolenceFacts.evidence with
+  | none => True
+  | some actor =>
+      if actor = f.respondentFacts.respondentIdentity then
+        f.respondentFacts.respondentCommittedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant
+      else
+        ∃ thirdParty,
+          f.respondentFacts.thirdPartyActorEvidence = some thirdParty ∧
+          thirdParty.actorIdentity = actor ∧
+          thirdParty.respondentIdentity = f.respondentFacts.respondentIdentity ∧
+          thirdParty.complainantIdentity = f.respondentFacts.complainantIdentity ∧
+          DVASection1ThirdPartyActorQualifies thirdParty
+
+theorem dva_s1_respondent_typed_link_requires_same_complainant
+    (f : DVASection1RespondentDomesticViolenceEvidenceLinkFacts)
+    (h : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies f) :
+    f.respondentFacts.complainantIdentity =
+      f.domesticViolenceFacts.complainantIdentity :=
+  h.1
+
+theorem dva_s1_respondent_typed_link_requires_DVA_respondent_definition
+    (f : DVASection1RespondentDomesticViolenceEvidenceLinkFacts)
+    (h : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies f) :
+    DVASection1RespondentQualifies f.respondentFacts :=
+  h.2.1
+
+theorem dva_s1_respondent_typed_link_requires_typed_domestic_violence
+    (f : DVASection1RespondentDomesticViolenceEvidenceLinkFacts)
+    (h : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies f) :
+    DVASection1DomesticViolenceQualifies f.domesticViolenceFacts :=
+  h.2.2.1
+
+private def respondentLinkNoRelationshipEvidence
+    (complainant actor : Nat) : DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := complainant
+    respondentIdentity := actor
+    route := .marriedUnderLawCustomOrReligion
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+private def respondentLinkRelationship
+    (complainant respondent : Nat) : DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := complainant
+    respondentIdentity := respondent
+    route := .familyConsanguinityAffinityOrAdoption
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := True
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+private def respondentLinkThirdParty
+    (respondent complainant actor : Nat) : DVASection1ThirdPartyActorFacts :=
+  { actorIdentity := actor
+    respondentIdentity := respondent
+    complainantIdentity := complainant
+    actorDomesticRelationshipEvidence :=
+      respondentLinkNoRelationshipEvidence complainant actor
+    conspiredWithRespondent := False
+    procuredByRespondent := False
+    usedByRespondent := True
+    committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+    aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False }
+
+private def respondentLinkDirectRespondent
+    (respondent complainant : Nat) : DVASection1RespondentFacts :=
+  { respondentIdentity := respondent
+    complainantIdentity := complainant
+    domesticRelationshipEvidence :=
+      respondentLinkRelationship complainant respondent
+    respondentCommittedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+    respondentUsedOrAllegedlyUsedThirdPartyActor := False
+    thirdPartyActorEvidence := none }
+
+private def respondentLinkThirdPartyRespondent
+    (respondent complainant actor : Nat) : DVASection1RespondentFacts :=
+  { respondentIdentity := respondent
+    complainantIdentity := complainant
+    domesticRelationshipEvidence :=
+      respondentLinkRelationship complainant respondent
+    respondentCommittedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := False
+    respondentUsedOrAllegedlyUsedThirdPartyActor := True
+    thirdPartyActorEvidence :=
+      some (respondentLinkThirdParty respondent complainant actor) }
+
+private def respondentLinkPhysicalAbuse
+    (complainant : Nat) : DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := complainant
+    form := .physicalAbuse
+    evidence := .physicalAbuse
+      { complainantIdentity := complainant
+        mechanism := .physicalViolence
+        directedAtComplainant := True
+        substanceClass := none
+        substanceAdministrationWithoutConsent := False } }
+
+private def respondentLinkChildExposure
+    (respondent complainant actor : Nat)
+    (actorFacts : DVASection1ThirdPartyActorFacts) :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := complainant
+    form := .exposingChildToDomesticViolence
+    evidence := .exposingChildToDomesticViolence
+      { respondentIdentity := respondent
+        actorIdentity := actor
+        actorAttribution := .thirdPartyActorUsedByRespondent actorFacts
+        complainantIdentity := complainant
+        childIdentity := 40
+        childAgeInYears := 12
+        underlyingDomesticViolenceEvent :=
+          { eventIdentity := 50
+            respondentIdentity := respondent
+            actorIdentity := actor
+            complainantIdentity := complainant
+            form := .physicalAbuse
+            qualifiesAsDomesticViolenceUnderDVA := True }
+        exposureEvidence :=
+          { childIdentity := 40
+            underlyingDomesticViolenceEventIdentity := 50
+            mode := .seeDomesticViolence
+            intentionallyCaused := True } }
+
+example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+    { respondentFacts := respondentLinkDirectRespondent 10 20
+      domesticViolenceFacts := respondentLinkPhysicalAbuse 20 } := by
+  simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    respondentLinkDirectRespondent,respondentLinkRelationship,
+    respondentLinkPhysicalAbuse]
+
+example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+    { respondentFacts := respondentLinkThirdPartyRespondent 10 20 30
+      domesticViolenceFacts :=
+        respondentLinkChildExposure 10 20 30
+          (respondentLinkThirdParty 10 20 30) } := by
+  simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1RespondentThirdPartyRouteQualifies,
+    DVASection1ThirdPartyActorQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1ChildExposureQualifies,
+    DVASection1ChildExposureUnderlyingEventLinked,
+    DVASection1RespondentAttributionQualifies,
+    DVASection1Child,
+    respondentLinkDirectRespondent,respondentLinkThirdPartyRespondent,
+    respondentLinkThirdParty,respondentLinkRelationship,
+    respondentLinkNoRelationshipEvidence,respondentLinkChildExposure]
+
+example : ¬ DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+    { respondentFacts := respondentLinkThirdPartyRespondent 10 20 30
+      domesticViolenceFacts :=
+        respondentLinkChildExposure 10 20 31
+          (respondentLinkThirdParty 10 20 31) } := by
+  simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1RespondentThirdPartyRouteQualifies,
+    DVASection1ThirdPartyActorQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1ChildExposureQualifies,
+    DVASection1ChildExposureUnderlyingEventLinked,
+    DVASection1RespondentAttributionQualifies,
+    DVASection1Child,
+    respondentLinkDirectRespondent,respondentLinkThirdPartyRespondent,
+    respondentLinkThirdParty,respondentLinkRelationship,
+    respondentLinkNoRelationshipEvidence,respondentLinkChildExposure]
+
+example : ¬ DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+    { respondentFacts := respondentLinkDirectRespondent 10 20
+      domesticViolenceFacts := respondentLinkPhysicalAbuse 21 } := by
+  simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    respondentLinkDirectRespondent,respondentLinkRelationship,
+    respondentLinkPhysicalAbuse]
+
+end DomesticViolenceAct
