@@ -1779,7 +1779,7 @@ Some earlier tranche notes above say AR-004/006 are partial or AR-075–093 unas
 **A5 “residence” consumer increment — s 7 (23 Dec 2026):** added `Section7ResidenceDefinitionLink` for s 7(1)(c)–(e). Shared-residence/part exclusions require a defined residence and a matching complainant/respondent relationship; complainant-residence exclusions require the complainant-use link without adding a shared-residence condition. Tests reject missing residence evidence and residence-ID mismatch. s 3A, s 4A and the s 1 domestic-relationship consumer remain open. See `source/section-1-residence-definition-section-7-protection-link-2026-12-23.md`. Exact-head full CI passed in [run 51766279832](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51766279832).
 
 
-**A5 “residence” consumer increment — s 4A (23 Dec 2026):** added `Section4AResidenceDefinitionLink` for the application and `Section4ANoticeResidenceDefinitionLink` for the court's notice gateway. Both require typed qualifying residence evidence and the same complainant/respondent relation; the notice link is tied to the sworn-information record. s 3A and the s 1 domestic-relationship shared/formerly-shared-residence consumer remain open. See `source/section-1-residence-definition-section-4a-monitoring-link-2026-12-23.md`. Exact-head full CI [52337458977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52337458977) passed; accepted.
+**A5 “residence” consumer increment — s 4A (23 Dec 2026):** added `Section4AResidenceDefinitionLink` for the application and `Section4ANoticeResidenceDefinitionLink` for the court's notice gateway. Both require typed qualifying residence evidence and the same complainant/respondent relation; the notice link is tied to the sworn-information record. s 3A and the s 1 domestic-relationship shared/formerly-shared-residence consumer remain open. See `source/section-1-residence-definition-section-4a-monitoring-link-2026-12-23.md`. Exact-head full CI [52338297511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338297511) passed; accepted.
 
 
 **A5 “residence” consumer increment — s 3A (23 Dec 2026):** the s 3A(1) private-residence gateway now requires evidence of (i) a place qualifying under s 1 “residence”, (ii) the distinct private-residence character, and (iii) the potential information-holder at that same place. A defined residence is not presumed private. Positive and negative regressions added; exact-head CI passed in run [51413162856](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51413162856). See `source/section-1-residence-definition-section-3a-private-residence-link-2026-12-23.md`. Other definition consumers and the Act-wide A5 reconciliation remain open.
@@ -4156,7 +4156,7 @@ Act-only model now requires every identity in a source-evidenced complete DPP se
 
 ## DVA section 18(1) protected prosecution tranche — 28 December 2026
 
-Act-only module now represents the protected offence classes, DVA related-person and weapon definition links, refusal/withdrawal restriction and both U-096 authorisation interpretations. External NPA/FCA law remains opaque. Added related-person mismatch and U-096 witness regressions; exact-head full CI [52337458977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52337458977) passed. Model accepted; U-096 remains open for legal interpretation.
+Act-only module now represents the protected offence classes, DVA related-person and weapon definition links, refusal/withdrawal restriction and both U-096 authorisation interpretations. External NPA/FCA law remains opaque. Added related-person mismatch and U-096 witness regressions; exact-head full CI [52338297511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338297511) passed. Model accepted; U-096 remains open for legal interpretation.
 
 ## DVA section 18(3)–(5) SAPS/reporting tranche — 28 December 2026
 
@@ -4259,7 +4259,7 @@ Sources: `source/dva-section18a-clerk-directives-2026-12-28.md`; `source/dva-sec
 - [x] Require consultation of every identity in an evidenced complete DPP set, without inventing a fixed count or importing the NPA Act.
 - [x] Regress omitted DPP, incomplete set evidence and DPP consultation after policy determination.
 
-Exact-head full CI [52337458977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52337458977) passed at `ef98b0d44fe3f4c48301949d76dda20a63fc60cb`. Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`.
+Exact-head full CI [52338297511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338297511) passed at `ef98b0d44fe3f4c48301949d76dda20a63fc60cb`. Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`.
 
 
 ## A5 complainant — s 4(3) identity link — accepted 28 December 2026
