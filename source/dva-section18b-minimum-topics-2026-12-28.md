@@ -49,3 +49,6 @@ Corrected code head: `cb0f1b255abd2ea7e8ad2fcfb8fab19f1dd3ce60`. Exact-head full
 ## Section 18B(3) — adequate disciplinary steps
 
 Added `DVASection18BDirectiveFailureFacts` and `DVASection18BSubsection3Compliant`. If a person fails to comply with any directive, the predicate requires adequate disciplinary steps against that same person identity. The condition is not triggered where no failure occurred. This captures the DVA's statutory safeguard without importing disciplinary codes, employment law, sanctions or the content of any directive. Positive and negative regressions cover same-person attribution, mismatched person identity, inadequate steps, and the no-failure case. Core integration: `act_only_core_s18b_subsection3_requires_same_person_disciplinary_steps`. Exact-head CI pending for this additional subsection 3 increment.
+
+
+The first subsection 18B(3) build exposed an invalid projection in two negative examples: compliance is an implication, so the tests must first apply it to the failure hypothesis before projecting the resulting conjunction. The tests now do so. Corrected code head: `f1a7506b04b3f638cb789b0aac773be1b724b762`; exact-head full CI pending.
