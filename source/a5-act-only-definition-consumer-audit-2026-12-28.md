@@ -85,3 +85,30 @@ Positive and negative regressions cover the qualified Minister, same designating
 Continue the remaining section 1 definition-to-operative-use audit in enacted order. For the electronic-disclosure definition, the s 5B(1)(a) gateway and s 5B(1)(b)(i) origin-number consumer have now been source-checked and linked in the active DVA-only model. Continue the remaining definition consumer inventory and verify any other in-scope operative uses against the DVA text. Do not count an indirect module import as proof that a statutory consumer has been linked. Then proceed to the remaining definitions, correcting each matrix row only after its exact DVA consumer and identity requirements have been checked.
 
 **A5 status remains partial.** This record deliberately distinguishes model existence from verified definition-to-operative-use closure.
+
+
+## Continuation audit — damage to property and emotional/verbal/psychological abuse (29 December 2026)
+
+### Damage to property
+
+Reviewed `DVAActOnly/DamageToProperty.lean`, `DVAActOnly/DomesticViolenceUmbrella.lean`, and repository-wide code-search results for `damageToProperty` and `DVASection1DamageToPropertyQualifies`.
+
+The typed definition preserves two mechanisms (wilful actual damage/destruction; threat to damage/destroy) and four alternative complainant-property nexuses (belonging, possession, control, vested interest). The actual-damage route requires occurrence of the wilful-damage/destruction event; the threat route requires the threat and does not inherit the actual-damage condition. Property and complainant identities are joined, and the actor is joined to the respondent.
+
+The identified operative DVA consumer is the section 1 domestic-violence umbrella: it maps the constructor to the damage-to-property form, extracts the complainant and actor identities, and delegates qualification to the typed predicate. The umbrella also requires the claimed form and complainant identity to match the selected evidence. Repository search did not identify a separate provision-specific downstream consumer of this form. No such consumer is invented. This is a bounded code-search disposition, not closure of the full A5 source/version audit.
+
+### Emotional, verbal or psychological abuse
+
+Reviewed `DVAActOnly/EmotionalVerbalPsychologicalAbuse.lean` and its umbrella composition. The operative predicate requires conduct towards the complainant and resulting mental or psychological harm. The six conduct descriptors and eight statutory illustrations are separately represented. Illustrations are inclusive evidence, not mandatory gateways; inconsistency in an optional illustration is kept separate from the substantive qualification predicate.
+
+The identified operative DVA consumer is likewise the section 1 domestic-violence umbrella, which binds the selected form and complainant identity and delegates to the typed predicate. No separate provision-specific downstream consumer was identified in the searched Act-only code. The source-first audit remains open for other definition classes and for exhaustive text-hit/version reconciliation.
+
+### Section 4A lifecycle finding
+
+The exact inserted text collation records all twelve subsections. The Act-only code currently contains bounded s 4A(1), (5)–(6) residence-definition linkage, s 4A(9)(b) repository-capture lifecycle, and selected clerk, court, actor, service and execution links. These do not amount to a single complete Act-only lifecycle. The legacy `DomesticViolence/Application.lean` contains broader lifecycle structures, but legacy mixed-scope code is not counted as completion of the DVA-only core. The next s 4A tranche must therefore map and implement the remaining Act-only stages without importing prescribed instruments: filing route and jurisdiction; optional supporting affidavits; clerk submission and court consideration; notice issuance; monitoring direction, service and confidentiality; clerk outcome notification/certified copy; execution; expiry report; and the s 18(3) National Instructions duty as an opaque DVA cross-reference.
+
+### Verification and acceptance
+
+The current `main` head at the start of this audit was `aa69e41019913e86896e91f1b3f79772402a759a`. Its push-triggered Lean formalisation workflow [52403214367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52403214367) completed successfully. That run verifies the then-current head; it does not verify any subsequent documentation-only commit.
+
+**Disposition:** damage-to-property and emotional-abuse umbrella composition reviewed; no unsupported downstream consumers added. A5 remains partial. Section 4A remains an active substantive completion target.
