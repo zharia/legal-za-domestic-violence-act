@@ -28,6 +28,7 @@ structure DVASection11AttendanceFacts where
   complainantSupportPersonsPresent : Nat
   respondentSupportPersonsPresent : Nat
   courtPermitsOtherPerson : Prop
+  courtFacts : DVASection1CourtFacts
   courtExcludesPersonFromPart : Prop
   courtSatisfiedExclusionInInterestsOfJustice : Prop
 
@@ -44,12 +45,16 @@ def DVASection11AttendanceCompliant
    | .legalRepresentativeOfParty => True
    | .witness => True
    | .supportPersonForComplainant =>
-       f.complainantSupportPersonsPresent ≤ 3
+       1 ≤ f.complainantSupportPersonsPresent ∧
+         f.complainantSupportPersonsPresent ≤ 3
    | .supportPersonForRespondent =>
-       f.respondentSupportPersonsPresent ≤ 3
-   | .otherPerson => f.courtPermitsOtherPerson) ∧
+       1 ≤ f.respondentSupportPersonsPresent ∧
+         f.respondentSupportPersonsPresent ≤ 3
+   | .otherPerson =>
+       f.courtPermitsOtherPerson ∧ DVASection1CourtQualifies f.courtFacts) ∧
   (f.courtExcludesPersonFromPart →
-    f.courtSatisfiedExclusionInInterestsOfJustice)
+    (f.courtSatisfiedExclusionInInterestsOfJustice ∧
+      DVASection1CourtQualifies f.courtFacts))
 
 theorem dva_s11_support_for_complainant_is_limited_to_three
     (f : DVASection11AttendanceFacts)
@@ -158,6 +163,10 @@ private def s11ComplainantSupport : DVASection11AttendanceFacts :=
     complainantSupportPersonsPresent := 3
     respondentSupportPersonsPresent := 0
     courtPermitsOtherPerson := False
+  courtFacts := { courtIdentity := 11
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
     courtExcludesPersonFromPart := False
     courtSatisfiedExclusionInInterestsOfJustice := False }
 
@@ -166,6 +175,10 @@ private def s11RespondentSupport : DVASection11AttendanceFacts :=
     complainantSupportPersonsPresent := 0
     respondentSupportPersonsPresent := 4
     courtPermitsOtherPerson := False
+  courtFacts := { courtIdentity := 11
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
     courtExcludesPersonFromPart := False
     courtSatisfiedExclusionInInterestsOfJustice := False }
 
@@ -178,13 +191,23 @@ example : ¬ DVASection11AttendanceCompliant s11RespondentSupport := by
 example : ¬ DVASection11AttendanceCompliant
     { s11ComplainantSupport with
       attendanceClass := .otherPerson
-      courtPermitsOtherPerson := False } := by
+      courtPermitsOtherPerson := False
+  courtFacts := { courtIdentity := 11
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+ } := by
   simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
 example : ¬ DVASection11AttendanceCompliant
     { s11ComplainantSupport with
       courtExcludesPersonFromPart := True
-      courtSatisfiedExclusionInInterestsOfJustice := False } := by
+      courtSatisfiedExclusionInInterestsOfJustice := False
+  courtFacts := { courtIdentity := 11
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+ } := by
   simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
 private def s11CourtFacts : DVASection1CourtFacts :=
