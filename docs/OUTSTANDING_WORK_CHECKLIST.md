@@ -4150,6 +4150,10 @@ New Act-only consumer link: DVA s 1(1) “Minister” → s 2A(1), via `DVASecti
 
 Next: source-check remaining Minister uses in DVA ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2), excluding any external tariff/instrument content. Then continue the 52-term audit in enacted order.
 
+## Section 18B(2) statutory topic tranche — 28 December 2026
+
+Implemented all eight DVA-mandated minimum subject-matter categories and linked the three child-related categories to the DVA s 1 under-18 definition. This is limited to the Act's command about what directives must provide; actual directives and their contents remain outside scope. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI pending; do not mark accepted before the full gate.
+
 ## A5 Minister consumer tranche — 28 December 2026
 
 The defined Minister now has Act-only consumer compositions for s 2A(1), s 5B(9), s 9(3)(b)(i), s 18(2), s 19(1) and s 19A(2). The s 19A model explicitly separates timely submission from the additional failure-reporting duty: a late failure report does not cure the failure to submit within 12 months. The late-submission validity rule in s 19A(2)(c) remains separate.
