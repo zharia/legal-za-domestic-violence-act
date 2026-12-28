@@ -10984,7 +10984,7 @@ Source: `source/dva-section1-health-care-personnel-section18b-consumer-link-2026
 
 Added `DVASection19ADirectorGeneralConsumer.lean` and integrated it into the Act-only core. The s 19A failure-report authority for s 18A directives is now joined to the DVA-defined Director-General office already used by s 18A. The separately named responsible Directors-General under s 18B remain distinct and are not conflated with the section 1 defined office. No incumbent identity or external appointment law is imported. Positive late-submission and negative wrong-authority regressions are included.
 
-Source: `source/dva-section1-director-general-s18a-s19a-consumer-link-2026-12-28.md`. Module commit `933e0123afb21f03551410253c4f42435c9df99b`; core integration `b80c2171d9efebba522c7e46fa155897b5f04e4f`; exact-head full CI pending. **Not yet accepted.**
+Source: `source/dva-section1-director-general-s18a-s19a-consumer-link-2026-12-28.md`. Module commit `933e0123afb21f03551410253c4f42435c9df99b`; core integration `b80c2171d9efebba522c7e46fa155897b5f04e4f`; exact-head full CI [52392132127](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52392132127) passed all gates, including executable model inventory. **Accepted.**
 
 
 ## DVA section 1 peace officer/member of SAPS → s 18B(2)(d) scene-assistance actor — 28 December 2026
