@@ -247,5 +247,3 @@ example : DVASection11CourtPublicationDirectionCompliant
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 end DomesticViolenceAct
-
-end DomesticViolenceAct
