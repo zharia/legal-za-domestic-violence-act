@@ -19,14 +19,14 @@ No subparagraphs are created beneath either paragraph. Seven routes are represen
 The model preserves each textual qualification instead of treating the six paragraph (a) labels as interchangeable:
 - medical practitioner: registration under the named external Act;
 - health care personnel: a nested typed record requires the named external definition AND membership of a category/class designated as a functionary under a DVA s 18B directive, with identity binding;
-- public health establishment official: official status AND employment by a public health establishment;
+- public health establishment official: a nested typed record requires employment by an establishment qualifying under the DVA's referenced definition AND membership of a category/class designated by the Director-General: Health under a DVA s 18B directive; both conditions are cumulative and identity-bound.
 - educator: the DVA's own educator definition;
 - social worker and care giver: opaque classification inputs because the DVA definition supplies no further internal test;
 - paragraph (b): DVA s 2A(1) designation, reusing the internal designation model.
 
 ## Integration boundary
 
-The detailed evidence type is new and integrated into the Act-only core. The pre-existing s 2A reporting consumer still accepts the legacy generic functionary evidence type; replacing that consumer input with the detailed type is an outstanding internal-consistency task. No external enactment or directive content is formalised.
+The detailed evidence type is integrated into the Act-only core and its s 2A/s 2B/reporting-protection consumers. The public-health-official branch consumes the dedicated nested facts type and requires both cumulative DVA definition conditions. No external enactment or directive content is formalised.
 
 
 Exact-head full CI [52185898417](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52185898417) passed at `dc277f6c888d32621527b1fddf24ba3bb68bc57f`.
@@ -36,3 +36,8 @@ The nested health-care-personnel definition and functionary integration passed e
 
 
 The nested health-care-personnel model is accepted in exact-head full CI [52186339431](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186339431).
+
+
+## Public-health official nested qualification acceptance
+
+The dedicated `DVASection1PublicHealthEstablishmentOfficialFacts` record is consumed by the functionary route. Employment under the referenced public-health-establishment definition AND DG: Health designation under a DVA s 18B directive are cumulative. The nested person identity must equal the functionary identity. Positive and negative regressions cover both gates. Exact-head full CI [52191541882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52191541882) passed at `a7f3b314d22ecf5b2bed4786f23bc8bdb4dd3e48`.
