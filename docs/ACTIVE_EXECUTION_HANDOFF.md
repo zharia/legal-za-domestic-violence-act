@@ -1,5 +1,44 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+
+## Current continuation — 29 December 2026
+
+**Branch:** `main`. No branches or pull requests have been created.
+
+**Current worktree/repository position:** latest substantive accepted head before this documentation pass was `aa69e41019913e86896e91f1b3f79772402a759a`; its push-triggered full Lean workflow [52403214367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52403214367) passed. The subsequent A5 audit documentation commits are `bd43115b0f7a38cda3390f0b9869bbad3ab41437`, `27f86c7590cccdd3f0228d1a6442180f5f1d5cb3`, `6b7cf632697c3dab3855284821e9190f659ea8da`, and `370dd0cacec8c9dbe5687f6a93ce29e0ea7a72aa`. Exact-head CI for the latest documentation head must be checked before any acceptance claim.
+
+### Latest recorded A5 audit increment
+
+Reviewed the Act-only damage-to-property and emotional/verbal/psychological-abuse predicates and their section 1 domestic-violence umbrella consumers. The umbrella binds selected form and complainant identity and delegates to the typed predicate. Damage to property retains its actual-wilful-damage versus threat distinction and four complainant-property nexuses. Emotional abuse retains conduct-towards-complainant and mental/psychological-harm conditions; the eight illustrations remain inclusive, not mandatory. Repository code searches did not identify separate provision-specific downstream consumers for these two definitions. No consumer has been invented.
+
+Records updated:
+- `source/a5-act-only-definition-consumer-audit-2026-12-28.md`
+- `docs/COMPLETION_PROGRESS.md`
+- `docs/TRACEABILITY.md`
+- `docs/OUTSTANDING_WORK_CHECKLIST.md`
+
+A5 remains partial; full text-hit, source/version and effective-interval reconciliation remains open.
+
+### Next substantive target — section 4A lifecycle
+
+The Gazette collation in `source/section-4a-exact-gazette-collation.md` establishes the inserted section's twelve subsections. Act-only work already covers bounded s 4A(1), (5)–(6) residence-definition linkage, s 4A(9)(b) repository capture, and selected clerk/court/actor/service/execution links. Do not treat legacy `DomesticViolence/Application.lean` as completion of the DVA-only core.
+
+Continue by reconciling and completing the remaining Act-only lifecycle stages in statutory order:
+1. s 4A(1) timing windows and s 4A(2) filing routes, with s 12 jurisdiction and same-application identity;
+2. s 4A(3) optional supporting affidavits and s 4A(4) prompt clerk submission;
+3. s 4A(5) prompt judicial consideration and optional additional evidence/record inclusion;
+4. s 4A(6) threshold, discretionary issuance and same-court continuity;
+5. s 4A(7) station commander/member assignment, specified period/conditions, alternative tasks and conditional entry/force;
+6. s 4A(8) service and Annexure confidentiality;
+7. s 4A(9)(a) outcome/service notification and certified copy, alongside the existing (b) capture model;
+8. s 4A(10) execution scope and same-member continuity;
+9. s 4A(11) expiry report and station-commander/delegate filing;
+10. s 4A(12) National Commissioner/Director-General consultation and the opaque s 18(3) cross-reference.
+
+Do not import prescribed forms, manner, annexure content, regulations, National Instructions or external enactments. Use explicit positive, negative and no-trigger regressions. Integrate into `DomesticViolenceActCore` and executable inventory; require exact-head full CI (whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory) before acceptance.
+
+After the s 4A tranche, resume the A5 definition-to-consumer audit in enacted order, beginning with remaining typed abuse definitions and identifying actual operative consumers from DVA text rather than indirect imports.
+
 ## Binding project boundary
 
 Formalise **only the South African Domestic Violence Act 116 of 1998 and provisions of amending Acts that amend Act 116**. Nothing else. An external enactment named by the DVA remains an opaque cross-reference. Do not import its contents, definitions or legal tests. Regulations, prescribed forms, directives, National Instructions, case law, policies, administrative instruments and inferred obligations are excluded.
