@@ -220,7 +220,8 @@ example : ¬ DVASection7ChildContactPowerQualifies
       respondentIdentity := 30
       respondentIdentityInContactDecision := 30
       courtSatisfiedBestInterestsOfChild := True
-      decision := .refuseRespondentContact } := by
+      decision := .refuseRespondentContact
+      contactConditionsReference := none } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child]
 
 example : ¬ DVASection7ChildContactPowerQualifies
@@ -230,7 +231,8 @@ example : ¬ DVASection7ChildContactPowerQualifies
       respondentIdentity := 30
       respondentIdentityInContactDecision := 30
       courtSatisfiedBestInterestsOfChild := True
-      decision := .orderRespondentContact } := by
+      decision := .orderRespondentContact
+      contactConditionsReference := none } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child]
 
 example : ¬ DVASection7ChildContactPowerQualifies
