@@ -26,8 +26,8 @@ The model:
 1. preserves the court's discretion and the cumulative reasonable-necessity standard for any imposed additional condition;
 2. links the deciding court to the current DVA section 1 court definition and the condition to a section 5 or section 6 protection order;
 3. types the weapon-seizure and peace-officer-accompaniment terms separately, binding the same respondent/complainant and protection-order identities;
-4. requires the weapon to satisfy the DVA section 1 weapon definition, be in the respondent's possession/control and satisfy an opaque DVA section 9 reference predicate;
-5. requires the accompanying person to satisfy the DVA section 1 peace-officer definition, accompany the same complainant to a specified place and assist with personal-property-collection arrangements;
+4. requires the weapon to satisfy the DVA section 1 weapon definition, be in the respondent's possession/control, bind the same respondent, and bind the same weapon identity across the weapon evidence and section 9 reference predicate;
+5. requires the accompanying person to satisfy the DVA section 1 peace-officer definition, binds the same peace-officer identity to the accompaniment, accompanies the same complainant to a specified place and assists with personal-property-collection arrangements;
 6. types the separate police-station recommendation, including the investigation and criminal-prosecution purpose;
 7. preserves the open "other condition" class, subject to the general necessity standard.
 
@@ -43,9 +43,9 @@ No external statute, regulation, police instruction, prescribed form, property r
 
 ## Verification
 
-Implementation commit: `f8c7c6ad21e1bc6096264467b5114044e6b1a85d`.  
+Implementation commits: `f8c7c6ad21e1bc6096264467b5114044e6b1a85d`, `851640722677d7bd2fccb1c83f5619f9375e9416`.  
 Core integration commit: `7047efe0207444253d6d1163df98267b2aed6f4f`.  
-Exact-head full CI is pending in run [52290709663](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290709663). Acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+The module now binds the same weapon identity across the DVA section 1 weapon evidence and the section 9 reference, and the same peace-officer identity across the DVA section 1 qualification and the accompaniment act. Exact-head full CI for the identity-linked module and core is pending.
 
 ## Primary source
 
