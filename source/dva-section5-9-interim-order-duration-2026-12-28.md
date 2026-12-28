@@ -23,4 +23,4 @@ Only DVA ss 5(6) and 5(9), together with the DVA s 5(2) order gateway, are consu
 
 ## Verification
 
-Code head: `9ce588586bce748285c9253f9b3fddfd9b36ce91`. Exact-head full CI [52366391664](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52366391664) is queued; acceptance remains pending all gates, including executable model inventory.
+Initial CI [52366391664](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52366391664) found the final set-aside contradiction applied in the wrong direction; corrected to apply the derived negation to the set-aside fact. Corrected code head `c04f53c95404d3c2fdb6d36d5de616d897b3b1b5`; exact-head full CI pending.
