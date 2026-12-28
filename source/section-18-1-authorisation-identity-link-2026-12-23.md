@@ -6,7 +6,7 @@
 
 ## Statutory rule
 
-The enacted authorisation words appear as the trailing qualifier in s 18(1)(b)(ii), after the weapon-threat branch. The source hierarchy therefore records the qualifier as part of that branch. Whether it legally extends to the s 17(1)(a) alternative and the grievous-harm/dangerous-wound branch is unresolved (U-096); this note does not decide that question. The current Lean decision predicate applies the authorisation gate to all qualifying s 18(1) cases, which is a provisional broader reading pending independent legal interpretation. On that reading, a prosecutor may not refuse to institute a prosecution or withdraw a charge in a protected s 18(1) case unless authorised by:
+The enacted authorisation words appear as the trailing qualifier in s 18(1)(b)(ii), after the weapon-threat branch. The source hierarchy therefore records the qualifier as part of that branch. Whether it legally extends to the s 17(1)(a) alternative and the grievous-harm/dangerous-wound branch is unresolved (U-096); this note does not decide that question. The legacy predicate applied the authorisation gate to all qualifying s 18(1) cases. The new Act-only module `DVAActOnly/Section18Prosecution.lean` now preserves both that broad reading and a weapon-threat-only reading as separate alternatives pending independent legal interpretation. On that reading, a prosecutor may not refuse to institute a prosecution or withdraw a charge in a protected s 18(1) case unless authorised by:
 1. a Director of Public Prosecutions; or
 2. a senior member of the prosecuting authority designated thereto in writing by a DPP.
 
