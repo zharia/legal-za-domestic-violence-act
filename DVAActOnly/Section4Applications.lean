@@ -2,6 +2,7 @@ import DVAActOnly.Functionary
 import DVAActOnly.Complainant
 import DVAActOnly.ClerkConsumers
 import DVAActOnly.Court
+import DVAActOnly.Section12Jurisdiction
 
 namespace DomesticViolenceAct
 
@@ -48,6 +49,66 @@ theorem dva_s4_1_a_requires_ex_parte_and_prescribed_form_and_manner
     f.applicationMadeExParte ∧
       f.prescribedFormAndMannerRequirementSatisfied :=
   ⟨h.2.2.2.1,h.2.2.2.2⟩
+
+/-!
+# DVA section 4(1)(b): application lodgement routes
+
+The three statutory routes are the clerk, electronic submission to an
+electronic address of the court having jurisdiction, and (only for an urgent
+application outside ordinary hours or on a non-ordinary court day) direct
+submission to the court subject to any court direction. Jurisdiction consumes
+the DVA's own section 12 model.
+-/
+
+structure DVASection4ApplicationLodgementDefinitionLinkFacts where
+  applicationFacts : DVASection4DirectApplicationFacts
+  lodgementFacts : DVASection4ApplicationLodgementFacts
+  jurisdictionFacts : DVASection12JurisdictionFacts
+  applicationIdentity : Nat
+  lodgementApplicationIdentity : Nat
+  applicationDateYYYYMMDD : Nat
+  destinationCourtIdentity : Nat
+  clerkCourtIdentity : Nat
+  electronicAddressCourtIdentity : Nat
+  directSubmissionCourtIdentity : Nat
+
+def DVASection4LodgementDestinationMatchesCourt
+    (f : DVASection4ApplicationLodgementDefinitionLinkFacts) : Prop :=
+  match f.lodgementFacts.route with
+  | .withClerk => f.clerkCourtIdentity = f.destinationCourtIdentity
+  | .electronically =>
+      f.electronicAddressCourtIdentity = f.destinationCourtIdentity
+  | .urgentDirectToCourt =>
+      f.directSubmissionCourtIdentity = f.destinationCourtIdentity
+
+def DVASection4ApplicationLodgementDefinitionLinked
+    (f : DVASection4ApplicationLodgementDefinitionLinkFacts) : Prop :=
+  DVASection4DirectApplicationPermitted f.applicationFacts ∧
+  DVASection4ApplicationLodgementQualifies f.lodgementFacts ∧
+  DVASection12CourtHasJurisdiction f.jurisdictionFacts ∧
+  f.jurisdictionFacts.jurisdictionDateYYYYMMDD =
+    f.applicationDateYYYYMMDD ∧
+  f.jurisdictionFacts.courtFacts.courtIdentity =
+    f.destinationCourtIdentity ∧
+  f.applicationIdentity = f.lodgementApplicationIdentity ∧
+  DVASection4LodgementDestinationMatchesCourt f
+
+theorem dva_s4_1_b_lodgement_requires_s12_jurisdiction_and_same_court
+    (f : DVASection4ApplicationLodgementDefinitionLinkFacts)
+    (h : DVASection4ApplicationLodgementDefinitionLinked f) :
+    DVASection12CourtHasJurisdiction f.jurisdictionFacts ∧
+    f.jurisdictionFacts.courtFacts.courtIdentity =
+      f.destinationCourtIdentity := by
+  rcases h with ⟨_,_,hJurisdiction,_,hCourtIdentity,_,_⟩
+  exact ⟨hJurisdiction,hCourtIdentity⟩
+
+theorem dva_s4_1_b_lodgement_keeps_same_application_and_destination
+    (f : DVASection4ApplicationLodgementDefinitionLinkFacts)
+    (h : DVASection4ApplicationLodgementDefinitionLinked f) :
+    f.applicationIdentity = f.lodgementApplicationIdentity ∧
+    DVASection4LodgementDestinationMatchesCourt f := by
+  rcases h with ⟨_,_,_,_,_,hSameApplication,hDestination⟩
+  exact ⟨hSameApplication,hDestination⟩
 
 /-!
 # DVA section 4(5): consideration outside ordinary court hours
@@ -631,6 +692,133 @@ theorem dva_s4_2_subsection3_applicant_branch_does_not_impose_complainant_status
       hEvidence.symm.trans hApplicant
     cases this
   · exact hSubsection3Applicant.2
+
+
+private def section4JurisdictionFacts :
+    DVASection12JurisdictionFacts :=
+  { jurisdictionDateYYYYMMDD := 20230414
+    courtFacts := {
+      courtIdentity := 70
+      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+      familyCourtEstablishedInTermsOfAnActOfParliament := False
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+    connectingBasisMatchesCourtArea := fun basis =>
+      basis = .complainantTemporaryResidence }
+
+private def section4LodgementLinkBase
+    (route : DVASection4ApplicationLodgementRoute) :
+    DVASection4ApplicationLodgementDefinitionLinkFacts :=
+  { applicationFacts := {
+      applicantIdentity := 90
+      complainantEvidence := section4ChildInCareEvidence
+      applicationMade := True
+      applicationMadeExParte := True
+      prescribedFormAndMannerRequirementSatisfied := True }
+    lodgementFacts := {
+      route := route
+      clerkIdentity := 50
+      clerkFacts := if route = .withClerk then some {
+        personIdentity := 50
+        role := .clerk
+        appointedUnderReferencedMagistratesCourtsActSection13 := True }
+        else none
+      applicationUrgent := True
+      outsideOrdinaryCourtHours := True
+      notAnOrdinaryCourtDay := False
+      submissionConsistentWithAnyCourtDirection := True }
+    jurisdictionFacts := section4JurisdictionFacts
+    applicationIdentity := 100
+    lodgementApplicationIdentity := 100
+    applicationDateYYYYMMDD := 20230414
+    destinationCourtIdentity := 70
+    clerkCourtIdentity := 70
+    electronicAddressCourtIdentity := 70
+    directSubmissionCourtIdentity := 70 }
+
+example : DVASection4ApplicationLodgementDefinitionLinked
+    (section4LodgementLinkBase .withClerk) := by
+  simp [DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ClerkOfCourtQualifies,
+    section4LodgementLinkBase,section4JurisdictionFacts,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
+example : DVASection4ApplicationLodgementDefinitionLinked
+    (section4LodgementLinkBase .electronically) := by
+  simp [DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4LodgementLinkBase,section4JurisdictionFacts,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
+example : DVASection4ApplicationLodgementDefinitionLinked
+    (section4LodgementLinkBase .urgentDirectToCourt) := by
+  simp [DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4LodgementLinkBase,section4JurisdictionFacts,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
+example : ¬ DVASection4ApplicationLodgementDefinitionLinked
+    { section4LodgementLinkBase .urgentDirectToCourt with
+      lodgementFacts := {
+        (section4LodgementLinkBase .urgentDirectToCourt).lodgementFacts with
+        applicationUrgent := False } } := by
+  simp [DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4LodgementLinkBase,section4JurisdictionFacts,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
 
 private def section4ClerkInformationFixture
     (recipientIdentity complainantIdentity : Nat) :
