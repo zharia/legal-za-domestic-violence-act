@@ -1,0 +1,41 @@
+# DVA sections 5 and 6 — typed domestic-violence evidence consumers
+
+**Date:** 28 December 2026  
+**Scope:** Domestic Violence Act 116 of 1998, sections 5 and 6, and their use of the section 1 respondent and domestic-violence definitions.
+
+## Section 5(1): application consideration
+
+The court must consider an application under section 4(1)(b) as soon as reasonably possible after receipt. `DVASection5ApplicationConsiderationFacts` models the receipt-to-prompt-consideration duty. The court's separate discretion to consider additional evidence as it deems fit is not converted into a mandatory evidence requirement.
+
+## Section 5(2): interim protection order
+
+The interim-order duty predicate requires:
+- an application submitted under section 4(1)(b);
+- the application complainant and respondent identities to match the linked section 1 evidence;
+- a qualifying DVA respondent and domestic-violence evidence link;
+- the court's prima facie-evidence satisfaction;
+- the complainant suffering or potentially suffering harm as a result; and
+- immediate necessity to protect against that harm.
+
+The compliance predicate requires the interim order to issue whenever those statutory conditions apply. No respondent-notice condition is added: section 5(2) expressly operates notwithstanding that notice has not been given.
+
+## Section 6: final protection order routes
+
+The typed final-order model distinguishes:
+- **s 6(1):** respondent absent after the section 5(3) return-date route; proper service and prima facie domestic-violence evidence in the application;
+- **s 6(1A):** respondent absent after the section 5(4) route; proper service, consideration of the section 5(1) evidence and further affidavits/oral evidence as directed, and a finding on a balance of probabilities;
+- **s 6(4):** respondent appears and opposes; hearing completed, the relevant evidence considered, and a finding on a balance of probabilities.
+
+Every route binds the application complainant and respondent to the same DVA section 1 respondent/domestic-violence evidence link. The final-order compliance predicate requires the order to issue whenever the route-specific statutory conditions apply.
+
+## Coercive behaviour consumer
+
+The section 1 coercive-behaviour form is carried through the typed domestic-violence umbrella and the respondent-evidence link into both the section 5 interim threshold and section 6 final-order routes. The fixture exercises the statutory alternative of compelling the complainant to abstain from an act they have a lawful right to do. The second statutory alternative remains represented in the underlying coercive-behaviour module.
+
+## Formalisation boundary and remaining section 6 work
+
+No external statute, regulation, prescribed form or policy is imported. The model does not infer content from any external statute named by the DVA.
+
+This increment does not yet formalise every procedural consequence in section 6, including the dispute-of-fact extension route and every possible condition attached to a final protection order. Those remain separate section-level gaps; they do not alter the section 5/6 domestic-violence evidence links described here.
+
+**Verification:** exact-head CI is pending.
