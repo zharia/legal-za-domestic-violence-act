@@ -1,4 +1,5 @@
 import DVAActOnly.DirectorGeneral
+import DVAActOnly.Definitions
 
 namespace DomesticViolenceAct
 
@@ -64,6 +65,58 @@ def dvaSection18BConsultationOffices :
   , .nationalDirectorOfPublicProsecutions
   , .nationalCommissionerOfSAPS ]
 
+/-- The eight minimum subject matters that section 18B(2) expressly
+requires the directives to provide for. These are statutory requirements
+about the required scope of directives; no directive text or procedure is
+modelled. -/
+inductive DVASection18BRequiredDirectiveTopic
+  | servicesForChildDisabledOrOlderComplainant
+  | functionaryTreatmentToProtectChildDisabledOrOlderComplainant
+  | servicesForAdultComplainant
+  | sceneAssistanceBySAPSOrPeaceOfficerToComplainantAndAffectedChildren
+  | publicEducationAndCommunicationInitiative
+  | designationOfAccreditedShelters
+  | standardsAndMinimumConditionsForAccreditedShelterServices
+  | riskAssessmentMannerForFurtherServices
+  deriving DecidableEq, Repr
+
+def dvaSection18BRequiredDirectiveTopics :
+    List DVASection18BRequiredDirectiveTopic :=
+  [ .servicesForChildDisabledOrOlderComplainant
+  , .functionaryTreatmentToProtectChildDisabledOrOlderComplainant
+  , .servicesForAdultComplainant
+  , .sceneAssistanceBySAPSOrPeaceOfficerToComplainantAndAffectedChildren
+  , .publicEducationAndCommunicationInitiative
+  , .designationOfAccreditedShelters
+  , .standardsAndMinimumConditionsForAccreditedShelterServices
+  , .riskAssessmentMannerForFurtherServices ]
+
+/-- The three s 18B(2) minimum topics which expressly encompass children. -/
+def dvaSection18BChildRelatedTopics :
+    List DVASection18BRequiredDirectiveTopic :=
+  [ .servicesForChildDisabledOrOlderComplainant
+  , .functionaryTreatmentToProtectChildDisabledOrOlderComplainant
+  , .sceneAssistanceBySAPSOrPeaceOfficerToComplainantAndAffectedChildren ]
+
+structure DVASection18BDirectiveContentFacts where
+  requiredTopicProvided : DVASection18BRequiredDirectiveTopic → Prop
+
+/-- Section 18B(2) says the directives must provide for each of the eight
+listed matters, without limiting their wider scope. -/
+def DVASection18BSubsection2Compliant
+    (f : DVASection18BDirectiveContentFacts) : Prop :=
+  ∀ topic, f.requiredTopicProvided topic
+
+/-- The three child-related minimum topics, with the age boundary supplied
+solely by the DVA's own section 1 definition of "child". This describes the
+statutory child class, not the content of any directive. -/
+def DVASection18BChildTopicCoverageForDVAChildClass
+    (f : DVASection18BDirectiveContentFacts) (ageInYears : Nat) : Prop :=
+  DVASection1Child ageInYears ∧
+  f.requiredTopicProvided .servicesForChildDisabledOrOlderComplainant ∧
+  f.requiredTopicProvided .functionaryTreatmentToProtectChildDisabledOrOlderComplainant ∧
+  f.requiredTopicProvided .sceneAssistanceBySAPSOrPeaceOfficerToComplainantAndAffectedChildren
+
 structure DVASection18BDirectiveIssuanceFacts where
   responsibleDirectorGeneralParticipates :
     DVASection18BResponsibleDirectorGeneral → Prop
@@ -105,6 +158,30 @@ theorem dva_s18b_has_seven_cabinet_consultation_portfolios :
 
 theorem dva_s18b_has_three_other_consultation_offices :
     dvaSection18BConsultationOffices.length = 3 := by decide
+
+theorem dva_s18b_has_eight_required_minimum_topics :
+    dvaSection18BRequiredDirectiveTopics.length = 8 := by decide
+
+theorem dva_s18b_has_three_child_related_minimum_topics :
+    dvaSection18BChildRelatedTopics.length = 3 := by decide
+
+theorem dva_s18b_subsection2_requires_every_minimum_topic
+    (f : DVASection18BDirectiveContentFacts)
+    (h : DVASection18BSubsection2Compliant f)
+    (topic : DVASection18BRequiredDirectiveTopic) :
+    f.requiredTopicProvided topic :=
+  h topic
+
+theorem dva_s18b_subsection2_child_topics_use_DVA_child_definition
+    (f : DVASection18BDirectiveContentFacts)
+    (h : DVASection18BSubsection2Compliant f)
+    (ageInYears : Nat)
+    (hChild : DVASection1Child ageInYears) :
+    DVASection18BChildTopicCoverageForDVAChildClass f ageInYears :=
+  ⟨hChild,
+   h .servicesForChildDisabledOrOlderComplainant,
+   h .functionaryTreatmentToProtectChildDisabledOrOlderComplainant,
+   h .sceneAssistanceBySAPSOrPeaceOfficerToComplainantAndAffectedChildren⟩
 
 theorem dva_s18b_director_general_consultation_uses_DVA_defined_office :
     dvaSection18BConsultationOffices.head? =
@@ -166,6 +243,32 @@ example : DVASection18BSubsection4Compliant
     { directivesHaveTakenEffect := True
       submittedToParliamentBeforeTakingEffect := True } := by
   exact fun _ => True.intro
+
+example : DVASection18BSubsection2Compliant
+    { requiredTopicProvided := fun _ => True } := by
+  intro topic
+  trivial
+
+example : ¬ DVASection18BSubsection2Compliant
+    { requiredTopicProvided := fun topic =>
+        topic ≠ .riskAssessmentMannerForFurtherServices } := by
+  intro h
+  exact (h .riskAssessmentMannerForFurtherServices) rfl
+
+example : DVASection18BChildTopicCoverageForDVAChildClass
+    { requiredTopicProvided := fun _ => True } 17 := by
+  exact ⟨by decide, by trivial, by trivial, by trivial⟩
+
+example : ¬ DVASection18BChildTopicCoverageForDVAChildClass
+    { requiredTopicProvided := fun _ => True } 18 := by
+  simp [DVASection18BChildTopicCoverageForDVAChildClass,
+    DVASection1Child]
+
+example : ¬ DVASection18BChildTopicCoverageForDVAChildClass
+    { requiredTopicProvided := fun topic =>
+        topic ≠ .functionaryTreatmentToProtectChildDisabledOrOlderComplainant } 17 := by
+  simp [DVASection18BChildTopicCoverageForDVAChildClass,
+    DVASection1Child]
 
 example : ¬ DVASection18BSubsection4Compliant
     { directivesHaveTakenEffect := True
