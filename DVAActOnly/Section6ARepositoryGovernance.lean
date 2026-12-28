@@ -200,21 +200,25 @@ theorem dva_s6a_operative_binds_administrator_duties_to_appointed_person
     (f : DVASection6AImplementationFacts)
     (h : DVASection6AImplementationCompliant .operative f) :
     f.administratorDuties.administratorIdentity =
-      f.administratorAppointment.administratorIdentity :=
-  h.2.2.2.2.2.1
+      f.administratorAppointment.administratorIdentity := by
+  rcases h with ⟨_, _, _, _, _, hAdministratorIdentity, _⟩
+  exact hAdministratorIdentity
 
 theorem dva_s6a_operative_binds_consultation_to_appointed_administrator
     (f : DVASection6AImplementationFacts)
     (h : DVASection6AImplementationCompliant .operative f) :
     f.directiveIssuance.administratorConsultedIdentity =
-      f.administratorAppointment.administratorIdentity :=
-  h.2.2.2.2.2.2
+      f.administratorAppointment.administratorIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, hConsultationIdentity⟩
+  exact hConsultationIdentity
 
 theorem dva_s6a_operative_requires_consultation_and_directive_issuance
     (f : DVASection6AImplementationFacts)
     (h : DVASection6AImplementationCompliant .operative f) :
     DVASection6ADirectivesCompliant f.directiveIssuance :=
-  h.2.2.2.2.1
+  by
+    rcases h with ⟨_, _, _, _, hDirectives, _, _⟩
+    exact hDirectives
 
 private def s6aFixture : DVASection6AImplementationFacts :=
   { repositoryDefinitionFacts :=
@@ -257,7 +261,8 @@ example : DVASection6AImplementationCompliant .operative s6aFixture := by
     DVASection6ARepositoryDutySatisfied,
     DVASection6AAdministratorAppointmentCompliant,
     DVASection6AAdministratorDutiesCompliant,
-    DVASection6ADirectivesCompliant,s6aFixture]
+    DVASection6ADirectivesCompliant,
+    DVASection6ARepositoryDefinitionLinkQualifies,s6aFixture]
 
 example : DVASection6AImplementationCompliant .notOperative s6aFixture :=
   True.intro
