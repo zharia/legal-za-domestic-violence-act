@@ -1,0 +1,26 @@
+# DVA section 6(2B)(a)–(b) — no-interim-order disposition and party identity — 28 December 2026
+
+## Statutory requirement
+
+On the s 5(4) return-date track, where the complainant is absent but the respondent appears, or both are absent, s 6(2B)(a) permits the court, after due consideration of previously received s 5(1) evidence, either to set a new return date for an oral-evidence hearing or to discharge the matter. Under s 6(2B)(b), the clerk must notify the parties of the extended date only where the new-date option is selected.
+
+## Act-only implementation
+
+Added `DVASection6Section5_4NoShowApplicationLinkFacts` and `DVASection6Section5_4NoShowApplicationLinked` to `DVAActOnly/Section5And6ProtectionOrders.lean`.
+
+The wrapper composes the existing s 6(2B) route predicate with the DVA section 1 respondent/domestic-violence evidence link. It binds the complainant and respondent identities in the no-show record to the same identities carried by the underlying application/evidence. The existing disposition alternatives remain intact: the new-date route requires the date, oral-evidence hearing and both-party notification in prescribed form/manner; the discharge route requires discharge but does not inherit the new-date notification duty.
+
+## Regression coverage
+
+- Positive: both parties absent; new oral-evidence date set and both parties notified.
+- Positive: discharge route with no new-date notification.
+- Negative: substituted complainant identity.
+- Negative: substituted respondent identity.
+
+## Scope boundary
+
+Only DVA ss 5(1), 5(4), 6(2B)(a)–(b) and the DVA section 1 respondent/domestic-violence definitions are composed. Prescribed notification form and manner remain opaque. No external statutory tests or delegated instruments are imported.
+
+## Verification
+
+Code commit: `53d4820f187bd671c98db5e3212957fe3370737c`. Exact-head full CI pending; acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
