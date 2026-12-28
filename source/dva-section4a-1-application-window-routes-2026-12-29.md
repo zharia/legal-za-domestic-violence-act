@@ -26,4 +26,4 @@ All three routes retain the existing DVA section 1 complainant, respondent and q
 
 No prescribed form, regulations, external enactment or inferred procedural rule has been imported. The model does not purport to establish that an application was actually lodged or that an order exists in the external world; those are represented as explicit facts.
 
-Integration commit: `aa0bfad2a66fc149aec69a9ef8bb7d7ba921af00`. Exact-head full CI is pending; this increment is not yet accepted.
+Integration commit: `aa0bfad2a66fc149aec69a9ef8bb7d7ba921af00`. Exact-head full CI [52408473640](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52408473640) passed all steps: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Accepted.
