@@ -10924,3 +10924,10 @@ Source: `source/dva-section6-evidence-consideration-continuity-2026-12-28.md`. C
 Extended `DVASection6FinalOrderServiceFacts` with respondent/complainant identities and their respective service-recipient identities. The service duty now binds the original-order recipient to the respondent and the certified-copy/original-warrant recipient to the complainant. The s 6(5)–(6) lifecycle retains order/warrant continuity; the s 6(7) lifecycle now binds its respondent to the s 6(5) service respondent. A negative substituted-respondent-recipient regression was added.
 
 Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`. Initial CI [52373350579](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373350579) and [52373415213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373415213) exposed service theorem projection and fixture omissions, now corrected in code head `c2dd370c91867f61fdeb912b54b5c92a26d659d0`; exact-head full CI [52373712091](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373712091) passed all gates, including executable model inventory, at code head `c2dd370c91867f61fdeb912b54b5c92a26d659d0`. **Accepted.**
+
+
+## DVA section 6(5) service actor qualification — 28 December 2026
+
+Added `DVASection6FinalOrderServiceActorQualifies` to distinguish the statutory service-actor alternatives. The clerk route requires the DVA section 1 clerk qualification and matching actor identity; the peace-officer route requires court identification; sheriff qualification remains opaque. Added a theorem deriving the qualified clerk record when the clerk route is selected, plus positive qualified-clerk and negative missing-clerk/court-identification regressions. No external sheriff or peace-officer legal tests are imported.
+
+Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`. Code head `a1630efacee2ada126544ad9e63acd8a03c92c37`; exact-head CI [52374532504](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52374532504) queued. **Not yet accepted.**
