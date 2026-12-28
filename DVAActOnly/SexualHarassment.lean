@@ -198,7 +198,7 @@ theorem dva_s1_sexual_harassment_attention_requires_knowledge_or_constructive_kn
     (hRoute : f.mechanism = .unwelcomeSexualAttention) :
     f.respondentKnowsOrOughtToKnowAttentionIsUnwelcome := by
   simp [DVASection1SexualHarassmentQualifies,hRoute] at h
-  exact h.2.2.2
+  exact h.2.2
 
 theorem dva_s1_sexual_harassment_paragraph_b_requires_effect
     (f : DVASection1SexualHarassmentFacts)
@@ -214,7 +214,7 @@ theorem dva_s1_sexual_harassment_reward_requires_sexually_oriented_request
     (hRoute : f.mechanism = .promiseOfRewardForSexualCompliance) :
     f.sexuallyOrientedRequest := by
   simp [DVASection1SexualHarassmentQualifies,hRoute] at h
-  exact h.2.2.2.2
+  exact h.2.2.2
 
 theorem dva_s1_sexual_harassment_reprisal_requires_refusal_and_request
     (f : DVASection1SexualHarassmentFacts)
@@ -223,7 +223,7 @@ theorem dva_s1_sexual_harassment_reprisal_requires_refusal_and_request
     f.sexuallyOrientedRequest ∧
       f.refusalToComplyWithSexuallyOrientedRequest := by
   simp [DVASection1SexualHarassmentQualifies,hRoute] at h
-  exact ⟨h.2.2.2.1,h.2.2.2.2⟩
+  exact ⟨h.2.2.1,h.2.2.2⟩
 
 private def sexualHarassmentElectronicCommunicationFixture :
     DVASection1ElectronicCommunicationFacts :=
