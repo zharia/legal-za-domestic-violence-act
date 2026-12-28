@@ -306,6 +306,7 @@ example : Section17ECSPOffenceActorRouteLinked
     DVASection5BRespondentNotificationDutySatisfied,
     DVASection5BRespondentNotificationElectronicCommunicationQualifies,
     s17NotificationOffenceFacts,s17ProviderOffenceFacts,s17ProviderFixture,
+    DVASection1ElectronicServiceProviderAuthorisationRouteQualifies,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
@@ -324,6 +325,7 @@ example : Section17ECSPOffenceActorRouteLinked
     DVASection5BRespondentNotificationDutySatisfied,
     DVASection5BRespondentNotificationElectronicCommunicationQualifies,
     s17NotificationOffenceFacts,s17ProviderOffenceFacts,s17ProviderFixture,
+    DVASection1ElectronicServiceProviderAuthorisationRouteQualifies,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
@@ -342,6 +344,7 @@ example : ¬ Section17ECSPOffenceActorRouteLinked
     DVASection5BRespondentNotificationDutySatisfied,
     DVASection5BRespondentNotificationElectronicCommunicationQualifies,
     s17NotificationOffenceFacts,s17ProviderOffenceFacts,s17ProviderFixture,
+    DVASection1ElectronicServiceProviderAuthorisationRouteQualifies,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
@@ -362,6 +365,7 @@ example : Section17ECSPDefinedProviderLinked
     DVASection5BInformationResponseFailure,
     DVASection5BResponseDeadlineSatisfied,
     s17ProviderOffenceFacts,s17ProviderFixture,
+    DVASection1ElectronicServiceProviderAuthorisationRouteQualifies,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
@@ -382,6 +386,7 @@ example : Section17ECSPDefinedProviderLinked
     DVASection5BInformationResponseFailure,
     DVASection5BResponseDeadlineSatisfied,
     s17ProviderOffenceFacts,s17ProviderFixture,
+    DVASection1ElectronicServiceProviderAuthorisationRouteQualifies,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
@@ -402,6 +407,7 @@ example : ¬ Section17ECSPDefinedProviderLinked
     DVASection5BInformationResponseFailure,
     DVASection5BResponseDeadlineSatisfied,
     s17ProviderOffenceFacts,s17ProviderFixture,
+    DVASection1ElectronicServiceProviderAuthorisationRouteQualifies,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
@@ -422,6 +428,7 @@ example : ¬ Section17ECSPDefinedProviderLinked
     DVASection5BInformationResponseFailure,
     DVASection5BResponseDeadlineSatisfied,
     s17ProviderOffenceFacts,s17ProviderFixture,
+    DVASection1ElectronicServiceProviderAuthorisationRouteQualifies,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
