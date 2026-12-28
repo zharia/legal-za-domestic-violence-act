@@ -10786,3 +10786,10 @@ Added `DVASection4ApplicationLodgementDefinitionLinked` to compose the s 4(1)(a)
 Positive regressions cover clerk, electronic and urgent direct routes; a negative regression rejects a non-urgent direct submission. No external court-law, form or electronic-address specification is imported.
 
 Source: `source/dva-section4-1-b-lodgement-jurisdiction-link-2026-12-28.md`. Initial CI [52340947188](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340947188) exposed a fixture unfolding omission for the versioned court definition; the three fixtures now unfold `DVASection1CourtQualifiesForVersion` explicitly. Corrected code commit `36f2fed87957c073222eb906f280d7a6a8f29041`; exact-head full CI [52341232704](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341232704) passed, including executable model inventory. **Accepted.**
+
+
+## DVA section 4(7)(b) — clerk submission linked to lodged application — 28 December 2026
+
+Added `DVASection4ClerkSubmissionApplicationLinked` to compose the existing s 4(7)(b) immediate-submission duty with the s 4(1)(b) application lodgement and s 12 jurisdiction link. The submission is bound to the same application identity and destination court, requires the statutory referral trigger, and includes every supporting affidavit recorded with the application. Positive immediate submission/all-affidavits and negative wrong-application/wrong-court regressions are included.
+
+Source: `source/dva-section4-7-b-clerk-submission-application-link-2026-12-28.md`. Code commit `18a98e242e7e5711ced868cacc5256c2e6cad495`; exact-head full CI pending. **Not yet accepted.**
