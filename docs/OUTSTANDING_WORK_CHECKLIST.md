@@ -8,7 +8,7 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 ## Latest accepted code increment — 28 December 2026
 
-**Latest accepted section 10 code head:** `89bfbd77cca7cf9f191846a5e8f7c2c88a3b25ef` (see exact run below). Section 11 is implemented and awaiting exact-head full CI.
+**Latest accepted substantive code head:** `9656bfd1ff7d0a81781c7c676070dffac26eea74`. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed the complete DVA-only gate. Sections 11–16 are accepted at this head; subsequent section 17 composition remains under verification.
 
 ### Accepted section 6(6)(b) correction
 
