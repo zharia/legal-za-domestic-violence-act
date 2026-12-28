@@ -229,4 +229,19 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
   simp [DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant]
 
+example : ¬ DVASection13ServiceFeeAssistanceCompliant
+    { complainantWithoutMeansCovered := True
+      respondentWithoutMeansCovered := True }
+    { serviceDocumentIdentity := 1
+      serviceIsUnderThisAct := True
+      feeForServiceIsPayable := True
+      complainantIdentity := 3
+      respondentIdentity := 2
+      beneficiaryRole := .respondent
+      beneficiaryIdentity := 99
+      beneficiaryLacksMeansToPayFee := True } := by
+  simp [DVASection13ServiceFeeAssistanceCompliant,
+    DVASection13FinancialAssistanceSchemeCompliant]
+
+
 end DomesticViolenceAct
