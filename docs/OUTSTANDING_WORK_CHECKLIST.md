@@ -4141,8 +4141,6 @@ The direct complainant definition now requires same-person domestic-relationship
 Remaining child A5 work: s 18B child-topic class references and any further source-first consumers. Do not import external child-care, parental-responsibility or other child-law tests.
 
 
-## A5 child definition — s 18B(2) minimum-topic link — 28 December 2026
+## A5 child definition — scope boundary correction — 28 December 2026
 
-Implemented the three child-related topic categories in s 18B(2)(a), (b) and (d), linked to the DVA's under-18 definition. The complete eight-topic requirement entails all three. Age-17 positive and age-18 / missing-topic negative regressions added. Source: `source/dva-section1-child-section18b-consumers-2026-12-28.md`. Exact-head CI [52224698904](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52224698904) pending; do not mark accepted until full CI passes.
-
-Still open: complete source-first inventory of every DVA consumer of “child”; do not import external child-law content.
+Do not formalise s 18B(2)(a), (b) or (d) directive-content categories as child consumers. The binding mandate excludes directives and their contents. Do not formalise s 19(1)(c) Legal Aid material. Continue the child definition audit only across in-scope DVA provisions, including s 1, ss 2A/2B, ss 4–5 and s 7. Source-first consumer inventory remains open until every in-scope textual use is classified and linked or given a reasoned disposition.
