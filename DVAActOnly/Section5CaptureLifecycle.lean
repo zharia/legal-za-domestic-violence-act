@@ -438,7 +438,7 @@ private def s5AnticipatedNoticeCaptureFixture :
     clerkIdentity := 50
     noticeDocumentIdentity := 800
     noticeCapture := some (s5CaptureConsumerFixture
-      .section5AnticipatedReturnDateNotice 800) }
+      .section5AnticipatedReturnDateNotice 800 50) }
 
 example : DVASection5ReturnDateNoticeCaptureCompliant
     s5AnticipatedNoticeCaptureFixture := by
@@ -452,7 +452,7 @@ example : DVASection5ReturnDateNoticeCaptureCompliant
 example : ¬ DVASection5ReturnDateNoticeCaptureCompliant
     { s5AnticipatedNoticeCaptureFixture with
       noticeCapture := some (s5CaptureConsumerFixture
-        .section5AnticipatedReturnDateNotice 801) } := by
+        .section5AnticipatedReturnDateNotice 801 50) } := by
   simp [DVASection5ReturnDateNoticeCaptureCompliant,
     DVASection1CaptureConsumerLinked,
     DVASection1ClerkOfCourtQualifies,
