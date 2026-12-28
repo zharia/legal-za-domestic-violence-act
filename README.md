@@ -10,6 +10,18 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest execution increment — section 1 A5 scope correction and s 2A(1) Minister link
+
+The section 1 definition-to-operative-use audit has been reopened under the binding Act-only scope. The historical 52-term candidate matrix contained legacy consumer references to regulations, prescribed forms, directives, National Instructions, Legal Aid and external instruments. Those references do not count as DVA formalisation. The matrix now carries an explicit scope warning; its “this Act” entry treats the literal regulations cross-reference as an opaque symbol only.
+
+Added `DVAActOnly/Section2AMinisterDesignationLink.lean` and integrated it into the Act-only core. The new s 2A(1) link requires the section 1 defined Minister, the same designating identity, the Gazette-notice condition, the same designated-person identity and the matching section 1 functionary evidence. Positive and negative regressions cover each identity/qualification boundary.
+
+The 52-term active denominator and per-term scope status are recorded in `source/a5-act-only-definition-consumer-audit-2026-12-28.md`. A5 remains partial: a term declaration is not treated as proof that every operative DVA consumer is linked.
+
+**Verification pending:** code head `2e336bdc167cb068ecc4207612e1f237f10c91c9`; exact-head CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) must pass before this increment is accepted.
+
+**Next:** source-check the remaining DVA “Minister” candidate consumers in ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2), excluding all external tariff, regulation, directive and other-instrument work. Then continue the 52-term A5 audit in enacted order.
+
 ### Latest accepted increment — respondent attribution and personal deeming
 
 The section 1 respondent definition is now linked to the typed domestic-violence umbrella. The bridge requires the same complainant, a qualifying respondent, qualifying typed form evidence, and matching actor identity where the selected form supplies one. A direct actor must be the respondent; a different actor must be the same qualifying third-party actor carried by the respondent facts.
@@ -24,7 +36,7 @@ This follows the accepted electronic-disclosure/harassment, provider/s 5B/s 17(3
 
 ### Current statutory coverage
 
-- **Section 1:** all 52 current definitions have semantic declarations/models or explicit opaque interfaces; all 16 domestic-violence forms have separate predicates and typed umbrella composition. Respondent/third-party actor and s 1(2)(c) personal-deeming links now consume the typed evidence. The A5 definition-to-operative-use audit remains open.
+- **Section 1:** all 52 current definitions have candidate declarations/models or explicit opaque interfaces; this is not A5 consumer closure; all 16 domestic-violence forms have separate predicates and typed umbrella composition. Respondent/third-party actor and s 1(2)(c) personal-deeming links now consume the typed evidence. The A5 definition-to-operative-use audit remains open.
 - **Sections 2A and 2B:** reporting triggers, recipient/procedure requirements, protected-person classes, immunity and confidentiality.
 - **Sections 5A and 5B:** witness gateways; provider direction/particulars; provider response, extension, affidavit, removal/disablement and notification routes.
 - **Section 7:** s 7(4) emergency monetary relief order model.
@@ -37,11 +49,8 @@ Complete the section 1 A5 definition-to-operative-use audit in enacted order. Fo
 
 > **Historical material warning:** Everything below this current status section is retained as a record of prior repository work. Any item concerning regulations, prescribed forms, Legal Aid, other statutes, National Instructions, case law, manuals, policies or delegated instruments is outside the project's scope and is not an active task or DVA progress. The binding rule is docs/DVA_SCOPE_MANDATE.md.
 
-> **Historical material warning:** Everything below this current status section is retained as a record of prior repository work. Any item concerning regulations, prescribed forms, Legal Aid, other statutes, National Instructions, case law, manuals, policies or delegated instruments is outside the project's scope and is not an active task or DVA progress. The binding rule is docs/DVA_SCOPE_MANDATE.md.
 
-> **Historical material warning:** Everything below this current status section is retained as a record of prior repository work. Any item concerning regulations, prescribed forms, Legal Aid, other statutes, National Instructions, case law, manuals, policies or delegated instruments is outside the project's scope and is not an active task or DVA progress. The binding rule is docs/DVA_SCOPE_MANDATE.md.
 
-> **Historical material warning:** Everything below this current status section is retained as a record of prior repository work. Any item concerning DVA regulations, forms, Legal Aid, other statutes, National Instructions, case law, manuals, policies or delegated instruments is outside the project's scope and is not an active task or DVA progress. The binding rule is docs/DVA_SCOPE_MANDATE.md.
 
 ---
 
