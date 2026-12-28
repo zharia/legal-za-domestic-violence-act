@@ -43,6 +43,34 @@ def DVASection13AffectedRecipientCompliant
     f.serviceFacts.serviceInPrescribedManner ∧
     f.servedPersonIdentity = some f.serviceFacts.personAffectedIdentity
 
+/-- Shared-residence hand service also binds a peace-officer route to
+the DVA section 1 peace-officer definition. Clerk qualification remains
+handled by the base shared-residence service predicate; sheriff qualification
+remains opaque. -/
+structure DVASection13SharedResidenceActorDefinitionLink where
+  serviceFacts : DVASection13SharedResidencePersonalServiceFacts
+  peaceOfficerFacts : Option DVASection1PeaceOfficerFacts
+
+def DVASection13SharedResidenceServiceDefinitionLinkedCompliant
+    (f : DVASection13SharedResidenceActorDefinitionLink) : Prop :=
+  DVASection13SharedResidencePersonalServiceCompliant f.serviceFacts ∧
+    (f.serviceFacts.serviceActorFacts.route = .peaceOfficer →
+      ∃ peaceFacts,
+        f.peaceOfficerFacts = some peaceFacts ∧
+        peaceFacts.personIdentity = f.serviceFacts.serviceActorFacts.actorIdentity ∧
+        DVASection1PeaceOfficerQualifies peaceFacts)
+
+theorem dva_s13_1_b_shared_residence_peace_officer_requires_DVA_definition_link
+    (f : DVASection13SharedResidenceActorDefinitionLink)
+    (h : DVASection13SharedResidenceServiceDefinitionLinkedCompliant f)
+    (hPeaceOfficer :
+      f.serviceFacts.serviceActorFacts.route = .peaceOfficer) :
+    ∃ peaceFacts,
+      f.peaceOfficerFacts = some peaceFacts ∧
+      peaceFacts.personIdentity = f.serviceFacts.serviceActorFacts.actorIdentity ∧
+      DVASection1PeaceOfficerQualifies peaceFacts :=
+  h.2 hPeaceOfficer
+
 /-- The retained section 13(2) duty requires the regulation-making scheme
 to provide State financial assistance for service fees for both statutory
 beneficiary classes where they lack means. The model does not formalise the
@@ -201,6 +229,40 @@ example : ¬ DVASection13AffectedRecipientCompliant
   simp [DVASection13AffectedRecipientCompliant,
     DVASection13ServiceActorDefinitionLinkedQualifies,
     DVASection13ServiceActorQualifies,s13PeaceOfficerService,
+    DVASection1PeaceOfficerQualifies]
+
+private def s13SharedPeaceOfficerService :
+    DVASection13SharedResidencePersonalServiceFacts :=
+  { serviceActorFacts :=
+      { route := .peaceOfficer
+        actorIdentity := 50
+        clerkFacts := none }
+    complainantIdentity := 21
+    respondentIdentity := 22
+    complainantAndRespondentShareSameResidence := True
+    documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
+    recipientIdentity := 22
+    serviceEffectedByHand := True
+    recipientPersonallyServed := True }
+
+example : DVASection13SharedResidenceServiceDefinitionLinkedCompliant
+    { serviceFacts := s13SharedPeaceOfficerService
+      peaceOfficerFacts := some
+        { personIdentity := 50
+          qualifiesAsPeaceOfficerUnderReferencedSection1 := True } } := by
+  simp [DVASection13SharedResidenceServiceDefinitionLinkedCompliant,
+    DVASection13SharedResidencePersonalServiceCompliant,
+    DVASection13ServiceActorQualifies,s13SharedPeaceOfficerService,
+    DVASection1PeaceOfficerQualifies]
+
+example : ¬ DVASection13SharedResidenceServiceDefinitionLinkedCompliant
+    { serviceFacts := s13SharedPeaceOfficerService
+      peaceOfficerFacts := some
+        { personIdentity := 51
+          qualifiesAsPeaceOfficerUnderReferencedSection1 := True } } := by
+  simp [DVASection13SharedResidenceServiceDefinitionLinkedCompliant,
+    DVASection13SharedResidencePersonalServiceCompliant,
+    DVASection13ServiceActorQualifies,s13SharedPeaceOfficerService,
     DVASection1PeaceOfficerQualifies]
 
 example : DVASection13ServiceFeeAssistanceCompliant
