@@ -2216,4 +2216,222 @@ example : ¬ DVASection6ExtendedDateDischargeLifecycleCompliant
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
+
+/-!
+# DVA section 6(2A)(a) — clerk identity for extended-date notifications
+
+The mandatory notification of the extended return date is assigned to the
+DVA-defined clerk of the court. This bridge binds the notification actor to
+the same qualified clerk identity; it does not import external appointment
+criteria beyond the DVA's opaque cross-reference.
+-/
+
+structure DVASection6Section5_3NoShowClerkLinkFacts where
+  lifecycle : DVASection6Section5_3NoShowLifecycleFacts
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  notificationClerkIdentity : Nat
+
+def DVASection6Section5_3NoShowClerkLinked
+    (f : DVASection6Section5_3NoShowClerkLinkFacts) : Prop :=
+  DVASection6Section5_3NoShowLifecycleCompliant f.lifecycle ∧
+  DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+  f.clerkFacts.personIdentity = f.clerkIdentity ∧
+  f.notificationClerkIdentity = f.clerkIdentity
+
+theorem dva_s6_2_a_notification_is_by_same_DVA_defined_clerk
+    (f : DVASection6Section5_3NoShowClerkLinkFacts)
+    (h : DVASection6Section5_3NoShowClerkLinked f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+    f.clerkFacts.personIdentity = f.notificationClerkIdentity :=
+  ⟨h.2.1,h.2.2.1.trans h.2.2.2⟩
+
+private def s6Section5_3NoShowClerkLinkFixture :
+    DVASection6Section5_3NoShowClerkLinkFacts :=
+  { lifecycle := s6Section5_3NoShowLifecycleFixture
+    clerkIdentity := 60
+    clerkFacts := {
+      personIdentity := 60
+      role := .clerk
+      appointedUnderReferencedMagistratesCourtsActSection13 := True }
+    notificationClerkIdentity := 60 }
+
+example : DVASection6Section5_3NoShowClerkLinked
+    s6Section5_3NoShowClerkLinkFixture := by
+  simp [DVASection6Section5_3NoShowClerkLinked,
+    DVASection6Section5_3NoShowLifecycleCompliant,
+    DVASection5InterimOrderDurationQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection6Section5_3NoShowDutySatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s6Section5_3NoShowClerkLinkFixture,
+    s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : ¬ DVASection6Section5_3NoShowClerkLinked
+    { s6Section5_3NoShowClerkLinkFixture with
+      notificationClerkIdentity := 61 } := by
+  simp [DVASection6Section5_3NoShowClerkLinked,
+    DVASection6Section5_3NoShowLifecycleCompliant,
+    DVASection5InterimOrderDurationQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection6Section5_3NoShowDutySatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s6Section5_3NoShowClerkLinkFixture,
+    s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+/-!
+# DVA section 6(2B)(b) — conditional clerk identity for new-date notice
+
+The clerk-notification duty exists only when the court chooses the new
+oral-evidence return date. On discharge, this notice route is not triggered.
+-/
+
+structure DVASection6Section5_4NoShowClerkLinkFacts where
+  applicationLink : DVASection6Section5_4NoShowApplicationLinkFacts
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  notificationClerkIdentity : Nat
+
+def DVASection6Section5_4NoShowClerkLinked
+    (f : DVASection6Section5_4NoShowClerkLinkFacts) : Prop :=
+  DVASection6Section5_4NoShowApplicationLinked f.applicationLink ∧
+  (match f.applicationLink.noShowFacts.decision with
+   | .setNewReturnDateForOralEvidence =>
+       DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+       f.clerkFacts.personIdentity = f.clerkIdentity ∧
+       f.notificationClerkIdentity = f.clerkIdentity
+   | .dischargeMatter => True)
+
+theorem dva_s6_2_b_new_date_notification_uses_DVA_defined_clerk
+    (f : DVASection6Section5_4NoShowClerkLinkFacts)
+    (h : DVASection6Section5_4NoShowClerkLinked f)
+    (hNewDate :
+      f.applicationLink.noShowFacts.decision =
+        .setNewReturnDateForOralEvidence) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+    f.clerkFacts.personIdentity = f.notificationClerkIdentity := by
+  have hActor := h.2
+  simpa [hNewDate] using hActor
+
+private def s6Section5_4NoShowClerkLinkFixture :
+    DVASection6Section5_4NoShowClerkLinkFacts :=
+  { applicationLink := s6Section5_4NoShowApplicationFixture 20 10
+    clerkIdentity := 70
+    clerkFacts := {
+      personIdentity := 70
+      role := .clerk
+      appointedUnderReferencedMagistratesCourtsActSection13 := True }
+    notificationClerkIdentity := 70 }
+
+example : DVASection6Section5_4NoShowClerkLinked
+    s6Section5_4NoShowClerkLinkFixture := by
+  simp [DVASection6Section5_4NoShowClerkLinked,
+    DVASection6Section5_4NoShowApplicationLinked,
+    DVASection6Section5_4NoShowRouteQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    s6Section5_4NoShowClerkLinkFixture,
+    s6Section5_4NoShowApplicationFixture,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : ¬ DVASection6Section5_4NoShowClerkLinked
+    { s6Section5_4NoShowClerkLinkFixture with
+      notificationClerkIdentity := 71 } := by
+  simp [DVASection6Section5_4NoShowClerkLinked,
+    DVASection6Section5_4NoShowApplicationLinked,
+    DVASection6Section5_4NoShowRouteQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    s6Section5_4NoShowClerkLinkFixture,
+    s6Section5_4NoShowApplicationFixture,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : DVASection6Section5_4NoShowClerkLinked
+    { s6Section5_4NoShowClerkLinkFixture with
+      applicationLink := {
+        (s6Section5_4NoShowApplicationFixture 20 10) with
+        noShowFacts := {
+          (s6Section5_4NoShowApplicationFixture 20 10).noShowFacts with
+          decision := .dischargeMatter
+          newReturnDateSet := False
+          oralEvidenceHearingSet := False
+          matterDischarged := True
+          complainantNotifiedOfExtendedDate := False
+          respondentNotifiedOfExtendedDate := False
+          notificationInPrescribedFormAndManner := False } } } := by
+  simp [DVASection6Section5_4NoShowClerkLinked,
+    DVASection6Section5_4NoShowApplicationLinked,
+    DVASection6Section5_4NoShowRouteQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    s6Section5_4NoShowClerkLinkFixture,
+    s6Section5_4NoShowApplicationFixture,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
 end DomesticViolenceAct
