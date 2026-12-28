@@ -20,18 +20,11 @@ Coercive behaviour is represented by its two enacted alternatives: compelled abs
 
 ## Current active work
 
-Section 1(2)(a)–(c), final "this Act" reference, educator, electronic communication/service/provider chain, emergency monetary relief, emotional/verbal/psychological abuse, child exposure, functionary, health care personnel, integrated electronic repository, medical practitioner and member of SAPS are accepted in the DVA-only core. The functionary model is identity-bound and integrated into the s 2A, s 2B and reporting-protection consumers.
+The section 1 definition tranche is progressing in enacted order. Accepted exact-head Act-only formalisation includes the DVA forms/abuse definitions, s 1(2)(a)–(c), the final "this Act" cross-reference marker, educator, electronic communication and its DVA service/network/provider chain, emergency monetary relief, child exposure, functionary routes, health-care personnel, medical practitioner, member of SAPS and Minister. Do not infer that every defined term or every downstream consumer is complete merely because the 52-term sequence is reconciled.
 
-Recent exact-head full CI:
-- Functionary: [52185898417](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52185898417)
-- Health care personnel: [52186339431](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186339431)
-- Integrated electronic repository: [52186657487](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52186657487)
-- Medical practitioner: [52187191326](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52187191326)
-- Member of SAPS: [52187568814](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52187568814)
+**Latest accepted increment — public-health establishment official within "functionary":** the dedicated nested evidence type is integrated into the seven-route functionary model. The route requires both employment by an establishment qualifying under the DVA's referenced definition and DG: Health designation under a DVA s 18B directive; person identity is bound. External establishment law and directive content remain opaque. Exact-head full CI [52191541882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52191541882) passed at `a7f3b314d22ecf5b2bed4786f23bc8bdb4dd3e48`.
 
-The next section 1 definition in enacted order is **Minister**. Preserve the DVA's own formulation: the Cabinet member responsible for administration of justice. Do not import Cabinet portfolios, ministerial appointment law or any external definition. This is an internal DVA role description.
-
-Continue the remaining section 1 definitions in exact enacted order. For each definition, preserve the actual wording and avoid adding criteria not stated by the DVA. External cross-references remain opaque. When s 6A is reached in the Act's own sequence, replace the repository definition's internal s 6A input with typed evidence from the Act-only s 6A model.
+**Next task:** formalise the next uncompleted section 1 definition in enacted order, **peace officer**, directly from the DVA's definition. Keep any expressly referenced external classification opaque; do not import or formalise the referenced Act. Then audit the peace-officer definition's actual DVA consumers and bind the qualifying person identity to each consumer's actor identity. Continue in statutory order and update this handoff, traceability and completion log after each accepted increment.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
 
