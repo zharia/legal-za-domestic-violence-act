@@ -58,7 +58,7 @@ theorem dva_s1_complainant_direct_requires_relationship_and_domestic_violence
     (h : DVASection1DirectComplainantQualifies facts) :
     DVASection1DomesticRelationshipEstablished facts.domesticRelationshipEvidence ∧
     DVASection1DomesticViolenceQualifies facts.domesticViolenceFacts :=
-  ⟨h.2.2.1,h.2.2.2.2⟩
+  ⟨h.2.2.2.1,h.2.2.2.2.2⟩
 
 theorem dva_s1_complainant_child_in_care_requires_under_18_and_qualifying_primary_complainant
     (facts : DVASection1ChildInCareOfComplainantFacts)
