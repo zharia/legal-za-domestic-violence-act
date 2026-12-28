@@ -614,8 +614,9 @@ theorem dva_s8_4_a_handover_member_is_DVA_defined_member
         f.responseFacts.handoverFacts.memberIdentity ∧
     DVASection1MemberOfSAPSQualifies f.memberFacts ∧
     f.responseFacts.handoverFacts.memberIsSAPSMember :=
-  ⟨(h.2 hHanded).1,(h.2 hHanded).2.1,(h.2 hHanded).2.2 ▸
-    (h.2 hHanded).2.1⟩
+  by
+    rcases h.2 hHanded with ⟨hIdentity,hQualified,hMemberEquality⟩
+    exact ⟨hIdentity,hQualified,by rw [hMemberEquality]; exact hQualified⟩
 
 theorem dva_s8_5_6_same_member_identity_flows_through_response
     (f : DVASection8BreachResponseMemberDefinitionLinkFacts)
@@ -629,11 +630,11 @@ theorem dva_s8_5_6_same_member_identity_flows_through_response
       f.responseFacts.noticeFacts.memberIdentity =
         f.memberFacts.personIdentity) := by
   have hResponse := h.1 hHanded
+  rcases hResponse with
+    ⟨_,_,hHarmMember,_,_,_,_,hNotice,hChargeMember,_,_⟩
   have hMember := (h.2 hHanded).1
-  exact ⟨hResponse.2.2.1.trans hMember,
-    hResponse.2.2.2.2.2.2.1.trans hMember,
-    fun hInsufficient =>
-      (hResponse.2.2.2.2.2.1 hInsufficient).2.2.1.trans hMember⟩
+  exact ⟨hHarmMember.trans hMember,hChargeMember.trans hMember,
+    fun hInsufficient => (hNotice hInsufficient).2.2.1.trans hMember⟩
 
 private def s8BreachResponseMemberLinkFixture :
     DVASection8BreachResponseMemberDefinitionLinkFacts :=
