@@ -38,4 +38,4 @@ Section 5B(9)(b) and s 5B(10)(a) refer to information under s 5B(7); s 5B(9)(c) 
 
 Positive and negative regressions cover complete/incomplete register particulars, the three tariff categories, Gazette notice, Minister qualification, complainant cost liability and ability inquiry/state-payment conditions.
 
-**Verification:** exact-head CI is pending.
+**Verification:** the standalone module and regressions passed exact-head full CI [run 52281871483](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281871483); the core integration passed exact-head full CI [run 52281924997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281924997), including the executable model inventory.
