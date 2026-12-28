@@ -58,3 +58,5 @@ Implementation commits:
 - `99539f2f651c04372ed444d38ec522e67713400a` — Act-only core integration.
 
 Exact-head full CI pending. Acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+The first full regression run after adding the positive DPP-authorisation decision fixture found that the executable proof had not unfolded the named fixture. The simplification set now unfolds `s18DppAuthorisationFixture`; no statutory predicate changed. Corrected code head: `befcc5b9523620a38f61ff8f868eb340129ec4bd`. Exact-head full CI pending.
