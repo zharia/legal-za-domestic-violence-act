@@ -4670,3 +4670,15 @@ Module `DVAActOnly/Section18BSceneAssistanceActorLink.lean`; core integration `d
 - [x] Exact-head full CI acceptance, including executable model inventory.
 
 Module `DVAActOnly/Section13ResidenceDefinitionLink.lean`; corrected module head `798491a93c4ba7eac25d64af111d04c553dd63de`; core integration `d86f7226dc30a30a32d9cd4b809f5e29d1b59f6f`; exact-head full CI [52401657254](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52401657254) passed. Source: `source/dva-section1-residence-act-only-section13-consumer-link-2026-12-29.md`.
+
+
+## DVA section 3A — private-residence entry — accepted
+
+- [x] Model the DVA-defined SAPS member, report, physical-violence element and DVA domestic-violence incident gateway.
+- [x] Require qualifying s 1 residence and separate private-residence evidence.
+- [x] Bind the information-holder to the same person at the same residence.
+- [x] Model warrantless entry, confined purposes, audible demand, notice and the conditional reasonable-force limit.
+- [x] Keep the Criminal Procedure Act s 26 proviso opaque.
+- [x] Exact-head full CI [52402218045](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402218045) passed, including executable model inventory.
+
+Module `DVAActOnly/Section3APrivateResidenceEntry.lean`; core integration `ca617032949ad4a1625403dfcd19d6b73b7bb728`. Source: `source/dva-section3a-act-only-private-residence-entry-2026-12-29.md`.
