@@ -163,4 +163,159 @@ example : ¬ Section17ECSPActorIdentityLinked
   simp [Section17ECSPActorIdentityLinked]
 
 
+
+/-! ## Link the s 17(3) actor to the DVA-defined service provider
+
+Section 17(3) names an electronic communications service provider and an
+employee of that provider. The employee route therefore links the employee
+identity to the employing provider, while both actor routes require that
+provider to satisfy the DVA's own section 1 definition. The Chapter 3
+licensing/exemption qualification remains opaque as required by the DVA-only
+source boundary. -/
+
+structure Section17ECSPDefinedProviderLink where
+  offenceActorRoute : Section17ECSPOffenceActorRouteLink
+  providerFacts : DVASection1ElectronicCommunicationsServiceProviderFacts
+
+def Section17ECSPDefinedProviderLinked
+    (link : Section17ECSPDefinedProviderLink) : Prop :=
+  Section17ECSPOffenceActorRouteLinked link.offenceActorRoute ∧
+    link.providerFacts.providerIdentity =
+      link.offenceActorRoute.actorIdentity.relevantServiceProviderIdentity ∧
+    DVASection1ElectronicCommunicationsServiceProviderQualifies
+      link.providerFacts
+
+theorem dva_s17_3_actor_route_requires_same_DVA_defined_service_provider
+    (link : Section17ECSPDefinedProviderLink)
+    (h : Section17ECSPDefinedProviderLinked link) :
+    link.providerFacts.providerIdentity =
+        link.offenceActorRoute.actorIdentity.relevantServiceProviderIdentity ∧
+      DVASection1ElectronicCommunicationsServiceProviderQualifies
+        link.providerFacts :=
+  ⟨h.2.1,h.2.2⟩
+
+private def s17ProviderFixture (identity : Nat)
+    (licensed : Prop) (broadcasting : Prop) :
+    DVASection1ElectronicCommunicationsServiceProviderFacts :=
+  { providerIdentity := identity
+    providerKind := .entity
+    authorisationRoute := .licensed
+    licensedUnderChapter3ToProvideService := licensed
+    exemptedFromChapter3LicensingToProvideService := False
+    serviceFacts :=
+      { serviceIdentity := identity + 100
+        whollyConsistsOfConveyance := True
+        mainlyConsistsOfConveyance := False
+        conveyanceByAnyMeans := True
+        conveysElectronicCommunication := True
+        overElectronicCommunicationNetwork := True
+        isBroadcastingServiceUnderReferencedDefinition := broadcasting } }
+
+private def s17ProviderOffenceFacts (actor : Section17ECSPActor) :
+    Section17ECSPOffenceFacts :=
+  { actor := actor
+    failure := .failureToProvideRequiredInformationInTime
+    responseFacts :=
+      { directionServedOnProvider := True
+        informationFurnishedToCourt := False
+        ordinaryCourtDaysFromService := 6
+        extensionGranted := False
+        extensionAffidavitFiled := False
+        cannotProvideWithinInitialPeriod := False
+        furtherOrdinaryCourtDaysAllowed := 0 }
+    affidavitFacts :=
+      { affidavitFurnishedUnderSection5B2 := False
+        statementFalseInMaterialRespect := False }
+    removalOrderFacts :=
+      { removalOrDisablingOrderServedOnProvider := False
+        removalOrDisablingOrderCompliedWith := True }
+    notificationFacts :=
+      { informationFurnishedToCourt := False
+        informationFurnishedToCourtAtHour := 0
+        respondentNotifiedAtHour := none
+        electronicCommunicationUsed := False
+        informationProvidedToRespondent := False
+        directionReferenceNumberIncluded := False
+        issuingCourtAddressIncluded := False } }
+
+example : Section17ECSPDefinedProviderLinked
+    { offenceActorRoute :=
+        { offenceFacts := s17ProviderOffenceFacts .serviceProvider
+          actorIdentity :=
+            { actor := .serviceProvider
+              actorIdentity := 41
+              relevantServiceProviderIdentity := 41
+              relevantEmployeeIdentity := 0
+              employingServiceProviderIdentity := 0 } }
+      providerFacts := s17ProviderFixture 41 True False } := by
+  simp [Section17ECSPDefinedProviderLinked,
+    Section17ECSPOffenceActorRouteLinked,
+    Section17ECSPActorIdentityLinked,
+    Section17ECSPOffenceCommitted,
+    DVASection5BInformationResponseFailure,
+    DVASection5BResponseDeadlineSatisfied,
+    s17ProviderOffenceFacts,s17ProviderFixture,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+example : Section17ECSPDefinedProviderLinked
+    { offenceActorRoute :=
+        { offenceFacts := s17ProviderOffenceFacts .employee
+          actorIdentity :=
+            { actor := .employee
+              actorIdentity := 99
+              relevantServiceProviderIdentity := 41
+              relevantEmployeeIdentity := 99
+              employingServiceProviderIdentity := 41 } }
+      providerFacts := s17ProviderFixture 41 True False } := by
+  simp [Section17ECSPDefinedProviderLinked,
+    Section17ECSPOffenceActorRouteLinked,
+    Section17ECSPActorIdentityLinked,
+    Section17ECSPOffenceCommitted,
+    DVASection5BInformationResponseFailure,
+    DVASection5BResponseDeadlineSatisfied,
+    s17ProviderOffenceFacts,s17ProviderFixture,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+example : ¬ Section17ECSPDefinedProviderLinked
+    { offenceActorRoute :=
+        { offenceFacts := s17ProviderOffenceFacts .employee
+          actorIdentity :=
+            { actor := .employee
+              actorIdentity := 99
+              relevantServiceProviderIdentity := 41
+              relevantEmployeeIdentity := 99
+              employingServiceProviderIdentity := 41 } }
+      providerFacts := s17ProviderFixture 42 True False } := by
+  simp [Section17ECSPDefinedProviderLinked,
+    Section17ECSPOffenceActorRouteLinked,
+    Section17ECSPActorIdentityLinked,
+    Section17ECSPOffenceCommitted,
+    DVASection5BInformationResponseFailure,
+    DVASection5BResponseDeadlineSatisfied,
+    s17ProviderOffenceFacts,s17ProviderFixture,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+example : ¬ Section17ECSPDefinedProviderLinked
+    { offenceActorRoute :=
+        { offenceFacts := s17ProviderOffenceFacts .serviceProvider
+          actorIdentity :=
+            { actor := .serviceProvider
+              actorIdentity := 41
+              relevantServiceProviderIdentity := 41
+              relevantEmployeeIdentity := 0
+              employingServiceProviderIdentity := 0 } }
+      providerFacts := s17ProviderFixture 41 False False } := by
+  simp [Section17ECSPDefinedProviderLinked,
+    Section17ECSPOffenceActorRouteLinked,
+    Section17ECSPActorIdentityLinked,
+    Section17ECSPOffenceCommitted,
+    DVASection5BInformationResponseFailure,
+    DVASection5BResponseDeadlineSatisfied,
+    s17ProviderOffenceFacts,s17ProviderFixture,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
 end DomesticViolenceAct
