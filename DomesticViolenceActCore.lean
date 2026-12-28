@@ -20,6 +20,7 @@ import DVAActOnly.MedicalPractitioner
 import DVAActOnly.MemberOfSAPS
 import DVAActOnly.Minister
 import DVAActOnly.Section2AMinisterDesignationLink
+import DVAActOnly.MinisterConsumers
 import DVAActOnly.PublicHealthEstablishmentOfficial
 import DVAActOnly.PeaceOfficer
 import DVAActOnly.DiscloseByMeansOfElectronicCommunicationsService
@@ -606,5 +607,71 @@ theorem act_only_core_s2a1_designation_requires_defined_minister_and_same_functi
    dva_s2a1_designation_binds_same_minister_identity f h,
    (dva_s2a1_designation_binds_same_designated_functionary f h).1,
    (dva_s2a1_designation_binds_same_designated_functionary f h).2.2.2⟩
+
+
+theorem act_only_core_s5b9_tariff_notice_requires_defined_minister_and_all_DVA_purposes
+    (f : DVASection5B9MinisterTariffFacts)
+    (h : DVASection5B9MinisterTariffNoticeQualifies f) :
+    DVASection1MinisterQualifies f.ministerFacts ∧
+    f.ministerFacts.personIdentity = f.noticeIssuerIdentity ∧
+    f.noticePublishedInGazette ∧
+    (∀ purpose, f.tariffPrescribed purpose ∧ f.tariffIsReasonable purpose) :=
+  ⟨dva_s5b9_tariff_notice_requires_defined_minister f h,
+   dva_s5b9_tariff_notice_requires_same_issuer f h,
+   dva_s5b9_tariff_notice_requires_Gazette_publication f h,
+   dva_s5b9_tariff_notice_covers_each_statutory_purpose f h⟩
+
+theorem act_only_core_s9_3_b_i_requires_defined_minister_and_same_seized_weapon
+    (f : DVASection9MinisterWeaponValueReferenceFacts)
+    (h : DVASection9MinisterWeaponValueReferenceQualifies f) :
+    DVASection1MinisterQualifies f.ministerFacts ∧
+    f.ministerFacts.personIdentity = f.determinationIssuerIdentity ∧
+    f.determinationPublishedInGazette ∧
+    f.weaponFacts.weaponIdentity = f.seizedWeaponIdentity ∧
+    f.courtIsOfOpinionWeaponValueBelowDeterminedAmount :=
+  ⟨dva_s9_3_b_i_requires_defined_minister f h,
+   dva_s9_3_b_i_binds_determination_issuer f h,
+   dva_s9_3_b_i_requires_Gazette_determination f h,
+   dva_s9_3_b_i_binds_same_seized_weapon f h,
+   dva_s9_3_b_i_preserves_court_value_opinion f h⟩
+
+theorem act_only_core_s18_2_consultation_requires_defined_minister_and_policy_outputs
+    (f : DVASection18MinisterConsultationFacts)
+    (h : DVASection18MinisterConsultationQualifies f) :
+    DVASection1MinisterQualifies f.ministerFacts ∧
+    f.ministerFacts.personIdentity = f.consultedMinisterIdentity ∧
+    f.directorsOfPublicProsecutionsConsulted ∧
+    f.prosecutionPolicyDetermined ∧
+    f.policyDirectivesIssued :=
+  ⟨dva_s18_2_consultation_requires_defined_minister f h,
+   dva_s18_2_consultation_binds_same_minister f h,
+   (dva_s18_2_preserves_consultation_sequence_and_outputs f h).1,
+   (dva_s18_2_preserves_consultation_sequence_and_outputs f h).2.1,
+   (dva_s18_2_preserves_consultation_sequence_and_outputs f h).2.2⟩
+
+theorem act_only_core_s19_1_power_is_discretionary_for_defined_minister
+    (f : DVASection19MinisterPowerFacts)
+    (h : DVASection19MinisterMayExerciseRegulationPower f) :
+    DVASection1MinisterQualifies f.ministerFacts ∧
+    f.ministerFacts.personIdentity = f.exercisingMinisterIdentity :=
+  dva_s19_1_power_is_discretionary_for_defined_minister f h
+
+theorem act_only_core_s19a2_reporting_uses_defined_minister
+    (f : DVASection19A2ReportingFacts)
+    (h : DVASection19A2ReportingCompliant f) :
+    DVASection1MinisterQualifies f.ministerFacts ∧
+    f.ministerFacts.personIdentity = f.reportingMinisterIdentity :=
+  ⟨dva_s19a2_reporting_requires_defined_minister f h,
+   dva_s19a2_reporting_binds_same_minister f h⟩
+
+theorem act_only_core_s19a2_late_submission_does_not_affect_validity
+    (lateSubmissionAfter12Months regulationsMadeThereafter validityUnaffected : Prop)
+    (h : DVASection19A2LateSubmissionValidityUnaffected
+      lateSubmissionAfter12Months regulationsMadeThereafter validityUnaffected)
+    (hLate : lateSubmissionAfter12Months)
+    (hMade : regulationsMadeThereafter) :
+    validityUnaffected :=
+  dva_s19a2_late_submission_does_not_affect_validity
+    lateSubmissionAfter12Months regulationsMadeThereafter validityUnaffected h hLate hMade
 
 end DomesticViolenceAct
