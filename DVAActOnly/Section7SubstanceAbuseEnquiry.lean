@@ -221,7 +221,7 @@ theorem dva_s7_4a_d_appearance_triggers_contextual_section35_application
       f.respondentTreatedAsBroughtUnderExternalSection33 ∧
       f.reportTreatedAsExternalSection33_4Report := by
   rcases h hAppeared with
-    ⟨_, _, _, _, _, _, _, _, hS35, hRespondentDeemed, hReportDeemed⟩
+    ⟨_, _, _, _, _, _, _, _, _, hS35, hRespondentDeemed, hReportDeemed⟩
   exact ⟨hS35,hRespondentDeemed,hReportDeemed⟩
 
 
@@ -277,7 +277,7 @@ def DVASection7_4ARecordProductionCompliant
       (f.appearanceOrderFacts.directionIssuedUnderParagraphA →
         (f.appearanceOrderDirectionIdentity =
             f.appearanceOrderFacts.directionIdentity ∧
-          f.recordProductionCompliesWithAppearanceOrderDirection))
+          f.recordProductionCompliesWithAppearanceOrderDirection)))
 
 theorem dva_s7_4a_e_record_production_requires_same_hearing_record_and_s7_5
     (f : DVASection7_4ARecordProductionFacts)
