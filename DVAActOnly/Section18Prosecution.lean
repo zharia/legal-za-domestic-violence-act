@@ -205,7 +205,9 @@ theorem dva_s18_1_continuing_prosecution_not_prohibited
     (p : DVASection18ProtectedProsecutionFacts) :
     ¬ DVASection18ActionProhibited p .continueProsecution := by
   intro h
-  rcases h.2 with hRefuse | hWithdraw <;> cases hRefuse
+  rcases h.2 with hRefuse | hWithdraw
+  · cases hRefuse
+  · cases hWithdraw
 
 private def s18NoAggravators : DVASection18AggravatingFacts :=
   { grievousBodilyHarmInflictedOnComplainant := False
