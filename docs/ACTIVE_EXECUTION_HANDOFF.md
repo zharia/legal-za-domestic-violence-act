@@ -2074,3 +2074,8 @@ The current `main` work now enumerates the eight mandatory minimum subject-matte
 The current Act-only model requires DPP consultation before policy determination and Minister consultation in the policy determination, without imposing a relative order between Minister and DPP consultation. Every identity in the evidenced complete DPP set must be consulted; the external officeholder set and NDPP qualification remain opaque. Positive and negative regressions cover omitted DPPs, incomplete set evidence and DPP consultation after determination.
 
 Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head full CI [52338297511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338297511) passed at `ef98b0d44fe3f4c48301949d76dda20a63fc60cb`.
+
+
+## Current continuation — DVA section 4(7)(a)
+
+The Act-only core now includes `DVASection4CaptureLifecycleCompliant`, binding the same s 4(1)(b) application, supporting affidavits and opaque prescribed-information items to one DVA-defined clerk and repository. The model checks inventory correspondence, s 4(6) affidavit knowledge and cross-document identity uniqueness. Positive and negative regressions are present. Integrated code head `d944b35071f702f36e0c479d276d561647c7c6ec`; exact-head full CI pending. Source: `source/dva-section4-7-a-capture-lifecycle-2026-12-28.md`.
