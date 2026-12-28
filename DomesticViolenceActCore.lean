@@ -1950,8 +1950,19 @@ theorem act_only_core_s18a_submission_precedes_effect_and_provides_discipline
     (hEvent : f.eventOccurs) :
     f.ministerSubmittedDirectivesToParliament ∧
       f.submissionBeforeDirectivesTakeEffect ∧
-      f.directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance :=
+      (∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
+        f.disciplinaryStepsAdequateForClerk clerkFacts) :=
   dva_s18a_submission_must_precede_effect_and_include_disciplinary_provision
+    f h hCommencement hEvent
+
+theorem act_only_core_s18a_discipline_covers_defined_clerk_class
+    (f : DVASection18ADirectiveEventFacts)
+    (h : DVASection18ADirectiveEventCompliant f)
+    (hCommencement : f.eventDateYYYYMMDD ≥ 20230414)
+    (hEvent : f.eventOccurs) :
+    ∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
+      f.disciplinaryStepsAdequateForClerk clerkFacts :=
+  dva_s18a_disciplinary_steps_cover_every_DVA_defined_clerk
     f h hCommencement hEvent
 
 
