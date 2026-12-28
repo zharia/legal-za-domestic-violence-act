@@ -10678,7 +10678,7 @@ The active `DVAActOnly/Section12Jurisdiction.lean` model now distinguishes the o
 
 ### Section 13 — service identity and fee assistance
 
-Added `DVAActOnly/Section13ServiceAndFees.lean` and integrated it into the core. The actual served person is bound to the person affected by the same document. A peace-officer service route consumes the DVA section 1 peace-officer definition and requires the same actor identity. The retained s 13(2) scheme duty covers complainants and respondents without means; where a service under the Act carries a payable fee and the beneficiary lacks means, State assistance is required. Regulations, prescribed manner and external sheriff qualification remain opaque. Source: `source/dva-section13-service-and-fees-2026-12-28.md`.
+Added `DVAActOnly/Section13ServiceAndFees.lean` and integrated it into the core. The actual served person is bound to the person affected by the same document. A peace-officer service route consumes the DVA section 1 peace-officer definition and requires the same actor identity. The retained s 13(2) scheme duty covers complainants and respondents without means; where a service under the Act carries a payable fee and the beneficiary lacks means, the scheme must cover the matching complainant/respondent class and beneficiary identity. Regulations, prescribed manner and external sheriff qualification remain opaque. Source: `source/dva-section13-service-and-fees-2026-12-28.md`.
 
 Exact-head full CI is pending for the latest combined code and documentation head. These increments are not marked accepted until the full Act-only gate passes.
 
