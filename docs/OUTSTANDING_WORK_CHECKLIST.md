@@ -4387,4 +4387,4 @@ Initial CI [52345222099](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Add positive and negative identity/order-kind regressions.
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
-Initial CI [52346307945](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52346307945) caught an omitted actor-identity unfold and invalid capture-kind constructor in regressions; corrected in code head `f735b76957758c5257c031ade8d130a25d7efdc0`, exact-head CI pending. Source: `source/dva-section5-3-c-interim-order-capture-notification-link-2026-12-28.md`.
+Initial CI [52346307945](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52346307945) caught an omitted actor-identity unfold and invalid capture-kind constructor in regressions; corrected in code head `f735b76957758c5257c031ade8d130a25d7efdc0`; exact-head CI [52346573409](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52346573409) passed, including executable model inventory. Source: `source/dva-section5-3-c-interim-order-capture-notification-link-2026-12-28.md`.
