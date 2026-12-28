@@ -33,4 +33,4 @@ The residence definition does not itself establish private character. The person
 
 ## Verification
 
-Module commit: `7ca5bd6015b8d29e1c95b36f70c034daafccb060`. Core integration commit: `ca617032949ad4a1625403dfcd19d6b73b7bb728`. Exact-head full CI pending; acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Corrected module commit: `86ee612a4299d0c21a13ec1b7530a5fba23e2770`; core integration commit: `ca617032949ad4a1625403dfcd19d6b73b7bb728`. Exact-head full CI [52402218045](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402218045) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
