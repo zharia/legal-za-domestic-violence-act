@@ -396,12 +396,13 @@ theorem act_only_core_s1_related_person_abuse_route_inventory :
 theorem act_only_core_s1_sexual_harassment_electronic_route_requires_typed_disclosure
     (f : DVASection1SexualHarassmentFacts)
     (h : DVASection1SexualHarassmentQualifies f)
+    (hRoute : f.mechanism = .unwelcomeSexualConductOrCommunication)
     (hKind : f.conductKind = some .electronicCommunicationDisclosed) :
     ∃ communicationFacts,
       f.electronicCommunicationEvidence = some communicationFacts ∧
       DVASection1ElectronicCommunicationQualifies communicationFacts ∧
       f.electronicCommunicationDisclosedToComplainant :=
-  dva_s1_sexual_harassment_electronic_route_requires_typed_disclosure f h hKind
+  dva_s1_sexual_harassment_electronic_route_requires_typed_disclosure f h hRoute hKind
 
 theorem act_only_core_s1_sexual_harassment_route_inventory :
     dvaSection1SexualHarassmentMechanisms.length = 4 :=
