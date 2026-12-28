@@ -1937,6 +1937,7 @@ theorem act_only_core_s18a_directive_event_requires_DG_publication_and_clerk_dut
     f.directorGeneralOffice = .justiceAndConstitutionalDevelopment ∧
       f.directorGeneralPerformsAction ∧
       f.directiveRequiresClerksOfCourtToComply ∧
+      f.directiveAppliesToClerkFunctionsUnderThisAct ∧
       f.directivesPublishedInGazette :=
   dva_s18a_directive_event_requires_director_general_and_publication
     f h hCommencement hEvent
