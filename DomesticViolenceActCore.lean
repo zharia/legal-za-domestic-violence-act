@@ -15,6 +15,7 @@ import DVAActOnly.Section4A7MonitoringDirections
 import DVAActOnly.Section4A8NoticeService
 import DVAActOnly.Section4A10Execution
 import DVAActOnly.Section4A11ExpiryReport
+import DVAActOnly.Section4A12NationalInstructions
 import DVAActOnly.Section4CaptureLifecycle
 import DVAActOnly.Section5CaptureLifecycle
 import DVAActOnly.Section6CaptureLifecycle
@@ -2259,5 +2260,16 @@ theorem act_only_core_s4a_11_expiry_report_uses_notice_and_qualified_clerk
       DVASection1ClerkOfCourtQualifies f.filingClerkFacts :=
   ⟨(dva_s4a_11_expiry_report_requires_same_notice_and_expired_period f h).1,
     (dva_s4a_11_report_requires_prescribed_information_and_clerk_filing f h).2.2.1⟩
+
+
+theorem act_only_core_s4a_12_necessary_instructions_require_DG_consultation
+    (f : DVASection4A12NationalInstructionsFacts)
+    (h : DVASection4A12NationalInstructionsCompliant f)
+    (hNecessary : f.instructionsNecessaryForSection4A) :
+    f.directorGeneralConsulted ∧ f.instructionsIssued :=
+  (dva_s4a_12_necessary_instructions_require_consultation_and_issuance
+    f h hNecessary).1,
+    (dva_s4a_12_necessary_instructions_require_consultation_and_issuance
+      f h hNecessary).2.1
 
 end DomesticViolenceAct
