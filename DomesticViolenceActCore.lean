@@ -1914,7 +1914,7 @@ theorem act_only_core_s17_1_b_offence_is_section11_2_a_publication_breach
     (hParagraph : f.paragraph = .paragraphB) :
     f.identityPublicationFacts.publicationOccurs ∧
       ¬ DVASection11IdentityPublicationCompliant f.identityPublicationFacts :=
-  dva_s17_1_b_requires_section11_2_a_publication_breach f h hParagraph
+  dva_s17_1_b_requires_section11_2_a_publication_breach version f h hParagraph
 
 theorem act_only_core_s17_1_c_offence_requires_valid_section11_2_b_direction_and_failure
     (version : DVASection17TextVersion)
@@ -1925,6 +1925,6 @@ theorem act_only_core_s17_1_c_offence_requires_valid_section11_2_b_direction_and
       DVASection11PublicationDirectionApplies f.section11DirectionFacts ∧
       f.failureToComplyWithSection11_2_bDirection :=
   dva_s17_1_c_requires_valid_section11_2_b_direction_and_noncompliance
-    f h hParagraph
+    version f h hParagraph
 
 end DomesticViolenceAct
