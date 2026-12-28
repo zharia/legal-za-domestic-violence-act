@@ -188,7 +188,8 @@ theorem act_only_core_s1_care_giver_requires_age_recipient_and_alternative_route
     (f : DVASection1CareGiverFacts)
     (h : DVASection1CareGiverQualifies f) :
     18 < f.personAgeInYears ∧
-    DVASection1ProtectedPersonQualifies f.careRecipientEvidence ∧
+    f.careRecipientFacts.personIdentity = f.careRecipientIdentity ∧
+    DVASection1CareRecipientQualifies f.careRecipientFacts ∧
     (f.takesResponsibilityForMeetingDailyNeeds ∨ f.isInSubstantialContact) := h
 
 theorem act_only_core_s1_capture_requires_DVA_repository_and_directive_manner_format
