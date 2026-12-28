@@ -2209,10 +2209,9 @@ theorem act_only_core_s4a_3_supporting_affidavits_are_optional
 
 theorem act_only_core_s4a_5_additional_evidence_is_optional
     (f : DVASection4ACourtConsiderationFacts)
-    (h : DVASection4ACourtConsiderationCompliant f)
     (hNone : f.additionalEvidence = []) :
     f.additionalEvidence = [] :=
-  dva_s4a_5_additional_evidence_is_optional f h hNone
+  dva_s4a_5_additional_evidence_is_optional f hNone
 
 
 theorem act_only_core_s4a_5_6_issuance_is_same_application_and_court
