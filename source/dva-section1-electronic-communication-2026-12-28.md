@@ -19,3 +19,10 @@ The service condition is represented as a DVA-internal proposition. Its separate
 ## Verification
 
 The initial definition model passed [52177875549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52177875549). The subsequent typed communication-to-service evidence join and its identity-mismatch regressions passed exact-head full CI [52181742744](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52181742744) at `ab6657a864b9cf562e5a5c06a1855510d2f53b95`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
+
+
+## Typed DVA disclosure/service integration — 28 December 2026
+
+The earlier statement that the service definition and identity-linked composition were incomplete is superseded. DVASection1ElectronicCommunicationFacts now contains DVASection1DisclosureFacts; the latter requires a qualifying DVA electronic communications service and one of the three DVA-defined disclosure routes. The communication identity is explicitly equated with the disclosed communication identity. The harassment electronic-communication evidence branch now consumes the typed electronic-communication record and binds its event identity to the communication identity.
+
+The DVA service definition's singular “electronic communication network” wording is retained separately from the plural “electronic communications network” wording in the disclosure alternatives. The model does not silently equate those terms. Exact-head full CI [52206775596](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52206775596) passed at 05c46f730b6340fd5121e08c818af5b619bc6f89.
