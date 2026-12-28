@@ -15,11 +15,11 @@
 
 Added `DVAActOnly/Section18ADirectives.lean` and integrated it into `DomesticViolenceActCore.lean`.
 
-The event model distinguishes issue, amendment and withdrawal, and applies the section 18A regime from 14 April 2023. Each event is required to retain the DVA-defined Director-General office, the clerks' compliance obligation, Gazette publication, the DVA-defined Minister, parliamentary submission before effect, and adequate disciplinary provision for clerk non-compliance. Amendment and withdrawal use the same statutory manner as initial issue.
+The event model distinguishes issue, amendment and withdrawal, and applies the section 18A regime from 14 April 2023. Each event is required to retain the DVA-defined Director-General office, the clerks' compliance obligation, Gazette publication, the DVA-defined Minister, parliamentary submission before effect, and adequate disciplinary provision for clerk non-compliance. The disciplinary-coverage field is now a function over `DVASection1ClerkOfCourtFacts`; the predicate quantifies over every DVA-defined clerk, including the expressly included assistant clerk, and requires adequate coverage for each. The external appointment qualification remains opaque. Amendment and withdrawal use the same statutory manner as initial issue.
 
 ## Scope boundary
 
-No directive text, clerk disciplinary procedure, public-service law or external parliamentary procedure is imported. The DVA-defined office and Minister qualifications are consumed; the external mechanics remain opaque.
+No directive text, clerk disciplinary procedure, public-service law or external parliamentary procedure is imported. The class link consumes only the DVA's section 1 clerk definition and does not import the referenced Magistrates' Courts Act. The DVA-defined office and Minister qualifications are consumed; the external mechanics remain opaque.
 
 ## Verification
 
