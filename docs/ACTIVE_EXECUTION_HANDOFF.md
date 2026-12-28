@@ -2238,3 +2238,8 @@ Added `DVAActOnly/Section3APrivateResidenceEntry.lean` and integrated it into th
 ## Current continuation — DVA section 1 residence → domestic-relationship sixth route
 
 Added `DVAActOnly/Section1DomesticRelationshipResidenceLink.lean` and integrated it into the Act-only core. The sixth route binds qualifying residence evidence and the same complainant/respondent identities to the shared-or-formerly-shared condition. The other five routes do not inherit a residence requirement. Module `84353848b90d6a6706a8436f3935896f68134ce8`; core integration `2658b9dc02505836a399df903e39d3cfa84a7658`; exact-head full CI [52402274795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402274795) and [52402300853](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402300853) passed. **Accepted.** Source: `source/dva-section1-residence-domestic-relationship-consumer-link-2026-12-29.md`.
+
+
+## Current continuation — DVA section 1 residence → s 4A(1), (5)–(6)
+
+Added `DVAActOnly/Section4AResidenceDefinitionLink.lean` and integrated it into the Act-only core. It binds the DVA complainant/respondent and one qualifying joint residence, then preserves the conjunctive s 4A(6) reasonable-grounds tests based on sworn/affirmed information and additional evidence. Notice issuance remains discretionary. This is a bounded A5 consumer link, not full s 4A lifecycle formalisation. Module `c3e70f071351d0901cbdc2aefe34e31d52279cf6`; core integration `e7200c392a70f6792e27c4b82d6535a619ec1b04`; exact-head CI pending. Source: `source/dva-section1-residence-act-only-section4a-consumer-link-2026-12-29.md`.
