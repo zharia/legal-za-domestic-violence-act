@@ -38,6 +38,7 @@ import DVAActOnly.ElectronicNetwork
 import DVAActOnly.ElectronicService
 import DVAActOnly.ElectronicServiceProvider
 import DVAActOnly.Section5BProviderDuties
+import DVAActOnly.Section17ECSP
 import DVAActOnly.Section5BRemovalOrderLink
 import DVAActOnly.Section7ElectronicCommunicationOrderTerm
 import DVAActOnly.Section15Costs
@@ -290,6 +291,15 @@ theorem act_only_core_s7_1_ga_electronic_disclosure_requires_typed_communication
     (h : DVASection7GAProtectionOrderTermQualifies f) :
     DVASection7GAElectronicEvidenceQualifies f :=
   dva_s7_1_ga_electronic_disclosure_requires_typed_communication f h
+
+theorem act_only_core_s17_notification_offence_actor_matches_notification_provider
+    (link : Section17ECSPOffenceActorRouteLink)
+    (h : Section17ECSPOffenceActorRouteLinked link)
+    (hFailure :
+      link.offenceFacts.failure = .failureToNotifyRespondentWithin48Hours) :
+    link.offenceFacts.notificationFacts.notificationProviderFacts.providerIdentity =
+      link.actorIdentity.relevantServiceProviderIdentity :=
+  dva_s17_3_notification_failure_binds_actor_to_notification_provider link h hFailure
 
 theorem act_only_core_s5b7_notification_requires_typed_electronic_communication
     (f : DVASection5BRespondentNotificationFacts)
