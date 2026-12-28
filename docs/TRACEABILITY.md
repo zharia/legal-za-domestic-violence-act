@@ -22,6 +22,10 @@ The DVA s 19(1)(c) legal-aid regulation-making subject includes a child benefici
 
 The DVA s 18A(1), (3) statutory requirements consume the section 1 clerk definition: clerks must comply with directives when performing DVA functions, and directives must ensure adequate disciplinary steps against a clerk who fails to comply. `DVASection18ADirectives.lean` binds this to every DVA-defined clerk. Actual directives, disciplinary procedures and external employment rules remain excluded. Source: `source/dva-section1-clerk-in-scope-consumer-audit-2026-12-28.md`. Existing accepted code CI: [52227331310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227331310).
 
+## DVA section 18(3)–(5) — SAPS instructions, non-compliance and parliamentary reporting
+
+`DVAActOnly/Section18SAPSAndReporting.lean` now represents s 18(3) issuance/publication and member compliance; s 18(4)(a) misconduct classification and immediate Secretariat notice for reported failures; s 18(4)(b) default disciplinary proceedings subject to a specific Secretariat direction; and s 18(5)(a)–(d) parliamentary submissions and six-monthly reports. Section 18(5)(d) follows the enacted 2011 whole-paragraph replacement and contains only subparagraph (iii). External Acts remain opaque; no national-instruction, prosecution-policy, disciplinary-code or other instrument content is imported. Source: `source/dva-section18-saps-reporting-act-only-2026-12-28.md`. Exact-head CI pending.
+
 ## Current execution
 
 1. Continue the Act-only formalisation on main; no branches or pull requests.
