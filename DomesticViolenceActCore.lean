@@ -778,4 +778,9 @@ theorem act_only_core_s7_6_child_contact_power_requires_same_child_and_best_inte
    (dva_s7_6_contact_power_requires_DVA_child_and_same_child f h).2,
    dva_s7_6_contact_power_requires_court_best_interests_finding f h⟩
 
+
+theorem act_only_core_s5_1a_has_two_child_investigation_routes :
+    dvaSection5ChildInvestigationRoutes.length = 2 :=
+  dva_s5_1a_has_two_investigation_routes
+
 end DomesticViolenceAct
