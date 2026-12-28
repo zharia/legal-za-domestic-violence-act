@@ -4304,3 +4304,15 @@ Corrected code commit `c888b93f986b5b2cc67381bdc59b8bed49a34876`; CI [5233953208
 - [ ] Exact-head full CI acceptance.
 
 Initial CI [52339973503](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339973503) caught two conjunction-projection proof errors, now corrected. Corrected code commit `b430d82dde19be232021bf23a805cbfd4397c193`; exact-head full CI [52340314740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340314740) passed, including executable model inventory. Source: `source/dva-section4-5-6-out-of-hours-and-affidavits-2026-12-28.md`.
+
+
+## DVA section 4(1)(b) lodgement — verification pending
+
+- [x] Compose s 4(1)(a) complainant application with all three lodgement routes.
+- [x] Bind clerk, electronic-address and urgent direct destination to the same court.
+- [x] Consume s 12 jurisdiction, matching the application date and destination court.
+- [x] Preserve urgent direct-submission conditions and any court direction.
+- [x] Regress all three positive routes and reject non-urgent direct submission.
+- [ ] Exact-head full CI acceptance.
+
+Code commit `34a59b73495e9cb0460712100996ba0caa537360`; CI [52340947188](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340947188) pending. Source: `source/dva-section4-1-b-lodgement-jurisdiction-link-2026-12-28.md`.
