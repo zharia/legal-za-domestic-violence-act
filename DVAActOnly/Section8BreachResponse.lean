@@ -1,6 +1,7 @@
 import DVAActOnly.Court
 import DVAActOnly.ClerkOfCourt
 import DVAActOnly.Relationships
+import DVAActOnly.Section8WarrantLifecycle
 
 namespace DomesticViolenceAct
 
@@ -33,6 +34,7 @@ breach affidavit to a member of the South African Police Service. -/
 structure DVASection8WarrantHandoverFacts where
   protectionOrderIdentity : Nat
   warrantIdentity : Nat
+  warrantLifecycleFacts : DVASection8WarrantLifecycleFacts
   complainantIdentity : Nat
   respondentIdentity : Nat
   warrantHandedToSAPSMember : Prop
@@ -45,6 +47,13 @@ def DVASection8WarrantHandoverCompliant
     (f : DVASection8WarrantHandoverFacts) : Prop :=
   f.warrantHandedToSAPSMember →
     (f.memberIsSAPSMember ∧
+      DVASection8WarrantLifecycleCompliant f.warrantLifecycleFacts ∧
+      f.warrantLifecycleFacts.authorisationFacts.protectionOrderIdentity =
+        f.protectionOrderIdentity ∧
+      f.warrantLifecycleFacts.statusFacts.warrantIdentity =
+        f.warrantIdentity ∧
+      f.warrantLifecycleFacts.statusFacts.warrantIssued ∧
+      f.warrantLifecycleFacts.statusFacts.warrantRemainsInForce ∧
       f.affidavitHandedToMember ∧
       f.affidavitFacts.protectionOrderIdentity = f.protectionOrderIdentity ∧
       f.affidavitFacts.complainantIdentity = f.complainantIdentity ∧
@@ -90,7 +99,7 @@ structure DVASection8HarmAssessmentFacts where
   seriousnessOfAllegedBreachConsidered : Prop
   lengthOfTimeSinceAllegedBreachConsidered : Prop
   priorHarmSubject : DVASection8HarmSubjectFacts
-  natureAndExtentOfPriorHarmConsidered : Prop
+  natureAndExtentOfPriorHarmInDomesticRelationshipConsidered : Prop
 
 def DVASection8HarmAssessmentComplete
     (f : DVASection8HarmAssessmentFacts) : Prop :=
@@ -219,7 +228,9 @@ def DVASection8BreachResponseCompliant
           DVASection8NoticeCompliant f.noticeFacts ∧
           f.noticeFacts.memberIdentity = f.handoverFacts.memberIdentity ∧
           f.noticeFacts.respondentIdentity =
-            f.handoverFacts.respondentIdentity)) ∧
+            f.handoverFacts.respondentIdentity ∧
+          f.noticeFacts.courtIdentity =
+            f.handoverFacts.warrantLifecycleFacts.authorisationFacts.courtIdentity)) ∧
       f.chargeRightsFacts.memberIdentity = f.handoverFacts.memberIdentity ∧
       f.chargeRightsFacts.complainantIdentity =
         f.handoverFacts.complainantIdentity ∧
@@ -256,9 +267,11 @@ theorem dva_s8_4_c_insufficient_grounds_require_immediate_notice
       DVASection8NoticeCompliant f.noticeFacts ∧
       f.noticeFacts.memberIdentity = f.handoverFacts.memberIdentity ∧
       f.noticeFacts.respondentIdentity =
-        f.handoverFacts.respondentIdentity := by
+        f.handoverFacts.respondentIdentity ∧
+      f.noticeFacts.courtIdentity =
+        f.handoverFacts.warrantLifecycleFacts.authorisationFacts.courtIdentity := by
   rcases h hHandover with
-    ⟨_, _, _, _, _, _, _, hNotice, _, _⟩
+    ⟨_, _, _, _, _, _, _, hNotice, _, _, _⟩
   exact hNotice hInsufficient
 
 theorem dva_s8_6_warrant_handover_triggers_charge_rights_explanation
@@ -277,6 +290,29 @@ private def s8BreachCourtFacts : DVASection1CourtFacts :=
     anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
     familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+private def s8WarrantLifecycle : DVASection8WarrantLifecycleFacts :=
+  { authorisationFacts :=
+      { protectionOrderIdentity := 10
+        protectionOrderSource := .section6
+        courtIdentity := 1
+        courtFacts := s8BreachCourtFacts
+        protectionOrderIssued := True
+        warrantIssueAuthorisationOrderMade := True
+        warrantExecutionSuspensionOrderMade := True
+        warrantIssued := True
+        warrantIdentity := some 20
+        warrantInPrescribedForm := True
+        section7TermsComplied := False
+        warrantExecutionSuspended := False }
+    statusFacts :=
+      { protectionOrderIdentity := 10
+        warrantIdentity := 20
+        warrantIssued := True
+        protectionOrderSetAside := False
+        warrantExecuted := False
+        warrantCancelledAfterExecution := False
+        warrantRemainsInForce := True } }
 
 private def s8RelatedPersonEvidence : DVASection1RelatedPersonEvidence :=
   { complainantIdentity := 2
@@ -320,6 +356,7 @@ private def s8BreachAffidavit : DVASection8BreachAffidavitFacts :=
 private def s8WarrantHandover : DVASection8WarrantHandoverFacts :=
   { protectionOrderIdentity := 10
     warrantIdentity := 20
+    warrantLifecycleFacts := s8WarrantLifecycle
     complainantIdentity := 2
     respondentIdentity := 3
     warrantHandedToSAPSMember := True
