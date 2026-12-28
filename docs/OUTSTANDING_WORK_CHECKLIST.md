@@ -6,21 +6,33 @@
 
 Nothing outside the enacted DVA corpus is included. Regulations, prescribed forms, actual directives, National Instructions, Legal Aid rules/manuals, other statutes, case law, policies, administrative instruments and inferred obligations are excluded. A DVA cross-reference to an external source remains only an uninterpreted qualification where necessary.
 
-## Latest accepted code baseline — 28 December 2026
+## Latest accepted code increment — 28 December 2026
 
-**Latest accepted code head:** `425172f0d684c850f739314972b7b3846dd49741`. Exact-head full CI [52288656126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288656126) passed whitespace validation, proof-hole scan, Lake resolution, the full DVA-only Lean build and executable model inventory.
+**Accepted code head:** `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`. Exact-head full CI [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed whitespace validation, proof-hole scan, Lake resolution, the full DVA-only Lean build and executable model inventory.
 
-The accepted section 6(6)(b) correction now projects the four required captured records separately from the qualified DVA integrated repository.
+### Accepted section 6(6)(b) correction
 
-## Current unaccepted increment — DVA section 6A repository governance
+The repository-capture theorem now projects the four required captured records separately from the qualified repository. Exact-head full CI [52288656126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288656126) passed at its code head.
 
-Added `DVAActOnly/Section6ARepositoryGovernance.lean`, imported it into `DomesticViolenceActCore.lean`, and linked the s 6A(1) repository duty to the section 1 integrated-repository definition by repository identity, purpose and establishment condition.
+### Accepted section 6A repository governance
 
-The model covers s 6A(1), s 6A(2)(a), s 6A(2)(b)(i)–(iv), and the DVA's s 6A(3) issuance/consultation duty. It does not model actual directives, their contents, technical specifications, external enactments or commencement instruments. Commencement remains an opaque input.
+Added `DVAActOnly/Section6ARepositoryGovernance.lean` and integrated it into `DomesticViolenceActCore.lean`.
 
-**Integrated code head:** `ed91ad6acb1b3596fdf9e58358855b05cbe10a96`. Exact-head full CI is pending in [run 52289240994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289240994). The first standalone module run passed, but identity-link refinements exposed proof-projection and fixture-unfolding failures; those have been corrected. Do not mark the increment accepted until the exact integrated head passes the executable inventory.
+- s 6A(1): Director-General development, establishment and maintenance.
+- s 6A(2)(a): actual appointment/designation, fit-and-proper status and due regard to all four statutory criteria.
+- s 6A(2)(b)(i)–(iv): all four administrator duties.
+- s 6A(3): issuance and consultation with the same appointed administrator and an opaque Information Regulator identity.
+- Same repository identity, purpose and establishment condition as the section 1 integrated-repository definition.
+- Same administrator identity across appointment, duties and consultation.
+- Opaque commencement status; no proclamation, external statute, actual directive, directive content, technical specification or external instrument is formalised.
 
-**Next DVA target after acceptance:** continue the source-first section 1 definition-to-operative-use audit in enacted order, then address the remaining operative DVA provisions. The 52-term A5 matrix remains partial; no indirect import is treated as consumer closure.
+Positive, negative and boundary regressions cover the operative and non-operative branches, missing repository maintenance, missing appointment, administrator identity mismatch, consultation identity mismatch and missing Information Regulator consultation.
+
+Source: `source/dva-section6a-repository-governance-2026-12-28.md`.
+
+**Verification history:** standalone module run [52288898052](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288898052) passed before the repository-definition identity join. Runs [52289031357](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289031357), [52289051651](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289051651), [52289070002](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289070002), [52289113477](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289113477) and [52289240994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289240994) exposed proof-projection and fixture-unfolding defects. The final exact-head run [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed on `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`.
+
+**Next target:** continue the A5 source-first definition-to-operative-use audit in enacted order. The 52-term matrix remains partial; no indirect import counts as consumer closure.
 
 > **LEGACY MATERIAL BELOW — NOT CURRENT DVA SCOPE OR ACTIVE WORK.** This file retains historical repository records. Only the South African Domestic Violence Act 116 of 1998 and the provisions of amending Acts that amend Act 116 are in scope. Regulations, forms, directives, Legal Aid rules, other statutes, National Instructions, case law, manuals, policies and inferred obligations are excluded. Any older checklist item or traceability entry that concerns such material is superseded by docs/DVA_SCOPE_MANDATE.md and must not be resumed or counted as DVA progress.
 

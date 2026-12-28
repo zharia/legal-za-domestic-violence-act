@@ -1,3 +1,17 @@
+## 28 December 2026 — section 6A exact-head acceptance
+
+The section 6A identity-linked implementation and core integration passed exact-head full CI [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) at code head `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`. All required stages passed: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+The verification history is retained rather than concealed:
+- [52288898052](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288898052) passed for the initial standalone module before the section 1 repository identity join.
+- [52289031357](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289031357), [52289051651](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289051651), [52289070002](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289070002) and [52289113477](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289113477) exposed invalid conjunction projections after the identity join.
+- [52289240994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289240994) compiled the module but the positive fixture did not unfold `DVASection1IntegratedElectronicRepositoryQualifies`.
+- The projections were repaired using explicit conjunction destructuring; the fixture now unfolds the section 1 repository qualification. Exact-head run 52289466526 passed.
+
+The accepted model covers s 6A(1), s 6A(2)(a), s 6A(2)(b)(i)–(iv), and s 6A(3). It links the section 1 integrated-repository definition to the same repository identity and purpose, and binds the appointed administrator consistently across appointment, duties and consultation. Commencement remains an opaque input; no proclamation, external enactment, actual directive, directive content or technical specification is modelled.
+
+Source record: `source/dva-section6a-repository-governance-2026-12-28.md`.
+
 ## 28 December 2026 — section 6(6)(b) correction and section 6A repository governance
 
 ### Section 6(6)(b) repository-capture theorem correction — accepted

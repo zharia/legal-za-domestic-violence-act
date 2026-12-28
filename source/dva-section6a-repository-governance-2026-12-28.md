@@ -42,9 +42,9 @@ Positive, negative and boundary regressions cover the complete operative route, 
 
 ## Verification
 
-Implementation commits: `b7940134205f8d281685ced97f0b3a3e570b27b2`, `5499097ce6122e53d2fd85900dbb3c632d731a94`, `28894f1034174f1f74b96a5f8de6d59e0f756fab`.  
-Core integration commits: `8a170c9c6235b41f2e49023ba5987bc9210bc028`, `ee900ff5aa9e97bf9d2007cda2ccb37f857828dd`.  
-The first standalone module run [52288898052](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288898052) passed before the explicit section 1 repository identity join was added. Exact-head full CI for the identity-linked module and integrated core remains pending.
+Implementation commits: `b7940134205f8d281685ced97f0b3a3e570b27b2`, `5499097ce6122e53d2fd85900dbb3c632d731a94`, `28894f1034174f1f74b96a5f8de6d59e0f756fab`, `0a9cb4264b3141e5073059a7a55b24a37bbd570d`, `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`.  
+Core integration commits: `8a170c9c6235b41f2e49023ba5987bc9210bc028`, `ee900ff5aa9e97bf9d2007cda2ccb37f857828dd`, `ed91ad6acb1b3596fdf9e58358855b05cbe10a96`.  
+The initial standalone module run [52288898052](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288898052) passed before the section 1 repository identity join. Subsequent runs exposed conjunction projection errors and a fixture-unfolding omission; these were corrected. Exact-head full CI [52289466526](${run}) passed at code head `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Primary source
 

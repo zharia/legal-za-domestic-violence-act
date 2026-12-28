@@ -10,25 +10,20 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
-### Latest execution increment — DVA section 6A repository governance (28 December 2026)
+### Latest accepted execution increment — DVA section 6A repository governance (28 December 2026)
 
 Added `DVAActOnly/Section6ARepositoryGovernance.lean` and integrated it into `DomesticViolenceActCore.lean`.
 
 - **s 6A(1):** Director-General development, establishment and maintenance duties, linked to the section 1 integrated-repository definition by the same repository identity, statutory purpose and aligned establishment condition.
 - **s 6A(2)(a):** appointment/designation alternatives, actual appointment/designation, fit-and-proper status and due regard to expertise, experience, conscientiousness and integrity.
-- **s 6A(2)(b)(i)–(iv):** all four administrator duties, including accountability to the DVA-defined Director-General.
-- **s 6A(3):** directive issuance and consultation with the same appointed administrator and an opaque Information Regulator identity. Directive instruments, their contents and technical specifications are not formalised.
-- The commencement state is an opaque input; no proclamation or other external commencement instrument is modelled. Duties activate only on the operative branch.
-
-Positive, negative and boundary regressions cover inactive status, missing repository maintenance, missing administrator appointment, administrator identity mismatch, consultation identity mismatch and missing Information Regulator consultation. The section 1 repository identity join is explicit.
+- **s 6A(2)(b)(i)–(iv):** all four administrator duties.
+- **s 6A(3):** the Director-General's issuance duty and consultation with the same appointed administrator and an opaque Information Regulator identity. Actual directives, their contents and technical specifications are excluded.
+- Commencement is an opaque input; no proclamation or external commencement instrument is modelled. The duties activate only on the operative branch.
+- Regressions cover inactive status, missing maintenance/appointment, administrator and consultation identity mismatches, and missing Information Regulator consultation.
 
 Source record: [DVA section 6A repository governance](source/dva-section6a-repository-governance-2026-12-28.md).
 
-**Verification:** initial module-only run [52288898052](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288898052) passed before the section 1 repository identity join. Subsequent runs exposed incorrect conjunction projections and an unfolded repository-link fixture; those were corrected. Exact-head full CI for the integrated, identity-linked core at `ed91ad6acb1b3596fdf9e58358855b05cbe10a96` is pending in [run 52289240994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289240994). Do not count this increment as accepted until that run passes the executable model inventory.
-
-### Section 6(6)(b) repository-capture projection correction — accepted
-
-Corrected the theorem to project the four captured records from the right-hand side of the repository-qualified conjunction, rather than incorrectly including the repository-qualification proposition. Exact-head full CI [52288656126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288656126) passed at code head `425172f0d684c850f739314972b7b3846dd49741`, including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+**Accepted:** exact-head full CI [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed at code head `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Earlier runs exposed incorrect conjunction projections and a repository-definition fixture that did not unfold the section 1 qualification predicate; these were corrected before the accepted run.
 
 ### Latest execution increment — sections 5 and 6 domestic-violence evidence consumers (28 December 2026)
 
@@ -42,7 +37,7 @@ Added `DVAActOnly/Section5And6ProtectionOrders.lean` and integrated it into the 
 - Section 6(2)(c)(ii): where the respondent appears and opposes, a dispute of fact exists and an interim order is in force, the compliance predicate requires extension of the interim order.
 - Sections 6(2A) and 6(2B): separate return-date non-attendance routes distinguish mandatory extension and party-specific notification after a s 5(3) return date from the discretionary new-date/discharge alternatives after a s 5(4) return date.
 - Section 6(3)(b): the cross-examination restriction route is modelled with the unrepresented-respondent and interests-of-justice conditions, DVA-defined domestic-relationship witness route, and court-mediated questioning; the external s 51A/s 51C reference remains opaque. The module and core projection passed exact-head full CI [52285156474](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52285156474) and [52285211387](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52285211387).
-- Sections 6(5)–(7): final-order service, forwarding to the complainant-chosen police station, capture of the order/warrant/returns on the DVA section 1 integrated repository, service-time commencement and non-automatic appeal suspension are now represented. The repository's section 6A-establishment condition remains an internal DVA cross-reference placeholder pending the separate section 6A formalisation.
+- Sections 6(5)–(7): final-order service, forwarding to the complainant-chosen police station, capture of the order/warrant/returns on the DVA section 1 integrated repository, service-time commencement and non-automatic appeal suspension are now represented. The section 6A governance model now binds the same repository identity to the section 1 definition; see the accepted section 6A increment above.
 
 The section 5/6 source audit records remaining procedural gaps, including the dispute-of-fact extension route and every possible final-order condition: [sections 5 and 6 typed domestic-violence evidence consumers](source/dva-section5-6-domestic-violence-evidence-consumer-audit-2026-12-28.md).
 

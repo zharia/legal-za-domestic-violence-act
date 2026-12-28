@@ -16,19 +16,21 @@ The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
 
 ## Latest accepted code milestone
 
-Accepted code head: `425172f0d684c850f739314972b7b3846dd49741`. Exact-head full CI [52288656126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288656126) passed the complete Act-only build and executable inventory. The accepted increment corrected the section 6(6)(b) repository-capture projection.
+Accepted code head: `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`. Exact-head full CI [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed the complete Act-only build and executable inventory. This includes the section 6(6)(b) repository-capture projection correction and the section 6A repository-governance module.
 
-## Current unaccepted increment — DVA section 6A repository governance
+## Accepted increment — DVA section 6A repository governance
 
-Added `DVAActOnly/Section6ARepositoryGovernance.lean` and integrated it into `DomesticViolenceActCore.lean`. The module covers s 6A(1), s 6A(2)(a), s 6A(2)(b)(i)–(iv), and the DVA's s 6A(3) directive-issuance/consultation duty. It links the same repository identity to the section 1 integrated-repository definition and binds the same appointed administrator across appointment, duties and consultation.
+`DVAActOnly/Section6ARepositoryGovernance.lean` is integrated into `DomesticViolenceActCore.lean`. It formalises s 6A(1), s 6A(2)(a), s 6A(2)(b)(i)–(iv), and the DVA's s 6A(3) issuance/consultation duty. The same repository identity is linked to the section 1 integrated-repository definition; the same administrator is bound across appointment, duties and consultation.
 
-Actual directive instruments and their contents, external enactments, technical specifications and commencement instruments are excluded. Commencement is an opaque input; the statutory duties activate only when the input is operative.
+Actual directive instruments and contents, external enactments, technical specifications and commencement instruments are excluded. Commencement is an opaque input; the statutory duties activate only when the input is operative.
 
-Integrated code head: `ed91ad6acb1b3596fdf9e58358855b05cbe10a96`. Exact-head full CI is pending in [run 52289240994](https://github.com/zharia/legal-za-domestic-violence-act). Earlier identity-link runs exposed invalid conjunction projections and an insufficiently unfolded fixture; both defects have been corrected. Acceptance remains pending the exact-head executable inventory.
+Source record: `source/dva-section6a-repository-governance-2026-12-28.md`.
+
+Verification: [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed all steps at `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`, including the executable model inventory. The earlier projection and fixture-unfolding failures are documented in `docs/COMPLETION_PROGRESS.md`.
 
 ## Execution priority
 
-Continue the DVA-only source-first definition-to-operative-use audit (A5) in enacted order after exact-head acceptance. The 52-term matrix remains partial. Reconcile each definition with its actual DVA consumers and identity joins; do not treat an indirect module import as closure. Continue to formalise remaining operative DVA provisions with positive, negative and boundary regressions.
+Continue the DVA-only source-first definition-to-operative-use audit (A5) in enacted order. The 52-term matrix remains partial. Reconcile each definition with its actual DVA consumers and identity joins; do not treat an indirect module import as closure. Continue formalising remaining operative DVA provisions with positive, negative and boundary regressions.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
 
