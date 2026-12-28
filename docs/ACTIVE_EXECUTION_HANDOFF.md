@@ -2164,3 +2164,8 @@ The residual cross-examination restriction now binds each initiation route to th
 ## Current continuation — DVA section 6 evidence-consideration continuity
 
 The further-evidence record model now requires the evidence-consideration fact to agree with the final-order hearing consideration fact whenever evidence is adduced under s 6(1A) or s 6(2). The s 6(1) exclusion remains. A negative mismatch regression is included. Code head `bff81d33b4b6c6bf1bdac0e3d46f1ecc03d91842`; exact-head full CI [52372796957](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52372796957) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section6-evidence-consideration-continuity-2026-12-28.md`.
+
+
+## Current continuation — DVA section 6(5) service recipient identity
+
+The service duty now binds respondent and complainant service recipients to the corresponding party identities. The s 6(7) respondent is also bound to the s 6(5) service respondent, preserving same-order and service-time continuity. Code head `b00190c66487126b2a73cd18f800a5ed9349aaaf`; exact-head CI [52373415213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373415213) pending. Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`.
