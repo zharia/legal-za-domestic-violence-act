@@ -71,7 +71,7 @@ theorem dva_s7_4a_a_requires_specified_jurisdictional_court_and_appearance_detai
       f.specifiedTimeIdentity.isSome :=
   by
     rcases h hOrder with
-      ⟨_, _, _, _, _, _, hJurisdiction, hPlace, hDate, hTime, _⟩
+      ⟨_, _, _, _, _, _, _, hJurisdiction, hPlace, hDate, hTime, _⟩
     exact ⟨hJurisdiction,hPlace,hDate,hTime⟩
 
 /-- Section 7(4A)(b): the warrant power is discretionary. If exercised,
@@ -110,7 +110,7 @@ def DVASection7_4AWarrantCompliant
       f.appearanceOrderFacts.specifiedTimeIdentity =
         some f.failureTimeIdentity ∧
       f.respondentFailedToAppear ∧
-      f.m magistrateCourtFacts.courtIdentity =
+      f.magistrateCourtFacts.courtIdentity =
         f.appearanceOrderFacts.specifiedMagistratesCourtIdentity ∧
       DVASection1CourtQualifies f.magistrateCourtFacts ∧
       f.magistrateCourtFacts.magistratesCourtForDistrictContemplatedUnderReferencedAct ∧
@@ -136,7 +136,7 @@ theorem dva_s7_4a_b_warrant_requires_failure_at_same_appearance_place_and_time
         some f.failureTimeIdentity ∧
       f.respondentFailedToAppear := by
   rcases h hWarrant with
-    ⟨_, _, hRespondent, hPlace, hDate, hTime, hFailure, _, _, _, _, _, _, _, _, _⟩
+    ⟨_, _, hRespondent, hPlace, hDate, hTime, hFailure, _, _, _, _, _, _, _, _, _, _⟩
   exact ⟨hRespondent,hPlace,hDate,hTime,hFailure⟩
 
 /-- Section 7(4A)(c): a prosecutor attached to the relevant court must
@@ -192,6 +192,12 @@ def DVASection7_4AContextualApplicationSatisfied
       DVASection7_4AReportDutySatisfied f.reportFacts ∧
       f.reportFacts.appearanceOrderFacts.protectionOrderIdentity =
         f.appearanceOrderFacts.protectionOrderIdentity ∧
+      f.reportFacts.appearanceOrderFacts.respondentIdentity =
+        f.appearanceOrderFacts.respondentIdentity ∧
+      f.reportFacts.appearanceOrderFacts.specifiedMagistratesCourtIdentity =
+        f.appearanceOrderFacts.specifiedMagistratesCourtIdentity ∧
+      f.reportFacts.appearanceOrderFacts.section6HearingIdentity =
+        f.appearanceOrderFacts.section6HearingIdentity ∧
       f.reportIdentityAppliedUnderParagraphD = f.reportFacts.reportIdentity ∧
       f.section35AppliesWithNecessaryContextualChanges ∧
       f.respondentTreatedAsBroughtUnderExternalSection33 ∧
@@ -205,7 +211,7 @@ theorem dva_s7_4a_d_appearance_triggers_contextual_section35_application
       f.respondentTreatedAsBroughtUnderExternalSection33 ∧
       f.reportTreatedAsExternalSection33_4Report := by
   rcases h hAppeared with
-    ⟨_, _, _, _, _, hS35, hRespondentDeemed, hReportDeemed⟩
+    ⟨_, _, _, _, _, _, _, _, hS35, hRespondentDeemed, hReportDeemed⟩
   exact ⟨hS35,hRespondentDeemed,hReportDeemed⟩
 
 end DomesticViolenceAct
