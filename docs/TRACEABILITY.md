@@ -2281,7 +2281,7 @@ The section 2A verification fixtures and occupational route tests were reconcile
 | s 2A(2)(c) | `Section2AFurtherServicesReportLink` binds further-services/referral facts to the originating report and functionary identities, while retaining the compliant report and risk-assessment evaluation prerequisites. | Positive identity continuity and wrong-report rejection. The power to provide services remains discretionary and is not added to mandatory s 2A(2)(a)–(b) compliance. |
 | s 2B(1)–(2) | End-to-end `Section2BRecipientDefinitionLink` regression with independently qualified initial social-worker and later SAPS-member recipients. | Demonstrates distinct valid identities and rejects a mismatched initial recipient; no same-person identity condition is invented between stages. |
 
-Source note: `source/section-2a-2b-recipient-and-further-services-2026-12-25.md`. Code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1`; exact-head CI pending.
+Source note: `source/section-2a-2b-recipient-and-further-services-2026-12-25.md`. Code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1`; exact-head full CI [52345545274](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52345545274) passed, including executable model inventory.
 
 
 **Exact-head CI checkpoint:** workflow [51677340679](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51677340679) for code head `eb637f98db3bf00e6b8baeefcf1f1f68947945d1` has passed whitespace validation, proof-hole scan, Lake workspace resolution and full Lean build. The executable model inventory is still running; the tranche is not yet accepted.
