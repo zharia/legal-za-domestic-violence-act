@@ -64,3 +64,8 @@ No discrepancy in the current operative wording was identified in this three-ver
 ## 5. Boundary
 
 This closes the exact historical text and interval comparison for one s 1 defined term. The other original definitions still require full character-level comparison across their applicable versions; the full Act 14 s 2 redline and A1 Gazette-page acceptance remain open. No independent legal opinion is expressed.
+
+
+## Act-only formalisation — 28 December 2026
+
+`DVAActOnly/Court.lean` now carries the three text states above as an explicit version enumeration. The original 1998 route is the disjunction of any court contemplated in the referenced Magistrates' Courts Act and any family court established under an Act of Parliament. Act 31/2008 and Act 14/2021 both use only the district magistrates' court route; a Lean theorem establishes that the 2008 and 2021 qualification predicates are extensionally identical. All external court classifications remain opaque. Core integration and executable inventory are committed; exact-head CI is pending. See `source/dva-section1-court-2026-12-28.md`.
