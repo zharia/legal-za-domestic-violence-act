@@ -1,0 +1,296 @@
+import DVAActOnly.Relationships
+import DVAActOnly.Weapon
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 18(1): protected prosecutorial decisions
+
+This module represents the DVA's protected offence classes, aggravating
+features, authorisation alternatives and identity continuity. Related-person
+and weapon classifications use only the DVA's own section 1 definitions;
+external NPA appointment/office rules remain opaque. U-096 remains open:
+the trailing authorisation proviso may be read broadly or as limited to the
+weapon-threat branch. Both readings are exposed without selecting one.
+-/
+
+inductive DVASection18OffenceClass
+  | contraventionOfSection17_1_a
+  | otherOffenceAgainstPersonInDomesticRelationship
+  deriving DecidableEq, Repr
+
+structure DVASection18AggravatingFacts where
+  grievousBodilyHarmInflictedOnComplainant : Prop
+  grievousBodilyHarmInflictedOnRelatedPerson : Option DVASection1RelatedPersonEvidence
+  dangerousWoundInflictedOnComplainant : Prop
+  dangerousWoundInflictedOnRelatedPerson : Option DVASection1RelatedPersonEvidence
+  complainantThreatenedWithWeapon : Prop
+  relatedPersonThreatenedWithWeapon : Option DVASection1RelatedPersonEvidence
+  weaponThreatEvidence : Option DVASection1WeaponEvidence
+
+def DVASection18AggravatingFactsHasFeature
+    (f : DVASection18AggravatingFacts) : Prop :=
+  f.grievousBodilyHarmInflictedOnComplainant ∨
+  f.grievousBodilyHarmInflictedOnRelatedPerson.isSome ∨
+  f.dangerousWoundInflictedOnComplainant ∨
+  f.dangerousWoundInflictedOnRelatedPerson.isSome ∨
+  f.complainantThreatenedWithWeapon ∨
+  f.relatedPersonThreatenedWithWeapon.isSome
+
+def DVASection18RelatedPersonTargetsQualified
+    (complainantIdentity : Nat)
+    (f : DVASection18AggravatingFacts) : Prop :=
+  (∀ evidence,
+    f.grievousBodilyHarmInflictedOnRelatedPerson = some evidence →
+      evidence.complainantIdentity = complainantIdentity ∧
+        DVASection1RelatedPersonEstablished evidence) ∧
+  (∀ evidence,
+    f.dangerousWoundInflictedOnRelatedPerson = some evidence →
+      evidence.complainantIdentity = complainantIdentity ∧
+        DVASection1RelatedPersonEstablished evidence) ∧
+  (∀ evidence,
+    f.relatedPersonThreatenedWithWeapon = some evidence →
+      evidence.complainantIdentity = complainantIdentity ∧
+        DVASection1RelatedPersonEstablished evidence)
+
+def DVASection18WeaponThreatDefinitionLinked
+    (f : DVASection18AggravatingFacts) : Prop :=
+  (f.complainantThreatenedWithWeapon ∨
+    f.relatedPersonThreatenedWithWeapon.isSome) ↔
+    f.weaponThreatEvidence.isSome
+
+def DVASection18WeaponThreatEvidenceQualified
+    (f : DVASection18AggravatingFacts) : Prop :=
+  ∀ evidence, f.weaponThreatEvidence = some evidence →
+    DVASection1WeaponQualifies evidence
+
+structure DVASection18ProtectedProsecutionFacts where
+  offenceClass : DVASection18OffenceClass
+  complainantIdentity : Nat
+  offenceAgainstPersonInDomesticRelationship : Prop
+  aggravating : DVASection18AggravatingFacts
+
+def DVASection18ProtectedProsecutionQualifies
+    (f : DVASection18ProtectedProsecutionFacts) : Prop :=
+  f.offenceClass = .contraventionOfSection17_1_a ∨
+    (f.offenceClass = .otherOffenceAgainstPersonInDomesticRelationship ∧
+      f.offenceAgainstPersonInDomesticRelationship ∧
+      DVASection18RelatedPersonTargetsQualified
+        f.complainantIdentity f.aggravating ∧
+      DVASection18WeaponThreatDefinitionLinked f.aggravating ∧
+      DVASection18WeaponThreatEvidenceQualified f.aggravating ∧
+      DVASection18AggravatingFactsHasFeature f.aggravating)
+
+inductive DVASection18AuthorisingOffice
+  | directorOfPublicProsecutions
+  | seniorMemberDesignatedInWritingByDPP
+  deriving DecidableEq, Repr
+
+structure DVASection18AuthorisationFacts where
+  office : DVASection18AuthorisingOffice
+  generalOrSpecificCaseAuthority : Prop
+  writtenDesignationByDPP : Prop
+
+def DVASection18AuthorisationValid
+    (f : DVASection18AuthorisationFacts) : Prop :=
+  f.generalOrSpecificCaseAuthority ∧
+    (f.office = .directorOfPublicProsecutions ∨
+      (f.office = .seniorMemberDesignatedInWritingByDPP ∧
+        f.writtenDesignationByDPP))
+
+inductive DVASection18ProsecutorialAction
+  | refuseToInstituteProsecution
+  | withdrawCharge
+  | continueProsecution
+  deriving DecidableEq, Repr
+
+def DVASection18ActionProhibited
+    (p : DVASection18ProtectedProsecutionFacts)
+    (action : DVASection18ProsecutorialAction) : Prop :=
+  DVASection18ProtectedProsecutionQualifies p ∧
+    (action = .refuseToInstituteProsecution ∨
+      action = .withdrawCharge)
+
+/-- Broad reading of the trailing authorisation proviso: authorisation is
+required for refusal or withdrawal in any protected s 18(1) case. This is
+retained as provisional under U-096, not asserted as settled interpretation. -/
+def DVASection18DecisionPermittedBroad
+    (p : DVASection18ProtectedProsecutionFacts)
+    (action : DVASection18ProsecutorialAction)
+    (authorisation : Option DVASection18AuthorisationFacts) : Prop :=
+  ¬ DVASection18ActionProhibited p action ∨
+    ∃ a, authorisation = some a ∧ DVASection18AuthorisationValid a
+
+/-- Narrow reading of the trailing proviso: its authorisation gate attaches
+only to the weapon-threat aggravator in the other-offence limb. The text and
+legal reach remain subject to U-096 review. -/
+def DVASection18WeaponThreatBranchQualifies
+    (p : DVASection18ProtectedProsecutionFacts) : Prop :=
+  p.offenceClass = .otherOffenceAgainstPersonInDomesticRelationship ∧
+  p.offenceAgainstPersonInDomesticRelationship ∧
+  (p.aggravating.complainantThreatenedWithWeapon ∨
+    p.aggravating.relatedPersonThreatenedWithWeapon.isSome) ∧
+  DVASection18RelatedPersonTargetsQualified
+    p.complainantIdentity p.aggravating ∧
+  DVASection18WeaponThreatDefinitionLinked p.aggravating ∧
+  DVASection18WeaponThreatEvidenceQualified p.aggravating
+
+def DVASection18DecisionPermittedWeaponThreatOnly
+    (p : DVASection18ProtectedProsecutionFacts)
+    (action : DVASection18ProsecutorialAction)
+    (authorisation : Option DVASection18AuthorisationFacts) : Prop :=
+  (¬ (DVASection18WeaponThreatBranchQualifies p ∧
+      (action = .refuseToInstituteProsecution ∨
+        action = .withdrawCharge))) ∨
+    ∃ a, authorisation = some a ∧ DVASection18AuthorisationValid a
+
+structure DVASection18AuthorisationIdentityLink where
+  authorisation : DVASection18AuthorisationFacts
+  prosecutorIdentity : Nat
+  dppIdentity : Nat
+  designatedSeniorIdentity : Nat
+  designationDPPIdentity : Nat
+  designationSeniorIdentity : Nat
+
+def DVASection18AuthorisationIdentityLinkedValid
+    (f : DVASection18AuthorisationIdentityLink) : Prop :=
+  DVASection18AuthorisationValid f.authorisation ∧
+    (match f.authorisation.office with
+     | .directorOfPublicProsecutions =>
+         f.prosecutorIdentity = f.dppIdentity
+     | .seniorMemberDesignatedInWritingByDPP =>
+         f.prosecutorIdentity = f.designatedSeniorIdentity ∧
+           f.dppIdentity = f.designationDPPIdentity ∧
+           f.designatedSeniorIdentity = f.designationSeniorIdentity)
+
+theorem dva_s18_1_dpp_route_binds_same_prosecutor
+    (f : DVASection18AuthorisationIdentityLink)
+    (h : DVASection18AuthorisationIdentityLinkedValid f)
+    (hOffice : f.authorisation.office =
+      .directorOfPublicProsecutions) :
+    f.prosecutorIdentity = f.dppIdentity := by
+  simpa [DVASection18AuthorisationIdentityLinkedValid,hOffice] using h.2
+
+theorem dva_s18_1_senior_route_binds_same_member_and_dpp
+    (f : DVASection18AuthorisationIdentityLink)
+    (h : DVASection18AuthorisationIdentityLinkedValid f)
+    (hOffice : f.authorisation.office =
+      .seniorMemberDesignatedInWritingByDPP) :
+    f.prosecutorIdentity = f.designatedSeniorIdentity ∧
+      f.dppIdentity = f.designationDPPIdentity ∧
+      f.designatedSeniorIdentity = f.designationSeniorIdentity := by
+  simpa [DVASection18AuthorisationIdentityLinkedValid,hOffice] using h.2
+
+theorem dva_s18_1_senior_route_requires_written_designation
+    (f : DVASection18AuthorisationFacts)
+    (h : DVASection18AuthorisationValid f)
+    (hOffice : f.office = .seniorMemberDesignatedInWritingByDPP) :
+    f.writtenDesignationByDPP := by
+  rcases h.2 with hDPP | hSenior
+  · simp [hOffice] at hDPP
+  · exact hSenior.2
+
+theorem dva_s18_1_protected_refusal_requires_authorisation_under_broad_reading
+    (p : DVASection18ProtectedProsecutionFacts)
+    (hProtected : DVASection18ProtectedProsecutionQualifies p)
+    (a : Option DVASection18AuthorisationFacts)
+    (hPermitted : DVASection18DecisionPermittedBroad p
+      .refuseToInstituteProsecution a) :
+    ∃ auth, a = some auth ∧ DVASection18AuthorisationValid auth := by
+  rcases hPermitted with hNotProhibited | hAuthorised
+  · exact False.elim (hNotProhibited ⟨hProtected,Or.inl rfl⟩)
+  · exact hAuthorised
+
+theorem dva_s18_1_continuing_prosecution_not_prohibited
+    (p : DVASection18ProtectedProsecutionFacts) :
+    ¬ DVASection18ActionProhibited p .continueProsecution := by
+  intro h
+  rcases h.2 with hRefuse | hWithdraw <;> cases hRefuse
+
+private def s18NoAggravators : DVASection18AggravatingFacts :=
+  { grievousBodilyHarmInflictedOnComplainant := False
+    grievousBodilyHarmInflictedOnRelatedPerson := none
+    dangerousWoundInflictedOnComplainant := False
+    dangerousWoundInflictedOnRelatedPerson := none
+    complainantThreatenedWithWeapon := False
+    relatedPersonThreatenedWithWeapon := none
+    weaponThreatEvidence := none }
+
+example : DVASection18ProtectedProsecutionQualifies
+    { offenceClass := .contraventionOfSection17_1_a
+      complainantIdentity := 1
+      offenceAgainstPersonInDomesticRelationship := False
+      aggravating := s18NoAggravators } := by
+  simp [DVASection18ProtectedProsecutionQualifies]
+
+example : ¬ DVASection18ProtectedProsecutionQualifies
+    { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
+      complainantIdentity := 1
+      offenceAgainstPersonInDomesticRelationship := True
+      aggravating := s18NoAggravators } := by
+  simp [DVASection18ProtectedProsecutionQualifies,
+    DVASection18RelatedPersonTargetsQualified,
+    DVASection18WeaponThreatDefinitionLinked,
+    DVASection18WeaponThreatEvidenceQualified,
+    DVASection18AggravatingFactsHasFeature]
+
+example : DVASection18ProtectedProsecutionQualifies
+    { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
+      complainantIdentity := 1
+      offenceAgainstPersonInDomesticRelationship := True
+      aggravating := { s18NoAggravators with
+        grievousBodilyHarmInflictedOnComplainant := True } } := by
+  simp [DVASection18ProtectedProsecutionQualifies,
+    DVASection18RelatedPersonTargetsQualified,
+    DVASection18WeaponThreatDefinitionLinked,
+    DVASection18WeaponThreatEvidenceQualified,
+    DVASection18AggravatingFactsHasFeature]
+
+example : DVASection18ProtectedProsecutionQualifies
+    { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
+      complainantIdentity := 1
+      offenceAgainstPersonInDomesticRelationship := True
+      aggravating := { s18NoAggravators with
+        complainantThreatenedWithWeapon := True
+        weaponThreatEvidence := some {
+          weaponIdentity := 77
+          weaponClass := .otherObject
+          likelyToInflictDangerousWoundIfUsedToCommitAssault := True } } } := by
+  simp [DVASection18ProtectedProsecutionQualifies,
+    DVASection18RelatedPersonTargetsQualified,
+    DVASection18WeaponThreatDefinitionLinked,
+    DVASection18WeaponThreatEvidenceQualified,
+    DVASection18AggravatingFactsHasFeature,
+    DVASection1WeaponQualifies]
+
+example : ¬ DVASection18ProtectedProsecutionQualifies
+    { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
+      complainantIdentity := 1
+      offenceAgainstPersonInDomesticRelationship := True
+      aggravating := { s18NoAggravators with
+        complainantThreatenedWithWeapon := True
+        weaponThreatEvidence := some {
+          weaponIdentity := 77
+          weaponClass := .otherObject
+          likelyToInflictDangerousWoundIfUsedToCommitAssault := False
+          likelyToInflictGrievousBodilyHarmIfUsedToCommitAssault := False } } } := by
+  simp [DVASection18ProtectedProsecutionQualifies,
+    DVASection18RelatedPersonTargetsQualified,
+    DVASection18WeaponThreatDefinitionLinked,
+    DVASection18WeaponThreatEvidenceQualified,
+    DVASection18AggravatingFactsHasFeature,
+    DVASection1WeaponQualifies]
+
+example : DVASection18AuthorisationValid
+    { office := .seniorMemberDesignatedInWritingByDPP
+      generalOrSpecificCaseAuthority := True
+      writtenDesignationByDPP := True } := by
+  exact ⟨True.intro,Or.inr ⟨rfl,True.intro⟩⟩
+
+example : ¬ DVASection18AuthorisationValid
+    { office := .seniorMemberDesignatedInWritingByDPP
+      generalOrSpecificCaseAuthority := True
+      writtenDesignationByDPP := False } := by
+  simp [DVASection18AuthorisationValid]
+
+end DomesticViolenceAct
