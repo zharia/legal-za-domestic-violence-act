@@ -1,5 +1,6 @@
 import DVAActOnly.Preamble
 import DVAActOnly.Capture
+import DVAActOnly.CareGiver
 import DVAActOnly.Offences
 import DVAActOnly.ReportingProtection
 import DVAActOnly.Section18BDirectives
@@ -182,6 +183,13 @@ theorem act_only_core_s1_emotional_abuse_requires_direction_and_harm
 theorem act_only_core_s1_functionary_route_inventory :
     dvaSection1FunctionaryRoutes.length = 7 :=
   dva_s1_functionary_has_seven_routes
+
+theorem act_only_core_s1_care_giver_requires_age_recipient_and_alternative_route
+    (f : DVASection1CareGiverFacts)
+    (h : DVASection1CareGiverQualifies f) :
+    18 < f.personAgeInYears ∧
+    DVASection1ProtectedPersonQualifies f.careRecipientEvidence ∧
+    (f.takesResponsibilityForMeetingDailyNeeds ∨ f.isInSubstantialContact) := h
 
 theorem act_only_core_s1_capture_requires_DVA_repository_and_directive_manner_format
     (f : DVASection1CaptureFacts)
