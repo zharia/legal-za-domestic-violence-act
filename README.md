@@ -10,6 +10,14 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest execution increment — section 7(1)(gA) protection-order communication term (28 December 2026)
+
+Added `DVAActOnly/Section7ElectronicCommunicationOrderTerm.lean` and integrated it into the core. The two statutory alternatives remain distinct: disclosure of an electronic communication, and making available a communication. The electronic branch requires a typed section 1 electronic-communication record, the three-route disclosure/service predicate and identity equality with the communication specified in the protection order. The second branch carries only an opaque communication identity; no harassment-specific communication definition or electronic-service condition is imported into it.
+
+Positive and negative regressions cover both alternatives, protection-order identity mismatch and electronic-communication identity mismatch. Detailed audit: [section 7(1)(gA) electronic communication order term](source/dva-section7-1-ga-electronic-communication-order-term-2026-12-28.md).
+
+**Verification:** the module build has succeeded; exact-head full CI is pending for the core integration and final documentation commits.
+
 ### Latest execution increment — section 5B(6)(a) removal-order target link (28 December 2026)
 
 Added `DVAActOnly/Section5BRemovalOrderLink.lean` and integrated it into the active core. The target record binds the protection order, simultaneous removal/disabling order, provider identity and communication identity. It requires typed section 1 electronic-communication evidence and a qualified DVA service provider.
@@ -18,7 +26,7 @@ The provider-use alternatives are distinct: a disclosure-provider route joins th
 
 Positive and negative regressions cover disclosure and hosting targets, provider/communication identity mismatch and inaccessible hosting. Detailed audit: [section 5B removal-order target link](source/section-1-electronic-disclosure-section-5b-infrastructure-link-2026-12-25.md).
 
-**Verification:** exact-head CI is pending. The s 7(1)(gA) protection-order electronic-communication term remains the next identified consumer gap.
+**Verification:** exact-head CI is pending. The s 7(1)(gA) protection-order electronic-communication term is now separately formalised; its exact-head verification is pending.
 
 ### Latest execution increment — intimidation paragraph (d) electronic communication link (28 December 2026)
 
