@@ -28,6 +28,14 @@ Source record: `source/dva-section6a-repository-governance-2026-12-28.md`.
 
 Verification: [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed all steps at `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`, including the executable model inventory. The earlier projection and fixture-unfolding failures are documented in `docs/COMPLETION_PROGRESS.md`.
 
+## Latest accepted increment — DVA section 7(2)
+
+`DVAActOnly/Section7AdditionalConditions.lean` covers the reasonable-necessity standard and typed routes for weapon seizure, peace-officer accompaniment, police-station recommendation and other conditions. It binds the same respondent, complainant, weapon, peace officer and protection-order identities across each route.
+
+The s 7(2)(a)(i)–(ii) conjunction remains an explicit B2 interpretation parameter (both terms required / either term selected). The DVA's s 9 cross-reference is retained as an internal interface pending section 9 formalisation; no external enactment is imported.
+
+Source: `source/dva-section7-additional-conditions-2026-12-28.md`. Exact-head full CI [52290842172](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290842172) passed at `851640722677d7bd2fccb1c83f5619f9375e9416`.
+
 ## Latest accepted increment — DVA sections 7(1)(c) and 7(3)
 
 `DVAActOnly/Section7SharedResidenceHousingPayments.lean` formalises the shared-residence prohibition and rent/mortgage payment power. It links the same s 5/s 6 protection order, DVA-defined court, complainant, respondent and residence. The best-interests condition applies to s 7(1)(c); s 7(3) additionally requires regard to both parties' financial needs and resources, and identifies the respondent as the obligation-bearer. The two payment kinds are typed; the discretionary no-obligation branch remains open.

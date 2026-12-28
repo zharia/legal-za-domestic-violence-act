@@ -10,6 +10,23 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest accepted execution increment — DVA section 7(2) additional conditions (28 December 2026)
+
+Added `DVAActOnly/Section7AdditionalConditions.lean` and integrated it into `DomesticViolenceActCore.lean`.
+
+- The general discretionary power requires every imposed condition to be reasonably necessary to protect and provide for the complainant's safety, health or wellbeing.
+- **s 7(2)(a)(i):** weapon-seizure term requires a DVA-defined weapon, possession/control by the same respondent, matching weapon identity at the DVA s 9 interface, and the opaque s 9 condition.
+- **s 7(2)(a)(ii):** peace-officer accompaniment requires the DVA-defined peace-officer qualification, the same officer identity in the accompaniment, the same complainant, a specified place and assistance with personal-property collection arrangements.
+- **s 7(2)(b):** the police-station recommendation is a separate route, bound to the same complainant/respondent and the investigation/criminal-prosecution purpose.
+- The open-ended "including" language is retained through an other-condition route.
+- The printed conjunction between (a)(i) and (a)(ii) is not silently resolved. The model exposes both-terms-required and either-term-may-be-selected readings as an explicit B2 interpretation parameter.
+
+The DVA's external weapon and peace-officer qualifications remain opaque. The s 9 reference is internal to the DVA and remains an interface pending the dedicated s 9 model. No external enactment or instrument is imported.
+
+Source record: [Section 7(2) additional conditions](source/dva-section7-additional-conditions-2026-12-28.md).
+
+**Accepted:** exact-head full CI [52290842172](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290842172) passed at code head `851640722677d7bd2fccb1c83f5619f9375e9416`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The source-note commit also passed full CI in [52290861230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290861230).
+
 ### Latest accepted execution increment — DVA sections 7(1)(c) and 7(3) (28 December 2026)
 
 Added `DVAActOnly/Section7SharedResidenceHousingPayments.lean` and integrated it into `DomesticViolenceActCore.lean`.

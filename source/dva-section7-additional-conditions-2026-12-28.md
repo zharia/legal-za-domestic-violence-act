@@ -45,7 +45,7 @@ No external statute, regulation, police instruction, prescribed form, property r
 
 Implementation commits: `f8c7c6ad21e1bc6096264467b5114044e6b1a85d`, `851640722677d7bd2fccb1c83f5619f9375e9416`.  
 Core integration commit: `7047efe0207444253d6d1163df98267b2aed6f4f`.  
-The module now binds the same weapon identity across the DVA section 1 weapon evidence and the section 9 reference, and the same peace-officer identity across the DVA section 1 qualification and the accompaniment act. Exact-head full CI for the identity-linked module and core is pending.
+The model binds the same weapon identity across the DVA section 1 weapon evidence and the section 9 reference, and the same peace-officer identity across the DVA section 1 qualification and the accompaniment act. Exact-head full CI [52290842172](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290842172) passed at code head `851640722677d7bd2fccb1c83f5619f9375e9416`; the source-note commit passed full CI in [52290861230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290861230).
 
 ## Primary source
 

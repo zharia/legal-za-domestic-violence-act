@@ -14,6 +14,12 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 The repository-capture theorem now projects the four required captured records separately from the qualified repository. Exact-head full CI [52288656126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288656126) passed at its code head.
 
+### Accepted section 7(2) additional conditions
+
+The DVA-only model now preserves the general reasonable-necessity standard and typed routes for weapon seizure, peace-officer accompaniment, police-station recommendation and other conditions. The same respondent, complainant, weapon, peace-officer and protection-order identities are bound across the respective evidence. The printed "and" between s 7(2)(a)(i) and (ii) remains an explicit interpretation parameter; neither reading is silently selected. The s 9 reference is an internal DVA interface pending section 9 formalisation.
+
+Source: `source/dva-section7-additional-conditions-2026-12-28.md`. Exact-head full CI [52290842172](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290842172) passed at `851640722677d7bd2fccb1c83f5619f9375e9416`.
+
 ### Accepted section 7(1)(c) and 7(3) shared-residence/housing-payment powers
 
 Added `DVAActOnly/Section7SharedResidenceHousingPayments.lean` and integrated it into the core. The s 7(1)(c) prohibition requires a s 5/s 6 protection order, same DVA court, a shared residence and the complainant's best interests. The s 7(3) rent/mortgage obligation is bound to that same order, complainant, respondent and residence; the respondent is the obligation-bearer and both parties' financial needs/resources must be considered. The no-obligation boundary remains discretionary.

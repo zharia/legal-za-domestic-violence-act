@@ -1,3 +1,15 @@
+## 28 December 2026 — section 7(2) exact-head acceptance
+
+Added `DVAActOnly/Section7AdditionalConditions.lean` and integrated it into `DomesticViolenceActCore.lean`.
+
+The general discretionary condition power is gated by reasonable necessity for the complainant's protection, safety, health or wellbeing. Typed routes cover the weapon-seizure order, peace-officer accompaniment for personal-property collection, police-station investigation/prosecution recommendation and other specified conditions. The same protection-order, complainant, respondent, weapon and peace-officer identities are linked across the relevant facts. The DVA's section 1 weapon and peace-officer external qualifications remain opaque; the section 9 reference is an internal DVA interface pending the dedicated section 9 model.
+
+The printed conjunction between s 7(2)(a)(i) and (ii) remains unresolved at B2. The model preserves both-terms-required and either-term-may-be-selected interpretations as explicit alternatives; it does not silently choose.
+
+Source record: `source/dva-section7-additional-conditions-2026-12-28.md`.
+
+Verification: the integrated core passed exact-head full CI [52290842172](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290842172) at code head `851640722677d7bd2fccb1c83f5619f9375e9416`. The source-note commit also passed full CI in [52290861230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290861230). Whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory passed.
+
 ## 28 December 2026 — section 7(1)(c) and 7(3) exact-head acceptance
 
 Added `DVAActOnly/Section7SharedResidenceHousingPayments.lean` and imported it into `DomesticViolenceActCore.lean`.
