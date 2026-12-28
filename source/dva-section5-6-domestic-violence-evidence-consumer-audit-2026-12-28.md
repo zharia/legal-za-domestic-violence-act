@@ -39,3 +39,7 @@ No external statute, regulation, prescribed form or policy is imported. The mode
 This increment does not yet formalise every procedural consequence in section 6, including the dispute-of-fact extension route and every possible condition attached to a final protection order. Those remain separate section-level gaps; they do not alter the section 5/6 domestic-violence evidence links described here.
 
 **Verification:** exact-head CI is pending.
+
+## Controlling behaviour consumer
+
+The same s 5(2) interim-order evidence link has a separate controlling-behaviour fixture. It exercises the DVA section 1 controlling-behaviour gateway (behaviour towards the complainant producing a dependence effect), rather than treating the four statutory “includes” illustrations as a closed list. This confirms that both coercive behaviour and controlling behaviour enter the s 5/s 6 order thresholds through the common DVA domestic-violence umbrella.
