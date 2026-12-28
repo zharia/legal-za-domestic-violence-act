@@ -53,7 +53,6 @@ import DVAActOnly.Section8WarrantLifecycle
 import DVAActOnly.Section8BreachResponse
 import DVAActOnly.Section9WeaponSeizure
 import DVAActOnly.Section10Variation
-import DVAActOnly.Section11AttendanceAndPublication
 import DVAActOnly.Section11AttendancePublication
 import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7AddressProtection
@@ -1746,18 +1745,20 @@ theorem act_only_core_s11_publication_prohibits_direct_or_indirect_party_identif
 
 theorem act_only_core_s11_1_support_attendance_is_capped
     (f : DVASection11AttendanceFacts)
-    (h : DVASection11SupportAttendancePermitted f)
-    (hParty : f.supportParty = some .complainant) :
-    f.complainantSupportCount ≤ 3 :=
-  dva_s11_1_support_person_cap_is_party_specific f h hParty
+    (h : DVASection11AttendanceCompliant f)
+    (hParty : f.attendanceClass = .supportPersonForComplainant) :
+    f.complainantSupportPersonsPresent ≤ 3 :=
+  dva_s11_support_for_complainant_is_limited_to_three f h hParty
 
 theorem act_only_core_s11_2_b_direction_requires_qualified_court_and_interests
-    (f : DVASection11PublicationDirectionFacts)
-    (h : DVASection11PublicationDirectionCompliant f)
-    (hDirection : f.directionMade) :
+    (f : DVASection11CourtPublicationDirectionFacts)
+    (h : DVASection11CourtPublicationDirectionCompliant f)
+    (hDirection : f.courtDirectedNoPublication) :
     DVASection1CourtQualifies f.courtFacts ∧
-      f.interestsOfJusticeSatisfied ∧
-      f.informationRelatesToProceedingsUnderAct :=
-  dva_s11_2_b_direction_requires_interests_and_defined_court f h hDirection
+      f.courtSatisfiedInterestsOfJustice ∧
+      f.informationRelatesToDVAProceedings ∧
+      (f.publicationDateYYYYMMDD ≥ 20230414 ∨
+        f.informationIsFurtherToIdentityProhibition) := by
+  exact (h.1 hDirection)
 
 end DomesticViolenceAct
