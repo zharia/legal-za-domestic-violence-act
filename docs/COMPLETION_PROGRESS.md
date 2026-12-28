@@ -10702,7 +10702,7 @@ Source note: `source/dva-section15-costs-2026-12-28.md`.
 
 ## DVA section 18B(3) — adequate disciplinary steps — 28 December 2026
 
-Added the conditional failure-response rule. Where a functionary or person fails to comply with any directive, adequate disciplinary steps must be taken against that same person. No failure means this subsection's conditional consequence is not activated. Actor identity is explicit; disciplinary codes, external employment law and sanction content remain excluded. Positive and negative regressions cover same-person attribution, wrong-person attribution, inadequate steps and no-failure. Core integration is in `DomesticViolenceActCore.lean`. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head CI pending; not accepted until full gate passes.
+Added the conditional failure-response rule. Where a functionary or person fails to comply with any directive, adequate disciplinary steps must be taken against that same person. No failure means this subsection's conditional consequence is not activated. Actor identity is explicit; disciplinary codes, external employment law and sanction content remain excluded. Positive and negative regressions cover same-person attribution, wrong-person attribution, inadequate steps and no-failure. Core integration is in `DomesticViolenceActCore.lean`. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI [52331266365](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52331266365) passed all gates, including executable model inventory. **Accepted.**
 
 ## DVA section 18B(2) — statutory minimum topics and child-definition link — 28 December 2026
 
