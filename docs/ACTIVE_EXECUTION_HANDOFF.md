@@ -2169,3 +2169,8 @@ The further-evidence record model now requires the evidence-consideration fact t
 ## Current continuation — DVA section 6(5) service recipient identity
 
 The service duty now binds respondent and complainant service recipients to the corresponding party identities. The s 6(7) respondent is also bound to the s 6(5) service respondent, preserving same-order and service-time continuity. Code head `b00190c66487126b2a73cd18f800a5ed9349aaaf` exposed theorem projection/fixture omissions in CI [52373350579](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373350579) and [52373415213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373415213), corrected in `c2dd370c91867f61fdeb912b54b5c92a26d659d0`; exact-head full CI [52373712091](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373712091) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`.
+
+
+## Current continuation — DVA section 6(5) service actor qualification
+
+The s 6(5) service actor alternatives are now route-qualified: DVA-defined clerk plus matching identity; court-identified peace officer; opaque sheriff qualification. Positive and negative actor regressions are present. Code head `a1630efacee2ada126544ad9e63acd8a03c92c37`; exact-head CI [52374532504](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52374532504) pending. Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`.
