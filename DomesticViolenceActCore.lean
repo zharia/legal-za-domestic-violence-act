@@ -37,6 +37,7 @@ import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.ElectronicNetwork
 import DVAActOnly.ElectronicService
 import DVAActOnly.ElectronicServiceProvider
+import DVAActOnly.Section5BProviderDuties
 import DVAActOnly.Section5BRemovalOrderLink
 import DVAActOnly.Section7ElectronicCommunicationOrderTerm
 import DVAActOnly.EmergencyMonetaryRelief
@@ -279,6 +280,12 @@ theorem act_only_core_s7_1_ga_electronic_disclosure_requires_typed_communication
         f.specifiedCommunicationIdentity ∧
       DVASection1ElectronicCommunicationQualifies communicationFacts :=
   dva_s7_1_ga_electronic_disclosure_requires_typed_communication f h hElectronic
+
+theorem act_only_core_s5b7_notification_requires_typed_electronic_communication
+    (f : DVASection5BRespondentNotificationFacts)
+    (h : DVASection5BRespondentNotificationDutySatisfied f) :
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies f :=
+  dva_s5b_notification_compliance_requires_typed_electronic_communication f h
 
 theorem act_only_core_s5b6_order_target_requires_typed_communication_and_provider
     (f : DVASection5BRemovalOrderTargetFacts)
