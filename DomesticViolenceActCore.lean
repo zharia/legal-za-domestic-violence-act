@@ -1080,6 +1080,24 @@ theorem act_only_core_s1_care_giver_to_s2a_functionary_reporter
   dva_s2a_care_giver_functionary_binds_same_reporter f h hRoute
 
 
+theorem act_only_core_s4_1_a_direct_application_uses_defined_complainant
+    (f : DVASection4DirectApplicationFacts)
+    (h : DVASection4DirectApplicationPermitted f) :
+    DVASection1ComplainantQualifies f.complainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.complainantEvidence =
+        f.applicantIdentity :=
+  ⟨dva_s4_1_a_applicant_must_qualify_as_DVA_complainant f h,
+   dva_s4_1_a_binds_applicant_to_actual_complainant f h⟩
+
+theorem act_only_core_s4_3_on_behalf_application_uses_actual_complainant
+    (f : DVASection4OnBehalfComplainantDefinitionLinkFacts)
+    (h : DVASection4OnBehalfComplainantDefinitionLinked f) :
+    DVASection1ComplainantQualifies f.complainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.complainantEvidence =
+        f.applicationFacts.complainantIdentity :=
+  ⟨(dva_s4_3_on_behalf_application_consumes_DVA_complainant_definition f h).2,
+   dva_s4_3_on_behalf_application_binds_actual_complainant_identity f h⟩
+
 theorem act_only_core_s4_3_care_giver_functionary_applicant_binds_same_applicant
     (f : DVASection4OnBehalfApplicationFacts)
     (h : DVASection4OnBehalfApplicationQualifies f)
