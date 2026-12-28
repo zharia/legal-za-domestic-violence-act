@@ -23,4 +23,4 @@ Only DVA ss 5(1), 5(4), 6(2B)(a)–(b) and the DVA section 1 respondent/domestic
 
 ## Verification
 
-Code commit: `53d4820f187bd671c98db5e3212957fe3370737c`. Exact-head full CI pending; acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Initial code commit `53d4820f187bd671c98db5e3212957fe3370737c` exposed a theorem projection omission: the new-date notice theorem also needed to project the prior-evidence consideration conjunct. Corrected in code commit `25cf59aa59a1a1abdd75cbded9230ee87485b6ed`. Exact-head full CI [52388783825](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52388783825) was in progress when this record was updated. Acceptance requires all full CI gates.
