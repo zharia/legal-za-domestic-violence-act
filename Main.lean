@@ -83,6 +83,7 @@ def main : IO Unit := do
   IO.println s!"Section 1 economic-abuse property kinds: {dvaSection1EconomicPropertyKinds.length}"
   IO.println s!"Section 1 economic-abuse coercion targets: {dvaSection1EconomicCoercionTargets.length}"
   IO.println s!"Section 1 domestic-relationship routes: {dvaSection1DomesticRelationshipRoutes.length}"
+  IO.println s!"Section 1 close-relationship criteria: {dvaSection1CloseRelationshipCriteria.length}"
   IO.println s!"Section 1 protected-person classes: {dvaSection1ProtectedClasses.length}"
   IO.println s!"Section 1 disability impairment kinds: {dvaSection1ImpairmentKinds.length}"
   IO.println s!"Section 1 functionary classes: {dvaSection1FunctionaryClasses.length}"
