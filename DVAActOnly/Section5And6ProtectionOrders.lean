@@ -293,6 +293,47 @@ theorem dva_s6_3_b_ordered_restriction_requires_questions_via_court
       f.courtRepeatsQuestionAccurately :=
   hCompliant hPermitted hOrdered
 
+private def s6DomesticRelationshipWitnessFacts :
+    DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := 30
+    respondentIdentity := 10
+    route := .familyConsanguinityAffinityOrAdoption
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := True
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+example : DVASection6CrossExaminationRestrictionPermitted
+    { respondentIdentity := 10
+      externalSections51A51CApply := False
+      initiator := .domesticRelationshipWitnessRequest s6DomesticRelationshipWitnessFacts
+      respondentHasLegalRepresentative := False
+      interestsOfJustice := True
+      courtOrdersRestriction := True
+      respondentDirectCrossExaminationPermitted := False
+      respondentMustPutQuestionsToCourt := True
+      courtRepeatsQuestionAccurately := True } := by
+  simp [DVASection6CrossExaminationRestrictionPermitted,
+    s6DomesticRelationshipWitnessFacts,
+    DVASection1DomesticRelationshipEstablished]
+
+example : ¬ DVASection6CrossExaminationRestrictionPermitted
+    { respondentIdentity := 11
+      externalSections51A51CApply := False
+      initiator := .domesticRelationshipWitnessRequest s6DomesticRelationshipWitnessFacts
+      respondentHasLegalRepresentative := False
+      interestsOfJustice := True
+      courtOrdersRestriction := True
+      respondentDirectCrossExaminationPermitted := False
+      respondentMustPutQuestionsToCourt := True
+      courtRepeatsQuestionAccurately := True } := by
+  simp [DVASection6CrossExaminationRestrictionPermitted,
+    s6DomesticRelationshipWitnessFacts,
+    DVASection1DomesticRelationshipEstablished]
+
 example : DVASection6CrossExaminationRestrictionCompliant
     { respondentIdentity := 10
       externalSections51A51CApply := False
