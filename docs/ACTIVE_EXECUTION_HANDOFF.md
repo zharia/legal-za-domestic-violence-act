@@ -28,6 +28,14 @@ Source record: `source/dva-section6a-repository-governance-2026-12-28.md`.
 
 Verification: [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed all steps at `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`, including the executable model inventory. The earlier projection and fixture-unfolding failures are documented in `docs/COMPLETION_PROGRESS.md`.
 
+## Latest accepted increment — section 8(1)–(6)
+
+Section 8 is now formalised end-to-end. The warrant lifecycle binds s 8(1) authorisation/suspension to s 8(2) duration and s 8(3) further-warrant identity continuity. The police-response module binds the handed-over warrant and affidavit to that live warrant, requires the four s 8(5) harm factors, and formalises the immediate-arrest/notice alternatives, duplicate-original forwarding and prima facie effect, and s 8(6) simultaneous-charge explanation.
+
+The notice particulars are bound to the same respondent; the clerk and notice court are identity-linked. DVA section 1 related-person qualification is used. Prescribed forms, SAPS-member status and s 17(1)(a) remain opaque.
+
+Sources: `source/dva-section8-warrant-lifecycle-2026-12-28.md`; `source/dva-section8-police-breach-response-2026-12-28.md`. Exact-head full CI [52297023445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52297023445) passed at `7813146e117cd4f75d47577f4252fa50c9542529`.
+
 ## Latest accepted increment — remaining section 7(1) prohibition routes
 
 `DVAActOnly/Section7ProhibitionRoutes.lean` formalises paragraphs (a), (b), (d), (e), (f), (g) and (h). Paragraphs (c) and (gA) remain in their dedicated modules. Actor identity is checked only where the DVA's selected section 1 evidence supplies it. The specified-part route in (d) is not burdened with the paragraph (c) best-interests proviso.

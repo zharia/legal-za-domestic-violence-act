@@ -32,9 +32,8 @@ The prescribed forms and the external Magistrates' Courts Act section 13 appoint
 
 ## Verification
 
-Implementation commits: `ce4d134ab1cf55996ec78c849ff2dfb81994cacf`, `450c8672d8adc645427dfb7fe02e4005e2ce26a4`.  
-Core integration commit: `6ed3e16ec56ee1838917d50b34bba2876374351b`.  
-Exact-head full CI is pending. Acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Implementation commits include `ce4d134ab1cf55996ec78c849ff2dfb81994cacf`, `450c8672d8adc645427dfb7fe02e4005e2ce26a4`, `e1db6b9c8c69cb4520ecb444c578b4b59a9516e2`, and `148f7a99eee298110f64b44c61d1c08b23472c0c`. Core integration commits include `6ed3e16ec56ee1838917d50b34bba2876374351b` and `93abf179fce871159ffdd611487f5e5cde2623b8`. The s 8(3) model composes the existing `DVASection8FurtherWarrantDutySatisfied` with protection-order court and same-party identity joins rather than duplicating the existing clerk-duty structure.  
+Exact-head full CI [52297023445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52297023445) passed at code head `7813146e117cd4f75d47577f4252fa50c9542529`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Primary source
 

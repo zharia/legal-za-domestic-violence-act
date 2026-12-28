@@ -10,6 +10,23 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest accepted execution increment — DVA section 8(1)–(6) warrants and police breach response (28 December 2026)
+
+The full section 8 sequence is now integrated through `DVAActOnly/Section8WarrantLifecycle.lean` and `DVAActOnly/Section8BreachResponse.lean`.
+
+- **(1):** a protection order under s 5(2) or s 6 requires both the warrant-authorisation order and the suspension order. If issued, warrant execution suspension tracks compliance with s 7 terms.
+- **(2):** warrant validity continues unless the protection order is set aside or the warrant is cancelled after execution.
+- **(3):** a prescribed-form complainant affidavit and either an executed-and-cancelled or lost/destroyed existing warrant trigger the further-warrant duty. The new warrant is bound to the same complainant, respondent and protection order, and to the clerk/court concerned.
+- **(4):** warrant/affidavit handover is bound to a live s 8 warrant. Reasonable grounds require immediate arrest; insufficient grounds require immediate written notice, respondent particulars, court/date/time, s 17(1)(a) charge, signed handover/explanation certificate and immediate duplicate-original forwarding. Duplicate production carries the statutory prima facie effect.
+- **(5):** all four harm-assessment factors are mandatory; risk and prior-harm subjects are the complainant or a DVA-defined related person.
+- **(6):** the member must explain the simultaneous-charge right and how to lay the charge where applicable.
+
+Prescribed forms, SAPS-member status and s 17(1)(a) remain opaque DVA references.
+
+Source records: [Warrant lifecycle](source/dva-section8-warrant-lifecycle-2026-12-28.md) and [Police breach response](source/dva-section8-police-breach-response-2026-12-28.md).
+
+**Accepted:** exact-head full CI [52297023445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52297023445) passed at code head `7813146e117cd4f75d47577f4252fa50c9542529`.
+
 ### Latest accepted execution increment — remaining DVA section 7(1) prohibitions (28 December 2026)
 
 Added `DVAActOnly/Section7ProhibitionRoutes.lean` and integrated it into `DomesticViolenceActCore.lean`, covering paragraphs (a), (b), (d), (e), (f), (g) and (h). Paragraphs (c) and (gA) remain in their dedicated modules.

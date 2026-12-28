@@ -37,9 +37,8 @@ The meaning of "member of SAPS", prescribed forms and the s 17(1)(a) offence are
 
 ## Verification
 
-Implementation commits: `53bc548e5b1f6084ab930d1567864ed79e960092`, `d35435cd161cbc116d5ebfbecbf845216e70bfdb`.  
-Core integration commit: `aa1995cf9cfbbf78fd9d89b1a67da951e6a3550b`.  
-Exact-head full CI is pending. Acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Implementation commits include `53bc548e5b1f6084ab930d1567864ed79e960092`, `d35435cd161cbc116d5ebfbecbf845216e70bfdb`, `e469ddc831b05f6272d57be3e08cd19fd9102ff8`, `89a1a9b8a30c771e317e792426cea3a4fb3ab6b2`, and `7813146e117cd4f75d47577f4252fa50c9542529`. Core integration commits include `aa1995cf9cfbbf78fd9d89b1a67da951e6a3550b` and `fee10ca0f02916c1df20d6c3fcc559111963dbdd`.  
+Exact-head full CI [52297023445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52297023445) passed at code head `7813146e117cd4f75d47577f4252fa50c9542529`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Primary source
 

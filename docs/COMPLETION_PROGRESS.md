@@ -1,3 +1,19 @@
+## 28 December 2026 — section 8(1)–(6) warrant and police-response formalisation accepted
+
+Section 8 is now formalised end-to-end in `Section8WarrantLifecycle.lean` and `Section8BreachResponse.lean`, integrated into `DomesticViolenceActCore.lean`.
+
+Subsection (1) requires both the warrant-authorisation order and the execution-suspension order when a protection order is issued under s 5(2) or s 6. Warrant execution suspension tracks compliance with s 7 terms. Subsection (2) preserves the warrant until the protection order is set aside or the warrant is cancelled after execution. Subsection (3) composes the existing clerk-duty model with the prescribed affidavit trigger, either permitted old-warrant state, the protection-order court, and same complainant/respondent/order identity joins for the further warrant.
+
+Subsection (4)(a) binds the complainant's prescribed-form breach affidavit and warrant handover to a SAPS member and the live s 8 warrant. Under (b), reasonable grounds after the s 8(5) assessment require immediate arrest for the s 17(1)(a) offence. Under (c), insufficient grounds require immediate written notice with respondent name, residential/work address, occupation/status, court/date/time, charge and signed handover/explanation certificate. Under (d), the duplicate original is immediately forwarded to the clerk of the same court; production in court has the statutory prima facie effect.
+
+Subsection (5) requires all four statutory factors to be considered. Risk and prior-harm subjects are bound to the complainant or a DVA-defined related person. Subsection (6) requires the simultaneous-charge right and procedure to be explained where applicable.
+
+Prescribed forms, SAPS-member status and s 17(1)(a) remain opaque DVA references.
+
+Sources: `source/dva-section8-warrant-lifecycle-2026-12-28.md` and `source/dva-section8-police-breach-response-2026-12-28.md`.
+
+Exact-head full CI [52297023445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52297023445) passed at code head `7813146e117cd4f75d47577f4252fa50c9542529`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
 ## 28 December 2026 — remaining section 7(1) prohibition routes accepted
 
 Added `DVAActOnly/Section7ProhibitionRoutes.lean` and integrated it into `DomesticViolenceActCore.lean`.

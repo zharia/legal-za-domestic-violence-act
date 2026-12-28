@@ -14,6 +14,14 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 The repository-capture theorem now projects the four required captured records separately from the qualified repository. Exact-head full CI [52288656126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288656126) passed at its code head.
 
+### Accepted section 8(1)–(6) warrant lifecycle and police response
+
+Section 8 is now formalised end-to-end. Subsections (1)–(3) cover mandatory warrant authorisation/suspension, warrant duration and identity-complete further warrants. Subsections (4)–(6) cover warrant/affidavit handover, the s 8(5) four-factor harm assessment, immediate arrest or prescribed notice, duplicate-original forwarding and prima facie effect, and simultaneous-charge rights.
+
+The handover path is linked to the live warrant from subsections (1)–(2). The notice's name/address/occupation particulars are bound to the same respondent. Related-person factors use the DVA section 1 definition. Prescribed forms, SAPS-member status and s 17(1)(a) remain opaque.
+
+Sources: `source/dva-section8-warrant-lifecycle-2026-12-28.md` and `source/dva-section8-police-breach-response-2026-12-28.md`. Exact-head full CI [52297023445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52297023445) passed at `7813146e117cd4f75d47577f4252fa50c9542529`.
+
 ### Accepted section 7(1)(a), (b), (d), (e), (f), (g) and (h) prohibitions
 
 The remaining s 7(1) routes are now formalised. Paragraph (a) consumes DVA section 1 domestic-violence evidence and distinguishes commission/attempt; paragraph (b) binds an enlisted helper as a distinct person. Paragraph (d) requires a specified part of a shared residence without importing paragraph (c)'s best-interests proviso. Paragraphs (e)–(f) distinguish complainant residence, workplace and place of studies; paragraph (g) requires ordinary residence and a specified prevention of entry/remain; paragraph (h) preserves the open residual act but requires specification in the order. Actor identity is checked only where DVA evidence supplies it.
