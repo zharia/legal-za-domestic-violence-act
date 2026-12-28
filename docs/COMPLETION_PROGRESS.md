@@ -10335,4 +10335,13 @@ Added three cross-layer regressions in `DVAActOnly/Harassment.lean`. The storage
 
 The model preserves the distinction between the service definition's singular “electronic communication network” condition and the storage/link paragraphs' plural “electronic communications network” condition. No identity equality between those network references is imposed; no external Act definition is imported.
 
-Code commit: `12398d1369467617ff5a859095b3c30fd4976977`. Exact-head full CI [52208550141](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52208550141) was in progress at the time of this entry. Status: **Pending exact-head acceptance**. The follow-on documentation commit(s) also require exact-head CI before acceptance is claimed.
+Code commit: `12398d1369467617ff5a859095b3c30fd4976977`. Exact-head full CI [52208550141](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52208550141) passed at code head `12398d1369467617ff5a859095b3c30fd4976977`, including the full Lean build and executable model inventory. Status: **Accepted for this bounded cross-layer increment**.
+
+
+## DVA s 17(3) provider/employee actor — linked to section 1 provider definition — 28 December 2026
+
+Added `Section17ECSPDefinedProviderLink` to `DVAActOnly/Section17ECSP.lean` and exported its consequence through `DomesticViolenceActCore.lean`. The link requires (1) the s 17(3) offence and actor route to qualify, (2) the DVA-defined service-provider identity to equal the provider identity selected by that actor route, and (3) the provider to satisfy the section 1 definition, including a qualifying DVA electronic communications service. The employee route therefore binds the employee to the employing provider and then qualifies that same provider under section 1.
+
+Positive regressions cover a provider actor and an employee actor. Negative regressions reject a mismatched provider identity and a provider whose nested service fails the DVA service definition. Chapter 3 licensing/exemption remains opaque.
+
+Code commits: `4796159efd5b2582232ccadcca81c31d59140b9f` and `1cf87388ddaf591694b076328eeb72d590a28fc8`. Exact-head full CI [52208758638](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52208758638) was queued at the time of this entry. Status: **Pending exact-head acceptance**.
