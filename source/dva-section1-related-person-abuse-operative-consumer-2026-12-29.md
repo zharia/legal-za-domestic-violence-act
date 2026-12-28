@@ -29,4 +29,4 @@ No external criminal-law definition of violence, property damage, threat or harm
 
 ## Verification
 
-Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`. Exact-head full CI pending; this increment is not yet accepted.
+Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`. Exact-head full CI [52412743964](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412743964) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at code head `0dfbed77c803eb8cd6eb881eff7c77f110069575`. Accepted.
