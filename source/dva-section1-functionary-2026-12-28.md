@@ -18,7 +18,7 @@ The typed routes preserve the DVA's distinctions:
 - **Medical practitioner:** registration under the expressly referenced Health Professions Act is an opaque qualification. No external Act is imported.
 - **Health care personnel:** both the referenced external definition and the DVA-specific requirement that the person belong to a category/class designated as a functionary under a directive contemplated in s 18B are separately required. The external definition and directive contents remain opaque.
 - **Social worker:** classification remains an opaque input; no external professional regime is imported.
-- **Public health establishment official:** both official status and employment by a public health establishment are required.
+- **Public health establishment official:** employment by an establishment qualifying under the DVA's expressly referenced definition AND membership of a category/class designated by the Director-General: Health under a directive contemplated in DVA s 18B are both required. The establishment classification and actual directive designation remain opaque evidence inputs.
 - **Educator:** reuses the DVA's own section 1 educator model, identity-bound to the functionary person. The educator's external statutory classifications remain opaque inside that model.
 - **Care giver:** classification remains an opaque input; no external regime is imported.
 - **Additional designated person:** reuses the DVA's own s 2A(1) designation model, including the Minister's designation and Gazette-notice conditions and the two statutory designation routes.
@@ -56,3 +56,8 @@ The health-care-personnel branch now consumes the dedicated `DVASection1HealthCa
 ## Medical-practitioner integration refinement
 
 The medical-practitioner route now consumes `DVASection1MedicalPractitionerFacts`, requires the registration qualification, and binds the same person identity. The s 2A, s 2B and reporting-protection consumers retain the detailed route and reporter identity binding. Exact-head full CI [52187191326](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52187191326) passed.
+
+
+## Public-health official route integration and exact-head acceptance
+
+The dedicated `DVAActOnly/PublicHealthEstablishmentOfficial.lean` type is now consumed by the functionary route. The functionary evidence retains the same person identity, nested official facts, the public-health-establishment employment qualification and the DVA s 18B designation condition. A projection theorem exposes both conjunctive conditions; positive and negative fixtures reject either missing condition. Exact-head full CI [52191541882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52191541882) passed at `a7f3b314d22ecf5b2bed4786f23bc8bdb4dd3e48`, including the complete DVA-only Lean build and executable inventory.
