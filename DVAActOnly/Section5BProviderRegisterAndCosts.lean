@@ -1,0 +1,275 @@
+import DVAActOnly.ElectronicServiceProvider
+import DVAActOnly.Minister
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 5B(8)–(10): provider register, tariff categories and costs
+
+Only the statutory duties and categories are represented. The contents of
+prescribed manners, Gazette instruments, tariff schedules and external
+resource rules are not imported or modelled.
+-/
+
+inductive DVASection5BProviderRegisterParticular
+  | providerName
+  | physicalAddress
+  | postalAddress
+  | electronicMailAddress
+  | telephoneNumber
+  | facsimileNumber
+  | responsiblePersons
+  deriving DecidableEq, Repr
+
+structure DVASection5BProviderRegisterEntryFacts where
+  providerFacts : DVASection1ElectronicCommunicationsServiceProviderFacts
+  canProvideInformationUnderSection5B1b : Prop
+  providerName : String
+  physicalAddress : String
+  postalAddress : String
+  electronicMailAddress : String
+  telephoneNumber : String
+  facsimileNumber : String
+  responsiblePersons : List Nat
+
+def DVASection5BProviderRegisterEntryQualifies
+    (f : DVASection5BProviderRegisterEntryFacts) : Prop :=
+  DVASection1ElectronicCommunicationsServiceProviderQualifies f.providerFacts ∧
+  f.canProvideInformationUnderSection5B1b ∧
+  f.providerName ≠ "" ∧
+  f.physicalAddress ≠ "" ∧
+  f.postalAddress ≠ "" ∧
+  f.electronicMailAddress ≠ "" ∧
+  f.telephoneNumber ≠ "" ∧
+  f.facsimileNumber ≠ "" ∧
+  f.responsiblePersons ≠ []
+
+structure DVASection5BProviderRegisterFacts where
+  directorGeneralIdentity : Nat
+  listCompiledAndMaintained : Prop
+  entries : List DVASection5BProviderRegisterEntryFacts
+
+def DVASection5BProviderRegisterQualifies
+    (f : DVASection5BProviderRegisterFacts) : Prop :=
+  f.listCompiledAndMaintained ∧
+  ∀ entry, entry ∈ f.entries →
+    DVASection5BProviderRegisterEntryQualifies entry
+
+structure DVASection5BProviderRegisterChangeFacts where
+  providerFacts : DVASection1ElectronicCommunicationsServiceProviderFacts
+  changedParticular : DVASection5BProviderRegisterParticular
+  broughtToDirectorGeneralAttention : Prop
+  inPrescribedManner : Prop
+  withoutUndueDelay : Prop
+
+def DVASection5BProviderRegisterChangeDutySatisfied
+    (f : DVASection5BProviderRegisterChangeFacts) : Prop :=
+  DVASection1ElectronicCommunicationsServiceProviderQualifies f.providerFacts ∧
+  f.broughtToDirectorGeneralAttention ∧
+  f.inPrescribedManner ∧
+  f.withoutUndueDelay
+
+structure DVASection5BProviderRegisterAvailabilityFacts where
+  directorGeneralIdentity : Nat
+  listAndSubsequentAmendmentsAvailableToAllCourts : Prop
+  inPrescribedManner : Prop
+  withoutUndueDelay : Prop
+
+def DVASection5BProviderRegisterAvailabilityDutySatisfied
+    (f : DVASection5BProviderRegisterAvailabilityFacts) : Prop :=
+  f.listAndSubsequentAmendmentsAvailableToAllCourts ∧
+  f.inPrescribedManner ∧
+  f.withoutUndueDelay
+
+inductive DVASection5BTariffCategory
+  | informationUnderSection5B1b
+  | informationUnderSection5B7
+  | removalOrDisablingAccessUnderSection5B6a
+  deriving DecidableEq, Repr
+
+def dvaSection5BTariffCategories : List DVASection5BTariffCategory :=
+  [ .informationUnderSection5B1b
+  , .informationUnderSection5B7
+  , .removalOrDisablingAccessUnderSection5B6a ]
+
+theorem dva_s5b9_has_three_tariff_categories :
+    dvaSection5BTariffCategories.length = 3 := by decide
+
+structure DVASection5BTariffPrescriptionFacts where
+  ministerFacts : DVASection1MinisterFacts
+  noticePublishedInGazette : Prop
+  reasonableTariffsPrescribed : Prop
+  prescribedCategories : List DVASection5BTariffCategory
+
+def DVASection5BTariffPrescriptionQualifies
+    (f : DVASection5BTariffPrescriptionFacts) : Prop :=
+  DVASection1MinisterQualifies f.ministerFacts ∧
+  f.noticePublishedInGazette ∧
+  f.reasonableTariffsPrescribed ∧
+  ∀ category, category ∈ dvaSection5BTariffCategories →
+    category ∈ f.prescribedCategories
+
+theorem dva_s5b9_tariff_prescription_requires_DVA_minister
+    (f : DVASection5BTariffPrescriptionFacts)
+    (h : DVASection5BTariffPrescriptionQualifies f) :
+    DVASection1MinisterQualifies f.ministerFacts :=
+  h.1
+
+theorem dva_s5b9_tariff_prescription_requires_Gazette_notice
+    (f : DVASection5BTariffPrescriptionFacts)
+    (h : DVASection5BTariffPrescriptionQualifies f) :
+    f.noticePublishedInGazette :=
+  h.2.1
+
+structure DVASection5BCostLiabilityFacts where
+  complainantIdentity : Nat
+  complainantLiableForCosts : Prop
+  costCategories : List DVASection5BTariffCategory
+
+def DVASection5BCostLiabilityQualifies
+    (f : DVASection5BCostLiabilityFacts) : Prop :=
+  f.complainantLiableForCosts ∧
+  ∀ category, category ∈ dvaSection5BTariffCategories →
+    category ∈ f.costCategories
+
+theorem dva_s5b10_a_complainant_is_liable_for_enumerated_costs
+    (f : DVASection5BCostLiabilityFacts)
+    (h : DVASection5BCostLiabilityQualifies f) :
+    f.complainantLiableForCosts :=
+  h.1
+
+structure DVASection5BCostAbilityInquiryFacts where
+  courtHoldsInquiry : Prop
+  heldAtAnyTime : Prop
+  meansOfComplainantConsidered : Prop
+  courtIdentifiedOtherRelevantCircumstances : Prop
+  otherRelevantCircumstancesConsidered : Prop
+
+def DVASection5BCostAbilityInquiryQualifies
+    (f : DVASection5BCostAbilityInquiryFacts) : Prop :=
+  f.courtHoldsInquiry →
+    (f.heldAtAnyTime ∧
+      f.meansOfComplainantConsidered ∧
+      (f.courtIdentifiedOtherRelevantCircumstances →
+        f.otherRelevantCircumstancesConsidered))
+
+structure DVASection5BStateCostOrderFacts where
+  inquiryFacts : DVASection5BCostAbilityInquiryFacts
+  stateDirectedToPayCosts : Prop
+  subjectToSection15 : Prop
+  withinAvailableResources : Prop
+
+def DVASection5BStateCostOrderQualifies
+    (f : DVASection5BStateCostOrderFacts) : Prop :=
+  DVASection5BCostAbilityInquiryQualifies f.inquiryFacts ∧
+  (f.stateDirectedToPayCosts →
+    (f.subjectToSection15 ∧ f.withinAvailableResources))
+
+example : DVASection5BProviderRegisterEntryQualifies
+    { providerFacts :=
+        { providerIdentity := 10
+          providerKind := .entity
+          authorisationRoute := .licensed
+          licensedUnderChapter3ToProvideService := True
+          exemptedFromChapter3LicensingToProvideService := False
+          serviceFacts :=
+            { serviceIdentity := 11
+              whollyConsistsOfConveyance := True
+              mainlyConsistsOfConveyance := False
+              conveyanceByAnyMeans := True
+              conveysElectronicCommunication := True
+              overElectronicCommunicationNetwork := True
+              isBroadcastingServiceUnderReferencedDefinition := False } }
+      canProvideInformationUnderSection5B1b := True
+      providerName := "Provider"
+      physicalAddress := "Physical address"
+      postalAddress := "Postal address"
+      electronicMailAddress := "provider@example.invalid"
+      telephoneNumber := "000"
+      facsimileNumber := "001"
+      responsiblePersons := [12] } := by
+  simp [DVASection5BProviderRegisterEntryQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+example : ¬ DVASection5BProviderRegisterEntryQualifies
+    { providerFacts :=
+        { providerIdentity := 10
+          providerKind := .entity
+          authorisationRoute := .licensed
+          licensedUnderChapter3LicensingToProvideService := True
+          exemptedFromChapter3LicensingToProvideService := False
+          serviceFacts :=
+            { serviceIdentity := 11
+              whollyConsistsOfConveyance := True
+              mainlyConsistsOfConveyance := False
+              conveyanceByAnyMeans := True
+              conveysElectronicCommunication := True
+              overElectronicCommunicationNetwork := True
+              isBroadcastingServiceUnderReferencedDefinition := False } }
+      canProvideInformationUnderSection5B1b := True
+      providerName := "Provider"
+      physicalAddress := "Physical address"
+      postalAddress := "Postal address"
+      electronicMailAddress := "provider@example.invalid"
+      telephoneNumber := "000"
+      facsimileNumber := "001"
+      responsiblePersons := [] } := by
+  simp [DVASection5BProviderRegisterEntryQualifies]
+
+example : DVASection5BTariffPrescriptionQualifies
+    { ministerFacts :=
+        { personIdentity := 1
+          isCabinetMember := True
+          responsibleForAdministrationOfJustice := True }
+      noticePublishedInGazette := True
+      reasonableTariffsPrescribed := True
+      prescribedCategories := dvaSection5BTariffCategories } := by
+  simp [DVASection5BTariffPrescriptionQualifies,
+    DVASection1MinisterQualifies,dvaSection5BTariffCategories]
+
+example : ¬ DVASection5BTariffPrescriptionQualifies
+    { ministerFacts :=
+        { personIdentity := 1
+          isCabinetMember := True
+          responsibleForAdministrationOfJustice := True }
+      noticePublishedInGazette := False
+      reasonableTariffsPrescribed := True
+      prescribedCategories := dvaSection5BTariffCategories } := by
+  simp [DVASection5BTariffPrescriptionQualifies,
+    DVASection1MinisterQualifies,dvaSection5BTariffCategories]
+
+example : DVASection5BCostLiabilityQualifies
+    { complainantIdentity := 20
+      complainantLiableForCosts := True
+      costCategories := dvaSection5BTariffCategories } := by
+  simp [DVASection5BCostLiabilityQualifies,dvaSection5BTariffCategories]
+
+example : ¬ DVASection5BCostLiabilityQualifies
+    { complainantIdentity := 20
+      complainantLiableForCosts := False
+      costCategories := dvaSection5BTariffCategories } := by
+  simp [DVASection5BCostLiabilityQualifies,dvaSection5BTariffCategories]
+
+example : DVASection5BCostAbilityInquiryQualifies
+    { courtHoldsInquiry := True
+      heldAtAnyTime := True
+      meansOfComplainantConsidered := True
+      courtIdentifiedOtherRelevantCircumstances := True
+      otherRelevantCircumstancesConsidered := True } := by
+  simp [DVASection5BCostAbilityInquiryQualifies]
+
+example : DVASection5BStateCostOrderQualifies
+    { inquiryFacts :=
+        { courtHoldsInquiry := True
+          heldAtAnyTime := True
+          meansOfComplainantConsidered := True
+          courtIdentifiedOtherRelevantCircumstances := True
+          otherRelevantCircumstancesConsidered := True }
+      stateDirectedToPayCosts := True
+      subjectToSection15 := True
+      withinAvailableResources := True } := by
+  simp [DVASection5BStateCostOrderQualifies,
+    DVASection5BCostAbilityInquiryQualifies]
+
+end DomesticViolenceAct
