@@ -464,7 +464,7 @@ The Regulation 22(4)(c) model now records the actual grant separately from the s
 
 ### Regulation 35 — Regulation 23(5) assessment provenance — 27 December 2026
 
-The child-specific domestic-violence aid ground now requires separate, source-identified best-interests and substantial-injustice assessment records. Each record has a positive evidence identity, identifies the exact child applicant, carries a source locator, and records origin and authenticity assessment. A grant still requires both statutory findings; a considered refusal remains valid. Regressions reject a substituted child identity, missing injustice-assessment identity and empty source locator. Semantics commit `3b66cd10c4973da085cd6239b64307e6234a9b85`; fixture/regressions commit `3e36ecd63a9944e76a0b0c3fde3f2c2abf4416a4`; source-audit update `a76532859d51b0e2edc3888a9ab18c39658777ad`. Exact-head full CI pending.
+The child-specific domestic-violence aid ground now requires separate, source-identified best-interests and substantial-injustice assessment records. Each record has a positive evidence identity, identifies the exact child applicant, carries a source locator, and records origin and authenticity assessment. A grant still requires both statutory findings; a considered refusal remains valid. Regressions reject a substituted child identity, missing injustice-assessment identity and empty source locator. Semantics commit `3b66cd10c4973da085cd6239b64307e6234a9b85`; fixture/regressions commit `3e36ecd63a9944e76a0b0c3fde3f2c2abf4416a4`; source-audit update `a76532859d51b0e2edc3888a9ab18c39658777ad`. Exact-head full CI [52331266365](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52331266365) passed; accepted.
 
 
 
