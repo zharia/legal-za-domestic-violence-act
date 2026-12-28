@@ -4533,3 +4533,14 @@ Code commit `be70853bda98f28857e4b78dae985e0e0fb41ffd`; exact-head CI [523723455
 - [x] Exact-head full CI acceptance, including executable model inventory.
 
 Code commit `bff81d33b4b6c6bf1bdac0e3d46f1ecc03d91842`; exact-head CI [52372796957](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52372796957) passed. Source: `source/dva-section6-evidence-consideration-continuity-2026-12-28.md`.
+
+
+## DVA section 6(5) service recipient identity — verification pending
+
+- [x] Bind respondent service recipient to the respondent identity.
+- [x] Bind complainant copy/warrant recipient to the complainant identity.
+- [x] Bind s 6(7) respondent to the s 6(5) service respondent.
+- [x] Add negative substituted respondent-recipient regression.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code commit `b00190c66487126b2a73cd18f800a5ed9349aaaf`; CI [52373415213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373415213) pending. Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`.
