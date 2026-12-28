@@ -262,6 +262,7 @@ private def s17ProviderOffenceFacts (actor : Section17ECSPActor) :
                 conveysElectronicCommunication := True
                 overElectronicCommunicationNetwork := True
                 isBroadcastingServiceUnderReferencedDefinition := False } }
+        informationProviderIdentity := 0
         electronicCommunicationRecipientIdentity := 0
         electronicCommunicationUsed := False
         electronicCommunicationFacts := none
@@ -283,6 +284,7 @@ private def s17NotificationOffenceFacts
         respondentNotifiedAtHour := none
         respondentIdentity := 20
         notificationProviderFacts := s17ProviderFixture providerIdentity True False
+        informationProviderIdentity := providerIdentity
         electronicCommunicationRecipientIdentity := 20
         electronicCommunicationUsed := False
         electronicCommunicationFacts := none
