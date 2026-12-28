@@ -84,6 +84,10 @@ private def electronicServiceFixture (identity : Nat) :
     overElectronicCommunicationNetwork := True
     isBroadcastingServiceUnderReferencedDefinition := False }
 
+private def electronicNetworkFixture (identity : Nat) :
+    DVASection1ElectronicCommunicationsNetworkFacts :=
+  { networkIdentity := identity, route := .computerSystem }
+
 private def electronicCommunicationFixture
     (communicationIdentity serviceIdentity : Nat)
     (represents : Prop) (route : DVASection1DisclosureRoute) :
@@ -102,7 +106,8 @@ example : DVASection1ElectronicCommunicationQualifies
   simp [DVASection1ElectronicCommunicationQualifies,
     electronicCommunicationFixture,electronicServiceFixture,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    electronicNetworkFixture,DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1ElectronicCommunicationQualifies
     { (electronicCommunicationFixture 2 101 True
@@ -115,7 +120,7 @@ example : DVASection1ElectronicCommunicationQualifies
 
 example : DVASection1ElectronicCommunicationQualifies
     { (electronicCommunicationFixture 3 102 True
-        (.storedOnNetwork 202 True False False)) with
+        (.storedOnNetwork (electronicNetworkFixture 202) True False False)) with
       representationKind := .combinationOrPart } := by
   simp [DVASection1ElectronicCommunicationQualifies,
     electronicCommunicationFixture,electronicServiceFixture,
@@ -124,7 +129,7 @@ example : DVASection1ElectronicCommunicationQualifies
 
 example : DVASection1ElectronicCommunicationQualifies
     (electronicCommunicationFixture 4 103 True
-      (.linkToStoredCommunication 203 303 .otherwiseMadeAvailable 4 203 False True False)) := by
+      (.linkToStoredCommunication 203 303 .otherwiseMadeAvailable 4 (electronicNetworkFixture 203) False True False)) := by
   simp [DVASection1ElectronicCommunicationQualifies,
     electronicCommunicationFixture,electronicServiceFixture,
     DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
@@ -140,7 +145,7 @@ example : ¬ DVASection1ElectronicCommunicationQualifies
 
 example : ¬ DVASection1ElectronicCommunicationQualifies
     (electronicCommunicationFixture 6 105 True
-      (.storedOnNetwork 205 False False False)) := by
+      (.storedOnNetwork (electronicNetworkFixture 205) False False False)) := by
   simp [DVASection1ElectronicCommunicationQualifies,
     electronicCommunicationFixture,electronicServiceFixture,
     DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
