@@ -1003,4 +1003,17 @@ theorem act_only_core_s13_1_b_shared_residence_personal_service_uses_DVA_clerk
       DVASection1ClerkOfCourtQualifies clerkFacts := by
   simpa [DVASection13ServiceActorQualifies,hClerk] using h.1
 
+
+theorem act_only_core_s1_close_relationship_has_five_enacted_criteria :
+    dvaSection1CloseRelationshipCriteria.length = 5 :=
+  dva_s1_close_relationship_has_five_criteria
+
+theorem act_only_core_s1_close_relationship_requires_nonempty_consideration_and_court_evaluation
+    (assessment : DVASection1CloseRelationshipAssessment)
+    (h : DVASection1CloseRelationshipAssessmentValid assessment) :
+    assessment.criteriaConsidered ≠ [] ∧
+      assessment.courtDeterminesCloseRelationship :=
+  dva_s1_close_relationship_requires_nonempty_criteria_and_court_evaluation
+    assessment h
+
 end DomesticViolenceAct
