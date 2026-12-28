@@ -170,7 +170,7 @@ private def s11ComplainantSupport : DVASection11AttendanceFacts :=
     complainantSupportPersonsPresent := 3
     respondentSupportPersonsPresent := 0
     courtPermitsOtherPerson := False
-      courtFacts := { courtIdentity := 11
+    courtFacts := { courtIdentity := 11
       anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
       familyCourtEstablishedInTermsOfAnActOfParliament := False
       magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
@@ -212,7 +212,7 @@ example : DVASection11AttendanceCompliant
       attendanceClass := .otherPerson
       courtPermitsOtherPerson := True } := by
   simp [DVASection11AttendanceCompliant,s11ComplainantSupport,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+      courtFacts := { courtIdentity := 11
 
 example : ¬ DVASection11AttendanceCompliant
     { s11ComplainantSupport with
@@ -223,10 +223,10 @@ example : ¬ DVASection11AttendanceCompliant
         familyCourtEstablishedInTermsOfAnActOfParliament := False
         magistratesCourtForDistrictContemplatedUnderReferencedAct := False } } := by
   simp [DVASection11AttendanceCompliant,s11ComplainantSupport,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
-
-example : ¬ DVASection11AttendanceCompliant
-    { s11ComplainantSupport with
+      courtFacts := { courtIdentity := 11
+        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+        familyCourtEstablishedInTermsOfAnActOfParliament := False
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       attendanceClass := .otherPerson
       courtPermitsOtherPerson := False
  } := by
@@ -234,10 +234,10 @@ example : ¬ DVASection11AttendanceCompliant
 
 example : ¬ DVASection11AttendanceCompliant
     { s11ComplainantSupport with
-      courtExcludesPersonFromPart := True
-      courtSatisfiedExclusionInInterestsOfJustice := False
-    courtFacts := { courtIdentity := 11
-      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+      courtFacts := { courtIdentity := 11
+        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+        familyCourtEstablishedInTermsOfAnActOfParliament := False
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       familyCourtEstablishedInTermsOfAnActOfParliament := False
       magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
  } := by
