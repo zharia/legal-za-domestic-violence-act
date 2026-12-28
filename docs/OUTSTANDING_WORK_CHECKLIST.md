@@ -4802,3 +4802,13 @@ Source: `source/dva-section4a-7-monitoring-directions-2026-12-29.md`.
 - [ ] Obtain exact-head full CI for s 4A(7)–(8) integration.
 
 Source: `source/dva-section4a-8-notice-service-2026-12-29.md`.
+
+
+## Section 4A(10) — 29 December 2026
+
+- [x] Restrict execution scope to s 4A(7)(b) and (c), excluding paragraph (a).
+- [x] Bind execution to the same notice and assigned member.
+- [x] Require prescribed manner when execution occurs.
+- [ ] Obtain exact-head full CI for s 4A(7)–(8) and s 4A(10).
+
+Source: `source/dva-section4a-10-execution-2026-12-29.md`.
