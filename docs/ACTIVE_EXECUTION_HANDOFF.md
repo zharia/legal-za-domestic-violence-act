@@ -1,5 +1,12 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (section 4A(5)–(6))
+
+**In progress:** `DVAActOnly/Section4AConsideration.lean` formalises s 4A(5): same-application continuity from the clerk's s 4A(4) submission to court consideration; prompt consideration; discretionary additional evidence; and mandatory record inclusion for evidence actually considered. `DVAActOnly/Section4AIssuanceLifecycle.lean` joins the s 4A(6) threshold to the same application and court. The existing threshold remains conjunctive on oath/affirmation information, additional-evidence consideration and both reasonable-grounds findings, with notice issuance discretionary. Sources: `source/dva-section4a-5-court-consideration-2026-12-29.md`; `source/dva-section4a-5-6-consideration-issuance-continuity-2026-12-29.md`.
+
+Code integration head: `0002b996d01245be5aa68a4e063f502d1fbbee45`. Exact-head full CI pending. Earlier s 4A(5) head `cdc44e804002f89def1deb9c14712e6236cfc1d3` passed whitespace, proof-hole, Lake and full Lean build; executable inventory was still running at the last check (run [52408875814](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52408875814)). Do not mark accepted until full exact-head CI passes.
+
+
 ## Continuation update — 29 December 2026 (section 4A lifecycle)
 
 **Accepted:** s 4A(1) application-window model in `DVAActOnly/Section4AApplicationWindow.lean`, integrated into the DVA-only core. Three routes are explicit: simultaneous s 4(1) filing with same-application identity; pre-final filing only where no interim order has issued and the matter is not finalised/discharged; and filing while an interim/final order is in force subject to prescribed form/manner. Existing DVA complainant/respondent/joint-residence qualification remains mandatory. Positive projections and negative regressions passed exact-head full CI [52408473640](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52408473640) at `aa0bfad2a66fc149aec69a9ef8bb7d7ba921af00`. Source: `source/dva-section4a-1-application-window-routes-2026-12-29.md`.
