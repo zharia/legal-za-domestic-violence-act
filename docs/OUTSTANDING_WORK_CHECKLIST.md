@@ -4480,7 +4480,9 @@ Code head `b647bde052332296f21950f4358b1b1458d293fe`; exact-head CI [52367817965
 - [x] Distinguish s 6(1) from s 6(1A) and s 6(2) evidence routes.
 - [x] Require directed further evidence that is adduced to be considered and included in the record.
 - [x] Bind the evidence route to the same final-order route and respondent identity.
-- [x] Add positive and negative record/identity regressions.
+- [x] Bind the evidence respondent identity independently to the final-order respondent.
+- [x] Derive the directed/considered/recorded consequence for adduced evidence on s 6(1A) and s 6(2), excluding s 6(1).
+- [x] Add positive and negative record/identity regressions, including substituted evidence respondent.
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
-Code head `a85577032f5e77c3bd36baf824c3bd38c0980522`; exact-head CI [52368314457](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52368314457) in progress. Source: `source/dva-section6-further-evidence-record-2026-12-28.md`.
+The prior local-fixture correction passed exact-head CI [52368780754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52368780754). Refined code head `86e31e548484dca45ceb7f528240460904b96121`; exact-head CI [52370593837](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52370593837) queued. Source: `source/dva-section6-further-evidence-record-2026-12-28.md`.
