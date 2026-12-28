@@ -4589,6 +4589,6 @@ Code commit `53d4820f187bd671c98db5e3212957fe3370737c`. Source: `source/dva-sect
 - [x] Bind the absent complainant to the same s 5 application complainant.
 - [x] Preserve discretionary discharge; no automatic discharge.
 - [x] Add positive and negative order/complainant regressions.
-- [ ] Exact-head full CI acceptance.
+- [x] Exact-head full CI acceptance.
 
-Initial code head `bf321ea1418c0ee44d31163d2dde3b593493e7c5` had identity theorem projection errors; corrected in `d42df4a392aa113498a682c625d9f05ccc598aea`. CI [52388708317](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52388708317) pending. Source: `source/dva-section6-2a-b-extended-date-discharge-identity-link-2026-12-28.md`.
+Initial code head `bf321ea1418c0ee44d31163d2dde3b593493e7c5` had identity theorem projection errors; corrected in `d42df4a392aa113498a682c625d9f05ccc598aea`. Exact-head full CI [52388783825](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52388783825) passed at code head `25cf59aa59a1a1abdd75cbded9230ee87485b6ed`. Source: `source/dva-section6-2a-b-extended-date-discharge-identity-link-2026-12-28.md`.
