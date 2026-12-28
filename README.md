@@ -54,7 +54,7 @@ Child A5 remains partial. The s 1 complainant/child-in-care extension, parental-
 
 ### Close relationship — five-criterion model correction
 
-The DVA-only model now represents the five enacted criteria (paragraph (b) as one combined dependence-and-commitment criterion), records evidence separately, and uses a provisional non-empty consideration selection plus the court's evaluative conclusion. It no longer requires every criterion to be considered cumulatively. The s 1(1)(f) domestic-relationship route separately requires shared/former-shared residence; the related-person route does not. U-083 remains open for legal review. Exact-head CI pending.
+The DVA-only model now represents the five enacted criteria (paragraph (b) as one combined dependence-and-commitment criterion), records evidence separately, and uses a provisional non-empty consideration selection plus the court's evaluative conclusion. It no longer requires every criterion to be considered cumulatively. The s 1(1)(f) domestic-relationship route separately requires shared/former-shared residence; the related-person route does not. U-083 remains open for legal review. Exact-head full CI [52227809782](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227809782) passed at `80da50a78da224a1a2af8b9eab8ee598f556ef81`.
 
 ### Clerk A5 — in-scope consumers across sections 4–13
 
