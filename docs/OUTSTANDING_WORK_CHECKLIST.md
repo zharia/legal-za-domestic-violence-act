@@ -4656,6 +4656,6 @@ Module `DVAActOnly/Section19ADirectorGeneralConsumer.lean`; core integration `b8
 - [x] Bind each selected actor to its DVA section 1 qualification and same identity.
 - [x] Preserve external Police Service Act and Criminal Procedure Act definitions as opaque.
 - [x] Add positive both-route and negative identity/qualification regressions.
-- [ ] Exact-head full CI acceptance, including executable model inventory.
+- [x] Exact-head full CI acceptance, including executable model inventory.
 
-Module `DVAActOnly/Section18BSceneAssistanceActorLink.lean`; core integration `d1a56544cf12ec6f5044692ebddf13f915ce4f3f`; exact-head CI pending. Source: `source/dva-section1-peace-officer-saps-s18b-2d-consumer-link-2026-12-28.md`.
+Module `DVAActOnly/Section18BSceneAssistanceActorLink.lean`; core integration `d1a56544cf12ec6f5044692ebddf13f915ce4f3f`; exact-head full CI [52392132127](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52392132127) passed. Source: `source/dva-section1-peace-officer-saps-s18b-2d-consumer-link-2026-12-28.md`.
