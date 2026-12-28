@@ -2089,3 +2089,8 @@ The capture model now distinguishes the monitoring application, notice, responde
 ## Current continuation — DVA section 4A(9)(a)
 
 The clerk notification duty is linked to the DVA-defined complainant identity, the same clerk and the s 4A(9)(b) captured notice/respondent-return identities. Positive and negative identity regressions are present. Exact-head CI [52344823812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344823812) passed, including executable model inventory. **Accepted.** Source: `source/dva-section4a-9-a-notification-complainant-link-2026-12-28.md`.
+
+
+## Current continuation — DVA section 4A(4)
+
+The clerk's submission duty is now bound to the same application captured under s 4A(9)(b), the same DVA-defined clerk and the "as soon as reasonably possible" standard. Positive and negative regressions are present. Corrected code head `0d277238d96f50ea1639e606204ce3e9d33c6bcb`; exact-head CI [52345222099](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52345222099) pending. Source: `source/dva-section4a-4-clerk-submission-application-link-2026-12-28.md`.
