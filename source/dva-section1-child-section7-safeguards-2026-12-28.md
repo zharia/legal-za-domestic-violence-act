@@ -41,4 +41,4 @@ The initial core run [52217810376](https://github.com/zharia/legal-za-domestic-v
 
 ## A5 result
 
-The child definition is now linked through the DVA's s 7(5)(c) address non-disclosure and s 7(6) child-contact powers. The child A5 audit remains partial pending the remaining section 1 uses, including s 18B's child-related minimum topics and any further identity-bearing consumers.
+The child definition is now linked through the DVA's s 7(5)(c) address non-disclosure and s 7(6) child-contact powers. The child A5 audit remains partial pending the remaining in-scope section 1 uses and any further identity-bearing consumers. Section 18B directive content and s 19(1)(c) Legal Aid material are excluded by the binding mandate.
