@@ -211,19 +211,13 @@ theorem dva_s1_intimidation_electronic_route_requires_typed_disclosure
       f.electronicCommunicationEvidence = some communicationFacts ∧
       DVASection1ElectronicCommunicationQualifies communicationFacts := by
   have hEvidence := h.2.1
-  cases f.route with
-  | physicalViolence target violence => rcases hRoute with h | h <;> rcases h
-  | propertyDamage owner damage => rcases hRoute with h | h <;> rcases h
-  | threatOfPhysicalViolence target threat => rcases hRoute with h | h <;> rcases h
-  | threatOfPropertyDamage owner threat => rcases hRoute with h | h <;> rcases h
-  | deprivationOfLiberty target deprivation => rcases hRoute with h | h <;> rcases h
-  | threatOfLibertyDeprivation target threat => rcases hRoute with h | h <;> rcases h
-  | electronicThreatOfPhysicalViolence target mode electronic fear =>
-      rcases hEvidence with ⟨facts, hFacts, hQualifies, _⟩
-      exact ⟨facts,hFacts,hQualifies⟩
-  | electronicThreatOfPropertyDamage owner mode electronic fear =>
-      rcases hEvidence with ⟨facts, hFacts, hQualifies, _⟩
-      exact ⟨facts,hFacts,hQualifies⟩
+  rcases hRoute with hPhysical | hProperty
+  · rcases hPhysical with ⟨target, mode, electronic, fear, hEq⟩
+    cases hEq
+    simpa [DVASection1IntimidationElectronicEvidenceQualifies] using hEvidence
+  · rcases hProperty with ⟨owner, mode, electronic, fear, hEq⟩
+    cases hEq
+    simpa [DVASection1IntimidationElectronicEvidenceQualifies] using hEvidence
 
 example : DVASection1IntimidationQualifies
     { complainantIdentity := 1
