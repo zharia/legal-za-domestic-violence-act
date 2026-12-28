@@ -283,4 +283,72 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
   simp [DVASection4ChildIndependentApplicationPermitted,
     DVASection1Child]
 
+
+example : DVASection4OnBehalfApplicationQualifies
+    { complainantIdentity := 91
+      applicantIdentity := 11
+      applicantRoute := .otherPersonWithMaterialInterest
+      functionaryEvidence := none
+      otherPersonHasMaterialInterestInComplainantWellbeing := True
+      writtenConsentOfComplainant := True
+      childComplainantEvidence := none
+      courtConsidersApplicationInChildBestInterests := False
+      courtConsidersComplainantUnableToProvideRequiredConsent := False } := by
+  simp [DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied]
+
+example : ¬ DVASection4OnBehalfApplicationQualifies
+    { complainantIdentity := 91
+      applicantIdentity := 11
+      applicantRoute := .otherPersonWithMaterialInterest
+      functionaryEvidence := none
+      otherPersonHasMaterialInterestInComplainantWellbeing := False
+      writtenConsentOfComplainant := True
+      childComplainantEvidence := none
+      courtConsidersApplicationInChildBestInterests := False
+      courtConsidersComplainantUnableToProvideRequiredConsent := False } := by
+  simp [DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied]
+
+example : DVASection4OnBehalfApplicationQualifies
+    { complainantIdentity := 90
+      applicantIdentity := 10
+      applicantRoute := .functionary
+      functionaryEvidence := some (section4FunctionaryCareGiver 10)
+      otherPersonHasMaterialInterestInComplainantWellbeing := False
+      writtenConsentOfComplainant := False
+      childComplainantEvidence := none
+      courtConsidersApplicationInChildBestInterests := False
+      courtConsidersComplainantUnableToProvideRequiredConsent := True } := by
+  simp [DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied,
+    section4FunctionaryCareGiver,
+    DVASection1FunctionaryDetailedQualifies,
+    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
+
+example : ¬ DVASection4OnBehalfApplicationQualifies
+    { complainantIdentity := 90
+      applicantIdentity := 10
+      applicantRoute := .functionary
+      functionaryEvidence := some (section4FunctionaryCareGiver 10)
+      otherPersonHasMaterialInterestInComplainantWellbeing := False
+      writtenConsentOfComplainant := False
+      childComplainantEvidence := some {
+        complainantIdentity := 91
+        ageInYears := 12 }
+      courtConsidersApplicationInChildBestInterests := True
+      courtConsidersComplainantUnableToProvideRequiredConsent := False } := by
+  simp [DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied,
+    DVASection4ChildBestInterestsConsentException,
+    section4FunctionaryCareGiver,
+    DVASection1FunctionaryDetailedQualifies,
+    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
+
 end DomesticViolenceAct
