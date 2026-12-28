@@ -26,4 +26,4 @@ The qualification is conditional on an actual warrant handover. The no-handover 
 
 ## Verification
 
-Code commit `2e6b069bf1f0827c656758f92b9c4c86d1f2920a`. Exact-head full CI pending; acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Initial CI exposed a reversed identity-equality composition in the downstream member-continuity theorem. Corrected in code head `566be0b4fc9f3c4b9ff7666cbefdd85b75d95b64`. Exact-head full CI pending; acceptance requires all gates, including executable model inventory.
