@@ -8,31 +8,34 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 ## Latest accepted increment — 28 December 2026
 
-**Latest accepted code increment:** DVA s 1(1) Director-General definition and s 18B(1)(b) consultation link. Exact-head run [52198886411](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198886411) passed at code head `2a69d507aa735e818b0aa9fd593095990c08b1cf`. Exact-head run [52198069379](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198069379) passed at code head `4c2a445695fc59b69b3dcda35fc280c162ade22a`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
+**Latest accepted code head:** `c00d5a1ab0c26a8c58d5933159a854148656846d`. Exact-head full CI [52209573090](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52209573090) passed whitespace validation, proof-hole scan, Lake resolution, the full DVA-only Lean build and executable model inventory.
+
+### Accepted work in this increment
+
+- Section 1 electronic disclosure: three statutory alternatives; accessibility only on storage/link routes; qualifying service parent condition; typed electronic communication; storage/link routes consumed by harassment paragraphs (h)/(i).
+- Section 1 electronic communications service provider: provider/employee s 17(3) actor identity bound to the same DVA-defined provider; Chapter 3 remains opaque.
+- Section 5B(1): direction gateway, DVA electronic-communication/service/provider qualification, same-complainant destination identity number, origin/assigned-person identity link and required particulars.
+- Section 1 emergency monetary relief / s 7(4): compensation and maintenance, typed beneficiary class evidence, complainant/respondent identity links, both parties' financial-needs/resources consideration, court discretion, no-order/no-evidence boundary and civil-judgment effect.
 
 ### Current formalisation coverage
 
-- **Section 1:** child and disability definitions; functionary classes and both s 2A(1) designation routes; six domestic-relationship routes; related-person routes; 16-form domestic-violence inventory; all 16 DVA domestic-violence forms now have separate Act-only predicates, including physical/sexual/emotional/economic abuse, intimidation, harassment, sexual harassment, related-person abuse, spiritual abuse, damage to property, elder abuse, coercive behaviour, controlling behaviour, child exposure, unauthorised entry and residual conduct.
-- **Sections 2A and 2B:** functionary/adult reporting triggers; same-reporter residual-route exclusion; protected-person and age qualifications; social-worker/SAPS recipients; prescribed form/manner/reasons; reporting delay and risk assessment; good-faith immunity and identity confidentiality with the interests-of-justice exception.
-- **Sections 5A and 5B:** witness subpoena/warning gateways and failure routes; provider response deadline/extension, materially false affidavit, removal/disabling order and 48-hour respondent notification.
-- **Section 17:** date-free text-versioned s 17(1)(d) variants; all four s 17(1) offence classes and conviction profiles; s 17(2) composed with s 5A(3); s 17(3) composed with all four s 5B(11) predicates and identity-linked provider/employee penalties; s 17(4) composed with s 2B(4).
-- **Section 18B:** statutory issuer, consultation, Gazette publication, eight minimum topics, disciplinary coverage and Parliament-before-effect requirements. Actual directive and National Instruction content is not modelled.
-
-The 16-form inventory is not semantic completion of all forms. All sixteen domestic-violence forms now have individual predicates in the Act-only core. The remaining work is the section 1 definition/consumer audit, umbrella composition and exact attribution of third-party actors; this is not yet a claim that the entire Act formalisation is complete.
+- **Section 1:** all 52 current definitions have a semantic declaration/model or explicit opaque interface; all 16 domestic-violence forms have separate Act-only predicates. The term-by-term A5 consumer audit remains open.
+- **Sections 2A and 2B:** reporting triggers, recipient/procedure requirements, protected-person classes, immunity and confidentiality.
+- **Sections 5A and 5B:** witness gateways and provider direction/response/removal/notification routes.
+- **Section 7:** emergency monetary relief order model under s 7(4).
+- **Section 17:** four offence classes, versioned text and actor/penalty composition, including provider/employee identity.
+- **Section 18B:** statutory directive-making requirements and issuer/consultation/publication/content/disciplinary/Parliament conditions. Actual instruments remain out of scope.
 
 ## Next execution target
 
-**Audit and formalise remaining DVA section 1 definitions and consumers.** All 16 forms are now present; the DVA respondent/third-party actor definition and its links to each form remain to be closed.
+Continue the section 1 A5 definition-to-operative-use audit in enacted order. For each term, record whether it has a DVA operative consumer, whether the same person/communication/provider identity is preserved, and whether external cross-references remain opaque. Do not reopen accepted modules without a concrete statutory or consumer gap.
 
 ## Outstanding work, in order
 
-1. Formalise the DVA section 1 third-party actor and respondent definitions, preserving only DVA-defined conditions.
-2. Audit every form's actor/respondent attribution and connect all 16 form predicates to the domestic-violence umbrella without an opaque success shortcut.
-3. Complete remaining DVA section 1 definitions and their consumers.
-4. Continue through remaining operative provisions, amendment overlays and exact-head full CI.
-4. Complete remaining section 1 definitions (including complainant/respondent and other defined terms) and bind form evidence to the same complainant/respondent identities.
-5. Continue through the remaining DVA provisions and amendment-version traceability using only Act 116 and its amending Acts.
-6. Maintain positive, negative and boundary regressions and exact-head full CI after each substantive increment.
+1. Complete the 52-term definition-to-consumer matrix and resolve remaining A5 identity/semantic links.
+2. Continue provision-level source/version reconciliation and commencement facts using only Act 116 and its amending Acts.
+3. Continue the remaining operative DVA provisions, with positive, negative and boundary regressions.
+4. Close the wider Act-only semantic coverage and traceability gaps; independent legal review remains separate.
 
 ## Working rules
 
