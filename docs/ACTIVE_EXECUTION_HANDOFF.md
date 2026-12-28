@@ -1910,7 +1910,7 @@ Added direct response-clock consequences at `188fe55f5f34444937432232938e3929a5f
 
 ### Next s 5B(11)(b) assurance increment
 
-Added negative cross-route Form 24/Form 26 substitution tests, plus same-order/different-challenge and same-challenge/different-Form-25-request substitutions for the Form 26 route. Code head `e9e7ab7f597d5273616e509aea2fda6007814b18`; exact-head full CI pending. If the tests pass, close the direct affidavit-route cross-substitution audit and proceed to the remaining U-028 scenario/source reconciliation; do not infer authenticity or truth from the source joins.
+Added negative cross-route Form 24/Form 26 substitution tests, plus same-order/different-challenge and same-challenge/different-Form-25-request substitutions for the Form 26 route. Code head `e9e7ab7f597d5273616e509aea2fda6007814b18`; core integration CI [52390909794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52390909794) exposed an untyped health-care-personnel evidence binder, corrected in code head `ab23ce623cb2e7d337cea65fc04bb59cd3ce9ac1`; exact-head full CI pending. If the tests pass, close the direct affidavit-route cross-substitution audit and proceed to the remaining U-028 scenario/source reconciliation; do not infer authenticity or truth from the source joins.
 
 
 ### Regulation 20 Form 25/Form 26 provenance increment
