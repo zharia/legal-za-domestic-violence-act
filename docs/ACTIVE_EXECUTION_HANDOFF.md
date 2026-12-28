@@ -2005,7 +2005,7 @@ Exact-head full CI remains pending. Continue on `main`; no branches or pull requ
 
 ## Current continuation — DVA section 18(2) complete DPP coverage
 
-The s 18(2) Act-only model now checks consultation of every identity in an evidenced complete DPP set, with the Minister consultation preceding the DPP stage. The external officeholder set remains opaque; no count, names or NPA Act content are imported. Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head CI pending.
+The s 18(2) Act-only model now checks consultation of every identity in an evidenced complete DPP set, with DPP consultation preceding policy determination and Minister consultation as part of that determination; no relative order between the consultation stages is imposed. The external officeholder set remains opaque; no count, names or NPA Act content are imported. Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head CI pending.
 
 ## Current continuation — DVA section 18(1)
 
