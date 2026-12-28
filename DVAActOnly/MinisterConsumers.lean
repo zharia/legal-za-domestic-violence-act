@@ -93,6 +93,7 @@ structure DVASection9MinisterWeaponValueReferenceFacts where
   determinationReference : Nat
   determinationPublishedInGazette : Prop
   weaponFacts : DVASection1WeaponEvidence
+  seizedWeaponIdentity : Nat
   courtIsOfOpinionWeaponValueBelowDeterminedAmount : Prop
 
 def DVASection9MinisterWeaponValueReferenceQualifies
@@ -101,6 +102,7 @@ def DVASection9MinisterWeaponValueReferenceQualifies
   f.ministerFacts.personIdentity = f.determinationIssuerIdentity ∧
   f.determinationPublishedInGazette ∧
   DVASection1WeaponQualifies f.weaponFacts ∧
+  f.weaponFacts.weaponIdentity = f.seizedWeaponIdentity ∧
   f.courtIsOfOpinionWeaponValueBelowDeterminedAmount
 
 theorem dva_s9_3_b_i_requires_defined_minister
@@ -125,7 +127,7 @@ theorem dva_s9_3_b_i_preserves_court_value_opinion
     (f : DVASection9MinisterWeaponValueReferenceFacts)
     (h : DVASection9MinisterWeaponValueReferenceQualifies f) :
     f.courtIsOfOpinionWeaponValueBelowDeterminedAmount :=
-  h.2.2.2.2
+  h.2.2.2.2.2
 
 /-! ## Section 18(2): consultation with the defined Minister
 
@@ -268,7 +270,7 @@ theorem dva_s19a2_requires_later_reports_only_at_determined_intervals
     (hNotTimely : ¬ f.regulationsSubmittedWithin12MonthsOfAssent)
     (hIntervals : f.parliamentHasDeterminedFurtherReportingIntervals) :
     f.reportsMadeAtParliamentDeterminedIntervals :=
-  h.2.2.2.2.2 ⟨hRequired,hNotTimely,hIntervals⟩
+  h.2.2.2.2 ⟨hRequired,hNotTimely,hIntervals⟩
 
 /-- Section 19A(2)(c): late submission and subsequent making do not affect
 the validity of the regulations. This records only the DVA's stated effect;
