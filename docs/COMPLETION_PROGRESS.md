@@ -10375,3 +10375,11 @@ Forms that do not supply an actor identity do not acquire one. The s 1(2)(c) per
 Regressions cover a direct respondent/physical-abuse route, a third-party child-exposure route with the same actor identity, a mismatched third-party actor and a mismatched complainant.
 
 Code commits: `93ad991656303103a77f590de48f335f379fa3e4`, `15eae873d9a4c8024d41e96f3cb141140009ac6b`, `7c521b34a87d3d046ba37188e006cb42921120aa`. Exact-head full CI [52210823441](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52210823441) was queued when this entry was written. Status: **Pending exact-head acceptance**.
+
+## DVA s 1(2)(c) personal deeming → typed domestic-violence evidence — 28 December 2026
+
+Extended the respondent/evidence bridge with `DVASection1ThirdPartyDeemingEvidenceLinkFacts`. It requires the existing s 1(2)(c) third-party-deeming predicate, a qualifying typed domestic-violence evidence record, the same complainant, and the same actor identity wherever the selected form supplies one. Only then does the model derive `DVASection1RespondentPersonallyDeemedToHaveCommitted`.
+
+The deeming trigger remains distinct and narrow: the respondent must have used the third-party actor to commit the act. Merely satisfying the third-party actor definition does not itself trigger personal deeming. Positive evidence-linked deeming and negative actor-mismatch / no-use cases are included.
+
+Code commits: `593dd3f10cd8df3ae8997c957f1cdb9db2ba01d0`, `992852b8b31ea7567755915e6a90f39a59f0815b`. Exact-head full CI [52211120818](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52211120818) was queued at the time of this entry. Status: **Pending exact-head acceptance**.
