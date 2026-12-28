@@ -57,7 +57,6 @@ import DVAActOnly.Section11AttendancePublication
 import DVAActOnly.Section12Jurisdiction
 import DVAActOnly.Section13AlternativeService
 import DVAActOnly.Section13ServiceAndFees
-import DVAActOnly.Section13FinancialAssistanceRequirement
 import DVAActOnly.Section14LegalRepresentation
 import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7AddressProtection
@@ -1805,14 +1804,6 @@ theorem act_only_core_s13_1_c_alternative_service_order_requires_DVA_court_and_s
   dva_s13_1_c_alternative_service_requires_qualified_court_and_inability_finding
     f h hOrder
 
-
-theorem act_only_core_s13_2_requires_regulatory_financial_assistance_provision
-    (f : DVASection13FinancialAssistanceRequirementFacts)
-    (h : DVASection13Subsection2RequirementSatisfied f)
-    (hLacksMeans : f.lacksMeansToPayFeesForAnyServiceUnderThisAct) :
-    f.regulationsProvideForStateFinancialAssistance :=
-  dva_s13_2_requires_financial_assistance_provision_when_party_lacks_means
-    f h hLacksMeans
 
 
 theorem act_only_core_s14_party_may_be_represented_by_legal_representative
