@@ -59,6 +59,7 @@ determine whether it was disclosed by the respondent, and a DVA-defined
 provider believed able to furnish the particulars. -/
 structure DVASection5BDirectionGatewayFacts where
   section4ProtectionOrderApplicationMade : Prop
+  complainantIdentity : Nat
   communicationFacts : DVASection1ElectronicCommunicationFacts
   communicationUsedToCommitDomesticViolence : Prop
   necessaryToDetermineWhetherDisclosedByRespondent : Prop
@@ -131,7 +132,14 @@ def DVASection5BDirectedParticularsQualify
   f.originatingIdentityNumber.role = .origin ∧
   f.assignedPerson.assignedTechnicalIdentityLabel =
     f.originatingIdentityNumber.technicalIdentificationLabel ∧
-  f.complainantIdentityNumber.technicalIdentityNumber.role = .destination
+  f.complainantIdentityNumber.technicalIdentityNumber.role = .destination ∧
+  f.complainantIdentityNumber.complainantIdentity = f.directionGateway.complainantIdentity ∧
+  f.originatingIdentityNumber.technicalIdentificationLabel ≠ "" ∧
+  f.assignedPerson.name ≠ "" ∧
+  f.assignedPerson.surname ≠ "" ∧
+  f.assignedPerson.identityNumber ≠ "" ∧
+  f.assignedPerson.address ≠ "" ∧
+  f.complainantIdentityNumber.technicalIdentityNumber.technicalIdentificationLabel ≠ ""
 
 theorem dva_s5b_particulars_require_DVA_service_provider
     (f : DVASection5BDirectedParticularsFacts)
@@ -158,7 +166,14 @@ theorem dva_s5b_particulars_require_complainant_destination_number
     (f : DVASection5BDirectedParticularsFacts)
     (h : DVASection5BDirectedParticularsQualify f) :
     f.complainantIdentityNumber.technicalIdentityNumber.role = .destination :=
-  h.2.2.2
+  h.2.2.2.1
+
+theorem dva_s5b_particulars_bind_complainant_identity_number
+    (f : DVASection5BDirectedParticularsFacts)
+    (h : DVASection5BDirectedParticularsQualify f) :
+    f.complainantIdentityNumber.complainantIdentity =
+      f.directionGateway.complainantIdentity :=
+  h.2.2.2.2.1
 
 private def s5bProviderFixture :
     DVASection1ElectronicCommunicationsServiceProviderFacts :=
@@ -229,6 +244,26 @@ private def s5bParticularsFixture :
 example : DVASection5BDirectedParticularsQualify s5bParticularsFixture := by
   simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,
     s5bParticularsFixture,
+    s5bProviderFixture,s5bCommunicationFixture,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies]
+
+example : ¬ DVASection5BDirectionGatewayQualifies
+    { s5bParticularsFixture.directionGateway with
+      section4ProtectionOrderApplicationMade := False } := by
+  simp [DVASection5BDirectionGatewayQualifies,s5bParticularsFixture,
+    s5bProviderFixture,s5bCommunicationFixture,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies]
+
+example : ¬ DVASection5BDirectionGatewayQualifies
+    { s5bParticularsFixture.directionGateway with
+      necessaryToDetermineWhetherDisclosedByRespondent := False } := by
+  simp [DVASection5BDirectionGatewayQualifies,s5bParticularsFixture,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
