@@ -194,8 +194,8 @@ def DVASection13ServiceCompliant
   f.serviceInPrescribedManner
 
 inductive DVASection13SharedResidenceDocumentGroup
-  | documentsForRespondentUnderSection5Or6
-  | documentsForComplainantUnderSection5Or6
+  | documentsUnderSection5_3aOr5_4Or6_5a
+  | documentsUnderSection5_7cOr6_5b
   deriving DecidableEq, Repr
 
 structure DVASection13SharedResidencePersonalServiceFacts where
@@ -209,8 +209,8 @@ structure DVASection13SharedResidencePersonalServiceFacts where
   recipientPersonallyServed : Prop
 
 /-- Section 13(1)(b): where the parties share a residence, the specified
-s 5/s 6 documents are served by hand on the respondent or complainant
-personally according to the statutory document group. -/
+s 5(3)(a), 5(4), 6(5)(a) documents are served by hand on the respondent
+personally; s 5(7)(c), 6(5)(b) documents are served by hand on the complainant. -/
 def DVASection13SharedResidencePersonalServiceCompliant
     (f : DVASection13SharedResidencePersonalServiceFacts) : Prop :=
   DVASection13ServiceActorQualifies f.serviceActorFacts ∧
@@ -352,6 +352,55 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
       documentGroup := .documentsForRespondentUnderSection5Or6
       recipientIdentity := 21
       serviceEffectedByHand := True
+      recipientPersonallyServed := True } := by
+  simp [DVASection13SharedResidencePersonalServiceCompliant,
+    DVASection13ServiceActorQualifies,clerk713Fixture,
+    DVASection1ClerkOfCourtQualifies]
+
+
+example : DVASection13SharedResidencePersonalServiceCompliant
+    { serviceActorFacts :=
+        { route := .clerk
+          actorIdentity := 12
+          clerkFacts := some (clerk713Fixture 12) }
+      complainantIdentity := 21
+      respondentIdentity := 22
+      complainantAndRespondentShareSameResidence := True
+      documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
+      recipientIdentity := 22
+      serviceEffectedByHand := True
+      recipientPersonallyServed := True } := by
+  simp [DVASection13SharedResidencePersonalServiceCompliant,
+    DVASection13ServiceActorQualifies,clerk713Fixture,
+    DVASection1ClerkOfCourtQualifies]
+
+example : DVASection13SharedResidencePersonalServiceCompliant
+    { serviceActorFacts :=
+        { route := .clerk
+          actorIdentity := 13
+          clerkFacts := some (clerk713Fixture 13) }
+      complainantIdentity := 21
+      respondentIdentity := 22
+      complainantAndRespondentShareSameResidence := True
+      documentGroup := .documentsUnderSection5_7cOr6_5b
+      recipientIdentity := 21
+      serviceEffectedByHand := True
+      recipientPersonallyServed := True } := by
+  simp [DVASection13SharedResidencePersonalServiceCompliant,
+    DVASection13ServiceActorQualifies,clerk713Fixture,
+    DVASection1ClerkOfCourtQualifies]
+
+example : ¬ DVASection13SharedResidencePersonalServiceCompliant
+    { serviceActorFacts :=
+        { route := .clerk
+          actorIdentity := 14
+          clerkFacts := some (clerk713Fixture 14) }
+      complainantIdentity := 21
+      respondentIdentity := 22
+      complainantAndRespondentShareSameResidence := True
+      documentGroup := .documentsUnderSection5_7cOr6_5b
+      recipientIdentity := 21
+      serviceEffectedByHand := False
       recipientPersonallyServed := True } := by
   simp [DVASection13SharedResidencePersonalServiceCompliant,
     DVASection13ServiceActorQualifies,clerk713Fixture,
