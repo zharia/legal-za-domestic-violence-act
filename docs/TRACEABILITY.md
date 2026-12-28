@@ -3550,3 +3550,16 @@ Full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/a
 | DVA s 13(2), retained | Regulations contemplated in s 19 must provide for State financial assistance to a complainant or respondent lacking means to pay fees for any service under the Act | `DVASection13Subsection2RequirementSatisfied` models only the statutory requirement that the regulations provide for assistance when the means condition is met; actual regulations and fee schedules remain excluded. | Positive complainant/respondent routes; negative missing regulatory provision; no-means trigger inactive. Exact-head full CI pending. |
 
 | DVA s 14, retained | Any party to proceedings under the Act may be represented by a legal representative | `DVASection14LegalRepresentationPermitted` is conditional on representation occurring; requires a DVA-proceedings party, opaque legal-representative qualification and same represented-party identity. | Positive party representation; negative non-party and identity mismatch. Exact-head full CI pending. |
+
+## Section 11–13 current formalisation links — 28 December 2026
+
+| Provision | Current active model | Boundary and regression evidence |
+|---|---|---|
+| DVA s 11(1)(a)–(b) | `DVASection11AttendanceCompliant`; party-specific support classes; court permission and interests-of-justice exclusion | Three-person cap per party; unpermitted other attendee rejected; exclusion without satisfaction rejected. Saving clause remains a preservation only. |
+| DVA s 11(2)(a) | `DVASection11IdentityPublicationCompliant` | Direct and indirect party-identifying publication are independently prohibited. |
+| DVA s 11(2)(b) | `DVASection11CourtPublicationDirectionCompliant`; `DVASection11PublicationDirectionApplies`; `DVASection11LawReportException` | Direction consumes DVA court definition and interests-of-justice condition; pre/post 14 April 2023 “further information” boundary; bona fide anonymous law report excluded from direction only. |
+| DVA s 12(1)–(3) | `DVASection12CourtHasJurisdiction`; `DVASection12BasisAllowed`; `DVASection12NoMinimumPeriodRuleApplies`; `DVASection12EnforceabilityCompliant` | Eleven current bases; study version boundary; original respondent-residence basis; complainant-only original no-minimum rule and substituted both-party rule; nationwide enforceability separate. |
+| DVA s 13(1)(a)–(c) | `DVASection13AffectedRecipientCompliant`; `DVASection13ServiceActorDefinitionLinkedQualifies`; `DVASection13AlternativeServiceOrderCompliant` | Actual recipient identity bound; peace-officer status bound to same actor; alternative service requires DVA-defined court, inability finding and specified form/manner. |
+| DVA s 13(2) | `DVASection13FinancialAssistanceSchemeCompliant`; `DVASection13ServiceFeeAssistanceCompliant` | Scheme must cover complainants and respondents without means; fee-triggered service requires State assistance. No regulations or fee schedule imported. |
+
+Source records: `source/dva-section11-attendance-publication-2026-12-28.md`; `source/dva-section12-jurisdiction-2026-12-28.md`; `source/dva-section13-service-and-fees-2026-12-28.md`.
