@@ -136,7 +136,7 @@ The s 4(2) clerk-information duty now has a typed recipient distinction. The com
 
 ## Current DVA section 4(5)–(6) increment — verification pending
 
-The s 4(5) model treats out-of-hours consideration as a permissive power and requires the application-information-based reasonable-belief/immediate-harm conditions, the same DVA-defined complainant and a qualified DVA court linked to the application. It does not add an urgent-application prerequisite. The s 4(6) model preserves optional affidavit accompaniment and requires knowledge of the matter only where an affidavit accompanies the application, bound to the same application identity. Exact-head full CI [52339973503](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339973503) pending. Source: `source/dva-section4-5-6-out-of-hours-and-affidavits-2026-12-28.md`.
+The s 4(5) model treats out-of-hours consideration as a permissive power and requires the application-information-based reasonable-belief/immediate-harm conditions, the same DVA-defined complainant and a qualified DVA court linked to the application. It does not add an urgent-application prerequisite. The s 4(6) model preserves optional affidavit accompaniment and requires knowledge of the matter only where an affidavit accompanies the application, bound to the same application identity. Initial CI [52339973503](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339973503) caught two conjunction-projection proof errors, now corrected. Corrected code head `b430d82dde19be232021bf23a805cbfd4397c193`; exact-head full CI pending. Source: `source/dva-section4-5-6-out-of-hours-and-affidavits-2026-12-28.md`.
 
 ## Execution priority
 
