@@ -163,7 +163,8 @@ example : DVASection7_3HousingPaymentPermitted s7_3Fixture := by
 
 example : ¬ DVASection7_3HousingPaymentPermitted
     { s7_3Fixture with respondentIdentity := 99 } := by
-  simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture]
+  simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture,
+    s7_1_cFixture]
 
 example : ¬ DVASection7_3HousingPaymentPermitted
     { s7_3Fixture with paymentKinds := [] } := by
@@ -175,7 +176,7 @@ example : ¬ DVASection7_3HousingPaymentPermitted
   simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture]
 
 example : DVASection7_3HousingPaymentPermitted
-    { s7_3Fixture with obligationImposed := False
+    { s7_3Fixture with obligationImposed := False,
       paymentKinds := [] } := by
   simp [DVASection7_3HousingPaymentPermitted]
 
