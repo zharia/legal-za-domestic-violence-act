@@ -265,13 +265,13 @@ def DVASection9ParagraphBWeaponCustodyCompliant
       (f.returnOrderIssued →
         (f.returnOrderMadeByCourt ∧
           f.returnConditionsDeterminedByCourt ∧
-          (if f.respondentIsOwner then
-            f.returnRecipientKind = .respondent ∧
+          (f.respondentIsOwner →
+            (f.returnRecipientKind = .respondent ∧
               f.returnRecipientIdentity =
                 f.seizureOrderFacts.respondentIdentity ∧
-              f.ownerIdentity = f.seizureOrderFacts.respondentIdentity
-           else
-            f.returnRecipientKind = .owner ∧
+              f.ownerIdentity = f.seizureOrderFacts.respondentIdentity)) ∧
+          (¬ f.respondentIsOwner →
+            (f.returnRecipientKind = .owner ∧
               f.returnRecipientIdentity = f.ownerIdentity ∧
               f.ownerIdentity ≠ f.seizureOrderFacts.respondentIdentity))) ∧
       (f.forfeitureOrderIssued →
