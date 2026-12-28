@@ -4150,6 +4150,10 @@ New Act-only consumer link: DVA s 1(1) “Minister” → s 2A(1), via `DVASecti
 
 Next: source-check remaining Minister uses in DVA ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2), excluding any external tariff/instrument content. Then continue the 52-term audit in enacted order.
 
+## Section 18B(3) disciplinary safeguard tranche — 28 December 2026
+
+Modelled the failure-triggered duty for adequate disciplinary steps and bound those steps to the same person who failed to comply with a directive. External disciplinary codes and sanctions are excluded. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI pending.
+
 ## Section 18B(2) statutory topic tranche — 28 December 2026
 
 Implemented all eight DVA-mandated minimum subject-matter categories and linked the three child-related categories to the DVA s 1 under-18 definition. This is limited to the Act's command about what directives must provide; actual directives and their contents remain outside scope. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI [52330056198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52330056198) passed; accepted.
