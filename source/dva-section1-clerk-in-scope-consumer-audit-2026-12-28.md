@@ -27,16 +27,17 @@ Only Act 116 of 1998 and provisions of amending Acts that amend it are formalise
 | s 9(4)(a) | Clerk informs station commander and National Commissioner after final order, as soon as reasonably possible | `DVASection9ClerkFinalOrderNotificationSatisfied`. |
 | s 10(3) | Clerk forwards notice to complainant and respondent if order varied or set aside | `DVASection10ClerkNoticeForwardingSatisfied`. |
 | s 13(1)(a)–(b) | Clerk is one service-agent alternative; immediate service at listed locations; shared-residence documents must be served by hand on the correct party personally | `DVASection13ServiceCompliant`, `DVASection13SharedResidencePersonalServiceCompliant`; clerk route requires same DVA-qualified clerk. |
+| s 18A(1), (3) | Directives must require clerks to comply in performing DVA functions; directives must ensure adequate disciplinary steps against a clerk who fails to comply | `DVASection18ADirectives.lean` consumes `DVASection1ClerkOfCourtQualifies` for the clerk class and binds disciplinary coverage to every DVA-defined clerk. This models the DVA's statutory command only; actual directive text and disciplinary rules remain excluded. |
 
 ## Excluded literal use
 
-- **s 18A(1), (3)–(4):** these references concern directives governing clerk functions and disciplinary content. The binding mandate excludes directives and their contents. The DVA's own s 18A issuance/submission requirements are kept separate; no clerk directive-compliance or disciplinary content is modelled.
+- **Actual s 18A directives and disciplinary rules:** excluded. The DVA's own s 18A(1), (3) statutory requirements are in scope and are modelled abstractly: the directives must require DVA-defined clerks to comply in performing Act functions, and must ensure adequate disciplinary steps against a clerk who fails to comply. No directive text, disciplinary procedure or external employment rule is imported. s 18A(2) submission and s 18A(4) amendment/withdrawal remain DVA statutory duties.
 
 No external appointment-law content, prescribed form, service regulation, directive, disciplinary rule or other instrument is imported.
 
 ## Audit conclusion and remaining acceptance work
 
-The literal clerk references in the current DVA transcription have been classified. All identified operative in-scope consumers in ss 4, 4A, 5, 6, 7(4A), 8, 9, 10 and 13 now have Act-only models or consumer bridges. Section 18A directive content is excluded. This closes the current **consumer-link inventory** for the section 1 clerk definition, subject to independent source/version reconciliation and semantic review.
+The literal clerk references in the current DVA transcription have been classified. All identified operative in-scope consumers in ss 4, 4A, 5, 6, 7(4A), 8, 9, 10, 13 and 18A now have Act-only models or consumer bridges. Actual section 18A directives and disciplinary rules are excluded; the DVA's statutory clerk-compliance and disciplinary safeguards are modelled. This closes the current **consumer-link inventory** for the section 1 clerk definition, subject to independent source/version reconciliation and semantic review.
 
 The A5 term status remains **Partial** until the enacted source hierarchy, amendment operation/effective intervals and exact operative versions are reconciled from permitted Act/amending-Act sources, and the consumer joins receive independent review. Where commencement depends on an external proclamation, the effective date remains unresolved under the scope rule.
 
