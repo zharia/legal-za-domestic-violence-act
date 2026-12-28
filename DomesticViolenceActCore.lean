@@ -2234,8 +2234,9 @@ theorem act_only_core_s4a_7_action_class_inventory :
 theorem act_only_core_s4a_8_service_must_reach_both_recipients
     (f : DVASection4A8NoticeServiceFacts)
     (h : DVASection4A8NoticeServiceCompliant f) :
-    f.noticeServedOnStationCommander ∧ f.noticeServedOnRespondent :=
-  (dva_s4a_8_notice_must_be_served_on_both_recipients f h).1,
-    (dva_s4a_8_notice_must_be_served_on_both_recipients f h).2.1
+    f.noticeServedOnStationCommander ∧ f.noticeServedOnRespondent := by
+  rcases dva_s4a_8_notice_must_be_served_on_both_recipients f h with
+    ⟨hStation,hRespondent,_⟩
+  exact ⟨hStation,hRespondent⟩
 
 end DomesticViolenceAct
