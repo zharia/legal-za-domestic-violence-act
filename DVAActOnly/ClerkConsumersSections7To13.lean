@@ -25,10 +25,11 @@ structure DVASection7_4ARecordCertificationFacts where
   recordRecordedElectronically : Prop
   transcriberIdentity : Nat
   personWhoTranscribedIdentity : Nat
-  certifiedAsTrueCopy : Prop
+  certifiedOrPurportingAsTrueCopy : Prop
 
-/-- Section 7(4A)(e): the hearing record is certified by the DVA-defined
-clerk, or, if electronically recorded, by the person who transcribed it. -/
+/-- Section 7(4A)(e): the hearing record is certified or purporting to be
+certified as a true copy by the DVA-defined clerk, or, if electronically
+recorded, by the person who transcribed it. -/
 def DVASection7_4ARecordCertificationQualifies
     (f : DVASection7_4ARecordCertificationFacts) : Prop :=
   match f.route with
@@ -37,11 +38,11 @@ def DVASection7_4ARecordCertificationQualifies
         f.clerkFacts = some clerkFacts ∧
         clerkFacts.personIdentity = f.clerkIdentity ∧
         DVASection1ClerkOfCourtQualifies clerkFacts ∧
-        f.certifiedAsTrueCopy
+        f.certifiedOrPurportingAsTrueCopy
   | .electronicTranscriber =>
       f.recordRecordedElectronically ∧
       f.transcriberIdentity = f.personWhoTranscribedIdentity ∧
-      f.certifiedAsTrueCopy
+      f.certifiedOrPurportingAsTrueCopy
 
 structure DVASection8FurtherWarrantFacts where
   clerkIdentity : Nat
