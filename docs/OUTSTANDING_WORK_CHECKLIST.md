@@ -4603,3 +4603,15 @@ Initial code head `bf321ea1418c0ee44d31163d2dde3b593493e7c5` had identity theore
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
 Initial CI [52389193754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52389193754) caught two identity-theorem projection issues, corrected in `b63520729912bd47cab48da6b2b5f234caf28e73`; exact-head full CI pending. Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`.
+
+
+## DVA s 6(2A)/(2B) notification recipient identity — verification pending
+
+- [x] Bind s 6(2A) complainant notice to the same complainant.
+- [x] Bind s 6(2A) respondent notice to the same respondent on the both-absent route only.
+- [x] Bind s 6(2B) new-date notice recipients to the same application parties.
+- [x] Preserve s 6(2B) discharge without notice.
+- [x] Add negative wrong-recipient regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code commit `ca6d7d34a86bd6b91144c9b4a1c39e923fd40bfa`; exact-head full CI pending. Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`.
