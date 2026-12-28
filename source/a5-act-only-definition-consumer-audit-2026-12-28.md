@@ -26,14 +26,14 @@ The consolidated section 1 inventory contains these 52 candidate terms. Listing 
 | 5 | close relationship | DVA relationship and related-person uses remain subject to source-first review; no external interpretive test may be imported. |
 | 6 | coercive behaviour | Typed form predicate exists; s 4/s 5 consumer composition requires DVA-only source review. |
 | 7 | communication | Typed non-electronic/electronic distinction exists in harassment; DVA consumers require source-first review. |
-| 8 | complainant | DVA definition model exists; same-person links in DVA operative provisions require source-first review; exclude Legal Aid. |
+| 8 | complainant | `DVASection1DirectComplainantQualifies` binds the same person across DVA domestic relationship and typed domestic-violence evidence; `DVASection1ComplainantEvidence.childInCare` includes an under-18 child in the care of a qualifying primary complainant without inventing separate child DV/relationship evidence. `DVASection1RespondentComplainantDefinitionLinkQualifies` composes respondent and complainant definitions, same primary person/respondent and same relationship evidence. Remaining operative consumer audit continues. CI [52219483645](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52219483645) passed.
 | 9 | controlling behaviour | Typed form predicate exists; s 4/s 5 consumer composition requires DVA-only source review. |
 | 10 | court | DVA-only consumer links exist for several provisions; complete current-text audit remains open. |
 | 11 | damage to property | Typed form predicate exists; DVA consumer composition requires source-first review. |
 | 12 | disclose by means of an electronic communications service | Three typed alternatives exist; s 5B consumer requires source-first confirmation within the Act-only corpus. |
 | 13 | Director-General | DVA definition model exists; s 18B/19A consumer identity links require source-first review. |
 | 14 | disability | DVA definition model exists; DVA consumers require source-first review; external statutory meaning remains opaque. |
-| 15 | domestic relationship | Six DVA relationship routes exist; complainant/respondent consumer links require source-first review. |
+| 15 | domestic relationship | Six DVA routes retained. Parent/parental-responsibility route now has `DVASection1ParentChildRelationshipEvidence`: same child identity for both parties, DVA child age, and each party's parent/parental-responsibility evidence. Respondent link binds the same relationship evidence and explicit same-child identity. Other route-specific consumer audit remains open. CI [52219483645](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52219483645) passed.
 | 16 | domestic violence | Sixteen-form typed umbrella exists; respondent and s 1(2)(c) typed links are integrated. |
 | 17 | economic abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
 | 18 | educator | DVA definition model exists; only DVA consumers count; external education enactments remain opaque. |
@@ -62,7 +62,7 @@ The consolidated section 1 inventory contains these 52 candidate terms. Listing 
 | 41 | related person | DVA relationship model exists; DVA consumers require source-first review. |
 | 42 | related person abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
 | 43 | residence | DVA residence model exists; DVA consumers require source-first review. |
-| 44 | respondent | DVA respondent and typed domestic-violence evidence link exist; other DVA consumers require source-first review. |
+| 44 | respondent | `DVASection1RespondentQualifies` now composes with typed domestic-violence evidence and the DVA complainant definition; parent/parental-responsibility route binds the same child and relationship evidence. Other DVA consumers require source-first review. CI [52219483645](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52219483645) passed.
 | 45 | sexual abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
 | 46 | sexual harassment | Typed form predicate exists; DVA consumer composition requires source-first review. |
 | 47 | sheriff | DVA actor model exists; DVA service consumers require source-first review. |
