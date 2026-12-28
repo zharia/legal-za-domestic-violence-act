@@ -123,6 +123,12 @@ theorem dva_s9_3_b_i_requires_Gazette_determination
     f.determinationPublishedInGazette :=
   h.2.2.1
 
+theorem dva_s9_3_b_i_binds_same_seized_weapon
+    (f : DVASection9MinisterWeaponValueReferenceFacts)
+    (h : DVASection9MinisterWeaponValueReferenceQualifies f) :
+    f.weaponFacts.weaponIdentity = f.seizedWeaponIdentity :=
+  h.2.2.2.2.1
+
 theorem dva_s9_3_b_i_preserves_court_value_opinion
     (f : DVASection9MinisterWeaponValueReferenceFacts)
     (h : DVASection9MinisterWeaponValueReferenceQualifies f) :
