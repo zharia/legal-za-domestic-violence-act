@@ -4152,7 +4152,7 @@ Next: source-check remaining Minister uses in DVA ss 5B(9), 9(3)(b)(i), 18(2), 1
 
 ## Section 18B(2) statutory topic tranche — 28 December 2026
 
-Implemented all eight DVA-mandated minimum subject-matter categories and linked the three child-related categories to the DVA s 1 under-18 definition. This is limited to the Act's command about what directives must provide; actual directives and their contents remain outside scope. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI pending; do not mark accepted before the full gate.
+Implemented all eight DVA-mandated minimum subject-matter categories and linked the three child-related categories to the DVA s 1 under-18 definition. This is limited to the Act's command about what directives must provide; actual directives and their contents remain outside scope. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI [52330056198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52330056198) passed; accepted.
 
 ## A5 Minister consumer tranche — 28 December 2026
 
