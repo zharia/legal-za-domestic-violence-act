@@ -4327,3 +4327,16 @@ Initial CI [52340947188](https://github.com/zharia/legal-za-domestic-violence-ac
 - [ ] Exact-head full CI acceptance.
 
 Initial CI [52341654319](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341654319) caught a conditional-duty projection error, now corrected. Code commit `b93c7e1ac3cde9ae74f0daebc8580ffaaae99084`; exact-head CI [52341921383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341921383) passed, including executable model inventory. Source: `source/dva-section4-7-b-clerk-submission-application-link-2026-12-28.md`.
+
+
+## DVA section 4(7)(a) capture lifecycle — verification pending
+
+- [x] Bind captured application to the same s 4(1)(b) application identity.
+- [x] Capture each supporting affidavit and preserve s 4(6) deponent knowledge.
+- [x] Represent other prescribed-information identities without importing prescribed content.
+- [x] Require one DVA-defined clerk and one DVA-qualified repository across the set.
+- [x] Correlate the source inventories with captured identities and reject duplicate identities.
+- [x] Add positive, duplicate-identity and repository-mismatch regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Integrated code head `d944b35071f702f36e0c479d276d561647c7c6ec`. Source: `source/dva-section4-7-a-capture-lifecycle-2026-12-28.md`.
