@@ -194,6 +194,34 @@ private def respondentLinkChildExposure
             mode := .seeDomesticViolence
             intentionallyCaused := True } } }
 
+private def respondentLinkCoerciveBehaviour
+    (complainant : Nat) : DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := complainant
+    form := .coerciveBehaviour
+    evidence := .coerciveBehaviour
+      { mechanism := .compelComplainantToAbstainFromLawfulAct
+        complainantIdentity := complainant
+        complainantWasCompelledOrForced := True
+        complainantHasLawfulRightToDoAct := True } }
+
+example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+    { respondentFacts := respondentLinkThirdPartyRespondent 10 20 30
+      domesticViolenceFacts := respondentLinkCoerciveBehaviour 20 } := by
+  simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1RespondentThirdPartyRouteQualifies,
+    DVASection1ThirdPartyActorQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
+    respondentLinkThirdPartyRespondent,respondentLinkThirdParty,
+    respondentLinkRelationship,respondentLinkCoerciveBehaviour]
+
 example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     { respondentFacts := respondentLinkDirectRespondent 10 20
       domesticViolenceFacts := respondentLinkPhysicalAbuse 20 } := by
