@@ -18,6 +18,10 @@ The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
 
 Latest accepted substantive code head: `89bfbd77cca7cf9f191846a5e8f7c2c88a3b25ef`. Exact-head full CI [52299325433](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299325433) passed the full Act-only gate for section 10. Documentation-only follow-up CI [52299483060](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299483060) also passed.
 
+## Section 15 increment — verification pending
+
+The s 15 costs model is versioned across the original and substituted text. Current s 15(1) includes the relevant-conduct consideration; current s 15(2) imposes mandatory respondent costs on a final s 6 protection order across four categories, independently of s 15(1). The s 5B(7) reference remains literal. Source: `source/dva-section15-costs-2026-12-28.md`. Exact-head full CI pending.
+
 ## Section 14 increment — verification pending
 
 `DVAActOnly/Section14LegalRepresentation.lean` models the retained s 14 entitlement to representation by a legal representative. It is permissive, conditional on representation occurring, and linked to the same party identity. External professional-regulation and Legal Aid content remain excluded. Source: `source/dva-section14-legal-representation-2026-12-28.md`. Exact-head full CI pending.
