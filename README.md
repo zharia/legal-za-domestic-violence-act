@@ -34,6 +34,13 @@ Section 12 is modelled in `DVAActOnly/Section12Jurisdiction.lean`: eleven curren
 
 Attendance and publication are implemented in `DVAActOnly/Section11AttendancePublication.lean` and integrated into the Act-only core. The model preserves the separate support-person caps, court-permission and exclusion rules, the direct/indirect identity-publication prohibition, and the 14 April 2023 version boundary for the paragraph (b) direction. The bona fide law-report proviso is modelled as an exception to application of that direction, not as a condition that all directed publications must be law reports. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed. Source: `source/dva-section11-attendance-publication-2026-12-28.md`.
 
+
+### Current increment — DVA sections 18A, 19 and 19A (verification pending)
+
+Added `DVAActOnly/Section18ADirectives.lean`, `DVAActOnly/Section19Regulations.lean` and `DVAActOnly/Section19AParliamentaryDeadlines.lean`, integrated into the Act-only core. Section 18A covers Director-General issuance, Gazette publication, Minister's prior parliamentary submission, clerk-function scope and adequate disciplinary provision, including amendment/withdrawal in like manner. Section 19 preserves the discretionary regulation power and the six subject categories, with the parliamentary submission, finance-consultation and optional offence-penalty constraints. Section 19A records the 28 January 2023 12-month deadline, the 28 February 2023 failure-report deadline, instrument-specific reporting authority, the limited s 19 regulation deadline and late-submission validity preservation.
+
+Sources: `source/dva-section18a-clerk-directives-2026-12-28.md`; `source/dva-section19-regulations-2026-12-28.md`; `source/dva-section19a-parliamentary-deadlines-2026-12-28.md`.
+
 ## Active formalisation path
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
