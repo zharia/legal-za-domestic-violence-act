@@ -509,4 +509,14 @@ theorem act_only_core_s17_3_failure_inventory :
      , .failureToNotifyRespondentWithin48Hours
      ] : List Section17ECSPFailure).length = 4 := dva_s17_3_has_four_ecsp_failure_routes
 
+
+theorem act_only_core_s17_3_actor_requires_same_DVA_defined_service_provider
+    (link : Section17ECSPDefinedProviderLink)
+    (h : Section17ECSPDefinedProviderLinked link) :
+    link.providerFacts.providerIdentity =
+        link.offenceActorRoute.actorIdentity.relevantServiceProviderIdentity ∧
+      DVASection1ElectronicCommunicationsServiceProviderQualifies
+        link.providerFacts :=
+  dva_s17_3_actor_route_requires_same_DVA_defined_service_provider link h
+
 end DomesticViolenceAct
