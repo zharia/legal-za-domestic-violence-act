@@ -264,7 +264,6 @@ private def harassmentElectronicCommunicationFixture (identity : Nat) :
         serviceFacts :=
           { serviceIdentity := identity + 1000
             serviceNetworkIdentity := identity + 2000
-            networkFacts :=
             whollyConsistsOfConveyance := True
             mainlyConsistsOfConveyance := False
             conveyanceByAnyMeans := True
