@@ -57,6 +57,7 @@ import DVAActOnly.Section11AttendancePublication
 import DVAActOnly.Section12Jurisdiction
 import DVAActOnly.Section13AlternativeService
 import DVAActOnly.Section13FinancialAssistanceRequirement
+import DVAActOnly.Section14LegalRepresentation
 import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7AddressProtection
 import DVAActOnly.Section7OtherRemedies
@@ -1811,5 +1812,15 @@ theorem act_only_core_s13_2_requires_regulatory_financial_assistance_provision
     f.regulationsProvideForStateFinancialAssistance :=
   dva_s13_2_requires_financial_assistance_provision_when_party_lacks_means
     f h hLacksMeans
+
+
+theorem act_only_core_s14_party_may_be_represented_by_legal_representative
+    (f : DVASection14LegalRepresentationFacts)
+    (h : DVASection14LegalRepresentationPermitted f)
+    (hRepresentation : f.representationOccurs) :
+    f.personIsPartyToProceedings ∧
+      f.representativeQualifiesAsLegalRepresentative ∧
+      f.representativeActsForPartyIdentity = f.partyIdentity :=
+  dva_s14_representation_is_available_to_party f h hRepresentation
 
 end DomesticViolenceAct
