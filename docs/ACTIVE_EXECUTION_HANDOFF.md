@@ -2079,3 +2079,8 @@ Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-
 ## Current continuation — DVA section 4(7)(a)
 
 The Act-only core now includes `DVASection4CaptureLifecycleCompliant`, binding the same s 4(1)(b) application, supporting affidavits and opaque prescribed-information items to one DVA-defined clerk and repository. The model checks inventory correspondence, s 4(6) affidavit knowledge and cross-document identity uniqueness. Positive and negative regressions are present. Initial CI [52343606738](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52343606738) caught an omitted unfold of versioned court qualification in fixture simplification; corrected in code head `cb2a4287f54b276dccb8727ece3065dabff87a13`; exact-head full CI [52343860041](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52343860041) passed, including executable model inventory. **Accepted.** Source: `source/dva-section4-7-a-capture-lifecycle-2026-12-28.md`.
+
+
+## Current continuation — DVA section 4A(9)(b)
+
+The capture model now distinguishes the monitoring application, notice, respondent return and station-commander return, binding each to the same qualified clerk and repository and to its own identity inventory. Other prescribed information remains opaque. Positive and negative regressions are present. Exact-head CI [52344386961](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344386961) pending. Source: `source/dva-section4a-9-b-monitoring-capture-lifecycle-2026-12-28.md`.
