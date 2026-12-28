@@ -11025,3 +11025,12 @@ Source: `source/dva-section1-residence-act-only-section4a-consumer-link-2026-12-
 ## A5 continuation — damage-to-property and emotional-abuse consumer audit — 29 December 2026
 
 Reviewed the Act-only typed modules and umbrella composition for section 1 damage to property and emotional, verbal or psychological abuse. Both definitions are consumed by the section 1 domestic-violence umbrella, which checks constructor/form and complainant-identity consistency before delegating to the constituent predicate. Damage to property retains its two mechanisms and four property nexuses; actual wilful damage and threatened damage remain distinct. Emotional abuse retains the direction and mental/psychological-harm requirements; its eight inclusive illustrations are not promoted to mandatory elements. No separate provision-specific downstream consumer was identified by the repository code searches, so none was fabricated. The bounded disposition is recorded in `source/a5-act-only-definition-consumer-audit-2026-12-28.md`. A5 remains partial.
+
+
+## 29 December 2026 — section 4A(1) application-window routes (verification pending)
+
+Added `DVAActOnly/Section4AApplicationWindow.lean` and integrated it into `DomesticViolenceActCore.lean`. The former opaque application-window condition is refined into the three statutory routes: simultaneous with the s 4(1) application (same application identity); before final order/discharge where no interim order has been issued; and while an interim or final protection order is in force, subject to the prescribed form/manner condition. All routes retain the existing DVA section 1 complainant/respondent/joint-residence link.
+
+Positive route projection theorems and negative regressions cover interim-order issuance, discharge and missing prescribed form/manner. The route inventory is exposed in the executable core inventory. No prescribed instrument or external enactment is imported.
+
+Source: `source/dva-section4a-1-application-window-routes-2026-12-29.md`. Integration head `aa0bfad2a66fc149aec69a9ef8bb7d7ba921af00`; exact-head full CI pending. Not yet accepted.
