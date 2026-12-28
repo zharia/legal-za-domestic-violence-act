@@ -10834,4 +10834,4 @@ Source: `source/dva-section5-3-c-interim-order-capture-notification-link-2026-12
 
 Added `DVASection5NoInterimOrderReturnCaptureLinked`. The model binds the no-interim-order notification to the DVA-defined complainant from the s 4(1)(a) application, preserves notice of non-issue and return date, and binds capture of the return of service to the same qualified clerk. Positive and negative complainant-identity regressions are included. Prescribed form/manner and capture directives remain opaque.
 
-Source: `source/dva-section5-4-b-c-no-interim-order-return-capture-2026-12-28.md`. Corrected code head `b400b34ff9078f49e25949da97d1f9fefb18d32d`; exact-head CI pending. **Not yet accepted.**
+Source: `source/dva-section5-4-b-c-no-interim-order-return-capture-2026-12-28.md`. Initial CI [52347067480](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52347067480) caught omitted complainant-identity unfolding in both fixtures; corrected in code head `35c37e32718ba83c14a606b8876357cec8183d12`. Exact-head CI pending. **Not yet accepted.**
