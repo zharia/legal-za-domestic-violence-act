@@ -31,11 +31,16 @@ def DVASection13ServiceActorDefinitionLinkedQualifies
 by the particular document. -/
 structure DVASection13AffectedRecipientFacts where
   serviceFacts : DVASection13ServiceFacts
+  peaceOfficerFacts : Option DVASection1PeaceOfficerFacts
   servedPersonIdentity : Option Nat
 
 def DVASection13AffectedRecipientCompliant
     (f : DVASection13AffectedRecipientFacts) : Prop :=
-  DVASection13ServiceCompliant f.serviceFacts ∧
+  DVASection13ServiceActorDefinitionLinkedQualifies
+    { actorFacts := f.serviceFacts.serviceActorFacts
+      peaceOfficerFacts := f.peaceOfficerFacts } ∧
+    f.serviceFacts.serviceEffectedImmediately ∧
+    f.serviceFacts.serviceInPrescribedManner ∧
     f.servedPersonIdentity = some f.serviceFacts.personAffectedIdentity
 
 /-- The retained section 13(2) duty requires the regulation-making scheme
@@ -116,16 +121,20 @@ private def s13OrdinaryService : DVASection13ServiceFacts :=
 
 example : DVASection13AffectedRecipientCompliant
     { serviceFacts := s13OrdinaryService
+      peaceOfficerFacts := none
       servedPersonIdentity := some 21 } := by
   simp [DVASection13AffectedRecipientCompliant,
-    DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
+    DVASection13ServiceActorDefinitionLinkedQualifies,
+    DVASection13ServiceActorQualifies,
     s13OrdinaryService,s13Clerk,DVASection1ClerkOfCourtQualifies]
 
 example : ¬ DVASection13AffectedRecipientCompliant
     { serviceFacts := s13OrdinaryService
+      peaceOfficerFacts := none
       servedPersonIdentity := some 22 } := by
   simp [DVASection13AffectedRecipientCompliant,
-    DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
+    DVASection13ServiceActorDefinitionLinkedQualifies,
+    DVASection13ServiceActorQualifies,
     s13OrdinaryService,s13Clerk,DVASection1ClerkOfCourtQualifies]
 
 example : DVASection13ServiceActorDefinitionLinkedQualifies
