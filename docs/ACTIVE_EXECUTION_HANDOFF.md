@@ -1,5 +1,12 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — A5 physical abuse (29 December 2026)
+
+**Accepted:** the DVA-only physical-abuse predicate now preserves the amended definition's open “includes—” wording through `.otherIncluded`, with external characterisation explicit. The nine enumerated mechanisms remain distinct and retain their prior complainant-direction and substance-class/no-consent gates. The umbrella preserves complainant identity; positive/negative residual and mismatch regressions plus a positive s 5(2) interim-order consumer regression are included. Direct-symbol search found no separate physical-abuse-specific statutory consumer beyond the umbrella; generic consumers are s 1 complainant/respondent qualification, s 4 application qualification and ss 5–6 order evidence.
+
+The first inventory attempt found a stale theorem assuming all routes were complainant-directed; it is now scoped to the nine enumerated routes. Exact-head full CI [52412128373](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412128373) passed all stages at code head `cadafc02d9bb01cc303dafb0dc8591bf861fb412`. Source: `source/dva-section1-physical-abuse-open-includes-act-only-link-2026-12-29.md`. A5 remains partial. Next: continue the remaining section 1 typed-abuse definitions and actual consumers.
+
+
 ## Continuation update — A5 economic abuse (29 December 2026)
 
 **Accepted:** the Act-only economic-abuse predicate now preserves the non-exhaustive “includes” wording via `.otherIncluded`, with an explicit external-characterisation input rather than an invented test. The domestic-violence umbrella maps the route and preserves complainant identity; positive/negative regressions cover unsupported residual conduct and identity mismatch. A new s 5(2) regression proves the open route reaches the interim-order prima-facie evidence gateway. Direct-symbol search found no separate economic-abuse-specific statutory consumer beyond the umbrella; generic operative pathways are complainant/respondent qualification, s 4 application qualification and ss 5–6 protection-order evidence.
