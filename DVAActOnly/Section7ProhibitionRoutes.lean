@@ -386,4 +386,63 @@ example : DVASection7_1AProhibitionPermitted
       prohibitionImposed := False } := by
   simp [DVASection7_1AProhibitionPermitted]
 
+
+private def s7_1SexualHarassmentEvidence :
+    DVASection1DomesticViolenceEvidence :=
+  .sexualHarassment
+    { mechanism := .unwelcomeSexualAttention
+      respondentIdentity := 3
+      complainantIdentity := 2
+      actorIdentity := 3
+      targetIdentity := 2
+      sexualAttentionOccurred := True
+      respondentKnowsOrOughtToKnowAttentionIsUnwelcome := True }
+
+example : DVASection7_1AProhibitionPermitted
+    { context := s7_1ProhibitionContext
+      actEvidence := s7_1SexualHarassmentEvidence
+      conductMode := .committing
+      prohibitionImposed := True } := by
+  simp [DVASection7_1AProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,
+    s7_1SexualHarassmentEvidence]
+
+example : ¬ DVASection7_1AProhibitionPermitted
+    { context := { s7_1ProhibitionContext with respondentIdentity := 99 }
+      actEvidence := s7_1SexualHarassmentEvidence
+      conductMode := .committing
+      prohibitionImposed := True } := by
+  simp [DVASection7_1AProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,
+    s7_1SexualHarassmentEvidence]
+
+example : ¬ DVASection7_1BProhibitionPermitted
+    { context := s7_1ProhibitionContext
+      actEvidence := s7_1SexualHarassmentEvidence
+      helperIdentity := 4
+      respondentEnlistedHelper := True
+      helperIntendedToCommitAct := True
+      prohibitionImposed := True } := by
+  simp [DVASection7_1BProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,
+    s7_1SexualHarassmentEvidence]
+
 end DomesticViolenceAct
