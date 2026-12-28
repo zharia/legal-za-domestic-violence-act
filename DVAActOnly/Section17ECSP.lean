@@ -233,7 +233,11 @@ private def s17ProviderOffenceFacts (actor : Section17ECSPActor) :
       { informationFurnishedToCourt := False
         informationFurnishedToCourtAtHour := 0
         respondentNotifiedAtHour := none
+        respondentIdentity := 0
+        electronicCommunicationRecipientIdentity := 0
         electronicCommunicationUsed := False
+        electronicCommunicationFacts := none
+        electronicCommunicationDisclosedToRespondent := False
         informationProvidedToRespondent := False
         directionReferenceNumberIncluded := False
         issuingCourtAddressIncluded := False } }
