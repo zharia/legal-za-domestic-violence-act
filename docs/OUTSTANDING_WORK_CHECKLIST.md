@@ -4740,7 +4740,7 @@ Source: `source/dva-section4a-1-application-window-routes-2026-12-29.md`.
 
 - [x] s 4A(1): three application-window routes formalised, integrated and exact-head CI accepted (run 52408473640).
 - [x] s 4A(3): optional affidavit packet, same-application identity and affiant-knowledge condition formalised and integrated.
-- [ ] s 4A(3) exact-head CI for the current integration.
+- [x] s 4A(3) exact-head full CI passed (run 52408613171).
 - [ ] s 4A(5) prompt consideration/additional evidence and record inclusion.
 - [ ] s 4A(6) notice threshold/discretionary issuance continuity.
 - [ ] s 4A(7) notice terms, assignment, period/conditions and conditional execution powers.
