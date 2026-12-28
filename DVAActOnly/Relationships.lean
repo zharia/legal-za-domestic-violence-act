@@ -28,15 +28,32 @@ def dvaSection1DomesticRelationshipRoutes :
   , .engagedDatingCustomaryOrActualOrPerceivedIntimate
   , .closeRelationshipAndSharedResidence ]
 
+/-- The five labelled criteria in the DVA definition. Paragraph (b)
+is one criterion: each person's dependence on, and commitment to, the other. -/
+inductive DVASection1CloseRelationshipCriterion
+  | degreeOfTrust
+  | dependenceAndCommitment
+  | lengthOfRelationship
+  | frequencyOfContact
+  | degreeOfIntimacy
+  deriving DecidableEq, Repr
+
+def dvaSection1CloseRelationshipCriteria :
+    List DVASection1CloseRelationshipCriterion :=
+  [ .degreeOfTrust
+  , .dependenceAndCommitment
+  , .lengthOfRelationship
+  , .frequencyOfContact
+  , .degreeOfIntimacy ]
+
+theorem dva_s1_close_relationship_has_five_criteria :
+    dvaSection1CloseRelationshipCriteria.length = 5 := by decide
+
 structure DVASection1CloseRelationshipAssessment where
   complainantIdentity : Nat
   respondentIdentity : Nat
-  trustFactorConsidered : Prop
-  dependenceFactorConsidered : Prop
-  commitmentFactorConsidered : Prop
-  durationFactorConsidered : Prop
-  frequencyOfContactFactorConsidered : Prop
-  intimacyFactorConsidered : Prop
+  evidenceForCriterion : DVASection1CloseRelationshipCriterion → Prop
+  criteriaConsidered : List DVASection1CloseRelationshipCriterion
   courtDeterminesCloseRelationship : Prop
 
 def DVASection1CloseRelationshipAssessmentConcernsParties
@@ -45,15 +62,22 @@ def DVASection1CloseRelationshipAssessmentConcernsParties
   f.complainantIdentity = complainant ∧
     f.respondentIdentity = respondent
 
+/-- Provisional interpretation under U-083: at least one listed
+criterion informs the court's assessment, and the court reaches the stated
+evaluative conclusion. The Act's terminal “or” is preserved in the five-item
+criterion inventory. Whether “with regard to” requires broader collective
+consideration remains reserved for legal review. Evidence is recorded
+separately and is not converted into a cumulative positive-evidence test. -/
 def DVASection1CloseRelationshipAssessmentValid
     (f : DVASection1CloseRelationshipAssessment) : Prop :=
-  f.trustFactorConsidered ∧
-    f.dependenceFactorConsidered ∧
-    f.commitmentFactorConsidered ∧
-    f.durationFactorConsidered ∧
-    f.frequencyOfContactFactorConsidered ∧
-    f.intimacyFactorConsidered ∧
+  f.criteriaConsidered ≠ [] ∧
     f.courtDeterminesCloseRelationship
+
+theorem dva_s1_close_relationship_requires_nonempty_criteria_and_court_evaluation
+    (f : DVASection1CloseRelationshipAssessment)
+    (h : DVASection1CloseRelationshipAssessmentValid f) :
+    f.criteriaConsidered ≠ [] ∧ f.courtDeterminesCloseRelationship :=
+  h
 
 structure DVASection1DomesticRelationshipEvidence where
   complainantIdentity : Nat
@@ -200,12 +224,9 @@ example : DVASection1DomesticRelationshipEstablished
       closeRelationshipAssessment := some {
         complainantIdentity := 1
         respondentIdentity := 2
-        trustFactorConsidered := True
-        dependenceFactorConsidered := True
-        commitmentFactorConsidered := True
-        durationFactorConsidered := True
-        frequencyOfContactFactorConsidered := True
-        intimacyFactorConsidered := True
+        evidenceForCriterion := fun criterion =>
+          criterion = .degreeOfTrust
+        criteriaConsidered := [.degreeOfTrust]
         courtDeterminesCloseRelationship := True }
       sharedOrFormerlySharedResidence := True } := by
   simp [DVASection1DomesticRelationshipEstablished,
@@ -224,12 +245,9 @@ example : ¬ DVASection1DomesticRelationshipEstablished
       closeRelationshipAssessment := some {
         complainantIdentity := 9
         respondentIdentity := 2
-        trustFactorConsidered := True
-        dependenceFactorConsidered := True
-        commitmentFactorConsidered := True
-        durationFactorConsidered := True
-        frequencyOfContactFactorConsidered := True
-        intimacyFactorConsidered := True
+        evidenceForCriterion := fun criterion =>
+          criterion = .degreeOfTrust
+        criteriaConsidered := [.degreeOfTrust]
         courtDeterminesCloseRelationship := True }
       sharedOrFormerlySharedResidence := True } := by
   simp [DVASection1DomesticRelationshipEstablished,
@@ -244,16 +262,30 @@ example : DVASection1RelatedPersonEstablished
       closeRelationshipAssessment := some {
         complainantIdentity := 1
         respondentIdentity := 2
-        trustFactorConsidered := True
-        dependenceFactorConsidered := True
-        commitmentFactorConsidered := True
-        durationFactorConsidered := True
-        frequencyOfContactFactorConsidered := True
-        intimacyFactorConsidered := True
+        evidenceForCriterion := fun criterion =>
+          criterion = .degreeOfTrust
+        criteriaConsidered := [.degreeOfTrust]
         courtDeterminesCloseRelationship := True } } := by
   simp [DVASection1RelatedPersonEstablished,
     DVASection1CloseRelationshipAssessmentValid,
     DVASection1CloseRelationshipAssessmentConcernsParties]
+
+
+example : ¬ DVASection1CloseRelationshipAssessmentValid
+    { complainantIdentity := 1
+      respondentIdentity := 2
+      evidenceForCriterion := fun _ => False
+      criteriaConsidered := []
+      courtDeterminesCloseRelationship := True } := by
+  simp [DVASection1CloseRelationshipAssessmentValid]
+
+example : DVASection1CloseRelationshipAssessmentValid
+    { complainantIdentity := 1
+      respondentIdentity := 2
+      evidenceForCriterion := fun _ => False
+      criteriaConsidered := [.dependenceAndCommitment]
+      courtDeterminesCloseRelationship := True } := by
+  simp [DVASection1CloseRelationshipAssessmentValid]
 
 
 
