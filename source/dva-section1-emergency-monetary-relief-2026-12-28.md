@@ -31,7 +31,7 @@ Added `DVAActOnly/EmergencyMonetaryRelief.lean`, integrated into the Act-only co
 
 The child beneficiary route is now exposed by `dva_s1_emergency_maintenance_child_beneficiary_requires_under_18` in `DVAActOnly/EmergencyMonetaryRelief.lean`. Given a qualifying maintenance item whose beneficiary class is `.child`, the theorem proves the matching protected-person evidence is `.child age` and that `age < 18`. A negative regression rejects age 18. This is the DVA section 1 child definition applied to the section 1 emergency-maintenance beneficiary limb; no external child-law test is added.
 
-Code head `24e26ebb8318645753d3db2a08ee452ec505e110`; exact-head CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) is queued. Acceptance pending.
+The first proof attempt at `24e26ebb8318645753d3db2a08ee452ec505e110` failed on constructor-case equality reduction (CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232)). The proof was corrected at `8147b92f70e75cf57fd56e28ead60650d8365ca7`; exact-head full CI [52225648242](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225648242) passed.
 
 ## Scope boundary
 
