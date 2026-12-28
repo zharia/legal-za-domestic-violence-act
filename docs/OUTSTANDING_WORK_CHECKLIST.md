@@ -4702,7 +4702,7 @@ Module `DVAActOnly/Section1DomesticRelationshipResidenceLink.lean`; core integra
 - [x] Preserve the two conjunctive s 4A(6) reasonable-grounds requirements and sworn/affirmed/additional-evidence basis.
 - [x] Keep notice issuance discretionary and delegated material outside scope.
 - [x] Exact-head full CI acceptance, including executable model inventory.
-- [ ] Full section 4A lifecycle formalisation remains a separate outstanding task.
+- [x] Full section 4A Act-only lifecycle formalisation completed 29 December 2026; see `source/section-4a-exact-gazette-collation.md` coverage map.
 
 Module `DVAActOnly/Section4AResidenceDefinitionLink.lean`; core integration `e7200c392a70f6792e27c4b82d6535a619ec1b04`; exact-head full CI [52402835079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402835079) passed. Source: `source/dva-section1-residence-act-only-section4a-consumer-link-2026-12-29.md`.
 
@@ -4731,7 +4731,8 @@ Audit record: `source/a5-act-only-definition-consumer-audit-2026-12-28.md`. The 
 - [x] Retain the DVA s 1 complainant/respondent/joint-residence link.
 - [x] Add route projection theorems and negative regressions.
 - [ ] Obtain exact-head full CI for the integrated code and all documentation commits.
-- [ ] Continue the remaining s 4A lifecycle and the wider A5 source/version audit.
+- [x] Complete the remaining s 4A lifecycle.
+- [ ] Continue the wider A5 source/version audit.
 
 Source: `source/dva-section4a-1-application-window-routes-2026-12-29.md`.
 
@@ -4741,14 +4742,14 @@ Source: `source/dva-section4a-1-application-window-routes-2026-12-29.md`.
 - [x] s 4A(1): three application-window routes formalised, integrated and exact-head CI accepted (run 52408473640).
 - [x] s 4A(3): optional affidavit packet, same-application identity and affiant-knowledge condition formalised and integrated.
 - [x] s 4A(3) exact-head full CI passed (run 52408613171).
-- [ ] s 4A(5) prompt consideration/additional evidence and record inclusion.
-- [ ] s 4A(6) notice threshold/discretionary issuance continuity.
-- [ ] s 4A(7) notice terms, assignment, period/conditions and conditional execution powers.
-- [ ] s 4A(8) service/confidential annexure.
-- [ ] s 4A(9)(a) notification and certified-copy lifecycle; reconcile existing (b) capture.
-- [ ] s 4A(10) execution and same-member continuity.
-- [ ] s 4A(11) expiry report and submitter/delegation evidence.
-- [ ] s 4A(12) National Commissioner / Director-General consultation duty.
+- [x] s 4A(5) prompt consideration/additional evidence and record inclusion.
+- [x] s 4A(6) notice threshold/discretionary issuance continuity.
+- [x] s 4A(7) notice terms, assignment, period/conditions and conditional execution powers.
+- [x] s 4A(8) service/confidential annexure.
+- [x] s 4A(9)(a) notification and certified-copy lifecycle; reconcile existing (b) capture.
+- [x] s 4A(10) execution and same-member continuity.
+- [x] s 4A(11) expiry report and submitter/delegation evidence.
+- [x] s 4A(12) National Commissioner / Director-General consultation duty.
 
 Sources: `source/dva-section4a-1-application-window-routes-2026-12-29.md`; `source/dva-section4a-3-supporting-affidavits-2026-12-29.md`.
 
@@ -4799,7 +4800,7 @@ Source: `source/dva-section4a-7-monitoring-directions-2026-12-29.md`.
 - [x] Preserve prescribed manner as an opaque DVA condition.
 - [x] Prohibit disclosure of an attached Annexure to the respondent.
 - [x] Require an Annexure when electronic-contact direction is selected.
-- [ ] Obtain exact-head full CI for s 4A(7)–(8) integration.
+- [x] Exact-head full CI passed for s 4A(7)–(8) integration (run 52410339226).
 
 Source: `source/dva-section4a-8-notice-service-2026-12-29.md`.
 
@@ -4838,6 +4839,15 @@ Source: `source/dva-section4a-11-expiry-report-2026-12-29.md`.
 - [x] Bind consultation to the DVA s 1 Director-General office.
 - [x] Make issuance conditional on instructions being necessary, and purpose-bound to giving effect to s 4A.
 - [x] Preserve the express s 18(3) cross-reference and instruction identity continuity.
-- [ ] Exact-head full CI is queued (run 52410819727); await all stages.
+- [x] Exact-head full CI passed (run 52410819727).
 
 Source: `source/dva-section4a-12-national-instructions-2026-12-29.md`.
+
+
+## Section 4A lifecycle milestone — 29 December 2026
+
+**The Act-only formalisation of all twelve subsections of DVA s 4A is complete at the current statutory layer.** The complete map is recorded in `source/section-4a-exact-gazette-collation.md` and the subsection-specific source notes. It composes the existing (2), (4) and (9) filing/processing/capture/notification links with the new explicit models for (1), (3), (5)–(8), (10)–(12).
+
+The final s 4A(12) code head `21f66db9aa26bb9edf65544e6cba0ed3e8203389` passed exact-head full CI [52410819727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410819727): whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. This head included all preceding section 4A code modules and core integrations. The final full documentation-head workflow remains to be checked after this roll-up.
+
+This closes only the bounded Act-only s 4A lifecycle layer. It does not close B5's broader section 4 forms/instrument audit, A5's 52-term section 1 definition-consumer audit, Act-wide source/version reconciliation or independent legal review. Next primary work target: resume A5 from the remaining section 1 typed-abuse definitions and their actual Act-only consumers; keep source/version reconciliation open.
