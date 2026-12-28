@@ -25,4 +25,4 @@ The model retains the prescribed form/manner as opaque and imports no external l
 
 ## Verification
 
-Code commit: `5f5aaec410be858457dbba280f3e24aac1603e0f`. Exact-head full CI [52344823812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344823812) was in progress at the time of this note. Acceptance is pending full Lean build and executable model inventory.
+Code commit: `5f5aaec410be858457dbba280f3e24aac1603e0f`. Exact-head full CI [52344823812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344823812) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
