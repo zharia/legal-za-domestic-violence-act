@@ -295,4 +295,132 @@ example : ¬ DVASection18AuthorisationValid
       writtenDesignationByDPP := False } := by
   simp [DVASection18AuthorisationValid]
 
+
+private def s18Section17ProtectedFixture : DVASection18ProtectedProsecutionFacts :=
+  { offenceClass := .contraventionOfSection17_1_a
+    complainantIdentity := 1
+    offenceAgainstPersonInDomesticRelationship := False
+    aggravating := s18NoAggravators }
+
+private def s18WeaponThreatProtectedFixture : DVASection18ProtectedProsecutionFacts :=
+  { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
+    complainantIdentity := 1
+    offenceAgainstPersonInDomesticRelationship := True
+    aggravating := { s18NoAggravators with
+      complainantThreatenedWithWeapon := True
+      weaponThreatEvidence := some {
+        weaponIdentity := 78
+        weaponClass := .otherObject
+        likelyToInflictGrievousBodilyHarmIfUsedToCommitAssault := True } } }
+
+example : DVASection18ProtectedProsecutionQualifies
+    { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
+      complainantIdentity := 1
+      offenceAgainstPersonInDomesticRelationship := True
+      aggravating := { s18NoAggravators with
+        relatedPersonThreatenedWithWeapon := some {
+          complainantIdentity := 1
+          relatedPersonIdentity := 2
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none }
+        weaponThreatEvidence := some {
+          weaponIdentity := 79
+          weaponClass := .otherObject
+          likelyToInflictDangerousWoundIfUsedToCommitAssault := True } } } := by
+  simp [DVASection18ProtectedProsecutionQualifies,
+    DVASection18RelatedPersonTargetsQualified,
+    DVASection18WeaponThreatDefinitionLinked,
+    DVASection18WeaponThreatEvidenceQualified,
+    DVASection18AggravatingFactsHasFeature,
+    DVASection1RelatedPersonEstablished,
+    DVASection1WeaponQualifies,s18NoAggravators]
+
+example : ¬ DVASection18ProtectedProsecutionQualifies
+    { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
+      complainantIdentity := 1
+      offenceAgainstPersonInDomesticRelationship := True
+      aggravating := { s18NoAggravators with
+        relatedPersonThreatenedWithWeapon := some {
+          complainantIdentity := 9
+          relatedPersonIdentity := 2
+          familyMemberOfComplainant := True
+          memberOfComplainantHousehold := False
+          closeRelationshipAssessment := none }
+        weaponThreatEvidence := some {
+          weaponIdentity := 79
+          weaponClass := .otherObject
+          likelyToInflictDangerousWoundIfUsedToCommitAssault := True } } } := by
+  simp [DVASection18ProtectedProsecutionQualifies,
+    DVASection18RelatedPersonTargetsQualified,
+    DVASection18WeaponThreatDefinitionLinked,
+    DVASection18WeaponThreatEvidenceQualified,
+    DVASection18AggravatingFactsHasFeature,
+    DVASection1RelatedPersonEstablished,
+    DVASection1WeaponQualifies,s18NoAggravators]
+
+/-- U-096 witness: under the broad reading, the s 17(1)(a) protected route
+requires authorisation for refusal; under the narrow weapon-threat-only
+reading, it does not. The model preserves this unresolved difference. -/
+example : ¬ DVASection18DecisionPermittedBroad
+    s18Section17ProtectedFixture .refuseToInstituteProsecution none := by
+  simp [DVASection18DecisionPermittedBroad,
+    DVASection18ActionProhibited,
+    DVASection18ProtectedProsecutionQualifies,
+    s18Section17ProtectedFixture,s18NoAggravators]
+
+example : DVASection18DecisionPermittedWeaponThreatOnly
+    s18Section17ProtectedFixture .refuseToInstituteProsecution none := by
+  simp [DVASection18DecisionPermittedWeaponThreatOnly,
+    DVASection18WeaponThreatBranchQualifies,
+    s18Section17ProtectedFixture,s18NoAggravators]
+
+example : ¬ DVASection18DecisionPermittedBroad
+    s18WeaponThreatProtectedFixture .refuseToInstituteProsecution none := by
+  simp [DVASection18DecisionPermittedBroad,
+    DVASection18ActionProhibited,
+    DVASection18ProtectedProsecutionQualifies,
+    s18WeaponThreatProtectedFixture,s18NoAggravators,
+    DVASection18RelatedPersonTargetsQualified,
+    DVASection18WeaponThreatDefinitionLinked,
+    DVASection18WeaponThreatEvidenceQualified,
+    DVASection18AggravatingFactsHasFeature,
+    DVASection1WeaponQualifies]
+
+example : ¬ DVASection18DecisionPermittedWeaponThreatOnly
+    s18WeaponThreatProtectedFixture .refuseToInstituteProsecution none := by
+  simp [DVASection18DecisionPermittedWeaponThreatOnly,
+    DVASection18WeaponThreatBranchQualifies,
+    s18WeaponThreatProtectedFixture,s18NoAggravators,
+    DVASection18RelatedPersonTargetsQualified,
+    DVASection18WeaponThreatDefinitionLinked,
+    DVASection18WeaponThreatEvidenceQualified,
+    DVASection1WeaponQualifies]
+
+example : DVASection18AuthorisationIdentityLinkedValid
+    { authorisation := {
+        office := .directorOfPublicProsecutions
+        generalOrSpecificCaseAuthority := True
+        writtenDesignationByDPP := False }
+      prosecutorIdentity := 3
+      dppIdentity := 3
+      designatedSeniorIdentity := 0
+      designationDPPIdentity := 0
+      designationSeniorIdentity := 0 } := by
+  simp [DVASection18AuthorisationIdentityLinkedValid,
+    DVASection18AuthorisationValid]
+
+example : ¬ DVASection18AuthorisationIdentityLinkedValid
+    { authorisation := {
+        office := .directorOfPublicProsecutions
+        generalOrSpecificCaseAuthority := True
+        writtenDesignationByDPP := False }
+      prosecutorIdentity := 3
+      dppIdentity := 4
+      designatedSeniorIdentity := 0
+      designationDPPIdentity := 0
+      designationSeniorIdentity := 0 } := by
+  simp [DVASection18AuthorisationIdentityLinkedValid,
+    DVASection18AuthorisationValid]
+
 end DomesticViolenceAct
