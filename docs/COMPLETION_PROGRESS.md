@@ -11097,4 +11097,11 @@ The s 4A(8) service module now compiles in the full model inventory. The subsequ
 
 Added `DVAActOnly/Section4A11ExpiryReport.lean` and integrated it into `DomesticViolenceActCore.lean`. The report is bound to the same s 4A(7) notice and period; expiry, prescribed report information, filing with a DVA-qualified clerk, filing at expiry and prescribed manner are required. The submitter is the same station commander or that commander's delegate; the delegate route requires delegation by that commander. No written-delegation requirement or external qualification is invented.
 
-Source: `source/dva-section4a-11-expiry-report-2026-12-29.md`. Integration head `00e9c5b99758ac55d789b1e3062e4a2cbf829795`; exact-head full CI pending.
+Source: `source/dva-section4a-11-expiry-report-2026-12-29.md`. The section 4A(11) module passed exact-head full CI [52410493364](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410493364), including executable model inventory, at code head `00e9c5b99758ac55d789b1e3062e4a2cbf829795`. Accepted.
+
+
+## 29 December 2026 — section 4A(12) National Instructions duty (verification pending)
+
+Added `DVAActOnly/Section4A12NationalInstructions.lean` and integrated it into `DomesticViolenceActCore.lean`. The model binds the issuer to the National Commissioner identity and consultation to the DVA section 1-defined Director-General office. Where instructions are necessary, the Commissioner must consult the Director-General and issue instructions for giving effect to s 4A, expressly under the s 18(3) cross-reference. Any issued instruction is identity-linked to its s 18(3) issuance record. If instructions are not necessary, the conditional duty does not invent an issuance event. Instruction contents remain opaque.
+
+Source: `source/dva-section4a-12-national-instructions-2026-12-29.md`. Integration head pending; exact-head full CI pending.
