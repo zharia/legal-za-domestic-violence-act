@@ -323,6 +323,19 @@ theorem act_only_core_s5b9_tariff_prescription_requires_all_categories
       category ∈ f.prescribedCategories :=
   h.2.2.2
 
+theorem act_only_core_s5b10_payment_order_requires_concluded_inquiry
+    (f : DVASection5BCostPaymentOrderFacts)
+    (h : DVASection5BCostPaymentOrderQualifies f) :
+    f.inquiryFacts.courtHoldsInquiry ∧ f.inquiryConcluded :=
+  dva_s5b10_c_payment_order_requires_concluded_inquiry f h
+
+theorem act_only_core_s5b10_state_payment_order_requires_section15_and_resources
+    (f : DVASection5BCostPaymentOrderFacts)
+    (h : DVASection5BCostPaymentOrderQualifies f)
+    (hState : f.stateDirectedToPayCosts) :
+    f.subjectToSection15 ∧ f.withinAvailableResources :=
+  dva_s5b10_c_state_payment_is_subject_to_section15_and_resources f h hState
+
 theorem act_only_core_s5b10_complainant_cost_liability_requires_all_categories
     (f : DVASection5BCostLiabilityFacts)
     (h : DVASection5BCostLiabilityQualifies f) :
