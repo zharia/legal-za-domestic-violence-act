@@ -39,3 +39,7 @@ Section 5B(9)(b) and s 5B(10)(a) refer to information under s 5B(7); s 5B(9)(c) 
 Positive and negative regressions cover complete/incomplete register particulars, provider change notification and undue delay, Director-General availability to all courts, the three tariff categories, Gazette notice, Minister qualification, complainant cost liability, means inquiry and State-payment resource conditions.
 
 **Verification:** the standalone module and regressions passed exact-head full CI [run 52281871483](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281871483); the core integration passed exact-head full CI [run 52281924997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281924997), including the executable model inventory.
+
+## Remaining precision item
+
+The current s 5B(10)(c) predicate captures the State-payment alternative and its literal s 15 / available-resources conditions. It does not yet fully model the broader discretionary payment-order wording (“such order as the court deems fit”) or bind the order event to the conclusion of the inquiry. Those are retained as explicit outstanding refinements rather than treated as closed by the State-payment branch.
