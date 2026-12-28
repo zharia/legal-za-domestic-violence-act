@@ -94,6 +94,7 @@ structure DVASection5BRespondentNotificationFacts where
   informationFurnishedToCourtAtHour : Nat
   respondentNotifiedAtHour : Option Nat
   respondentIdentity : Nat
+  notificationProviderFacts : DVASection1ElectronicCommunicationsServiceProviderFacts
   electronicCommunicationRecipientIdentity : Nat
   electronicCommunicationUsed : Prop
   electronicCommunicationFacts : Option DVASection1ElectronicCommunicationFacts
@@ -120,7 +121,9 @@ def DVASection5BRespondentNotificationDutySatisfied
     f.informationProvidedToRespondent ∧
     f.directionReferenceNumberIncluded ∧
     f.issuingCourtAddressIncluded ∧
-    DVASection5BRespondentNotificationElectronicCommunicationQualifies f
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies f ∧
+    DVASection1ElectronicCommunicationsServiceProviderQualifies
+      f.notificationProviderFacts
 
 def DVASection5BRespondentNotificationFailure
     (f : DVASection5BRespondentNotificationFacts) : Prop :=
@@ -153,7 +156,23 @@ theorem dva_s5b_notification_compliance_requires_typed_electronic_communication
     (f : DVASection5BRespondentNotificationFacts)
     (h : DVASection5BRespondentNotificationDutySatisfied f) :
     DVASection5BRespondentNotificationElectronicCommunicationQualifies f :=
-  h.2.2.2.2.2.2
+  h.2.2.2.2.2.2.1
+
+private def s5bRespondentNotificationProviderFixture :
+    DVASection1ElectronicCommunicationsServiceProviderFacts :=
+  { providerIdentity := 1510
+    providerKind := .entity
+    authorisationRoute := .licensed
+    licensedUnderChapter3ToProvideService := True
+    exemptedFromChapter3LicensingToProvideService := False
+    serviceFacts :=
+      { serviceIdentity := 1501
+        whollyConsistsOfConveyance := True
+        mainlyConsistsOfConveyance := False
+        conveyanceByAnyMeans := True
+        conveysElectronicCommunication := True
+        overElectronicCommunicationNetwork := True
+        isBroadcastingServiceUnderReferencedDefinition := False } }
 
 private def s5bRespondentNotificationCommunicationFixture :
     DVASection1ElectronicCommunicationFacts :=
@@ -217,6 +236,7 @@ example :
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := some 149
         respondentIdentity := 20
+        notificationProviderFacts := s5bRespondentNotificationProviderFixture
         electronicCommunicationRecipientIdentity := 20
         electronicCommunicationUsed := True
         electronicCommunicationFacts := some s5bRespondentNotificationCommunicationFixture
@@ -230,7 +250,8 @@ example :
     s5bRespondentNotificationCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies]
 
 
 example :
@@ -268,6 +289,7 @@ example :
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := some 148
         respondentIdentity := 20
+        notificationProviderFacts := s5bRespondentNotificationProviderFixture
         electronicCommunicationRecipientIdentity := 20
         electronicCommunicationUsed := True
         electronicCommunicationFacts := some s5bRespondentNotificationCommunicationFixture
@@ -280,7 +302,8 @@ example :
     s5bRespondentNotificationCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies]
 
 
 example :
@@ -289,6 +312,7 @@ example :
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := some 148
         respondentIdentity := 20
+        notificationProviderFacts := s5bRespondentNotificationProviderFixture
         electronicCommunicationRecipientIdentity := 20
         electronicCommunicationUsed := True
         electronicCommunicationFacts := none
@@ -317,6 +341,7 @@ example :
     s5bRespondentNotificationCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies]
 
 end DomesticViolenceAct
