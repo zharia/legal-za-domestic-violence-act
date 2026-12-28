@@ -218,4 +218,144 @@ example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
     DVASection1CaptureQualifies,
     s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
 
+
+/-!
+# DVA section 6(7): final-order effect and duration linked to service lifecycle
+
+The final order's effective time is linked to the same original order and
+respondent service record in subsection (5). The statutory duration rule is
+modelled as remaining in force exactly until set-aside. The DVA's express
+cross-reference to sections 5C(3)(c) and 7(7)(b) remains a DVA-internal
+qualification and is not replaced by external content.
+-/
+
+structure DVASection6FinalOrderEffectLifecycleFacts where
+  captureLifecycle : DVASection6FinalOrderCaptureLifecycleFacts
+  effectFacts : DVASection6FinalOrderEffectFacts
+  effectOrderIdentity : Nat
+  servedOrderIdentity : Nat
+  respondentIdentity : Nat
+  serviceRespondentIdentity : Nat
+  respondentServiceTime : Nat
+
+def DVASection6FinalOrderEffectLifecycleCompliant
+    (f : DVASection6FinalOrderEffectLifecycleFacts) : Prop :=
+  DVASection6FinalOrderCaptureLifecycleCompliant f.captureLifecycle ∧
+  DVASection6FinalOrderEffectQualifies f.effectFacts ∧
+  f.effectFacts.finalProtectionOrderIssued =
+    f.captureLifecycle.serviceFacts.finalProtectionOrderIssued ∧
+  f.effectFacts.existenceAndContentServedOnRespondent =
+    f.captureLifecycle.serviceFacts.originalOrderServedOnRespondent ∧
+  f.effectOrderIdentity = f.captureLifecycle.finalOrderIdentity ∧
+  f.servedOrderIdentity = f.effectOrderIdentity ∧
+  f.serviceRespondentIdentity = f.respondentIdentity ∧
+  f.respondentServiceTime = f.effectFacts.serviceTime
+
+theorem dva_s6_7_effect_is_bound_to_same_served_final_order_and_respondent
+    (f : DVASection6FinalOrderEffectLifecycleFacts)
+    (h : DVASection6FinalOrderEffectLifecycleCompliant f) :
+    f.effectOrderIdentity = f.captureLifecycle.finalOrderIdentity ∧
+    f.servedOrderIdentity = f.effectOrderIdentity ∧
+    f.serviceRespondentIdentity = f.respondentIdentity ∧
+    f.respondentServiceTime = f.effectFacts.serviceTime := by
+  simp_all [DVASection6FinalOrderEffectLifecycleCompliant]
+
+theorem dva_s6_7_appeal_does_not_suspend_execution_in_linked_lifecycle
+    (f : DVASection6FinalOrderEffectLifecycleFacts)
+    (h : DVASection6FinalOrderEffectLifecycleCompliant f)
+    (hAppeal : f.effectFacts.appealNoted) :
+    ¬ f.effectFacts.executionAutomaticallySuspendedUponAppeal :=
+  dva_s6_7_appeal_does_not_automatically_suspend_execution
+    f.effectFacts h.2.1 hAppeal
+
+private def s6FinalOrderEffectLifecycleFixture :
+    DVASection6FinalOrderEffectLifecycleFacts :=
+  { captureLifecycle := s6FinalOrderCaptureLifecycleFixture
+    effectFacts := {
+      finalProtectionOrderIssued := True
+      subjectToSection5C3cAndSection7_7b := True
+      existenceAndContentServedOnRespondent := True
+      serviceTime := 100
+      effectiveFromTime := 100
+      orderSetAside := False
+      orderRemainsInForce := True
+      appealNoted := True
+      executionAutomaticallySuspendedUponAppeal := False }
+    effectOrderIdentity := 1000
+    servedOrderIdentity := 1000
+    respondentIdentity := 20
+    serviceRespondentIdentity := 20
+    respondentServiceTime := 100 }
+
+example : DVASection6FinalOrderEffectLifecycleCompliant
+    s6FinalOrderEffectLifecycleFixture := by
+  simp [DVASection6FinalOrderEffectLifecycleCompliant,
+    DVASection6FinalOrderCaptureLifecycleCompliant,
+    DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6PoliceForwardingDutySatisfied,
+    DVASection6RepositoryCaptureDutySatisfied,
+    DVASection6FinalOrderEffectQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1CaptureQualifies,
+    s6FinalOrderEffectLifecycleFixture,
+    s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
+example : ¬ DVASection6FinalOrderEffectLifecycleCompliant
+    { s6FinalOrderEffectLifecycleFixture with
+      servedOrderIdentity := 1001 } := by
+  simp [DVASection6FinalOrderEffectLifecycleCompliant,
+    DVASection6FinalOrderCaptureLifecycleCompliant,
+    DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6PoliceForwardingDutySatisfied,
+    DVASection6RepositoryCaptureDutySatisfied,
+    DVASection6FinalOrderEffectQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1CaptureQualifies,
+    s6FinalOrderEffectLifecycleFixture,
+    s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
+example : DVASection6FinalOrderEffectLifecycleCompliant
+    { s6FinalOrderEffectLifecycleFixture with
+      effectFacts := {
+        s6FinalOrderEffectLifecycleFixture.effectFacts with
+        orderSetAside := True
+        orderRemainsInForce := False }
+      } := by
+  simp [DVASection6FinalOrderEffectLifecycleCompliant,
+    DVASection6FinalOrderCaptureLifecycleCompliant,
+    DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6PoliceForwardingDutySatisfied,
+    DVASection6RepositoryCaptureDutySatisfied,
+    DVASection6FinalOrderEffectQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1CaptureQualifies,
+    s6FinalOrderEffectLifecycleFixture,
+    s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
+example : ¬ DVASection6FinalOrderEffectLifecycleCompliant
+    { s6FinalOrderEffectLifecycleFixture with
+      effectFacts := {
+        s6FinalOrderEffectLifecycleFixture.effectFacts with
+        orderSetAside := True
+        orderRemainsInForce := True }
+      } := by
+  simp [DVASection6FinalOrderEffectLifecycleCompliant,
+    DVASection6FinalOrderCaptureLifecycleCompliant,
+    DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6PoliceForwardingDutySatisfied,
+    DVASection6RepositoryCaptureDutySatisfied,
+    DVASection6FinalOrderEffectQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1CaptureQualifies,
+    s6FinalOrderEffectLifecycleFixture,
+    s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
 end DomesticViolenceAct
