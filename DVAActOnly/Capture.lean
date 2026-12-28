@@ -73,6 +73,7 @@ example : ¬ DVASection1CaptureQualifies
         repositoryIdentity := 10
         establishedInTermsOfDVASection6A := True
         establishedForDomesticViolenceProtectionOrders := True }
+      storedRepositoryIdentity := 10
       documentStoredInRepository := True
       mannerProvidedForInDVASection6A3iDirective := False
       formatProvidedForInDVASection6A3iDirective := True } := by
@@ -86,6 +87,20 @@ example : ¬ DVASection1CaptureQualifies
         establishedInTermsOfDVASection6A := True
         establishedForDomesticViolenceProtectionOrders := False }
       storedRepositoryIdentity := 10
+      documentStoredInRepository := True
+      mannerProvidedForInDVASection6A3iDirective := True
+      formatProvidedForInDVASection6A3iDirective := True } := by
+  simp [DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies]
+
+
+example : ¬ DVASection1CaptureQualifies
+    { documentIdentity := 4
+      repositoryFacts := {
+        repositoryIdentity := 10
+        establishedInTermsOfDVASection6A := True
+        establishedForDomesticViolenceProtectionOrders := True }
+      storedRepositoryIdentity := 11
       documentStoredInRepository := True
       mannerProvidedForInDVASection6A3iDirective := True
       formatProvidedForInDVASection6A3iDirective := True } := by
