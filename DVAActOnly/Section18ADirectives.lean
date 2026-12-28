@@ -76,7 +76,7 @@ theorem dva_s18a_submission_must_precede_effect_and_include_disciplinary_provisi
       (∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
         f.disciplinaryStepsAdequateForClerk clerkFacts) := by
   rcases h hCommencement hEvent with
-    ⟨_, _, _, _, _, hSubmitted, hBefore, hDiscipline⟩
+    ⟨_, _, _, _, _, _, hSubmitted, hBefore, hDiscipline⟩
   exact ⟨hSubmitted,hBefore,hDiscipline⟩
 
 theorem dva_s18a_disciplinary_steps_cover_every_DVA_defined_clerk
@@ -87,7 +87,7 @@ theorem dva_s18a_disciplinary_steps_cover_every_DVA_defined_clerk
     ∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
       f.disciplinaryStepsAdequateForClerk clerkFacts := by
   rcases h hCommencement hEvent with
-    ⟨_, _, _, _, _, _, _, hDiscipline⟩
+    ⟨_, _, _, _, _, _, _, _, hDiscipline⟩
   exact hDiscipline
 
 private def s18AMinister : DVASection1MinisterFacts :=
@@ -138,12 +138,6 @@ example : ¬ DVASection18ADirectiveEventCompliant
 example : ¬ DVASection18ADirectiveEventCompliant
     { s18AIssuance with
       disciplinaryStepsAdequateForClerk := fun _ => False } := by
-  simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
-    s18AMinister,DVASection1MinisterQualifies]
-
-example : ¬ DVASection18ADirectiveEventCompliant
-    { s18AIssuance with
-      disciplinaryStepsAdequateForClerk := fun _ => False } := by
   intro h
   have hCoverage :=
     dva_s18a_disciplinary_steps_cover_every_DVA_defined_clerk
@@ -167,7 +161,7 @@ example : DVASection18ADirectiveEventCompliant
       directivesPublishedInGazette := False
       ministerSubmittedDirectivesToParliament := False
       submissionBeforeDirectivesTakeEffect := False
-      directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance := False } := by
+      disciplinaryStepsAdequateForClerk := fun _ => False } := by
   simp [DVASection18ADirectiveEventCompliant,s18AIssuance]
 
 end DomesticViolenceAct
