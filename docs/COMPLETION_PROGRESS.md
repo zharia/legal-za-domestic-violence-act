@@ -10768,3 +10768,12 @@ Source: `source/dva-section4-1-a-complainant-application-2026-12-28.md`. Code co
 Added `DVASection4ClerkInformationRecipientEvidence` and `DVASection4ClerkInformationComplainantLinked` in `DVAActOnly/Section4Applications.lean`. The s 4(2) clerk information duty has two distinct recipient classes: the complainant and the person applying under s 4(3). Only the complainant branch consumes the s 1 complainant definition and binds the actual complainant identity; the s 4(3) applicant branch is not incorrectly required to qualify as a complainant. Positive child-in-care, negative identity mismatch and positive subsection (3) applicant regressions are included.
 
 Source: `source/dva-section4-2-complainant-clerk-information-link-2026-12-28.md`. Code commit `480ca984762de9a23cf127bfe0e9c8b3b878b6c9`; Initial CI [52339220745](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339220745) exposed two dependent-elimination proof errors; the proofs were corrected with explicit recipient-branch cases. Exact-head full CI [52339532083](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339532083) passed at code head `c888b93f986b5b2cc67381bdc59b8bed49a34876`, including executable model inventory. **Accepted.**
+
+
+## DVA sections 4(5)–(6) — out-of-hours consideration and supporting affidavits — 28 December 2026
+
+Added `DVASection4OutsideHoursConsiderationAvailable` for the court's permissive power to consider an application outside ordinary hours or on a non-ordinary court day. The predicate consumes the DVA-defined court and complainant, binds the same application/court and requires the statutory information-in-application, reasonable-belief and immediate-harm conditions. It does not add an "urgent application" prerequisite not stated in s 4(5); the urgent direct-submission route remains distinct under s 4(1)(b)(ii).
+
+Added `DVASection4SupportingAffidavitMayAccompany` and `DVASection4SupportingAffidavitApplicationLinked` for s 4(6). The model preserves permissive accompaniment: no affidavit is mandatory, but an affidavit that accompanies the application must be from a person with knowledge of the matter and is linked to the same application identity.
+
+Source: `source/dva-section4-5-6-out-of-hours-and-affidavits-2026-12-28.md`. Code commit `9e658a48e18ef7dccbe22a251dc06b0ba4107896`; exact-head full CI [52339973503](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339973503) pending. **Not yet accepted.**
