@@ -61,9 +61,9 @@ No external property, housing, tenancy, mortgage, family or financial law is imp
 
 ## Verification
 
-Implementation commit: `121085239aa8ed170a6c37a11e4044cdbeca1d1c`.  
+Implementation commits: `121085239aa8ed170a6c37a11e4044cdbeca1d1c`, `4d2536752770596a97dbea9d715763cca0c69b80`.  
 Core integration commit: `75a287dae8fffca0ed04f49963eedfb89ee0d6d0`.  
-Exact-head full CI: pending. Acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+The first integrated run [52289891408](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289891408) found an insufficiently unfolded negative respondent-mismatch fixture and a malformed record update in the no-obligation boundary example. Both regressions were corrected. Exact-head full CI for code head `4d2536752770596a97dbea9d715763cca0c69b80` is pending in run [52290032324](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52290032324); acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Primary sources
 
