@@ -71,14 +71,19 @@ theorem dva_s4_7_a_captures_application_and_all_supporting_affidavits
       ∃ capture ∈ f.supportingAffidavitCaptures,
         capture.documentIdentity = affidavit.affidavitIdentity ∧
         DVASection1CaptureConsumerLinked capture) := by
+  rcases h with ⟨_,_,_,hApplicationCapture,_,hAffidavits,hAffidavitMap,
+    hAffidavitCaptures,_,_,_,_⟩
   constructor
-  · exact h.2.2.2.1
+  · exact hApplicationCapture
   · intro affidavit hAffidavit
-    have hMap := h.2.2.2.2.2.2.1
-    have hMember := List.mem_map.mpr ⟨affidavit, hAffidavit, rfl⟩
-    rw [← hMap] at hMember
-    rcases List.mem_map.mp hMember with ⟨capture, hCapture, hIdentity⟩
-    exact ⟨capture, hCapture, hIdentity, (h.2.2.2.2.2.2.2.1 capture hCapture).2.1⟩
+    have hMember :
+        affidavit.affidavitIdentity ∈
+          f.supportingAffidavitCaptures.map (fun c => c.documentIdentity) := by
+      rw [hAffidavitMap]
+      exact List.mem_map.mpr ⟨affidavit,hAffidavit,rfl⟩
+    rcases List.mem_map.mp hMember with ⟨capture,hCapture,hIdentity⟩
+    exact ⟨capture,hCapture,hIdentity,
+      (hAffidavitCaptures capture hCapture).2.1⟩
 
 theorem dva_s4_7_a_requires_same_clerk_and_repository_for_every_capture
     (f : DVASection4CaptureLifecycleFacts)
@@ -88,16 +93,19 @@ theorem dva_s4_7_a_requires_same_clerk_and_repository_for_every_capture
       DVASection4CaptureUsesSameClerkAndRepository f capture) ∧
     (∀ capture ∈ f.otherPrescribedInformationCaptures,
       DVASection4CaptureUsesSameClerkAndRepository f capture) := by
-  exact ⟨h.2.2.2.2.1,
-    h.2.2.2.2.2.2.2.2.2.1,
-    h.2.2.2.2.2.2.2.2.2.2.2.1⟩
+  rcases h with ⟨_,_,_,_,hApplicationSame,_,_,hAffidavitCaptures,
+    _,hOtherCaptures,_,_⟩
+  exact ⟨hApplicationSame,
+    fun capture hCapture => (hAffidavitCaptures capture hCapture).2.2,
+    fun capture hCapture => (hOtherCaptures capture hCapture).2.2⟩
 
 theorem dva_s4_7_a_document_identities_are_disjoint
     (f : DVASection4CaptureLifecycleFacts)
     (h : DVASection4CaptureLifecycleCompliant f) :
     (f.lodgementLink.applicationIdentity ::
       (f.supportingAffidavits.map (fun a => a.affidavitIdentity) ++
-        f.otherPrescribedInformationIdentities)).Nodup :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2
+        f.otherPrescribedInformationIdentities)).Nodup := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hNodup⟩
+  exact hNodup
 
 end DomesticViolenceAct
