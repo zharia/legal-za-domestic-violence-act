@@ -74,7 +74,7 @@ Added `originatingIdentityNumberCommunicationIdentity` and `complainantDestinati
 
 Detailed update: [section 1 → section 5B origin identity join](source/section-1-electronic-disclosure-section-5b-infrastructure-link-2026-12-25.md).
 
-**Verification:** the origin-number join passed exact-head full CI [52277138358](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277138358), with its core projection passing [52277262855](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277262855). The additional destination-number-to-communication join and its core projection were added in `3dccc4e` and `ad0adc3`; exact-head CI is pending.
+**Verification:** the origin-number join passed exact-head full CI [52277138358](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277138358), with its core projection passing [52277262855](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277262855). The destination-number-to-communication join and its core projection passed exact-head full CI [52279780464](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279780464) and [52279797184](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279797184).
 
 ### Latest execution increment — section 1 electronic disclosure integration audit (28 December 2026)
 
