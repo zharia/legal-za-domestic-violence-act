@@ -1,5 +1,14 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (section 4A lifecycle)
+
+**Accepted:** s 4A(1) application-window model in `DVAActOnly/Section4AApplicationWindow.lean`, integrated into the DVA-only core. Three routes are explicit: simultaneous s 4(1) filing with same-application identity; pre-final filing only where no interim order has issued and the matter is not finalised/discharged; and filing while an interim/final order is in force subject to prescribed form/manner. Existing DVA complainant/respondent/joint-residence qualification remains mandatory. Positive projections and negative regressions passed exact-head full CI [52408473640](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52408473640) at `aa0bfad2a66fc149aec69a9ef8bb7d7ba921af00`. Source: `source/dva-section4a-1-application-window-routes-2026-12-29.md`.
+
+**In progress:** s 4A(3) optional supporting affidavits in `DVAActOnly/Section4ASupportingAffidavits.lean`, integrated at `d79da127c14866d40e2ba072687117d77c343534`. No affidavit is mandatory; accompanying affidavits must concern the same application and be made by a person with knowledge of the matter. Empty-packet positive and no-knowledge/application-mismatch negative regressions are included. Exact-head full CI [52408613171](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52408613171) is running; not yet accepted. Source: `source/dva-section4a-3-supporting-affidavits-2026-12-29.md`.
+
+Next statutory target: s 4A(5) prompt court consideration, additional evidence and record inclusion; then continue in enacted order. Keep the existing external-law and prescribed-instrument exclusions.
+
+
 ## Continuation update — 29 December 2026
 
 The exact-head push workflow for documentation head `2bb516f3179c2b7099e71d3cdf0aab174b0b21c2` passed (run [52403905118](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52403905118)). A new Act-only section 4A(1) application-window model has since been added in `DVAActOnly/Section4AApplicationWindow.lean` and integrated into `DomesticViolenceActCore.lean` at `aa0bfad2a66fc149aec69a9ef8bb7d7ba921af00`. It distinguishes simultaneous s 4(1) filing, pre-final filing only where no interim order has issued and the matter is not finalised/discharged, and filing while an interim/final order is in force with the prescribed form/manner condition. The existing DVA complainant/respondent/joint-residence link remains mandatory. Positive projections and negative regressions are included. Source: `source/dva-section4a-1-application-window-routes-2026-12-29.md`.
