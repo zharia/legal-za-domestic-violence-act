@@ -1830,7 +1830,7 @@ The link preserves s 7(4)'s independent financial-needs/resources consideration 
 
 | DVA source | Lean consumer | Source record | Verification |
 |---|---|---|---|
-| s 1(1), “child”; s 7(5)(a)–(c) | IsChild; Section7AddressProtectionDefinitionLink; Section7AddressProtectionDefinitionLinkedCompliant in Model.lean / ProtectionOrders.lean | source/section-1-child-definition-section-7-address-protection-link.md; source/section-7-exact-gazette-collation.md | Requires under-eighteen typed age and same protected-subject correlation when the child route is asserted; preserves all existing s 7(5) safeguards. Exact-head CI pending. |
+| s 1(1), “child”; s 7(5)(a)–(c) | IsChild; Section7AddressProtectionDefinitionLink; Section7AddressProtectionDefinitionLinkedCompliant in Model.lean / ProtectionOrders.lean | source/section-1-child-definition-section-7-address-protection-link.md; source/section-7-exact-gazette-collation.md | Requires under-eighteen typed age and same protected-subject correlation when the child route is asserted; preserves all existing s 7(5) safeguards. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`. |
 
 
 ### Section 1 related person → section 7(5) address-protection link
@@ -1855,7 +1855,7 @@ The close-relationship route deliberately does not require shared residence. The
 
 | DVA source | Lean consumer | Source record | Verification |
 |---|---|---|---|
-| s 1(1), "related person"; s 8(5)(a), (d) | Section8BreachSAPSMemberDefinitionLink and Section8RelatedPersonEvidenceMatchesComplainant in ProtectionOrders.lean | source/section-1-related-person-definition-section-8-breach-assessment-link.md; source/section-8-exact-gazette-collation.md | Separate typed targets for related-person risk and prior harm; same-complainant qualification; complainant-only branch retained. Exact-head CI pending. |
+| s 1(1), "related person"; s 8(5)(a), (d) | Section8BreachSAPSMemberDefinitionLink and Section8RelatedPersonEvidenceMatchesComplainant in ProtectionOrders.lean | source/section-1-related-person-definition-section-8-breach-assessment-link.md; source/section-8-exact-gazette-collation.md | Separate typed targets for related-person risk and prior harm; same-complainant qualification; complainant-only branch retained. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`. |
 
 
 ### Section 1 related person → section 1 harassment and related-person abuse
@@ -2273,7 +2273,7 @@ Implementation: `DomesticViolence/Reporting.lean`; regressions: `DomesticViolenc
 | Older person | `OlderPersonStatus.qualifiesUnderOlderPersonsAct`. | Imported qualification accepted/rejected explicitly; no DVA-specific age is fabricated. |
 | s 2A/2B consumption | Report protected class, report complainant identity and section 1 classification target must match the same qualified person. | Positive route tests and mismatched identity/class rejection. |
 
-Implemented in `DomesticViolence/Reporting.lean`; regressions in `DomesticViolence/Verification.lean`. Code head `1c9f61f235b2405c5514d305edefffa885b99163`. Exact-head CI pending. Previous increment passed workflow 51678117508.
+Implemented in `DomesticViolence/Reporting.lean`; regressions in `DomesticViolence/Verification.lean`. Code head `1c9f61f235b2405c5514d305edefffa885b99163`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`. Previous increment passed workflow 51678117508.
 
 
 **CI correction record:** workflow [51678589072](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51678589072) passed the Lean build but failed executable inventory because the new s 2B protected-complainant predicate preceded the s 2B report-definition predicate it consumes. Relocated that block after the s 2B report-definition declaration in commit `cb4c79ef1918a09642326dcbf2b3a19309a16f52`. Exact-head CI for the corrected source is pending; do not treat the earlier build as acceptance.
@@ -2297,12 +2297,12 @@ Section 3(3) assistance is now joined to the subsection (1) or (2) arrest-route 
 
 ## Section 3A — supported evidential basis for suspicion and force — 25 December 2026
 
-The section 3A entry predicate now requires a determined SAPS-member reasonable-suspicion assessment **and** a supported evidence basis. If force is used, the refusal/resistance gateway and a determined, SAPS-member-attributed necessity assessment with a supported evidence basis are required. The conditional force assessment does not apply when force is not used. Verification rejects unsupported suspicion and unsupported force-necessity bases. Implementation note: `source/section-3a-supported-evidence-gate-2026-12-25.md`. Exact-head CI pending.
+The section 3A entry predicate now requires a determined SAPS-member reasonable-suspicion assessment **and** a supported evidence basis. If force is used, the refusal/resistance gateway and a determined, SAPS-member-attributed necessity assessment with a supported evidence basis are required. The conditional force assessment does not apply when force is not used. Verification rejects unsupported suspicion and unsupported force-necessity bases. Implementation note: `source/section-3a-supported-evidence-gate-2026-12-25.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 ## Section 3A / National Instruction paragraph 10(2) — constructive divergence witnesses — 25 December 2026
 
-`NationalInstructionAudit.lean` now makes the Act-side comparison predicate reflect the current s 3A entry gateway: physical-violence offence element, SAPS-member-attributed suspicion and a supported evidence basis. Two concrete Lean witnesses separately demonstrate (1) the Instruction's broader "element of violence" wording passing without the Act's physical-violence condition, even with supported suspicion, and (2) the Instruction's member-suspicion predicate passing despite an unsupported evidence basis rejected by the Act-level model. These are counterexamples to predicate equivalence, not a legal ruling on enforceability or hierarchy. The Instruction is not imported as an amendment to the Act. Implementation note: `source/section-3a-national-instruction-divergence-2026-12-25.md`. Exact-head CI pending.
+`NationalInstructionAudit.lean` now makes the Act-side comparison predicate reflect the current s 3A entry gateway: physical-violence offence element, SAPS-member-attributed suspicion and a supported evidence basis. Two concrete Lean witnesses separately demonstrate (1) the Instruction's broader "element of violence" wording passing without the Act's physical-violence condition, even with supported suspicion, and (2) the Instruction's member-suspicion predicate passing despite an unsupported evidence basis rejected by the Act-level model. These are counterexamples to predicate equivalence, not a legal ruling on enforceability or hierarchy. The Instruction is not imported as an amendment to the Act. Implementation note: `source/section-3a-national-instruction-divergence-2026-12-25.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 **Positive-path coverage added:** Verification now exercises a compliant section 3A force-use route as well as the unsupported-basis and missing-gateway negative cases. The no-force route remains distinct and does not require a force-necessity finding. Code head `cdf4ab10f73263a8292acede78d939072057c0ba`; exact-head CI [51682001245](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51682001245) queued.
@@ -2310,12 +2310,12 @@ The section 3A entry predicate now requires a determined SAPS-member reasonable-
 
 ### DVA section 1 “court” — section 5C existing/reciprocal-order powers
 
-The section 1 court qualification is now consumed by the three s 5C functions: prior-order inquiry, same-party pending-application directions, and existing-order recording/non-contradiction or urgent override. `Section5CCourtDefinitionLink` binds each activated decision to the same application court and `IsDvaCourt`; the identity gate is conditional on the relevant s 5C event. Positive, non-Magistrates' Court, wrong-court and no-trigger regressions are in `Verification.lean`. Source: `source/section-1-court-definition-section-5c-existing-orders-link-2026-12-25.md`. Exact-head CI pending.
+The section 1 court qualification is now consumed by the three s 5C functions: prior-order inquiry, same-party pending-application directions, and existing-order recording/non-contradiction or urgent override. `Section5CCourtDefinitionLink` binds each activated decision to the same application court and `IsDvaCourt`; the identity gate is conditional on the relevant s 5C event. Positive, non-Magistrates' Court, wrong-court and no-trigger regressions are in `Verification.lean`. Source: `source/section-1-court-definition-section-5c-existing-orders-link-2026-12-25.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 ### DVA section 1 “court” — section 6 final-order decisions
 
-The s 1 “court” qualification is now consumed by the three mandatory final-order routes in s 6(1), (1A) and (4). `Section6FinalOrderCourtDefinitionLink` binds proceeding court, final-order decision-maker and qualification record to one identity satisfying `IsDvaCourt`. Separate wrappers preserve the three distinct statutory gateways. Positive and negative regressions are in `Verification.lean`. Source: `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`. Exact-head CI pending.
+The s 1 “court” qualification is now consumed by the three mandatory final-order routes in s 6(1), (1A) and (4). `Section6FinalOrderCourtDefinitionLink` binds proceeding court, final-order decision-maker and qualification record to one identity satisfying `IsDvaCourt`. Separate wrappers preserve the three distinct statutory gateways. Positive and negative regressions are in `Verification.lean`. Source: `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 **Section 6 extension:** the court-definition link also composes with the s 6(2) opposed hearing, s 6(2A) interim non-appearance route, s 6(2B) no-interim route and s 6(3)(b) protected-questioning power. Qualification is conditional on each event; s 6(5)–(6) clerk/service/capture administration remains distinct. Source note: `source/section-1-court-definition-section-6-final-order-link-2026-12-25.md`. Expanded code head `eb55176700a621422919bcd640ecc62f3cdfb0b0`; exact-head CI pending.
@@ -2323,17 +2323,17 @@ The s 1 “court” qualification is now consumed by the three mandatory final-o
 
 ### DVA section 1 “court” — section 7 prohibition and additional-condition powers
 
-`Section7CourtDefinitionLink` binds the court issuing s 7(1) prohibition terms and the activated s 7(2) additional-condition, weapon-seizure and peace-officer-accompaniment routes to one qualified DVA court. Discretionary-condition gates activate only when exercised; the existing necessity, possession, identity, actor and purpose requirements remain. Regressions cover positive and negative court qualification and non-exercise. Source: `source/section-1-court-definition-section-7-order-powers-link-2026-12-25.md`. Exact-head CI pending.
+`Section7CourtDefinitionLink` binds the court issuing s 7(1) prohibition terms and the activated s 7(2) additional-condition, weapon-seizure and peace-officer-accompaniment routes to one qualified DVA court. Discretionary-condition gates activate only when exercised; the existing necessity, possession, identity, actor and purpose requirements remain. Regressions cover positive and negative court qualification and non-exercise. Source: `source/section-1-court-definition-section-7-order-powers-link-2026-12-25.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 ### DVA section 1 “court” — section 8(1) warrant authorisation
 
-`Section8WarrantCourtDefinitionLink` joins the court issuing the underlying s 5(2)/s 6 protection order, the court making the warrant authorisation/suspension order and the section 1 qualification record. It activates only when the underlying protection order has issued; the prescribed-form and suspension conditions remain. Regressions reject non-Magistrates' and mismatched courts and preserve the no-order boundary. Source: `source/section-1-court-definition-section-8-warrant-link-2026-12-25.md`. Exact-head CI pending.
+`Section8WarrantCourtDefinitionLink` joins the court issuing the underlying s 5(2)/s 6 protection order, the court making the warrant authorisation/suspension order and the section 1 qualification record. It activates only when the underlying protection order has issued; the prescribed-form and suspension conditions remain. Regressions reject non-Magistrates' and mismatched courts and preserve the no-order boundary. Source: `source/section-1-court-definition-section-8-warrant-link-2026-12-25.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 ### DVA section 1 “court” — section 9 seizure, custody and return
 
-`Section9CourtDefinitionLink` joins the s 9(1) seizure decision, the other-weapon custody-period decision and a court-ordered return to the same qualified DVA court. Each gate activates only for the relevant decision; the firearm/other-weapon routes and existing evidence, retention, item-identity and return conditions remain separate. Source: `source/section-1-court-definition-section-9-seizure-return-link-2026-12-25.md`. Exact-head CI pending.
+`Section9CourtDefinitionLink` joins the s 9(1) seizure decision, the other-weapon custody-period decision and a court-ordered return to the same qualified DVA court. Each gate activates only for the relevant decision; the firearm/other-weapon routes and existing evidence, retention, item-identity and return conditions remain separate. Source: `source/section-1-court-definition-section-9-seizure-return-link-2026-12-25.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 ## Combined verification acceptance — 25 December 2026
@@ -2343,12 +2343,12 @@ Exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-vio
 
 ### DVA section 1 “court” — section 10(1)(a) variation/set-aside application
 
-`Section10CourtDefinitionLink` composes with the existing order/application identity link and requires the final order's court and written-notice recipient to match a qualification satisfying `IsDvaCourt`. Existing applicant and recipient identity checks remain unchanged. Regressions reject a non-Magistrates' Court and a mismatched qualification identity. Source: `source/section-1-court-definition-section-10-application-link-2026-12-25.md`. Exact-head CI pending.
+`Section10CourtDefinitionLink` composes with the existing order/application identity link and requires the final order's court and written-notice recipient to match a qualification satisfying `IsDvaCourt`. Existing applicant and recipient identity checks remain unchanged. Regressions reject a non-Magistrates' Court and a mismatched qualification identity. Source: `source/section-1-court-definition-section-10-application-link-2026-12-25.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 ### DVA section 1 “court” — section 11(1)(a) attendance decisions
 
-`Section11AttendanceCourtDefinitionLink` now requires a qualified DVA court for permission of an otherwise unlisted attendee and for an interests-of-justice exclusion. Enumerated statutory attendee classes remain independent of discretionary permission. The separate s 11(1)(b) non-derogation clause remains a preservation rule. Source: `source/section-1-court-definition-section-11-attendance-link-2026-12-25.md`. Exact-head CI pending.
+`Section11AttendanceCourtDefinitionLink` now requires a qualified DVA court for permission of an otherwise unlisted attendee and for an interests-of-justice exclusion. Enumerated statutory attendee classes remain independent of discretionary permission. The separate s 11(1)(b) non-derogation clause remains a preservation rule. Source: `source/section-1-court-definition-section-11-attendance-link-2026-12-25.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 **Section 10(1)(a) court-definition link accepted:** exact-head full CI [51684261580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51684261580) passed for code head `d60f8d202eb93dc7b07eb5c04fd47b5ce7ceb818`, including the executable model inventory. This accepts only the bounded s 10(1)(a) link.
@@ -2359,7 +2359,7 @@ Exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-vio
 
 ### DVA section 1 “respondent” — issued protection-order identity
 
-`RespondentDefinitionProtectionOrderLink` composes the respondent's existing evidence-backed relationship qualification with an actually issued interim or final protection order. It binds the order's complainant and respondent to the same relationship evidence. An application/allegation alone does not activate the defined status. Regressions reject wrong respondent, unissued order and wrong complainant. Source: `source/section-1-respondent-definition-issued-order-link-2026-12-25.md`. Exact-head CI pending.
+`RespondentDefinitionProtectionOrderLink` composes the respondent's existing evidence-backed relationship qualification with an actually issued interim or final protection order. It binds the order's complainant and respondent to the same relationship evidence. An application/allegation alone does not activate the defined status. Regressions reject wrong respondent, unissued order and wrong complainant. Source: `source/section-1-respondent-definition-issued-order-link-2026-12-25.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 ### DVA section 1 “respondent” — issued protection-order identity
@@ -2369,12 +2369,12 @@ Exact-head full CI [51683788876](https://github.com/zharia/legal-za-domestic-vio
 
 ### DVA section 1 “court” — date-versioned section 12 jurisdiction
 
-`Section12VersionedCourtDefinitionLink` composes the original/amended date-sensitive s 12 jurisdiction predicate with the section 1 DVA-court qualification and same-district requirement. It preserves the pre-14 April 2023 exclusion of study, the amended study gateway, and the alternative cause-of-action route. Source: `source/section-1-court-definition-section-12-versioned-jurisdiction-link-2026-12-25.md`. Exact-head CI pending.
+`Section12VersionedCourtDefinitionLink` composes the original/amended date-sensitive s 12 jurisdiction predicate with the section 1 DVA-court qualification and same-district requirement. It preserves the pre-14 April 2023 exclusion of study, the amended study gateway, and the alternative cause-of-action route. Source: `source/section-1-court-definition-section-12-versioned-jurisdiction-link-2026-12-25.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 ### DVA section 1 “court” — section 15(1)–(2) costs powers
 
-The discretionary s 15(1) costs route now requires a qualified DVA court only when exercised. The mandatory s 15(2) route joins the final-order court and costs-order court to the same qualification when a final order issues. Party-target identity and the four statutory cost heads remain unchanged; literal s 5B cross-reference anomalies remain open under U-076. Source: `source/section-1-court-definition-section-15-costs-link-2026-12-25.md`. Exact-head CI pending.
+The discretionary s 15(1) costs route now requires a qualified DVA court only when exercised. The mandatory s 15(2) route joins the final-order court and costs-order court to the same qualification when a final order issues. Party-target identity and the four statutory cost heads remain unchanged; literal s 5B cross-reference anomalies remain open under U-076. Source: `source/section-1-court-definition-section-15-costs-link-2026-12-25.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 Section 12 versioned court-definition composition is accepted at exact code head `8ab59e23a948434ebb5e68cfc4175fe6624cf9c4`; full build and executable inventory passed in [51685868291](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51685868291). This does not close the wider A5 audit.
@@ -2385,12 +2385,12 @@ Section 15(1)–(2) court-definition composition is accepted at exact code head 
 
 ### Section 17(1)(a) — issued section 7 order-term breach continuity
 
-`Section17Section7OrderBreachLink` now composes the s 17(1)(a) offence predicate with an issued s 7 protection order, the included order term, the same protection-order identity, the same term identity and the same respondent identity. It does not import this linkage into s 17(1)(b)–(d), determine criminal fault or resolve the proof standard. Source: `source/section-17-1-a-issued-order-term-breach-link-2026-12-25.md`. Exact-head CI pending.
+`Section17Section7OrderBreachLink` now composes the s 17(1)(a) offence predicate with an issued s 7 protection order, the included order term, the same protection-order identity, the same term identity and the same respondent identity. It does not import this linkage into s 17(1)(b)–(d), determine criminal fault or resolve the proof standard. Source: `source/section-17-1-a-issued-order-term-breach-link-2026-12-25.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 ### Section 17(1)(b)–(c) — section 11 publication and court-direction continuity
 
-`Section17IdentityPublicationLink` joins the identity-publication offence to the same section 11 publication and affected party. `Section17CourtDirectionBreachLink` joins failure to comply with a court direction to the same issued direction and qualified court, preserving the original pre-14-April-2023 “further information” scope and the substituted broader scope. The identity-publication prohibition remains distinct from discretionary direction conditions. Source: `source/section-17-1-b-c-section-11-publication-direction-links-2026-12-25.md`. Exact-head CI pending.
+`Section17IdentityPublicationLink` joins the identity-publication offence to the same section 11 publication and affected party. `Section17CourtDirectionBreachLink` joins failure to comply with a court direction to the same issued direction and qualified court, preserving the original pre-14-April-2023 “further information” scope and the substituted broader scope. The identity-publication prohibition remains distinct from discretionary direction conditions. Source: `source/section-17-1-b-c-section-11-publication-direction-links-2026-12-25.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 ### Section 17(1)(d) — section 8(4)(a) affidavit identity continuity
@@ -2446,11 +2446,11 @@ The definition parent DVA:s1-def:L182:disability is validated as one unnumbered 
 
 ## A5 disability consumers — sections 2A, 2B and 7(4) (25 December 2026)
 
-The defined disability class is now consumed by the s 2A/s 2B protected-complainant qualification and by the s 7(4) emergency-maintenance beneficiary route. Both use IsDvaDisability; child and older-person routes remain distinct. Source note: source/section-1-disability-definition-consumer-links-sections-2a-2b-and-7-4-2026-12-25.md. Exact-head CI pending. This does not establish a diagnosis or close every s 1 disability consumer.
+The defined disability class is now consumed by the s 2A/s 2B protected-complainant qualification and by the s 7(4) emergency-maintenance beneficiary route. Both use IsDvaDisability; child and older-person routes remain distinct. Source note: source/section-1-disability-definition-consumer-links-sections-2a-2b-and-7-4-2026-12-25.md. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`. This does not establish a diagnosis or close every s 1 disability consumer.
 
 ## A5 disability class — s 18B(2)(a)–(b)
 
-The s 18B(2)(a)–(b) service class for complainants with disabilities is now linked pointwise to the section 1 IsDvaDisability predicate. The link is class-level, not an individual medical assessment. Positive and negative membership regressions are included. Exact-head CI pending. The service catalogues, departmental actors, consultation, publication and operational directives remain open. Source note: source/section-1-disability-definition-section-18b-class-link-2026-12-25.md.
+The s 18B(2)(a)–(b) service class for complainants with disabilities is now linked pointwise to the section 1 IsDvaDisability predicate. The link is class-level, not an individual medical assessment. Positive and negative membership regressions are included. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`. The service catalogues, departmental actors, consultation, publication and operational directives remain open. Source note: source/section-1-disability-definition-section-18b-class-link-2026-12-25.md.
 
 The initial disability CI failed only in Verification.lean: the protected-person positive example needed IsDvaDisability unfolded, and nested DisabilityStatus record literals needed explicit separators. Both corrections are committed; the latest combined head must pass full CI before acceptance.
 
@@ -2458,11 +2458,11 @@ A second CI attempt found only parser ambiguity in nested DisabilityStatus recor
 
 The named fixture revision exposed two remaining proof simplifications that needed section1DisabilityEvidence unfolded in the s 7(4) and s 2A/s 2B examples. Both are corrected in the latest commit; exact-head CI pending.
 
-The named evidence fixture now has a dedicated theorem proving IsDvaDisability by reducing its three fields; consumer examples use that theorem rather than supplying the structure definition as a simp argument. Exact-head CI pending.
+The named evidence fixture now has a dedicated theorem proving IsDvaDisability by reducing its three fields; consumer examples use that theorem rather than supplying the structure definition as a simp argument. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
-The shared DisabilityStatus fixture and its IsDvaDisability proof now precede all test uses, correcting the unknown-identifier failure. Exact-head CI pending.
+The shared DisabilityStatus fixture and its IsDvaDisability proof now precede all test uses, correcting the unknown-identifier failure. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
-The positive consumer proof lists now apply section1DisabilityEvidenceQualifies without expanding IsDvaDisability first; negative cases retain full predicate unfolding. Exact-head CI pending.
+The positive consumer proof lists now apply section1DisabilityEvidenceQualifies without expanding IsDvaDisability first; negative cases retain full predicate unfolding. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 ## A5 disability definition consumers — sections 2A, 2B, 7(4) and 18B(2)
 
@@ -2486,7 +2486,7 @@ The next CI run showed that List.Forall over proposition-valued route fields sti
 
 ## Executable predicate correction — 25 December 2026
 
-The pinned Lean toolchain does not expose List.Forall in the imported core environment. The route-validity conjunct now uses the executable List.all Boolean fold over the two Bool evidence fields, with an explicit equality to true. This retains the intended all-routes condition and is compatible with the repository's core Lean dependency set. Exact-head CI pending.
+The pinned Lean toolchain does not expose List.Forall in the imported core environment. The route-validity conjunct now uses the executable List.all Boolean fold over the two Bool evidence fields, with an explicit equality to true. This retains the intended all-routes condition and is compatible with the repository's core Lean dependency set. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 ## Executable coverage correction — 25 December 2026
 
@@ -2498,7 +2498,7 @@ Section18BOperationalContent.directiveSetIdentity must equal Section18BJointIssu
 
 ## Proof elaboration correction — 25 December 2026
 
-The executable inventory now reduces the positive route-coverage fixture by explicit simplification rather than asking Lean to synthesize a generic Decidable instance for the full proposition. The fixed finite subject list and Boolean evidence fold are unfolded directly. The previous run had already passed the remaining route coverage regressions and operational-content simplifications; this was the sole reported failure. Exact-head CI pending.
+The executable inventory now reduces the positive route-coverage fixture by explicit simplification rather than asking Lean to synthesize a generic Decidable instance for the full proposition. The fixed finite subject list and Boolean evidence fold are unfolded directly. The previous run had already passed the remaining route coverage regressions and operational-content simplifications; this was the sole reported failure. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 ## Section 18B(2)(d) — scene-assistance route traceability (25 December 2026)
 
@@ -2506,11 +2506,11 @@ Section18BSceneAssistanceComplete requires all four responder/recipient pairs un
 
 ## Executable simplification-set completion — 25 December 2026
 
-The scene-assistance route model introduces a named finite four-pair requirement list. The operational-content and integrated-directive regression simplification sets now unfold that list wherever Section18BSceneAssistanceComplete is reduced. This ensures the positive fixture and all surrounding content tests evaluate the four combinations rather than leaving the required-list constant opaque. Exact-head CI pending.
+The scene-assistance route model introduces a named finite four-pair requirement list. The operational-content and integrated-directive regression simplification sets now unfold that list wherever Section18BSceneAssistanceComplete is reduced. This ensures the positive fixture and all surrounding content tests evaluate the four combinations rather than leaving the required-list constant opaque. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 ## Scene-assistance positive-proof correction — 25 December 2026
 
-The first scene-assistance inventory run compiled the model but left the positive four-route fixture's required-pair membership proposition opaque inside the generic List.all simplification. Added a named proof for the concrete four-route fixture that unfolds the required route list before decision, and exposed that proof to the broader operational-content regressions. The negative missing/duplicate/unspecified route cases remain independently tested. Exact-head CI pending.
+The first scene-assistance inventory run compiled the model but left the positive four-route fixture's required-pair membership proposition opaque inside the generic List.all simplification. Added a named proof for the concrete four-route fixture that unfolds the required route list before decision, and exposed that proof to the broader operational-content regressions. The negative missing/duplicate/unspecified route cases remain independently tested. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 ## Section 18B(2)(h) — risk-assessment outcome traceability (25 December 2026)
 
@@ -2526,11 +2526,11 @@ Section18BVulnerableServicesComplete requires service and protective-handling co
 
 ## Operational-content fixture migration — 25 December 2026
 
-The class-specific protective-handling refinement was applied to the earlier disability-class fixture first; the main integrated operational-content fixture still contained the former aggregate protectiveMannerForThoseComplainantsSpecified field. That remaining fixture now supplies the three class-specific protective-handling propositions. The legal predicate is unchanged from the preceding increment; this is a verification-fixture migration. Exact-head CI pending.
+The class-specific protective-handling refinement was applied to the earlier disability-class fixture first; the main integrated operational-content fixture still contained the former aggregate protectiveMannerForThoseComplainantsSpecified field. That remaining fixture now supplies the three class-specific protective-handling propositions. The legal predicate is unchanged from the preceding increment; this is a verification-fixture migration. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 ## Verification fixture declaration-order correction — 25 December 2026
 
-The first child/older-person class-link inventory attempt found that both new link fixtures referenced section18bTestOperationalContent before its declaration. Each class-link fixture now supplies its own explicit vulnerable-service record, avoiding a forward reference while retaining the same six positive class/service conditions. Exact-head CI pending.
+The first child/older-person class-link inventory attempt found that both new link fixtures referenced section18bTestOperationalContent before its declaration. Each class-link fixture now supplies its own explicit vulnerable-service record, avoiding a forward reference while retaining the same six positive class/service conditions. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 ## Section 18B(2)(c) — adult class traceability (25 December 2026)
 
@@ -2538,7 +2538,7 @@ Section18BAdultServiceClassDefinitionLinkedCompliant equates the adult service c
 
 ## Adult-class exclusion proof correction — 25 December 2026
 
-The first adult-class CI run caught an argument-order error in the theorem excluding a child from the derived adult class. The equivalence yields a proof of not-IsChild from an adult-class assumption; that negation must be applied to the child proof. The theorem now applies the two propositions in the correct order. Exact-head CI pending.
+The first adult-class CI run caught an argument-order error in the theorem excluding a child from the derived adult class. The equivalence yields a proof of not-IsChild from an adult-class assumption; that negation must be applied to the child proof. The theorem now applies the two propositions in the correct order. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 ## Section 18B(2)(e) — complaint-subject class traceability (25 December 2026)
 
@@ -3078,11 +3078,11 @@ Regulation 21 source evidence is now tied to the `Regulation21ProviderListJoin` 
 
 The Regulation 21–22 source model is at code head `9cf7a3cd5878cf4532e47bb60a83be41467d0072` following parser corrections. Verification status remains pending.
 
-Additional Regulation 21 negative coverage rejects list-version, publisher, recipient, distribution-mode and conditional change-notice mismatches. Regulation 22 negative coverage rejects application/order, amount, recipient and ledger-artifact mismatches. A positive unpaid-order case records that Form 28 alone does not establish subsequent refund payment. Exact-head CI pending.
+Additional Regulation 21 negative coverage rejects list-version, publisher, recipient, distribution-mode and conditional change-notice mismatches. Regulation 22 negative coverage rejects application/order, amount, recipient and ledger-artifact mismatches. A positive unpaid-order case records that Form 28 alone does not establish subsequent refund payment. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 s 5B extension verification now states the actual maximum of five further ordinary court days rather than an exact five-day duration. The Form 18 source fixture, Form 19/Form 22 decision fixture and cancellation-state equivalence have explicit reductions in their proofs. Exact-head verification pending at `794f74bee7ea8337c172f8fc0b835d80d8d1574b`.
 
-The extension duration proposition now preserves both statutory conditions: a positive further period no greater than five ordinary court days. The day-eight failure and source-linked cancellation-state proofs explicitly reduce the calendar-verified failure fixture. Exact-head CI pending.
+The extension duration proposition now preserves both statutory conditions: a positive further period no greater than five ordinary court days. The day-eight failure and source-linked cancellation-state proofs explicitly reduce the calendar-verified failure fixture. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 Regulation 21 source evidence now has both conditional branches: a changed-particulars notice with source provenance, and an explicit no-notice state when no particulars changed. Publication and distribution evidence remain mandatory in either case.
 
@@ -3099,13 +3099,13 @@ Regulations 21–22 source provenance accepted at code head `1caef4276d7fd221c92
 | Respondent service return | `Regulation23RespondentServiceSourceProvenanceLinked` | Original final order, respondent identity, distinct service event and return artifact. |
 | Complainant service return | `Regulation23ComplainantServiceSourceProvenanceLinked` | Certified order copy, original warrant, complainant identity, separate event and return artifact. |
 
-The Regulation 23(3)(a) original-order wording remains separate from the complainant's certified-copy wording; the source model does not collapse them into a generic service rule. Exact-head CI pending.
+The Regulation 23(3)(a) original-order wording remains separate from the complainant's certified-copy wording; the source model does not collapse them into a generic service rule. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 Regulation 23 source mismatch coverage expanded to include Form 29 route, issuing judicial officer, respondent return artifact and complainant intended recipient. Exact-head verification pending.
 
 The respondent service source proof retains the Regulation 23 respondent-absent hand-service actor restriction and now explicitly unfolds the authorised hand-service actor predicate. Verification pending.
 
-Regulation 23 source provenance accepted at `fc950244cd57a68eee5dd97296712eeeae38a53a` (CI [51857869220](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857869220)). Regulation 24 now has a party-specific Form 31/Form 32 and service-return source model; complainant and respondent service events/returns are kept distinct. Exact-head CI pending.
+Regulation 23 source provenance accepted at `fc950244cd57a68eee5dd97296712eeeae38a53a` (CI [51857869220](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51857869220)). Regulation 24 now has a party-specific Form 31/Form 32 and service-return source model; complainant and respondent service events/returns are kept distinct. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 Regulation 24 alternative-service source mapping now distinguishes Form 40 non-service return, Form 41 request, Form 42 court authorisation and immediate requester notification. Forms 40/41 are tied to ICMS/repository capture; Form 42 is tied to the court record. Exact-head verification pending.
 
@@ -3202,7 +3202,7 @@ Regulation 34 fixture/proof corrections: source suite relocated after semantic f
 Regulation 34 order/cost/means identities now have explicit source document, artifact and court-record correspondence, with negative mismatched court-record identity tests; exact-head CI pending.
 
 
-Regulations 35–37 semantic regressions added: Regulation 35 scope omissions, Regulation 36 conditional preservation of prior acts, and Regulation 37 commencement date `2023-04-14`. Exact-head CI pending.
+Regulations 35–37 semantic regressions added: Regulation 35 scope omissions, Regulation 36 conditional preservation of prior acts, and Regulation 37 commencement date `2023-04-14`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 Regulation 34 `Regulation34FinancialAssistanceSourceEvidenceLinked` accepted by exact-head full CI `51862624419`, `51862775542` and `51862823345`.
@@ -3258,7 +3258,7 @@ Regulation 21 publication/distribution provenance accepted by `51867081738` and 
 s 5B(11)(a) Form 19/Form 22 source-link negative regressions passed `51867929774`. Added identity-level coverage for refused extension, granted cancellation and refused cancellation, with application-kind/outcome mismatch rejection; exact-head CI pending.
 
 
-s 5B(11)(a) now has a source-linked Form 19/Form 22 refused-extension scenario; refusal does not activate an extended response period. Exact-head CI pending.
+s 5B(11)(a) now has a source-linked Form 19/Form 22 refused-extension scenario; refusal does not activate an extended response period. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 
 s 5B(11)(a) Form 19/Form 22 source-linked decision coverage now includes all four outcomes: extension granted/refused and cancellation granted/refused. CI pending for the latest scenario matrix.
@@ -3495,8 +3495,8 @@ Full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/a
 
 ### Section 1 “clerk of the court” — sections 4 and 4A consumer links
 
-| DVA s 1(1) “clerk of the court” → s 4(1)(b)(i)(aa)–(bb), s 4A(2) | Applications may be lodged with the clerk or electronically; s 4(1)(b)(ii) separately permits urgent direct-to-court submission outside ordinary hours/on a non-ordinary court day, subject to any court direction | `DVASection4ApplicationLodgementQualifies` and `DVASection4AMonitoringApplicationLodgementQualifies` model the clerk/electronic alternatives; s 4 urgent direct route retains urgency, timing and compliance with any court direction | Positive clerk/electronic routes; negative urgent route without statutory timing condition. Exact-head CI pending. Source: `source/dva-section1-clerk-sections4-4a-consumers-2026-12-28.md`. |
-| DVA s 1(1) “clerk of the court” → s 4(2) | If complainant or s 4(3) applicant is unrepresented, clerk informs them of DVA relief and, if respondent committed an offence, right to lay criminal complaint | `DVASection4ClerkInformationDutySatisfied` binds same qualified clerk, recipient role/identity, unrepresented trigger, conditional criminal-complaint information and opaque prescribed manner | Positive complainant notice; negative omitted criminal-complaint explanation where offence committed. Exact-head CI pending. |
-| DVA s 1(1) “clerk of the court” → s 4(7)(b) | Clerk immediately submits s 4(1)(b)(i) application and supporting affidavits to court | `DVASection4ClerkSubmissionDutySatisfied` binds same qualified clerk, immediate submission and all supporting-affidavit identities | Positive complete submission; negative delayed application / omitted affidavit. Exact-head CI pending. |
-| DVA s 1(1) “clerk of the court” → s 4A(4) | Clerk submits s 4A(2) monitoring application to court as soon as reasonably possible | `DVASection4AClerkSubmissionDutySatisfied` binds same qualified clerk and statutory timing standard | Positive timely submission; negative failure to submit as soon as reasonably possible. Exact-head CI pending. |
-| DVA s 1(1) “clerk of the court” → s 4A(9)(a)(i)–(iii) | Clerk notifies complainant of outcome; where notice issued, notifies after service/return and forwards certified copy | `DVASection4AClerkNotificationDutiesSatisfied` binds same qualified clerk and preserves the distinct outcome, service/return and notice-copy triggers; prescribed form/manner remains opaque | Positive all triggered notifications and forwarding; negative missing outcome notification. Exact-head CI pending. |
+| DVA s 1(1) “clerk of the court” → s 4(1)(b)(i)(aa)–(bb), s 4A(2) | Applications may be lodged with the clerk or electronically; s 4(1)(b)(ii) separately permits urgent direct-to-court submission outside ordinary hours/on a non-ordinary court day, subject to any court direction | `DVASection4ApplicationLodgementQualifies` and `DVASection4AMonitoringApplicationLodgementQualifies` model the clerk/electronic alternatives; s 4 urgent direct route retains urgency, timing and compliance with any court direction | Positive clerk/electronic routes; negative urgent route without statutory timing condition. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`. Source: `source/dva-section1-clerk-sections4-4a-consumers-2026-12-28.md`. |
+| DVA s 1(1) “clerk of the court” → s 4(2) | If complainant or s 4(3) applicant is unrepresented, clerk informs them of DVA relief and, if respondent committed an offence, right to lay criminal complaint | `DVASection4ClerkInformationDutySatisfied` binds same qualified clerk, recipient role/identity, unrepresented trigger, conditional criminal-complaint information and opaque prescribed manner | Positive complainant notice; negative omitted criminal-complaint explanation where offence committed. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`. |
+| DVA s 1(1) “clerk of the court” → s 4(7)(b) | Clerk immediately submits s 4(1)(b)(i) application and supporting affidavits to court | `DVASection4ClerkSubmissionDutySatisfied` binds same qualified clerk, immediate submission and all supporting-affidavit identities | Positive complete submission; negative delayed application / omitted affidavit. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`. |
+| DVA s 1(1) “clerk of the court” → s 4A(4) | Clerk submits s 4A(2) monitoring application to court as soon as reasonably possible | `DVASection4AClerkSubmissionDutySatisfied` binds same qualified clerk and statutory timing standard | Positive timely submission; negative failure to submit as soon as reasonably possible. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`. |
+| DVA s 1(1) “clerk of the court” → s 4A(9)(a)(i)–(iii) | Clerk notifies complainant of outcome; where notice issued, notifies after service/return and forwards certified copy | `DVASection4AClerkNotificationDutiesSatisfied` binds same qualified clerk and preserves the distinct outcome, service/return and notice-copy triggers; prescribed form/manner remains opaque | Positive all triggered notifications and forwarding; negative missing outcome notification. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`. |
