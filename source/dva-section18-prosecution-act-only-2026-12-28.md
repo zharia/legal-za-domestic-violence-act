@@ -35,7 +35,7 @@ The module includes:
 - weapon evidence linked to `DVASection1WeaponQualifies`;
 - refusal, withdrawal and continuation action classes;
 - DPP and written-designated senior-member authorisation alternatives;
-- same-prosecutor/DPP/senior-member identity joins; and
+- same-authorising-person/DPP/senior-member identity joins; and
 - both U-096 readings without choosing between them.
 
 The external NPA Act's office definitions, appointment regime and designation rules remain opaque. The external Firearms Control Act categories remain opaque. No external legal tests or content are imported.
