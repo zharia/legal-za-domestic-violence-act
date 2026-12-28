@@ -1,5 +1,6 @@
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.Relationships
+import DVAActOnly.ElectronicCommunication
 
 namespace DomesticViolenceAct
 
@@ -123,12 +124,12 @@ inductive DVASection1HarassmentCommunicationClass
       (medium : DVASection1CommunicationMedium)
       (usedToImpartInformationOrIdeas : Prop)
   | electronicCommunication
-      (qualifiesAsElectronicCommunicationUnderDVAReference : Prop)
+      (facts : DVASection1ElectronicCommunicationFacts)
 
 def DVASection1HarassmentCommunicationQualifies :
     DVASection1HarassmentCommunicationClass → Prop
   | .communication _ usedToImpart => usedToImpart
-  | .electronicCommunication externalQualification => externalQualification
+  | .electronicCommunication facts => DVASection1ElectronicCommunicationQualifies facts
 
 inductive DVASection1HarassmentCommunicationEvent
   | repeatedSendingOrDeliveryOfCommunication
@@ -246,6 +247,26 @@ def DVASection1HarassmentCommunicationEvidenceLinked
     f.communicationEvidence = some evidence ∧
     f.communicationEventIdentity = some evidence.identity ∧
     evidence.QualifiesFor expected
+
+private def harassmentElectronicCommunicationFixture (identity : Nat) :
+    DVASection1ElectronicCommunicationFacts :=
+  { communicationIdentity := identity
+    representationKind := .text
+    representsInformation := True
+    disclosureFacts :=
+      { communicationIdentity := identity
+        serviceFacts :=
+          { serviceIdentity := identity + 1000
+            serviceNetworkIdentity := identity + 2000
+            networkFacts :=
+              { networkIdentity := identity + 2000, route := .computerSystem }
+            whollyConsistsOfConveyance := True
+            mainlyConsistsOfConveyance := False
+            conveyanceByAnyMeans := True
+            conveysElectronicCommunication := True
+            overElectronicCommunicationNetwork := True
+            isBroadcastingServiceUnderReferencedDefinition := False }
+        route := .sentToPerson (identity + 3000) .intendedRecipient } }
 
 def DVASection1HarassmentQualifiesUnder
     (beliefScope : DVASection1HarassmentParagraphABeliefScope)
@@ -367,6 +388,19 @@ theorem dva_s1_harassment_property_interference_is_unreasonable
   simp [DVASection1HarassmentQualifies,
     DVASection1HarassmentQualifiesUnder,hRoute] at h
   exact h.2.2.2
+
+example : ¬ DVASection1HarassmentCommunicationEvidence.QualifiesFor
+    { identity := 52
+      communicationClass := .electronicCommunication
+        (harassmentElectronicCommunicationFixture 51)
+      event := .electronicDisclosureToComplainant }
+    .electronicDisclosureToComplainant := by
+  simp [DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1HarassmentQualifies
     { mechanism := .repeatedElectronicServiceContact
@@ -519,7 +553,12 @@ example : DVASection1HarassmentQualifies
     DVASection1HarassmentQualifiesUnder,
     DVASection1HarassmentComplainantTargeted,
     DVASection1HarassmentCommunicationEvidenceLinked,
-    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1HarassmentQualifies
     { mechanism := .unauthorisedAccessToCommunication
@@ -535,14 +574,24 @@ example : ¬ DVASection1HarassmentQualifies
     DVASection1HarassmentQualifiesUnder,
     DVASection1HarassmentComplainantTargeted,
     DVASection1HarassmentCommunicationEvidenceLinked,
-    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1HarassmentCommunicationEvidence.QualifiesFor
     { identity := 41
       communicationClass := .communication .text True
       event := .unauthorisedAccessToCommunication }
     .unauthorisedAccessToElectronicCommunication := by
-  simp [DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+  simp [DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1HarassmentQualifies
     { mechanism := .abusiveCommunicationToComplainant
@@ -552,7 +601,7 @@ example : DVASection1HarassmentQualifies
       communicationDisclosedToOrReceivedByComplainant := True
       communicationEvidence := some {
         identity := 51
-        communicationClass := .electronicCommunication True
+        communicationClass := .electronicCommunication (harassmentElectronicCommunicationFixture 51)
         event := .electronicDisclosureToComplainant }
       communicationEventIdentity := some 51
       disclosureEffect := some .inspiresBeliefOfHarmOrPropertyDamage } := by
@@ -560,7 +609,12 @@ example : DVASection1HarassmentQualifies
     DVASection1HarassmentQualifiesUnder,
     DVASection1HarassmentComplainantTargeted,
     DVASection1HarassmentCommunicationEvidenceLinked,
-    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1HarassmentQualifies
     { mechanism := .abusiveCommunicationMadeAvailableToAnother
@@ -578,7 +632,12 @@ example : DVASection1HarassmentQualifies
     DVASection1HarassmentQualifiesUnder,
     DVASection1HarassmentComplainantTargeted,
     DVASection1HarassmentCommunicationEvidenceLinked,
-    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1HarassmentQualifies
     { mechanism := .abusiveCommunicationMadeAvailableToAnother
@@ -596,7 +655,12 @@ example : ¬ DVASection1HarassmentQualifies
     DVASection1HarassmentQualifiesUnder,
     DVASection1HarassmentComplainantTargeted,
     DVASection1HarassmentCommunicationEvidenceLinked,
-    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 
 example : DVASection1HarassmentQualifies
@@ -643,7 +707,12 @@ example : DVASection1HarassmentQualifies
     DVASection1HarassmentQualifiesUnder,
     DVASection1HarassmentComplainantTargeted,
     DVASection1HarassmentCommunicationEvidenceLinked,
-    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1HarassmentQualifies
     { mechanism := .unauthorisedAccessToCommunication
@@ -652,14 +721,19 @@ example : DVASection1HarassmentQualifies
       target := .complainant
       communicationEvidence := some {
         identity := 81
-        communicationClass := .electronicCommunication True
+        communicationClass := .electronicCommunication (harassmentElectronicCommunicationFixture 81)
         event := .unauthorisedAccessToElectronicCommunication }
       communicationEventIdentity := some 81 } := by
   simp [DVASection1HarassmentQualifies,
     DVASection1HarassmentQualifiesUnder,
     DVASection1HarassmentComplainantTargeted,
     DVASection1HarassmentCommunicationEvidenceLinked,
-    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1HarassmentQualifies
     { mechanism := .abusiveCommunicationToComplainant
@@ -677,7 +751,12 @@ example : DVASection1HarassmentQualifies
     DVASection1HarassmentQualifiesUnder,
     DVASection1HarassmentComplainantTargeted,
     DVASection1HarassmentCommunicationEvidenceLinked,
-    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1HarassmentQualifies
     { mechanism := .abusiveCommunicationMadeAvailableToAnother
@@ -687,7 +766,7 @@ example : DVASection1HarassmentQualifies
       communicationMadeAvailableToAnotherPersonConcerningComplainant := True
       communicationEvidence := some {
         identity := 101
-        communicationClass := .electronicCommunication True
+        communicationClass := .electronicCommunication (harassmentElectronicCommunicationFixture 101)
         event := .electronicDisclosureToAnotherPerson }
       communicationEventIdentity := some 101
       disclosureEffect := some .abusiveDegradingOffensiveOrHumiliating } := by
@@ -695,7 +774,12 @@ example : DVASection1HarassmentQualifies
     DVASection1HarassmentQualifiesUnder,
     DVASection1HarassmentComplainantTargeted,
     DVASection1HarassmentCommunicationEvidenceLinked,
-    DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+    DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 
 end DomesticViolenceAct
