@@ -35,4 +35,4 @@ No external appointment rules, prescribed forms, directives, regulations, or oth
 
 ## Verification
 
-Initial implementation code: `d89543c20bb3a9b357422819c07b58dcda64b6de`; core integration: `8fb118868d93e1a4a54c235af3b4515a7246cb0d`; urgent-direct-route field clarification: `d2f0e1ebf18489895c879c15ac8ee95b078f8aa3`. Exact-head full CI is pending for the latest code head; no acceptance is claimed.
+Initial core integration CI [52226139857](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226139857) failed on nested implication projections in the s 4A notification theorem; those projections were corrected. A later CI [52226252517](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226252517) exposed stale field names in three fixtures after the urgent-route field rename; all four remaining references were updated. Corrected code head `e8b112f053eb79199923664e916e6d96ec69babc`; exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
