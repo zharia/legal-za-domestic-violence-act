@@ -12,6 +12,7 @@ import DVAActOnly.ReportingProtection
 import DVAActOnly.Section18BDirectives
 import DVAActOnly.Relationships
 import DVAActOnly.RespondentAttribution
+import DVAActOnly.RespondentParentChildRelationshipLink
 import DVAActOnly.ThirdPartyDeeming
 import DVAActOnly.ThirdPartyHarassmentRelief
 import DVAActOnly.ThisActDefinition
@@ -802,5 +803,19 @@ theorem act_only_core_s1_parental_relationship_requires_same_DVA_child
     facts.complainantChildIdentity = facts.childIdentity ∧
     facts.respondentChildIdentity = facts.childIdentity :=
   dva_s1_parent_child_relationship_requires_DVA_child_and_same_child facts h
+
+
+theorem act_only_core_s1_respondent_parent_child_link_requires_same_child_and_parties
+    (f : DVASection1RespondentParentChildRelationshipLinkFacts)
+    (h : DVASection1RespondentParentChildRelationshipLinkQualifies f) :
+    f.parentChildRelationshipFacts.childIdentity =
+        f.parentChildRelationshipFacts.complainantChildIdentity ∧
+    f.parentChildRelationshipFacts.childIdentity =
+        f.parentChildRelationshipFacts.respondentChildIdentity ∧
+    f.respondentFacts.complainantIdentity =
+        f.parentChildRelationshipFacts.relationshipFacts.complainantIdentity ∧
+    f.respondentFacts.respondentIdentity =
+        f.parentChildRelationshipFacts.relationshipFacts.respondentIdentity :=
+  dva_s1_respondent_parent_child_link_requires_same_child_and_parties f h
 
 end DomesticViolenceAct
