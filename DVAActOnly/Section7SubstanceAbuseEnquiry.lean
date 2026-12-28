@@ -1,5 +1,8 @@
 import DVAActOnly.Court
+import DVAActOnly.ClerkConsumersSections7To13
 import DVAActOnly.Section7SharedResidenceHousingPayments
+import DVAActOnly.Section7AddressProtection
+import DVAActOnly.Section7ChildSafeguards
 
 namespace DomesticViolenceAct
 
@@ -21,8 +24,10 @@ magistrate's court, jurisdiction, place, date, time and section 35 enquiry
 purpose are retained as distinct facts. -/
 structure DVASection7_4AAppearanceOrderFacts where
   protectionOrderIdentity : Nat
+  complainantIdentity : Nat
   respondentIdentity : Nat
   section6HearingIdentity : Nat
+  section6HearingRecordIdentity : Nat
   hearingCourtIdentity : Nat
   hearingCourtFacts : DVASection1CourtFacts
   evidenceAdducedAtSection6Hearing : Prop
@@ -34,6 +39,8 @@ structure DVASection7_4AAppearanceOrderFacts where
   specifiedDateIdentity : Option Nat
   specifiedTimeIdentity : Option Nat
   enquiryIsInConnectionWithExternalSection35 : Prop
+  directionIssuedUnderParagraphA : Prop
+  directionIdentity : Option Nat
   appearanceOrderIssued : Prop
 
 def DVASection7_4AAppearanceOrderCompliant
@@ -51,7 +58,8 @@ def DVASection7_4AAppearanceOrderCompliant
       f.specifiedPlaceIdentity.isSome ∧
       f.specifiedDateIdentity.isSome ∧
       f.specifiedTimeIdentity.isSome ∧
-      f.enquiryIsInConnectionWithExternalSection35)
+      f.enquiryIsInConnectionWithExternalSection35 ∧
+      (f.directionIssuedUnderParagraphA → f.directionIdentity.isSome))
 
 theorem dva_s7_4a_a_appearance_order_requires_section6_evidence_and_probability_gateway
     (f : DVASection7_4AAppearanceOrderFacts)
@@ -214,5 +222,84 @@ theorem dva_s7_4a_d_appearance_triggers_contextual_section35_application
   rcases h hAppeared with
     ⟨_, _, _, _, _, _, _, _, hS35, hRespondentDeemed, hReportDeemed⟩
   exact ⟨hS35,hRespondentDeemed,hReportDeemed⟩
+
+
+/-- The child-specific s 7(5)(c) safeguard is carried alongside the
+general s 7(5)(a)–(b) facts when the protected person is a child. -/
+structure DVASection7_4AChildAddressSafeguardFacts where
+  protectionOrderIdentity : Nat
+  facts : DVASection7ChildAddressNonDisclosureFacts
+
+/-- Section 7(4A)(e): a certified or purportedly certified copy of the
+same section 6 hearing record may be produced at the enquiry only subject
+to all applicable s 7(5) protections and any direction issued under the
+paragraph (a) appearance order. -/
+structure DVASection7_4ARecordProductionFacts where
+  appearanceOrderFacts : DVASection7_4AAppearanceOrderFacts
+  certificationFacts : DVASection7_4ARecordCertificationFacts
+  addressProtectionFacts : DVASection7_5AddressProtectionFacts
+  childAddressProtectionRequired : Prop
+  childAddressFacts : Option DVASection7_4AChildAddressSafeguardFacts
+  recordProducedAsEvidenceAtEnquiry : Prop
+  appearanceOrderDirectionIdentity : Option Nat
+  recordProductionCompliesWithAppearanceOrderDirection : Prop
+
+def DVASection7_4ARecordProductionCompliant
+    (f : DVASection7_4ARecordProductionFacts) : Prop :=
+  f.recordProducedAsEvidenceAtEnquiry →
+    (DVASection7_4AAppearanceOrderCompliant f.appearanceOrderFacts ∧
+      f.appearanceOrderFacts.appearanceOrderIssued ∧
+      f.certificationFacts.hearingIdentity =
+        f.appearanceOrderFacts.section6HearingIdentity ∧
+      f.certificationFacts.recordIdentity =
+        f.appearanceOrderFacts.section6HearingRecordIdentity ∧
+      DVASection7_4ARecordCertificationQualifies f.certificationFacts ∧
+      f.addressProtectionFacts.omissionFacts.protectedPerson.protectionOrderIdentity =
+        f.appearanceOrderFacts.protectionOrderIdentity ∧
+      f.addressProtectionFacts.omissionFacts.protectedPerson.complainantIdentity =
+        f.appearanceOrderFacts.complainantIdentity ∧
+      DVASection7_5AddressProtectionCompliant f.addressProtectionFacts ∧
+      (f.childAddressProtectionRequired →
+        ∃ childFacts,
+          f.childAddressFacts = some childFacts ∧
+          childFacts.protectionOrderIdentity =
+            f.appearanceOrderFacts.protectionOrderIdentity ∧
+          childFacts.facts.complainantIdentity =
+            f.appearanceOrderFacts.complainantIdentity ∧
+          childFacts.facts.protectedPersonIdentity =
+            f.addressProtectionFacts.omissionFacts.protectedPerson.protectedPersonIdentity ∧
+          DVASection7ChildAddressNonDisclosureCompliant childFacts.facts) ∧
+      (f.appearanceOrderFacts.directionIssuedUnderParagraphA →
+        (f.appearanceOrderDirectionIdentity =
+            f.appearanceOrderFacts.directionIdentity ∧
+          f.recordProductionCompliesWithAppearanceOrderDirection))
+
+theorem dva_s7_4a_e_record_production_requires_same_hearing_record_and_s7_5
+    (f : DVASection7_4ARecordProductionFacts)
+    (h : DVASection7_4ARecordProductionCompliant f)
+    (hProduced : f.recordProducedAsEvidenceAtEnquiry) :
+    f.certificationFacts.hearingIdentity =
+        f.appearanceOrderFacts.section6HearingIdentity ∧
+      f.certificationFacts.recordIdentity =
+        f.appearanceOrderFacts.section6HearingRecordIdentity ∧
+      DVASection7_5AddressProtectionCompliant f.addressProtectionFacts ∧
+      (f.childAddressProtectionRequired →
+        ∃ childFacts,
+          f.childAddressFacts = some childFacts ∧
+          childFacts.protectionOrderIdentity =
+            f.appearanceOrderFacts.protectionOrderIdentity ∧
+          childFacts.facts.complainantIdentity =
+            f.appearanceOrderFacts.complainantIdentity ∧
+          childFacts.facts.protectedPersonIdentity =
+            f.addressProtectionFacts.omissionFacts.protectedPerson.protectedPersonIdentity ∧
+          DVASection7ChildAddressNonDisclosureCompliant childFacts.facts) ∧
+      (f.appearanceOrderFacts.directionIssuedUnderParagraphA →
+        (f.appearanceOrderDirectionIdentity =
+            f.appearanceOrderFacts.directionIdentity ∧
+          f.recordProductionCompliesWithAppearanceOrderDirection)) := by
+  rcases h hProduced with
+    ⟨_, _, hHearing, hRecord, _, _, _, hAddressProtection,
+      hChildProtection, hDirection⟩
+  exact ⟨hHearing,hRecord,hAddressProtection,hChildProtection,hDirection⟩
 
 end DomesticViolenceAct
