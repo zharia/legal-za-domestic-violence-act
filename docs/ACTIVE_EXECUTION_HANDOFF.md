@@ -22,7 +22,7 @@ Accepted: the sixteen-form section 1 domestic-violence umbrella; typed responden
 
 ## Current increment — A5 scope correction and s 2A(1) Minister link
 
-**Current code head:** `0997639df19dcf4e36d47d57cacc4d2568f9818b`.
+**Current accepted code head:** `0e4ce947798db8012212a5af6002e004b0d4537e`.
 
 Added `DVAActOnly/Section2AMinisterDesignationLink.lean`, imported into `DomesticViolenceActCore.lean`. It composes the section 1 defined Minister with DVA s 2A(1), requiring the qualified Minister, same designating identity, Gazette-notice condition, same designated-person identity and the matching designated-under-s 2A(1) functionary evidence. Positive and negative regressions cover each boundary.
 
