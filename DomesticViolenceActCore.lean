@@ -52,6 +52,7 @@ import DVAActOnly.ChildExposure
 import DVAActOnly.UnauthorisedEntry
 import DVAActOnly.ResidualConduct
 import DVAActOnly.DomesticViolenceUmbrella
+import DVAActOnly.Complainant
 import DVAActOnly.RespondentDomesticViolenceEvidenceLink
 import DVAActOnly.Weapon
 import DVAActOnly.AmendmentChronology
@@ -782,5 +783,24 @@ theorem act_only_core_s7_6_child_contact_power_requires_same_child_and_best_inte
 theorem act_only_core_s5_1a_has_two_child_investigation_routes :
     dvaSection5ChildInvestigationRoutes.length = 2 :=
   dva_s5_1a_has_two_investigation_routes
+
+
+theorem act_only_core_s1_child_in_care_complainant_requires_under_18_and_primary_complainant
+    (facts : DVASection1ChildInCareOfComplainantFacts)
+    (h : DVASection1ComplainantQualifies (.childInCare facts)) :
+    DVASection1Child facts.childAgeInYears ∧
+    DVASection1DirectComplainantQualifies facts.primaryComplainantFacts ∧
+    facts.childInCareOfPrimaryComplainant :=
+  ⟨(dva_s1_complainant_child_in_care_requires_under_18_and_qualifying_primary_complainant facts h).1,
+   (dva_s1_complainant_child_in_care_requires_under_18_and_qualifying_primary_complainant facts h).2,
+   dva_s1_complainant_child_in_care_does_not_require_separate_DV_evidence_for_child facts h⟩
+
+theorem act_only_core_s1_parental_relationship_requires_same_DVA_child
+    (facts : DVASection1ParentChildRelationshipEvidence)
+    (h : DVASection1ParentChildDomesticRelationshipQualifies facts) :
+    DVASection1Child facts.childAgeAtRelevantRelationship ∧
+    facts.complainantChildIdentity = facts.childIdentity ∧
+    facts.respondentChildIdentity = facts.childIdentity :=
+  dva_s1_parent_child_relationship_requires_DVA_child_and_same_child facts h
 
 end DomesticViolenceAct
