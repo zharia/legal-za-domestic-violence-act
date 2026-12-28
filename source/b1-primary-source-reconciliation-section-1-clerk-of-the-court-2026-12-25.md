@@ -66,3 +66,8 @@ The existing nested source-unit register already contains the canonical parent c
 - Official Act 14/2021 PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Original Act 116/1998 PDF: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Proclamation R.117/2023: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
+
+
+## Act-only formalisation acceptance — 28 December 2026
+
+`DVAActOnly/ClerkOfCourt.lean` is integrated into `DomesticViolenceActCore` and the executable inventory. Both the clerk and expressly included assistant clerk require appointment under the DVA's referenced Magistrates' Courts Act s 13; the external appointment rule remains opaque. Exact-head full CI [52194164712](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52194164712) passed at `6e4b4d21a0edc1b846e3a224acc496e3cb9d15f8`, including the full DVA-only Lean build and executable inventory.
