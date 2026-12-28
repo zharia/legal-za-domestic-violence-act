@@ -190,7 +190,8 @@ example : DVASection12CourtHasJurisdiction
   · simp [DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
       s12ComplainantTemporaryResidence,s12Court]
   · refine ⟨.complainantTemporaryResidence, rfl, ?_⟩
-    simp [DVASection12BasisAllowed]
+    change True
+    exact True.intro
 
 example : ¬ DVASection12CourtHasJurisdiction
     { s12ComplainantTemporaryResidence with
