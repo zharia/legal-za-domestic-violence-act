@@ -223,6 +223,8 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
     { serviceDocumentIdentity := 1
       serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
+      complainantIdentity := 3
+      respondentIdentity := 2
       beneficiaryRole := .respondent
       beneficiaryIdentity := 2
       beneficiaryLacksMeansToPayFee := True } := by
