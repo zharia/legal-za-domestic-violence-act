@@ -1,0 +1,44 @@
+# DVA section 1 “child” — in-scope consumer audit — 28 December 2026
+
+## Scope and source rule
+
+This audit covers only Act 116 of 1998 and provisions of amending Acts that amend it. It classifies literal “child/children” hits in the repository current DVA text transcription. The transcription is a navigation aid; it does not replace the permitted enacted Act/amending-Act sources. Where an amendment commencement depends on a proclamation, its effective date remains unresolved because proclamations are outside scope.
+
+The DVA definition is “a person under the age of 18 years”. The model is `DVASection1Child ageInYears := ageInYears < 18`. Age 17 is within the definition; age 18 is not.
+
+## In-scope DVA consumer map
+
+| DVA provision | Use of “child” | Existing Act-only model |
+|---|---|---|
+| s 1(1), “complainant” | Includes any child in the care of a qualifying complainant | `DVASection1ComplainantEvidence.childInCare` in `DVAActOnly/Complainant.lean`; requires the child under 18 and in the primary complainant care without inventing separate relationship/DV evidence for the child. |
+| s 1(1), “domestic relationship” | Parties are parents of a child or have/had parental responsibility for that child | `DVASection1ParentChildRelationshipEvidence` in `DVAActOnly/Relationships.lean`, composed through `DVAActOnly/RespondentParentChildRelationshipLink.lean`; same child identity for both parties, DVA under-18 status, and each party parent/parental-responsibility evidence. |
+| s 1(1), “expose a child to domestic violence” | Intentional causation of a child to see, hear or experience effects of domestic violence | `DVASection1ChildExposureQualifies` in `DVAActOnly/ChildExposure.lean`, integrated into the sixteen-form domestic-violence umbrella; same child and underlying DVA event are bound. |
+| s 1(1), “emergency monetary relief” | Maintenance beneficiary may be a child in the complainant care, with respondent duty of care and pending proceedings under the named external Act | `DVASection1EmergencyMaintenanceQualifies` in `DVAActOnly/EmergencyMonetaryRelief.lean`; class/evidence match and under-18 predicate. `dva_s1_emergency_maintenance_child_beneficiary_requires_under_18` now exposes the child constructor and strict age boundary. The external maintenance proceedings remain opaque. |
+| s 2A(2) | Protected person for the functionary reporting trigger may be a child | `DVASection2AReportingTrigger` in `DVAActOnly/Section2AFunctionaryReporting.lean` consumes `DVASection1ProtectedPersonEvidence` and `DVASection1ProtectedPersonQualifies`. |
+| s 2B(1) | Person subjected to domestic violence may be a child; adult reporter route applies | `DVASection2BFailureOffence` in `DVAActOnly/Reporting.lean` consumes the same DVA protected-person evidence and qualification. |
+| s 4(3)(b)(i) | Written-consent exception where complainant is a child and court considers application in child best interests | `DVASection4ChildBestInterestsConsentException` in `DVAActOnly/Section4Applications.lean`; same complainant identity, DVA child qualification and court best-interests opinion. |
+| s 4(4) | A child may apply personally, or any person may apply on behalf of a child, without consent or assistance of parent, guardian or other person | `DVASection4ChildIndependentApplicationPermitted`; separate self/on-behalf routes and under-18 qualification. |
+| s 5(1A)(a)–(b) | Investigation may concern a child affected by/involved in proceedings | `DVASection5FamilyAdvocateInvestigationQualifies` and `DVASection5DesignatedSocialWorkerInvestigationQualifies` in `DVAActOnly/Section5ChildInvestigation.lean`; same child/court, under-18 status and route-specific DVA conditions. Named external professional qualifications remain opaque. |
+| s 7(4), via s 1 “emergency monetary relief” | Child may be maintenance beneficiary | `DVASection7EmergencyMonetaryReliefOrderMayBeMade` in `DVAActOnly/Section7EmergencyMonetaryRelief.lean` composes the defined relief item with the court order power, party identities and financial-needs/resources consideration. |
+| s 7(5)(c) | If complainant or related person is a child, physical, home and work addresses must not be disclosed until the children court inquiry is held | `DVASection7ChildAddressNonDisclosureCompliant` in `DVAActOnly/Section7ChildSafeguards.lean`; preserves the exact address list and DVA-stated inquiry event. |
+| s 7(6) | Court may refuse respondent contact with a child or order contact if satisfied it is in the child best interests | `DVASection7ChildContactPowerQualifies`; same child identity, under-18 status, court satisfaction and the two statutory outcomes. |
+
+## Excluded literal hits
+
+These occurrences are deliberately not formalised as child consumers:
+
+- **s 18B(2)(a), (b), (d):** they specify subject matter to be included in directives. The binding mandate excludes directives and directive content. The earlier topic/content model has been removed from `DVAActOnly/Section18BDirectives.lean`, `DomesticViolenceActCore.lean` and the executable inventory. The DVA own s 18B(1) issuance requirements and s 18B(4) submission-before-effect requirement remain distinct DVA duties.
+- **s 19(1)(c):** it refers to Legal Aid for a child. The binding mandate excludes Legal Aid material and this reference is not formalised as a child consumer.
+- **Preamble/long-title mention of women and children:** contextual text, not an operative use of the section 1 defined term.
+
+No Children Act, Maintenance Act, Mediation in Certain Divorce Matters Act, Legal Aid enactment, regulation, directive, procedure or external child-law test is imported.
+
+## Audit conclusion and remaining acceptance work
+
+The identified in-scope child consumers in ss 1, 2A, 2B, 4, 5 and 7 have corresponding Act-only models. This is a bounded consumer inventory based on the current DVA transcription, not proof that the entire section 1 definition-use audit or whole Act is complete.
+
+Remaining acceptance work: verify each consumer operative version/effective interval from permitted Act/amending-Act text; reconcile source hierarchy and exact text under A1/B1; inspect downstream identity joins and tests; and obtain independent legal review. Effective dates dependent on external proclamations remain unresolved. The term remains **Partial** until these controls are satisfied.
+
+## Verification state
+
+The latest code increment is `8147b92f70e75cf57fd56e28ead60650d8365ca7`, which corrects the proof script for the child-beneficiary projection after CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) exposed constructor-case equality reduction errors. Exact-head full CI for the corrected code is queued; no acceptance is claimed.
