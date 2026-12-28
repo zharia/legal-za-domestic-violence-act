@@ -21,4 +21,4 @@ The model does not require current co-occupancy: the DVA's express "formerly sha
 
 ## Verification
 
-Module commit: `84353848b90d6a6706a8436f3935896f68134ce8`. Core integration commit: `2658b9dc02505836a399df903e39d3cfa84a7658`. Exact-head full CI for the module [52402274795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402274795) passed. Exact-head core integration CI pending.
+Module commit: `84353848b90d6a6706a8436f3935896f68134ce8`. Core integration commit: `2658b9dc02505836a399df903e39d3cfa84a7658`. Exact-head full CI for the module [52402274795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402274795) and core integration [52402300853](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402300853) passed all gates, including executable model inventory. **Accepted.**
