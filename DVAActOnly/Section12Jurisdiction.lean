@@ -18,6 +18,7 @@ inductive DVASection12JurisdictionBasis
   | complainantStudy
   | complainantBusiness
   | complainantEmployment
+  | respondentResidence
   | respondentPermanentResidence
   | respondentTemporaryResidence
   | respondentStudy
@@ -44,8 +45,6 @@ structure DVASection12JurisdictionFacts where
   courtFacts : DVASection1CourtFacts
   connectingBasisMatchesCourtArea :
     DVASection12JurisdictionBasis → Prop
-  complainantResidenceDurationDays : Nat
-  respondentResidenceDurationDays : Nat
 
 /-- Study is admitted as a territorial connection only under the substituted
 s 12(1), operative from 14 April 2023. The other listed connections and the
@@ -54,6 +53,9 @@ def DVASection12BasisAllowed
     (dateYYYYMMDD : Nat) (basis : DVASection12JurisdictionBasis) : Prop :=
   match basis with
   | .complainantStudy | .respondentStudy => dateYYYYMMDD ≥ 20230414
+  | .respondentResidence => dateYYYYMMDD < 20230414
+  | .respondentPermanentResidence | .respondentTemporaryResidence =>
+      dateYYYYMMDD ≥ 20230414
   | _ => True
 
 inductive DVASection12ConnectedParty
@@ -79,8 +81,15 @@ def DVASection12CourtHasJurisdiction
     ∃ basis, f.connectingBasisMatchesCourtArea basis ∧
       DVASection12BasisAllowed f.jurisdictionDateYYYYMMDD basis
 
-theorem dva_s12_has_eleven_jurisdiction_bases :
+theorem dva_s12_has_eleven_current_jurisdiction_bases :
     dvaSection12JurisdictionBases.length = 11 := by decide
+
+def dvaSection12OriginalOnlyJurisdictionBases :
+    List DVASection12JurisdictionBasis :=
+  [.respondentResidence]
+
+theorem dva_s12_has_one_original_only_respondent_residence_basis :
+    dvaSection12OriginalOnlyJurisdictionBases.length = 1 := by decide
 
 theorem dva_s12_jurisdiction_requires_DVA_defined_court
     (f : DVASection12JurisdictionFacts)
@@ -93,19 +102,6 @@ theorem dva_s12_jurisdiction_requires_at_least_one_geographic_basis
     (h : DVASection12CourtHasJurisdiction f) :
     ∃ basis, f.connectingBasisMatchesCourtArea basis :=
   h.2
-
-/-- Changing either party's residence duration, including to zero days,
-does not change section 12 jurisdiction where a subsection (1) connecting
-factor otherwise exists. -/
-theorem dva_s12_no_specific_minimum_residence_period
-    (f : DVASection12JurisdictionFacts)
-    (h : DVASection12CourtHasJurisdiction f)
-    (complainantDays respondentDays : Nat) :
-    DVASection12CourtHasJurisdiction
-      { f with
-        complainantResidenceDurationDays := complainantDays
-        respondentResidenceDurationDays := respondentDays } := by
-  exact h
 
 /-- Section 12(3): every protection order made under the DVA is enforceable
 throughout the Republic, not merely within the issuing court's area. -/
@@ -137,15 +133,13 @@ private def s12ComplainantTemporaryResidence :
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis =>
       basis = .complainantTemporaryResidence
-    complainantResidenceDurationDays := 0
-    respondentResidenceDurationDays := 0 }
+ }
 
 private def s12StudyConnection (date : Nat) : DVASection12JurisdictionFacts :=
   { jurisdictionDateYYYYMMDD := date
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis => basis = .complainantStudy
-    complainantResidenceDurationDays := 0
-    respondentResidenceDurationDays := 0 }
+ }
 
 example : ¬ DVASection12CourtHasJurisdiction (s12StudyConnection 20230413) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
@@ -156,6 +150,26 @@ example : DVASection12CourtHasJurisdiction (s12StudyConnection 20230414) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12StudyConnection,s12Court,DVASection1CourtQualifies,
     DVASection1CourtQualifiesForVersion]
+
+private def s12HistoricalRespondentResidence :
+    DVASection12JurisdictionFacts :=
+  { jurisdictionDateYYYYMMDD := 20230413
+    courtFacts := s12Court
+    connectingBasisMatchesCourtArea := fun basis =>
+      basis = .respondentResidence }
+
+example : DVASection12CourtHasJurisdiction
+    s12HistoricalRespondentResidence := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12HistoricalRespondentResidence,s12Court,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
+example : ¬ DVASection12CourtHasJurisdiction
+    { s12HistoricalRespondentResidence with
+      jurisdictionDateYYYYMMDD := 20230414 } := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12HistoricalRespondentResidence,s12Court,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : DVASection12NoMinimumPeriodRuleApplies
     20230413 .complainant := by
