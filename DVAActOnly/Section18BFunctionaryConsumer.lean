@@ -49,8 +49,9 @@ theorem dva_s18b_3_health_care_personnel_route_uses_both_DVA_conditions
     (h : DVASection18BFunctionaryFailureLinked f)
     (hFunctionary : f.actorClass = .functionary)
     (hHealthRoute :
-      ∀ evidence, evidence.personIdentity = f.failureFacts.personIdentity →
-        evidence.route = .healthCarePersonnel) :
+      ∀ evidence : DVASection1FunctionaryDetailedEvidence,
+        evidence.personIdentity = f.failureFacts.personIdentity →
+          evidence.route = .healthCarePersonnel) :
     ∃ evidence healthFacts,
       f.functionaryEvidence = some evidence ∧
       evidence.personIdentity = f.failureFacts.personIdentity ∧
