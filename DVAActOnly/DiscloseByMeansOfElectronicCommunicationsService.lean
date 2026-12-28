@@ -155,88 +155,77 @@ example : DVASection1DisclosureQualifies
       serviceFacts := disclosureServiceFixture
       route := .sentToPerson 100 .intendedRecipient } := by
   simp [DVASection1DisclosureQualifies,disclosureServiceFixture,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1DisclosureQualifies
     { communicationIdentity := 2
       serviceFacts := disclosureServiceFixture
       route := .sentToPerson 101 .anyOtherPerson } := by
   simp [DVASection1DisclosureQualifies,disclosureServiceFixture,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1DisclosureQualifies
     { communicationIdentity := 3
       serviceFacts := disclosureServiceFixture
       route := .storedOnNetwork 20 True False False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1DisclosureQualifies
     { communicationIdentity := 4
       serviceFacts := disclosureServiceFixture
       route := .storedOnNetwork 20 False True False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1DisclosureQualifies
     { communicationIdentity := 5
       serviceFacts := disclosureServiceFixture
       route := .storedOnNetwork 20 False False True } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1DisclosureQualifies
     { communicationIdentity := 6
       serviceFacts := disclosureServiceFixture
       route := .storedOnNetwork 20 False False False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1DisclosureQualifies
     { communicationIdentity := 7
       serviceFacts := disclosureServiceFixture
       route := .storedOnNetwork 99 True False False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1DisclosureQualifies
     { communicationIdentity := 8
       serviceFacts := disclosureServiceFixture
       route := .linkToStoredCommunication 102 201 .sent 8 20 True False False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1DisclosureQualifies
     { communicationIdentity := 9
       serviceFacts := disclosureServiceFixture
       route := .linkToStoredCommunication 103 202 .otherwiseMadeAvailable 9 20 False True False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1DisclosureQualifies
     { communicationIdentity := 10
       serviceFacts := disclosureServiceFixture
       route := .linkToStoredCommunication 104 203 .sent 11 20 True False False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1DisclosureQualifies
     { communicationIdentity := 11
       serviceFacts := disclosureServiceFixture
       route := .linkToStoredCommunication 105 204 .sent 11 20 False False False } := by
   simp [DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
-    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    disclosureServiceFixture,DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection1DisclosureQualifies
     { communicationIdentity := 12
@@ -244,7 +233,6 @@ example : ¬ DVASection1DisclosureQualifies
         isBroadcastingServiceUnderReferencedDefinition := True }
       route := .sentToPerson 106 .intendedRecipient } := by
   simp [DVASection1DisclosureQualifies,disclosureServiceFixture,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies]
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 end DomesticViolenceAct
