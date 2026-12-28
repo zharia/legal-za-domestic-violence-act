@@ -118,6 +118,9 @@ structure DVASection5BDirectedParticularsFacts where
   originatingIdentityNumberCommunicationIdentity : Nat
   assignedPerson : DVASection5BAssignedPersonFacts
   complainantIdentityNumber : DVASection5BComplainantIdentityNumberFacts
+  /-- The communication event to which the complainant's destination label
+  belongs; it must be the same communication carried by the direction gateway. -/
+  complainantDestinationIdentityNumberCommunicationIdentity : Nat
   /-- Any information indicating whether transmission from the assigned
   person's number to the complainant's number did or did not occur. -/
   transmissionIndication : Option DVASection5BTransmissionIndication
@@ -141,6 +144,8 @@ def DVASection5BDirectedParticularsQualify
     f.originatingIdentityNumber.technicalIdentificationLabel ∧
   f.complainantIdentityNumber.technicalIdentityNumber.role = .destination ∧
   f.complainantIdentityNumber.complainantIdentity = f.directionGateway.complainantIdentity ∧
+  f.complainantDestinationIdentityNumberCommunicationIdentity =
+    f.directionGateway.communicationFacts.communicationIdentity ∧
   f.originatingIdentityNumber.technicalIdentificationLabel ≠ "" ∧
   f.assignedPerson.name ≠ "" ∧
   f.assignedPerson.surname ≠ "" ∧
@@ -188,6 +193,13 @@ theorem dva_s5b_particulars_bind_complainant_identity_number
     f.complainantIdentityNumber.complainantIdentity =
       f.directionGateway.complainantIdentity :=
   h.2.2.2.2.2.1
+
+theorem dva_s5b_particulars_bind_complainant_destination_number_to_same_communication
+    (f : DVASection5BDirectedParticularsFacts)
+    (h : DVASection5BDirectedParticularsQualify f) :
+    f.complainantDestinationIdentityNumberCommunicationIdentity =
+      f.directionGateway.communicationFacts.communicationIdentity :=
+  h.2.2.2.2.2.2.1
 
 private def s5bProviderFixture :
     DVASection1ElectronicCommunicationsServiceProviderFacts :=
@@ -245,6 +257,7 @@ private def s5bParticularsFixture :
       { complainantIdentity := 40
         technicalIdentityNumber :=
           { technicalIdentificationLabel := "destination-88", role := .destination } }
+    complainantDestinationIdentityNumberCommunicationIdentity := 20
     transmissionIndication := some .sentFromAssignedNumberToComplainantNumber
     informationToIdentifyDiscloser := []
     informationToIdentifyDiscloserServiceProvider := []
@@ -353,5 +366,16 @@ example : DVASection5BDirectedParticularsQualify
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies]
+
+example : ¬ DVASection5BDirectedParticularsQualify
+    { s5bParticularsFixture with
+      complainantDestinationIdentityNumberCommunicationIdentity := 99 } := by
+  simp [DVASection5BDirectedParticularsQualify,
+    DVASection5BDirectionGatewayQualifies,
+    s5bParticularsFixture,s5bProviderFixture,s5bCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies]
 
 end DomesticViolenceAct
