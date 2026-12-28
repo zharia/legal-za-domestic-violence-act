@@ -10,6 +10,14 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest execution increment — section 5B(7) typed respondent notification (28 December 2026)
+
+The provider's respondent-notification duty now consumes a typed section 1 electronic communication rather than relying on the bare `electronicCommunicationUsed` proposition alone. The notification record binds the recipient identity to the respondent and separately records disclosure to the respondent. The 48-hour period and required information, direction reference number and issuing-court address remain separate conditions.
+
+The existing 49-hour failure and 48-hour success fixtures now both carry valid typed communication evidence; new negative regressions reject missing typed evidence and a recipient-identity mismatch. Added a module-level theorem and a core-level projection theorem. Detailed audit: [section 5B(7) respondent notification](source/dva-section5b7-respondent-notification-electronic-communication-2026-12-28.md).
+
+**Verification:** exact-head CI is pending.
+
 ### Latest execution increment — section 7(1)(gA) protection-order communication term (28 December 2026)
 
 Added `DVAActOnly/Section7ElectronicCommunicationOrderTerm.lean` and integrated it into the core. The two statutory alternatives remain distinct: disclosure of an electronic communication, and making available a communication. The electronic branch requires a typed section 1 electronic-communication record, the three-route disclosure/service predicate and identity equality with the communication specified in the protection order. The second branch carries only an opaque communication identity; no harassment-specific communication definition or electronic-service condition is imported into it.
