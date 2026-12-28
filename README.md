@@ -10,6 +10,16 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest execution increment — section 5B(6)(a) removal-order target link (28 December 2026)
+
+Added `DVAActOnly/Section5BRemovalOrderLink.lean` and integrated it into the active core. The target record binds the protection order, simultaneous removal/disabling order, provider identity and communication identity. It requires typed section 1 electronic-communication evidence and a qualified DVA service provider.
+
+The provider-use alternatives are distinct: a disclosure-provider route joins the provider service identity to the communication's disclosure service; a host-provider route joins the same communication to a qualifying DVA network, view/copy/download accessibility and the fact that the network is used to provide that provider's service. A host provider need not be the provider whose service disclosed the communication.
+
+Positive and negative regressions cover disclosure and hosting targets, provider/communication identity mismatch and inaccessible hosting. Detailed audit: [section 5B removal-order target link](source/section-1-electronic-disclosure-section-5b-infrastructure-link-2026-12-25.md).
+
+**Verification:** exact-head CI is pending. The s 7(1)(gA) protection-order electronic-communication term remains the next identified consumer gap.
+
 ### Latest execution increment — intimidation paragraph (d) electronic communication link (28 December 2026)
 
 The two electronic-threat routes in the DVA intimidation definition now require typed section 1 electronic-communication evidence. The typed record composes the three-route disclosure/service predicate. The “causing a complainant to receive a threat” mode additionally requires the distinct complainant-receipt fact; “conveying a threat” does not inherit that recipient condition. The existing fear and section-wide compulsion-intent/lawful-right conditions remain separate. Non-electronic intimidation routes are unaffected.
