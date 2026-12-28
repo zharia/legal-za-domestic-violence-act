@@ -24,7 +24,7 @@ The DVA s 18A(1), (3) statutory requirements consume the section 1 clerk definit
 
 ## DVA section 18(3)–(5) — SAPS instructions, non-compliance and parliamentary reporting
 
-`DVAActOnly/Section18SAPSAndReporting.lean` now represents s 18(3) issuance/publication and member compliance; s 18(4)(a) misconduct classification and immediate Secretariat notice for reported failures; s 18(4)(b) default disciplinary proceedings subject to a specific Secretariat direction; and s 18(5)(a)–(d) parliamentary submissions and six-monthly reports. Section 18(5)(d) follows the enacted 2011 whole-paragraph replacement and contains only subparagraph (iii). External Acts remain opaque; no national-instruction, prosecution-policy, disciplinary-code or other instrument content is imported. Source: `source/dva-section18-saps-reporting-act-only-2026-12-28.md`. Exact-head CI pending.
+`DVAActOnly/Section18SAPSAndReporting.lean` now represents s 18(3) issuance/publication and member compliance; s 18(4)(a) misconduct classification and immediate Secretariat notice for reported failures; s 18(4)(b) default disciplinary proceedings subject to a specific Secretariat direction; and s 18(5)(a)–(d) parliamentary submissions and six-monthly reports. Section 18(5)(d) follows the enacted 2011 whole-paragraph replacement and contains only subparagraph (iii). External Acts remain opaque; no national-instruction, prosecution-policy, disciplinary-code or other instrument content is imported. Source: `source/dva-section18-saps-reporting-act-only-2026-12-28.md`. Exact-head full CI [52334439444](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52334439444) passed; accepted.
 
 ## DVA section 18(1) — protected prosecution and U-096 alternatives
 
