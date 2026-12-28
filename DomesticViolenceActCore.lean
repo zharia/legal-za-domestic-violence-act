@@ -13,6 +13,7 @@ import DVAActOnly.Section4AConsideration
 import DVAActOnly.Section4AIssuanceLifecycle
 import DVAActOnly.Section4A7MonitoringDirections
 import DVAActOnly.Section4A8NoticeService
+import DVAActOnly.Section4A10Execution
 import DVAActOnly.Section4CaptureLifecycle
 import DVAActOnly.Section5CaptureLifecycle
 import DVAActOnly.Section6CaptureLifecycle
@@ -2238,5 +2239,15 @@ theorem act_only_core_s4a_8_service_must_reach_both_recipients
   rcases dva_s4a_8_notice_must_be_served_on_both_recipients f h with
     ⟨hStation,hRespondent,_⟩
   exact ⟨hStation,hRespondent⟩
+
+
+theorem act_only_core_s4a_10_execution_is_prescribed_and_same_member
+    (f : DVASection4A10ExecutionFacts)
+    (h : DVASection4A10ExecutionCompliant f)
+    (hExecuted : f.executionOccurs) :
+    f.executingMemberIdentity = f.assignedMemberIdentity ∧
+      f.executionInPrescribedManner :=
+  ⟨(dva_s4a_10_execution_uses_same_notice_and_assigned_member f h).2.2,
+    dva_s4a_10_executed_notice_must_follow_prescribed_manner f h hExecuted⟩
 
 end DomesticViolenceAct
