@@ -4150,6 +4150,10 @@ New Act-only consumer link: DVA s 1(1) “Minister” → s 2A(1), via `DVASecti
 
 Next: source-check remaining Minister uses in DVA ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2), excluding any external tariff/instrument content. Then continue the 52-term audit in enacted order.
 
+## DVA section 18(1) protected prosecution tranche — 28 December 2026
+
+Act-only module now represents the protected offence classes, DVA related-person and weapon definition links, refusal/withdrawal restriction and both U-096 authorisation interpretations. External NPA/FCA law remains opaque. Add related-person mismatch and U-096 witness regressions; exact-head full CI pending.
+
 ## DVA section 18(3)–(5) SAPS/reporting tranche — 28 December 2026
 
 New Act-only module covers s 18(3) issuance/publication/member compliance; s 18(4)(a) failure misconduct and immediate Secretariat notice; s 18(4)(b) disciplinary duty with Secretariat exception; and s 18(5)(a)–(d) submissions and six-monthly reports. It preserves the enacted s 18(5)(d) text (subparagraph (iii) only). External Acts and actual instruments remain excluded. Source: `source/dva-section18-saps-reporting-act-only-2026-12-28.md`. Exact-head full CI pending.
