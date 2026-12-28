@@ -157,12 +157,18 @@ def DVASection1HarassmentCommunicationEvidence.QualifiesFor
     | .communicationLeftForDiscovery, .communication _ qualifies => qualifies
     | .unauthorisedAccessToCommunication, .communication _ qualifies => qualifies
     | .unauthorisedAccessToElectronicCommunication,
-        .electronicCommunication qualifies => qualifies
+        .electronicCommunication facts =>
+          e.identity = facts.communicationIdentity ∧
+            DVASection1ElectronicCommunicationQualifies facts
     | .electronicDisclosureToComplainant,
-        .electronicCommunication qualifies => qualifies
+        .electronicCommunication facts =>
+          e.identity = facts.communicationIdentity ∧
+            DVASection1ElectronicCommunicationQualifies facts
     | .communicationReceivedByComplainant, .communication _ qualifies => qualifies
     | .electronicDisclosureToAnotherPerson,
-        .electronicCommunication qualifies => qualifies
+        .electronicCommunication facts =>
+          e.identity = facts.communicationIdentity ∧
+            DVASection1ElectronicCommunicationQualifies facts
     | .communicationMadeAvailableToAnotherPerson, .communication _ qualifies =>
         qualifies
     | _, _ => False
