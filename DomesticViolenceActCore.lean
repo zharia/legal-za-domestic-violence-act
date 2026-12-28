@@ -324,6 +324,13 @@ theorem act_only_core_s5_2_interim_order_requires_typed_DVA_respondent_evidence
       f.respondentDomesticViolenceEvidenceLink :=
   dva_s5_2_interim_order_duty_requires_DVA_respondent_and_domestic_violence f h
 
+theorem act_only_core_s6_2a_both_absent_requires_respondent_notification
+    (f : DVASection6Section5_3NoShowFacts)
+    (h : DVASection6Section5_3NoShowDutySatisfied f)
+    (hRoute : f.route = .bothAbsent) :
+    f.respondentNotifiedOfExtendedDate :=
+  dva_s6_2_a_both_absent_requires_respondent_notification f h hRoute
+
 theorem act_only_core_s6_2_c_no_dispute_paper_route
     (f : DVASection6NoDisputePaperDecisionFacts)
     (h : DVASection6NoDisputePaperDecisionRouteQualifies f) :
