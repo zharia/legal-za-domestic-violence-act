@@ -46,3 +46,13 @@ The DVA-only direction gateway consumes `DVASection1ElectronicCommunicationFacts
 **Textual correction:** section 5B(1)(b)(i) asks for “the electronic communications identity number from where the electronic communication originated”. The statutory wording is origin-focused; it does not say “from where ... was disclosed”. The model and this audit use the enacted origin wording. The general section 1 identity-number definition still permits origin OR destination, while this particular consumer selects origin.
 
 This is a bounded DVA-internal consumer join. It does not establish the authenticity of the communication, the real-world assignment of a label, provider records, or external ECA qualification. Those remain evidence/opaque inputs, not imported legal tests.
+
+## Remaining section 5B consumer — subsection (6)(a)
+
+The source-first scan also identifies s 5B(6)(a): where a protection order is issued, the court must at the same time issue the removal/disabling order to the electronic communications service provider whose service is used to host or disclose the electronic communication used to commit domestic violence. Section 5B(12) supplies the DVA's own definition of “host”.
+
+The current `DVAActOnly/Section5BProviderDuties.lean` represents whether a removal/disabling order was served and complied with, but its `DVASection5BRemovalOrderFacts` does not carry the communication, the ordered provider identity, or a typed host/disclose relation. It therefore does not yet prove that the order is directed to the provider identified by the statutory s 5B(6)(a) relation. This is an outstanding consumer link, not a completed part of the origin-number increment.
+
+The next implementation must distinguish the provider whose service was used to disclose the communication from a provider whose service was used to host it. It must preserve the DVA's s 5B(12) host conditions (storage on a DVA electronic communications network used to provide an electronic communications service, with view/copy/download accessibility) without importing the external network definition. It must not presume that the provider directed under s 5B(1)(b) is the same provider as the host/disclosing provider; the DVA's s 5B(1)(b)(v) expressly contemplates identification of the provider whose service was used to host or disclose.
+
+The general section 1 disclosure predicate continues to govern the disclose branch. The host branch must be tied to the same electronic communication identity and its own host facts. No provider/service identity equivalence should be invented where the enacted text does not require it.
