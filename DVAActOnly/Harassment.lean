@@ -882,4 +882,38 @@ example : ¬ DVASection1HarassmentQualifies
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationsNetworkQualifies]
 
+example : ¬
+    (DVASection1HarassmentCommunicationEvidence.QualifiesFor
+      { identity := 41
+        communicationClass :=
+          .electronicCommunication (harassmentElectronicCommunicationFixture 41)
+        event := .repeatedSendingOrDeliveryOfCommunication }
+      .repeatedSendingOrDeliveryOfCommunication) := by
+  simp [DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+example : ¬
+    (DVASection1HarassmentCommunicationEvidence.QualifiesFor
+      { identity := 41
+        communicationClass := .communication .text True
+        event := .unauthorisedAccessToElectronicCommunication }
+      .unauthorisedAccessToElectronicCommunication) := by
+  simp [DVASection1HarassmentCommunicationEvidence.QualifiesFor]
+
+example : ¬
+    (DVASection1HarassmentCommunicationEvidence.QualifiesFor
+      { identity := 41
+        communicationClass :=
+          .electronicCommunication (harassmentElectronicCommunicationFixture 41)
+        event := .communicationReceivedByComplainant }
+      .communicationReceivedByComplainant) := by
+  simp [DVASection1HarassmentCommunicationEvidence.QualifiesFor,
+    harassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
 end DomesticViolenceAct
