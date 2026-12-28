@@ -419,13 +419,24 @@ theorem dva_s6_directed_further_evidence_when_adduced_is_considered_and_recorded
     f.furtherEvidenceDirected ∧
     f.furtherEvidenceConsidered ∧
     f.furtherEvidenceFormsPartOfProceedingsRecord := by
+  have hEvidence := h.2.2.2.2
   cases hRoute : f.evidenceRoute with
   | notApplicableUnderSection6_1 =>
       exact False.elim (hNotSection6_1 hRoute)
   | respondentAbsentUnderSection6_1A =>
-      exact h.2.2.2.2 hAdduced
+      have hEvidence' : f.furtherEvidenceAdduced →
+          (f.furtherEvidenceDirected ∧
+            f.furtherEvidenceConsidered ∧
+            f.furtherEvidenceFormsPartOfProceedingsRecord) := by
+        simpa [hRoute] using hEvidence
+      exact hEvidence' hAdduced
   | respondentAppearsAndOpposesUnderSection6_2 =>
-      exact h.2.2.2.2 hAdduced
+      have hEvidence' : f.furtherEvidenceAdduced →
+          (f.furtherEvidenceDirected ∧
+            f.furtherEvidenceConsidered ∧
+            f.furtherEvidenceFormsPartOfProceedingsRecord) := by
+        simpa [hRoute] using hEvidence
+      exact hEvidence' hAdduced
 
 private def s6EvidenceRelationshipEvidence :
     DVASection1DomesticRelationshipEvidence :=
