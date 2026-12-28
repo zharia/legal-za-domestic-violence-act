@@ -118,6 +118,31 @@ theorem dva_s1_emergency_maintenance_requires_beneficiary_care_and_duty
     f.respondentHasDutyOfCareToBeneficiary :=
   ⟨h.2.1,h.2.2.1⟩
 
+/-- When the maintenance beneficiary class is "child", the matching
+section 1 evidence must be a DVA child and therefore under 18. -/
+theorem dva_s1_emergency_maintenance_child_beneficiary_requires_under_18
+    (f : DVASection1EmergencyMaintenanceFacts)
+    (h : DVASection1EmergencyMaintenanceQualifies f)
+    (hChildClass : f.beneficiaryKind = .child) :
+    ∃ ageInYears,
+      f.beneficiaryEvidence = .child ageInYears ∧ ageInYears < 18 := by
+  have hClass :
+      DVASection1EmergencyMaintenanceBeneficiaryClassMatches
+        .child f.beneficiaryEvidence := by
+    simpa [hChildClass] using h.1.1
+  have hProtected := h.1.2
+  cases hEvidence : f.beneficiaryEvidence with
+  | child ageInYears =>
+      exact ⟨ageInYears,hEvidence,
+        (show DVASection1Child ageInYears from by
+          simpa [DVASection1ProtectedPersonQualifies] using hProtected)⟩
+  | personWithDisability facts =>
+      simp [DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+        hEvidence] at hClass
+  | olderPerson qualification =>
+      simp [DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+        hEvidence] at hClass
+
 example : DVASection1EmergencyMonetaryReliefQualifies
     (.compensation
       { complainantIdentity := 1
@@ -217,6 +242,22 @@ example : DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 16
         beneficiaryKind := .child
         beneficiaryEvidence := .child 17
+        beneficiaryInCareOfComplainant := True
+        respondentHasDutyOfCareToBeneficiary := True
+        maintenanceProceedingsPendingUnderReferencedAct := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
+
+example : ¬ DVASection1EmergencyMonetaryReliefQualifies
+    (.maintenance
+      { complainantIdentity := 20
+        respondentIdentity := 21
+        beneficiaryIdentity := 22
+        beneficiaryKind := .child
+        beneficiaryEvidence := .child 18
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
