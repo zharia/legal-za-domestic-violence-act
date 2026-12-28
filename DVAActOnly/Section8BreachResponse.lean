@@ -1,3 +1,4 @@
+import DVAActOnly.MemberOfSAPS
 import DVAActOnly.Court
 import DVAActOnly.ClerkOfCourt
 import DVAActOnly.Relationships
@@ -578,5 +579,153 @@ example : DVASection8NoticeCompliant
 example : ¬ DVASection8NoticeCompliant
     { s8Notice with respondentParticularsIdentifySameRespondent := False } := by
   simp [DVASection8NoticeCompliant,s8Notice]
+
+
+/-!
+# DVA section 1 "member of SAPS" — section 8(4)–(6) operative consumer link
+
+When the complainant hands the warrant to a police-service member under
+s 8(4)(a), the member must satisfy the DVA's section 1 definition. The same
+member identity is already carried through the s 8(5) harm assessment,
+conditional notice and s 8(6) complainant-charge-rights explanation. This
+bridge binds that operative actor to the DVA definition without importing
+the referenced Police Service Act's membership rules.
+-/
+
+structure DVASection8BreachResponseMemberDefinitionLinkFacts where
+  responseFacts : DVASection8BreachResponseFacts
+  memberFacts : DVASection1MemberOfSAPSFact
+
+def DVASection8BreachResponseMemberDefinitionLinked
+    (f : DVASection8BreachResponseMemberDefinitionLinkFacts) : Prop :=
+  DVASection8BreachResponseCompliant f.responseFacts ∧
+  (f.responseFacts.handoverFacts.warrantHandedToSAPSMember →
+    (f.memberFacts.personIdentity =
+        f.responseFacts.handoverFacts.memberIdentity ∧
+      DVASection1MemberOfSAPSQualifies f.memberFacts ∧
+      f.responseFacts.handoverFacts.memberIsSAPSMember =
+        DVASection1MemberOfSAPSQualifies f.memberFacts))
+
+theorem dva_s8_4_a_handover_member_is_DVA_defined_member
+    (f : DVASection8BreachResponseMemberDefinitionLinkFacts)
+    (h : DVASection8BreachResponseMemberDefinitionLinked f)
+    (hHanded : f.responseFacts.handoverFacts.warrantHandedToSAPSMember) :
+    f.memberFacts.personIdentity =
+        f.responseFacts.handoverFacts.memberIdentity ∧
+    DVASection1MemberOfSAPSQualifies f.memberFacts ∧
+    f.responseFacts.handoverFacts.memberIsSAPSMember :=
+  ⟨(h.2 hHanded).1,(h.2 hHanded).2.1,(h.2 hHanded).2.2 ▸
+    (h.2 hHanded).2.1⟩
+
+theorem dva_s8_5_6_same_member_identity_flows_through_response
+    (f : DVASection8BreachResponseMemberDefinitionLinkFacts)
+    (h : DVASection8BreachResponseMemberDefinitionLinked f)
+    (hHanded : f.responseFacts.handoverFacts.warrantHandedToSAPSMember) :
+    f.responseFacts.harmAssessmentFacts.memberIdentity =
+        f.memberFacts.personIdentity ∧
+    f.responseFacts.chargeRightsFacts.memberIdentity =
+        f.memberFacts.personIdentity ∧
+    (f.responseFacts.insufficientGroundsForArrest →
+      f.responseFacts.noticeFacts.memberIdentity =
+        f.memberFacts.personIdentity) := by
+  have hResponse := h.1 hHanded
+  have hMember := (h.2 hHanded).1
+  exact ⟨hResponse.2.2.1.trans hMember,
+    hResponse.2.2.2.2.2.2.1.trans hMember,
+    fun hInsufficient =>
+      (hResponse.2.2.2.2.2.1 hInsufficient).2.2.1.trans hMember⟩
+
+private def s8BreachResponseMemberLinkFixture :
+    DVASection8BreachResponseMemberDefinitionLinkFacts :=
+  { responseFacts := s8ArrestResponse
+    memberFacts := {
+      personIdentity := 50
+      qualifiesAsMemberUnderReferencedDefinition := True } }
+
+example : DVASection8BreachResponseMemberDefinitionLinked
+    s8BreachResponseMemberLinkFixture := by
+  simp [DVASection8BreachResponseMemberDefinitionLinked,
+    DVASection8BreachResponseCompliant,
+    DVASection8WarrantHandoverCompliant,
+    DVASection8WarrantLifecycleCompliant,
+    DVASection8WarrantAuthorisationCompliant,
+    DVASection8WarrantStatusCompliant,
+    DVASection1MemberOfSAPSQualifies,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s8BreachResponseMemberLinkFixture,s8ArrestResponse,
+    s8WarrantHandover,s8BreachAffidavit,s8WarrantLifecycle,
+    s8BreachCourtFacts,s8HarmAssessment,
+    DVASection8HarmAssessmentComplete,DVASection8HarmSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    DVASection8ComplainantChargeRightsCompliant,
+    s8ChargeRights,s8HarmSubjectRelatedPerson,
+    s8HarmSubjectComplainant,s8RelatedPersonEvidence]
+
+example : ¬ DVASection8BreachResponseMemberDefinitionLinked
+    { s8BreachResponseMemberLinkFixture with
+      memberFacts := {
+        personIdentity := 51
+        qualifiesAsMemberUnderReferencedDefinition := True } } := by
+  simp [DVASection8BreachResponseMemberDefinitionLinked,
+    DVASection8BreachResponseCompliant,
+    DVASection8WarrantHandoverCompliant,
+    DVASection8WarrantLifecycleCompliant,
+    DVASection8WarrantAuthorisationCompliant,
+    DVASection8WarrantStatusCompliant,
+    DVASection1MemberOfSAPSQualifies,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s8BreachResponseMemberLinkFixture,s8ArrestResponse,
+    s8WarrantHandover,s8BreachAffidavit,s8WarrantLifecycle,
+    s8BreachCourtFacts,s8HarmAssessment,
+    DVASection8HarmAssessmentComplete,DVASection8HarmSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    DVASection8ComplainantChargeRightsCompliant,
+    s8ChargeRights,s8HarmSubjectRelatedPerson,
+    s8HarmSubjectComplainant,s8RelatedPersonEvidence]
+
+example : ¬ DVASection8BreachResponseMemberDefinitionLinked
+    { s8BreachResponseMemberLinkFixture with
+      memberFacts := {
+        personIdentity := 50
+        qualifiesAsMemberUnderReferencedDefinition := False } } := by
+  simp [DVASection8BreachResponseMemberDefinitionLinked,
+    DVASection8BreachResponseCompliant,
+    DVASection8WarrantHandoverCompliant,
+    DVASection8WarrantLifecycleCompliant,
+    DVASection8WarrantAuthorisationCompliant,
+    DVASection8WarrantStatusCompliant,
+    DVASection1MemberOfSAPSQualifies,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s8BreachResponseMemberLinkFixture,s8ArrestResponse,
+    s8WarrantHandover,s8BreachAffidavit,s8WarrantLifecycle,
+    s8BreachCourtFacts,s8HarmAssessment,
+    DVASection8HarmAssessmentComplete,DVASection8HarmSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    DVASection8ComplainantChargeRightsCompliant,
+    s8ChargeRights,s8HarmSubjectRelatedPerson,
+    s8HarmSubjectComplainant,s8RelatedPersonEvidence]
+
+example : DVASection8BreachResponseMemberDefinitionLinked
+    { responseFacts := { s8ArrestResponse with
+        handoverFacts := { s8WarrantHandover with
+          warrantHandedToSAPSMember := False } }
+      memberFacts := {
+        personIdentity := 999
+        qualifiesAsMemberUnderReferencedDefinition := False } } := by
+  simp [DVASection8BreachResponseMemberDefinitionLinked,
+    DVASection8BreachResponseCompliant,
+    DVASection8WarrantHandoverCompliant,
+    DVASection8WarrantLifecycleCompliant,
+    DVASection8WarrantAuthorisationCompliant,
+    DVASection8WarrantStatusCompliant,
+    DVASection1MemberOfSAPSQualifies,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s8ArrestResponse,s8WarrantHandover,s8BreachAffidavit,
+    s8WarrantLifecycle,s8BreachCourtFacts,s8HarmAssessment,
+    DVASection8HarmAssessmentComplete,DVASection8HarmSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    DVASection8ComplainantChargeRightsCompliant,
+    s8ChargeRights,s8HarmSubjectRelatedPerson,
+    s8HarmSubjectComplainant,s8RelatedPersonEvidence]
 
 end DomesticViolenceAct
