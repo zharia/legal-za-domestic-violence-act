@@ -48,6 +48,7 @@ import DVAActOnly.Section15Costs
 import DVAActOnly.EmergencyMonetaryRelief
 import DVAActOnly.Section7EmergencyMonetaryRelief
 import DVAActOnly.Section7SharedResidenceHousingPayments
+import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7ChildSafeguards
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
@@ -1302,5 +1303,17 @@ theorem act_only_core_s7_3_housing_payment_requires_linked_shared_residence_orde
   exact ⟨hOrder,hRespondent,hResidence,hBearer,hProhibition,
     hProhibitionPermitted,hPaymentKinds,hComplainantFinances,
     hRespondentFinances⟩
+
+
+theorem act_only_core_s7_2_imposed_condition_requires_DVA_court_and_necessity
+    (f : DVASection7_2AdditionalConditionFacts)
+    (h : DVASection7_2AdditionalConditionPermitted f)
+    (hImposed : f.courtImposesAdditionalCondition) :
+    DVASection1CourtQualifies f.courtFacts ∧
+      f.reasonablyNecessaryToProtectAndProvideForSafetyHealthOrWellbeing ∧
+      DVASection7_2ConditionEvidenceQualifies f.conditionEvidence
+        f.protectionOrderIdentity f.complainantIdentity f.respondentIdentity := by
+  rcases h hImposed with ⟨_, hCourt, hNecessary, hEvidence⟩
+  exact ⟨hCourt,hNecessary,hEvidence⟩
 
 end DomesticViolenceAct
