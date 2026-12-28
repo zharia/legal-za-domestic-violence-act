@@ -158,22 +158,22 @@ private def s11RespondentSupport : DVASection11AttendanceFacts :=
     courtSatisfiedExclusionInInterestsOfJustice := False }
 
 example : DVASection11AttendanceCompliant s11ComplainantSupport := by
-  decide
+  simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
 example : ¬ DVASection11AttendanceCompliant s11RespondentSupport := by
-  decide
+  simp [DVASection11AttendanceCompliant,s11RespondentSupport]
 
 example : ¬ DVASection11AttendanceCompliant
     { s11ComplainantSupport with
       attendanceClass := .otherPerson
       courtPermitsOtherPerson := False } := by
-  decide
+  simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
 example : ¬ DVASection11AttendanceCompliant
     { s11ComplainantSupport with
       courtExcludesPersonFromPart := True
       courtSatisfiedExclusionInInterestsOfJustice := False } := by
-  decide
+  simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
 private def s11AnonymousBonaFideReport :
     DVASection11CourtPublicationDirectionFacts :=
@@ -188,17 +188,19 @@ private def s11AnonymousBonaFideReport :
 
 example : DVASection11CourtPublicationDirectionCompliant
     s11AnonymousBonaFideReport := by
-  decide
+  simp [DVASection11CourtPublicationDirectionCompliant,
+    DVASection11LawReportException,s11AnonymousBonaFideReport]
 
 example : ¬ DVASection11CourtPublicationDirectionCompliant
     { s11AnonymousBonaFideReport with
       lawReportRevealsWitnessIdentities := True } := by
-  decide
+  simp [DVASection11CourtPublicationDirectionCompliant,
+    DVASection11LawReportException,s11AnonymousBonaFideReport]
 
 example : ¬ DVASection11IdentityPublicationCompliant
     { publicationOccurs := True
       informationMightDirectlyRevealPartyIdentity := False
       informationMightIndirectlyRevealPartyIdentity := True } := by
-  decide
+  simp [DVASection11IdentityPublicationCompliant]
 
 end DomesticViolenceAct
