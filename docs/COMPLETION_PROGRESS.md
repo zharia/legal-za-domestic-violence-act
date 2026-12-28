@@ -10747,3 +10747,10 @@ The current s 18(2) model now distinguishes the statutory conditions without inv
 The regression suite includes positive complete coverage, omitted required DPP, incomplete required-set evidence, and a negative case where DPP consultation occurs after policy determination. The earlier broad/narrow authorisation question under s 18(1) remains separate (U-096).
 
 Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head full CI [52337458977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52337458977) passed at `ef98b0d44fe3f4c48301949d76dda20a63fc60cb`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
+
+
+## DVA section 1 “complainant” → section 4(3) on-behalf application identity — 28 December 2026
+
+Added the missing Act-only definition consumer link. `DVASection1ComplainantPersonIdentity` distinguishes the actual complainant from the primary complainant who supports the child-in-care extension: the direct route returns the direct person's identity, while the child-in-care route returns the child's identity. `DVASection4OnBehalfComplainantDefinitionLinked` composes the DVA section 1 qualification with the existing s 4(3) applicant-route and consent conditions and requires the application to name that actual complainant. Positive child-in-care and negative identity-mismatch regressions are included. No external child-care, custody or guardianship test is imported.
+
+Source: `source/dva-section1-complainant-section4-3-identity-link-2026-12-28.md`. Exact-head full CI [52338145063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338145063) passed at code head `085c3c1588e3a527db8d924cd252c17978df3dd7`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
