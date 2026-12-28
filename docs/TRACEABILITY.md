@@ -3578,3 +3578,13 @@ Source records: `source/dva-section11-attendance-publication-2026-12-28.md`; `so
 | DVA s 18A(1)–(2), inserted by Act 14 of 2021 s 24 | Director-General issues clerk-compliance directives; Gazette publication; Minister submits to Parliament before directives take effect | `DVASection18ADirectiveEventCompliant` composes the DVA Director-General office, directive duties/scope, Gazette publication, defined Minister, same submitting-Minister identity and pre-effect Parliamentary submission. | Positive issue/amend/withdraw; negative missing submission, post-effect submission and submitting-Minister identity mismatch. Exact-head full CI pending. |
 | DVA s 18A(3) → DVA s 1 “clerk of the court” | Directives must ensure adequate disciplinary steps against any clerk who fails to comply | `disciplinaryStepsAdequateForClerk` is quantified over `DVASection1ClerkOfCourtFacts` and requires coverage for every DVA-defined clerk, including assistant clerks. The external appointment qualification remains opaque. | Positive defined clerk/assistant clerk coverage; negative absent assistant-clerk coverage. Exact-head full CI pending. |
 | DVA s 18A(4) | A directive may be amended or withdrawn in like manner | The event action is typed as issue/amend/withdraw and all three use the same statutory event predicate. | Positive amend/withdraw; missing submission/publication conditions rejected. Exact-head full CI pending. |
+
+## Sections 18A, 19 and 19A current formalisation links — 28 December 2026
+
+| Provision | Active model | Statutory controls retained |
+|---|---|---|
+| DVA s 18A(1)–(4) | `DVASection18ADirectiveEventCompliant` | Director-General office; clerk functions under the Act; Gazette publication; Minister's prior parliamentary submission; adequate disciplinary provision for clerk non-compliance; amendment/withdrawal in like manner. |
+| DVA s 19(1)–(2) | `DVASection19RegulationCompliant` | Discretionary regulation power; six subject categories; legal-aid recipient classes and conditions; prior parliamentary submission; finance consultation where expenditure may result; optional fine or imprisonment up to one year. |
+| DVA s 19A(1)–(2) | `DVASection19AFailureReportCompliant`; `DVASection19ALateSubmissionValidityPreserved` | 28 Jan 2023 submission deadline; 28 Feb 2023 failure-report deadline; responsible DG/Minister authority; reasons and subsequent reporting intervals; late validity preserved for instruments subsequently issued/made. |
+
+Sources: `source/dva-section18a-clerk-directives-2026-12-28.md`; `source/dva-section19-regulations-2026-12-28.md`; `source/dva-section19a-parliamentary-deadlines-2026-12-28.md`.
