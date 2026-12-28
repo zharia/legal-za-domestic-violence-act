@@ -126,7 +126,8 @@ private def s7ResidenceCourt : DVASection1CourtFacts :=
 private def s7ResidenceEvidence : DVASection1ResidenceFacts :=
   { residenceIdentity := 40
     kind := .boat
-    usedAsPlaceOfResidenceByNaturalPerson := True }
+    usedAsPlaceOfResidenceByNaturalPerson := True
+    otherPersonsAlsoOccupy := True }
 
 private def s7SharedResidenceRelation : DVASection1ResidenceRelationFacts :=
   { residenceIdentity := 40
@@ -183,7 +184,8 @@ private def s7ComplainantResidenceLink : DVASection7_1_EResidenceDefinitionLinkF
     residenceFacts := {
       residenceIdentity := 42
       kind := .room
-      usedAsPlaceOfResidenceByNaturalPerson := True }
+      usedAsPlaceOfResidenceByNaturalPerson := True
+      otherPersonsAlsoOccupy := False }
     relationFacts := {
       residenceIdentity := 42
       complainantIdentity := 2
