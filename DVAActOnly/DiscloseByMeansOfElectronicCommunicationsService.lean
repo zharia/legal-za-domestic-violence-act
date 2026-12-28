@@ -19,6 +19,18 @@ communications service. Storage/link routes are tied to the same DVA-defined
 network instance used by that service. No external Act content is imported.
 -/
 
+inductive DVASection1DisclosureRouteKind
+  | sendToPerson
+  | storeOnNetwork
+  | sendOrMakeAvailableLink
+  deriving DecidableEq, Repr
+
+def dvaSection1DisclosureRouteKinds : List DVASection1DisclosureRouteKind :=
+  [.sendToPerson,.storeOnNetwork,.sendOrMakeAvailableLink]
+
+theorem dva_s1_disclosure_has_three_statutory_routes :
+    dvaSection1DisclosureRouteKinds.length = 3 := by decide
+
 inductive DVASection1DisclosureRecipientKind
   | intendedRecipient
   | anyOtherPerson
