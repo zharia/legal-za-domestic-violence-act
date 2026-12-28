@@ -426,6 +426,18 @@ private def ministerConsumerS18IncompleteCoverageFixture :
         consultedDPPIdentities := [10]
         requiredDPPSetComplete := True } }
 
+private def ministerConsumerS18IncompleteUniverseFixture :
+    DVASection18CompleteConsultationFacts :=
+  { ministerConsumerS18CompleteFixture with
+    dppCoverage :=
+      { ministerConsumerS18CompleteFixture.dppCoverage with
+        requiredDPPSetComplete := False } }
+
+private def ministerConsumerS18WrongOrderFixture :
+    DVASection18CompleteConsultationFacts :=
+  { ministerConsumerS18CompleteFixture with
+    ministerConsultedBeforeDirectorsOfPublicProsecutions := False }
+
 private def ministerConsumerS19Fixture :
     DVASection19MinisterPowerFacts :=
   { ministerFacts := ministerConsumerMinister 5
@@ -523,6 +535,24 @@ example : ¬ DVASection18CompleteConsultationQualifies
     DVASection18MinisterConsultationQualifies,
     DVASection18DPPConsultationCoverageComplete,
     DVASection1MinisterQualifies,ministerConsumerS18IncompleteCoverageFixture,
+    ministerConsumerS18CompleteFixture,ministerConsumerS18Fixture,
+    ministerConsumerMinister]
+
+example : ¬ DVASection18CompleteConsultationQualifies
+    ministerConsumerS18IncompleteUniverseFixture := by
+  simp [DVASection18CompleteConsultationQualifies,
+    DVASection18MinisterConsultationQualifies,
+    DVASection18DPPConsultationCoverageComplete,
+    DVASection1MinisterQualifies,ministerConsumerS18IncompleteUniverseFixture,
+    ministerConsumerS18CompleteFixture,ministerConsumerS18Fixture,
+    ministerConsumerMinister]
+
+example : ¬ DVASection18CompleteConsultationQualifies
+    ministerConsumerS18WrongOrderFixture := by
+  simp [DVASection18CompleteConsultationQualifies,
+    DVASection18MinisterConsultationQualifies,
+    DVASection18DPPConsultationCoverageComplete,
+    DVASection1MinisterQualifies,ministerConsumerS18WrongOrderFixture,
     ministerConsumerS18CompleteFixture,ministerConsumerS18Fixture,
     ministerConsumerMinister]
 
