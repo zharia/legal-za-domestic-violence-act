@@ -56,6 +56,7 @@ import DVAActOnly.Section10Variation
 import DVAActOnly.Section11AttendancePublication
 import DVAActOnly.Section12Jurisdiction
 import DVAActOnly.Section13AlternativeService
+import DVAActOnly.Section13FinancialAssistanceRequirement
 import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7AddressProtection
 import DVAActOnly.Section7OtherRemedies
@@ -1798,5 +1799,14 @@ theorem act_only_core_s13_1_c_alternative_service_order_requires_DVA_court_and_s
       f.orderSpecifiesAlternativeFormOrManner :=
   dva_s13_1_c_alternative_service_requires_qualified_court_and_inability_finding
     f h hOrder
+
+
+theorem act_only_core_s13_2_requires_regulatory_financial_assistance_provision
+    (f : DVASection13FinancialAssistanceRequirementFacts)
+    (h : DVASection13Subsection2RequirementSatisfied f)
+    (hLacksMeans : f.lacksMeansToPayFeesForAnyServiceUnderThisAct) :
+    f.regulationsProvideForStateFinancialAssistance :=
+  dva_s13_2_requires_financial_assistance_provision_when_party_lacks_means
+    f h hLacksMeans
 
 end DomesticViolenceAct
