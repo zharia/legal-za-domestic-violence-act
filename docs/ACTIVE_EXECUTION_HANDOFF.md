@@ -2119,3 +2119,8 @@ The interim-order effect model now composes s 5(2) issuance with same-order/same
 ## Current continuation — DVA sections 5(7)–(8)
 
 The service-return lifecycle now composes the existing clerk duties with distinct respondent-service and complainant-service capture records. Both records and both clerk duties are bound to one DVA-defined clerk and repository; interim-order, warrant and complainant-chosen police-station identities remain continuous. Positive and negative regressions are present. Initial CI [52365565604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52365565604) caught dependent-elimination failures in theorem projections; corrected code head `33f378170d98963102c1dc8e4f5e3258acaf56b5`; exact-head full CI [52365902561](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52365902561) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section5-7-8-service-return-lifecycle-2026-12-28.md`.
+
+
+## Current continuation — DVA section 5(9)
+
+The interim-order duration predicate composes with s 5(6): the same issued order becomes effective only after service of notice of existence and content, and remains in force exactly while effective and not set aside by a competent court. The set-aside identity is bound to the same order. Positive/negative regressions are present. Exact-head CI [52366391664](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52366391664) queued. Source: `source/dva-section5-9-interim-order-duration-2026-12-28.md`.
