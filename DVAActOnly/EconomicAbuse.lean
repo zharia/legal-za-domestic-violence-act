@@ -100,12 +100,20 @@ def DVASection1EconomicCoercionQualifies
     (f : DVASection1EconomicCoercionFacts) : Prop :=
   f.coerced
 
-/-- The four alternatives in paragraphs (a)–(d) of the DVA definition. -/
+/-- The Act's opening "includes" is non-exhaustive. This branch preserves
+other conduct that is externally characterised as falling within the DVA
+meaning; it does not invent an additional statutory test. -/
+structure DVASection1EconomicOtherIncludedFacts where
+  complainantIdentity : Nat
+  otherConductFallsWithinEconomicAbuseMeaning : Prop
+
+/-- The four enumerated paragraph routes plus the open-ended residual route. -/
 inductive DVASection1EconomicAbuseEvidence
   | deprivation (facts : DVASection1EconomicDeprivationFacts)
   | disposal (facts : DVASection1EconomicDisposalFacts)
   | useOfResources (facts : DVASection1EconomicUseFacts)
   | coercion (facts : DVASection1EconomicCoercionFacts)
+  | otherIncluded (facts : DVASection1EconomicOtherIncludedFacts)
 
 def DVASection1EconomicAbuseQualifies :
     DVASection1EconomicAbuseEvidence → Prop
@@ -113,6 +121,7 @@ def DVASection1EconomicAbuseQualifies :
   | .disposal facts => DVASection1EconomicDisposalQualifies facts
   | .useOfResources facts => DVASection1EconomicUseQualifies facts
   | .coercion facts => DVASection1EconomicCoercionQualifies facts
+  | .otherIncluded facts => facts.otherConductFallsWithinEconomicAbuseMeaning
 
 def DVASection1EconomicAbuseEvidence.form
     (_evidence : DVASection1EconomicAbuseEvidence) :
@@ -128,6 +137,24 @@ def dvaSection1EconomicAbuseRoutes :
 
 theorem dva_s1_economic_abuse_has_four_statutory_routes :
     dvaSection1EconomicAbuseRoutes.length = 4 := by decide
+
+
+theorem dva_s1_economic_abuse_preserves_non_exhaustive_includes_route
+    (facts : DVASection1EconomicOtherIncludedFacts)
+    (h : DVASection1EconomicAbuseQualifies (.otherIncluded facts)) :
+    facts.otherConductFallsWithinEconomicAbuseMeaning := h
+
+example : DVASection1EconomicAbuseQualifies
+    (.otherIncluded {
+      complainantIdentity := 1
+      otherConductFallsWithinEconomicAbuseMeaning := True }) := by
+  simp [DVASection1EconomicAbuseQualifies]
+
+example : ¬ DVASection1EconomicAbuseQualifies
+    (.otherIncluded {
+      complainantIdentity := 1
+      otherConductFallsWithinEconomicAbuseMeaning := False }) := by
+  simp [DVASection1EconomicAbuseQualifies]
 
 theorem dva_s1_economic_deprivation_requires_resource_and_entitlement_or_necessity
     (f : DVASection1EconomicDeprivationFacts)
