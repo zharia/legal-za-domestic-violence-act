@@ -28,3 +28,5 @@ The existing positive and negative paragraph (d) fixtures now carry typed electr
 No external communications legislation is imported. The model does not authenticate delivery, prove a threat was made, or decide whether the separate fear and compulsion conditions are factually established.
 
 **Verification:** exact-head CI is pending for the implementation and projection theorem.
+
+**Verification:** the typed intimidation evidence predicate, paragraph (d) fixtures and projection theorem passed exact-head full CI [run 52277751662](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277751662) at code head `4a42590f11d6509b31164849e26e0b846f7ba97c`, including the full Lean build and executable model inventory. A subsequent core-level projection theorem was added in `c49dc3a`; that follow-on head is pending its own CI result.
