@@ -12,6 +12,7 @@ import DVAActOnly.Section4ASupportingAffidavits
 import DVAActOnly.Section4AConsideration
 import DVAActOnly.Section4AIssuanceLifecycle
 import DVAActOnly.Section4A7MonitoringDirections
+import DVAActOnly.Section4A8NoticeService
 import DVAActOnly.Section4CaptureLifecycle
 import DVAActOnly.Section5CaptureLifecycle
 import DVAActOnly.Section6CaptureLifecycle
@@ -2228,5 +2229,13 @@ theorem act_only_core_s4a_5_6_issuance_is_same_application_and_court
 theorem act_only_core_s4a_7_action_class_inventory :
     dvaSection4A7MonitoringActionKinds.length = 3 :=
   dva_s4a_7_has_three_distinct_monitoring_action_classes
+
+
+theorem act_only_core_s4a_8_service_must_reach_both_recipients
+    (f : DVASection4A8NoticeServiceFacts)
+    (h : DVASection4A8NoticeServiceCompliant f) :
+    f.noticeServedOnStationCommander ∧ f.noticeServedOnRespondent :=
+  (dva_s4a_8_notice_must_be_served_on_both_recipients f h).1,
+    (dva_s4a_8_notice_must_be_served_on_both_recipients f h).2.1
 
 end DomesticViolenceAct
