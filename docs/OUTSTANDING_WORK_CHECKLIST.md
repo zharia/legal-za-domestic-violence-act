@@ -4812,3 +4812,10 @@ Source: `source/dva-section4a-8-notice-service-2026-12-29.md`.
 - [ ] Obtain exact-head full CI for s 4A(7)–(8) and s 4A(10).
 
 Source: `source/dva-section4a-10-execution-2026-12-29.md`.
+
+
+### Section 4A(10) proof repair
+
+- [x] Correct action-kind projection to select the visit/entry predicate.
+- [x] Correct prescribed-manner projection to apply the execution implication.
+- [ ] Confirm corrected exact-head full CI for `0ef21d6494b0c4eef9a4e031c02360f20a34ccab`.
