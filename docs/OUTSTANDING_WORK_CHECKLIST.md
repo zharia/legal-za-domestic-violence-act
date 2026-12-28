@@ -4510,3 +4510,15 @@ Code commit `ca235a72bf4403c6514efae3c37f5a682775ea20`; exact-head CI [523714562
 - [x] Exact-head full CI acceptance, including executable model inventory.
 
 Code commit `372ebbed1f7c75dbfca96a7983b586dde1426086`; exact-head CI [52371948327](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371948327) passed. Source: `source/dva-section6-2-c-disputed-fact-hearing-lifecycle-2026-12-28.md`.
+
+
+## DVA section 6(3)(b) initiator identity — verification pending
+
+- [x] Bind court-initiated route to absence of a requesting party.
+- [x] Bind complainant request to the complainant identity.
+- [x] Bind witness request to witness identity, DVA domestic relationship and same respondent.
+- [x] Preserve interests-of-justice, unrepresented respondent and question-through-court requirements.
+- [x] Add positive and negative initiator identity regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code commit `be70853bda98f28857e4b78dae985e0e0fb41ffd`; CI [52372345579](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52372345579) pending. Source: `source/dva-section6-3-b-cross-examination-initiator-identity-2026-12-28.md`.
