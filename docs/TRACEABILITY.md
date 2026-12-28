@@ -2722,7 +2722,7 @@ The public-education model now requires both explanation of the Act's provisions
 
 ## Section 18A(3) R.3282 disciplinary proof projection correction (25 December 2026)
 
-The first integrated R.3282 implementation build found a projection mismatch: the consequence theorem returns both the misconduct finding and the disciplinary-framework application, while the regression asked only for the misconduct component. The verification now explicitly projects the first conjunct. The model's consequence predicate and statutory content are unchanged. Exact-head full CI pending.
+The first integrated R.3282 implementation build found a projection mismatch: the consequence theorem returns both the misconduct finding and the disciplinary-framework application, while the regression asked only for the misconduct component. The verification now explicitly projects the first conjunct. The model's consequence predicate and statutory content are unchanged. Initial CI [52345222099](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52345222099) built Lean but failed executable inventory on an invalid implication projection; corrected in code head `f6c4a9a272e26353c3ae46cce498db0cca388200`, exact-head CI pending.
 
 ## Section 18A(3)–(4) acceptance — R.3282 discipline and change procedure (25 December 2026)
 
