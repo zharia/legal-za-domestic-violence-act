@@ -3418,3 +3418,10 @@ Full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/a
 | DVA anchor | Permitted text | Lean representation | Status / source |
 |---|---|---|---|
 | s 1(1), "functionary"(a)(iv) and (b); s 18B | Act 14/2021 s 2; DVA s 18B | `DVASection1FunctionaryDetailedEvidence`; `DVASection1PublicHealthEstablishmentOfficialFacts`; `DVASection1PublicHealthEstablishmentOfficialQualifies` | Seven routes. Public-health official requires qualifying employment AND DG: Health category/class designation under a DVA s 18B directive; nested identity bound to functionary. External establishment classification and directive content remain opaque. Exact-head full CI [52191541882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52191541882) passed. | `source/dva-section1-functionary-2026-12-28.md`; `source/b1-primary-source-reconciliation-section-1-functionary-2026-12-28.md` |
+
+
+## Current accepted Act-only source-to-Lean additions — 28 December 2026
+
+| DVA anchor | Permitted text | Lean representation | Status / source |
+|---|---|---|---|
+| s 1(1), "peace officer" | Act 116/1998 s 1(xxii), retained by Act 14/2021 s 2 | `DVASection1PeaceOfficerFacts`; `DVASection1PeaceOfficerQualifies` in `DVAActOnly/PeaceOfficer.lean` | One opaque CPA s 1 qualification; person identity retained; no CPA content imported. Exact-head full CI [52192143066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52192143066) passed. DVA consumer identity linkage remains a separate audit. | `source/dva-section1-peace-officer-2026-12-28.md`; `source/b1-primary-source-reconciliation-section-1-peace-officer-2026-12-25.md` |
