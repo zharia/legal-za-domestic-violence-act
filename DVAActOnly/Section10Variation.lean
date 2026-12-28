@@ -74,6 +74,7 @@ structure DVASection10OppositionFacts where
   recipientApplicantIdentity : Nat
   protectionOrderIdentity : Nat
   courtIdentity : Nat
+  applicationNoticeIdentity : Nat
   oppositionNoticeWritten : Prop
   oppositionNoticeGivenToApplicant : Prop
   oppositionNoticeGivenToCourt : Prop
@@ -93,6 +94,7 @@ def DVASection10OppositionCompliant
       f.recipientApplicantIdentity = application.applicantIdentity ∧
       f.protectionOrderIdentity = application.protectionOrderIdentity ∧
       f.courtIdentity = application.courtIdentity ∧
+      f.applicationNoticeIdentity = application.applicationNoticeIdentity ∧
       f.oppositionNoticeWritten ∧
       f.oppositionNoticeGivenToApplicant ∧
       f.oppositionNoticeGivenToCourt ∧
@@ -243,6 +245,7 @@ private def s10Opposition : DVASection10OppositionFacts :=
     recipientApplicantIdentity := 2
     protectionOrderIdentity := 10
     courtIdentity := 1
+    applicationNoticeIdentity := 20
     oppositionNoticeWritten := True
     oppositionNoticeGivenToApplicant := True
     oppositionNoticeGivenToCourt := True
