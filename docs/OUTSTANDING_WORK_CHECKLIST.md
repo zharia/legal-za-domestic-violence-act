@@ -4303,4 +4303,4 @@ Corrected code commit `c888b93f986b5b2cc67381bdc59b8bed49a34876`; CI [5233953208
 - [x] Bind affidavit to same application identity; positive, negative and no-affidavit regressions.
 - [ ] Exact-head full CI acceptance.
 
-Code commit `9e658a48e18ef7dccbe22a251dc06b0ba4107896`; CI [52339973503](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339973503) pending. Source: `source/dva-section4-5-6-out-of-hours-and-affidavits-2026-12-28.md`.
+Initial CI [52339973503](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339973503) caught two conjunction-projection proof errors, now corrected. Corrected code commit `b430d82dde19be232021bf23a805cbfd4397c193`; exact-head full CI pending. Source: `source/dva-section4-5-6-out-of-hours-and-affidavits-2026-12-28.md`.
