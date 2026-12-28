@@ -2208,3 +2208,8 @@ The s 6(2A) clerk link now binds complainant notification to the same complainan
 ## Current continuation — DVA section 1 member of SAPS → section 8(4)–(6)
 
 The section 8 warrant-handover member is now linked to the DVA section 1 member-of-SAPS qualification. The same member identity is preserved through the s 8(5) harm assessment, conditional notice and s 8(6) complainant charge-rights explanation. The referenced Police Service Act membership test remains opaque. Positive, negative and no-handover boundary regressions are included. Initial proof refinement exposed a reversed member-identity equality composition; corrected in code head `566be0b4fc9f3c4b9ff7666cbefdd85b75d95b64`. Exact-head full CI [52390481418](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52390481418) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section1-member-of-saps-section8-consumer-link-2026-12-28.md`.
+
+
+## Current continuation — DVA section 1 health care personnel/functionary → s 18B(3)
+
+Added `DVAActOnly/Section18BFunctionaryConsumer.lean` and imported it into the Act-only core. The s 18B(3) functionary branch now consumes the DVA seven-route functionary definition; the health-care-personnel route preserves both cumulative DVA conditions, while the "any other person" route remains distinct. Positive/negative same-actor, wrong-identity and missing-designation regressions are included. Module `be900e9ed593f8d30b9bc7428b2d911b20a8e148`; theorem refinement `caae26f57cf7f53706895ca6ca2ed989dfd2d4c9`; core integration `036a23716a77fffe0fde71052b9110b6ee230935`; exact-head full CI pending. Source: `source/dva-section1-health-care-personnel-section18b-consumer-link-2026-12-28.md`.
