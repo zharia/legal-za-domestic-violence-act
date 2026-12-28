@@ -261,6 +261,16 @@ theorem act_only_core_s5b_origin_number_binds_assigned_person
       f.originatingIdentityNumber.technicalIdentificationLabel :=
   dva_s5b_particulars_bind_origin_number_to_assigned_person f h
 
+theorem act_only_core_s5b1_bind_origin_and_destination_numbers_to_same_communication
+    (f : DVASection5BDirectedParticularsFacts)
+    (h : DVASection5BDirectedParticularsQualify f) :
+    f.originatingIdentityNumberCommunicationIdentity =
+      f.directionGateway.communicationFacts.communicationIdentity ∧
+    f.complainantDestinationIdentityNumberCommunicationIdentity =
+      f.directionGateway.communicationFacts.communicationIdentity :=
+  ⟨dva_s5b_particulars_bind_origin_number_to_disclosed_communication f h,
+   dva_s5b_particulars_bind_complainant_destination_number_to_same_communication f h⟩
+
 theorem act_only_core_s5b_origin_number_binds_same_communication
     (f : DVASection5BDirectedParticularsFacts)
     (h : DVASection5BDirectedParticularsQualify f) :
