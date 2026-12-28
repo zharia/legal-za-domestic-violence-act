@@ -143,7 +143,6 @@ private def disclosureServiceFixture :
     DVASection1ElectronicCommunicationsServiceFacts :=
   { serviceIdentity := 10
     serviceNetworkIdentity := 20
-    networkFacts := { networkIdentity := 20, route := .computerSystem }
     whollyConsistsOfConveyance := True
     mainlyConsistsOfConveyance := False
     conveyanceByAnyMeans := True
