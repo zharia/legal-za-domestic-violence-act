@@ -10392,6 +10392,6 @@ New module `DVAActOnly/Section2AMinisterDesignationLink.lean` composes the secti
 
 Source record: `source/dva-section2a1-minister-designation-link-2026-12-28.md`. A new scope-corrected 52-term denominator and status ledger is `source/a5-act-only-definition-consumer-audit-2026-12-28.md`. It explicitly separates declaration existence from consumer closure and leaves A5 partial.
 
-Code head: `2e336bdc167cb068ecc4207612e1f237f10c91c9`. Exact-head CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) was queued when the source record was written. Status: **Pending exact-head full CI**. Do not mark accepted until full build and executable inventory pass.
+Initial code head `2e336bdc167cb068ecc4207612e1f237f10c91c9` compiled but exact-head CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) failed the executable inventory: the negative designated-person fixture accidentally changed both identities, so it was not a negative case. Corrected the fixture to change only the designated-person identity. Corrected code head: `64272c6a1b24b022c25fd50d845419243e6cb862`. Exact-head CI [52214835334](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214835334) is queued. Status: **Pending exact-head full CI**.
 
 Next: continue source-first Minister consumers in enacted order (ss 5B(9), 9(3)(b)(i), 18(2), 19(1), 19A(2)), excluding all former tariff/regulation/directive/other-instrument work; then continue the 52-term A5 audit in enacted order.
