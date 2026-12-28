@@ -50,7 +50,7 @@ theorem dva_s1_electronic_service_excludes_broadcasting
     (h : DVASection1ElectronicCommunicationsServiceQualifies f) :
     ¬ f.isBroadcastingServiceUnderReferencedDefinition :=
   by
-    rcases h with ⟨_, _, _, _, _, _, hNotBroadcasting⟩
+    rcases h with ⟨_, _, _, _, hNotBroadcasting⟩
     exact hNotBroadcasting
 
 private def whollyServiceFixture (broadcasting : Prop) :
@@ -83,7 +83,6 @@ example : DVASection1ElectronicCommunicationsServiceQualifies
 example : DVASection1ElectronicCommunicationsServiceQualifies
     (mainlyServiceFixture False) := by
   simp [DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies,
     mainlyServiceFixture]
 
 example : ¬ DVASection1ElectronicCommunicationsServiceQualifies
