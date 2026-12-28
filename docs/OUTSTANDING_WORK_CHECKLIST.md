@@ -4375,4 +4375,4 @@ Code commit `5f5aaec410be858457dbba280f3e24aac1603e0f`; CI [52344823812](https:/
 - [x] Regress wrong application identity and missed timing standard.
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
-Initial CI [52345222099](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52345222099) passed Lean build but failed executable inventory on an invalid implication projection; corrected in code head `f6c4a9a272e26353c3ae46cce498db0cca388200`, exact-head CI pending. Source: `source/dva-section4a-4-clerk-submission-application-link-2026-12-28.md`.
+Initial CI [52345222099](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52345222099) passed Lean build but failed executable inventory on an invalid implication projection; corrected in code head `f6c4a9a272e26353c3ae46cce498db0cca388200`; exact-head CI [52345545274](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52345545274) passed, including executable model inventory. Source: `source/dva-section4a-4-clerk-submission-application-link-2026-12-28.md`.
