@@ -1,0 +1,34 @@
+# DVA section 13(1)(a)–(b), (2) — service identity and fee assistance
+
+**Date:** 28 December 2026  
+**Provision:** DVA s 13(1)(a)–(c) and s 13(2); s 13(1) substituted by Domestic Violence Amendment Act 14 of 2021, s 19; s 13(2) retained  
+**Primary wording:** DVA 116 of 1998, s 13; Act 14 of 2021, s 19, GG 45824, printed p. 54.
+
+## Statutory structure
+
+- **s 13(1)(a):** every document under the Act must be served immediately on the person affected at their residence, place of business, employment or study, in the prescribed manner, by the clerk of the court, sheriff or peace officer.
+- **s 13(1)(b):** where complainant and respondent share the same residence, the specified s 5/s 6 documents must be served by hand personally on the respondent or complainant according to the statutory document group.
+- **s 13(1)(c):** where the court is satisfied prescribed service cannot be effected, it may order service in the form or manner specified in that order.
+- **s 13(2):** regulations under s 19 must provide State financial assistance for service fees for a complainant or respondent who lacks means to pay fees for a service under the Act.
+
+## Lean implementation
+
+Added `DVAActOnly/Section13ServiceAndFees.lean` and integrated it into `DomesticViolenceActCore.lean`.
+
+### Affected recipient and service actor
+
+The ordinary-service identity wrapper binds the person actually served to the person affected by the same document. The peace-officer route consumes the DVA section 1 definition and binds the asserted status evidence to the same actor identity. The sheriff qualification remains opaque; no external sheriff or service rules are imported.
+
+The existing section 13 service model retains the immediate-service condition, the four listed service locations, the prescribed-manner reference and the clerk/sheriff/peace-officer actor alternatives. The separate alternative-service module preserves the paragraph (c) court order, inability finding, DVA-defined court and specified alternative form/manner.
+
+### Fee assistance
+
+The retained subsection (2) is modelled as a scheme-level duty covering both statutory beneficiary classes: complainants without means and respondents without means. For a service under the Act where a fee is payable and the beneficiary lacks means, the model requires State financial assistance through the statutory scheme. It does not formalise the regulations, invent a means threshold, or create a direct individual payment order.
+
+## Scope boundary
+
+No prescribed service rules, regulations, external sheriff qualification or other enactment is imported. The DVA's external section 19 reference remains opaque.
+
+## Verification
+
+The module and core projection are committed on `main`. Exact-head full CI is pending; this increment is not yet accepted.
