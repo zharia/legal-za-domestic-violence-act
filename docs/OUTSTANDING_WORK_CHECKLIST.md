@@ -8,7 +8,7 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 ## Latest accepted increment — 28 December 2026
 
-**Latest accepted code increment:** amendment-aware DVA s 1(1) court definition. Exact-head run [52198069379](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198069379) passed at code head `4c2a445695fc59b69b3dcda35fc280c162ade22a`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
+**Latest accepted code increment:** DVA s 1(1) Director-General definition and s 18B(1)(b) consultation link. Exact-head run [52198886411](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198886411) passed at code head `2a69d507aa735e818b0aa9fd593095990c08b1cf`. Exact-head run [52198069379](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198069379) passed at code head `4c2a445695fc59b69b3dcda35fc280c162ade22a`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
 
 ### Current formalisation coverage
 
@@ -4074,3 +4074,8 @@ Add a source-evidence layer that separately identifies the Form 34 affidavit and
 ## Latest accepted amendment-aware section 1 definition — court (28 December 2026)
 
 The three enacted text states for the DVA definition of court are formalised and CI-accepted: original Act 116/1998, Act 31/2008 Schedule 1 item 1, and Act 14/2021 s 2. The original family-court alternative is excluded from the later text states. The next execution target remains the earliest incomplete DVA section 1 definition/consumer in statutory order, followed by a DVA-only identity-link audit. No external law or instrument is to be resumed.
+
+
+## Latest accepted increment — DVA Director-General (28 December 2026)
+
+The s 1-defined Director-General office is formalised as Justice and Constitutional Development and linked to the s 18B(1)(b) consultation entry. The five specifically named departmental Directors-General remain distinct. Exact-head full CI [52198886411](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198886411) passed. Continue with the next incomplete DVA definition/consumer in enacted order; no non-DVA material is in scope.
