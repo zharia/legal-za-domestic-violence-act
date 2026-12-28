@@ -40,6 +40,7 @@ import DVAActOnly.ElectronicServiceProvider
 import DVAActOnly.Section5BProviderDuties
 import DVAActOnly.Section5BRemovalOrderLink
 import DVAActOnly.Section7ElectronicCommunicationOrderTerm
+import DVAActOnly.Section15Costs
 import DVAActOnly.EmergencyMonetaryRelief
 import DVAActOnly.Section7EmergencyMonetaryRelief
 import DVAActOnly.Section7ChildSafeguards
@@ -266,6 +267,13 @@ theorem act_only_core_s5b_origin_number_binds_same_communication
     f.originatingIdentityNumberCommunicationIdentity =
       f.directionGateway.communicationFacts.communicationIdentity :=
   dva_s5b_particulars_bind_origin_number_to_disclosed_communication f h
+
+theorem act_only_core_s15_mandatory_cost_order_requires_all_enumerated_categories
+    (f : DVASection15MandatoryCostsFacts)
+    (h : DVASection15MandatoryCostsOrderQualifies f) :
+    ∀ category, category ∈ dvaSection15MandatoryCostCategories →
+      category ∈ f.costCategories :=
+  dva_s15_2_mandatory_costs_include_all_four_enumerated_categories f h
 
 theorem act_only_core_s7_1_ga_electronic_disclosure_requires_typed_communication
     (f : DVASection7GAProtectionOrderTermFacts)
