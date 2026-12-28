@@ -4486,3 +4486,15 @@ Code head `b647bde052332296f21950f4358b1b1458d293fe`; exact-head CI [52367817965
 - [x] Exact-head full CI acceptance, including executable model inventory.
 
 The prior local-fixture correction passed exact-head CI [52368780754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52368780754). Refinement code head `86e31e548484dca45ceb7f528240460904b96121` exposed a route-match reduction issue in CI [52370593837](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52370593837), corrected in `6e5138314612500eb26c1f772611acd20fd59b53`; exact-head CI [52370854785](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52370854785) passed all gates, including executable model inventory. Source: `source/dva-section6-further-evidence-record-2026-12-28.md`.
+
+## DVA section 6(2)(c)(i) disputed-fact adjournment — verification pending
+
+- [x] Distinguish complainant and respondent application routes.
+- [x] Bind applicant identity to the corresponding proceeding party.
+- [x] Require opposed hearing and dispute of fact for permission.
+- [x] Preserve court discretion not to adjourn.
+- [x] Require any adjournment to specify time/date and terms/conditions and afford further-evidence opportunity.
+- [x] Add positive and negative regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code commit `ca235a72bf4403c6514efae3c37f5a682775ea20`; CI [52371456278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371456278) pending. Source: `source/dva-section6-2-c-i-disputed-fact-adjournment-2026-12-28.md`.
