@@ -33,3 +33,15 @@ This formalises the DVA's section 1 definition only. It does not formalise the s
 ## Verification
 
 Core integration and executable inventory passed exact-head full CI [52182187910](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182187910) at code head `e1d2eb5c005bf959e8b447bb29b7feba5f0644fc`. The run included whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
+
+
+## DVA section 7(4) consumer and beneficiary-class link — 28 December 2026
+
+The section 1 definition is now consumed by the Act-only s 7(4) model in `DVAActOnly/Section7EmergencyMonetaryRelief.lean`. The maintenance limb now carries typed beneficiary evidence and requires class/evidence consistency:
+- child evidence uses the DVA's under-18 definition;
+- disability evidence uses the DVA's impairment, moderate/severe severity and functional/daily-activity limitation model;
+- older-person evidence remains an opaque qualification under the external definition expressly referenced by the DVA.
+
+The s 7(4) order model also binds the same complainant, binds the maintenance respondent to the respondent owing the duty of care, requires regard to both parties' financial needs/resources, preserves the court's discretion and no-order/no-evidence boundary, and records the civil-judgment effect only for an issued order.
+
+Exact-head full CI [52209573090](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52209573090) passed at code head `c00d5a1ab0c26a8c58d5933159a854148656846d`, including the full Lean build and executable inventory. This is an Act-only implementation; no maintenance legislation or external older-person criteria are imported.
