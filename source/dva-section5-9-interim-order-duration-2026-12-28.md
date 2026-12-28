@@ -23,4 +23,4 @@ Only DVA ss 5(6) and 5(9), together with the DVA s 5(2) order gateway, are consu
 
 ## Verification
 
-Initial CI [52366391664](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52366391664) found the final set-aside contradiction applied in the wrong direction; corrected to apply the derived negation to the set-aside fact. Corrected code head `c04f53c95404d3c2fdb6d36d5de616d897b3b1b5`; exact-head full CI pending.
+Initial CI [52366391664](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52366391664) found the final set-aside contradiction applied in the wrong direction; corrected to apply the derived negation to the set-aside fact. Corrected code head `c04f53c95404d3c2fdb6d36d5de616d897b3b1b5`; exact-head full CI [52366662374](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52366662374) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
