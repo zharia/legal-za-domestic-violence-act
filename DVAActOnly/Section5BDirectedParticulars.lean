@@ -137,13 +137,13 @@ theorem dva_s5b_particulars_bind_origin_number_to_assigned_person
     f.originatingIdentityNumber.role = .origin ∧
     f.assignedPerson.assignedTechnicalIdentityLabel =
       f.originatingIdentityNumber.technicalIdentificationLabel :=
-  ⟨h.2.2.2.1,h.2.2.2.2.1⟩
+  ⟨h.2.1,h.2.2.1⟩
 
 theorem dva_s5b_particulars_require_complainant_destination_number
     (f : DVASection5BDirectedParticularsFacts)
     (h : DVASection5BDirectedParticularsQualify f) :
     f.complainantIdentityNumber.technicalIdentityNumber.role = .destination :=
-  h.2.2.2.2.2
+  h.2.2.2
 
 private def s5bProviderFixture :
     DVASection1ElectronicCommunicationsServiceProviderFacts :=
@@ -212,7 +212,8 @@ private def s5bParticularsFixture :
         canDisableLinkAccess := false } }
 
 example : DVASection5BDirectedParticularsQualify s5bParticularsFixture := by
-  simp [DVASection5BDirectedParticularsQualify,s5bParticularsFixture,
+  simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,
+    s5bParticularsFixture,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
@@ -223,7 +224,8 @@ example : ¬ DVASection5BDirectedParticularsQualify
     { s5bParticularsFixture with
       originatingIdentityNumber :=
         { technicalIdentificationLabel := "origin-77", role := .destination } } := by
-  simp [DVASection5BDirectedParticularsQualify,s5bParticularsFixture,
+  simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,
+    s5bParticularsFixture,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
@@ -234,7 +236,8 @@ example : ¬ DVASection5BDirectedParticularsQualify
     { s5bParticularsFixture with
       assignedPerson := { s5bParticularsFixture.assignedPerson with
         assignedTechnicalIdentityLabel := "different-origin" } } := by
-  simp [DVASection5BDirectedParticularsQualify,s5bParticularsFixture,
+  simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,
+    s5bParticularsFixture,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
@@ -247,7 +250,8 @@ example : ¬ DVASection5BDirectedParticularsQualify
         { complainantIdentity := 40
           technicalIdentityNumber :=
             { technicalIdentificationLabel := "destination-88", role := .origin } } } := by
-  simp [DVASection5BDirectedParticularsQualify,s5bParticularsFixture,
+  simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,
+    s5bParticularsFixture,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
@@ -265,7 +269,8 @@ example : DVASection5BDirectedParticularsQualify
           canRemoveLink := false
           canDisableCommunicationAccess := false
           canDisableLinkAccess := false } } := by
-  simp [DVASection5BDirectedParticularsQualify,s5bParticularsFixture,
+  simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,
+    s5bParticularsFixture,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
