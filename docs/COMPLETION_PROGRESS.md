@@ -10821,3 +10821,10 @@ Source: `source/dva-section4a-9-a-notification-complainant-link-2026-12-28.md`. 
 Added `DVASection4AClerkSubmissionApplicationLinked`, composing the existing s 4A(4) duty with the s 4A(9)(b) capture lifecycle. The submission must concern the same application, use the same DVA-defined clerk and be made to court as soon as reasonably possible. Positive and negative identity/timing regressions are included. No court identity requirement is invented where the existing DVA lodgement model does not provide one.
 
 Source: `source/dva-section4a-4-clerk-submission-application-link-2026-12-28.md`. Initial CI [52345222099](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52345222099) passed Lean build but executable inventory caught an invalid implication projection; corrected with explicit conjunction elimination in code head `f6c4a9a272e26353c3ae46cce498db0cca388200`. Exact-head full CI [52345545274](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52345545274) passed, including executable model inventory. **Accepted.**
+
+
+## DVA section 5(3)(c) — interim-order capture and notification — 28 December 2026
+
+Added `DVASection5InterimOrderCaptureNotificationLinked` and integrated it into the Act-only core. The link composes the DVA s 5(2) interim-order gateway with s 5(3)(c) immediate clerk notification and section 1 capture, binding the same order, complainant and clerk identities. Positive and negative complainant/order-kind regressions are included. Prescribed notification form/manner and s 6A(3)(i) capture conditions remain opaque.
+
+Source: `source/dva-section5-3-c-interim-order-capture-notification-link-2026-12-28.md`. Integrated code head `14fe00d801bd80f3f0b4009f5a896912c762eb5f`; exact-head full CI pending. **Not yet accepted.**
