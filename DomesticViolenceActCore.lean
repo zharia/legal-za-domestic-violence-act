@@ -17,6 +17,7 @@ import DVAActOnly.Offences
 import DVAActOnly.ReportingProtection
 import DVAActOnly.Section18ADirectives
 import DVAActOnly.Section18BDirectives
+import DVAActOnly.Section18BFunctionaryConsumer
 import DVAActOnly.Section18SAPSAndReporting
 import DVAActOnly.Section18Prosecution
 import DVAActOnly.Section19Regulations
