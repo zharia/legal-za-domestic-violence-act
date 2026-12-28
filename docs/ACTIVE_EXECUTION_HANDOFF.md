@@ -32,11 +32,11 @@ The historical section 1 consumer matrix contained mixed-scope annotations for r
 
 The section 1 Minister has also been composed with ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2) in `DVAActOnly/MinisterConsumers.lean`. Section 19A's submission and failure-reporting duties are separate; late reporting does not cure late submission. Exact-head full CI [52215733573](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215733573) passed at code head `cd02732de34c00d1cb701198bc331eb9566942b3`.
 
-The child definition's s 18B(2)(a), (b) and (d) class links are now represented in `DVAActOnly/Section18BDirectives.lean`, including the under-18 test and the three child-related minimum-topic categories. The first core integration failed due to missing declarations; the definitions and corrected core theorem are now in place. Exact-head full CI [52224698904](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52224698904) pending.
+A proposed child link to s 18B(2)(a), (b) and (d) was withdrawn: it formalised directive-content categories, which the binding mandate excludes. The attempted declarations, core projection and source note were removed. The s 19(1)(c) Legal Aid reference is likewise excluded. Child A5 must be audited only across in-scope DVA text (including ss 1, 2A/2B, 4–5 and 7); the full source-first inventory remains open.
 
 ## Current execution target
 
-Continue the section 1 “child” A5 audit from the s 18B(2)(a), (b), (d) increment. Verify the exact-head CI first, then complete the source-first inventory of all DVA child consumers. Keep s 18B's “without limiting the scope” distinction: three child-related minimum topics are part of the eight statutory minimums. Do not import external child-law content. After child consumer closure, continue section 1 definitions in enacted order.
+Continue the section 1 “child” A5 audit across in-scope DVA provisions only. Exclude s 18B directive content and s 19(1)(c) Legal Aid material. Verify the remaining exact statutory consumers in ss 2A/2B, 4–5 and 7, then continue section 1 definitions in enacted order. Do not import external child-law content.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
 
