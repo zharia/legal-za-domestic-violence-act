@@ -212,6 +212,7 @@ private def s5bParticularsFixture :
     DVASection5BDirectedParticularsFacts :=
   { directionGateway :=
       { section4ProtectionOrderApplicationMade := True
+        complainantIdentity := 40
         communicationFacts := s5bCommunicationFixture
         communicationUsedToCommitDomesticViolence := True
         necessaryToDetermineWhetherDisclosedByRespondent := True
