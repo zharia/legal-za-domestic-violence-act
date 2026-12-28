@@ -1,0 +1,51 @@
+# DVA section 6A — Act-only repository governance formalisation
+
+**Date:** 28 December 2026  
+**Principal Act provision:** DVA s 6A, inserted by Domestic Violence Amendment Act 14 of 2021, s 12  
+**Primary source:** Act 14 of 2021, Government Gazette 45824, 28 January 2022, printed folios 42–44  
+**Scope:** The text of DVA s 6A only. No proclamation, external statute, directive instrument, regulation, policy or technical specification is formalised.
+
+## Primary-source reconciliation
+
+The official signed English text of Act 14 of 2021, s 12, inserts DVA s 6A with this statutory structure:
+
+- **s 6A(1):** the Director-General must develop, establish and maintain the integrated electronic repository for domestic violence protection orders.
+- **s 6A(2)(a):** the Director-General must appoint or designate a fit and proper person as administrator, with due regard to relevant expertise, experience, conscientiousness and integrity.
+- **s 6A(2)(b)(i)–(iv):** the administrator must carry out the repository's administrative duties; manage and exercise administrative control over it; ensure compliance with directives issued under subsection (3); and be accountable to the Director-General for the relevant statutory powers, functions and duties.
+- **s 6A(3):** in achieving subsection (1)'s objectives, the Director-General must issue directives in consultation with the administrator and the Information Regulator.
+
+The source text lists the subject areas for those directives in paragraphs (a)–(j). This model does not reproduce, prescribe, interpret or test the content of any directive or its technical specifications. The consultation and issuance obligation is represented as a single statutory duty with the subject-matter compliance left opaque.
+
+The DVA identifies the Director-General by the section 1 definition. The Information Regulator is represented only by an opaque identity and consultation fact; the external statute named in s 6A(3) is not imported.
+
+## Lean implementation
+
+Added `DVAActOnly/Section6ARepositoryGovernance.lean` and imported it into `DomesticViolenceActCore.lean`.
+
+The module formalises:
+1. the Director-General's three cumulative repository duties under s 6A(1);
+2. appointment/designation as alternative modes, actual appointment/designation, fitness and propriety, and due regard to each of the four named criteria under s 6A(2)(a);
+3. all four administrator duties under s 6A(2)(b)(i)–(iv);
+4. the Director-General's directive-issuance duty and consultation with both the same appointed administrator and an opaque Information Regulator identity under s 6A(3);
+5. continuity of the administrator identity across appointment, administrator duties and consultation.
+
+The commencement state is an opaque input with `notOperative` and `operative` alternatives. No proclamation record, commencement instrument or external commencement evidence is modelled. While not operative, the section 6A implementation duty predicate is inactive; when operative, all statutory duties and identity joins are required. This does not assert a commencement date or authenticate an implementation event.
+
+Positive, negative and boundary regressions cover the complete operative route, inactive status, missing repository maintenance, missing appointment, mismatched administrator identity, mismatched consultation identity and missing Information Regulator consultation.
+
+## Scope exclusions
+
+- No actual directive, directive content, subject-area implementation, technical specification or repository procedure is modelled.
+- No regulation, prescribed form, policy, external statute or Information Regulator statutory powers are imported.
+- No external proclamation or other commencement instrument is modelled.
+- The section 1 integrated-repository definition continues to retain its section 6A-establishment condition as a DVA-internal qualification; this increment supplies the corresponding statutory s 6A governance model without converting that definition into proof of actual establishment.
+
+## Verification
+
+Implementation commit: `b7940134205f8d281685ced97f0b3a3e570b27b2`.  
+Core integration commit: `8a170c9c6235b41f2e49023ba5987bc9210bc028`.  
+Exact-head full CI: pending; acceptance must await the run for the integrated core head, including the executable model inventory.
+
+## Primary source
+
+Act 14 of 2021, s 12, official signed English text, GG 45824, printed folios 42–44: https://www.justice.gov.za/legislation/acts/2021-014.pdf (section insertion at printed folios 42–44).
