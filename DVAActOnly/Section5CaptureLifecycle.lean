@@ -539,8 +539,8 @@ def DVASection5ServiceReturnLifecycleCompliant
   DVASection1CaptureConsumerLinked f.complainantReturnCapture ∧
   f.respondentReturnCapture.captureFacts.repositoryFacts.repositoryIdentity =
     f.complainantReturnCapture.captureFacts.repositoryFacts.repositoryIdentity ∧
-  f.postRespondentServiceFacts.certifiedInterimOrderAndOriginalWarrantServedOnComplainant →
-    f.complainantServiceOrReturnReceived ∧
+  (f.postRespondentServiceFacts.certifiedInterimOrderAndOriginalWarrantServedOnComplainant →
+    f.complainantServiceOrReturnReceived) ∧
   f.forwardCopiesFacts.complainantServedOrReturnReceived =
     f.complainantServiceOrReturnReceived ∧
   f.servedInterimOrderIdentity = f.interimOrderIdentity ∧
