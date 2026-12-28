@@ -4144,3 +4144,8 @@ Remaining child A5 work: s 18B child-topic class references and any further sour
 ## A5 child definition — scope boundary correction — 28 December 2026
 
 Do not formalise s 18B(2)(a), (b) or (d) directive-content categories as child consumers. The binding mandate excludes directives and their contents. Do not formalise s 19(1)(c) Legal Aid material. Continue the child definition audit only across in-scope DVA provisions, including s 1, ss 2A/2B, ss 4–5 and s 7. Source-first consumer inventory remains open until every in-scope textual use is classified and linked or given a reasoned disposition.
+
+
+### Child A5 — emergency-maintenance beneficiary age projection
+
+Added a theorem exposing that the s 1 emergency-maintenance beneficiary class `.child` requires matching DVA child evidence and age under 18; age 18 regression rejects qualification. This is a projection of the existing s 1 predicate, not an added s 7(4) condition. Source records: `source/dva-section1-emergency-monetary-relief-2026-12-28.md`, `source/dva-section7-4-emergency-monetary-relief-2026-12-28.md`. Exact-head full CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) pending.
