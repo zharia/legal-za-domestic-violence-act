@@ -184,4 +184,52 @@ example : ¬ DVASection1RespondentComplainantDefinitionLinkQualifies
     respondentComplainantRelationship,respondentComplainantDomesticViolence,
     respondentComplainantDirectFacts,respondentComplainantRespondentFacts]
 
+
+example : ¬ DVASection1RespondentComplainantDefinitionLinkQualifies
+    { respondentFacts :=
+        { respondentComplainantRespondentFacts 1 2 with complainantIdentity := 9 }
+      complainantEvidence := .direct (respondentComplainantDirectFacts 1 2) } := by
+  simp [DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    respondentComplainantRelationship,respondentComplainantDomesticViolence,
+    respondentComplainantDirectFacts,respondentComplainantRespondentFacts]
+
+example : ¬ DVASection1RespondentComplainantDefinitionLinkQualifies
+    { respondentFacts := respondentComplainantRespondentFacts 9 2
+        (respondentComplainantRelationship 9 2)
+      complainantEvidence := .childInCare {
+        childIdentity := 3
+        childAgeInYears := 12
+        primaryComplainantFacts := respondentComplainantDirectFacts 1 2
+        childInCareOfPrimaryComplainant := True } } := by
+  simp [DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    respondentComplainantRelationship,respondentComplainantDomesticViolence,
+    respondentComplainantDirectFacts,respondentComplainantRespondentFacts]
+
 end DomesticViolenceAct
