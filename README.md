@@ -2872,3 +2872,10 @@ The DVA-only court definition preserves all three enacted text states: original 
 ### Accepted Act-only formalisation — Director-General definition (28 December 2026)
 
 The DVA-defined office is formalised as Director-General: Justice and Constitutional Development. The s 18B(1)(b) consultation reference is bound to that office; the five expressly named departmental Directors-General remain separate. No external appointment law or office-holder evidence is imported. Exact-head full CI [52198886411](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198886411) passed. Commencement date remains unresolved under the Act-only source restriction.
+
+
+### Accepted Act-only formalisation — electronic disclosure / communication / service (28 December 2026)
+
+The three DVA s 1 disclosure routes are now typed and integrated with electronic communication and the harassment electronic-communication evidence path. Direct sending is not burdened with storage-access conditions; storage and link routes require view, copy or download capability. Communication identity is carried through the disclosure and harassment records. Exact-head full CI [52206775596](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52206775596) passed at 05c46f730b6340fd5121e08c818af5b619bc6f89.
+
+The DVA's singular “electronic communication network” wording in the service definition is not silently equated with the separately defined plural “electronic communications network” used in the disclosure definition. Identity continuity is modelled; synonymy is not assumed. This DVA-text audit remains open.
