@@ -24,6 +24,7 @@ structure DVASection18ADirectiveEventFacts where
   directorGeneralOffice : DVASection1DirectorGeneralOffice
   directorGeneralPerformsAction : Prop
   directiveRequiresClerksOfCourtToComply : Prop
+  directiveAppliesToClerkFunctionsUnderThisAct : Prop
   directivesPublishedInGazette : Prop
   ministerFacts : DVASection1MinisterFacts
   ministerSubmittedDirectivesToParliament : Prop
@@ -40,6 +41,7 @@ def DVASection18ADirectiveEventCompliant
           .justiceAndConstitutionalDevelopment ∧
         f.directorGeneralPerformsAction ∧
         f.directiveRequiresClerksOfCourtToComply ∧
+        f.directiveAppliesToClerkFunctionsUnderThisAct ∧
         f.directivesPublishedInGazette ∧
         DVASection1MinisterQualifies f.ministerFacts ∧
         f.ministerSubmittedDirectivesToParliament ∧
@@ -55,11 +57,12 @@ theorem dva_s18a_directive_event_requires_director_general_and_publication
         .justiceAndConstitutionalDevelopment ∧
       f.directorGeneralPerformsAction ∧
       f.directiveRequiresClerksOfCourtToComply ∧
+      f.directiveAppliesToClerkFunctionsUnderThisAct ∧
       f.directivesPublishedInGazette :=
   by
     rcases h hCommencement hEvent with
-      ⟨hOffice,hAction,hClerks,hGazette,_,_,_,_⟩
-    exact ⟨hOffice,hAction,hClerks,hGazette⟩
+      ⟨hOffice,hAction,hClerks,hScope,hGazette,_,_,_,_⟩
+    exact ⟨hOffice,hAction,hClerks,hScope,hGazette⟩
 
 theorem dva_s18a_submission_must_precede_effect_and_include_disciplinary_provision
     (f : DVASection18ADirectiveEventFacts)
@@ -85,6 +88,7 @@ private def s18AIssuance : DVASection18ADirectiveEventFacts :=
     directorGeneralOffice := .justiceAndConstitutionalDevelopment
     directorGeneralPerformsAction := True
     directiveRequiresClerksOfCourtToComply := True
+    directiveAppliesToClerkFunctionsUnderThisAct := True
     directivesPublishedInGazette := True
     ministerFacts := s18AMinister
     ministerSubmittedDirectivesToParliament := True
@@ -129,6 +133,7 @@ example : DVASection18ADirectiveEventCompliant
       eventOccurs := False
       directorGeneralPerformsAction := False
       directiveRequiresClerksOfCourtToComply := False
+      directiveAppliesToClerkFunctionsUnderThisAct := False
       directivesPublishedInGazette := False
       ministerSubmittedDirectivesToParliament := False
       submissionBeforeDirectivesTakeEffect := False
