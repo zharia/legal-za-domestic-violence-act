@@ -47,6 +47,7 @@ import DVAActOnly.Section7ElectronicCommunicationOrderTerm
 import DVAActOnly.Section15Costs
 import DVAActOnly.EmergencyMonetaryRelief
 import DVAActOnly.Section7EmergencyMonetaryRelief
+import DVAActOnly.Section7SharedResidenceHousingPayments
 import DVAActOnly.Section7ChildSafeguards
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
@@ -1268,5 +1269,38 @@ theorem act_only_core_s6a_not_operative_activates_no_duty
     (f : DVASection6AImplementationFacts) :
     DVASection6AImplementationCompliant .notOperative f :=
   dva_s6a_not_operative_does_not_activate_implementation_duties f
+
+
+theorem act_only_core_s7_1_c_shared_residence_prohibition_requires_best_interests
+    (f : DVASection7_1_CSharedResidenceProhibitionFacts)
+    (h : DVASection7_1_CSharedResidenceProhibitionPermitted f)
+    (hImposed : f.prohibitionImposed) :
+    DVASection1CourtQualifies f.courtFacts ∧
+      f.sharedByComplainantAndRespondent ∧
+      f.courtSatisfiedBestInterestsOfComplainant := by
+  rcases dva_s7_1_c_shared_residence_prohibition_requires_DVA_court_and_best_interests
+    f h hImposed with ⟨_, hCourt, hShared, hBestInterests⟩
+  exact ⟨hCourt,hShared,hBestInterests⟩
+
+theorem act_only_core_s7_3_housing_payment_requires_linked_shared_residence_order
+    (f : DVASection7_3HousingPaymentFacts)
+    (h : DVASection7_3HousingPaymentPermitted f)
+    (hImposed : f.obligationImposed) :
+    f.protectionOrderIdentity = f.prohibitionFacts.protectionOrderIdentity ∧
+      f.respondentIdentity = f.prohibitionFacts.respondentIdentity ∧
+      f.paymentResidenceIdentity = f.prohibitionFacts.sharedResidenceIdentity ∧
+      f.obligationBearerIdentity = f.prohibitionFacts.respondentIdentity ∧
+      f.prohibitionFacts.prohibitionImposed ∧
+      DVASection7_1_CSharedResidenceProhibitionPermitted f.prohibitionFacts ∧
+      f.paymentKinds ≠ [] ∧
+      f.courtHadRegardToComplainantFinancialNeedsAndResources ∧
+      f.courtHadRegardToRespondentFinancialNeedsAndResources := by
+  rcases h hImposed with
+    ⟨hOrder, _, hRespondent, hResidence, hBearer, hProhibition,
+      hProhibitionPermitted, hPaymentKinds, hComplainantFinances,
+      hRespondentFinances⟩
+  exact ⟨hOrder,hRespondent,hResidence,hBearer,hProhibition,
+    hProhibitionPermitted,hPaymentKinds,hComplainantFinances,
+    hRespondentFinances⟩
 
 end DomesticViolenceAct
