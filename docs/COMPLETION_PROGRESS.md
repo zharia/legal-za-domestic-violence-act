@@ -10382,4 +10382,4 @@ Extended the respondent/evidence bridge with `DVASection1ThirdPartyDeemingEviden
 
 The deeming trigger remains distinct and narrow: the respondent must have used the third-party actor to commit the act. Merely satisfying the third-party actor definition does not itself trigger personal deeming. Positive evidence-linked deeming and negative actor-mismatch / no-use cases are included.
 
-Code commits: `593dd3f10cd8df3ae8997c957f1cdb9db2ba01d0`, `992852b8b31ea7567755915e6a90f39a59f0815b`. Exact-head full CI [52211120818](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52211120818) was queued at the time of this entry. Status: **Pending exact-head acceptance**.
+Code commits: `593dd3f10cd8df3ae8997c957f1cdb9db2ba01d0`, `992852b8b31ea7567755915e6a90f39a59f0815b`. Exact-head full CI [52211120818](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52211120818) passed at code head `992852b8b31ea7567755915e6a90f39a59f0815b`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Status: **Accepted**.
