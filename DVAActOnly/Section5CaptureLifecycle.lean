@@ -390,11 +390,14 @@ theorem dva_s5_5_b_anticipated_return_date_requires_24_hour_dual_notice_and_capt
     f.noticeGivenToComplainant ∧
     f.noticeGivenToCourt ∧
     ∃ capture, f.noticeCapture = some capture ∧
+      capture.consumerKind = .section5AnticipatedReturnDateNotice ∧
       capture.documentIdentity = f.noticeDocumentIdentity ∧
       capture.capturingClerkIdentity = f.clerkIdentity ∧
       DVASection1CaptureConsumerLinked capture := by
-  exact (h.1 hAnticipated).imp_right (by
-    intro h; exact h)
+  rcases h.1 hAnticipated with
+    ⟨hHours,hComplainant,hCourt,capture,hSome,hKind,hDocument,hClerk,hCapture⟩
+  exact ⟨hHours,hComplainant,hCourt,capture,hSome,hKind,
+    hDocument,hClerk,hCapture⟩
 
 theorem dva_s5_5_a_ordinary_return_date_requires_ten_days
     (f : DVASection5ReturnDateNoticeCaptureFacts)
