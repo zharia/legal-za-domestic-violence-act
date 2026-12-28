@@ -21,4 +21,4 @@ No incumbent identity, appointment procedure or external public-service law is i
 
 ## Verification
 
-Module commit: `933e0123afb21f03551410253c4f42435c9df99b`. Core integration commit: `b80c2171d9efebba522c7e46fa155897b5f04e4f`. Exact-head full CI pending; acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Module commit: `933e0123afb21f03551410253c4f42435c9df99b`. Core integration commit: `b80c2171d9efebba522c7e46fa155897b5f04e4f`. Exact-head full CI [52391706416](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52391706416) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
