@@ -190,6 +190,7 @@ def DVASection7_4AContextualApplicationSatisfied
     (f.appearanceOrderFacts.appearanceOrderIssued ∧
       f.respondentIdentity = f.appearanceOrderFacts.respondentIdentity ∧
       DVASection7_4AReportDutySatisfied f.reportFacts ∧
+      f.reportFacts.appearanceOrderFacts.appearanceOrderIssued ∧
       f.reportFacts.appearanceOrderFacts.protectionOrderIdentity =
         f.appearanceOrderFacts.protectionOrderIdentity ∧
       f.reportFacts.appearanceOrderFacts.respondentIdentity =
