@@ -78,7 +78,6 @@ private def electronicServiceFixture (identity : Nat) :
     DVASection1ElectronicCommunicationsServiceFacts :=
   { serviceIdentity := identity
     serviceNetworkIdentity := identity + 100
-    networkFacts := { networkIdentity := identity + 100, route := .computerSystem }
     whollyConsistsOfConveyance := True
     mainlyConsistsOfConveyance := False
     conveyanceByAnyMeans := True
