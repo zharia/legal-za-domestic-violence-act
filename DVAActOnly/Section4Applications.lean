@@ -73,6 +73,42 @@ theorem dva_s4_3_on_behalf_requires_functionary_or_material_interest
     DVASection4OnBehalfApplicantQualifies f :=
   h.1
 
+theorem dva_s4_3_functionary_applicant_requires_same_applicant_identity
+    (f : DVASection4OnBehalfApplicationFacts)
+    (h : DVASection4OnBehalfApplicantQualifies f)
+    (hRoute : f.applicantRoute = .functionary) :
+    ∃ functionaryFacts,
+      f.functionaryEvidence = some functionaryFacts ∧
+      functionaryFacts.personIdentity = f.applicantIdentity ∧
+      DVASection1FunctionaryDetailedQualifies functionaryFacts := by
+  simpa [DVASection4OnBehalfApplicantQualifies,hRoute] using h
+
+theorem dva_s4_3_care_giver_functionary_applicant_binds_same_applicant
+    (f : DVASection4OnBehalfApplicationFacts)
+    (h : DVASection4OnBehalfApplicationQualifies f)
+    (hRoute : f.applicantRoute = .functionary) :
+    ∃ functionaryFacts careGiverFacts,
+      f.functionaryEvidence = some functionaryFacts ∧
+      functionaryFacts.personIdentity = f.applicantIdentity ∧
+      functionaryFacts.route = .careGiver ∧
+      functionaryFacts.careGiverEvidence = some careGiverFacts ∧
+      careGiverFacts.personIdentity = f.applicantIdentity ∧
+      DVASection1CareGiverQualifies careGiverFacts := by
+  rcases dva_s4_3_functionary_applicant_requires_same_applicant_identity
+      f h.1 hRoute with
+    ⟨functionaryFacts,hFunctionaryEvidence,hApplicantIdentity,hFunctionary⟩
+  have hCareGiverRoute : functionaryFacts.route = .careGiver := by
+    -- The route is the only way the nested care-giver record can be used
+    -- as the DVA functionary qualification.
+    cases functionaryFacts.route <;>
+      simp [DVASection1FunctionaryDetailedQualifies] at hFunctionary ⊢
+  rcases dva_s1_functionary_care_giver_uses_DVA_care_giver_definition
+      functionaryFacts hCareGiverRoute hFunctionary with
+    ⟨careGiverFacts,hCareGiverEvidence,hCareGiverIdentity,hCareGiver⟩
+  exact ⟨functionaryFacts,careGiverFacts,hFunctionaryEvidence,
+    hApplicantIdentity,hCareGiverRoute,hCareGiverEvidence,
+    hCareGiverIdentity.trans hApplicantIdentity,hCareGiver⟩
+
 theorem dva_s4_3_on_behalf_requires_written_consent_or_statutory_exception
     (f : DVASection4OnBehalfApplicationFacts)
     (h : DVASection4OnBehalfApplicationQualifies f) :
@@ -96,6 +132,13 @@ inductive DVASection4ChildApplicationApplicantRoute
   | childApplyingPersonally
   | personApplyingOnBehalfOfChild
   deriving DecidableEq, Repr
+
+def dvaSection4ChildApplicationApplicantRoutes :
+    List DVASection4ChildApplicationApplicantRoute :=
+  [.childApplyingPersonally,.personApplyingOnBehalfOfChild]
+
+theorem dva_s4_4_has_two_child_application_routes :
+    dvaSection4ChildApplicationApplicantRoutes.length = 2 := by decide
 
 structure DVASection4ChildIndependentApplicationFacts where
   childIdentity : Nat
