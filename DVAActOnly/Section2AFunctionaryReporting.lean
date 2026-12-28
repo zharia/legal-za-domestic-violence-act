@@ -203,6 +203,26 @@ theorem dva_s2a_trigger_requires_functionary_and_course_of_duties
   rcases h with ⟨hFunctionary,hIdentity,hCourse,_,_,_⟩
   exact ⟨hFunctionary,hIdentity,hCourse⟩
 
+/-- A care giver qualifies as a section 2A functionary only through the
+section 1 care-giver definition, and the same person must be the reporter
+whose information was obtained in the course of duties. -/
+theorem dva_s2a_care_giver_functionary_binds_same_reporter
+    (f : DVASection2AFunctionaryReportingFacts)
+    (h : DVASection2AReportingTrigger f)
+    (hRoute : f.functionaryEvidence.route = .careGiver) :
+    ∃ careGiverFacts,
+      f.functionaryEvidence.careGiverEvidence = some careGiverFacts ∧
+      careGiverFacts.personIdentity = f.reporterIdentity ∧
+      DVASection1CareGiverQualifies careGiverFacts := by
+  have hFunctionary : DVASection1FunctionaryDetailedQualifies
+      f.functionaryEvidence := h.1
+  have hReporter : f.functionaryEvidence.personIdentity =
+      f.reporterIdentity := h.2.1
+  rcases dva_s1_functionary_care_giver_uses_DVA_care_giver_definition
+      f.functionaryEvidence hRoute hFunctionary with
+    ⟨careGiverFacts,hEvidence,hCareGiverIdentity,hCareGiver⟩
+  exact ⟨careGiverFacts,hEvidence,hCareGiverIdentity.trans hReporter,hCareGiver⟩
+
 theorem dva_s2a_trigger_requires_evaluated_reasonable_grounds
     (f : DVASection2AFunctionaryReportingFacts)
     (h : DVASection2AReportingTrigger f) :
