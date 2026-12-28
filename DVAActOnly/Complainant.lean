@@ -22,11 +22,13 @@ No external child-care, custody or guardianship test is imported.
 structure DVASection1DirectComplainantFacts where
   personIdentity : Nat
   respondentIdentity : Nat
+  isOrHasBeenSubjectedOrAllegedlySubjectedToAct : Prop
   domesticRelationshipEvidence : DVASection1DomesticRelationshipEvidence
   domesticViolenceFacts : DVASection1DomesticViolenceFacts
 
 def DVASection1DirectComplainantQualifies
     (f : DVASection1DirectComplainantFacts) : Prop :=
+  f.isOrHasBeenSubjectedOrAllegedlySubjectedToAct ∧
   f.domesticRelationshipEvidence.complainantIdentity = f.personIdentity ∧
   f.domesticRelationshipEvidence.respondentIdentity = f.respondentIdentity ∧
   DVASection1DomesticRelationshipEstablished f.domesticRelationshipEvidence ∧
@@ -100,6 +102,7 @@ private def directComplainantFixture
     (person respondent : Nat) : DVASection1DirectComplainantFacts :=
   { personIdentity := person
     respondentIdentity := respondent
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
     domesticRelationshipEvidence :=
       complainantRelationshipFixture person respondent
     domesticViolenceFacts := complainantDomesticViolenceFixture person }
@@ -171,6 +174,20 @@ example : ¬ DVASection1ComplainantQualifies
 example : ¬ DVASection1DirectComplainantQualifies
     { (directComplainantFixture 1 2) with
       domesticViolenceFacts := complainantDomesticViolenceFixture 9 } := by
+  simp [DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    complainantRelationshipFixture,complainantDomesticViolenceFixture,
+    directComplainantFixture]
+
+
+example : ¬ DVASection1DirectComplainantQualifies
+    { (directComplainantFixture 1 2) with
+      isOrHasBeenSubjectedOrAllegedlySubjectedToAct := False } := by
   simp [DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
     DVASection1DomesticViolenceQualifies,
