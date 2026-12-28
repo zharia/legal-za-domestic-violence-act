@@ -22,7 +22,7 @@ Accepted: the sixteen-form section 1 domestic-violence umbrella; typed responden
 
 ## Current increment — A5 scope correction and s 2A(1) Minister link
 
-**Latest accepted code head:** `389c5f9eeb421f7fa2ba8f3551fc5b661f358e9b`. Current unaccepted child/s 18B increment is at `133523a2d1ff41d0c92c6002e23e1b5888b59d01`; exact-head full CI [52224698904](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52224698904) pending.
+**Latest accepted code head:** `389c5f9eeb421f7fa2ba8f3551fc5b661f358e9b`. Current unaccepted child-beneficiary projection is at `24e26ebb8318645753d3db2a08ee452ec505e110`; exact-head full CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) queued.
 
 Added `DVAActOnly/Section2AMinisterDesignationLink.lean`, imported into `DomesticViolenceActCore.lean`. It composes the section 1 defined Minister with DVA s 2A(1), requiring the qualified Minister, same designating identity, Gazette-notice condition, same designated-person identity and the matching designated-under-s 2A(1) functionary evidence. Positive and negative regressions cover each boundary.
 
@@ -32,7 +32,7 @@ The historical section 1 consumer matrix contained mixed-scope annotations for r
 
 The section 1 Minister has also been composed with ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2) in `DVAActOnly/MinisterConsumers.lean`. Section 19A's submission and failure-reporting duties are separate; late reporting does not cure late submission. Exact-head full CI [52215733573](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215733573) passed at code head `cd02732de34c00d1cb701198bc331eb9566942b3`.
 
-A proposed child link to s 18B(2)(a), (b) and (d) was withdrawn: it formalised directive-content categories, which the binding mandate excludes. The attempted declarations, core projection and source note were removed. The s 19(1)(c) Legal Aid reference is likewise excluded. Child A5 must be audited only across in-scope DVA text (including ss 1, 2A/2B, 4–5 and 7); the full source-first inventory remains open.
+A proposed child link to s 18B(2)(a), (b) and (d) was withdrawn: it formalised directive-content categories, which the binding mandate excludes. The attempted declarations, core projection and source note were removed. The pre-existing s 18B module was narrowed to the DVA's own issuance and parliamentary-submission duties; directive-topic and disciplinary-content models, core inventories and executable counts were removed. The s 19(1)(c) Legal Aid reference is likewise excluded. Child A5 must be audited only across in-scope DVA text (including ss 1, 2A/2B, 4–5 and 7); the full source-first inventory remains open. The s 7(4) emergency-maintenance child beneficiary now has an explicit theorem projecting its class to matching under-18 DVA child evidence; exact-head CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) pending.
 
 ## Current execution target
 
