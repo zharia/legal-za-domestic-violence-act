@@ -4278,6 +4278,6 @@ Exact-head full CI [52338145063](https://github.com/zharia/legal-za-domestic-vio
 - [x] Bind applicant identity to the actual complainant identity, including the child-in-care route.
 - [x] Preserve ex parte requirement and prescribed-form/manner reference as opaque.
 - [x] Add positive child-in-care, identity-mismatch and non-ex-parte regressions.
-- [ ] Obtain exact-head full CI acceptance, including executable model inventory.
+- [x] Exact-head full CI passed, including executable model inventory.
 
-Code commit `7cd57aee3f1e6f301b8707c7f9c60a1130197531`; CI [52338541562](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338541562) pending. Source: `source/dva-section4-1-a-complainant-application-2026-12-28.md`.
+Code commit `7cd57aee3f1e6f301b8707c7f9c60a1130197531`; CI [52338541562](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338541562) passed. Source: `source/dva-section4-1-a-complainant-application-2026-12-28.md`.
