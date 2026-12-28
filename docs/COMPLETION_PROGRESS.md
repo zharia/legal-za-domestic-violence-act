@@ -10636,6 +10636,10 @@ The initial implementation's first core run [52314013550](https://github.com/zha
 
 Source note: `source/dva-section11-attendance-publication-2026-12-28.md`.
 
+Further section 11 refinements: support-person attendance now represents one-to-three people for the attending support-person route, with separate complainant/respondent ceilings; another attendee requires permission from a DVA-defined court; and exclusion requires both a DVA-defined court and its interests-of-justice satisfaction. The core exposes both support caps and the exclusion conditions. Positive/negative regressions cover the three-person boundary, an unpermitted/unauthorised other attendee and an exclusion by a non-qualifying court. Exact-head full CI pending.
+
+
+
 ## DVA section 12 — jurisdiction and nationwide enforceability — 28 December 2026
 
 Added `DVAActOnly/Section12Jurisdiction.lean` and integrated it into `DomesticViolenceActCore.lean`. The model now preserves both enacted text states. The original s 12(1) includes complainant permanent/temporary residence, business and employment; respondent residence, business and employment; and cause of action. The substituted text adds study for each party and specifies the respondent's residence as permanent or temporary. The original respondent-residence basis is kept as a version-specific constructor; the substituted text has eleven current geographic bases.
