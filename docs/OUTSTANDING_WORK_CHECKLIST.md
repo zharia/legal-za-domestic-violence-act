@@ -4838,6 +4838,6 @@ Source: `source/dva-section4a-11-expiry-report-2026-12-29.md`.
 - [x] Bind consultation to the DVA s 1 Director-General office.
 - [x] Make issuance conditional on instructions being necessary, and purpose-bound to giving effect to s 4A.
 - [x] Preserve the express s 18(3) cross-reference and instruction identity continuity.
-- [ ] Obtain exact-head full CI for s 4A(12).
+- [ ] Exact-head full CI is queued (run 52410819727); await all stages.
 
 Source: `source/dva-section4a-12-national-instructions-2026-12-29.md`.
