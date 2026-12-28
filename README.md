@@ -3225,6 +3225,10 @@ The three DVA s 1 disclosure routes are now typed and integrated with electronic
 
 The DVA's singular “electronic communication network” condition in the service definition remains separate from the plural “electronic communications network” definition used by the disclosure storage/link routes. The latter routes now consume the DVA-defined network model. No same-network identity condition is imposed without textual support. This DVA-text audit remains open.
 
+### Current Act-only increment — DVA section 18(2) complete DPP consultation
+
+Section 18(2) now requires consultation of every identity in a source-evidenced complete DPP set, after the Minister consultation stage. No fixed DPP count, names or external NPA Act content are imported. Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head CI pending.
+
 ### Current Act-only increment — DVA section 18(1)
 
 Added formalisation of the protected prosecutorial offence classes, DVA related-person/weapon definition links, refusal/withdrawal restriction and DPP/senior-member authorisation routes. The unresolved reach of the trailing proviso (U-096) is represented through both broad and weapon-threat-only readings rather than silently decided. External NPA/FCA content remains opaque. Source: `source/dva-section18-prosecution-act-only-2026-12-28.md`. Exact-head full CI pending.
