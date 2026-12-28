@@ -4667,6 +4667,6 @@ Module `DVAActOnly/Section18BSceneAssistanceActorLink.lean`; core integration `d
 - [x] Keep business, employment and study service locations independent of residence evidence.
 - [x] Link the s 13(1)(b) shared-residence trigger to one qualifying place and same complainant/respondent identities.
 - [x] Add positive, missing-evidence, non-residence-location and identity-mismatch regressions.
-- [ ] Exact-head full CI acceptance, including executable model inventory.
+- [x] Exact-head full CI acceptance, including executable model inventory.
 
-Module `DVAActOnly/Section13ResidenceDefinitionLink.lean`; core integration `d86f7226dc30a30a32d9cd4b809f5e29d1b59f6f`; exact-head CI pending. Source: `source/dva-section1-residence-act-only-section13-consumer-link-2026-12-29.md`.
+Module `DVAActOnly/Section13ResidenceDefinitionLink.lean`; corrected module head `798491a93c4ba7eac25d64af111d04c553dd63de`; core integration `d86f7226dc30a30a32d9cd4b809f5e29d1b59f6f`; exact-head full CI [52401657254](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52401657254) passed. Source: `source/dva-section1-residence-act-only-section13-consumer-link-2026-12-29.md`.
