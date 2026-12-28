@@ -84,6 +84,7 @@ theorem dva_s4a_11_delegate_route_requires_delegation_by_same_commander
     (h : DVASection4A11ExpiryReportCompliant f)
     (hRoute : f.submitterRoute = .delegate) :
     f.submitterIsDelegateOfStationCommander := by
-  simpa [DVASection4A11ExpiryReportCompliant,hRoute] using h.2.2.2.2.2.2.2.2.2.2
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,hSubmitter⟩
+  simpa [DVASection4A11ExpiryReportCompliant,hRoute] using hSubmitter
 
 end DomesticViolenceAct
