@@ -151,6 +151,7 @@ example : DVASection5InterimOrderCaptureNotificationLinked
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CaptureConsumerLinked,
     DVASection1ClerkOfCourtQualifies,
@@ -174,6 +175,7 @@ example : ¬ DVASection5InterimOrderCaptureNotificationLinked
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CaptureConsumerLinked,
     DVASection1ClerkOfCourtQualifies,
@@ -186,7 +188,7 @@ example : ¬ DVASection5InterimOrderCaptureNotificationLinked
     { s5CaptureNotificationLinkFixture with
       orderCapture := {
         s5CaptureOrderConsumer with
-        consumerKind := .section5FinalProtectionOrder } } := by
+        consumerKind := .section6FinalProtectionOrder } } := by
   simp [DVASection5InterimOrderCaptureNotificationLinked,
     DVASection5InterimProtectionOrderDutyApplies,
     DVASection5InterimProtectionOrderCompliant,
@@ -199,6 +201,7 @@ example : ¬ DVASection5InterimOrderCaptureNotificationLinked
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CaptureConsumerLinked,
     DVASection1ClerkOfCourtQualifies,
