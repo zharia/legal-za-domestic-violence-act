@@ -16,7 +16,7 @@ The two electronic-threat routes in the DVA intimidation definition now require 
 
 Updated the paragraph (d) positive and negative fixtures and added a projection theorem for typed evidence. Detailed audit: [intimidation electronic communication link](source/dva-section1-intimidation-electronic-communication-link-2026-12-28.md).
 
-**Verification:** the intimidation typed-evidence predicate, paragraph (d) regressions and projection theorem passed exact-head full CI [52277751662](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277751662). The core-level projection theorem was subsequently added in `c49dc3a`; exact-head verification for that follow-on commit is pending.
+**Verification:** the intimidation typed-evidence predicate, paragraph (d) regressions and module-level projection theorem passed exact-head full CI [52277751662](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277751662). The core-level projection theorem in `c49dc3a` was subsequently included in the later successful exact-head run [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723).
 
 ### Latest execution increment — sexual-harassment electronic disclosure link (28 December 2026)
 
@@ -24,7 +24,7 @@ The DVA sexual-harassment definition's paragraph (b) expressly includes electron
 
 Added positive and negative regressions for qualifying typed electronic disclosure, missing typed evidence and missing disclosure-to-complainant fact. Detailed source and model record: [sexual-harassment electronic communication link](source/dva-section1-sexual-harassment-electronic-communication-link-2026-12-28.md).
 
-**Verification:** exact-head CI is pending for this increment. The s 5B(1)(b)(i) origin-number-to-communication join has already passed exact-head full CI [52277138358](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277138358). The next electronic-communication consumer gaps are s 5B(6)(a)'s host/disclose provider order link and the intimidation paragraph (d) typed electronic-threat link.
+**Verification:** exact-head full CI passed in [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723) at code head `bb90ecd9e38f8d732d7359100ef5c97feb1be212`, including the Lean build and executable model inventory. The next electronic-communication consumer gaps are s 5B(6)(a)'s host/disclose provider order link and s 7(1)(gA)'s electronic-communication protection-order term.
 
 ### Latest execution increment — section 5B electronic-disclosure origin identity join (28 December 2026)
 
