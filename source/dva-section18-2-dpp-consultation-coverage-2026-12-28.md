@@ -21,6 +21,8 @@ The DPP set is not hard-coded. No names, count, appointment criteria or NPA Act 
 
 - Positive: all identities in the complete required set appear in the consultation record.
 - Negative: one required DPP is omitted.
+- Negative: the required DPP universe is not evidenced as complete.
+- Negative: the Minister-before-DPP consultation order is not preserved.
 - The existing Minister identity, external NDPP qualification, DPP consultation, policy determination and policy-directive issuance conditions remain composed.
 
 ## Implementation
