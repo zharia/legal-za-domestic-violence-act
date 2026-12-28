@@ -4316,3 +4316,14 @@ Initial CI [52339973503](https://github.com/zharia/legal-za-domestic-violence-ac
 - [ ] Exact-head full CI acceptance.
 
 Initial CI [52340947188](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340947188) caught a missing unfold of versioned court qualification in the fixtures, now corrected. Code commit `36f2fed87957c073222eb906f280d7a6a8f29041`; exact-head full CI [52341232704](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341232704) passed, including executable model inventory. Source: `source/dva-section4-1-b-lodgement-jurisdiction-link-2026-12-28.md`.
+
+
+## DVA section 4(7)(b) — verification pending
+
+- [x] Compose clerk submission duty with s 4(1)(b) lodged application.
+- [x] Bind same application identity and destination court.
+- [x] Require immediate submission and every supporting affidavit.
+- [x] Regress wrong application and wrong court identities.
+- [ ] Exact-head full CI acceptance.
+
+Code commit `18a98e242e7e5711ced868cacc5256c2e6cad495`; CI queued. Source: `source/dva-section4-7-b-clerk-submission-application-link-2026-12-28.md`.
