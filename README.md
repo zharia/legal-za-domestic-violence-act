@@ -10,6 +10,18 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest execution increment — section 1 electronic disclosure integration audit (28 December 2026)
+
+Audited the existing three-route section 1 disclosure model against its two consumers. The disclosure predicate requires a qualifying DVA electronic communications service for every route; storage and link routes additionally require a qualifying DVA electronic communications network and at least one of view/copy/download capability. Ordinary sending is not subjected to those storage conditions. Link disclosure is identity-bound to the stored communication.
+
+The electronic-communication model composes the disclosure predicate and preserves communication identity. The harassment evidence model consumes the typed electronic-communication record for electronic disclosure events rather than relying on a free-standing disclosure flag. The service's singular network condition remains distinct from the plural DVA network condition used by storage/link; no unsupported same-network identity requirement is introduced.
+
+Detailed audit: [section 1 electronic disclosure integration](source/section-1-electronic-disclosure-integration-audit-2026-12-28.md).
+
+**Verification repair:** the current main-line CI build was successful, but the executable model inventory exposed a contradictory negative regression in `DVAActOnly/CoerciveBehaviour.lean`: the final test asserted non-qualification while setting both compulsion and the applicable lawful-right condition to true. Corrected the fixture to set compulsion to false. Full exact-head CI is pending.
+
+**Next:** finish the source-first consumer inventory for this definition, then continue the section 1 A5 definition-to-operative-use audit in enacted order. Keep the scope strictly to Act 116 and provisions of amending Acts that amend it.
+
 ### Latest execution increment — close-relationship five-criterion correction
 
 The section 1 definition-to-operative-use audit has been reopened under the binding Act-only scope. The historical 52-term candidate matrix contained legacy consumer references to regulations, prescribed forms, directives, National Instructions, Legal Aid and external instruments. Those references do not count as DVA formalisation. The matrix now carries an explicit scope warning; its “this Act” entry treats the literal regulations cross-reference as an opaque symbol only.
