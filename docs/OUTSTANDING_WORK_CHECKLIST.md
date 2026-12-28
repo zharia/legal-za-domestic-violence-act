@@ -4592,3 +4592,14 @@ Code commit `53d4820f187bd671c98db5e3212957fe3370737c`. Source: `source/dva-sect
 - [x] Exact-head full CI acceptance.
 
 Initial code head `bf321ea1418c0ee44d31163d2dde3b593493e7c5` had identity theorem projection errors; corrected in `d42df4a392aa113498a682c625d9f05ccc598aea`. Exact-head full CI [52388783825](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52388783825) passed at code head `25cf59aa59a1a1abdd75cbded9230ee87485b6ed`. Source: `source/dva-section6-2a-b-extended-date-discharge-identity-link-2026-12-28.md`.
+
+
+## DVA ss 6(2A)(a) and 6(2B)(b) clerk notification actor — verification pending
+
+- [x] Bind s 6(2A) notification actor to a DVA-defined clerk and same identity.
+- [x] Bind s 6(2B) new-date notification actor conditionally to a DVA-defined clerk.
+- [x] Preserve no-notification discharge alternative under s 6(2B).
+- [x] Add positive/negative actor identity and discharge boundary regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code commit `468a586c646c6009633d13451405a50d5fdbbb36`. Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`.
