@@ -16,15 +16,15 @@ The retained section 14 entitlement to legal representation is formalised in `DV
 
 ### Section 13 increment — verification pending
 
-The s 13(1)(c) alternative-service power and retained s 13(2) financial-assistance scheme requirement are now represented in separate Act-only modules. Existing s 13(1)(a)–(b) service rules remain in the clerk-consumer module. No regulation or fee schedule content is imported. Exact-head full CI pending. Source: `source/dva-section13-alternative-service-2026-12-28.md`.
+The s 13(1)(c) alternative-service power is represented in `DVAActOnly/Section13AlternativeService.lean`. `DVAActOnly/Section13ServiceAndFees.lean` now binds the actual person served to the affected person, binds peace-officer status to the same actor under the DVA section 1 definition, and models the retained s 13(2) State fee-assistance scheme for both complainants and respondents without means. Prescribed manner and regulation content remain opaque. Exact-head full CI pending. Sources: `source/dva-section13-alternative-service-2026-12-28.md`; `source/dva-section13-service-and-fees-2026-12-28.md`.
 
 ### Next increment — DVA section 12 (verification pending)
 
-Section 12's eleven territorial connecting factors, no-minimum-residence-period rule, and Republic-wide enforceability are modelled in `DVAActOnly/Section12Jurisdiction.lean` and integrated into the core. Exact-head full CI is pending. Source: `source/dva-section12-jurisdiction-2026-12-28.md`.
+Section 12 is modelled in `DVAActOnly/Section12Jurisdiction.lean`: eleven current connecting factors, the original/current version boundary (including the study connection and respondent-residence text), the date-sensitive no-specific-minimum-period rule, and Republic-wide enforceability. Exact-head full CI is pending. Source: `source/dva-section12-jurisdiction-2026-12-28.md`.
 
 ### Current increment — DVA section 11 (verification pending)
 
-Attendance and publication are implemented in `DVAActOnly/Section11AttendancePublication.lean` and integrated into the Act-only core. The model preserves the separate support-person caps, court-permission and exclusion rules, the direct/indirect identity-publication prohibition, and the narrow bona fide law-report exception to a court direction. Exact-head full CI is pending. Source: `source/dva-section11-attendance-publication-2026-12-28.md`.
+Attendance and publication are implemented in `DVAActOnly/Section11AttendancePublication.lean` and integrated into the Act-only core. The model preserves the separate support-person caps, court-permission and exclusion rules, the direct/indirect identity-publication prohibition, and the 14 April 2023 version boundary for the paragraph (b) direction. The bona fide law-report proviso is modelled as an exception to application of that direction, not as a condition that all directed publications must be law reports. Exact-head full CI is pending. Source: `source/dva-section11-attendance-publication-2026-12-28.md`.
 
 ## Active formalisation path
 
