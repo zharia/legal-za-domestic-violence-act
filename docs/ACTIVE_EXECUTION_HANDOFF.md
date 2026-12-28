@@ -2104,3 +2104,8 @@ Interim-order issuance, immediate clerk notification and section 1 capture are n
 ## Current continuation — DVA section 5(4)(b)–(c)
 
 The no-interim-order notification is linked to the DVA-defined complainant and the return-of-service capture is bound to the same qualified clerk. Notice of non-issue and return date are preserved. Initial CI [52347067480](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52347067480) caught omitted complainant-identity unfolding in fixtures; corrected in code head `35c37e32718ba83c14a606b8876357cec8183d12`; exact-head CI [52347342538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52347342538) passed, including executable model inventory. **Accepted.** Source: `source/dva-section5-4-b-c-no-interim-order-return-capture-2026-12-28.md`.
+
+
+## Current continuation — DVA section 5(5)(a)–(b)
+
+The ordinary ten-day route and anticipated-date route are distinct. The anticipated route requires 24-hour written notice to complainant and court, plus capture of the same notice by the same qualified clerk. The ordinary route has no capture trigger. Corrected code head `dbda35459aea1fff82cb0e0dceaa62b3ca69aca5`; exact-head CI [52348055079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52348055079) pending. Source: `source/dva-section5-5-a-b-return-date-notice-capture-2026-12-28.md`.
