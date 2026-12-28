@@ -4398,4 +4398,4 @@ Initial CI [52346307945](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Add positive and negative complainant-identity regression.
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
-Corrected code head `b400b34ff9078f49e25949da97d1f9fefb18d32d`; CI queued. Source: `source/dva-section5-4-b-c-no-interim-order-return-capture-2026-12-28.md`.
+Initial CI [52347067480](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52347067480) caught omitted complainant-identity unfolding in fixtures; corrected in code head `35c37e32718ba83c14a606b8876357cec8183d12`, exact-head CI pending. Source: `source/dva-section5-4-b-c-no-interim-order-return-capture-2026-12-28.md`.
