@@ -2709,7 +2709,7 @@ The model now requires any actual amendment or withdrawal event to follow the or
 
 ## Section 18A(4) change-kind refinement (25 December 2026)
 
-The change-event model now distinguishes the two statutory alternatives with a dedicated `Section18AChangeKind` inductive type (`amendment` or `withdrawal`) rather than an uninformative Boolean. Both routes have positive examples and share the same like-manner procedure checks. Exact-head full CI pending.
+The change-event model now distinguishes the two statutory alternatives with a dedicated `Section18AChangeKind` inductive type (`amendment` or `withdrawal`) rather than an uninformative Boolean. Both routes have positive examples and share the same like-manner procedure checks. Initial CI [52341654319](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341654319) caught a conditional-duty projection error, now corrected; exact-head CI [52341921383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341921383) pending.
 
 ## Section 18A(3) — R.3282 disciplinary implementation link (25 December 2026)
 
