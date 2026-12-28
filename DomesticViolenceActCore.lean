@@ -51,6 +51,7 @@ import DVAActOnly.Section7SharedResidenceHousingPayments
 import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7AddressProtection
 import DVAActOnly.Section7OtherRemedies
+import DVAActOnly.Section7SubstanceAbuseEnquiry
 import DVAActOnly.Section7ChildSafeguards
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
@@ -1362,5 +1363,52 @@ theorem act_only_core_s7_7_b_opinion_requires_limited_period_and_opportunity
       f.appropriateReliefUnderOtherRelevantLawIsReferenced ∧
       f.opportunityToSeekAppropriateReliefAfforded :=
   dva_s7_7_b_opinion_triggers_mandatory_limited_period_order f h hOpinion
+
+
+theorem act_only_core_s7_4a_a_appearance_order_requires_section6_evidence
+    (f : DVASection7_4AAppearanceOrderFacts)
+    (h : DVASection7_4AAppearanceOrderCompliant f)
+    (hOrder : f.appearanceOrderIssued) :
+    f.evidenceAdducedAtSection6Hearing ∧
+      f.courtSatisfiedRespondentProbablyContemplatedByExternalSection33_1 :=
+  dva_s7_4a_a_appearance_order_requires_section6_evidence_and_probability_gateway
+    f h hOrder
+
+theorem act_only_core_s7_4a_b_warrant_requires_failure_and_prosecutor_request
+    (f : DVASection7_4AWarrantFacts)
+    (h : DVASection7_4AWarrantCompliant f)
+    (hWarrant : f.warrantIssued) :
+    f.respondentIdentity = f.appearanceOrderFacts.respondentIdentity ∧
+      f.appearanceOrderFacts.specifiedPlaceIdentity =
+        some f.failurePlaceIdentity ∧
+      f.appearanceOrderFacts.specifiedDateIdentity =
+        some f.failureDateIdentity ∧
+      f.appearanceOrderFacts.specifiedTimeIdentity =
+        some f.failureTimeIdentity ∧
+      f.respondentFailedToAppear :=
+  dva_s7_4a_b_warrant_requires_failure_at_same_appearance_place_and_time
+    f h hWarrant
+
+theorem act_only_core_s7_4a_c_requires_report_from_relevant_court_prosecutor
+    (f : DVASection7_4AReportFacts)
+    (h : DVASection7_4AReportDutySatisfied f)
+    (hOrder : f.appearanceOrderFacts.appearanceOrderIssued) :
+    f.prosecutorAttachedToRelevantCourt ∧
+      f.prosecutorCourtIdentity =
+        f.appearanceOrderFacts.specifiedMagistratesCourtIdentity ∧
+      f.reportObtained ∧
+      f.reportReferenceUnderExternalSection33_4Satisfied :=
+  dva_s7_4a_c_report_duty_requires_relevant_court_prosecutor_and_report
+    f h hOrder
+
+theorem act_only_core_s7_4a_d_appearance_triggers_section35_contextual_application
+    (f : DVASection7_4AContextualApplicationFacts)
+    (h : DVASection7_4AContextualApplicationSatisfied f)
+    (hAppeared : f.respondentAppearsPursuantToParagraphAOrder) :
+    f.section35AppliesWithNecessaryContextualChanges ∧
+      f.respondentTreatedAsBroughtUnderExternalSection33 ∧
+      f.reportTreatedAsExternalSection33_4Report :=
+  dva_s7_4a_d_appearance_triggers_contextual_section35_application
+    f h hAppeared
 
 end DomesticViolenceAct
