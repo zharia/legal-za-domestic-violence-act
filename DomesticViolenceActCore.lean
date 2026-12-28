@@ -48,6 +48,7 @@ import DVAActOnly.Section15Costs
 import DVAActOnly.EmergencyMonetaryRelief
 import DVAActOnly.Section7EmergencyMonetaryRelief
 import DVAActOnly.Section7SharedResidenceHousingPayments
+import DVAActOnly.Section7ProhibitionRoutes
 import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7AddressProtection
 import DVAActOnly.Section7OtherRemedies
@@ -1440,5 +1441,67 @@ theorem act_only_core_s7_4a_e_record_production_requires_same_hearing_record_and
           f.recordProductionCompliesWithAppearanceOrderDirection)) :=
   dva_s7_4a_e_record_production_requires_same_hearing_record_and_s7_5
     f h hProduced
+
+
+theorem act_only_core_s7_1_a_requires_DVA_domestic_violence_evidence
+    (f : DVASection7_1AProhibitionFacts)
+    (h : DVASection7_1AProhibitionPermitted f)
+    (hImposed : f.prohibitionImposed) :
+    DVASection1DomesticViolenceEvidenceQualifies f.actEvidence :=
+  dva_s7_1_a_prohibition_requires_qualifying_DVA_act f h hImposed
+
+theorem act_only_core_s7_1_b_requires_distinct_enlisted_helper
+    (f : DVASection7_1BProhibitionFacts)
+    (h : DVASection7_1BProhibitionPermitted f)
+    (hImposed : f.prohibitionImposed) :
+    f.helperIdentity ≠ f.context.respondentIdentity ∧
+      f.respondentEnlistedHelper ∧
+      f.helperIntendedToCommitAct :=
+  dva_s7_1_b_helper_must_be_another_person_and_enlisted f h hImposed
+
+theorem act_only_core_s7_1_d_requires_part_of_shared_residence
+    (f : DVASection7_1DSpecifiedPartProhibitionFacts)
+    (h : DVASection7_1DSpecifiedPartProhibitionPermitted f)
+    (hImposed : f.prohibitionImposed) :
+    f.sharedByComplainantAndRespondent ∧
+      f.specifiedPartBelongsToSharedResidence :=
+  dva_s7_1_d_specified_part_requires_shared_residence_but_not_c_proviso
+    f h hImposed
+
+theorem act_only_core_s7_1_e_requires_complainant_residence
+    (f : DVASection7_1EComplainantResidenceProhibitionFacts)
+    (h : DVASection7_1EComplainantResidenceProhibitionPermitted f)
+    (hImposed : f.prohibitionImposed) :
+    f.identifiedAsComplainantResidence :=
+  (h hImposed).2
+
+theorem act_only_core_s7_1_f_requires_complainant_work_or_study_place
+    (f : DVASection7_1FPlaceProhibitionFacts)
+    (h : DVASection7_1FPlaceProhibitionPermitted f)
+    (hImposed : f.prohibitionImposed) :
+    f.placeIsComplainantWorkplaceOrPlaceOfStudies :=
+  (h hImposed).2
+
+theorem act_only_core_s7_1_g_requires_ordinary_shared_residence_and_prevention
+    (f : DVASection7_1GPreventionProhibitionFacts)
+    (h : DVASection7_1GPreventionProhibitionPermitted f)
+    (hImposed : f.prohibitionImposed) :
+    f.sharedByComplainantAndRespondent ∧
+      f.complainantOrdinarilyLivesOrLivedInSharedResidence ∧
+      (match f.locationKind with
+       | .sharedResidence => f.specifiedPartIdentity = none
+       | .specifiedPart =>
+           f.specifiedPartIdentity.isSome ∧
+             f.specifiedPartBelongsToSharedResidence) ∧
+      f.respondentPreventionOfEntryOrRemainingSpecifiedAsProhibited := by
+  rcases h hImposed with ⟨_,hShared,hLives,hLocation,hPrevention⟩
+  exact ⟨hShared,hLives,hLocation,hPrevention⟩
+
+theorem act_only_core_s7_1_h_requires_other_act_specified_in_order
+    (f : DVASection7_1HOtherSpecifiedActProhibitionFacts)
+    (h : DVASection7_1HOtherSpecifiedActProhibitionPermitted f)
+    (hImposed : f.prohibitionImposed) :
+    f.otherActSpecifiedInProtectionOrder :=
+  (h hImposed).2
 
 end DomesticViolenceAct
