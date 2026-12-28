@@ -231,6 +231,26 @@ example : ¬ DVASection11IdentityPublicationCompliant
       informationMightIndirectlyRevealPartyIdentity := True } := by
   simp [DVASection11IdentityPublicationCompliant]
 
+/-- Before the s 17 substitution commenced, paragraph (b)'s word
+"further" limited the court-direction route. -/
+example : ¬ DVASection11CourtPublicationDirectionCompliant
+    { s11AnonymousBonaFideReport with
+      publicationDateYYYYMMDD := 20230413
+      informationIsFurtherToIdentityProhibition := False
+      bonaFideLawReport := False } := by
+  simp [DVASection11CourtPublicationDirectionCompliant,
+    DVASection11LawReportException,s11AnonymousBonaFideReport,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
+/-- From 14 April 2023, the substituted paragraph (b) no longer requires
+the information to be "further" to the identity prohibition. -/
+example : DVASection11CourtPublicationDirectionCompliant
+    { s11AnonymousBonaFideReport with
+      informationIsFurtherToIdentityProhibition := False } := by
+  simp [DVASection11CourtPublicationDirectionCompliant,
+    DVASection11LawReportException,s11AnonymousBonaFideReport,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
 
 example : ¬ DVASection11CourtPublicationDirectionCompliant
     { s11AnonymousBonaFideReport with
