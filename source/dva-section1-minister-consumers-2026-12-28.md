@@ -45,7 +45,7 @@ Added positive and negative examples for:
 
 Code commits: `c1d8b1ab5ade7014d244521243d8d7f384f779b9`, `4d4b8710f02e46d0a8ac79622fd655ce9174611f`, `8a1b66a2004a1f929f6b4b7a6dedc8d3c16788e5`, `e93f6e702c6e934b322a4ffd2614cad84b56d6de`, `d94e4d3beebc033e1ad32629513190d8ea285cfd`.
 
-Core integration CI [52215234558](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215234558) passed for the core code before the additional boundary examples. Exact-head full CI [52215302692](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215302692) is running for the version with the full regression set. Acceptance of this increment is pending that exact-head run.
+Core integration CI [52215234558](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215234558) passed for the core code before the additional boundary examples. The first regression run [52215302692](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215302692) caught a substantive modelling error: the late-submission fixture was incorrectly asserted to satisfy full s 19A(2) compliance. The model now separates the 12-month submission duty from the additional failure-reporting duty. A late submission with a timely failure report satisfies the latter duty but not the former; it therefore does not satisfy full compliance. This avoids treating failure reporting as a cure for the original breach. Corrected code head `0997639df19dcf4e36d47d57cacc4d2568f9818b`; exact-head full CI [52215524823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215524823) is running. Acceptance remains pending.
 
 ## A5 result
 
