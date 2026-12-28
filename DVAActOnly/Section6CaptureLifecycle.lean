@@ -132,6 +132,10 @@ private def s6FinalOrderCaptureLifecycleFixture :
   { serviceFacts := {
       finalProtectionOrderIssued := True
       serviceActor := .peaceOfficerIdentifiedByCourt
+      respondentIdentity := 20
+      complainantIdentity := 30
+      respondentServiceRecipientIdentity := 20
+      complainantServiceRecipientIdentity := 30
       originalOrderServedOnRespondent := True
       originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible := True
       certifiedCopyServedOnComplainant := True
@@ -178,6 +182,21 @@ private def s6FinalOrderCaptureLifecycleFixture :
 
 example : DVASection6FinalOrderCaptureLifecycleCompliant
     s6FinalOrderCaptureLifecycleFixture := by
+  simp [DVASection6FinalOrderCaptureLifecycleCompliant,
+    DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6PoliceForwardingDutySatisfied,
+    DVASection6RepositoryCaptureDutySatisfied,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1CaptureQualifies,
+    s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
+example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
+    { s6FinalOrderCaptureLifecycleFixture with
+      serviceFacts := {
+        s6FinalOrderCaptureLifecycleFixture.serviceFacts with
+        respondentServiceRecipientIdentity := 21 } } := by
   simp [DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
     DVASection6PoliceForwardingDutySatisfied,
@@ -249,6 +268,7 @@ def DVASection6FinalOrderEffectLifecycleCompliant
   f.effectOrderIdentity = f.captureLifecycle.finalOrderIdentity ∧
   f.servedOrderIdentity = f.effectOrderIdentity ∧
   f.serviceRespondentIdentity = f.respondentIdentity ∧
+  f.respondentIdentity = f.captureLifecycle.serviceFacts.respondentIdentity ∧
   f.respondentServiceTime = f.effectFacts.serviceTime
 
 theorem dva_s6_7_effect_is_bound_to_same_served_final_order_and_respondent
@@ -257,6 +277,7 @@ theorem dva_s6_7_effect_is_bound_to_same_served_final_order_and_respondent
     f.effectOrderIdentity = f.captureLifecycle.finalOrderIdentity ∧
     f.servedOrderIdentity = f.effectOrderIdentity ∧
     f.serviceRespondentIdentity = f.respondentIdentity ∧
+    f.respondentIdentity = f.captureLifecycle.serviceFacts.respondentIdentity ∧
     f.respondentServiceTime = f.effectFacts.serviceTime := by
   simp_all [DVASection6FinalOrderEffectLifecycleCompliant]
 
