@@ -4790,3 +4790,15 @@ Source records: `source/dva-section4a-5-court-consideration-2026-12-29.md`; `sou
 - [ ] Continue s 4A(8) service/confidential Annexure and s 4A(9) notification/capture reconciliation.
 
 Source: `source/dva-section4a-7-monitoring-directions-2026-12-29.md`.
+
+
+## Section 4A(8) — 29 December 2026
+
+- [x] Require service of the same notice on the station commander and respondent.
+- [x] Bind each recipient and distinct service event to the same notice.
+- [x] Preserve prescribed manner as an opaque DVA condition.
+- [x] Prohibit disclosure of an attached Annexure to the respondent.
+- [x] Require an Annexure when electronic-contact direction is selected.
+- [ ] Obtain exact-head full CI for s 4A(7)–(8) integration.
+
+Source: `source/dva-section4a-8-notice-service-2026-12-29.md`.
