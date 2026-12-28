@@ -4114,3 +4114,8 @@ The defined Minister now has Act-only consumer compositions for s 2A(1), s 5B(9)
 No tariff amounts, Gazette determination contents, regulations, prosecution-policy instruments or external NDPP qualification are imported. Exact-head full CI [52215733573](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215733573) passed at code head `cd02732de34c00d1cb701198bc331eb9566942b3`.
 
 **Next A5 priority:** continue in section 1 enacted definition order, source-first. Reconcile the earliest unresolved definition and its exact DVA consumers; do not jump over definitions merely because later links are convenient.
+
+
+## A5 capture definition — accepted 28 December 2026
+
+The capture definition now binds each stored document to the identity of the qualified integrated electronic repository. Its Act-only consumer bridge covers 17 named document kinds in ss 4, 4A, 5 and 6, with same-document and same-clerk joins. The clerk's appointment under the named external Act, directive manner/format, and “other information as may be prescribed” remain opaque. No external instrument content is included. Exact-head full CI [52216171269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52216171269) passed.
