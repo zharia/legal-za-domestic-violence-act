@@ -45,6 +45,7 @@ import DVAActOnly.ControllingBehaviour
 import DVAActOnly.ChildExposure
 import DVAActOnly.UnauthorisedEntry
 import DVAActOnly.ResidualConduct
+import DVAActOnly.DomesticViolenceUmbrella
 import DVAActOnly.Weapon
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
@@ -546,5 +547,28 @@ theorem act_only_core_s1_emergency_maintenance_requires_DVA_protected_person
     (h : DVASection1EmergencyMaintenanceQualifies f) :
     DVASection1ProtectedPersonQualifies f.beneficiaryEvidence :=
   h.1.2
+
+
+theorem act_only_core_s1_domestic_violence_requires_typed_constituent_evidence
+    (f : DVASection1DomesticViolenceFacts)
+    (h : DVASection1DomesticViolenceQualifies f) :
+    DVASection1DomesticViolenceEvidenceQualifies f.evidence :=
+  dva_s1_domestic_violence_requires_constituent_predicate f h
+
+theorem act_only_core_s1_domestic_violence_binds_same_complainant
+    (f : DVASection1DomesticViolenceFacts)
+    (h : DVASection1DomesticViolenceQualifies f) :
+    DVASection1DomesticViolenceEvidenceComplainantIdentity f.evidence =
+      f.complainantIdentity :=
+  dva_s1_domestic_violence_requires_same_complainant f h
+
+theorem act_only_core_s1_domestic_violence_residual_route_requires_harm_or_reasonable_belief
+    (facts : DVASection1ResidualDomesticViolenceFacts)
+    (h : DVASection1DomesticViolenceEvidenceQualifies
+      (.residualConduct facts)) :
+    facts.actualHarmToComplainant ∨
+      facts.inspiresReasonableBeliefHarmMayBeCausedToComplainant :=
+  dva_s1_domestic_violence_residual_route_requires_harm_or_reasonable_belief
+    facts h
 
 end DomesticViolenceAct
