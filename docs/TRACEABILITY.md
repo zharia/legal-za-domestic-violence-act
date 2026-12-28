@@ -26,6 +26,10 @@ The DVA s 18A(1), (3) statutory requirements consume the section 1 clerk definit
 
 `DVAActOnly/Section18SAPSAndReporting.lean` now represents s 18(3) issuance/publication and member compliance; s 18(4)(a) misconduct classification and immediate Secretariat notice for reported failures; s 18(4)(b) default disciplinary proceedings subject to a specific Secretariat direction; and s 18(5)(a)–(d) parliamentary submissions and six-monthly reports. Section 18(5)(d) follows the enacted 2011 whole-paragraph replacement and contains only subparagraph (iii). External Acts remain opaque; no national-instruction, prosecution-policy, disciplinary-code or other instrument content is imported. Source: `source/dva-section18-saps-reporting-act-only-2026-12-28.md`. Exact-head CI pending.
 
+## DVA section 18(1) — protected prosecution and U-096 alternatives
+
+`DVAActOnly/Section18Prosecution.lean` represents the s 17(1)(a) route and the other-offence route with grievous bodily harm, dangerous wound or weapon-threat aggravators. Related-person targets consume the DVA s 1 related-person definition; weapon threats consume the DVA s 1 weapon definition. The DPP and written-designated senior-member authorisation alternatives are identity-bound. U-096 remains open: broad and weapon-threat-only readings of the trailing authorisation proviso are separately represented without selecting one. External NPA/FCA contents remain opaque. Source: `source/dva-section18-prosecution-act-only-2026-12-28.md`. Exact-head CI pending.
+
 ## Current execution
 
 1. Continue the Act-only formalisation on main; no branches or pull requests.
