@@ -488,4 +488,175 @@ example : DVASection5ReturnDateNoticeCaptureCompliant
       noticeCapture := none } := by
   simp [DVASection5ReturnDateNoticeCaptureCompliant]
 
+
+/-!
+# DVA sections 5(7)(a)–(c) and 5(8)(a)–(b): service-return lifecycle
+
+This lifecycle composes the clerk's post-respondent-service duties and
+post-complainant-service forwarding duty with the two distinct section 1
+capture records. It preserves the same clerk, repository, interim-order and
+warrant identities, and the complainant-chosen police-station destination.
+-/
+
+structure DVASection5ServiceReturnLifecycleFacts where
+  postRespondentServiceFacts : DVASection5ClerkPostRespondentServiceFacts
+  forwardCopiesFacts : DVASection5ClerkForwardCopiesFacts
+  captureClerkIdentity : Nat
+  respondentReturnIdentity : Nat
+  complainantReturnIdentity : Nat
+  respondentReturnCapture : DVASection1CaptureConsumerFacts
+  complainantReturnCapture : DVASection1CaptureConsumerFacts
+  complainantServiceOrReturnReceived : Prop
+  interimOrderIdentity : Nat
+  servedInterimOrderIdentity : Nat
+  forwardedInterimOrderIdentity : Nat
+  warrantIdentity : Nat
+  servedOriginalWarrantIdentity : Nat
+  forwardedWarrantIdentity : Nat
+  chosenPoliceStationIdentity : Nat
+  forwardedPoliceStationIdentity : Nat
+
+def DVASection5ServiceReturnLifecycleCompliant
+    (f : DVASection5ServiceReturnLifecycleFacts) : Prop :=
+  DVASection5ClerkPostRespondentServiceSatisfied
+    f.postRespondentServiceFacts ∧
+  DVASection5ClerkForwardCopiesSatisfied f.forwardCopiesFacts ∧
+  f.postRespondentServiceFacts.respondentServedOrReturnReceived ∧
+  f.forwardCopiesFacts.complainantServedOrReturnReceived ∧
+  f.postRespondentServiceFacts.clerkIdentity = f.captureClerkIdentity ∧
+  f.forwardCopiesFacts.clerkIdentity = f.captureClerkIdentity ∧
+  f.respondentReturnCapture.consumerKind =
+    .section5InterimOrderReturnOfService ∧
+  f.respondentReturnCapture.documentIdentity = f.respondentReturnIdentity ∧
+  f.complainantReturnCapture.consumerKind =
+    .section5ComplainantServiceReturn ∧
+  f.complainantReturnCapture.documentIdentity = f.complainantReturnIdentity ∧
+  f.respondentReturnCapture.capturingClerkIdentity =
+    f.captureClerkIdentity ∧
+  f.complainantReturnCapture.capturingClerkIdentity =
+    f.captureClerkIdentity ∧
+  DVASection1CaptureConsumerLinked f.respondentReturnCapture ∧
+  DVASection1CaptureConsumerLinked f.complainantReturnCapture ∧
+  f.respondentReturnCapture.captureFacts.repositoryFacts.repositoryIdentity =
+    f.complainantReturnCapture.captureFacts.repositoryFacts.repositoryIdentity ∧
+  f.postRespondentServiceFacts.certifiedInterimOrderAndOriginalWarrantServedOnComplainant →
+    f.complainantServiceOrReturnReceived ∧
+  f.forwardCopiesFacts.complainantServedOrReturnReceived =
+    f.complainantServiceOrReturnReceived ∧
+  f.servedInterimOrderIdentity = f.interimOrderIdentity ∧
+  f.forwardedInterimOrderIdentity = f.interimOrderIdentity ∧
+  f.servedOriginalWarrantIdentity = f.warrantIdentity ∧
+  f.forwardedWarrantIdentity = f.warrantIdentity ∧
+  f.forwardedPoliceStationIdentity = f.chosenPoliceStationIdentity
+
+theorem dva_s5_7_8_returns_capture_distinct_documents_by_same_clerk_repository
+    (f : DVASection5ServiceReturnLifecycleFacts)
+    (h : DVASection5ServiceReturnLifecycleCompliant f) :
+    f.respondentReturnCapture.consumerKind =
+      .section5InterimOrderReturnOfService ∧
+    f.complainantReturnCapture.consumerKind =
+      .section5ComplainantServiceReturn ∧
+    f.respondentReturnCapture.documentIdentity =
+      f.respondentReturnIdentity ∧
+    f.complainantReturnCapture.documentIdentity =
+      f.complainantReturnIdentity ∧
+    f.respondentReturnCapture.capturingClerkIdentity =
+      f.captureClerkIdentity ∧
+    f.complainantReturnCapture.capturingClerkIdentity =
+      f.captureClerkIdentity ∧
+    f.respondentReturnCapture.captureFacts.repositoryFacts.repositoryIdentity =
+      f.complainantReturnCapture.captureFacts.repositoryFacts.repositoryIdentity := by
+  rcases h with ⟨_,_,_,_,_,_,hRespondentKind,hRespondentId,
+    hComplainantKind,hComplainantId,hRespondentClerk,hComplainantClerk,
+    _,_,hRepository,_,_,_,_,_,_,_,_⟩
+  exact ⟨hRespondentKind,hComplainantKind,hRespondentId,hComplainantId,
+    hRespondentClerk,hComplainantClerk,hRepository⟩
+
+theorem dva_s5_7_8_forwarding_preserves_order_warrant_and_chosen_station
+    (f : DVASection5ServiceReturnLifecycleFacts)
+    (h : DVASection5ServiceReturnLifecycleCompliant f) :
+    f.servedInterimOrderIdentity = f.interimOrderIdentity ∧
+    f.forwardedInterimOrderIdentity = f.interimOrderIdentity ∧
+    f.servedOriginalWarrantIdentity = f.warrantIdentity ∧
+    f.forwardedWarrantIdentity = f.warrantIdentity ∧
+    f.forwardedPoliceStationIdentity = f.chosenPoliceStationIdentity := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hOrderServed,
+    hOrderForwarded,hWarrantServed,hWarrantForwarded,hStation⟩
+  exact ⟨hOrderServed,hOrderForwarded,hWarrantServed,hWarrantForwarded,hStation⟩
+
+private def s5ServiceReturnLifecycleFixture :
+    DVASection5ServiceReturnLifecycleFacts :=
+  { postRespondentServiceFacts := {
+      clerkIdentity := 50
+      clerkFacts := {
+        personIdentity := 50
+        role := .clerk
+        appointedUnderReferencedMagistratesCourtsActSection13 := True }
+      respondentServedOrReturnReceived := True
+      complainantNotifiedOfRespondentService := True
+      certifiedInterimOrderAndOriginalWarrantServedOnComplainant := True
+      serviceEffectedInPrescribedManner := True }
+    forwardCopiesFacts := {
+      clerkIdentity := 50
+      clerkFacts := {
+        personIdentity := 50
+        role := .clerk
+        appointedUnderReferencedMagistratesCourtsActSection13 := True }
+      complainantServedOrReturnReceived := True
+      certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation := True
+      forwardingInPrescribedManner := True }
+    captureClerkIdentity := 50
+    respondentReturnIdentity := 801
+    complainantReturnIdentity := 802
+    respondentReturnCapture := s5CaptureConsumerFixture
+      .section5InterimOrderReturnOfService 801 50
+    complainantReturnCapture := s5CaptureConsumerFixture
+      .section5ComplainantServiceReturn 802 50
+    complainantServiceOrReturnReceived := True
+    interimOrderIdentity := 600
+    servedInterimOrderIdentity := 600
+    forwardedInterimOrderIdentity := 600
+    warrantIdentity := 700
+    servedOriginalWarrantIdentity := 700
+    forwardedWarrantIdentity := 700
+    chosenPoliceStationIdentity := 90
+    forwardedPoliceStationIdentity := 90 }
+
+example : DVASection5ServiceReturnLifecycleCompliant
+    s5ServiceReturnLifecycleFixture := by
+  simp [DVASection5ServiceReturnLifecycleCompliant,
+    DVASection5ClerkPostRespondentServiceSatisfied,
+    DVASection5ClerkForwardCopiesSatisfied,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s5ServiceReturnLifecycleFixture,s5CaptureConsumerFixture]
+
+example : ¬ DVASection5ServiceReturnLifecycleCompliant
+    { s5ServiceReturnLifecycleFixture with
+      forwardedPoliceStationIdentity := 91 } := by
+  simp [DVASection5ServiceReturnLifecycleCompliant,
+    DVASection5ClerkPostRespondentServiceSatisfied,
+    DVASection5ClerkForwardCopiesSatisfied,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s5ServiceReturnLifecycleFixture,s5CaptureConsumerFixture]
+
+example : ¬ DVASection5ServiceReturnLifecycleCompliant
+    { s5ServiceReturnLifecycleFixture with
+      complainantReturnCapture := {
+        s5ServiceReturnLifecycleFixture.complainantReturnCapture with
+        consumerKind := .section5InterimOrderReturnOfService } } := by
+  simp [DVASection5ServiceReturnLifecycleCompliant,
+    DVASection5ClerkPostRespondentServiceSatisfied,
+    DVASection5ClerkForwardCopiesSatisfied,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s5ServiceReturnLifecycleFixture,s5CaptureConsumerFixture]
+
 end DomesticViolenceAct
