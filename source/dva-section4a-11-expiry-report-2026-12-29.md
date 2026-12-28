@@ -22,4 +22,4 @@ The report's prescribed contents and filing manner remain opaque. The DVA text d
 
 No prescribed report schema, form, regulation, external SAPS Act provision or National Instruction is imported.
 
-Integration commit: `00e9c5b99758ac55d789b1e3062e4a2cbf829795`. Exact-head full CI pending; this increment is not yet accepted.
+Exact-head full CI [52410493364](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410493364) passed all required stages: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at integrated code head `00e9c5b99758ac55d789b1e3062e4a2cbf829795`. Accepted.
