@@ -11006,3 +11006,10 @@ Source: `source/dva-section1-residence-act-only-section13-consumer-link-2026-12-
 Added `DVAActOnly/Section3APrivateResidenceEntry.lean` and integrated it into the Act-only core. The gateway requires a DVA-qualified SAPS member, report receipt, an alleged offence with a physical-violence element, a qualifying DVA domestic-violence incident, a qualifying s 1 residence, separate private-residence evidence, the information-holder's presence and the member's reasonable suspicion. The execution model requires warrantless entry, the two confined purposes, audible demand and notice of purpose; force is conditional on non-admission, resistance and reasonable necessity. The Criminal Procedure Act s 26 proviso remains an opaque cross-reference.
 
 Source: `source/dva-section3a-act-only-private-residence-entry-2026-12-29.md`. Corrected module commit `86ee612a4299d0c21a13ec1b7530a5fba23e2770`; core integration `ca617032949ad4a1625403dfcd19d6b73b7bb728`; exact-head full CI [52402218045](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402218045) passed all gates, including executable model inventory. **Accepted.**
+
+
+## DVA section 1 residence → domestic-relationship sixth route — 29 December 2026
+
+Added `DVAActOnly/Section1DomesticRelationshipResidenceLink.lean` and integrated it into the Act-only core. The sixth domestic-relationship route now binds a qualifying section 1 residence to the same complainant and respondent and preserves the shared-or-formerly-shared condition. The other five domestic-relationship routes do not inherit a residence requirement; the separate related-person definition is untouched.
+
+Source: `source/dva-section1-residence-domestic-relationship-consumer-link-2026-12-29.md`. Module commit `84353848b90d6a6706a8436f3935896f68134ce8`; core integration `2658b9dc02505836a399df903e39d3cfa84a7658`; exact-head full CI [52402274795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402274795) and [52402300853](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402300853) passed. **Accepted.**
