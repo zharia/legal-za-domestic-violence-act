@@ -56,9 +56,10 @@ theorem dva_s18a_directive_event_requires_director_general_and_publication
       f.directorGeneralPerformsAction ∧
       f.directiveRequiresClerksOfCourtToComply ∧
       f.directivesPublishedInGazette :=
-  (h hCommencement hEvent).1 |>.and (h hCommencement hEvent).2.1
-    |>.and (h hCommencement hEvent).2.2.1
-    |>.and (h hCommencement hEvent).2.2.2.1
+  by
+    rcases h hCommencement hEvent with
+      ⟨hOffice,hAction,hClerks,hGazette,_,_,_,_⟩
+    exact ⟨hOffice,hAction,hClerks,hGazette⟩
 
 theorem dva_s18a_submission_must_precede_effect_and_include_disciplinary_provision
     (f : DVASection18ADirectiveEventFacts)
