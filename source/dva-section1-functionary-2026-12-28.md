@@ -61,3 +61,8 @@ The medical-practitioner route now consumes `DVASection1MedicalPractitionerFacts
 ## Public-health official route integration and exact-head acceptance
 
 The dedicated `DVAActOnly/PublicHealthEstablishmentOfficial.lean` type is now consumed by the functionary route. The functionary evidence retains the same person identity, nested official facts, the public-health-establishment employment qualification and the DVA s 18B designation condition. A projection theorem exposes both conjunctive conditions; positive and negative fixtures reject either missing condition. Exact-head full CI [52191541882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52191541882) passed at `a7f3b314d22ecf5b2bed4786f23bc8bdb4dd3e48`, including the complete DVA-only Lean build and executable inventory.
+
+
+## Care-giver route integration acceptance
+
+The care-giver branch now consumes `DVASection1CareGiverFacts`, requires the nested DVA definition and binds its identity to the functionary. The section 2A reporting helper uses that typed branch; positive and identity-mismatch regressions are included. Exact-head full CI [52193812557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52193812557) passed.
