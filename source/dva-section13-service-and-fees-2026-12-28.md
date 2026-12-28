@@ -32,3 +32,13 @@ No prescribed service rules, regulations, external sheriff qualification or othe
 ## Verification
 
 The module and core projection are committed on `main`. Exact-head full CI is pending; this increment is not yet accepted.
+
+
+## Identity-join refinement — 28 December 2026
+
+The actual service recipient is now identity-bound to the person affected by
+the same document. The peace-officer route is composed into that service
+predicate: the DVA section 1 peace-officer evidence must identify the same
+actor who effected service. Positive and mismatch regressions cover the
+end-to-end route. Clerk identity remains bound through the existing qualified
+clerk model; the sheriff remains an opaque DVA-listed actor class.
