@@ -144,7 +144,7 @@ theorem dva_s10_1_b_opposition_is_within_ten_days
     (h : DVASection10OppositionCompliant application f)
     (hOpposes : f.otherPartyOpposes) :
     f.oppositionNoticeDate ≤ f.applicationNoticeServiceDate + 10 :=
-  (h hOpposes).2.2.2.1
+  (h hOpposes).2.2.1
 
 theorem dva_s10_2_court_order_requires_all_statutory_satisfaction_findings
     (f : DVASection10CourtDecisionFacts)
@@ -164,7 +164,7 @@ theorem dva_s10_2_complainant_application_requires_free_voluntary_choice
     (hApplicant : f.proceedingsFacts.applicationFacts.applicantRole =
       .complainant) :
     f.complainantApplicationMadeFreelyAndVoluntarily := by
-  have hFree := (h.2 hOrder).2.2.2.2.2.2
+  have hFree := (h.2 hOrder).2.2.2.2.2
   simp [hApplicant] at hFree
   exact hFree
 
@@ -367,7 +367,11 @@ example : DVASection10CourtDecisionCompliant
               applicantRole := .respondent
               otherPartyIdentity := 2
               writtenNoticeGivenToOtherParty := True
-              writtenNoticeGivenToCourt := True } }
+              writtenNoticeGivenToCourt := True }
+          oppositionFacts :=
+            { s10Opposition with
+              opposingPartyIdentity := 2
+              recipientApplicantIdentity := 3 } }
       complainantApplicationMadeFreelyAndVoluntarily := False
       courtOrderApplicantIdentity := 3 } := by
   simp [DVASection10CourtDecisionCompliant,
