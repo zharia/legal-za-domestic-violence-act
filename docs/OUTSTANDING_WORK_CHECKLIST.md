@@ -4339,4 +4339,4 @@ Initial CI [52341654319](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Add positive, duplicate-identity and repository-mismatch regressions.
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
-Integrated code head `d944b35071f702f36e0c479d276d561647c7c6ec`. Source: `source/dva-section4-7-a-capture-lifecycle-2026-12-28.md`.
+Initial CI [52343606738](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52343606738) caught an omitted unfold of versioned court qualification in fixture simplification; corrected in code head `cb2a4287f54b276dccb8727ece3065dabff87a13`, exact-head full CI pending. Source: `source/dva-section4-7-a-capture-lifecycle-2026-12-28.md`.
