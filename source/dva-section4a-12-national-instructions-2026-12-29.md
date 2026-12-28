@@ -23,4 +23,4 @@ If the necessity assessment is negative and no instructions are issued, the mode
 
 No National Instruction text, operational procedure, external SAPS Act content or inferred instruction topic is imported.
 
-Integration commit: `21f66db9aa26bb9edf65544e6cba0ed3e8203389`. Exact-head full CI pending; this increment is not yet accepted.
+Exact-head full CI [52410819727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410819727) passed all required stages: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at integrated code head `21f66db9aa26bb9edf65544e6cba0ed3e8203389`. Accepted.
