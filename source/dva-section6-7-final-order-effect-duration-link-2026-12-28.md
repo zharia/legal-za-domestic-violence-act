@@ -22,4 +22,4 @@ The s 6(7) reference to DVA ss 5C(3)(c) and 7(7)(b) remains an explicit DVA-inte
 
 ## Verification
 
-Code commits: `3a534ac95d6215ac2561ff041febd36e6c14f7b0` (duration equivalence and set-aside theorem) and `b647bde052332296f21950f4358b1b1458d293fe` (service lifecycle composition). Exact-head full CI [52367817965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367817965) queued; acceptance remains pending all gates, including executable model inventory.
+Code commits: `3a534ac95d6215ac2561ff041febd36e6c14f7b0` (duration equivalence and set-aside theorem) and `b647bde052332296f21950f4358b1b1458d293fe` (service lifecycle composition). Exact-head full CI [52367817965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367817965) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
