@@ -18,6 +18,18 @@ represent an investigation actually caused by the court; they do not turn
 the DVA's discretionary "may cause" into a mandatory duty.
 -/
 
+inductive DVASection5ChildInvestigationRoute
+  | familyAdvocate
+  | designatedSocialWorker
+  deriving DecidableEq, Repr
+
+def dvaSection5ChildInvestigationRoutes :
+    List DVASection5ChildInvestigationRoute :=
+  [.familyAdvocate,.designatedSocialWorker]
+
+theorem dva_s5_1a_has_two_investigation_routes :
+    dvaSection5ChildInvestigationRoutes.length = 2 := by decide
+
 /-! ## Section 5(1A)(a): Family Advocate route -/
 
 structure DVASection5FamilyAdvocateInvestigationFacts where
