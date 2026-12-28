@@ -56,3 +56,21 @@ The existing `ElectronicDisclosureFacts` / `IsDvaElectronicDisclosure` represent
 - Current 52-definition sequence: `source/section-1-current-definition-sequence-reconciliation.md`.
 - Act 14 of 2021: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Proclamation R.117 of 2023: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
+
+
+## 7. Act-only formalisation and identity boundary — 28 December 2026
+
+The DVAActOnly/DiscloseByMeansOfElectronicCommunicationsService.lean module now represents the three enacted paragraph routes as typed alternatives. The service qualification is a parent-level condition on all three routes. The view/copy/download capability is represented only on the storage and link alternatives; direct sending requires no storage capability. The link route also binds the stored communication identity to the communication being disclosed.
+
+The model records identity continuity between the service definition's singular network reference and the network reference in the storage/link route. It deliberately does NOT assert that the singular phrase “electronic communication network” in the DVA service definition is synonymous with the separately defined plural phrase “electronic communications network”. The DVA text's singular/plural distinction is retained; a cross-definition equivalence is not assumed. The separate plural network definition is not imported as a shortcut.
+
+The electronic-communication model now consumes this typed disclosure record and binds the disclosed communication identity to the represented communication. The harassment model's electronic-communication evidence branch consumes the same typed DVA communication facts and checks identity continuity. These are DVA-only internal links.
+
+Exact-head full CI [52206775596](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52206775596) passed at 05c46f730b6340fd5121e08c818af5b619bc6f89: whitespace check, proof-hole scan, Lake workspace resolution, full Lean build and executable model inventory all passed. This accepts the current typed model, not the unresolved singular/plural semantic question.
+
+## 8. Remaining work
+
+- [ ] Reconcile the singular/plural network wording using only DVA Act/amending-Act text; do not assume equivalence from the shared word “network”.
+- [ ] Audit the DVA-defined electronic communications network model and its DVA consumers for identity continuity, without importing the Electronic Communications Act definition.
+- [ ] Continue section 1 definition/consumer audit in enacted order.
+- [ ] Complete the wider DVA provision/version reconciliation and exact-head verification.
