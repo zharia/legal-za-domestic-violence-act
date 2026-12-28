@@ -324,6 +324,40 @@ theorem act_only_core_s5_2_interim_order_requires_typed_DVA_respondent_evidence
       f.respondentDomesticViolenceEvidenceLink :=
   dva_s5_2_interim_order_duty_requires_DVA_respondent_and_domestic_violence f h
 
+theorem act_only_core_s6_5_final_order_service
+    (f : DVASection6FinalOrderServiceFacts)
+    (h : DVASection6FinalOrderServiceDutySatisfied f)
+    (hIssued : f.finalProtectionOrderIssued) :
+    f.originalOrderServedOnRespondent ∧
+      f.originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible :=
+  dva_s6_5_final_order_service_requires_respondent_service_and_time f h hIssued
+
+theorem act_only_core_s6_6_a_forward_to_complainant_chosen_police_station
+    (f : DVASection6PoliceForwardingFacts)
+    (h : DVASection6PoliceForwardingDutySatisfied f)
+    (hIssued : f.finalProtectionOrderIssued) :
+    f.complainantChosenPoliceStationIdentity =
+      f.forwardedToPoliceStationIdentity :=
+  dva_s6_6_a_forwarding_uses_complainant_chosen_police_station f h hIssued
+
+theorem act_only_core_s6_6_b_capture_all_repository_records
+    (f : DVASection6RepositoryCaptureFacts)
+    (h : DVASection6RepositoryCaptureDutySatisfied f)
+    (hIssued : f.finalProtectionOrderIssued) :
+    f.finalProtectionOrderCaptured ∧
+      f.section8_1_aWarrantCaptured ∧
+      f.returnOfServiceOriginalOrderOnRespondentCaptured ∧
+      f.returnOfServiceCopyAndWarrantOnComplainantCaptured :=
+  dva_s6_6_b_repository_capture_requires_all_four_records f h hIssued
+
+theorem act_only_core_s6_7_effective_from_service_and_no_automatic_appeal_suspension
+    (f : DVASection6FinalOrderEffectFacts)
+    (h : DVASection6FinalOrderEffectQualifies f) :
+    f.effectiveFromTime = f.serviceTime ∧
+      (f.appealNoted → ¬ f.executionAutomaticallySuspendedUponAppeal) :=
+  ⟨dva_s6_7_final_order_effective_from_service_time f h,
+   fun hAppeal => dva_s6_7_appeal_does_not_automatically_suspend_execution f h hAppeal⟩
+
 theorem act_only_core_s6_3_b_ordered_restriction_requires_questions_via_court
     (f : DVASection6CrossExaminationRestrictionFacts)
     (hPermitted : DVASection6CrossExaminationRestrictionPermitted f)
