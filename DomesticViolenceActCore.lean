@@ -3,6 +3,7 @@ import DVAActOnly.Capture
 import DVAActOnly.ClerkOfCourt
 import DVAActOnly.ClerkConsumers
 import DVAActOnly.ClerkConsumersSections5And6
+import DVAActOnly.ClerkConsumersSections7To13
 import DVAActOnly.CaptureConsumers
 import DVAActOnly.Section4Applications
 import DVAActOnly.Section5ChildInvestigation
@@ -934,5 +935,72 @@ theorem act_only_core_s6_6_a_requires_same_qualified_clerk
     DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
       f.clerkFacts.personIdentity = f.clerkIdentity :=
   ⟨h.1,h.2.1⟩
+
+
+theorem act_only_core_s7_4a_record_certification_uses_DVA_clerk_route
+    (f : DVASection7_4ARecordCertificationFacts)
+    (h : DVASection7_4ARecordCertificationQualifies f)
+    (hClerk : f.route = .clerk) :
+    ∃ clerkFacts,
+      f.clerkFacts = some clerkFacts ∧
+      clerkFacts.personIdentity = f.clerkIdentity ∧
+      DVASection1ClerkOfCourtQualifies clerkFacts ∧
+      f.certifiedAsTrueCopy := by
+  simpa [DVASection7_4ARecordCertificationQualifies,hClerk] using h
+
+theorem act_only_core_s8_3_further_warrant_requires_same_qualified_clerk
+    (f : DVASection8FurtherWarrantFacts)
+    (h : DVASection8FurtherWarrantDutySatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  ⟨h.1,h.2.1⟩
+
+theorem act_only_core_s8_4_d_duplicate_recipient_requires_same_qualified_clerk
+    (f : DVASection8DuplicateOriginalRecipientFacts)
+    (h : DVASection8DuplicateOriginalRecipientQualifies f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  ⟨h.1,h.2.1⟩
+
+theorem act_only_core_s9_2_record_referral_requires_same_qualified_clerk
+    (f : DVASection9ClerkRecordReferralFacts)
+    (h : DVASection9ClerkRecordReferralSatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  ⟨h.1,h.2.1⟩
+
+theorem act_only_core_s9_4_a_notification_requires_same_qualified_clerk
+    (f : DVASection9ClerkFinalOrderNotificationFacts)
+    (h : DVASection9ClerkFinalOrderNotificationSatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  ⟨h.1,h.2.1⟩
+
+theorem act_only_core_s10_3_notice_requires_same_qualified_clerk
+    (f : DVASection10ClerkNoticeForwardingFacts)
+    (h : DVASection10ClerkNoticeForwardingSatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  ⟨h.1,h.2.1⟩
+
+theorem act_only_core_s13_1_a_clerk_service_requires_same_qualified_clerk
+    (f : DVASection13ServiceFacts)
+    (h : DVASection13ServiceCompliant f)
+    (hClerk : f.serviceActorFacts.route = .clerk) :
+    ∃ clerkFacts,
+      f.serviceActorFacts.clerkFacts = some clerkFacts ∧
+      clerkFacts.personIdentity = f.serviceActorFacts.actorIdentity ∧
+      DVASection1ClerkOfCourtQualifies clerkFacts := by
+  simpa [DVASection13ServiceActorQualifies,hClerk] using h.1
+
+theorem act_only_core_s13_1_b_shared_residence_personal_service_uses_DVA_clerk
+    (f : DVASection13SharedResidencePersonalServiceFacts)
+    (h : DVASection13SharedResidencePersonalServiceCompliant f)
+    (hClerk : f.serviceActorFacts.route = .clerk) :
+    ∃ clerkFacts,
+      f.serviceActorFacts.clerkFacts = some clerkFacts ∧
+      clerkFacts.personIdentity = f.serviceActorFacts.actorIdentity ∧
+      DVASection1ClerkOfCourtQualifies clerkFacts := by
+  simpa [DVASection13ServiceActorQualifies,hClerk] using h.1
 
 end DomesticViolenceAct
