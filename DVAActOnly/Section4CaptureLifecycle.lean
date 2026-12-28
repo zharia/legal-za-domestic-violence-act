@@ -672,8 +672,9 @@ theorem dva_s4a_4_submission_is_timely_for_same_application
     (f : DVASection4AClerkSubmissionApplicationLinkFacts)
     (h : DVASection4AClerkSubmissionApplicationLinked f) :
     f.submissionFacts.applicationSubmittedToCourt ∧
-    f.submissionFacts.submittedAsSoonAsReasonablyPossible :=
-  (h.1).2.2 (h.2.1)
+    f.submissionFacts.submittedAsSoonAsReasonablyPossible := by
+  rcases h with ⟨hDuty,hReferred,_,_,_⟩
+  exact hDuty.2.2 hReferred
 
 private def s4aSubmissionLinkFixture :
     DVASection4AClerkSubmissionApplicationLinkFacts :=
