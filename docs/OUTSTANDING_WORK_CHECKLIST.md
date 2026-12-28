@@ -4087,9 +4087,9 @@ The s 1-defined Director-General office is formalised as Justice and Constitutio
 - [x] Require a qualifying DVA electronic communications service for each route.
 - [x] Keep view/copy/download capability limited to storage and link routes.
 - [x] Bind link target communication identity to the communication disclosed.
-- [x] Expose storage-route network identity equality in a theorem.
+- [x] Require the DVA-defined plural electronic-communications-network qualification for storage and link routes.
 - [x] Bind electronic-communication facts to the disclosure facts and require communication identity continuity.
 - [x] Bind harassment electronic-communication evidence to the typed DVA electronic-communication facts and event identity.
 - [x] Exact-head full CI [52206775596](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52206775596) passed at 05c46f730b6340fd5121e08c818af5b619bc6f89.
-- [ ] Resolve the singular “electronic communication network” / plural “electronic communications network” wording using DVA text only; no equivalence may be assumed.
+- [ ] Audit whether the DVA text states any relationship between the singular service-network condition and the plural storage-network condition; do not impose a same-network identity requirement absent textual support.
 - [ ] Audit every DVA consumer of the plural network definition for correct identity linkage.
