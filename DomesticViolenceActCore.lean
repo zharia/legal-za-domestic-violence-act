@@ -2,6 +2,7 @@ import DVAActOnly.Preamble
 import DVAActOnly.Capture
 import DVAActOnly.ClerkOfCourt
 import DVAActOnly.CaptureConsumers
+import DVAActOnly.Section4Applications
 import DVAActOnly.Court
 import DVAActOnly.DirectorGeneral
 import DVAActOnly.CareGiver
@@ -703,5 +704,34 @@ theorem act_only_core_s1_care_giver_to_s2a_functionary_reporter
       careGiverFacts.personIdentity = f.reporterIdentity ∧
       DVASection1CareGiverQualifies careGiverFacts :=
   dva_s2a_care_giver_functionary_binds_same_reporter f h hRoute
+
+
+theorem act_only_core_s4_3_care_giver_functionary_applicant_binds_same_applicant
+    (f : DVASection4OnBehalfApplicationFacts)
+    (h : DVASection4OnBehalfApplicationQualifies f)
+    (functionaryFacts : DVASection1FunctionaryDetailedEvidence)
+    (hEvidence : f.functionaryEvidence = some functionaryFacts)
+    (hRoute : functionaryFacts.route = .careGiver) :
+    functionaryFacts.personIdentity = f.applicantIdentity ∧
+    ∃ careGiverFacts,
+      functionaryFacts.careGiverEvidence = some careGiverFacts ∧
+      careGiverFacts.personIdentity = f.applicantIdentity ∧
+      DVASection1CareGiverQualifies careGiverFacts :=
+  dva_s4_3_care_giver_functionary_applicant_binds_same_applicant
+    f h functionaryFacts hEvidence hRoute
+
+theorem act_only_core_s4_4_child_application_uses_DVA_child_definition
+    (f : DVASection4ChildIndependentApplicationFacts)
+    (h : DVASection4ChildIndependentApplicationPermitted f) :
+    DVASection1Child f.childAgeInYears ∧
+    (f.applicantRoute = .childApplyingPersonally ∧
+      f.applicantIdentity = f.childIdentity ∨
+     f.applicantRoute = .personApplyingOnBehalfOfChild) :=
+  ⟨dva_s4_4_child_application_requires_under_18 f h,
+   dva_s4_4_child_or_person_on_behalf_may_apply f h⟩
+
+theorem act_only_core_s4_4_child_application_route_inventory :
+    dvaSection4ChildApplicationApplicantRoutes.length = 2 :=
+  dva_s4_4_has_two_child_application_routes
 
 end DomesticViolenceAct
