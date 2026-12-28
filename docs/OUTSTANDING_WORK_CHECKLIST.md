@@ -4637,3 +4637,14 @@ Initial proof refinement exposed a reversed member-identity equality composition
 - [x] Exact-head full CI acceptance, including executable model inventory.
 
 Module `DVAActOnly/Section18BFunctionaryConsumer.lean`; core integration commit `036a23716a77fffe0fde71052b9110b6ee230935`; corrected code head `ab23ce623cb2e7d337cea65fc04bb59cd3ce9ac1`; exact-head full CI [52391120854](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52391120854) passed. Source: `source/dva-section1-health-care-personnel-section18b-consumer-link-2026-12-28.md`.
+
+
+## DVA section 1 Director-General — s 18A/s 19A consumer link — verification pending
+
+- [x] Bind the s 19A s 18A-directive failure-report authority to the DVA-defined office.
+- [x] Compose the s 19A failure-report route with the s 18A directive-event model.
+- [x] Keep s 18B's separately named responsible Directors-General distinct.
+- [x] Add positive late-submission and negative wrong-authority regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Module `DVAActOnly/Section19ADirectorGeneralConsumer.lean`; core integration `b80c2171d9efebba522c7e46fa155897b5f04e4f`; exact-head CI pending. Source: `source/dva-section1-director-general-s18a-s19a-consumer-link-2026-12-28.md`.
