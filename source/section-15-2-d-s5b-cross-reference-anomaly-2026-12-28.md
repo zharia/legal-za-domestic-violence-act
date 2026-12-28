@@ -24,3 +24,7 @@ This record does **not** correct the enacted cross-reference to s 5B(6), does no
 ## Primary DVA source locations
 
 The working consolidated DVA transcription places s 5B(6) and s 5B(7) in sequence at the s 5B text and s 15(2)(d) in the costs provision. Both references are within the DVA itself; no external statute, regulation, prescribed form or policy is used to interpret the discrepancy.
+
+## Section 15(2)(c) wording retained
+
+Section 15(2)(c) refers to “providing of the information referred to in section 5B(6)”. Section 5B(6)(c) does refer to additional evidence requested from the provider by affidavit, but the costs clause does not identify a narrower paragraph. The formalisation therefore preserves the category as the literal “providing information referred to in s 5B(6)” label and does not substitute the s 5B(1)(b) particulars or decide a more specific referent.
