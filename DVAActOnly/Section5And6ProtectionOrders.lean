@@ -129,7 +129,7 @@ theorem dva_s6_1_a_absent_respondent_after_section5_4_requires_balance_of_probab
     (hRoute : f.route = .respondentAbsentAfterSection5_4) :
     f.courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := by
   simp [DVASection6FinalProtectionOrderDutyApplies,hRoute] at h
-  exact h.2.2.2.2.2
+  exact h.2.2.2.2.2.2
 
 theorem dva_s6_4_hearing_route_requires_balance_of_probabilities
     (f : DVASection6FinalProtectionOrderFacts)
@@ -137,7 +137,7 @@ theorem dva_s6_4_hearing_route_requires_balance_of_probabilities
     (hRoute : f.route = .respondentAppearsAndOpposes) :
     f.courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := by
   simp [DVASection6FinalProtectionOrderDutyApplies,hRoute] at h
-  exact h.2.2.2.2.2
+  exact h.2.2.2.2.2.2
 
 theorem dva_s6_compliance_issues_final_order_when_duty_applies
     (f : DVASection6FinalProtectionOrderFacts)
