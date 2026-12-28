@@ -38,3 +38,7 @@ The official Domestic Violence Amendment Act 14 of 2021 PDF was inspected direct
 - Section 20 substitutes DVA s 15. Section 15(2)(d) expressly refers to removal/disabling access to an electronic communication “contemplated in section 5B(7)”.
 
 The official Gazette therefore confirms the mismatch as enacted, rather than indicating a later transcription drift. Source: https://www.justice.gov.za/legislation/acts/2021-014.pdf, printed pp. 32–36 and 54.
+
+## Internal corroboration in DVA section 5B(9) and (10)
+
+The DVA itself confirms the distinct subject matter: s 5B(9)(c) and s 5B(10)(a) expressly describe removal/disabling access as contemplated in s 5B(6)(a), while s 5B(9)(b) and s 5B(10)(a) describe providing the information contemplated in s 5B(7) to the respondent. This further confirms that s 5B(7) is the notification subsection and that s 15(2)(d)'s reference to s 5B(7) is the literal anomaly. No cross-reference correction is made.
