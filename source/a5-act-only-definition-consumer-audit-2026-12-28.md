@@ -35,7 +35,7 @@ The consolidated section 1 inventory contains these 52 candidate terms. Listing 
 | 14 | disability | DVA definition model exists; DVA consumers require source-first review; external statutory meaning remains opaque. |
 | 15 | domestic relationship | Six DVA routes retained. Parent/parental-responsibility route now has `DVASection1ParentChildRelationshipEvidence`: same child identity for both parties, DVA child age, and each party's parent/parental-responsibility evidence. Respondent link binds the same relationship evidence and explicit same-child identity. Other route-specific consumer audit remains open. CI [52219483645](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52219483645) passed.
 | 16 | domestic violence | Sixteen-form typed umbrella exists; respondent and s 1(2)(c) typed links are integrated. |
-| 17 | economic abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
+| 17 | economic abuse | **Act-only open-texture correction integrated:** DVASection1EconomicAbuseEvidence now includes `.otherIncluded` for the non-exhaustive opening “includes”, with externally supported characterisation kept explicit. The umbrella maps this route to the economic-abuse form and same complainant identity. A positive s 5(2) regression proves it reaches the interim-order prima-facie evidence gateway through the respondent link. Generic operative consumers are s 1 complainant/respondent qualification, s 4 application qualification and ss 5–6 interim/final order pathways. Direct symbol search found no separate economic-abuse-specific statutory consumer beyond the s 1 umbrella. Exact-head full CI pending. Source: source/dva-section1-economic-abuse-open-includes-act-only-link-2026-12-29.md. |
 | 18 | educator | The DVA educator route is part of the seven-route functionary definition consumed by s 18B(3)'s functionary-failure branch. External education enactments and directive content remain opaque. Exact-head full CI [52391120854](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52391120854) passed. |
 | 19 | elder abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
 | 20 | electronic communication | The typed definition composes the section 1 disclosure predicate and is consumed by harassment electronic-disclosure evidence, the s 5B(1) direction gateway, s 5B(6)(a) host/disclose removal-order target, s 5B(7) respondent notification, s 7(1)(gA) protection-order terms, sexual-harassment paragraph (b), and intimidation paragraph (d). Section 5B(1)(b)(i) origin and (iii) destination identity-number records are each bound to the same communication identity. The s 5B(7) notification binds the qualified provider to the provider who furnished information to court and to the s 17(3) provider/employee actor. The s 5B(6)(a), s 5B(7), s 7(1)(gA), sexual-harassment and intimidation integrations passed exact-head full CI; see their linked source notes. Section 5B(8)–(10) provider register, tariff and costs work is recorded separately. |
@@ -112,3 +112,26 @@ The exact inserted text collation records all twelve subsections. The Act-only c
 The current `main` head at the start of this audit was `aa69e41019913e86896e91f1b3f79772402a759a`. Its push-triggered Lean formalisation workflow [52403214367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52403214367) completed successfully. That run verifies the then-current head; it does not verify any subsequent documentation-only commit.
 
 **Disposition:** damage-to-property and emotional-abuse umbrella composition reviewed; no unsupported downstream consumers added. A5 remains partial. Section 4A remains an active substantive completion target.
+
+
+## Continuation audit — economic abuse open-texture and operative consumer link (29 December 2026)
+
+### Source-first gap
+
+The B1 economic-abuse reconciliation confirms that Act 14/2021 s 2 retained the opening word **“includes”**, with four top-level paragraphs (a)–(d) and two nested alternatives under (d). The Act-only DVAActOnly/EconomicAbuse.lean represented the four enumerated paragraph routes but did not contain the non-exhaustive residual route. The legacy mixed-scope DomesticViolence/Definitions.lean had such a route; it was not sufficient to close the DVA-only core.
+
+### Act-only correction
+
+Added DVASection1EconomicOtherIncludedFacts and .otherIncluded to the Act-only evidence union. The residual predicate consumes only the externally supported characterisation that the other conduct falls within the DVA meaning. It does not add an unlegislated element and does not weaken any of the explicit paragraph (a)–(d)(ii) requirements.
+
+DVAActOnly/DomesticViolenceUmbrella.lean now maps the new constructor to the economic-abuse form, carries the complainant identity and delegates qualification. Positive/negative umbrella regressions cover supported/unsupported residual characterisation and complainant-identity mismatch.
+
+### Operative consumer
+
+The exact symbol search found no separate direct calls to DVASection1EconomicAbuseQualifies outside the typed module and the section 1 domestic-violence umbrella. The umbrella is consumed by DVA complainant and respondent qualification, s 4 application qualification, and ss 5–6 protection-order evidence. Added a positive s 5(2) regression in DVAActOnly/Section5And6ProtectionOrders.lean proving that the open economic-abuse route flows through the umbrella and respondent link into the interim-order prima-facie evidence gateway.
+
+### Boundary and verification
+
+No other statute, regulation, prescribed form or case-law test is imported to classify the open-ended route. The external characterisation remains an explicit evidence input. The explicit statutory routes and their internal disjunction/conjunction/permission conditions remain unchanged.
+
+Source note: source/dva-section1-economic-abuse-open-includes-act-only-link-2026-12-29.md. Integration head 2827de4e1a608a5c9e7653202f4793faa738f425; exact-head full CI [52411522322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52411522322) is running. Not yet accepted.
