@@ -812,6 +812,8 @@ theorem act_only_core_s1_respondent_parent_child_link_requires_same_child_and_pa
         f.parentChildRelationshipFacts.complainantChildIdentity ∧
     f.parentChildRelationshipFacts.childIdentity =
         f.parentChildRelationshipFacts.respondentChildIdentity ∧
+    f.respondentRelationshipChildIdentity =
+        f.parentChildRelationshipFacts.childIdentity ∧
     f.respondentFacts.complainantIdentity =
         f.parentChildRelationshipFacts.relationshipFacts.complainantIdentity ∧
     f.respondentFacts.respondentIdentity =
