@@ -320,6 +320,10 @@ inductive DVASection6FinalOrderServiceActor
 structure DVASection6FinalOrderServiceFacts where
   finalProtectionOrderIssued : Prop
   serviceActor : DVASection6FinalOrderServiceActor
+  respondentIdentity : Nat
+  complainantIdentity : Nat
+  respondentServiceRecipientIdentity : Nat
+  complainantServiceRecipientIdentity : Nat
   originalOrderServedOnRespondent : Prop
   originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible : Prop
   certifiedCopyServedOnComplainant : Prop
@@ -329,7 +333,9 @@ structure DVASection6FinalOrderServiceFacts where
 def DVASection6FinalOrderServiceDutySatisfied
     (f : DVASection6FinalOrderServiceFacts) : Prop :=
   f.finalProtectionOrderIssued →
-    (f.originalOrderServedOnRespondent ∧
+    (f.respondentServiceRecipientIdentity = f.respondentIdentity ∧
+      f.complainantServiceRecipientIdentity = f.complainantIdentity ∧
+      f.originalOrderServedOnRespondent ∧
       f.originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible ∧
       f.certifiedCopyServedOnComplainant ∧
       f.originalWarrantServedOnComplainant ∧
@@ -341,6 +347,14 @@ theorem dva_s6_5_final_order_service_requires_respondent_service_and_time
     (hIssued : f.finalProtectionOrderIssued) :
     f.originalOrderServedOnRespondent ∧
       f.originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible :=
+  ⟨(h hIssued).1,(h hIssued).2.1⟩
+
+theorem dva_s6_5_final_order_service_binds_both_recipient_identities
+    (f : DVASection6FinalOrderServiceFacts)
+    (h : DVASection6FinalOrderServiceDutySatisfied f)
+    (hIssued : f.finalProtectionOrderIssued) :
+    f.respondentServiceRecipientIdentity = f.respondentIdentity ∧
+      f.complainantServiceRecipientIdentity = f.complainantIdentity :=
   ⟨(h hIssued).1,(h hIssued).2.1⟩
 
 structure DVASection6PoliceForwardingFacts where
