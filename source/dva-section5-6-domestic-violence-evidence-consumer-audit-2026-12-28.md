@@ -53,3 +53,5 @@ The two return-date routes are kept distinct:
 - **s 6(2B), return date under s 5(4):** after due consideration of s 5(1) evidence, the court may either set a new return date for oral evidence or discharge the matter. If a new date is set, the clerk must notify both parties in the prescribed form and manner.
 
 The model includes separate route and decision constructors, with positive and negative regressions for mandatory extension, party-specific notification, prescribed manner, prior evidence consideration and discharge/return-date alternatives. It does not import prescribed forms or external procedural rules.
+
+The section 6(2A) and 6(2B) return-date no-show module, party-specific notice rules, and core projection for both-absent notification passed exact-head full CI [run 52284884572](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52284884572) and [run 52284950448](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52284950448), including the executable model inventory.
