@@ -10707,3 +10707,19 @@ Added `DVAActOnly/Section16AppealReviewCrossReference.lean` and integrated it in
 No external Act content, definitions, appeal grounds, review tests, procedures or jurisdictional rules are imported. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at code head `9656bfd1ff7d0a81781c7c676070dffac26eea74`, including the full DVA-only Lean build and executable model inventory. **Accepted.**
 
 Source note: `source/dva-section16-appeal-review-cross-reference-2026-12-28.md`.
+
+## 28 December 2026 — sections 18A, 19 and 19A
+
+### Section 18A — clerk directives
+
+Added `DVAActOnly/Section18ADirectives.lean` and integrated it into the core. The event model covers issue, amendment and withdrawal in like manner; the DVA-defined Director-General; clerk compliance with directives in the performance of functions under the Act; Gazette publication; Minister identity and prior parliamentary submission; and adequate disciplinary steps for any DVA-defined clerk who fails to comply. The regime is active from 14 April 2023. Source: `source/dva-section18a-clerk-directives-2026-12-28.md`.
+
+### Section 19 — regulation-making power
+
+Added `DVAActOnly/Section19Regulations.lean` and integrated it into the core. The discretionary power is preserved, with six enumerated subject categories. Legal aid conditions retain appropriate cases, consultation with Legal Aid South Africa, the protection-order application purpose and the five named beneficiary classes. Expenditure consultation, prior parliamentary submission before Gazette publication and the optional fine/imprisonment offence provision are separately modelled. Imprisonment is capped at one year; no fine amount is invented. Source: `source/dva-section19-regulations-2026-12-28.md`.
+
+### Section 19A — parliamentary deadlines and failure reports
+
+Added `DVAActOnly/Section19AParliamentaryDeadlines.lean` and integrated it into the core. The 12-month deadline from assent is 28 January 2023; the failure-report deadline is 28 February 2023. Reporting authority is typed by instrument: the responsible Director-General for s 18A or s 18B directives, and the Minister for s 19 regulations. The regulation deadline is limited to regulations necessary or required for proper implementation and administration. Failure reports require reasons and continuing reports at Parliament-determined intervals. Late submission does not invalidate an instrument subsequently issued or made. Source: `source/dva-section19a-parliamentary-deadlines-2026-12-28.md`.
+
+Exact-head full CI remains pending for the combined current head. These increments are not marked accepted until the full Act-only gate passes.
