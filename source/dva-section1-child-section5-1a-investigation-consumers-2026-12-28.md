@@ -39,4 +39,4 @@ Exact-head full CI [52217572453](https://github.com/zharia/legal-za-domestic-vio
 
 ## A5 result
 
-The s 5(1A) child consumer now preserves both statutory investigator routes, the same child, the same court and the separate external qualifications as opaque references. The child A5 row remains partial because s 7(5)(c) and s 7(6) are now separately modelled, but the s 1 complainant/child-in-care and parental-responsibility routes, s 7(4) maintenance-beneficiary link, and remaining in-scope section 1 uses still require audit. Section 18B directive content is excluded by the binding mandate.
+The s 5(1A) child consumer now preserves both statutory investigator routes, the same child, the same court and the separate external qualifications as opaque references. The child A5 row remains partial pending full source/version/effective-interval reconciliation and independent review. Subsequent child-consumer work has also linked the DVA's statutory s 18B(2) minimum-topic requirements and the s 19(1)(c) child beneficiary class to the DVA under-18 definition. Actual directives, regulations and Legal Aid South Africa rules remain excluded.
