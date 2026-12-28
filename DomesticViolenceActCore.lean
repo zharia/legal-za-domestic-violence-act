@@ -11,6 +11,7 @@ import DVAActOnly.Section4AApplicationWindow
 import DVAActOnly.Section4ASupportingAffidavits
 import DVAActOnly.Section4AConsideration
 import DVAActOnly.Section4AIssuanceLifecycle
+import DVAActOnly.Section4A7MonitoringDirections
 import DVAActOnly.Section4CaptureLifecycle
 import DVAActOnly.Section5CaptureLifecycle
 import DVAActOnly.Section6CaptureLifecycle
@@ -2222,5 +2223,10 @@ theorem act_only_core_s4a_5_6_issuance_is_same_application_and_court
       f.noticeThresholdFacts.courtFacts.courtIdentity =
         f.considerationFacts.considerationCourtIdentity :=
   dva_s4a_5_6_issuance_uses_same_considered_application_and_court f h
+
+
+theorem act_only_core_s4a_7_action_class_inventory :
+    dvaSection4A7MonitoringActionKinds.length = 3 :=
+  dva_s4a_7_has_three_distinct_monitoring_action_classes
 
 end DomesticViolenceAct
