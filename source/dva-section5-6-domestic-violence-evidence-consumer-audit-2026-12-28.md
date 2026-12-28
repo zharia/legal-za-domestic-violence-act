@@ -55,3 +55,13 @@ The two return-date routes are kept distinct:
 The model includes separate route and decision constructors, with positive and negative regressions for mandatory extension, party-specific notification, prescribed manner, prior evidence consideration and discharge/return-date alternatives. It does not import prescribed forms or external procedural rules.
 
 The section 6(2A) and 6(2B) return-date no-show module, party-specific notice rules, and core projection for both-absent notification passed exact-head full CI [run 52284884572](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52284884572) and [run 52284950448](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52284950448), including the executable model inventory.
+
+## Section 6(3)(b): cross-examination restriction
+
+The DVA-only predicate records the s 6(3)(b) conditions without importing the content of the external Magistrates' Courts Act provisions in s 6(3)(a):
+- the external s 51A/s 51C applicability condition is retained as an opaque cross-reference fact; the s 6(3)(b) route applies only where those provisions do not apply;
+- the respondent is not represented by a legal representative;
+- the court considers the restriction to be in the interests of justice; and
+- the initiative is the court's own accord, the complainant's request, or a request by a witness whose DVA domestic relationship with the respondent is established.
+
+If the court orders the restriction, the respondent may not cross-examine the complainant or witness directly, must put questions to the court, and the court must repeat the question accurately. The model has positive/negative regressions for own-accord, complainant-request and domestic-relationship-witness routes, representation, external-section applicability and the ordered restrictions.
