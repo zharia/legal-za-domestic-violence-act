@@ -2717,7 +2717,7 @@ The Act-level clerk disciplinary safeguard is linked to the R.3282 directive 9 c
 
 ## Section 18B(2)(e) — public communication about the Act (25 December 2026)
 
-The public-education model now requires both explanation of the Act's provisions and public communication about the Act as distinct mandatory content. No channel, frequency, language or campaign format is invented. Positive/negative regression and projection added. Exact-head full CI pending. Source: `source/section-18b-2-e-public-communication-2026-12-25.md`.
+The public-education model now requires both explanation of the Act's provisions and public communication about the Act as distinct mandatory content. No channel, frequency, language or campaign format is invented. Positive/negative regression and projection added. Exact-head full CI [52344823812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344823812) passed, including executable model inventory. Source: `source/section-18b-2-e-public-communication-2026-12-25.md`.
 
 
 ## Section 18A(3) R.3282 disciplinary proof projection correction (25 December 2026)
