@@ -4634,6 +4634,6 @@ Initial proof refinement exposed a reversed member-identity equality composition
 - [x] Preserve the health-care-personnel route's two cumulative DVA conditions.
 - [x] Keep the "any other person" route distinct.
 - [x] Add positive/negative identity, designation and other-person regressions.
-- [ ] Exact-head full CI acceptance, including executable model inventory.
+- [x] Exact-head full CI acceptance, including executable model inventory.
 
-Module `DVAActOnly/Section18BFunctionaryConsumer.lean`; core integration commit `036a23716a77fffe0fde71052b9110b6ee230935`; exact-head CI pending. Source: `source/dva-section1-health-care-personnel-section18b-consumer-link-2026-12-28.md`.
+Module `DVAActOnly/Section18BFunctionaryConsumer.lean`; core integration commit `036a23716a77fffe0fde71052b9110b6ee230935`; corrected code head `ab23ce623cb2e7d337cea65fc04bb59cd3ce9ac1`; exact-head full CI [52391120854](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52391120854) passed. Source: `source/dva-section1-health-care-personnel-section18b-consumer-link-2026-12-28.md`.
