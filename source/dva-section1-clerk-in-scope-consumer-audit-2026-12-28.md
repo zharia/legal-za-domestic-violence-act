@@ -42,4 +42,4 @@ The A5 term status remains **Partial** until the enacted source hierarchy, amend
 
 ## Verification
 
-The latest code increment is `5e3f8d04a9ee7a7f098676aa5dc2092840138ea3`, correcting a negative s 8(3) regression: without the statutory affidavit/warrant-status trigger, no further-warrant duty is activated. Exact-head full CI is pending.
+The latest code increment is `5e3f8d04a9ee7a7f098676aa5dc2092840138ea3`, correcting a negative s 8(3) regression: without the statutory affidavit/warrant-status trigger, no further-warrant duty is activated. Exact-head full CI [52227331310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227331310) passed, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
