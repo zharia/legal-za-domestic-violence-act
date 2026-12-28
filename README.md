@@ -32,6 +32,16 @@ Added `DVAActOnly/Section4Applications.lean`. Section 4(3) models the functionar
 
 Exact-head full CI [52217169903](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52217169903) passed at code head `0e4ce947798db8012212a5af6002e004b0d4537e`. The care-giver consumer path is closed. The child consumer audit remains partial; s 5(1A) remains outstanding.
 
+### A5 child-consumer tranche — sections 4, 5(1A) and 7
+
+The section 1 child definition is now composed with the s 4(3)(b)(i) best-interests consent exception and s 4(4) independent child/person-on-behalf application routes; both s 5(1A) investigation routes; and s 7(5)(c) child address protection and s 7(6) child-contact discretion.
+
+The s 5(1A) model preserves court discretion and treats Family Advocate and designated-social-worker qualifications under the named external Acts as opaque. The s 7(5)(c) model protects only the physical, home and work addresses named in that paragraph, until the children's court inquiry is held. Section 7(6) binds the same child and respondent to the court's best-interests finding and the two permitted contact outcomes.
+
+Exact-head full CI passed: [s 5 run 52217572453](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52217572453) and [s 7 run 52217987472](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52217987472).
+
+Child A5 remains partial. The s 1 complainant/child-in-care extension, parental-responsibility relationship identity, s 18B child-topic references and complete source-first consumer audit remain open.
+
 ### Section 1 “Minister” consumer tranche — verification pending
 
 Added `DVAActOnly/MinisterConsumers.lean` and integrated ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2) with the section 1 Minister definition. Together with the accepted s 2A(1) link, the Minister's identified DVA consumers in the current consolidated text are now represented in the Act-only core.
