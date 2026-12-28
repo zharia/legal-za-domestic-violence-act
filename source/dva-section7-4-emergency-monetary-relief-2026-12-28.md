@@ -24,7 +24,7 @@ For compensation, s 1 does not supply a respondent identity within the compensat
 
 The section 1 maintenance-beneficiary model now exposes the child branch directly: when the beneficiary class is `.child`, the qualifying evidence must be `.child age` with age below 18. The theorem is `dva_s1_emergency_maintenance_child_beneficiary_requires_under_18`; a negative age-18 regression is included. This supplements the existing s 7(4) order composition without adding a new s 7(4) condition.
 
-Exact-head CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) pending.
+The initial proof attempt failed in CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232); corrected proof at code head `8147b92f70e75cf57fd56e28ead60650d8365ca7` passed exact-head full CI [52225648242](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225648242).
 
 ## Regressions
 
