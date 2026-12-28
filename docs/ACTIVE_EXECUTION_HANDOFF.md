@@ -2009,7 +2009,7 @@ Exact-head full CI remains pending. Continue on `main`; no branches or pull requ
 
 ## Current continuation — DVA section 18(3)–(5)
 
-The new `DVAActOnly/Section18SAPSAndReporting.lean` module covers the remaining s 18(3)–(5) statutory duties, integrated into the Act-only core. It preserves the DVA/SAPS member qualification boundary, same-instruction identity, immediate Secretariat notification, the s 18(4)(b) exception, correct s 18(5) submitting offices, relative six-month first-submission deadline, six-month reporting and the enacted s 18(5)(d)(iii)-only text. External statutes and actual policy/directive/instruction/disciplinary instruments remain excluded. Source: `source/dva-section18-saps-reporting-act-only-2026-12-28.md`. Exact-head full CI pending.
+The new `DVAActOnly/Section18SAPSAndReporting.lean` module covers the remaining s 18(3)–(5) statutory duties, integrated into the Act-only core. It preserves the DVA/SAPS member qualification boundary, same-instruction identity, immediate Secretariat notification, the s 18(4)(b) exception, correct s 18(5) submitting offices, relative six-month first-submission deadline, six-month reporting and the enacted s 18(5)(d)(iii)-only text. External statutes and actual policy/directive/instruction/disciplinary instruments remain excluded. Source: `source/dva-section18-saps-reporting-act-only-2026-12-28.md`. Exact-head full CI [52334439444](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52334439444) passed; accepted.
 
 ## Current continuation — A5 clerk section 18A consumer
 
