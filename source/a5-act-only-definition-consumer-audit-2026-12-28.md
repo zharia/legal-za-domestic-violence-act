@@ -1,0 +1,87 @@
+# Section 1 A5 definition-to-operative-use audit — Act-only pass — 28 December 2026
+
+## Scope and method
+
+This is the active scope-corrected A5 work record. The only permitted sources are Act 116 of 1998 and provisions of amending Acts insofar as they amend Act 116. Each candidate consumer must be a provision in that corpus. An external statute named by the DVA remains an opaque qualification; its text and legal tests are not imported. Regulations, forms, directives, National Instructions, tariffs, Legal Aid material and other instruments are excluded, even where a DVA provision refers to them.
+
+The former `source/section-1-definitions-coverage-matrix.md` is retained as a historical candidate index. Its old consumer annotations are not proof of current A5 closure. Its Minister and “this Act” rows have been corrected for the present scope, and its warning now excludes every legacy mixed-scope annotation from progress counts.
+
+The audit tests, for each definition:
+1. the exact DVA provision(s) which use the defined term;
+2. whether the use is operative, a literal cross-reference/title, or only a candidate text hit;
+3. whether the Act-only predicate consumes the section 1 definition itself;
+4. whether identity continuity is required by the DVA text and, if so, is represented; and
+5. whether any external reference remains opaque without importing its content.
+
+## Definition inventory
+
+The consolidated section 1 inventory contains these 52 candidate terms. Listing a term here is a denominator record, not a claim that its consumers have been audited or that the term has a live operative use.
+
+| # | Section 1 term | A5 status after this pass |
+|---:|---|---|
+| 1 | capture | Existing DVA-only links to ss 4, 4A, 5 and 6 require re-audit against the source-only boundary; no directive/form requirements count. |
+| 2 | care giver | DVA-only definition model exists; remaining DVA consumers require source-first audit. |
+| 3 | child | DVA-only age predicate exists; ss 4, 5, 18B and 7 consumers require source-first audit; exclude s 19 Legal Aid. |
+| 4 | clerk of court | DVA-only actor model exists; DVA consumers require source-first audit; exclude directive/training consumers. |
+| 5 | close relationship | DVA relationship and related-person uses remain subject to source-first review; no external interpretive test may be imported. |
+| 6 | coercive behaviour | Typed form predicate exists; s 4/s 5 consumer composition requires DVA-only source review. |
+| 7 | communication | Typed non-electronic/electronic distinction exists in harassment; DVA consumers require source-first review. |
+| 8 | complainant | DVA definition model exists; same-person links in DVA operative provisions require source-first review; exclude Legal Aid. |
+| 9 | controlling behaviour | Typed form predicate exists; s 4/s 5 consumer composition requires DVA-only source review. |
+| 10 | court | DVA-only consumer links exist for several provisions; complete current-text audit remains open. |
+| 11 | damage to property | Typed form predicate exists; DVA consumer composition requires source-first review. |
+| 12 | disclose by means of an electronic communications service | Three typed alternatives exist; s 5B consumer requires source-first confirmation within the Act-only corpus. |
+| 13 | Director-General | DVA definition model exists; s 18B/19A consumer identity links require source-first review. |
+| 14 | disability | DVA definition model exists; DVA consumers require source-first review; external statutory meaning remains opaque. |
+| 15 | domestic relationship | Six DVA relationship routes exist; complainant/respondent consumer links require source-first review. |
+| 16 | domestic violence | Sixteen-form typed umbrella exists; respondent and s 1(2)(c) typed links are integrated. |
+| 17 | economic abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
+| 18 | educator | DVA definition model exists; only DVA consumers count; external education enactments remain opaque. |
+| 19 | elder abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
+| 20 | electronic communication | Typed definition exists; DVA harassment and s 5B consumers require source-first review. |
+| 21 | electronic communications identity number | Typed origin/destination distinction exists; s 5B use requires source-first review. |
+| 22 | electronic communications network | Typed DVA/opaque-external alternatives exist; s 5B use requires source-first review. |
+| 23 | electronic communications service | Typed DVA predicate exists; s 5B use requires source-first review. |
+| 24 | electronic communications service provider | Typed DVA qualification exists; ss 5B and 17(3) require source-first review. |
+| 25 | emergency monetary relief | Typed s 7(4) link exists; verify against the enacted DVA wording and same-party conditions. |
+| 26 | emotional, verbal or psychological abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
+| 27 | expose a child to domestic violence | Typed form predicate exists; DVA consumer composition requires source-first review. |
+| 28 | functionary | Seven-route typed definition exists; ss 2A and 4(3) DVA consumers require source-first review. |
+| 29 | harassment | Typed mechanism and communication evidence exist; DVA consumers require source-first review. |
+| 30 | health care personnel | DVA qualification model exists; DVA s 18B cross-reference remains opaque; other enactment content excluded. |
+| 31 | integrated electronic repository | DVA definition model exists; ss 4, 4A, 5 and 6 consumers require source-first review; s 6A commencement remains unresolved absent permitted Act text. |
+| 32 | intimidation | Typed form predicate exists; DVA consumer composition requires source-first review. |
+| 33 | medical practitioner | DVA qualification model exists; external registration definition remains opaque. |
+| 34 | member of the South African Police Service | DVA actor model exists; DVA consumers require source-first review; external membership law remains opaque. |
+| 35 | Minister | **s 2A(1) closed in this pass:** defined Minister, same designating identity, Gazette-notice condition and same designated-functionary identity are composed. Other candidate DVA consumers remain open. |
+| 36 | official in the employ of a public health establishment | DVA qualification model exists; external definition remains opaque; DVA consumers require source-first review. |
+| 37 | peace officer | DVA actor model exists; DVA consumers require source-first review; external qualification remains opaque. |
+| 38 | physical abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
+| 39 | prescribed | The term points to excluded delegated material; retain only the DVA's literal opaque cross-reference where required. No form or regulation content is formalised. |
+| 40 | protection order | DVA order model exists; DVA consumers require source-first review. |
+| 41 | related person | DVA relationship model exists; DVA consumers require source-first review. |
+| 42 | related person abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
+| 43 | residence | DVA residence model exists; DVA consumers require source-first review. |
+| 44 | respondent | DVA respondent and typed domestic-violence evidence link exist; other DVA consumers require source-first review. |
+| 45 | sexual abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
+| 46 | sexual harassment | Typed form predicate exists; DVA consumer composition requires source-first review. |
+| 47 | sheriff | DVA actor model exists; DVA service consumers require source-first review. |
+| 48 | social worker | DVA actor model exists; DVA consumers require source-first review; external registration/designation remains opaque. |
+| 49 | spiritual abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
+| 50 | third party actor | DVA outsider/attribution and typed-evidence links exist; DVA consumers require source-first review. |
+| 51 | this Act | The literal “regulations” reference is represented only by `DVASection1ThisActExternalReference.regulations`; opaque, with no imported or formalised regulation content. |
+| 52 | weapon | DVA weapon categories and ss 7/9/18 uses require source-first review; referenced Firearms Control Act content remains opaque. |
+
+## Completed in this pass: Minister → s 2A(1)
+
+Source: DVA s 2A(1), including both statutory designation alternatives and the Gazette-notice condition.
+
+Implementation: `DVAActOnly/Section2AMinisterDesignationLink.lean`, imported by `DomesticViolenceActCore.lean`.
+
+Positive and negative regressions cover the qualified Minister, same designating identity, same designated person, Gazette publication and identity mismatch. Exact-head CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) is pending; do not count this increment as accepted until it passes.
+
+## Next A5 execution
+
+Continue the Minister candidate consumers in enacted order, source-checking each against the consolidated DVA and amending-Act text before adding a link. The next candidates are ss 5B(9) and 9(3)(b)(i), followed by ss 18(2), 19(1) and 19A(2). Exclude historical tariff, regulation, directive and other-instrument consumers. After that, proceed through the remaining 51 definitions in enacted order, correcting the old matrix as each definition is actually audited.
+
+**A5 status remains partial.** This record deliberately distinguishes model existence from verified definition-to-operative-use closure.
