@@ -1,33 +1,45 @@
-# ACTIVE EXECUTION HANDOFF — 27 December 2026
+# ACTIVE EXECUTION HANDOFF — 28 December 2026
 
 ## Binding project boundary
 
-Formalise **only the South African Domestic Violence Act 116 of 1998 and provisions of amending Acts that amend Act 116**. No other statute, regulation, form, directive, National Instruction, case law, policy, administrative instrument, external legal doctrine or inferred obligation is in scope. A DVA cross-reference to an external source may be retained only as an uninterpreted qualification. The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
+Formalise **only the South African Domestic Violence Act 116 of 1998 and provisions of amending Acts that amend Act 116**. Nothing else. A DVA cross-reference to an external enactment may be represented only as an opaque qualification. Do not import its contents, definitions or legal tests. Regulations, prescribed forms, directives, National Instructions, case law, policies, administrative instruments, external legal doctrine and inferred obligations are excluded.
+
+The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
 
 ## Active build and workflow
 
-- Work directly on `main`; no branches or PRs without explicit authorisation.
-- The active completion denominator is the DVA-only core, not the legacy aggregate or external-instrument libraries.
-- Every new formalisation must be grounded in an exact DVA provision or amendment provision.
-- A green CI result for legacy/out-of-scope material does not count as DVA completion.
-- Continue documenting enacted hierarchy, source wording, semantic decomposition, Lean tests, exact-head CI and unresolved statutory ambiguity.
+- Continue directly on `main`; no branches or pull requests without explicit authorisation.
+- The active completion denominator is the DVA-only core, not legacy mixed-scope modules.
+- Every increment must be grounded in an exact DVA provision or provision of an amending Act that amends the DVA.
+- Do not claim acceptance until exact-head full CI passes whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+- Document implementation, source anchor, tests, CI and unresolved ambiguity in `docs/COMPLETION_PROGRESS.md`, `docs/TRACEABILITY.md` and the relevant source note.
 
 ## Latest accepted DVA formalisation
 
-Section 1 work now includes integrated Act-only models for the domestic-violence form inventory and detailed constituent predicates, including physical, economic, sexual, emotional/verbal/psychological, intimidation, harassment, sexual harassment, related-person abuse, spiritual abuse, damage to property, elder abuse, coercive behaviour, controlling behaviour, child exposure, unauthorised entry and residual paragraph (j). The exact acceptance status for each is recorded in `docs/TRACEABILITY.md` and `docs/COMPLETION_PROGRESS.md`; do not infer acceptance merely from the presence of a module.
+**Accepted code head:** `c00d5a1ab0c26a8c58d5933159a854148656846d`.
 
-Coercive behaviour is represented by its two enacted alternatives: compelled abstention from something the complainant has a lawful right to do, OR compelled action the complainant has a lawful right to abstain from doing. The common compulsion/force condition and the two distinct lawful-right conditions are preserved. Exact-head full CI [52174227555](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52174227555) passed at `766894e8e3cc51a5f287f56c7fefd9eb521f7f24`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable inventory.
+**Exact-head full CI:** [52209573090](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52209573090) passed, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable model inventory.
+
+Accepted in the latest increment:
+
+1. **Section 1 electronic disclosure → electronic communication → harassment.** All three disclosure routes are typed. Direct sending has no storage-accessibility condition; storage and link routes require viewing, copying or downloading capability. Storage and link routes are exercised through the typed harassment paragraph (h)/(i) consumers, including a mismatched stored-communication identity rejection. The singular service-network wording remains separate from the plural storage/link network wording.
+2. **Section 1 electronic communications service provider → s 5B and s 17(3).** The s 5B(1) direction gateway is typed and includes the DVA electronic communication, service and provider qualifications, same-complainant destination identity number, origin/assigned-person binding and statutory particulars. The s 17(3) provider and employee actor routes bind to the same provider whose section 1 qualification is proved. Chapter 3 licensing/exemption remains opaque.
+3. **Section 1 emergency monetary relief → s 7(4).** Compensation and maintenance are distinct. The maintenance beneficiary must qualify under the DVA child definition, DVA disability definition or opaque older-person cross-reference. The s 7(4) model binds complainant and maintenance-respondent identity, requires regard to both parties' financial needs/resources, preserves court discretion and the no-order/no-evidence boundary, and gives the civil-judgment effect only to an issued order.
+
+## Current formalisation coverage
+
+- **Section 1:** all 52 current definitions have semantic declarations/models or explicit opaque interfaces; all 16 domestic-violence forms have separate Act-only predicates. The A5 definition-to-operative-use audit remains open.
+- **Sections 2A and 2B:** reporting triggers, recipient/procedure requirements, protected-person classes, immunity and confidentiality.
+- **Sections 5A and 5B:** witness gateways; provider direction/particulars; provider response, extension, affidavit, removal/disablement and notification routes.
+- **Section 7:** s 7(4) emergency monetary relief order model.
+- **Section 17:** versioned offence text and offence classes, including s 17(3) composition with s 5B(11) and provider/employee identity.
+- **Section 18B:** statutory issuer, consultation, Gazette publication, minimum topics, disciplinary coverage and Parliament-before-effect requirements. Actual directives and National Instructions are not modelled.
 
 ## Current active work
 
-Accepted Act-only section 1 work includes the DVA forms/abuse classes; s 1(2)(a)–(c); capture; care giver; educator; electronic communication/service/network/provider chain; emergency monetary relief; child exposure; functionary and nested routes; clerk of the court; medical practitioner; member of SAPS; Minister; public-health establishment official; and peace officer. The child, close-relationship, communication, complainant and controlling-behaviour definitions are also represented in existing DVA-only modules. Exact accepted statuses and open consumer-link work remain in traceability and completion progress.
+Continue the section 1 A5 definition-to-operative-use audit in enacted order. For each term, verify the actual DVA consumer, same-person identity joins, statutory qualifiers and source-version anchor. Prioritise any remaining typed-evidence or same-identity gaps. External definitions and tests remain opaque.
 
-**Accepted DVA increment — court:** `DVAActOnly/Court.lean` models the three text states: original Act 116/1998; Act 31/2008 Schedule 1 item 1; and Act 14/2021 s 2. The original family-court alternative is confined to the original text. The 2008 and 2021 states use the district magistrates' court class only; the 2021 citation deletion is represented separately without changing the substantive class. External court classifications remain opaque. A stale core theorem reference was corrected at `4c2a445695fc59b69b3dcda35fc280c162ade22a`. Exact-head full CI [52198069379](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198069379) passed, including full DVA-only Lean build and executable inventory.
-
-**Accepted DVA increment — Director-General:** `DVAActOnly/DirectorGeneral.lean` now identifies the s 1 office as Justice and Constitutional Development. The s 18B(1)(b) consultation-office entry is bound to that defined office; the five named departmental Directors-General and expressly titled Health/Communications offices remain separate. No external office-holder or appointment law is imported. Exact-head full CI [52198886411](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198886411) passed at `2a69d507aa735e818b0aa9fd593095990c08b1cf`. The commencement date is not asserted because it is absent from the permitted amending-Act text.
-
-
-**Next task after court acceptance:** proceed to the next missing term in enacted order, **damage to property**, and audit its DVA-only consumers. Preserve the two statutory conduct alternatives and the shared property nexus exactly; do not introduce external property-law definitions or additional intent requirements.
+Then continue the remaining operative DVA provisions and amendment-version reconciliation. Do not treat a complete module inventory or successful compilation as whole-Act completion. Keep interpretive ambiguities explicit, including U-078 and U-083.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
 
