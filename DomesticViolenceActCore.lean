@@ -755,11 +755,13 @@ theorem act_only_core_s18b_subsection3_requires_same_person_disciplinary_steps
       f.adequateDisciplinaryStepsTaken :=
   dva_s18b_subsection3_requires_adequate_steps_against_same_person f h hFailure
 
-theorem act_only_core_s19_1_c_child_legal_aid_uses_DVA_child_definition
-    (f : DVASection19LegalAidChildRecipientFacts)
-    (h : DVASection19LegalAidChildRecipientQualifies f) :
-    DVASection1Child f.ageInYears :=
-  dva_s19_1_c_child_recipient_uses_DVA_child_definition f h
+theorem act_only_core_s19_1_c_child_legal_aid_uses_DVA_child_definition_and_same_identity
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidChildRecipientEvidence)
+    (h : DVASection19LegalAidChildRecipientQualifies f e) :
+    DVASection1Child e.ageInYears ∧
+      e.ageEvidenceRecipientIdentity = e.recipientIdentity :=
+  dva_s19_1_c_child_recipient_uses_DVA_child_definition_and_same_identity f e h
 
 theorem act_only_core_s2a1_designation_route_inventory :
     dvaSection2A1DesignationRoutes.length = 2 :=
