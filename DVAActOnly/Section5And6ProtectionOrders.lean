@@ -330,7 +330,7 @@ theorem dva_s6_6_b_repository_capture_requires_all_four_records
       f.section8_1_aWarrantCaptured ∧
       f.returnOfServiceOriginalOrderOnRespondentCaptured ∧
       f.returnOfServiceCopyAndWarrantOnComplainantCaptured :=
-  h hIssued
+  (h hIssued).2
 
 structure DVASection6FinalOrderEffectFacts where
   finalProtectionOrderIssued : Prop
