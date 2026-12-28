@@ -10,6 +10,14 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest execution increment — sexual-harassment electronic disclosure link (28 December 2026)
+
+The DVA sexual-harassment definition's paragraph (b) expressly includes electronic communications disclosed to the complainant. That route now consumes typed `DVASection1ElectronicCommunicationFacts`, and therefore the section 1 three-route disclosure/service predicate, plus a distinct fact that the communication was disclosed to the complainant. The ordinary communication-sent-or-delivered route is not forced through the electronic predicate.
+
+Added positive and negative regressions for qualifying typed electronic disclosure, missing typed evidence and missing disclosure-to-complainant fact. Detailed source and model record: [sexual-harassment electronic communication link](source/dva-section1-sexual-harassment-electronic-communication-link-2026-12-28.md).
+
+**Verification:** exact-head CI is pending for this increment. The s 5B(1)(b)(i) origin-number-to-communication join has already passed exact-head full CI [52277138358](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277138358). The next electronic-communication consumer gaps are s 5B(6)(a)'s host/disclose provider order link and the intimidation paragraph (d) typed electronic-threat link.
+
 ### Latest execution increment — section 5B electronic-disclosure origin identity join (28 December 2026)
 
 The active DVA-only section 5B direction gateway consumes the typed section 1 electronic-communication predicate, which in turn requires a qualifying disclosure under one of the three section 1 routes. Section 5B(1)(b)(i) separately asks for the electronic communications identity number from where the communication originated. The directed-particulars model already selected the origin role and bound its label to the assigned-person particulars, but did not bind that origin-number record to the communication in the direction gateway.
