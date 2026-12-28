@@ -21,6 +21,7 @@ Added `DVAActOnly/Section5And6ProtectionOrders.lean` and integrated it into the 
 - Section 6(2)(c)(i): where the respondent appears and opposes and there is no dispute of fact, the paper-decision route is represented as permitted.
 - Section 6(2)(c)(ii): where the respondent appears and opposes, a dispute of fact exists and an interim order is in force, the compliance predicate requires extension of the interim order.
 - Sections 6(2A) and 6(2B): separate return-date non-attendance routes distinguish mandatory extension and party-specific notification after a s 5(3) return date from the discretionary new-date/discharge alternatives after a s 5(4) return date.
+- Section 6(3)(b): the cross-examination restriction route is modelled with the unrepresented-respondent and interests-of-justice conditions, DVA-defined domestic-relationship witness route, and court-mediated questioning; the external s 51A/s 51C reference remains opaque.
 
 The section 5/6 source audit records remaining procedural gaps, including the dispute-of-fact extension route and every possible final-order condition: [sections 5 and 6 typed domestic-violence evidence consumers](source/dva-section5-6-domestic-violence-evidence-consumer-audit-2026-12-28.md).
 
