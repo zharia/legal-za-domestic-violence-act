@@ -16,7 +16,7 @@ The provider's respondent-notification duty now consumes a typed section 1 elect
 
 The existing 49-hour failure and 48-hour success fixtures now both carry valid typed communication evidence; new negative regressions reject missing typed evidence and a recipient-identity mismatch. Added a module-level theorem and a core-level projection theorem. Detailed audit: [section 5B(7) respondent notification](source/dva-section5b7-respondent-notification-electronic-communication-2026-12-28.md).
 
-**Verification:** exact-head CI is pending.
+**Verification:** exact-head full CI passed in [run 52279084204](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279084204) at code head `5ee7b82f7ac7c283703b9ffe54314ec523719017`, including the full Lean build and executable model inventory.
 
 ### Latest execution increment — section 7(1)(gA) protection-order communication term (28 December 2026)
 
@@ -24,7 +24,7 @@ Added `DVAActOnly/Section7ElectronicCommunicationOrderTerm.lean` and integrated 
 
 Positive and negative regressions cover both alternatives, protection-order identity mismatch and electronic-communication identity mismatch. Detailed audit: [section 7(1)(gA) electronic communication order term](source/dva-section7-1-ga-electronic-communication-order-term-2026-12-28.md).
 
-**Verification:** the module build has succeeded; exact-head full CI is pending for the core integration and final documentation commits.
+**Verification:** the module and core integration, including the invalid-service negative regression, passed exact-head full CI [52279084204](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279084204), including the full Lean build and executable model inventory.
 
 ### Latest execution increment — section 5B(6)(a) removal-order target link (28 December 2026)
 
