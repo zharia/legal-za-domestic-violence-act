@@ -3,7 +3,7 @@
 **Date:** 24 December 2026  
 **Provision:** Domestic Violence Act 116 of 1998, s 1(1), definition of “child”  
 **Amending authority:** Domestic Violence Amendment Act 14 of 2021, s 2, GG 45824, printed p. 4  
-**Commencement:** 14 April 2023 under Proclamation R.117 of 2023, GG 48419, subject to the proclamation's express s 6A exception  
+**Commencement:** unresolved from the permitted Act/amending-Act text. Act 14 of 2021 s 28(1) subjects this amendment to proclamation; the proclamation is outside the permitted corpus and is not used to establish an effective date.  
 **Status:** Bounded source-parent validation; exact text matches the existing transcription.
 
 ## 1. Enacted text and collation
@@ -15,7 +15,7 @@ The enacted definition is:
 The existing exact Gazette collation records the same wording in the current repository transcription, with no lexical or punctuation discrepancy. This note reuses that complete s 2 collation and the existing page-image coverage record; it does not claim a fresh visual inspection of printed folio 4.
 
 Primary source: https://www.justice.gov.za/legislation/acts/2021-014.pdf  
-Commencement source: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
+The former commencement-source URL is deliberately not relied upon: proclamations are outside the permitted corpus. The effective date remains unresolved under the DVA-only source restriction.
 
 ## 2. Canonical B1 hierarchy
 
@@ -57,6 +57,7 @@ This tranche changes no Lean declarations, executable model or tests. It records
 ## 5. Acceptance and remaining work
 
 - [x] Anchor the definition to Act 14 of 2021, s 2, GG 45824, printed p. 4.
+- [x] Correct the commencement record: Act 14 s 28(1) requires proclamation, but the proclamation is outside scope; effective date unresolved.
 - [x] Reuse the existing exact Gazette/transcription collation and state the image-review limitation.
 - [x] Validate canonical source unit `DVA:s1-def:L115:child` as one unnumbered definition parent.
 - [x] Preserve the strict under-18 boundary, including rejection at exactly 18.
