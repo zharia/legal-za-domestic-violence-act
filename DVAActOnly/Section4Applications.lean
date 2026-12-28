@@ -4,6 +4,50 @@ import DVAActOnly.Complainant
 namespace DomesticViolenceAct
 
 /-!
+# DVA section 4(1)(a): complainant's protection-order application
+
+The applicant must be a person qualifying as a complainant under the DVA's
+own section 1 definition. The prescribed form and manner are retained as
+opaque statutory conditions; their contents are not modelled.
+-/
+
+structure DVASection4DirectApplicationFacts where
+  applicantIdentity : Nat
+  complainantEvidence : DVASection1ComplainantEvidence
+  applicationMade : Prop
+  applicationMadeExParte : Prop
+  prescribedFormAndMannerRequirementSatisfied : Prop
+
+def DVASection4DirectApplicationPermitted
+    (f : DVASection4DirectApplicationFacts) : Prop :=
+  DVASection1ComplainantQualifies f.complainantEvidence ∧
+  DVASection1ComplainantPersonIdentity f.complainantEvidence =
+    f.applicantIdentity ∧
+  f.applicationMade ∧
+  f.applicationMadeExParte ∧
+  f.prescribedFormAndMannerRequirementSatisfied
+
+theorem dva_s4_1_a_applicant_must_qualify_as_DVA_complainant
+    (f : DVASection4DirectApplicationFacts)
+    (h : DVASection4DirectApplicationPermitted f) :
+    DVASection1ComplainantQualifies f.complainantEvidence :=
+  h.1
+
+theorem dva_s4_1_a_binds_applicant_to_actual_complainant
+    (f : DVASection4DirectApplicationFacts)
+    (h : DVASection4DirectApplicationPermitted f) :
+    DVASection1ComplainantPersonIdentity f.complainantEvidence =
+      f.applicantIdentity :=
+  h.2.1
+
+theorem dva_s4_1_a_requires_ex_parte_and_prescribed_form_and_manner
+    (f : DVASection4DirectApplicationFacts)
+    (h : DVASection4DirectApplicationPermitted f) :
+    f.applicationMadeExParte ∧
+      f.prescribedFormAndMannerRequirementSatisfied :=
+  ⟨h.2.2.2.1,h.2.2.2.2⟩
+
+/-!
 # DVA section 4(3)–(4): applications on behalf of complainants and child applications
 
 Section 4(3)(a) permits an application on behalf of a complainant by a
@@ -482,6 +526,65 @@ example : ¬ DVASection4OnBehalfComplainantDefinitionLinked
     section4ChildOnBehalfLink,section4ChildInCareEvidence,
     section4PrimaryComplainant,section4ComplainantRelationship,
     section4ComplainantDV]
+
+
+
+example : DVASection4DirectApplicationPermitted
+    { applicantIdentity := 90
+      complainantEvidence := section4ChildInCareEvidence
+      applicationMade := True
+      applicationMadeExParte := True
+      prescribedFormAndMannerRequirementSatisfied := True } := by
+  simp [DVASection4DirectApplicationPermitted,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
+example : ¬ DVASection4DirectApplicationPermitted
+    { applicantIdentity := 91
+      complainantEvidence := section4ChildInCareEvidence
+      applicationMade := True
+      applicationMadeExParte := True
+      prescribedFormAndMannerRequirementSatisfied := True } := by
+  simp [DVASection4DirectApplicationPermitted,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
+example : ¬ DVASection4DirectApplicationPermitted
+    { applicantIdentity := 90
+      complainantEvidence := section4ChildInCareEvidence
+      applicationMade := True
+      applicationMadeExParte := False
+      prescribedFormAndMannerRequirementSatisfied := True } := by
+  simp [DVASection4DirectApplicationPermitted,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
 
 
 end DomesticViolenceAct
