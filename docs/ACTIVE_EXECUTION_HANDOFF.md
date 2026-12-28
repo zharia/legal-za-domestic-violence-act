@@ -2005,7 +2005,7 @@ Exact-head full CI remains pending. Continue on `main`; no branches or pull requ
 
 ## Current continuation — section 18B(3) disciplinary safeguard
 
-Section 18B(3) is now modelled as a failure-triggered requirement for adequate disciplinary steps against the same person who failed to comply with any directive. The core integration and negative identity/adequacy regressions are present. No disciplinary code or external sanction content is imported. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI pending.
+Section 18B(3) is now modelled as a failure-triggered requirement for adequate disciplinary steps against the same person who failed to comply with any directive. The core integration and negative identity/adequacy regressions are present. No disciplinary code or external sanction content is imported. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI [52331266365](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52331266365) passed; accepted.
 
 ## Current continuation — section 18B(2) statutory minimum topics
 
