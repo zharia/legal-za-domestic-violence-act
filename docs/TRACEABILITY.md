@@ -32,7 +32,7 @@ The DVA s 18A(1), (3) statutory requirements consume the section 1 clerk definit
 
 ## DVA section 18(2) — complete DPP consultation coverage
 
-`DVASection18DPPConsultationCoverageComplete` now requires an evidenced complete, nonempty DPP identity set and consultation of every identity in that set. `DVASection18CompleteConsultationQualifies` composes this with the DVA-defined Minister consultation and requires the Minister stage to precede the DPP consultation stage. The external DPP set remains opaque; no names, fixed count or NPA Act content is imported. Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head full CI [52336423117](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52336423117) passed; accepted.
+`DVASection18DPPConsultationCoverageComplete` now requires an evidenced complete, nonempty DPP identity set and consultation of every identity in that set. `DVASection18CompleteConsultationQualifies` composes this with the DVA-defined Minister consultation and requires DPP consultation before policy determination and Minister consultation as part of that determination, without imposing a relative order between the consultation stages. The external DPP set remains opaque; no names, fixed count or NPA Act content is imported. Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head full CI [52336423117](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52336423117) passed; accepted.
 
 ## Current execution
 
