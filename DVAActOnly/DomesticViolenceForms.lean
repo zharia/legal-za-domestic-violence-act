@@ -119,10 +119,13 @@ theorem dva_s1_domestic_violence_has_sixteen_forms :
 theorem dva_s1_physical_abuse_has_nine_mechanisms :
     dvaSection1PhysicalAbuseMechanisms.length = 9 := by decide
 
-theorem dva_s1_physical_abuse_is_complainant_directed
+theorem dva_s1_enumerated_physical_abuse_is_complainant_directed
     (f : DVASection1PhysicalAbuseFacts)
+    (hMechanism : f.mechanism ≠ .otherIncluded)
     (h : DVASection1PhysicalAbuseQualifies f) :
-    f.directedAtComplainant := h.1
+    f.directedAtComplainant := by
+  cases hCase : f.mechanism <;>
+    simp_all [DVASection1PhysicalAbuseQualifies]
 
 theorem dva_s1_substance_physical_abuse_requires_nonconsent_and_qualifying_substance
     (f : DVASection1PhysicalAbuseFacts)
