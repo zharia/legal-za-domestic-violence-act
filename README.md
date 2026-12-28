@@ -10,7 +10,7 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
-### Latest execution increment — child A5 audit and emergency-maintenance beneficiary boundary
+### Latest execution increment — clerk A5 consumers in sections 4 and 4A
 
 The section 1 definition-to-operative-use audit has been reopened under the binding Act-only scope. The historical 52-term candidate matrix contained legacy consumer references to regulations, prescribed forms, directives, National Instructions, Legal Aid and external instruments. Those references do not count as DVA formalisation. The matrix now carries an explicit scope warning; its “this Act” entry treats the literal regulations cross-reference as an opaque symbol only.
 
@@ -51,6 +51,10 @@ The s 5(1A) model preserves court discretion and treats Family Advocate and desi
 Exact-head full CI passed: [s 5 run 52217572453](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52217572453) and [s 7 run 52217987472](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52217987472).
 
 Child A5 remains partial. The s 1 complainant/child-in-care extension, parental-responsibility relationship identity and s 7(4) beneficiary projection are now represented. The complete in-scope source-first consumer audit remains open; s 18B directive content and s 19(1)(c) Legal Aid material are excluded.
+
+### Clerk A5 — sections 4 and 4A
+
+Added `DVAActOnly/ClerkConsumers.lean` to link the section 1 clerk definition to application lodgement, unrepresented-person information, immediate application/affidavit submission, monitoring-application submission, and outcome/service notification and certified-copy forwarding. Existing capture links cover the related s 4(7)(a) and s 4A(9)(b) duties. Prescribed manner/form and the external appointment qualification remain opaque. Remaining clerk uses in ss 5, 6, 7(4A)(e), 8, 9, 10 and 13 remain open; s 18A directive content is excluded. Exact-head CI pending.
 
 ### Child A5 — emergency-maintenance beneficiary age projection
 
