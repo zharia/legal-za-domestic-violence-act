@@ -4362,6 +4362,6 @@ Code commit `94228c4b34374a94e818f4f831439cd74ae3bf80`; CI [52344386961](https:/
 - [x] Bind issued notice and respondent-return notification to captured document identities.
 - [x] Preserve the conditional notification and opaque prescribed form/manner requirements.
 - [x] Add positive and negative complainant/notice identity regressions.
-- [ ] Exact-head full CI acceptance, including executable model inventory.
+- [x] Exact-head full CI acceptance, including executable model inventory.
 
-Code commit `5f5aaec410be858457dbba280f3e24aac1603e0f`; CI [52344823812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344823812) pending. Source: `source/dva-section4a-9-a-notification-complainant-link-2026-12-28.md`.
+Code commit `5f5aaec410be858457dbba280f3e24aac1603e0f`; CI [52344823812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344823812) passed. Source: `source/dva-section4a-9-a-notification-complainant-link-2026-12-28.md`.
