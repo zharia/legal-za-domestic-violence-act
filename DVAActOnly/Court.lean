@@ -3,43 +3,118 @@ import DVAActOnly.Definitions
 namespace DomesticViolenceAct
 
 /-!
-# DVA section 1(1): court
+# DVA section 1(1): court — amendment-aware definition
 
-The DVA defines "court" as any magistrate's court for a district
-contemplated in the Magistrates' Courts Act, 1944. The district/court
-classification is retained as one opaque qualification input. No
-Magistrates' Courts Act definition, district map, jurisdictional rule or
-external court procedure is imported.
+The model preserves the three enacted text states:
+* original Act 116 of 1998: any court contemplated in the Magistrates'
+  Courts Act OR any family court established in terms of an Act of Parliament;
+* Act 31 of 2008, Schedule 1 item 1: any magistrate's court for a district
+  contemplated in the Magistrates' Courts Act; the family-court alternative
+  is omitted;
+* Act 14 of 2021, section 2: the district magistrates' court formulation is
+  retained, with the parenthetical Act citation omitted.
+
+All institutional classifications are opaque inputs. No Magistrates' Courts
+Act content or external court/jurisdiction rule is imported.
 -/
+
+inductive DVASection1CourtTextVersion
+  | originalAct116
+  | act31Of2008Schedule1Item1
+  | act14Of2021Section2
+  deriving DecidableEq, Repr
+
+def dvaSection1CourtTextVersions : List DVASection1CourtTextVersion :=
+  [.originalAct116,.act31Of2008Schedule1Item1,.act14Of2021Section2]
+
+theorem dva_s1_court_has_three_enacted_text_states :
+    dvaSection1CourtTextVersions.length = 3 := by decide
 
 structure DVASection1CourtFacts where
   courtIdentity : Nat
-  isMagistratesCourtForDistrictUnderReferencedAct : Prop
+  anyCourtContemplatedUnderReferencedMagistratesCourtsAct : Prop
+  familyCourtEstablishedInTermsOfAnActOfParliament : Prop
+  magistratesCourtForDistrictContemplatedUnderReferencedAct : Prop
 
-def DVASection1CourtQualifies
-    (f : DVASection1CourtFacts) : Prop :=
-  f.isMagistratesCourtForDistrictUnderReferencedAct
+def DVASection1CourtQualifiesForVersion :
+    DVASection1CourtTextVersion → DVASection1CourtFacts → Prop
+  | .originalAct116, f =>
+      f.anyCourtContemplatedUnderReferencedMagistratesCourtsAct ∨
+      f.familyCourtEstablishedInTermsOfAnActOfParliament
+  | .act31Of2008Schedule1Item1, f =>
+      f.magistratesCourtForDistrictContemplatedUnderReferencedAct
+  | .act14Of2021Section2, f =>
+      f.magistratesCourtForDistrictContemplatedUnderReferencedAct
 
-theorem dva_s1_court_preserves_referenced_magistrates_court_class
+/-- Current DVA text: Act 14 of 2021, s 2, as in force from 14 April 2023. -/
+def DVASection1CourtQualifies (f : DVASection1CourtFacts) : Prop :=
+  DVASection1CourtQualifiesForVersion .act14Of2021Section2 f
+
+theorem dva_s1_court_original_text_has_two_alternatives
     (f : DVASection1CourtFacts)
-    (h : DVASection1CourtQualifies f) :
-    f.isMagistratesCourtForDistrictUnderReferencedAct :=
+    (h : DVASection1CourtQualifiesForVersion .originalAct116 f) :
+    f.anyCourtContemplatedUnderReferencedMagistratesCourtsAct ∨
+    f.familyCourtEstablishedInTermsOfAnActOfParliament :=
   h
 
-theorem dva_s1_court_adds_no_independent_external_test
+theorem dva_s1_court_2008_text_requires_district_magistrates_court
+    (f : DVASection1CourtFacts)
+    (h : DVASection1CourtQualifiesForVersion .act31Of2008Schedule1Item1 f) :
+    f.magistratesCourtForDistrictContemplatedUnderReferencedAct :=
+  h
+
+theorem dva_s1_court_2021_text_requires_district_magistrates_court
+    (f : DVASection1CourtFacts)
+    (h : DVASection1CourtQualifies f) :
+    f.magistratesCourtForDistrictContemplatedUnderReferencedAct :=
+  h
+
+theorem dva_s1_court_2008_and_2021_substantive_class_matches
     (f : DVASection1CourtFacts) :
-    DVASection1CourtQualifies f =
-      f.isMagistratesCourtForDistrictUnderReferencedAct :=
+    DVASection1CourtQualifiesForVersion .act31Of2008Schedule1Item1 f =
+    DVASection1CourtQualifiesForVersion .act14Of2021Section2 f :=
   rfl
 
-example : DVASection1CourtQualifies
+example : DVASection1CourtQualifiesForVersion .originalAct116
     { courtIdentity := 1
-      isMagistratesCourtForDistrictUnderReferencedAct := True } := by
-  simp [DVASection1CourtQualifies]
+      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := True
+      familyCourtEstablishedInTermsOfAnActOfParliament := False
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := False } := by
+  simp [DVASection1CourtQualifiesForVersion]
+
+example : DVASection1CourtQualifiesForVersion .originalAct116
+    { courtIdentity := 2
+      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+      familyCourtEstablishedInTermsOfAnActOfParliament := True
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := False } := by
+  simp [DVASection1CourtQualifiesForVersion]
+
+example : ¬ DVASection1CourtQualifiesForVersion .act31Of2008Schedule1Item1
+    { courtIdentity := 3
+      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+      familyCourtEstablishedInTermsOfAnActOfParliament := True
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := False } := by
+  simp [DVASection1CourtQualifiesForVersion]
+
+example : DVASection1CourtQualifiesForVersion .act31Of2008Schedule1Item1
+    { courtIdentity := 4
+      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+      familyCourtEstablishedInTermsOfAnActOfParliament := False
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := True } := by
+  simp [DVASection1CourtQualifiesForVersion]
+
+example : DVASection1CourtQualifies
+    { courtIdentity := 5
+      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+      familyCourtEstablishedInTermsOfAnActOfParliament := True
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := True } := by
+  simp [DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : ¬ DVASection1CourtQualifies
-    { courtIdentity := 2
-      isMagistratesCourtForDistrictUnderReferencedAct := False } := by
-  simp [DVASection1CourtQualifies]
+    { courtIdentity := 6
+      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := True
+      familyCourtEstablishedInTermsOfAnActOfParliament := True
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := False } := by
+  simp [DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 end DomesticViolenceAct
