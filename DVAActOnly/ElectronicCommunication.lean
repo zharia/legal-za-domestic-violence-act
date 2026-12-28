@@ -1,16 +1,16 @@
-import DVAActOnly.ElectronicService
+import DVAActOnly.DiscloseByMeansOfElectronicCommunicationsService
 
 namespace DomesticViolenceAct
 
 /-!
 # DVA section 1(1): electronic communication
 
-This module formalises only the DVA's own definition. It preserves the
-open-ended "in any form" / "includes without limitation" language, the
-enumerated representations, the picture descriptors, combinations/parts,
-and disclosure by means of a DVA electronic communications service. The
-service is a DVA-internal dependency. No Electronic Communications Act
-content is imported.
+This module preserves the open-ended "in any form" / "includes without
+limitation" language, the enumerated representations, the picture
+descriptors, combinations/parts, and the statutory disclosure requirement.
+The disclosure event is typed by the separate DVA definition of "disclose by
+means of an electronic communications service"; its three routes and the
+service/network identity joins are not opaque booleans.
 -/
 
 inductive DVASection1PictureNature
@@ -43,29 +43,18 @@ def dvaSection1ElectronicRepresentationExamples :
 theorem dva_s1_electronic_communication_has_thirteen_explicit_or_open_forms :
     dvaSection1ElectronicRepresentationExamples.length = 13 := by decide
 
-/-- Typed evidence that a particular communication was disclosed by means of
-a particular service. These tokens join the statutory relation; they do not
-assert that the DVA's separate "identity number" definition is a person ID. -/
-structure DVASection1ElectronicCommunicationDisclosureFacts where
-  communicationIdentity : Nat
-  serviceIdentity : Nat
-  disclosedByMeansOfService : Prop
-
 structure DVASection1ElectronicCommunicationFacts where
   communicationIdentity : Nat
   representationKind : DVASection1ElectronicRepresentationKind
   /-- DVA wording: electronic representations of information in any form. -/
   representsInformation : Prop
-  serviceFacts : DVASection1ElectronicCommunicationsServiceFacts
-  disclosureFacts : DVASection1ElectronicCommunicationDisclosureFacts
+  disclosureFacts : DVASection1DisclosureFacts
 
 def DVASection1ElectronicCommunicationQualifies
     (f : DVASection1ElectronicCommunicationFacts) : Prop :=
   f.representsInformation ∧
-  DVASection1ElectronicCommunicationsServiceQualifies f.serviceFacts ∧
-  f.disclosureFacts.communicationIdentity = f.communicationIdentity ∧
-  f.disclosureFacts.serviceIdentity = f.serviceFacts.serviceIdentity ∧
-  f.disclosureFacts.disclosedByMeansOfService
+  DVASection1DisclosureQualifies f.disclosureFacts ∧
+  f.disclosureFacts.communicationIdentity = f.communicationIdentity
 
 theorem dva_s1_electronic_communication_requires_information_representation
     (f : DVASection1ElectronicCommunicationFacts)
@@ -73,22 +62,23 @@ theorem dva_s1_electronic_communication_requires_information_representation
     f.representsInformation :=
   h.1
 
-theorem dva_s1_electronic_communication_requires_DVA_service_disclosure
+theorem dva_s1_electronic_communication_requires_qualifying_DVA_disclosure
     (f : DVASection1ElectronicCommunicationFacts)
     (h : DVASection1ElectronicCommunicationQualifies f) :
-    DVASection1ElectronicCommunicationsServiceQualifies f.serviceFacts :=
+    DVASection1DisclosureQualifies f.disclosureFacts :=
   h.2.1
 
-theorem dva_s1_electronic_communication_requires_same_communication_and_service
+theorem dva_s1_electronic_communication_requires_same_disclosed_communication
     (f : DVASection1ElectronicCommunicationFacts)
     (h : DVASection1ElectronicCommunicationQualifies f) :
-    f.disclosureFacts.communicationIdentity = f.communicationIdentity ∧
-    f.disclosureFacts.serviceIdentity = f.serviceFacts.serviceIdentity :=
-  ⟨h.2.2.1, h.2.2.2.1⟩
+    f.disclosureFacts.communicationIdentity = f.communicationIdentity :=
+  h.2.2
 
 private def electronicServiceFixture (identity : Nat) :
     DVASection1ElectronicCommunicationsServiceFacts :=
   { serviceIdentity := identity
+    serviceNetworkIdentity := identity + 100
+    networkFacts := { networkIdentity := identity + 100, route := .computerSystem }
     whollyConsistsOfConveyance := True
     mainlyConsistsOfConveyance := False
     conveyanceByAnyMeans := True
@@ -96,75 +86,84 @@ private def electronicServiceFixture (identity : Nat) :
     overElectronicCommunicationNetwork := True
     isBroadcastingServiceUnderReferencedDefinition := False }
 
-private def electronicDisclosureFixture
-    (communicationIdentity serviceIdentity : Nat) (disclosure : Prop) :
-    DVASection1ElectronicCommunicationDisclosureFacts :=
-  { communicationIdentity := communicationIdentity
-    serviceIdentity := serviceIdentity
-    disclosedByMeansOfService := disclosure }
-
 private def electronicCommunicationFixture
     (communicationIdentity serviceIdentity : Nat)
-    (represents disclosure : Prop) :
+    (represents : Prop) (route : DVASection1DisclosureRoute) :
     DVASection1ElectronicCommunicationFacts :=
   { communicationIdentity := communicationIdentity
     representationKind := .voice
     representsInformation := represents
-    serviceFacts := electronicServiceFixture serviceIdentity
     disclosureFacts :=
-      electronicDisclosureFixture communicationIdentity serviceIdentity disclosure }
+      { communicationIdentity := communicationIdentity
+        serviceFacts := electronicServiceFixture serviceIdentity
+        route := route } }
 
 example : DVASection1ElectronicCommunicationQualifies
-    (electronicCommunicationFixture 1 100 True True) := by
+    (electronicCommunicationFixture 1 100 True
+      (.sentToPerson 200 .intendedRecipient)) := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    electronicCommunicationFixture,electronicServiceFixture,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1ElectronicCommunicationQualifies
-    { (electronicCommunicationFixture 2 101 True True) with
+    { (electronicCommunicationFixture 2 101 True
+        (.sentToPerson 201 .anyOtherPerson)) with
       representationKind := .picture .simulated } := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    electronicCommunicationFixture,electronicServiceFixture,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1ElectronicCommunicationQualifies
-    { (electronicCommunicationFixture 3 102 True True) with
+    { (electronicCommunicationFixture 3 102 True
+        (.storedOnNetwork 202 True False False)) with
       representationKind := .combinationOrPart } := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    electronicCommunicationFixture,electronicServiceFixture,
+    DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : DVASection1ElectronicCommunicationQualifies
-    { (electronicCommunicationFixture 4 103 True True) with
-      representationKind := .otherElectronicRepresentation } := by
+    (electronicCommunicationFixture 4 103 True
+      (.linkToStoredCommunication 203 303 .otherwiseMadeAvailable 4 203 False True False)) := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    electronicCommunicationFixture,electronicServiceFixture,
+    DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationQualifies
-    (electronicCommunicationFixture 5 104 False True) := by
+    (electronicCommunicationFixture 5 104 False
+      (.sentToPerson 204 .intendedRecipient)) := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    electronicCommunicationFixture,electronicServiceFixture,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationQualifies
-    (electronicCommunicationFixture 6 105 True False) := by
+    (electronicCommunicationFixture 6 105 True
+      (.storedOnNetwork 205 False False False)) := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    electronicCommunicationFixture,electronicServiceFixture,
+    DVASection1DisclosureQualifies,DVASection1DisclosureCapability,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationQualifies
-    { (electronicCommunicationFixture 7 106 True True) with
-      disclosureFacts := electronicDisclosureFixture 99 106 True } := by
+    (electronicCommunicationFixture 7 106 True
+      (.sentToPerson 207 .intendedRecipient)) with
+      disclosureFacts := { communicationIdentity := 99
+        serviceFacts := electronicServiceFixture 106
+        route := .sentToPerson 207 .intendedRecipient } := by
   simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
-    DVASection1ElectronicCommunicationsServiceQualifies]
-
-example : ¬ DVASection1ElectronicCommunicationQualifies
-    { (electronicCommunicationFixture 8 107 True True) with
-      disclosureFacts := electronicDisclosureFixture 8 999 True } := by
-  simp [DVASection1ElectronicCommunicationQualifies,
-    electronicCommunicationFixture,electronicDisclosureFixture,electronicServiceFixture,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+    electronicCommunicationFixture,electronicServiceFixture,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies]
 
 end DomesticViolenceAct
