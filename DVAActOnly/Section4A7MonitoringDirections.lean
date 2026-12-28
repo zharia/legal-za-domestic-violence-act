@@ -81,6 +81,7 @@ structure DVASection4A7DirectionFacts where
   residenceApplication : DVASection4AJointResidenceApplicationLinkFacts
   stationCommanderIdentity : Nat
   stationCommanderQualificationUnderDVAReference : Prop
+  stationCommanderAssignedToPoliceStation : Prop
   policeStationIdentity : Nat
   policeStationServicesComplainantResidenceArea : Prop
   memberFacts : DVASection1MemberOfSAPSFact
@@ -98,6 +99,7 @@ def DVASection4A7DirectionCompliant
     f.complainantIdentity ∧
   f.residenceApplication.respondentIdentity = f.respondentIdentity ∧
   f.stationCommanderQualificationUnderDVAReference ∧
+  f.stationCommanderAssignedToPoliceStation ∧
   f.policeStationServicesComplainantResidenceArea ∧
   DVASection1MemberOfSAPSQualifies f.memberFacts ∧
   f.memberFacts.personIdentity = f.memberIdentity ∧
@@ -117,12 +119,14 @@ theorem dva_s4a_7_direction_requires_station_area_and_same_commanded_member
     (f : DVASection4A7DirectionFacts)
     (h : DVASection4A7DirectionCompliant f) :
     f.stationCommanderQualificationUnderDVAReference ∧
+      f.stationCommanderAssignedToPoliceStation ∧
       f.policeStationServicesComplainantResidenceArea ∧
       DVASection1MemberOfSAPSQualifies f.memberFacts ∧
       f.memberFacts.personIdentity = f.memberIdentity ∧
-      f.memberUnderCommandOfStationCommander :=
-  ⟨h.2.2.2.2.2.1,h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.1,
-   h.2.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2.2⟩
+      f.memberUnderCommandOfStationCommander := by
+  rcases h with ⟨_,_,_,_,hCommander,hAssignment,hArea,hMember,
+    hMemberIdentity,hCommand,hPeriod,hConditions,_,_⟩
+  exact ⟨hCommander,hAssignment,hArea,hMember,hMemberIdentity,hCommand⟩
 
 theorem dva_s4a_7_every_action_is_bound_to_notice_member_parties_and_residence
     (f : DVASection4A7DirectionFacts)
@@ -134,8 +138,9 @@ theorem dva_s4a_7_every_action_is_bound_to_notice_member_parties_and_residence
       action.complainantIdentity = f.complainantIdentity ∧
       action.jointResidenceIdentity =
         f.residenceApplication.relationFacts.residenceIdentity ∧
-      DVASection4A7MonitoringActionQualifies action :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2 action hAction
+      DVASection4A7MonitoringActionQualifies action := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hActions,_⟩
+  exact hActions action hAction
 
 theorem dva_s4a_7_entry_direction_is_conditional_on_prevention
     (f : DVASection4A7MonitoringActionFacts)
@@ -152,11 +157,12 @@ theorem dva_s4a_7_force_is_conditional_on_resistance_and_reasonable_necessity
     (hEntry : f.kind = .conditionalPrivateEntry) :
     f.forceDirectionConditionalOnResistance ∧
       f.forceExtentLimitedToReasonableNecessity := by
-  simpa [DVASection4A7MonitoringActionQualifies,hEntry] using
-    (show f.forceDirectionConditionalOnResistance ∧
-      f.forceExtentLimitedToReasonableNecessity ∧
-      f.breakingDoorOrWindowMayBeUsedWhereReasonablyRequired from
-        by simpa [DVASection4A7MonitoringActionQualifies,hEntry] using h).left
+  have h' :
+      f.forceDirectionConditionalOnResistance ∧
+        f.forceExtentLimitedToReasonableNecessity ∧
+        f.breakingDoorOrWindowMayBeUsedWhereReasonablyRequired := by
+    simpa [DVASection4A7MonitoringActionQualifies,hEntry] using h
+  exact ⟨h'.1,h'.2.1⟩
 
 /-- The statutory "any or all" formulation does not require all three
 classes to appear in every notice. An empty selected-action list is not
