@@ -10,6 +10,10 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 Section 10's variation/setting-aside process is formalised in `DVAActOnly/Section10Variation.lean`: written application notice to the other party and court; ten-day opposition notice; material-change, good-cause and proper-service findings; the complainant's free-and-voluntary application condition; and clerk forwarding to both parties. Exact-head full CI [52299325433](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299325433) passed at `89bfbd77cca7cf9f191846a5e8f7c2c88a3b25ef`.
 
+### Section 15 increment — verification pending
+
+Original and substituted s 15 costs rules are versioned in `DVAActOnly/Section15Costs.lean`, including the mandatory respondent cost order on a final s 6 order. Exact-head full CI pending. Source: `source/dva-section15-costs-2026-12-28.md`.
+
 ### Section 14 increment — verification pending
 
 The retained section 14 entitlement to legal representation is formalised in `DVAActOnly/Section14LegalRepresentation.lean`, with party and represented-party identity continuity. No external professional-regulation or Legal Aid content is imported. Exact-head full CI pending. Source: `source/dva-section14-legal-representation-2026-12-28.md`.
