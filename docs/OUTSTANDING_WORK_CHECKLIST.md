@@ -8,7 +8,7 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 ## Latest accepted code increment — 28 December 2026
 
-**Accepted code head:** `1f42348d5e5bca91e258d388513683cce2a3fc79`. Exact-head full CI [52290204158](${run}) passed whitespace validation, proof-hole scan, Lake resolution, the full DVA-only Lean build and executable model inventory.
+**Latest accepted section 10 code head:** `89bfbd77cca7cf9f191846a5e8f7c2c88a3b25ef` (see exact run below). Section 11 is implemented and awaiting exact-head full CI.
 
 ### Accepted section 6(6)(b) correction
 
