@@ -18,7 +18,7 @@ The discharge is composed with the s 6(2A)(a) extension lifecycle. The discharge
 
 ## Verification history
 
-Initial code head `bf321ea1418c0ee44d31163d2dde3b593493e7c5` exposed incorrect theorem projections in the identity-continuity theorem. Corrected in code head `d42df4a392aa113498a682c625d9f05ccc598aea`. Exact-head full CI [52388708317](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52388708317) was in progress when this record was written. **Not accepted pending all full CI gates.**
+Initial code head `bf321ea1418c0ee44d31163d2dde3b593493e7c5` exposed incorrect theorem projections in the identity-continuity theorem. Corrected in code head `d42df4a392aa113498a682c625d9f05ccc598aea`. The subsequent exact-head full CI [52388783825](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52388783825), at code head `25cf59aa59a1a1abdd75cbded9230ee87485b6ed`, passed all full gates, including executable model inventory. **Accepted.**
 
 ## Scope boundary
 
