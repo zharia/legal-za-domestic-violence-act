@@ -1853,8 +1853,12 @@ theorem act_only_core_s13_2_requires_scheme_coverage_when_fee_triggered
     (hFee : f.feeForServiceIsPayable)
     (hNoMeans : f.beneficiaryLacksMeansToPayFee) :
     (match f.beneficiaryRole with
-     | .complainant => scheme.complainantWithoutMeansCovered
-     | .respondent => scheme.respondentWithoutMeansCovered) :=
+     | .complainant =>
+         f.beneficiaryIdentity = f.complainantIdentity ∧
+           scheme.complainantWithoutMeansCovered
+     | .respondent =>
+         f.beneficiaryIdentity = f.respondentIdentity ∧
+           scheme.respondentWithoutMeansCovered) :=
   dva_s13_2_triggered_fee_requires_scheme_coverage
     scheme f h hService hFee hNoMeans
 
