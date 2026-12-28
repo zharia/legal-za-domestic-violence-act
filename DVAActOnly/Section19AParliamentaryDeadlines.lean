@@ -1,3 +1,4 @@
+import DVAActOnly.Section18BDirectives
 import DVAActOnly.DirectorGeneral
 import DVAActOnly.Minister
 
@@ -82,7 +83,7 @@ theorem dva_s19a_failure_to_submit_requires_report_and_reasons
       reportDate ≤ dvaSection19AFailureReportDeadlineYYYYMMDD ∧
       f.failureReportSubmittedToParliament ∧
       f.failureReportIncludesReasons ∧
-      f.failureReportMadeByStatutoryAuthority ∧
+      DVASection19AReportingAuthorityMatches f.instrumentKind f.failureReportAuthority ∧
       f.subsequentReportsAtParliamentDeterminedIntervals :=
   h hFailure
 
@@ -123,7 +124,7 @@ private def s19ALateRegulations : DVASection19AParliamentarySubmissionFacts :=
     failureReportDateYYYYMMDD := some 20230228
     failureReportSubmittedToParliament := True
     failureReportIncludesReasons := True
-    failureReportAuthority := .directorGeneral18A
+    failureReportAuthority := .minister
     subsequentReportsAtParliamentDeterminedIntervals := True
     instrumentFinalisedAfterLateSubmission := True
     instrumentValid := True }
