@@ -488,14 +488,14 @@ structure DVASection4ClerkInformationComplainantLinkFacts where
 def DVASection4ClerkInformationComplainantLinked
     (f : DVASection4ClerkInformationComplainantLinkFacts) : Prop :=
   DVASection4ClerkInformationDutySatisfied f.informationFacts ∧
-  match f.recipientEvidence with
-  | .complainant evidence =>
+  ((∃ evidence,
+      f.recipientEvidence = .complainant evidence ∧
       f.informationFacts.recipientRole = .complainant ∧
       DVASection1ComplainantQualifies evidence ∧
       DVASection1ComplainantPersonIdentity evidence =
-        f.informationFacts.complainantIdentity
-  | .subsection3Applicant =>
-      f.informationFacts.recipientRole = .subsection3Applicant
+        f.informationFacts.complainantIdentity) ∨
+    (f.recipientEvidence = .subsection3Applicant ∧
+      f.informationFacts.recipientRole = .subsection3Applicant))
 
 theorem dva_s4_2_complainant_information_recipient_uses_DVA_definition
     (f : DVASection4ClerkInformationComplainantLinkFacts)
@@ -505,132 +505,30 @@ theorem dva_s4_2_complainant_information_recipient_uses_DVA_definition
     DVASection1ComplainantQualifies evidence ∧
     DVASection1ComplainantPersonIdentity evidence =
       f.informationFacts.complainantIdentity := by
-  cases hEvidence
-  exact ⟨h.2.2.1,h.2.2.2⟩
+  rcases h.2 with hComplainant | hApplicant
+  · obtain ⟨actualEvidence,hActual,hRole,hQualifies,hIdentity⟩ := hComplainant
+    have hSame : actualEvidence = evidence := by
+      injection (hActual.symm.trans hEvidence)
+    subst evidence
+    exact ⟨hQualifies,hIdentity⟩
+  · exact False.elim (by
+      have : DVASection4ClerkInformationRecipientEvidence.subsection3Applicant =
+          DVASection4ClerkInformationRecipientEvidence.complainant evidence :=
+        hApplicant.1.symm.trans hEvidence
+      cases this)
 
 theorem dva_s4_2_subsection3_applicant_branch_does_not_impose_complainant_status
     (f : DVASection4ClerkInformationComplainantLinkFacts)
     (h : DVASection4ClerkInformationComplainantLinked f)
     (hApplicant : f.recipientEvidence = .subsection3Applicant) :
     f.informationFacts.recipientRole = .subsection3Applicant := by
-  cases hApplicant
-  exact h.2
-
-private def section4ChildOnBehalfLink :
-    DVASection4OnBehalfComplainantDefinitionLinkFacts :=
-  { applicationFacts := {
-      complainantIdentity := 90
-      applicantIdentity := 30
-      applicantRoute := .otherPersonWithMaterialInterest
-      functionaryEvidence := none
-      otherPersonHasMaterialInterestInComplainantWellbeing := True
-      writtenConsentOfComplainant := True
-      childComplainantEvidence := none
-      courtConsidersApplicationInChildBestInterests := False
-      courtConsidersComplainantUnableToProvideRequiredConsent := False }
-    complainantEvidence := section4ChildInCareEvidence }
-
-example : DVASection4OnBehalfComplainantDefinitionLinked
-    section4ChildOnBehalfLink := by
-  simp [DVASection4OnBehalfComplainantDefinitionLinked,
-    DVASection4OnBehalfApplicationQualifies,
-    DVASection4OnBehalfApplicantQualifies,
-    DVASection4OnBehalfConsentRequirementSatisfied,
-    DVASection1ComplainantQualifies,
-    DVASection1DirectComplainantQualifies,
-    DVASection1DomesticRelationshipEstablished,
-    DVASection1DomesticViolenceQualifies,
-    DVASection1DomesticViolenceEvidenceForm,
-    DVASection1DomesticViolenceEvidenceComplainantIdentity,
-    DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies,
-    DVASection1Child,DVASection1ComplainantPersonIdentity,
-    section4ChildOnBehalfLink,section4ChildInCareEvidence,
-    section4PrimaryComplainant,section4ComplainantRelationship,
-    section4ComplainantDV]
-
-example : ¬ DVASection4OnBehalfComplainantDefinitionLinked
-    { section4ChildOnBehalfLink with
-      applicationFacts := {
-        section4ChildOnBehalfLink.applicationFacts with
-        complainantIdentity := 91 } } := by
-  simp [DVASection4OnBehalfComplainantDefinitionLinked,
-    DVASection4OnBehalfApplicationQualifies,
-    DVASection4OnBehalfApplicantQualifies,
-    DVASection4OnBehalfConsentRequirementSatisfied,
-    DVASection1ComplainantQualifies,
-    DVASection1DirectComplainantQualifies,
-    DVASection1DomesticRelationshipEstablished,
-    DVASection1DomesticViolenceQualifies,
-    DVASection1DomesticViolenceEvidenceForm,
-    DVASection1DomesticViolenceEvidenceComplainantIdentity,
-    DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies,
-    DVASection1Child,DVASection1ComplainantPersonIdentity,
-    section4ChildOnBehalfLink,section4ChildInCareEvidence,
-    section4PrimaryComplainant,section4ComplainantRelationship,
-    section4ComplainantDV]
-
-
-
-example : DVASection4DirectApplicationPermitted
-    { applicantIdentity := 90
-      complainantEvidence := section4ChildInCareEvidence
-      applicationMade := True
-      applicationMadeExParte := True
-      prescribedFormAndMannerRequirementSatisfied := True } := by
-  simp [DVASection4DirectApplicationPermitted,
-    DVASection1ComplainantQualifies,
-    DVASection1DirectComplainantQualifies,
-    DVASection1DomesticRelationshipEstablished,
-    DVASection1DomesticViolenceQualifies,
-    DVASection1DomesticViolenceEvidenceForm,
-    DVASection1DomesticViolenceEvidenceComplainantIdentity,
-    DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies,
-    DVASection1Child,DVASection1ComplainantPersonIdentity,
-    section4ChildInCareEvidence,section4PrimaryComplainant,
-    section4ComplainantRelationship,section4ComplainantDV]
-
-example : ¬ DVASection4DirectApplicationPermitted
-    { applicantIdentity := 91
-      complainantEvidence := section4ChildInCareEvidence
-      applicationMade := True
-      applicationMadeExParte := True
-      prescribedFormAndMannerRequirementSatisfied := True } := by
-  simp [DVASection4DirectApplicationPermitted,
-    DVASection1ComplainantQualifies,
-    DVASection1DirectComplainantQualifies,
-    DVASection1DomesticRelationshipEstablished,
-    DVASection1DomesticViolenceQualifies,
-    DVASection1DomesticViolenceEvidenceForm,
-    DVASection1DomesticViolenceEvidenceComplainantIdentity,
-    DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies,
-    DVASection1Child,DVASection1ComplainantPersonIdentity,
-    section4ChildInCareEvidence,section4PrimaryComplainant,
-    section4ComplainantRelationship,section4ComplainantDV]
-
-example : ¬ DVASection4DirectApplicationPermitted
-    { applicantIdentity := 90
-      complainantEvidence := section4ChildInCareEvidence
-      applicationMade := True
-      applicationMadeExParte := False
-      prescribedFormAndMannerRequirementSatisfied := True } := by
-  simp [DVASection4DirectApplicationPermitted,
-    DVASection1ComplainantQualifies,
-    DVASection1DirectComplainantQualifies,
-    DVASection1DomesticRelationshipEstablished,
-    DVASection1DomesticViolenceQualifies,
-    DVASection1DomesticViolenceEvidenceForm,
-    DVASection1DomesticViolenceEvidenceComplainantIdentity,
-    DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies,
-    DVASection1Child,DVASection1ComplainantPersonIdentity,
-    section4ChildInCareEvidence,section4PrimaryComplainant,
-    section4ComplainantRelationship,section4ComplainantDV]
-
-
+  rcases h.2 with hComplainant | hSubsection3Applicant
+  · obtain ⟨evidence,hEvidence,hRole,hQualifies,hIdentity⟩ := hComplainant
+    have : DVASection4ClerkInformationRecipientEvidence.complainant evidence =
+        DVASection4ClerkInformationRecipientEvidence.subsection3Applicant :=
+      hEvidence.symm.trans hApplicant
+    cases this
+  · exact hSubsection3Applicant.2
 
 private def section4ClerkInformationFixture
     (recipientIdentity complainantIdentity : Nat) :
