@@ -51,24 +51,22 @@ theorem dva_s18b_3_health_care_personnel_route_uses_both_DVA_conditions
     (hHealthRoute :
       ∀ evidence, evidence.personIdentity = f.failureFacts.personIdentity →
         evidence.route = .healthCarePersonnel) :
-    ∃ evidence,
+    ∃ evidence healthFacts,
       f.functionaryEvidence = some evidence ∧
-      DVASection1HealthCarePersonnelQualifies
-        (Classical.choice (by
-          have hEvidence :=
-            dva_s18b_3_functionary_failure_uses_DVA_functionary_definition
-              f h hFunctionary
-          rcases hEvidence with ⟨evidence,hSome,hIdentity,hQualifies⟩
-          exact ⟨evidence, hSome, hIdentity, hQualifies⟩)) := by
+      evidence.personIdentity = f.failureFacts.personIdentity ∧
+      evidence.route = .healthCarePersonnel ∧
+      evidence.healthCarePersonnelEvidence = some healthFacts ∧
+      healthFacts.personIdentity = evidence.personIdentity ∧
+      DVASection1HealthCarePersonnelQualifies healthFacts := by
   rcases dva_s18b_3_functionary_failure_uses_DVA_functionary_definition
       f h hFunctionary with
     ⟨evidence,hSome,hIdentity,hQualifies⟩
   have hRoute := hHealthRoute evidence hIdentity
-  have hHealth :=
-    dva_s1_functionary_health_care_personnel_requires_both_DVA_conditions
-      evidence hRoute hQualifies
-  rcases hHealth with ⟨healthEvidence,hHealthSome,hHealthIdentity,hHealthQualifies⟩
-  exact ⟨evidence,hSome,hHealthQualifies⟩
+  rcases dva_s1_functionary_health_care_personnel_requires_both_DVA_conditions
+      evidence hRoute hQualifies with
+    ⟨healthFacts,hHealthSome,hHealthIdentity,hHealthQualifies⟩
+  exact ⟨evidence,healthFacts,hSome,hIdentity,hRoute,
+    hHealthSome,hHealthIdentity,hHealthQualifies⟩
 
 theorem dva_s18b_3_disciplinary_steps_remain_bound_to_actor
     (f : DVASection18BFunctionaryFailureLinkFacts)
