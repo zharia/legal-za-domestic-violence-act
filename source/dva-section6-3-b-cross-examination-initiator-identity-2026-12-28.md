@@ -24,7 +24,7 @@ The ordered restriction still prevents direct respondent cross-examination and r
 
 ## Verification
 
-Code commit: `be70853bda98f28857e4b78dae985e0e0fb41ffd`. Exact-head full CI [52372345579](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52372345579) was running when this note was created; acceptance is pending all gates, including executable model inventory.
+Code commit: `be70853bda98f28857e4b78dae985e0e0fb41ffd`. Exact-head full CI [52372345579](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52372345579) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at code head `be70853bda98f28857e4b78dae985e0e0fb41ffd`. **Accepted.**
 
 ## Scope boundary
 
