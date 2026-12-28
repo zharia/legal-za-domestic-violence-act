@@ -2099,3 +2099,8 @@ The clerk's submission duty is now bound to the same application captured under 
 ## Current continuation — DVA section 5(3)(c)
 
 Interim-order issuance, immediate clerk notification and section 1 capture are now joined to the same order, complainant and clerk identities. Positive and negative regressions are present. Initial CI [52346307945](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52346307945) caught an omitted actor-identity unfold and invalid capture-kind constructor in regressions; corrected in code head `f735b76957758c5257c031ade8d130a25d7efdc0`; exact-head full CI [52346573409](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52346573409) passed, including executable model inventory. **Accepted.** Source: `source/dva-section5-3-c-interim-order-capture-notification-link-2026-12-28.md`.
+
+
+## Current continuation — DVA section 5(4)(b)–(c)
+
+The no-interim-order notification is linked to the DVA-defined complainant and the return-of-service capture is bound to the same qualified clerk. Notice of non-issue and return date are preserved. Corrected code head `b400b34ff9078f49e25949da97d1f9fefb18d32d`; exact-head CI pending. Source: `source/dva-section5-4-b-c-no-interim-order-return-capture-2026-12-28.md`.
