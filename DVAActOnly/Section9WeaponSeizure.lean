@@ -526,6 +526,74 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
 
+private def s9ParagraphAWeaponEvidence : DVASection1WeaponEvidence :=
+  { weaponIdentity := 70
+    weaponClass := .firearm
+    qualifiesUnderFirearmsControlActSection1 := True }
+
+private def s9ParagraphASeizureOrder : DVASection9WeaponSeizureOrderFacts :=
+  { s9SeizureOrder with
+    weaponIdentity := 70
+    weaponEvidence := s9ParagraphAWeaponEvidence }
+
+private def s9ParagraphAClerkFacts : DVASection1ClerkOfCourtFacts :=
+  { personIdentity := 31
+    role := .clerk
+    appointedUnderReferencedMagistratesCourtsActSection13 := True }
+
+private def s9ParagraphAHandling : DVASection9ParagraphAWeaponHandlingFacts :=
+  { seizureOrderFacts := s9ParagraphASeizureOrder
+    weaponSeized := True
+    weaponRetainedBySAPS := True
+    clerkReferralFacts :=
+      { clerkIdentity := 31
+        clerkFacts := s9ParagraphAClerkFacts
+        paragraphAWeaponSeized := True
+        courtDirectedClerkToReferRecordCopy := True
+        clerkReferredRecordCopyToStationCommander := True
+        recordCopySubmittedToNationalCommissioner := True }
+    protectionOrderCourtIdentity := 1
+    clerkCourtIdentity := 1
+    clerkAttachedToProtectionOrderCourt := True
+    recordIdentity := 90
+    stationCommanderIdentity := 40
+    nationalCommissionerIdentity := 41
+    recordCopyRecipientStationCommanderIdentity := 40
+    recordCopyRecipientNationalCommissionerIdentity := 41
+    stationCommanderIsRelevantForSeizingStation := True
+    stationCommanderRecordCopyIdentity := 90
+    nationalCommissionerRecordCopyIdentity := 90 }
+
+example : DVASection9ParagraphAWeaponHandlingCompliant
+    s9ParagraphAHandling := by
+  simp [DVASection9ParagraphAWeaponHandlingCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection1RelatedPersonEstablished,
+    DVASection9ClerkRecordReferralSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9ParagraphAHandling,s9ParagraphASeizureOrder,
+    s9ParagraphAWeaponEvidence,s9ParagraphAClerkFacts,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
+    { s9ParagraphAHandling with weaponRetainedBySAPS := False } := by
+  simp [DVASection9ParagraphAWeaponHandlingCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection1RelatedPersonEstablished,
+    DVASection9ClerkRecordReferralSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9ParagraphAHandling,s9ParagraphASeizureOrder,
+    s9ParagraphAWeaponEvidence,s9ParagraphAClerkFacts,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
 private def s9ClerkFacts : DVASection1ClerkOfCourtFacts :=
   { personIdentity := 30
     role := .clerk
@@ -592,5 +660,54 @@ example : ¬ DVASection9StationCommanderDecisionCompliant
     DVASection1ClerkOfCourtQualifies,
     s9StationCommanderDecision,s9FinalOrderNotification,
     s9FinalOrderNotificationBase,s9ClerkFacts]
+
+
+example : DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      respondentIsOwner := True
+      ownerIdentity := 3
+      returnRecipientKind := .respondent
+      returnRecipientIdentity := 3 } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+example : DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      forfeitureOrderIssued := True
+      forfeitureToState := True
+      weaponValueBelowMinisterGazettedAmount := True } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      forfeitureOrderIssued := True
+      forfeitureToState := True
+      weaponValueBelowMinisterGazettedAmount := False
+      returnNotOrderedWithin12Months := False
+      courtSatisfiedForfeitureIsInSafetyInterest := False } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
 
 end DomesticViolenceAct
