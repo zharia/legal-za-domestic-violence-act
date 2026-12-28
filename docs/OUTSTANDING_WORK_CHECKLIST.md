@@ -4340,3 +4340,16 @@ Initial CI [52341654319](https://github.com/zharia/legal-za-domestic-violence-ac
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
 Initial CI [52343606738](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52343606738) caught an omitted unfold of versioned court qualification in fixture simplification; corrected in code head `cb2a4287f54b276dccb8727ece3065dabff87a13`; exact-head full CI [52343860041](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52343860041) passed, including executable model inventory. Source: `source/dva-section4-7-a-capture-lifecycle-2026-12-28.md`.
+
+
+## DVA section 4A(9)(b) capture lifecycle — verification pending
+
+- [x] Bind monitoring application to s 4A lodgement route and identity.
+- [x] Distinguish monitoring notices, respondent returns and station-commander returns.
+- [x] Match captured document identities to each category inventory.
+- [x] Require same qualified clerk and repository across the set.
+- [x] Keep other prescribed information opaque and reject duplicate identities.
+- [x] Add positive, wrong-return-category and duplicate-identity regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code commit `94228c4b34374a94e818f4f831439cd74ae3bf80`; CI [52344386961](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344386961) pending. Source: `source/dva-section4a-9-b-monitoring-capture-lifecycle-2026-12-28.md`.
