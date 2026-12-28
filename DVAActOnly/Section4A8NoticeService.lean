@@ -58,8 +58,9 @@ theorem dva_s4a_8_notice_must_be_served_on_both_recipients
     (h : DVASection4A8NoticeServiceCompliant f) :
     f.noticeServedOnStationCommander ∧
       f.noticeServedOnRespondent ∧
-      f.serviceInPrescribedManner :=
-  ⟨h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2.1⟩
+      f.serviceInPrescribedManner := by
+  rcases h with ⟨_,_,_,_,_,_,hStation,hRespondent,hManner,_,_,_⟩
+  exact ⟨hStation,hRespondent,hManner⟩
 
 theorem dva_s4a_8_annexure_is_not_disclosed_to_respondent
     (f : DVASection4A8NoticeServiceFacts)
@@ -69,14 +70,16 @@ theorem dva_s4a_8_annexure_is_not_disclosed_to_respondent
     ¬ f.annexureDisclosedToRespondent := by
   have hPresent : f.annexureIdentity.isSome := by
     simp [hAnnexure]
-  exact (h.2.2.2.2.2.2.2.2.2.2.2.1 hPresent).2
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hAnnexureNotDisclosed,_⟩
+  exact (hAnnexureNotDisclosed hPresent).2
 
 theorem dva_s4a_8_electronic_contact_requires_annexure
     (f : DVASection4A8NoticeServiceFacts)
     (h : DVASection4A8NoticeServiceCompliant f)
     (hContact : DVASection4A7ElectronicContactSelected f.directionFacts) :
     f.annexureIdentity.isSome :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2 hContact
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hContactRequired⟩
+  exact hContactRequired hContact
 
 /-- The two service records cannot be collapsed into one recipient/event. -/
 theorem dva_s4a_8_requires_distinct_service_events
@@ -84,6 +87,8 @@ theorem dva_s4a_8_requires_distinct_service_events
     (h : DVASection4A8NoticeServiceCompliant f) :
     f.stationCommanderServiceEventIdentity ≠
       f.respondentServiceEventIdentity :=
-  h.2.2.2.2.2.2.2.2.2.1
+  by
+    rcases h with ⟨_,_,_,_,_,_,_,_,_,hDistinct,_,_⟩
+    exact hDistinct
 
 end DomesticViolenceAct
