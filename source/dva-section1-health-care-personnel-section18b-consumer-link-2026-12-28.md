@@ -27,4 +27,4 @@ The referenced National Health Act definition and directive contents/designation
 ## Verification
 
 Implementation commit: `be900e9ed593f8d30b9bc7428b2d911b20a8e148`.
-The first health-care-personnel theorem was simplified in `caae26f57cf7f53706895ca6ca2ed989dfd2d4c9`. Core integration: `036a23716a77fffe0fde71052b9110b6ee230935`. Exact-head full CI pending; acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+The first health-care-personnel theorem was simplified in `caae26f57cf7f53706895ca6ca2ed989dfd2d4c9`. Core integration: `036a23716a77fffe0fde71052b9110b6ee230935`. Core integration CI exposed an untyped evidence binder in the health-care-personnel route theorem; the evidence type is now explicit in code commit `ab23ce623cb2e7d337cea65fc04bb59cd3ce9ac1`. Exact-head full CI pending; acceptance requires all gates, including executable model inventory.
