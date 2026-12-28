@@ -1,4 +1,5 @@
 import DVAActOnly.Functionary
+import DVAActOnly.Complainant
 
 namespace DomesticViolenceAct
 
@@ -66,6 +67,35 @@ def DVASection4OnBehalfApplicationQualifies
     (f : DVASection4OnBehalfApplicationFacts) : Prop :=
   DVASection4OnBehalfApplicantQualifies f ∧
   DVASection4OnBehalfConsentRequirementSatisfied f
+
+/-- Section 4(3) uses the DVA-defined complainant class. The
+identity is the actual complainant: for the child-in-care extension it is
+the child, while the primary complainant remains the qualifying person
+whose care relationship supports that extension. -/
+structure DVASection4OnBehalfComplainantDefinitionLinkFacts where
+  applicationFacts : DVASection4OnBehalfApplicationFacts
+  complainantEvidence : DVASection1ComplainantEvidence
+
+def DVASection4OnBehalfComplainantDefinitionLinked
+    (f : DVASection4OnBehalfComplainantDefinitionLinkFacts) : Prop :=
+  DVASection4OnBehalfApplicationQualifies f.applicationFacts ∧
+  DVASection1ComplainantQualifies f.complainantEvidence ∧
+  DVASection1ComplainantPersonIdentity f.complainantEvidence =
+    f.applicationFacts.complainantIdentity
+
+theorem dva_s4_3_on_behalf_application_consumes_DVA_complainant_definition
+    (f : DVASection4OnBehalfComplainantDefinitionLinkFacts)
+    (h : DVASection4OnBehalfComplainantDefinitionLinked f) :
+    DVASection4OnBehalfApplicationQualifies f.applicationFacts ∧
+    DVASection1ComplainantQualifies f.complainantEvidence :=
+  ⟨h.1,h.2.1⟩
+
+theorem dva_s4_3_on_behalf_application_binds_actual_complainant_identity
+    (f : DVASection4OnBehalfComplainantDefinitionLinkFacts)
+    (h : DVASection4OnBehalfComplainantDefinitionLinked f) :
+    DVASection1ComplainantPersonIdentity f.complainantEvidence =
+      f.applicationFacts.complainantIdentity :=
+  h.2.2
 
 theorem dva_s4_3_on_behalf_requires_functionary_or_material_interest
     (f : DVASection4OnBehalfApplicationFacts)
@@ -355,5 +385,103 @@ example : ¬ DVASection4OnBehalfApplicationQualifies
     DVASection1FunctionaryDetailedQualifies,
     DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
     DVASection1ProtectedPersonQualifies,DVASection1Child]
+
+
+private def section4ComplainantRelationship
+    (person respondent : Nat) : DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := person
+    respondentIdentity := respondent
+    route := .familyConsanguinityAffinityOrAdoption
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := True
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+private def section4ComplainantDV
+    (person : Nat) : DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := person
+    form := .physicalAbuse
+    evidence := .physicalAbuse {
+      complainantIdentity := person
+      mechanism := .physicalViolence
+      directedAtComplainant := True
+      substanceClass := none
+      substanceAdministrationWithoutConsent := False } }
+
+private def section4PrimaryComplainant
+    (person respondent : Nat) : DVASection1DirectComplainantFacts :=
+  { personIdentity := person
+    respondentIdentity := respondent
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence :=
+      section4ComplainantRelationship person respondent
+    domesticViolenceFacts := section4ComplainantDV person }
+
+private def section4ChildInCareEvidence :
+    DVASection1ComplainantEvidence :=
+  .childInCare {
+    childIdentity := 90
+    childAgeInYears := 12
+    primaryComplainantFacts := section4PrimaryComplainant 10 20
+    childInCareOfPrimaryComplainant := True }
+
+private def section4ChildOnBehalfLink :
+    DVASection4OnBehalfComplainantDefinitionLinkFacts :=
+  { applicationFacts := {
+      complainantIdentity := 90
+      applicantIdentity := 30
+      applicantRoute := .otherPersonWithMaterialInterest
+      functionaryEvidence := none
+      otherPersonHasMaterialInterestInComplainantWellbeing := True
+      writtenConsentOfComplainant := True
+      childComplainantEvidence := none
+      courtConsidersApplicationInChildBestInterests := False
+      courtConsidersComplainantUnableToProvideRequiredConsent := False }
+    complainantEvidence := section4ChildInCareEvidence }
+
+example : DVASection4OnBehalfComplainantDefinitionLinked
+    section4ChildOnBehalfLink := by
+  simp [DVASection4OnBehalfComplainantDefinitionLinked,
+    DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4ChildOnBehalfLink,section4ChildInCareEvidence,
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
+
+example : ¬ DVASection4OnBehalfComplainantDefinitionLinked
+    { section4ChildOnBehalfLink with
+      applicationFacts := {
+        section4ChildOnBehalfLink.applicationFacts with
+        complainantIdentity := 91 } } := by
+  simp [DVASection4OnBehalfComplainantDefinitionLinked,
+    DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4ChildOnBehalfLink,section4ChildInCareEvidence,
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
+
 
 end DomesticViolenceAct
