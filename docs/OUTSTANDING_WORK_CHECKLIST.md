@@ -4554,4 +4554,4 @@ Initial CI [52373350579](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Add positive and negative actor qualification regressions.
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
-Code commit `a1630efacee2ada126544ad9e63acd8a03c92c37`; CI [52374532504](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52374532504) pending. Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`.
+Initial CI [52374532504](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52374532504) found missing actor-predicate unfolding in lifecycle fixtures, corrected in `8dc14dcf3c46fbb6e2d049a0bc1cb5288aa70fe7`; sheriff route regression added in `951f7decce546fdf46673ccd6ea2e616ebef24be`; exact-head CIs [52374837706](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52374837706) and [52374897029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52374897029) running. Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`.
