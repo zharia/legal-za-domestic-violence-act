@@ -45,6 +45,7 @@ import DVAActOnly.Section17ECSP
 import DVAActOnly.Section5BRemovalOrderLink
 import DVAActOnly.Section7ElectronicCommunicationOrderTerm
 import DVAActOnly.Section15Costs
+import DVAActOnly.Section16AppealReviewCrossReference
 import DVAActOnly.EmergencyMonetaryRelief
 import DVAActOnly.Section7EmergencyMonetaryRelief
 import DVAActOnly.Section7SharedResidenceHousingPayments
@@ -1856,5 +1857,15 @@ theorem act_only_core_s13_2_requires_scheme_coverage_when_fee_triggered
      | .respondent => scheme.respondentWithoutMeansCovered) :=
   dva_s13_2_triggered_fee_requires_scheme_coverage
     scheme f h hService hFee hNoMeans
+
+
+theorem act_only_core_s16_appeal_review_cross_references_apply_by_version
+    (f : DVASection16AppealReviewFacts)
+    (h : DVASection16AppealReviewCrossReferenceCompliant f)
+    (hProceedings : f.proceedingsUnderThisAct) :
+    ∀ source,
+      source ∈ DVASection16ApplicableAppealReviewSources f.dateYYYYMMDD →
+      source ∈ f.externalAppealReviewSourcesApplied :=
+  dva_s16_cross_references_apply_to_DVA_proceedings f h hProceedings
 
 end DomesticViolenceAct
