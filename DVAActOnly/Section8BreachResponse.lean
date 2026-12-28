@@ -110,7 +110,7 @@ def DVASection8HarmAssessmentComplete
     f.lengthOfTimeSinceAllegedBreachConsidered ∧
     f.priorHarmSubject.complainantIdentity = f.complainantIdentity ∧
     DVASection8HarmSubjectQualifies f.priorHarmSubject ∧
-    f.natureAndExtentOfPriorHarmConsidered
+    f.natureAndExtentOfPriorHarmInDomesticRelationshipConsidered
 
 /-- Section 8(4)(c)–(d): a written notice must carry the prescribed
 respondent and appearance particulars, the s 17(1)(a) charge, the member's
@@ -242,7 +242,7 @@ theorem dva_s8_5_requires_all_four_harm_factors_to_be_considered
     f.riskToSafetyHealthWellbeingOrPropertyDamageConsidered ∧
       f.seriousnessOfAllegedBreachConsidered ∧
       f.lengthOfTimeSinceAllegedBreachConsidered ∧
-      f.natureAndExtentOfPriorHarmConsidered := by
+      f.natureAndExtentOfPriorHarmInDomesticRelationshipConsidered := by
   rcases h with ⟨_, _, hRisk, hSeriousness, hTime, _, _, hPrior⟩
   exact ⟨hRisk,hSeriousness,hTime,hPrior⟩
 
@@ -342,7 +342,7 @@ private def s8HarmAssessment : DVASection8HarmAssessmentFacts :=
     seriousnessOfAllegedBreachConsidered := True
     lengthOfTimeSinceAllegedBreachConsidered := True
     priorHarmSubject := s8HarmSubjectComplainant
-    natureAndExtentOfPriorHarmConsidered := True }
+    natureAndExtentOfPriorHarmInDomesticRelationshipConsidered := True }
 
 private def s8BreachAffidavit : DVASection8BreachAffidavitFacts :=
   { protectionOrderIdentity := 10
