@@ -2073,4 +2073,139 @@ example : DVASection6Section5_4NoShowApplicationLinked
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
+
+/-!
+# DVA section 6(2A)(b) — discharge on complainant absence at extended date
+
+The court may discharge the interim protection order if the complainant
+does not appear on the extended date. This discretionary power is linked
+to the same s 6(2A)(a) extension lifecycle, interim-order identity and
+complainant identity. The model does not make discharge mandatory.
+-/
+
+structure DVASection6ExtendedDateDischargeLifecycleFacts where
+  extensionLifecycle : DVASection6Section5_3NoShowLifecycleFacts
+  dischargeFacts : DVASection6ExtendedDateDischargeFacts
+  interimOrderIdentity : Nat
+  dischargedOrderIdentity : Nat
+  complainantIdentity : Nat
+  absentComplainantIdentity : Nat
+
+def DVASection6ExtendedDateDischargeLifecycleCompliant
+    (f : DVASection6ExtendedDateDischargeLifecycleFacts) : Prop :=
+  DVASection6Section5_3NoShowLifecycleCompliant f.extensionLifecycle ∧
+  DVASection6ExtendedDateDischargePermitted f.dischargeFacts ∧
+  f.interimOrderIdentity = f.extensionLifecycle.interimOrderIdentity ∧
+  f.dischargedOrderIdentity = f.interimOrderIdentity ∧
+  f.complainantIdentity = f.extensionLifecycle.complainantIdentity ∧
+  f.absentComplainantIdentity = f.complainantIdentity
+
+theorem dva_s6_2_a_b_discharge_is_same_extended_order_and_complainant
+    (f : DVASection6ExtendedDateDischargeLifecycleFacts)
+    (h : DVASection6ExtendedDateDischargeLifecycleCompliant f) :
+    f.dischargedOrderIdentity =
+      f.extensionLifecycle.interimOrderIdentity ∧
+    f.absentComplainantIdentity =
+      f.extensionLifecycle.complainantIdentity :=
+  ⟨h.2.2.2.1.trans h.2.2.2.2.1,
+    h.2.2.2.2.2.trans h.2.2.2.2.2.2⟩
+
+theorem dva_s6_2_a_b_discharge_remains_discretionary
+    (f : DVASection6ExtendedDateDischargeLifecycleFacts)
+    (h : DVASection6ExtendedDateDischargeLifecycleCompliant f) :
+    f.dischargeFacts.complainantAbsentOnExtendedDate ∧
+    f.dischargeFacts.courtDischargesInterimProtectionOrder :=
+  h.2.1
+
+private def s6ExtendedDateDischargeLifecycleFixture :
+    DVASection6ExtendedDateDischargeLifecycleFacts :=
+  { extensionLifecycle := s6Section5_3NoShowLifecycleFixture
+    dischargeFacts := {
+      complainantAbsentOnExtendedDate := True
+      courtDischargesInterimProtectionOrder := True }
+    interimOrderIdentity := 500
+    dischargedOrderIdentity := 500
+    complainantIdentity := 20
+    absentComplainantIdentity := 20 }
+
+example : DVASection6ExtendedDateDischargeLifecycleCompliant
+    s6ExtendedDateDischargeLifecycleFixture := by
+  simp [DVASection6ExtendedDateDischargeLifecycleCompliant,
+    DVASection6Section5_3NoShowLifecycleCompliant,
+    DVASection5InterimOrderDurationQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection6Section5_3NoShowDutySatisfied,
+    DVASection6ExtendedDateDischargePermitted,
+    s6ExtendedDateDischargeLifecycleFixture,
+    s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : ¬ DVASection6ExtendedDateDischargeLifecycleCompliant
+    { s6ExtendedDateDischargeLifecycleFixture with
+      dischargedOrderIdentity := 501 } := by
+  simp [DVASection6ExtendedDateDischargeLifecycleCompliant,
+    DVASection6Section5_3NoShowLifecycleCompliant,
+    DVASection5InterimOrderDurationQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection6Section5_3NoShowDutySatisfied,
+    DVASection6ExtendedDateDischargePermitted,
+    s6ExtendedDateDischargeLifecycleFixture,
+    s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : ¬ DVASection6ExtendedDateDischargeLifecycleCompliant
+    { s6ExtendedDateDischargeLifecycleFixture with
+      absentComplainantIdentity := 21 } := by
+  simp [DVASection6ExtendedDateDischargeLifecycleCompliant,
+    DVASection6Section5_3NoShowLifecycleCompliant,
+    DVASection5InterimOrderDurationQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection6Section5_3NoShowDutySatisfied,
+    DVASection6ExtendedDateDischargePermitted,
+    s6ExtendedDateDischargeLifecycleFixture,
+    s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
 end DomesticViolenceAct
