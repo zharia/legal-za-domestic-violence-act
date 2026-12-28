@@ -123,6 +123,7 @@ structure DVASection9WeaponSeizureOrderFacts where
   courtFacts : DVASection1CourtFacts
   complainantIdentity : Nat
   respondentIdentity : Nat
+  weaponIdentity : Nat
   weaponEvidence : DVASection1WeaponEvidence
   weaponInPossessionOrControlOfRespondent : Prop
   weaponSpecifiedInOrder : Prop
@@ -140,7 +141,7 @@ def DVASection9WeaponSeizureOrderCompliant
   f.seizureOrderMade →
     (f.courtFacts.courtIdentity = f.courtIdentity ∧
       DVASection1CourtQualifies f.courtFacts ∧
-      f.weaponEvidence.weaponIdentity = f.weaponEvidence.weaponIdentity ∧
+      f.weaponEvidence.weaponIdentity = f.weaponIdentity ∧
       DVASection1WeaponQualifies f.weaponEvidence ∧
       f.weaponInPossessionOrControlOfRespondent ∧
       f.weaponSpecifiedInOrder ∧
@@ -271,6 +272,7 @@ structure DVASection9FinalOrderNotificationIdentityFacts where
   baseFacts : DVASection9ClerkFinalOrderNotificationFacts
   finalProtectionOrderIssuedUnderSection6 : Prop
   protectionOrderIdentity : Nat
+  respondentIdentity : Nat
   courtIdentity : Nat
   clerkCourtIdentity : Nat
   clerkAttachedToProtectionOrderCourt : Prop
@@ -320,6 +322,7 @@ def DVASection9StationCommanderDecisionCompliant
   DVASection9FinalOrderNotificationIdentityCompliant f.notificationFacts ∧
     f.stationCommanderIdentity =
       f.notificationFacts.stationCommanderIdentity ∧
+    f.respondentIdentity = f.notificationFacts.respondentIdentity ∧
     f.nationalCommissionerIdentity =
       f.notificationFacts.nationalCommissionerIdentity ∧
     (f.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent →
@@ -374,6 +377,7 @@ private def s9SeizureOrder : DVASection9WeaponSeizureOrderFacts :=
     courtFacts := s9CourtFacts
     complainantIdentity := 2
     respondentIdentity := 3
+    weaponIdentity := 50
     weaponEvidence := s9WeaponEvidence
     weaponInPossessionOrControlOfRespondent := True
     weaponSpecifiedInOrder := True
@@ -515,6 +519,7 @@ private def s9FinalOrderNotification : DVASection9FinalOrderNotificationIdentity
   { baseFacts := s9FinalOrderNotificationBase
     finalProtectionOrderIssuedUnderSection6 := True
     protectionOrderIdentity := 10
+    respondentIdentity := 3
     courtIdentity := 1
     clerkCourtIdentity := 1
     clerkAttachedToProtectionOrderCourt := True
