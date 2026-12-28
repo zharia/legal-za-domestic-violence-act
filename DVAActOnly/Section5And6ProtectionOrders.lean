@@ -625,6 +625,178 @@ example : ¬ DVASection6DisputedFactExtensionCompliant
   simp [DVASection6DisputedFactExtensionCompliant,
     DVASection6DisputedFactExtensionDutyApplies]
 
+/-!
+# DVA section 6(2)(c)(i): disputed-fact adjournment
+
+An adjournment is discretionary and may be made on application by either
+the complainant or the respondent. If the court does adjourn, the application
+must be by the relevant party, a new time/date and appropriate terms and
+conditions must be set, and the adjournment must afford that party an
+opportunity to adduce further evidence.
+-/
+
+inductive DVASection6AdjournmentApplicant
+  | complainant
+  | respondent
+  deriving DecidableEq, Repr
+
+structure DVASection6DisputedFactAdjournmentFacts where
+  hearingIdentity : Nat
+  complainantIdentity : Nat
+  respondentIdentity : Nat
+  applicationBy : Option DVASection6AdjournmentApplicant
+  applicationPartyIdentity : Option Nat
+  respondentAppearsAndOpposesApplication : Prop
+  disputeOfFactExists : Prop
+  courtAdjournsProceedings : Prop
+  adjournedToDateIdentity : Option Nat
+  termsAndConditionsSet : Prop
+  partyGivenOpportunityToAdduceFurtherEvidence : Prop
+
+def DVASection6AdjournmentApplicationMatchesParty
+    (f : DVASection6DisputedFactAdjournmentFacts) : Prop :=
+  match f.applicationBy with
+  | none => False
+  | some .complainant =>
+      f.applicationPartyIdentity = some f.complainantIdentity
+  | some .respondent =>
+      f.applicationPartyIdentity = some f.respondentIdentity
+
+def DVASection6DisputedFactAdjournmentPermitted
+    (f : DVASection6DisputedFactAdjournmentFacts) : Prop :=
+  f.respondentAppearsAndOpposesApplication ∧
+  f.disputeOfFactExists ∧
+  DVASection6AdjournmentApplicationMatchesParty f
+
+def DVASection6DisputedFactAdjournmentCompliant
+    (f : DVASection6DisputedFactAdjournmentFacts) : Prop :=
+  f.courtAdjournsProceedings →
+    (DVASection6DisputedFactAdjournmentPermitted f ∧
+      ∃ dateIdentity,
+        f.adjournedToDateIdentity = some dateIdentity ∧
+        f.termsAndConditionsSet ∧
+        f.partyGivenOpportunityToAdduceFurtherEvidence)
+
+theorem dva_s6_2_c_i_adjournment_requires_valid_party_application_and_further_evidence_opportunity
+    (f : DVASection6DisputedFactAdjournmentFacts)
+    (h : DVASection6DisputedFactAdjournmentCompliant f)
+    (hAdjourned : f.courtAdjournsProceedings) :
+    DVASection6DisputedFactAdjournmentPermitted f ∧
+      ∃ dateIdentity,
+        f.adjournedToDateIdentity = some dateIdentity ∧
+        f.termsAndConditionsSet ∧
+        f.partyGivenOpportunityToAdduceFurtherEvidence :=
+  h hAdjourned
+
+example : DVASection6DisputedFactAdjournmentPermitted
+    { hearingIdentity := 700
+      complainantIdentity := 20
+      respondentIdentity := 10
+      applicationBy := some .complainant
+      applicationPartyIdentity := some 20
+      respondentAppearsAndOpposesApplication := True
+      disputeOfFactExists := True
+      courtAdjournsProceedings := True
+      adjournedToDateIdentity := some 701
+      termsAndConditionsSet := True
+      partyGivenOpportunityToAdduceFurtherEvidence := True } := by
+  simp [DVASection6DisputedFactAdjournmentPermitted,
+    DVASection6AdjournmentApplicationMatchesParty]
+
+example : DVASection6DisputedFactAdjournmentCompliant
+    { hearingIdentity := 700
+      complainantIdentity := 20
+      respondentIdentity := 10
+      applicationBy := some .complainant
+      applicationPartyIdentity := some 20
+      respondentAppearsAndOpposesApplication := True
+      disputeOfFactExists := True
+      courtAdjournsProceedings := True
+      adjournedToDateIdentity := some 701
+      termsAndConditionsSet := True
+      partyGivenOpportunityToAdduceFurtherEvidence := True } := by
+  simp [DVASection6DisputedFactAdjournmentCompliant,
+    DVASection6DisputedFactAdjournmentPermitted,
+    DVASection6AdjournmentApplicationMatchesParty]
+
+example : DVASection6DisputedFactAdjournmentCompliant
+    { hearingIdentity := 700
+      complainantIdentity := 20
+      respondentIdentity := 10
+      applicationBy := some .respondent
+      applicationPartyIdentity := some 10
+      respondentAppearsAndOpposesApplication := True
+      disputeOfFactExists := True
+      courtAdjournsProceedings := False
+      adjournedToDateIdentity := none
+      termsAndConditionsSet := False
+      partyGivenOpportunityToAdduceFurtherEvidence := False } := by
+  simp [DVASection6DisputedFactAdjournmentCompliant]
+
+example : ¬ DVASection6DisputedFactAdjournmentCompliant
+    { hearingIdentity := 700
+      complainantIdentity := 20
+      respondentIdentity := 10
+      applicationBy := some .complainant
+      applicationPartyIdentity := some 21
+      respondentAppearsAndOpposesApplication := True
+      disputeOfFactExists := True
+      courtAdjournsProceedings := True
+      adjournedToDateIdentity := some 701
+      termsAndConditionsSet := True
+      partyGivenOpportunityToAdduceFurtherEvidence := True } := by
+  simp [DVASection6DisputedFactAdjournmentCompliant,
+    DVASection6DisputedFactAdjournmentPermitted,
+    DVASection6AdjournmentApplicationMatchesParty]
+
+example : ¬ DVASection6DisputedFactAdjournmentCompliant
+    { hearingIdentity := 700
+      complainantIdentity := 20
+      respondentIdentity := 10
+      applicationBy := none
+      applicationPartyIdentity := none
+      respondentAppearsAndOpposesApplication := True
+      disputeOfFactExists := True
+      courtAdjournsProceedings := True
+      adjournedToDateIdentity := some 701
+      termsAndConditionsSet := True
+      partyGivenOpportunityToAdduceFurtherEvidence := True } := by
+  simp [DVASection6DisputedFactAdjournmentCompliant,
+    DVASection6DisputedFactAdjournmentPermitted,
+    DVASection6AdjournmentApplicationMatchesParty]
+
+example : ¬ DVASection6DisputedFactAdjournmentCompliant
+    { hearingIdentity := 700
+      complainantIdentity := 20
+      respondentIdentity := 10
+      applicationBy := some .respondent
+      applicationPartyIdentity := some 10
+      respondentAppearsAndOpposesApplication := True
+      disputeOfFactExists := True
+      courtAdjournsProceedings := True
+      adjournedToDateIdentity := none
+      termsAndConditionsSet := True
+      partyGivenOpportunityToAdduceFurtherEvidence := True } := by
+  simp [DVASection6DisputedFactAdjournmentCompliant,
+    DVASection6DisputedFactAdjournmentPermitted,
+    DVASection6AdjournmentApplicationMatchesParty]
+
+example : ¬ DVASection6DisputedFactAdjournmentCompliant
+    { hearingIdentity := 700
+      complainantIdentity := 20
+      respondentIdentity := 10
+      applicationBy := some .respondent
+      applicationPartyIdentity := some 10
+      respondentAppearsAndOpposesApplication := True
+      disputeOfFactExists := True
+      courtAdjournsProceedings := True
+      adjournedToDateIdentity := some 701
+      termsAndConditionsSet := True
+      partyGivenOpportunityToAdduceFurtherEvidence := False } := by
+  simp [DVASection6DisputedFactAdjournmentCompliant,
+    DVASection6DisputedFactAdjournmentPermitted,
+    DVASection6AdjournmentApplicationMatchesParty]
+
 private def s5s6DomesticRelationshipEvidence :
     DVASection1DomesticRelationshipEvidence :=
   { complainantIdentity := 20
