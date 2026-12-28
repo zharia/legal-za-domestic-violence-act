@@ -52,7 +52,7 @@ theorem dva_s1_electronic_service_excludes_broadcasting
     (f : DVASection1ElectronicCommunicationsServiceFacts)
     (h : DVASection1ElectronicCommunicationsServiceQualifies f) :
     ¬ f.isBroadcastingServiceUnderReferencedDefinition :=
-  h.2.2.2.2.2.2.2
+  h.2.2.2.2.2.2
 
 private def whollyServiceFixture (broadcasting : Prop) :
     DVASection1ElectronicCommunicationsServiceFacts :=
