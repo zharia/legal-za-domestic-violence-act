@@ -25,7 +25,8 @@ structure DVASection7_4ARecordCertificationFacts where
   recordRecordedElectronically : Prop
   transcriberIdentity : Nat
   personWhoTranscribedIdentity : Nat
-  certifiedOrPurportingAsTrueCopy : Prop
+  certifiedAsTrueCopy : Prop
+  purportsToBeCertifiedAsTrueCopy : Prop
 
 /-- Section 7(4A)(e): the hearing record is certified or purporting to be
 certified as a true copy by the DVA-defined clerk, or, if electronically
@@ -38,7 +39,7 @@ def DVASection7_4ARecordCertificationQualifies
         f.clerkFacts = some clerkFacts ∧
         clerkFacts.personIdentity = f.clerkIdentity ∧
         DVASection1ClerkOfCourtQualifies clerkFacts ∧
-        f.certifiedOrPurportingAsTrueCopy
+        (f.certifiedAsTrueCopy ∨ f.purportsToBeCertifiedAsTrueCopy)
   | .electronicTranscriber =>
       f.recordRecordedElectronically ∧
       f.transcriberIdentity = f.personWhoTranscribedIdentity ∧
