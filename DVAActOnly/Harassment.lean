@@ -265,7 +265,6 @@ private def harassmentElectronicCommunicationFixture (identity : Nat) :
           { serviceIdentity := identity + 1000
             serviceNetworkIdentity := identity + 2000
             networkFacts :=
-              { networkIdentity := identity + 2000, route := .computerSystem }
             whollyConsistsOfConveyance := True
             mainlyConsistsOfConveyance := False
             conveyanceByAnyMeans := True
