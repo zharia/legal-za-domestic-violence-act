@@ -58,3 +58,15 @@ The next implementation must distinguish the provider whose service was used to 
 The general section 1 disclosure predicate continues to govern the disclose branch. The host branch must be tied to the same electronic communication identity and its own host facts. No provider/service identity equivalence should be invented where the enacted text does not require it.
 
 **Exact-head verification:** the DVA-only directed-particulars event join and negative mismatched-communication regression passed the full pinned workflow in [run 52277138358](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277138358) at code head `44fde6629c3147d958555766b587fb3715718e58`. The first implementation attempts exposed incorrect conjunction projections; those were corrected, and the cited run is the successful corrected head. The subsequent core-level theorem exposes the same event-identity join from `DomesticViolenceActCore.lean` and passed exact-head full CI [run 52277262855](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277262855).
+
+## Section 5B(6)(a) typed removal-order target implementation — 28 December 2026
+
+Added `DVAActOnly/Section5BRemovalOrderLink.lean` and integrated it into `DomesticViolenceActCore.lean`. The target record binds the protection-order issue, the removal/disabling order issue and their same-time condition; the ordered provider identity; and the ordered communication identity. It requires the typed DVA electronic communication and a qualified DVA electronic communications service provider.
+
+The provider-use alternatives remain distinct:
+- **Used to disclose:** the ordered provider's qualifying service identity must match the service identity in the communication's typed section 1 disclosure facts.
+- **Used to host:** a typed host record must identify the same communication, a qualifying DVA electronic communications network, at least one view/copy/download capability, and the factual relation that the network is used to provide that provider's service. The host provider need not be the provider whose service was used to disclose the communication.
+
+This preserves the DVA s 5B(12) host definition and the “host OR disclose” alternatives in s 5B(6)(a). It does not force a same-provider identity across the two alternatives, and it does not presume that the provider directed under s 5B(1)(b) is the provider ordered under s 5B(6)(a).
+
+Regressions accept a disclosure-provider target and a distinct host-provider target; reject provider identity mismatch, communication identity mismatch and host storage without any accessibility capability. Exact-head CI is pending.
