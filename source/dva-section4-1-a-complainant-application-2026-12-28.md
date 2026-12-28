@@ -25,4 +25,4 @@ No prescribed form or manner content, regulations, external child-law test or ot
 
 ## Verification
 
-Code commit: `7cd57aee3f1e6f301b8707c7f9c60a1130197531`. Exact-head full CI [52338541562](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338541562) was queued at the time of this note. Acceptance is pending all gates, including executable model inventory.
+Code commit: `7cd57aee3f1e6f301b8707c7f9c60a1130197531`. Exact-head full CI [52338541562](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338541562) passed at code head `7cd57aee3f1e6f301b8707c7f9c60a1130197531`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
