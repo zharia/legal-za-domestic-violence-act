@@ -10938,3 +10938,10 @@ Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`. Initia
 Added `DVASection6Section5_3NoShowLifecycleFacts` and `DVASection6Section5_3NoShowLifecycleCompliant` in `DVAActOnly/Section5And6ProtectionOrders.lean`. The s 6(2A)(a) no-show duty is composed with the s 5(9) interim-order duration model (which composes s 5(6) service effect and s 5(2) issuance). The order extended is bound to the same interim-order identity; complainant/respondent identities are bound to the underlying s 5 application; and the no-show in-force condition is tied to the established order state. The two absence routes remain distinct, including respondent notification only on the both-absent route.
 
 Positive both-absent regression; negative substituted-order and complainant-identity regressions. Source: `source/dva-section6-2a-interim-order-extension-identity-link-2026-12-28.md`. Code commit `3bde826c475452bcbd02d67750ab5f19792b4f3a`; exact-head full CI pending. **Not yet accepted.**
+
+
+## DVA section 6(2B)(a)–(b) — no-interim-order disposition and party identity — 28 December 2026
+
+Added `DVASection6Section5_4NoShowApplicationLinkFacts` and `DVASection6Section5_4NoShowApplicationLinked` in `DVAActOnly/Section5And6ProtectionOrders.lean`. The s 6(2B) disposition is composed with the DVA section 1 respondent/domestic-violence evidence link and binds the no-show complainant/respondent identities to the same application/evidence parties. The new oral-evidence-date route retains both-party notification; the discharge route does not inherit that notification requirement. Positive new-date and discharge regressions and negative substituted-party regressions are included.
+
+Source: `source/dva-section6-2b-no-interim-disposition-party-link-2026-12-28.md`. Code commit `53d4820f187bd671c98db5e3212957fe3370737c`; exact-head full CI pending. **Not yet accepted.**
