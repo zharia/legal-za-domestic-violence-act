@@ -86,6 +86,7 @@ theorem dva_s4_3_functionary_applicant_requires_same_applicant_identity
 theorem dva_s4_3_care_giver_functionary_applicant_binds_same_applicant
     (f : DVASection4OnBehalfApplicationFacts)
     (h : DVASection4OnBehalfApplicationQualifies f)
+    (hApplicantRoute : f.applicantRoute = .functionary)
     (functionaryFacts : DVASection1FunctionaryDetailedEvidence)
     (hEvidence : f.functionaryEvidence = some functionaryFacts)
     (hRoute : functionaryFacts.route = .careGiver) :
@@ -97,7 +98,7 @@ theorem dva_s4_3_care_giver_functionary_applicant_binds_same_applicant
   have hApplicant :
       functionaryFacts.personIdentity = f.applicantIdentity ∧
       DVASection1FunctionaryDetailedQualifies functionaryFacts := by
-    simpa [DVASection4OnBehalfApplicantQualifies,hRoute,hEvidence] using h.1
+    simpa [DVASection4OnBehalfApplicantQualifies,hApplicantRoute,hEvidence] using h.1
   rcases dva_s1_functionary_care_giver_uses_DVA_care_giver_definition
       functionaryFacts hRoute hApplicant.2 with
     ⟨careGiverFacts,hCareGiverEvidence,hCareGiverIdentity,hCareGiver⟩
@@ -166,7 +167,9 @@ theorem dva_s4_4_child_or_person_on_behalf_may_apply
     f.applicantRoute = .personApplyingOnBehalfOfChild := by
   cases f.applicantRoute with
   | childApplyingPersonally =>
-      exact Or.inl ⟨rfl,h.2.2⟩
+      have hIdentity : f.applicantIdentity = f.childIdentity := by
+        simpa [DVASection4ChildIndependentApplicationPermitted] using h.2.2
+      exact Or.inl ⟨rfl,hIdentity⟩
   | personApplyingOnBehalfOfChild =>
       exact Or.inr rfl
 
@@ -242,6 +245,7 @@ example : ¬ DVASection4OnBehalfApplicationQualifies
   simp [DVASection4OnBehalfApplicationQualifies,
     DVASection4OnBehalfApplicantQualifies,
     DVASection4OnBehalfConsentRequirementSatisfied,
+    DVASection4ChildBestInterestsConsentException,
     section4FunctionaryCareGiver,
     DVASection1FunctionaryDetailedQualifies,
     DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
