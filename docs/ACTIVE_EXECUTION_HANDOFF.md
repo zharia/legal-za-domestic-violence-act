@@ -2094,3 +2094,8 @@ The clerk notification duty is linked to the DVA-defined complainant identity, t
 ## Current continuation — DVA section 4A(4)
 
 The clerk's submission duty is now bound to the same application captured under s 4A(9)(b), the same DVA-defined clerk and the "as soon as reasonably possible" standard. Positive and negative regressions are present. Corrected code head `0d277238d96f50ea1639e606204ce3e9d33c6bcb`; exact-head CI [52345222099](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52345222099) pending. Source: `source/dva-section4a-4-clerk-submission-application-link-2026-12-28.md`.
+
+
+## Current continuation — DVA section 5(3)(c)
+
+Interim-order issuance, immediate clerk notification and section 1 capture are now joined to the same order, complainant and clerk identities. Positive and negative regressions are present. Integrated code head `14fe00d801bd80f3f0b4009f5a896912c762eb5f`; exact-head full CI pending. Source: `source/dva-section5-3-c-interim-order-capture-notification-link-2026-12-28.md`.
