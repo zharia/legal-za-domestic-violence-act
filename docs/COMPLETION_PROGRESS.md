@@ -10917,3 +10917,10 @@ Source: `source/dva-section6-3-b-cross-examination-initiator-identity-2026-12-28
 Strengthened `DVASection6HearingEvidenceRecordLinked` so that, when further evidence is adduced under s 6(1A) or s 6(2), the evidence-record consideration fact must agree with the corresponding final-order hearing fact `orderFacts.furtherAffidavitsOrOralEvidenceAsDirectedConsidered`. Added a negative regression for inconsistent hearing-level consideration. The s 6(1) route remains excluded from the further-evidence record condition.
 
 Source: `source/dva-section6-evidence-consideration-continuity-2026-12-28.md`. Code head `bff81d33b4b6c6bf1bdac0e3d46f1ecc03d91842`; exact-head full CI [52372796957](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52372796957) passed all gates, including executable model inventory, at code head `bff81d33b4b6c6bf1bdac0e3d46f1ecc03d91842`. **Accepted.**
+
+
+## DVA section 6(5) service recipient identity — 28 December 2026
+
+Extended `DVASection6FinalOrderServiceFacts` with respondent/complainant identities and their respective service-recipient identities. The service duty now binds the original-order recipient to the respondent and the certified-copy/original-warrant recipient to the complainant. The s 6(5)–(6) lifecycle retains order/warrant continuity; the s 6(7) lifecycle now binds its respondent to the s 6(5) service respondent. A negative substituted-respondent-recipient regression was added.
+
+Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`. Code head `b00190c66487126b2a73cd18f800a5ed9349aaaf`; exact-head CI [52373415213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373415213) queued. **Not yet accepted.**
