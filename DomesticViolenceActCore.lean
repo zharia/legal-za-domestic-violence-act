@@ -186,10 +186,14 @@ theorem act_only_core_s1_functionary_route_inventory :
     dvaSection1FunctionaryRoutes.length = 7 :=
   dva_s1_functionary_has_seven_routes
 
+theorem act_only_core_s1_court_text_version_inventory :
+    dvaSection1CourtTextVersions.length = 3 :=
+  dva_s1_court_has_three_enacted_text_states
+
 theorem act_only_core_s1_court_qualification_preserved
     (f : DVASection1CourtFacts)
     (h : DVASection1CourtQualifies f) :
-    f.isMagistratesCourtForDistrictUnderReferencedAct :=
+    f.magistratesCourtForDistrictContemplatedUnderReferencedAct :=
   dva_s1_court_preserves_referenced_magistrates_court_class f h
 
 theorem act_only_core_s1_clerk_of_court_role_inventory :
