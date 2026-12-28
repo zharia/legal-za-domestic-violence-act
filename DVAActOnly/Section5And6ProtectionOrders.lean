@@ -2244,7 +2244,7 @@ theorem dva_s6_2_a_notification_is_by_same_DVA_defined_clerk
     (h : DVASection6Section5_3NoShowClerkLinked f) :
     DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
     f.clerkFacts.personIdentity = f.notificationClerkIdentity :=
-  ⟨h.2.1,h.2.2.1.trans h.2.2.2⟩
+  ⟨h.2.1,h.2.2.1.trans h.2.2.2.symm⟩
 
 private def s6Section5_3NoShowClerkLinkFixture :
     DVASection6Section5_3NoShowClerkLinkFacts :=
@@ -2340,8 +2340,12 @@ theorem dva_s6_2_b_new_date_notification_uses_DVA_defined_clerk
         .setNewReturnDateForOralEvidence) :
     DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
     f.clerkFacts.personIdentity = f.notificationClerkIdentity := by
-  have hActor := h.2
-  simpa [hNewDate] using hActor
+  have hActor :
+      DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity ∧
+      f.notificationClerkIdentity = f.clerkIdentity := by
+    simpa [hNewDate] using h.2
+  exact ⟨hActor.1,hActor.2.1.trans hActor.2.2.symm⟩
 
 private def s6Section5_4NoShowClerkLinkFixture :
     DVASection6Section5_4NoShowClerkLinkFacts :=
