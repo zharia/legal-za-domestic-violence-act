@@ -1,0 +1,185 @@
+import DVAActOnly.Definitions
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 5(1A): child investigation routes
+
+Where circumstances permit, the court considering an application under
+s 5(1) may cause an investigation concerning a child affected by the
+proceedings to be carried out by either:
+(a) a Family Advocate in whose area of jurisdiction the court is; or
+(b) a designated social worker, where it appears to the court that a child
+involved in or affected by the proceedings is in need of care and protection.
+
+The named external Acts are retained only as opaque qualifications. Their
+definitions, procedures and legal tests are not imported. These predicates
+represent an investigation actually caused by the court; they do not turn
+the DVA's discretionary "may cause" into a mandatory duty.
+-/
+
+/-! ## Section 5(1A)(a): Family Advocate route -/
+
+structure DVASection5FamilyAdvocateInvestigationFacts where
+  applicationMadeUnderDVASection4_1b : Prop
+  circumstancesPermit : Prop
+  applicationCourtIdentity : Nat
+  investigationCourtIdentity : Nat
+  childIdentity : Nat
+  childIdentityInProceedings : Nat
+  childAgeInYears : Nat
+  childAffectedByProceedings : Prop
+  familyAdvocateIdentity : Nat
+  familyAdvocateQualificationUnderReferencedAct : Prop
+  familyAdvocateAreaContainsApplicationCourt : Prop
+  courtCausedInvestigation : Prop
+
+def DVASection5FamilyAdvocateInvestigationQualifies
+    (f : DVASection5FamilyAdvocateInvestigationFacts) : Prop :=
+  f.applicationMadeUnderDVASection4_1b ∧
+  f.circumstancesPermit ∧
+  f.applicationCourtIdentity = f.investigationCourtIdentity ∧
+  f.childIdentity = f.childIdentityInProceedings ∧
+  DVASection1Child f.childAgeInYears ∧
+  f.childAffectedByProceedings ∧
+  f.familyAdvocateQualificationUnderReferencedAct ∧
+  f.familyAdvocateAreaContainsApplicationCourt ∧
+  f.courtCausedInvestigation
+
+theorem dva_s5_1a_a_family_advocate_route_requires_DVA_child
+    (f : DVASection5FamilyAdvocateInvestigationFacts)
+    (h : DVASection5FamilyAdvocateInvestigationQualifies f) :
+    DVASection1Child f.childAgeInYears :=
+  h.2.2.2.2.1
+
+theorem dva_s5_1a_a_binds_same_child_and_court
+    (f : DVASection5FamilyAdvocateInvestigationFacts)
+    (h : DVASection5FamilyAdvocateInvestigationQualifies f) :
+    f.applicationCourtIdentity = f.investigationCourtIdentity ∧
+    f.childIdentity = f.childIdentityInProceedings :=
+  ⟨h.2.2.1,h.2.2.2.1⟩
+
+/-! ## Section 5(1A)(b): designated social worker route -/
+
+structure DVASection5DesignatedSocialWorkerInvestigationFacts where
+  applicationMadeUnderDVASection4_1b : Prop
+  circumstancesPermit : Prop
+  applicationCourtIdentity : Nat
+  investigationCourtIdentity : Nat
+  childIdentity : Nat
+  childIdentityInProceedings : Nat
+  childAgeInYears : Nat
+  childInvolvedOrAffectedByProceedings : Prop
+  courtAppearsChildInNeedOfCareAndProtection : Prop
+  designatedSocialWorkerIdentity : Nat
+  designatedSocialWorkerQualificationUnderReferencedActSection47 : Prop
+  courtCausedInvestigation : Prop
+
+def DVASection5DesignatedSocialWorkerInvestigationQualifies
+    (f : DVASection5DesignatedSocialWorkerInvestigationFacts) : Prop :=
+  f.applicationMadeUnderDVASection4_1b ∧
+  f.circumstancesPermit ∧
+  f.applicationCourtIdentity = f.investigationCourtIdentity ∧
+  f.childIdentity = f.childIdentityInProceedings ∧
+  DVASection1Child f.childAgeInYears ∧
+  f.childInvolvedOrAffectedByProceedings ∧
+  f.courtAppearsChildInNeedOfCareAndProtection ∧
+  f.designatedSocialWorkerQualificationUnderReferencedActSection47 ∧
+  f.courtCausedInvestigation
+
+theorem dva_s5_1a_b_designated_social_worker_route_requires_DVA_child
+    (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
+    (h : DVASection5DesignatedSocialWorkerInvestigationQualifies f) :
+    DVASection1Child f.childAgeInYears :=
+  h.2.2.2.2.1
+
+theorem dva_s5_1a_b_binds_same_child_and_court
+    (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
+    (h : DVASection5DesignatedSocialWorkerInvestigationQualifies f) :
+    f.applicationCourtIdentity = f.investigationCourtIdentity ∧
+    f.childIdentity = f.childIdentityInProceedings :=
+  ⟨h.2.2.1,h.2.2.2.1⟩
+
+theorem dva_s5_1a_b_requires_court_opinion_of_need_for_care_and_protection
+    (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
+    (h : DVASection5DesignatedSocialWorkerInvestigationQualifies f) :
+    f.courtAppearsChildInNeedOfCareAndProtection :=
+  h.2.2.2.2.2.2.1
+
+private def section5FamilyAdvocateFixture :
+    DVASection5FamilyAdvocateInvestigationFacts :=
+  { applicationMadeUnderDVASection4_1b := True
+    circumstancesPermit := True
+    applicationCourtIdentity := 1
+    investigationCourtIdentity := 1
+    childIdentity := 20
+    childIdentityInProceedings := 20
+    childAgeInYears := 12
+    childAffectedByProceedings := True
+    familyAdvocateIdentity := 30
+    familyAdvocateQualificationUnderReferencedAct := True
+    familyAdvocateAreaContainsApplicationCourt := True
+    courtCausedInvestigation := True }
+
+private def section5DesignatedSocialWorkerFixture :
+    DVASection5DesignatedSocialWorkerInvestigationFacts :=
+  { applicationMadeUnderDVASection4_1b := True
+    circumstancesPermit := True
+    applicationCourtIdentity := 2
+    investigationCourtIdentity := 2
+    childIdentity := 21
+    childIdentityInProceedings := 21
+    childAgeInYears := 10
+    childInvolvedOrAffectedByProceedings := True
+    courtAppearsChildInNeedOfCareAndProtection := True
+    designatedSocialWorkerIdentity := 31
+    designatedSocialWorkerQualificationUnderReferencedActSection47 := True
+    courtCausedInvestigation := True }
+
+example : DVASection5FamilyAdvocateInvestigationQualifies
+    section5FamilyAdvocateFixture := by
+  simp [DVASection5FamilyAdvocateInvestigationQualifies,
+    section5FamilyAdvocateFixture,DVASection1Child]
+
+example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
+    { section5FamilyAdvocateFixture with
+      childIdentityInProceedings := 22 } := by
+  simp [DVASection5FamilyAdvocateInvestigationQualifies,
+    section5FamilyAdvocateFixture,DVASection1Child]
+
+example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
+    { section5FamilyAdvocateFixture with
+      applicationCourtIdentity := 3 } := by
+  simp [DVASection5FamilyAdvocateInvestigationQualifies,
+    section5FamilyAdvocateFixture,DVASection1Child]
+
+example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
+    { section5FamilyAdvocateFixture with
+      childAgeInYears := 18 } := by
+  simp [DVASection5FamilyAdvocateInvestigationQualifies,
+    section5FamilyAdvocateFixture,DVASection1Child]
+
+example : DVASection5DesignatedSocialWorkerInvestigationQualifies
+    section5DesignatedSocialWorkerFixture := by
+  simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
+    section5DesignatedSocialWorkerFixture,DVASection1Child]
+
+example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
+    { section5DesignatedSocialWorkerFixture with
+      courtAppearsChildInNeedOfCareAndProtection := False } := by
+  simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
+    section5DesignatedSocialWorkerFixture,DVASection1Child]
+
+example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
+    { section5DesignatedSocialWorkerFixture with
+      designatedSocialWorkerQualificationUnderReferencedActSection47 := False } := by
+  simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
+    section5DesignatedSocialWorkerFixture,DVASection1Child]
+
+example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
+    { section5DesignatedSocialWorkerFixture with
+      childIdentityInProceedings := 99 } := by
+  simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
+    section5DesignatedSocialWorkerFixture,DVASection1Child]
+
+end DomesticViolenceAct
