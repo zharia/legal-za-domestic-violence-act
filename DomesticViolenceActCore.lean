@@ -49,6 +49,7 @@ import DVAActOnly.EmergencyMonetaryRelief
 import DVAActOnly.Section7EmergencyMonetaryRelief
 import DVAActOnly.Section7SharedResidenceHousingPayments
 import DVAActOnly.Section7ProhibitionRoutes
+import DVAActOnly.Section8WarrantLifecycle
 import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7AddressProtection
 import DVAActOnly.Section7OtherRemedies
@@ -1503,5 +1504,43 @@ theorem act_only_core_s7_1_h_requires_other_act_specified_in_order
     (hImposed : f.prohibitionImposed) :
     f.otherActSpecifiedInProtectionOrder :=
   (h hImposed).2
+
+
+theorem act_only_core_s8_1_protection_order_requires_warrant_orders
+    (f : DVASection8WarrantAuthorisationFacts)
+    (h : DVASection8WarrantAuthorisationCompliant f)
+    (hOrder : f.protectionOrderIssued) :
+    f.warrantIssueAuthorisationOrderMade ∧
+      f.warrantExecutionSuspensionOrderMade :=
+  dva_s8_1_protection_order_requires_both_warrant_orders f h hOrder
+
+theorem act_only_core_s8_1_execution_suspension_tracks_section7_compliance
+    (f : DVASection8WarrantAuthorisationFacts)
+    (h : DVASection8WarrantAuthorisationCompliant f)
+    (hOrder : f.protectionOrderIssued)
+    (hWarrant : f.warrantIssued) :
+    f.warrantExecutionSuspended ↔ f.section7TermsComplied :=
+  dva_s8_1_execution_suspension_tracks_section7_compliance f h hOrder hWarrant
+
+theorem act_only_core_s8_2_warrant_remains_until_order_set_aside_or_execution_cancellation
+    (f : DVASection8WarrantStatusFacts)
+    (h : DVASection8WarrantStatusCompliant f)
+    (hWarrant : f.warrantIssued)
+    (hOrderNotSetAside : ¬ f.protectionOrderSetAside)
+    (hNotCancelled : ¬ f.warrantCancelledAfterExecution) :
+    f.warrantRemainsInForce :=
+  dva_s8_2_warrant_remains_in_force_until_statutory_termination
+    f h hWarrant hOrderNotSetAside hNotCancelled
+
+theorem act_only_core_s8_3_affidavit_requires_further_warrant_for_same_parties
+    (f : DVASection8FurtherWarrantFacts)
+    (h : DVASection8FurtherWarrantCompliant f)
+    (hAffidavit : f.complainantFiledAffidavit) :
+    f.furtherWarrantIdentity ≠ f.existingWarrantIdentity ∧
+      f.furtherWarrantRecipientIdentity = f.complainantIdentity ∧
+      f.furtherWarrantRespondentIdentity = f.respondentIdentity ∧
+      f.furtherWarrantProtectionOrderIdentity = f.protectionOrderIdentity ∧
+      f.furtherWarrantIssued :=
+  dva_s8_3_affidavit_triggers_further_warrant_for_same_parties f h hAffidavit
 
 end DomesticViolenceAct
