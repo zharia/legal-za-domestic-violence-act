@@ -10345,3 +10345,13 @@ Added `Section17ECSPDefinedProviderLink` to `DVAActOnly/Section17ECSP.lean` and 
 Positive regressions cover a provider actor and an employee actor. Negative regressions reject a mismatched provider identity and a provider whose nested service fails the DVA service definition. Chapter 3 licensing/exemption remains opaque.
 
 Code commits: `4796159efd5b2582232ccadcca81c31d59140b9f` and `1cf87388ddaf591694b076328eeb72d590a28fc8`. Exact-head full CI [52208758638](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52208758638) was queued at the time of this entry. Status: **Pending exact-head acceptance**.
+
+## DVA s 7(4) — section 1 emergency monetary relief definition consumed — 28 December 2026
+
+Added `DVAActOnly/Section7EmergencyMonetaryRelief.lean` and imported it into `DomesticViolenceActCore.lean`. The s 7(4) power now consumes the typed section 1 compensation/maintenance relief definition, binds the same complainant identity, binds the respondent identity for the maintenance limb, and requires regard to the financial needs and resources of both parties. The model separates the conditions under which an order may be made from the court's discretionary decision to issue it. It records the stated civil-judgment effect only for an issued order.
+
+The no-order/no-evidence boundary is preserved: no relief category is demanded when no order is made. For compensation, no respondent identity condition is added because the section 1 compensation facts do not name a respondent. For maintenance, the respondent identity already present in the defined maintenance limb is bound to the s 7(4) respondent. The external maintenance-proceedings reference remains opaque.
+
+Regression coverage includes both relief limbs, complainant/respondent identity mismatch, failure to regard both parties' financial needs/resources, a declined order despite an eligible candidate, no-order/no-evidence, attempted order without relief evidence, and the civil-judgment effect.
+
+The initial full CI run [52208974814](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52208974814) passed the full Lean build but failed executable inventory in the separately changed s 5B(1) direction-gateway integration: its provider projection theorem projected through an opaque predicate, and the examples did not unfold the gateway predicate. The s 5B proof correction is committed as `d4001b4af74f23b039b6341cfc743bba705f5248`. The s 7(4) model itself compiled in the failed run. Exact-head full CI on the corrected combined head remains pending; this increment is **not yet accepted**.
