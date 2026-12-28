@@ -1,5 +1,6 @@
 import DVAActOnly.Court
 import DVAActOnly.ClerkOfCourt
+import DVAActOnly.ClerkConsumersSections7To13
 
 namespace DomesticViolenceAct
 
@@ -107,68 +108,59 @@ def DVASection8WarrantLifecycleCompliant
       (f.authorisationFacts.warrantIssued ∧
         f.authorisationFacts.warrantIdentity = some f.statusFacts.warrantIdentity))
 
-inductive DVASection8ExistingWarrantStatus
-  | executedAndCancelled
-  | lostOrDestroyed
-  deriving DecidableEq, Repr
-
-/-- Section 8(3): a complainant's prescribed-form affidavit stating that a
-further warrant is required for protection, together with one of the two
-statutory existing-warrant states, triggers the clerk's mandatory duty to
-issue a further warrant to the same complainant for the same respondent
-and protection order. -/
-structure DVASection8FurtherWarrantFacts where
+/-- Section 8(3) extends the existing clerk-duty model with the
+protection-order court, old-warrant identity and new-warrant party joins. -/
+structure DVASection8FurtherWarrantIdentityFacts where
+  baseFacts : DVASection8FurtherWarrantFacts
   protectionOrderIdentity : Nat
   protectionOrderCourtIdentity : Nat
+  clerkCourtIdentity : Nat
+  clerkAttachedToProtectionOrderCourt : Prop
   complainantIdentity : Nat
   respondentIdentity : Nat
-  clerkIdentity : Nat
-  clerkCourtIdentity : Nat
-  clerkFacts : DVASection1ClerkOfCourtFacts
-  clerkAttachedToProtectionOrderCourt : Prop
-  complainantFiledAffidavit : Prop
-  affidavitInPrescribedForm : Prop
-  affidavitStatesFurtherWarrantRequiredForProtection : Prop
   existingWarrantIdentity : Nat
   existingWarrantProtectionOrderIdentity : Nat
   existingWarrantComplainantIdentity : Nat
   existingWarrantRespondentIdentity : Nat
-  existingWarrantStatus : DVASection8ExistingWarrantStatus
   furtherWarrantIdentity : Nat
   furtherWarrantRecipientIdentity : Nat
   furtherWarrantRespondentIdentity : Nat
   furtherWarrantProtectionOrderIdentity : Nat
-  furtherWarrantIssued : Prop
 
-def DVASection8FurtherWarrantCompliant
-    (f : DVASection8FurtherWarrantFacts) : Prop :=
-  f.complainantFiledAffidavit →
-    (f.clerkFacts.personIdentity = f.clerkIdentity ∧
-      DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
-      f.clerkCourtIdentity = f.protectionOrderCourtIdentity ∧
-      f.clerkAttachedToProtectionOrderCourt ∧
-      f.affidavitInPrescribedForm ∧
-      f.affidavitStatesFurtherWarrantRequiredForProtection ∧
-      f.existingWarrantProtectionOrderIdentity = f.protectionOrderIdentity ∧
-      f.existingWarrantComplainantIdentity = f.complainantIdentity ∧
-      f.existingWarrantRespondentIdentity = f.respondentIdentity ∧
-      f.furtherWarrantIdentity ≠ f.existingWarrantIdentity ∧
-      f.furtherWarrantRecipientIdentity = f.complainantIdentity ∧
-      f.furtherWarrantRespondentIdentity = f.respondentIdentity ∧
-      f.furtherWarrantProtectionOrderIdentity = f.protectionOrderIdentity ∧
-      f.furtherWarrantIssued)
+def DVASection8FurtherWarrantTrigger
+    (f : DVASection8FurtherWarrantIdentityFacts) : Prop :=
+  f.baseFacts.complainantAffidavitFiledInPrescribedForm ∧
+    f.baseFacts.affidavitStatesFurtherWarrantRequiredForProtection ∧
+    (f.baseFacts.existingWarrantExecutedAndCancelled ∨
+      f.baseFacts.existingWarrantLostOrDestroyed)
+
+def DVASection8FurtherWarrantIdentityCompliant
+    (f : DVASection8FurtherWarrantIdentityFacts) : Prop :=
+  DVASection8FurtherWarrantDutySatisfied f.baseFacts ∧
+    f.clerkCourtIdentity = f.protectionOrderCourtIdentity ∧
+    f.clerkAttachedToProtectionOrderCourt ∧
+    (DVASection8FurtherWarrantTrigger f →
+      (f.existingWarrantProtectionOrderIdentity =
+          f.protectionOrderIdentity ∧
+        f.existingWarrantComplainantIdentity = f.complainantIdentity ∧
+        f.existingWarrantRespondentIdentity = f.respondentIdentity ∧
+        f.furtherWarrantIdentity ≠ f.existingWarrantIdentity ∧
+        f.furtherWarrantRecipientIdentity = f.complainantIdentity ∧
+        f.furtherWarrantRespondentIdentity = f.respondentIdentity ∧
+        f.furtherWarrantProtectionOrderIdentity = f.protectionOrderIdentity ∧
+        f.baseFacts.furtherWarrantIssued))
 
 theorem dva_s8_3_affidavit_triggers_further_warrant_for_same_parties
-    (f : DVASection8FurtherWarrantFacts)
-    (h : DVASection8FurtherWarrantCompliant f)
-    (hAffidavit : f.complainantFiledAffidavit) :
+    (f : DVASection8FurtherWarrantIdentityFacts)
+    (h : DVASection8FurtherWarrantIdentityCompliant f)
+    (hTrigger : DVASection8FurtherWarrantTrigger f) :
     f.furtherWarrantIdentity ≠ f.existingWarrantIdentity ∧
       f.furtherWarrantRecipientIdentity = f.complainantIdentity ∧
       f.furtherWarrantRespondentIdentity = f.respondentIdentity ∧
       f.furtherWarrantProtectionOrderIdentity = f.protectionOrderIdentity ∧
-      f.furtherWarrantIssued := by
-  rcases h hAffidavit with
-    ⟨_, _, _, _, _, _, _, _, _, hDifferent, hRecipient, hRespondent, hOrder, hIssued⟩
+      f.baseFacts.furtherWarrantIssued := by
+  rcases h.2.2.2 hTrigger with
+    ⟨_, _, _, hDifferent, hRecipient, hRespondent, hOrder, hIssued⟩
   exact ⟨hDifferent,hRecipient,hRespondent,hOrder,hIssued⟩
 
 private def s8CourtFacts : DVASection1CourtFacts :=
@@ -238,45 +230,56 @@ private def s8ClerkFacts : DVASection1ClerkOfCourtFacts :=
     role := .clerk
     appointedUnderReferencedMagistratesCourtsActSection13 := True }
 
-private def s8FurtherWarrant : DVASection8FurtherWarrantFacts :=
-  { protectionOrderIdentity := 10
+private def s8FurtherWarrant : DVASection8FurtherWarrantIdentityFacts :=
+  { baseFacts :=
+      { clerkIdentity := 30
+        clerkFacts := s8ClerkFacts
+        complainantAffidavitFiledInPrescribedForm := True
+        affidavitStatesFurtherWarrantRequiredForProtection := True
+        existingWarrantExecutedAndCancelled := False
+        existingWarrantLostOrDestroyed := True
+        furtherWarrantIssued := True }
+    protectionOrderIdentity := 10
     protectionOrderCourtIdentity := 1
+    clerkCourtIdentity := 1
+    clerkAttachedToProtectionOrderCourt := True
     complainantIdentity := 2
     respondentIdentity := 3
-    clerkIdentity := 30
-    clerkCourtIdentity := 1
-    clerkFacts := s8ClerkFacts
-    clerkAttachedToProtectionOrderCourt := True
-    complainantFiledAffidavit := True
-    affidavitInPrescribedForm := True
-    affidavitStatesFurtherWarrantRequiredForProtection := True
     existingWarrantIdentity := 20
     existingWarrantProtectionOrderIdentity := 10
     existingWarrantComplainantIdentity := 2
     existingWarrantRespondentIdentity := 3
-    existingWarrantStatus := .lostOrDestroyed
     furtherWarrantIdentity := 21
     furtherWarrantRecipientIdentity := 2
     furtherWarrantRespondentIdentity := 3
-    furtherWarrantProtectionOrderIdentity := 10
-    furtherWarrantIssued := True }
+    furtherWarrantProtectionOrderIdentity := 10 }
 
-example : DVASection8FurtherWarrantCompliant s8FurtherWarrant := by
-  simp [DVASection8FurtherWarrantCompliant,
+example : DVASection8FurtherWarrantIdentityCompliant s8FurtherWarrant := by
+  simp [DVASection8FurtherWarrantIdentityCompliant,
+    DVASection8FurtherWarrantTrigger,
+    DVASection8FurtherWarrantDutySatisfied,
     DVASection1ClerkOfCourtQualifies,
     s8FurtherWarrant,s8ClerkFacts]
 
-example : ¬ DVASection8FurtherWarrantCompliant
+example : ¬ DVASection8FurtherWarrantIdentityCompliant
     { s8FurtherWarrant with
       furtherWarrantRespondentIdentity := 99 } := by
-  simp [DVASection8FurtherWarrantCompliant,
+  simp [DVASection8FurtherWarrantIdentityCompliant,
+    DVASection8FurtherWarrantTrigger,
+    DVASection8FurtherWarrantDutySatisfied,
     DVASection1ClerkOfCourtQualifies,
     s8FurtherWarrant,s8ClerkFacts]
 
-example : DVASection8FurtherWarrantCompliant
+example : DVASection8FurtherWarrantIdentityCompliant
     { s8FurtherWarrant with
-      complainantFiledAffidavit := False
-      furtherWarrantIssued := False } := by
-  simp [DVASection8FurtherWarrantCompliant]
+      baseFacts :=
+        { s8FurtherWarrant.baseFacts with
+          complainantAffidavitFiledInPrescribedForm := False
+          furtherWarrantIssued := False } } := by
+  simp [DVASection8FurtherWarrantIdentityCompliant,
+    DVASection8FurtherWarrantTrigger,
+    DVASection8FurtherWarrantDutySatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s8FurtherWarrant,s8ClerkFacts]
 
 end DomesticViolenceAct
