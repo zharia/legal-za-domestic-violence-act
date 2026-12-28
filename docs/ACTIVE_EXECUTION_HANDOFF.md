@@ -2154,3 +2154,8 @@ The opposed-hearing disputed-fact adjournment is now modelled. The complainant/r
 ## Current continuation — DVA section 6(2)(c)(i)–(ii)
 
 The discretionary adjournment and mandatory interim-order extension are now linked to the same opposed hearing, complainant, respondent and dispute-of-fact state. The extension model carries explicit hearing/party identities, and a theorem derives the extension under its existing trigger. Negative substituted-hearing and substituted-respondent regressions are included. Code head `372ebbed1f7c75dbfca96a7983b586dde1426086`; exact-head full CI [52371948327](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371948327) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section6-2-c-disputed-fact-hearing-lifecycle-2026-12-28.md`.
+
+
+## Current continuation — DVA section 6(3)(b)
+
+The residual cross-examination restriction now binds each initiation route to the requesting party: court own-accord has no requester, complainant request matches the complainant, and witness request matches the DVA domestic-relationship witness and same respondent. Existing external-statute opacity and safeguards are preserved. Code head `be70853bda98f28857e4b78dae985e0e0fb41ffd`; exact-head CI [52372345579](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52372345579) pending. Source: `source/dva-section6-3-b-cross-examination-initiator-identity-2026-12-28.md`.
