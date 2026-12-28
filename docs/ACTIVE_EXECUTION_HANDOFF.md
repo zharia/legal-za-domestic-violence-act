@@ -1,5 +1,10 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (section 4A(10) proof repair)
+
+The full run [52410190588](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410190588) compiled the s 4A(8) service module and reached s 4A(10), where two theorems selected one conjunction level too far. The action-kind theorem now projects the visit/entry condition; the execution theorem applies the final prescribed-manner implication directly. Corrected code head: `0ef21d6494b0c4eef9a4e031c02360f20a34ccab`; exact-head full CI pending.
+
+
 ## Continuation update — 29 December 2026 (section 4A(8)–(10))
 
 Run [52409989940](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409989940) compiled s 4A(7) successfully but failed at s 4A(8) due to a missing `by` before the electronic-contact proof decomposition. Corrected at `e8c63be606024c4b71a15203882f4ea08baf79b7`.
