@@ -2149,3 +2149,8 @@ The further-evidence model now binds the respondent identity carried by the evid
 ## Current continuation — DVA section 6(2)(c)(i)
 
 The opposed-hearing disputed-fact adjournment is now modelled. The complainant/respondent applicant alternatives are explicit and applicant identity is matched to the corresponding proceeding party. The court's discretion is preserved; where it adjourns, a new time/date, terms/conditions and opportunity to adduce further evidence are required. Positive and negative regressions are included. Code head `ca235a72bf4403c6514efae3c37f5a682775ea20`; exact-head full CI [52371456278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371456278) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section6-2-c-i-disputed-fact-adjournment-2026-12-28.md`.
+
+
+## Current continuation — DVA section 6(2)(c)(i)–(ii)
+
+The discretionary adjournment and mandatory interim-order extension are now linked to the same opposed hearing, complainant, respondent and dispute-of-fact state. The extension model carries explicit hearing/party identities, and a theorem derives the extension under its existing trigger. Negative substituted-hearing and substituted-respondent regressions are included. Code head `372ebbed1f7c75dbfca96a7983b586dde1426086`; exact-head CI [52371948327](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371948327) pending. Source: `source/dva-section6-2-c-disputed-fact-hearing-lifecycle-2026-12-28.md`.
