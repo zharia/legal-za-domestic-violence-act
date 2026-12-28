@@ -113,3 +113,8 @@ operative legal acceptance remain open pending exact-head CI and review.
 ## A5 consumer disposition update — 27 December 2026
 
 The older status text above predates the later document-specific links and should be read with this update. The identified statutory capture consumers in ss 4, 4A, 5 and 6 now use DvaCaptureEventEvidence / IsDvaCapture through their respective lifecycle wrappers. The s 5(3)(c), s 5(4)(c) and s 5(5)(b) triggers have separate order, no-interim service-return and anticipated-date notice links. The four-cluster implementation passed exact-head CI 51655691226; later s 5 links passed exact-head CI 51689552942, 51690043788 and 51689929455 respectively. The A5 model consumer layer is therefore implemented for the identified uses. U-082 remains open for the distinct external completeness/provenance/operability questions, and A3 still governs s 6A commencement. Do not treat those external questions as a reason to add a universal capture duty or to assume a live repository.
+
+
+## Act-only formalisation acceptance — 28 December 2026
+
+`DVAActOnly/Capture.lean` is integrated into `DomesticViolenceActCore` and the executable inventory. It requires a qualifying DVA integrated repository, actual document storage, and BOTH the manner and format provided for in DVA s 6A(3)(i) directives. Directive content remains opaque. Exact-head full CI [52192542592](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52192542592) passed at `fd38fcc291d58fa6ab4afb4949420040ab835d20`, including full DVA-only Lean build and executable inventory. This does not establish s 6A commencement or directive availability.
