@@ -102,7 +102,7 @@ def DVASection1DomesticViolenceEvidenceActorIdentity :
   | .spiritualAbuse facts => some facts.actorIdentity
   | .damageToProperty facts => some facts.actorIdentity
   | .elderAbuse facts => some facts.actorIdentity
-  | .coerciveBehaviour facts => some facts.actorIdentity
+  | .coerciveBehaviour _ => none
   | .controllingBehaviour facts => some facts.actorIdentity
   | .exposingChildToDomesticViolence facts => some facts.actorIdentity
   | .unauthorisedEntry facts => some facts.actorIdentity
@@ -113,6 +113,11 @@ def DVASection1DomesticViolenceEvidenceActorIdentity :
   | .economicAbuse _ => none
   | .intimidation _ => none
   | .harassment _ => none
+theorem dva_s1_coercive_behaviour_form_does_not_supply_actor_identity
+    (facts : DVASection1CoerciveBehaviourFacts) :
+    DVASection1DomesticViolenceEvidenceActorIdentity
+      (.coerciveBehaviour facts) = none := rfl
+
 
 def DVASection1DomesticViolenceEvidenceQualifies :
     DVASection1DomesticViolenceEvidence → Prop
