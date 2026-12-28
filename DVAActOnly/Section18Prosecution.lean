@@ -477,6 +477,10 @@ private def s18DppAuthorisationIdentityFixture :
     designationDPPIdentity := 0
     designationSeniorIdentity := 0 }
 
+private def s18DppAuthorisationIdentityMismatchFixture :
+    DVASection18AuthorisationIdentityLink :=
+  { s18DppAuthorisationIdentityFixture with dppIdentity := 4 }
+
 example : DVASection18DecisionPermittedBroad
     s18Section17ProtectedFixture .refuseToInstituteProsecution
     (some s18DppAuthorisationIdentityFixture) := by
@@ -486,5 +490,16 @@ example : DVASection18DecisionPermittedBroad
     s18Section17ProtectedFixture,s18NoAggravators,
     DVASection18AuthorisationValid,DVASection18AuthorisationIdentityLinkedValid,
     s18DppAuthorisationFixture,s18DppAuthorisationIdentityFixture]
+
+example : ¬ DVASection18DecisionPermittedBroad
+    s18Section17ProtectedFixture .refuseToInstituteProsecution
+    (some s18DppAuthorisationIdentityMismatchFixture) := by
+  simp [DVASection18DecisionPermittedBroad,
+    DVASection18ActionProhibited,
+    DVASection18ProtectedProsecutionQualifies,
+    s18Section17ProtectedFixture,s18NoAggravators,
+    DVASection18AuthorisationValid,DVASection18AuthorisationIdentityLinkedValid,
+    s18DppAuthorisationFixture,s18DppAuthorisationIdentityFixture,
+    s18DppAuthorisationIdentityMismatchFixture]
 
 end DomesticViolenceAct
