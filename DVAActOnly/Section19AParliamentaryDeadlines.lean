@@ -1,0 +1,154 @@
+import DVAActOnly.DirectorGeneral
+import DVAActOnly.Minister
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 19A: parliamentary submission deadlines and failure reports
+
+Section 19A was inserted by Act 14 of 2021, s 26, with effect from
+28 January 2022. The assent date is 28 January 2022; the 12-month submission
+period expires on 28 January 2023, and the failure-report deadline is the
+end of the following month, 28 February 2023.
+-/
+
+def dvaSection19AAssentDateYYYYMMDD : Nat := 20220128
+def dvaSection19A12MonthSubmissionDeadlineYYYYMMDD : Nat := 20230128
+def dvaSection19AFailureReportDeadlineYYYYMMDD : Nat := 20230228
+
+inductive DVASection19AInstrumentKind
+  | directivesUnder18AOr18B
+  | regulationsUnder19
+  deriving DecidableEq, Repr
+
+structure DVASection19AParliamentarySubmissionFacts where
+  instrumentKind : DVASection19AInstrumentKind
+  submissionDateYYYYMMDD : Option Nat
+  failureReportDateYYYYMMDD : Option Nat
+  failureReportSubmittedToParliament : Prop
+  failureReportIncludesReasons : Prop
+  failureReportMadeByStatutoryAuthority : Prop
+  subsequentReportsAtParliamentDeterminedIntervals : Prop
+  instrumentFinalisedAfterLateSubmission : Prop
+  instrumentValid : Prop
+
+def DVASection19AFailureToSubmitWithin12Months
+    (f : DVASection19AParliamentarySubmissionFacts) : Prop :=
+  match f.submissionDateYYYYMMDD with
+  | none => True
+  | some date => date > dvaSection19A12MonthSubmissionDeadlineYYYYMMDD
+
+def DVASection19AFailureReportCompliant
+    (f : DVASection19AParliamentarySubmissionFacts) : Prop :=
+  DVASection19AFailureToSubmitWithin12Months f →
+    (∃ reportDate,
+      f.failureReportDateYYYYMMDD = some reportDate ∧
+      reportDate ≤ dvaSection19AFailureReportDeadlineYYYYMMDD ∧
+      f.failureReportSubmittedToParliament ∧
+      f.failureReportIncludesReasons ∧
+      f.failureReportMadeByStatutoryAuthority ∧
+      f.subsequentReportsAtParliamentDeterminedIntervals)
+
+def DVASection19ALateSubmissionValidityPreserved
+    (f : DVASection19AParliamentarySubmissionFacts) : Prop :=
+  (DVASection19AFailureToSubmitWithin12Months f ∧
+    f.submissionDateYYYYMMDD.isSome ∧
+    f.instrumentFinalisedAfterLateSubmission) →
+      f.instrumentValid
+
+theorem dva_s19a_failure_to_submit_requires_report_and_reasons
+    (f : DVASection19AParliamentarySubmissionFacts)
+    (h : DVASection19AFailureReportCompliant f)
+    (hFailure : DVASection19AFailureToSubmitWithin12Months f) :
+    ∃ reportDate,
+      f.failureReportDateYYYYMMDD = some reportDate ∧
+      reportDate ≤ dvaSection19AFailureReportDeadlineYYYYMMDD ∧
+      f.failureReportSubmittedToParliament ∧
+      f.failureReportIncludesReasons ∧
+      f.failureReportMadeByStatutoryAuthority ∧
+      f.subsequentReportsAtParliamentDeterminedIntervals :=
+  h hFailure
+
+theorem dva_s19a_late_submission_does_not_invalidate_late_issued_or_made_instrument
+    (f : DVASection19AParliamentarySubmissionFacts)
+    (h : DVASection19ALateSubmissionValidityPreserved f)
+    (hFailure : DVASection19AFailureToSubmitWithin12Months f)
+    (hSubmitted : f.submissionDateYYYYMMDD.isSome)
+    (hFinalised : f.instrumentFinalisedAfterLateSubmission) :
+    f.instrumentValid :=
+  h ⟨hFailure,hSubmitted,hFinalised⟩
+
+private def s19ADirectivesOnTime : DVASection19AParliamentarySubmissionFacts :=
+  { instrumentKind := .directivesUnder18AOr18B
+    submissionDateYYYYMMDD := some 20230128
+    failureReportDateYYYYMMDD := none
+    failureReportSubmittedToParliament := False
+    failureReportIncludesReasons := False
+    failureReportMadeByStatutoryAuthority := False
+    subsequentReportsAtParliamentDeterminedIntervals := False
+    instrumentFinalisedAfterLateSubmission := False
+    instrumentValid := True }
+
+private def s19ALateDirectives : DVASection19AParliamentarySubmissionFacts :=
+  { instrumentKind := .directivesUnder18AOr18B
+    submissionDateYYYYMMDD := some 20230210
+    failureReportDateYYYYMMDD := some 20230228
+    failureReportSubmittedToParliament := True
+    failureReportIncludesReasons := True
+    failureReportMadeByStatutoryAuthority := True
+    subsequentReportsAtParliamentDeterminedIntervals := True
+    instrumentFinalisedAfterLateSubmission := True
+    instrumentValid := True }
+
+private def s19ALateRegulations : DVASection19AParliamentarySubmissionFacts :=
+  { instrumentKind := .regulationsUnder19
+    submissionDateYYYYMMDD := some 20230301
+    failureReportDateYYYYMMDD := some 20230228
+    failureReportSubmittedToParliament := True
+    failureReportIncludesReasons := True
+    failureReportMadeByStatutoryAuthority := True
+    subsequentReportsAtParliamentDeterminedIntervals := True
+    instrumentFinalisedAfterLateSubmission := True
+    instrumentValid := True }
+
+example : ¬ DVASection19AFailureToSubmitWithin12Months s19ADirectivesOnTime := by
+  simp [DVASection19AFailureToSubmitWithin12Months,
+    s19ADirectivesOnTime,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD]
+
+example : DVASection19AFailureReportCompliant s19ALateDirectives := by
+  simp [DVASection19AFailureReportCompliant,
+    DVASection19AFailureToSubmitWithin12Months,
+    s19ALateDirectives,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD,
+    dvaSection19AFailureReportDeadlineYYYYMMDD]
+
+example : DVASection19AFailureReportCompliant s19ALateRegulations := by
+  simp [DVASection19AFailureReportCompliant,
+    DVASection19AFailureToSubmitWithin12Months,
+    s19ALateRegulations,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD,
+    dvaSection19AFailureReportDeadlineYYYYMMDD]
+
+example : ¬ DVASection19AFailureReportCompliant
+    { s19ALateDirectives with failureReportIncludesReasons := False } := by
+  simp [DVASection19AFailureReportCompliant,
+    DVASection19AFailureToSubmitWithin12Months,
+    s19ALateDirectives,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD,
+    dvaSection19AFailureReportDeadlineYYYYMMDD]
+
+example : ¬ DVASection19AFailureReportCompliant
+    { s19ALateDirectives with failureReportDateYYYYMMDD := some 20230301 } := by
+  simp [DVASection19AFailureReportCompliant,
+    DVASection19AFailureToSubmitWithin12Months,
+    s19ALateDirectives,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD,
+    dvaSection19AFailureReportDeadlineYYYYMMDD]
+
+example : DVASection19ALateSubmissionValidityPreserved s19ALateDirectives := by
+  simp [DVASection19ALateSubmissionValidityPreserved,
+    DVASection19AFailureToSubmitWithin12Months,
+    s19ALateDirectives,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD]
+
+example : DVASection19ALateSubmissionValidityPreserved s19ALateRegulations := by
+  simp [DVASection19ALateSubmissionValidityPreserved,
+    DVASection19AFailureToSubmitWithin12Months,
+    s19ALateRegulations,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD]
+
+end DomesticViolenceAct
