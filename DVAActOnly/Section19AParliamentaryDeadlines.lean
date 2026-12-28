@@ -149,12 +149,14 @@ example : ¬ DVASection19AFailureToSubmitWithin12Months s19ADirectivesOnTime := 
 example : DVASection19AFailureReportCompliant s19ALateDirectives := by
   simp [DVASection19AFailureReportCompliant,
     DVASection19AFailureToSubmitWithin12Months,
+    DVASection19ASubmissionDeadlineApplies,
     s19ALateDirectives,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD,
     dvaSection19AFailureReportDeadlineYYYYMMDD]
 
 example : DVASection19AFailureReportCompliant s19ALateRegulations := by
   simp [DVASection19AFailureReportCompliant,
     DVASection19AFailureToSubmitWithin12Months,
+    DVASection19ASubmissionDeadlineApplies,
     s19ALateRegulations,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD,
     dvaSection19AFailureReportDeadlineYYYYMMDD]
 
@@ -162,6 +164,7 @@ example : ¬ DVASection19AFailureReportCompliant
     { s19ALateDirectives with failureReportIncludesReasons := False } := by
   simp [DVASection19AFailureReportCompliant,
     DVASection19AFailureToSubmitWithin12Months,
+    DVASection19ASubmissionDeadlineApplies,
     s19ALateDirectives,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD,
     dvaSection19AFailureReportDeadlineYYYYMMDD]
 
@@ -169,6 +172,7 @@ example : ¬ DVASection19AFailureReportCompliant
     { s19ALateDirectives with failureReportDateYYYYMMDD := some 20230301 } := by
   simp [DVASection19AFailureReportCompliant,
     DVASection19AFailureToSubmitWithin12Months,
+    DVASection19ASubmissionDeadlineApplies,
     s19ALateDirectives,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD,
     dvaSection19AFailureReportDeadlineYYYYMMDD]
 
