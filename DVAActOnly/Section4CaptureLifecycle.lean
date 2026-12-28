@@ -108,4 +108,201 @@ theorem dva_s4_7_a_document_identities_are_disjoint
   rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hNodup⟩
   exact hNodup
 
+
+private def s4CaptureRelationship
+    (person respondent : Nat) : DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := person
+    respondentIdentity := respondent
+    route := .familyConsanguinityAffinityOrAdoption
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := True
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+private def s4CaptureDomesticViolence
+    (person : Nat) : DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := person
+    form := .physicalAbuse
+    evidence := .physicalAbuse {
+      complainantIdentity := person
+      mechanism := .physicalViolence
+      directedAtComplainant := True
+      substanceClass := none
+      substanceAdministrationWithoutConsent := False } }
+
+private def s4CaptureComplainantEvidence : DVASection1ComplainantEvidence :=
+  .childInCare {
+    childIdentity := 90
+    childAgeInYears := 12
+    primaryComplainantFacts := {
+      personIdentity := 10
+      respondentIdentity := 20
+      isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+      domesticRelationshipEvidence := s4CaptureRelationship 10 20
+      domesticViolenceFacts := s4CaptureDomesticViolence 10 }
+    childInCareOfPrimaryComplainant := True }
+
+private def s4CaptureLodgementLink :
+    DVASection4ApplicationLodgementDefinitionLinkFacts :=
+  { applicationFacts := {
+      applicantIdentity := 90
+      complainantEvidence := s4CaptureComplainantEvidence
+      applicationMade := True
+      applicationMadeExParte := True
+      prescribedFormAndMannerRequirementSatisfied := True }
+    lodgementFacts := {
+      route := .electronically
+      clerkIdentity := 50
+      clerkFacts := none
+      applicationUrgent := True
+      outsideOrdinaryCourtHours := True
+      notAnOrdinaryCourtDay := False
+      submissionConsistentWithAnyCourtDirection := True }
+    jurisdictionFacts := {
+      jurisdictionDateYYYYMMDD := 20230414
+      courtFacts := {
+        courtIdentity := 70
+        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+        familyCourtEstablishedInTermsOfAnActOfParliament := False
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      connectingBasisMatchesCourtArea := fun basis =>
+        basis = .complainantTemporaryResidence }
+    applicationIdentity := 100
+    lodgementApplicationIdentity := 100
+    applicationDateYYYYMMDD := 20230414
+    destinationCourtIdentity := 70
+    clerkCourtIdentity := 70
+    electronicAddressCourtIdentity := 70
+    directSubmissionCourtIdentity := 70 }
+
+private def s4CaptureConsumerFixture
+    (kind : DVASection1CaptureConsumerKind) (identity : Nat)
+    (repositoryIdentity : Nat := 10) :
+    DVASection1CaptureConsumerFacts :=
+  { consumerKind := kind
+    documentIdentity := identity
+    capturingClerkIdentity := 50
+    clerkFacts := {
+      personIdentity := 50
+      role := .clerk
+      appointedUnderReferencedMagistratesCourtsActSection13 := True }
+    captureFacts := {
+      documentIdentity := identity
+      repositoryFacts := {
+        repositoryIdentity := repositoryIdentity
+        establishedInTermsOfDVASection6A := True
+        establishedForDomesticViolenceProtectionOrders := True }
+      storedRepositoryIdentity := repositoryIdentity
+      documentStoredInRepository := True
+      mannerProvidedForInDVASection6A3iDirective := True
+      formatProvidedForInDVASection6A3iDirective := True } }
+
+private def s4CaptureLifecycleFixture :
+    DVASection4CaptureLifecycleFacts :=
+  { lodgementLink := s4CaptureLodgementLink
+    captureClerkIdentity := 50
+    applicationCapture :=
+      s4CaptureConsumerFixture .section4Application 100
+    supportingAffidavits := [{
+      applicationIdentity := 100
+      affidavitIdentity := 201
+      affiantIdentity := 301
+      affiantHasKnowledgeOfMatter := True
+      affidavitAccompaniesApplication := True }]
+    supportingAffidavitCaptures :=
+      [s4CaptureConsumerFixture .section4SupportingAffidavit 201]
+    otherPrescribedInformationIdentities := [401]
+    otherPrescribedInformationCaptures :=
+      [s4CaptureConsumerFixture .section4OtherPrescribedInformation 401]
+    prescribedInformationInventoryComplete := True }
+
+example : DVASection4CaptureLifecycleCompliant
+    s4CaptureLifecycleFixture := by
+  simp [DVASection4CaptureLifecycleCompliant,
+    DVASection4CaptureUsesSameClerkAndRepository,
+    DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection4SupportingAffidavitMayAccompany,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    s4CaptureLifecycleFixture,s4CaptureConsumerFixture,
+    s4CaptureLodgementLink,s4CaptureComplainantEvidence,
+    s4CaptureRelationship,s4CaptureDomesticViolence]
+
+example : ¬ DVASection4CaptureLifecycleCompliant
+    { s4CaptureLifecycleFixture with
+      otherPrescribedInformationIdentities := [100]
+      otherPrescribedInformationCaptures :=
+        [s4CaptureConsumerFixture .section4OtherPrescribedInformation 100] } := by
+  simp [DVASection4CaptureLifecycleCompliant,
+    DVASection4CaptureUsesSameClerkAndRepository,
+    DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection4SupportingAffidavitMayAccompany,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    s4CaptureLifecycleFixture,s4CaptureConsumerFixture,
+    s4CaptureLodgementLink,s4CaptureComplainantEvidence,
+    s4CaptureRelationship,s4CaptureDomesticViolence]
+
+example : ¬ DVASection4CaptureLifecycleCompliant
+    { s4CaptureLifecycleFixture with
+      supportingAffidavitCaptures :=
+        [s4CaptureConsumerFixture .section4SupportingAffidavit 201 11] } := by
+  simp [DVASection4CaptureLifecycleCompliant,
+    DVASection4CaptureUsesSameClerkAndRepository,
+    DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection4SupportingAffidavitMayAccompany,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    s4CaptureLifecycleFixture,s4CaptureConsumerFixture,
+    s4CaptureLodgementLink,s4CaptureComplainantEvidence,
+    s4CaptureRelationship,s4CaptureDomesticViolence]
+
 end DomesticViolenceAct
