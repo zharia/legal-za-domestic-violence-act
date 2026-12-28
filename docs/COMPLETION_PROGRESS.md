@@ -10869,4 +10869,4 @@ Source: `source/dva-section5-9-interim-order-duration-2026-12-28.md`. Initial CI
 
 Added `DVASection6FinalOrderCaptureLifecycleCompliant` in `DVAActOnly/Section6CaptureLifecycle.lean`, integrated into `DomesticViolenceActCore.lean`. The lifecycle composes s 6(5) service, s 6(6)(a) immediate forwarding and s 6(6)(b) capture of all four statutory document categories. It binds the same final order and warrant across service, forwarding and capture; requires forwarding to the complainant-chosen police station; and binds all captures to one DVA-defined clerk and one DVA-qualified repository. The existing DVA service-actor alternatives remain unchanged.
 
-Source: `source/dva-section6-5-6-final-order-service-capture-lifecycle-2026-12-28.md`. Exact-head full CI [52367258023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367258023) queued; **not yet accepted**.
+Source: `source/dva-section6-5-6-final-order-service-capture-lifecycle-2026-12-28.md`. Exact-head full CI [52367258023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367258023) passed all gates, including executable model inventory. **Accepted.**
