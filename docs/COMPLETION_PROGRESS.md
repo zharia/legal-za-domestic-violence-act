@@ -10978,3 +10978,10 @@ Source: `source/dva-section1-member-of-saps-section8-consumer-link-2026-12-28.md
 Added `DVAActOnly/Section18BFunctionaryConsumer.lean` and integrated it into the Act-only core. The s 18B(3) functionary branch consumes the DVA seven-route section 1 functionary definition. The health-care-personnel route explicitly retains both cumulative DVA conditions: opaque external-definition qualification and DVA s 18B directive designation. The "any other person" branch remains distinct and does not inherit functionary-only conditions. Positive and negative regressions cover same-actor discipline, wrong identity, missing designation and the other-person route.
 
 Source: `source/dva-section1-health-care-personnel-section18b-consumer-link-2026-12-28.md`. Module commit `be900e9ed593f8d30b9bc7428b2d911b20a8e148`; theorem refinement `caae26f57cf7f53706895ca6ca2ed989dfd2d4c9`; core integration `036a23716a77fffe0fde71052b9110b6ee230935`; exact-head full CI pending. **Not yet accepted.**
+
+
+## DVA section 1 Director-General → s 18A / s 19A reporting authority — 28 December 2026
+
+Added `DVASection19ADirectorGeneralConsumer.lean` and integrated it into the Act-only core. The s 19A failure-report authority for s 18A directives is now joined to the DVA-defined Director-General office already used by s 18A. The separately named responsible Directors-General under s 18B remain distinct and are not conflated with the section 1 defined office. No incumbent identity or external appointment law is imported. Positive late-submission and negative wrong-authority regressions are included.
+
+Source: `source/dva-section1-director-general-s18a-s19a-consumer-link-2026-12-28.md`. Module commit `933e0123afb21f03551410253c4f42435c9df99b`; core integration `b80c2171d9efebba522c7e46fa155897b5f04e4f`; exact-head full CI pending. **Not yet accepted.**
