@@ -1887,3 +1887,14 @@ Regulation 31 Form 39 now explicitly models both parties' ID/DOB, original-order
 
 
 **Accepted:** Regulation 30 Form 38 field-level model passed exact-head full CI `51938122180` at `54ab065fcbd46675bd9f0222f10300af45ce97e4`. Regulation 31 Form 39 party/order particulars passed exact-head full CI `51938337876` at `24ef7965edf37dce6494ff0c85127b04fc2a34e5`. Next increment: Form 40 / Regulation 32 return-of-service field-level and source-provenance reconciliation; preserve conditional route semantics and do not conflate transmission attempt with successful delivery.
+
+
+## Current DVA-only execution handoff — 28 December 2026
+
+**Accepted exact head:** 05c46f730b6340fd5121e08c818af5b619bc6f89; full CI run [52206775596](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52206775596) passed.
+
+The latest increment completed the typed section 1 chain for “disclose by means of an electronic communications service”, electronic communication, and the electronic-communication branch of harassment. The direct-send route has no storage-capability condition; storage and link routes require at least one of view/copy/download. Link evidence binds the stored communication identity. All routes require a qualifying DVA electronic communications service. Electronic communication and harassment consumer records preserve communication identity continuity.
+
+**Do not erase this distinction:** the service definition uses “electronic communication network” (singular), while the disclosure definition uses “electronic communications network” (plural), separately defined in s 1. The model carries identity tokens between those references but does not assert synonymy. No Electronic Communications Act content is imported. This is a remaining DVA-text interpretation/audit item.
+
+**Next:** inspect the complete DVA-only consumer chain for the plural “electronic communications network” definition, then resolve only what the DVA text itself supports. Continue section 1 in enacted order; keep all external statutes, regulations, forms, directives and other instruments excluded.
