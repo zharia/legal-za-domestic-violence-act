@@ -51,8 +51,6 @@ theorem dva_s4a_6_issued_notice_requires_both_reasonable_grounds_after_considera
 substituted after the court has considered the original application. -/
 example (consideration : DVASection4ACourtConsiderationFacts)
     (threshold : DVASection4AJointResidenceNoticeThresholdFacts)
-    (hConsideration : DVASection4ACourtConsiderationCompliant consideration)
-    (hThreshold : DVASection4AJointResidenceNoticeThresholdLinked threshold)
     (hDifferent :
       threshold.applicationLink ≠
         consideration.applicationWindow.residenceApplication) :
@@ -60,6 +58,6 @@ example (consideration : DVASection4ACourtConsiderationFacts)
       { considerationFacts := consideration
         noticeThresholdFacts := threshold } := by
   intro h
-  exact h.2.2.1 hDifferent
+  exact hDifferent h.2.2.1
 
 end DomesticViolenceAct
