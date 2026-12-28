@@ -39,4 +39,4 @@ Exact-head full CI [52217572453](https://github.com/zharia/legal-za-domestic-vio
 
 ## A5 result
 
-The s 5(1A) child consumer now preserves both statutory investigator routes, the same child, the same court and the separate external qualifications as opaque references. The child A5 row remains partial because s 7(5)(c), s 7(6), s 18B child-topic references and the remaining section 1 uses still require audit.
+The s 5(1A) child consumer now preserves both statutory investigator routes, the same child, the same court and the separate external qualifications as opaque references. The child A5 row remains partial because s 7(5)(c) and s 7(6) are now separately modelled, but the s 1 complainant/child-in-care and parental-responsibility routes, s 18B child-topic references and remaining section 1 uses still require audit.
