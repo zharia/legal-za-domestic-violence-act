@@ -192,6 +192,29 @@ theorem act_only_core_s1_disclosure_route_inventory :
     dvaSection1DisclosureRouteKinds.length = 3 :=
   dva_s1_disclosure_has_three_statutory_routes
 
+theorem act_only_core_s1_disclosure_storage_requires_DVA_network
+    (f : DVASection1DisclosureFacts)
+    (h : DVASection1DisclosureQualifies f)
+    (hRoute : ∃ networkFacts canBeViewed canBeCopied canBeDownloaded,
+      f.route = .storedOnNetwork networkFacts canBeViewed canBeCopied canBeDownloaded) :
+    ∃ networkFacts canBeViewed canBeCopied canBeDownloaded,
+      DVASection1ElectronicCommunicationsNetworkQualifies networkFacts ∧
+      DVASection1DisclosureCapability canBeViewed canBeCopied canBeDownloaded :=
+  dva_s1_disclosure_storage_requires_qualifying_network_and_access_capability f h hRoute
+
+theorem act_only_core_s1_disclosure_link_requires_DVA_network_and_same_communication
+    (f : DVASection1DisclosureFacts)
+    (h : DVASection1DisclosureQualifies f)
+    (hRoute : ∃ recipientIdentity linkIdentity action storedCommunicationIdentity
+      storedNetworkFacts canBeViewed canBeCopied canBeDownloaded,
+      f.route = .linkToStoredCommunication recipientIdentity linkIdentity action
+        storedCommunicationIdentity storedNetworkFacts canBeViewed canBeCopied canBeDownloaded) :
+    ∃ storedCommunicationIdentity storedNetworkFacts canBeViewed canBeCopied canBeDownloaded,
+      storedCommunicationIdentity = f.communicationIdentity ∧
+      DVASection1ElectronicCommunicationsNetworkQualifies storedNetworkFacts ∧
+      DVASection1DisclosureCapability canBeViewed canBeCopied canBeDownloaded :=
+  dva_s1_disclosure_link_requires_same_communication_and_qualifying_network f h hRoute
+
 theorem act_only_core_s1_director_general_office :
     dvaSection1DirectorGeneralOffice =
       .justiceAndConstitutionalDevelopment :=
