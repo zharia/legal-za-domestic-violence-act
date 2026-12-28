@@ -4495,6 +4495,6 @@ The prior local-fixture correction passed exact-head CI [52368780754](https://gi
 - [x] Preserve court discretion not to adjourn.
 - [x] Require any adjournment to specify time/date and terms/conditions and afford further-evidence opportunity.
 - [x] Add positive and negative regressions.
-- [ ] Exact-head full CI acceptance, including executable model inventory.
+- [x] Exact-head full CI acceptance, including executable model inventory.
 
-Code commit `ca235a72bf4403c6514efae3c37f5a682775ea20`; CI [52371456278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371456278) pending. Source: `source/dva-section6-2-c-i-disputed-fact-adjournment-2026-12-28.md`.
+Code commit `ca235a72bf4403c6514efae3c37f5a682775ea20`; exact-head CI [52371456278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371456278) passed. Source: `source/dva-section6-2-c-i-disputed-fact-adjournment-2026-12-28.md`.
