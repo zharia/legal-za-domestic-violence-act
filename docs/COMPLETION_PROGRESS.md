@@ -10287,3 +10287,8 @@ Added and integrated `DVAActOnly/PeaceOfficer.lean`. The DVA's retained definiti
 ## DVA s 1(1) capture — integrated and CI-accepted — 28 December 2026
 
 Added `DVAActOnly/Capture.lean`. It models the definition as document storage in a qualifying DVA integrated electronic repository, requiring both the manner AND format provided for in directives contemplated by DVA s 6A(3)(i). The manner/format directives remain opaque; no directive content is imported. The model reuses the DVA's own integrated-repository facts. Exact-head full CI [52192542592](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52192542592) passed at `fd38fcc291d58fa6ab4afb4949420040ab835d20`. The s 6A commencement exception and directive availability remain separate; this formalisation does not assert that the repository or directives are operational.
+
+
+## DVA s 1(1) care giver — accepted with functionary/s 2A integration — 28 December 2026
+
+The DVA-only model preserves the strict age threshold (older than 18), the child/person-with-disability/older-person recipient classes, and the alternative daily-needs responsibility OR substantial-contact routes. Recipient identity is bound to the DVA qualification evidence. The functionary branch and s 2A reporting helper now consume the typed care-giver record and reject person-identity mismatch. Exact-head full CI [52193812557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52193812557) passed at `8530ceb03aefb0284bdda952318436147ef74632`.
