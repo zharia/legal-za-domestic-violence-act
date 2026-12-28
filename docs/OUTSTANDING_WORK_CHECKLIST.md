@@ -4150,6 +4150,10 @@ New Act-only consumer link: DVA s 1(1) “Minister” → s 2A(1), via `DVASecti
 
 Next: source-check remaining Minister uses in DVA ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2), excluding any external tariff/instrument content. Then continue the 52-term audit in enacted order.
 
+## A5 clerk — section 18A statutory consumer link — 28 December 2026
+
+Added s 18A(1), (3) to the clerk definition consumer audit. The existing Act-only module binds directive compliance and adequate disciplinary coverage to every DVA-defined clerk; actual directives and disciplinary rules remain excluded. Source: `source/dva-section1-clerk-in-scope-consumer-audit-2026-12-28.md`. Existing exact-head code CI [52227331310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227331310) passed; documentation CI pending.
+
 ## A5 child — section 19(1)(c) beneficiary tranche — 28 December 2026
 
 Linked the DVA child beneficiary in the s 19(1)(c) legal-aid regulation-making subject to the DVA s 1 under-18 definition. External Legal Aid rules and all regulations remain excluded. Source: `source/dva-section19-regulations-2026-12-28.md`. Exact-head full CI pending.
