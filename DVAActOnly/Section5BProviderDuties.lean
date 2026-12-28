@@ -225,7 +225,12 @@ example :
         directionReferenceNumberIncluded := True
         issuingCourtAddressIncluded := True } := by
   simp [DVASection5BRespondentNotificationFailure,
-    DVASection5BRespondentNotificationDutySatisfied]
+    DVASection5BRespondentNotificationDutySatisfied,
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
+    s5bRespondentNotificationCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 
 example :
@@ -270,7 +275,12 @@ example :
         informationProvidedToRespondent := True
         directionReferenceNumberIncluded := True
         issuingCourtAddressIncluded := True } := by
-  simp [DVASection5BRespondentNotificationDutySatisfied]
+  simp [DVASection5BRespondentNotificationDutySatisfied,
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
+    s5bRespondentNotificationCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 
 example :
