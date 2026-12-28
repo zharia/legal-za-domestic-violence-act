@@ -14,6 +14,7 @@ import DVAActOnly.Offences
 import DVAActOnly.ReportingProtection
 import DVAActOnly.Section18ADirectives
 import DVAActOnly.Section18BDirectives
+import DVAActOnly.Section19Regulations
 import DVAActOnly.Relationships
 import DVAActOnly.RespondentAttribution
 import DVAActOnly.RespondentParentChildRelationshipLink
@@ -1952,5 +1953,42 @@ theorem act_only_core_s18a_submission_precedes_effect_and_provides_discipline
       f.directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance :=
   dva_s18a_submission_must_precede_effect_and_include_disciplinary_provision
     f h hCommencement hEvent
+
+
+theorem act_only_core_s19_regulation_requires_DVA_minister
+    (f : DVASection19RegulationFacts)
+    (h : DVASection19RegulationCompliant f)
+    (hMade : f.regulationMade) :
+    DVASection1MinisterQualifies f.ministerFacts :=
+  dva_s19_regulation_must_be_made_by_DVA_defined_minister f h hMade
+
+theorem act_only_core_s19_expenditure_requires_finance_consultation
+    (f : DVASection19RegulationFacts)
+    (h : DVASection19RegulationCompliant f)
+    (hMade : f.regulationMade)
+    (hExpenditure : f.regulationMayResultInStateExpenditure) :
+    f.consultedCabinetMemberResponsibleForFinance :=
+  dva_s19_expenditure_regulation_requires_finance_consultation
+    f h hMade hExpenditure
+
+theorem act_only_core_s19_publication_requires_prior_parliament_submission
+    (f : DVASection19RegulationFacts)
+    (h : DVASection19RegulationCompliant f)
+    (hMade : f.regulationMade)
+    (hPublished : f.regulationPublishedInGazette) :
+    f.submittedToParliamentBeforeGazettePublication :=
+  dva_s19_publication_requires_prior_parliament_submission
+    f h hMade hPublished
+
+theorem act_only_core_s19_offence_penalty_is_statutory
+    (f : DVASection19RegulationFacts)
+    (h : DVASection19RegulationCompliant f)
+    (hMade : f.regulationMade)
+    (hOffence : f.offenceProvisionIncluded) :
+    ∃ penalty,
+      f.offencePenalty = some penalty ∧
+      DVASection19RegulationPenaltyCompliant penalty :=
+  dva_s19_offence_penalty_is_fine_or_imprisonment_up_to_one_year
+    f h hMade hOffence
 
 end DomesticViolenceAct
