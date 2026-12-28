@@ -57,9 +57,6 @@ theorem dva_s2a1_designation_binds_same_designated_functionary
     f.designatedFunctionaryFacts.personIdentity = f.designatedPersonIdentity ∧
     f.designatedFunctionaryFacts.route =
       .additionalPersonDesignatedUnderSection2A1 ∧
-    f.designatedFunctionaryFacts.personIdentity = f.designatedPersonIdentity ∧
-    f.designatedFunctionaryFacts.route =
-      .additionalPersonDesignatedUnderSection2A1 ∧
     f.designatedFunctionaryFacts.section2A1Designation =
       some f.designationFacts ∧
     DVASection1FunctionaryDetailedQualifies f.designatedFunctionaryFacts :=
