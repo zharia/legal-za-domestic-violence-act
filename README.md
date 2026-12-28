@@ -32,6 +32,16 @@ Added `DVAActOnly/Section4Applications.lean`. Section 4(3) models the functionar
 
 Exact-head full CI [52217169903](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52217169903) passed at code head `0e4ce947798db8012212a5af6002e004b0d4537e`. The care-giver consumer path is closed. The child consumer audit remains partial; s 5(1A) remains outstanding.
 
+### A5 accepted increment — complainant and parent/parental-responsibility child routes
+
+The section 1 complainant definition now has a direct route binding the same person across DVA domestic-relationship and typed domestic-violence evidence, including the statutory subjected/allegedly-subjected condition. Its child-in-care extension requires an under-18 child in the care of a qualifying primary complainant, without inventing separate domestic-relationship or domestic-violence evidence for the child.
+
+The parent/parental-responsibility domestic-relationship route now binds the same DVA child identity for both parties, with each party's parental link represented as evidence. It is composed with the respondent definition. The respondent/complainant link binds the same primary complainant, respondent and relationship evidence, including the child-in-care route.
+
+Exact-head full CI [52219483645](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52219483645) passed at code head `389c5f9eeb421f7fa2ba8f3551fc5b661f358e9b`.
+
+Child A5 remains partial for s 18B child-topic class references and any further consumers identified by the source-first audit.
+
 ### A5 child-consumer tranche — sections 4, 5(1A) and 7
 
 The section 1 child definition is now composed with the s 4(3)(b)(i) best-interests consent exception and s 4(4) independent child/person-on-behalf application routes; both s 5(1A) investigation routes; and s 7(5)(c) child address protection and s 7(6) child-contact discretion.
