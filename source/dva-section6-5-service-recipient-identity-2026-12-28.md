@@ -19,7 +19,7 @@ The s 6(5)–(6) lifecycle retains the same final-order and warrant identities a
 
 ## Verification
 
-Code heads: `914aa2edccf6097ed89a65770e8d1a66d4ec6afc` (service predicate identity conditions) and `b00190c66487126b2a73cd18f800a5ed9349aaaf` (capture/effect lifecycle fixture and respondent binding). Exact-head full CI [52373415213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373415213) queued; acceptance is pending all gates, including executable model inventory.
+Code heads: `914aa2edccf6097ed89a65770e8d1a66d4ec6afc` (service predicate identity conditions), `b00190c66487126b2a73cd18f800a5ed9349aaaf` (capture/effect lifecycle fixture and respondent binding), and `c2dd370c91867f61fdeb912b54b5c92a26d659d0` (corrected service theorem projections and completed all service fixtures). Initial exact-head CI [52373350579](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373350579) and [52373415213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373415213) exposed theorem projection and fixture omissions; both were corrected. Exact-head full CI [52373712091](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373712091) queued; acceptance is pending all gates, including executable model inventory.
 
 ## Scope boundary
 
