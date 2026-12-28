@@ -534,4 +534,80 @@ example : DVASection6FinalProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
+example : DVASection6Section5_3NoShowDutySatisfied
+    { route := .respondentAppearsComplainantAbsent
+      interimProtectionOrderInForce := True
+      interimProtectionOrderExtended := True
+      returnDateExtended := True
+      complainantNotifiedOfExtendedDate := True
+      respondentNotifiedOfExtendedDate := False
+      notificationInPrescribedFormAndManner := True } := by
+  simp [DVASection6Section5_3NoShowDutySatisfied]
+
+example : DVASection6Section5_3NoShowDutySatisfied
+    { route := .bothAbsent
+      interimProtectionOrderInForce := True
+      interimProtectionOrderExtended := True
+      returnDateExtended := True
+      complainantNotifiedOfExtendedDate := True
+      respondentNotifiedOfExtendedDate := True
+      notificationInPrescribedFormAndManner := True } := by
+  simp [DVASection6Section5_3NoShowDutySatisfied]
+
+example : ¬ DVASection6Section5_3NoShowDutySatisfied
+    { route := .bothAbsent
+      interimProtectionOrderInForce := True
+      interimProtectionOrderExtended := True
+      returnDateExtended := True
+      complainantNotifiedOfExtendedDate := True
+      respondentNotifiedOfExtendedDate := False
+      notificationInPrescribedFormAndManner := True } := by
+  simp [DVASection6Section5_3NoShowDutySatisfied]
+
+example : DVASection6ExtendedDateDischargePermitted
+    { complainantAbsentOnExtendedDate := True
+      courtDischargesInterimProtectionOrder := True } := by
+  simp [DVASection6ExtendedDateDischargePermitted]
+
+example : ¬ DVASection6ExtendedDateDischargePermitted
+    { complainantAbsentOnExtendedDate := False
+      courtDischargesInterimProtectionOrder := True } := by
+  simp [DVASection6ExtendedDateDischargePermitted]
+
+example : DVASection6Section5_4NoShowRouteQualifies
+    { route := .bothAbsent
+      previousSection5_1EvidenceConsidered := True
+      decision := .setNewReturnDateForOralEvidence
+      newReturnDateSet := True
+      oralEvidenceHearingSet := True
+      matterDischarged := False
+      complainantNotifiedOfExtendedDate := True
+      respondentNotifiedOfExtendedDate := True
+      notificationInPrescribedFormAndManner := True } := by
+  simp [DVASection6Section5_4NoShowRouteQualifies]
+
+example : DVASection6Section5_4NoShowRouteQualifies
+    { route := .respondentAppearsComplainantAbsent
+      previousSection5_1EvidenceConsidered := True
+      decision := .dischargeMatter
+      newReturnDateSet := False
+      oralEvidenceHearingSet := False
+      matterDischarged := True
+      complainantNotifiedOfExtendedDate := False
+      respondentNotifiedOfExtendedDate := False
+      notificationInPrescribedFormAndManner := False } := by
+  simp [DVASection6Section5_4NoShowRouteQualifies]
+
+example : ¬ DVASection6Section5_4NoShowRouteQualifies
+    { route := .bothAbsent
+      previousSection5_1EvidenceConsidered := False
+      decision := .dischargeMatter
+      newReturnDateSet := False
+      oralEvidenceHearingSet := False
+      matterDischarged := True
+      complainantNotifiedOfExtendedDate := False
+      respondentNotifiedOfExtendedDate := False
+      notificationInPrescribedFormAndManner := False } := by
+  simp [DVASection6Section5_4NoShowRouteQualifies]
+
 end DomesticViolenceAct
