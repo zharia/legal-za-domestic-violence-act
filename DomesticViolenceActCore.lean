@@ -7,6 +7,7 @@ import DVAActOnly.ClerkConsumersSections7To13
 import DVAActOnly.CaptureConsumers
 import DVAActOnly.Section4Applications
 import DVAActOnly.Section4CaptureLifecycle
+import DVAActOnly.Section5CaptureLifecycle
 import DVAActOnly.Section5ChildInvestigation
 import DVAActOnly.Court
 import DVAActOnly.DirectorGeneral
