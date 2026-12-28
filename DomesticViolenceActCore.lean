@@ -55,6 +55,7 @@ import DVAActOnly.Section9WeaponSeizure
 import DVAActOnly.Section10Variation
 import DVAActOnly.Section11AttendancePublication
 import DVAActOnly.Section12Jurisdiction
+import DVAActOnly.Section13AlternativeService
 import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7AddressProtection
 import DVAActOnly.Section7OtherRemedies
@@ -1786,5 +1787,16 @@ theorem act_only_core_s12_protection_order_enforceable_nationwide
     (hOrder : f.protectionOrderIssuedUnderThisAct) :
     f.enforceableThroughoutRepublic :=
   dva_s12_3_DVA_protection_order_enforceable_throughout_republic f h hOrder
+
+
+theorem act_only_core_s13_1_c_alternative_service_order_requires_DVA_court_and_satisfaction
+    (f : DVASection13AlternativeServiceOrderFacts)
+    (h : DVASection13AlternativeServiceOrderCompliant f)
+    (hOrder : f.courtMadeAlternativeServiceOrder) :
+    DVASection1CourtQualifies f.courtFacts ∧
+      f.courtSatisfiedPrescribedServiceCannotBeEffected ∧
+      f.orderSpecifiesAlternativeFormOrManner :=
+  dva_s13_1_c_alternative_service_requires_qualified_court_and_inability_finding
+    f h hOrder
 
 end DomesticViolenceAct
