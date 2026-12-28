@@ -27,4 +27,4 @@ No regulations, prescribed forms, electronic address specifications, or external
 
 ## Verification
 
-Code commit: `34a59b73495e9cb0460712100996ba0caa537360`. Exact-head full CI [52340947188](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340947188) was in progress at the time of this note. Acceptance is pending all full CI gates, including executable model inventory.
+The first run [52340947188](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340947188) exposed an unfolding omission in the three court-qualification fixtures: the current-version wrapper did not reduce to the section 1 version predicate in `simp`. The fixtures now unfold `DVASection1CourtQualifiesForVersion` explicitly. Corrected code commit: `36f2fed87957c073222eb906f280d7a6a8f29041`. Exact-head full CI is pending for the corrected head; acceptance remains pending.
