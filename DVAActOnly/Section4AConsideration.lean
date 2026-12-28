@@ -94,7 +94,6 @@ theorem dva_s4a_5_additional_evidence_is_optional
 /-- The court may consider the application without taking additional
 evidence; the subsection does not make such evidence a precondition. -/
 example (f : DVASection4ACourtConsiderationFacts)
-    (h : DVASection4ACourtConsiderationCompliant f)
     (hNone : f.additionalEvidence = []) :
     f.additionalEvidence = [] :=
   dva_s4a_5_additional_evidence_is_optional f hNone
