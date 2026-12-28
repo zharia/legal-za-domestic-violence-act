@@ -13,7 +13,7 @@ Added `DVASection18DPPConsultationCoverage`:
 - `consultedDPPIdentities` is the consultation record; and
 - `requiredDPPSetComplete` is an opaque evidence input that the required set is complete.
 
-`DVASection18DPPConsultationCoverageComplete` requires a nonempty complete set and consultation of every identity in it. `DVASection18CompleteConsultationFacts` composes that coverage with the existing s 18(2) DVA Minister consultation and policy/directive outputs, and requires the Minister consultation to precede the DPP consultation stage.
+`DVASection18DPPConsultationCoverageComplete` requires a nonempty complete set and consultation of every identity in it. `DVASection18CompleteConsultationFacts` composes that coverage with the existing s 18(2) DVA Minister consultation and policy/directive outputs, and requires DPP consultation to precede policy determination while the Minister participates in that determination. It does **not** impose an order between the Minister and DPP consultation stages.
 
 The DPP set is not hard-coded. No names, count, appointment criteria or NPA Act content are imported. The complete-set evidence remains an external source-backed input.
 
@@ -22,7 +22,7 @@ The DPP set is not hard-coded. No names, count, appointment criteria or NPA Act 
 - Positive: all identities in the complete required set appear in the consultation record.
 - Negative: one required DPP is omitted.
 - Negative: the required DPP universe is not evidenced as complete.
-- Negative: the Minister-before-DPP consultation order is not preserved.
+- Negative: DPP consultation after policy determination is rejected. The model does not require the Minister consultation to occur before or after the DPP consultation.
 - The existing Minister identity, external NDPP qualification, DPP consultation, policy determination and policy-directive issuance conditions remain composed.
 
 ## Implementation
