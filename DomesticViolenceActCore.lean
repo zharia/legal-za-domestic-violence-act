@@ -2,6 +2,7 @@ import DVAActOnly.Preamble
 import DVAActOnly.Capture
 import DVAActOnly.ClerkOfCourt
 import DVAActOnly.Court
+import DVAActOnly.DirectorGeneral
 import DVAActOnly.CareGiver
 import DVAActOnly.Offences
 import DVAActOnly.ReportingProtection
@@ -185,6 +186,16 @@ theorem act_only_core_s1_emotional_abuse_requires_direction_and_harm
 theorem act_only_core_s1_functionary_route_inventory :
     dvaSection1FunctionaryRoutes.length = 7 :=
   dva_s1_functionary_has_seven_routes
+
+theorem act_only_core_s1_director_general_office :
+    dvaSection1DirectorGeneralOffice =
+      .justiceAndConstitutionalDevelopment :=
+  dva_s1_director_general_is_justice_and_constitutional_development
+
+theorem act_only_core_s18b_director_general_consultation_office :
+    dvaSection18BConsultationOffices.head? =
+      some (.directorGeneral dvaSection1DirectorGeneralOffice) :=
+  dva_s18b_director_general_consultation_uses_DVA_defined_office
 
 theorem act_only_core_s1_court_text_version_inventory :
     dvaSection1CourtTextVersions.length = 3 :=
