@@ -1,0 +1,40 @@
+# DVA section 18B(2) minimum directive topics and section 1 child link — 28 December 2026
+
+## Governing scope
+
+This increment formalises the statutory requirements imposed by DVA section 18B itself. It does **not** formalise, import, interpret or reproduce any directive, regulation, prescribed form, policy or other instrument. The only age rule used is the DVA's own section 1 definition: a child is a person under 18 years.
+
+Primary transcription: `source/domestic-violence-act-116-of-1998.md`, section 18B(2), inserted by section 24 of Act 14 of 2021 with effect from 14 April 2023.
+
+## Statutory structure
+
+Section 18B(2) says that, without limiting the scope of the directives under subsection (1), the directives must provide for eight listed subject matters:
+
+1. Services for a complainant who is a child, a person with a disability or an older person.
+2. The manner in which a functionary must deal with a complainant in those classes to protect them against further domestic violence.
+3. Services for an adult complainant.
+4. Assistance by an SAPS member or peace officer attending an incident scene to a complainant and affected children.
+5. Public education and communication initiative.
+6. Designation of accredited shelters.
+7. Standards and minimum conditions for accredited-shelter services.
+8. Manner of risk assessment for further services to or referral of a complainant.
+
+The model enumerates all eight categories and requires each category in the statutory minimum-topic predicate. It does not treat the eight topics as an exhaustive limit: the source expressly says “without limiting the scope”.
+
+Three topic categories expressly include children: (1), (2) and (4). The section 1 age predicate is consumed for the child class in the new child-topic projection. This is a DVA-to-DVA definition link, not a reconstruction of directive content.
+
+## Implementation
+
+- `DVAActOnly/Section18BDirectives.lean`: added `DVASection18BRequiredDirectiveTopic`, the eight-item inventory, `DVASection18BDirectiveContentFacts`, `DVASection18BSubsection2Compliant`, the three-item child-related inventory and `DVASection18BChildTopicCoverageForDVAChildClass`.
+- `DomesticViolenceActCore.lean`: added core inventory theorems and a projection theorem connecting subsection 18B(2) compliance to `DVASection1Child`.
+- Regression examples cover complete eight-topic provision, omission of one required topic, a 17-year-old within the DVA child class, age 18 outside it, and omission of a child-related topic.
+
+The term “directive content” in the fact structure means only the truth-values of the DVA-mandated subject-matter categories for purposes of testing the Act's statutory command. No actual directive text, operational instruction, standard, procedure or content is modelled.
+
+## Verification
+
+Implementation commits:
+- `26e902e71a37e960dcda801241df64e4c0c9c777` — section 18B(2) topic and child-boundary predicates.
+- `e0ef4db0191684bdfbb6e664d72881d2fc04e793` — Act-only core integration.
+
+Exact-head full CI is pending. This increment is not accepted until whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory pass at the exact combined head.
