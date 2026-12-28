@@ -16,33 +16,19 @@ The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
 
 ## Latest accepted code milestone
 
-Accepted code head before the current increment: `992852b8b31ea7567755915e6a90f39a59f0815b`. Exact-head full CI [52211120818](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52211120818) passed the complete Act-only build and executable inventory.
+Accepted code head: `425172f0d684c850f739314972b7b3846dd49741`. Exact-head full CI [52288656126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288656126) passed the complete Act-only build and executable inventory. The accepted increment corrected the section 6(6)(b) repository-capture projection.
 
-Accepted: the sixteen-form section 1 domestic-violence umbrella; typed respondent/evidence linkage; and the separate s 1(2)(c) personal-deeming/evidence composition. See the accepted milestone record in `docs/COMPLETION_PROGRESS.md`.
+## Current unaccepted increment — DVA section 6A repository governance
 
-## Current increment — A5 scope correction and s 2A(1) Minister link
+Added `DVAActOnly/Section6ARepositoryGovernance.lean` and integrated it into `DomesticViolenceActCore.lean`. The module covers s 6A(1), s 6A(2)(a), s 6A(2)(b)(i)–(iv), and the DVA's s 6A(3) directive-issuance/consultation duty. It links the same repository identity to the section 1 integrated-repository definition and binds the same appointed administrator across appointment, duties and consultation.
 
-**Latest accepted code head:** `389c5f9eeb421f7fa2ba8f3551fc5b661f358e9b`. Latest accepted code head: `8147b92f70e75cf57fd56e28ead60650d8365ca7`; exact-head full CI [52225648242](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225648242) passed.
+Actual directive instruments and their contents, external enactments, technical specifications and commencement instruments are excluded. Commencement is an opaque input; the statutory duties activate only when the input is operative.
 
-Added `DVAActOnly/Section2AMinisterDesignationLink.lean`, imported into `DomesticViolenceActCore.lean`. It composes the section 1 defined Minister with DVA s 2A(1), requiring the qualified Minister, same designating identity, Gazette-notice condition, same designated-person identity and the matching designated-under-s 2A(1) functionary evidence. Positive and negative regressions cover each boundary.
+Integrated code head: `ed91ad6acb1b3596fdf9e58358855b05cbe10a96`. Exact-head full CI is pending in [run 52289240994](https://github.com/zharia/legal-za-domestic-violence-act). Earlier identity-link runs exposed invalid conjunction projections and an insufficiently unfolded fixture; both defects have been corrected. Acceptance remains pending the exact-head executable inventory.
 
-Initial CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) failed the executable inventory because the negative designated-person fixture changed both identities. The fixture was corrected to change only the designated-person identity. Exact-head full CI [52214835334](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214835334) passed after retrying an installer HTTP 503. The s 2A(1) link is accepted.
+## Execution priority
 
-The historical section 1 consumer matrix contained mixed-scope annotations for regulations, prescribed forms, directives, National Instructions, Legal Aid and external instruments. These do not count as DVA progress. The matrix now carries an explicit scope warning and its “this Act” entry treats the literal regulations cross-reference as opaque only. The active 52-term A5 ledger is `source/a5-act-only-definition-consumer-audit-2026-12-28.md`; A5 remains partial.
-
-The section 1 Minister has also been composed with ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2) in `DVAActOnly/MinisterConsumers.lean`. Section 19A's submission and failure-reporting duties are separate; late reporting does not cure late submission. Exact-head full CI [52215733573](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215733573) passed at code head `cd02732de34c00d1cb701198bc331eb9566942b3`.
-
-A proposed child link to s 18B(2)(a), (b) and (d) was withdrawn: it formalised directive-content categories, which the binding mandate excludes. The attempted declarations, core projection and source note were removed. The pre-existing s 18B module was narrowed to the DVA's own issuance and parliamentary-submission duties; directive-topic and disciplinary-content models, core inventories and executable counts were removed. The s 19(1)(c) Legal Aid reference is likewise excluded. Child A5 must be audited only across in-scope DVA text (including ss 1, 2A/2B, 4–5 and 7); the full source-first inventory remains open. The s 7(4) emergency-maintenance child beneficiary now has an explicit theorem projecting its class to matching under-18 DVA child evidence; exact-head CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) pending.
-
-## Current execution target
-
-Continue the section 1 “close relationship” A5/B2 audit. `DVAActOnly/Relationships.lean` now models five enacted criteria (paragraph (b) combined), separate evidence, non-empty consideration and the court's evaluative conclusion. This remains provisional under U-083. Preserve the distinction: s 1(1)(f) domestic relationship requires shared/former-shared residence; the related-person route does not. Code head `80da50a78da224a1a2af8b9eab8ee598f556ef81`; exact-head full CI [52227809782](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227809782) passed. Source notes: `source/b1-primary-source-reconciliation-section-1-close-relationship-2026-12-24.md`, `source/section-1-close-relationship-definition-audit.md`.
-
-
-Continue the section 1 “clerk of the court” A5 audit. Sections 4–6 are implemented in `DVAActOnly/ClerkConsumers.lean` and `DVAActOnly/ClerkConsumersSections5And6.lean`; capture duties are linked through `DVAActOnly/CaptureConsumers.lean`. Exact-head full CI [52226798134](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226798134) passed at `bcccab3a0ed642132f4e0c4ea93d0dbd1e86ea4d`. Next source-first consumers are ss 7(4A)(e), 8, 9, 10 and 13. Exclude s 18A directive content and external appointment-law content.
-
-
-Continue the section 1 “child” A5 audit across in-scope DVA provisions only. Exclude s 18B directive content and s 19(1)(c) Legal Aid material. Verify the remaining exact statutory consumers in ss 2A/2B, 4–5 and 7, then continue section 1 definitions in enacted order. Do not import external child-law content.
+Continue the DVA-only source-first definition-to-operative-use audit (A5) in enacted order after exact-head acceptance. The 52-term matrix remains partial. Reconcile each definition with its actual DVA consumers and identity joins; do not treat an indirect module import as closure. Continue to formalise remaining operative DVA provisions with positive, negative and boundary regressions.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
 
