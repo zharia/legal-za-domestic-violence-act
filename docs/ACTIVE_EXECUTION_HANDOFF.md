@@ -30,7 +30,7 @@ Initial CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-ac
 
 The historical section 1 consumer matrix contained mixed-scope annotations for regulations, prescribed forms, directives, National Instructions, Legal Aid and external instruments. These do not count as DVA progress. The matrix now carries an explicit scope warning and its “this Act” entry treats the literal regulations cross-reference as opaque only. The active 52-term A5 ledger is `source/a5-act-only-definition-consumer-audit-2026-12-28.md`; A5 remains partial.
 
-The section 1 Minister has now also been composed with ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2) in `DVAActOnly/MinisterConsumers.lean`. Section 19A's submission and failure-reporting duties are separate; late reporting does not cure late submission. Exact-head CI [52215524823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215524823) pending.
+The section 1 Minister has now also been composed with ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2) in `DVAActOnly/MinisterConsumers.lean`. Section 19A's submission and failure-reporting duties are separate; late reporting does not cure late submission. Exact-head full CI [52215733573](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215733573) passed at code head `cd02732de34c00d1cb701198bc331eb9566942b3`.
 
 ## Current execution target
 
