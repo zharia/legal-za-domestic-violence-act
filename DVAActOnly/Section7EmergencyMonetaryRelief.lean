@@ -101,6 +101,7 @@ private def s7MaintenanceFixture (complainant respondent : Nat) :
       respondentIdentity := respondent
       beneficiaryIdentity := 30
       beneficiaryKind := .child
+      beneficiaryEvidence := .child 17
       beneficiaryInCareOfComplainant := True
       respondentHasDutyOfCareToBeneficiary := True
       maintenanceProceedingsPendingUnderReferencedAct := True }
@@ -140,6 +141,9 @@ example : DVASection7EmergencyMonetaryReliefOrderIssued
     DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7MaintenanceFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches]
 
@@ -164,6 +168,9 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
   simp [DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7MaintenanceFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches]
 
