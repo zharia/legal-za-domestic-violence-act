@@ -10,6 +10,10 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 Section 10's variation/setting-aside process is formalised in `DVAActOnly/Section10Variation.lean`: written application notice to the other party and court; ten-day opposition notice; material-change, good-cause and proper-service findings; the complainant's free-and-voluntary application condition; and clerk forwarding to both parties. Exact-head full CI [52299325433](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299325433) passed at `89bfbd77cca7cf9f191846a5e8f7c2c88a3b25ef`.
 
+### Next increment — DVA section 12 (verification pending)
+
+Section 12's eleven territorial connecting factors, no-minimum-residence-period rule, and Republic-wide enforceability are modelled in `DVAActOnly/Section12Jurisdiction.lean` and integrated into the core. Exact-head full CI is pending. Source: `source/dva-section12-jurisdiction-2026-12-28.md`.
+
 ### Current increment — DVA section 11 (verification pending)
 
 Attendance and publication are implemented in `DVAActOnly/Section11AttendancePublication.lean` and integrated into the Act-only core. The model preserves the separate support-person caps, court-permission and exclusion rules, the direct/indirect identity-publication prohibition, and the narrow bona fide law-report exception to a court direction. Exact-head full CI is pending. Source: `source/dva-section11-attendance-publication-2026-12-28.md`.
