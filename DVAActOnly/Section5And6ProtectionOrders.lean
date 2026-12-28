@@ -33,6 +33,7 @@ structure DVASection5InterimProtectionOrderFacts where
   applicationSubmittedUnderSection4_1_b : Prop
   applicationComplainantIdentity : Nat
   applicationRespondentIdentity : Nat
+  respondentNoticeGiven : Prop
   respondentDomesticViolenceEvidenceLink :
     DVASection1RespondentDomesticViolenceEvidenceLinkFacts
   courtSatisfiedPrimaFacieEvidenceOfDomesticViolence : Prop
@@ -224,6 +225,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     { applicationSubmittedUnderSection4_1_b := True
       applicationComplainantIdentity := 20
       applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
       respondentDomesticViolenceEvidenceLink := s5s6ControllingRespondentDomesticViolenceLink
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
@@ -248,6 +250,31 @@ example : DVASection5InterimProtectionOrderDutyApplies
     { applicationSubmittedUnderSection4_1_b := True
       applicationComplainantIdentity := 20
       applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink := s5s6RespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := True
       respondentDomesticViolenceEvidenceLink := s5s6RespondentDomesticViolenceLink
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
@@ -271,6 +298,7 @@ example : ¬ DVASection5InterimProtectionOrderCompliant
     { applicationSubmittedUnderSection4_1_b := True
       applicationComplainantIdentity := 20
       applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
       respondentDomesticViolenceEvidenceLink := s5s6RespondentDomesticViolenceLink
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
