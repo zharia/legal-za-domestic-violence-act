@@ -56,6 +56,9 @@ relief under the other relevant law. -/
 structure DVASection7_7LimitedPeriodFacts where
   protectionOrderIdentity : Nat
   provisionIdentity : Nat
+  provisionProtectionOrderIdentity : Nat
+  limitedPeriodOrderProtectionOrderIdentity : Nat
+  limitedPeriodOrderProvisionIdentity : Nat
   courtIdentity : Nat
   courtFacts : DVASection1CourtFacts
   provisionDealsWithMatterToBeFurtherDealtWithUnderOtherRelevantLaw : Prop
@@ -77,6 +80,9 @@ def DVASection7_7LimitedPeriodDutySatisfied
     f.furtherDealingIsInInterestsOfJustice) →
     (f.courtFacts.courtIdentity = f.courtIdentity ∧
       DVASection1CourtQualifies f.courtFacts ∧
+      f.provisionProtectionOrderIdentity = f.protectionOrderIdentity ∧
+      f.limitedPeriodOrderProtectionOrderIdentity = f.protectionOrderIdentity ∧
+      f.limitedPeriodOrderProvisionIdentity = f.provisionIdentity ∧
       f.limitedPeriodDeterminedByCourt ∧
       f.orderMadeToKeepProvisionInForce ∧
       f.provisionRemainsInForceForCourtDeterminedLimitedPeriod ∧
@@ -98,7 +104,12 @@ theorem dva_s7_7_b_opinion_triggers_mandatory_limited_period_order
       f.opportunityPartyIdentity = f.partyConcernedIdentity ∧
       f.appropriateReliefUnderOtherRelevantLawIsReferenced ∧
       f.opportunityToSeekAppropriateReliefAfforded :=
-  (h hOpinion).2.2.1
+  by
+    rcases h hOpinion with
+      ⟨_, _, _, _, _, hPeriod, hOrder, hRemains, hPeriodIdentity,
+        hPartyIdentity, hOtherLaw, hOpportunity⟩
+    exact ⟨hPeriod,hOrder,hRemains,hPeriodIdentity,hPartyIdentity,
+      hOtherLaw,hOpportunity⟩
 
 private def s7_7CourtFacts : DVASection1CourtFacts :=
   { courtIdentity := 1
@@ -118,6 +129,9 @@ private def s7_7NoRefusal : DVASection7_7RefusalFacts :=
 private def s7_7LimitedPeriod : DVASection7_7LimitedPeriodFacts :=
   { protectionOrderIdentity := 10
     provisionIdentity := 20
+    provisionProtectionOrderIdentity := 10
+    limitedPeriodOrderProtectionOrderIdentity := 10
+    limitedPeriodOrderProvisionIdentity := 20
     courtIdentity := 1
     courtFacts := s7_7CourtFacts
     provisionDealsWithMatterToBeFurtherDealtWithUnderOtherRelevantLaw := True
@@ -161,9 +175,9 @@ example : DVASection7_7LimitedPeriodDutySatisfied s7_7LimitedPeriod := by
 
 example : DVASection7_7LimitedPeriodDutySatisfied
     { s7_7LimitedPeriod with
-      provisionDealsWithMatterToBeFurtherDealtWithUnderOtherRelevantLaw := False
-      limitedPeriodDeterminedByCourt := False
-      orderMadeToKeepProvisionInForce := False
+      provisionDealsWithMatterToBeFurtherDealtWithUnderOtherRelevantLaw := False,
+      limitedPeriodDeterminedByCourt := False,
+      orderMadeToKeepProvisionInForce := False,
       opportunityToSeekAppropriateReliefAfforded := False } := by
   simp [DVASection7_7LimitedPeriodDutySatisfied,
     s7_7LimitedPeriod]
