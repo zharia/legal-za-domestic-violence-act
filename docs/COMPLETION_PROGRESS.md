@@ -10785,4 +10785,4 @@ Added `DVASection4ApplicationLodgementDefinitionLinked` to compose the s 4(1)(a)
 
 Positive regressions cover clerk, electronic and urgent direct routes; a negative regression rejects a non-urgent direct submission. No external court-law, form or electronic-address specification is imported.
 
-Source: `source/dva-section4-1-b-lodgement-jurisdiction-link-2026-12-28.md`. Code commit `34a59b73495e9cb0460712100996ba0caa537360`; exact-head full CI [52340947188](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340947188) pending. **Not yet accepted.**
+Source: `source/dva-section4-1-b-lodgement-jurisdiction-link-2026-12-28.md`. Initial CI [52340947188](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340947188) exposed a fixture unfolding omission for the versioned court definition; the three fixtures now unfold `DVASection1CourtQualifiesForVersion` explicitly. Corrected code commit `36f2fed87957c073222eb906f280d7a6a8f29041`; exact-head full CI pending. **Not yet accepted.**
