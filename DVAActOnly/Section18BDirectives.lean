@@ -315,7 +315,7 @@ example : ¬ DVASection18BSubsection3Compliant
       adequateDisciplinaryStepsTaken := True } := by
   intro h
   have hSteps := h True.intro
-  change 42 = 41 at hSteps.1
+  have hWrongPerson : (42 : Nat) = 41 := hSteps.1
   omega
 
 example : ¬ DVASection18BSubsection3Compliant
