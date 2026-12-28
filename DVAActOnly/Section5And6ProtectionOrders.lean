@@ -1076,7 +1076,8 @@ example : DVASection5InterimOrderEffectQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies]
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
 
 example : ¬ DVASection5InterimOrderEffectQualifies
     { s5InterimOrderEffectFixture with
@@ -1095,7 +1096,8 @@ example : ¬ DVASection5InterimOrderEffectQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies]
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
 
 example : ¬ DVASection5InterimOrderEffectQualifies
     { s5InterimOrderEffectFixture with
@@ -1114,7 +1116,8 @@ example : ¬ DVASection5InterimOrderEffectQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies]
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
 
 example : DVASection5InterimOrderEffectQualifies
     { s5InterimOrderEffectFixture with
@@ -1134,7 +1137,8 @@ example : DVASection5InterimOrderEffectQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies]
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
 
 
 end DomesticViolenceAct
