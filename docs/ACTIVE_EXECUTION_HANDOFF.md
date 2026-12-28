@@ -22,13 +22,15 @@ Accepted: the sixteen-form section 1 domestic-violence umbrella; typed responden
 
 ## Current increment — A5 scope correction and s 2A(1) Minister link
 
-**Current code head:** `64272c6a1b24b022c25fd50d845419243e6cb862`.
+**Current code head:** `0997639df19dcf4e36d47d57cacc4d2568f9818b`.
 
 Added `DVAActOnly/Section2AMinisterDesignationLink.lean`, imported into `DomesticViolenceActCore.lean`. It composes the section 1 defined Minister with DVA s 2A(1), requiring the qualified Minister, same designating identity, Gazette-notice condition, same designated-person identity and the matching designated-under-s 2A(1) functionary evidence. Positive and negative regressions cover each boundary.
 
-Initial CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) failed the executable inventory because the negative designated-person fixture changed both identities. The fixture was corrected to change only the designated-person identity. Exact-head full CI [52214835334](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214835334) is queued. **Acceptance pending**.
+Initial CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) failed the executable inventory because the negative designated-person fixture changed both identities. The fixture was corrected to change only the designated-person identity. Exact-head full CI [52214835334](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214835334) passed after retrying an installer HTTP 503. The s 2A(1) link is accepted.
 
 The historical section 1 consumer matrix contained mixed-scope annotations for regulations, prescribed forms, directives, National Instructions, Legal Aid and external instruments. These do not count as DVA progress. The matrix now carries an explicit scope warning and its “this Act” entry treats the literal regulations cross-reference as opaque only. The active 52-term A5 ledger is `source/a5-act-only-definition-consumer-audit-2026-12-28.md`; A5 remains partial.
+
+The section 1 Minister has now also been composed with ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2) in `DVAActOnly/MinisterConsumers.lean`. Section 19A's submission and failure-reporting duties are separate; late reporting does not cure late submission. Exact-head CI [52215524823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215524823) pending.
 
 ## Current execution target
 
