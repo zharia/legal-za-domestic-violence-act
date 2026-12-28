@@ -113,7 +113,7 @@ structure DVASection5BDirectedParticularsFacts where
   originatingIdentityNumber : DVASection1ElectronicCommunicationsIdentityNumberFacts
   /-- The communication event to which the requested origin label belongs.
   Section 5B(1)(b)(i) asks for the identity number from where this particular
-  electronic communication was disclosed; it must not float independently
+  electronic communication originated; it must not float independently
   of the communication in the direction gateway. -/
   originatingIdentityNumberCommunicationIdentity : Nat
   assignedPerson : DVASection5BAssignedPersonFacts
@@ -167,7 +167,7 @@ theorem dva_s5b_particulars_bind_origin_number_to_assigned_person
     f.originatingIdentityNumber.role = .origin ∧
     f.assignedPerson.assignedTechnicalIdentityLabel =
       f.originatingIdentityNumber.technicalIdentificationLabel :=
-  ⟨h.2.1,h.2.2.2⟩
+  ⟨h.2.1,h.2.2.2.1⟩
 
 theorem dva_s5b_particulars_bind_origin_number_to_disclosed_communication
     (f : DVASection5BDirectedParticularsFacts)
