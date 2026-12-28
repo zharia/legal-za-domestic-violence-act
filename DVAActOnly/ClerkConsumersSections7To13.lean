@@ -17,6 +17,8 @@ inductive DVASection7_4ARecordCertificationRoute
   deriving DecidableEq, Repr
 
 structure DVASection7_4ARecordCertificationFacts where
+  hearingIdentity : Nat
+  recordIdentity : Nat
   route : DVASection7_4ARecordCertificationRoute
   clerkIdentity : Nat
   clerkFacts : Option DVASection1ClerkOfCourtFacts
