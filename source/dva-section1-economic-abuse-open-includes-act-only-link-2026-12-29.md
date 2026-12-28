@@ -36,4 +36,4 @@ The open route does not decide whether particular conduct legally falls within â
 
 ## Verification
 
-Code changes: `DVAActOnly/EconomicAbuse.lean`, `DVAActOnly/DomesticViolenceUmbrella.lean`, `DVAActOnly/Section5And6ProtectionOrders.lean`. Exact-head full CI pending; this increment is not yet accepted.
+Code changes: `DVAActOnly/EconomicAbuse.lean`, `DVAActOnly/DomesticViolenceUmbrella.lean`, `DVAActOnly/Section5And6ProtectionOrders.lean`. Exact-head full CI [52411522322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52411522322) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at code head `2827de4e1a608a5c9e7653202f4793faa738f425`. Accepted.
