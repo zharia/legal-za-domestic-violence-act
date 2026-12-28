@@ -1,3 +1,4 @@
+import DVAActOnly.ClerkOfCourt
 import DVAActOnly.DirectorGeneral
 import DVAActOnly.Minister
 
@@ -29,7 +30,7 @@ structure DVASection18ADirectiveEventFacts where
   ministerFacts : DVASection1MinisterFacts
   ministerSubmittedDirectivesToParliament : Prop
   submissionBeforeDirectivesTakeEffect : Prop
-  directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance : Prop
+  disciplinaryStepsAdequateForClerk : DVASection1ClerkOfCourtFacts → Prop
 
 /-- The statutory regime is operative from 14 April 2023. Issue, amendment
 and withdrawal are all governed by the same statutory manner. -/
@@ -46,7 +47,8 @@ def DVASection18ADirectiveEventCompliant
         DVASection1MinisterQualifies f.ministerFacts ∧
         f.ministerSubmittedDirectivesToParliament ∧
         f.submissionBeforeDirectivesTakeEffect ∧
-        f.directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance)
+        ∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
+          f.disciplinaryStepsAdequateForClerk clerkFacts)
 
 theorem dva_s18a_directive_event_requires_director_general_and_publication
     (f : DVASection18ADirectiveEventFacts)
@@ -71,10 +73,22 @@ theorem dva_s18a_submission_must_precede_effect_and_include_disciplinary_provisi
     (hEvent : f.eventOccurs) :
     f.ministerSubmittedDirectivesToParliament ∧
       f.submissionBeforeDirectivesTakeEffect ∧
-      f.directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance := by
+      (∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
+        f.disciplinaryStepsAdequateForClerk clerkFacts) := by
   rcases h hCommencement hEvent with
-    ⟨_, _, _, _, hMinister, hSubmitted, hBefore, hDiscipline⟩
+    ⟨_, _, _, _, _, hSubmitted, hBefore, hDiscipline⟩
   exact ⟨hSubmitted,hBefore,hDiscipline⟩
+
+theorem dva_s18a_disciplinary_steps_cover_every_DVA_defined_clerk
+    (f : DVASection18ADirectiveEventFacts)
+    (h : DVASection18ADirectiveEventCompliant f)
+    (hCommencement : f.eventDateYYYYMMDD ≥ 20230414)
+    (hEvent : f.eventOccurs) :
+    ∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
+      f.disciplinaryStepsAdequateForClerk clerkFacts := by
+  rcases h hCommencement hEvent with
+    ⟨_, _, _, _, _, _, _, hDiscipline⟩
+  exact hDiscipline
 
 private def s18AMinister : DVASection1MinisterFacts :=
   { personIdentity := 18
@@ -93,7 +107,7 @@ private def s18AIssuance : DVASection18ADirectiveEventFacts :=
     ministerFacts := s18AMinister
     ministerSubmittedDirectivesToParliament := True
     submissionBeforeDirectivesTakeEffect := True
-    directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance := True }
+    disciplinaryStepsAdequateForClerk := fun _ => True }
 
 example : DVASection18ADirectiveEventCompliant s18AIssuance := by
   simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
@@ -123,9 +137,25 @@ example : ¬ DVASection18ADirectiveEventCompliant
 
 example : ¬ DVASection18ADirectiveEventCompliant
     { s18AIssuance with
-      directivesEnsureAdequateDisciplinaryStepsForClerkNoncompliance := False } := by
+      disciplinaryStepsAdequateForClerk := fun _ => False } := by
   simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
     s18AMinister,DVASection1MinisterQualifies]
+
+example : ¬ DVASection18ADirectiveEventCompliant
+    { s18AIssuance with
+      disciplinaryStepsAdequateForClerk := fun _ => False } := by
+  intro h
+  have hCoverage :=
+    dva_s18a_disciplinary_steps_cover_every_DVA_defined_clerk
+      { s18AIssuance with
+        disciplinaryStepsAdequateForClerk := fun _ => False }
+      h (by decide) (by decide)
+  have hAssistantClerk : DVASection1ClerkOfCourtQualifies
+      { personIdentity := 19
+        role := .assistantClerk
+        appointedUnderReferencedMagistratesCourtsActSection13 := True } := by
+    simp [DVASection1ClerkOfCourtQualifies]
+  exact hCoverage _ hAssistantClerk
 
 example : DVASection18ADirectiveEventCompliant
     { s18AIssuance with
