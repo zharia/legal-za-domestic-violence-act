@@ -26,4 +26,4 @@ The qualification is conditional on an actual warrant handover. The no-handover 
 
 ## Verification
 
-Initial CI exposed a reversed identity-equality composition in the downstream member-continuity theorem. Corrected in code head `566be0b4fc9f3c4b9ff7666cbefdd85b75d95b64`. Exact-head full CI pending; acceptance requires all gates, including executable model inventory.
+Initial CI exposed a reversed identity-equality composition in the downstream member-continuity theorem. Corrected in code head `566be0b4fc9f3c4b9ff7666cbefdd85b75d95b64`. Exact-head full CI [52390481418](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52390481418) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
