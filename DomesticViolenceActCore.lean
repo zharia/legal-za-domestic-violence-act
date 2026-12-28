@@ -1845,6 +1845,18 @@ theorem act_only_core_s13_1_a_peace_officer_requires_DVA_defined_status
       DVASection1PeaceOfficerQualifies peaceFacts :=
   h.2 hPeaceOfficer
 
+theorem act_only_core_s13_1_b_shared_residence_peace_officer_requires_DVA_definition
+    (f : DVASection13SharedResidenceActorDefinitionLink)
+    (h : DVASection13SharedResidenceServiceDefinitionLinkedCompliant f)
+    (hPeaceOfficer :
+      f.serviceFacts.serviceActorFacts.route = .peaceOfficer) :
+    ∃ peaceFacts,
+      f.peaceOfficerFacts = some peaceFacts ∧
+      peaceFacts.personIdentity = f.serviceFacts.serviceActorFacts.actorIdentity ∧
+      DVASection1PeaceOfficerQualifies peaceFacts :=
+  dva_s13_1_b_shared_residence_peace_officer_requires_DVA_definition_link
+    f h hPeaceOfficer
+
 theorem act_only_core_s13_2_requires_scheme_coverage_when_fee_triggered
     (scheme : DVASection13FinancialAssistanceSchemeFacts)
     (f : DVASection13ServiceFeeFacts)
