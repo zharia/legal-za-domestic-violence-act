@@ -11,15 +11,17 @@
 
 ## Recorded discrepancy
 
-The subject matter described in s 15(2)(d) (removal/disabling access) appears in s 5B(6)(a), whereas s 5B(7) as printed in the current DVA text is the provider's electronic notification duty. The internal cross-reference therefore appears inconsistent with the operative subsection text.
+The subject matter described in s 15(2)(d) (removal/disabling access) appears in s 5B(6)(a), whereas s 5B(7) as enacted is the provider's electronic notification duty. The cross-reference is therefore internally inconsistent with the subsection content.
 
-This record does **not** correct the enacted cross-reference to s 5B(6), does not infer the intended legal effect, and does not treat the cross-reference as authority to alter the s 5B(7) notification model. The reference is preserved literally as an opaque statutory cross-reference pending a source-level reconciliation of the amending Act wording and the consolidated DVA transcription.
+This is **not a consolidation transcription error**. Act 14 of 2021, s 10, inserted s 5B with removal/disabling access in subsection (6) and respondent notification in subsection (7) (official Gazette pp. 32–36). The same amending Act, s 20, substituted s 15 and expressly wrote the removal/disabling cost category as a reference to s 5B(7) (official Gazette p. 54). The inconsistency is present in the primary amending Act itself.
+
+This record does **not** correct the enacted cross-reference to s 5B(6), does not infer the intended legal effect, and does not treat the cross-reference as authority to alter the s 5B(7) notification model. The reference is preserved literally as an opaque statutory cross-reference.
 
 ## Formalisation disposition
 
 - The s 5B(6)(a) removal-order target is separately represented in `DVAActOnly/Section5BRemovalOrderLink.lean`.
 - The s 5B(7) notification duty is separately represented in `DVAActOnly/Section5BProviderDuties.lean`, now requiring typed DVA electronic-communication evidence and respondent identity continuity.
-- Section 15(2)(d)'s literal reference to s 5B(7) is not silently redirected to the s 5B(6) predicate. The new `DVAActOnly/Section15Costs.lean` models the s 15(1) discretionary route and s 15(2) mandatory categories while preserving the s 5B(7) wording as a literal opaque category. The s 15(2)(d) cross-reference anomaly remains unresolved and is not used to alter the s 5B(6) or s 5B(7) models. The standalone module and its regressions passed exact-head full CI [run 52279406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279406413). The core-level projection theorem also passed exact-head full CI [run 52279421317](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279421317).
+- Section 15(2)(d)'s literal reference to s 5B(7) is not silently redirected to the s 5B(6) predicate. The new `DVAActOnly/Section15Costs.lean` models the s 15(1) discretionary route and s 15(2) mandatory categories while preserving the s 5B(7) wording as a literal opaque category. The s 15(2)(d) cross-reference is confirmed as an anomaly in the primary amending Act; its legal effect remains unresolved and it is not used to alter the s 5B(6) or s 5B(7) models. The standalone module and its regressions passed exact-head full CI [run 52279406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279406413). The core-level projection theorem also passed exact-head full CI [run 52279421317](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279421317).
 
 ## Primary DVA source locations
 
@@ -28,3 +30,11 @@ The working consolidated DVA transcription places s 5B(6) and s 5B(7) in sequenc
 ## Section 15(2)(c) wording retained
 
 Section 15(2)(c) refers to “providing of the information referred to in section 5B(6)”. Section 5B(6)(c) does refer to additional evidence requested from the provider by affidavit, but the costs clause does not identify a narrower paragraph. The formalisation therefore preserves the category as the literal “providing information referred to in s 5B(6)” label and does not substitute the s 5B(1)(b) particulars or decide a more specific referent.
+
+## Primary amending Act confirmation
+
+The official Domestic Violence Amendment Act 14 of 2021 PDF was inspected directly:
+- Section 10 inserts DVA s 5B. Subsection (6)(a) is the removal/disabling order; subsection (7) is the 48-hour electronic notification to the respondent.
+- Section 20 substitutes DVA s 15. Section 15(2)(d) expressly refers to removal/disabling access to an electronic communication “contemplated in section 5B(7)”.
+
+The official Gazette therefore confirms the mismatch as enacted, rather than indicating a later transcription drift. Source: https://www.justice.gov.za/legislation/acts/2021-014.pdf, printed pp. 32–36 and 54.
