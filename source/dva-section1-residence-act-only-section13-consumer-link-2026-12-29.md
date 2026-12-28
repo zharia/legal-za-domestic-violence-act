@@ -23,4 +23,4 @@ Prescribed service manner and external actor qualifications remain opaque. No re
 
 ## Verification
 
-Module commit: `2c31b1f782f7debafea859198fc087f71056d208`. Core integration commit: `d86f7226dc30a30a32d9cd4b809f5e29d1b59f6f`. Exact-head full CI pending; acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Module correction commit: `798491a93c4ba7eac25d64af111d04c553dd63de`; core integration commit: `d86f7226dc30a30a32d9cd4b809f5e29d1b59f6f`. Exact-head full CI [52401657254](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52401657254) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
