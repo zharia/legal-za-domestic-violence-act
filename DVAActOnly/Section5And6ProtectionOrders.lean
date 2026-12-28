@@ -1767,4 +1767,145 @@ example : DVASection5InterimOrderDurationQualifies
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
+
+/-!
+# DVA section 6(2A)(a) — interim-order extension linked to the same live order
+
+The s 5(3) non-appearance route requires extension of the interim protection
+order and return date. This link binds that extension to the same s 5(2)
+order, its s 5(6) service-effect status and s 5(9) duration state, and to
+the complainant/respondent identities carried by the application. It does
+not import prescribed notice content or procedure.
+-/
+
+structure DVASection6Section5_3NoShowLifecycleFacts where
+  interimOrderDurationFacts : DVASection5InterimOrderDurationFacts
+  noShowFacts : DVASection6Section5_3NoShowFacts
+  interimOrderIdentity : Nat
+  extendedInterimOrderIdentity : Nat
+  complainantIdentity : Nat
+  respondentIdentity : Nat
+
+def DVASection6Section5_3NoShowLifecycleCompliant
+    (f : DVASection6Section5_3NoShowLifecycleFacts) : Prop :=
+  DVASection5InterimOrderDurationQualifies f.interimOrderDurationFacts ∧
+  DVASection6Section5_3NoShowDutySatisfied f.noShowFacts ∧
+  f.noShowFacts.interimProtectionOrderInForce =
+    f.interimOrderDurationFacts.orderInForce ∧
+  f.interimOrderDurationFacts.effectFacts.orderFacts.applicationComplainantIdentity =
+    f.complainantIdentity ∧
+  f.interimOrderDurationFacts.effectFacts.orderFacts.applicationRespondentIdentity =
+    f.respondentIdentity ∧
+  f.interimOrderDurationFacts.effectFacts.orderIdentity =
+    f.interimOrderIdentity ∧
+  f.extendedInterimOrderIdentity = f.interimOrderIdentity
+
+theorem dva_s6_2_a_extends_same_s5_interim_order_for_same_parties
+    (f : DVASection6Section5_3NoShowLifecycleFacts)
+    (h : DVASection6Section5_3NoShowLifecycleCompliant f) :
+    f.interimOrderDurationFacts.effectFacts.orderIdentity =
+      f.interimOrderIdentity ∧
+    f.extendedInterimOrderIdentity = f.interimOrderIdentity ∧
+    f.interimOrderDurationFacts.effectFacts.orderFacts.applicationComplainantIdentity =
+      f.complainantIdentity ∧
+    f.interimOrderDurationFacts.effectFacts.orderFacts.applicationRespondentIdentity =
+      f.respondentIdentity :=
+  ⟨h.2.2.2.2.2.1,h.2.2.2.2.2.2,
+    h.2.2.2.1,h.2.2.2.2.1⟩
+
+theorem dva_s6_2_a_extension_preserves_mandatory_no_show_consequences
+    (f : DVASection6Section5_3NoShowLifecycleFacts)
+    (h : DVASection6Section5_3NoShowLifecycleCompliant f) :
+    f.noShowFacts.interimProtectionOrderExtended ∧
+    f.noShowFacts.returnDateExtended ∧
+    f.noShowFacts.complainantNotifiedOfExtendedDate :=
+  ⟨h.2.1.2.1,h.2.1.2.2.1,h.2.1.2.2.2.1⟩
+
+private def s6Section5_3NoShowLifecycleFixture :
+    DVASection6Section5_3NoShowLifecycleFacts :=
+  { interimOrderDurationFacts := s5InterimOrderDurationFixture
+    noShowFacts := {
+      route := .bothAbsent
+      interimProtectionOrderInForce := True
+      interimProtectionOrderExtended := True
+      returnDateExtended := True
+      complainantNotifiedOfExtendedDate := True
+      respondentNotifiedOfExtendedDate := True
+      notificationInPrescribedFormAndManner := True }
+    interimOrderIdentity := 500
+    extendedInterimOrderIdentity := 500
+    complainantIdentity := 20
+    respondentIdentity := 10 }
+
+example : DVASection6Section5_3NoShowLifecycleCompliant
+    s6Section5_3NoShowLifecycleFixture := by
+  simp [DVASection6Section5_3NoShowLifecycleCompliant,
+    DVASection5InterimOrderDurationQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection6Section5_3NoShowDutySatisfied,
+    s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : ¬ DVASection6Section5_3NoShowLifecycleCompliant
+    { s6Section5_3NoShowLifecycleFixture with
+      extendedInterimOrderIdentity := 501 } := by
+  simp [DVASection6Section5_3NoShowLifecycleCompliant,
+    DVASection5InterimOrderDurationQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection6Section5_3NoShowDutySatisfied,
+    s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : ¬ DVASection6Section5_3NoShowLifecycleCompliant
+    { s6Section5_3NoShowLifecycleFixture with
+      complainantIdentity := 21 } := by
+  simp [DVASection6Section5_3NoShowLifecycleCompliant,
+    DVASection5InterimOrderDurationQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection6Section5_3NoShowDutySatisfied,
+    s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
 end DomesticViolenceAct
