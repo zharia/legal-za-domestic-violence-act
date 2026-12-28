@@ -240,6 +240,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1ControllingBehaviourQualifies]
 
@@ -262,6 +263,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -285,6 +287,7 @@ example : ¬ DVASection5InterimProtectionOrderCompliant
     DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -310,6 +313,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
     DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -335,6 +339,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
     DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -360,6 +365,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
     DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
