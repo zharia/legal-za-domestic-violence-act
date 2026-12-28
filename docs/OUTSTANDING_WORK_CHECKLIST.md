@@ -4645,6 +4645,6 @@ Module `DVAActOnly/Section18BFunctionaryConsumer.lean`; core integration commit 
 - [x] Compose the s 19A failure-report route with the s 18A directive-event model.
 - [x] Keep s 18B's separately named responsible Directors-General distinct.
 - [x] Add positive late-submission and negative wrong-authority regressions.
-- [ ] Exact-head full CI acceptance, including executable model inventory.
+- [x] Exact-head full CI acceptance, including executable model inventory.
 
-Module `DVAActOnly/Section19ADirectorGeneralConsumer.lean`; core integration `b80c2171d9efebba522c7e46fa155897b5f04e4f`; exact-head CI pending. Source: `source/dva-section1-director-general-s18a-s19a-consumer-link-2026-12-28.md`.
+Module `DVAActOnly/Section19ADirectorGeneralConsumer.lean`; core integration `b80c2171d9efebba522c7e46fa155897b5f04e4f`; exact-head full CI [52391706416](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52391706416) passed. Source: `source/dva-section1-director-general-s18a-s19a-consumer-link-2026-12-28.md`.
