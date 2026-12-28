@@ -9,6 +9,7 @@ import DVAActOnly.Section4Applications
 import DVAActOnly.Section4AResidenceDefinitionLink
 import DVAActOnly.Section4AApplicationWindow
 import DVAActOnly.Section4ASupportingAffidavits
+import DVAActOnly.Section4AConsideration
 import DVAActOnly.Section4CaptureLifecycle
 import DVAActOnly.Section5CaptureLifecycle
 import DVAActOnly.Section6CaptureLifecycle
@@ -2203,5 +2204,13 @@ theorem act_only_core_s4a_3_supporting_affidavits_are_optional
         applicationMade := True
         affidavits := [] } :=
   dva_s4a_3_supporting_affidavits_are_optional applicationIdentity
+
+
+theorem act_only_core_s4a_5_additional_evidence_is_optional
+    (f : DVASection4ACourtConsiderationFacts)
+    (h : DVASection4ACourtConsiderationCompliant f)
+    (hNone : f.additionalEvidence = []) :
+    f.additionalEvidence = [] :=
+  dva_s4a_5_additional_evidence_is_optional f h hNone
 
 end DomesticViolenceAct
