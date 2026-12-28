@@ -28,6 +28,12 @@ Source record: `source/dva-section6a-repository-governance-2026-12-28.md`.
 
 Verification: [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed all steps at `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`, including the executable model inventory. The earlier projection and fixture-unfolding failures are documented in `docs/COMPLETION_PROGRESS.md`.
 
+## Latest accepted increment — DVA section 7(5)(a)–(b)
+
+`DVAActOnly/Section7AddressProtection.lean` formalises default omission of physical, home, study and work addresses and contact details, subject to the nature-of-the-order-terms necessity exception. The discretionary directions power is linked to the same order, complainant and protected person, a DVA-defined court and at least one statutory endangerment interest. The complainant/related-person route consumes the DVA section 1 definition. Section 7(5)(c)'s child-specific prohibition remains separate.
+
+Source: `source/dva-section7-address-protection-2026-12-28.md`. Exact-head full CI [52291286726](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291286726) passed at `686c9964c2761905bf65eae3067cbf537346f1c8`; source-note CI [52291328767](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291328767) also passed.
+
 ## Latest accepted increment — DVA section 7(2)
 
 `DVAActOnly/Section7AdditionalConditions.lean` covers the reasonable-necessity standard and typed routes for weapon seizure, peace-officer accompaniment, police-station recommendation and other conditions. It binds the same respondent, complainant, weapon, peace officer and protection-order identities across each route.

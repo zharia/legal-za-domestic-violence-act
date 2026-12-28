@@ -10,6 +10,19 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest accepted execution increment — DVA section 7(5)(a)–(b) address protection (28 December 2026)
+
+Added `DVAActOnly/Section7AddressProtection.lean` and integrated it into `DomesticViolenceActCore.lean`.
+
+- **s 7(5)(a):** the five protected detail classes (physical, home, study and work addresses, and contact details) are omitted by default. Inclusion is permitted only where the nature of the protection-order terms necessitates it.
+- **s 7(5)(b):** the court's direction power remains discretionary. When exercised, the direction is linked to the same protection order, complainant and protected person; the court must satisfy the DVA section 1 court definition; at least one protected detail class and one statutory endangerment interest (safety, health or wellbeing) must be specified.
+- The protected person is either the complainant or a related person satisfying the DVA section 1 definition, with same-complainant and same-person identity joins.
+- **s 7(5)(c)** remains separately formalised in `Section7ChildSafeguards.lean`; the general rule does not weaken the child-specific prohibition.
+
+Source record: [Section 7 address and contact-detail protection](source/dva-section7-address-protection-2026-12-28.md).
+
+**Accepted:** exact-head full CI [52291286726](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291286726) passed at code head `686c9964c2761905bf65eae3067cbf537346f1c8`. The source-note commit also passed full CI in [52291328767](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291328767).
+
 ### Latest accepted execution increment — DVA section 7(2) additional conditions (28 December 2026)
 
 Added `DVAActOnly/Section7AdditionalConditions.lean` and integrated it into `DomesticViolenceActCore.lean`.

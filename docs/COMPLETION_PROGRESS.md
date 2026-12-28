@@ -1,3 +1,15 @@
+## 28 December 2026 — section 7(5)(a)–(b) exact-head acceptance
+
+Added `DVAActOnly/Section7AddressProtection.lean` and integrated it into `DomesticViolenceActCore.lean`.
+
+Paragraph (a) models default omission of physical, home, study and work addresses and contact details for the complainant or related person to whom the order relates. Any inclusion requires the nature of the protection-order terms to necessitate it. The related-person route consumes the DVA section 1 definition with same-complainant and same-person identity links.
+
+Paragraph (b) preserves the court's discretion to issue directions. When issued, the direction must concern the same protection order, complainant and protected person, come from a DVA-defined court, specify at least one protected detail class and at least one of the three statutory endangerment interests, and prevent disclosure in the endangering manner. The child-specific paragraph (c) remains separately formalised and is not weakened.
+
+Source record: `source/dva-section7-address-protection-2026-12-28.md`.
+
+Exact-head full CI [52291286726](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291286726) passed at code head `686c9964c2761905bf65eae3067cbf537346f1c8`. The source-note commit passed full CI in [52291328767](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291328767). Whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory passed.
+
 ## 28 December 2026 — section 7(2) exact-head acceptance
 
 Added `DVAActOnly/Section7AdditionalConditions.lean` and integrated it into `DomesticViolenceActCore.lean`.

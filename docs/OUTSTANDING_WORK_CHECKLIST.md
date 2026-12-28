@@ -14,6 +14,12 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 The repository-capture theorem now projects the four required captured records separately from the qualified repository. Exact-head full CI [52288656126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288656126) passed at its code head.
 
+### Accepted section 7(5)(a)–(b) address protection
+
+The DVA-only model enumerates physical, home, study and work addresses and contact details. Inclusion requires the nature-of-the-order-terms necessity exception. The discretionary directions route binds the same order, complainant and protected person, requires a DVA-defined court, and preserves safety, health and wellbeing as distinct endangerment interests. The protected person is linked to the DVA section 1 complainant or related-person definition. The child-specific s 7(5)(c) rule remains separate.
+
+Source: `source/dva-section7-address-protection-2026-12-28.md`. Exact-head full CI [52291286726](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291286726) passed at `686c9964c2761905bf65eae3067cbf537346f1c8`.
+
 ### Accepted section 7(2) additional conditions
 
 The DVA-only model now preserves the general reasonable-necessity standard and typed routes for weapon seizure, peace-officer accompaniment, police-station recommendation and other conditions. The same respondent, complainant, weapon, peace-officer and protection-order identities are bound across the respective evidence. The printed "and" between s 7(2)(a)(i) and (ii) remains an explicit interpretation parameter; neither reading is silently selected. The s 9 reference is an internal DVA interface pending section 9 formalisation.

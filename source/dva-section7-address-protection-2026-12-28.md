@@ -39,7 +39,7 @@ No external related-person, privacy, data-protection, child-law or court-procedu
 
 Implementation commit: `0570a9d6d1d104df071bde59a3121b88d24da368`.  
 Core integration commit: `686c9964c2761905bf65eae3067cbf537346f1c8`.  
-Exact-head full CI is pending in run [52291286726](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291286726). Acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Exact-head full CI [52291286726](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291286726) passed at the integrated core head, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The source-note commit also passed full CI in [52291328767](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52291328767).
 
 ## Primary source
 
