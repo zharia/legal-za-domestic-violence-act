@@ -22,7 +22,7 @@ Accepted: the sixteen-form section 1 domestic-violence umbrella; typed responden
 
 ## Current increment — A5 scope correction and s 2A(1) Minister link
 
-**Current accepted code head:** `389c5f9eeb421f7fa2ba8f3551fc5b661f358e9b`.
+**Latest accepted code head:** `389c5f9eeb421f7fa2ba8f3551fc5b661f358e9b`. Current unaccepted child/s 18B increment is at `133523a2d1ff41d0c92c6002e23e1b5888b59d01`; exact-head full CI [52224698904](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52224698904) pending.
 
 Added `DVAActOnly/Section2AMinisterDesignationLink.lean`, imported into `DomesticViolenceActCore.lean`. It composes the section 1 defined Minister with DVA s 2A(1), requiring the qualified Minister, same designating identity, Gazette-notice condition, same designated-person identity and the matching designated-under-s 2A(1) functionary evidence. Positive and negative regressions cover each boundary.
 
@@ -30,11 +30,13 @@ Initial CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-ac
 
 The historical section 1 consumer matrix contained mixed-scope annotations for regulations, prescribed forms, directives, National Instructions, Legal Aid and external instruments. These do not count as DVA progress. The matrix now carries an explicit scope warning and its “this Act” entry treats the literal regulations cross-reference as opaque only. The active 52-term A5 ledger is `source/a5-act-only-definition-consumer-audit-2026-12-28.md`; A5 remains partial.
 
-The section 1 Minister has now also been composed with ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2) in `DVAActOnly/MinisterConsumers.lean`. Section 19A's submission and failure-reporting duties are separate; late reporting does not cure late submission. Exact-head full CI [52215733573](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215733573) passed at code head `cd02732de34c00d1cb701198bc331eb9566942b3`.
+The section 1 Minister has also been composed with ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2) in `DVAActOnly/MinisterConsumers.lean`. Section 19A's submission and failure-reporting duties are separate; late reporting does not cure late submission. Exact-head full CI [52215733573](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215733573) passed at code head `cd02732de34c00d1cb701198bc331eb9566942b3`.
+
+The child definition's s 18B(2)(a), (b) and (d) class links are now represented in `DVAActOnly/Section18BDirectives.lean`, including the under-18 test and the three child-related minimum-topic categories. The first core integration failed due to missing declarations; the definitions and corrected core theorem are now in place. Exact-head full CI [52224698904](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52224698904) pending.
 
 ## Current execution target
 
-Continue source-first audit of the section 1 defined “Minister” in enacted order. The remaining candidate DVA consumers are ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2). Verify each exact statutory use before implementation. Do not formalise tariff, regulation, directive, or other instrument content. Then continue through the 52 section 1 terms in enacted order, recording exact DVA consumers, identity joins and opaque external references.
+Continue the section 1 “child” A5 audit from the s 18B(2)(a), (b), (d) increment. Verify the exact-head CI first, then complete the source-first inventory of all DVA child consumers. Keep s 18B's “without limiting the scope” distinction: three child-related minimum topics are part of the eight statutory minimums. Do not import external child-law content. After child consumer closure, continue section 1 definitions in enacted order.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
 
