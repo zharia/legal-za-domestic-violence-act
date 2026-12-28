@@ -28,6 +28,12 @@ Source record: `source/dva-section6a-repository-governance-2026-12-28.md`.
 
 Verification: [52289466526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52289466526) passed all steps at `fff1754da2c4aaf2377bbb310d1a2596bcf37e56`, including the executable model inventory. The earlier projection and fixture-unfolding failures are documented in `docs/COMPLETION_PROGRESS.md`.
 
+## Latest accepted increment — section 9(1)–(4)
+
+The complete substituted s 9 is now formalised in `Section9WeaponSeizure.lean`. The module distinguishes the paragraph (a) external-class weapon and paragraph (b) residual object; models both s 9(1) grounds; composes the existing clerk record-referral and final-order notification duties; and formalises custody, return, forfeiture and station-commander fitness reporting.
+
+Source: `source/dva-section9-weapon-seizure-2026-12-28.md`, with the primary wording and whole-section substitution recorded in `source/section-9-exact-gazette-collation.md`. Exact-head full CI [52298320494](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52298320494) passed at `aa4db53af9e4726824d415ce4bf829b328dfd546`.
+
 ## Latest accepted increment — section 8(1)–(6)
 
 Section 8 is now formalised end-to-end. The warrant lifecycle binds s 8(1) authorisation/suspension to s 8(2) duration and s 8(3) further-warrant identity continuity. The police-response module binds the handed-over warrant and affidavit to that live warrant, requires the four s 8(5) harm factors, and formalises the immediate-arrest/notice alternatives, duplicate-original forwarding and prima facie effect, and s 8(6) simultaneous-charge explanation.

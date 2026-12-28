@@ -10,6 +10,21 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest accepted execution increment — DVA section 9 weapon seizure and firearm follow-up (28 December 2026)
+
+Added `DVAActOnly/Section9WeaponSeizure.lean` and integrated it into `DomesticViolenceActCore.lean`. The model covers the complete substituted s 9(1)–(4):
+
+- **(1):** mandatory SAPS seizure order for a DVA-defined weapon in the respondent's possession/control, on either the threat ground or the best-interests ground. Threat targets and best-interests subjects are typed; all three respondent-risk grounds are enumerated. The threat route deliberately does not require use of the seized weapon.
+- **(2):** paragraph (a) weapon classes are retained by SAPS; the clerk's evidence-record referral is joined to the relevant station commander, National Commissioner and same record-copy identity.
+- **(3):** paragraph (b) objects are distinctly marked and held for the court-determined period. Return is controlled by court order, conditions and ownership. Forfeiture to the State requires one of the three statutory grounds.
+- **(4)(a)–(b):** clerk notification after a final s 6 order is identity-bound to the court and recipients; the station commander determines firearm-authorisation status and fitness and reports the same fitness decision to the National Commissioner.
+
+The DVA's external Firearms Control Act references and the Minister's Gazette value threshold remain opaque.
+
+Source: [Section 9 exact Gazette collation](source/section-9-exact-gazette-collation.md) and [Section 9 formalisation record](source/dva-section9-weapon-seizure-2026-12-28.md).
+
+**Accepted:** exact-head full CI [52298320494](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52298320494) passed at code head `aa4db53af9e4726824d415ce4bf829b328dfd546`.
+
 ### Latest accepted execution increment — DVA section 8(1)–(6) warrants and police breach response (28 December 2026)
 
 The full section 8 sequence is now integrated through `DVAActOnly/Section8WarrantLifecycle.lean` and `DVAActOnly/Section8BreachResponse.lean`.

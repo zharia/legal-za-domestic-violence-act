@@ -1,3 +1,19 @@
+## 28 December 2026 — section 9(1)–(4) weapon seizure formalisation accepted
+
+Added `DVAActOnly/Section9WeaponSeizure.lean` and integrated it into `DomesticViolenceActCore.lean`. The source boundary is the whole-section substitution by Act 14 of 2021 s 15, effective 14 April 2023. The exact Gazette collation is recorded in `source/section-9-exact-gazette-collation.md`.
+
+Subsection (1) models the mandatory seizure order for a DVA-defined weapon in the respondent's possession/control, on either the threat ground or the best-interests ground. The threat route distinguishes respondent self, a person in the domestic relationship, a related person and another person; the use of the seized weapon is not required. The best-interests route enumerates the respondent's state of mind/mental condition, inclination to violence, and use/dependence on intoxicating liquor or drugs.
+
+Subsection (2) distinguishes the six paragraph (a) weapon classes, requires SAPS retention and joins the clerk's record referral to the relevant station commander, National Commissioner and same record identity. Subsection (3) distinguishes paragraph (b) residual objects, requiring marking, police custody and a court-determined retention period; court-controlled return follows ownership, and forfeiture to the State requires at least one statutory ground.
+
+Subsection (4)(a) joins the clerk's final-order notification to a final s 6 order, the court and the two recipients. Subsection (4)(b) requires the relevant station commander to determine firearm-authorisation status, make the opaque FCA s 102 fitness determination and report that same decision to the National Commissioner.
+
+The Firearms Control Act references and Minister's Gazette value threshold remain opaque.
+
+Source: `source/dva-section9-weapon-seizure-2026-12-28.md`.
+
+Exact-head full CI [52298320494](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52298320494) passed at code head `aa4db53af9e4726824d415ce4bf829b328dfd546`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
 ## 28 December 2026 — section 8(1)–(6) warrant and police-response formalisation accepted
 
 Section 8 is now formalised end-to-end in `Section8WarrantLifecycle.lean` and `Section8BreachResponse.lean`, integrated into `DomesticViolenceActCore.lean`.

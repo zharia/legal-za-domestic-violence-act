@@ -14,6 +14,14 @@ Nothing outside the enacted DVA corpus is included. Regulations, prescribed form
 
 The repository-capture theorem now projects the four required captured records separately from the qualified repository. Exact-head full CI [52288656126](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52288656126) passed at its code head.
 
+### Accepted section 9(1)–(4) weapon seizure and firearm follow-up
+
+The complete substituted s 9 is formalised. The two s 9(1) seizure grounds are distinct and typed; the weapon identity, possession/control and court order are bound. Paragraph (a) weapons trigger SAPS retention and same-record clerk referral to the relevant station commander and National Commissioner. Paragraph (b) objects require distinctive marking, police custody and court-controlled return/forfeiture. The s 9(4) final-order notification and station-commander firearm-authorisation/fitness duties are identity-linked.
+
+External Firearms Control Act tests and the Minister's Gazette threshold remain opaque.
+
+Sources: `source/section-9-exact-gazette-collation.md`; `source/dva-section9-weapon-seizure-2026-12-28.md`. Exact-head full CI [52298320494](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52298320494) passed at `aa4db53af9e4726824d415ce4bf829b328dfd546`.
+
 ### Accepted section 8(1)–(6) warrant lifecycle and police response
 
 Section 8 is now formalised end-to-end. Subsections (1)–(3) cover mandatory warrant authorisation/suspension, warrant duration and identity-complete further warrants. Subsections (4)–(6) cover warrant/affidavit handover, the s 8(5) four-factor harm assessment, immediate arrest or prescribed notice, duplicate-original forwarding and prima facie effect, and simultaneous-charge rights.

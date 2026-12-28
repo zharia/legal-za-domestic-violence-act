@@ -1,8 +1,8 @@
 # DVA section 9 — seizure, custody, forfeiture and firearm-status referral
 
 **Date:** 28 December 2026  
-**Provision:** DVA s 9(1)–(4)  
-**Primary source:** Domestic Violence Act 116 of 1998, s 9, as amended
+**Provision:** DVA s 9(1)–(4), substituted in full by Domestic Violence Amendment Act 14 of 2021, s 15  
+**Primary source:** GG 45824, 28 January 2022, printed pp. 50 and 52; commenced 14 April 2023 under Proclamation R.117 of 2023
 
 ## Statutory structure
 
@@ -38,10 +38,9 @@ The Firearms Control Act definition and s 102 process remain opaque. The Ministe
 
 ## Verification
 
-Implementation commits: `5880f4ff665226e4ce6bc9a2845d4121de0a56d5`, `2cea4051843bd5581a54643c7a9eb18f154dd03e`, `ef182caf1c9a443c0f52d845861275f903fdb923`.  
-Core integration commit: `10708adc073f95e06e86173bf54d7cd6ed0ec0df`.  
-Exact-head full CI is pending. Acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Implementation commits: `5880f4ff665226e4ce6bc9a2845d4121de0a56d5`, `2cea4051843bd5581a54643c7a9eb18f154dd03e`, `ef182caf1c9a443c0f52d845861275f903fdb923`, `56472667f24545fdacb5f3abd460d072240f8502`, and `aa4db53af9e4726824d415ce4bf829b328dfd546`. Core integration commit: `10708adc073f95e06e86173bf54d7cd6ed0ec0df`.  
+Exact-head full CI [52298320494](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52298320494) passed at code head `aa4db53af9e4726824d415ce4bf829b328dfd546`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Primary source
 
-Domestic Violence Act 116 of 1998, s 9: https://www.justice.gov.za/legislation/acts/1998/act116-1998.pdf
+The operative wording is reproduced and reconciled in `source/section-9-exact-gazette-collation.md`. Act 14 of 2021, s 15, GG 45824, printed pp. 50 and 52: https://www.justice.gov.za/legislation/acts/2021-014.pdf . Commencement: Proclamation R.117 of 2023, GG 48419, 14 April 2023.
