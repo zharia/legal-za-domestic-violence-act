@@ -50,6 +50,7 @@ import DVAActOnly.Section7EmergencyMonetaryRelief
 import DVAActOnly.Section7SharedResidenceHousingPayments
 import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7AddressProtection
+import DVAActOnly.Section7OtherRemedies
 import DVAActOnly.Section7ChildSafeguards
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
@@ -1338,5 +1339,28 @@ theorem act_only_core_s7_5_b_direction_requires_same_person_and_DVA_court
       DVASection1CourtQualifies f.safetyDirectionFacts.courtFacts :=
   dva_s7_5_b_direction_requires_same_protected_person_and_DVA_court
     f.safetyDirectionFacts f.omissionFacts.protectedPerson h.2 hDirection
+
+
+theorem act_only_core_s7_7_a_forbids_refusal_merely_due_to_other_remedies
+    (f : DVASection7_7RefusalFacts)
+    (h : DVASection7_7RefusalCompliant f)
+    (hRefused : f.refusalOccurred) :
+    ¬ f.refusalSolelyBecauseOtherLegalRemediesAreAvailable :=
+  dva_s7_7_a_prohibits_refusal_merely_because_other_remedies_exist f h hRefused
+
+theorem act_only_core_s7_7_b_opinion_requires_limited_period_and_opportunity
+    (f : DVASection7_7LimitedPeriodFacts)
+    (h : DVASection7_7LimitedPeriodDutySatisfied f)
+    (hOpinion :
+      f.provisionDealsWithMatterToBeFurtherDealtWithUnderOtherRelevantLaw ∧
+      f.furtherDealingIsInInterestsOfJustice) :
+    f.limitedPeriodDeterminedByCourt ∧
+      f.orderMadeToKeepProvisionInForce ∧
+      f.provisionRemainsInForceForCourtDeterminedLimitedPeriod ∧
+      f.orderedPeriodIdentity = f.limitedPeriodIdentity ∧
+      f.opportunityPartyIdentity = f.partyConcernedIdentity ∧
+      f.appropriateReliefUnderOtherRelevantLawIsReferenced ∧
+      f.opportunityToSeekAppropriateReliefAfforded :=
+  dva_s7_7_b_opinion_triggers_mandatory_limited_period_order f h hOpinion
 
 end DomesticViolenceAct
