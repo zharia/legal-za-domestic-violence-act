@@ -4150,6 +4150,10 @@ New Act-only consumer link: DVA s 1(1) “Minister” → s 2A(1), via `DVASecti
 
 Next: source-check remaining Minister uses in DVA ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2), excluding any external tariff/instrument content. Then continue the 52-term audit in enacted order.
 
+## DVA section 18(2) complete DPP consultation tranche — 28 December 2026
+
+Act-only model now requires every identity in a source-evidenced complete DPP set to be consulted, after the Minister consultation stage. No fixed DPP count/names or external NPA Act content are imported. Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head CI pending.
+
 ## DVA section 18(1) protected prosecution tranche — 28 December 2026
 
 Act-only module now represents the protected offence classes, DVA related-person and weapon definition links, refusal/withdrawal restriction and both U-096 authorisation interpretations. External NPA/FCA law remains opaque. Add related-person mismatch and U-096 witness regressions; exact-head full CI pending.
