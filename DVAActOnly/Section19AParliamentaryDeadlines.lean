@@ -211,4 +211,29 @@ example : ¬ DVASection19AFailureToSubmitWithin12Months
     s19ANonRequiredRegulations]
 
 
+private def s19BLateDirectives : DVASection19AParliamentarySubmissionFacts :=
+  { instrumentKind := .directivesUnder18B
+    instrumentNecessaryOrRequiredForProperImplementationAndAdministration := True
+    submissionDateYYYYMMDD := some 20230210
+    failureReportDateYYYYMMDD := some 20230228
+    failureReportSubmittedToParliament := True
+    failureReportIncludesReasons := True
+    failureReportAuthority := .directorGeneral18B .health
+    subsequentReportsAtParliamentDeterminedIntervals := True
+    instrumentFinalisedAfterLateSubmission := True
+    instrumentValid := True }
+
+example : DVASection19AFailureReportCompliant s19BLateDirectives := by
+  simp [DVASection19AFailureReportCompliant,
+    DVASection19AFailureToSubmitWithin12Months,
+    DVASection19ASubmissionDeadlineApplies,
+    DVASection19AReportingAuthorityMatches,
+    s19BLateDirectives,dvaSection19A12MonthSubmissionDeadlineYYYYMMDD,
+    dvaSection19AFailureReportDeadlineYYYYMMDD]
+
+example : ¬ DVASection19AReportingAuthorityMatches
+    .directivesUnder18A .minister := by
+  simp [DVASection19AReportingAuthorityMatches]
+
+
 end DomesticViolenceAct
