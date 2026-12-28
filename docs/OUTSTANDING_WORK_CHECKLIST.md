@@ -4777,3 +4777,16 @@ Source records: `source/dva-section4a-5-court-consideration-2026-12-29.md`; `sou
 - [x] Correct the mismatch regression to use the supplied inequality against the lifecycle equality.
 - [x] Remove unused assumptions from the regression fixtures.
 - [ ] Confirm exact-head full CI for corrected code head `d1a056edbafd89a62e28a5fe9fae227c67cb7c51`.
+
+
+## Section 4A(7) — 29 December 2026
+
+- [x] Distinguish the three selectable monitoring action classes.
+- [x] Bind notice, complainant, respondent, joint residence and assigned member identities.
+- [x] Bind station commander to the station servicing the complainant's residence area.
+- [x] Require a DVA-qualified SAPS member under the station command and specified notice period/conditions.
+- [x] Make entry conditional on prevention and force conditional on resistance/reasonable necessity.
+- [ ] Obtain exact-head full CI for s 4A(7).
+- [ ] Continue s 4A(8) service/confidential Annexure and s 4A(9) notification/capture reconciliation.
+
+Source: `source/dva-section4a-7-monitoring-directions-2026-12-29.md`.
