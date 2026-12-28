@@ -11104,4 +11104,9 @@ Source: `source/dva-section4a-11-expiry-report-2026-12-29.md`. The section 4A(11
 
 Added `DVAActOnly/Section4A12NationalInstructions.lean` and integrated it into `DomesticViolenceActCore.lean`. The model binds the issuer to the National Commissioner identity and consultation to the DVA section 1-defined Director-General office. Where instructions are necessary, the Commissioner must consult the Director-General and issue instructions for giving effect to s 4A, expressly under the s 18(3) cross-reference. Any issued instruction is identity-linked to its s 18(3) issuance record. If instructions are not necessary, the conditional duty does not invent an issuance event. Instruction contents remain opaque.
 
-Source: `source/dva-section4a-12-national-instructions-2026-12-29.md`. Integration head pending; exact-head full CI pending.
+Source: `source/dva-section4a-12-national-instructions-2026-12-29.md`. Integration head `21f66db9aa26bb9edf65544e6cba0ed3e8203389`; exact-head full CI [52410819727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410819727) queued.
+
+
+### Section 4A(12) integration and verification
+
+The s 4A(12) module and core theorem are integrated at `21f66db9aa26bb9edf65544e6cba0ed3e8203389`. The first integration draft used comma-separated conjunction terms in the core theorem; this has been replaced with explicit conjunction decomposition. Exact-head full CI [52410819727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410819727) is queued. No acceptance claim yet.
