@@ -3675,3 +3675,12 @@ Sources: `source/dva-section18a-clerk-directives-2026-12-28.md`; `source/dva-sec
 |---|---|---|
 | Damage to property | Section 1 domestic-violence umbrella | `DVASection1DomesticViolenceEvidenceForm`, `DVASection1DomesticViolenceEvidenceComplainantIdentity` and `DVASection1DomesticViolenceEvidenceQualifies` dispatch the typed `damageToProperty` constructor to `DVASection1DamageToPropertyQualifies`. The constituent predicate retains respondent/actor identity, same complainant/property identity, the four alternative property nexuses, and the distinction between actual wilful damage and a threat. Repository search identified no separate provision-specific downstream consumer; A5 source/version audit remains open. |
 | Emotional, verbal or psychological abuse | Section 1 domestic-violence umbrella | The `emotionalVerbalPsychologicalAbuse` constructor dispatches to `DVASection1EmotionalAbuseQualifies`; umbrella form and complainant identity must match. The constituent predicate requires conduct towards the complainant and mental or psychological harm. Optional illustrations remain inclusive and non-gating. No separate provision-specific downstream consumer was identified in the searched Act-only code; A5 remains open. |
+
+
+## 29 December 2026 — section 4A(1) application-window routes (verification pending)
+
+Added `DVAActOnly/Section4AApplicationWindow.lean` and integrated it into `DomesticViolenceActCore.lean`. The former opaque application-window condition is refined into the three statutory routes: simultaneous with the s 4(1) application (same application identity); before final order/discharge where no interim order has been issued; and while an interim or final protection order is in force, subject to the prescribed form/manner condition. All routes retain the existing DVA section 1 complainant/respondent/joint-residence link.
+
+Positive route projection theorems and negative regressions cover interim-order issuance, discharge and missing prescribed form/manner. The route inventory is exposed in the executable core inventory. No prescribed instrument or external enactment is imported.
+
+Source: `source/dva-section4a-1-application-window-routes-2026-12-29.md`. Integration head `aa0bfad2a66fc149aec69a9ef8bb7d7ba921af00`; exact-head full CI pending. Not yet accepted.
