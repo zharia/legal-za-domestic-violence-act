@@ -2494,4 +2494,56 @@ example : DVASection6Section5_4NoShowClerkLinked
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
+
+example : ¬ DVASection6Section5_3NoShowClerkLinked
+    { s6Section5_3NoShowClerkLinkFixture with
+      respondentNotificationRecipientIdentity := 11 } := by
+  simp [DVASection6Section5_3NoShowClerkLinked,
+    DVASection6Section5_3NoShowLifecycleCompliant,
+    DVASection5InterimOrderDurationQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection6Section5_3NoShowDutySatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s6Section5_3NoShowClerkLinkFixture,
+    s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : ¬ DVASection6Section5_4NoShowClerkLinked
+    { s6Section5_4NoShowClerkLinkFixture with
+      respondentNotificationRecipientIdentity := 11 } := by
+  simp [DVASection6Section5_4NoShowClerkLinked,
+    DVASection6Section5_4NoShowApplicationLinked,
+    DVASection6Section5_4NoShowRouteQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    s6Section5_4NoShowClerkLinkFixture,
+    s6Section5_4NoShowApplicationFixture,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
 end DomesticViolenceAct
