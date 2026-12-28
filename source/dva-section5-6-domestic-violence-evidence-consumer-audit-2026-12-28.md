@@ -67,3 +67,13 @@ The DVA-only predicate records the s 6(3)(b) conditions without importing the co
 If the court orders the restriction, the respondent may not cross-examine the complainant or witness directly, must put questions to the court, and the court must repeat the question accurately. The model has positive/negative regressions for own-accord, complainant-request and domestic-relationship-witness routes, representation, external-section applicability and the ordered restrictions.
 
 The s 6(3)(b) cross-examination restriction module, domestic-relationship witness regressions and core projection passed exact-head full CI [run 52285156474](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52285156474) and [run 52285211387](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52285211387), including the executable model inventory.
+
+## Sections 6(5)–(7): service, forwarding, repository capture and effect
+
+The new section 6 service/effect predicates record:
+- **s 6(5):** the original final order served on the respondent within 48 hours or as soon as reasonably possible; certified copy and original s 8(1)(a) warrant served on the complainant; service by the clerk, sheriff or peace officer identified by the court, in the prescribed manner.
+- **s 6(6)(a):** the clerk immediately forwards certified copies of the order and warrant, in the prescribed manner, to the police station chosen by the complainant. The chosen station identity is bound to the destination station identity.
+- **s 6(6)(b):** the clerk captures the final order, s 8(1)(a) warrant, return of service of the original order on the respondent, and return of service of the copy and warrant on the complainant, on the integrated electronic repository.
+- **s 6(7):** subject to the internal DVA references to s 5C(3)(c) and s 7(7)(b), the order's effective time is the service time when its existence and content are served on the respondent; it remains in force until set aside; noting an appeal does not automatically suspend execution.
+
+The prescribed manner, repository identity and internal DVA cross-reference conditions remain opaque facts. No external statutory contents are imported.
