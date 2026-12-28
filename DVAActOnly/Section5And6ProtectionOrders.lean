@@ -1037,4 +1037,104 @@ example : ¬ DVASection6FinalOrderEffectQualifies
       executionAutomaticallySuspendedUponAppeal := True } := by
   simp [DVASection6FinalOrderEffectQualifies]
 
+
+private def s5InterimOrderEffectFixture :
+    DVASection5InterimOrderEffectFacts :=
+  { orderFacts := {
+      applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink := s5s6RespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := True }
+    orderIdentity := 500
+    issuedOrderIdentity := 500
+    servedOrderIdentity := 500
+    servedRespondentIdentity := 10
+    orderIssued := True
+    noticeOfExistenceAndContentServedOnRespondent := True
+    serviceDateYYYYMMDD := 20261228
+    effectiveDateYYYYMMDD := 20261228
+    orderEffective := True }
+
+example : DVASection5InterimOrderEffectQualifies
+    s5InterimOrderEffectFixture := by
+  simp [DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies]
+
+example : ¬ DVASection5InterimOrderEffectQualifies
+    { s5InterimOrderEffectFixture with
+      servedOrderIdentity := 501 } := by
+  simp [DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies]
+
+example : ¬ DVASection5InterimOrderEffectQualifies
+    { s5InterimOrderEffectFixture with
+      noticeOfExistenceAndContentServedOnRespondent := False } := by
+  simp [DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies]
+
+example : DVASection5InterimOrderEffectQualifies
+    { s5InterimOrderEffectFixture with
+      noticeOfExistenceAndContentServedOnRespondent := False
+      orderEffective := False } := by
+  simp [DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies]
+
+
 end DomesticViolenceAct
