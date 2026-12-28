@@ -1,4 +1,5 @@
 import DVAActOnly.RespondentDomesticViolenceEvidenceLink
+import DVAActOnly.IntegratedElectronicRepository
 
 namespace DomesticViolenceAct
 
@@ -305,7 +306,7 @@ theorem dva_s6_6_a_forwarding_uses_complainant_chosen_police_station
 
 structure DVASection6RepositoryCaptureFacts where
   finalProtectionOrderIssued : Prop
-  integratedRepositoryIdentity : Nat
+  integratedRepositoryFacts : DVASection1IntegratedElectronicRepositoryFacts
   finalProtectionOrderCaptured : Prop
   section8_1_aWarrantCaptured : Prop
   returnOfServiceOriginalOrderOnRespondentCaptured : Prop
@@ -314,7 +315,9 @@ structure DVASection6RepositoryCaptureFacts where
 def DVASection6RepositoryCaptureDutySatisfied
     (f : DVASection6RepositoryCaptureFacts) : Prop :=
   f.finalProtectionOrderIssued →
-    (f.finalProtectionOrderCaptured ∧
+    (DVASection1IntegratedElectronicRepositoryQualifies
+      f.integratedRepositoryFacts ∧
+      f.finalProtectionOrderCaptured ∧
       f.section8_1_aWarrantCaptured ∧
       f.returnOfServiceOriginalOrderOnRespondentCaptured ∧
       f.returnOfServiceCopyAndWarrantOnComplainantCaptured)
@@ -897,21 +900,42 @@ example : ¬ DVASection6PoliceForwardingDutySatisfied
 
 example : DVASection6RepositoryCaptureDutySatisfied
     { finalProtectionOrderIssued := True
-      integratedRepositoryIdentity := 1
+      integratedRepositoryFacts :=
+        { repositoryIdentity := 1
+          establishedInTermsOfDVASection6A := True
+          establishedForDomesticViolenceProtectionOrders := True }
       finalProtectionOrderCaptured := True
       section8_1_aWarrantCaptured := True
       returnOfServiceOriginalOrderOnRespondentCaptured := True
       returnOfServiceCopyAndWarrantOnComplainantCaptured := True } := by
-  simp [DVASection6RepositoryCaptureDutySatisfied]
+  simp [DVASection6RepositoryCaptureDutySatisfied,
+    DVASection1IntegratedElectronicRepositoryQualifies]
 
 example : ¬ DVASection6RepositoryCaptureDutySatisfied
     { finalProtectionOrderIssued := True
-      integratedRepositoryIdentity := 1
+      integratedRepositoryFacts :=
+        { repositoryIdentity := 1
+          establishedInTermsOfDVASection6A := True
+          establishedForDomesticViolenceProtectionOrders := True }
       finalProtectionOrderCaptured := True
       section8_1_aWarrantCaptured := True
       returnOfServiceOriginalOrderOnRespondentCaptured := False
       returnOfServiceCopyAndWarrantOnComplainantCaptured := True } := by
-  simp [DVASection6RepositoryCaptureDutySatisfied]
+  simp [DVASection6RepositoryCaptureDutySatisfied,
+    DVASection1IntegratedElectronicRepositoryQualifies]
+
+example : ¬ DVASection6RepositoryCaptureDutySatisfied
+    { finalProtectionOrderIssued := True
+      integratedRepositoryFacts :=
+        { repositoryIdentity := 2
+          establishedInTermsOfDVASection6A := False
+          establishedForDomesticViolenceProtectionOrders := True }
+      finalProtectionOrderCaptured := True
+      section8_1_aWarrantCaptured := True
+      returnOfServiceOriginalOrderOnRespondentCaptured := True
+      returnOfServiceCopyAndWarrantOnComplainantCaptured := True } := by
+  simp [DVASection6RepositoryCaptureDutySatisfied,
+    DVASection1IntegratedElectronicRepositoryQualifies]
 
 example : DVASection6FinalOrderEffectQualifies
     { finalProtectionOrderIssued := True
