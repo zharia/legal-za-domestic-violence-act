@@ -209,6 +209,20 @@ def DVASection9ParagraphAWeaponHandlingCompliant
       f.stationCommanderRecordCopyIdentity = f.recordIdentity ∧
       f.nationalCommissionerRecordCopyIdentity = f.recordIdentity)
 
+theorem dva_s9_2_paragraph_a_weapon_must_be_retained_and_record_referred
+    (f : DVASection9ParagraphAWeaponHandlingFacts)
+    (h : DVASection9ParagraphAWeaponHandlingCompliant f)
+    (hSeized : f.weaponSeized) :
+    f.weaponRetainedBySAPS ∧
+      f.clerkReferralFacts.paragraphAWeaponSeized ∧
+      DVASection9ClerkRecordReferralSatisfied f.clerkReferralFacts ∧
+      f.stationCommanderRecordCopyIdentity = f.recordIdentity ∧
+      f.nationalCommissionerRecordCopyIdentity = f.recordIdentity := by
+  rcases h hSeized with
+    ⟨_, _, _, hRetained, hClassified, hReferral, _, _, _, _,
+      _, _, hStationCopy, hCommissionerCopy⟩
+  exact ⟨hRetained,hClassified,hReferral,hStationCopy,hCommissionerCopy⟩
+
 inductive DVASection9ReturnRecipientKind
   | respondent
   | owner
@@ -334,6 +348,17 @@ def DVASection9StationCommanderDecisionCompliant
         f.reportedUnfitnessDecision =
           f.respondentIsUnfitToPossessFirearm))
 
+theorem dva_s9_3_other_object_requires_marked_police_custody
+    (f : DVASection9ParagraphBWeaponCustodyFacts)
+    (h : DVASection9ParagraphBWeaponCustodyCompliant f)
+    (hSeized : f.weaponSeized) :
+    f.distinctiveIdentificationMarkAssigned ∧
+      f.retainedInPoliceCustody ∧
+      f.retentionPeriodDeterminedByCourt := by
+  rcases h hSeized with
+    ⟨_, _, _, _, hMark, hCustody, hPeriod, _, _⟩
+  exact ⟨hMark,hCustody,hPeriod⟩
+
 theorem dva_s9_4_b_station_commander_must_determine_and_report_fitness
     (f : DVASection9StationCommanderDecisionFacts)
     (h : DVASection9StationCommanderDecisionCompliant f)
@@ -345,7 +370,7 @@ theorem dva_s9_4_b_station_commander_must_determine_and_report_fitness
       f.nationalCommissionerInformedOfFitnessDecision ∧
       f.reportedUnfitnessDecision =
         f.respondentIsUnfitToPossessFirearm :=
-  (h.2.2.2.2.2.2 hFinalOrder)
+  (h.2.2.2.2 hFinalOrder)
 
 private def s9CourtFacts : DVASection1CourtFacts :=
   { courtIdentity := 1
