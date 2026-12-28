@@ -2129,3 +2129,8 @@ The interim-order duration predicate composes with s 5(6): the same issued order
 ## Current continuation — DVA sections 6(5)–(6)
 
 The new final-order lifecycle composes s 6(5) service, s 6(6)(a) immediate forwarding and s 6(6)(b) capture of all four document categories. Order/warrant identity, complainant-chosen police-station destination, one DVA-defined clerk and one qualified repository are bound across the lifecycle. Positive and negative regressions are present. Exact-head CI [52367258023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367258023) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section6-5-6-final-order-service-capture-lifecycle-2026-12-28.md`.
+
+
+## Current continuation — DVA section 6(7)
+
+The final-order effect/duration predicate is now linked to the s 6(5)–(6) lifecycle: same final order, respondent, service event and service time. The order remains in force exactly until set-aside; noting an appeal does not automatically suspend execution. DVA ss 5C(3)(c) and 7(7)(b) remain explicit internal qualifications. Exact-head CI [52367817965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367817965) queued. Source: `source/dva-section6-7-final-order-effect-duration-link-2026-12-28.md`.
