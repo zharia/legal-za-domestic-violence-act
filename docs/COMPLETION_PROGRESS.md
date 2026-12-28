@@ -10849,3 +10849,10 @@ Source: `source/dva-section5-5-a-b-return-date-notice-capture-2026-12-28.md`. In
 Added `DVASection5InterimOrderEffectQualifies` to the existing section 5/6 protection-order module. The model composes the s 5(2) interim-order gateway and issuance with same-order/same-respondent identity joins. Effectiveness is equivalent to issuance and service on the respondent of notice of both existence and content; the effective date equals the service date. Regressions cover successful service, wrong order identity, effectiveness without service and non-effectiveness before service.
 
 Source: `source/dva-section5-6-interim-order-effect-service-2026-12-28.md`. Initial CI exposed an equivalence-projection direction error and missing coercive-behaviour unfolding in the fixtures; both have been corrected. Code head `7ac058727db8c9abcb08a15f2a5e642a73c25a00`; exact-head full CI pending. **Not yet accepted.**
+
+
+## DVA sections 5(7)(a)–(c) and 5(8)(a)–(b) — service-return lifecycle — 28 December 2026
+
+Added `DVASection5ServiceReturnLifecycleCompliant` to compose the existing post-respondent-service clerk duty and post-complainant-service forwarding duty with the two distinct section 1 capture kinds. Both return records and both clerk duties are bound to one DVA-defined clerk; both captured returns use one qualified repository. Interim-order, warrant and complainant-chosen police-station identities are continuous across service and forwarding. Regressions cover the positive lifecycle, wrong police-station destination and wrong complainant-return capture kind.
+
+Source: `source/dva-section5-7-8-service-return-lifecycle-2026-12-28.md`. Exact-head CI [52365565604](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52365565604) pending. **Not yet accepted.**
