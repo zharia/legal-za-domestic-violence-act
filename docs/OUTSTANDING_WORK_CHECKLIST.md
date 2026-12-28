@@ -4760,7 +4760,7 @@ Sources: `source/dva-section4a-1-application-window-routes-2026-12-29.md`; `sour
 - [x] Require evidence actually considered to form part of the proceedings record.
 - [x] Join s 4A(6) issuance threshold to the same considered application and court.
 - [x] Preserve conjunctive reasonable-grounds findings and discretionary issuance.
-- [ ] Obtain exact-head full CI for s 4A(5)–(6) integration.
+- [x] Exact-head full CI passed for s 4A(5)–(6) integration (run 52409343741).
 
 Source records: `source/dva-section4a-5-court-consideration-2026-12-29.md`; `source/dva-section4a-5-6-consideration-issuance-continuity-2026-12-29.md`.
 
@@ -4769,7 +4769,7 @@ Source records: `source/dva-section4a-5-court-consideration-2026-12-29.md`; `sou
 
 - [x] Replace incorrect nested-conjunction projections with explicit Lean constructor decomposition.
 - [x] Remove unused compliance argument from the optional-evidence theorem and align the core inventory.
-- [ ] Confirm corrected exact-head full CI [52409140384](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409140384).
+- [x] Corrected exact-head full CI passed (run 52409343741); the bridge and core inventory were included.
 
 
 ### Section 4A(5)–(6) bridge verification correction
