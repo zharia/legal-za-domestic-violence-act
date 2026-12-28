@@ -24,4 +24,4 @@ The capture record consumes the DVA section 1 capture predicate, including the D
 
 ## Verification
 
-Code commits: `5d41a0695bf1815748b3b9ce608310e63c235624` (initial model) and `dbda35459aea1fff82cb0e0dceaa62b3ca69aca5` (exact capture-kind theorem). Exact-head full CI [52348055079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52348055079) was queued at the time of this note. Acceptance is pending full Lean build and executable model inventory.
+Code commits: `5d41a0695bf1815748b3b9ce608310e63c235624` (initial model) and `dbda35459aea1fff82cb0e0dceaa62b3ca69aca5` (exact capture-kind theorem). Exact-head full CI [52348055079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52348055079) was queued at the time of this note. Initial executable-inventory run [52348245530](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52348245530) passed the Lean build but found that the new fixture referenced a capture helper private to a different module. A local DVA-only capture fixture has now been added. Corrected code head: `1dada48002e02170b473a32d4b4f3ed8aa77db64`. Exact-head full CI pending.
