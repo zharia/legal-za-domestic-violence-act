@@ -425,12 +425,55 @@ theorem dva_s6_1a_2b_further_evidence_adduced_must_be_considered_and_recorded
   | respondentAppearsAndOpposesUnderSection6_2 =>
       exact hEvidence hAdduced
 
+private def s6EvidenceRelationshipEvidence :
+    DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := 20
+    respondentIdentity := 10
+    route := .familyConsanguinityAffinityOrAdoption
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := True
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+private def s6EvidenceRespondentFacts : DVASection1RespondentFacts :=
+  { respondentIdentity := 10
+    complainantIdentity := 20
+    domesticRelationshipEvidence := s6EvidenceRelationshipEvidence
+    respondentCommittedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+    respondentUsedOrAllegedlyUsedThirdPartyActor := False
+    thirdPartyActorEvidence := none }
+
+private def s6EvidenceDomesticViolenceFacts : DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .coerciveBehaviour
+    evidence := .coerciveBehaviour
+      { mechanism := .compelComplainantToAbstainFromLawfulAct
+        complainantIdentity := 20
+        complainantWasCompelledOrForced := True
+        complainantHasLawfulRightToDoAct := True } }
+
+private def s6EvidenceRespondentLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s6EvidenceRespondentFacts
+    domesticViolenceFacts := s6EvidenceDomesticViolenceFacts }
+
+private theorem s6EvidenceDomesticViolenceQualifies :
+    DVASection1DomesticViolenceQualifies s6EvidenceDomesticViolenceFacts := by
+  simp [DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    s6EvidenceDomesticViolenceFacts,DVASection1CoerciveBehaviourQualifies]
+
 private def s6EvidenceRecordOrderFacts :
     DVASection6FinalProtectionOrderFacts :=
   { route := .respondentAbsentAfterSection5_4
     applicationComplainantIdentity := 20
     applicationRespondentIdentity := 10
-    respondentDomesticViolenceEvidenceLink := s5s6RespondentDomesticViolenceLink
+    respondentDomesticViolenceEvidenceLink := s6EvidenceRespondentLink
     properServiceEffected := True
     applicationContainsPrimaFacieEvidenceOfDomesticViolence := False
     previousEvidenceUnderSection5_1Considered := True
@@ -456,8 +499,8 @@ example : DVASection6HearingEvidenceRecordLinked
     DVASection6HearingEvidenceRouteMatchesOrder,
     DVASection6FinalProtectionOrderDutyApplies,
     s6EvidenceRecordFixture,s6EvidenceRecordOrderFacts,
-    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
-    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s6EvidenceRespondentLink,s6EvidenceRespondentFacts,
+    s6EvidenceRelationshipEvidence,s6EvidenceDomesticViolenceFacts,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
@@ -467,7 +510,7 @@ example : DVASection6HearingEvidenceRecordLinked
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1CoerciveBehaviourQualifies]
+    DVASection1CoerciveBehaviourQualifies,s6EvidenceDomesticViolenceQualifies]
 
 example : ¬ DVASection6HearingEvidenceRecordLinked
     { s6EvidenceRecordFixture with
@@ -476,8 +519,8 @@ example : ¬ DVASection6HearingEvidenceRecordLinked
     DVASection6HearingEvidenceRouteMatchesOrder,
     DVASection6FinalProtectionOrderDutyApplies,
     s6EvidenceRecordFixture,s6EvidenceRecordOrderFacts,
-    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
-    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s6EvidenceRespondentLink,s6EvidenceRespondentFacts,
+    s6EvidenceRelationshipEvidence,s6EvidenceDomesticViolenceFacts,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
@@ -487,7 +530,7 @@ example : ¬ DVASection6HearingEvidenceRecordLinked
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1CoerciveBehaviourQualifies]
+    DVASection1CoerciveBehaviourQualifies,s6EvidenceDomesticViolenceQualifies]
 
 example : ¬ DVASection6HearingEvidenceRecordLinked
     { s6EvidenceRecordFixture with
@@ -496,8 +539,8 @@ example : ¬ DVASection6HearingEvidenceRecordLinked
     DVASection6HearingEvidenceRouteMatchesOrder,
     DVASection6FinalProtectionOrderDutyApplies,
     s6EvidenceRecordFixture,s6EvidenceRecordOrderFacts,
-    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
-    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s6EvidenceRespondentLink,s6EvidenceRespondentFacts,
+    s6EvidenceRelationshipEvidence,s6EvidenceDomesticViolenceFacts,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
