@@ -16,6 +16,7 @@ formalised.
 structure DVASection1CaptureFacts where
   documentIdentity : Nat
   repositoryFacts : DVASection1IntegratedElectronicRepositoryFacts
+  storedRepositoryIdentity : Nat
   documentStoredInRepository : Prop
   mannerProvidedForInDVASection6A3iDirective : Prop
   formatProvidedForInDVASection6A3iDirective : Prop
@@ -23,6 +24,7 @@ structure DVASection1CaptureFacts where
 def DVASection1CaptureQualifies
     (f : DVASection1CaptureFacts) : Prop :=
   DVASection1IntegratedElectronicRepositoryQualifies f.repositoryFacts ∧
+  f.storedRepositoryIdentity = f.repositoryFacts.repositoryIdentity ∧
   f.documentStoredInRepository ∧
   f.mannerProvidedForInDVASection6A3iDirective ∧
   f.formatProvidedForInDVASection6A3iDirective
@@ -33,18 +35,24 @@ theorem dva_s1_capture_requires_qualifying_DVA_repository
     DVASection1IntegratedElectronicRepositoryQualifies f.repositoryFacts :=
   h.1
 
+theorem dva_s1_capture_binds_stored_document_to_same_repository
+    (f : DVASection1CaptureFacts)
+    (h : DVASection1CaptureQualifies f) :
+    f.storedRepositoryIdentity = f.repositoryFacts.repositoryIdentity :=
+  h.2.1
+
 theorem dva_s1_capture_requires_storage_of_document
     (f : DVASection1CaptureFacts)
     (h : DVASection1CaptureQualifies f) :
     f.documentStoredInRepository :=
-  h.2.1
+  h.2.2.1
 
 theorem dva_s1_capture_requires_directive_manner_and_format
     (f : DVASection1CaptureFacts)
     (h : DVASection1CaptureQualifies f) :
     f.mannerProvidedForInDVASection6A3iDirective ∧
     f.formatProvidedForInDVASection6A3iDirective :=
-  ⟨h.2.2.1,h.2.2.2⟩
+  ⟨h.2.2.2.1,h.2.2.2.2⟩
 
 example : DVASection1CaptureQualifies
     { documentIdentity := 1
@@ -52,6 +60,7 @@ example : DVASection1CaptureQualifies
         repositoryIdentity := 10
         establishedInTermsOfDVASection6A := True
         establishedForDomesticViolenceProtectionOrders := True }
+      storedRepositoryIdentity := 10
       documentStoredInRepository := True
       mannerProvidedForInDVASection6A3iDirective := True
       formatProvidedForInDVASection6A3iDirective := True } := by
@@ -76,6 +85,7 @@ example : ¬ DVASection1CaptureQualifies
         repositoryIdentity := 10
         establishedInTermsOfDVASection6A := True
         establishedForDomesticViolenceProtectionOrders := False }
+      storedRepositoryIdentity := 10
       documentStoredInRepository := True
       mannerProvidedForInDVASection6A3iDirective := True
       formatProvidedForInDVASection6A3iDirective := True } := by
