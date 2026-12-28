@@ -73,4 +73,4 @@ Implementation commits:
 - `55ddba78d2698281b24f3f61a20f69bcc1fb8030` — new Act-only s 18(3)–(5) module.
 - `0424c860c74bb30e219b31d3e4a03f4a5d96d1dc` — core integration.
 
-Exact-head full CI pending. This increment is not accepted until whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory pass at the combined head.
+Exact-head full CI [52334242650](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52334242650) passed at code head `0424c860c74bb30e219b31d3e4a03f4a5d96d1dc`; documentation-head full CI [52334439444](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52334439444) also passed. All required gates, including executable model inventory, passed. **Accepted.**
