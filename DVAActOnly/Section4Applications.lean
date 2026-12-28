@@ -1,6 +1,7 @@
 import DVAActOnly.Functionary
 import DVAActOnly.Complainant
 import DVAActOnly.ClerkConsumers
+import DVAActOnly.Court
 
 namespace DomesticViolenceAct
 
@@ -47,6 +48,102 @@ theorem dva_s4_1_a_requires_ex_parte_and_prescribed_form_and_manner
     f.applicationMadeExParte ∧
       f.prescribedFormAndMannerRequirementSatisfied :=
   ⟨h.2.2.2.1,h.2.2.2.2⟩
+
+/-!
+# DVA section 4(5): consideration outside ordinary court hours
+
+This is an eligibility power, not a duty to hear every application outside
+ordinary hours. The statutory belief must arise from information in the
+application and concern harm to the same DVA-defined complainant if the
+application is not dealt with immediately.
+-/
+
+structure DVASection4OutsideHoursConsiderationFacts where
+  applicationFacts : DVASection4DirectApplicationFacts
+  courtFacts : DVASection1CourtFacts
+  courtIdentity : Nat
+  applicationCourtIdentity : Nat
+  informationInApplicationSupportsReasonableBeliefOfHarm : Prop
+  courtSatisfiedReasonableBeliefOfHarm : Prop
+  complainantSufferingOrMaySufferHarm : Prop
+  harmIfApplicationNotDealtWithImmediately : Prop
+  considerationOutsideOrdinaryCourtHours : Prop
+  considerationOnNonOrdinaryCourtDay : Prop
+
+def DVASection4OutsideHoursConsiderationAvailable
+    (f : DVASection4OutsideHoursConsiderationFacts) : Prop :=
+  DVASection4DirectApplicationPermitted f.applicationFacts ∧
+  DVASection1CourtQualifies f.courtFacts ∧
+  f.courtFacts.courtIdentity = f.courtIdentity ∧
+  f.applicationCourtIdentity = f.courtIdentity ∧
+  f.informationInApplicationSupportsReasonableBeliefOfHarm ∧
+  f.courtSatisfiedReasonableBeliefOfHarm ∧
+  f.complainantSufferingOrMaySufferHarm ∧
+  f.harmIfApplicationNotDealtWithImmediately ∧
+  (f.considerationOutsideOrdinaryCourtHours ∨
+    f.considerationOnNonOrdinaryCourtDay)
+
+theorem dva_s4_5_outside_hours_power_requires_qualified_court_and_same_application_court
+    (f : DVASection4OutsideHoursConsiderationFacts)
+    (h : DVASection4OutsideHoursConsiderationAvailable f) :
+    DVASection1CourtQualifies f.courtFacts ∧
+      f.courtFacts.courtIdentity = f.courtIdentity ∧
+      f.applicationCourtIdentity = f.courtIdentity :=
+  ⟨h.2.1,h.2.2.1,h.2.2.2⟩
+
+theorem dva_s4_5_requires_application_information_and_immediate_harm_basis
+    (f : DVASection4OutsideHoursConsiderationFacts)
+    (h : DVASection4OutsideHoursConsiderationAvailable f) :
+    f.informationInApplicationSupportsReasonableBeliefOfHarm ∧
+      f.courtSatisfiedReasonableBeliefOfHarm ∧
+      f.complainantSufferingOrMaySufferHarm ∧
+      f.harmIfApplicationNotDealtWithImmediately :=
+  ⟨h.2.2.2.2.1,h.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2⟩
+
+/-!
+# DVA section 4(6): supporting affidavits
+
+The provision is permissive: an affidavit may accompany the application.
+It does not require an affidavit in every application. Where one accompanies
+the application, its deponent must have knowledge of the matter concerned.
+-/
+
+structure DVASection4SupportingAffidavitFacts where
+  applicationIdentity : Nat
+  affidavitIdentity : Nat
+  affiantIdentity : Nat
+  affiantHasKnowledgeOfMatter : Prop
+  affidavitAccompaniesApplication : Prop
+
+def DVASection4SupportingAffidavitMayAccompany
+    (f : DVASection4SupportingAffidavitFacts) : Prop :=
+  f.affidavitAccompaniesApplication →
+    f.affiantHasKnowledgeOfMatter
+
+structure DVASection4SupportingAffidavitApplicationLinkFacts where
+  applicationIdentity : Nat
+  applicationWasMade : Prop
+  affidavitFacts : DVASection4SupportingAffidavitFacts
+
+def DVASection4SupportingAffidavitApplicationLinked
+    (f : DVASection4SupportingAffidavitApplicationLinkFacts) : Prop :=
+  f.applicationWasMade ∧
+  f.affidavitFacts.applicationIdentity = f.applicationIdentity ∧
+  DVASection4SupportingAffidavitMayAccompany f.affidavitFacts
+
+theorem dva_s4_6_accompanying_affidavit_requires_knowledge_of_matter
+    (f : DVASection4SupportingAffidavitApplicationLinkFacts)
+    (h : DVASection4SupportingAffidavitApplicationLinked f)
+    (hAccompanies : f.affidavitFacts.affidavitAccompaniesApplication) :
+    f.affidavitFacts.affiantHasKnowledgeOfMatter :=
+  h.2.2 hAccompanies
+
+theorem dva_s4_6_affidavit_is_linked_to_same_application
+    (f : DVASection4SupportingAffidavitApplicationLinkFacts)
+    (h : DVASection4SupportingAffidavitApplicationLinked f) :
+    f.affidavitFacts.applicationIdentity = f.applicationIdentity :=
+  h.2.1
 
 /-!
 # DVA section 4(3)–(4): applications on behalf of complainants and child applications
