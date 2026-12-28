@@ -197,7 +197,7 @@ example : ¬ DVASection5BProviderRegisterEntryQualifies
         { providerIdentity := 10
           providerKind := .entity
           authorisationRoute := .licensed
-          licensedUnderChapter3LicensingToProvideService := True
+          licensedUnderChapter3ToProvideService := True
           exemptedFromChapter3LicensingToProvideService := False
           serviceFacts :=
             { serviceIdentity := 11
