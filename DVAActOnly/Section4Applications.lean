@@ -89,7 +89,10 @@ theorem dva_s4_5_outside_hours_power_requires_qualified_court_and_same_applicati
     DVASection1CourtQualifies f.courtFacts ∧
       f.courtFacts.courtIdentity = f.courtIdentity ∧
       f.applicationCourtIdentity = f.courtIdentity :=
-  ⟨h.2.1,h.2.2.1,h.2.2.2⟩
+  by
+    rcases h with ⟨_,hCourt,hCourtIdentity,hApplicationCourtIdentity,
+      _,_,_,_,_⟩
+    exact ⟨hCourt,hCourtIdentity,hApplicationCourtIdentity⟩
 
 theorem dva_s4_5_requires_application_information_and_immediate_harm_basis
     (f : DVASection4OutsideHoursConsiderationFacts)
@@ -98,8 +101,10 @@ theorem dva_s4_5_requires_application_information_and_immediate_harm_basis
       f.courtSatisfiedReasonableBeliefOfHarm ∧
       f.complainantSufferingOrMaySufferHarm ∧
       f.harmIfApplicationNotDealtWithImmediately :=
-  ⟨h.2.2.2.2.1,h.2.2.2.2.2.1,
-    h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2⟩
+  by
+    rcases h with ⟨_,_,_,_,hInformation,hCourtSatisfied,
+      hComplainantHarm,hImmediateHarm,_⟩
+    exact ⟨hInformation,hCourtSatisfied,hComplainantHarm,hImmediateHarm⟩
 
 /-!
 # DVA section 4(6): supporting affidavits
