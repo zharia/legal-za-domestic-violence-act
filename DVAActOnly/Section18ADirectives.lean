@@ -28,6 +28,7 @@ structure DVASection18ADirectiveEventFacts where
   directiveAppliesToClerkFunctionsUnderThisAct : Prop
   directivesPublishedInGazette : Prop
   ministerFacts : DVASection1MinisterFacts
+  ministerSubmittingIdentity : Nat
   ministerSubmittedDirectivesToParliament : Prop
   submissionBeforeDirectivesTakeEffect : Prop
   disciplinaryStepsAdequateForClerk : DVASection1ClerkOfCourtFacts → Prop
@@ -45,6 +46,7 @@ def DVASection18ADirectiveEventCompliant
         f.directiveAppliesToClerkFunctionsUnderThisAct ∧
         f.directivesPublishedInGazette ∧
         DVASection1MinisterQualifies f.ministerFacts ∧
+        f.ministerSubmittingIdentity = f.ministerFacts.personIdentity ∧
         f.ministerSubmittedDirectivesToParliament ∧
         f.submissionBeforeDirectivesTakeEffect ∧
         ∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
@@ -71,13 +73,14 @@ theorem dva_s18a_submission_must_precede_effect_and_include_disciplinary_provisi
     (h : DVASection18ADirectiveEventCompliant f)
     (hCommencement : f.eventDateYYYYMMDD ≥ 20230414)
     (hEvent : f.eventOccurs) :
-    f.ministerSubmittedDirectivesToParliament ∧
+    f.ministerSubmittingIdentity = f.ministerFacts.personIdentity ∧
+      f.ministerSubmittedDirectivesToParliament ∧
       f.submissionBeforeDirectivesTakeEffect ∧
       (∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
         f.disciplinaryStepsAdequateForClerk clerkFacts) := by
   rcases h hCommencement hEvent with
-    ⟨_, _, _, _, _, _, hSubmitted, hBefore, hDiscipline⟩
-  exact ⟨hSubmitted,hBefore,hDiscipline⟩
+    ⟨_, _, _, _, _, hMinister, hMinisterIdentity, hSubmitted, hBefore, hDiscipline⟩
+  exact ⟨hMinisterIdentity,hSubmitted,hBefore,hDiscipline⟩
 
 theorem dva_s18a_disciplinary_steps_cover_every_DVA_defined_clerk
     (f : DVASection18ADirectiveEventFacts)
@@ -105,6 +108,7 @@ private def s18AIssuance : DVASection18ADirectiveEventFacts :=
     directiveAppliesToClerkFunctionsUnderThisAct := True
     directivesPublishedInGazette := True
     ministerFacts := s18AMinister
+    ministerSubmittingIdentity := 18
     ministerSubmittedDirectivesToParliament := True
     submissionBeforeDirectivesTakeEffect := True
     disciplinaryStepsAdequateForClerk := fun _ => True }
@@ -120,6 +124,12 @@ example : DVASection18ADirectiveEventCompliant
 
 example : DVASection18ADirectiveEventCompliant
     { s18AIssuance with action := .withdraw } := by
+  simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
+    s18AMinister,DVASection1MinisterQualifies]
+
+example : ¬ DVASection18ADirectiveEventCompliant
+    { s18AIssuance with
+      ministerSubmittingIdentity := 19 } := by
   simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
     s18AMinister,DVASection1MinisterQualifies]
 
