@@ -36,6 +36,9 @@ A proposed child link to s 18B(2)(a), (b) and (d) was withdrawn: it formalised d
 
 ## Current execution target
 
+Continue the section 1 “clerk of the court” A5 audit. The ss 4 and 4A tranche is implemented in `DVAActOnly/ClerkConsumers.lean`, with capture duties linked through `DVAActOnly/CaptureConsumers.lean`. The corrected integration proof is at `f907712898cca27fc7c43f97592dff709713eb8d`; exact-head full CI pending. Next source-first consumers are ss 5, 6, 7(4A)(e), 8, 9, 10 and 13. Exclude s 18A directive content and external appointment-law content.
+
+
 Continue the section 1 “child” A5 audit across in-scope DVA provisions only. Exclude s 18B directive content and s 19(1)(c) Legal Aid material. Verify the remaining exact statutory consumers in ss 2A/2B, 4–5 and 7, then continue section 1 definitions in enacted order. Do not import external child-law content.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
