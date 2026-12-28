@@ -36,3 +36,21 @@ The module is integrated into `DomesticViolenceActCore.lean`. The first runs exp
 - the core projection was corrected after the direction predicate became a direct implication rather than a conjunction.
 
 The exact-head full CI for the latest core correction `8b67392622f03fe00f5bb5d57c6230cc375ecc86` is queued as run [52314945122](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314945122). **Not accepted until that run passes the full DVA-only gate.**
+
+## Version-boundary and exception correction — 28 December 2026
+
+The active module is `DVAActOnly/Section11AttendancePublication.lean`, imported by `DomesticViolenceActCore.lean`. The subsection 11(2)(b) direction is now explicitly versioned at 14 April 2023: before that date, the information must be “further” to the identity information prohibited by paragraph (a); from that date, the “further” limitation is removed. The direction also consumes the DVA section 1 court definition, and remains conditional on interests of justice and information relating to proceedings under the Act.
+
+The law-report proviso is represented as a limit on whether the paragraph (b) direction applies. It is **not** modelled as a condition requiring every publication subject to a direction to be a law report. A report is excluded from the direction only if it is bona fide, mentions no party names, and reveals neither party nor witness identity. The independent paragraph (a) identity-publication prohibition remains intact.
+
+The active module has regressions for:
+- three supporters permitted and four rejected for the relevant party;
+- an unpermitted additional attendee rejected;
+- exclusion without interests-of-justice satisfaction rejected;
+- pre-commencement non-further information excluded from the direction;
+- pre-commencement further information admitted to the direction gateway;
+- post-commencement non-further information admitted to the direction gateway;
+- the qualifying law-report exception; and
+- indirect party-identifying publication prohibited.
+
+The first iterations exposed a fixture reduction issue and a missing import for the DVA court definition; both were corrected. Exact-head full CI remains the acceptance gate. No statutory predicate was weakened.
