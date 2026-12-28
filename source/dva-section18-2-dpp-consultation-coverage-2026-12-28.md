@@ -30,7 +30,7 @@ The DPP set is not hard-coded. No names, count, appointment criteria or NPA Act 
 - `DVAActOnly/MinisterConsumers.lean`: DPP coverage and ordered consultation composition.
 - `DomesticViolenceActCore.lean`: `act_only_core_s18_2_consults_every_DPP_in_complete_set`.
 
-The earlier legacy model is documented in `source/section-18-2-dpp-consultation-coverage-2026-12-23.md`; this increment brings the complete-set check into the Act-only core.
+The earlier legacy model is documented in `source/section-18-2-dpp-consultation-coverage-2026-12-23.md`; this increment brings the complete-set check into the Act-only core. The regression fixture expressly rejects DPP consultation after policy determination, while no order is imposed between Minister consultation and DPP consultation.
 
 ## Verification
 
@@ -38,4 +38,4 @@ Implementation commits:
 - `4a65814a7398f3c4998d7bc85eb7c583f1144044` — complete-set coverage and regressions.
 - `e6f2de79418ed1a37c0ee6a4fbc287dd1ddb1fa6` — Act-only core integration.
 
-Exact-head full CI [52336423117](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52336423117) passed at code head `befcc5b9523620a38f61ff8f868eb340129ec4bd`, including executable model inventory. No fixed DPP count or identity is assumed. **Accepted.**
+Exact-head full CI [52336423117](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52336423117) passed at code head `befcc5b9523620a38f61ff8f868eb340129ec4bd`, including executable model inventory. The later consultation-order correction removes an unsupported ordering between Minister and DPP consultation, explicitly requires DPP consultation before policy determination and requires Minister consultation as part of policy determination. The negative regression for DPP consultation after determination passed exact-head full CI [52337458977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52337458977) at `ef98b0d44fe3f4c48301949d76dda20a63fc60cb`. No fixed DPP count or identity is assumed. **Current model accepted.**
