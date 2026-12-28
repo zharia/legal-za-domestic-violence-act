@@ -437,4 +437,55 @@ example : ¬ DVASection2AReportingTrigger
   simp [DVASection2AReportingTrigger, DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,
     functionaryMedical, DVASection1ProtectedPersonQualifies, DVASection1Child]
 
+
+example : DVASection2AReportingTrigger
+    { reporterIdentity := 90
+      functionaryEvidence := functionaryCareGiver 90 {
+        personIdentity := 90
+        personAgeInYears := 25
+        careRecipientIdentity := 91
+        careRecipientFacts := {
+          personIdentity := 91
+          statusEvidence := .child 10 }
+        takesResponsibilityForMeetingDailyNeeds := True
+        isInSubstantialContact := False }
+      informationObtainedInCourseOfDuties := True
+      protectedPersonEvidence := .child 10
+      protectedPersonMayBeComplainant := True
+      reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+      reportCompletedWithoutDelay := False
+      riskAssessmentConducted := False
+      furtherServicesProvided := False
+      referralMade := False } := by
+  simp [DVASection2AReportingTrigger,
+    DVASection1FunctionaryDetailedQualifies,
+    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child,
+    functionaryCareGiver,functionaryMedical]
+
+example : ¬ DVASection2AReportingTrigger
+    { reporterIdentity := 90
+      functionaryEvidence := functionaryCareGiver 90 {
+        personIdentity := 91
+        personAgeInYears := 25
+        careRecipientIdentity := 92
+        careRecipientFacts := {
+          personIdentity := 92
+          statusEvidence := .child 10 }
+        takesResponsibilityForMeetingDailyNeeds := True
+        isInSubstantialContact := False }
+      informationObtainedInCourseOfDuties := True
+      protectedPersonEvidence := .child 10
+      protectedPersonMayBeComplainant := True
+      reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+      reportCompletedWithoutDelay := False
+      riskAssessmentConducted := False
+      furtherServicesProvided := False
+      referralMade := False } := by
+  simp [DVASection2AReportingTrigger,
+    DVASection1FunctionaryDetailedQualifies,
+    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child,
+    functionaryCareGiver,functionaryMedical]
+
 end DomesticViolenceAct
