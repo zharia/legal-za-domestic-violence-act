@@ -194,7 +194,7 @@ theorem act_only_core_s1_court_qualification_preserved
     (f : DVASection1CourtFacts)
     (h : DVASection1CourtQualifies f) :
     f.magistratesCourtForDistrictContemplatedUnderReferencedAct :=
-  dva_s1_court_preserves_referenced_magistrates_court_class f h
+  dva_s1_court_2021_text_requires_district_magistrates_court f h
 
 theorem act_only_core_s1_clerk_of_court_role_inventory :
     dvaSection1ClerkOfCourtRoles.length = 2 :=
