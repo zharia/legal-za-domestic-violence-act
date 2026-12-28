@@ -5,13 +5,11 @@ namespace DomesticViolenceAct
 /-!
 # DVA section 11: attendance and publication
 
-This module models only the prohibitions, exceptions and court powers stated
-in section 11 of Act 116 of 1998, including subsection (2) as substituted by
-Act 14 of 2021 section 17. It does not model court rules, publication policy,
-or any external enactment.
+Section 11(1) is retained original text. Section 11(2) is versioned across
+the substitution by Act 14 of 2021, s 17, effective 14 April 2023.
+External sources of other in-camera/exclusion powers remain opaque.
 -/
 
-/-- The express classes permitted to attend under section 11(1)(a). -/
 inductive DVASection11AttendanceClass
   | officerOfCourt
   | partyToProceedings
@@ -32,10 +30,9 @@ structure DVASection11AttendanceFacts where
   courtExcludesPersonFromPart : Prop
   courtSatisfiedExclusionInInterestsOfJustice : Prop
 
-/-- Attendance is limited to the statutory classes, with a court-permission
-route for another person and a maximum of three support persons for each
-party. The court's exclusion power is conditional on its interests-of-justice
-satisfaction. -/
+/-- The permitted attendance classes and two independent party-specific
+support-person limits. Court permission and exclusion consume the DVA
+section 1 court definition. -/
 def DVASection11AttendanceCompliant
     (f : DVASection11AttendanceFacts) : Prop :=
   (match f.attendanceClass with
@@ -61,30 +58,20 @@ theorem dva_s11_support_for_complainant_is_limited_to_three
     (h : DVASection11AttendanceCompliant f)
     (hSupport : f.attendanceClass = .supportPersonForComplainant) :
     f.complainantSupportPersonsPresent ≤ 3 := by
+  unfold DVASection11AttendanceCompliant at h
   rcases h with ⟨hAllowed, _⟩
-  have hCount : 1 ≤ f.complainantSupportPersonsPresent ∧
-      f.complainantSupportPersonsPresent ≤ 3 := by
-    simpa [DVASection11AttendanceCompliant, hSupport] using hAllowed
-  exact hCount.2
+  rw [hSupport] at hAllowed
+  exact hAllowed.2
 
 theorem dva_s11_support_for_respondent_is_limited_to_three
     (f : DVASection11AttendanceFacts)
     (h : DVASection11AttendanceCompliant f)
     (hSupport : f.attendanceClass = .supportPersonForRespondent) :
     f.respondentSupportPersonsPresent ≤ 3 := by
+  unfold DVASection11AttendanceCompliant at h
   rcases h with ⟨hAllowed, _⟩
-  have hCount : 1 ≤ f.respondentSupportPersonsPresent ∧
-      f.respondentSupportPersonsPresent ≤ 3 := by
-    simpa [DVASection11AttendanceCompliant, hSupport] using hAllowed
-  exact hCount.2
-
-theorem dva_s11_other_attendee_requires_permission_from_DVA_court
-    (f : DVASection11AttendanceFacts)
-    (h : DVASection11AttendanceCompliant f)
-    (hOther : f.attendanceClass = .otherPerson) :
-    f.courtPermitsOtherPerson ∧ DVASection1CourtQualifies f.courtFacts := by
-  rcases h with ⟨hAllowed, _⟩
-  simpa [DVASection11AttendanceCompliant, hOther] using hAllowed
+  rw [hSupport] at hAllowed
+  exact hAllowed.2
 
 theorem dva_s11_exclusion_requires_interests_of_justice
     (f : DVASection11AttendanceFacts)
@@ -94,8 +81,6 @@ theorem dva_s11_exclusion_requires_interests_of_justice
       DVASection1CourtQualifies f.courtFacts :=
   h.2 hExcluded
 
-/-- Section 11(2)(a): publication is prohibited where the information might
-directly or indirectly reveal the identity of a party. -/
 structure DVASection11IdentityPublicationFacts where
   publicationOccurs : Prop
   informationMightDirectlyRevealPartyIdentity : Prop
@@ -107,10 +92,6 @@ def DVASection11IdentityPublicationCompliant
     (¬ f.informationMightDirectlyRevealPartyIdentity ∧
      ¬ f.informationMightIndirectlyRevealPartyIdentity)
 
-/-- Section 11(2)(b): a court direction is available only on its interests-
-of-justice satisfaction. A bona fide law report is outside that direction
-only if it neither mentions names nor reveals identities of any party or
-witness. This exception does not displace subsection (2)(a). -/
 structure DVASection11CourtPublicationDirectionFacts where
   publicationDateYYYYMMDD : Nat
   informationRelatesToDVAProceedings : Prop
@@ -127,10 +108,12 @@ structure DVASection11CourtPublicationDirectionFacts where
 def DVASection11LawReportException
     (f : DVASection11CourtPublicationDirectionFacts) : Prop :=
   f.bonaFideLawReport ∧
-  ¬ f.lawReportMentionsPartyNames ∧
-  ¬ f.lawReportRevealsPartyIdentities ∧
-  ¬ f.lawReportRevealsWitnessIdentities
+    ¬ f.lawReportMentionsPartyNames ∧
+    ¬ f.lawReportRevealsPartyIdentities ∧
+    ¬ f.lawReportRevealsWitnessIdentities
 
+/-- Before 14 April 2023 the original paragraph (b) required "further"
+information; the substituted paragraph removes that limitation. -/
 def DVASection11CourtPublicationDirectionCompliant
     (f : DVASection11CourtPublicationDirectionFacts) : Prop :=
   f.courtDirectedNoPublication →
@@ -140,9 +123,8 @@ def DVASection11CourtPublicationDirectionCompliant
       (f.publicationDateYYYYMMDD ≥ 20230414 ∨
         f.informationIsFurtherToIdentityProhibition))
 
-/-- The direction applies to a publication of information relating to DVA
-proceedings, except for a bona fide law report meeting every statutory
-non-identification condition. -/
+/-- A direction applies to publication of information relating to DVA
+proceedings, except for a bona fide report meeting all statutory safeguards. -/
 def DVASection11PublicationDirectionApplies
     (f : DVASection11CourtPublicationDirectionFacts) : Prop :=
   f.courtDirectedNoPublication ∧
@@ -161,58 +143,54 @@ theorem dva_s11_publication_direction_requires_interests_of_justice
         f.informationIsFurtherToIdentityProhibition) :=
   h hDirected
 
-/-- Full publication compliance keeps the general party-identity prohibition
-independent of the court's additional subsection (2)(b) direction. -/
 structure DVASection11PublicationFacts where
   identityFacts : DVASection11IdentityPublicationFacts
   directionFacts : DVASection11CourtPublicationDirectionFacts
 
+/-- Publication compliance keeps the identity prohibition independent and
+prevents publication caught by a valid non-publication direction. -/
 def DVASection11PublicationCompliant
     (f : DVASection11PublicationFacts) : Prop :=
   DVASection11IdentityPublicationCompliant f.identityFacts ∧
-  DVASection11CourtPublicationDirectionCompliant f.directionFacts ∧
-  ¬ DVASection11PublicationDirectionApplies f.directionFacts
+    DVASection11CourtPublicationDirectionCompliant f.directionFacts ∧
+    ¬ DVASection11PublicationDirectionApplies f.directionFacts
+
+private def s11CourtFacts : DVASection1CourtFacts :=
+  { courtIdentity := 11
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 private def s11ComplainantSupport : DVASection11AttendanceFacts :=
   { attendanceClass := .supportPersonForComplainant
     complainantSupportPersonsPresent := 3
     respondentSupportPersonsPresent := 0
     courtPermitsOtherPerson := False
-    courtFacts := { courtIdentity := 11
-      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-      familyCourtEstablishedInTermsOfAnActOfParliament := False
-      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+    courtFacts := s11CourtFacts
     courtExcludesPersonFromPart := False
     courtSatisfiedExclusionInInterestsOfJustice := False }
 
 private def s11RespondentSupport : DVASection11AttendanceFacts :=
   { attendanceClass := .supportPersonForRespondent
     complainantSupportPersonsPresent := 0
-    respondentSupportPersonsPresent := 4
+    respondentSupportPersonsPresent := 3
     courtPermitsOtherPerson := False
-    courtFacts := { courtIdentity := 11
-      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-      familyCourtEstablishedInTermsOfAnActOfParliament := False
-      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+    courtFacts := s11CourtFacts
     courtExcludesPersonFromPart := False
     courtSatisfiedExclusionInInterestsOfJustice := False }
-
-
-example : ¬ DVASection11AttendanceCompliant
-    { s11ComplainantSupport with
-      complainantSupportPersonsPresent := 0 } := by
-  simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
 example : DVASection11AttendanceCompliant s11ComplainantSupport := by
   simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
-example : ¬ DVASection11AttendanceCompliant s11RespondentSupport := by
+example : DVASection11AttendanceCompliant s11RespondentSupport := by
   simp [DVASection11AttendanceCompliant,s11RespondentSupport]
 
+example : ¬ DVASection11AttendanceCompliant
+    { s11ComplainantSupport with complainantSupportPersonsPresent := 0 } := by
+  simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
-example : DVASection11AttendanceCompliant
-    { s11RespondentSupport with
-      respondentSupportPersonsPresent := 3 } := by
+example : ¬ DVASection11AttendanceCompliant
+    { s11RespondentSupport with respondentSupportPersonsPresent := 4 } := by
   simp [DVASection11AttendanceCompliant,s11RespondentSupport]
 
 example : DVASection11AttendanceCompliant
@@ -220,42 +198,29 @@ example : DVASection11AttendanceCompliant
       attendanceClass := .otherPerson
       courtPermitsOtherPerson := True } := by
   simp [DVASection11AttendanceCompliant,s11ComplainantSupport,
-      courtFacts := { courtIdentity := 11
+    s11CourtFacts,DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
+example : ¬ DVASection11AttendanceCompliant
+    { s11ComplainantSupport with
+      attendanceClass := .otherPerson
+      courtPermitsOtherPerson := False } := by
+  simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
+
+example : ¬ DVASection11AttendanceCompliant
+    { s11ComplainantSupport with
+      courtExcludesPersonFromPart := True
+      courtSatisfiedExclusionInInterestsOfJustice := False } := by
+  simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
 example : ¬ DVASection11AttendanceCompliant
     { s11ComplainantSupport with
       courtExcludesPersonFromPart := True
       courtSatisfiedExclusionInInterestsOfJustice := True
-      courtFacts := { courtIdentity := 11
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := False } } := by
+      courtFacts :=
+        { s11CourtFacts with
+          magistratesCourtForDistrictContemplatedUnderReferencedAct := False } } := by
   simp [DVASection11AttendanceCompliant,s11ComplainantSupport,
-      courtFacts := { courtIdentity := 11
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-      attendanceClass := .otherPerson
-      courtPermitsOtherPerson := False
- } := by
-  simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
-
-example : ¬ DVASection11AttendanceCompliant
-    { s11ComplainantSupport with
-      courtFacts := { courtIdentity := 11
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-      familyCourtEstablishedInTermsOfAnActOfParliament := False
-      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
- } := by
-  simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
-
-private def s11CourtFacts : DVASection1CourtFacts :=
-  { courtIdentity := 1
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
-    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+    s11CourtFacts,DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 private def s11AnonymousBonaFideReport :
     DVASection11CourtPublicationDirectionFacts :=
@@ -271,6 +236,12 @@ private def s11AnonymousBonaFideReport :
     lawReportRevealsPartyIdentities := False
     lawReportRevealsWitnessIdentities := False }
 
+example : DVASection11CourtPublicationDirectionCompliant
+    s11AnonymousBonaFideReport := by
+  simp [DVASection11CourtPublicationDirectionCompliant,
+    s11AnonymousBonaFideReport,s11CourtFacts,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
 example : DVASection11LawReportException s11AnonymousBonaFideReport := by
   simp [DVASection11LawReportException,s11AnonymousBonaFideReport]
 
@@ -285,8 +256,6 @@ example : ¬ DVASection11IdentityPublicationCompliant
       informationMightIndirectlyRevealPartyIdentity := True } := by
   simp [DVASection11IdentityPublicationCompliant]
 
-/-- The original paragraph (b), before the 14 April 2023 substitution,
-requires the information to be "further" to the identity prohibition. -/
 example : ¬ DVASection11CourtPublicationDirectionCompliant
     { s11AnonymousBonaFideReport with
       publicationDateYYYYMMDD := 20230413
@@ -295,8 +264,14 @@ example : ¬ DVASection11CourtPublicationDirectionCompliant
     s11AnonymousBonaFideReport,s11CourtFacts,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
-/-- The substituted paragraph (b) applies from 14 April 2023 without the
-former "further information" limitation. -/
+example : DVASection11CourtPublicationDirectionCompliant
+    { s11AnonymousBonaFideReport with
+      publicationDateYYYYMMDD := 20230413
+      informationIsFurtherToIdentityProhibition := True } := by
+  simp [DVASection11CourtPublicationDirectionCompliant,
+    s11AnonymousBonaFideReport,s11CourtFacts,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
 example : DVASection11CourtPublicationDirectionCompliant
     { s11AnonymousBonaFideReport with
       informationIsFurtherToIdentityProhibition := False } := by
@@ -305,8 +280,21 @@ example : DVASection11CourtPublicationDirectionCompliant
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 private def s11DirectedNonReportPublication : DVASection11CourtPublicationDirectionFacts :=
-  { s11AnonymousBonaFideReport with
-    bonaFideLawReport := False }
+  { s11AnonymousBonaFideReport with bonaFideLawReport := False }
+
+example : DVASection11PublicationCompliant
+    { identityFacts :=
+        { publicationOccurs := True
+          informationMightDirectlyRevealPartyIdentity := False
+          informationMightIndirectlyRevealPartyIdentity := False }
+      directionFacts := s11AnonymousBonaFideReport } := by
+  simp [DVASection11PublicationCompliant,
+    DVASection11IdentityPublicationCompliant,
+    DVASection11CourtPublicationDirectionCompliant,
+    DVASection11PublicationDirectionApplies,
+    DVASection11LawReportException,
+    s11AnonymousBonaFideReport,s11CourtFacts,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : ¬ DVASection11PublicationCompliant
     { identityFacts :=
@@ -321,20 +309,5 @@ example : ¬ DVASection11PublicationCompliant
     DVASection11LawReportException,
     s11DirectedNonReportPublication,s11AnonymousBonaFideReport,
     s11CourtFacts,DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
-
-example : DVASection11PublicationCompliant
-    { identityFacts :=
-        { publicationOccurs := True
-          informationMightDirectlyRevealPartyIdentity := False
-          informationMightIndirectlyRevealPartyIdentity := False }
-      directionFacts := s11AnonymousBonaFideReport } := by
-  simp [DVASection11PublicationCompliant,
-    DVASection11IdentityPublicationCompliant,
-    DVASection11CourtPublicationDirectionCompliant,
-    DVASection11PublicationDirectionApplies,
-    DVASection11LawReportException,
-    s11AnonymousBonaFideReport,
-    s11CourtFacts,DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
-
 
 end DomesticViolenceAct
