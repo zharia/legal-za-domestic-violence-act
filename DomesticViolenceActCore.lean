@@ -49,6 +49,7 @@ import DVAActOnly.EmergencyMonetaryRelief
 import DVAActOnly.Section7EmergencyMonetaryRelief
 import DVAActOnly.Section7SharedResidenceHousingPayments
 import DVAActOnly.Section7AdditionalConditions
+import DVAActOnly.Section7AddressProtection
 import DVAActOnly.Section7ChildSafeguards
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.EconomicAbuse
@@ -1315,5 +1316,27 @@ theorem act_only_core_s7_2_imposed_condition_requires_DVA_court_and_necessity
         f.protectionOrderIdentity f.complainantIdentity f.respondentIdentity := by
   rcases h hImposed with ⟨_, hCourt, hNecessary, hEvidence⟩
   exact ⟨hCourt,hNecessary,hEvidence⟩
+
+
+theorem act_only_core_s7_5_a_included_address_details_require_order_terms_necessity
+    (f : DVASection7_5AddressProtectionFacts)
+    (h : DVASection7_5AddressProtectionCompliant f)
+    (hIncluded : f.omissionFacts.detailsIncluded ≠ []) :
+    f.omissionFacts.natureOfOrderTermsNecessitatesInclusion :=
+  h.1.2 hIncluded
+
+theorem act_only_core_s7_5_b_direction_requires_same_person_and_DVA_court
+    (f : DVASection7_5AddressProtectionFacts)
+    (h : DVASection7_5AddressProtectionCompliant f)
+    (hDirection : f.safetyDirectionFacts.directionIssued) :
+    f.safetyDirectionFacts.protectionOrderIdentity =
+        f.omissionFacts.protectedPerson.protectionOrderIdentity ∧
+      f.safetyDirectionFacts.complainantIdentity =
+        f.omissionFacts.protectedPerson.complainantIdentity ∧
+      f.safetyDirectionFacts.protectedPersonIdentity =
+        f.omissionFacts.protectedPerson.protectedPersonIdentity ∧
+      DVASection1CourtQualifies f.safetyDirectionFacts.courtFacts :=
+  dva_s7_5_b_direction_requires_same_protected_person_and_DVA_court
+    f.safetyDirectionFacts f.omissionFacts.protectedPerson h.2 hDirection
 
 end DomesticViolenceAct
