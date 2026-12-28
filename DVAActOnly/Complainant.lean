@@ -53,13 +53,6 @@ def DVASection1ComplainantPersonIdentity :
   | .direct facts => facts.personIdentity
   | .childInCare facts => facts.childIdentity
 
-/-- The primary complainant whose direct qualification supports a
-child-in-care complainant remains separately identifiable. -/
-def DVASection1ComplainantPrimaryPersonIdentity :
-    DVASection1ComplainantEvidence → Nat
-  | .direct facts => facts.personIdentity
-  | .childInCare facts => facts.primaryComplainantFacts.personIdentity
-
 theorem dva_s1_complainant_person_identity_direct
     (facts : DVASection1DirectComplainantFacts) :
     DVASection1ComplainantPersonIdentity (.direct facts) =
