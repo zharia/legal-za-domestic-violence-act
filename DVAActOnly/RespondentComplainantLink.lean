@@ -187,7 +187,7 @@ example : ¬ DVASection1RespondentComplainantDefinitionLinkQualifies
 
 example : ¬ DVASection1RespondentComplainantDefinitionLinkQualifies
     { respondentFacts :=
-        { respondentComplainantRespondentFacts 1 2 with complainantIdentity := 9 }
+        { (respondentComplainantRespondentFacts 1 2) with complainantIdentity := 9 }
       complainantEvidence := .direct (respondentComplainantDirectFacts 1 2) } := by
   simp [DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1RespondentQualifies,
@@ -208,7 +208,6 @@ example : ¬ DVASection1RespondentComplainantDefinitionLinkQualifies
 
 example : ¬ DVASection1RespondentComplainantDefinitionLinkQualifies
     { respondentFacts := respondentComplainantRespondentFacts 9 2
-        (respondentComplainantRelationship 9 2)
       complainantEvidence := .childInCare {
         childIdentity := 3
         childAgeInYears := 12
