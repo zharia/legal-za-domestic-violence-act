@@ -22,7 +22,7 @@ Accepted: the sixteen-form section 1 domestic-violence umbrella; typed responden
 
 ## Current increment — A5 scope correction and s 2A(1) Minister link
 
-**Latest accepted code head:** `389c5f9eeb421f7fa2ba8f3551fc5b661f358e9b`. Current unaccepted child-beneficiary projection is at `24e26ebb8318645753d3db2a08ee452ec505e110`; exact-head full CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) queued.
+**Latest accepted code head:** `389c5f9eeb421f7fa2ba8f3551fc5b661f358e9b`. Latest accepted code head: `8147b92f70e75cf57fd56e28ead60650d8365ca7`; exact-head full CI [52225648242](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225648242) passed.
 
 Added `DVAActOnly/Section2AMinisterDesignationLink.lean`, imported into `DomesticViolenceActCore.lean`. It composes the section 1 defined Minister with DVA s 2A(1), requiring the qualified Minister, same designating identity, Gazette-notice condition, same designated-person identity and the matching designated-under-s 2A(1) functionary evidence. Positive and negative regressions cover each boundary.
 
