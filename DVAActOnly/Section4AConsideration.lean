@@ -63,15 +63,17 @@ theorem dva_s4a_5_consideration_requires_same_submitted_application_and_court
     f.applicationIdentity = f.submittedApplicationIdentity ∧
       f.applicationIdentity = f.considerationApplicationIdentity ∧
       f.submissionCourtIdentity = f.courtIdentity ∧
-      f.considerationCourtIdentity = f.courtIdentity :=
-  ⟨h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.1,
-   h.2.2.2.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2.2.2.2⟩
+      f.considerationCourtIdentity = f.courtIdentity := by
+  rcases h with ⟨_,_,_,_,_,_,hSubmitted,hConsidered,_,hSubmissionCourt,
+    hConsiderationCourt,_,_,_⟩
+  exact ⟨hSubmitted,hConsidered,hSubmissionCourt,hConsiderationCourt⟩
 
 theorem dva_s4a_5_consideration_is_prompt
     (f : DVASection4ACourtConsiderationFacts)
     (h : DVASection4ACourtConsiderationCompliant f) :
-    f.consideredAsSoonAsReasonablyPossible :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.1
+    f.consideredAsSoonAsReasonablyPossible := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hPrompt,_,_⟩
+  exact hPrompt
 
 theorem dva_s4a_5_additional_evidence_considered_is_part_of_record
     (f : DVASection4ACourtConsiderationFacts)
@@ -79,12 +81,12 @@ theorem dva_s4a_5_additional_evidence_considered_is_part_of_record
     (evidence : DVASection4AAdditionalEvidenceFacts)
     (hMember : evidence ∈ f.additionalEvidence)
     (hConsidered : evidence.consideredByCourt) :
-    evidence.includedInProceedingsRecord :=
-  (h.2.2.2.2.2.2.2.2.2.2.2.2.2 evidence hMember) hConsidered
+    evidence.includedInProceedingsRecord := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,_,hEvidence,_⟩
+  exact hEvidence evidence hMember hConsidered
 
 theorem dva_s4a_5_additional_evidence_is_optional
     (f : DVASection4ACourtConsiderationFacts)
-    (h : DVASection4ACourtConsiderationCompliant f)
     (hNoAdditionalEvidence : f.additionalEvidence = []) :
     f.additionalEvidence = [] :=
   hNoAdditionalEvidence
@@ -95,7 +97,7 @@ example (f : DVASection4ACourtConsiderationFacts)
     (h : DVASection4ACourtConsiderationCompliant f)
     (hNone : f.additionalEvidence = []) :
     f.additionalEvidence = [] :=
-  dva_s4a_5_additional_evidence_is_optional f h hNone
+  dva_s4a_5_additional_evidence_is_optional f hNone
 
 /-- Evidence actually considered by the court cannot be omitted from the
 proceedings record. -/
