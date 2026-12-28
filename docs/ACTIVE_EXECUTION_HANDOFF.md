@@ -1,5 +1,14 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Milestone — section 4A Act-only lifecycle complete (29 December 2026)
+
+**All twelve subsections of DVA s 4A are now represented in the Act-only Lean core.** The exact subsection-to-module map is in `source/section-4a-exact-gazette-collation.md`. The lifecycle now connects application windows, filing, optional supporting affidavits, clerk submission, prompt court consideration, the conjunctive discretionary issuance threshold, three selectable monitoring directions, dual-recipient service and Annexure confidentiality, complainant notifications and repository capture, prescribed visit/entry execution, expiry reporting and National Instructions.
+
+The final integrated code head `21f66db9aa26bb9edf65544e6cba0ed3e8203389` passed exact-head full CI [52410819727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410819727): whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Subsection-specific source notes are recorded in `source/dva-section4a-*-2026-12-29.md`.
+
+**Scope boundary:** this closes the Act-only s 4A lifecycle, not B5's broader prescribed-form/instrument review, A5's 52-term s 1 definition-consumer audit, Act-wide source/version reconciliation or independent legal review. Next primary target is the remaining A5 typed-abuse definitions and their actual Act-only consumers; do not treat the s 4A milestone as closure of the wider project.
+
+
 ## Continuation update — 29 December 2026 (section 4A(11)–(12))
 
 **Accepted:** s 4A(11) expiry report. The model binds the report to the same notice and period; requires expiry, prescribed information, filing with a DVA-qualified clerk at expiry and prescribed manner; and distinguishes the same station commander from that commander's delegate without inventing a written-delegation rule. Exact-head full CI [52410493364](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410493364) passed all stages at `00e9c5b99758ac55d789b1e3062e4a2cbf829795`. Source: `source/dva-section4a-11-expiry-report-2026-12-29.md`.
