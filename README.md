@@ -2837,3 +2837,8 @@ Emergency monetary relief is accepted in exact-head full CI [52182187910](https:
 ### Latest Act-only formalisation — 28 December 2026
 
 The DVA section 1 functionary route now consumes a nested public-health-establishment-official record. It requires both the DVA's qualifying-employment condition and DG: Health designation under a DVA s 18B directive, with person-identity continuity. External establishment law and directive content remain opaque. Exact-head full CI [52191541882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52191541882) passed.
+
+
+### Latest Act-only formalisation — peace officer (28 December 2026)
+
+The DVA section 1 peace-officer definition is represented by a person-identity-bearing fact and the DVA's opaque cross-reference to CPA section 1. No CPA content is imported. Exact-head full CI [52192143066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52192143066) passed. Downstream DVA consumer identity linkage remains a separate audit.
