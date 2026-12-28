@@ -10,6 +10,25 @@ definitions. They do not import the content of any external statute named in
 the Act, nor prescribed forms or procedural instruments.
 -/
 
+structure DVASection5ApplicationConsiderationFacts where
+  applicationReceived : Prop
+  courtConsideredAsSoonAsReasonablyPossible : Prop
+
+def DVASection5ApplicationConsiderationDutySatisfied
+    (f : DVASection5ApplicationConsiderationFacts) : Prop :=
+  f.applicationReceived →
+    f.courtConsideredAsSoonAsReasonablyPossible
+
+example : DVASection5ApplicationConsiderationDutySatisfied
+    { applicationReceived := True
+      courtConsideredAsSoonAsReasonablyPossible := True } := by
+  simp [DVASection5ApplicationConsiderationDutySatisfied]
+
+example : ¬ DVASection5ApplicationConsiderationDutySatisfied
+    { applicationReceived := True
+      courtConsideredAsSoonAsReasonablyPossible := False } := by
+  simp [DVASection5ApplicationConsiderationDutySatisfied]
+
 structure DVASection5InterimProtectionOrderFacts where
   applicationSubmittedUnderSection4_1_b : Prop
   applicationComplainantIdentity : Nat
