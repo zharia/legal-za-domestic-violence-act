@@ -709,6 +709,7 @@ theorem act_only_core_s1_care_giver_to_s2a_functionary_reporter
 theorem act_only_core_s4_3_care_giver_functionary_applicant_binds_same_applicant
     (f : DVASection4OnBehalfApplicationFacts)
     (h : DVASection4OnBehalfApplicationQualifies f)
+    (hApplicantRoute : f.applicantRoute = .functionary)
     (functionaryFacts : DVASection1FunctionaryDetailedEvidence)
     (hEvidence : f.functionaryEvidence = some functionaryFacts)
     (hRoute : functionaryFacts.route = .careGiver) :
@@ -718,7 +719,7 @@ theorem act_only_core_s4_3_care_giver_functionary_applicant_binds_same_applicant
       careGiverFacts.personIdentity = f.applicantIdentity ∧
       DVASection1CareGiverQualifies careGiverFacts :=
   dva_s4_3_care_giver_functionary_applicant_binds_same_applicant
-    f h functionaryFacts hEvidence hRoute
+    f h hApplicantRoute functionaryFacts hEvidence hRoute
 
 theorem act_only_core_s4_4_child_application_uses_DVA_child_definition
     (f : DVASection4ChildIndependentApplicationFacts)
