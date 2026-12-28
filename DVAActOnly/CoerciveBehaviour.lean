@@ -106,7 +106,7 @@ example : ¬ DVASection1CoerciveBehaviourQualifies
 example : ¬ DVASection1CoerciveBehaviourQualifies
     { mechanism := .compelComplainantToDoActTheyMayLawfullyAbstainFrom
       complainantIdentity := 20
-      complainantWasCompelledOrForced := True
+      complainantWasCompelledOrForced := False
       complainantHasLawfulRightToAbstainFromAct := True } := by
   simp [DVASection1CoerciveBehaviourQualifies]
 
