@@ -291,14 +291,15 @@ theorem act_only_core_s1_care_giver_requires_age_recipient_and_alternative_route
     DVASection1CareRecipientQualifies f.careRecipientFacts ∧
     (f.takesResponsibilityForMeetingDailyNeeds ∨ f.isInSubstantialContact) := h
 
-theorem act_only_core_s1_capture_requires_DVA_repository_and_directive_manner_format
+theorem act_only_core_s1_capture_requires_DVA_repository_and_same_stored_repository
     (f : DVASection1CaptureFacts)
     (h : DVASection1CaptureQualifies f) :
     DVASection1IntegratedElectronicRepositoryQualifies f.repositoryFacts ∧
+    f.storedRepositoryIdentity = f.repositoryFacts.repositoryIdentity ∧
     f.documentStoredInRepository ∧
     f.mannerProvidedForInDVASection6A3iDirective ∧
-    f.formatProvidedForInDVASection6A3iDirective := by
-  exact ⟨h.1,h.2.1,h.2.2.1,h.2.2.2⟩
+    f.formatProvidedForInDVASection6A3iDirective :=
+  ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
 
 theorem act_only_core_s1_peace_officer_qualification_preserved
     (f : DVASection1PeaceOfficerFacts)
