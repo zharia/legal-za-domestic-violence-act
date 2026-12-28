@@ -1,0 +1,290 @@
+import DVAActOnly.Minister
+import DVAActOnly.ElectronicServiceProvider
+import DVAActOnly.Weapon
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 1 "Minister" — Act-only consumer links
+
+This module connects the section 1 defined Minister to the identified
+operative uses in ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2).
+
+Only the DVA's own propositions are represented. Actual tariff notices,
+weapon-value determinations, regulations, prosecution-policy instruments,
+external office qualifications and external statutory contents are not
+imported. Where the DVA points to an external qualification or instrument,
+the model retains only an opaque proposition/reference.
+-/
+
+/-! ## Section 5B(9): reasonable tariffs by Gazette notice
+
+The Act names three compensation purposes. The model records the statutory
+scope and reasonableness requirement without supplying any tariff amount or
+modelling the content of a tariff notice.
+-/
+
+inductive DVASection5B9TariffPurpose
+  | informationUnderSubsection1B
+  | informationToRespondentUnderSubsection7
+  | removalOrDisablingUnderSubsection6A
+  deriving DecidableEq, Repr
+
+def dvaSection5B9TariffPurposes : List DVASection5B9TariffPurpose :=
+  [ .informationUnderSubsection1B
+  , .informationToRespondentUnderSubsection7
+  , .removalOrDisablingUnderSubsection6A ]
+
+theorem dva_s5b9_has_three_tariff_compensation_purposes :
+    dvaSection5B9TariffPurposes.length = 3 := by decide
+
+structure DVASection5B9MinisterTariffFacts where
+  ministerFacts : DVASection1MinisterFacts
+  noticeIssuerIdentity : Nat
+  noticePublishedInGazette : Prop
+  providerClassEvidence : DVASection1ElectronicCommunicationsServiceProviderFacts
+  tariffPrescribed : DVASection5B9TariffPurpose → Prop
+  tariffIsReasonable : DVASection5B9TariffPurpose → Prop
+
+def DVASection5B9MinisterTariffNoticeQualifies
+    (f : DVASection5B9MinisterTariffFacts) : Prop :=
+  DVASection1MinisterQualifies f.ministerFacts ∧
+  f.ministerFacts.personIdentity = f.noticeIssuerIdentity ∧
+  f.noticePublishedInGazette ∧
+  DVASection1ElectronicCommunicationsServiceProviderQualifies
+    f.providerClassEvidence ∧
+  (∀ purpose, f.tariffPrescribed purpose ∧ f.tariffIsReasonable purpose)
+
+theorem dva_s5b9_tariff_notice_requires_defined_minister
+    (f : DVASection5B9MinisterTariffFacts)
+    (h : DVASection5B9MinisterTariffNoticeQualifies f) :
+    DVASection1MinisterQualifies f.ministerFacts :=
+  h.1
+
+theorem dva_s5b9_tariff_notice_requires_same_issuer
+    (f : DVASection5B9MinisterTariffFacts)
+    (h : DVASection5B9MinisterTariffNoticeQualifies f) :
+    f.ministerFacts.personIdentity = f.noticeIssuerIdentity :=
+  h.2.1
+
+theorem dva_s5b9_tariff_notice_requires_Gazette_publication
+    (f : DVASection5B9MinisterTariffFacts)
+    (h : DVASection5B9MinisterTariffNoticeQualifies f) :
+    f.noticePublishedInGazette :=
+  h.2.2.1
+
+theorem dva_s5b9_tariff_notice_covers_each_statutory_purpose
+    (f : DVASection5B9MinisterTariffFacts)
+    (h : DVASection5B9MinisterTariffNoticeQualifies f)
+    (purpose : DVASection5B9TariffPurpose) :
+    f.tariffPrescribed purpose ∧ f.tariffIsReasonable purpose :=
+  h.2.2.2.2 purpose
+
+/-! ## Section 9(3)(b)(i): opaque Gazette threshold reference
+
+The DVA makes the court's opinion that the seized weapon's value is below
+the amount determined by the Minister in the Gazette a forfeiture ground.
+The amount and the Gazette determination's contents are not modelled.
+-/
+
+structure DVASection9MinisterWeaponValueReferenceFacts where
+  ministerFacts : DVASection1MinisterFacts
+  determinationIssuerIdentity : Nat
+  determinationReference : Nat
+  determinationPublishedInGazette : Prop
+  weaponFacts : DVASection1WeaponEvidence
+  courtIsOfOpinionWeaponValueBelowDeterminedAmount : Prop
+
+def DVASection9MinisterWeaponValueReferenceQualifies
+    (f : DVASection9MinisterWeaponValueReferenceFacts) : Prop :=
+  DVASection1MinisterQualifies f.ministerFacts ∧
+  f.ministerFacts.personIdentity = f.determinationIssuerIdentity ∧
+  f.determinationPublishedInGazette ∧
+  DVASection1WeaponQualifies f.weaponFacts ∧
+  f.courtIsOfOpinionWeaponValueBelowDeterminedAmount
+
+theorem dva_s9_3_b_i_requires_defined_minister
+    (f : DVASection9MinisterWeaponValueReferenceFacts)
+    (h : DVASection9MinisterWeaponValueReferenceQualifies f) :
+    DVASection1MinisterQualifies f.ministerFacts :=
+  h.1
+
+theorem dva_s9_3_b_i_binds_determination_issuer
+    (f : DVASection9MinisterWeaponValueReferenceFacts)
+    (h : DVASection9MinisterWeaponValueReferenceQualifies f) :
+    f.ministerFacts.personIdentity = f.determinationIssuerIdentity :=
+  h.2.1
+
+theorem dva_s9_3_b_i_requires_Gazette_determination
+    (f : DVASection9MinisterWeaponValueReferenceFacts)
+    (h : DVASection9MinisterWeaponValueReferenceQualifies f) :
+    f.determinationPublishedInGazette :=
+  h.2.2.1
+
+theorem dva_s9_3_b_i_preserves_court_value_opinion
+    (f : DVASection9MinisterWeaponValueReferenceFacts)
+    (h : DVASection9MinisterWeaponValueReferenceQualifies f) :
+    f.courtIsOfOpinionWeaponValueBelowDeterminedAmount :=
+  h.2.2.2.2
+
+/-! ## Section 18(2): consultation with the defined Minister
+
+The National Director of Public Prosecutions qualification is an opaque
+cross-reference to the named external Act. No content of that Act is imported.
+The DVA's own consultation sequence and required policy outputs are retained.
+-/
+
+structure DVASection18MinisterConsultationFacts where
+  nationalDirectorIdentity : Nat
+  nationalDirectorQualificationUnderReferencedAct : Prop
+  ministerFacts : DVASection1MinisterFacts
+  consultedMinisterIdentity : Nat
+  directorsOfPublicProsecutionsConsulted : Prop
+  prosecutionPolicyDetermined : Prop
+  policyDirectivesIssued : Prop
+
+def DVASection18MinisterConsultationQualifies
+    (f : DVASection18MinisterConsultationFacts) : Prop :=
+  f.nationalDirectorQualificationUnderReferencedAct ∧
+  DVASection1MinisterQualifies f.ministerFacts ∧
+  f.ministerFacts.personIdentity = f.consultedMinisterIdentity ∧
+  f.directorsOfPublicProsecutionsConsulted ∧
+  f.prosecutionPolicyDetermined ∧
+  f.policyDirectivesIssued
+
+theorem dva_s18_2_consultation_requires_defined_minister
+    (f : DVASection18MinisterConsultationFacts)
+    (h : DVASection18MinisterConsultationQualifies f) :
+    DVASection1MinisterQualifies f.ministerFacts :=
+  h.2.1
+
+theorem dva_s18_2_consultation_binds_same_minister
+    (f : DVASection18MinisterConsultationFacts)
+    (h : DVASection18MinisterConsultationQualifies f) :
+    f.ministerFacts.personIdentity = f.consultedMinisterIdentity :=
+  h.2.2.1
+
+theorem dva_s18_2_preserves_consultation_sequence_and_outputs
+    (f : DVASection18MinisterConsultationFacts)
+    (h : DVASection18MinisterConsultationQualifies f) :
+    f.directorsOfPublicProsecutionsConsulted ∧
+    f.prosecutionPolicyDetermined ∧
+    f.policyDirectivesIssued :=
+  ⟨h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2⟩
+
+/-! ## Section 19(1): discretionary regulation-making power
+
+This is only the DVA's conferral of a discretionary power on the defined
+Minister. It does not model, enumerate, import or validate any regulation.
+-/
+
+structure DVASection19MinisterPowerFacts where
+  ministerFacts : DVASection1MinisterFacts
+  exercisingMinisterIdentity : Nat
+
+def DVASection19MinisterMayExerciseRegulationPower
+    (f : DVASection19MinisterPowerFacts) : Prop :=
+  DVASection1MinisterQualifies f.ministerFacts ∧
+  f.ministerFacts.personIdentity = f.exercisingMinisterIdentity
+
+theorem dva_s19_1_power_is_discretionary_for_defined_minister
+    (f : DVASection19MinisterPowerFacts)
+    (h : DVASection19MinisterMayExerciseRegulationPower f) :
+    DVASection1MinisterQualifies f.ministerFacts ∧
+    f.ministerFacts.personIdentity = f.exercisingMinisterIdentity :=
+  h
+
+/-! ## Section 19A(2): submission and failure reporting
+
+The DVA's own reporting triggers and time conditions are represented.
+Whether regulations are necessary or required is retained as an input; no
+regulation's content or validity requirements are imported. Parliament's
+determination of later reporting intervals is also represented as a condition.
+-/
+
+structure DVASection19A2ReportingFacts where
+  ministerFacts : DVASection1MinisterFacts
+  reportingMinisterIdentity : Nat
+  regulationsNecessaryOrRequiredForProperImplementationAndAdministration : Prop
+  regulationsSubmittedToParliament : Prop
+  regulationsSubmittedWithin12MonthsOfAssent : Prop
+  failureAndReasonsReportedToParliament : Prop
+  failureReportBeforeEndOfFollowingMonth : Prop
+  parliamentHasDeterminedFurtherReportingIntervals : Prop
+  reportsMadeAtParliamentDeterminedIntervals : Prop
+
+def DVASection19A2ReportingCompliant
+    (f : DVASection19A2ReportingFacts) : Prop :=
+  DVASection1MinisterQualifies f.ministerFacts ∧
+  f.ministerFacts.personIdentity = f.reportingMinisterIdentity ∧
+  (f.regulationsNecessaryOrRequiredForProperImplementationAndAdministration →
+    (f.regulationsSubmittedToParliament ∧
+      f.regulationsSubmittedWithin12MonthsOfAssent)) ∧
+  ((f.regulationsNecessaryOrRequiredForProperImplementationAndAdministration ∧
+      ¬ f.regulationsSubmittedWithin12MonthsOfAssent) →
+    (f.failureAndReasonsReportedToParliament ∧
+      f.failureReportBeforeEndOfFollowingMonth)) ∧
+  ((f.regulationsNecessaryOrRequiredForProperImplementationAndAdministration ∧
+      ¬ f.regulationsSubmittedWithin12MonthsOfAssent ∧
+      f.parliamentHasDeterminedFurtherReportingIntervals) →
+    f.reportsMadeAtParliamentDeterminedIntervals)
+
+theorem dva_s19a2_reporting_requires_defined_minister
+    (f : DVASection19A2ReportingFacts)
+    (h : DVASection19A2ReportingCompliant f) :
+    DVASection1MinisterQualifies f.ministerFacts :=
+  h.1
+
+theorem dva_s19a2_reporting_binds_same_minister
+    (f : DVASection19A2ReportingFacts)
+    (h : DVASection19A2ReportingCompliant f) :
+    f.ministerFacts.personIdentity = f.reportingMinisterIdentity :=
+  h.2.1
+
+theorem dva_s19a2_requires_submission_within_12_months_when_required
+    (f : DVASection19A2ReportingFacts)
+    (h : DVASection19A2ReportingCompliant f)
+    (hRequired :
+      f.regulationsNecessaryOrRequiredForProperImplementationAndAdministration) :
+    f.regulationsSubmittedToParliament ∧
+      f.regulationsSubmittedWithin12MonthsOfAssent :=
+  h.2.2.1 hRequired
+
+theorem dva_s19a2_requires_failure_report_when_submission_is_late_or_absent
+    (f : DVASection19A2ReportingFacts)
+    (h : DVASection19A2ReportingCompliant f)
+    (hRequired :
+      f.regulationsNecessaryOrRequiredForProperImplementationAndAdministration)
+    (hNotTimely : ¬ f.regulationsSubmittedWithin12MonthsOfAssent) :
+    f.failureAndReasonsReportedToParliament ∧
+      f.failureReportBeforeEndOfFollowingMonth :=
+  h.2.2.2.1 ⟨hRequired,hNotTimely⟩
+
+theorem dva_s19a2_requires_later_reports_only_at_determined_intervals
+    (f : DVASection19A2ReportingFacts)
+    (h : DVASection19A2ReportingCompliant f)
+    (hRequired :
+      f.regulationsNecessaryOrRequiredForProperImplementationAndAdministration)
+    (hNotTimely : ¬ f.regulationsSubmittedWithin12MonthsOfAssent)
+    (hIntervals : f.parliamentHasDeterminedFurtherReportingIntervals) :
+    f.reportsMadeAtParliamentDeterminedIntervals :=
+  h.2.2.2.2.2 ⟨hRequired,hNotTimely,hIntervals⟩
+
+/-- Section 19A(2)(c): late submission and subsequent making do not affect
+the validity of the regulations. This records only the DVA's stated effect;
+it does not model any regulation. -/
+def DVASection19A2LateSubmissionValidityUnaffected
+    (lateSubmissionAfter12Months regulationsMadeThereafter validityUnaffected : Prop) : Prop :=
+  (lateSubmissionAfter12Months ∧ regulationsMadeThereafter) →
+    validityUnaffected
+
+theorem dva_s19a2_late_submission_does_not_affect_validity
+    (lateSubmissionAfter12Months regulationsMadeThereafter validityUnaffected : Prop)
+    (h : DVASection19A2LateSubmissionValidityUnaffected
+      lateSubmissionAfter12Months regulationsMadeThereafter validityUnaffected)
+    (hLate : lateSubmissionAfter12Months)
+    (hMade : regulationsMadeThereafter) :
+    validityUnaffected :=
+  h ⟨hLate,hMade⟩
+
+end DomesticViolenceAct
