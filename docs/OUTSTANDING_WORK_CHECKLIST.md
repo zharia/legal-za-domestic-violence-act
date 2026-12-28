@@ -4409,4 +4409,4 @@ Initial CI [52347067480](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Add positive/negative route, document, clerk and dual-recipient regressions.
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
-Corrected code head `dbda35459aea1fff82cb0e0dceaa62b3ca69aca5`; CI [52348055079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52348055079) queued. Source: `source/dva-section5-5-a-b-return-date-notice-capture-2026-12-28.md`.
+Initial CI [52348245530](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52348245530) found a cross-module private fixture reference; corrected with a local fixture in code head `1dada48002e02170b473a32d4b4f3ed8aa77db64`, exact-head CI pending. Source: `source/dva-section5-5-a-b-return-date-notice-capture-2026-12-28.md`.
