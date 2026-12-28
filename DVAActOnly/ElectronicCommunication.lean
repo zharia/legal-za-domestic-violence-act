@@ -155,11 +155,11 @@ example : ¬ DVASection1ElectronicCommunicationQualifies
     DVASection1ElectronicCommunicationsNetworkQualifies]
 
 example : ¬ DVASection1ElectronicCommunicationQualifies
-    (electronicCommunicationFixture 7 106 True
-      (.sentToPerson 207 .intendedRecipient)) with
+    { (electronicCommunicationFixture 7 106 True
+        (.sentToPerson 207 .intendedRecipient)) with
       disclosureFacts := { communicationIdentity := 99
         serviceFacts := electronicServiceFixture 106
-        route := .sentToPerson 207 .intendedRecipient } := by
+        route := .sentToPerson 207 .intendedRecipient } } := by
   simp [DVASection1ElectronicCommunicationQualifies,
     electronicCommunicationFixture,electronicServiceFixture,
     DVASection1DisclosureQualifies,
