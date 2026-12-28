@@ -4705,3 +4705,18 @@ Module `DVAActOnly/Section1DomesticRelationshipResidenceLink.lean`; core integra
 - [ ] Full section 4A lifecycle formalisation remains a separate outstanding task.
 
 Module `DVAActOnly/Section4AResidenceDefinitionLink.lean`; core integration `e7200c392a70f6792e27c4b82d6535a619ec1b04`; exact-head full CI [52402835079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402835079) passed. Source: `source/dva-section1-residence-act-only-section4a-consumer-link-2026-12-29.md`.
+
+
+## A5 continuation — section 1 typed abuse-definition consumers
+
+- [x] Review damage-to-property typed definition and both statutory mechanisms.
+- [x] Verify all four alternative complainant-property nexuses and same complainant/property identity links.
+- [x] Verify actual wilful damage and threat routes remain distinct.
+- [x] Trace damage-to-property into the Act-only section 1 domestic-violence umbrella.
+- [x] Review emotional/verbal/psychological abuse direction and harm requirements.
+- [x] Confirm inclusive illustrations are not mandatory gateways.
+- [x] Trace emotional-abuse predicate into the Act-only section 1 domestic-violence umbrella.
+- [ ] Continue source-first review of remaining definition classes and all operative DVA consumers.
+- [ ] Complete exhaustive A5 text-hit, version and effective-interval reconciliation.
+
+Audit record: `source/a5-act-only-definition-consumer-audit-2026-12-28.md`. The checked definition-to-umbrella links are documented; A5 overall is not closed.
