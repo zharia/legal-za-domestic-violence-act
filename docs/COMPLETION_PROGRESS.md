@@ -10903,3 +10903,10 @@ Source: `source/dva-section6-2-c-i-disputed-fact-adjournment-2026-12-28.md`. Cod
 Extended `DVASection6DisputedFactExtensionFacts` with hearing, complainant and respondent identities. Added `DVASection6DisputedFactHearingLifecycleCompliant` to bind the discretionary paragraph (i) adjournment and mandatory paragraph (ii) interim-order extension to the same hearing, same parties and same opposed/disputed-fact state. Added a theorem deriving the extension when its existing statutory trigger is satisfied, plus negative substituted-hearing and substituted-respondent regressions. The paragraph (i) discretion remains separate.
 
 Source: `source/dva-section6-2-c-disputed-fact-hearing-lifecycle-2026-12-28.md`. Code head `372ebbed1f7c75dbfca96a7983b586dde1426086`; exact-head full CI [52371948327](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371948327) passed all gates, including executable model inventory, at code head `372ebbed1f7c75dbfca96a7983b586dde1426086`. **Accepted.**
+
+
+## DVA section 6(3)(b) initiator identity — 28 December 2026
+
+Refined `DVASection6CrossExaminationRestrictionFacts` to bind the requesting party to the actual DVA proceeding party. Court-initiated restrictions require no requester; complainant requests identify the complainant; witness requests identify the witness whose DVA domestic relationship and respondent identity are validated. Existing residual-route, interests-of-justice, unrepresented-respondent and question-through-court safeguards remain. Positive and negative initiator-identity regressions added.
+
+Source: `source/dva-section6-3-b-cross-examination-initiator-identity-2026-12-28.md`. Code head `be70853bda98f28857e4b78dae985e0e0fb41ffd`; exact-head CI [52372345579](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52372345579) running. **Not yet accepted.**
