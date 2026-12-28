@@ -1,0 +1,304 @@
+import DVAActOnly.RespondentDomesticViolenceEvidenceLink
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA sections 5 and 6: interim and final protection order thresholds
+
+These links consume the DVA section 1 respondent and domestic-violence
+definitions. They do not import the content of any external statute named in
+the Act, nor prescribed forms or procedural instruments.
+-/
+
+structure DVASection5InterimProtectionOrderFacts where
+  applicationSubmittedUnderSection4_1_b : Prop
+  applicationComplainantIdentity : Nat
+  applicationRespondentIdentity : Nat
+  respondentDomesticViolenceEvidenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts
+  courtSatisfiedPrimaFacieEvidenceOfDomesticViolence : Prop
+  complainantSufferingOrMaySufferHarmAsResult : Prop
+  issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm : Prop
+  interimProtectionOrderIssued : Prop
+
+def DVASection5InterimProtectionOrderDutyApplies
+    (f : DVASection5InterimProtectionOrderFacts) : Prop :=
+  f.applicationSubmittedUnderSection4_1_b ∧
+  f.applicationComplainantIdentity =
+    f.respondentDomesticViolenceEvidenceLink.domesticViolenceFacts.complainantIdentity ∧
+  f.applicationRespondentIdentity =
+    f.respondentDomesticViolenceEvidenceLink.respondentFacts.respondentIdentity ∧
+  DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+    f.respondentDomesticViolenceEvidenceLink ∧
+  f.courtSatisfiedPrimaFacieEvidenceOfDomesticViolence ∧
+  f.complainantSufferingOrMaySufferHarmAsResult ∧
+  f.issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm
+
+def DVASection5InterimProtectionOrderCompliant
+    (f : DVASection5InterimProtectionOrderFacts) : Prop :=
+  DVASection5InterimProtectionOrderDutyApplies f →
+    f.interimProtectionOrderIssued
+
+theorem dva_s5_2_interim_order_duty_requires_DVA_respondent_and_domestic_violence
+    (f : DVASection5InterimProtectionOrderFacts)
+    (h : DVASection5InterimProtectionOrderDutyApplies f) :
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+      f.respondentDomesticViolenceEvidenceLink :=
+  h.2.2.2.1
+
+theorem dva_s5_2_interim_order_duty_requires_harm_and_immediate_necessity
+    (f : DVASection5InterimProtectionOrderFacts)
+    (h : DVASection5InterimProtectionOrderDutyApplies f) :
+    f.complainantSufferingOrMaySufferHarmAsResult ∧
+    f.issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm :=
+  ⟨h.2.2.2.2.2.1,h.2.2.2.2.2.2⟩
+
+theorem dva_s5_2_compliance_issues_order_when_duty_applies
+    (f : DVASection5InterimProtectionOrderFacts)
+    (hDuty : DVASection5InterimProtectionOrderDutyApplies f)
+    (hCompliant : DVASection5InterimProtectionOrderCompliant f) :
+    f.interimProtectionOrderIssued :=
+  hCompliant hDuty
+
+inductive DVASection6FinalProtectionOrderRoute
+  | respondentAbsentAfterSection5_3
+  | respondentAbsentAfterSection5_4
+  | respondentAppearsAndOpposes
+  deriving DecidableEq, Repr
+
+structure DVASection6FinalProtectionOrderFacts where
+  route : DVASection6FinalProtectionOrderRoute
+  applicationComplainantIdentity : Nat
+  applicationRespondentIdentity : Nat
+  respondentDomesticViolenceEvidenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts
+  properServiceEffected : Prop
+  applicationContainsPrimaFacieEvidenceOfDomesticViolence : Prop
+  previousEvidenceUnderSection5_1Considered : Prop
+  furtherAffidavitsOrOralEvidenceAsDirectedConsidered : Prop
+  hearingCompleted : Prop
+  courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred : Prop
+  finalProtectionOrderIssued : Prop
+
+def DVASection6FinalProtectionOrderDutyApplies
+    (f : DVASection6FinalProtectionOrderFacts) : Prop :=
+  f.applicationComplainantIdentity =
+    f.respondentDomesticViolenceEvidenceLink.domesticViolenceFacts.complainantIdentity ∧
+  f.applicationRespondentIdentity =
+    f.respondentDomesticViolenceEvidenceLink.respondentFacts.respondentIdentity ∧
+  DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+    f.respondentDomesticViolenceEvidenceLink ∧
+  match f.route with
+  | .respondentAbsentAfterSection5_3 =>
+      f.properServiceEffected ∧
+      f.applicationContainsPrimaFacieEvidenceOfDomesticViolence
+  | .respondentAbsentAfterSection5_4 =>
+      f.properServiceEffected ∧
+      f.previousEvidenceUnderSection5_1Considered ∧
+      f.furtherAffidavitsOrOralEvidenceAsDirectedConsidered ∧
+      f.courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred
+  | .respondentAppearsAndOpposes =>
+      f.previousEvidenceUnderSection5_1Considered ∧
+      f.furtherAffidavitsOrOralEvidenceAsDirectedConsidered ∧
+      f.hearingCompleted ∧
+      f.courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred
+
+def DVASection6FinalProtectionOrderCompliant
+    (f : DVASection6FinalProtectionOrderFacts) : Prop :=
+  DVASection6FinalProtectionOrderDutyApplies f →
+    f.finalProtectionOrderIssued
+
+theorem dva_s6_final_order_duty_requires_same_DVA_respondent_and_domestic_violence
+    (f : DVASection6FinalProtectionOrderFacts)
+    (h : DVASection6FinalProtectionOrderDutyApplies f) :
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+      f.respondentDomesticViolenceEvidenceLink :=
+  h.2.2.1
+
+theorem dva_s6_1_a_absent_respondent_route_requires_proper_service_and_prima_facie_evidence
+    (f : DVASection6FinalProtectionOrderFacts)
+    (h : DVASection6FinalProtectionOrderDutyApplies f)
+    (hRoute : f.route = .respondentAbsentAfterSection5_3) :
+    f.properServiceEffected ∧
+      f.applicationContainsPrimaFacieEvidenceOfDomesticViolence := by
+  simpa [DVASection6FinalProtectionOrderDutyApplies,hRoute] using h.2.2.2
+
+theorem dva_s6_1_a_absent_respondent_after_section5_4_requires_balance_of_probabilities
+    (f : DVASection6FinalProtectionOrderFacts)
+    (h : DVASection6FinalProtectionOrderDutyApplies f)
+    (hRoute : f.route = .respondentAbsentAfterSection5_4) :
+    f.courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := by
+  simp [DVASection6FinalProtectionOrderDutyApplies,hRoute] at h
+  exact h.2.2.2.2.2
+
+theorem dva_s6_4_hearing_route_requires_balance_of_probabilities
+    (f : DVASection6FinalProtectionOrderFacts)
+    (h : DVASection6FinalProtectionOrderDutyApplies f)
+    (hRoute : f.route = .respondentAppearsAndOpposes) :
+    f.courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := by
+  simp [DVASection6FinalProtectionOrderDutyApplies,hRoute] at h
+  exact h.2.2.2.2.2
+
+theorem dva_s6_compliance_issues_final_order_when_duty_applies
+    (f : DVASection6FinalProtectionOrderFacts)
+    (hDuty : DVASection6FinalProtectionOrderDutyApplies f)
+    (hCompliant : DVASection6FinalProtectionOrderCompliant f) :
+    f.finalProtectionOrderIssued :=
+  hCompliant hDuty
+
+private def s5s6DomesticRelationshipEvidence :
+    DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := 20
+    respondentIdentity := 10
+    route := .familyConsanguinityAffinityOrAdoption
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := True
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+private def s5s6RespondentFacts : DVASection1RespondentFacts :=
+  { respondentIdentity := 10
+    complainantIdentity := 20
+    domesticRelationshipEvidence := s5s6DomesticRelationshipEvidence
+    respondentCommittedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+    respondentUsedOrAllegedlyUsedThirdPartyActor := False
+    thirdPartyActorEvidence := none }
+
+private def s5s6DomesticViolenceFacts : DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .coerciveBehaviour
+    evidence := .coerciveBehaviour
+      { mechanism := .compelComplainantToAbstainFromLawfulAct
+        complainantIdentity := 20
+        complainantWasCompelledOrForced := True
+        complainantHasLawfulRightToDoAct := True } }
+
+private def s5s6RespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6DomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentDomesticViolenceEvidenceLink := s5s6RespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : ¬ DVASection5InterimProtectionOrderCompliant
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentDomesticViolenceEvidenceLink := s5s6RespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderCompliant,
+    DVASection5InterimProtectionOrderDutyApplies,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : DVASection6FinalProtectionOrderDutyApplies
+    { route := .respondentAbsentAfterSection5_3
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentDomesticViolenceEvidenceLink := s5s6RespondentDomesticViolenceLink
+      properServiceEffected := True
+      applicationContainsPrimaFacieEvidenceOfDomesticViolence := True
+      previousEvidenceUnderSection5_1Considered := False
+      furtherAffidavitsOrOralEvidenceAsDirectedConsidered := False
+      hearingCompleted := False
+      courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := False
+      finalProtectionOrderIssued := False } := by
+  simp [DVASection6FinalProtectionOrderDutyApplies,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : DVASection6FinalProtectionOrderDutyApplies
+    { route := .respondentAbsentAfterSection5_4
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentDomesticViolenceEvidenceLink := s5s6RespondentDomesticViolenceLink
+      properServiceEffected := True
+      applicationContainsPrimaFacieEvidenceOfDomesticViolence := False
+      previousEvidenceUnderSection5_1Considered := True
+      furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
+      hearingCompleted := True
+      courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
+      finalProtectionOrderIssued := False } := by
+  simp [DVASection6FinalProtectionOrderDutyApplies,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : DVASection6FinalProtectionOrderDutyApplies
+    { route := .respondentAppearsAndOpposes
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentDomesticViolenceEvidenceLink := s5s6RespondentDomesticViolenceLink
+      properServiceEffected := False
+      applicationContainsPrimaFacieEvidenceOfDomesticViolence := False
+      previousEvidenceUnderSection5_1Considered := True
+      furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
+      hearingCompleted := True
+      courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
+      finalProtectionOrderIssued := False } := by
+  simp [DVASection6FinalProtectionOrderDutyApplies,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+end DomesticViolenceAct
