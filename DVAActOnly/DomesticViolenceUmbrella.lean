@@ -306,4 +306,49 @@ example : ¬ DVASection1DomesticViolenceQualifies
     DVASection1EconomicAbuseQualifies,
     economicAbuseOpenRouteUmbrellaFixture]
 
+
+/- The non-exhaustive physical-abuse route is preserved without weakening
+the enumerated substance-administration qualifiers. -/
+private def physicalAbuseOpenRouteUmbrellaFixture
+    (complainantIdentity : Nat)
+    (otherConductQualifies : Prop) :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := complainantIdentity
+    form := .physicalAbuse
+    evidence := .physicalAbuse {
+      complainantIdentity := complainantIdentity
+      mechanism := .otherIncluded
+      directedAtComplainant := False
+      substanceClass := none
+      substanceAdministrationWithoutConsent := False
+      otherConductFallsWithinPhysicalAbuseMeaning := otherConductQualifies } }
+
+example : DVASection1DomesticViolenceQualifies
+    (physicalAbuseOpenRouteUmbrellaFixture 20 True) := by
+  simp [DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1PhysicalAbuseQualifies,
+    physicalAbuseOpenRouteUmbrellaFixture]
+
+example : ¬ DVASection1DomesticViolenceQualifies
+    (physicalAbuseOpenRouteUmbrellaFixture 20 False) := by
+  simp [DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1PhysicalAbuseQualifies,
+    physicalAbuseOpenRouteUmbrellaFixture]
+
+example : ¬ DVASection1DomesticViolenceQualifies
+    { (physicalAbuseOpenRouteUmbrellaFixture 20 True) with
+      complainantIdentity := 21 } := by
+  simp [DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1PhysicalAbuseQualifies,
+    physicalAbuseOpenRouteUmbrellaFixture]
+
 end DomesticViolenceAct
