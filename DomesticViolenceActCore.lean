@@ -38,6 +38,7 @@ import DVAActOnly.ElectronicNetwork
 import DVAActOnly.ElectronicService
 import DVAActOnly.ElectronicServiceProvider
 import DVAActOnly.Section5BProviderDuties
+import DVAActOnly.Section5BProviderRegisterAndCosts
 import DVAActOnly.Section17ECSP
 import DVAActOnly.Section5BRemovalOrderLink
 import DVAActOnly.Section7ElectronicCommunicationOrderTerm
@@ -307,6 +308,27 @@ theorem act_only_core_s17_notification_offence_actor_matches_notification_provid
     link.offenceFacts.notificationFacts.notificationProviderFacts.providerIdentity =
       link.actorIdentity.relevantServiceProviderIdentity :=
   dva_s17_3_notification_failure_binds_actor_to_notification_provider link h hFailure
+
+theorem act_only_core_s5b8_provider_register_requires_qualified_entries
+    (f : DVASection5BProviderRegisterFacts)
+    (h : DVASection5BProviderRegisterQualifies f) :
+    ∀ entry, entry ∈ f.entries →
+      DVASection5BProviderRegisterEntryQualifies entry :=
+  h.2
+
+theorem act_only_core_s5b9_tariff_prescription_requires_all_categories
+    (f : DVASection5BTariffPrescriptionFacts)
+    (h : DVASection5BTariffPrescriptionQualifies f) :
+    ∀ category, category ∈ dvaSection5BTariffCategories →
+      category ∈ f.prescribedCategories :=
+  h.2.2.2
+
+theorem act_only_core_s5b10_complainant_cost_liability_requires_all_categories
+    (f : DVASection5BCostLiabilityFacts)
+    (h : DVASection5BCostLiabilityQualifies f) :
+    ∀ category, category ∈ dvaSection5BTariffCategories →
+      category ∈ f.costCategories :=
+  h.2
 
 theorem act_only_core_s5b7_notification_requires_typed_electronic_communication
     (f : DVASection5BRespondentNotificationFacts)
