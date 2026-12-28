@@ -45,7 +45,7 @@ def DVASection4ApplicationLodgementQualifies
   | .urgentDirectToCourt =>
       f.applicationUrgent ∧
       (f.outsideOrdinaryCourtHours ∨ f.notAnOrdinaryCourtDay) ∧
-      f.courtDirectionPermitsDirectSubmission
+      f.submissionConsistentWithAnyCourtDirection
 
 inductive DVASection4ClerkInformationRecipient
   | complainant
@@ -253,7 +253,7 @@ example : DVASection4ApplicationLodgementQualifies
       applicationUrgent := False
       outsideOrdinaryCourtHours := False
       notAnOrdinaryCourtDay := False
-      courtDirectionPermitsDirectSubmission := False } := by
+      submissionConsistentWithAnyCourtDirection := False } := by
   simp [DVASection4ApplicationLodgementQualifies,clerkConsumerFixture,
     DVASection1ClerkOfCourtQualifies]
 
@@ -264,7 +264,7 @@ example : DVASection4ApplicationLodgementQualifies
       applicationUrgent := False
       outsideOrdinaryCourtHours := False
       notAnOrdinaryCourtDay := False
-      courtDirectionPermitsDirectSubmission := False } := by
+      submissionConsistentWithAnyCourtDirection := False } := by
   simp [DVASection4ApplicationLodgementQualifies]
 
 example : ¬ DVASection4ApplicationLodgementQualifies
@@ -274,7 +274,7 @@ example : ¬ DVASection4ApplicationLodgementQualifies
       applicationUrgent := True
       outsideOrdinaryCourtHours := False
       notAnOrdinaryCourtDay := False
-      courtDirectionPermitsDirectSubmission := True } := by
+      submissionConsistentWithAnyCourtDirection := True } := by
   simp [DVASection4ApplicationLodgementQualifies]
 
 example : DVASection4ClerkInformationDutySatisfied
