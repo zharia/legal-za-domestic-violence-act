@@ -64,41 +64,6 @@ def dvaSection18BConsultationOffices :
   , .nationalDirectorOfPublicProsecutions
   , .nationalCommissionerOfSAPS ]
 
-/-- The eight minimum subject matters required by section 18B(2).
-The DVA says "without limiting the scope", so this is a minimum-topic
-inventory, not a closed list of all matters that directives may address. -/
-inductive DVASection18BRequiredDirectiveTopic
-  | servicesForChildDisabledOrOlderComplainant
-  | functionaryTreatmentToProtectChildDisabledOrOlderComplainant
-  | servicesForAdultComplainant
-  | sceneAssistanceBySAPSOrPeaceOfficerToComplainantAndAffectedChildren
-  | publicEducationAndCommunicationInitiative
-  | designationOfAccreditedShelters
-  | standardsAndMinimumConditionsForAccreditedShelterServices
-  | riskAssessmentMannerForFurtherServices
-  deriving DecidableEq, Repr
-
-def dvaSection18BRequiredDirectiveTopics :
-    List DVASection18BRequiredDirectiveTopic :=
-  [ .servicesForChildDisabledOrOlderComplainant
-  , .functionaryTreatmentToProtectChildDisabledOrOlderComplainant
-  , .servicesForAdultComplainant
-  , .sceneAssistanceBySAPSOrPeaceOfficerToComplainantAndAffectedChildren
-  , .publicEducationAndCommunicationInitiative
-  , .designationOfAccreditedShelters
-  , .standardsAndMinimumConditionsForAccreditedShelterServices
-  , .riskAssessmentMannerForFurtherServices ]
-
-/-- The two classes against whom section 18B(3) requires the directives
-to ensure adequate disciplinary steps for non-compliance. -/
-inductive DVASection18BNonComplierClass
-  | functionary
-  | otherPerson
-  deriving DecidableEq, Repr
-
-def dvaSection18BNonComplierClasses : List DVASection18BNonComplierClass :=
-  [.functionary,.otherPerson]
-
 structure DVASection18BDirectiveIssuanceFacts where
   responsibleDirectorGeneralParticipates :
     DVASection18BResponsibleDirectorGeneral → Prop
@@ -123,25 +88,6 @@ def DVASection18BSubsection1Compliant
   f.directedToAchieveObjectsOfThisAct ∧
   f.directivesPublishedInGazette
 
-structure DVASection18BDirectiveContentFacts where
-  requiredTopicProvided : DVASection18BRequiredDirectiveTopic → Prop
-
-def DVASection18BSubsection2Compliant
-    (f : DVASection18BDirectiveContentFacts) : Prop :=
-  ∀ topic, f.requiredTopicProvided topic
-
-structure DVASection18BDisciplinaryCoverageFacts where
-  failsToComplyWithAnyDirective :
-    DVASection18BNonComplierClass → Prop
-  adequateDisciplinaryStepsTaken :
-    DVASection18BNonComplierClass → Prop
-
-def DVASection18BSubsection3Compliant
-    (f : DVASection18BDisciplinaryCoverageFacts) : Prop :=
-  ∀ actorClass,
-    f.failsToComplyWithAnyDirective actorClass →
-      f.adequateDisciplinaryStepsTaken actorClass
-
 structure DVASection18BParliamentSubmissionFacts where
   directivesHaveTakenEffect : Prop
   submittedToParliamentBeforeTakingEffect : Prop
@@ -165,33 +111,11 @@ theorem dva_s18b_director_general_consultation_uses_DVA_defined_office :
       some (.directorGeneral dvaSection1DirectorGeneralOffice) := by
   rfl
 
-theorem dva_s18b_has_eight_required_minimum_topics :
-    dvaSection18BRequiredDirectiveTopics.length = 8 := by decide
-
-theorem dva_s18b_has_two_noncomplier_classes :
-    dvaSection18BNonComplierClasses.length = 2 := by decide
-
 theorem dva_s18b_issuance_requires_gazette_publication
     (f : DVASection18BDirectiveIssuanceFacts)
     (h : DVASection18BSubsection1Compliant f) :
     f.directivesPublishedInGazette :=
   h.2.2.2.2.2.2.2
-
-theorem dva_s18b_subsection2_requires_every_minimum_topic
-    (f : DVASection18BDirectiveContentFacts)
-    (h : DVASection18BSubsection2Compliant f)
-    (topic : DVASection18BRequiredDirectiveTopic) :
-    f.requiredTopicProvided topic :=
-  h topic
-
-theorem dva_s18b_subsection3_requires_steps_for_both_actor_classes
-    (f : DVASection18BDisciplinaryCoverageFacts)
-    (h : DVASection18BSubsection3Compliant f) :
-    (f.failsToComplyWithAnyDirective .functionary →
-      f.adequateDisciplinaryStepsTaken .functionary) ∧
-    (f.failsToComplyWithAnyDirective .otherPerson →
-      f.adequateDisciplinaryStepsTaken .otherPerson) :=
-  ⟨h .functionary, h .otherPerson⟩
 
 theorem dva_s18b_subsection4_precedes_effect
     (f : DVASection18BParliamentSubmissionFacts)
@@ -238,16 +162,6 @@ example : ¬ DVASection18BSubsection1Compliant
   intro h
   exact h.2.2.2.2.2.2.2
 
-example : DVASection18BSubsection2Compliant
-    { requiredTopicProvided := fun _ => True } := by
-  exact fun _ => True.intro
-
-example : ¬ DVASection18BSubsection2Compliant
-    { requiredTopicProvided := fun topic =>
-        topic ≠ .riskAssessmentMannerForFurtherServices } := by
-  intro h
-  exact (h .riskAssessmentMannerForFurtherServices) rfl
-
 example : DVASection18BSubsection4Compliant
     { directivesHaveTakenEffect := True
       submittedToParliamentBeforeTakingEffect := True } := by
@@ -259,23 +173,5 @@ example : ¬ DVASection18BSubsection4Compliant
   intro h
   exact h True.intro
 
-
-example : DVASection18BSubsection3Compliant
-    { failsToComplyWithAnyDirective := fun _ => False
-      adequateDisciplinaryStepsTaken := fun _ => False } := by
-  intro actorClass hFailure
-  exact False.elim (hFailure)
-
-example : DVASection18BSubsection3Compliant
-    { failsToComplyWithAnyDirective := fun _ => True
-      adequateDisciplinaryStepsTaken := fun _ => True } := by
-  intro _ _
-  exact True.intro
-
-example : ¬ DVASection18BSubsection3Compliant
-    { failsToComplyWithAnyDirective := fun _ => True
-      adequateDisciplinaryStepsTaken := fun _ => False } := by
-  intro h
-  exact (h .functionary True.intro)
 
 end DomesticViolenceAct
