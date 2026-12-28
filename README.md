@@ -3225,6 +3225,10 @@ The three DVA s 1 disclosure routes are now typed and integrated with electronic
 
 The DVA's singular “electronic communication network” condition in the service definition remains separate from the plural “electronic communications network” definition used by the disclosure storage/link routes. The latter routes now consume the DVA-defined network model. No same-network identity condition is imposed without textual support. This DVA-text audit remains open.
 
+### Current Act-only increment — section 18B(3) disciplinary safeguard
+
+The failure-triggered duty to ensure adequate disciplinary steps against the same person who failed to comply with a directive is now represented. External disciplinary codes and sanction content remain excluded. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI pending.
+
 ### Current Act-only increment — section 18B(2) minimum topics and child definition
 
 The DVA's eight mandatory minimum subject-matter categories for departmental directives are now represented as statutory requirements. The three categories expressly involving children consume the DVA's own under-18 definition. This models the Act's command only; actual directives and their content remain excluded. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI pending.
