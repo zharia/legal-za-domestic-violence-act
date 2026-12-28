@@ -10863,3 +10863,10 @@ Source: `source/dva-section5-7-8-service-return-lifecycle-2026-12-28.md`. Initia
 Added `DVASection5InterimOrderDurationQualifies`, composed with the s 5(6) service-effect rule. The same issued order must be served with notice of its existence and content before becoming effective; it remains in force exactly while effective and not set aside by a competent court. Set-aside identity is bound to the same order. Positive/negative regressions cover continuing force, mismatched set-aside identity, and cessation after set-aside. External court competence tests remain opaque.
 
 Source: `source/dva-section5-9-interim-order-duration-2026-12-28.md`. Initial CI [52366391664](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52366391664) found a reversed set-aside contradiction proof, now corrected. Code head `c04f53c95404d3c2fdb6d36d5de616d897b3b1b5`; exact-head full CI [52366662374](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52366662374) passed, including executable model inventory. **Accepted.**
+
+
+## DVA sections 6(5)–(6) — final-order service, forwarding and capture lifecycle — 28 December 2026
+
+Added `DVASection6FinalOrderCaptureLifecycleCompliant` in `DVAActOnly/Section6CaptureLifecycle.lean`, integrated into `DomesticViolenceActCore.lean`. The lifecycle composes s 6(5) service, s 6(6)(a) immediate forwarding and s 6(6)(b) capture of all four statutory document categories. It binds the same final order and warrant across service, forwarding and capture; requires forwarding to the complainant-chosen police station; and binds all captures to one DVA-defined clerk and one DVA-qualified repository. The existing DVA service-actor alternatives remain unchanged.
+
+Source: `source/dva-section6-5-6-final-order-service-capture-lifecycle-2026-12-28.md`. Exact-head full CI [52367258023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367258023) queued; **not yet accepted**.
