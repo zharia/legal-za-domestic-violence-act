@@ -2003,6 +2003,10 @@ Source records: `source/dva-section18a-clerk-directives-2026-12-28.md`; `source/
 
 Exact-head full CI remains pending. Continue on `main`; no branches or pull requests.
 
+## Current continuation — A5 clerk section 18A consumer
+
+The A5 clerk audit now includes the DVA's s 18A(1), (3) statutory consumer link. The existing module binds clerk compliance and adequate disciplinary steps to the DVA-defined clerk class. Actual directive text, disciplinary procedures and external employment rules remain excluded. Source: `source/dva-section1-clerk-in-scope-consumer-audit-2026-12-28.md`. Existing exact-head full CI [52227331310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227331310) passed; documentation reconciliation CI pending.
+
 ## Current continuation — section 19(1)(c) child beneficiary
 
 The DVA child class in s 19(1)(c) is now linked to `DVASection1Child` (under 18) in the legal-aid regulation-making subject. This is an Act-only beneficiary-class link; actual regulations and Legal Aid South Africa's external rules remain excluded. Source: `source/dva-section19-regulations-2026-12-28.md`. Exact-head full CI [52332553136](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52332553136) passed; accepted.
