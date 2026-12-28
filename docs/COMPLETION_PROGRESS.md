@@ -11034,3 +11034,17 @@ Added `DVAActOnly/Section4AApplicationWindow.lean` and integrated it into `Domes
 Positive route projection theorems and negative regressions cover interim-order issuance, discharge and missing prescribed form/manner. The route inventory is exposed in the executable core inventory. No prescribed instrument or external enactment is imported.
 
 Source: `source/dva-section4a-1-application-window-routes-2026-12-29.md`. Integration head `aa0bfad2a66fc149aec69a9ef8bb7d7ba921af00`; exact-head full CI pending. Not yet accepted.
+
+
+## 29 December 2026 — section 4A(1) application-window routes accepted
+
+Added `DVAActOnly/Section4AApplicationWindow.lean` and integrated it into `DomesticViolenceActCore.lean`. The former opaque application-window condition is refined into three routes: simultaneous with the s 4(1) application (same application identity); before final order/discharge only where no interim order has been issued; and while an interim or final protection order is in force, subject to the prescribed form/manner condition. Every route retains the DVA s 1 complainant/respondent/joint-residence link. Positive projection theorems and negative regressions cover the interim-order, discharge and prescribed-form boundaries.
+
+Source: `source/dva-section4a-1-application-window-routes-2026-12-29.md`. Exact-head full CI [52408473640](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52408473640) passed all required stages, including executable model inventory, at `aa0bfad2a66fc149aec69a9ef8bb7d7ba921af00`. Accepted.
+
+
+## 29 December 2026 — section 4A(3) supporting affidavits (verification pending)
+
+Added `DVAActOnly/Section4ASupportingAffidavits.lean` and integrated it into `DomesticViolenceActCore.lean`. The model preserves the optional nature of supporting affidavits: an application with no affidavit is valid. Where an affidavit accompanies the application, it must identify the same application and its deponent must have knowledge of the matter. Affidavit identities are distinct within the packet. Positive empty-packet and negative no-knowledge/application-mismatch regressions are included.
+
+Source: `source/dva-section4a-3-supporting-affidavits-2026-12-29.md`. Integration head `d79da127c14866d40e2ba072687117d77c343534`; exact-head full CI [52408613171](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52408613171) is in progress. Not yet accepted.
