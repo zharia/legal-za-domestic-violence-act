@@ -1,0 +1,349 @@
+import DVAActOnly.ClerkConsumers
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 1 “clerk of the court” — sections 5 and 6 consumers
+
+Models only the DVA's own service, notification, causing-service and
+forwarding duties. Capture operations are already linked in
+`DVAActOnly/CaptureConsumers.lean`. Prescribed form/manner remains opaque;
+no external service procedure, form, regulation or directive is imported.
+-/
+
+inductive DVASection5And6ServiceActorRoute
+  | clerk
+  | sheriff
+  | peaceOfficerIdentifiedByCourt
+  deriving DecidableEq, Repr
+
+structure DVASection5And6ServiceActorFacts where
+  route : DVASection5And6ServiceActorRoute
+  actorIdentity : Nat
+  clerkFacts : Option DVASection1ClerkOfCourtFacts
+  peaceOfficerIdentifiedByCourt : Prop
+
+def DVASection5And6ServiceActorQualifies
+    (f : DVASection5And6ServiceActorFacts) : Prop :=
+  match f.route with
+  | .clerk =>
+      ∃ clerkFacts,
+        f.clerkFacts = some clerkFacts ∧
+        clerkFacts.personIdentity = f.actorIdentity ∧
+        DVASection1ClerkOfCourtQualifies clerkFacts
+  | .sheriff => True
+  | .peaceOfficerIdentifiedByCourt => f.peaceOfficerIdentifiedByCourt
+
+/-- Sections 5(3)(a) and 6(5): the court-directed service actor may be the
+qualified DVA clerk, a sheriff, or a peace officer identified by the court. -/
+structure DVASection5And6DirectedServiceFacts where
+  serviceActorFacts : DVASection5And6ServiceActorFacts
+  courtDirectedService : Prop
+  statutoryDocumentsServed : Prop
+  serviceEffectedInPrescribedManner : Prop
+
+def DVASection5And6DirectedServiceCompliant
+    (f : DVASection5And6DirectedServiceFacts) : Prop :=
+  DVASection5And6ServiceActorQualifies f.serviceActorFacts ∧
+  f.courtDirectedService ∧
+  f.statutoryDocumentsServed ∧
+  f.serviceEffectedInPrescribedManner
+
+theorem dva_s5_s6_directed_service_clerk_route_requires_same_DVA_clerk
+    (f : DVASection5And6DirectedServiceFacts)
+    (h : DVASection5And6DirectedServiceCompliant f)
+    (hClerkRoute : f.serviceActorFacts.route = .clerk) :
+    ∃ clerkFacts,
+      f.serviceActorFacts.clerkFacts = some clerkFacts ∧
+      clerkFacts.personIdentity = f.serviceActorFacts.actorIdentity ∧
+      DVASection1ClerkOfCourtQualifies clerkFacts := by
+  simpa [DVASection5And6ServiceActorQualifies,hClerkRoute] using h.1
+
+structure DVASection5ClerkInterimOrderNotificationFacts where
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  interimOrderIssued : Prop
+  complainantNotifiedImmediately : Prop
+  notificationInPrescribedFormAndManner : Prop
+
+/-- Section 5(3)(c): on issue of an interim protection order, the clerk
+immediately notifies the complainant; capture is separately covered by
+the section 1 capture-consumer bridge. -/
+def DVASection5ClerkInterimOrderNotificationSatisfied
+    (f : DVASection5ClerkInterimOrderNotificationFacts) : Prop :=
+  DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+  f.clerkFacts.personIdentity = f.clerkIdentity ∧
+  (f.interimOrderIssued →
+    (f.complainantNotifiedImmediately ∧
+      f.notificationInPrescribedFormAndManner))
+
+theorem dva_s5_3_c_notification_requires_same_qualified_clerk
+    (f : DVASection5ClerkInterimOrderNotificationFacts)
+    (h : DVASection5ClerkInterimOrderNotificationSatisfied f) :
+    DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity :=
+  ⟨h.1,h.2.1⟩
+
+structure DVASection5ClerkNoInterimOrderNotificationFacts where
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  interimOrderNotIssued : Prop
+  complainantNotifiedOfNonIssue : Prop
+  returnDateNotified : Prop
+  notificationInPrescribedFormAndManner : Prop
+
+/-- Section 5(4)(b): where no interim order is issued, the clerk notifies
+the complainant of non-issue and the return date. -/
+def DVASection5ClerkNoInterimOrderNotificationSatisfied
+    (f : DVASection5ClerkNoInterimOrderNotificationFacts) : Prop :=
+  DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+  f.clerkFacts.personIdentity = f.clerkIdentity ∧
+  (f.interimOrderNotIssued →
+    (f.complainantNotifiedOfNonIssue ∧
+      f.returnDateNotified ∧
+      f.notificationInPrescribedFormAndManner))
+
+structure DVASection5ClerkCauseServiceFacts where
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  courtDirectedClerkToCauseRespondentService : Prop
+  certifiedApplicationAndSupportingAffidavitsServed : Prop
+  prescribedShowCauseNoticeServed : Prop
+  serviceEffectedInPrescribedManner : Prop
+
+/-- Section 5(4)(a): the clerk causes the application, supporting affidavits
+and prescribed show-cause notice to be served on the respondent when
+directed by the court. -/
+def DVASection5ClerkCauseRespondentServiceSatisfied
+    (f : DVASection5ClerkCauseServiceFacts) : Prop :=
+  DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+  f.clerkFacts.personIdentity = f.clerkIdentity ∧
+  (f.courtDirectedClerkToCauseRespondentService →
+    (f.certifiedApplicationAndSupportingAffidavitsServed ∧
+      f.prescribedShowCauseNoticeServed ∧
+      f.serviceEffectedInPrescribedManner))
+
+structure DVASection5ClerkPostRespondentServiceFacts where
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  respondentServedOrReturnReceived : Prop
+  complainantNotifiedOfRespondentService : Prop
+  certifiedInterimOrderAndOriginalWarrantServedOnComplainant : Prop
+  serviceEffectedInPrescribedManner : Prop
+
+/-- Section 5(7)(b)–(c): after respondent service or receipt of its return,
+the clerk notifies the complainant and causes service of the certified
+interim order and original warrant on the complainant. -/
+def DVASection5ClerkPostRespondentServiceSatisfied
+    (f : DVASection5ClerkPostRespondentServiceFacts) : Prop :=
+  DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+  f.clerkFacts.personIdentity = f.clerkIdentity ∧
+  (f.respondentServedOrReturnReceived →
+    (f.complainantNotifiedOfRespondentService ∧
+      f.certifiedInterimOrderAndOriginalWarrantServedOnComplainant ∧
+      f.serviceEffectedInPrescribedManner))
+
+structure DVASection5ClerkForwardCopiesFacts where
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  complainantServedOrReturnReceived : Prop
+  certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation : Prop
+  forwardingInPrescribedManner : Prop
+
+/-- Section 5(8)(b): after service on the complainant or receipt of its
+return, the clerk forwards certified copies to the police station chosen
+by the complainant. -/
+def DVASection5ClerkForwardCopiesSatisfied
+    (f : DVASection5ClerkForwardCopiesFacts) : Prop :=
+  DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+  f.clerkFacts.personIdentity = f.clerkIdentity ∧
+  (f.complainantServedOrReturnReceived →
+    (f.certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation ∧
+      f.forwardingInPrescribedManner))
+
+structure DVASection6ClerkReturnDateNotificationFacts where
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  respondentAppeared : Prop
+  complainantAppeared : Prop
+  interimOrderAndReturnDateExtended : Prop
+  complainantNotifiedOfExtendedDate : Prop
+  respondentNotifiedOfExtendedDate : Prop
+  notificationInPrescribedFormAndManner : Prop
+
+/-- Section 6(2A)(a): if the respondent appears but the complainant does
+not, the clerk notifies the complainant; if neither appears, the clerk
+notifies both. The court's extension duty remains explicit. -/
+def DVASection6_2AClerkReturnDateNotificationSatisfied
+    (f : DVASection6ClerkReturnDateNotificationFacts) : Prop :=
+  DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+  f.clerkFacts.personIdentity = f.clerkIdentity ∧
+  ((f.respondentAppeared ∧ ¬ f.complainantAppeared) →
+    (f.interimOrderAndReturnDateExtended ∧
+      f.complainantNotifiedOfExtendedDate ∧
+      f.notificationInPrescribedFormAndManner)) ∧
+  ((¬ f.respondentAppeared ∧ ¬ f.complainantAppeared) →
+    (f.interimOrderAndReturnDateExtended ∧
+      f.complainantNotifiedOfExtendedDate ∧
+      f.respondentNotifiedOfExtendedDate ∧
+      f.notificationInPrescribedFormAndManner))
+
+structure DVASection6ClerkNewReturnDateNotificationFacts where
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  newReturnDateSetForOralEvidence : Prop
+  partiesNotifiedOfNewReturnDate : Prop
+  notificationInPrescribedFormAndManner : Prop
+
+/-- Section 6(2B)(b): where the court sets a new return date under
+subsection (2B)(a)(i), the clerk notifies the parties of that date. -/
+def DVASection6_2BClerkNewReturnDateNotificationSatisfied
+    (f : DVASection6ClerkNewReturnDateNotificationFacts) : Prop :=
+  DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+  f.clerkFacts.personIdentity = f.clerkIdentity ∧
+  (f.newReturnDateSetForOralEvidence →
+    (f.partiesNotifiedOfNewReturnDate ∧
+      f.notificationInPrescribedFormAndManner))
+
+structure DVASection6ClerkForwardCopiesFacts where
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  finalProtectionOrderIssued : Prop
+  certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation : Prop
+  forwardingImmediately : Prop
+  forwardingInPrescribedManner : Prop
+
+/-- Section 6(6)(a): upon issue of a final protection order, the clerk
+immediately forwards certified copies of the order and warrant to the
+police station chosen by the complainant. Capture is covered separately. -/
+def DVASection6ClerkForwardCopiesSatisfied
+    (f : DVASection6ClerkForwardCopiesFacts) : Prop :=
+  DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+  f.clerkFacts.personIdentity = f.clerkIdentity ∧
+  (f.finalProtectionOrderIssued →
+    (f.certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation ∧
+      f.forwardingImmediately ∧
+      f.forwardingInPrescribedManner))
+
+private def clerk56Fixture (identity : Nat) : DVASection1ClerkOfCourtFacts :=
+  { personIdentity := identity
+    role := .clerk
+    appointedUnderReferencedMagistratesCourtsActSection13 := True }
+
+example : DVASection5And6DirectedServiceCompliant
+    { serviceActorFacts :=
+        { route := .clerk
+          actorIdentity := 1
+          clerkFacts := some (clerk56Fixture 1)
+          peaceOfficerIdentifiedByCourt := False }
+      courtDirectedService := True
+      statutoryDocumentsServed := True
+      serviceEffectedInPrescribedManner := True } := by
+  simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6ServiceActorQualifies,clerk56Fixture,
+    DVASection1ClerkOfCourtQualifies]
+
+example : ¬ DVASection5And6DirectedServiceCompliant
+    { serviceActorFacts :=
+        { route := .peaceOfficerIdentifiedByCourt
+          actorIdentity := 2
+          clerkFacts := none
+          peaceOfficerIdentifiedByCourt := False }
+      courtDirectedService := True
+      statutoryDocumentsServed := True
+      serviceEffectedInPrescribedManner := True } := by
+  simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6ServiceActorQualifies]
+
+example : DVASection5ClerkInterimOrderNotificationSatisfied
+    { clerkIdentity := 3
+      clerkFacts := clerk56Fixture 3
+      interimOrderIssued := True
+      complainantNotifiedImmediately := True
+      notificationInPrescribedFormAndManner := True } := by
+  simp [DVASection5ClerkInterimOrderNotificationSatisfied,
+    clerk56Fixture,DVASection1ClerkOfCourtQualifies]
+
+example : ¬ DVASection5ClerkNoInterimOrderNotificationSatisfied
+    { clerkIdentity := 4
+      clerkFacts := clerk56Fixture 4
+      interimOrderNotIssued := True
+      complainantNotifiedOfNonIssue := True
+      returnDateNotified := False
+      notificationInPrescribedFormAndManner := True } := by
+  simp [DVASection5ClerkNoInterimOrderNotificationSatisfied,
+    clerk56Fixture,DVASection1ClerkOfCourtQualifies]
+
+example : DVASection5ClerkCauseRespondentServiceSatisfied
+    { clerkIdentity := 5
+      clerkFacts := clerk56Fixture 5
+      courtDirectedClerkToCauseRespondentService := True
+      certifiedApplicationAndSupportingAffidavitsServed := True
+      prescribedShowCauseNoticeServed := True
+      serviceEffectedInPrescribedManner := True } := by
+  simp [DVASection5ClerkCauseRespondentServiceSatisfied,
+    clerk56Fixture,DVASection1ClerkOfCourtQualifies]
+
+example : DVASection5ClerkPostRespondentServiceSatisfied
+    { clerkIdentity := 6
+      clerkFacts := clerk56Fixture 6
+      respondentServedOrReturnReceived := True
+      complainantNotifiedOfRespondentService := True
+      certifiedInterimOrderAndOriginalWarrantServedOnComplainant := True
+      serviceEffectedInPrescribedManner := True } := by
+  simp [DVASection5ClerkPostRespondentServiceSatisfied,
+    clerk56Fixture,DVASection1ClerkOfCourtQualifies]
+
+example : DVASection5ClerkForwardCopiesSatisfied
+    { clerkIdentity := 7
+      clerkFacts := clerk56Fixture 7
+      complainantServedOrReturnReceived := True
+      certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation := True
+      forwardingInPrescribedManner := True } := by
+  simp [DVASection5ClerkForwardCopiesSatisfied,
+    clerk56Fixture,DVASection1ClerkOfCourtQualifies]
+
+example : DVASection6_2AClerkReturnDateNotificationSatisfied
+    { clerkIdentity := 8
+      clerkFacts := clerk56Fixture 8
+      respondentAppeared := False
+      complainantAppeared := False
+      interimOrderAndReturnDateExtended := True
+      complainantNotifiedOfExtendedDate := True
+      respondentNotifiedOfExtendedDate := True
+      notificationInPrescribedFormAndManner := True } := by
+  simp [DVASection6_2AClerkReturnDateNotificationSatisfied,
+    clerk56Fixture,DVASection1ClerkOfCourtQualifies]
+
+example : ¬ DVASection6_2AClerkReturnDateNotificationSatisfied
+    { clerkIdentity := 9
+      clerkFacts := clerk56Fixture 9
+      respondentAppeared := True
+      complainantAppeared := False
+      interimOrderAndReturnDateExtended := True
+      complainantNotifiedOfExtendedDate := False
+      respondentNotifiedOfExtendedDate := False
+      notificationInPrescribedFormAndManner := True } := by
+  simp [DVASection6_2AClerkReturnDateNotificationSatisfied,
+    clerk56Fixture,DVASection1ClerkOfCourtQualifies]
+
+example : DVASection6_2BClerkNewReturnDateNotificationSatisfied
+    { clerkIdentity := 10
+      clerkFacts := clerk56Fixture 10
+      newReturnDateSetForOralEvidence := True
+      partiesNotifiedOfNewReturnDate := True
+      notificationInPrescribedFormAndManner := True } := by
+  simp [DVASection6_2BClerkNewReturnDateNotificationSatisfied,
+    clerk56Fixture,DVASection1ClerkOfCourtQualifies]
+
+example : DVASection6ClerkForwardCopiesSatisfied
+    { clerkIdentity := 11
+      clerkFacts := clerk56Fixture 11
+      finalProtectionOrderIssued := True
+      certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation := True
+      forwardingImmediately := True
+      forwardingInPrescribedManner := True } := by
+  simp [DVASection6ClerkForwardCopiesSatisfied,
+    clerk56Fixture,DVASection1ClerkOfCourtQualifies]
+
+end DomesticViolenceAct
