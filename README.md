@@ -2857,3 +2857,8 @@ The DVA care-giver definition is now formalised with the strict age-over-18 rule
 ### Latest Act-only formalisation — clerk of the court (28 December 2026)
 
 The DVA definition now distinguishes the clerk and the expressly included assistant clerk, with both subject to the DVA's referenced section 13 appointment qualification. That external qualification remains opaque. Exact-head full CI [52194164712](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52194164712) passed.
+
+
+### Current Act-only increment — court definition lineage (28 December 2026)
+
+The DVA-only court definition now preserves all three enacted text states: original Act 116/1998, Act 31/2008 Schedule 1 item 1 and Act 14/2021 s 2. The original family-court alternative is not carried into the later versions; the 2021 change is citation-only. External court classifications remain opaque. Exact-head CI for the expanded three-state model is pending.
