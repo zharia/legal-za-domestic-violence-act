@@ -1,5 +1,6 @@
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.Relationships
+import DVAActOnly.ElectronicCommunication
 
 namespace DomesticViolenceAct
 
@@ -98,6 +99,12 @@ structure DVASection1SexualHarassmentFacts where
   contentNature : Option DVASection1SexualHarassmentContentNature := none
   relatedPersonEvidence : Option DVASection1RelatedPersonEvidence := none
   conductOffendsIntimidatesOrHumiliatesComplainant : Prop := False
+  /-- For the statutory electronic-communication-disclosed conduct kind,
+  carry the qualifying section 1 electronic communication itself. -/
+  electronicCommunicationEvidence : Option DVASection1ElectronicCommunicationFacts := none
+  /-- The communication was disclosed to this complainant. This recipient
+  fact is distinct from the section 1 service/disclosure qualification. -/
+  electronicCommunicationDisclosedToComplainant : Prop := False
 
   promiseOfRewardIfComplainantCompliesWithSexuallyOrientedRequest : Prop := False
   promiseMode : Option DVASection1SexualHarassmentPromiseMode := none
@@ -125,9 +132,20 @@ def DVASection1SexualHarassmentContentNatureQualifies
         DVASection1RelatedPersonEstablished evidence
   | none => False
 
+def DVASection1SexualHarassmentElectronicDisclosureQualifies
+    (f : DVASection1SexualHarassmentFacts) : Prop :=
+  match f.conductKind with
+  | some .electronicCommunicationDisclosed =>
+      ∃ communicationFacts,
+        f.electronicCommunicationEvidence = some communicationFacts ∧
+        DVASection1ElectronicCommunicationQualifies communicationFacts ∧
+        f.electronicCommunicationDisclosedToComplainant
+  | _ => True
+
 def DVASection1SexualHarassmentQualifies
     (f : DVASection1SexualHarassmentFacts) : Prop :=
   DVASection1SexualHarassmentActorTargetLinked f ∧
+    DVASection1SexualHarassmentElectronicDisclosureQualifies f ∧
     match f.mechanism with
     | .unwelcomeSexualAttention =>
         f.sexualAttentionOccurred ∧
@@ -192,6 +210,85 @@ theorem dva_s1_sexual_harassment_reprisal_requires_refusal_and_request
       f.refusalToComplyWithSexuallyOrientedRequest := by
   simp [DVASection1SexualHarassmentQualifies,hRoute] at h
   exact ⟨h.2.2.1,h.2.2.2⟩
+
+private def sexualHarassmentElectronicCommunicationFixture :
+    DVASection1ElectronicCommunicationFacts :=
+  { communicationIdentity := 700
+    representationKind := .text
+    representsInformation := True
+    disclosureFacts :=
+      { communicationIdentity := 700
+        serviceFacts :=
+          { serviceIdentity := 701
+            whollyConsistsOfConveyance := True
+            mainlyConsistsOfConveyance := False
+            conveyanceByAnyMeans := True
+            conveysElectronicCommunication := True
+            overElectronicCommunicationNetwork := True
+            isBroadcastingServiceUnderReferencedDefinition := False }
+        route := .sentToPerson 20 .intendedRecipient } }
+
+example : DVASection1SexualHarassmentQualifies
+    { mechanism := .unwelcomeSexualConductOrCommunication
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      unwelcomeConductOccurred := True
+      conductKind := some .electronicCommunicationDisclosed
+      expressionMode := some .explicit
+      contentNature := some .sexualNature
+      conductOffendsIntimidatesOrHumiliatesComplainant := True
+      electronicCommunicationEvidence := some sexualHarassmentElectronicCommunicationFixture
+      electronicCommunicationDisclosedToComplainant := True } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked,
+    DVASection1SexualHarassmentElectronicDisclosureQualifies,
+    DVASection1SexualHarassmentContentNatureQualifies,
+    sexualHarassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+example : ¬ DVASection1SexualHarassmentQualifies
+    { mechanism := .unwelcomeSexualConductOrCommunication
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      unwelcomeConductOccurred := True
+      conductKind := some .electronicCommunicationDisclosed
+      expressionMode := some .explicit
+      contentNature := some .sexualNature
+      conductOffendsIntimidatesOrHumiliatesComplainant := True
+      electronicCommunicationEvidence := none
+      electronicCommunicationDisclosedToComplainant := True } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked,
+    DVASection1SexualHarassmentElectronicDisclosureQualifies,
+    DVASection1SexualHarassmentContentNatureQualifies]
+
+example : ¬ DVASection1SexualHarassmentQualifies
+    { mechanism := .unwelcomeSexualConductOrCommunication
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorIdentity := 10
+      targetIdentity := 20
+      unwelcomeConductOccurred := True
+      conductKind := some .electronicCommunicationDisclosed
+      expressionMode := some .explicit
+      contentNature := some .sexualNature
+      conductOffendsIntimidatesOrHumiliatesComplainant := True
+      electronicCommunicationEvidence := some sexualHarassmentElectronicCommunicationFixture
+      electronicCommunicationDisclosedToComplainant := False } := by
+  simp [DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked,
+    DVASection1SexualHarassmentElectronicDisclosureQualifies,
+    DVASection1SexualHarassmentContentNatureQualifies,
+    sexualHarassmentElectronicCommunicationFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection1SexualHarassmentQualifies
     { mechanism := .unwelcomeSexualAttention
