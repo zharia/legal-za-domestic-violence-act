@@ -30,3 +30,12 @@ The s 1(2)(c) personal-deeming consequence remains a distinct model in `ThirdPar
 ## Verification
 
 Code commits: `93ad991656303103a77f590de48f335f379fa3e4` (form-specific actor identity projection), `15eae873d9a4c8024d41e96f3cb141140009ac6b` (typed respondent/evidence link), `7c521b34a87d3d046ba37188e006cb42921120aa` (core integration). Exact-head full CI [52210823441](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52210823441) was queued when this note was written. No acceptance is claimed until the full build and executable model inventory pass.
+
+
+## Subsection 1(2)(c) personal-deeming composition — 28 December 2026
+
+The respondent/evidence bridge now also has a distinct `DVASection1ThirdPartyDeemingEvidenceLinkFacts` composition. It requires the existing s 1(2)(c) third-party-deeming predicate, a qualifying typed domestic-violence evidence record, the same complainant, and (where the constituent form supplies an actor identity) the same actor as the deeming facts. Only then does the bridge yield `DVASection1RespondentPersonallyDeemedToHaveCommitted`.
+
+This preserves the textual distinction: third-party actor status alone does not produce personal deeming. The separate deeming predicate still requires the respondent's use of the actor to commit the act. The typed bridge does not broaden that trigger.
+
+Added positive evidence-linked personal-deeming coverage and negative cases for actor mismatch and absence of respondent use. Code commits: `593dd3f10cd8df3ae8997c957f1cdb9db2ba01d0` and core export `992852b8b31ea7567755915e6a90f39a59f0815b`. Exact-head full CI [52211120818](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52211120818) was queued when this addendum was written; acceptance remains pending.
