@@ -18,6 +18,10 @@ The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
 
 Latest accepted substantive code head: `89bfbd77cca7cf9f191846a5e8f7c2c88a3b25ef`. Exact-head full CI [52299325433](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299325433) passed the full Act-only gate for section 10. Documentation-only follow-up CI [52299483060](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299483060) also passed.
 
+## Section 16 increment — verification pending
+
+`DVAActOnly/Section16AppealReviewCrossReference.lean` preserves the original/current s 16 named Acts by effective date, and models only the DVA cross-reference. External statutory contents and appeal/review tests remain opaque and excluded. Source: `source/dva-section16-appeal-review-cross-reference-2026-12-28.md`. Exact-head full CI pending.
+
 ## Section 15 increment — verification pending
 
 The s 15 costs model is versioned across the original and substituted text. Current s 15(1) includes the relevant-conduct consideration; current s 15(2) imposes mandatory respondent costs on a final s 6 protection order across four categories, independently of s 15(1). The s 5B(7) reference remains literal. Source: `source/dva-section15-costs-2026-12-28.md`. Exact-head full CI pending.
