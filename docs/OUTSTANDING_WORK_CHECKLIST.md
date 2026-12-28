@@ -4154,3 +4154,8 @@ Added a theorem exposing that the s 1 emergency-maintenance beneficiary class `.
 ## A5 clerk of the court — sections 4 and 4A tranche
 
 Implemented the clerk definition links for s 4(1)(b)(i) lodgement and urgent alternative; s 4(2) information duty; s 4(7)(b) immediate application/affidavit submission; s 4A(2) lodgement; s 4A(4) submission; and s 4A(9)(a) notification/forwarding. Capture links for s 4(7)(a) and s 4A(9)(b) already exist in `DVAActOnly/CaptureConsumers.lean`. Source note: `source/dva-section1-clerk-sections4-4a-consumers-2026-12-28.md`. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`. Remaining clerk uses: ss 5, 6, 7(4A)(e), 8, 9, 10 and 13. Exclude s 18A directive content.
+
+
+## A5 clerk of the court — sections 5 and 6 tranche
+
+Implemented s 5(3)(a), 5(3)(c), 5(4)(a)–(b), 5(7)(b)–(c), 5(8)(b), s 6(2A)(a), 6(2B)(b), 6(5) and 6(6)(a) links. Capture duties remain covered by `DVAActOnly/CaptureConsumers.lean`. Source note: `source/dva-section1-clerk-sections5-6-consumers-2026-12-28.md`. Exact-head full CI [52226798134](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226798134) passed at `bcccab3a0ed642132f4e0c4ea93d0dbd1e86ea4d`. Remaining clerk uses: ss 7(4A)(e), 8, 9, 10 and 13. Exclude s 18A directive content.
