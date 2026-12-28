@@ -19,6 +19,7 @@ evidence propositions. No external parental-responsibility law is imported.
 structure DVASection1RespondentParentChildRelationshipLinkFacts where
   respondentFacts : DVASection1RespondentFacts
   parentChildRelationshipFacts : DVASection1ParentChildRelationshipEvidence
+  respondentRelationshipChildIdentity : Nat
 
 def DVASection1RespondentParentChildRelationshipLinkQualifies
     (f : DVASection1RespondentParentChildRelationshipLinkFacts) : Prop :=
@@ -26,7 +27,9 @@ def DVASection1RespondentParentChildRelationshipLinkQualifies
   DVASection1ParentChildDomesticRelationshipQualifies
     f.parentChildRelationshipFacts ∧
   f.respondentFacts.domesticRelationshipEvidence =
-    f.parentChildRelationshipFacts.relationshipFacts
+    f.parentChildRelationshipFacts.relationshipFacts ∧
+  f.respondentRelationshipChildIdentity =
+    f.parentChildRelationshipFacts.childIdentity
 
 theorem dva_s1_respondent_parent_child_link_requires_respondent_and_child_route
     (f : DVASection1RespondentParentChildRelationshipLinkFacts)
@@ -41,7 +44,7 @@ theorem dva_s1_respondent_parent_child_link_binds_same_relationship_evidence
     (h : DVASection1RespondentParentChildRelationshipLinkQualifies f) :
     f.respondentFacts.domesticRelationshipEvidence =
       f.parentChildRelationshipFacts.relationshipFacts :=
-  h.2.2
+  h.2.2.1
 
 theorem dva_s1_respondent_parent_child_link_requires_same_child_and_parties
     (f : DVASection1RespondentParentChildRelationshipLinkFacts)
@@ -50,6 +53,8 @@ theorem dva_s1_respondent_parent_child_link_requires_same_child_and_parties
         f.parentChildRelationshipFacts.complainantChildIdentity ∧
     f.parentChildRelationshipFacts.childIdentity =
         f.parentChildRelationshipFacts.respondentChildIdentity ∧
+    f.respondentRelationshipChildIdentity =
+        f.parentChildRelationshipFacts.childIdentity ∧
     f.respondentFacts.complainantIdentity =
         f.parentChildRelationshipFacts.relationshipFacts.complainantIdentity ∧
     f.respondentFacts.respondentIdentity =
@@ -57,13 +62,15 @@ theorem dva_s1_respondent_parent_child_link_requires_same_child_and_parties
   have hRelationship := h.1.1
   have hSameChild := dva_s1_parent_child_relationship_requires_DVA_child_and_same_child
     f.parentChildRelationshipFacts h.2.1
-  have hSameEvidence := h.2.2
+  have hSameEvidence := h.2.2.1
   have hComplainant := hRelationship.1
   have hRespondent := hRelationship.2.1
   constructor
   · exact hSameChild.2.1.symm
   constructor
   · exact hSameChild.2.2.symm
+  constructor
+  · exact h.2.2.2
   constructor
   · simpa [hSameEvidence] using hComplainant.symm
   · simpa [hSameEvidence] using hRespondent.symm
@@ -105,7 +112,8 @@ example : DVASection1RespondentParentChildRelationshipLinkQualifies
         respondentParentChildRelationshipFixture 1 2 3
       respondentFacts :=
         respondentParentChildRespondentFacts 1 2
-          (respondentParentChildRelationshipFixture 1 2 3).relationshipFacts } := by
+          (respondentParentChildRelationshipFixture 1 2 3).relationshipFacts
+      respondentRelationshipChildIdentity := 3 } := by
   simp [DVASection1RespondentParentChildRelationshipLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
@@ -120,7 +128,8 @@ example : ¬ DVASection1RespondentParentChildRelationshipLinkQualifies
         respondentParentChildRelationshipFixture 1 2 3
       respondentFacts :=
         respondentParentChildRespondentFacts 1 2
-          (respondentParentChildRelationshipFixture 1 2 4).relationshipFacts } := by
+          (respondentParentChildRelationshipFixture 1 2 3).relationshipFacts
+      respondentRelationshipChildIdentity := 4 } := by
   simp [DVASection1RespondentParentChildRelationshipLinkQualifies,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
