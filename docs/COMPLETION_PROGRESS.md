@@ -10813,4 +10813,4 @@ Source: `source/dva-section4a-9-b-monitoring-capture-lifecycle-2026-12-28.md`. C
 
 Added `DVASection4AClerkNotificationComplainantLinked`. The existing clerk notification duty is now bound to the actual DVA section 1 complainant identity, the same clerk as the s 4A(9)(b) capture lifecycle, the issued monitoring notice identity and the respondent return identity that triggers service notification. Positive child-in-care and negative complainant/notice-identity regressions are included. Prescribed form/manner remains opaque.
 
-Source: `source/dva-section4a-9-a-notification-complainant-link-2026-12-28.md`. Code commit `5f5aaec410be858457dbba280f3e24aac1603e0f`; exact-head full CI pending. **Not yet accepted.**
+Source: `source/dva-section4a-9-a-notification-complainant-link-2026-12-28.md`. Code commit `5f5aaec410be858457dbba280f3e24aac1603e0f`; exact-head full CI [52344823812](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344823812) passed, including executable model inventory. **Accepted.**
