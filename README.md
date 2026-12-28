@@ -10,7 +10,7 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
-### Latest execution increment — clerk A5 consumers in sections 4 and 4A
+### Latest execution increment — close-relationship five-criterion correction
 
 The section 1 definition-to-operative-use audit has been reopened under the binding Act-only scope. The historical 52-term candidate matrix contained legacy consumer references to regulations, prescribed forms, directives, National Instructions, Legal Aid and external instruments. Those references do not count as DVA formalisation. The matrix now carries an explicit scope warning; its “this Act” entry treats the literal regulations cross-reference as an opaque symbol only.
 
@@ -51,6 +51,10 @@ The s 5(1A) model preserves court discretion and treats Family Advocate and desi
 Exact-head full CI passed: [s 5 run 52217572453](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52217572453) and [s 7 run 52217987472](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52217987472).
 
 Child A5 remains partial. The s 1 complainant/child-in-care extension, parental-responsibility relationship identity and s 7(4) beneficiary projection are now represented. The complete in-scope source-first consumer audit remains open; s 18B directive content and s 19(1)(c) Legal Aid material are excluded.
+
+### Close relationship — five-criterion model correction
+
+The DVA-only model now represents the five enacted criteria (paragraph (b) as one combined dependence-and-commitment criterion), records evidence separately, and uses a provisional non-empty consideration selection plus the court's evaluative conclusion. It no longer requires every criterion to be considered cumulatively. The s 1(1)(f) domestic-relationship route separately requires shared/former-shared residence; the related-person route does not. U-083 remains open for legal review. Exact-head CI pending.
 
 ### Clerk A5 — in-scope consumers across sections 4–13
 
