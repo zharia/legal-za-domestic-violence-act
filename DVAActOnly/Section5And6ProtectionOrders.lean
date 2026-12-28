@@ -1149,4 +1149,137 @@ example : DVASection5InterimOrderEffectQualifies
     DVASection1CoerciveBehaviourQualifies]
 
 
+
+/-!
+# DVA section 5(9): interim order remains in force until set aside
+
+This provision is composed with the s 5(6) service-effect rule. The same
+issued order becomes effective only on service of notice of its existence
+and content, and remains in force until that order is set aside by a
+competent court. The court's competence is retained as an opaque statutory
+qualification; no external court-law test is imported.
+-/
+
+structure DVASection5InterimOrderDurationFacts where
+  effectFacts : DVASection5InterimOrderEffectFacts
+  setAsideOrderIdentity : Nat
+  setAsideByCompetentCourt : Prop
+  orderInForce : Prop
+
+def DVASection5InterimOrderDurationQualifies
+    (f : DVASection5InterimOrderDurationFacts) : Prop :=
+  DVASection5InterimOrderEffectQualifies f.effectFacts ∧
+  f.setAsideOrderIdentity = f.effectFacts.orderIdentity ∧
+  (f.orderInForce ↔
+    (f.effectFacts.orderEffective ∧ ¬ f.setAsideByCompetentCourt))
+
+theorem dva_s5_9_same_interim_order_remains_in_force_until_competent_set_aside
+    (f : DVASection5InterimOrderDurationFacts)
+    (h : DVASection5InterimOrderDurationQualifies f) :
+    f.setAsideOrderIdentity = f.effectFacts.orderIdentity :=
+  h.2.1
+
+theorem dva_s5_9_effective_unset_aside_order_remains_in_force
+    (f : DVASection5InterimOrderDurationFacts)
+    (h : DVASection5InterimOrderDurationQualifies f)
+    (hEffective : f.effectFacts.orderEffective)
+    (hNotSetAside : ¬ f.setAsideByCompetentCourt) :
+    f.orderInForce :=
+  (h.2.2).mpr ⟨hEffective,hNotSetAside⟩
+
+theorem dva_s5_9_competent_set_aside_ends_interim_order_force
+    (f : DVASection5InterimOrderDurationFacts)
+    (h : DVASection5InterimOrderDurationQualifies f)
+    (hSetAside : f.setAsideByCompetentCourt) :
+    ¬ f.orderInForce := by
+  intro hInForce
+  exact hSetAside ((h.2.2).mp hInForce).2
+
+private def s5InterimOrderDurationFixture :
+    DVASection5InterimOrderDurationFacts :=
+  { effectFacts := s5InterimOrderEffectFixture
+    setAsideOrderIdentity := 500
+    setAsideByCompetentCourt := False
+    orderInForce := True }
+
+example : DVASection5InterimOrderDurationQualifies
+    s5InterimOrderDurationFixture := by
+  simp [DVASection5InterimOrderDurationQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    s5InterimOrderDurationFixture,s5InterimOrderEffectFixture,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : ¬ DVASection5InterimOrderDurationQualifies
+    { s5InterimOrderDurationFixture with
+      setAsideOrderIdentity := 501 } := by
+  simp [DVASection5InterimOrderDurationQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    s5InterimOrderDurationFixture,s5InterimOrderEffectFixture,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : ¬ DVASection5InterimOrderDurationQualifies
+    { s5InterimOrderDurationFixture with
+      setAsideByCompetentCourt := True } := by
+  simp [DVASection5InterimOrderDurationQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    s5InterimOrderDurationFixture,s5InterimOrderEffectFixture,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : DVASection5InterimOrderDurationQualifies
+    { s5InterimOrderDurationFixture with
+      setAsideByCompetentCourt := True
+      orderInForce := False } := by
+  simp [DVASection5InterimOrderDurationQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimProtectionOrderDutyApplies,
+    s5InterimOrderDurationFixture,s5InterimOrderEffectFixture,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
 end DomesticViolenceAct
