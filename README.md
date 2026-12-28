@@ -50,7 +50,7 @@ The section 1 definition is expressly limited to the harassment definition and e
 
 Section 7(1)(gA)'s “communication” alternative remains opaque because the section 1 definition is expressly scoped to harassment; no definition is imported beyond its stated boundary. Detailed audit: [section 1 communication definition consumer audit](source/dva-section1-communication-definition-consumer-audit-2026-12-28.md).
 
-**Verification:** existing harassment and section 7 model integration passed earlier full CI; the new cross-class regressions are awaiting exact-head CI.
+**Verification:** the new non-electronic/electronic cross-class regressions, harassment model and section 7 consumer passed exact-head full CI [52283035544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52283035544), including the executable model inventory.
 
 ### Latest execution increment — section 7(1)(gA) protection-order communication term (28 December 2026)
 
