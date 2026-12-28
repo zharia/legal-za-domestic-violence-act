@@ -43,11 +43,9 @@ theorem dva_s5_3_c_interim_order_notification_and_capture_bind_same_order
       f.orderFacts.interimProtectionOrderIssued ∧
     f.orderCapture.consumerKind = .section5InterimProtectionOrder ∧
     f.orderCapture.documentIdentity = f.orderIdentity :=
-  ⟨(DVASection5InterimProtectionOrderCompliant f.orderFacts)
-      (h.1) |>.elim (fun x => x) (fun x => x),
-    h.2.2.1,
-    h.2.2.2.2.2.2.1,
-    h.2.2.2.2.2.2.2.1⟩
+  by
+    rcases h with ⟨hDuty,hOrder,hNotification,hTrigger,_,_,hKind,hIdentity,_⟩
+    exact ⟨hOrder hDuty,hTrigger,hKind,hIdentity⟩
 
 theorem dva_s5_3_c_notification_uses_same_complainant_and_clerk_as_capture
     (f : DVASection5InterimOrderCaptureNotificationFacts)
@@ -57,7 +55,9 @@ theorem dva_s5_3_c_notification_uses_same_complainant_and_clerk_as_capture
     f.notificationFacts.clerkIdentity =
       f.orderCapture.capturingClerkIdentity ∧
     DVASection1CaptureConsumerLinked f.orderCapture :=
-  ⟨h.2.2.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.2.2.2.2⟩
+  by
+    rcases h with ⟨_,_,_,_,hClerk,hComplainant,_,_,hCapture⟩
+    exact ⟨hComplainant,hClerk,hCapture⟩
 
 private def s5CaptureRelationship
     (complainant respondent : Nat) :
