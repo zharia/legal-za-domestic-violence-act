@@ -130,22 +130,12 @@ example : ¬ DVASection2A1MinisterDesignationLinkQualifies
 
 example : ¬ DVASection2A1MinisterDesignationLinkQualifies
     { (s2a1DesignationFixture 1 2) with
-      designatedPersonIdentity := 9
-      designatedFunctionaryFacts := {
-        personIdentity := 9
-        route := .additionalPersonDesignatedUnderSection2A1
-        medicalPractitionerEvidence := none
-        healthCarePersonnelEvidence := none
-        socialWorkerQualifies := False
-        publicHealthEstablishmentOfficialEvidence := none
-        educatorEvidence := none
-        careGiverEvidence := none
-        section2A1Designation := some
-          (s2a1DesignationFixture 1 2).designationFacts } } := by
+      designatedPersonIdentity := 9 } := by
   simp [DVASection2A1MinisterDesignationLinkQualifies,
     DVASection1MinisterQualifies,
     DVASection2A1DesignationValid,
     DVASection1FunctionaryDetailedQualifies,
     s2a1DesignationFixture]
+
 
 end DomesticViolenceAct
