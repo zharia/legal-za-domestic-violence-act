@@ -28,4 +28,4 @@ Original/current discretionary version boundary; missing relevant-conduct consid
 
 ## Verification
 
-The module and core integration are committed on `main`. Exact-head full CI pending; this increment is not yet accepted.
+The module and core integration are committed on `main`. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at code head `9656bfd1ff7d0a81781c7c676070dffac26eea74`, including the full DVA-only Lean build and executable model inventory. **Accepted.**
