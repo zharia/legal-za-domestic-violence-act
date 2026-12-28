@@ -3225,6 +3225,10 @@ The three DVA s 1 disclosure routes are now typed and integrated with electronic
 
 The DVA's singular “electronic communication network” condition in the service definition remains separate from the plural “electronic communications network” definition used by the disclosure storage/link routes. The latter routes now consume the DVA-defined network model. No same-network identity condition is imposed without textual support. This DVA-text audit remains open.
 
+### Current Act-only increment — A5 clerk section 18A consumer
+
+The section 1 clerk definition is now explicitly linked in the A5 audit to s 18A(1), (3): DVA-defined clerks are covered by the statutory compliance and disciplinary safeguards. Actual directives and disciplinary rules remain excluded. Source: `source/dva-section1-clerk-in-scope-consumer-audit-2026-12-28.md`.
+
 ### Current Act-only increment — section 19(1)(c) child beneficiary
 
 The statutory child beneficiary class is now linked to the DVA's own under-18 definition. External Legal Aid rules and regulations remain excluded. Source: `source/dva-section19-regulations-2026-12-28.md`. Exact-head full CI pending.
