@@ -4612,6 +4612,6 @@ Initial CI [52389193754](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Bind s 6(2B) new-date notice recipients to the same application parties.
 - [x] Preserve s 6(2B) discharge without notice.
 - [x] Add negative wrong-recipient regressions.
-- [ ] Exact-head full CI acceptance, including executable model inventory.
+- [x] Exact-head full CI acceptance, including executable model inventory.
 
-Code commit `ca6d7d34a86bd6b91144c9b4a1c39e923fd40bfa`; exact-head full CI pending. Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`.
+Code commit `ca6d7d34a86bd6b91144c9b4a1c39e923fd40bfa`; exact-head full CI [52389757040](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52389757040) passed. Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`.
