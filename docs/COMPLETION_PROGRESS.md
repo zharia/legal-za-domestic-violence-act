@@ -10884,3 +10884,8 @@ Source: `source/dva-section6-7-final-order-effect-duration-link-2026-12-28.md`. 
 Added `DVASection6HearingEvidenceRecordLinked` to formalise the requirement that further affidavits/oral evidence directed and adduced under s 6(1A)(b) or s 6(2)(b) form part of the proceedings record. The s 6(1) route is kept distinct and does not acquire this further-evidence requirement. The link binds the evidence route and respondent identity to the existing final-order facts. Positive and negative regressions cover inclusion in the record and identity continuity.
 
 Source: `source/dva-section6-further-evidence-record-2026-12-28.md`. Exact-head full CI [52368314457](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52368314457) in progress; **not yet accepted**.
+
+
+## DVA section 6 further-evidence identity continuity — 28 December 2026
+
+Refined `DVASection6HearingEvidenceRecordLinked` to bind the evidence respondent identity to the same respondent identified by the final-order facts. Added `dva_s6_directed_further_evidence_when_adduced_is_considered_and_recorded` for the s 6(1A) and s 6(2) routes, explicitly excluding s 6(1), and added a negative regression for substituted evidence respondent identity. The earlier exact-head CI [52368780754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52368780754) passed after the local fixture correction. New code head `86e31e548484dca45ceb7f528240460904b96121`; exact-head CI [52370593837](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52370593837) queued. **Not yet accepted.**
