@@ -57,6 +57,7 @@ inductive DVASection1PhysicalAbuseMechanism
   | threatenedAdministration
   | withholdingMedication
   | threatToWithholdMedication
+  | otherIncluded
   deriving DecidableEq, Repr
 
 /-- The DVA names external statutory substance categories. Their external
@@ -74,16 +75,27 @@ structure DVASection1PhysicalAbuseFacts where
   directedAtComplainant : Prop
   substanceClass : Option DVASection1PhysicalAbuseSubstanceClass
   substanceAdministrationWithoutConsent : Prop
+  /-- Open residual route: the statutory definition says physical abuse
+  "includes". This is an externally supported characterisation, not an
+  additional model-invented test. -/
+  otherConductFallsWithinPhysicalAbuseMeaning : Prop := False
 
 def DVASection1PhysicalAbuseQualifies
     (f : DVASection1PhysicalAbuseFacts) : Prop :=
-  f.directedAtComplainant ∧
-    match f.mechanism with
-    | .nonConsensualHarmfulSubstanceAdministration
-    | .attemptedAdministration
-    | .threatenedAdministration =>
+  match f.mechanism with
+  | .otherIncluded => f.otherConductFallsWithinPhysicalAbuseMeaning
+  | .nonConsensualHarmfulSubstanceAdministration
+  | .attemptedAdministration
+  | .threatenedAdministration =>
+      f.directedAtComplainant ∧
         f.substanceAdministrationWithoutConsent ∧ f.substanceClass.isSome
-    | _ => True
+  | .physicalViolence
+  | .threatOfPhysicalViolence
+  | .deprivationOfLiberty
+  | .threatOfDeprivationOfLiberty
+  | .withholdingMedication
+  | .threatToWithholdMedication =>
+      f.directedAtComplainant
 
 def DVASection1PhysicalAbuseFacts.form
     (_f : DVASection1PhysicalAbuseFacts) : DVASection1DomesticViolenceForm :=
@@ -125,6 +137,32 @@ theorem dva_s1_substance_physical_abuse_requires_nonconsent_and_qualifying_subst
       substanceAdministrationWithoutConsent =>
     cases mechanism <;>
       simp_all [DVASection1PhysicalAbuseQualifies]
+
+
+theorem dva_s1_physical_abuse_preserves_non_exhaustive_includes_route
+    (f : DVASection1PhysicalAbuseFacts)
+    (hMechanism : f.mechanism = .otherIncluded)
+    (h : DVASection1PhysicalAbuseQualifies f) :
+    f.otherConductFallsWithinPhysicalAbuseMeaning := by
+  simpa [DVASection1PhysicalAbuseQualifies,hMechanism] using h
+
+example : DVASection1PhysicalAbuseQualifies
+    { complainantIdentity := 1
+      mechanism := .otherIncluded
+      directedAtComplainant := False
+      substanceClass := none
+      substanceAdministrationWithoutConsent := False
+      otherConductFallsWithinPhysicalAbuseMeaning := True } := by
+  simp [DVASection1PhysicalAbuseQualifies]
+
+example : ¬ DVASection1PhysicalAbuseQualifies
+    { complainantIdentity := 1
+      mechanism := .otherIncluded
+      directedAtComplainant := False
+      substanceClass := none
+      substanceAdministrationWithoutConsent := False
+      otherConductFallsWithinPhysicalAbuseMeaning := False } := by
+  simp [DVASection1PhysicalAbuseQualifies]
 
 example : DVASection1PhysicalAbuseQualifies
     { complainantIdentity := 1
