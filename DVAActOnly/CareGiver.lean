@@ -96,7 +96,7 @@ example : ¬ DVASection1CareGiverQualifies
       takesResponsibilityForMeetingDailyNeeds := True
       isInSubstantialContact := True } := by
   simp [DVASection1CareGiverQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies,DVASection1Child]
 
 example : ¬ DVASection1CareGiverQualifies
     { personIdentity := 9
@@ -119,6 +119,18 @@ example : ¬ DVASection1CareGiverQualifies
       takesResponsibilityForMeetingDailyNeeds := True
       isInSubstantialContact := False } := by
   simp [DVASection1CareGiverQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
+    DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies,DVASection1DisabilityQualifies]
+
+
+example : ¬ DVASection1CareGiverQualifies
+    { personIdentity := 13
+      personAgeInYears := 30
+      careRecipientIdentity := 14
+      careRecipientFacts := { personIdentity := 15, statusEvidence := .child 8 }
+      takesResponsibilityForMeetingDailyNeeds := True
+      isInSubstantialContact := False } := by
+  simp [DVASection1CareGiverQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies,
+    DVASection1Child]
 
 end DomesticViolenceAct
