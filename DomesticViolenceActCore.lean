@@ -7,6 +7,7 @@ import DVAActOnly.ClerkConsumersSections7To13
 import DVAActOnly.CaptureConsumers
 import DVAActOnly.Section4Applications
 import DVAActOnly.Section4AResidenceDefinitionLink
+import DVAActOnly.Section4AApplicationWindow
 import DVAActOnly.Section4CaptureLifecycle
 import DVAActOnly.Section5CaptureLifecycle
 import DVAActOnly.Section6CaptureLifecycle
@@ -2187,5 +2188,10 @@ theorem act_only_core_s19a_late_submission_does_not_invalidate_late_finalised_in
     f.instrumentValid :=
   dva_s19a_late_submission_does_not_invalidate_late_issued_or_made_instrument
     f h hFailure hSubmitted hFinalised
+
+
+theorem act_only_core_s4a_1_application_window_has_three_routes :
+    dvaSection4AApplicationWindowRoutes.length = 3 :=
+  dva_s4a_1_has_three_distinct_application_window_routes
 
 end DomesticViolenceAct
