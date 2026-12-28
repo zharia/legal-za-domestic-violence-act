@@ -13,6 +13,7 @@ import DVAActOnly.Section18BDirectives
 import DVAActOnly.Relationships
 import DVAActOnly.RespondentAttribution
 import DVAActOnly.RespondentParentChildRelationshipLink
+import DVAActOnly.RespondentComplainantLink
 import DVAActOnly.ThirdPartyDeeming
 import DVAActOnly.ThirdPartyHarassmentRelief
 import DVAActOnly.ThisActDefinition
@@ -819,5 +820,23 @@ theorem act_only_core_s1_respondent_parent_child_link_requires_same_child_and_pa
     f.respondentFacts.respondentIdentity =
         f.parentChildRelationshipFacts.relationshipFacts.respondentIdentity :=
   dva_s1_respondent_parent_child_link_requires_same_child_and_parties f h
+
+
+theorem act_only_core_s1_respondent_complainant_link_requires_same_primary_identity
+    (f : DVASection1RespondentComplainantDefinitionLinkFacts)
+    (h : DVASection1RespondentComplainantDefinitionLinkQualifies f) :
+    DVASection1RespondentQualifies f.respondentFacts ∧
+    DVASection1ComplainantQualifies f.complainantEvidence ∧
+    DVASection1ComplainantPrimaryPersonIdentity f.complainantEvidence =
+      f.respondentFacts.complainantIdentity ∧
+    DVASection1ComplainantPrimaryRespondentIdentity f.complainantEvidence =
+      f.respondentFacts.respondentIdentity ∧
+    DVASection1ComplainantPrimaryRelationshipEvidence f.complainantEvidence =
+      f.respondentFacts.domesticRelationshipEvidence :=
+  ⟨(dva_s1_respondent_complainant_link_requires_both_DVA_definitions f h).1,
+   (dva_s1_respondent_complainant_link_requires_both_DVA_definitions f h).2,
+   (dva_s1_respondent_complainant_link_binds_same_primary_person_and_respondent f h).1,
+   (dva_s1_respondent_complainant_link_binds_same_primary_person_and_respondent f h).2,
+   dva_s1_respondent_complainant_link_binds_same_domestic_relationship f h⟩
 
 end DomesticViolenceAct
