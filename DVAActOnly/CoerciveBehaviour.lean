@@ -66,7 +66,7 @@ theorem dva_s1_coercive_behaviour_action_route_requires_lawful_right_to_abstain
       .compelComplainantToDoActTheyMayLawfullyAbstainFrom) :
     f.complainantHasLawfulRightToAbstainFromAct := by
   simp [DVASection1CoerciveBehaviourQualifies,hRoute] at h
-  exact h.2.2
+  exact h.2
 
 example : DVASection1CoerciveBehaviourQualifies
     { mechanism := .compelComplainantToAbstainFromLawfulAct
@@ -77,8 +77,6 @@ example : DVASection1CoerciveBehaviourQualifies
 
 example : DVASection1CoerciveBehaviourQualifies
     { mechanism := .compelComplainantToDoActTheyMayLawfullyAbstainFrom
-      respondentIdentity := 10
-      actorIdentity := 10
       complainantIdentity := 20
       complainantWasCompelledOrForced := True
       complainantHasLawfulRightToAbstainFromAct := True } := by
@@ -86,8 +84,6 @@ example : DVASection1CoerciveBehaviourQualifies
 
 example : ¬ DVASection1CoerciveBehaviourQualifies
     { mechanism := .compelComplainantToAbstainFromLawfulAct
-      respondentIdentity := 10
-      actorIdentity := 10
       complainantIdentity := 20
       complainantWasCompelledOrForced := True
       complainantHasLawfulRightToDoAct := False } := by
@@ -95,8 +91,6 @@ example : ¬ DVASection1CoerciveBehaviourQualifies
 
 example : ¬ DVASection1CoerciveBehaviourQualifies
     { mechanism := .compelComplainantToDoActTheyMayLawfullyAbstainFrom
-      respondentIdentity := 10
-      actorIdentity := 10
       complainantIdentity := 20
       complainantWasCompelledOrForced := True
       complainantHasLawfulRightToAbstainFromAct := False } := by
@@ -104,8 +98,6 @@ example : ¬ DVASection1CoerciveBehaviourQualifies
 
 example : ¬ DVASection1CoerciveBehaviourQualifies
     { mechanism := .compelComplainantToAbstainFromLawfulAct
-      respondentIdentity := 10
-      actorIdentity := 10
       complainantIdentity := 20
       complainantWasCompelledOrForced := False
       complainantHasLawfulRightToDoAct := True } := by
