@@ -10630,4 +10630,6 @@ Added `DVAActOnly/Section11AttendancePublication.lean` and imported it into `Dom
 
 The s 11(2)(a) identity-publication prohibition is modelled independently for direct and indirect identity disclosure. The s 11(2)(b) court direction requires interests-of-justice satisfaction and preserves the narrow bona fide law-report exception only where no party names are mentioned and no party or witness identity is revealed. The exception is not allowed to override the independent s 11(2)(a) prohibition.
 
-Source note: `source/dva-section11-attendance-publication-2026-12-28.md`. Positive/negative regressions cover the support-person ceiling, other-person permission, exclusion condition, indirect party identification and law-report carve-out. Exact-head full CI pending; **not yet accepted**.
+The first core CI [52314013550](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314013550) completed whitespace validation, proof-hole scan, Lake resolution and the full Lean build, but failed during the executable model inventory because several fixtures used `decide` over propositions held in `Prop` fields. Replaced those fixture proofs with explicit predicate unfolding/reduction; statutory predicates were not weakened. Corrected code head: `3376c0e49905792018716182db585e05b1a76b4b`. Exact-head full CI [52314231847](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314231847) queued. **Not yet accepted.**
+
+Source note: `source/dva-section11-attendance-publication-2026-12-28.md`.
