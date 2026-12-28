@@ -3,6 +3,7 @@ import DVAActOnly.Capture
 import DVAActOnly.ClerkOfCourt
 import DVAActOnly.CaptureConsumers
 import DVAActOnly.Section4Applications
+import DVAActOnly.Section5ChildInvestigation
 import DVAActOnly.Court
 import DVAActOnly.DirectorGeneral
 import DVAActOnly.CareGiver
@@ -734,5 +735,28 @@ theorem act_only_core_s4_4_child_application_uses_DVA_child_definition
 theorem act_only_core_s4_4_child_application_route_inventory :
     dvaSection4ChildApplicationApplicantRoutes.length = 2 :=
   dva_s4_4_has_two_child_application_routes
+
+
+theorem act_only_core_s5_1a_a_family_advocate_requires_same_DVA_child_and_court
+    (f : DVASection5FamilyAdvocateInvestigationFacts)
+    (h : DVASection5FamilyAdvocateInvestigationQualifies f) :
+    f.applicationCourtIdentity = f.investigationCourtIdentity ∧
+    f.childIdentity = f.childIdentityInProceedings ∧
+    DVASection1Child f.childAgeInYears :=
+  ⟨(dva_s5_1a_a_binds_same_child_and_court f h).1,
+   (dva_s5_1a_a_binds_same_child_and_court f h).2,
+   dva_s5_1a_a_family_advocate_route_requires_DVA_child f h⟩
+
+theorem act_only_core_s5_1a_b_designated_social_worker_requires_same_DVA_child_and_court
+    (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
+    (h : DVASection5DesignatedSocialWorkerInvestigationQualifies f) :
+    f.applicationCourtIdentity = f.investigationCourtIdentity ∧
+    f.childIdentity = f.childIdentityInProceedings ∧
+    DVASection1Child f.childAgeInYears ∧
+    f.courtAppearsChildInNeedOfCareAndProtection :=
+  ⟨(dva_s5_1a_b_binds_same_child_and_court f h).1,
+   (dva_s5_1a_b_binds_same_child_and_court f h).2,
+   dva_s5_1a_b_designated_social_worker_route_requires_DVA_child f h,
+   dva_s5_1a_b_requires_court_opinion_of_need_for_care_and_protection f h⟩
 
 end DomesticViolenceAct
