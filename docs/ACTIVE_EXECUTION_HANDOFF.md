@@ -24,7 +24,7 @@ Latest accepted substantive code head: `89bfbd77cca7cf9f191846a5e8f7c2c88a3b25ef
 
 ## Section 13 increment — verification pending
 
-The existing section 13(1)(a)–(b) ordinary and shared-residence service predicates remain in `ClerkConsumersSections7To13.lean`. New modules cover s 13(1)(c)'s court-authorised alternative service and retained s 13(2)'s statutory requirement for State financial-assistance provision for complainants/respondents without means. Regulations and fee schedules themselves remain excluded. Source: `source/dva-section13-alternative-service-2026-12-28.md`. Exact-head full CI pending.
+The existing section 13(1)(a)–(b) ordinary and shared-residence service predicates remain in `ClerkConsumersSections7To13.lean`. New modules cover s 13(1)(c)'s court-authorised alternative service and retained s 13(2)'s requirement that the scheme provide for State financial assistance for both complainant and respondent classes without means, without assuming automatic individual payment. Regulations and fee schedules themselves remain excluded. Source: `source/dva-section13-alternative-service-2026-12-28.md`. Exact-head full CI pending.
 
 ## Next increment — DVA section 12 (verification pending)
 
