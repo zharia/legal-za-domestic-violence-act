@@ -55,3 +55,6 @@ The first subsection 18B(3) build exposed an invalid projection in two negative 
 
 
 The next regression run showed that `Nat.noConfusion` did not close the arithmetic contradiction between the literal identities 42 and 41. The wrong-person regression now uses the arithmetic decision procedure on the derived equality. Corrected code head: `7d9dcc9bfaa0e1305a5a1535aa3cd03cbed1bd11`; exact-head full CI pending.
+
+
+The arithmetic tactic initially treated the identity fields as opaque projections. The negative regression now exposes their literal values by changing the derived equality to `42 = 41` before solving the contradiction. Corrected code head: `ec079566974ec6fb784ca1e83748d7b9643fe45d`; exact-head full CI pending.
