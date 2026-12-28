@@ -41,4 +41,4 @@ Remaining acceptance work: verify each consumer operative version/effective inte
 
 ## Verification state
 
-The latest code increment is `8147b92f70e75cf57fd56e28ead60650d8365ca7`, which corrects the proof script for the child-beneficiary projection after CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) exposed constructor-case equality reduction errors. Exact-head full CI for the corrected code is queued; no acceptance is claimed.
+The latest code increment is `8147b92f70e75cf57fd56e28ead60650d8365ca7`. CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) exposed constructor-case equality reduction errors in the first proof attempt; the proof was corrected. Exact-head full CI [52225648242](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225648242) passed at the corrected code head, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
