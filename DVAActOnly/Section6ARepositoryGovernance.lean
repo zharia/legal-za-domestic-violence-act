@@ -262,7 +262,8 @@ example : DVASection6AImplementationCompliant .operative s6aFixture := by
     DVASection6AAdministratorAppointmentCompliant,
     DVASection6AAdministratorDutiesCompliant,
     DVASection6ADirectivesCompliant,
-    DVASection6ARepositoryDefinitionLinkQualifies,s6aFixture]
+    DVASection6ARepositoryDefinitionLinkQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,s6aFixture]
 
 example : DVASection6AImplementationCompliant .notOperative s6aFixture :=
   True.intro
