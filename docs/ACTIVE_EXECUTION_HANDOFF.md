@@ -16,7 +16,19 @@ The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
 
 ## Latest accepted code milestone
 
-Accepted code head: `1f42348d5e5bca91e258d388513683cce2a3fc79`. Exact-head full CI [52290204158](${run}) passed the complete Act-only build and executable inventory. This includes the section 6(6)(b) repository-capture projection correction, section 6A repository governance, and section 7(1)(c)/7(3) shared-residence housing-payment model.
+Latest accepted substantive code head: `89bfbd77cca7cf9f191846a5e8f7c2c88a3b25ef`. Exact-head full CI [52299325433](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299325433) passed the full Act-only gate for section 10. Documentation-only follow-up CI [52299483060](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52299483060) also passed.
+
+## Current increment — DVA section 11 (verification pending)
+
+Added `DVAActOnly/Section11AttendancePublication.lean` and integrated it into `DomesticViolenceActCore.lean`.
+
+- s 11(1)(a): listed attendance classes, distinct maximum-three support-person limits for complainant and respondent, and court permission for other persons.
+- Proviso: court exclusion from any part of proceedings requires interests-of-justice satisfaction.
+- s 11(1)(b): the saving of other in-camera/exclusion powers is retained without importing external law.
+- s 11(2)(a): independent prohibition of publication which might directly or indirectly reveal a party's identity.
+- s 11(2)(b), substituted by Act 14 of 2021 s 17: court non-publication direction on interests-of-justice satisfaction, with the narrow bona fide law-report exception only where no party names or party/witness identities are revealed. This exception does not override s 11(2)(a).
+
+Source record: `source/dva-section11-attendance-publication-2026-12-28.md`. Progress and traceability have been recorded. Exact-head full CI for core commit `3a397f4abb6f83c8d2336f6d90b56cf0cfe14594` is running; **not accepted yet**.
 
 ## Accepted increment — DVA section 6A repository governance
 
