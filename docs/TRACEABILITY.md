@@ -3425,3 +3425,10 @@ Full CI [52165245832](https://github.com/zharia/legal-za-domestic-violence-act/a
 | DVA anchor | Permitted text | Lean representation | Status / source |
 |---|---|---|---|
 | s 1(1), "peace officer" | Act 116/1998 s 1(xxii), retained by Act 14/2021 s 2 | `DVASection1PeaceOfficerFacts`; `DVASection1PeaceOfficerQualifies` in `DVAActOnly/PeaceOfficer.lean` | One opaque CPA s 1 qualification; person identity retained; no CPA content imported. Exact-head full CI [52192143066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52192143066) passed. DVA consumer identity linkage remains a separate audit. | `source/dva-section1-peace-officer-2026-12-28.md`; `source/b1-primary-source-reconciliation-section-1-peace-officer-2026-12-25.md` |
+
+
+## Current accepted Act-only source-to-Lean additions — 28 December 2026
+
+| DVA anchor | Permitted text | Lean representation | Status / source |
+|---|---|---|---|
+| s 1(1), "capture"(a)–(b) | Act 14/2021 s 2; DVA s 6A(3)(i) cross-reference | `DVASection1CaptureFacts`; `DVASection1CaptureQualifies` in `DVAActOnly/Capture.lean` | Conjunctive manner AND format; actual document storage in qualifying DVA integrated repository; manner/format directive inputs opaque. Does not imply s 6A commencement or directive availability. Exact-head full CI [52192542592](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52192542592) passed. | `source/dva-section1-capture-2026-12-28.md`; `source/b1-primary-source-reconciliation-section-1-capture-2026-12-24.md` |
