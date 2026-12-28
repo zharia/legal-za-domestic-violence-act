@@ -26,4 +26,4 @@ This increment models only DVA s 6(2)(c)(i), within the Act 14 of 2021 s 11 subs
 
 ## Verification
 
-Code commit: `ca235a72bf4403c6514efae3c37f5a682775ea20`. Exact-head full CI [52371456278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371456278) was running when this note was created; acceptance is pending all gates, including executable model inventory.
+Code commit: `ca235a72bf4403c6514efae3c37f5a682775ea20`. Exact-head full CI [52371456278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371456278) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at code head `ca235a72bf4403c6514efae3c37f5a682775ea20`. **Accepted.**
