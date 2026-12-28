@@ -92,6 +92,21 @@ theorem dva_s5b_gateway_requires_necessity_to_determine_disclosure_by_respondent
     f.necessaryToDetermineWhetherDisclosedByRespondent :=
   h.2.2.2.1
 
+theorem dva_s5b_gateway_requires_DVA_service_provider
+    (f : DVASection5BDirectionGatewayFacts)
+    (h : DVASection5BDirectionGatewayQualifies f) :
+    DVASection1ElectronicCommunicationsServiceProviderQualifies
+      f.directedProviderFacts := by
+  unfold DVASection5BDirectionGatewayQualifies at h
+  exact h.2.2.2.2.1
+
+theorem dva_s5b_gateway_requires_provider_believed_able
+    (f : DVASection5BDirectionGatewayFacts)
+    (h : DVASection5BDirectionGatewayQualifies f) :
+    f.directedProviderBelievedAbleToFurnishParticulars := by
+  unfold DVASection5BDirectionGatewayQualifies at h
+  exact h.2.2.2.2.2
+
 structure DVASection5BDirectedParticularsFacts where
   directionGateway : DVASection5BDirectionGatewayFacts
   originatingIdentityNumber : DVASection1ElectronicCommunicationsIdentityNumberFacts
@@ -123,13 +138,13 @@ theorem dva_s5b_particulars_require_DVA_service_provider
     (h : DVASection5BDirectedParticularsQualify f) :
     DVASection1ElectronicCommunicationsServiceProviderQualifies
       f.directionGateway.directedProviderFacts :=
-  h.1.2.2.2.2.1
+  dva_s5b_gateway_requires_DVA_service_provider f.directionGateway h.1
 
 theorem dva_s5b_particulars_require_provider_believed_able
     (f : DVASection5BDirectedParticularsFacts)
     (h : DVASection5BDirectedParticularsQualify f) :
     f.directionGateway.directedProviderBelievedAbleToFurnishParticulars :=
-  h.1.2.2.2.2.2
+  dva_s5b_gateway_requires_provider_believed_able f.directionGateway h.1
 
 theorem dva_s5b_particulars_bind_origin_number_to_assigned_person
     (f : DVASection5BDirectedParticularsFacts)
