@@ -60,7 +60,9 @@ import DVAActOnly.Section16AppealReviewCrossReference
 import DVAActOnly.EmergencyMonetaryRelief
 import DVAActOnly.Section7EmergencyMonetaryRelief
 import DVAActOnly.Section7SharedResidenceHousingPayments
+import DVAActOnly.ResidenceDefinition
 import DVAActOnly.Section7ProhibitionRoutes
+import DVAActOnly.Section7ResidenceDefinitionLink
 import DVAActOnly.Section8WarrantLifecycle
 import DVAActOnly.Section8BreachResponse
 import DVAActOnly.Section9WeaponSeizure
