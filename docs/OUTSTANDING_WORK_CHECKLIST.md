@@ -4851,3 +4851,17 @@ Source: `source/dva-section4a-12-national-instructions-2026-12-29.md`.
 The final s 4A(12) code head `21f66db9aa26bb9edf65544e6cba0ed3e8203389` passed exact-head full CI [52410819727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410819727): whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. This head included all preceding section 4A code modules and core integrations. The final full documentation-head workflow remains to be checked after this roll-up.
 
 This closes only the bounded Act-only s 4A lifecycle layer. It does not close B5's broader section 4 forms/instrument audit, A5's 52-term section 1 definition-consumer audit, Act-wide source/version reconciliation or independent legal review. Next primary work target: resume A5 from the remaining section 1 typed-abuse definitions and their actual Act-only consumers; keep source/version reconciliation open.
+
+
+## A5 — economic abuse non-exhaustive route (29 December 2026)
+
+- [x] Preserve the enacted open-ended “includes” wording in the Act-only typed predicate.
+- [x] Keep the externally supported residual characterisation explicit; add no invented test.
+- [x] Map the open route into the s 1 domestic-violence umbrella with complainant identity.
+- [x] Add positive/negative residual-route and identity-mismatch regressions.
+- [x] Add a positive s 5(2) interim-order consumer regression.
+- [x] Complete direct-symbol search for economic-abuse-specific consumers and document generic s 1/s 4/ss 5–6 consumer pathways.
+- [x] Exact-head full CI passed (run 52411522322).
+- [ ] Continue A5 for remaining definition classes and complete source/version/effective-interval reconciliation.
+
+Source: `source/dva-section1-economic-abuse-open-includes-act-only-link-2026-12-29.md`.
