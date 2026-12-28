@@ -92,6 +92,28 @@ def DVASection1DomesticViolenceEvidenceComplainantIdentity :
   | .unauthorisedEntry facts => facts.complainantIdentity
   | .residualConduct facts => facts.complainantIdentity
 
+/-- Actor identity where the selected form's facts expressly carry one.
+A missing identity means that the constituent statutory definition does not
+supply an actor field; the umbrella does not invent one. -/
+def DVASection1DomesticViolenceEvidenceActorIdentity :
+    DVASection1DomesticViolenceEvidence → Option Nat
+  | .sexualHarassment facts => some facts.actorIdentity
+  | .relatedPersonAbuse facts => some facts.actorIdentity
+  | .spiritualAbuse facts => some facts.actorIdentity
+  | .damageToProperty facts => some facts.actorIdentity
+  | .elderAbuse facts => some facts.actorIdentity
+  | .coerciveBehaviour facts => some facts.actorIdentity
+  | .controllingBehaviour facts => some facts.actorIdentity
+  | .exposingChildToDomesticViolence facts => some facts.actorIdentity
+  | .unauthorisedEntry facts => some facts.actorIdentity
+  | .residualConduct facts => some facts.actorIdentity
+  | .physicalAbuse _ => none
+  | .sexualAbuse _ => none
+  | .emotionalVerbalPsychologicalAbuse _ => none
+  | .economicAbuse _ => none
+  | .intimidation _ => none
+  | .harassment _ => none
+
 def DVASection1DomesticViolenceEvidenceQualifies :
     DVASection1DomesticViolenceEvidence → Prop
   | .physicalAbuse facts => DVASection1PhysicalAbuseQualifies facts
