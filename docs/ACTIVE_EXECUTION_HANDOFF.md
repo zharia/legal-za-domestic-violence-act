@@ -2003,6 +2003,10 @@ Source records: `source/dva-section18a-clerk-directives-2026-12-28.md`; `source/
 
 Exact-head full CI remains pending. Continue on `main`; no branches or pull requests.
 
+## Current continuation — DVA section 18(2) complete DPP coverage
+
+The s 18(2) Act-only model now checks consultation of every identity in an evidenced complete DPP set, with the Minister consultation preceding the DPP stage. The external officeholder set remains opaque; no count, names or NPA Act content are imported. Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head CI pending.
+
 ## Current continuation — DVA section 18(1)
 
 `DVAActOnly/Section18Prosecution.lean` and the core now represent the s 18(1) protected offence classes, DVA-defined related-person and weapon links, refusal/withdrawal restriction and authorisation alternatives. U-096 is preserved as two competing interpretations (broad vs weapon-threat-only); do not choose without legal review. External NPA/FCA content remains opaque. Source: `source/dva-section18-prosecution-act-only-2026-12-28.md`. Add explicit related-person identity mismatch and U-096 witness regressions, then verify exact-head full CI.
