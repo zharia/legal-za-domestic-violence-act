@@ -1,7 +1,7 @@
 # DVA section 13(1)(c) — court-authorised alternative service
 
 **Date:** 28 December 2026  
-**Provision:** DVA s 13(1)(c), substituted by Domestic Violence Amendment Act 14 of 2021, s 19  
+**Provision:** DVA s 13(1)(c), substituted by Domestic Violence Amendment Act 14 of 2021, s 19; retained s 13(2)  
 **Primary wording:** `source/domestic-violence-act-116-of-1998.md`, section 13; amendment collation: `source/section-13-exact-gazette-collation.md`.
 
 ## Statutory rule
@@ -28,3 +28,11 @@ Positive case: qualifying court, inability satisfaction and specified alternativ
 ## Verification
 
 The module and core integration are committed on `main`. Exact-head full CI is pending; this increment is not yet accepted.
+
+## Retained section 13(2) — financial-assistance requirement
+
+The retained subsection 13(2) requires the regulations contemplated in DVA s 19 to make provision for State financial assistance to either a complainant or respondent who lacks the means to pay fees for any service under the Act.
+
+Added `DVAActOnly/Section13FinancialAssistanceRequirement.lean` and integrated it into the Act-only core. The predicate represents only the requirement imposed by s 13(2): where either statutory party lacks the means to pay fees for a service under the Act, the regulations must provide for State financial assistance. It does not model the regulations, their procedures, fee schedules or any actual assistance decision.
+
+Positive/negative regressions cover both recipient classes, the lack-means trigger and the required regulatory provision. Exact-head full CI pending.
