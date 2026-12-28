@@ -1,3 +1,5 @@
+import DVAActOnly.Court
+
 namespace DomesticViolenceAct
 
 /-!
@@ -54,16 +56,16 @@ theorem dva_s11_support_for_complainant_is_limited_to_three
     (h : DVASection11AttendanceCompliant f)
     (hSupport : f.attendanceClass = .supportPersonForComplainant) :
     f.complainantSupportPersonsPresent ≤ 3 := by
-  rw [hSupport] at h
-  exact h.1
+  rcases h with ⟨hAllowed, _⟩
+  simpa [DVASection11AttendanceCompliant, hSupport] using hAllowed
 
 theorem dva_s11_support_for_respondent_is_limited_to_three
     (f : DVASection11AttendanceFacts)
     (h : DVASection11AttendanceCompliant f)
     (hSupport : f.attendanceClass = .supportPersonForRespondent) :
     f.respondentSupportPersonsPresent ≤ 3 := by
-  rw [hSupport] at h
-  exact h.1
+  rcases h with ⟨hAllowed, _⟩
+  simpa [DVASection11AttendanceCompliant, hSupport] using hAllowed
 
 theorem dva_s11_exclusion_requires_interests_of_justice
     (f : DVASection11AttendanceFacts)
