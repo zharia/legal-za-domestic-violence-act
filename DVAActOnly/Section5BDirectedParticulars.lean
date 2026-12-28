@@ -67,7 +67,7 @@ structure DVASection5BDirectedParticularsFacts where
   informationToIdentifyDiscloser : List String
   /-- Available information that may assist identification of the service
   provider serving the person who disclosed the communication. -/
-  informationToIdentifyDiscloser'sServiceProvider : List String
+  informationToIdentifyDiscloserServiceProvider : List String
   /-- Available information that may assist identification of the provider
   whose service hosted or was/is used to disclose the communication. -/
   hostingOrDisclosureProviderClues : List DVASection5BHostingOrDisclosureProviderClue
@@ -163,7 +163,7 @@ private def s5bParticularsFixture :
           { technicalIdentificationLabel := "destination-88", role := .destination } }
     transmissionIndication := some .sentFromAssignedNumberToComplainantNumber
     informationToIdentifyDiscloser := []
-    informationToIdentifyDiscloser'sServiceProvider := []
+    informationToIdentifyDiscloserServiceProvider := []
     hostingOrDisclosureProviderClues :=
       [ { use := .usedToHostCommunication, information := "host clue" }
       , { use := .previouslyUsedToDiscloseCommunication, information := "prior disclosure clue" } ]
@@ -220,7 +220,7 @@ example : DVASection5BDirectedParticularsQualify
     { s5bParticularsFixture with
       transmissionIndication := none
       informationToIdentifyDiscloser := []
-      informationToIdentifyDiscloser'sServiceProvider := []
+      informationToIdentifyDiscloserServiceProvider := []
       hostingOrDisclosureProviderClues := []
       capabilityAssessment :=
         { canRemoveCommunication := false
