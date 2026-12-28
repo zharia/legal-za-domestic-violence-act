@@ -150,7 +150,8 @@ structure DVASection11PublicationFacts where
 def DVASection11PublicationCompliant
     (f : DVASection11PublicationFacts) : Prop :=
   DVASection11IdentityPublicationCompliant f.identityFacts ∧
-  DVASection11CourtPublicationDirectionCompliant f.directionFacts
+  DVASection11CourtPublicationDirectionCompliant f.directionFacts ∧
+  ¬ DVASection11PublicationDirectionApplies f.directionFacts
 
 private def s11ComplainantSupport : DVASection11AttendanceFacts :=
   { attendanceClass := .supportPersonForComplainant
@@ -238,5 +239,38 @@ example : DVASection11CourtPublicationDirectionCompliant
   simp [DVASection11CourtPublicationDirectionCompliant,
     s11AnonymousBonaFideReport,s11CourtFacts,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
+private def s11DirectedNonReportPublication : DVASection11CourtPublicationDirectionFacts :=
+  { s11AnonymousBonaFideReport with
+    bonaFideLawReport := False }
+
+example : ¬ DVASection11PublicationCompliant
+    { identityFacts :=
+        { publicationOccurs := True
+          informationMightDirectlyRevealPartyIdentity := False
+          informationMightIndirectlyRevealPartyIdentity := False }
+      directionFacts := s11DirectedNonReportPublication } := by
+  simp [DVASection11PublicationCompliant,
+    DVASection11IdentityPublicationCompliant,
+    DVASection11CourtPublicationDirectionCompliant,
+    DVASection11PublicationDirectionApplies,
+    DVASection11LawReportException,
+    s11DirectedNonReportPublication,s11AnonymousBonaFideReport,
+    s11CourtFacts,DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
+example : DVASection11PublicationCompliant
+    { identityFacts :=
+        { publicationOccurs := True
+          informationMightDirectlyRevealPartyIdentity := False
+          informationMightIndirectlyRevealPartyIdentity := False }
+      directionFacts := s11AnonymousBonaFideReport } := by
+  simp [DVASection11PublicationCompliant,
+    DVASection11IdentityPublicationCompliant,
+    DVASection11CourtPublicationDirectionCompliant,
+    DVASection11PublicationDirectionApplies,
+    DVASection11LawReportException,
+    s11AnonymousBonaFideReport,
+    s11CourtFacts,DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
 
 end DomesticViolenceAct
