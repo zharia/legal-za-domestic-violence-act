@@ -14,6 +14,7 @@ import DVAActOnly.Offences
 import DVAActOnly.ReportingProtection
 import DVAActOnly.Section18ADirectives
 import DVAActOnly.Section18BDirectives
+import DVAActOnly.Section18SAPSAndReporting
 import DVAActOnly.Section19Regulations
 import DVAActOnly.Section19AParliamentaryDeadlines
 import DVAActOnly.Relationships
@@ -928,6 +929,68 @@ theorem act_only_core_s18_2_consultation_requires_defined_minister_and_policy_ou
    (dva_s18_2_preserves_consultation_sequence_and_outputs f h).1,
    (dva_s18_2_preserves_consultation_sequence_and_outputs f h).2.1,
    (dva_s18_2_preserves_consultation_sequence_and_outputs f h).2.2⟩
+
+theorem act_only_core_s18_3_issued_instruction_is_published
+    (f : DVASection18NationalInstructionIssuanceFacts)
+    (h : DVASection18NationalInstructionIssuanceCompliant f) :
+    f.nationalCommissionerIdentity = f.issuingCommissionerIdentity ∧
+      f.issuedInstructionIdentity = f.publishedInstructionIdentity ∧
+      f.instructionsPublishedInGazette :=
+  ⟨dva_s18_3_requires_national_commissioner_issuer f h,
+   (dva_s18_3_requires_same_issued_and_published_instruction f h).1,
+   (dva_s18_3_requires_same_issued_and_published_instruction f h).2⟩
+
+theorem act_only_core_s18_3_member_compliance_is_identity_bound
+    (f : DVASection18MemberInstructionComplianceFacts)
+    (h : DVASection18MemberInstructionComplianceSatisfied f)
+    (hApplies : f.instructionAppliesInExecutionOfDVAFunctions) :
+    DVASection1MemberOfSAPSQualifies f.memberFacts ∧
+      f.memberFacts.personIdentity = f.memberIdentity ∧
+      f.memberIdentity = f.complianceRecordMemberIdentity ∧
+      f.issuedInstructionIdentity = f.appliedInstructionIdentity ∧
+      f.memberCompliesWithInstruction :=
+  dva_s18_3_applicable_instruction_requires_qualified_member_and_compliance
+    f h hApplies
+
+theorem act_only_core_s18_4_a_reported_failure_notifies_secretariat_immediately
+    (f : DVASection18SAPSFailureFacts)
+    (h : DVASection18SAPSFailureNotificationCompliant f)
+    (hFailure : DVASection18SAPSFailureIsMisconduct f)
+    (hReported : f.failureReportedToSAPS) :
+    f.secretariatInformedImmediately :=
+  dva_s18_4_a_reported_failure_requires_immediate_secretariat_notice
+    f h hFailure hReported
+
+theorem act_only_core_s18_4_b_discipline_observes_secretariat_exception
+    (f : DVASection18SAPSDisciplinaryFacts)
+    (h : DVASection18SAPSDisciplinaryCompliant f)
+    (hMember : DVASection1MemberOfSAPSQualifies f.memberFacts)
+    (hSameMember : f.memberFacts.personIdentity = f.memberIdentity)
+    (hAlleged : f.allegedFailureOfDVAObligation ∨
+      f.allegedFailureOfNationalInstruction) :
+    f.secretariatDirectedOtherwiseInSpecificCase ∨
+      (f.disciplinaryProceedingsInstituted ∧
+        f.disciplinaryProceedingsMemberIdentity = f.memberIdentity) :=
+  dva_s18_4_b_alleged_failure_requires_discipline_unless_secretariat_directs_otherwise
+    f h hMember hSameMember hAlleged
+
+theorem act_only_core_s18_5_submission_uses_correct_office
+    (f : DVASection18ParliamentarySubmissionFacts)
+    (h : DVASection18ParliamentarySubmissionCompliant f) :
+    DVASection18SubmissionOfficeMatches f.instrument f.submittingOffice :=
+  dva_s18_5_requires_statutory_submitting_office f h
+
+theorem act_only_core_s18_5_c_secretariat_report_is_six_monthly
+    (f : DVASection18SecretariatReportFacts)
+    (h : DVASection18SecretariatReportCompliant f) :
+    f.reportingIntervalMonths = 6 :=
+  dva_s18_5_c_requires_six_monthly_secretariat_report f h
+
+theorem act_only_core_s18_5_d_national_commissioner_report_is_six_monthly
+    (f : DVASection18NationalCommissionerReportFacts)
+    (h : DVASection18NationalCommissionerReportCompliant f) :
+    f.reportingIntervalMonths = 6 :=
+  dva_s18_5_d_requires_six_monthly_national_commissioner_report f h
 
 theorem act_only_core_s19_1_power_is_discretionary_for_defined_minister
     (f : DVASection19MinisterPowerFacts)
