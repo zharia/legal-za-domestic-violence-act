@@ -1385,6 +1385,23 @@ example : DVASection6FinalOrderServiceActorQualifies
   simp [DVASection6FinalOrderServiceActorQualifies,
     DVASection1ClerkOfCourtQualifies]
 
+example : DVASection6FinalOrderServiceActorQualifies
+    { finalProtectionOrderIssued := True
+      serviceActor := .sheriff
+      serviceActorIdentity := 40
+      serviceActorClerkFacts := none
+      serviceActorIdentifiedByCourt := False
+      respondentIdentity := 20
+      complainantIdentity := 30
+      respondentServiceRecipientIdentity := 20
+      complainantServiceRecipientIdentity := 30
+      originalOrderServedOnRespondent := True
+      originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible := True
+      certifiedCopyServedOnComplainant := True
+      originalWarrantServedOnComplainant := True
+      serviceInPrescribedManner := True } := by
+  simp [DVASection6FinalOrderServiceActorQualifies]
+
 example : ¬ DVASection6FinalOrderServiceActorQualifies
     { finalProtectionOrderIssued := True
       serviceActor := .clerkOfCourt
