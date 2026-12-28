@@ -116,7 +116,7 @@ theorem dva_s1_emergency_maintenance_requires_beneficiary_care_and_duty
     (h : DVASection1EmergencyMaintenanceQualifies f) :
     f.beneficiaryInCareOfComplainant ∧
     f.respondentHasDutyOfCareToBeneficiary :=
-  ⟨h.1,h.2.1⟩
+  ⟨h.2.1,h.2.2.1⟩
 
 example : DVASection1EmergencyMonetaryReliefQualifies
     (.compensation
