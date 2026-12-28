@@ -2832,3 +2832,8 @@ The DVA-only definition is now integrated: paragraph (a) compensation and paragr
 ### DVA emergency monetary relief and emotional abuse — 28 December 2026
 
 Emergency monetary relief is accepted in exact-head full CI [52182187910](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182187910). The emotional, verbal or psychological abuse definition was audited and accepted in [52182373445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182373445). See [traceability](docs/TRACEABILITY.md) and [completion progress](docs/COMPLETION_PROGRESS.md).
+
+
+### Latest Act-only formalisation — 28 December 2026
+
+The DVA section 1 functionary route now consumes a nested public-health-establishment-official record. It requires both the DVA's qualifying-employment condition and DG: Health designation under a DVA s 18B directive, with person-identity continuity. External establishment law and directive content remain opaque. Exact-head full CI [52191541882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52191541882) passed.
