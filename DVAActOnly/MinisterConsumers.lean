@@ -460,6 +460,8 @@ example : ¬ DVASection19MinisterMayExerciseRegulationPower
 example : DVASection19A2ReportingCompliant
     ministerConsumerS19ATimelyFixture := by
   simp [DVASection19A2ReportingCompliant,
+    DVASection19A2SubmissionDutySatisfied,
+    DVASection19A2FailureReportingDutySatisfied,
     DVASection1MinisterQualifies,ministerConsumerS19ATimelyFixture,
     ministerConsumerMinister]
 
