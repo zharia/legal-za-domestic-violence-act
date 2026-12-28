@@ -931,6 +931,15 @@ theorem act_only_core_s18_2_consultation_requires_defined_minister_and_policy_ou
    (dva_s18_2_preserves_consultation_sequence_and_outputs f h).2.1,
    (dva_s18_2_preserves_consultation_sequence_and_outputs f h).2.2⟩
 
+theorem act_only_core_s18_2_consults_every_DPP_in_complete_set
+    (f : DVASection18CompleteConsultationFacts)
+    (h : DVASection18CompleteConsultationQualifies f)
+    (dppIdentity : Nat)
+    (hRequired : dppIdentity ∈ f.dppCoverage.requiredDPPIdentities) :
+    dppIdentity ∈ f.dppCoverage.consultedDPPIdentities :=
+  dva_s18_2_requires_every_dpp_in_complete_set_to_be_consulted
+    f h dppIdentity hRequired
+
 
 theorem act_only_core_s18_1_protected_prosecution_uses_DVA_offence_gate
     (f : DVASection18ProtectedProsecutionFacts)
