@@ -28,9 +28,9 @@ The s 13(1)(c) alternative-service power is represented in `DVAActOnly/Section13
 
 ### Next increment — DVA section 12 (verification pending)
 
-Section 12 is modelled in `DVAActOnly/Section12Jurisdiction.lean`: eleven current connecting factors, the original/current version boundary (including the study connection and respondent-residence text), the date-sensitive no-specific-minimum-period rule, and Republic-wide enforceability. Exact-head full CI is pending. Source: `source/dva-section12-jurisdiction-2026-12-28.md`.
+Section 12 is modelled in `DVAActOnly/Section12Jurisdiction.lean`: eleven current connecting factors, the original/current version boundary (including the study connection and respondent-residence text), the date-sensitive no-specific-minimum-period rule, and Republic-wide enforceability. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed. Source: `source/dva-section12-jurisdiction-2026-12-28.md`.
 
-### Current increment — DVA section 11 (verification pending)
+### Accepted increment — DVA section 11
 
 Attendance and publication are implemented in `DVAActOnly/Section11AttendancePublication.lean` and integrated into the Act-only core. The model preserves the separate support-person caps, court-permission and exclusion rules, the direct/indirect identity-publication prohibition, and the 14 April 2023 version boundary for the paragraph (b) direction. The bona fide law-report proviso is modelled as an exception to application of that direction, not as a condition that all directed publications must be law reports. Exact-head full CI is pending. Source: `source/dva-section11-attendance-publication-2026-12-28.md`.
 
