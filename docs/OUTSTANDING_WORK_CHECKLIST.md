@@ -4251,3 +4251,12 @@ Source records: `source/dva-section11-attendance-publication-2026-12-28.md`; `so
 Section 18A clerk directives, section 19 regulation-making conditions and section 19A parliamentary deadlines/failure reports are now represented in the active core. Exact-head full CI is pending for the combined head. Do not mark these increments accepted until the full gate passes.
 
 Sources: `source/dva-section18a-clerk-directives-2026-12-28.md`; `source/dva-section19-regulations-2026-12-28.md`; `source/dva-section19a-parliamentary-deadlines-2026-12-28.md`.
+## Section 18(2) consultation sequencing — accepted 28 December 2026
+
+- [x] Preserve the DVA's consultation wording without imposing an order between Minister consultation and DPP consultation.
+- [x] Require DPP consultation before prosecution-policy determination.
+- [x] Require Minister consultation in the policy determination.
+- [x] Require consultation of every identity in an evidenced complete DPP set, without inventing a fixed count or importing the NPA Act.
+- [x] Regress omitted DPP, incomplete set evidence and DPP consultation after policy determination.
+
+Exact-head full CI [52337458977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52337458977) passed at `ef98b0d44fe3f4c48301949d76dda20a63fc60cb`. Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`.
