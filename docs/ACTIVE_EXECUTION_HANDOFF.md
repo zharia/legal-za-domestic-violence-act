@@ -1979,3 +1979,11 @@ The latest increment completed the typed section 1 chain for “disclose by mean
 **Do not erase this distinction:** the service definition uses “electronic communication network” (singular), while the disclosure definition uses “electronic communications network” (plural), separately defined in s 1. The model does not impose a same-network identity relation between those references. It uses the DVA's plural network definition only where the disclosure paragraphs expressly invoke it; the service's singular condition remains separate. No Electronic Communications Act content is imported. The remaining audit is to review downstream DVA provisions consuming these defined terms and verify that each consumer binds the relevant disclosure, communication, service, provider and network facts without importing external-law content.
 
 **Next:** inspect the complete DVA-only consumer chain for the plural “electronic communications network” definition, then resolve only what the DVA text itself supports. Continue section 1 in enacted order; keep all external statutes, regulations, forms, directives and other instruments excluded.
+
+## Current continuation — sections 11–13
+
+Work on `main` has extended the active Act-only core through the section 11 attendance/publication model, section 12 original/substituted jurisdiction boundary, and section 13 recipient identity, peace-officer qualification and retained fee-assistance duty. The section 11(2)(b) law-report proviso is treated as an exception to application of the court direction, not as a prerequisite for all publications caught by a direction. Section 12's study basis and no-specific-minimum-period rule are date-versioned. Section 13(2) is represented as a scheme-level statutory duty; no regulations are imported.
+
+Provision records: `source/dva-section11-attendance-publication-2026-12-28.md`; `source/dva-section12-jurisdiction-2026-12-28.md`; `source/dva-section13-service-and-fees-2026-12-28.md`.
+
+Latest combined exact-head full CI is pending. Continue on `main`; no branches or pull requests.
