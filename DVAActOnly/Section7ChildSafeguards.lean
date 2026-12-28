@@ -92,6 +92,7 @@ structure DVASection7ChildContactPowerFacts where
   respondentIdentityInContactDecision : Nat
   courtSatisfiedBestInterestsOfChild : Prop
   decision : DVASection7ChildContactDecision
+  contactConditionsReference : Option Nat
 
 def DVASection7ChildContactPowerQualifies
     (f : DVASection7ChildContactPowerFacts) : Prop :=
@@ -197,7 +198,8 @@ example : DVASection7ChildContactPowerQualifies
       respondentIdentity := 30
       respondentIdentityInContactDecision := 30
       courtSatisfiedBestInterestsOfChild := True
-      decision := .refuseRespondentContact } := by
+      decision := .refuseRespondentContact
+      contactConditionsReference := none } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child]
 
 example : DVASection7ChildContactPowerQualifies
@@ -207,7 +209,8 @@ example : DVASection7ChildContactPowerQualifies
       respondentIdentity := 31
       respondentIdentityInContactDecision := 31
       courtSatisfiedBestInterestsOfChild := True
-      decision := .orderRespondentContact } := by
+      decision := .orderRespondentContact
+      contactConditionsReference := some 700 } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child]
 
 example : ¬ DVASection7ChildContactPowerQualifies
@@ -237,7 +240,8 @@ example : ¬ DVASection7ChildContactPowerQualifies
       respondentIdentity := 30
       respondentIdentityInContactDecision := 30
       courtSatisfiedBestInterestsOfChild := False
-      decision := .orderRespondentContact } := by
+      decision := .orderRespondentContact
+      contactConditionsReference := none } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child]
 
 end DomesticViolenceAct
