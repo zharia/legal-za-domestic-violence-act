@@ -1,0 +1,39 @@
+# DVA section 18(2) — complete Directors of Public Prosecutions consultation — 28 December 2026
+
+## Statutory requirement
+
+Section 18(2) requires the National Director of Public Prosecutions, in consultation with the Minister and after consultation with the Directors of Public Prosecutions, to determine prosecution policy and issue policy directives regarding any offence arising from an incident of domestic violence.
+
+The DVA-defined Minister qualification and same-identity link remain in `DVAActOnly/MinisterConsumers.lean`. This increment strengthens the DPP consultation stage: a single Boolean is insufficient to demonstrate that the plural officeholder class has been consulted.
+
+## Act-only representation
+
+Added `DVASection18DPPConsultationCoverage`:
+- `requiredDPPIdentities` is the source-evidenced set of DPP identities required for the statutory consultation;
+- `consultedDPPIdentities` is the consultation record; and
+- `requiredDPPSetComplete` is an opaque evidence input that the required set is complete.
+
+`DVASection18DPPConsultationCoverageComplete` requires a nonempty complete set and consultation of every identity in it. `DVASection18CompleteConsultationFacts` composes that coverage with the existing s 18(2) DVA Minister consultation and policy/directive outputs, and requires the Minister consultation to precede the DPP consultation stage.
+
+The DPP set is not hard-coded. No names, count, appointment criteria or NPA Act content are imported. The complete-set evidence remains an external source-backed input.
+
+## Regression coverage
+
+- Positive: all identities in the complete required set appear in the consultation record.
+- Negative: one required DPP is omitted.
+- The existing Minister identity, external NDPP qualification, DPP consultation, policy determination and policy-directive issuance conditions remain composed.
+
+## Implementation
+
+- `DVAActOnly/MinisterConsumers.lean`: DPP coverage and ordered consultation composition.
+- `DomesticViolenceActCore.lean`: `act_only_core_s18_2_consults_every_DPP_in_complete_set`.
+
+The earlier legacy model is documented in `source/section-18-2-dpp-consultation-coverage-2026-12-23.md`; this increment brings the complete-set check into the Act-only core.
+
+## Verification
+
+Implementation commits:
+- `4a65814a7398f3c4998d7bc85eb7c583f1144044` — complete-set coverage and regressions.
+- `e6f2de79418ed1a37c0ee6a4fbc287dd1ddb1fa6` — Act-only core integration.
+
+Exact-head full CI pending. No fixed DPP count or identity is assumed.
