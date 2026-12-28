@@ -439,7 +439,7 @@ private def s7_4aRecordChildAddressFacts : DVASection7_4AChildAddressSafeguardFa
     facts :=
       { complainantIdentity := 1
         protectedPersonIdentity := 1
-        role := .complainant
+        protectedPersonRole := .complainant
         relatedPersonEvidence := none
         childAgeInYears := 12
         physicalAddressDisclosed := False
