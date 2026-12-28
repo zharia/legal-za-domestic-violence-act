@@ -4701,7 +4701,7 @@ Module `DVAActOnly/Section1DomesticRelationshipResidenceLink.lean`; core integra
 - [x] Preserve application/window inputs.
 - [x] Preserve the two conjunctive s 4A(6) reasonable-grounds requirements and sworn/affirmed/additional-evidence basis.
 - [x] Keep notice issuance discretionary and delegated material outside scope.
-- [ ] Exact-head full CI acceptance, including executable model inventory.
+- [x] Exact-head full CI acceptance, including executable model inventory.
 - [ ] Full section 4A lifecycle formalisation remains a separate outstanding task.
 
-Module `DVAActOnly/Section4AResidenceDefinitionLink.lean`; core integration `e7200c392a70f6792e27c4b82d6535a619ec1b04`; exact-head CI pending. Source: `source/dva-section1-residence-act-only-section4a-consumer-link-2026-12-29.md`.
+Module `DVAActOnly/Section4AResidenceDefinitionLink.lean`; core integration `e7200c392a70f6792e27c4b82d6535a619ec1b04`; exact-head full CI [52402835079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402835079) passed. Source: `source/dva-section1-residence-act-only-section4a-consumer-link-2026-12-29.md`.
