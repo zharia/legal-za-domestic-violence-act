@@ -10312,3 +10312,8 @@ The amendment-aware three-text-state model in `DVAActOnly/Court.lean` compiled, 
 ## DVA s 1(1) court — amendment-aware definition accepted — 28 December 2026
 
 The Act-only court definition now preserves all three enacted text states: original Act 116/1998 s 1(iv); Act 31/2008 Schedule 1 item 1; and Act 14/2021 s 2. The original court OR family-court alternatives remain confined to the original text. The 2008 and 2021 versions require the district magistrates' court class; the 2021 citation deletion does not change that substantive class. External classification remains opaque. A stale theorem name in the core was corrected after the Lean build exposed it; the corrected head passed exact-head full CI [52198069379](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198069379) at `4c2a445695fc59b69b3dcda35fc280c162ade22a`.
+
+
+## DVA s 1(1) "Director-General" — defined office and s 18B consultation link accepted — 28 December 2026
+
+Added `DVAActOnly/DirectorGeneral.lean` and integrated it into the Act-only core. The definition identifies the office as Director-General: Justice and Constitutional Development. The s 18B(1)(b) consultation-office constructor is now typed to that defined office. The five named departmental Directors-General and the expressly titled Health and Communications and Digital Technologies offices remain distinct. No incumbent, appointment rule or external law is imported. The amendment's commencement date is left unresolved because it is not stated in the amending Act and the project excludes external commencement instruments. Exact-head full CI [52198886411](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198886411) passed at `2a69d507aa735e818b0aa9fd593095990c08b1cf`.
