@@ -25,4 +25,4 @@ Positive and negative regressions cover clerk/transcriber certification alternat
 
 ## Verification
 
-Module commit `d4c8dfea8066b86a4ad2fe52f4217bb1929a8881`; core integration commit `cdf43bae21b9d2a531879219d9f080fc68f28c01`. Exact-head full CI is pending; no acceptance is claimed.
+Module commit `d4c8dfea8066b86a4ad2fe52f4217bb1929a8881`; core integration commit `cdf43bae21b9d2a531879219d9f080fc68f28c01`. CI [52227202720](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227202720) exposed an incorrect negative s 8(3) fixture: with no affidavit/warrant-status trigger, the conditional duty is not activated. The negative case now includes a qualifying lost/destroyed warrant trigger while the further warrant remains unissued. Corrected code head `5e3f8d04a9ee7a7f098676aa5dc2092840138ea3`; exact-head full CI [52227331310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227331310) passed, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
