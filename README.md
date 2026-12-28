@@ -26,7 +26,7 @@ Added `originatingIdentityNumberCommunicationIdentity` to `DVASection5BDirectedP
 
 Detailed update: [section 1 → section 5B origin identity join](source/section-1-electronic-disclosure-section-5b-infrastructure-link-2026-12-25.md).
 
-**Verification:** the new directed-particulars field, origin-to-communication equality, projection theorems and negative mismatched-communication regression passed exact-head full CI [52277138358](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277138358) at code head `44fde6629c3147d958555766b587fb3715718e58`, including the executable model inventory. A subsequent core-level projection theorem was added in `668105e`; its exact-head workflow is pending.
+**Verification:** the new directed-particulars field, origin-to-communication equality, projection theorems and negative mismatched-communication regression passed exact-head full CI [52277138358](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277138358) at code head `44fde6629c3147d958555766b587fb3715718e58`, including the executable model inventory. The subsequent core-level projection theorem was added in `668105e` and passed exact-head full CI [52277262855](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277262855).
 
 ### Latest execution increment — section 1 electronic disclosure integration audit (28 December 2026)
 
