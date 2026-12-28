@@ -656,6 +656,8 @@ private theorem s5s6DomesticViolenceQualifies :
     DVASection1DomesticViolenceQualifies s5s6DomesticViolenceFacts := by
   simp [DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
     s5s6DomesticViolenceFacts,DVASection1CoerciveBehaviourQualifies]
 
 private def s5s6ControllingBehaviourFacts :
