@@ -16,20 +16,22 @@ The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
 
 ## Latest accepted DVA formalisation
 
-**Accepted code head:** `eaec8f53011d084ed00d61ebc5f7022b3724eba2`.
+**Accepted code head:** `992852b8b31ea7567755915e6a90f39a59f0815b`.
 
-**Exact-head full CI:** [52210318016](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52210318016) passed, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable model inventory.
+**Exact-head full CI:** [52211120818](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52211120818) passed, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable model inventory.
 
 Accepted in the latest work:
 
-1. **Section 1 domestic-violence umbrella.** Sixteen typed evidence constructors map to the sixteen statutory forms. The umbrella derives form and complainant identity from the evidence, checks the claimed form and same-complainant identity, and delegates to the selected constituent predicate. Paragraph (j)'s harm/reasonable-belief threshold remains local; it is not imposed on paragraphs (a)–(i).
-2. **Section 1 electronic disclosure → electronic communication → harassment.** All three disclosure routes are typed. Direct sending has no storage-accessibility condition; storage and link routes require viewing, copying or downloading capability. Storage and link routes are exercised through typed harassment paragraph (h)/(i) consumers, including a mismatched stored-communication identity rejection. The singular service-network wording remains separate from the plural storage/link network wording.
-3. **Section 1 electronic communications service provider → s 5B and s 17(3).** The s 5B(1) direction gateway is typed and includes the DVA electronic communication, service and provider qualifications, same-complainant destination identity number, origin/assigned-person binding and statutory particulars. The s 17(3) provider and employee actor routes bind to the same provider whose section 1 qualification is proved. Chapter 3 licensing/exemption remains opaque.
-4. **Section 1 emergency monetary relief → s 7(4).** Compensation and maintenance are distinct. The maintenance beneficiary must qualify under the DVA child definition, DVA disability definition or opaque older-person cross-reference. The s 7(4) model binds complainant and maintenance-respondent identity, requires regard to both parties' financial needs/resources, preserves court discretion and the no-order/no-evidence boundary, and gives the civil-judgment effect only to an issued order.
+1. **Section 1 domestic-violence umbrella.** Sixteen typed evidence constructors map to the sixteen statutory forms. The umbrella derives form and complainant identity from evidence, checks the claimed form and same-complainant identity, and delegates to the selected constituent predicate. Paragraph (j)'s harm/reasonable-belief threshold remains local; it is not imposed on paragraphs (a)–(i).
+2. **Respondent and third-party actor linkage.** The respondent definition is linked to the typed umbrella evidence. It requires the same complainant, a qualifying respondent, a qualifying form and matching actor identity where the selected form supplies one. Direct respondent commission and third-party commission remain distinct.
+3. **Section 1(2)(c) personal deeming.** The typed evidence link composes with the separate third-party-deeming predicate. Personal deeming requires the respondent's use of the actor to commit the act, the same complainant and the same actor where form evidence supplies one. Third-party status alone does not trigger deeming.
+4. **Electronic disclosure → electronic communication → harassment.** All three disclosure routes are typed. Direct sending has no storage-accessibility condition; storage and link routes require viewing, copying or downloading capability. Storage and link routes are exercised through typed harassment paragraph (h)/(i) consumers, including a mismatched stored-communication identity rejection. The singular service-network wording remains separate from the plural storage/link network wording.
+5. **Electronic communications service provider → s 5B and s 17(3).** The s 5B(1) direction gateway is typed and includes the DVA electronic communication, service and provider qualifications, same-complainant destination identity number, origin/assigned-person binding and statutory particulars. The s 17(3) provider and employee actor routes bind to the same provider whose section 1 qualification is proved. Chapter 3 licensing/exemption remains opaque.
+6. **Emergency monetary relief → s 7(4).** Compensation and maintenance are distinct. The maintenance beneficiary must qualify under the DVA child definition, DVA disability definition or opaque older-person cross-reference. The s 7(4) model binds complainant and maintenance-respondent identity, requires regard to both parties' financial needs/resources, preserves court discretion and the no-order/no-evidence boundary, and gives the civil-judgment effect only to an issued order.
 
 ## Current formalisation coverage
 
-- **Section 1:** all 52 current definitions have semantic declarations/models or explicit opaque interfaces; all 16 domestic-violence forms have separate predicates and are composed through the typed Act-only umbrella. The A5 definition-to-operative-use and respondent/third-party evidence-link audit remains open.
+- **Section 1:** all 52 current definitions have semantic declarations/models or explicit opaque interfaces; all 16 domestic-violence forms have separate predicates and are composed through the typed Act-only umbrella. Respondent/third-party actor and s 1(2)(c) personal-deeming links now consume the typed evidence. The A5 definition-to-operative-use audit remains open.
 - **Sections 2A and 2B:** reporting triggers, recipient/procedure requirements, protected-person classes, immunity and confidentiality.
 - **Sections 5A and 5B:** witness gateways; provider direction/particulars; provider response, extension, affidavit, removal/disablement and notification routes.
 - **Section 7:** s 7(4) emergency monetary relief order model.
@@ -38,7 +40,7 @@ Accepted in the latest work:
 
 ## Current active work
 
-Link the DVA respondent and third-party actor definitions to the typed domestic-violence evidence. Preserve direct respondent commission, third-party commission, third-party assistance and s 1(2)(c) personal deeming as distinct routes. Maintain same-complainant identity and do not invent event-level identity where the statutory facts do not supply it. Then continue the section 1 A5 definition-to-operative-use audit in enacted order.
+Complete the section 1 A5 definition-to-operative-use audit in enacted order. For each of the 52 definitions, identify the exact DVA consumer, verify same-person/actor/provider identity joins, and establish whether the operative predicate consumes the typed definition or leaves it as an opaque reference. Resolve concrete gaps only, then continue the remaining DVA operative provisions and amendment-version reconciliation.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
 
