@@ -64,7 +64,7 @@ theorem dva_s11_support_for_complainant_is_limited_to_three
   rcases h with ⟨hAllowed, _⟩
   have hCount : 1 ≤ f.complainantSupportPersonsPresent ∧
       f.complainantSupportPersonsPresent ≤ 3 := by
-    simpa [DVASection11AttendanceCompliant, hSupport] using hAllowed
+    simpa [DVASection11AttendanceCompliant, hSupport] using hAllowed.2
   exact hCount.2
 
 theorem dva_s11_support_for_respondent_is_limited_to_three
