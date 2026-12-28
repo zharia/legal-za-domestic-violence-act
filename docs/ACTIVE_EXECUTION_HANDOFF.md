@@ -148,7 +148,7 @@ The three lodgement routes are now composed with the s 4(1)(a) DVA-defined compl
 
 ## Current DVA section 4(7)(b) increment — verification pending
 
-The clerk's immediate submission duty is now composed with the same s 4(1)(b) lodged application and s 12 jurisdiction. The submission is bound to the same application identity and destination court, and all supporting affidavits recorded with the application must be forwarded. Positive and wrong-identity regressions are included. Initial CI [52341654319](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341654319) caught a conditional-duty projection error, now corrected. Code head `b93c7e1ac3cde9ae74f0daebc8580ffaaae99084`; exact-head CI [52341921383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341921383) pending. Source: `source/dva-section4-7-b-clerk-submission-application-link-2026-12-28.md`.
+The clerk's immediate submission duty is now composed with the same s 4(1)(b) lodged application and s 12 jurisdiction. The submission is bound to the same application identity and destination court, and all supporting affidavits recorded with the application must be forwarded. Positive and wrong-identity regressions are included. Initial CI [52341654319](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341654319) caught a conditional-duty projection error, now corrected. Code head `b93c7e1ac3cde9ae74f0daebc8580ffaaae99084`; exact-head CI [52341921383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52341921383) passed, including executable model inventory. **Accepted.** Source: `source/dva-section4-7-b-clerk-submission-application-link-2026-12-28.md`.
 
 ## Execution priority
 
