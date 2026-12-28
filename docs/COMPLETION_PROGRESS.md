@@ -10964,3 +10964,10 @@ Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`.
 ## DVA s 6(2A) and 6(2B) notification recipient identity continuity — 28 December 2026
 
 Refined the accepted s 6(2A)/(2B) clerk-notification actor links. Section 6(2A) now binds complainant notice to the same complainant and, on the both-absent route, respondent notice to the same respondent. Section 6(2B)'s new-date route binds both recipients to the same application complainant/respondent identities; the discharge route remains outside the notice requirement. Added negative wrong-recipient regressions for both routes. Code commit `ca6d7d34a86bd6b91144c9b4a1c39e923fd40bfa`; exact-head full CI [52389757040](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52389757040) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`.
+
+
+## DVA section 1 member of SAPS → section 8 breach-response actor — 28 December 2026
+
+Added `DVASection8BreachResponseMemberDefinitionLinkFacts` and `DVASection8BreachResponseMemberDefinitionLinked` in `DVAActOnly/Section8BreachResponse.lean`. On actual s 8(4)(a) warrant handover, the member identity is bound to the DVA section 1 qualification and the existing member predicate. The same member identity is carried through s 8(5) harm assessment, any s 8(4)(c) notice, and s 8(6) complainant charge-rights explanation. The external Police Service Act membership test remains opaque. Positive/negative and no-handover boundary regressions are included.
+
+Source: `source/dva-section1-member-of-saps-section8-consumer-link-2026-12-28.md`. Initial code commit `44c80ac5063869a8e49dab125dc43457e0b78d10`; explicit theorem proof refinement `2e6b069bf1f0827c656758f92b9c4c86d1f2920a`; exact-head full CI pending. **Not yet accepted.**
