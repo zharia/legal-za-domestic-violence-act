@@ -139,7 +139,7 @@ theorem dva_s4a_7_every_action_is_bound_to_notice_member_parties_and_residence
       action.jointResidenceIdentity =
         f.residenceApplication.relationFacts.residenceIdentity ∧
       DVASection4A7MonitoringActionQualifies action := by
-  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hActions,_⟩
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,_,hActions,_⟩
   exact hActions action hAction
 
 theorem dva_s4a_7_entry_direction_is_conditional_on_prevention
@@ -149,7 +149,15 @@ theorem dva_s4a_7_entry_direction_is_conditional_on_prevention
     f.entryDirectionConditionalOnPrevention ∧
       f.entryIsIntoJointResidence ∧
       f.privateSeeingAndCommunicationAfterEntryRequired := by
-  simpa [DVASection4A7MonitoringActionQualifies,hEntry] using h
+  have h' :
+      f.entryDirectionConditionalOnPrevention ∧
+        f.entryIsIntoJointResidence ∧
+        f.privateSeeingAndCommunicationAfterEntryRequired ∧
+        f.forceDirectionConditionalOnResistance ∧
+        f.forceExtentLimitedToReasonableNecessity ∧
+        f.breakingDoorOrWindowMayBeUsedWhereReasonablyRequired := by
+    simpa [DVASection4A7MonitoringActionQualifies,hEntry] using h
+  exact ⟨h'.1,h'.2.1,h'.2.2.1⟩
 
 theorem dva_s4a_7_force_is_conditional_on_resistance_and_reasonable_necessity
     (f : DVASection4A7MonitoringActionFacts)
@@ -158,11 +166,14 @@ theorem dva_s4a_7_force_is_conditional_on_resistance_and_reasonable_necessity
     f.forceDirectionConditionalOnResistance ∧
       f.forceExtentLimitedToReasonableNecessity := by
   have h' :
-      f.forceDirectionConditionalOnResistance ∧
+      f.entryDirectionConditionalOnPrevention ∧
+        f.entryIsIntoJointResidence ∧
+        f.privateSeeingAndCommunicationAfterEntryRequired ∧
+        f.forceDirectionConditionalOnResistance ∧
         f.forceExtentLimitedToReasonableNecessity ∧
         f.breakingDoorOrWindowMayBeUsedWhereReasonablyRequired := by
     simpa [DVASection4A7MonitoringActionQualifies,hEntry] using h
-  exact ⟨h'.1,h'.2.1⟩
+  exact ⟨h'.2.2.2.1,h'.2.2.2.2.1⟩
 
 /-- The statutory "any or all" formulation does not require all three
 classes to appear in every notice. An empty selected-action list is not
