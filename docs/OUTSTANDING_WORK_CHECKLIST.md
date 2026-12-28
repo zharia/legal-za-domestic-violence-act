@@ -4544,3 +4544,14 @@ Code commit `bff81d33b4b6c6bf1bdac0e3d46f1ecc03d91842`; exact-head CI [523727969
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
 Initial CI [52373350579](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373350579) and [52373415213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373415213) caught theorem projection/fixture omissions, corrected in code head `c2dd370c91867f61fdeb912b54b5c92a26d659d0`; exact-head CI [52373712091](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373712091) passed all gates, including executable model inventory. Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`.
+
+
+## DVA section 6(5) service actor qualification — verification pending
+
+- [x] Require DVA s 1 qualification and matching identity for clerk service.
+- [x] Require court identification for peace-officer service.
+- [x] Keep sheriff qualification opaque.
+- [x] Add positive and negative actor qualification regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code commit `a1630efacee2ada126544ad9e63acd8a03c92c37`; CI [52374532504](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52374532504) pending. Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`.
