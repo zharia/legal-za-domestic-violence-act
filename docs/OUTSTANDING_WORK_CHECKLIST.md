@@ -4119,3 +4119,9 @@ No tariff amounts, Gazette determination contents, regulations, prosecution-poli
 ## A5 capture definition — accepted 28 December 2026
 
 The capture definition now binds each stored document to the identity of the qualified integrated electronic repository. Its Act-only consumer bridge covers 17 named document kinds in ss 4, 4A, 5 and 6, with same-document and same-clerk joins. The clerk's appointment under the named external Act, directive manner/format, and “other information as may be prescribed” remain opaque. No external instrument content is included. Exact-head full CI [52216171269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52216171269) passed.
+
+
+## A5 care giver and child — 28 December 2026
+
+- **Care giver:** known DVA consumer path closed through the section 1 functionary definition to ss 2A(2) and 4(3)(a), with same-person identity. Exact-head CI [52217169903](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52217169903) passed.
+- **Child:** s 4(3)(b)(i) and s 4(4) now consume the DVA under-18 definition. Existing care-giver, child-exposure, s 2A/s 2B reporting and s 7(4) maintenance models remain in the consumer set. Continue the source-first audit; s 5(1A) is still outstanding. No Legal Aid or external child-law content.
