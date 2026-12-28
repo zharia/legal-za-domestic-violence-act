@@ -10,6 +10,7 @@ import DVAActOnly.Section4AResidenceDefinitionLink
 import DVAActOnly.Section4AApplicationWindow
 import DVAActOnly.Section4ASupportingAffidavits
 import DVAActOnly.Section4AConsideration
+import DVAActOnly.Section4AIssuanceLifecycle
 import DVAActOnly.Section4CaptureLifecycle
 import DVAActOnly.Section5CaptureLifecycle
 import DVAActOnly.Section6CaptureLifecycle
@@ -2212,5 +2213,15 @@ theorem act_only_core_s4a_5_additional_evidence_is_optional
     (hNone : f.additionalEvidence = []) :
     f.additionalEvidence = [] :=
   dva_s4a_5_additional_evidence_is_optional f h hNone
+
+
+theorem act_only_core_s4a_5_6_issuance_is_same_application_and_court
+    (f : DVASection4AIssuanceLifecycleFacts)
+    (h : DVASection4AIssuanceLifecycleLinked f) :
+    f.noticeThresholdFacts.applicationLink =
+        f.considerationFacts.applicationWindow.residenceApplication ∧
+      f.noticeThresholdFacts.courtFacts.courtIdentity =
+        f.considerationFacts.considerationCourtIdentity :=
+  dva_s4a_5_6_issuance_uses_same_considered_application_and_court f h
 
 end DomesticViolenceAct
