@@ -2103,4 +2103,4 @@ Interim-order issuance, immediate clerk notification and section 1 capture are n
 
 ## Current continuation — DVA section 5(4)(b)–(c)
 
-The no-interim-order notification is linked to the DVA-defined complainant and the return-of-service capture is bound to the same qualified clerk. Notice of non-issue and return date are preserved. Corrected code head `b400b34ff9078f49e25949da97d1f9fefb18d32d`; exact-head CI pending. Source: `source/dva-section5-4-b-c-no-interim-order-return-capture-2026-12-28.md`.
+The no-interim-order notification is linked to the DVA-defined complainant and the return-of-service capture is bound to the same qualified clerk. Notice of non-issue and return date are preserved. Initial CI [52347067480](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52347067480) caught omitted complainant-identity unfolding in fixtures; corrected in code head `35c37e32718ba83c14a606b8876357cec8183d12`, exact-head CI pending. Source: `source/dva-section5-4-b-c-no-interim-order-return-capture-2026-12-28.md`.
