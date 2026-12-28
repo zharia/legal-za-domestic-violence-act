@@ -10999,3 +10999,10 @@ Source: `source/dva-section1-peace-officer-saps-s18b-2d-consumer-link-2026-12-28
 Added `DVAActOnly/Section13ResidenceDefinitionLink.lean` and integrated it into the Act-only core. The s 13(1)(a) residence service-location alternative now requires qualifying section 1 residence evidence bound to the selected place; business, employment and study remain independent alternatives. The s 13(1)(b) shared-residence special service rule is linked to one qualifying residence and the same complainant/respondent identities. Residence evidence is conditional on the shared-residence trigger. Positive and negative identity/evidence regressions are included.
 
 Source: `source/dva-section1-residence-act-only-section13-consumer-link-2026-12-29.md`. Module commit `2c31b1f782f7debafea859198fc087f71056d208`; core integration commit `d86f7226dc30a30a32d9cd4b809f5e29d1b59f6f`; exact-head full CI pending. **Not yet accepted.**
+
+
+## DVA section 3A — warrantless private-residence evidence entry — 29 December 2026
+
+Added `DVAActOnly/Section3APrivateResidenceEntry.lean` and integrated it into the Act-only core. The gateway requires a DVA-qualified SAPS member, report receipt, an alleged offence with a physical-violence element, a qualifying DVA domestic-violence incident, a qualifying s 1 residence, separate private-residence evidence, the information-holder's presence and the member's reasonable suspicion. The execution model requires warrantless entry, the two confined purposes, audible demand and notice of purpose; force is conditional on non-admission, resistance and reasonable necessity. The Criminal Procedure Act s 26 proviso remains an opaque cross-reference.
+
+Source: `source/dva-section3a-act-only-private-residence-entry-2026-12-29.md`. Corrected module commit `86ee612a4299d0c21a13ec1b7530a5fba23e2770`; core integration `ca617032949ad4a1625403dfcd19d6b73b7bb728`; exact-head full CI [52402218045](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402218045) passed all gates, including executable model inventory. **Accepted.**
