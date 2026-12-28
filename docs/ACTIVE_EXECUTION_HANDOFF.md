@@ -1995,3 +1995,10 @@ Work on `main` has extended the active Act-only core through the section 11 atte
 Provision records: `source/dva-section11-attendance-publication-2026-12-28.md`; `source/dva-section12-jurisdiction-2026-12-28.md`; `source/dva-section13-service-and-fees-2026-12-28.md`.
 
 Latest combined exact-head full CI is pending. Continue on `main`; no branches or pull requests.
+## Current continuation — sections 18A, 19 and 19A
+
+Formalisation has continued into the post-18 provisions: s 18A directive issuance/amendment/withdrawal and clerk disciplinary coverage; s 19 regulation categories and conditions; s 19A deadlines, responsible reporting authorities, failure reports and late-submission validity. These are DVA-only predicates; directive/regulation content and external parliamentary procedure remain opaque.
+
+Source records: `source/dva-section18a-clerk-directives-2026-12-28.md`; `source/dva-section19-regulations-2026-12-28.md`; `source/dva-section19a-parliamentary-deadlines-2026-12-28.md`.
+
+Exact-head full CI remains pending. Continue on `main`; no branches or pull requests.
