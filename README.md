@@ -26,7 +26,7 @@ Detailed record: [section 15(2)(d) / section 5B cross-reference anomaly](source/
 
 ### Latest execution increment — section 5B(7) typed respondent notification (28 December 2026)
 
-The provider's respondent-notification duty now consumes a typed section 1 electronic communication rather than relying on the bare `electronicCommunicationUsed` proposition alone. The notification record binds the recipient identity to the respondent and separately records disclosure to the respondent. It now also carries a qualified DVA service-provider record. The section 17(3) notification-failure actor route is being linked to that same provider identity, including the employing-provider identity for an employee. The 48-hour period and required information, direction reference number and issuing-court address remain separate conditions.
+The provider's respondent-notification duty now consumes a typed section 1 electronic communication rather than relying on the bare `electronicCommunicationUsed` proposition alone. The notification record binds the recipient identity to the respondent and separately records disclosure to the respondent. It carries a qualified DVA service-provider record and binds that identity to the provider who furnished the information to court. The section 17(3) notification-failure actor route binds the provider/employee actor to that same provider identity, including the employing-provider identity for an employee. The 48-hour period and required information, direction reference number and issuing-court address remain separate conditions.
 
 The existing 49-hour failure and 48-hour success fixtures now both carry valid typed communication evidence; new negative regressions reject missing typed evidence and a recipient-identity mismatch. Added a module-level theorem and a core-level projection theorem. Detailed audit: [section 5B(7) respondent notification](source/dva-section5b7-respondent-notification-electronic-communication-2026-12-28.md).
 
@@ -48,7 +48,7 @@ The provider-use alternatives are distinct: a disclosure-provider route joins th
 
 Positive and negative regressions cover disclosure and hosting targets, provider/communication identity mismatch and inaccessible hosting. Detailed audit: [section 5B removal-order target link](source/section-1-electronic-disclosure-section-5b-infrastructure-link-2026-12-25.md).
 
-**Verification:** the typed notification, qualified provider identity, section 17(3) provider/employee actor link and executable model inventory passed exact-head full CI [52281107443](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281107443). The s 7(1)(gA) protection-order electronic-communication term is now separately formalised; its exact-head verification is pending.
+**Verification:** the typed notification, qualified provider identity, section 17(3) provider/employee actor link and executable model inventory passed exact-head full CI [52281107443](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281107443). The additional equality binding the information-furnishing provider to the notification provider, and its core projection, are awaiting exact-head CI. The s 7(1)(gA) protection-order electronic-communication term is now separately formalised; its exact-head verification is pending.
 
 ### Latest execution increment — intimidation paragraph (d) electronic communication link (28 December 2026)
 
