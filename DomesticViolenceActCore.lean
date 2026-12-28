@@ -15,6 +15,7 @@ import DVAActOnly.ReportingProtection
 import DVAActOnly.Section18ADirectives
 import DVAActOnly.Section18BDirectives
 import DVAActOnly.Section19Regulations
+import DVAActOnly.Section19AParliamentaryDeadlines
 import DVAActOnly.Relationships
 import DVAActOnly.RespondentAttribution
 import DVAActOnly.RespondentParentChildRelationshipLink
@@ -2001,5 +2002,29 @@ theorem act_only_core_s19_offence_penalty_is_statutory
       DVASection19RegulationPenaltyCompliant penalty :=
   dva_s19_offence_penalty_is_fine_or_imprisonment_up_to_one_year
     f h hMade hOffence
+
+
+theorem act_only_core_s19a_failure_requires_timely_report_and_reasons
+    (f : DVASection19AParliamentarySubmissionFacts)
+    (h : DVASection19AFailureReportCompliant f)
+    (hFailure : DVASection19AFailureToSubmitWithin12Months f) :
+    ∃ reportDate,
+      f.failureReportDateYYYYMMDD = some reportDate ∧
+      reportDate ≤ dvaSection19AFailureReportDeadlineYYYYMMDD ∧
+      f.failureReportSubmittedToParliament ∧
+      f.failureReportIncludesReasons ∧
+      DVASection19AReportingAuthorityMatches f.instrumentKind f.failureReportAuthority ∧
+      f.subsequentReportsAtParliamentDeterminedIntervals :=
+  dva_s19a_failure_to_submit_requires_report_and_reasons f h hFailure
+
+theorem act_only_core_s19a_late_submission_does_not_invalidate_late_finalised_instrument
+    (f : DVASection19AParliamentarySubmissionFacts)
+    (h : DVASection19ALateSubmissionValidityPreserved f)
+    (hFailure : DVASection19AFailureToSubmitWithin12Months f)
+    (hSubmitted : f.submissionDateYYYYMMDD.isSome)
+    (hFinalised : f.instrumentFinalisedAfterLateSubmission) :
+    f.instrumentValid :=
+  dva_s19a_late_submission_does_not_invalidate_late_issued_or_made_instrument
+    f h hFailure hSubmitted hFinalised
 
 end DomesticViolenceAct
