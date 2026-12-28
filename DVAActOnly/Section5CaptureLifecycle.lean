@@ -1,3 +1,4 @@
+import DVAActOnly.Section4Applications
 import DVAActOnly.Section5And6ProtectionOrders
 import DVAActOnly.ClerkConsumersSections5And6
 import DVAActOnly.CaptureConsumers
@@ -209,5 +210,138 @@ example : ¬ DVASection5InterimOrderCaptureNotificationLinked
     DVASection1IntegratedElectronicRepositoryQualifies,
     s5CaptureNotificationLinkFixture,s5CaptureOrderFacts,
     s5CaptureOrderConsumer,s5CaptureRelationship,s5CapturePhysicalAbuse]
+
+
+/-!
+# DVA section 5(4)(b)–(c): no-interim-order notice and return capture
+
+The clerk's notice to the complainant that no interim order was issued and
+the return date is joined to the DVA-defined complainant from the application.
+The return-of-service capture is joined to the same qualified clerk.
+-/
+
+structure DVASection5NoInterimOrderReturnCaptureFacts where
+  applicationFacts : DVASection4DirectApplicationFacts
+  notificationFacts : DVASection5ClerkNoInterimOrderNotificationFacts
+  notificationComplainantIdentity : Nat
+  returnOfServiceExists : Prop
+  returnIdentity : Nat
+  returnCapture : DVASection1CaptureConsumerFacts
+
+def DVASection5NoInterimOrderReturnCaptureLinked
+    (f : DVASection5NoInterimOrderReturnCaptureFacts) : Prop :=
+  DVASection4DirectApplicationPermitted f.applicationFacts ∧
+  DVASection5ClerkNoInterimOrderNotificationSatisfied f.notificationFacts ∧
+  f.notificationFacts.interimOrderNotIssued ∧
+  f.notificationComplainantIdentity =
+    DVASection1ComplainantPersonIdentity
+      f.applicationFacts.complainantEvidence ∧
+  f.returnOfServiceExists ∧
+  f.returnCapture.consumerKind = .section5NoInterimOrderReturnOfService ∧
+  f.returnCapture.documentIdentity = f.returnIdentity ∧
+  f.notificationFacts.clerkIdentity =
+    f.returnCapture.capturingClerkIdentity ∧
+  DVASection1CaptureConsumerLinked f.returnCapture
+
+theorem dva_s5_4_b_c_no_order_notice_uses_same_DVA_complainant_and_captured_return
+    (f : DVASection5NoInterimOrderReturnCaptureFacts)
+    (h : DVASection5NoInterimOrderReturnCaptureLinked f) :
+    DVASection1ComplainantQualifies
+      f.applicationFacts.complainantEvidence ∧
+    f.notificationComplainantIdentity =
+      DVASection1ComplainantPersonIdentity
+        f.applicationFacts.complainantEvidence ∧
+    f.returnCapture.documentIdentity = f.returnIdentity ∧
+    DVASection1CaptureConsumerLinked f.returnCapture :=
+  ⟨h.1.1,h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2.2⟩
+
+private def s5NoOrderApplicationFacts :
+    DVASection4DirectApplicationFacts :=
+  { applicantIdentity := 90
+    complainantEvidence := .direct {
+      personIdentity := 90
+      respondentIdentity := 20
+      isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+      domesticRelationshipEvidence := s5CaptureRelationship 90 20
+      domesticViolenceFacts := s5CapturePhysicalAbuse 90 }
+    applicationMade := True
+    applicationMadeExParte := True
+    prescribedFormAndMannerRequirementSatisfied := True }
+
+private def s5NoOrderReturnConsumer :
+    DVASection1CaptureConsumerFacts :=
+  { consumerKind := .section5NoInterimOrderReturnOfService
+    documentIdentity := 700
+    capturingClerkIdentity := 50
+    clerkFacts := {
+      personIdentity := 50
+      role := .clerk
+      appointedUnderReferencedMagistratesCourtsActSection13 := True }
+    captureFacts := {
+      documentIdentity := 700
+      repositoryFacts := {
+        repositoryIdentity := 10
+        establishedInTermsOfDVASection6A := True
+        establishedForDomesticViolenceProtectionOrders := True }
+      storedRepositoryIdentity := 10
+      documentStoredInRepository := True
+      mannerProvidedForInDVASection6A3iDirective := True
+      formatProvidedForInDVASection6A3iDirective := True } }
+
+private def s5NoOrderReturnCaptureFixture :
+    DVASection5NoInterimOrderReturnCaptureFacts :=
+  { applicationFacts := s5NoOrderApplicationFacts
+    notificationFacts := {
+      clerkIdentity := 50
+      clerkFacts := s5NoOrderReturnConsumer.clerkFacts
+      interimOrderNotIssued := True
+      complainantNotifiedOfNonIssue := True
+      returnDateNotified := True
+      notificationInPrescribedFormAndManner := True }
+    notificationComplainantIdentity := 90
+    returnOfServiceExists := True
+    returnIdentity := 700
+    returnCapture := s5NoOrderReturnConsumer }
+
+example : DVASection5NoInterimOrderReturnCaptureLinked
+    s5NoOrderReturnCaptureFixture := by
+  simp [DVASection5NoInterimOrderReturnCaptureLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection5ClerkNoInterimOrderNotificationSatisfied,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s5NoOrderReturnCaptureFixture,s5NoOrderApplicationFacts,
+    s5NoOrderReturnConsumer,s5CaptureRelationship,s5CapturePhysicalAbuse]
+
+example : ¬ DVASection5NoInterimOrderReturnCaptureLinked
+    { s5NoOrderReturnCaptureFixture with
+      notificationComplainantIdentity := 91 } := by
+  simp [DVASection5NoInterimOrderReturnCaptureLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection5ClerkNoInterimOrderNotificationSatisfied,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s5NoOrderReturnCaptureFixture,s5NoOrderApplicationFacts,
+    s5NoOrderReturnConsumer,s5CaptureRelationship,s5CapturePhysicalAbuse]
 
 end DomesticViolenceAct
