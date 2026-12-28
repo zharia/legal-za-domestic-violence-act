@@ -32,26 +32,34 @@ def DVASection1EmergencyMonetaryReliefRespondentMatches
 structure DVASection7EmergencyMonetaryReliefOrderFacts where
   complainantIdentity : Nat
   respondentIdentity : Nat
-  relief : DVASection1EmergencyMonetaryRelief
+  relief : Option DVASection1EmergencyMonetaryRelief
   financialNeedsAndResourcesOfBothPartiesRegarded : Prop
   courtOrdersRespondentToPay : Prop
 
 /-- The statutory conditions for the court to exercise the s 7(4) power.
-This is a permission predicate, not a command to make an order. -/
-def DVASection7EmergencyMonetaryReliefOrderPermitted
+This does not require the court to exercise its discretion. -/
+def DVASection7EmergencyMonetaryReliefOrderMayBeMade
     (f : DVASection7EmergencyMonetaryReliefOrderFacts) : Prop :=
-  DVASection1EmergencyMonetaryReliefQualifies f.relief ∧
-  DVASection1EmergencyMonetaryReliefComplainantIdentity f.relief =
-    f.complainantIdentity ∧
-  DVASection1EmergencyMonetaryReliefRespondentMatches
-    f.relief f.respondentIdentity ∧
-  f.financialNeedsAndResourcesOfBothPartiesRegarded
+  ∃ relief, f.relief = some relief ∧
+    DVASection1EmergencyMonetaryReliefQualifies relief ∧
+    DVASection1EmergencyMonetaryReliefComplainantIdentity relief =
+      f.complainantIdentity ∧
+    DVASection1EmergencyMonetaryReliefRespondentMatches
+      relief f.respondentIdentity ∧
+    f.financialNeedsAndResourcesOfBothPartiesRegarded
 
-/-- An order exists only when the court exercises the discretionary power. -/
+/-- The court's discretionary choice is represented separately from the
+conditions under which an order may be made. -/
 def DVASection7EmergencyMonetaryReliefOrderIssued
     (f : DVASection7EmergencyMonetaryReliefOrderFacts) : Prop :=
-  DVASection7EmergencyMonetaryReliefOrderPermitted f ∧
+  DVASection7EmergencyMonetaryReliefOrderMayBeMade f ∧
     f.courtOrdersRespondentToPay
+
+/-- Where no order is made and no relief category is supplied, the model does
+not demand evidence for a relief item that the court did not order. -/
+def DVASection7EmergencyMonetaryReliefNoOrderWithoutReliefEvidence
+    (f : DVASection7EmergencyMonetaryReliefOrderFacts) : Prop :=
+  f.relief = none ∧ ¬ f.courtOrdersRespondentToPay
 
 inductive DVASection7EmergencyMonetaryReliefOrderEffect
   | civilJudgmentOfMagistratesCourt
@@ -70,11 +78,12 @@ theorem dva_s7_4_issued_emergency_relief_order_has_civil_judgment_effect
       .civilJudgmentOfMagistratesCourt :=
   ⟨h, rfl⟩
 
-theorem dva_s7_4_order_permission_requires_both_parties_financial_needs_and_resources
+theorem dva_s7_4_order_power_requires_both_parties_financial_needs_and_resources
     (f : DVASection7EmergencyMonetaryReliefOrderFacts)
-    (h : DVASection7EmergencyMonetaryReliefOrderPermitted f) :
-    f.financialNeedsAndResourcesOfBothPartiesRegarded :=
-  h.2.2.2
+    (h : DVASection7EmergencyMonetaryReliefOrderMayBeMade f) :
+    f.financialNeedsAndResourcesOfBothPartiesRegarded := by
+  rcases h with ⟨relief, _, _, _, _, hNeeds⟩
+  exact hNeeds
 
 private def s7CompensationFixture (complainant : Nat) :
     DVASection1EmergencyMonetaryRelief :=
@@ -96,13 +105,13 @@ private def s7MaintenanceFixture (complainant respondent : Nat) :
       respondentHasDutyOfCareToBeneficiary := True
       maintenanceProceedingsPendingUnderReferencedAct := True }
 
-example : DVASection7EmergencyMonetaryReliefOrderPermitted
+example : DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 1
       respondentIdentity := 2
-      relief := s7CompensationFixture 1
+      relief := some (s7CompensationFixture 1)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       courtOrdersRespondentToPay := False } := by
-  simp [DVASection7EmergencyMonetaryReliefOrderPermitted,
+  simp [DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
@@ -111,11 +120,11 @@ example : DVASection7EmergencyMonetaryReliefOrderPermitted
 example : DVASection7EmergencyMonetaryReliefOrderIssued
     { complainantIdentity := 1
       respondentIdentity := 2
-      relief := s7CompensationFixture 1
+      relief := some (s7CompensationFixture 1)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       courtOrdersRespondentToPay := True } := by
   simp [DVASection7EmergencyMonetaryReliefOrderIssued,
-    DVASection7EmergencyMonetaryReliefOrderPermitted,
+    DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
@@ -124,60 +133,77 @@ example : DVASection7EmergencyMonetaryReliefOrderIssued
 example : DVASection7EmergencyMonetaryReliefOrderIssued
     { complainantIdentity := 3
       respondentIdentity := 4
-      relief := s7MaintenanceFixture 3 4
+      relief := some (s7MaintenanceFixture 3 4)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       courtOrdersRespondentToPay := True } := by
   simp [DVASection7EmergencyMonetaryReliefOrderIssued,
-    DVASection7EmergencyMonetaryReliefOrderPermitted,
+    DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7MaintenanceFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches]
 
-example : ¬ DVASection7EmergencyMonetaryReliefOrderPermitted
+example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 5
       respondentIdentity := 6
-      relief := s7CompensationFixture 7
+      relief := some (s7CompensationFixture 7)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       courtOrdersRespondentToPay := True } := by
-  simp [DVASection7EmergencyMonetaryReliefOrderPermitted,
+  simp [DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches]
 
-example : ¬ DVASection7EmergencyMonetaryReliefOrderPermitted
+example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 8
       respondentIdentity := 9
-      relief := s7MaintenanceFixture 8 10
+      relief := some (s7MaintenanceFixture 8 10)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       courtOrdersRespondentToPay := True } := by
-  simp [DVASection7EmergencyMonetaryReliefOrderPermitted,
+  simp [DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7MaintenanceFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches]
 
-example : ¬ DVASection7EmergencyMonetaryReliefOrderPermitted
+example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 11
       respondentIdentity := 12
-      relief := s7CompensationFixture 11
+      relief := some (s7CompensationFixture 11)
       financialNeedsAndResourcesOfBothPartiesRegarded := False
       courtOrdersRespondentToPay := True } := by
-  simp [DVASection7EmergencyMonetaryReliefOrderPermitted,
+  simp [DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches]
+
+example : DVASection7EmergencyMonetaryReliefNoOrderWithoutReliefEvidence
+    { complainantIdentity := 13
+      respondentIdentity := 14
+      relief := none
+      financialNeedsAndResourcesOfBothPartiesRegarded := False
+      courtOrdersRespondentToPay := False } := by
+  simp [DVASection7EmergencyMonetaryReliefNoOrderWithoutReliefEvidence]
+
+example : ¬ DVASection7EmergencyMonetaryReliefOrderIssued
+    { complainantIdentity := 15
+      respondentIdentity := 16
+      relief := none
+      financialNeedsAndResourcesOfBothPartiesRegarded := False
+      courtOrdersRespondentToPay := True } := by
+  simp [DVASection7EmergencyMonetaryReliefOrderIssued,
+    DVASection7EmergencyMonetaryReliefOrderMayBeMade]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderIssued
     { complainantIdentity := 1
       respondentIdentity := 2
-      relief := s7CompensationFixture 1
+      relief := some (s7CompensationFixture 1)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       courtOrdersRespondentToPay := False } := by
   simp [DVASection7EmergencyMonetaryReliefOrderIssued,
-    DVASection7EmergencyMonetaryReliefOrderPermitted,
+    DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
@@ -186,13 +212,13 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderIssued
 example : DVASection7EmergencyMonetaryReliefOrderHasEffect
     { complainantIdentity := 1
       respondentIdentity := 2
-      relief := s7CompensationFixture 1
+      relief := some (s7CompensationFixture 1)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       courtOrdersRespondentToPay := True }
     .civilJudgmentOfMagistratesCourt := by
   apply dva_s7_4_issued_emergency_relief_order_has_civil_judgment_effect
   simp [DVASection7EmergencyMonetaryReliefOrderIssued,
-    DVASection7EmergencyMonetaryReliefOrderPermitted,
+    DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
