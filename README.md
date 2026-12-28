@@ -52,9 +52,9 @@ Exact-head full CI passed: [s 5 run 52217572453](https://github.com/zharia/legal
 
 Child A5 remains partial. The s 1 complainant/child-in-care extension, parental-responsibility relationship identity and s 7(4) beneficiary projection are now represented. The complete in-scope source-first consumer audit remains open; s 18B directive content and s 19(1)(c) Legal Aid material are excluded.
 
-### Clerk A5 — sections 4 and 4A
+### Clerk A5 — sections 4–6
 
-Added `DVAActOnly/ClerkConsumers.lean` to link the section 1 clerk definition to application lodgement, unrepresented-person information, immediate application/affidavit submission, monitoring-application submission, and outcome/service notification and certified-copy forwarding. Existing capture links cover the related s 4(7)(a) and s 4A(9)(b) duties. Prescribed manner/form and the external appointment qualification remain opaque. Remaining clerk uses in ss 5, 6, 7(4A)(e), 8, 9, 10 and 13 remain open; s 18A directive content is excluded. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
+`DVAActOnly/ClerkConsumers.lean` links s 4(1)(b)(i), s 4(2), s 4(7)(b), s 4A(2), s 4A(4) and s 4A(9)(a). `DVAActOnly/ClerkConsumersSections5And6.lean` adds s 5(3)(a), (c), s 5(4)(a)–(b), s 5(7)(b)–(c), s 5(8)(b), s 6(2A)(a), s 6(2B)(b), s 6(5) and s 6(6)(a). Existing capture links cover ss 4(7)(a), 4A(9)(b), 5(3)(c), 5(4)(c), 5(5)(b), 5(7)(a), 5(8)(a) and 6(6)(b). Prescribed manner/form and the external appointment qualification remain opaque. Exact-head full CI [52226798134](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226798134) passed at `bcccab3a0ed642132f4e0c4ea93d0dbd1e86ea4d`. Remaining clerk uses in ss 7(4A)(e), 8, 9, 10 and 13 remain open; s 18A directive content is excluded.
 
 ### Child A5 — emergency-maintenance beneficiary age projection
 
