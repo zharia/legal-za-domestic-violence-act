@@ -54,3 +54,12 @@ The active module has regressions for:
 - indirect party-identifying publication prohibited.
 
 The first iterations exposed a fixture reduction issue and a missing import for the DVA court definition; both were corrected. Exact-head full CI remains the acceptance gate. No statutory predicate was weakened.
+
+## Attendance-definition closure — 28 December 2026
+
+The two support-person branches now require an actual attending support-person
+count in the inclusive range one to three, independently for the complainant
+and respondent. A zero-count and a fourth-person boundary are both rejected.
+The discretionary permission for another attendee and the interests-of-justice
+exclusion proviso both consume a DVA-defined court qualification. The s 11(1)(b)
+saving clause remains a preservation only; no external court power is imported.
