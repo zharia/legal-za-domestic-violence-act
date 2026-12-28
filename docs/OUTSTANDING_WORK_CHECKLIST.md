@@ -151,7 +151,7 @@ The narrowly scoped external CPA dependency required by the DVA section 3 bail p
 
 ## Latest section 17(1)(c) increment — issued direction and actual non-compliance (25 December 2026)
 
-Added negative regressions for a matching but unissued direction, and for an issued otherwise valid direction where failure to comply is absent. Existing tests retain court-identity mismatch and pre-/post-14-April-2023 statutory-scope cases. Code commit `54625623b1863d8e02b353a05b83b2cd8803423c`; exact-head CI pending. Source note: `source/section-17-1-c-court-direction-breach-regressions-2026-12-25.md`.
+Added negative regressions for a matching but unissued direction, and for an issued otherwise valid direction where failure to comply is absent. Existing tests retain court-identity mismatch and pre-/post-14-April-2023 statutory-scope cases. Code commit `54625623b1863d8e02b353a05b83b2cd8803423c`; core integration CI [52390909794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52390909794) exposed an untyped health-care-personnel evidence binder, corrected in code head `ab23ce623cb2e7d337cea65fc04bb59cd3ce9ac1`; exact-head full CI pending. Source note: `source/section-17-1-c-court-direction-breach-regressions-2026-12-25.md`.
 
 
 ## Latest section 17(1)(b) increment — actual publication event and offence-fact consistency (25 December 2026)
