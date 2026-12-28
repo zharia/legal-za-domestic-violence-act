@@ -69,6 +69,7 @@ def DVASection19AFailureReportCompliant
   DVASection19AFailureToSubmitWithin12Months f →
     (∃ reportDate,
       f.failureReportDateYYYYMMDD = some reportDate ∧
+      dvaSection19A12MonthSubmissionDeadlineYYYYMMDD < reportDate ∧
       reportDate ≤ dvaSection19AFailureReportDeadlineYYYYMMDD ∧
       f.failureReportSubmittedToParliament ∧
       f.failureReportIncludesReasons ∧
