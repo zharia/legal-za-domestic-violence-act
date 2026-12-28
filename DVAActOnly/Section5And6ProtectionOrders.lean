@@ -1963,7 +1963,15 @@ theorem dva_s6_2_b_new_date_requires_notice_to_both_parties
     f.noShowFacts.complainantNotifiedOfExtendedDate ∧
     f.noShowFacts.respondentNotifiedOfExtendedDate ∧
     f.noShowFacts.notificationInPrescribedFormAndManner := by
-  simpa [DVASection6Section5_4NoShowRouteQualifies,hNewDate] using h.1
+  have hRouteQualifies :
+      f.noShowFacts.previousSection5_1EvidenceConsidered ∧
+      f.noShowFacts.newReturnDateSet ∧
+      f.noShowFacts.oralEvidenceHearingSet ∧
+      f.noShowFacts.complainantNotifiedOfExtendedDate ∧
+      f.noShowFacts.respondentNotifiedOfExtendedDate ∧
+      f.noShowFacts.notificationInPrescribedFormAndManner := by
+    simpa [DVASection6Section5_4NoShowRouteQualifies,hNewDate] using h.1
+  exact hRouteQualifies.2
 
 private def s6Section5_4NoShowApplicationFixture
     (complainantIdentity respondentIdentity : Nat) :
