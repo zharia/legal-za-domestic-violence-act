@@ -10952,3 +10952,10 @@ Source: `source/dva-section6-2b-no-interim-disposition-party-link-2026-12-28.md`
 Added `DVASection6ExtendedDateDischargeLifecycleFacts` and `DVASection6ExtendedDateDischargeLifecycleCompliant`. The discretionary discharge is composed with the s 6(2A)(a) extension lifecycle, binding the discharged order to the same interim order and the absent complainant to the same s 5 application complainant. The existing permission predicate still requires complainant absence and an actual court discharge; no automatic-discharge rule is introduced. Positive and negative order/complainant identity regressions are included.
 
 Source: `source/dva-section6-2a-b-extended-date-discharge-identity-link-2026-12-28.md`. Initial code head `bf321ea1418c0ee44d31163d2dde3b593493e7c5` exposed identity theorem projection errors; corrected in `d42df4a392aa113498a682c625d9f05ccc598aea`. Exact-head full CI [52388783825](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52388783825) passed at code head `25cf59aa59a1a1abdd75cbded9230ee87485b6ed`, including executable model inventory. **Accepted.**
+
+
+## DVA sections 6(2A)(a) and 6(2B)(b) — clerk notification actor identity — 28 December 2026
+
+Added `DVASection6Section5_3NoShowClerkLinked` and `DVASection6Section5_4NoShowClerkLinked`. The s 6(2A) mandatory extended-date notification actor is bound to the DVA-defined clerk and matching person identity. The s 6(2B) new-date notification actor is conditionally bound to the DVA-defined clerk; the discharge alternative does not acquire a notification duty. Positive/negative actor-identity regressions and a discharge-without-notice regression are included.
+
+Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`. Code commit `468a586c646c6009633d13451405a50d5fdbbb36`; exact-head full CI pending. **Not yet accepted.**
