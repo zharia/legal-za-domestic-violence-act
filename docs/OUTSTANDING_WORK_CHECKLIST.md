@@ -4543,4 +4543,4 @@ Code commit `bff81d33b4b6c6bf1bdac0e3d46f1ecc03d91842`; exact-head CI [523727969
 - [x] Add negative substituted respondent-recipient regression.
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
-Code commit `b00190c66487126b2a73cd18f800a5ed9349aaaf`; CI [52373415213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373415213) pending. Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`.
+Initial CI [52373350579](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373350579) and [52373415213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373415213) caught theorem projection/fixture omissions, corrected in code head `c2dd370c91867f61fdeb912b54b5c92a26d659d0`; exact-head CI [52373712091](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52373712091) queued. Source: `source/dva-section6-5-service-recipient-identity-2026-12-28.md`.
