@@ -1,3 +1,5 @@
+import DVAActOnly.Definitions
+
 namespace DomesticViolenceAct
 
 /-!
@@ -253,5 +255,130 @@ example : DVASection1RelatedPersonEstablished
     DVASection1CloseRelationshipAssessmentValid,
     DVASection1CloseRelationshipAssessmentConcernsParties]
 
+
+
+/-! The parent/parental-responsibility route names the same child for both
+parties. This enrichment binds that child identity and its DVA-defined
+under-18 status at the relevant relationship time. The status of each party
+as parent or person with past/current parental responsibility remains an
+evidence proposition; no external parental-responsibility law is imported. -/
+
+structure DVASection1ParentChildRelationshipEvidence where
+  relationshipFacts : DVASection1DomesticRelationshipEvidence
+  childIdentity : Nat
+  childAgeAtRelevantRelationship : Nat
+  complainantChildIdentity : Nat
+  respondentChildIdentity : Nat
+  complainantIsParentOrHadParentalResponsibilityForChild : Prop
+  respondentIsParentOrHadParentalResponsibilityForChild : Prop
+
+def DVASection1ParentChildDomesticRelationshipQualifies
+    (f : DVASection1ParentChildRelationshipEvidence) : Prop :=
+  f.relationshipFacts.route = .parentOrParentalResponsibility ∧
+  DVASection1DomesticRelationshipEstablished f.relationshipFacts ∧
+  DVASection1Child f.childAgeAtRelevantRelationship ∧
+  f.complainantChildIdentity = f.childIdentity ∧
+  f.respondentChildIdentity = f.childIdentity ∧
+  f.complainantIsParentOrHadParentalResponsibilityForChild ∧
+  f.respondentIsParentOrHadParentalResponsibilityForChild
+
+theorem dva_s1_parent_child_relationship_requires_DVA_child_and_same_child
+    (f : DVASection1ParentChildRelationshipEvidence)
+    (h : DVASection1ParentChildDomesticRelationshipQualifies f) :
+    DVASection1Child f.childAgeAtRelevantRelationship ∧
+    f.complainantChildIdentity = f.childIdentity ∧
+    f.respondentChildIdentity = f.childIdentity :=
+  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2.1⟩
+
+theorem dva_s1_parent_child_relationship_requires_both_parties_parental_link
+    (f : DVASection1ParentChildRelationshipEvidence)
+    (h : DVASection1ParentChildDomesticRelationshipQualifies f) :
+    f.complainantIsParentOrHadParentalResponsibilityForChild ∧
+    f.respondentIsParentOrHadParentalResponsibilityForChild :=
+  ⟨h.2.2.2.2.2.1,h.2.2.2.2.2.2⟩
+
+example : DVASection1ParentChildDomesticRelationshipQualifies
+    { relationshipFacts := {
+        complainantIdentity := 1
+        respondentIdentity := 2
+        route := .parentOrParentalResponsibility
+        marriedUnderLawCustomOrReligion := False
+        cohabitedInNatureOfMarriage := False
+        parentOrHadParentalResponsibility := True
+        familyRelatedByConsanguinityAffinityOrAdoption := False
+        engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+        closeRelationshipAssessment := none
+        sharedOrFormerlySharedResidence := False }
+      childIdentity := 3
+      childAgeAtRelevantRelationship := 12
+      complainantChildIdentity := 3
+      respondentChildIdentity := 3
+      complainantIsParentOrHadParentalResponsibilityForChild := True
+      respondentIsParentOrHadParentalResponsibilityForChild := True } := by
+  simp [DVASection1ParentChildDomesticRelationshipQualifies,
+    DVASection1DomesticRelationshipEstablished,DVASection1Child]
+
+example : ¬ DVASection1ParentChildDomesticRelationshipQualifies
+    { relationshipFacts := {
+        complainantIdentity := 1
+        respondentIdentity := 2
+        route := .parentOrParentalResponsibility
+        marriedUnderLawCustomOrReligion := False
+        cohabitedInNatureOfMarriage := False
+        parentOrHadParentalResponsibility := True
+        familyRelatedByConsanguinityAffinityOrAdoption := False
+        engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+        closeRelationshipAssessment := none
+        sharedOrFormerlySharedResidence := False }
+      childIdentity := 3
+      childAgeAtRelevantRelationship := 12
+      complainantChildIdentity := 3
+      respondentChildIdentity := 4
+      complainantIsParentOrHadParentalResponsibilityForChild := True
+      respondentIsParentOrHadParentalResponsibilityForChild := True } := by
+  simp [DVASection1ParentChildDomesticRelationshipQualifies,
+    DVASection1DomesticRelationshipEstablished,DVASection1Child]
+
+example : ¬ DVASection1ParentChildDomesticRelationshipQualifies
+    { relationshipFacts := {
+        complainantIdentity := 1
+        respondentIdentity := 2
+        route := .parentOrParentalResponsibility
+        marriedUnderLawCustomOrReligion := False
+        cohabitedInNatureOfMarriage := False
+        parentOrHadParentalResponsibility := True
+        familyRelatedByConsanguinityAffinityOrAdoption := False
+        engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+        closeRelationshipAssessment := none
+        sharedOrFormerlySharedResidence := False }
+      childIdentity := 3
+      childAgeAtRelevantRelationship := 18
+      complainantChildIdentity := 3
+      respondentChildIdentity := 3
+      complainantIsParentOrHadParentalResponsibilityForChild := True
+      respondentIsParentOrHadParentalResponsibilityForChild := True } := by
+  simp [DVASection1ParentChildDomesticRelationshipQualifies,
+    DVASection1DomesticRelationshipEstablished,DVASection1Child]
+
+example : ¬ DVASection1ParentChildDomesticRelationshipQualifies
+    { relationshipFacts := {
+        complainantIdentity := 1
+        respondentIdentity := 2
+        route := .parentOrParentalResponsibility
+        marriedUnderLawCustomOrReligion := False
+        cohabitedInNatureOfMarriage := False
+        parentOrHadParentalResponsibility := True
+        familyRelatedByConsanguinityAffinityOrAdoption := False
+        engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+        closeRelationshipAssessment := none
+        sharedOrFormerlySharedResidence := False }
+      childIdentity := 3
+      childAgeAtRelevantRelationship := 12
+      complainantChildIdentity := 3
+      respondentChildIdentity := 3
+      complainantIsParentOrHadParentalResponsibilityForChild := True
+      respondentIsParentOrHadParentalResponsibilityForChild := False } := by
+  simp [DVASection1ParentChildDomesticRelationshipQualifies,
+    DVASection1DomesticRelationshipEstablished,DVASection1Child]
 
 end DomesticViolenceAct
