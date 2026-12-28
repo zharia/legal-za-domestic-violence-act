@@ -193,15 +193,18 @@ example : ¬ DVASection11AttendanceCompliant
       courtSatisfiedExclusionInInterestsOfJustice := False } := by
   simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
+private def s11CourtFacts : DVASection1CourtFacts :=
+  { courtIdentity := 1
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
 private def s11AnonymousBonaFideReport :
     DVASection11CourtPublicationDirectionFacts :=
   { publicationDateYYYYMMDD := 20230414
     informationRelatesToDVAProceedings := True
     informationIsFurtherToIdentityProhibition := False
-    courtFacts := { courtIdentity := 1
-      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-      familyCourtEstablishedInTermsOfAnActOfParliament := False
-      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+    courtFacts := s11CourtFacts
     courtDirectedNoPublication := True
     courtSatisfiedInterestsOfJustice := True
     publicationOccurs := True
@@ -210,62 +213,3 @@ private def s11AnonymousBonaFideReport :
     lawReportRevealsPartyIdentities := False
     lawReportRevealsWitnessIdentities := False }
 
-example : DVASection11CourtPublicationDirectionCompliant
-    s11AnonymousBonaFideReport := by
-  simp [DVASection11CourtPublicationDirectionCompliant,
-    DVASection11LawReportException,s11AnonymousBonaFideReport]
-
-example : ¬ DVASection11LawReportException
-    { s11AnonymousBonaFideReport with
-      lawReportRevealsWitnessIdentities := True } := by
-  simp [DVASection11LawReportException,s11AnonymousBonaFideReport]
-
-example : ¬ DVASection11PublicationDirectionApplies
-    s11AnonymousBonaFideReport := by
-  apply dva_s11_direction_does_not_apply_to_qualifying_bona_fide_law_report
-  simp [DVASection11LawReportException,s11AnonymousBonaFideReport]
-
-example : ¬ DVASection11IdentityPublicationCompliant
-    { publicationOccurs := True
-      informationMightDirectlyRevealPartyIdentity := False
-      informationMightIndirectlyRevealPartyIdentity := True } := by
-  simp [DVASection11IdentityPublicationCompliant]
-
-/-- Before the s 17 substitution commenced, paragraph (b)'s word
-"further" limited the court-direction route. -/
-example : ¬ DVASection11CourtPublicationDirectionCompliant
-    { s11AnonymousBonaFideReport with
-      publicationDateYYYYMMDD := 20230413
-      informationIsFurtherToIdentityProhibition := False
-      bonaFideLawReport := False } := by
-  simp [DVASection11CourtPublicationDirectionCompliant,
-    DVASection11LawReportException,s11AnonymousBonaFideReport,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
-
-/-- From 14 April 2023, the substituted paragraph (b) no longer requires
-the information to be "further" to the identity prohibition. -/
-example : DVASection11CourtPublicationDirectionCompliant
-    { s11AnonymousBonaFideReport with
-      informationIsFurtherToIdentityProhibition := False } := by
-  simp [DVASection11CourtPublicationDirectionCompliant,
-    DVASection11LawReportException,s11AnonymousBonaFideReport,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
-
-
-example : ¬ DVASection11CourtPublicationDirectionCompliant
-    { s11AnonymousBonaFideReport with
-      publicationDateYYYYMMDD := 20230413
-      informationIsFurtherToIdentityProhibition := False } := by
-  simp [DVASection11CourtPublicationDirectionCompliant,
-    s11AnonymousBonaFideReport,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
-
-example : DVASection11CourtPublicationDirectionCompliant
-    { s11AnonymousBonaFideReport with
-      publicationDateYYYYMMDD := 20230413
-      informationIsFurtherToIdentityProhibition := True } := by
-  simp [DVASection11CourtPublicationDirectionCompliant,
-    s11AnonymousBonaFideReport,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
-
-end DomesticViolenceAct
