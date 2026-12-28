@@ -65,7 +65,7 @@ theorem dva_s18a_directive_event_requires_director_general_and_publication
       f.directivesPublishedInGazette :=
   by
     rcases h hCommencement hEvent with
-      ⟨hOffice,hAction,hClerks,hScope,hGazette,_,_,_,_⟩
+      ⟨hOffice,hAction,hClerks,hScope,hGazette,_,_,_,_,_⟩
     exact ⟨hOffice,hAction,hClerks,hScope,hGazette⟩
 
 theorem dva_s18a_submission_must_precede_effect_and_include_disciplinary_provision
@@ -90,7 +90,7 @@ theorem dva_s18a_disciplinary_steps_cover_every_DVA_defined_clerk
     ∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
       f.disciplinaryStepsAdequateForClerk clerkFacts := by
   rcases h hCommencement hEvent with
-    ⟨_, _, _, _, _, _, _, _, hDiscipline⟩
+    ⟨_, _, _, _, _, _, _, _, _, hDiscipline⟩
   exact hDiscipline
 
 private def s18AMinister : DVASection1MinisterFacts :=
