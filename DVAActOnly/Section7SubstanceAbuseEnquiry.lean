@@ -238,6 +238,7 @@ structure DVASection7_4ARecordProductionFacts where
   appearanceOrderFacts : DVASection7_4AAppearanceOrderFacts
   certificationFacts : DVASection7_4ARecordCertificationFacts
   addressProtectionFacts : DVASection7_5AddressProtectionFacts
+  protectedPersonAgeInYears : Nat
   childAddressProtectionRequired : Prop
   childAddressFacts : Option DVASection7_4AChildAddressSafeguardFacts
   recordProducedAsEvidenceAtEnquiry : Prop
@@ -259,11 +260,15 @@ def DVASection7_4ARecordProductionCompliant
       f.addressProtectionFacts.omissionFacts.protectedPerson.complainantIdentity =
         f.appearanceOrderFacts.complainantIdentity ∧
       DVASection7_5AddressProtectionCompliant f.addressProtectionFacts ∧
+      (DVASection1Child f.protectedPersonAgeInYears →
+        f.childAddressProtectionRequired) ∧
       (f.childAddressProtectionRequired →
         ∃ childFacts,
           f.childAddressFacts = some childFacts ∧
           childFacts.protectionOrderIdentity =
             f.appearanceOrderFacts.protectionOrderIdentity ∧
+          childFacts.facts.childAgeInYears = f.protectedPersonAgeInYears ∧
+          childFacts.facts.childAgeInYears = f.protectedPersonAgeInYears ∧
           childFacts.facts.complainantIdentity =
             f.appearanceOrderFacts.complainantIdentity ∧
           childFacts.facts.protectedPersonIdentity =
@@ -283,6 +288,8 @@ theorem dva_s7_4a_e_record_production_requires_same_hearing_record_and_s7_5
       f.certificationFacts.recordIdentity =
         f.appearanceOrderFacts.section6HearingRecordIdentity ∧
       DVASection7_5AddressProtectionCompliant f.addressProtectionFacts ∧
+      (DVASection1Child f.protectedPersonAgeInYears →
+        f.childAddressProtectionRequired) ∧
       (f.childAddressProtectionRequired →
         ∃ childFacts,
           f.childAddressFacts = some childFacts ∧
@@ -299,7 +306,130 @@ theorem dva_s7_4a_e_record_production_requires_same_hearing_record_and_s7_5
           f.recordProductionCompliesWithAppearanceOrderDirection)) := by
   rcases h hProduced with
     ⟨_, _, hHearing, hRecord, _, _, _, hAddressProtection,
-      hChildProtection, hDirection⟩
-  exact ⟨hHearing,hRecord,hAddressProtection,hChildProtection,hDirection⟩
+      hChildStatus, hChildProtection, hDirection⟩
+  exact ⟨hHearing,hRecord,hAddressProtection,hChildStatus,
+    hChildProtection,hDirection⟩
+
+
+private def s7_4aRecordCourtFacts (identity : Nat) : DVASection1CourtFacts :=
+  { courtIdentity := identity
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+private def s7_4aRecordAppearanceOrder : DVASection7_4AAppearanceOrderFacts :=
+  { protectionOrderIdentity := 10
+    complainantIdentity := 1
+    respondentIdentity := 2
+    section6HearingIdentity := 100
+    section6HearingRecordIdentity := 101
+    hearingCourtIdentity := 3
+    hearingCourtFacts := s7_4aRecordCourtFacts 3
+    evidenceAdducedAtSection6Hearing := True
+    courtSatisfiedRespondentProbablyContemplatedByExternalSection33_1 := True
+    specifiedMagistratesCourtIdentity := 4
+    specifiedMagistratesCourtFacts := s7_4aRecordCourtFacts 4
+    specifiedCourtHasJurisdiction := True
+    specifiedPlaceIdentity := some 5
+    specifiedDateIdentity := some 6
+    specifiedTimeIdentity := some 7
+    enquiryIsInConnectionWithExternalSection35 := True
+    directionIssuedUnderParagraphA := False
+    directionIdentity := none
+    appearanceOrderIssued := True }
+
+private def s7_4aRecordCertification : DVASection7_4ARecordCertificationFacts :=
+  { hearingIdentity := 100
+    recordIdentity := 101
+    route := .electronicTranscriber
+    clerkIdentity := 0
+    clerkFacts := none
+    recordRecordedElectronically := True
+    transcriberIdentity := 8
+    personWhoTranscribedIdentity := 8
+    certifiedAsTrueCopy := False
+    purportsToBeCertifiedAsTrueCopy := True }
+
+private def s7_4aRecordAddressProtection :
+    DVASection7_5AddressProtectionFacts :=
+  { omissionFacts :=
+      { protectedPerson :=
+          { protectionOrderIdentity := 10
+            protectionOrderSource := .section6
+            complainantIdentity := 1
+            protectedPersonIdentity := 1
+            role := .complainant
+            relatedPersonEvidence := none }
+        detailsIncluded := []
+        natureOfOrderTermsNecessitatesInclusion := False }
+    safetyDirectionFacts :=
+      { protectionOrderIdentity := 10
+        complainantIdentity := 1
+        protectedPersonIdentity := 1
+        courtIdentity := 3
+        courtFacts := s7_4aRecordCourtFacts 3
+        directionIssued := False
+        detailKindsProtected := []
+        endangermentTypes := []
+        directionPreventsDisclosureInEndangeringManner := False } }
+
+private def s7_4aRecordProductionFixture :
+    DVASection7_4ARecordProductionFacts :=
+  { appearanceOrderFacts := s7_4aRecordAppearanceOrder
+    certificationFacts := s7_4aRecordCertification
+    addressProtectionFacts := s7_4aRecordAddressProtection
+    protectedPersonAgeInYears := 30
+    childAddressProtectionRequired := False
+    childAddressFacts := none
+    recordProducedAsEvidenceAtEnquiry := True
+    appearanceOrderDirectionIdentity := none
+    recordProductionCompliesWithAppearanceOrderDirection := False }
+
+example : DVASection7_4ARecordProductionCompliant
+    s7_4aRecordProductionFixture := by
+  simp [DVASection7_4ARecordProductionCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection7_4ARecordCertificationQualifies,
+    DVASection7_5AddressProtectionCompliant,
+    DVASection7_5AddressOmissionCompliant,
+    DVASection7_5ProtectedPersonQualifies,
+    DVASection7_5SafetyDirectionCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1Child,s7_4aRecordProductionFixture,
+    s7_4aRecordAppearanceOrder,s7_4aRecordCertification,
+    s7_4aRecordAddressProtection,s7_4aRecordCourtFacts]
+
+example : ¬ DVASection7_4ARecordProductionCompliant
+    { s7_4aRecordProductionFixture with
+      certificationFacts :=
+        { s7_4aRecordCertification with hearingIdentity := 999 } } := by
+  simp [DVASection7_4ARecordProductionCompliant,
+    s7_4aRecordProductionFixture,s7_4aRecordCertification,
+    s7_4aRecordAppearanceOrder]
+
+example : ¬ DVASection7_4ARecordProductionCompliant
+    { s7_4aRecordProductionFixture with
+      protectedPersonAgeInYears := 12 } := by
+  simp [DVASection7_4ARecordProductionCompliant,
+    DVASection1Child,s7_4aRecordProductionFixture]
+
+example : ¬ DVASection7_4ARecordProductionCompliant
+    { s7_4aRecordProductionFixture with
+      appearanceOrderFacts :=
+        { s7_4aRecordAppearanceOrder with
+          directionIssuedUnderParagraphA := True
+          directionIdentity := some 55 }
+      appearanceOrderDirectionIdentity := some 55
+      recordProductionCompliesWithAppearanceOrderDirection := False } := by
+  simp [DVASection7_4ARecordProductionCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_4aRecordProductionFixture,s7_4aRecordAppearanceOrder,
+    s7_4aRecordCourtFacts]
+
+example : DVASection7_4ARecordProductionCompliant
+    { s7_4aRecordProductionFixture with
+      recordProducedAsEvidenceAtEnquiry := False } := by
+  simp [DVASection7_4ARecordProductionCompliant]
 
 end DomesticViolenceAct
