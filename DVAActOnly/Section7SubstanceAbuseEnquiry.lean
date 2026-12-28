@@ -269,7 +269,6 @@ def DVASection7_4ARecordProductionCompliant
           childFacts.protectionOrderIdentity =
             f.appearanceOrderFacts.protectionOrderIdentity ∧
           childFacts.facts.childAgeInYears = f.protectedPersonAgeInYears ∧
-          childFacts.facts.childAgeInYears = f.protectedPersonAgeInYears ∧
           childFacts.facts.complainantIdentity =
             f.appearanceOrderFacts.complainantIdentity ∧
           childFacts.facts.protectedPersonIdentity =
@@ -296,6 +295,7 @@ theorem dva_s7_4a_e_record_production_requires_same_hearing_record_and_s7_5
           f.childAddressFacts = some childFacts ∧
           childFacts.protectionOrderIdentity =
             f.appearanceOrderFacts.protectionOrderIdentity ∧
+          childFacts.facts.childAgeInYears = f.protectedPersonAgeInYears ∧
           childFacts.facts.complainantIdentity =
             f.appearanceOrderFacts.complainantIdentity ∧
           childFacts.facts.protectedPersonIdentity =
