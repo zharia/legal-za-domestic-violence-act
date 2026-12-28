@@ -10992,3 +10992,10 @@ Source: `source/dva-section1-director-general-s18a-s19a-consumer-link-2026-12-28
 Added `DVAActOnly/Section18BSceneAssistanceActorLink.lean` and integrated it into the Act-only core. The s 18B(2)(d) directive topic now has distinct SAPS-member and peace-officer routes, each requiring a matching DVA section 1 actor identity and qualification. The external Police Service Act and Criminal Procedure Act qualification tests remain opaque. Positive both-route and negative wrong-identity/unqualified-peace-officer regressions are included.
 
 Source: `source/dva-section1-peace-officer-saps-s18b-2d-consumer-link-2026-12-28.md`. Module commit `5d558d352d0e4cb743694c8953a5667bf59c573e`; core integration `d1a56544cf12ec6f5044692ebddf13f915ce4f3f`; exact-head full CI pending. **Not yet accepted.**
+
+
+## DVA section 1 residence → s 13(1)(a)–(b) — 29 December 2026
+
+Added `DVAActOnly/Section13ResidenceDefinitionLink.lean` and integrated it into the Act-only core. The s 13(1)(a) residence service-location alternative now requires qualifying section 1 residence evidence bound to the selected place; business, employment and study remain independent alternatives. The s 13(1)(b) shared-residence special service rule is linked to one qualifying residence and the same complainant/respondent identities. Residence evidence is conditional on the shared-residence trigger. Positive and negative identity/evidence regressions are included.
+
+Source: `source/dva-section1-residence-act-only-section13-consumer-link-2026-12-29.md`. Module commit `2c31b1f782f7debafea859198fc087f71056d208`; core integration commit `d86f7226dc30a30a32d9cd4b809f5e29d1b59f6f`; exact-head full CI pending. **Not yet accepted.**
