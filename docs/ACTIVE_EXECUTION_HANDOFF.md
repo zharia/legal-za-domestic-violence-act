@@ -120,6 +120,12 @@ Source: `source/dva-section7-shared-residence-housing-payments-2026-12-28.md`. E
 
 `DVASection1ComplainantPersonIdentity` distinguishes the actual complainant from the primary complainant supporting the child-in-care route. `DVASection4OnBehalfComplainantDefinitionLinked` now composes the DVA s 1 complainant predicate with s 4(3) applicant/consent requirements and binds the actual complainant identity; the child-in-care application is bound to the child's identity. Exact-head full CI [52338145063](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338145063) passed at `085c3c1588e3a527db8d924cd252c17978df3dd7`. Source: `source/dva-section1-complainant-section4-3-identity-link-2026-12-28.md`.
 
+
+
+## Current A5 work — complainant → s 4(1)(a)
+
+Added `DVASection4DirectApplicationPermitted`: a direct protection-order applicant must qualify as a DVA-defined complainant, the applicant identity must match the actual complainant (child identity for the child-in-care extension), and the application must be ex parte and satisfy the statutory prescribed-form/manner condition. Form/manner contents remain opaque. Source: `source/dva-section4-1-a-complainant-application-2026-12-28.md`. Code head `7cd57aee3f1e6f301b8707c7f9c60a1130197531`; exact-head full CI [52338541562](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338541562) pending. Do not mark accepted until the executable model inventory passes.
+
 ## Execution priority
 
 Continue the DVA-only source-first definition-to-operative-use audit (A5) in enacted order. The 52-term matrix remains partial. Reconcile each definition with its actual DVA consumers and identity joins; do not treat an indirect module import as closure. Continue formalising remaining operative DVA provisions with positive, negative and boundary regressions.
