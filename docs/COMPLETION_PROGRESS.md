@@ -6564,7 +6564,7 @@ The model now requires any actual amendment or withdrawal event to follow the or
 
 ## Section 18A(4) change-kind refinement (25 December 2026)
 
-The change-event model now distinguishes the two statutory alternatives with a dedicated `Section18AChangeKind` inductive type (`amendment` or `withdrawal`) rather than an uninformative Boolean. Both routes have positive examples and share the same like-manner procedure checks. Exact-head full CI [52337458977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52337458977) passed at code head `befcc5b9523620a38f61ff8f868eb340129ec4bd`. **Accepted.**
+The change-event model now distinguishes the two statutory alternatives with a dedicated `Section18AChangeKind` inductive type (`amendment` or `withdrawal`) rather than an uninformative Boolean. Both routes have positive examples and share the same like-manner procedure checks. Exact-head full CI [52338297511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338297511) passed at code head `befcc5b9523620a38f61ff8f868eb340129ec4bd`. **Accepted.**
 
 ## Section 18A(3) — R.3282 disciplinary implementation link (25 December 2026)
 
@@ -10746,7 +10746,7 @@ The current s 18(2) model now distinguishes the statutory conditions without inv
 
 The regression suite includes positive complete coverage, omitted required DPP, incomplete required-set evidence, and a negative case where DPP consultation occurs after policy determination. The earlier broad/narrow authorisation question under s 18(1) remains separate (U-096).
 
-Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head full CI [52337458977](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52337458977) passed at `ef98b0d44fe3f4c48301949d76dda20a63fc60cb`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
+Source: `source/dva-section18-2-dpp-consultation-coverage-2026-12-28.md`. Exact-head full CI [52338297511](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338297511) passed at `ef98b0d44fe3f4c48301949d76dda20a63fc60cb`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
 
 
 ## DVA section 1 “complainant” → section 4(3) on-behalf application identity — 28 December 2026
