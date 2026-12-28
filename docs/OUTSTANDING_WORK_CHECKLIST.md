@@ -4388,3 +4388,14 @@ Initial CI [52345222099](https://github.com/zharia/legal-za-domestic-violence-ac
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
 Initial CI [52346307945](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52346307945) caught an omitted actor-identity unfold and invalid capture-kind constructor in regressions; corrected in code head `f735b76957758c5257c031ade8d130a25d7efdc0`; exact-head CI [52346573409](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52346573409) passed, including executable model inventory. Source: `source/dva-section5-3-c-interim-order-capture-notification-link-2026-12-28.md`.
+
+
+## DVA section 5(4)(b)–(c) no-order return capture — verification pending
+
+- [x] Bind notification to the DVA complainant from the s 4 application.
+- [x] Require no-interim-order trigger, notification of non-issue and return date.
+- [x] Bind return-of-service capture to the same qualified clerk.
+- [x] Add positive and negative complainant-identity regression.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Corrected code head `b400b34ff9078f49e25949da97d1f9fefb18d32d`; CI queued. Source: `source/dva-section5-4-b-c-no-interim-order-return-capture-2026-12-28.md`.
