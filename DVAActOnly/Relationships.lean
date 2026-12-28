@@ -266,7 +266,7 @@ evidence proposition; no external parental-responsibility law is imported. -/
 structure DVASection1ParentChildRelationshipEvidence where
   relationshipFacts : DVASection1DomesticRelationshipEvidence
   childIdentity : Nat
-  childAgeAtRelevantRelationship : Nat
+  childAgeInYears : Nat
   complainantChildIdentity : Nat
   respondentChildIdentity : Nat
   complainantIsParentOrHadParentalResponsibilityForChild : Prop
@@ -276,7 +276,7 @@ def DVASection1ParentChildDomesticRelationshipQualifies
     (f : DVASection1ParentChildRelationshipEvidence) : Prop :=
   f.relationshipFacts.route = .parentOrParentalResponsibility ∧
   DVASection1DomesticRelationshipEstablished f.relationshipFacts ∧
-  DVASection1Child f.childAgeAtRelevantRelationship ∧
+  DVASection1Child f.childAgeInYears ∧
   f.complainantChildIdentity = f.childIdentity ∧
   f.respondentChildIdentity = f.childIdentity ∧
   f.complainantIsParentOrHadParentalResponsibilityForChild ∧
@@ -285,7 +285,7 @@ def DVASection1ParentChildDomesticRelationshipQualifies
 theorem dva_s1_parent_child_relationship_requires_DVA_child_and_same_child
     (f : DVASection1ParentChildRelationshipEvidence)
     (h : DVASection1ParentChildDomesticRelationshipQualifies f) :
-    DVASection1Child f.childAgeAtRelevantRelationship ∧
+    DVASection1Child f.childAgeInYears ∧
     f.complainantChildIdentity = f.childIdentity ∧
     f.respondentChildIdentity = f.childIdentity :=
   ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2.1⟩
@@ -310,7 +310,7 @@ example : DVASection1ParentChildDomesticRelationshipQualifies
         closeRelationshipAssessment := none
         sharedOrFormerlySharedResidence := False }
       childIdentity := 3
-      childAgeAtRelevantRelationship := 12
+      childAgeInYears := 12
       complainantChildIdentity := 3
       respondentChildIdentity := 3
       complainantIsParentOrHadParentalResponsibilityForChild := True
@@ -331,7 +331,7 @@ example : ¬ DVASection1ParentChildDomesticRelationshipQualifies
         closeRelationshipAssessment := none
         sharedOrFormerlySharedResidence := False }
       childIdentity := 3
-      childAgeAtRelevantRelationship := 12
+      childAgeInYears := 12
       complainantChildIdentity := 3
       respondentChildIdentity := 4
       complainantIsParentOrHadParentalResponsibilityForChild := True
@@ -352,7 +352,7 @@ example : ¬ DVASection1ParentChildDomesticRelationshipQualifies
         closeRelationshipAssessment := none
         sharedOrFormerlySharedResidence := False }
       childIdentity := 3
-      childAgeAtRelevantRelationship := 18
+      childAgeInYears := 18
       complainantChildIdentity := 3
       respondentChildIdentity := 3
       complainantIsParentOrHadParentalResponsibilityForChild := True
@@ -373,7 +373,7 @@ example : ¬ DVASection1ParentChildDomesticRelationshipQualifies
         closeRelationshipAssessment := none
         sharedOrFormerlySharedResidence := False }
       childIdentity := 3
-      childAgeAtRelevantRelationship := 12
+      childAgeInYears := 12
       complainantChildIdentity := 3
       respondentChildIdentity := 3
       complainantIsParentOrHadParentalResponsibilityForChild := True
