@@ -25,4 +25,4 @@ The prescribed form/manner and capture manner/format remain opaque. No delegated
 
 ## Verification
 
-Code commits: `93577aae7feb5d65f0cb93ae0db2d812c73162cb` (initial link) and `b400b34ff9078f49e25949da97d1f9fefb18d32d` (explicit conjunction elimination). Exact-head full CI is queued/pending; acceptance is withheld until full Lean build and executable model inventory pass.
+Code commits: `93577aae7feb5d65f0cb93ae0db2d812c73162cb` (initial link) and `b400b34ff9078f49e25949da97d1f9fefb18d32d` (explicit conjunction elimination). Initial CI [52347067480](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52347067480) built Lean but executable inventory exposed an omitted unfolding of the DVA complainant identity function in the two fixtures. Both fixture simplifier sets now explicitly unfold `DVASection1ComplainantPersonIdentity`. Corrected code head: `35c37e32718ba83c14a606b8876357cec8183d12`. Exact-head full CI pending; acceptance remains withheld.
