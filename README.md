@@ -20,7 +20,7 @@ Added `DVAActOnly/Section5BProviderRegisterAndCosts.lean` and integrated it into
 
 The internal cross-references to s 5B(6)(a) and s 5B(7) are preserved as printed. Detailed audit: [section 5B(8)–(10) provider register, tariffs and costs](source/dva-section5b8-10-provider-register-tariffs-costs-2026-12-28.md).
 
-**Verification:** the standalone module and regressions passed exact-head full CI [52281871483](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281871483); the core integration passed exact-head full CI [52281924997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281924997), including the executable model inventory.
+**Verification:** the initial standalone module and core integration passed exact-head full CI [52281871483](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281871483) and [52281924997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281924997). Additional change-notification, all-courts availability and cost-inquiry regressions have since been added; the expanded exact-head CI run is pending.
 
 ### Latest execution increment — section 15 costs (28 December 2026)
 
