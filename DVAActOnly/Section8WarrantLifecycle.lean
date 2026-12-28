@@ -123,12 +123,16 @@ structure DVASection8FurtherWarrantFacts where
   complainantIdentity : Nat
   respondentIdentity : Nat
   clerkIdentity : Nat
+  clerkCourtIdentity : Nat
   clerkFacts : DVASection1ClerkOfCourtFacts
   clerkAttachedToProtectionOrderCourt : Prop
   complainantFiledAffidavit : Prop
   affidavitInPrescribedForm : Prop
   affidavitStatesFurtherWarrantRequiredForProtection : Prop
   existingWarrantIdentity : Nat
+  existingWarrantProtectionOrderIdentity : Nat
+  existingWarrantComplainantIdentity : Nat
+  existingWarrantRespondentIdentity : Nat
   existingWarrantStatus : DVASection8ExistingWarrantStatus
   furtherWarrantIdentity : Nat
   furtherWarrantRecipientIdentity : Nat
@@ -141,9 +145,13 @@ def DVASection8FurtherWarrantCompliant
   f.complainantFiledAffidavit →
     (f.clerkFacts.personIdentity = f.clerkIdentity ∧
       DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkCourtIdentity = f.protectionOrderCourtIdentity ∧
       f.clerkAttachedToProtectionOrderCourt ∧
       f.affidavitInPrescribedForm ∧
       f.affidavitStatesFurtherWarrantRequiredForProtection ∧
+      f.existingWarrantProtectionOrderIdentity = f.protectionOrderIdentity ∧
+      f.existingWarrantComplainantIdentity = f.complainantIdentity ∧
+      f.existingWarrantRespondentIdentity = f.respondentIdentity ∧
       f.furtherWarrantIdentity ≠ f.existingWarrantIdentity ∧
       f.furtherWarrantRecipientIdentity = f.complainantIdentity ∧
       f.furtherWarrantRespondentIdentity = f.respondentIdentity ∧
@@ -160,7 +168,7 @@ theorem dva_s8_3_affidavit_triggers_further_warrant_for_same_parties
       f.furtherWarrantProtectionOrderIdentity = f.protectionOrderIdentity ∧
       f.furtherWarrantIssued := by
   rcases h hAffidavit with
-    ⟨_, _, _, _, _, hDifferent, hRecipient, hRespondent, hOrder, hIssued⟩
+    ⟨_, _, _, _, _, _, _, _, hDifferent, hRecipient, hRespondent, hOrder, hIssued⟩
   exact ⟨hDifferent,hRecipient,hRespondent,hOrder,hIssued⟩
 
 private def s8CourtFacts : DVASection1CourtFacts :=
@@ -236,12 +244,16 @@ private def s8FurtherWarrant : DVASection8FurtherWarrantFacts :=
     complainantIdentity := 2
     respondentIdentity := 3
     clerkIdentity := 30
+    clerkCourtIdentity := 1
     clerkFacts := s8ClerkFacts
     clerkAttachedToProtectionOrderCourt := True
     complainantFiledAffidavit := True
     affidavitInPrescribedForm := True
     affidavitStatesFurtherWarrantRequiredForProtection := True
     existingWarrantIdentity := 20
+    existingWarrantProtectionOrderIdentity := 10
+    existingWarrantComplainantIdentity := 2
+    existingWarrantRespondentIdentity := 3
     existingWarrantStatus := .lostOrDestroyed
     furtherWarrantIdentity := 21
     furtherWarrantRecipientIdentity := 2
