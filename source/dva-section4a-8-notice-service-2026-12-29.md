@@ -22,4 +22,4 @@ Where an Annexure is present, it must be attached to the notice and must not be 
 
 No prescribed manner, Annexure field schema, regulation, external statute or National Instruction is imported.
 
-Integration head: `5dc3263c8bc0a9ce508d4be6a01ce55cdecc60e0`. Exact-head full CI pending; this increment is not yet accepted.
+The first inventory attempt exposed a missing proof-introducing `by` in the electronic-contact projection; corrected. Exact-head full CI [52410339226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410339226) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at corrected integrated code head `0ef21d6494b0c4eef9a4e031c02360f20a34ccab`. Accepted.
