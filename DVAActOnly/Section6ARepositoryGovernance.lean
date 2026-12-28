@@ -1,4 +1,5 @@
 import DVAActOnly.DirectorGeneral
+import DVAActOnly.IntegratedElectronicRepository
 
 namespace DomesticViolenceAct
 
@@ -39,6 +40,23 @@ def DVASection6ARepositoryDutySatisfied
     (f : DVASection6ARepositoryDutyFacts) : Prop :=
   f.directorGeneralOffice = dvaSection1DirectorGeneralOffice ∧
   f.developed ∧ f.established ∧ f.maintained
+
+/-- The section 1 repository definition and the s 6A(1) duty refer to
+the same repository. Its DVA-defined purpose and s 6A establishment
+qualification are preserved; the establishment facts are logically aligned. -/
+def DVASection6ARepositoryDefinitionLinkQualifies
+    (definitionFacts : DVASection1IntegratedElectronicRepositoryFacts)
+    (dutyFacts : DVASection6ARepositoryDutyFacts) : Prop :=
+  DVASection1IntegratedElectronicRepositoryQualifies definitionFacts ∧
+  definitionFacts.repositoryIdentity = dutyFacts.repositoryIdentity ∧
+  (definitionFacts.establishedInTermsOfDVASection6A ↔ dutyFacts.established)
+
+theorem dva_s6a_repository_definition_link_requires_same_repository
+    (definitionFacts : DVASection1IntegratedElectronicRepositoryFacts)
+    (dutyFacts : DVASection6ARepositoryDutyFacts)
+    (h : DVASection6ARepositoryDefinitionLinkQualifies definitionFacts dutyFacts) :
+    definitionFacts.repositoryIdentity = dutyFacts.repositoryIdentity :=
+  h.2.1
 
 theorem dva_s6a1_repository_requires_development_establishment_and_maintenance
     (f : DVASection6ARepositoryDutyFacts)
@@ -134,6 +152,7 @@ def DVASection6ADirectivesCompliant
   f.directivesIssuedAsRequiredBySection6A3
 
 structure DVASection6AImplementationFacts where
+  repositoryDefinitionFacts : DVASection1IntegratedElectronicRepositoryFacts
   repositoryDuty : DVASection6ARepositoryDutyFacts
   administratorAppointment : DVASection6AAdministratorAppointmentFacts
   administratorDuties : DVASection6AAdministratorDutyFacts
@@ -149,6 +168,8 @@ def DVASection6AImplementationCompliant
   match status with
   | .notOperative => True
   | .operative =>
+      DVASection6ARepositoryDefinitionLinkQualifies
+        f.repositoryDefinitionFacts f.repositoryDuty ∧
       DVASection6ARepositoryDutySatisfied f.repositoryDuty ∧
       DVASection6AAdministratorAppointmentCompliant f.administratorAppointment ∧
       DVASection6AAdministratorDutiesCompliant f.administratorDuties ∧
@@ -167,20 +188,20 @@ theorem dva_s6a_operative_requires_repository_duty
     (f : DVASection6AImplementationFacts)
     (h : DVASection6AImplementationCompliant .operative f) :
     DVASection6ARepositoryDutySatisfied f.repositoryDuty :=
-  h.1
+  h.2.1
 
 theorem dva_s6a_operative_requires_administrator_appointment
     (f : DVASection6AImplementationFacts)
     (h : DVASection6AImplementationCompliant .operative f) :
     DVASection6AAdministratorAppointmentCompliant f.administratorAppointment :=
-  h.2.1
+  h.2.2.1
 
 theorem dva_s6a_operative_binds_administrator_duties_to_appointed_person
     (f : DVASection6AImplementationFacts)
     (h : DVASection6AImplementationCompliant .operative f) :
     f.administratorDuties.administratorIdentity =
       f.administratorAppointment.administratorIdentity :=
-  h.2.2.2.2.1
+  h.2.2.2.2.2.2.1
 
 theorem dva_s6a_operative_binds_consultation_to_appointed_administrator
     (f : DVASection6AImplementationFacts)
@@ -193,10 +214,14 @@ theorem dva_s6a_operative_requires_consultation_and_directive_issuance
     (f : DVASection6AImplementationFacts)
     (h : DVASection6AImplementationCompliant .operative f) :
     DVASection6ADirectivesCompliant f.directiveIssuance :=
-  h.2.2.2.1
+  h.2.2.2.2.1
 
 private def s6aFixture : DVASection6AImplementationFacts :=
-  { repositoryDuty :=
+  { repositoryDefinitionFacts :=
+      { repositoryIdentity := 1
+        establishedInTermsOfDVASection6A := True
+        establishedForDomesticViolenceProtectionOrders := True }
+    repositoryDuty :=
       { directorGeneralOffice := dvaSection1DirectorGeneralOffice
         repositoryIdentity := 1
         developed := True
