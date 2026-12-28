@@ -358,4 +358,155 @@ example : ¬ DVASection6FinalOrderEffectLifecycleCompliant
     s6FinalOrderEffectLifecycleFixture,
     s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
 
+
+/-!
+# DVA sections 6(1A)(b) and 6(2)(b): further evidence enters the record
+
+Where further affidavits or oral evidence are directed and adduced under
+these routes, the DVA requires that evidence to form part of the record of
+the proceedings. This link preserves the separate s 6(1) route, which does
+not carry this additional further-evidence record condition.
+-/
+
+inductive DVASection6HearingEvidenceRoute
+  | notApplicableUnderSection6_1
+  | respondentAbsentUnderSection6_1A
+  | respondentAppearsAndOpposesUnderSection6_2
+  deriving DecidableEq, Repr
+
+structure DVASection6HearingEvidenceRecordLinkFacts where
+  orderFacts : DVASection6FinalProtectionOrderFacts
+  evidenceRoute : DVASection6HearingEvidenceRoute
+  respondentIdentity : Nat
+  evidenceRespondentIdentity : Nat
+  furtherEvidenceDirected : Prop
+  furtherEvidenceAdduced : Prop
+  furtherEvidenceConsidered : Prop
+  furtherEvidenceFormsPartOfProceedingsRecord : Prop
+
+def DVASection6HearingEvidenceRouteMatchesOrder
+    (f : DVASection6HearingEvidenceRecordLinkFacts) : Prop :=
+  match f.orderFacts.route with
+  | .respondentAbsentAfterSection5_3 =>
+      f.evidenceRoute = .notApplicableUnderSection6_1
+  | .respondentAbsentAfterSection5_4 =>
+      f.evidenceRoute = .respondentAbsentUnderSection6_1A
+  | .respondentAppearsAndOpposes =>
+      f.evidenceRoute = .respondentAppearsAndOpposesUnderSection6_2
+
+def DVASection6HearingEvidenceRecordLinked
+    (f : DVASection6HearingEvidenceRecordLinkFacts) : Prop :=
+  DVASection6FinalProtectionOrderDutyApplies f.orderFacts ∧
+  DVASection6HearingEvidenceRouteMatchesOrder f ∧
+  f.respondentIdentity =
+    f.orderFacts.respondentDomesticViolenceEvidenceLink.respondentFacts.respondentIdentity ∧
+  match f.evidenceRoute with
+  | .notApplicableUnderSection6_1 => True
+  | .respondentAbsentUnderSection6_1A
+  | .respondentAppearsAndOpposesUnderSection6_2 =>
+      (furtherEvidenceAdduced := f.furtherEvidenceAdduced) →
+        (f.furtherEvidenceDirected ∧
+          f.furtherEvidenceConsidered ∧
+          f.furtherEvidenceFormsPartOfProceedingsRecord)
+
+theorem dva_s6_1a_2b_further_evidence_adduced_must_be_considered_and_recorded
+    (f : DVASection6HearingEvidenceRecordLinkFacts)
+    (h : DVASection6HearingEvidenceRecordLinked f)
+    (hAdduced : f.furtherEvidenceAdduced) :
+    f.furtherEvidenceDirected ∧
+    f.furtherEvidenceConsidered ∧
+    f.furtherEvidenceFormsPartOfProceedingsRecord := by
+  rcases h with ⟨_,hRoute,_,hEvidence⟩
+  cases f.evidenceRoute with
+  | notApplicableUnderSection6_1 =>
+      simp [DVASection6HearingEvidenceRouteMatchesOrder] at hRoute
+  | respondentAbsentUnderSection6_1A =>
+      exact hEvidence hAdduced
+  | respondentAppearsAndOpposesUnderSection6_2 =>
+      exact hEvidence hAdduced
+
+private def s6EvidenceRecordOrderFacts :
+    DVASection6FinalProtectionOrderFacts :=
+  { route := .respondentAbsentAfterSection5_4
+    applicationComplainantIdentity := 20
+    applicationRespondentIdentity := 10
+    respondentDomesticViolenceEvidenceLink := s5s6RespondentDomesticViolenceLink
+    properServiceEffected := True
+    applicationContainsPrimaFacieEvidenceOfDomesticViolence := False
+    previousEvidenceUnderSection5_1Considered := True
+    furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
+    hearingCompleted := True
+    courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
+    finalProtectionOrderIssued := True }
+
+private def s6EvidenceRecordFixture :
+    DVASection6HearingEvidenceRecordLinkFacts :=
+  { orderFacts := s6EvidenceRecordOrderFacts
+    evidenceRoute := .respondentAbsentUnderSection6_1A
+    respondentIdentity := 10
+    evidenceRespondentIdentity := 10
+    furtherEvidenceDirected := True
+    furtherEvidenceAdduced := True
+    furtherEvidenceConsidered := True
+    furtherEvidenceFormsPartOfProceedingsRecord := True }
+
+example : DVASection6HearingEvidenceRecordLinked
+    s6EvidenceRecordFixture := by
+  simp [DVASection6HearingEvidenceRecordLinked,
+    DVASection6HearingEvidenceRouteMatchesOrder,
+    DVASection6FinalProtectionOrderDutyApplies,
+    s6EvidenceRecordFixture,s6EvidenceRecordOrderFacts,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : ¬ DVASection6HearingEvidenceRecordLinked
+    { s6EvidenceRecordFixture with
+      furtherEvidenceFormsPartOfProceedingsRecord := False } := by
+  simp [DVASection6HearingEvidenceRecordLinked,
+    DVASection6HearingEvidenceRouteMatchesOrder,
+    DVASection6FinalProtectionOrderDutyApplies,
+    s6EvidenceRecordFixture,s6EvidenceRecordOrderFacts,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+example : ¬ DVASection6HearingEvidenceRecordLinked
+    { s6EvidenceRecordFixture with
+      respondentIdentity := 11 } := by
+  simp [DVASection6HearingEvidenceRecordLinked,
+    DVASection6HearingEvidenceRouteMatchesOrder,
+    DVASection6FinalProtectionOrderDutyApplies,
+    s6EvidenceRecordFixture,s6EvidenceRecordOrderFacts,
+    s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
 end DomesticViolenceAct
