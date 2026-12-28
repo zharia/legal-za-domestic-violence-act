@@ -1,0 +1,472 @@
+import DVAActOnly.Court
+import DVAActOnly.ClerkOfCourt
+import DVAActOnly.Relationships
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA section 8(4)–(6): breach response, harm assessment and notice
+
+This module models the police-member decision sequence and its statutory
+evidentiary/notification consequences. The section 17(1)(a) offence and
+prescribed forms remain opaque DVA cross-references.
+-/
+
+inductive DVASection8ContravenedTermKind
+  | prohibition
+  | condition
+  | obligation
+  | order
+  deriving DecidableEq, Repr
+
+structure DVASection8BreachAffidavitFacts where
+  protectionOrderIdentity : Nat
+  complainantIdentity : Nat
+  respondentIdentity : Nat
+  affidavitInPrescribedForm : Prop
+  affidavitStatesRespondentContravenedProtectionOrderTerm : Prop
+  contravenedTermKind : DVASection8ContravenedTermKind
+  contravenedTermIdentity : Nat
+
+/-- Section 8(4)(a): the complainant hands the warrant and prescribed-form
+breach affidavit to a member of the South African Police Service. -/
+structure DVASection8WarrantHandoverFacts where
+  protectionOrderIdentity : Nat
+  warrantIdentity : Nat
+  complainantIdentity : Nat
+  respondentIdentity : Nat
+  warrantHandedToSAPSMember : Prop
+  memberIdentity : Nat
+  memberIsSAPSMember : Prop
+  affidavitHandedToMember : Prop
+  affidavitFacts : DVASection8BreachAffidavitFacts
+
+def DVASection8WarrantHandoverCompliant
+    (f : DVASection8WarrantHandoverFacts) : Prop :=
+  f.warrantHandedToSAPSMember →
+    (f.memberIsSAPSMember ∧
+      f.affidavitHandedToMember ∧
+      f.affidavitFacts.protectionOrderIdentity = f.protectionOrderIdentity ∧
+      f.affidavitFacts.complainantIdentity = f.complainantIdentity ∧
+      f.affidavitFacts.respondentIdentity = f.respondentIdentity ∧
+      f.affidavitFacts.affidavitInPrescribedForm ∧
+      f.affidavitFacts.affidavitStatesRespondentContravenedProtectionOrderTerm)
+
+/-- The person whose safety, health, wellbeing or property is assessed under
+s 8(5)(a), or whose prior harm is assessed under s 8(5)(d), is the
+complainant or a DVA-defined related person. -/
+inductive DVASection8HarmSubjectRole
+  | complainant
+  | relatedPerson
+  deriving DecidableEq, Repr
+
+structure DVASection8HarmSubjectFacts where
+  complainantIdentity : Nat
+  subjectIdentity : Nat
+  role : DVASection8HarmSubjectRole
+  relatedPersonEvidence : Option DVASection1RelatedPersonEvidence
+
+def DVASection8HarmSubjectQualifies
+    (f : DVASection8HarmSubjectFacts) : Prop :=
+  match f.role with
+  | .complainant =>
+      f.subjectIdentity = f.complainantIdentity
+  | .relatedPerson =>
+      ∃ relatedFacts,
+        f.relatedPersonEvidence = some relatedFacts ∧
+        relatedFacts.complainantIdentity = f.complainantIdentity ∧
+        relatedFacts.relatedPersonIdentity = f.subjectIdentity ∧
+        DVASection1RelatedPersonEstablished relatedFacts
+
+/-- Section 8(5): all four statutory factors must be taken into account.
+The risk and prior-harm subjects are independently linked to the complainant
+or a DVA-defined related person. -/
+structure DVASection8HarmAssessmentFacts where
+  memberIdentity : Nat
+  complainantIdentity : Nat
+  allegedBreachIdentity : Nat
+  riskSubject : DVASection8HarmSubjectFacts
+  riskToSafetyHealthWellbeingOrPropertyDamageConsidered : Prop
+  seriousnessOfAllegedBreachConsidered : Prop
+  lengthOfTimeSinceAllegedBreachConsidered : Prop
+  priorHarmSubject : DVASection8HarmSubjectFacts
+  natureAndExtentOfPriorHarmConsidered : Prop
+
+def DVASection8HarmAssessmentComplete
+    (f : DVASection8HarmAssessmentFacts) : Prop :=
+  f.riskSubject.complainantIdentity = f.complainantIdentity ∧
+    DVASection8HarmSubjectQualifies f.riskSubject ∧
+    f.riskToSafetyHealthWellbeingOrPropertyDamageConsidered ∧
+    f.seriousnessOfAllegedBreachConsidered ∧
+    f.lengthOfTimeSinceAllegedBreachConsidered ∧
+    f.priorHarmSubject.complainantIdentity = f.complainantIdentity ∧
+    DVASection8HarmSubjectQualifies f.priorHarmSubject ∧
+    f.natureAndExtentOfPriorHarmConsidered
+
+/-- Section 8(4)(c)–(d): a written notice must carry the prescribed
+respondent and appearance particulars, the s 17(1)(a) charge, the member's
+signed certificate, and the immediate duplicate-original forwarding
+route. Production of that duplicate has its statutory prima facie effect. -/
+structure DVASection8NoticeFacts where
+  noticeIdentity : Nat
+  noticeIssued : Prop
+  memberIdentity : Nat
+  respondentIdentity : Nat
+  respondentNameSpecified : Prop
+  respondentResidentialAddressSpecified : Prop
+  respondentWorkAddressSpecified : Prop
+  respondentOccupationOrStatusSpecified : Prop
+  courtIdentity : Nat
+  courtFacts : DVASection1CourtFacts
+  appearanceDateIdentity : Option Nat
+  appearanceTimeIdentity : Option Nat
+  chargeIsSection17_1_aOffence : Prop
+  noticeIsWritten : Prop
+  noticeInPrescribedForm : Prop
+  noticeHandedImmediately : Prop
+  certificateSignedByMember : Prop
+  certificateMemberIdentity : Nat
+  certificateStatesOriginalHandedToRespondent : Prop
+  certificateStatesImportExplainedToRespondent : Prop
+  originalNoticeHandedToRespondent : Prop
+  importExplainedToRespondent : Prop
+  clerkIdentity : Nat
+  clerkFacts : DVASection1ClerkOfCourtFacts
+  clerkCourtIdentity : Nat
+  duplicateOriginalIdentity : Nat
+  duplicateRefersToNoticeIdentity : Nat
+  duplicateOriginalForwardedToClerkImmediately : Prop
+  duplicateOriginalProducedInCourt : Prop
+  duplicateOriginalProductionIsPrimaFacieProofOriginalHandedToRespondent : Prop
+
+def DVASection8NoticeCompliant
+    (f : DVASection8NoticeFacts) : Prop :=
+  f.noticeIssued →
+    (f.respondentNameSpecified ∧
+      f.respondentResidentialAddressSpecified ∧
+      f.respondentWorkAddressSpecified ∧
+      f.respondentOccupationOrStatusSpecified ∧
+      f.courtFacts.courtIdentity = f.courtIdentity ∧
+      DVASection1CourtQualifies f.courtFacts ∧
+      f.appearanceDateIdentity.isSome ∧
+      f.appearanceTimeIdentity.isSome ∧
+      f.chargeIsSection17_1_aOffence ∧
+      f.noticeIsWritten ∧
+      f.noticeInPrescribedForm ∧
+      f.noticeHandedImmediately ∧
+      f.certificateSignedByMember ∧
+      f.certificateMemberIdentity = f.memberIdentity ∧
+      f.certificateStatesOriginalHandedToRespondent ∧
+      f.certificateStatesImportExplainedToRespondent ∧
+      f.originalNoticeHandedToRespondent ∧
+      f.importExplainedToRespondent ∧
+      f.clerkFacts.personIdentity = f.clerkIdentity ∧
+      DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
+      f.clerkCourtIdentity = f.courtIdentity ∧
+      f.duplicateRefersToNoticeIdentity = f.noticeIdentity ∧
+      f.duplicateOriginalForwardedToClerkImmediately ∧
+      (f.duplicateOriginalProducedInCourt →
+        f.duplicateOriginalProductionIsPrimaFacieProofOriginalHandedToRespondent))
+
+/-- Section 8(6): when a warrant is handed to a member, the member must
+inform the complainant of the simultaneous-charge right if applicable and
+explain how to lay that charge. -/
+structure DVASection8ComplainantChargeRightsFacts where
+  memberIdentity : Nat
+  complainantIdentity : Nat
+  simultaneousChargeApplicable : Prop
+  memberInformedComplainantOfSimultaneousChargeRight : Prop
+  memberExplainedHowToLaySimultaneousCharge : Prop
+
+def DVASection8ComplainantChargeRightsCompliant
+    (f : DVASection8ComplainantChargeRightsFacts) : Prop :=
+  f.simultaneousChargeApplicable →
+    (f.memberInformedComplainantOfSimultaneousChargeRight ∧
+      f.memberExplainedHowToLaySimultaneousCharge)
+
+/-- Sections 8(4)(b)–(c): the member's harm assessment determines the
+mandatory immediate-arrest or immediate-notice branch. The two grounds
+states are mutually exclusive and exhaustive. -/
+structure DVASection8BreachResponseFacts where
+  handoverFacts : DVASection8WarrantHandoverFacts
+  harmAssessmentFacts : DVASection8HarmAssessmentFacts
+  reasonableGroundsToSuspectHarm : Prop
+  insufficientGroundsForArrest : Prop
+  immediateArrestOccurred : Prop
+  arrestedRespondentIdentity : Nat
+  arrestIsForSection17_1_aOffence : Prop
+  noticeFacts : DVASection8NoticeFacts
+  chargeRightsFacts : DVASection8ComplainantChargeRightsFacts
+
+def DVASection8BreachResponseCompliant
+    (f : DVASection8BreachResponseFacts) : Prop :=
+  f.handoverFacts.warrantHandedToSAPSMember →
+    (DVASection8WarrantHandoverCompliant f.handoverFacts ∧
+      DVASection8HarmAssessmentComplete f.harmAssessmentFacts ∧
+      f.harmAssessmentFacts.memberIdentity = f.handoverFacts.memberIdentity ∧
+      f.harmAssessmentFacts.complainantIdentity = f.handoverFacts.complainantIdentity ∧
+      f.harmAssessmentFacts.allegedBreachIdentity =
+        f.handoverFacts.affidavitFacts.contravenedTermIdentity ∧
+      (f.reasonableGroundsToSuspectHarm ↔
+        ¬ f.insufficientGroundsForArrest) ∧
+      (f.reasonableGroundsToSuspectHarm →
+        (f.immediateArrestOccurred ∧
+          f.arrestedRespondentIdentity =
+            f.handoverFacts.respondentIdentity ∧
+          f.arrestIsForSection17_1_aOffence)) ∧
+      (f.insufficientGroundsForArrest →
+        (f.noticeFacts.noticeIssued ∧
+          DVASection8NoticeCompliant f.noticeFacts ∧
+          f.noticeFacts.memberIdentity = f.handoverFacts.memberIdentity ∧
+          f.noticeFacts.respondentIdentity =
+            f.handoverFacts.respondentIdentity)) ∧
+      f.chargeRightsFacts.memberIdentity = f.handoverFacts.memberIdentity ∧
+      f.chargeRightsFacts.complainantIdentity =
+        f.handoverFacts.complainantIdentity ∧
+      DVASection8ComplainantChargeRightsCompliant f.chargeRightsFacts)
+
+theorem dva_s8_5_requires_all_four_harm_factors_to_be_considered
+    (f : DVASection8HarmAssessmentFacts)
+    (h : DVASection8HarmAssessmentComplete f) :
+    f.riskToSafetyHealthWellbeingOrPropertyDamageConsidered ∧
+      f.seriousnessOfAllegedBreachConsidered ∧
+      f.lengthOfTimeSinceAllegedBreachConsidered ∧
+      f.natureAndExtentOfPriorHarmConsidered := by
+  rcases h with ⟨_, _, hRisk, hSeriousness, hTime, _, _, hPrior⟩
+  exact ⟨hRisk,hSeriousness,hTime,hPrior⟩
+
+theorem dva_s8_4_b_reasonable_grounds_require_immediate_arrest
+    (f : DVASection8BreachResponseFacts)
+    (h : DVASection8BreachResponseCompliant f)
+    (hHandover : f.handoverFacts.warrantHandedToSAPSMember)
+    (hGrounds : f.reasonableGroundsToSuspectHarm) :
+    f.immediateArrestOccurred ∧
+      f.arrestedRespondentIdentity = f.handoverFacts.respondentIdentity ∧
+      f.arrestIsForSection17_1_aOffence := by
+  rcases h hHandover with
+    ⟨_, _, _, _, _, _, hArrest, _, _, _, _⟩
+  exact hArrest hGrounds
+
+theorem dva_s8_4_c_insufficient_grounds_require_immediate_notice
+    (f : DVASection8BreachResponseFacts)
+    (h : DVASection8BreachResponseCompliant f)
+    (hHandover : f.handoverFacts.warrantHandedToSAPSMember)
+    (hInsufficient : f.insufficientGroundsForArrest) :
+    f.noticeFacts.noticeIssued ∧
+      DVASection8NoticeCompliant f.noticeFacts ∧
+      f.noticeFacts.memberIdentity = f.handoverFacts.memberIdentity ∧
+      f.noticeFacts.respondentIdentity =
+        f.handoverFacts.respondentIdentity := by
+  rcases h hHandover with
+    ⟨_, _, _, _, _, _, _, hNotice, _, _⟩
+  exact hNotice hInsufficient
+
+theorem dva_s8_6_warrant_handover_triggers_charge_rights_explanation
+    (f : DVASection8BreachResponseFacts)
+    (h : DVASection8BreachResponseCompliant f)
+    (hHandover : f.handoverFacts.warrantHandedToSAPSMember)
+    (hApplicable : f.chargeRightsFacts.simultaneousChargeApplicable) :
+    f.chargeRightsFacts.memberInformedComplainantOfSimultaneousChargeRight ∧
+      f.chargeRightsFacts.memberExplainedHowToLaySimultaneousCharge := by
+  rcases h hHandover with
+    ⟨_, _, _, _, _, _, _, _, _, _, hChargeRights⟩
+  exact hChargeRights hApplicable
+
+private def s8BreachCourtFacts : DVASection1CourtFacts :=
+  { courtIdentity := 1
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+private def s8RelatedPersonEvidence : DVASection1RelatedPersonEvidence :=
+  { complainantIdentity := 2
+    relatedPersonIdentity := 4
+    familyMemberOfComplainant := True
+    memberOfComplainantHousehold := False
+    closeRelationshipAssessment := none }
+
+private def s8HarmSubjectRelatedPerson : DVASection8HarmSubjectFacts :=
+  { complainantIdentity := 2
+    subjectIdentity := 4
+    role := .relatedPerson
+    relatedPersonEvidence := some s8RelatedPersonEvidence }
+
+private def s8HarmSubjectComplainant : DVASection8HarmSubjectFacts :=
+  { complainantIdentity := 2
+    subjectIdentity := 2
+    role := .complainant
+    relatedPersonEvidence := none }
+
+private def s8HarmAssessment : DVASection8HarmAssessmentFacts :=
+  { memberIdentity := 50
+    complainantIdentity := 2
+    allegedBreachIdentity := 70
+    riskSubject := s8HarmSubjectRelatedPerson
+    riskToSafetyHealthWellbeingOrPropertyDamageConsidered := True
+    seriousnessOfAllegedBreachConsidered := True
+    lengthOfTimeSinceAllegedBreachConsidered := True
+    priorHarmSubject := s8HarmSubjectComplainant
+    natureAndExtentOfPriorHarmConsidered := True }
+
+private def s8BreachAffidavit : DVASection8BreachAffidavitFacts :=
+  { protectionOrderIdentity := 10
+    complainantIdentity := 2
+    respondentIdentity := 3
+    affidavitInPrescribedForm := True
+    affidavitStatesRespondentContravenedProtectionOrderTerm := True
+    contravenedTermKind := .prohibition
+    contravenedTermIdentity := 70 }
+
+private def s8WarrantHandover : DVASection8WarrantHandoverFacts :=
+  { protectionOrderIdentity := 10
+    warrantIdentity := 20
+    complainantIdentity := 2
+    respondentIdentity := 3
+    warrantHandedToSAPSMember := True
+    memberIdentity := 50
+    memberIsSAPSMember := True
+    affidavitHandedToMember := True
+    affidavitFacts := s8BreachAffidavit }
+
+private def s8ClerkFacts : DVASection1ClerkOfCourtFacts :=
+  { personIdentity := 30
+    role := .clerk
+    appointedUnderReferencedMagistratesCourtsActSection13 := True }
+
+private def s8Notice : DVASection8NoticeFacts :=
+  { noticeIdentity := 80
+    noticeIssued := True
+    memberIdentity := 50
+    respondentIdentity := 3
+    respondentNameSpecified := True
+    respondentResidentialAddressSpecified := True
+    respondentWorkAddressSpecified := True
+    respondentOccupationOrStatusSpecified := True
+    courtIdentity := 1
+    courtFacts := s8BreachCourtFacts
+    appearanceDateIdentity := some 100
+    appearanceTimeIdentity := some 101
+    chargeIsSection17_1_aOffence := True
+    noticeIsWritten := True
+    noticeInPrescribedForm := True
+    noticeHandedImmediately := True
+    certificateSignedByMember := True
+    certificateMemberIdentity := 50
+    certificateStatesOriginalHandedToRespondent := True
+    certificateStatesImportExplainedToRespondent := True
+    originalNoticeHandedToRespondent := True
+    importExplainedToRespondent := True
+    clerkIdentity := 30
+    clerkFacts := s8ClerkFacts
+    clerkCourtIdentity := 1
+    duplicateOriginalIdentity := 81
+    duplicateRefersToNoticeIdentity := 80
+    duplicateOriginalForwardedToClerkImmediately := True
+    duplicateOriginalProducedInCourt := False
+    duplicateOriginalProductionIsPrimaFacieProofOriginalHandedToRespondent := False }
+
+private def s8ChargeRights : DVASection8ComplainantChargeRightsFacts :=
+  { memberIdentity := 50
+    complainantIdentity := 2
+    simultaneousChargeApplicable := True
+    memberInformedComplainantOfSimultaneousChargeRight := True
+    memberExplainedHowToLaySimultaneousCharge := True }
+
+private def s8ArrestResponse : DVASection8BreachResponseFacts :=
+  { handoverFacts := s8WarrantHandover
+    harmAssessmentFacts := s8HarmAssessment
+    reasonableGroundsToSuspectHarm := True
+    insufficientGroundsForArrest := False
+    immediateArrestOccurred := True
+    arrestedRespondentIdentity := 3
+    arrestIsForSection17_1_aOffence := True
+    noticeFacts := { s8Notice with noticeIssued := False }
+    chargeRightsFacts := s8ChargeRights }
+
+private def s8NoticeResponse : DVASection8BreachResponseFacts :=
+  { handoverFacts := s8WarrantHandover
+    harmAssessmentFacts := s8HarmAssessment
+    reasonableGroundsToSuspectHarm := False
+    insufficientGroundsForArrest := True
+    immediateArrestOccurred := False
+    arrestedRespondentIdentity := 0
+    arrestIsForSection17_1_aOffence := False
+    noticeFacts := s8Notice
+    chargeRightsFacts := s8ChargeRights }
+
+example : DVASection8BreachResponseCompliant s8ArrestResponse := by
+  simp [DVASection8BreachResponseCompliant,
+    DVASection8WarrantHandoverCompliant,
+    DVASection8HarmAssessmentComplete,
+    DVASection8HarmSubjectQualifies,
+    DVASection8ComplainantChargeRightsCompliant,
+    s8ArrestResponse,s8WarrantHandover,s8BreachAffidavit,
+    s8HarmAssessment,s8HarmSubjectRelatedPerson,
+    s8HarmSubjectComplainant,s8RelatedPersonEvidence,s8ChargeRights]
+
+example : DVASection8BreachResponseCompliant s8NoticeResponse := by
+  simp [DVASection8BreachResponseCompliant,
+    DVASection8WarrantHandoverCompliant,
+    DVASection8HarmAssessmentComplete,
+    DVASection8HarmSubjectQualifies,
+    DVASection8NoticeCompliant,
+    DVASection8ComplainantChargeRightsCompliant,
+    DVASection1RelatedPersonEstablished,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ClerkOfCourtQualifies,
+    s8NoticeResponse,s8WarrantHandover,s8BreachAffidavit,
+    s8HarmAssessment,s8HarmSubjectRelatedPerson,
+    s8HarmSubjectComplainant,s8RelatedPersonEvidence,
+    s8Notice,s8BreachCourtFacts,s8ClerkFacts,s8ChargeRights]
+
+example : ¬ DVASection8BreachResponseCompliant
+    { s8ArrestResponse with immediateArrestOccurred := False } := by
+  simp [DVASection8BreachResponseCompliant,
+    DVASection8WarrantHandoverCompliant,
+    DVASection8HarmAssessmentComplete,
+    DVASection8HarmSubjectQualifies,
+    DVASection8ComplainantChargeRightsCompliant,
+    s8ArrestResponse,s8WarrantHandover,s8BreachAffidavit,
+    s8HarmAssessment,s8HarmSubjectRelatedPerson,
+    s8HarmSubjectComplainant,s8RelatedPersonEvidence,s8ChargeRights]
+
+example : ¬ DVASection8BreachResponseCompliant
+    { s8NoticeResponse with
+      noticeFacts :=
+        { s8Notice with
+          duplicateOriginalProducedInCourt := True
+          duplicateOriginalProductionIsPrimaFacieProofOriginalHandedToRespondent := False } } := by
+  simp [DVASection8BreachResponseCompliant,
+    DVASection8WarrantHandoverCompliant,
+    DVASection8HarmAssessmentComplete,
+    DVASection8HarmSubjectQualifies,
+    DVASection8NoticeCompliant,
+    DVASection8ComplainantChargeRightsCompliant,
+    DVASection1RelatedPersonEstablished,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ClerkOfCourtQualifies,
+    s8NoticeResponse,s8WarrantHandover,s8BreachAffidavit,
+    s8HarmAssessment,s8HarmSubjectRelatedPerson,
+    s8HarmSubjectComplainant,s8RelatedPersonEvidence,
+    s8Notice,s8BreachCourtFacts,s8ClerkFacts,s8ChargeRights]
+
+example : ¬ DVASection8BreachResponseCompliant
+    { s8NoticeResponse with
+      chargeRightsFacts :=
+        { s8ChargeRights with
+          memberExplainedHowToLaySimultaneousCharge := False } } := by
+  simp [DVASection8BreachResponseCompliant,
+    DVASection8WarrantHandoverCompliant,
+    DVASection8HarmAssessmentComplete,
+    DVASection8HarmSubjectQualifies,
+    DVASection8NoticeCompliant,
+    DVASection8ComplainantChargeRightsCompliant,
+    DVASection1RelatedPersonEstablished,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ClerkOfCourtQualifies,
+    s8NoticeResponse,s8WarrantHandover,s8BreachAffidavit,
+    s8HarmAssessment,s8HarmSubjectRelatedPerson,
+    s8HarmSubjectComplainant,s8RelatedPersonEvidence,
+    s8Notice,s8BreachCourtFacts,s8ClerkFacts,s8ChargeRights]
+
+end DomesticViolenceAct
