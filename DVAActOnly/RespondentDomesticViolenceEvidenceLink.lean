@@ -219,7 +219,7 @@ example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies,
-    respondentLinkThirdPartyRespondent,respondentLinkThirdParty,
+    respondentLinkThirdPartyRespondent,respondentLinkThirdParty,respondentLinkNoRelationshipEvidence,
     respondentLinkRelationship,respondentLinkCoerciveBehaviour]
 
 example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
@@ -334,7 +334,7 @@ example : DVASection1ThirdPartyDeemingEvidenceLinkQualifies
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1RespondentAttributionQualifies,
     DVASection1Child,
-    respondentLinkThirdPartyRespondent,respondentLinkThirdParty,
+    respondentLinkThirdPartyRespondent,respondentLinkThirdParty,respondentLinkNoRelationshipEvidence,
     respondentLinkRelationship,respondentLinkNoRelationshipEvidence,
     respondentLinkChildExposure,respondentLinkDeemingFacts]
 
@@ -359,7 +359,7 @@ example : ¬ DVASection1ThirdPartyDeemingEvidenceLinkQualifies
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1RespondentAttributionQualifies,
     DVASection1Child,
-    respondentLinkThirdPartyRespondent,respondentLinkThirdParty,
+    respondentLinkThirdPartyRespondent,respondentLinkThirdParty,respondentLinkNoRelationshipEvidence,
     respondentLinkRelationship,respondentLinkNoRelationshipEvidence,
     respondentLinkChildExposure,respondentLinkDeemingFacts]
 
@@ -390,7 +390,7 @@ example : ¬ DVASection1ThirdPartyDeemingEvidenceLinkQualifies
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1RespondentAttributionQualifies,
     DVASection1Child,
-    respondentLinkThirdPartyRespondent,respondentLinkThirdParty,
+    respondentLinkThirdPartyRespondent,respondentLinkThirdParty,respondentLinkNoRelationshipEvidence,
     respondentLinkRelationship,respondentLinkNoRelationshipEvidence,
     respondentLinkChildExposure,respondentLinkDeemingFacts]
 
