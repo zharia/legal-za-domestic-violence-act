@@ -15,6 +15,7 @@ import DVAActOnly.MedicalPractitioner
 import DVAActOnly.MemberOfSAPS
 import DVAActOnly.Minister
 import DVAActOnly.PublicHealthEstablishmentOfficial
+import DVAActOnly.PeaceOfficer
 import DVAActOnly.ElectronicCommunication
 import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.ElectronicNetwork
@@ -180,6 +181,13 @@ theorem act_only_core_s1_emotional_abuse_requires_direction_and_harm
 theorem act_only_core_s1_functionary_route_inventory :
     dvaSection1FunctionaryRoutes.length = 7 :=
   dva_s1_functionary_has_seven_routes
+
+theorem act_only_core_s1_peace_officer_qualification_preserved
+    (f : DVASection1PeaceOfficerFacts)
+    (h : DVASection1PeaceOfficerQualifies f) :
+    f.qualifiesAsPeaceOfficerUnderReferencedSection1 :=
+  dva_s1_peace_officer_preserves_external_qualification
+    f h
 
 theorem act_only_core_s1_educator_activity_inventory :
     dvaSection1EducatorActivities.length = 6 :=
