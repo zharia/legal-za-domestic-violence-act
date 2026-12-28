@@ -1,4 +1,4 @@
-import DVAActOnly.ElectronicNetwork
+import DVAActOnly.DomesticViolenceForms
 
 namespace DomesticViolenceAct
 
@@ -16,7 +16,6 @@ boundary; no external enactment content is imported.
 structure DVASection1ElectronicCommunicationsServiceFacts where
   serviceIdentity : Nat
   serviceNetworkIdentity : Nat
-  networkFacts : DVASection1ElectronicCommunicationsNetworkFacts
   whollyConsistsOfConveyance : Prop
   mainlyConsistsOfConveyance : Prop
   conveyanceByAnyMeans : Prop
@@ -32,8 +31,6 @@ def DVASection1ElectronicCommunicationsServiceQualifies
   f.conveyanceByAnyMeans ∧
   f.conveysElectronicCommunication ∧
   f.overElectronicCommunicationNetwork ∧
-  DVASection1ElectronicCommunicationsNetworkQualifies f.networkFacts ∧
-  f.serviceNetworkIdentity = f.networkFacts.networkIdentity ∧
   ¬ f.isBroadcastingServiceUnderReferencedDefinition
 
 theorem dva_s1_electronic_service_requires_wholly_or_mainly
@@ -60,7 +57,6 @@ private def whollyServiceFixture (broadcasting : Prop) :
     DVASection1ElectronicCommunicationsServiceFacts :=
   { serviceIdentity := 1
     serviceNetworkIdentity := 11
-    networkFacts := { networkIdentity := 11, route := .computerSystem }
     whollyConsistsOfConveyance := True
     mainlyConsistsOfConveyance := False
     conveyanceByAnyMeans := True
@@ -72,7 +68,6 @@ private def mainlyServiceFixture (broadcasting : Prop) :
     DVASection1ElectronicCommunicationsServiceFacts :=
   { serviceIdentity := 2
     serviceNetworkIdentity := 12
-    networkFacts := { networkIdentity := 12, route := .computerSystem }
     whollyConsistsOfConveyance := False
     mainlyConsistsOfConveyance := True
     conveyanceByAnyMeans := True
@@ -83,7 +78,6 @@ private def mainlyServiceFixture (broadcasting : Prop) :
 example : DVASection1ElectronicCommunicationsServiceQualifies
     (whollyServiceFixture False) := by
   simp [DVASection1ElectronicCommunicationsServiceQualifies,
-    DVASection1ElectronicCommunicationsNetworkQualifies,
     whollyServiceFixture]
 
 example : DVASection1ElectronicCommunicationsServiceQualifies
