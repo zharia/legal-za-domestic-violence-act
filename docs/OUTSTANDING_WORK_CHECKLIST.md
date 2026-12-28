@@ -4693,3 +4693,15 @@ Module `DVAActOnly/Section3APrivateResidenceEntry.lean`; core integration `ca617
 - [x] Exact-head full CI [52402274795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402274795) and core integration [52402300853](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402300853) passed.
 
 Module `DVAActOnly/Section1DomesticRelationshipResidenceLink.lean`; core integration `2658b9dc02505836a399df903e39d3cfa84a7658`. Source: `source/dva-section1-residence-domestic-relationship-consumer-link-2026-12-29.md`.
+
+
+## DVA section 1 residence — s 4A(1), (5)–(6) consumer link — verification pending
+
+- [x] Bind a qualifying DVA complainant and same respondent to one qualifying joint residence.
+- [x] Preserve application/window inputs.
+- [x] Preserve the two conjunctive s 4A(6) reasonable-grounds requirements and sworn/affirmed/additional-evidence basis.
+- [x] Keep notice issuance discretionary and delegated material outside scope.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+- [ ] Full section 4A lifecycle formalisation remains a separate outstanding task.
+
+Module `DVAActOnly/Section4AResidenceDefinitionLink.lean`; core integration `e7200c392a70f6792e27c4b82d6535a619ec1b04`; exact-head CI pending. Source: `source/dva-section1-residence-act-only-section4a-consumer-link-2026-12-29.md`.
