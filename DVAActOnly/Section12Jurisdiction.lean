@@ -120,7 +120,6 @@ example : DVASection12CourtHasJurisdiction
   simp [DVASection12CourtHasJurisdiction,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s12ComplainantTemporaryResidence,s12Court]
-  exact ⟨.complainantTemporaryResidence,rfl⟩
 
 example : ¬ DVASection12CourtHasJurisdiction
     { s12ComplainantTemporaryResidence with
