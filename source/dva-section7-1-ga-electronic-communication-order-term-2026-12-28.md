@@ -27,4 +27,4 @@ Positive examples cover both alternatives. Negative examples reject a term assoc
 
 No external communications legislation, provider instrument, regulation, prescribed form or harassment-only communication test is imported. This formalises the identity and typed-definition joins in the order term; it does not decide the factual merits of issuing the protection order or prove an actual future breach.
 
-**Verification:** exact-head CI is pending.
+**Verification:** the module and core integration passed exact-head full CI [run 52279084204](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279084204) at code head `5ee7b82f7ac7c283703b9ffe54314ec523719017`, including the executable model inventory. A later negative regression for a non-qualifying electronic communications service was added after this pass and is awaiting its own exact-head CI.
