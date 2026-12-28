@@ -141,6 +141,30 @@ def DVASection18BSubsection1Compliant
   f.directedToAchieveObjectsOfThisAct ∧
   f.directivesPublishedInGazette
 
+/-- Facts for the subsection 18B(3) requirement that the directives
+ensure adequate disciplinary steps against a functionary or person who fails
+to comply with any directive. The actor identity is explicit so the steps
+cannot be attributed to a different person. -/
+structure DVASection18BDirectiveFailureFacts where
+  personIdentity : Nat
+  failedToComplyWithAnyDirective : Prop
+  disciplinaryStepsAgainstPersonIdentity : Nat
+  adequateDisciplinaryStepsTaken : Prop
+
+def DVASection18BSubsection3Compliant
+    (f : DVASection18BDirectiveFailureFacts) : Prop :=
+  f.failedToComplyWithAnyDirective →
+    f.disciplinaryStepsAgainstPersonIdentity = f.personIdentity ∧
+      f.adequateDisciplinaryStepsTaken
+
+theorem dva_s18b_subsection3_requires_adequate_steps_against_same_person
+    (f : DVASection18BDirectiveFailureFacts)
+    (h : DVASection18BSubsection3Compliant f)
+    (hFailure : f.failedToComplyWithAnyDirective) :
+    f.disciplinaryStepsAgainstPersonIdentity = f.personIdentity ∧
+      f.adequateDisciplinaryStepsTaken :=
+  h hFailure
+
 structure DVASection18BParliamentSubmissionFacts where
   directivesHaveTakenEffect : Prop
   submittedToParliamentBeforeTakingEffect : Prop
@@ -275,6 +299,38 @@ example : ¬ DVASection18BSubsection4Compliant
       submittedToParliamentBeforeTakingEffect := False } := by
   intro h
   exact h True.intro
+
+example : DVASection18BSubsection3Compliant
+    { personIdentity := 41
+      failedToComplyWithAnyDirective := True
+      disciplinaryStepsAgainstPersonIdentity := 41
+      adequateDisciplinaryStepsTaken := True } := by
+  intro _
+  exact ⟨rfl, True.intro⟩
+
+example : ¬ DVASection18BSubsection3Compliant
+    { personIdentity := 41
+      failedToComplyWithAnyDirective := True
+      disciplinaryStepsAgainstPersonIdentity := 42
+      adequateDisciplinaryStepsTaken := True } := by
+  intro h
+  exact Nat.noConfusion h.1
+
+example : ¬ DVASection18BSubsection3Compliant
+    { personIdentity := 41
+      failedToComplyWithAnyDirective := True
+      disciplinaryStepsAgainstPersonIdentity := 41
+      adequateDisciplinaryStepsTaken := False } := by
+  intro h
+  exact h.2
+
+example : DVASection18BSubsection3Compliant
+    { personIdentity := 41
+      failedToComplyWithAnyDirective := False
+      disciplinaryStepsAgainstPersonIdentity := 42
+      adequateDisciplinaryStepsTaken := False } := by
+  intro hFailure
+  exact False.elim hFailure
 
 
 end DomesticViolenceAct
