@@ -26,5 +26,13 @@ No court rules, external statutes, publication policy, regulations, prescribed f
 
 ## Verification
 
-The module and core integration have been committed on the existing `main` branch. The current model also retains the original s 11(2)(b) 'further information' boundary and the Act 14/2021 s 17 substitution effective 14 April 2023, and requires a DVA-defined court for a direction. The first core run [52314013550](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314013550) built the whole Lean project but failed in the new executable fixtures: `decide` could not synthesize decidability for propositions stored as `Prop` fields. The fixtures now unfold the predicates and reduce those fields with `simp`; no statutory predicate was weakened. Corrected code head `3376c0e49905792018716182db585e05b1a76b4b`; exact-head full CI is queued as run [52314231847](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314231847). This increment remains unaccepted pending the full gate. The executable regressions include support counts at/above the statutory boundary, unpermitted other attendance, exclusion without the required satisfaction, qualifying and disqualified law reports, and indirect identity disclosure.
+The module is integrated into `DomesticViolenceActCore.lean`. The first runs exposed and corrected these distinct defects:
 
+- executable fixtures initially used `decide` on propositions stored as `Prop` fields; fixtures were changed to unfold/reduce the predicates;
+- the court-direction module required an explicit import of the DVA section 1 court definition;
+- support-person projection proofs were corrected to reduce the attendance-class match;
+- the direction predicate was refined so the bona fide law-report proviso is an exception to the *application* of a direction, rather than an extra condition on the court's power;
+- the original/current paragraph (b) boundary is tested using 13 April 2023 versus 14 April 2023; and
+- the core projection was corrected after the direction predicate became a direct implication rather than a conjunction.
+
+The exact-head full CI for the latest core correction `8b67392622f03fe00f5bb5d57c6230cc375ecc86` is queued as run [52314945122](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314945122). **Not accepted until that run passes the full DVA-only gate.**
