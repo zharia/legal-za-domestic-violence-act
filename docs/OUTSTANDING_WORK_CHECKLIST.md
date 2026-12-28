@@ -4580,3 +4580,15 @@ Code commit `3bde826c475452bcbd02d67750ab5f19792b4f3a`. Source: `source/dva-sect
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
 Code commit `53d4820f187bd671c98db5e3212957fe3370737c`. Source: `source/dva-section6-2b-no-interim-disposition-party-link-2026-12-28.md`.
+
+
+## DVA section 6(2A)(b) extended-date discharge continuity — verification pending
+
+- [x] Compose discharge with the s 6(2A)(a) same-order extension lifecycle.
+- [x] Bind the discharged order to the same extended interim order.
+- [x] Bind the absent complainant to the same s 5 application complainant.
+- [x] Preserve discretionary discharge; no automatic discharge.
+- [x] Add positive and negative order/complainant regressions.
+- [ ] Exact-head full CI acceptance.
+
+Initial code head `bf321ea1418c0ee44d31163d2dde3b593493e7c5` had identity theorem projection errors; corrected in `d42df4a392aa113498a682c625d9f05ccc598aea`. CI [52388708317](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52388708317) pending. Source: `source/dva-section6-2a-b-extended-date-discharge-identity-link-2026-12-28.md`.
