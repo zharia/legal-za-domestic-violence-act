@@ -132,7 +132,7 @@ theorem dva_s5_6_order_effect_requires_service_of_existence_and_content
     (hEffective : f.orderEffective) :
     f.noticeOfExistenceAndContentServedOnRespondent ∧
     f.effectiveDateYYYYMMDD = f.serviceDateYYYYMMDD := by
-  exact (h.2.2.2.2.2.2.2.mp hEffective).2
+  exact (h.2.2.2.2.2.2.mp hEffective).2
 
 theorem dva_s5_6_unserved_interim_order_is_not_effective
     (f : DVASection5InterimOrderEffectFacts)
