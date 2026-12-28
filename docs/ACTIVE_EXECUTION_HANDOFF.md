@@ -2,7 +2,7 @@
 
 ## Binding project boundary
 
-Formalise **only the South African Domestic Violence Act 116 of 1998 and provisions of amending Acts that amend Act 116**. Nothing else. A DVA cross-reference to an external enactment may be represented only as an opaque qualification. Do not import its contents, definitions or legal tests. Regulations, prescribed forms, directives, National Instructions, case law, policies, administrative instruments, external legal doctrine and inferred obligations are excluded.
+Formalise **only the South African Domestic Violence Act 116 of 1998 and provisions of amending Acts that amend Act 116**. Nothing else. An external enactment named by the DVA remains an opaque cross-reference. Do not import its contents, definitions or legal tests. Regulations, prescribed forms, directives, National Instructions, case law, policies, administrative instruments and inferred obligations are excluded.
 
 The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
 
@@ -10,37 +10,29 @@ The controlling mandate is `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md`.
 
 - Continue directly on `main`; no branches or pull requests without explicit authorisation.
 - The active completion denominator is the DVA-only core, not legacy mixed-scope modules.
-- Every increment must be grounded in an exact DVA provision or provision of an amending Act that amends the DVA.
+- Every increment must identify the exact DVA provision or amending-Act provision that amends the DVA.
 - Do not claim acceptance until exact-head full CI passes whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
-- Document implementation, source anchor, tests, CI and unresolved ambiguity in `docs/COMPLETION_PROGRESS.md`, `docs/TRACEABILITY.md` and the relevant source note.
+- Document each increment in `docs/COMPLETION_PROGRESS.md`, `docs/TRACEABILITY.md`, the outstanding checklist and a provision-specific source record.
 
-## Latest accepted DVA formalisation
+## Latest accepted code milestone
 
-**Accepted code head:** `992852b8b31ea7567755915e6a90f39a59f0815b`.
+Accepted code head before the current increment: `992852b8b31ea7567755915e6a90f39a59f0815b`. Exact-head full CI [52211120818](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52211120818) passed the complete Act-only build and executable inventory.
 
-**Exact-head full CI:** [52211120818](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52211120818) passed, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable model inventory.
+Accepted: the sixteen-form section 1 domestic-violence umbrella; typed respondent/evidence linkage; and the separate s 1(2)(c) personal-deeming/evidence composition. See the accepted milestone record in `docs/COMPLETION_PROGRESS.md`.
 
-Accepted in the latest work:
+## Current increment — A5 scope correction and s 2A(1) Minister link
 
-1. **Section 1 domestic-violence umbrella.** Sixteen typed evidence constructors map to the sixteen statutory forms. The umbrella derives form and complainant identity from evidence, checks the claimed form and same-complainant identity, and delegates to the selected constituent predicate. Paragraph (j)'s harm/reasonable-belief threshold remains local; it is not imposed on paragraphs (a)–(i).
-2. **Respondent and third-party actor linkage.** The respondent definition is linked to the typed umbrella evidence. It requires the same complainant, a qualifying respondent, a qualifying form and matching actor identity where the selected form supplies one. Direct respondent commission and third-party commission remain distinct.
-3. **Section 1(2)(c) personal deeming.** The typed evidence link composes with the separate third-party-deeming predicate. Personal deeming requires the respondent's use of the actor to commit the act, the same complainant and the same actor where form evidence supplies one. Third-party status alone does not trigger deeming.
-4. **Electronic disclosure → electronic communication → harassment.** All three disclosure routes are typed. Direct sending has no storage-accessibility condition; storage and link routes require viewing, copying or downloading capability. Storage and link routes are exercised through typed harassment paragraph (h)/(i) consumers, including a mismatched stored-communication identity rejection. The singular service-network wording remains separate from the plural storage/link network wording.
-5. **Electronic communications service provider → s 5B and s 17(3).** The s 5B(1) direction gateway is typed and includes the DVA electronic communication, service and provider qualifications, same-complainant destination identity number, origin/assigned-person binding and statutory particulars. The s 17(3) provider and employee actor routes bind to the same provider whose section 1 qualification is proved. Chapter 3 licensing/exemption remains opaque.
-6. **Emergency monetary relief → s 7(4).** Compensation and maintenance are distinct. The maintenance beneficiary must qualify under the DVA child definition, DVA disability definition or opaque older-person cross-reference. The s 7(4) model binds complainant and maintenance-respondent identity, requires regard to both parties' financial needs/resources, preserves court discretion and the no-order/no-evidence boundary, and gives the civil-judgment effect only to an issued order.
+**Current code head:** `2e336bdc167cb068ecc4207612e1f237f10c91c9`.
 
-## Current formalisation coverage
+Added `DVAActOnly/Section2AMinisterDesignationLink.lean`, imported into `DomesticViolenceActCore.lean`. It composes the section 1 defined Minister with DVA s 2A(1), requiring the qualified Minister, same designating identity, Gazette-notice condition, same designated-person identity and the matching designated-under-s 2A(1) functionary evidence. Positive and negative regressions cover each boundary.
 
-- **Section 1:** all 52 current definitions have semantic declarations/models or explicit opaque interfaces; all 16 domestic-violence forms have separate predicates and are composed through the typed Act-only umbrella. Respondent/third-party actor and s 1(2)(c) personal-deeming links now consume the typed evidence. The A5 definition-to-operative-use audit remains open.
-- **Sections 2A and 2B:** reporting triggers, recipient/procedure requirements, protected-person classes, immunity and confidentiality.
-- **Sections 5A and 5B:** witness gateways; provider direction/particulars; provider response, extension, affidavit, removal/disablement and notification routes.
-- **Section 7:** s 7(4) emergency monetary relief order model.
-- **Section 17:** versioned offence text and offence classes, including s 17(3) composition with s 5B(11) and provider/employee identity.
-- **Section 18B:** statutory issuer, consultation, Gazette publication, minimum topics, disciplinary coverage and Parliament-before-effect requirements. Actual directives and National Instructions are not modelled.
+Exact-head full CI [52214555718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52214555718) was queued when this handoff was refreshed. **Acceptance pending**; do not claim the increment is accepted until all CI stages pass.
 
-## Current active work
+The historical section 1 consumer matrix contained mixed-scope annotations for regulations, prescribed forms, directives, National Instructions, Legal Aid and external instruments. These do not count as DVA progress. The matrix now carries an explicit scope warning and its “this Act” entry treats the literal regulations cross-reference as opaque only. The active 52-term A5 ledger is `source/a5-act-only-definition-consumer-audit-2026-12-28.md`; A5 remains partial.
 
-Complete the section 1 A5 definition-to-operative-use audit in enacted order. For each of the 52 definitions, identify the exact DVA consumer, verify same-person/actor/provider identity joins, and establish whether the operative predicate consumes the typed definition or leaves it as an opaque reference. Resolve concrete gaps only, then continue the remaining DVA operative provisions and amendment-version reconciliation.
+## Current execution target
+
+Continue source-first audit of the section 1 defined “Minister” in enacted order. The remaining candidate DVA consumers are ss 5B(9), 9(3)(b)(i), 18(2), 19(1) and 19A(2). Verify each exact statutory use before implementation. Do not formalise tariff, regulation, directive, or other instrument content. Then continue through the 52 section 1 terms in enacted order, recording exact DVA consumers, identity joins and opaque external references.
 
 > **HISTORICAL HANDOFF SNAPSHOTS BELOW — SUPERSEDED.** These records preserve prior work and decisions. They may contain obsolete scope statements, stale code heads, old CI statuses, or references to external legislation, regulations, directives, National Instructions, Legal Aid, case law, forms or manuals. None of that material is current DVA scope or an active task. Do not resume or count it. Where an older statement conflicts with the binding project boundary and active build status above, this current handoff, `docs/DVA_SCOPE_MANDATE.md` and `AGENTS.md` control.
 
