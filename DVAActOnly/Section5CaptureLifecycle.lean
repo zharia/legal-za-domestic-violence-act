@@ -349,4 +349,118 @@ example : ¬ DVASection5NoInterimOrderReturnCaptureLinked
     s5NoOrderReturnCaptureFixture,s5NoOrderApplicationFacts,
     s5NoOrderReturnConsumer,s5CaptureRelationship,s5CapturePhysicalAbuse]
 
+
+/-!
+# DVA section 5(5)(a)–(b): anticipated return-date notice and capture
+
+The ordinary return-date route requires at least ten days after service.
+Where the respondent anticipates the return date, written notice of at least
+24 hours must be given to both the complainant and the court, and the clerk
+must capture that same notice under the section 1 definition.
+-/
+
+structure DVASection5ReturnDateNoticeCaptureFacts where
+  daysAfterService : Nat
+  respondentAnticipatesDate : Prop
+  writtenNoticeHours : Nat
+  noticeGivenToComplainant : Prop
+  noticeGivenToCourt : Prop
+  clerkIdentity : Nat
+  noticeDocumentIdentity : Nat
+  noticeCapture : Option DVASection1CaptureConsumerFacts
+
+def DVASection5ReturnDateNoticeCaptureCompliant
+    (f : DVASection5ReturnDateNoticeCaptureFacts) : Prop :=
+  (f.respondentAnticipatesDate →
+    (24 ≤ f.writtenNoticeHours ∧
+      f.noticeGivenToComplainant ∧
+      f.noticeGivenToCourt ∧
+      ∃ capture, f.noticeCapture = some capture ∧
+        capture.consumerKind = .section5AnticipatedReturnDateNotice ∧
+        capture.documentIdentity = f.noticeDocumentIdentity ∧
+        capture.capturingClerkIdentity = f.clerkIdentity ∧
+        DVASection1CaptureConsumerLinked capture)) ∧
+  (¬ f.respondentAnticipatesDate → 10 ≤ f.daysAfterService)
+
+theorem dva_s5_5_b_anticipated_return_date_requires_24_hour_dual_notice_and_capture
+    (f : DVASection5ReturnDateNoticeCaptureFacts)
+    (h : DVASection5ReturnDateNoticeCaptureCompliant f)
+    (hAnticipated : f.respondentAnticipatesDate) :
+    24 ≤ f.writtenNoticeHours ∧
+    f.noticeGivenToComplainant ∧
+    f.noticeGivenToCourt ∧
+    ∃ capture, f.noticeCapture = some capture ∧
+      capture.documentIdentity = f.noticeDocumentIdentity ∧
+      capture.capturingClerkIdentity = f.clerkIdentity ∧
+      DVASection1CaptureConsumerLinked capture := by
+  exact (h.1 hAnticipated).imp_right (by
+    intro h; exact h)
+
+theorem dva_s5_5_a_ordinary_return_date_requires_ten_days
+    (f : DVASection5ReturnDateNoticeCaptureFacts)
+    (h : DVASection5ReturnDateNoticeCaptureCompliant f)
+    (hOrdinary : ¬ f.respondentAnticipatesDate) :
+    10 ≤ f.daysAfterService :=
+  h.2 hOrdinary
+
+private def s5AnticipatedNoticeCaptureFixture :
+    DVASection5ReturnDateNoticeCaptureFacts :=
+  { daysAfterService := 0
+    respondentAnticipatesDate := True
+    writtenNoticeHours := 24
+    noticeGivenToComplainant := True
+    noticeGivenToCourt := True
+    clerkIdentity := 50
+    noticeDocumentIdentity := 800
+    noticeCapture := some (s5CaptureConsumerFixture
+      .section5AnticipatedReturnDateNotice 800) }
+
+example : DVASection5ReturnDateNoticeCaptureCompliant
+    s5AnticipatedNoticeCaptureFixture := by
+  simp [DVASection5ReturnDateNoticeCaptureCompliant,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s5AnticipatedNoticeCaptureFixture,s5CaptureConsumerFixture]
+
+example : ¬ DVASection5ReturnDateNoticeCaptureCompliant
+    { s5AnticipatedNoticeCaptureFixture with
+      noticeCapture := some (s5CaptureConsumerFixture
+        .section5AnticipatedReturnDateNotice 801) } := by
+  simp [DVASection5ReturnDateNoticeCaptureCompliant,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s5AnticipatedNoticeCaptureFixture,s5CaptureConsumerFixture]
+
+example : ¬ DVASection5ReturnDateNoticeCaptureCompliant
+    { s5AnticipatedNoticeCaptureFixture with
+      noticeCapture := some (s5CaptureConsumerFixture
+        .section5AnticipatedReturnDateNotice 800 51) } := by
+  simp [DVASection5ReturnDateNoticeCaptureCompliant,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s5AnticipatedNoticeCaptureFixture,s5CaptureConsumerFixture]
+
+example : ¬ DVASection5ReturnDateNoticeCaptureCompliant
+    { s5AnticipatedNoticeCaptureFixture with
+      noticeGivenToCourt := False } := by
+  simp [DVASection5ReturnDateNoticeCaptureCompliant,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    s5AnticipatedNoticeCaptureFixture,s5CaptureConsumerFixture]
+
+example : DVASection5ReturnDateNoticeCaptureCompliant
+    { s5AnticipatedNoticeCaptureFixture with
+      daysAfterService := 10
+      respondentAnticipatesDate := False
+      noticeCapture := none } := by
+  simp [DVASection5ReturnDateNoticeCaptureCompliant]
+
 end DomesticViolenceAct
