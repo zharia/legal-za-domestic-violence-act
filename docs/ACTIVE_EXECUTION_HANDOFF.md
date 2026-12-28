@@ -36,7 +36,7 @@ A proposed child link to s 18B(2)(a), (b) and (d) was withdrawn: it formalised d
 
 ## Current execution target
 
-Continue the section 1 “clerk of the court” A5 audit. The ss 4 and 4A tranche is implemented in `DVAActOnly/ClerkConsumers.lean`, with capture duties linked through `DVAActOnly/CaptureConsumers.lean`. Corrected code head `e8b112f053eb79199923664e916e6d96ec69babc`; exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed. Next source-first consumers are ss 5, 6, 7(4A)(e), 8, 9, 10 and 13. Exclude s 18A directive content and external appointment-law content.
+Continue the section 1 “clerk of the court” A5 audit. Sections 4–6 are implemented in `DVAActOnly/ClerkConsumers.lean` and `DVAActOnly/ClerkConsumersSections5And6.lean`; capture duties are linked through `DVAActOnly/CaptureConsumers.lean`. Exact-head full CI [52226798134](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226798134) passed at `bcccab3a0ed642132f4e0c4ea93d0dbd1e86ea4d`. Next source-first consumers are ss 7(4A)(e), 8, 9, 10 and 13. Exclude s 18A directive content and external appointment-law content.
 
 
 Continue the section 1 “child” A5 audit across in-scope DVA provisions only. Exclude s 18B directive content and s 19(1)(c) Legal Aid material. Verify the remaining exact statutory consumers in ss 2A/2B, 4–5 and 7, then continue section 1 definitions in enacted order. Do not import external child-law content.
@@ -725,7 +725,7 @@ The B1 register now records primary Gazette source, amendment operation and pare
 
 Source note: `source/b1-primary-source-reconciliation-sections-2-to-3a-2026-12-24.md`. B1 register update: `42c0027b8863d4e2727aedf9af96cf5f3beaa100`. This is a bounded source tranche; A1 and the remaining 589-unit B1 reconciliation remain open.
 
-**Next executable source tranche:** ss 4 and 4A. Reconcile the application hierarchy and legal effects, especially s 4(3) representative-applicant consent exceptions, electronic lodgement, and the distinct safety-monitoring notice application/issuance/service/ICMS stages in s 4A.
+**Next executable source tranche:** remaining section 1 clerk consumers in ss 7(4A)(e), 8, 9, 10 and 13. Keep external appointment-law content and s 18A directive content excluded.
 
 
 ## B1 primary-source reconciliation — sections 4 and 4A (24 December 2026)
