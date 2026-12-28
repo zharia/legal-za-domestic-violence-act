@@ -1765,22 +1765,25 @@ theorem act_only_core_s11_2_b_direction_requires_qualified_court_and_interests
   h hDirection
 
 
-theorem act_only_core_s12_jurisdiction_requires_DVA_court_and_geographic_basis
+theorem act_only_core_s12_jurisdiction_requires_DVA_court_and_version_allowed_basis
     (f : DVASection12JurisdictionFacts)
     (h : DVASection12CourtHasJurisdiction f) :
     DVASection1CourtQualifies f.courtFacts ∧
-      ∃ basis, f.connectingBasisMatchesCourtArea basis :=
+      ∃ basis, f.connectingBasisMatchesCourtArea basis ∧
+        DVASection12BasisAllowed f.jurisdictionDateYYYYMMDD basis :=
   h
 
-theorem act_only_core_s12_residence_has_no_minimum_period
-    (f : DVASection12JurisdictionFacts)
-    (h : DVASection12CourtHasJurisdiction f)
-    (complainantDays respondentDays : Nat) :
-    DVASection12CourtHasJurisdiction
-      { f with
-        complainantResidenceDurationDays := complainantDays
-        respondentResidenceDurationDays := respondentDays } :=
-  dva_s12_no_specific_minimum_residence_period f h complainantDays respondentDays
+theorem act_only_core_s12_original_no_minimum_period_applies_to_complainant
+    (dateYYYYMMDD : Nat)
+    (hBefore : dateYYYYMMDD < 20230414) :
+    DVASection12NoMinimumPeriodRuleApplies dateYYYYMMDD .complainant :=
+  Or.inl ⟨hBefore, rfl⟩
+
+theorem act_only_core_s12_substituted_no_minimum_period_applies_to_respondent
+    (dateYYYYMMDD : Nat)
+    (hFrom : dateYYYYMMDD ≥ 20230414) :
+    DVASection12NoMinimumPeriodRuleApplies dateYYYYMMDD .respondent :=
+  Or.inr ⟨hFrom, Or.inr rfl⟩
 
 theorem act_only_core_s12_protection_order_enforceable_nationwide
     (f : DVASection12EnforceabilityFacts)
