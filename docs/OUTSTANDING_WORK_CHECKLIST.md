@@ -4720,3 +4720,17 @@ Module `DVAActOnly/Section4AResidenceDefinitionLink.lean`; core integration `e72
 - [ ] Complete exhaustive A5 text-hit, version and effective-interval reconciliation.
 
 Audit record: `source/a5-act-only-definition-consumer-audit-2026-12-28.md`. The checked definition-to-umbrella links are documented; A5 overall is not closed.
+
+
+## Current section 4A(1) increment — 29 December 2026
+
+- [x] Distinguish the three s 4A(1) application-window routes in the Act-only model.
+- [x] Bind the simultaneous route to the same s 4(1) application identity.
+- [x] Preserve the no-interim-order and before-final-order/discharge boundaries.
+- [x] Apply the prescribed form/manner condition only to the order-in-force route.
+- [x] Retain the DVA s 1 complainant/respondent/joint-residence link.
+- [x] Add route projection theorems and negative regressions.
+- [ ] Obtain exact-head full CI for the integrated code and all documentation commits.
+- [ ] Continue the remaining s 4A lifecycle and the wider A5 source/version audit.
+
+Source: `source/dva-section4a-1-application-window-routes-2026-12-29.md`.
