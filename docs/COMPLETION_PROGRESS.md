@@ -10700,6 +10700,10 @@ No cost tariffs, external cost law, regulations or other instruments are importe
 
 Source note: `source/dva-section15-costs-2026-12-28.md`.
 
+## DVA section 18B(3) — adequate disciplinary steps — 28 December 2026
+
+Added the conditional failure-response rule. Where a functionary or person fails to comply with any directive, adequate disciplinary steps must be taken against that same person. No failure means this subsection's conditional consequence is not activated. Actor identity is explicit; disciplinary codes, external employment law and sanction content remain excluded. Positive and negative regressions cover same-person attribution, wrong-person attribution, inadequate steps and no-failure. Core integration is in `DomesticViolenceActCore.lean`. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head CI pending; not accepted until full gate passes.
+
 ## DVA section 18B(2) — statutory minimum topics and child-definition link — 28 December 2026
 
 Expanded `DVAActOnly/Section18BDirectives.lean` to enumerate all eight statutory minimum subject matters in s 18B(2), and to require each in the statutory compliance predicate. Three topics expressly encompass children: services to a child complainant, protective treatment of a child complainant, and assistance to affected children at an incident scene. The child-class projection consumes the DVA's own s 1 definition (under 18); age 18 is excluded. The eight-item list is a minimum, not an exhaustive limit, preserving the subsection's opening words “without limiting the scope”. No actual directive text, procedure, regulation or external legal content is modelled. Integrated core theorems and regression examples cover complete topic provision, omitted topic, 17/18 age boundary and omitted child-related topic. Source: `source/dva-section18b-minimum-topics-2026-12-28.md`. Exact-head full CI [52330056198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52330056198) passed at documentation head `4e87a767d4bd8ed94f0dfb128ad4c836bbf3e072`; the code head passed all required gates, including executable model inventory. **Accepted.**
