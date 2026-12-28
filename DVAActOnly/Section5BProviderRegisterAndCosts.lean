@@ -165,6 +165,58 @@ def DVASection5BStateCostOrderQualifies
   (f.stateDirectedToPayCosts →
     (f.subjectToSection15 ∧ f.withinAvailableResources))
 
+private def s5bRegisterProviderFixture :
+    DVASection1ElectronicCommunicationsServiceProviderFacts :=
+  { providerIdentity := 30
+    providerKind := .entity
+    authorisationRoute := .licensed
+    licensedUnderChapter3ToProvideService := True
+    exemptedFromChapter3LicensingToProvideService := False
+    serviceFacts :=
+      { serviceIdentity := 31
+        whollyConsistsOfConveyance := True
+        mainlyConsistsOfConveyance := False
+        conveyanceByAnyMeans := True
+        conveysElectronicCommunication := True
+        overElectronicCommunicationNetwork := True
+        isBroadcastingServiceUnderReferencedDefinition := False } }
+
+example : DVASection5BProviderRegisterChangeDutySatisfied
+    { providerFacts := s5bRegisterProviderFixture
+      changedParticular := .electronicMailAddress
+      broughtToDirectorGeneralAttention := True
+      inPrescribedManner := True
+      withoutUndueDelay := True } := by
+  simp [DVASection5BProviderRegisterChangeDutySatisfied,
+    s5bRegisterProviderFixture,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+example : ¬ DVASection5BProviderRegisterChangeDutySatisfied
+    { providerFacts := s5bRegisterProviderFixture
+      changedParticular := .electronicMailAddress
+      broughtToDirectorGeneralAttention := True
+      inPrescribedManner := True
+      withoutUndueDelay := False } := by
+  simp [DVASection5BProviderRegisterChangeDutySatisfied,
+    s5bRegisterProviderFixture,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+example : DVASection5BProviderRegisterAvailabilityDutySatisfied
+    { directorGeneralIdentity := 1
+      listAndSubsequentAmendmentsAvailableToAllCourts := True
+      inPrescribedManner := True
+      withoutUndueDelay := True } := by
+  simp [DVASection5BProviderRegisterAvailabilityDutySatisfied]
+
+example : ¬ DVASection5BProviderRegisterAvailabilityDutySatisfied
+    { directorGeneralIdentity := 1
+      listAndSubsequentAmendmentsAvailableToAllCourts := False
+      inPrescribedManner := True
+      withoutUndueDelay := True } := by
+  simp [DVASection5BProviderRegisterAvailabilityDutySatisfied]
+
 example : DVASection5BProviderRegisterEntryQualifies
     { providerFacts :=
         { providerIdentity := 10
@@ -269,6 +321,27 @@ example : DVASection5BStateCostOrderQualifies
       stateDirectedToPayCosts := True
       subjectToSection15 := True
       withinAvailableResources := True } := by
+  simp [DVASection5BStateCostOrderQualifies,
+    DVASection5BCostAbilityInquiryQualifies]
+
+example : ¬ DVASection5BCostAbilityInquiryQualifies
+    { courtHoldsInquiry := True
+      heldAtAnyTime := True
+      meansOfComplainantConsidered := False
+      courtIdentifiedOtherRelevantCircumstances := False
+      otherRelevantCircumstancesConsidered := False } := by
+  simp [DVASection5BCostAbilityInquiryQualifies]
+
+example : ¬ DVASection5BStateCostOrderQualifies
+    { inquiryFacts :=
+        { courtHoldsInquiry := True
+          heldAtAnyTime := True
+          meansOfComplainantConsidered := True
+          courtIdentifiedOtherRelevantCircumstances := False
+          otherRelevantCircumstancesConsidered := False }
+      stateDirectedToPayCosts := True
+      subjectToSection15 := True
+      withinAvailableResources := False } := by
   simp [DVASection5BStateCostOrderQualifies,
     DVASection5BCostAbilityInquiryQualifies]
 
