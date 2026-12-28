@@ -10761,3 +10761,10 @@ Source: `source/dva-section1-complainant-section4-3-identity-link-2026-12-28.md`
 Added the Act-only s 4(1)(a) application predicate in `DVAActOnly/Section4Applications.lean`. The applicant must qualify under the DVA s 1 complainant definition, and the applicant identity must equal the actual defined complainant identity. The predicate preserves the ex parte requirement and the prescribed-form-and-manner condition as opaque statutory inputs; no form or delegated instrument content is imported. Child-in-care applicants are identified as the child, not the primary complainant. Positive child-in-care, mismatched-identity and non-ex-parte regressions are included.
 
 Source: `source/dva-section4-1-a-complainant-application-2026-12-28.md`. Code commit `7cd57aee3f1e6f301b8707c7f9c60a1130197531`; exact-head full CI [52338541562](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338541562) passed at code head `7cd57aee3f1e6f301b8707c7f9c60a1130197531`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
+
+
+## DVA section 4(2) — complainant recipient definition link — 28 December 2026
+
+Added `DVASection4ClerkInformationRecipientEvidence` and `DVASection4ClerkInformationComplainantLinked` in `DVAActOnly/Section4Applications.lean`. The s 4(2) clerk information duty has two distinct recipient classes: the complainant and the person applying under s 4(3). Only the complainant branch consumes the s 1 complainant definition and binds the actual complainant identity; the s 4(3) applicant branch is not incorrectly required to qualify as a complainant. Positive child-in-care, negative identity mismatch and positive subsection (3) applicant regressions are included.
+
+Source: `source/dva-section4-2-complainant-clerk-information-link-2026-12-28.md`. Code commit `480ca984762de9a23cf127bfe0e9c8b3b878b6c9`; exact-head full CI [52339220745](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339220745) pending. **Not yet accepted.**
