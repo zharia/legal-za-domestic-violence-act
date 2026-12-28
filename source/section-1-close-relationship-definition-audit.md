@@ -85,3 +85,8 @@ The correction adds same-party projection theorems and updates positive close-ro
 ## Court-assessment party identity — exact-head verification (27 December 2026)
 
 CloseRelationshipJudicialAssessment now records the assessed complainant and other person. The domestic-relationship route requires the exact complainant/respondent pair and shared/formerly-shared residence; related-person status requires the exact complainant/related-person pair without importing a residence requirement. Wrong-party regression cases were added. The close-relationship code and tests are included in the full legacy verification run [52157767061](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52157767061), which passed all stages. The current Act-only core workflow [52158046272](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52158046272) also passed.
+
+
+## DVA-only Lean alignment — 28 December 2026
+
+The current `DVAActOnly/Relationships.lean` implementation now has five criteria, with dependence and commitment combined as paragraph (b). It separates evidence, criteria considered and the court's conclusion; uses a non-empty selection provisionally; does not require all criteria or positive evidence for each; binds the assessment to the same parties; and keeps shared residence confined to s 1(1)(f). Exact-head full CI [52227809782](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227809782) passed at `80da50a78da224a1a2af8b9eab8ee598f556ef81`. U-083 remains unresolved.
