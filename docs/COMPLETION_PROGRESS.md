@@ -10896,3 +10896,10 @@ Refined `DVASection6HearingEvidenceRecordLinked` to bind the evidence respondent
 Added `DVASection6DisputedFactAdjournmentFacts`, `DVASection6DisputedFactAdjournmentPermitted` and `DVASection6DisputedFactAdjournmentCompliant` to formalise the discretionary adjournment on application by either complainant or respondent. Applicant identity is matched to the corresponding party in the proceeding. An adjournment, if made, must specify a new time/date, court terms and conditions, and the opportunity for the applicant party to adduce further evidence. A valid application does not compel adjournment. Positive complainant/respondent routes, non-adjournment discretion and negative invalid-applicant/date/opportunity cases are covered.
 
 Source: `source/dva-section6-2-c-i-disputed-fact-adjournment-2026-12-28.md`. Code head `ca235a72bf4403c6514efae3c37f5a682775ea20`; exact-head full CI [52371456278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371456278) passed all gates, including executable model inventory, at code head `ca235a72bf4403c6514efae3c37f5a682775ea20`. **Accepted.**
+
+
+## DVA section 6(2)(c)(i)–(ii) linked hearing lifecycle — 28 December 2026
+
+Extended `DVASection6DisputedFactExtensionFacts` with hearing, complainant and respondent identities. Added `DVASection6DisputedFactHearingLifecycleCompliant` to bind the discretionary paragraph (i) adjournment and mandatory paragraph (ii) interim-order extension to the same hearing, same parties and same opposed/disputed-fact state. Added a theorem deriving the extension when its existing statutory trigger is satisfied, plus negative substituted-hearing and substituted-respondent regressions. The paragraph (i) discretion remains separate.
+
+Source: `source/dva-section6-2-c-disputed-fact-hearing-lifecycle-2026-12-28.md`. Code head `372ebbed1f7c75dbfca96a7983b586dde1426086`; exact-head CI [52371948327](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52371948327) queued. **Not yet accepted.**
