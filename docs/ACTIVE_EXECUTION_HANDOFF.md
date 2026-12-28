@@ -2203,3 +2203,8 @@ The s 6(2A) extended-date notice actor is now bound to the DVA-defined clerk and
 ## Current continuation — DVA s 6(2A)/(2B), notification recipient identity
 
 The s 6(2A) clerk link now binds complainant notification to the same complainant and, on the both-absent route, respondent notification to the same respondent. The s 6(2B) new-date route binds both recipients to the same application parties; discharge remains exempt from the new-date notice duty. Wrong-recipient regressions are included. Code commit `ca6d7d34a86bd6b91144c9b4a1c39e923fd40bfa`; exact-head full CI [52389757040](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52389757040) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`.
+
+
+## Current continuation — DVA section 1 member of SAPS → section 8(4)–(6)
+
+The section 8 warrant-handover member is now linked to the DVA section 1 member-of-SAPS qualification. The same member identity is preserved through the s 8(5) harm assessment, conditional notice and s 8(6) complainant charge-rights explanation. The referenced Police Service Act membership test remains opaque. Positive, negative and no-handover boundary regressions are included. Code head `2e6b069bf1f0827c656758f92b9c4c86d1f2920a`; exact-head full CI pending. Source: `source/dva-section1-member-of-saps-section8-consumer-link-2026-12-28.md`.
