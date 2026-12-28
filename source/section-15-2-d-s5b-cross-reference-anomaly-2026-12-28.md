@@ -1,0 +1,26 @@
+# DVA section 15(2)(d) — internal section 5B cross-reference anomaly
+
+**Date:** 28 December 2026  
+**Scope:** Domestic Violence Act 116 of 1998, sections 5B(6), 5B(7) and 15(2)(d), including the amending provisions that inserted/substituted them.
+
+## Text appearing in the same Act
+
+- Section 5B(6)(a) requires the court, when issuing a protection order, at the same time to issue an order to the electronic communications service provider whose service is used to host or disclose the electronic communication used to commit domestic violence, requiring immediate removal or disabling of access.
+- Section 5B(7) requires the provider, within 48 hours after furnishing the s 5B(1)(b) information to the court, to inform the respondent **by means of an electronic communication** of the information supplied to the court, the direction reference number and the issuing court address.
+- Section 15(2)(d) refers to “removal of, or disabling of access to, electronic communication contemplated in section 5B(7)”.
+
+## Recorded discrepancy
+
+The subject matter described in s 15(2)(d) (removal/disabling access) appears in s 5B(6)(a), whereas s 5B(7) as printed in the current DVA text is the provider's electronic notification duty. The internal cross-reference therefore appears inconsistent with the operative subsection text.
+
+This record does **not** correct the enacted cross-reference to s 5B(6), does not infer the intended legal effect, and does not treat the cross-reference as authority to alter the s 5B(7) notification model. The reference is preserved literally as an opaque statutory cross-reference pending a source-level reconciliation of the amending Act wording and the consolidated DVA transcription.
+
+## Formalisation disposition
+
+- The s 5B(6)(a) removal-order target is separately represented in `DVAActOnly/Section5BRemovalOrderLink.lean`.
+- The s 5B(7) notification duty is separately represented in `DVAActOnly/Section5BProviderDuties.lean`, now requiring typed DVA electronic-communication evidence and respondent identity continuity.
+- Section 15(2)(d)'s literal reference to s 5B(7) is not silently redirected to the s 5B(6) predicate. Section 15 costs remain a separate formalisation target.
+
+## Primary DVA source locations
+
+The working consolidated DVA transcription places s 5B(6) and s 5B(7) in sequence at the s 5B text and s 15(2)(d) in the costs provision. Both references are within the DVA itself; no external statute, regulation, prescribed form or policy is used to interpret the discrepancy.
