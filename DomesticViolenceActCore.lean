@@ -46,6 +46,7 @@ import DVAActOnly.ChildExposure
 import DVAActOnly.UnauthorisedEntry
 import DVAActOnly.ResidualConduct
 import DVAActOnly.DomesticViolenceUmbrella
+import DVAActOnly.RespondentDomesticViolenceEvidenceLink
 import DVAActOnly.Weapon
 import DVAActOnly.AmendmentChronology
 import DVAActOnly.Schedule
@@ -570,5 +571,19 @@ theorem act_only_core_s1_domestic_violence_residual_route_requires_harm_or_reaso
       facts.inspiresReasonableBeliefHarmMayBeCausedToComplainant :=
   dva_s1_domestic_violence_residual_route_requires_harm_or_reasonable_belief
     facts h
+
+
+theorem act_only_core_s1_respondent_requires_typed_domestic_violence_evidence
+    (f : DVASection1RespondentDomesticViolenceEvidenceLinkFacts)
+    (h : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies f) :
+    DVASection1DomesticViolenceQualifies f.domesticViolenceFacts :=
+  dva_s1_respondent_typed_link_requires_typed_domestic_violence f h
+
+theorem act_only_core_s1_respondent_typed_evidence_binds_complainant
+    (f : DVASection1RespondentDomesticViolenceEvidenceLinkFacts)
+    (h : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies f) :
+    f.respondentFacts.complainantIdentity =
+      f.domesticViolenceFacts.complainantIdentity :=
+  dva_s1_respondent_typed_link_requires_same_complainant f h
 
 end DomesticViolenceAct
