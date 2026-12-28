@@ -1,0 +1,31 @@
+# DVA section 15 — orders as to costs of service and directions
+
+**Date:** 28 December 2026  
+**Provision:** DVA s 15(1)–(2), substituted by Domestic Violence Amendment Act 14 of 2021, s 20; effective 14 April 2023  
+**Primary wording:** `source/domestic-violence-act-116-of-1998.md`, section 15. Exact amendment collation: `source/section-15-exact-gazette-collation.md`.
+
+## Versioned statutory structure
+
+- **Original s 15:** the court could only make a costs order against a party if satisfied that the party had acted frivolously, vexatiously or unreasonably.
+- **Substituted s 15(1):** removes the word “only” and requires the court, when making a discretionary costs order, to have regard to the conduct of the parties as far as relevant, while retaining the stated satisfaction about the party's conduct.
+- **Substituted s 15(2):** notwithstanding subsection (1), where a final protection order is issued under s 6, the court must make a costs order against the respondent in respect of four categories: service of process/documents; obtaining information under s 5B(1)(b); providing information referred to in s 5B(6); and removal/disablement of access to electronic communication referred to in s 5B(7).
+
+The s 5B(7) reference in paragraph (d) is preserved literally. No correction or redirection to another subsection is made.
+
+## Lean implementation
+
+Updated `DVAActOnly/Section15Costs.lean` and its core projections.
+
+The discretionary-costs predicate is versioned: the original text requires the stated conduct satisfaction; from 14 April 2023 the relevant-conduct consideration is also required. The mandatory-costs predicate is active only from that date and only when a final protection order is issued under s 6. It requires a costs order against the respondent, identity continuity and all four enumerated categories. It is independent of the discretionary s 15(1) conduct finding.
+
+## Scope boundary
+
+No cost tariffs, external cost law, court practice, regulations, or external statute contents are imported. The statutory s 5B cross-references remain references only.
+
+## Regressions
+
+Original/current discretionary version boundary; missing relevant-conduct consideration rejected under current s 15(1); mandatory costs triggered by a current s 6 final order; negative missing order, wrong respondent identity and missing category; pre-commencement s 15(2) non-application.
+
+## Verification
+
+The module and core integration are committed on `main`. Exact-head full CI pending; this increment is not yet accepted.
