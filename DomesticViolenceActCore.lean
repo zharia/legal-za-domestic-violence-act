@@ -540,4 +540,11 @@ theorem act_only_core_s7_4_issued_emergency_relief_has_civil_judgment_effect
       .civilJudgmentOfMagistratesCourt :=
   dva_s7_4_issued_emergency_relief_order_has_civil_judgment_effect f h
 
+
+theorem act_only_core_s1_emergency_maintenance_requires_DVA_protected_person
+    (f : DVASection1EmergencyMaintenanceFacts)
+    (h : DVASection1EmergencyMaintenanceQualifies f) :
+    DVASection1ProtectedPersonQualifies f.beneficiaryEvidence :=
+  h.1.2
+
 end DomesticViolenceAct
