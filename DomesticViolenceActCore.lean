@@ -1588,4 +1588,26 @@ theorem act_only_core_s8_6_requires_simultaneous_charge_right_explanation
   dva_s8_6_warrant_handover_triggers_charge_rights_explanation
     f h hHandover hApplicable
 
+
+theorem act_only_core_s8_4_a_handover_requires_prescribed_breach_affidavit
+    (f : DVASection8WarrantHandoverFacts)
+    (h : DVASection8WarrantHandoverCompliant f)
+    (hHanded : f.warrantHandedToSAPSMember) :
+    f.memberIsSAPSMember ∧
+      f.affidavitHandedToMember ∧
+      f.affidavitFacts.protectionOrderIdentity = f.protectionOrderIdentity ∧
+      f.affidavitFacts.complainantIdentity = f.complainantIdentity ∧
+      f.affidavitFacts.respondentIdentity = f.respondentIdentity ∧
+      f.affidavitFacts.affidavitInPrescribedForm ∧
+      f.affidavitFacts.affidavitStatesRespondentContravenedProtectionOrderTerm :=
+  dva_s8_4_a_warrant_handover_requires_prescribed_breach_affidavit f h hHanded
+
+theorem act_only_core_s8_4_d_duplicate_original_has_prima_facie_effect
+    (f : DVASection8NoticeFacts)
+    (h : DVASection8NoticeCompliant f)
+    (hIssued : f.noticeIssued)
+    (hProduced : f.duplicateOriginalProducedInCourt) :
+    f.duplicateOriginalProductionIsPrimaFacieProofOriginalHandedToRespondent :=
+  dva_s8_4_d_duplicate_original_has_prima_facie_effect f h hIssued hProduced
+
 end DomesticViolenceAct
