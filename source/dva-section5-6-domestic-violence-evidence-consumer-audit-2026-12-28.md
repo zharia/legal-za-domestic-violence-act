@@ -17,7 +17,7 @@ The interim-order duty predicate requires:
 - the complainant suffering or potentially suffering harm as a result; and
 - immediate necessity to protect against that harm.
 
-The compliance predicate requires the interim order to issue whenever those statutory conditions apply. No respondent-notice condition is added: section 5(2) expressly operates notwithstanding that notice has not been given.
+The compliance predicate requires the interim order to issue whenever those statutory conditions apply. Respondent notice is recorded separately but is not a condition of the section 5(2) duty. Positive duty examples with notice absent and with notice given demonstrate that the threshold is independent of notice, consistent with the section's express notwithstanding clause.
 
 ## Section 6: final protection order routes
 
