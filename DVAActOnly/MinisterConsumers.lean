@@ -203,19 +203,21 @@ def DVASection18DPPConsultationCoverageComplete
 structure DVASection18CompleteConsultationFacts where
   consultationFacts : DVASection18MinisterConsultationFacts
   dppCoverage : DVASection18DPPConsultationCoverage
-  ministerConsultedBeforeDirectorsOfPublicProsecutions : Prop
+  directorsOfPublicProsecutionsConsultedBeforePolicyDetermination : Prop
+  ministerConsultedInPolicyDetermination : Prop
 
 def DVASection18CompleteConsultationQualifies
     (f : DVASection18CompleteConsultationFacts) : Prop :=
   DVASection18MinisterConsultationQualifies f.consultationFacts ∧
-  f.ministerConsultedBeforeDirectorsOfPublicProsecutions ∧
+  f.directorsOfPublicProsecutionsConsultedBeforePolicyDetermination ∧
+  f.ministerConsultedInPolicyDetermination ∧
   DVASection18DPPConsultationCoverageComplete f.dppCoverage
 
 theorem dva_s18_2_requires_complete_dpp_consultation_coverage
     (f : DVASection18CompleteConsultationFacts)
     (h : DVASection18CompleteConsultationQualifies f) :
     DVASection18DPPConsultationCoverageComplete f.dppCoverage :=
-  h.2.2
+  h.2.2.2
 
 theorem dva_s18_2_requires_every_dpp_in_complete_set_to_be_consulted
     (f : DVASection18CompleteConsultationFacts)
@@ -416,7 +418,8 @@ private def ministerConsumerS18CompleteFixture :
       { requiredDPPIdentities := [10,11]
         consultedDPPIdentities := [10,11,12]
         requiredDPPSetComplete := True }
-    ministerConsultedBeforeDirectorsOfPublicProsecutions := True }
+    directorsOfPublicProsecutionsConsultedBeforePolicyDetermination := True
+    ministerConsultedInPolicyDetermination := True }
 
 private def ministerConsumerS18IncompleteCoverageFixture :
     DVASection18CompleteConsultationFacts :=
@@ -436,7 +439,7 @@ private def ministerConsumerS18IncompleteUniverseFixture :
 private def ministerConsumerS18WrongOrderFixture :
     DVASection18CompleteConsultationFacts :=
   { ministerConsumerS18CompleteFixture with
-    ministerConsultedBeforeDirectorsOfPublicProsecutions := False }
+    directorsOfPublicProsecutionsConsultedBeforePolicyDetermination := False }
 
 private def ministerConsumerS19Fixture :
     DVASection19MinisterPowerFacts :=
