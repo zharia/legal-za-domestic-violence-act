@@ -38,7 +38,7 @@ theorem dva_s15_1_current_version_requires_regard_to_relevant_party_conduct
     (hCurrent : f.costsOrderDateYYYYMMDD ≥ 20230414) :
     f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := by
   rcases h.2.2 with hOriginal | hCurrentRegard
-  · omega
+  · exact False.elim ((Nat.not_lt_of_ge hCurrent) hOriginal)
   · exact hCurrentRegard
 
 inductive DVASection15MandatoryCostCategory
