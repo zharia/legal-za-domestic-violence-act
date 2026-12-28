@@ -257,7 +257,7 @@ example : ¬ DVASection18BSubsection2Compliant
 
 example : DVASection18BChildTopicCoverageForDVAChildClass
     { requiredTopicProvided := fun _ => True } 17 := by
-  exact ⟨by decide, by trivial, by trivial, by trivial⟩
+  exact ⟨by decide, by exact True.intro, by exact True.intro, by exact True.intro⟩
 
 example : ¬ DVASection18BChildTopicCoverageForDVAChildClass
     { requiredTopicProvided := fun _ => True } 18 := by
