@@ -168,7 +168,7 @@ theorem dva_s8_3_affidavit_triggers_further_warrant_for_same_parties
       f.furtherWarrantProtectionOrderIdentity = f.protectionOrderIdentity ∧
       f.furtherWarrantIssued := by
   rcases h hAffidavit with
-    ⟨_, _, _, _, _, _, _, _, hDifferent, hRecipient, hRespondent, hOrder, hIssued⟩
+    ⟨_, _, _, _, _, _, _, _, _, hDifferent, hRecipient, hRespondent, hOrder, hIssued⟩
   exact ⟨hDifferent,hRecipient,hRespondent,hOrder,hIssued⟩
 
 private def s8CourtFacts : DVASection1CourtFacts :=
