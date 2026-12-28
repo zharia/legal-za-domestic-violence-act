@@ -400,6 +400,7 @@ def DVASection6HearingEvidenceRecordLinked
   DVASection6HearingEvidenceRouteMatchesOrder f ∧
   f.respondentIdentity =
     f.orderFacts.respondentDomesticViolenceEvidenceLink.respondentFacts.respondentIdentity ∧
+  f.evidenceRespondentIdentity = f.respondentIdentity ∧
   match f.evidenceRoute with
   | .notApplicableUnderSection6_1 => True
   | .respondentAbsentUnderSection6_1A
@@ -408,6 +409,23 @@ def DVASection6HearingEvidenceRecordLinked
         (f.furtherEvidenceDirected ∧
           f.furtherEvidenceConsidered ∧
           f.furtherEvidenceFormsPartOfProceedingsRecord)
+
+theorem dva_s6_directed_further_evidence_when_adduced_is_considered_and_recorded
+    (f : DVASection6HearingEvidenceRecordLinkFacts)
+    (h : DVASection6HearingEvidenceRecordLinked f)
+    (hNotSection6_1 :
+      f.evidenceRoute ≠ .notApplicableUnderSection6_1)
+    (hAdduced : f.furtherEvidenceAdduced) :
+    f.furtherEvidenceDirected ∧
+    f.furtherEvidenceConsidered ∧
+    f.furtherEvidenceFormsPartOfProceedingsRecord := by
+  cases hRoute : f.evidenceRoute with
+  | notApplicableUnderSection6_1 =>
+      exact False.elim (hNotSection6_1 hRoute)
+  | respondentAbsentUnderSection6_1A =>
+      exact h.2.2.2.2 hAdduced
+  | respondentAppearsAndOpposesUnderSection6_2 =>
+      exact h.2.2.2.2 hAdduced
 
 private def s6EvidenceRelationshipEvidence :
     DVASection1DomesticRelationshipEvidence :=
@@ -515,6 +533,27 @@ example : ¬ DVASection6HearingEvidenceRecordLinked
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies,s6EvidenceDomesticViolenceQualifies]
+
+example : ¬ DVASection6HearingEvidenceRecordLinked
+    { s6EvidenceRecordFixture with
+      evidenceRespondentIdentity := 11 } := by
+  simp [DVASection6HearingEvidenceRecordLinked,
+    DVASection6HearingEvidenceRouteMatchesOrder,
+    DVASection6FinalProtectionOrderDutyApplies,
+    s6EvidenceRecordFixture,s6EvidenceRecordOrderFacts,
+    s6EvidenceRespondentLink,s6EvidenceRespondentFacts,
+    s6EvidenceRelationshipEvidence,s6EvidenceDomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
+    s6EvidenceDomesticViolenceQualifies]
 
 example : ¬ DVASection6HearingEvidenceRecordLinked
     { s6EvidenceRecordFixture with
