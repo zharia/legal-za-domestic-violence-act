@@ -44,6 +44,14 @@ The existing 49-hour failure and 48-hour success fixtures now both carry valid t
 
 **Verification:** exact-head full CI passed in [run 52279084204](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279084204) at code head `5ee7b82f7ac7c283703b9ffe54314ec523719017`, including the full Lean build and executable model inventory.
 
+### Latest execution increment — section 1 “communication” definition consumer audit (28 December 2026)
+
+The section 1 definition is expressly limited to the harassment definition and excludes electronic communication. Its harassment consumers are paragraphs (c), (d)'s non-electronic access alternative, (h)'s communication-receipt alternative and (i)'s make-available alternative. The model keeps non-electronic communication and electronic communication in disjoint constructors, with event identity continuity. New negative regressions reject cross-class substitution.
+
+Section 7(1)(gA)'s “communication” alternative remains opaque because the section 1 definition is expressly scoped to harassment; no definition is imported beyond its stated boundary. Detailed audit: [section 1 communication definition consumer audit](source/dva-section1-communication-definition-consumer-audit-2026-12-28.md).
+
+**Verification:** existing harassment and section 7 model integration passed earlier full CI; the new cross-class regressions are awaiting exact-head CI.
+
 ### Latest execution increment — section 7(1)(gA) protection-order communication term (28 December 2026)
 
 Added `DVAActOnly/Section7ElectronicCommunicationOrderTerm.lean` and integrated it into the core. The two statutory alternatives remain distinct: disclosure of an electronic communication, and making available a communication. The electronic branch requires a typed section 1 electronic-communication record, the three-route disclosure/service predicate and identity equality with the communication specified in the protection order. The second branch carries only an opaque communication identity; no harassment-specific communication definition or electronic-service condition is imported into it.
