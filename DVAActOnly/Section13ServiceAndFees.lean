@@ -64,6 +64,8 @@ structure DVASection13ServiceFeeFacts where
   serviceDocumentIdentity : Nat
   serviceIsUnderThisAct : Prop
   feeForServiceIsPayable : Prop
+  complainantIdentity : Nat
+  respondentIdentity : Nat
   beneficiaryRole : DVASection13FeeBeneficiary
   beneficiaryIdentity : Nat
   beneficiaryLacksMeansToPayFee : Prop
@@ -75,9 +77,13 @@ def DVASection13ServiceFeeAssistanceCompliant
     (f.serviceIsUnderThisAct ∧
       f.feeForServiceIsPayable ∧
       f.beneficiaryLacksMeansToPayFee →
-      (match f.beneficiaryRole with
-       | .complainant => scheme.complainantWithoutMeansCovered
-       | .respondent => scheme.respondentWithoutMeansCovered))
+      ((match f.beneficiaryRole with
+        | .complainant =>
+            f.beneficiaryIdentity = f.complainantIdentity ∧
+              scheme.complainantWithoutMeansCovered
+        | .respondent =>
+            f.beneficiaryIdentity = f.respondentIdentity ∧
+              scheme.respondentWithoutMeansCovered)))
 
 theorem dva_s13_1_a_requires_same_affected_recipient
     (f : DVASection13AffectedRecipientFacts)
