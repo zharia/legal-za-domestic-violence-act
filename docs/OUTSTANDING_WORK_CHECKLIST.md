@@ -4460,3 +4460,16 @@ Initial CI [52366391664](https://github.com/zharia/legal-za-domestic-violence-ac
 - [x] Exact-head full CI acceptance, including executable model inventory.
 
 Code head `f94638b77c774076c24d35018fc8ebf0ecfc1e39`; exact-head CI [52367258023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367258023) passed. Source: `source/dva-section6-5-6-final-order-service-capture-lifecycle-2026-12-28.md`.
+
+
+## DVA section 6(7) final-order effect/duration — verification pending
+
+- [x] Bind final-order effect to the s 6(5) respondent-service record and same order identity.
+- [x] Bind respondent identity and service time across the effect lifecycle.
+- [x] Require effective time to equal service time.
+- [x] Strengthen in-force duration to remain true exactly until set-aside.
+- [x] Preserve no automatic suspension of execution when appeal is noted.
+- [x] Add positive/negative same-order, service, set-aside and appeal regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Code head `b647bde052332296f21950f4358b1b1458d293fe`; exact-head CI [52367817965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367817965) queued. Source: `source/dva-section6-7-final-order-effect-duration-link-2026-12-28.md`.
