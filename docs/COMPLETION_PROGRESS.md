@@ -10277,3 +10277,8 @@ Added `DVAActOnly/MemberOfSAPS.lean`. The definition requires any member as defi
 ## DVA s 1(1) functionary — public-health official nested route accepted — 28 December 2026
 
 Corrected the detailed functionary branch to consume `DVASection1PublicHealthEstablishmentOfficialFacts`, bind its person identity to the functionary identity, and require both conditions in the DVA definition: employment by an establishment qualifying under the expressly referenced definition AND DG: Health designation of the person's category/class as a functionary under a DVA s 18B directive. Neither external establishment law nor directive content is imported. Positive and negative regressions reject either missing conjunct. Exact-head full CI [52191541882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52191541882) passed at `a7f3b314d22ecf5b2bed4786f23bc8bdb4dd3e48`.
+
+
+## DVA s 1(1) peace officer — accepted — 28 December 2026
+
+Added and integrated `DVAActOnly/PeaceOfficer.lean`. The DVA's retained definition is represented as a person-identity-bearing fact with the CPA s 1 qualification left opaque. No CPA definition or external legal content is imported. Exact-head full CI [52192143066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52192143066) passed at `7427abb0485be61cbe188485285f23039f3146f3`. The DVA consumer identity-link audit remains open and is not claimed as complete.
