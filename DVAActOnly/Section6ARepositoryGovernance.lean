@@ -201,14 +201,14 @@ theorem dva_s6a_operative_binds_administrator_duties_to_appointed_person
     (h : DVASection6AImplementationCompliant .operative f) :
     f.administratorDuties.administratorIdentity =
       f.administratorAppointment.administratorIdentity :=
-  h.2.2.2.2.2.2.1
+  h.2.2.2.2.2.1
 
 theorem dva_s6a_operative_binds_consultation_to_appointed_administrator
     (f : DVASection6AImplementationFacts)
     (h : DVASection6AImplementationCompliant .operative f) :
     f.directiveIssuance.administratorConsultedIdentity =
       f.administratorAppointment.administratorIdentity :=
-  h.2.2.2.2.2
+  h.2.2.2.2.2.2
 
 theorem dva_s6a_operative_requires_consultation_and_directive_issuance
     (f : DVASection6AImplementationFacts)
