@@ -26,6 +26,13 @@ in the complainant's care, to whom the respondent has a duty of care, pending fi
 
 Added `DVAActOnly/EmergencyMonetaryRelief.lean`, integrated into the Act-only core and executable inventory. Compensation and maintenance are distinct constructors with separate qualification predicates. Positive and negative regressions cover the timing and domestic-violence causation conditions; the care and respondent duty-of-care conditions; and all three maintenance beneficiary classes. The external maintenance-proceedings condition is opaque.
 
+
+### Child beneficiary boundary
+
+The child beneficiary route is now exposed by `dva_s1_emergency_maintenance_child_beneficiary_requires_under_18` in `DVAActOnly/EmergencyMonetaryRelief.lean`. Given a qualifying maintenance item whose beneficiary class is `.child`, the theorem proves the matching protected-person evidence is `.child age` and that `age < 18`. A negative regression rejects age 18. This is the DVA section 1 child definition applied to the section 1 emergency-maintenance beneficiary limb; no external child-law test is added.
+
+Code head `24e26ebb8318645753d3db2a08ee452ec505e110`; exact-head CI [52225335232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52225335232) is queued. Acceptance pending.
+
 ## Scope boundary
 
 This formalises the DVA's section 1 definition only. It does not formalise the separate court power in s 7(4), any maintenance proceedings, the Maintenance Act or any external maintenance rule.
