@@ -1,5 +1,12 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (section 4A(7)–(8))
+
+The s 4A(7) CI run [52409707807](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52409707807) passed build but failed executable inventory on conjunction projections; these are corrected in `DVAActOnly/Section4A7MonitoringDirections.lean` at `6da85e7cad0444986f89c2a19b3a5cbc7a162c84`. The action-list projection now explicitly decomposes the direction record; entry and force theorems select the correct subsets of the conditional-entry predicate. Exact-head CI pending.
+
+Added `DVAActOnly/Section4A8NoticeService.lean` and core integration at `d91d5ecdf7e8f3867cf555f69bf550a2dc2388bb`. It requires service on both the station commander and respondent, same-notice identity continuity, distinct service events, prescribed manner, and confidentiality of an attached Annexure. Selecting electronic contact requires an Annexure. Source: `source/dva-section4a-8-notice-service-2026-12-29.md`. Exact-head CI pending.
+
+
 ## Continuation update — 29 December 2026 (section 4A(7))
 
 **In progress:** `DVAActOnly/Section4A7MonitoringDirections.lean` formalises the three selectable s 4A(7) direction classes: electronic contact at regular intervals through the Annexure-specified electronic address; regular private visits to the same joint residence; and conditional private entry when the member is prevented from seeing the complainant, with force only conditional on resistance and limited to reasonable necessity. All action records bind the same notice, complainant, respondent, residence and assigned member. Station commander/station-area assignment, DVA SAPS-member qualification, command relationship and specified period/conditions are represented. Annexure/electronic-service details and external SAPS qualifications remain opaque; actual execution remains s 4A(10), not this module.
