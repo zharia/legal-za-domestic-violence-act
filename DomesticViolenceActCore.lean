@@ -2266,10 +2266,9 @@ theorem act_only_core_s4a_12_necessary_instructions_require_DG_consultation
     (f : DVASection4A12NationalInstructionsFacts)
     (h : DVASection4A12NationalInstructionsCompliant f)
     (hNecessary : f.instructionsNecessaryForSection4A) :
-    f.directorGeneralConsulted ∧ f.instructionsIssued :=
-  (dva_s4a_12_necessary_instructions_require_consultation_and_issuance
-    f h hNecessary).1,
-    (dva_s4a_12_necessary_instructions_require_consultation_and_issuance
-      f h hNecessary).2.1
+    f.directorGeneralConsulted ∧ f.instructionsIssued := by
+  rcases dva_s4a_12_necessary_instructions_require_consultation_and_issuance
+      f h hNecessary with ⟨hConsulted,hIssued,_⟩
+  exact ⟨hConsulted,hIssued⟩
 
 end DomesticViolenceAct
