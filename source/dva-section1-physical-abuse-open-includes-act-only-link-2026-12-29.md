@@ -25,4 +25,4 @@ The open route is an external characterisation input; the model does not decide 
 
 ## Verification
 
-Code changes: `DVAActOnly/DomesticViolenceForms.lean`, `DVAActOnly/DomesticViolenceUmbrella.lean`, `DVAActOnly/Section5And6ProtectionOrders.lean`. Exact-head full CI pending; this increment is not yet accepted.
+Code changes: `DVAActOnly/DomesticViolenceForms.lean`, `DVAActOnly/DomesticViolenceUmbrella.lean`, `DVAActOnly/Section5And6ProtectionOrders.lean`. The first inventory attempt exposed a stale theorem that assumed every physical-abuse route was complainant-directed. The theorem has been narrowed to the nine enumerated mechanisms; the open residual route now depends on its own external characterisation. Exact-head full CI [52412128373](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412128373) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at corrected code head `cadafc02d9bb01cc303dafb0dc8591bf861fb412`. Accepted.
