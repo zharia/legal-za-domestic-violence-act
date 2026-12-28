@@ -74,3 +74,13 @@ Exact-head full CI [52207852636](https://github.com/zharia/legal-za-domestic-vio
 - [ ] Audit the DVA-defined electronic communications network model and its DVA consumers for identity continuity, without importing the Electronic Communications Act definition.
 - [ ] Continue section 1 definition/consumer audit in enacted order.
 - [ ] Complete the wider DVA provision/version reconciliation and exact-head verification.
+
+## 9. Cross-layer harassment regressions — 28 December 2026
+
+The harassment consumer now has direct regressions for the two non-send disclosure alternatives. A storage-route electronic communication with download capability qualifies through the DVA electronic-communication definition and the s 1 harassment paragraph (h) evidence path. A link made available to another person, with copy capability, qualifies through the same chain and the paragraph (i) evidence path. A negative regression rejects the paragraph (i) path when the stored-communication identity differs from the electronic communication identity.
+
+Implementation: `DVAActOnly/Harassment.lean`, helper `harassmentElectronicCommunicationFixtureWithRoute`, with three cross-layer examples. Code commit: `12398d1369467617ff5a859095b3c30fd4976977`.
+
+The regressions do not assert that the service's singular “electronic communication network” and the storage/link plural “electronic communications network” are the same network. The service qualification remains a separate parent-level condition; the storage/link network qualification remains local to those routes.
+
+Exact-head full CI run [52208550141](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52208550141) was in progress when this record was added. This increment remains pending acceptance until the run completes successfully on the final documentation-inclusive head.
