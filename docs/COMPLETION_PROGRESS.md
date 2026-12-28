@@ -10959,3 +10959,8 @@ Source: `source/dva-section6-2a-b-extended-date-discharge-identity-link-2026-12-
 Added `DVASection6Section5_3NoShowClerkLinked` and `DVASection6Section5_4NoShowClerkLinked`. The s 6(2A) mandatory extended-date notification actor is bound to the DVA-defined clerk and matching person identity. The s 6(2B) new-date notification actor is conditionally bound to the DVA-defined clerk; the discharge alternative does not acquire a notification duty. Positive/negative actor-identity regressions and a discharge-without-notice regression are included.
 
 Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`. Initial CI [52389193754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52389193754) exposed two identity-theorem projection issues; corrected in code commit `b63520729912bd47cab48da6b2b5f234caf28e73`. Exact-head full CI [52389406918](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52389406918) passed all gates, including executable model inventory. **Accepted.**
+
+
+## DVA s 6(2A) and 6(2B) notification recipient identity continuity — 28 December 2026
+
+Refined the accepted s 6(2A)/(2B) clerk-notification actor links. Section 6(2A) now binds complainant notice to the same complainant and, on the both-absent route, respondent notice to the same respondent. Section 6(2B)'s new-date route binds both recipients to the same application complainant/respondent identities; the discharge route remains outside the notice requirement. Added negative wrong-recipient regressions for both routes. Code commit `ca6d7d34a86bd6b91144c9b4a1c39e923fd40bfa`; exact-head full CI pending. **Not yet accepted.** Source: `source/dva-section6-2a-2b-clerk-notification-actor-link-2026-12-28.md`.
