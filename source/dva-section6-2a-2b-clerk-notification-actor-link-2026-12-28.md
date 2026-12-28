@@ -24,4 +24,4 @@ External clerk appointment qualification remains an opaque cross-reference as re
 
 ## Verification
 
-Code commit: `468a586c646c6009633d13451405a50d5fdbbb36`. Exact-head full CI pending; acceptance requires whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Initial code commit `468a586c646c6009633d13451405a50d5fdbbb36` exposed two identity-theorem projection issues: the s 6(2A) proof needed the reverse of the notification-actor equality, and the s 6(2B) proof needed to compose the clerk identity equalities explicitly. Both corrected in code commit `b63520729912bd47cab48da6b2b5f234caf28e73`. Exact-head full CI pending; acceptance requires all gates, including executable model inventory.
