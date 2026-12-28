@@ -10632,4 +10632,15 @@ The s 11(2)(a) identity-publication prohibition is modelled independently for di
 
 The first core CI [52314013550](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314013550) completed whitespace validation, proof-hole scan, Lake resolution and the full Lean build, but failed during the executable model inventory because several fixtures used `decide` over propositions held in `Prop` fields. Replaced those fixture proofs with explicit predicate unfolding/reduction; statutory predicates were not weakened. Corrected code head: `3376c0e49905792018716182db585e05b1a76b4b`. Exact-head full CI [52314231847](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314231847) queued. **Not yet accepted.**
 
+The initial implementation's first core run [52314013550](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314013550) failed in the executable inventory; the follow-up [52314231847](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314231847) also exposed the attendance projection and missing DVA court dependency. The section 11 model now imports the DVA court definition, proves the support caps by reducing the attendance-class match, and versions s 11(2)(b): before 14 April 2023 the original "further information" limitation applies; from that date the substituted wording removes it. The bona fide law-report proviso is an exception to the application of the direction, not a requirement that the law report itself satisfy the direction predicate. Exact-head full CI remains pending.
+
 Source note: `source/dva-section11-attendance-publication-2026-12-28.md`.
+
+## DVA section 12 — jurisdiction and nationwide enforceability — 28 December 2026
+
+Added `DVAActOnly/Section12Jurisdiction.lean` and integrated it into `DomesticViolenceActCore.lean`. The section 12(1) model enumerates eleven connecting bases: five relating to the complainant, five to the respondent, and the cause-of-action area. Jurisdiction requires a DVA-defined court and at least one matching geographic basis. Section 12(2) is represented by leaving both residence-duration values outside the jurisdiction predicate; a theorem proves that changing either value, including to zero, preserves jurisdiction. Section 12(3) is modelled separately as enforceability of a DVA protection order throughout the Republic.
+
+The first exact-head full build [52314369715](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314369715) exposed a redundant proof step after `simp` had already closed the section 12 positive jurisdiction example. That redundant step has been removed. Corrected section 12 module head: `c55e1da8dfda4ad8aa0de28bae8d3a44c94a95f5`. Section 11 and section 12 are being verified together; no acceptance is claimed yet.
+
+Source note: `source/dva-section12-jurisdiction-2026-12-28.md`.
+
