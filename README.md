@@ -10,6 +10,16 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
+### Latest execution increment — section 5B electronic-disclosure origin identity join (28 December 2026)
+
+The active DVA-only section 5B direction gateway consumes the typed section 1 electronic-communication predicate, which in turn requires a qualifying disclosure under one of the three section 1 routes. Section 5B(1)(b)(i) separately asks for the electronic communications identity number from where the communication originated. The directed-particulars model already selected the origin role and bound its label to the assigned-person particulars, but did not bind that origin-number record to the communication in the direction gateway.
+
+Added `originatingIdentityNumberCommunicationIdentity` to `DVASection5BDirectedParticularsFacts`, requiring equality with the direction gateway's electronic-communication identity. Added a projection theorem and a negative regression rejecting a number record associated with a different communication. This does not authenticate external records or import ECA content.
+
+Detailed update: [section 1 → section 5B origin identity join](source/section-1-electronic-disclosure-section-5b-infrastructure-link-2026-12-25.md).
+
+**Verification:** exact-head CI is pending for the new code commit. The immediately preceding main head `bc6c8d4` passed the full workflow, including the executable model inventory.
+
 ### Latest execution increment — section 1 electronic disclosure integration audit (28 December 2026)
 
 Audited the existing three-route section 1 disclosure model against its two consumers. The disclosure predicate requires a qualifying DVA electronic communications service for every route; storage and link routes additionally require a qualifying DVA electronic communications network and at least one of view/copy/download capability. Ordinary sending is not subjected to those storage conditions. Link disclosure is identity-bound to the stored communication.
