@@ -236,6 +236,7 @@ example : DVASection7_1AProhibitionPermitted
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1PhysicalAbuseQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,
     s7_1PhysicalViolenceEvidence]
@@ -410,6 +411,7 @@ example : DVASection7_1AProhibitionPermitted
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1SexualHarassmentQualifies,
     DVASection1SexualHarassmentActorTargetLinked,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,
     s7_1SexualHarassmentEvidence]
 
