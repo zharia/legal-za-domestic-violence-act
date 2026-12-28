@@ -428,6 +428,12 @@ theorem act_only_core_s1_harassment_mechanism_inventory :
     dvaSection1HarassmentMechanisms.length = 10 :=
   dva_s1_harassment_has_ten_operational_mechanisms
 
+theorem act_only_core_s1_intimidation_electronic_route_requires_typed_disclosure
+    (f : DVASection1IntimidationFacts)
+    (h : DVASection1IntimidationQualifies f) :
+    DVASection1IntimidationElectronicEvidenceQualifies f :=
+  dva_s1_intimidation_electronic_route_requires_typed_disclosure f h
+
 theorem act_only_core_s1_intimidation_paragraph_inventory :
     dvaSection1IntimidationParagraphs.length = 4 :=
   dva_s1_intimidation_has_four_statutory_paragraphs
