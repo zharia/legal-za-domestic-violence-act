@@ -2134,3 +2134,8 @@ The new final-order lifecycle composes s 6(5) service, s 6(6)(a) immediate forwa
 ## Current continuation — DVA section 6(7)
 
 The final-order effect/duration predicate is now linked to the s 6(5)–(6) lifecycle: same final order, respondent, service event and service time. The order remains in force exactly until set-aside; noting an appeal does not automatically suspend execution. DVA ss 5C(3)(c) and 7(7)(b) remain explicit internal qualifications. Exact-head CI [52367817965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52367817965) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section6-7-final-order-effect-duration-link-2026-12-28.md`.
+
+
+## Current continuation — DVA sections 6(1A)(b) and 6(2)(b)
+
+Further evidence directed and adduced under s 6(1A)(b) or s 6(2)(b) is now required to be considered and included in the proceedings record, bound to the corresponding final-order route and respondent identity. The s 6(1) route remains separate. Positive and negative regressions are present. Exact-head CI [52368314457](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52368314457) in progress. Source: `source/dva-section6-further-evidence-record-2026-12-28.md`.
