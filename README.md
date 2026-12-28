@@ -28,7 +28,7 @@ Added `DVAActOnly/MinisterConsumers.lean` and integrated ss 5B(9), 9(3)(b)(i), 1
 
 The model leaves tariff amounts, Gazette determination contents, regulations, prosecution-policy instruments and the external NDPP qualification opaque. Section 19A(2) distinguishes the 12-month submission duty from the separate failure-reporting duty; a late report does not cure late submission.
 
-The first executable regression exposed that distinction: the late case must not satisfy full compliance even when the failure report is timely. The predicates and tests have been corrected. Exact-head full CI [52215524823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215524823) is pending.
+The first executable regression exposed that distinction: the late case must not satisfy full compliance even when the failure report is timely. The predicates and tests have been corrected. Exact-head full CI [52215733573](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52215733573) passed at code head `cd02732de34c00d1cb701198bc331eb9566942b3`.
 
 ### Latest accepted increment — respondent attribution and personal deeming
 
