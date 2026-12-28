@@ -586,6 +586,9 @@ example : ¬ DVASection6NoDisputePaperDecisionRouteQualifies
   simp [DVASection6NoDisputePaperDecisionRouteQualifies]
 
 structure DVASection6DisputedFactExtensionFacts where
+  hearingIdentity : Nat
+  complainantIdentity : Nat
+  respondentIdentity : Nat
   respondentAppearsAndOpposesApplication : Prop
   disputeOfFactExists : Prop
   interimProtectionOrderInForce : Prop
@@ -610,7 +613,10 @@ theorem dva_s6_2_c_dispute_of_fact_requires_extension
   hCompliant hDuty
 
 example : DVASection6DisputedFactExtensionCompliant
-    { respondentAppearsAndOpposesApplication := True
+    { hearingIdentity := 700
+      complainantIdentity := 20
+      respondentIdentity := 10
+      respondentAppearsAndOpposesApplication := True
       disputeOfFactExists := True
       interimProtectionOrderInForce := True
       interimProtectionOrderExtended := True } := by
@@ -618,7 +624,10 @@ example : DVASection6DisputedFactExtensionCompliant
     DVASection6DisputedFactExtensionDutyApplies]
 
 example : ¬ DVASection6DisputedFactExtensionCompliant
-    { respondentAppearsAndOpposesApplication := True
+    { hearingIdentity := 700
+      complainantIdentity := 20
+      respondentIdentity := 10
+      respondentAppearsAndOpposesApplication := True
       disputeOfFactExists := True
       interimProtectionOrderInForce := True
       interimProtectionOrderExtended := False } := by
@@ -796,6 +805,107 @@ example : ¬ DVASection6DisputedFactAdjournmentCompliant
   simp [DVASection6DisputedFactAdjournmentCompliant,
     DVASection6DisputedFactAdjournmentPermitted,
     DVASection6AdjournmentApplicationMatchesParty]
+
+/-!
+# DVA section 6(2)(c): adjournment and interim-order extension share one hearing
+
+The discretionary adjournment under paragraph (i) and mandatory extension
+under paragraph (ii) are kept as distinct duties, but are joined to the same
+opposed hearing, complainant, respondent and disputed-fact state.
+-/
+
+structure DVASection6DisputedFactHearingLifecycleFacts where
+  adjournmentFacts : DVASection6DisputedFactAdjournmentFacts
+  extensionFacts : DVASection6DisputedFactExtensionFacts
+
+def DVASection6DisputedFactHearingLifecycleCompliant
+    (f : DVASection6DisputedFactHearingLifecycleFacts) : Prop :=
+  DVASection6DisputedFactAdjournmentCompliant f.adjournmentFacts ∧
+  DVASection6DisputedFactExtensionCompliant f.extensionFacts ∧
+  f.adjournmentFacts.hearingIdentity = f.extensionFacts.hearingIdentity ∧
+  f.adjournmentFacts.complainantIdentity = f.extensionFacts.complainantIdentity ∧
+  f.adjournmentFacts.respondentIdentity = f.extensionFacts.respondentIdentity ∧
+  f.adjournmentFacts.respondentAppearsAndOpposesApplication =
+    f.extensionFacts.respondentAppearsAndOpposesApplication ∧
+  f.adjournmentFacts.disputeOfFactExists =
+    f.extensionFacts.disputeOfFactExists
+
+theorem dva_s6_2_c_i_ii_same_disputed_fact_hearing_and_parties
+    (f : DVASection6DisputedFactHearingLifecycleFacts)
+    (h : DVASection6DisputedFactHearingLifecycleCompliant f) :
+    f.adjournmentFacts.hearingIdentity = f.extensionFacts.hearingIdentity ∧
+    f.adjournmentFacts.complainantIdentity = f.extensionFacts.complainantIdentity ∧
+    f.adjournmentFacts.respondentIdentity = f.extensionFacts.respondentIdentity ∧
+    f.adjournmentFacts.disputeOfFactExists =
+      f.extensionFacts.disputeOfFactExists :=
+  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.2⟩
+
+theorem dva_s6_2_c_ii_linked_hearing_requires_interim_order_extension
+    (f : DVASection6DisputedFactHearingLifecycleFacts)
+    (h : DVASection6DisputedFactHearingLifecycleCompliant f)
+    (hDuty :
+      DVASection6DisputedFactExtensionDutyApplies f.extensionFacts) :
+    f.extensionFacts.interimProtectionOrderExtended :=
+  h.2.1 hDuty
+
+private def s6DisputedFactHearingLifecycleFixture :
+    DVASection6DisputedFactHearingLifecycleFacts :=
+  { adjournmentFacts := {
+      hearingIdentity := 700
+      complainantIdentity := 20
+      respondentIdentity := 10
+      applicationBy := some .complainant
+      applicationPartyIdentity := some 20
+      respondentAppearsAndOpposesApplication := True
+      disputeOfFactExists := True
+      courtAdjournsProceedings := True
+      adjournedToDateIdentity := some 701
+      termsAndConditionsSet := True
+      partyGivenOpportunityToAdduceFurtherEvidence := True }
+    extensionFacts := {
+      hearingIdentity := 700
+      complainantIdentity := 20
+      respondentIdentity := 10
+      respondentAppearsAndOpposesApplication := True
+      disputeOfFactExists := True
+      interimProtectionOrderInForce := True
+      interimProtectionOrderExtended := True } }
+
+example : DVASection6DisputedFactHearingLifecycleCompliant
+    s6DisputedFactHearingLifecycleFixture := by
+  simp [DVASection6DisputedFactHearingLifecycleCompliant,
+    DVASection6DisputedFactAdjournmentCompliant,
+    DVASection6DisputedFactAdjournmentPermitted,
+    DVASection6AdjournmentApplicationMatchesParty,
+    DVASection6DisputedFactExtensionCompliant,
+    DVASection6DisputedFactExtensionDutyApplies,
+    s6DisputedFactHearingLifecycleFixture]
+
+example : ¬ DVASection6DisputedFactHearingLifecycleCompliant
+    { s6DisputedFactHearingLifecycleFixture with
+      extensionFacts := {
+        s6DisputedFactHearingLifecycleFixture.extensionFacts with
+        hearingIdentity := 702 } } := by
+  simp [DVASection6DisputedFactHearingLifecycleCompliant,
+    DVASection6DisputedFactAdjournmentCompliant,
+    DVASection6DisputedFactAdjournmentPermitted,
+    DVASection6AdjournmentApplicationMatchesParty,
+    DVASection6DisputedFactExtensionCompliant,
+    DVASection6DisputedFactExtensionDutyApplies,
+    s6DisputedFactHearingLifecycleFixture]
+
+example : ¬ DVASection6DisputedFactHearingLifecycleCompliant
+    { s6DisputedFactHearingLifecycleFixture with
+      extensionFacts := {
+        s6DisputedFactHearingLifecycleFixture.extensionFacts with
+        respondentIdentity := 11 } } := by
+  simp [DVASection6DisputedFactHearingLifecycleCompliant,
+    DVASection6DisputedFactAdjournmentCompliant,
+    DVASection6DisputedFactAdjournmentPermitted,
+    DVASection6AdjournmentApplicationMatchesParty,
+    DVASection6DisputedFactExtensionCompliant,
+    DVASection6DisputedFactExtensionDutyApplies,
+    s6DisputedFactHearingLifecycleFixture]
 
 private def s5s6DomesticRelationshipEvidence :
     DVASection1DomesticRelationshipEvidence :=
