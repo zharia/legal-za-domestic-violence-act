@@ -274,7 +274,7 @@ example : DVASection10VariationApplicationCompliant s10Application := by
     s10Application,s10CourtFacts]
 
 example : DVASection10OppositionCompliant s10Application s10Opposition := by
-  norm_num [DVASection10OppositionCompliant,s10Application,s10Opposition]
+  simp [DVASection10OppositionCompliant,s10Application,s10Opposition]
 
 example : DVASection10VariationProceedingsCompliant s10Proceedings := by
   simp [DVASection10VariationProceedingsCompliant,
@@ -309,7 +309,7 @@ example : ¬ DVASection10CourtDecisionCompliant
 
 example : ¬ DVASection10OppositionCompliant s10Application
     { s10Opposition with oppositionNoticeDate := 111 } := by
-  norm_num [DVASection10OppositionCompliant,s10Application,s10Opposition]
+  simp [DVASection10OppositionCompliant,s10Application,s10Opposition]
 
 private def s10ClerkFacts : DVASection1ClerkOfCourtFacts :=
   { personIdentity := 30
