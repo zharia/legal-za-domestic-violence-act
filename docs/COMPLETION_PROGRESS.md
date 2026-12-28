@@ -10776,4 +10776,4 @@ Added `DVASection4OutsideHoursConsiderationAvailable` for the court's permissive
 
 Added `DVASection4SupportingAffidavitMayAccompany` and `DVASection4SupportingAffidavitApplicationLinked` for s 4(6). The model preserves permissive accompaniment: no affidavit is mandatory, but an affidavit that accompanies the application must be from a person with knowledge of the matter and is linked to the same application identity.
 
-Source: `source/dva-section4-5-6-out-of-hours-and-affidavits-2026-12-28.md`. Code commit `9e658a48e18ef7dccbe22a251dc06b0ba4107896`; exact-head full CI [52339973503](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339973503) pending. **Not yet accepted.**
+Source: `source/dva-section4-5-6-out-of-hours-and-affidavits-2026-12-28.md`. Initial full CI [52339973503](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339973503) exposed two incorrect conjunction projections in the extraction theorems; these were corrected using explicit conjunction decomposition. Corrected code commit `b430d82dde19be232021bf23a805cbfd4397c193`; exact-head full CI pending. **Not yet accepted.**
