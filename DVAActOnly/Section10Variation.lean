@@ -138,7 +138,7 @@ def DVASection10CourtDecisionCompliant
         (match f.proceedingsFacts.applicationFacts.applicantRole with
          | .complainant =>
              f.complainantApplicationMadeFreelyAndVoluntarily
-         | .respondent => True))
+         | .respondent => True)))
 
 theorem dva_s10_1_b_opposition_is_within_ten_days
     (application : DVASection10VariationApplicationFacts)
