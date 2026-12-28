@@ -314,7 +314,8 @@ example : ¬ DVASection18BSubsection3Compliant
       disciplinaryStepsAgainstPersonIdentity := 42
       adequateDisciplinaryStepsTaken := True } := by
   intro h
-  exact Nat.noConfusion h.1
+  have hSteps := h True.intro
+  exact Nat.noConfusion hSteps.1
 
 example : ¬ DVASection18BSubsection3Compliant
     { personIdentity := 41
@@ -322,7 +323,8 @@ example : ¬ DVASection18BSubsection3Compliant
       disciplinaryStepsAgainstPersonIdentity := 41
       adequateDisciplinaryStepsTaken := False } := by
   intro h
-  exact h.2
+  have hSteps := h True.intro
+  exact hSteps.2
 
 example : DVASection18BSubsection3Compliant
     { personIdentity := 41
