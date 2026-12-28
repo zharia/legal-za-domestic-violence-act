@@ -38,3 +38,9 @@ Implementation commits:
 - `e0ef4db0191684bdfbb6e664d72881d2fc04e793` — Act-only core integration.
 
 Exact-head full CI is pending. This increment is not accepted until whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory pass at the exact combined head.
+
+## Regression correction
+
+The first full run was stopped by the repository's proof-shortcut scan because three regression branches used `by trivial`. These were replaced with explicit `True.intro` proofs. The next run passed that scan, Lake resolution and the full build, but found that the positive age-17 fixture needed the reducible definition `DVASection1Child` unfolded before decidability could be synthesised. The fixture now states `17 < 18` explicitly before deciding it.
+
+Corrected code head: `cb0f1b255abd2ea7e8ad2fcfb8fab19f1dd3ce60`. Exact-head full CI [52329999715](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52329999715) is pending. Acceptance remains pending.
