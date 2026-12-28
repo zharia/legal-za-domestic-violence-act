@@ -1759,8 +1759,8 @@ theorem act_only_core_s11_2_b_direction_requires_qualified_court_and_interests
       f.courtSatisfiedInterestsOfJustice ∧
       f.informationRelatesToDVAProceedings ∧
       (f.publicationDateYYYYMMDD ≥ 20230414 ∨
-        f.informationIsFurtherToIdentityProhibition) := by
-  exact (h.1 hDirection)
+        f.informationIsFurtherToIdentityProhibition) :=
+  h hDirection
 
 
 theorem act_only_core_s12_jurisdiction_requires_DVA_court_and_geographic_basis
