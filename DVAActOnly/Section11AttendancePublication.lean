@@ -62,7 +62,7 @@ theorem dva_s11_support_for_complainant_is_limited_to_three
     (hSupport : f.attendanceClass = .supportPersonForComplainant) :
     f.complainantSupportPersonsPresent ≤ 3 := by
   rcases h with ⟨hAllowed, _⟩
-  simpa [DVASection11AttendanceCompliant, hSupport] using hAllowed
+  simpa [DVASection11AttendanceCompliant, hSupport] using hAllowed.2.2
 
 theorem dva_s11_support_for_respondent_is_limited_to_three
     (f : DVASection11AttendanceFacts)
@@ -76,7 +76,8 @@ theorem dva_s11_exclusion_requires_interests_of_justice
     (f : DVASection11AttendanceFacts)
     (h : DVASection11AttendanceCompliant f)
     (hExcluded : f.courtExcludesPersonFromPart) :
-    f.courtSatisfiedExclusionInInterestsOfJustice :=
+    f.courtSatisfiedExclusionInInterestsOfJustice ∧
+      DVASection1CourtQualifies f.courtFacts :=
   h.2 hExcluded
 
 /-- Section 11(2)(a): publication is prohibited where the information might
