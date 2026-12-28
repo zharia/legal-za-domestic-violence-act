@@ -2,7 +2,7 @@
 
 **DVA anchor:** s 1(1), definition of "expose a child to domestic violence"  
 **Primary source:** Act 14 of 2021 s 2, GG 45824, printed p. 8  
-**Commencement:** 14 April 2023 under Proclamation R.117 of 2023  
+**Commencement:** unresolved from the permitted Act/amending-Act text. Act 14 of 2021 s 28(1) subjects this amendment to proclamation; no external proclamation is used here.  
 **Status:** exact Gazette wording and current transcription match; Act-only model and exact-head CI in progress.
 
 ## Source hierarchy and operative structure
