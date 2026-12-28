@@ -2107,8 +2107,8 @@ theorem dva_s6_2_a_b_discharge_is_same_extended_order_and_complainant
       f.extensionLifecycle.interimOrderIdentity ∧
     f.absentComplainantIdentity =
       f.extensionLifecycle.complainantIdentity :=
-  ⟨h.2.2.2.1.trans h.2.2.2.2.1,
-    h.2.2.2.2.2.trans h.2.2.2.2.2.2⟩
+  ⟨h.2.2.2.1.trans h.2.2.1,
+    h.2.2.2.2.2.trans h.2.2.2.2.1⟩
 
 theorem dva_s6_2_a_b_discharge_remains_discretionary
     (f : DVASection6ExtendedDateDischargeLifecycleFacts)
