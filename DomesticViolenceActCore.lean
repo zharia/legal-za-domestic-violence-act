@@ -1,4 +1,5 @@
 import DVAActOnly.Preamble
+import DVAActOnly.Capture
 import DVAActOnly.Offences
 import DVAActOnly.ReportingProtection
 import DVAActOnly.Section18BDirectives
@@ -181,6 +182,15 @@ theorem act_only_core_s1_emotional_abuse_requires_direction_and_harm
 theorem act_only_core_s1_functionary_route_inventory :
     dvaSection1FunctionaryRoutes.length = 7 :=
   dva_s1_functionary_has_seven_routes
+
+theorem act_only_core_s1_capture_requires_DVA_repository_and_directive_manner_format
+    (f : DVASection1CaptureFacts)
+    (h : DVASection1CaptureQualifies f) :
+    DVASection1IntegratedElectronicRepositoryQualifies f.repositoryFacts ∧
+    f.documentStoredInRepository ∧
+    f.mannerProvidedForInDVASection6A3iDirective ∧
+    f.formatProvidedForInDVASection6A3iDirective := by
+  exact ⟨h.1,h.2.1,h.2.2.1,h.2.2.2⟩
 
 theorem act_only_core_s1_peace_officer_qualification_preserved
     (f : DVASection1PeaceOfficerFacts)
