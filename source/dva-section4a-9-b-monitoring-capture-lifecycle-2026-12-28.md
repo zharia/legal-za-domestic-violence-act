@@ -26,4 +26,4 @@ The module does not import the contents of prescribed information, regulations, 
 
 ## Verification
 
-Code commit: `94228c4b34374a94e818f4f831439cd74ae3bf80`. Exact-head full CI [52344386961](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344386961) was in progress at the time of this note. Acceptance is pending full Lean build and executable model inventory.
+Code commit: `94228c4b34374a94e818f4f831439cd74ae3bf80`. Exact-head full CI [52344386961](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52344386961) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
