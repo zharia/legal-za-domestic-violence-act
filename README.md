@@ -52,9 +52,9 @@ Exact-head full CI passed: [s 5 run 52217572453](https://github.com/zharia/legal
 
 Child A5 remains partial. The s 1 complainant/child-in-care extension, parental-responsibility relationship identity and s 7(4) beneficiary projection are now represented. The complete in-scope source-first consumer audit remains open; s 18B directive content and s 19(1)(c) Legal Aid material are excluded.
 
-### Clerk A5 — sections 4–6
+### Clerk A5 — in-scope consumers across sections 4–13
 
-`DVAActOnly/ClerkConsumers.lean` links s 4(1)(b)(i), s 4(2), s 4(7)(b), s 4A(2), s 4A(4) and s 4A(9)(a). `DVAActOnly/ClerkConsumersSections5And6.lean` adds s 5(3)(a), (c), s 5(4)(a)–(b), s 5(7)(b)–(c), s 5(8)(b), s 6(2A)(a), s 6(2B)(b), s 6(5) and s 6(6)(a). Existing capture links cover ss 4(7)(a), 4A(9)(b), 5(3)(c), 5(4)(c), 5(5)(b), 5(7)(a), 5(8)(a) and 6(6)(b). Prescribed manner/form and the external appointment qualification remain opaque. Exact-head full CI [52226798134](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226798134) passed at `bcccab3a0ed642132f4e0c4ea93d0dbd1e86ea4d`. Remaining clerk uses in ss 7(4A)(e), 8, 9, 10 and 13 remain open; s 18A directive content is excluded.
+`DVAActOnly/ClerkConsumers.lean`, `ClerkConsumersSections5And6.lean` and `ClerkConsumersSections7To13.lean` now link the section 1 clerk definition to all identified operative in-scope uses in ss 4, 4A, 5, 6, 7(4A)(e), 8, 9, 10 and 13. These include application lodgement, information, submission, service, certification, warrant issue, referrals, notifications and forwarding. `DVAActOnly/CaptureConsumers.lean` binds the same qualified clerk for the capture duties. The source-first text-hit audit is `source/dva-section1-clerk-in-scope-consumer-audit-2026-12-28.md`. Exact-head full CI [52227331310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227331310) passed at `5e3f8d04a9ee7a7f098676aa5dc2092840138ea3`. Prescribed manner/form and the external appointment qualification remain opaque. Section 18A directive content is excluded. The consumer-link inventory is complete for the current text; A5 remains Partial pending permitted-source version/effective-interval reconciliation and independent review.
 
 ### Child A5 — emergency-maintenance beneficiary age projection
 
