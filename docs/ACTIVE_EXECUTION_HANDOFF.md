@@ -124,7 +124,7 @@ Source: `source/dva-section7-shared-residence-housing-payments-2026-12-28.md`. E
 
 ## Current A5 work — complainant → s 4(1)(a)
 
-Added `DVASection4DirectApplicationPermitted`: a direct protection-order applicant must qualify as a DVA-defined complainant, the applicant identity must match the actual complainant (child identity for the child-in-care extension), and the application must be ex parte and satisfy the statutory prescribed-form/manner condition. Form/manner contents remain opaque. Source: `source/dva-section4-1-a-complainant-application-2026-12-28.md`. Code head `7cd57aee3f1e6f301b8707c7f9c60a1130197531`; exact-head full CI [52338541562](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338541562) pending. Do not mark accepted until the executable model inventory passes.
+Added `DVASection4DirectApplicationPermitted`: a direct protection-order applicant must qualify as a DVA-defined complainant, the applicant identity must match the actual complainant (child identity for the child-in-care extension), and the application must be ex parte and satisfy the statutory prescribed-form/manner condition. Form/manner contents remain opaque. Source: `source/dva-section4-1-a-complainant-application-2026-12-28.md`. Code head `7cd57aee3f1e6f301b8707c7f9c60a1130197531`; exact-head full CI [52338541562](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52338541562) passed at code head `7cd57aee3f1e6f301b8707c7f9c60a1130197531`, including executable model inventory. **Accepted.**
 
 ## Execution priority
 
