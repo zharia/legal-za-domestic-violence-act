@@ -10,19 +10,21 @@ No other statute, regulation, prescribed form, directive, National Instruction, 
 
 The active Lake build is limited to `DVAActOnly` and `DomesticViolenceActCore`. The mixed-scope legacy `DomesticViolence` library is excluded from the active build and completion denominator. Continue directly on `main`; do not create branches or pull requests without explicit authorisation.
 
-### Latest accepted increment — sixteen-form domestic-violence umbrella
+### Latest accepted increment — respondent attribution and personal deeming
 
-The section 1 domestic-violence definition now has an Act-only typed evidence union with one constructor for each of its sixteen statutory forms. The umbrella derives the selected form and complainant identity from the evidence, checks the claimed form and same-complainant identity, and delegates to the selected form's existing predicate. It does not use an opaque success flag.
+The section 1 respondent definition is now linked to the typed domestic-violence umbrella. The bridge requires the same complainant, a qualifying respondent, qualifying typed form evidence, and matching actor identity where the selected form supplies one. A direct actor must be the respondent; a different actor must be the same qualifying third-party actor carried by the respondent facts.
 
-The residual paragraph (j) retains its own requirements: behaviour towards the complainant, other than forms (a)–(i), and actual harm or reasonable belief of harm. That threshold is not imposed globally on forms (a)–(i). Respondent/third-party attribution remains separately governed by the DVA respondent/third-party definitions and by form-specific predicates where the text requires it; no universal actor condition is invented.
+Section 1(2)(c) is now also composed with that typed evidence. Personal deeming requires the distinct third-party-deeming predicate, the same complainant and the same actor where the form supplies one. The respondent's use of the third-party actor to commit the act remains a necessary trigger. Third-party status alone does not produce personal deeming.
 
-This follows the accepted disclosure/harassment, service-provider/s 5B/s 17(3), and emergency monetary relief/s 7(4) integrations described below.
+The umbrella retains all sixteen typed form constructors and delegates to each form's own predicate. Paragraph (j)'s harm/reasonable-belief threshold remains local; it is not imposed on paragraphs (a)–(i).
 
-**Accepted verification:** exact-head full CI [52210318016](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52210318016) passed at code head `eaec8f53011d084ed00d61ebc5f7022b3724eba2`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable model inventory.
+This follows the accepted electronic-disclosure/harassment, provider/s 5B/s 17(3), and emergency monetary relief/s 7(4) integrations described below.
+
+**Accepted verification:** exact-head full CI [52211120818](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52211120818) passed at code head `992852b8b31ea7567755915e6a90f39a59f0815b`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable model inventory.
 
 ### Current statutory coverage
 
-- **Section 1:** all 52 current definitions have semantic declarations/models or explicit opaque interfaces; all 16 domestic-violence forms have separate predicates and are now composed through the typed Act-only umbrella. The A5 definition-to-operative-use and respondent/third-party evidence-link audit remains open.
+- **Section 1:** all 52 current definitions have semantic declarations/models or explicit opaque interfaces; all 16 domestic-violence forms have separate predicates and typed umbrella composition. Respondent/third-party actor and s 1(2)(c) personal-deeming links now consume the typed evidence. The A5 definition-to-operative-use audit remains open.
 - **Sections 2A and 2B:** reporting triggers, recipient/procedure requirements, protected-person classes, immunity and confidentiality.
 - **Sections 5A and 5B:** witness gateways; provider direction/particulars; provider response, extension, affidavit, removal/disablement and notification routes.
 - **Section 7:** s 7(4) emergency monetary relief order model.
@@ -31,7 +33,9 @@ This follows the accepted disclosure/harassment, service-provider/s 5B/s 17(3), 
 
 ### Current execution target
 
-Continue the section 1 A5 audit by linking the DVA respondent and third-party actor definitions to the typed domestic-violence evidence without collapsing direct respondent acts, third-party commission, third-party assistance and s 1(2)(c) personal deeming. Preserve same-complainant identity and keep any event-level identity not supplied by the statutory facts explicitly unresolved. Then continue the remaining definition-to-operative-use audit and remaining DVA provisions.
+Complete the section 1 A5 definition-to-operative-use audit in enacted order. For each of the 52 definitions, record the exact DVA consumer, same-person/actor/provider identity joins, and whether the consumer predicate composes the definition or leaves it as an opaque reference. Prioritise concrete missing links; do not broaden the project beyond Act 116 and its amending Acts.
+
+> **Historical material warning:** Everything below this current status section is retained as a record of prior repository work. Any item concerning regulations, prescribed forms, Legal Aid, other statutes, National Instructions, case law, manuals, policies or delegated instruments is outside the project's scope and is not an active task or DVA progress. The binding rule is docs/DVA_SCOPE_MANDATE.md.
 
 > **Historical material warning:** Everything below this current status section is retained as a record of prior repository work. Any item concerning regulations, prescribed forms, Legal Aid, other statutes, National Instructions, case law, manuals, policies or delegated instruments is outside the project's scope and is not an active task or DVA progress. The binding rule is docs/DVA_SCOPE_MANDATE.md.
 
