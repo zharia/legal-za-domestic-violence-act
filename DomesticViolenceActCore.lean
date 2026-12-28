@@ -1246,8 +1246,11 @@ theorem act_only_core_s6a_operative_requires_repository_governance
       DVASection6ARepositoryDutySatisfied f.repositoryDuty ∧
       DVASection6AAdministratorAppointmentCompliant f.administratorAppointment ∧
       DVASection6AAdministratorDutiesCompliant f.administratorDuties ∧
-      DVASection6ADirectivesCompliant f.directiveIssuance :=
-  ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1⟩
+      DVASection6ADirectivesCompliant f.directiveIssuance := by
+  rcases h with ⟨hRepositoryLink, hRepositoryDuty, hAppointment,
+    hAdministratorDuties, hDirectives, _, _⟩
+  exact ⟨hRepositoryLink, hRepositoryDuty, hAppointment,
+    hAdministratorDuties, hDirectives⟩
 
 theorem act_only_core_s6a_operative_binds_one_administrator
     (f : DVASection6AImplementationFacts)
@@ -1256,7 +1259,10 @@ theorem act_only_core_s6a_operative_binds_one_administrator
       f.administratorAppointment.administratorIdentity ∧
     f.directiveIssuance.administratorConsultedIdentity =
       f.administratorAppointment.administratorIdentity :=
-  ⟨h.2.2.2.2.2.1,h.2.2.2.2.2.2⟩
+  by
+    rcases h with ⟨_, _, _, _, _, hAdministratorIdentity,
+      hConsultationIdentity⟩
+    exact ⟨hAdministratorIdentity,hConsultationIdentity⟩
 
 theorem act_only_core_s6a_not_operative_activates_no_duty
     (f : DVASection6AImplementationFacts) :
