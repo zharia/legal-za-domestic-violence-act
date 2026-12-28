@@ -4410,3 +4410,15 @@ Initial CI [52347067480](https://github.com/zharia/legal-za-domestic-violence-ac
 - [ ] Exact-head full CI acceptance, including executable model inventory.
 
 Initial CI [52348245530](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52348245530) found a cross-module private fixture reference; corrected with a local fixture in code head `1dada48002e02170b473a32d4b4f3ed8aa77db64`, exact-head CI pending. Source: `source/dva-section5-5-a-b-return-date-notice-capture-2026-12-28.md`.
+
+
+## DVA section 5(6) interim order effect — verification pending
+
+- [x] Compose with the DVA s 5(2) interim-order gateway and issuance.
+- [x] Bind issued order, served order and respondent identities.
+- [x] Make effectiveness conditional on service of notice of existence and content.
+- [x] Bind effective date to service date.
+- [x] Add positive and negative service/effectiveness regressions.
+- [ ] Exact-head full CI acceptance, including executable model inventory.
+
+Initial proof issues (equivalence direction and coercive-behaviour predicate unfolding) corrected in code head `7ac058727db8c9abcb08a15f2a5e642a73c25a00`; exact-head full CI pending. Source: `source/dva-section5-6-interim-order-effect-service-2026-12-28.md`.
