@@ -10702,7 +10702,7 @@ Source note: `source/dva-section15-costs-2026-12-28.md`.
 
 ## DVA section 19(1)(c) — child beneficiary definition link — 28 December 2026
 
-Added an explicit Act-only link from the child beneficiary class in s 19(1)(c) to the DVA's own s 1 under-18 definition. A covered 17-year-old qualifies; age 18 and an uncovered child do not. This does not import Legal Aid South Africa rules or model regulations. The legal-aid power's other statutory conditions remain in `DVAActOnly/Section19Regulations.lean`. Core integration: `act_only_core_s19_1_c_child_legal_aid_uses_DVA_child_definition`. Source: `source/dva-section19-regulations-2026-12-28.md`. Exact-head CI pending; not yet accepted.
+Added an explicit Act-only link from the child beneficiary class in s 19(1)(c) to the DVA's own s 1 under-18 definition. A covered 17-year-old qualifies; age 18 and an uncovered child do not. This does not import Legal Aid South Africa rules or model regulations. The legal-aid power's other statutory conditions remain in `DVAActOnly/Section19Regulations.lean`. Core integration: `act_only_core_s19_1_c_child_legal_aid_uses_DVA_child_definition`. Source: `source/dva-section19-regulations-2026-12-28.md`. Exact-head full CI [52331734575](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52331734575) passed at code head `9b9d5f8a8c11a7812f9cba4fd1d45f7af0ada2e4`; documentation-head CI [52331915608](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52331915608) also passed. **Accepted.**
 
 ## DVA section 18B(3) — adequate disciplinary steps — 28 December 2026
 
