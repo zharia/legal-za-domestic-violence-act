@@ -54,7 +54,7 @@ Child A5 remains partial. The s 1 complainant/child-in-care extension, parental-
 
 ### Clerk A5 — sections 4 and 4A
 
-Added `DVAActOnly/ClerkConsumers.lean` to link the section 1 clerk definition to application lodgement, unrepresented-person information, immediate application/affidavit submission, monitoring-application submission, and outcome/service notification and certified-copy forwarding. Existing capture links cover the related s 4(7)(a) and s 4A(9)(b) duties. Prescribed manner/form and the external appointment qualification remain opaque. Remaining clerk uses in ss 5, 6, 7(4A)(e), 8, 9, 10 and 13 remain open; s 18A directive content is excluded. Exact-head CI pending.
+Added `DVAActOnly/ClerkConsumers.lean` to link the section 1 clerk definition to application lodgement, unrepresented-person information, immediate application/affidavit submission, monitoring-application submission, and outcome/service notification and certified-copy forwarding. Existing capture links cover the related s 4(7)(a) and s 4A(9)(b) duties. Prescribed manner/form and the external appointment qualification remain opaque. Remaining clerk uses in ss 5, 6, 7(4A)(e), 8, 9, 10 and 13 remain open; s 18A directive content is excluded. Exact-head full CI [52226456032](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52226456032) passed at code head `e8b112f053eb79199923664e916e6d96ec69babc`.
 
 ### Child A5 — emergency-maintenance beneficiary age projection
 
