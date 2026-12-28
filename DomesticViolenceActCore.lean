@@ -1533,14 +1533,14 @@ theorem act_only_core_s8_2_warrant_remains_until_order_set_aside_or_execution_ca
     f h hWarrant hOrderNotSetAside hNotCancelled
 
 theorem act_only_core_s8_3_affidavit_requires_further_warrant_for_same_parties
-    (f : DVASection8FurtherWarrantFacts)
-    (h : DVASection8FurtherWarrantCompliant f)
-    (hAffidavit : f.complainantFiledAffidavit) :
+    (f : DVASection8FurtherWarrantIdentityFacts)
+    (h : DVASection8FurtherWarrantIdentityCompliant f)
+    (hTrigger : DVASection8FurtherWarrantTrigger f) :
     f.furtherWarrantIdentity ≠ f.existingWarrantIdentity ∧
       f.furtherWarrantRecipientIdentity = f.complainantIdentity ∧
       f.furtherWarrantRespondentIdentity = f.respondentIdentity ∧
       f.furtherWarrantProtectionOrderIdentity = f.protectionOrderIdentity ∧
-      f.furtherWarrantIssued :=
-  dva_s8_3_affidavit_triggers_further_warrant_for_same_parties f h hAffidavit
+      f.baseFacts.furtherWarrantIssued :=
+  dva_s8_3_affidavit_triggers_further_warrant_for_same_parties f h hTrigger
 
 end DomesticViolenceAct
