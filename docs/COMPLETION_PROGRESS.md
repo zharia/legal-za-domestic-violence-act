@@ -10656,3 +10656,10 @@ The retained s 13(2) statutory requirement is also represented: regulations cont
 
 Exact-head full CI pending; neither increment is accepted yet. Source: `source/dva-section13-alternative-service-2026-12-28.md`.
 
+## DVA section 14 — legal representation — 28 December 2026
+
+Added `DVAActOnly/Section14LegalRepresentation.lean` and integrated it into `DomesticViolenceActCore.lean`. The retained s 14 permissive entitlement is modelled conditionally: if representation occurs, the represented person must be a party to DVA proceedings, the representative must meet the opaque legal-representative qualification, and the representation is linked to the same party identity. No party is required to obtain representation.
+
+No professional-regulation statute, court rule, Legal Aid scheme or external instrument is imported. Positive/negative regressions cover party representation, non-party representation and identity mismatch. Exact-head full CI pending; **not yet accepted**.
+
+Source note: `source/dva-section14-legal-representation-2026-12-28.md`.
