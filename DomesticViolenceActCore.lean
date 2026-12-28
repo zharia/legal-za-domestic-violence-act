@@ -799,7 +799,7 @@ theorem act_only_core_s1_child_in_care_complainant_requires_under_18_and_primary
 theorem act_only_core_s1_parental_relationship_requires_same_DVA_child
     (facts : DVASection1ParentChildRelationshipEvidence)
     (h : DVASection1ParentChildDomesticRelationshipQualifies facts) :
-    DVASection1Child facts.childAgeAtRelevantRelationship ∧
+    DVASection1Child facts.childAgeInYears ∧
     facts.complainantChildIdentity = facts.childIdentity ∧
     facts.respondentChildIdentity = facts.childIdentity :=
   dva_s1_parent_child_relationship_requires_DVA_child_and_same_child facts h
