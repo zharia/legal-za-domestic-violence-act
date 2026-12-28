@@ -1,5 +1,12 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (section 4A(7)–(11))
+
+**Accepted:** s 4A(7) monitoring directions, s 4A(8) service/Annexure confidentiality and s 4A(10) execution. Corrected integrated code head `0ef21d6494b0c4eef9a4e031c02360f20a34ccab` passed exact-head full CI [52410339226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410339226), including executable model inventory. The s 4A(7) model separates electronic contact, private joint-residence visits and conditional private entry; binds the same notice, parties, residence and assigned member; and retains station/command/period/conditions. The s 4A(8) model requires service on both recipients and protects the Annexure. The s 4A(10) model is limited to visit/entry and binds execution to the assigned member in the prescribed manner.
+
+**In progress:** s 4A(11) expiry report in `DVAActOnly/Section4A11ExpiryReport.lean`, integrated at `00e9c5b99758ac55d789b1e3062e4a2cbf829795`. It requires the same notice/period, expiry, prescribed report information, filing with a DVA-qualified clerk at expiry and prescribed manner; the submitter must be the same station commander or that commander's delegate. No written-delegation rule is added. Source: `source/dva-section4a-11-expiry-report-2026-12-29.md`. Exact-head full CI pending.
+
+
 ## Continuation update — 29 December 2026 (section 4A(10) proof repair)
 
 The full run [52410190588](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410190588) compiled the s 4A(8) service module and reached s 4A(10), where two theorems selected one conjunction level too far. The action-kind theorem now projects the visit/entry condition; the execution theorem applies the final prescribed-manner implication directly. Corrected code head: `0ef21d6494b0c4eef9a4e031c02360f20a34ccab`; exact-head full CI pending.
