@@ -10632,15 +10632,15 @@ The s 11(2)(a) identity-publication prohibition is modelled independently for di
 
 The first core CI [52314013550](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314013550) completed whitespace validation, proof-hole scan, Lake resolution and the full Lean build, but failed during the executable model inventory because several fixtures used `decide` over propositions held in `Prop` fields. Replaced those fixture proofs with explicit predicate unfolding/reduction; statutory predicates were not weakened. Subsequent runs exposed further integration issues: the court-direction module needed an explicit DVA court import; the attendance support-cap projections needed to reduce the attendance-class match; and the law-report proviso had to be represented as an exception to application of the court direction, not as a prerequisite for direction compliance. The original/current paragraph (b) boundary is now explicitly tested before and from 14 April 2023. The core projection was corrected after the predicate shape changed. Latest code head `8b67392622f03fe00f5bb5d57c6230cc375ecc86`; exact-head full CI [52314945122](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314945122) queued. **Not yet accepted.**
 
-The initial implementation's first core run [52314013550](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314013550) failed in the executable inventory; the follow-up [52314231847](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314231847) also exposed the attendance projection and missing DVA court dependency. The section 11 model now imports the DVA court definition, proves the support caps by reducing the attendance-class match, and versions s 11(2)(b): before 14 April 2023 the original "further information" limitation applies; from that date the substituted wording removes it. The bona fide law-report proviso is an exception to the application of the direction, not a requirement that the law report itself satisfy the direction predicate. Exact-head full CI remains pending.
+The initial implementation's first core run [52314013550](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314013550) failed in the executable inventory; the follow-up [52314231847](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52314231847) also exposed the attendance projection and missing DVA court dependency. The section 11 model now imports the DVA court definition, proves the support caps by reducing the attendance-class match, and versions s 11(2)(b): before 14 April 2023 the original "further information" limitation applies; from that date the substituted wording removes it. The bona fide law-report proviso is an exception to the application of the direction, not a requirement that the law report itself satisfy the direction predicate. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at code head `9656bfd1ff7d0a81781c7c676070dffac26eea74`, including the full DVA-only Lean build and executable model inventory. **Accepted.**
 
 Source note: `source/dva-section11-attendance-publication-2026-12-28.md`.
 
-Further section 11 closure: the support-person attendance predicate now enforces a one-to-three count for the attending support-person route, with separate complainant and respondent counts. A non-listed attendee requires permission from a DVA-defined court. Exclusion requires a DVA-defined court and interests-of-justice satisfaction. Core projections expose both support caps, other-attendee permission and the court exclusion condition. Positive/negative fixtures cover zero, three and four support persons, court permission and a non-qualifying exclusion court. Exact-head full CI pending.
+Further section 11 closure: the support-person attendance predicate now enforces a one-to-three count for the attending support-person route, with separate complainant and respondent counts. A non-listed attendee requires permission from a DVA-defined court. Exclusion requires a DVA-defined court and interests-of-justice satisfaction. Core projections expose both support caps, other-attendee permission and the court exclusion condition. Positive/negative fixtures cover zero, three and four support persons, court permission and a non-qualifying exclusion court. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at code head `9656bfd1ff7d0a81781c7c676070dffac26eea74`, including the full DVA-only Lean build and executable model inventory. **Accepted.**
 
 
 
-Further section 11 refinements: support-person attendance now represents one-to-three people for the attending support-person route, with separate complainant/respondent ceilings; another attendee requires permission from a DVA-defined court; and exclusion requires both a DVA-defined court and its interests-of-justice satisfaction. The core exposes both support caps and the exclusion conditions. Positive/negative regressions cover the three-person boundary, an unpermitted/unauthorised other attendee and an exclusion by a non-qualifying court. Exact-head full CI pending.
+Further section 11 refinements: support-person attendance now represents one-to-three people for the attending support-person route, with separate complainant/respondent ceilings; another attendee requires permission from a DVA-defined court; and exclusion requires both a DVA-defined court and its interests-of-justice satisfaction. The core exposes both support caps and the exclusion conditions. Positive/negative regressions cover the three-person boundary, an unpermitted/unauthorised other attendee and an exclusion by a non-qualifying court. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at code head `9656bfd1ff7d0a81781c7c676070dffac26eea74`, including the full DVA-only Lean build and executable model inventory. **Accepted.**
 
 
 
@@ -10650,7 +10650,7 @@ Added `DVAActOnly/Section12Jurisdiction.lean` and integrated it into `DomesticVi
 
 The no-specific-minimum-period rule is separately versioned: original s 12(2) applies to complainant paragraph (1)(a) only; substituted s 12(2) applies to both party paragraphs (a) and (b). The rule is not extended to the cause-of-action alternative and no positive minimum-period requirement is invented outside its express scope. Jurisdiction requires a DVA-defined court and at least one geographic basis permitted by the applicable text version. Section 12(3) separately models Republic-wide enforceability.
 
-The first build exposed a missing existential projection of the allowed-version condition and an omitted unfolding in the current temporary-residence fixture. Both have been corrected at code head `fcec9c94c596a9f4f965a019d53ae126d51f908b`. Exact-head full CI is pending; **not yet accepted**.
+The first build exposed a missing existential projection of the allowed-version condition and an omitted unfolding in the current temporary-residence fixture. Both have been corrected at code head `fcec9c94c596a9f4f965a019d53ae126d51f908b`. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at code head `9656bfd1ff7d0a81781c7c676070dffac26eea74`, including the full DVA-only Lean build and executable model inventory. **Accepted.**
 
 Source note: `source/dva-section12-jurisdiction-2026-12-28.md`.
 
@@ -10662,13 +10662,13 @@ Section 13(1)(c), substituted by Act 14 of 2021 s 19, is represented as a condit
 
 The retained s 13(2) statutory requirement is represented through the scheme-coverage predicate: regulations contemplated by s 19 must provide for State financial assistance to both statutory beneficiary classes where they lack means to pay fees for any service under the Act. This models the required regulatory provision only; it does not assert automatic individual payment or formalise regulations and fee schedules.
 
-Exact-head full CI pending; neither increment is accepted yet. Source: `source/dva-section13-alternative-service-2026-12-28.md`.
+Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at code head `9656bfd1ff7d0a81781c7c676070dffac26eea74`, including the full DVA-only Lean build and executable model inventory. **Accepted.** Source: `source/dva-section13-alternative-service-2026-12-28.md`.
 
 ## DVA section 14 — legal representation — 28 December 2026
 
 Added `DVAActOnly/Section14LegalRepresentation.lean` and integrated it into `DomesticViolenceActCore.lean`. The retained s 14 permissive entitlement is modelled conditionally: if representation occurs, the represented person must be a party to DVA proceedings, the representative must meet the opaque legal-representative qualification, and the representation is linked to the same party identity. No party is required to obtain representation.
 
-No professional-regulation statute, court rule, Legal Aid scheme or external instrument is imported. Positive/negative regressions cover party representation, non-party representation and identity mismatch. Exact-head full CI pending; **not yet accepted**.
+No professional-regulation statute, court rule, Legal Aid scheme or external instrument is imported. Positive/negative regressions cover party representation, non-party representation and identity mismatch. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at code head `9656bfd1ff7d0a81781c7c676070dffac26eea74`, including the full DVA-only Lean build and executable model inventory. **Accepted.**
 
 Source note: `source/dva-section14-legal-representation-2026-12-28.md`.
 
@@ -10696,7 +10696,7 @@ Updated `DVAActOnly/Section15Costs.lean` and the Act-only core. The discretionar
 
 Substituted s 15(2), effective 14 April 2023, is modelled as a mandatory costs order against the respondent when a final protection order is issued under s 6. The order must cover all four statutory categories. This obligation operates notwithstanding s 15(1) and does not depend on the discretionary conduct finding. The s 5B(7) cross-reference in paragraph (d) is retained literally.
 
-No cost tariffs, external cost law, regulations or other instruments are imported. Exact-head full CI pending; **not yet accepted**.
+No cost tariffs, external cost law, regulations or other instruments are imported. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at code head `9656bfd1ff7d0a81781c7c676070dffac26eea74`, including the full DVA-only Lean build and executable model inventory. **Accepted.**
 
 Source note: `source/dva-section15-costs-2026-12-28.md`.
 
@@ -10704,6 +10704,6 @@ Source note: `source/dva-section15-costs-2026-12-28.md`.
 
 Added `DVAActOnly/Section16AppealReviewCrossReference.lean` and integrated it into `DomesticViolenceActCore.lean`. The original s 16 cross-references the Magistrates' Courts Act 1944 and Supreme Court Act 1959; the substituted s 16, effective 14 April 2023, references the Magistrates' Courts Act 1944 and Superior Courts Act 2013. The model versions only those named references and requires the applicable pair to apply to proceedings under the DVA.
 
-No external Act content, definitions, appeal grounds, review tests, procedures or jurisdictional rules are imported. Exact-head full CI pending; **not yet accepted**.
+No external Act content, definitions, appeal grounds, review tests, procedures or jurisdictional rules are imported. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at code head `9656bfd1ff7d0a81781c7c676070dffac26eea74`, including the full DVA-only Lean build and executable model inventory. **Accepted.**
 
 Source note: `source/dva-section16-appeal-review-cross-reference-2026-12-28.md`.
