@@ -2109,3 +2109,8 @@ The no-interim-order notification is linked to the DVA-defined complainant and t
 ## Current continuation — DVA section 5(5)(a)–(b)
 
 The ordinary ten-day route and anticipated-date route are distinct. The anticipated route requires 24-hour written notice to complainant and court, plus capture of the same notice by the same qualified clerk. The ordinary route has no capture trigger. Initial CI [52348245530](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52348245530) found a cross-module private fixture reference; corrected with a local fixture; subsequent inventory found two calls omitting its clerk-identity argument, corrected in code head `257327c9e8f1be4f37ac05a68673526e17eb947d`. Exact-head CI [52363748676](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52363748676) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section5-5-a-b-return-date-notice-capture-2026-12-28.md`.
+
+
+## Current continuation — DVA section 5(6)
+
+The interim-order effect model now composes s 5(2) issuance with same-order/same-respondent identity joins. Effectiveness is equivalent to issuance plus service on the respondent of notice of both existence and content; the effective date equals the service date. Positive and negative service/effectiveness regressions are present. Initial proof issues were corrected in code head `7ac058727db8c9abcb08a15f2a5e642a73c25a00`; exact-head CI pending. Source: `source/dva-section5-6-interim-order-effect-service-2026-12-28.md`.
