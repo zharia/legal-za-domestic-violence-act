@@ -77,7 +77,6 @@ theorem dva_s1_electronic_communication_requires_same_disclosed_communication
 private def electronicServiceFixture (identity : Nat) :
     DVASection1ElectronicCommunicationsServiceFacts :=
   { serviceIdentity := identity
-    serviceNetworkIdentity := identity + 100
     whollyConsistsOfConveyance := True
     mainlyConsistsOfConveyance := False
     conveyanceByAnyMeans := True
