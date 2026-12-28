@@ -90,7 +90,10 @@ of-justice satisfaction. A bona fide law report is outside that direction
 only if it neither mentions names nor reveals identities of any party or
 witness. This exception does not displace subsection (2)(a). -/
 structure DVASection11CourtPublicationDirectionFacts where
+  publicationDateYYYYMMDD : Nat
   informationRelatesToDVAProceedings : Prop
+  informationIsFurtherToIdentityProhibition : Prop
+  courtFacts : DVASection1CourtFacts
   courtDirectedNoPublication : Prop
   courtSatisfiedInterestsOfJustice : Prop
   publicationOccurs : Prop
@@ -109,7 +112,11 @@ def DVASection11LawReportException
 def DVASection11CourtPublicationDirectionCompliant
     (f : DVASection11CourtPublicationDirectionFacts) : Prop :=
   (f.courtDirectedNoPublication →
-    f.courtSatisfiedInterestsOfJustice) ∧
+    (DVASection1CourtQualifies f.courtFacts ∧
+      f.courtSatisfiedInterestsOfJustice ∧
+      f.informationRelatesToDVAProceedings ∧
+      (f.publicationDateYYYYMMDD ≥ 20230414 ∨
+        f.informationIsFurtherToIdentityProhibition))) ∧
   (f.publicationOccurs ∧ f.informationRelatesToDVAProceedings ∧
       f.courtDirectedNoPublication →
     DVASection11LawReportException f)
@@ -177,7 +184,13 @@ example : ¬ DVASection11AttendanceCompliant
 
 private def s11AnonymousBonaFideReport :
     DVASection11CourtPublicationDirectionFacts :=
-  { informationRelatesToDVAProceedings := True
+  { publicationDateYYYYMMDD := 20230414
+    informationRelatesToDVAProceedings := True
+    informationIsFurtherToIdentityProhibition := False
+    courtFacts := { courtIdentity := 1
+      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+      familyCourtEstablishedInTermsOfAnActOfParliament := False
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
     courtDirectedNoPublication := True
     courtSatisfiedInterestsOfJustice := True
     publicationOccurs := True
