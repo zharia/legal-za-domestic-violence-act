@@ -52,6 +52,7 @@ import DVAActOnly.Section7ProhibitionRoutes
 import DVAActOnly.Section8WarrantLifecycle
 import DVAActOnly.Section8BreachResponse
 import DVAActOnly.Section9WeaponSeizure
+import DVAActOnly.Section10Variation
 import DVAActOnly.Section7AdditionalConditions
 import DVAActOnly.Section7AddressProtection
 import DVAActOnly.Section7OtherRemedies
@@ -1668,5 +1669,60 @@ theorem act_only_core_s9_4_b_station_commander_fitness_determination_and_report
       f.nationalCommissionerInformedOfFitnessDecision ∧
       f.reportedUnfitnessDecision = f.respondentIsUnfitToPossessFirearm :=
   dva_s9_4_b_station_commander_must_determine_and_report_fitness f h hFinalOrder
+
+
+theorem act_only_core_s10_1_a_application_requires_s6_order_and_written_notice
+    (f : DVASection10VariationApplicationFacts)
+    (h : DVASection10VariationApplicationCompliant f)
+    (hApplication : f.applicationMade) :
+    f.protectionOrderIssuedUnderSection6 ∧
+      f.writtenNoticeGivenToOtherParty ∧
+      f.writtenNoticeGivenToCourt ∧
+      f.applicationInPrescribedManner := by
+  rcases h hApplication with
+    ⟨hOrder, _, _, _, _, hOther, hCourt, hManner⟩
+  exact ⟨hOrder,hOther,hCourt,hManner⟩
+
+theorem act_only_core_s10_1_b_opposition_deadline_is_ten_days
+    (application : DVASection10VariationApplicationFacts)
+    (f : DVASection10OppositionFacts)
+    (h : DVASection10OppositionCompliant application f)
+    (hOpposes : f.otherPartyOpposes) :
+    f.oppositionNoticeDate ≤ f.applicationNoticeServiceDate + 10 :=
+  dva_s10_1_b_opposition_is_within_ten_days application f h hOpposes
+
+theorem act_only_core_s10_2_order_requires_material_change_good_cause_and_service
+    (f : DVASection10CourtDecisionFacts)
+    (h : DVASection10CourtDecisionCompliant f)
+    (hOrder : f.courtOrderIssued) :
+    f.courtSatisfiedMaterialChangeSinceOriginalOrder ∧
+      f.courtSatisfiedGoodCause ∧
+      f.courtSatisfiedProperServiceOnRespondent :=
+  dva_s10_2_court_order_requires_all_statutory_satisfaction_findings f h hOrder
+
+theorem act_only_core_s10_2_complainant_application_must_be_free_and_voluntary
+    (f : DVASection10CourtDecisionFacts)
+    (h : DVASection10CourtDecisionCompliant f)
+    (hOrder : f.courtOrderIssued)
+    (hApplicant : f.proceedingsFacts.applicationFacts.applicantRole =
+      .complainant) :
+    f.complainantApplicationMadeFreelyAndVoluntarily :=
+  dva_s10_2_complainant_application_requires_free_voluntary_choice
+    f h hOrder hApplicant
+
+theorem act_only_core_s10_3_clerk_notice_requires_same_order_and_parties
+    (f : DVASection10ClerkNoticeIdentityFacts)
+    (h : DVASection10ClerkNoticeIdentityCompliant f)
+    (hVariedOrSetAside : f.baseFacts.protectionOrderVariedOrSetAside) :
+    f.clerkCourtIdentity =
+        f.decisionFacts.proceedingsFacts.applicationFacts.courtIdentity ∧
+      f.noticeProtectionOrderIdentity =
+        f.decisionFacts.proceedingsFacts.applicationFacts.protectionOrderIdentity ∧
+      f.noticeComplainantIdentity =
+        f.decisionFacts.proceedingsFacts.applicationFacts.complainantIdentity ∧
+      f.noticeRespondentIdentity =
+        f.decisionFacts.proceedingsFacts.applicationFacts.respondentIdentity :=
+  dva_s10_3_clerk_notice_is_for_same_order_and_both_parties
+    f h hVariedOrSetAside
 
 end DomesticViolenceAct
