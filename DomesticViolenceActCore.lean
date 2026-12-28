@@ -1241,11 +1241,13 @@ theorem act_only_core_s1_coercive_behaviour_does_not_impose_actor_identity
 theorem act_only_core_s6a_operative_requires_repository_governance
     (f : DVASection6AImplementationFacts)
     (h : DVASection6AImplementationCompliant .operative f) :
-    DVASection6ARepositoryDutySatisfied f.repositoryDuty ∧
+    DVASection6ARepositoryDefinitionLinkQualifies
+        f.repositoryDefinitionFacts f.repositoryDuty ∧
+      DVASection6ARepositoryDutySatisfied f.repositoryDuty ∧
       DVASection6AAdministratorAppointmentCompliant f.administratorAppointment ∧
       DVASection6AAdministratorDutiesCompliant f.administratorDuties ∧
       DVASection6ADirectivesCompliant f.directiveIssuance :=
-  ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1⟩
+  ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1⟩
 
 theorem act_only_core_s6a_operative_binds_one_administrator
     (f : DVASection6AImplementationFacts)
@@ -1254,7 +1256,7 @@ theorem act_only_core_s6a_operative_binds_one_administrator
       f.administratorAppointment.administratorIdentity ∧
     f.directiveIssuance.administratorConsultedIdentity =
       f.administratorAppointment.administratorIdentity :=
-  ⟨h.2.2.2.2.1,h.2.2.2.2.2⟩
+  ⟨h.2.2.2.2.2.1,h.2.2.2.2.2.2⟩
 
 theorem act_only_core_s6a_not_operative_activates_no_duty
     (f : DVASection6AImplementationFacts) :
