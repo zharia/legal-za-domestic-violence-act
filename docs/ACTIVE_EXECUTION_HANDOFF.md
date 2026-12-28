@@ -138,6 +138,12 @@ The s 4(2) clerk-information duty now has a typed recipient distinction. The com
 
 The s 4(5) model treats out-of-hours consideration as a permissive power and requires the application-information-based reasonable-belief/immediate-harm conditions, the same DVA-defined complainant and a qualified DVA court linked to the application. It does not add an urgent-application prerequisite. The s 4(6) model preserves optional affidavit accompaniment and requires knowledge of the matter only where an affidavit accompanies the application, bound to the same application identity. Initial CI [52339973503](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52339973503) caught two conjunction-projection proof errors, now corrected. Corrected code head `b430d82dde19be232021bf23a805cbfd4397c193`; exact-head full CI [52340314740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340314740) passed, including executable model inventory. **Accepted.** Source: `source/dva-section4-5-6-out-of-hours-and-affidavits-2026-12-28.md`.
 
+
+
+## Current DVA section 4(1)(b) increment — verification pending
+
+The three lodgement routes are now composed with the s 4(1)(a) DVA-defined complainant application and s 12 jurisdiction. Clerk, electronic-address and urgent direct-submission destinations are identity-bound to the same court; application date, jurisdiction date and application identity are joined. The urgent route retains urgency, outside-hours/non-ordinary-day and court-direction conditions. Exact-head full CI [52340947188](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52340947188) pending. Source: `source/dva-section4-1-b-lodgement-jurisdiction-link-2026-12-28.md`.
+
 ## Execution priority
 
 Continue the DVA-only source-first definition-to-operative-use audit (A5) in enacted order. The 52-term matrix remains partial. Reconcile each definition with its actual DVA consumers and identity joins; do not treat an indirect module import as closure. Continue formalising remaining operative DVA provisions with positive, negative and boundary regressions.
