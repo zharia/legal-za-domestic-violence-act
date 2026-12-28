@@ -14,8 +14,9 @@ prosecutor-report and contextual-application duties. The Prevention of and
 Treatment for Substance Abuse Act 2008 is represented only by opaque
 cross-reference predicates; none of its substantive rules are imported.
 
-Section 7(4A)(e)'s clerk/transcriber certification routes remain in
-ClerkConsumersSections7To13.lean.
+Section 7(4A)(e)'s clerk/transcriber certification alternatives are defined
+in ClerkConsumersSections7To13.lean and composed here with the same hearing
+record, section 7(5) protections and any paragraph (a) direction.
 -/
 
 /-- Section 7(4A)(a): the court may order appearance after the stated
