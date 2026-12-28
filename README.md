@@ -16,7 +16,7 @@ Added `DVAActOnly/Section15Costs.lean` and integrated it into the core. Section 
 
 The fourth category preserves the literal reference to section 5B(7); it is not silently rewritten to section 5B(6)(a). The internal cross-reference discrepancy is documented separately. Positive and negative regressions cover the discretionary conduct condition, final-order condition, respondent identity and completeness of the four categories.
 
-**Verification:** the standalone module and its regressions passed exact-head full CI [52279406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279406413); the subsequent core-level projection theorem is awaiting exact-head verification.
+**Verification:** the standalone module and its regressions passed exact-head full CI [52279406413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279406413); the core-level projection theorem also passed exact-head full CI [52279421317](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279421317).
 
 ### Source reconciliation finding — section 15(2)(d) cross-reference anomaly (28 December 2026)
 
