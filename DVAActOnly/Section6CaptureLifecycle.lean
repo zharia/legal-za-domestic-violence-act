@@ -408,7 +408,9 @@ def DVASection6HearingEvidenceRecordLinked
       f.furtherEvidenceAdduced →
         (f.furtherEvidenceDirected ∧
           f.furtherEvidenceConsidered ∧
-          f.furtherEvidenceFormsPartOfProceedingsRecord)
+          f.furtherEvidenceFormsPartOfProceedingsRecord ∧
+          f.orderFacts.furtherAffidavitsOrOralEvidenceAsDirectedConsidered =
+            f.furtherEvidenceConsidered)
 
 theorem dva_s6_directed_further_evidence_when_adduced_is_considered_and_recorded
     (f : DVASection6HearingEvidenceRecordLinkFacts)
@@ -418,7 +420,9 @@ theorem dva_s6_directed_further_evidence_when_adduced_is_considered_and_recorded
     (hAdduced : f.furtherEvidenceAdduced) :
     f.furtherEvidenceDirected ∧
     f.furtherEvidenceConsidered ∧
-    f.furtherEvidenceFormsPartOfProceedingsRecord := by
+    f.furtherEvidenceFormsPartOfProceedingsRecord ∧
+    f.orderFacts.furtherAffidavitsOrOralEvidenceAsDirectedConsidered =
+      f.furtherEvidenceConsidered := by
   have hEvidence := h.2.2.2.2
   cases hRoute : f.evidenceRoute with
   | notApplicableUnderSection6_1 =>
@@ -427,14 +431,18 @@ theorem dva_s6_directed_further_evidence_when_adduced_is_considered_and_recorded
       have hEvidence' : f.furtherEvidenceAdduced →
           (f.furtherEvidenceDirected ∧
             f.furtherEvidenceConsidered ∧
-            f.furtherEvidenceFormsPartOfProceedingsRecord) := by
+            f.furtherEvidenceFormsPartOfProceedingsRecord ∧
+            f.orderFacts.furtherAffidavitsOrOralEvidenceAsDirectedConsidered =
+              f.furtherEvidenceConsidered) := by
         simpa [hRoute] using hEvidence
       exact hEvidence' hAdduced
   | respondentAppearsAndOpposesUnderSection6_2 =>
       have hEvidence' : f.furtherEvidenceAdduced →
           (f.furtherEvidenceDirected ∧
             f.furtherEvidenceConsidered ∧
-            f.furtherEvidenceFormsPartOfProceedingsRecord) := by
+            f.furtherEvidenceFormsPartOfProceedingsRecord ∧
+            f.orderFacts.furtherAffidavitsOrOralEvidenceAsDirectedConsidered =
+              f.furtherEvidenceConsidered) := by
         simpa [hRoute] using hEvidence
       exact hEvidence' hAdduced
 
@@ -548,6 +556,29 @@ example : ¬ DVASection6HearingEvidenceRecordLinked
 example : ¬ DVASection6HearingEvidenceRecordLinked
     { s6EvidenceRecordFixture with
       evidenceRespondentIdentity := 11 } := by
+  simp [DVASection6HearingEvidenceRecordLinked,
+    DVASection6HearingEvidenceRouteMatchesOrder,
+    DVASection6FinalProtectionOrderDutyApplies,
+    s6EvidenceRecordFixture,s6EvidenceRecordOrderFacts,
+    s6EvidenceRespondentLink,s6EvidenceRespondentFacts,
+    s6EvidenceRelationshipEvidence,s6EvidenceDomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
+    s6EvidenceDomesticViolenceQualifies]
+
+example : ¬ DVASection6HearingEvidenceRecordLinked
+    { s6EvidenceRecordFixture with
+      orderFacts := {
+        s6EvidenceRecordFixture.orderFacts with
+        furtherAffidavitsOrOralEvidenceAsDirectedConsidered := False } } := by
   simp [DVASection6HearingEvidenceRecordLinked,
     DVASection6HearingEvidenceRouteMatchesOrder,
     DVASection6FinalProtectionOrderDutyApplies,
