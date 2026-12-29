@@ -12040,3 +12040,8 @@ Added a broader negative suite across the active s 10 application, opposition, c
 ### Primary Gazette page-image verification — sections 9 and 10 — 30 December 2026
 
 Visually inspected the official Act 14/2021 Gazette page images for printed pp. 50 and 52 against the active section 9 and section 10 source collations. Printed p. 50 confirms s 9(1)–(2) and the beginning of s 9(3); printed p. 52 confirms the forfeiture continuation, s 9(4)(a)–(b), and the substituted s 10(1)(a)–(b) and s 10(2) wording. The s 9 and s 10 exact-collation notes now record this image-level check. The effective intervals remain unresolved where they depend on excluded commencement proclamations. This closes only the specific page-image verification gap, not A1 or Stage 1.
+
+
+### Section 11 attendance/publication regressions — 30 December 2026
+
+Added separate negative coverage for non-qualifying court permission to admit an otherwise unlisted attendee; direct identity-revealing publication; each of the three statutory bona fide law-report safeguards (no party names, no party identity disclosure, no witness identity disclosure); and court non-publication directions without interests-of-justice satisfaction or relating to non-DVA proceedings. Code commit `fd0c0f98295b8fdc98958808730520ea42ada57a`; exact-head full CI [52632484011](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52632484011) is queued. AR-066/AR-067 remain open pending full nested-unit semantic/source/version/reverse-traceability review.
