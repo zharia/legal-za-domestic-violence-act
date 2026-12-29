@@ -206,6 +206,7 @@ private def s7ComplainantResidenceLink : DVASection7_1_EResidenceDefinitionLinkF
         courtIdentity := 1
         courtFacts := s7ResidenceCourt
         complainantIdentity := 2
+        complainantEvidence := s7ResidenceComplainantEvidence
         respondentIdentity := 3 }
       complainantResidenceIdentity := 42
       identifiedAsComplainantResidence := True
