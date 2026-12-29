@@ -54,3 +54,8 @@ The source hierarchy for the respondent, third-party actor, weapon, public-healt
 ## Exact-head acceptance
 
 The respondent/third-party identity composition and its negative mismatch regressions passed exact-head full CI in [run 51772188889](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772188889) for code head `c71f72ac834256b451846183d72eaec548761004`, including the executable model inventory. The B1 source-unit and locator ledger updates are documentation-only commits after that code head.
+
+
+## A5 operative consumer completion — 29 December 2026
+
+The earlier statement that s 1(2)(a)–(b) remained unimplemented is superseded. Section 1(2)(a)'s Protection from Harassment Act remedy gateway and s 1(2)(b)'s simultaneous DVA s 4 application route are typed in `DomesticViolence/Model.lean` and composed with the identity-linked third-party/respondent attribution. The PHA harassment merits test remains an explicit external-law input. Exact-head full CI [52158046272](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52158046272) passed at code head `023856e469b5cad89837f538abffd9e6a64388fe`, including executable inventory. **Accepted bounded A5 consumer increment.**
