@@ -17,3 +17,8 @@ The definition is context-sensitive. The s 6 exclusion must not be generalised t
 ## Disposition
 
 **B1 validated:** one retained definition parent with one trailing contextual-exclusion qualifier; no labelled child paragraphs. No Lean code changed.
+
+
+## Act-only implementation update — 29 December 2026
+
+The DVA-only context-sensitive definition is now formalised in DVAActOnly/ProtectionOrder.lean. It is consumed by the s 8(1) general-context warrant route and the s 6(5) final-order service route. The s 8 route accepts either interim s 5 or final s 6 orders outside s 6 context; the s 6(5) route requires a final s 6 order and rejects interim status. The prior implementation in DomesticViolence/ProtectionOrders.lean remains legacy mixed-scope coverage and is not counted as DVA-only. Exact-head CI [52417886500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52417886500) has passed the full Lean build; executable inventory is running.
