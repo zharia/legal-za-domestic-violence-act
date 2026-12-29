@@ -286,7 +286,7 @@ example : ¬ DVASection2AssistanceCompliant
 
 example : DVASection2AssistanceCompliant s2ReportOnlyFixture := by
   simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
-    DVASection1MemberOfSAPSQualifies, s2ComplainantEvidenceQualifies, s2ReportOnlyFixture]
+    DVASection1MemberOfSAPSQualifies, DVASection1ComplainantPersonIdentity, s2ComplainantEvidenceQualifies, s2ReportOnlyFixture]
 
 example : DVASection2AssistanceCompliant
     { s2ReportOnlyFixture with
@@ -294,11 +294,11 @@ example : DVASection2AssistanceCompliant
       sceneOrPromptResponseIncidentIdentity := 10
       incidentReportedToMember := False } := by
   simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
-    DVASection1MemberOfSAPSQualifies, s2ComplainantEvidenceQualifies, s2ReportOnlyFixture]
+    DVASection1MemberOfSAPSQualifies, DVASection1ComplainantPersonIdentity, s2ComplainantEvidenceQualifies, s2ReportOnlyFixture]
 
 example : ¬ DVASection2AssistanceCompliant
     { s2ReportOnlyFixture with reportedIncidentIdentity := 11 } := by
   simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
-    DVASection1MemberOfSAPSQualifies, s2ComplainantEvidenceQualifies, s2ReportOnlyFixture]
+    DVASection1MemberOfSAPSQualifies, DVASection1ComplainantPersonIdentity, s2ComplainantEvidenceQualifies, s2ReportOnlyFixture]
 
 end DomesticViolenceAct
