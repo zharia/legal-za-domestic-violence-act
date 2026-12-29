@@ -51,12 +51,12 @@ theorem dva_s5b_response_failure_requires_service
 theorem dva_s5b_response_failure_requires_uncancelled_direction
     (f : DVASection5BResponseFacts)
     (h : DVASection5BInformationResponseFailure f) :
-    ¬ f.directionCancelled := h.1.2
+    ¬ f.directionCancelled := h.2.1
 
 theorem dva_s5b_response_failure_requires_missing_or_late_information
     (f : DVASection5BResponseFacts)
     (h : DVASection5BInformationResponseFailure f) :
-    ¬ DVASection5BResponseDeadlineSatisfied f := h.2
+    ¬ DVASection5BResponseDeadlineSatisfied f := h.2.2
 
 theorem dva_s5b_response_deadline_is_five_ordinary_court_days_without_extension
     (f : DVASection5BResponseFacts)
