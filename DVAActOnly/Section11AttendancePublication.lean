@@ -11,8 +11,9 @@ inductive DVASection11TextVersion
 # DVA section 11: attendance and publication
 
 Section 11(1) is retained original text. Section 11(2) is versioned across
-the substitution by Act 14 of 2021, s 17, effective 14 April 2023.
-External sources of other in-camera/exclusion powers remain opaque.
+the substitution by Act 14 of 2021, s 17. Its commencement interval is
+unresolved under the binding source mandate; external sources of other
+in-camera/exclusion powers remain opaque.
 -/
 
 inductive DVASection11AttendanceClass
