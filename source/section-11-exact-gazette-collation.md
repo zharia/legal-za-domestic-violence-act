@@ -35,7 +35,7 @@ The current transcription distinguishes the original and substituted text versio
 
 ## Page-image evidence and limits
 
-The A1 Gazette page-image coverage register records printed folio 52 as visually inspected within the complete Act 14/2021 ss 9–18 page sequence. This collation uses that existing coverage record; it does not claim a new screenshot or a fresh image inspection in this pass. The Gazette text-layer rendering of section 17 is also available in the official Department of Justice PDF.
+The official Gazette image for printed folio 52 (PDF page index 25) was freshly visually inspected in this pass. It confirms the section 17 heading and the substituted s 11(2)(a)–(b) wording, including the omission of “further”, the change from “shall” to “may”, and the bona fide law-report proviso. The image-level reading agrees with the operative text-layer transcription. This is a targeted page-image check, not a complete token-level redline of all retained text on the folio or of the whole Act.
 
 This is a provision-level amendment collation, not a complete token-level redline of all retained text on folio 52 or of the whole Act. It does not certify the legal interpretation or implementation of the publication restriction.
 
@@ -48,7 +48,7 @@ Independent South African legal review remains outstanding. A1 remains open for 
 ## Authorities
 
 - Act 14 of 2021, GG 45824, s 17, printed p. 52: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=26
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- Commencement instrument: excluded by the binding project mandate; effective interval remains unresolved and no proclamation-derived date is used.
 - South African Government Act record: https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
 
 
