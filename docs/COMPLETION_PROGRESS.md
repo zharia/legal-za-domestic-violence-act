@@ -11512,3 +11512,8 @@ The s 8(3) further-warrant lifecycle now binds the identity of the person who fi
 ### Section 8(3) affidavit identity test correction
 
 Run [52435617183](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435617183) passed the Lean build but failed executable inventory because the new negative example appeared before its private fixture. Moved it after the fixture at `2c74289a19a986dfd6d0e41d8d4e2fcd1d031a9a`; exact-head CI pending.
+
+
+### A5 s 8(3) complainant affidavit identity — accepted
+
+Exact-head full CI [52435855688](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435855688) passed at `2c74289a19a986dfd6d0e41d8d4e2fcd1d031a9a`. The filed prescribed affidavit's complainant identity is now bound to the same complainant who receives the further warrant; the mismatched-filer negative regression is accepted. A5 row 8 updated; other complainant consumers remain open.
