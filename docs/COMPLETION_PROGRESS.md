@@ -11361,3 +11361,8 @@ Run [52429985344](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ## 29 December 2026 — representative s 4(3) route through s 4(7)(a)–(b) (verification pending)
 
 Added `DVASection4RepresentativeCaptureLifecycleCompliant` and `DVASection4RepresentativeClerkSubmissionApplicationLinked` in `DVAActOnly/Section4CaptureLifecycle.lean`. The same representative application identity now flows from the s 4(3)/s 4(1)(b) composite into integrated-repository capture, supporting-affidavit capture and immediate clerk submission. The capture path requires the same qualified clerk and repository for the full document set; submission binds the same clerk, application and court. Positive end-to-end and negative application-identity regressions are present. Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`. Code commit: `571673c4ccc5fe50a9ed4d99b69483aff3da5a85`. Exact-head CI pending.
+
+
+### Section 4(2) recipient theorem projection — second correction
+
+Run [52430184798](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430184798) passed full Lean build and failed executable inventory on the second representative-recipient theorem: it projected the complainant identity where the recipient/applicant identity equality was required. Corrected at `9224f32942f6d909c8437867589558ce32a0e764`. Exact-head CI is queued; pending acceptance.
