@@ -295,3 +295,8 @@ This closes two bounded consumer links only. The full 63-unit s 5B source/versio
 ## 17. Stage 1 — disposition of remaining component roots (29 December 2026)
 
 The 26 unattached component roots are explicitly classified as structural headings/container roots with no independent operative proposition; their child units remain separately represented. The remaining 184 unattached nodes are all section 1 definition units for A5 consumer closure. The raw 693-node relation remains 483 attached / 210 unattached / 22 multiply attached / zero unknown. Disposition ledger: `source/b1-b2-unattached-component-root-disposition-2026-12-29.md`. The 26 structural roots remain in the raw output denominator but are no longer unexplained omissions or candidates for forced AR attachment. The remaining substantive unattached work is the 184 section 1 definition units, to be closed through A5 consumer/source/version analysis. Stage 1 remains open.
+
+
+## 18. Section 5B(8) named-office semantic correction — 29 December 2026
+
+Corrected a substantive actor-identity omission in AR-035. The DVA expressly assigns s 5B(8)(a), (c) and (d) functions to Director-General: Communications and Digital Technologies. The model now uses a distinct office type rather than the unqualified s 1 Director-General (Justice and Constitutional Development), and requires that office in the register, provider-change and court-availability predicates. Added boundary examples. No external office-holder or appointment law is assumed. Exact-head CI pending; all remaining Section 5B source/version and semantic units remain open.

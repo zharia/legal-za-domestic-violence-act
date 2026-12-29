@@ -3285,3 +3285,8 @@ Section 5B(1)(b)(v) and s 5B(3)(b)(ii)(cc) now have typed DVA-only host/disclosu
 ### Component-root disposition — 29 December 2026
 
 The 26 remaining unattached component roots are now explicitly classified as structural headings/container roots with no independent operative proposition; their child units remain separately represented. The remaining 184 unattached nodes are all section 1 definition units requiring the A5 consumer audit. The raw output relation remains 483 attached / 210 unattached / 22 multiply attached / zero unknown across 693 nodes. See `source/b1-b2-unattached-component-root-disposition-2026-12-29.md`.
+
+
+### Section 5B(8) named-office actor correction — 29 December 2026
+
+The s 5B(8) model now distinguishes Director-General: Communications and Digital Technologies from the s 1 unqualified Director-General: Justice and Constitutional Development. The named office is required for register compilation/maintenance, provider updates and all-courts availability. Exact-head full CI pending; the wider s 5B audit remains open.

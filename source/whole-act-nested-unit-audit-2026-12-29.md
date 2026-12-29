@@ -398,3 +398,8 @@ The accepted regression matrix covers the host clue, current disclosure clue and
 ## 42. Stage 1 disposition of 26 component roots — 29 December 2026
 
 The 26 unattached component roots are explicitly classified as structural headings/container roots with no independent operative proposition; their children remain separately represented. The remaining 184 unattached nodes are all section 1 definition units for A5 consumer closure. The raw 693-node relation remains 483 attached / 210 unattached / 22 multiply attached / zero unknown. Disposition ledger: `source/b1-b2-unattached-component-root-disposition-2026-12-29.md`. This closes the disposition of all unattached non-section-1 nested nodes. The 184 definition units remain in scope for A5 semantic/consumer/proof/test and reverse-traceability work. The 26 component roots remain in the raw output count but are no longer unexplained unattached units.
+
+
+## 43. Section 5B(8) named Director-General office — 29 December 2026
+
+The s 5B(8) source expressly names Director-General: Communications and Digital Technologies for the register and its availability, and requires providers to bring changed particulars to that office. The prior model retained an unused numeric identity and did not constrain the office in its operative predicates. Added a separate office type and constrained the register compilation/maintenance, provider-update and all-courts availability predicates. This office is distinct from the s 1 unqualified Director-General (Justice and Constitutional Development); no external appointment law or incumbent identity is imported. Added positive/negative executable boundaries. Exact-head CI pending; this is a bounded s 5B(8) correction, not acceptance of all s 5B units or Stage 1.

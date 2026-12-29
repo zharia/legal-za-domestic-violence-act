@@ -11,6 +11,17 @@ prescribed manners, Gazette instruments, tariff schedules and external
 resource rules are not imported or modelled.
 -/
 
+/-- Section 5B(8) names the Director-General: Communications and Digital
+Technologies expressly. This is not the unqualified section 1
+Director-General: Justice and Constitutional Development. -/
+inductive DVASection5BRegisterDirectorGeneralOffice
+  | communicationsAndDigitalTechnologies
+  deriving DecidableEq, Repr
+
+def dvaSection5BRegisterDirectorGeneralOffice :
+    DVASection5BRegisterDirectorGeneralOffice :=
+  .communicationsAndDigitalTechnologies
+
 inductive DVASection5BProviderRegisterParticular
   | providerName
   | physicalAddress
@@ -46,16 +57,19 @@ def DVASection5BProviderRegisterEntryQualifies
 
 structure DVASection5BProviderRegisterFacts where
   directorGeneralIdentity : Nat
+  directorGeneralOffice : DVASection5BRegisterDirectorGeneralOffice
   listCompiledAndMaintained : Prop
   entries : List DVASection5BProviderRegisterEntryFacts
 
 def DVASection5BProviderRegisterQualifies
     (f : DVASection5BProviderRegisterFacts) : Prop :=
+  f.directorGeneralOffice = dvaSection5BRegisterDirectorGeneralOffice ∧
   f.listCompiledAndMaintained ∧
   ∀ entry, entry ∈ f.entries →
     DVASection5BProviderRegisterEntryQualifies entry
 
 structure DVASection5BProviderRegisterChangeFacts where
+  directorGeneralOffice : DVASection5BRegisterDirectorGeneralOffice
   providerFacts : DVASection1ElectronicCommunicationsServiceProviderFacts
   changedParticular : DVASection5BProviderRegisterParticular
   broughtToDirectorGeneralAttention : Prop
@@ -64,6 +78,7 @@ structure DVASection5BProviderRegisterChangeFacts where
 
 def DVASection5BProviderRegisterChangeDutySatisfied
     (f : DVASection5BProviderRegisterChangeFacts) : Prop :=
+  f.directorGeneralOffice = dvaSection5BRegisterDirectorGeneralOffice ∧
   DVASection1ElectronicCommunicationsServiceProviderQualifies f.providerFacts ∧
   f.broughtToDirectorGeneralAttention ∧
   f.inPrescribedManner ∧
@@ -71,12 +86,14 @@ def DVASection5BProviderRegisterChangeDutySatisfied
 
 structure DVASection5BProviderRegisterAvailabilityFacts where
   directorGeneralIdentity : Nat
+  directorGeneralOffice : DVASection5BRegisterDirectorGeneralOffice
   listAndSubsequentAmendmentsAvailableToAllCourts : Prop
   inPrescribedManner : Prop
   withoutUndueDelay : Prop
 
 def DVASection5BProviderRegisterAvailabilityDutySatisfied
     (f : DVASection5BProviderRegisterAvailabilityFacts) : Prop :=
+  f.directorGeneralOffice = dvaSection5BRegisterDirectorGeneralOffice ∧
   f.listAndSubsequentAmendmentsAvailableToAllCourts ∧
   f.inPrescribedManner ∧
   f.withoutUndueDelay
@@ -202,13 +219,14 @@ private def s5bRegisterProviderFixture :
         isBroadcastingServiceUnderReferencedDefinition := False } }
 
 example : DVASection5BProviderRegisterChangeDutySatisfied
-    { providerFacts := s5bRegisterProviderFixture
+    { directorGeneralOffice := .communicationsAndDigitalTechnologies
+      providerFacts := s5bRegisterProviderFixture
       changedParticular := .electronicMailAddress
       broughtToDirectorGeneralAttention := True
       inPrescribedManner := True
       withoutUndueDelay := True } := by
   simp [DVASection5BProviderRegisterChangeDutySatisfied,
-    s5bRegisterProviderFixture,
+    dvaSection5BRegisterDirectorGeneralOffice, s5bRegisterProviderFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
@@ -225,10 +243,12 @@ example : ¬ DVASection5BProviderRegisterChangeDutySatisfied
 
 example : DVASection5BProviderRegisterAvailabilityDutySatisfied
     { directorGeneralIdentity := 1
+      directorGeneralOffice := .communicationsAndDigitalTechnologies
       listAndSubsequentAmendmentsAvailableToAllCourts := True
       inPrescribedManner := True
       withoutUndueDelay := True } := by
-  simp [DVASection5BProviderRegisterAvailabilityDutySatisfied]
+  simp [DVASection5BProviderRegisterAvailabilityDutySatisfied,
+    dvaSection5BRegisterDirectorGeneralOffice]
 
 example : ¬ DVASection5BProviderRegisterAvailabilityDutySatisfied
     { directorGeneralIdentity := 1
@@ -402,5 +422,39 @@ example : ¬ DVASection5BCostAbilityInquiryQualifies
       courtIdentifiedOtherRelevantCircumstances := False
       otherRelevantCircumstancesConsidered := False } := by
   simp [DVASection5BCostAbilityInquiryQualifies]
+
+/-- The register duty requires the expressly named s 5B(8) office. -/
+example : ¬ DVASection5BProviderRegisterQualifies
+    { directorGeneralIdentity := 1
+      directorGeneralOffice := .communicationsAndDigitalTechnologies
+      listCompiledAndMaintained := False
+      entries := [] } := by
+  simp [DVASection5BProviderRegisterQualifies,
+    dvaSection5BRegisterDirectorGeneralOffice]
+
+/-- A provider's update is routed to the named Communications and Digital
+Technologies office. -/
+example : ¬ DVASection5BProviderRegisterChangeDutySatisfied
+    { directorGeneralOffice := .communicationsAndDigitalTechnologies
+      providerFacts := s5bRegisterProviderFixture
+      changedParticular := .electronicMailAddress
+      broughtToDirectorGeneralAttention := False
+      inPrescribedManner := True
+      withoutUndueDelay := True } := by
+  simp [DVASection5BProviderRegisterChangeDutySatisfied,
+    dvaSection5BRegisterDirectorGeneralOffice,
+    s5bRegisterProviderFixture,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+/-- Availability of the list and amendments is assigned to the named office. -/
+example : ¬ DVASection5BProviderRegisterAvailabilityDutySatisfied
+    { directorGeneralIdentity := 1
+      directorGeneralOffice := .communicationsAndDigitalTechnologies
+      listAndSubsequentAmendmentsAvailableToAllCourts := False
+      inPrescribedManner := True
+      withoutUndueDelay := True } := by
+  simp [DVASection5BProviderRegisterAvailabilityDutySatisfied,
+    dvaSection5BRegisterDirectorGeneralOffice]
 
 end DomesticViolenceAct
