@@ -341,4 +341,46 @@ example : ¬ DVASection11PublicationCompliant
     s11DirectedNonReportPublication,s11AnonymousBonaFideReport,
     s11CourtFacts,DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
+
+example : ¬ DVASection11AttendanceCompliant
+    { s11ComplainantSupport with
+      attendanceClass := .otherPerson
+      courtPermitsOtherPerson := True
+      courtFacts := s11NonQualifyingCourtFacts } := by
+  simp [DVASection11AttendanceCompliant,s11ComplainantSupport,
+    s11NonQualifyingCourtFacts,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
+
+example : ¬ DVASection11IdentityPublicationCompliant
+    { publicationOccurs := True
+      informationMightDirectlyRevealPartyIdentity := True
+      informationMightIndirectlyRevealPartyIdentity := False } := by
+  simp [DVASection11IdentityPublicationCompliant]
+
+example : ¬ DVASection11LawReportException
+    { s11AnonymousBonaFideReport with lawReportMentionsPartyNames := True } := by
+  simp [DVASection11LawReportException,s11AnonymousBonaFideReport]
+
+example : ¬ DVASection11LawReportException
+    { s11AnonymousBonaFideReport with lawReportRevealsPartyIdentities := True } := by
+  simp [DVASection11LawReportException,s11AnonymousBonaFideReport]
+
+example : ¬ DVASection11LawReportException
+    { s11AnonymousBonaFideReport with lawReportRevealsWitnessIdentities := True } := by
+  simp [DVASection11LawReportException,s11AnonymousBonaFideReport]
+
+example : ¬ DVASection11CourtPublicationDirectionCompliant
+    { s11AnonymousBonaFideReport with
+      courtSatisfiedInterestsOfJustice := False } := by
+  simp [DVASection11CourtPublicationDirectionCompliant,
+    s11AnonymousBonaFideReport,s11CourtFacts,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
+example : ¬ DVASection11CourtPublicationDirectionCompliant
+    { s11AnonymousBonaFideReport with
+      informationRelatesToDVAProceedings := False } := by
+  simp [DVASection11CourtPublicationDirectionCompliant,
+    s11AnonymousBonaFideReport,s11CourtFacts,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
 end DomesticViolenceAct
