@@ -14,6 +14,8 @@ section 1 interfaces; no external enactment is imported.
 
 structure DVASection5BHostFacts where
   communicationIdentity : Nat
+  hostingProviderIdentity : Nat
+  hostingServiceIdentity : Nat
   networkFacts : DVASection1ElectronicCommunicationsNetworkFacts
   canBeViewed : Prop
   canBeCopied : Prop
@@ -23,9 +25,11 @@ structure DVASection5BHostFacts where
   networkUsedToProvideProviderService : Prop
 
 def DVASection5BHostQualifies
-    (communicationIdentity : Nat)
+    (communicationIdentity providerIdentity providerServiceIdentity : Nat)
     (f : DVASection5BHostFacts) : Prop :=
   f.communicationIdentity = communicationIdentity ∧
+  f.hostingProviderIdentity = providerIdentity ∧
+  f.hostingServiceIdentity = providerServiceIdentity ∧
   DVASection1ElectronicCommunicationsNetworkQualifies f.networkFacts ∧
   DVASection1DisclosureCapability
     f.canBeViewed f.canBeCopied f.canBeDownloaded ∧
@@ -59,7 +63,11 @@ def DVASection5BRemovalOrderTargetQualifies
       f.providerFacts.serviceFacts.serviceIdentity =
         f.communicationFacts.disclosureFacts.serviceFacts.serviceIdentity
   | .usedToHost hostFacts =>
-      DVASection5BHostQualifies f.communicationFacts.communicationIdentity hostFacts
+      DVASection5BHostQualifies
+        f.communicationFacts.communicationIdentity
+        f.providerFacts.providerIdentity
+        f.providerFacts.serviceFacts.serviceIdentity
+        hostFacts
 
 theorem dva_s5b6_order_target_requires_same_provider_identity
     (f : DVASection5BRemovalOrderTargetFacts)
@@ -136,6 +144,8 @@ private def s5b6HostProviderFixture :
 
 private def s5b6HostFixture : DVASection5BHostFacts :=
   { communicationIdentity := 600
+    hostingProviderIdentity := 801
+    hostingServiceIdentity := 602
     networkFacts := { networkIdentity := 603, route := .computerSystem }
     canBeViewed := True
     canBeCopied := False
@@ -242,6 +252,44 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
+
+example : ¬ DVASection5BRemovalOrderTargetQualifies
+    { protectionOrderIssued := True
+      removalOrDisablingOrderIssued := True
+      removalOrderIssuedAtSameTimeAsProtectionOrder := True
+      orderedProviderIdentity := 801
+      orderedCommunicationIdentity := 600
+      communicationFacts := s5b6CommunicationFixture
+      providerFacts := s5b6HostProviderFixture
+      providerUse := .usedToHost
+        { s5b6HostFixture with hostingProviderIdentity := 999 } } := by
+  simp [DVASection5BRemovalOrderTargetQualifies,DVASection5BHostQualifies,
+    s5b6CommunicationFixture,s5b6HostProviderFixture,s5b6HostFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies,
+    DVASection1DisclosureCapability]
+
+example : ¬ DVASection5BRemovalOrderTargetQualifies
+    { protectionOrderIssued := True
+      removalOrDisablingOrderIssued := True
+      removalOrderIssuedAtSameTimeAsProtectionOrder := True
+      orderedProviderIdentity := 801
+      orderedCommunicationIdentity := 600
+      communicationFacts := s5b6CommunicationFixture
+      providerFacts := s5b6HostProviderFixture
+      providerUse := .usedToHost
+        { s5b6HostFixture with hostingServiceIdentity := 999 } } := by
+  simp [DVASection5BRemovalOrderTargetQualifies,DVASection5BHostQualifies,
+    s5b6CommunicationFixture,s5b6HostProviderFixture,s5b6HostFixture,
+    DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies,
+    DVASection1DisclosureCapability]
 
 example : ¬ DVASection5BRemovalOrderTargetQualifies
     { protectionOrderIssued := True
