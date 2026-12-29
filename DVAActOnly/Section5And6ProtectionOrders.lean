@@ -2921,4 +2921,88 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1SpiritualAbuseQualifies,
     DVASection1SpiritualAbuseActorLinked]
 
+
+/- Elder abuse requires both the opaque Older Persons Act s 30(2)
+qualification and the DVA's own domestic-relationship condition. The
+older-person identity is the complainant; the relationship and actor are
+bound to the same complainant/respondent pair. -/
+private def s5s6ElderAbuseDomesticViolenceFacts :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .elderAbuse
+    evidence := .elderAbuse {
+      respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      olderPersonIdentity := 20
+      domesticRelationshipEvidence := s5s6DomesticRelationshipEvidence
+      abuseOfThisComplainantAsAnOlderPersonAsContemplatedInDVAReference := True } }
+
+private def s5s6ElderAbuseRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6ElderAbuseDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6ElderAbuseRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6ElderAbuseRespondentDomesticViolenceLink,
+    s5s6ElderAbuseDomesticViolenceFacts,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1ElderAbuseQualifies,
+    DVASection1ElderAbuseDomesticRelationshipLinked]
+
+example : ¬ DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink := {
+        respondentFacts := s5s6RespondentFacts
+        domesticViolenceFacts := {
+          s5s6ElderAbuseDomesticViolenceFacts with
+          evidence := .elderAbuse {
+            respondentIdentity := 10
+            actorIdentity := 10
+            complainantIdentity := 20
+            olderPersonIdentity := 30
+            domesticRelationshipEvidence := s5s6DomesticRelationshipEvidence
+            abuseOfThisComplainantAsAnOlderPersonAsContemplatedInDVAReference := True } } }
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6ElderAbuseDomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1ElderAbuseQualifies,
+    DVASection1ElderAbuseDomesticRelationshipLinked]
+
 end DomesticViolenceAct
