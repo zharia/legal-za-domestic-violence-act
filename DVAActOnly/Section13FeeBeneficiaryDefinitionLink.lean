@@ -236,4 +236,16 @@ example : ¬ DVASection13FeeBeneficiaryDefinitionLinkedCompliant
     s13FeeRespondentLink,s13FeeRespondentFacts,
     s13FeeComplainantEvidence,s13FeeRelationship,s13FeeDomesticViolence]
 
+
+example : DVASection13FeeBeneficiaryDefinitionLinkedCompliant
+    { s13RespondentFeeLink with
+      feeFacts := {
+        s13RespondentFeeFacts with
+        beneficiaryLacksMeansToPayFee := False }
+      respondentLinkFacts := none } := by
+  simp [DVASection13FeeBeneficiaryDefinitionLinkedCompliant,
+    DVASection13ServiceFeeAssistanceCompliant,
+    DVASection13FinancialAssistanceSchemeCompliant,
+    s13RespondentFeeLink,s13RespondentFeeFacts,s13FeeScheme]
+
 end DomesticViolenceAct
