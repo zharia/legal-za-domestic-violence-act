@@ -1148,6 +1148,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
 example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     { s9ParagraphBWeaponCustody with
       forfeitureOrderIssued := True
+      forfeitureOrderMadeByCourt := True
       forfeitureToState := True
       weaponValueBelowMinisterGazettedAmount := False
       returnNotOrderedWithin12Months := False
@@ -1191,6 +1192,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
 example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     { s9ParagraphBWeaponCustody with
       forfeitureOrderIssued := True
+      forfeitureOrderMadeByCourt := True
       forfeitureToState := True
       forfeitureWeaponIdentity := 99
       returnNotOrderedWithin12Months := True } := by
@@ -1206,6 +1208,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
 example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     { s9ParagraphBWeaponCustody with
       forfeitureOrderIssued := True
+      forfeitureOrderMadeByCourt := True
       forfeitureToState := True
       weaponValueBelowMinisterGazettedAmount := True
       courtSatisfiedWeaponValueBelowMinisterGazettedAmount := False } := by
@@ -1280,6 +1283,7 @@ example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
 example : DVASection9ParagraphBWeaponCustodyCompliant
     { s9ParagraphBWeaponCustody with
       forfeitureOrderIssued := True
+      forfeitureOrderMadeByCourt := True
       forfeitureToState := True
       returnNotOrderedWithin12Months := True } := by
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
@@ -1295,6 +1299,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
 example : DVASection9ParagraphBWeaponCustodyCompliant
     { s9ParagraphBWeaponCustody with
       forfeitureOrderIssued := True
+      forfeitureOrderMadeByCourt := True
       forfeitureToState := True
       courtSatisfiedForfeitureIsInSafetyInterest := True } := by
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
@@ -1310,6 +1315,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
 example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     { s9ParagraphBWeaponCustody with
       forfeitureOrderIssued := True
+      forfeitureOrderMadeByCourt := True
       forfeitureToState := False
       returnNotOrderedWithin12Months := True } := by
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
