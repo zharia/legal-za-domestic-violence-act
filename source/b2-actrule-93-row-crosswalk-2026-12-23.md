@@ -2,7 +2,7 @@
 
 **Source catalogue:** `DomesticViolence/WholeAct.lean` — `wholeActRules` (93 entries).  
 **Source-unit worklist:** `b1-nested-source-unit-register-2026-12-23.md` (589 labelled candidates, 52 definition parents, 35 components), `b1-preamble-and-schedule-source-units-2026-12-23.md`, and candidate join `b1-b2-candidate-source-unit-id-join-2026-12-23.md`.  
-**Status:** declaration-level mapping covers AR-001–AR-093. The B1 source-path/canonical-ID crosswalk is now accepted for all 720 rows, the historical 676-row input membership is reconstructed, and the 693-row output attachment relation is reproducible. Active-module alignment is being reconciled against the actual `DVAActOnly`/`DomesticViolenceActCore` build; legacy `DomesticViolence` module references are not active-build proof evidence. AR-001–AR-010, AR-029–AR-030, AR-039–AR-041 and AR-091–AR-093 have been remapped to active modules. The element-by-element B2 semantic audit, per-unit proof/test acceptance and independent legal review remain open.
+**Status:** declaration-level mapping covers AR-001–AR-093. The B1 source-path/canonical-ID crosswalk is now accepted for all 720 rows, the historical 676-row input membership is reconstructed, and the 693-row output attachment relation is reproducible. Active-module alignment is being reconciled against the actual `DVAActOnly`/`DomesticViolenceActCore` build; legacy `DomesticViolence` module references are not active-build proof evidence. AR-001–AR-030, AR-039–AR-041 and AR-091–AR-093 have been remapped to active modules. The element-by-element B2 semantic audit, per-unit proof/test acceptance and independent legal review remain open.
 
 ## 1. Current disposition
 
