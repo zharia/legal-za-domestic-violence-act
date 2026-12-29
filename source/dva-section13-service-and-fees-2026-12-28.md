@@ -52,3 +52,10 @@ The s 13(1)(a) ordinary-service and s 13(1)(b) shared-residence service routes n
 ## Sheriff and peace-officer service actor qualification — accepted 29 December 2026
 
 Section 13(1)(a)–(b) service actors now consume the DVA s 1 sheriff and peace-officer qualifications, tied to the same actor identity. Both appointed and acting sheriff alternatives are represented. The s 13 peace-officer route does not inherit the court-identification requirement found in ss 5/6. The shared-residence and residence-definition service modules carry the same qualified actor evidence. Exact-head full CI [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685) passed at `557cef1764b59d9cc3b2e10ef9f0a769aafe0491`. External Sheriffs Act/Criminal Procedure Act tests remain opaque.
+
+
+## Section 13(2) beneficiary and service-document join — 29 December 2026
+
+The s 13(2) fee-beneficiary bridge in `DVAActOnly/Section13FeeBeneficiaryDefinitionLink.lean` now binds the fee record to the identity of the actual service document. This prevents an otherwise qualifying complainant/respondent means-assistance record from being attached to a different service document. The respondent branch continues to consume the DVA s 1 respondent/complainant definition link; the complainant branch retains the direct DVA s 1 complainant qualification already required by the base fee predicate.
+
+A full model-inventory run exposed an invalid projection in the respondent-branch theorem. The proof was repaired with an explicit proposition shape, and the document-identity mismatch regression was added. Exact-head CI for the repaired and extended code is pending; no acceptance is claimed until that run passes.
