@@ -300,3 +300,8 @@ Source: source/dva-section1-weapon-operative-consumer-2026-12-29.md. Full exact-
 The DVA definition is self-contained: six impairment classes, moderate OR severe limitation, function OR daily-activity limitation, and causation by the impairment. The direct symbol search identifies three consumers: s 1 protected-person/care-giver, s 2A functionary reporting and s 7(4) emergency-maintenance beneficiary. Existing positive/negative tests in all three modules exercise the person-with-disability branch, same-recipient identity and rejection of inadequate severity/impairment. No external disability definition or clinical threshold is imported.
 
 Source: source/dva-section1-disability-operative-consumer-2026-12-29.md. Integrated code head fdf1a52613d7ee5555e1d38602f8877c1903bf34 passed exact-head full CI [52414710271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414710271). Accepted.
+
+
+## Continuation audit — sheriff and peace-officer service consumers (29 December 2026)
+
+The sheriff row's former residual status is now corrected: the DVA's own sheriff definition is consumed by s 5(3)(a), s 6(5)(a) and s 13(1)(a)–(b). The peace-officer definition is likewise consumed by those service routes. s 5/s 6 require both DVA peace-officer qualification and court identification; s 13 requires the DVA peace-officer qualification without importing the separate court-identification condition. Sheriff routes require DVA sheriff qualification (appointed sheriff or acting sheriff). External Sheriffs Act/Criminal Procedure Act rules remain opaque. Positive and negative tests added in the two DVAActOnly service modules. Source: `source/dva-section1-sheriff-peace-officer-service-consumers-2026-12-29.md`. Exact-head CI pending.
