@@ -5571,3 +5571,8 @@ The source audit confirmed that `termUsedInSection6` is a use-context flag, not 
 ### Section 8(1) mandatory order/suspension regression tranche — pending exact-head CI
 
 Added negative tests rejecting omission of either mandatory order (warrant authorisation or execution suspension), and a positive boundary test confirming that where s 7 terms are not complied with, the warrant is not suspended. Code commit `e5e6b25e38c2ff42d564e12b637ca396002f44f9`; exact-head full CI [52620398219](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52620398219) passed all gates, including DVA-only import boundary, whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The mandatory-order and suspension-boundary tranche is accepted. This supplements the existing positive/negative s 8(1) source/context and s 8(2) duration coverage.
+
+
+### Section 8(2) set-aside termination positive regression — pending exact-head CI
+
+Added a positive status example confirming that once the protection order is set aside, the warrant does not remain in force even if it has not been executed or cancelled. This complements the existing positive post-execution cancellation case and negative cases rejecting a still-live warrant after set-aside and cancellation before execution. Code commit `048457eb09915e5a44f78edacbbd531472168a8e`; exact-head full CI [52620894695](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52620894695) is queued. Accept only after full build and executable inventory pass.
