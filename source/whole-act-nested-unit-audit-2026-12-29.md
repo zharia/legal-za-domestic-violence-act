@@ -30,9 +30,9 @@ The canonical-path uniqueness check exposed an internal s 6A hierarchy inconsist
 
 A parent-reference integrity scan of the 693 nested-register rows found **zero orphan or unresolved parent references**: all 601 explicit non-root parent references resolve to an existing node/path; 35 component roots use the `Act` sentinel; 57 source/version rows carry a full statutory locator without a separate parent column. Two child-path prefix exceptions (s 18(1)(i) and s 18(1)(ii)) are intentional: their parent is the unnumbered shared scope clause, and the s 18 source note confirms that relationship.
 
-The 38 nested-register rows previously absent from the locator ledger (37 s 1 definition parents and s 2(c)) have been integrated as distinct locator rows. All 693 nested-register rows and all 27 Preamble/Schedule rows are now reached by the candidate crosswalk. This closes the structural row-set reconciliation between the three registers, but **does not** verify every mapping against the primary Gazette, establish canonical statutory identifiers, or prove that each unit has been semantically formalised and tested.
+The 38 nested-register rows previously absent from the locator ledger (37 s 1 definition parents and s 2(c)) have been integrated as distinct locator rows. All 693 nested-register rows and all 27 Preamble/Schedule rows are now reached by the crosswalk. A bounded primary-source path tranche has accepted all 27 Preamble/Schedule mappings: 17 original front-matter units against Act 116/1998, GG 19537, printed folio 2; one Arrangement unit against Act 14/2021 s 1, GG 45824, printed folios 2 and 4; and nine Schedule units against Act 14/2021 s 27, GG 45824, printed folios 64 and 66. This closes structural row-set reconciliation and accepts those 27 source paths, but **does not** close Stage 1, verify the remaining 693 mappings, or prove that every unit has been semantically formalised and tested.
 
-The locator and nested-register IDs remain deterministic snapshot locators, not durable statutory identifiers. The crosswalk now supplies a proposed path-derived canonical ID for every unit, but these IDs remain candidates until the statutory path is verified against the exact permitted Gazette/amendment instrument and page/paragraph evidence. The normalizer excludes source line numbers; any later correction to a statutory path must use a controlled canonical-ID migration. The candidate crosswalk's ID/label/line correspondence is a navigation aid, not a substitute for source verification.
+The locator and nested-register IDs remain deterministic snapshot locators, not durable statutory identifiers. The crosswalk supplies a path-derived canonical ID for every unit. The 27 front-matter/Arrangement/Schedule mappings are accepted against exact permitted instruments and printed folio evidence; the remaining 693 IDs remain candidates until their statutory paths are verified against the permitted Gazette/amendment instrument and page/paragraph evidence. The normalizer excludes source line numbers; any later correction to a statutory path must use a controlled canonical-ID migration. The candidate crosswalk's ID/label/line correspondence is a navigation aid, not a substitute for source verification.
 
 ## 2. Component count reconciliation
 
@@ -113,7 +113,7 @@ This audit does not resolve or overwrite U-083, U-096, the s 7(2)(a)(i)–(ii) c
 
 ## 6. Required work to close stage 1
 
-- Verify the 720 candidate mappings in the three-register crosswalk against the permitted enacted/Gazette sources; assign stable canonical statutory locators and exact source folio/page/paragraph evidence.
+- Verify the remaining 693 candidate mappings in the three-register crosswalk against the permitted enacted/Gazette sources; assign stable canonical statutory locators and exact source folio/page/paragraph evidence.
 - Verify the seven newly added unnumbered nodes and their parent/child/legal-effect classifications against the permitted enacted text; preserve the existing contextual parent/child work and verify each disputed hierarchy path against permitted enacted text and amendment instructions.
 - Confirm complete treatment of unnumbered operative clauses, provisos, exceptions, subparagraphs, amendment instructions, savings/transitional provisions and Schedule operations; identify missing, duplicate, mis-parented and obsolete candidates.
 - Give every node a stable canonical statutory identifier and exact permitted source locator; do not rely on line-based snapshot IDs.
@@ -127,3 +127,11 @@ This audit does not resolve or overwrite U-083, U-096, the s 7(2)(a)(i)–(ii) c
 ## 7. Verification note
 
 This is a source-inventory and audit-record correction. It makes no change to Lean semantics and does not claim a legal formalisation increment. Exact-head CI must be reported separately from legal acceptance.
+
+## 7. Bounded primary-source path acceptance and commencement correction — 29 December 2026
+
+The separate Preamble/Schedule register's 27 rows are now accepted as source-path-verified canonical units in the crosswalk. The accepted units are the long title, 15 Preamble propositions and enacting formula (17 units) at Act 116/1998, GG 19537, printed folio 2; the Arrangement (one unit) inserted by Act 14/2021 s 1, GG 45824, printed folios 2 and 4; and four Schedule parent rows plus five operative Schedule amendment units (nine units) inserted by Act 14/2021 s 27, GG 45824, printed folios 64 and 66. Existing source notes provide the legal-effect classification and identify the DVA-only amendment scope. The existing Preamble page-image collation and Schedule printed-page image check are reused; no fresh image inspection is claimed.
+
+This acceptance is limited to source-path identity and exact printed locators. It does not assign commencement dates: Act 116/1998 s 22 and Act 14/2021 s 28(1) make commencement proclamation-dependent, and proclamations are excluded by the binding source mandate. The only commencement date retained from the permitted texts is s 19A's publication commencement under Act 14/2021 s 28(2).
+
+The authoritative provision/version register has been corrected to record text-version sequence without importing proclamation-derived effective intervals. B1 source notes for the front matter, Schedule and sections 2–19 have been aligned where reviewed. The remaining 693 crosswalk mappings, B1–B2 exact row-level input provenance, per-unit Lean/test dispositions, and all later Stage 1 acceptance checks remain open. **Stage 1 remains IN PROGRESS — NOT ACCEPTED.**
