@@ -2719,3 +2719,8 @@ Run [52435092410](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Section 8(3) regression placement repair
 
 The initial run [52435617183](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435617183) passed the Lean build but failed executable inventory because the new negative example preceded its private fixture. Moved the test after the fixture at `2c74289a19a986dfd6d0e41d8d4e2fcd1d031a9a`; exact-head CI pending.
+
+
+### A5 s 8(3) affidavit identity accepted
+
+Run [52435855688](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435855688) passed exact-head full CI at `2c74289a19a986dfd6d0e41d8d4e2fcd1d031a9a`. The prescribed affidavit filer is bound to the same complainant as the further-warrant lifecycle; the mismatched-filer regression passes. Other complainant consumers remain open.
