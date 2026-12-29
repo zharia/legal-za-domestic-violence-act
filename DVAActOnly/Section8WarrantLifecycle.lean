@@ -143,6 +143,9 @@ def DVASection8FurtherWarrantTrigger
 def DVASection8FurtherWarrantIdentityCompliant
     (f : DVASection8FurtherWarrantIdentityFacts) : Prop :=
   DVASection8FurtherWarrantDutySatisfied f.baseFacts ∧
+    DVASection1ComplainantQualifies f.complainantEvidence ∧
+    DVASection1ComplainantPersonIdentity f.complainantEvidence =
+      f.complainantIdentity ∧
     f.clerkCourtIdentity = f.protectionOrderCourtIdentity ∧
     f.clerkAttachedToProtectionOrderCourt ∧
     (DVASection8FurtherWarrantTrigger f →
