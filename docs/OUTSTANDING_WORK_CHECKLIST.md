@@ -5096,3 +5096,12 @@ Source: `source/section-1-court-definition-consumer-closure-2026-12-25.md`.
 - [ ] Confirm exact-head full CI executable inventory for `57ff1569e67686396c5308ec471d36a40b525157` (run 52417886500; Lean build passed, inventory running).
 
 Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`.
+
+
+## A5 — protection-order consumer CI repair (29 December 2026)
+
+- [x] Correct section 8 regression to unfold the Act-only protection-order predicate.
+- [x] Correct section 6(5) service regression to unfold the s 6 definition link and predicate.
+- [ ] Confirm exact-head full CI for repaired main head; do not accept until model inventory passes.
+
+Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`.
