@@ -278,6 +278,28 @@ theorem dva_s6_4_hearing_route_requires_balance_of_probabilities
   simp [DVASection6FinalProtectionOrderDutyApplies,hRoute] at h
   exact h.2.2.2.2.2.2
 
+theorem dva_s6_1A_further_evidence_if_adduced_requires_direction_and_consideration
+    (f : DVASection6FinalProtectionOrderFacts)
+    (h : DVASection6FinalProtectionOrderDutyApplies f)
+    (hRoute : f.route = .respondentAbsentAfterSection5_4)
+    (hAdduced : f.furtherEvidenceAdduced) :
+    f.furtherEvidenceDirected ∧
+      f.furtherAffidavitsOrOralEvidenceAsDirectedConsidered := by
+  simp [DVASection6FinalProtectionOrderDutyApplies, hRoute] at h
+  rcases h with ⟨_, _, _, _, _, hConditionalEvidence, _, _⟩
+  exact hConditionalEvidence hAdduced
+
+theorem dva_s6_2_further_evidence_if_adduced_requires_direction_and_consideration
+    (f : DVASection6FinalProtectionOrderFacts)
+    (h : DVASection6FinalProtectionOrderDutyApplies f)
+    (hRoute : f.route = .respondentAppearsAndOpposes)
+    (hAdduced : f.furtherEvidenceAdduced) :
+    f.furtherEvidenceDirected ∧
+      f.furtherAffidavitsOrOralEvidenceAsDirectedConsidered := by
+  simp [DVASection6FinalProtectionOrderDutyApplies, hRoute] at h
+  rcases h with ⟨_, _, _, _, hConditionalEvidence, _, _⟩
+  exact hConditionalEvidence hAdduced
+
 theorem dva_s6_compliance_issues_final_order_when_duty_applies
     (f : DVASection6FinalProtectionOrderFacts)
     (hDuty : DVASection6FinalProtectionOrderDutyApplies f)
