@@ -2471,4 +2471,4 @@ A source-to-code audit found that the DVA-only disability predicate had omitted 
 
 The DVA-only s 19(1)(c) legal-aid model now binds the disability candidate recipient and evidence identity, and the child-recipient evidence is bound to the same candidate recipient. Full CI passed [52416381138](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52416381138) at code head `48f270e1821e705d39431d40041e3401987d9be0`. The earlier legacy mixed-scope s 19 model is explicitly excluded from Act-only coverage. Source: `source/dva-section1-disability-act-only-consumer-2026-12-29.md`.
 
-The subsequent code commit `3c238b7c5683aecd03507fc1cad9baa217d15dec` only renames a theorem to say “moderate-to-severe limitation” rather than “impairment”; exact-head CI is still to be checked.
+The subsequent code commit `3c238b7c5683aecd03507fc1cad9baa217d15dec` only renames a theorem to say “moderate-to-severe limitation” rather than “impairment”; exact-head full CI [52416569442](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52416569442) passed.
