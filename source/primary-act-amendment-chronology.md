@@ -1,7 +1,9 @@
 # Primary Act amendment and commencement chronology
 
+> **Binding scope correction — 29 December 2026:** This chronology is retained as a historical source-discovery record. Under [the DVA scope mandate](../docs/DVA_SCOPE_MANDATE.md), only Act 116 and the provisions of amending Acts that amend it are permitted substantive sources. Proclamations and other non-amending instruments are excluded. Every commencement date below that depends on a proclamation, or is not stated by the relevant amending Act itself, is superseded and must be treated as **unresolved**. Use `source/dva-provision-version-interval-register.md` and `DVAActOnly/AmendmentChronology.lean` as the controlling permitted-text records. The only effective date currently established by permitted text is Act 14 of 2021 s 28(2): s 19A on publication, 28 January 2022.
+
 **Review date:** 19 December 2026  
-**Status:** Typed chronology added; complete paragraph-by-paragraph reconstruction remains open.
+**Status:** Historical chronology retained for provenance; proclamation-derived commencement assertions are superseded. The permitted-text version register is controlling.
 
 ## Source hierarchy and currency warning
 
@@ -19,39 +21,34 @@ The original Act is available as the promulgated Government Gazette, not merely 
 - **SAFLII consolidated comparison text:** https://www.saflii.org/za/legis/consol_act/dva1998178/ (updated 3 April 2024). Use it as a comparison aid only; it does not replace the Gazette/amending-Act reconstruction.
 - **Justice Department consolidation:** https://www.justice.gov.za/legislation/acts/1998-116.pdf (front matter updated to 14 April 2023). This is a government consolidation but predates the 3 April 2024 amendment to s 17(1)(d).
 
-The source corpus must preserve these as distinct source classes: (a) original promulgated text, (b) amending Acts and their commencement instruments, and (c) secondary or official consolidated comparison texts. Do not label the SAFLII 3 April 2024 compilation as an official Government Printer consolidation.
+The permitted source corpus is limited to the original promulgated Act and the provisions of amending Acts that amend it. Commencement proclamations are excluded and cannot establish effective dates. Secondary or official consolidated comparison texts are not substantive authority. Do not label the SAFLII 3 April 2024 compilation as an official Government Printer consolidation.
 
 ## Original Act provision reconciliation register
 
-The original promulgated text is separately indexed by section and printed Gazette folio in [`source/original-act-gazette-reconciliation.md`](original-act-gazette-reconciliation.md). That register distinguishes the original 1998 enactment from the later consolidated text, records the original 24-entry s 1 definition sequence, identifies the original ss 20–22 boundaries, and marks the remaining exhaustive redline work as open. It is a structural locator register, not a completed text collation.
+The original promulgated text is separately indexed by section and printed Gazette folio in [`source/original-act-gazette-reconciliation.md`](original-act-gazette-reconciliation.md). That register distinguishes the original 1998 enactment from later amendment text and records the original 24-entry s 1 definition sequence and ss 20–22 boundaries. Proclamation-based commencement dates are unresolved under the permitted source boundary. The current A1 acceptance standard is proportionate provision-level collation and targeted discrepancy disposition, not an exhaustive redline.
 
-## Enactment history
+## Enactment history — permitted-text treatment
 
-| Instrument | Assent / publication | Commencement affecting DVA | DVA change |
+| Instrument | Assent / publication (where stated in the Act/Gazette) | DVA text operation | Commencement under permitted text |
 |---|---|---|---|
-| Domestic Violence Act 116 of 1998 | Assent 20 Nov 1998; GG 19537, 2 Dec 1998 | 15 Dec 1999 | Principal Act |
-| Judicial Matters Second Amendment Act 55 of 2003 | Assent 25 Mar 2004; GG 26206, 31 Mar 2004 | 31 Mar 2005 | s 19 inserts DVA s 5(1A), Family Advocate investigation concerning welfare of minor/dependent child |
-| Jurisdiction of Regional Courts Amendment Act 31 of 2008 | Assent 1 Nov 2008; GG 31579, 5 Nov 2008 | 9 Aug 2010 | Schedule amends DVA s 1 definition of “court” |
-| Independent Police Investigative Directorate Act 1 of 2011 | Assent 12 May 2011; GG 34298, 16 May 2011 | 1 Apr 2012 | Schedule amends DVA s 18(4)–(5): Secretariat replaces Independent Complaints Directorate; reporting and disciplinary oversight arrangements |
-| Domestic Violence Amendment Act 14 of 2021 | Assent 25 Jan 2022; GG 45824 published 28 Jan 2022 | s 19A on publication 28 Jan 2022; general commencement 14 Apr 2023 | Extensive amendments and inserted ss 2A, 2B, 3A, 4A, 5A–5C, 6A, 18A, 18B and 19A; s 19A commenced on publication on 28 Jan 2022, the remaining provisions other than s 6A commenced 14 Apr 2023, and s 6A has no verified commencement date |
-| Judicial Matters Amendment Act 15 of 2023 | Assent 26 Mar 2024; GG 50430, 3 Apr 2024 | 3 Apr 2024 on publication | s 19 substitutes DVA s 17(1)(d): false material statement in s 8(4)(a) affidavit OR declaration relating to any application under the Act |
+| Domestic Violence Act 116 of 1998 | Assent and Gazette publication recorded in the enacted instrument. | Principal Act. | s 22 requires a proclamation; actual date unresolved. |
+| Judicial Matters Second Amendment Act 55 of 2003 | Assent and Gazette publication recorded in the amending Act. | s 19 inserts former DVA s 5(1A). | s 34 requires a proclamation; actual date unresolved. |
+| Jurisdiction of Regional Courts Amendment Act 31 of 2008 | Assent and Gazette publication recorded in the amending Act. | Schedule 1 item 1 substitutes the DVA s 1 “court” definition. | s 11(1) requires a proclamation; actual date unresolved. |
+| Independent Police Investigative Directorate Act 1 of 2011 | Assent and Gazette publication recorded in the amending Act. | Schedule 1 item 1 amends DVA s 18(4)–(5). | s 37 requires a proclamation; actual date unresolved. |
+| Domestic Violence Amendment Act 14 of 2021 | Assent 25 Jan 2022; GG 45824 published 28 Jan 2022. | Extensive DVA amendments, including ss 2A, 2B, 3A, 4A, 5A–5C, 6A, 18A, 18B and 19A. | s 28(1) requires proclamation for ss 2–25 and 27; dates unresolved. s 28(2) expressly commences s 19A on publication, 28 Jan 2022. |
+| Judicial Matters Amendment Act 15 of 2023 | Assent/publication details are recorded in Act 15 and its Gazette. | s 19 substitutes DVA s 17(1)(d). | The permitted Act text does not state the commencement date for s 19; effective date unresolved. |
 
-## Official source locators
 
-1. **Act 116 of 1998:** official Justice consolidation, front matter and commencement note; Act original assent/commencement; official Gazette 19537.
-   https://www.justice.gov.za/legislation/acts/1998-116.pdf
-2. **Act 55 of 2003:** GG 26206, 31 March 2004, s 19 (printed p. 16) inserts s 5(1A); assent shown as 25 March 2004; consolidation records effective date 31 March 2005.
-   https://www.justice.gov.za/legislation/acts/2003-055.pdf
-3. **Act 31 of 2008:** Schedule, DVA row, amends s 1 definition of “court”; consolidation records effective date 9 August 2010.
-   https://www.justice.gov.za/legislation/acts/2008-031.pdf
-4. **Act 1 of 2011:** Schedule, DVA row, amends s 18(4) and associated s 18(5) reporting provisions; official Government page records commencement 1 April 2012.
-   https://www.gov.za/documents/acts/independent-police-investigative-directorate-act-1-2011-16-may-2011
-5. **Act 14 of 2021:** ss 23–26, including s 19A; official Government Act page records s 19A commencement 28 January 2022 and general commencement 14 April 2023 except s 6A; s 19A had already commenced on 28 January 2022.
-   https://www.justice.gov.za/legislation/acts/2021-014.pdf
-   https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
-6. **Act 15 of 2023:** s 19 amends DVA s 17(1)(d); official Gazette 50430, 3 April 2024; Act commencement generally on publication.
-   https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf
-   https://www.justice.gov.za/legislation/Factsheet-JMAAct-15-2023.htm
+## Official source locators — permitted instruments only
+
+1. **Act 116 of 1998:** promulgated Act and Gazette text.
+2. **Act 55 of 2003:** s 19 (DVA s 5(1A) insertion).
+3. **Act 31 of 2008:** Schedule 1 item 1 (DVA s 1 “court” substitution).
+4. **Act 1 of 2011:** Schedule 1 item 1(a)–(b) (DVA s 18 amendments).
+5. **Act 14 of 2021:** ss 2–28 and Schedule, including s 28(1)–(2).
+6. **Act 15 of 2023:** s 19 (DVA s 17(1)(d) substitution), read with its own commencement provision only insofar as it governs that amendment.
+
+The official Gazette copies of these Acts are identified in the primary-source instrument manifest. Proclamations and other instruments not themselves amending Act 116 are excluded from substantive use and are not cited as commencement authority. The effective-date status is controlled by `source/dva-provision-version-interval-register.md`.
 
 ## Provision-level amendment crosswalk (primary-source checked, 19 December 2026)
 
@@ -65,7 +62,7 @@ The chronology now records the exact amending provision, affected DVA provision 
 | Independent Police Investigative Directorate Act 1 of 2011, Schedule 1, item 1(b) | DVA s 18(5)(c)–(d) | Replaces the reporting recipient in the Secretariat’s six-monthly report and updates the National Commissioner’s report to include steps taken in response to Secretariat recommendations. | 1 April 2012 |
 | Judicial Matters Amendment Act 15 of 2023, s 19 | DVA s 17(1)(d) | Substitutes the false-statement offence wording to include the specified s 8(4)(a) affidavit OR a declaration relating to any application contemplated in the Act, with wilfulness and material falsity. | 3 April 2024 |
 
-The machine-readable records are in `dvaPrimaryAmendmentLinks` in `DomesticViolence/AmendmentChronology.lean`. Each link now carries an effective-from date, an optional exclusive end date and an optional superseding amendment. The selected list now contains 17 provision-version records and is count-checked; historical intervals and exact targets have Lean assertions and corresponding Verification regressions. The list remains selective and is not a whole-Act paragraph interval model.
+The machine-readable permitted-text records are in `dvaPrimaryAmendmentLinks` and `dva2021AmendmentCommencements` in `DVAActOnly/AmendmentChronology.lean`. Proclamation-required intervals carry no date; s 19A alone carries the publication date expressly stated by Act 14 s 28(2). The selected amendment links preserve exact DVA targets and text-version operations without importing excluded commencement instruments. The older `DomesticViolence/AmendmentChronology.lean` is legacy/out-of-scope and is not imported by the active core.
 
 
 ### Act 14 of 2021 — selected DVA version links (20 December 2026)
