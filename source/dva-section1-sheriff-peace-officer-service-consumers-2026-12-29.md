@@ -44,3 +44,8 @@ Existing clerk route tests remain. No Sheriffs Act or Criminal Procedure Act pro
 ## Verification
 
 Implementation commits: `eaa79b96c9b7dc448a18aaa9cff3b2f9791b6109` and `301e42a6ff1b24094f989a901666933ec8ad4994`. Exact-head full CI is pending; no acceptance claim is made.
+
+
+## DVA-only interface correction
+
+The first implementation imported `DomesticViolence.Definitions`, which is not a configured module prefix in the Act-only Lake workspace; exact-head CI [52432348197](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52432348197) and [52432379817](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52432379817) rejected that import. The qualification evidence types and predicates have been placed in `DVAActOnly/Definitions.lean` instead: `DVASection1SheriffQualificationFacts` / `DVASection1SheriffQualifies` and `DVASection1PeaceOfficerQualificationFacts` / `DVASection1PeaceOfficerQualifies`. The external statutory tests remain opaque propositions; no external Act is imported. The service modules now consume these DVA-only predicates. Corrected code heads: `fab7836b5d3093570d6f714d4ecd5588c7baafb9`, `04b287ac4aafad2a278ecb900004779179d64521`, `dc8d221fa5d14fa05537e2425b3fb6acb621b87a`. Exact-head CI pending.
