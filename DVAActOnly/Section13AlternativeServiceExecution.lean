@@ -94,7 +94,7 @@ example : ¬ DVASection13AlternativeServiceExecutionCompliant
     { s13AltExecution with orderDocumentIdentity := 99 } := by
   intro h
   have hBound := dva_s13_1_c_alternative_execution_binds_document_and_person
-    { s13AltExecution with orderDocumentIdentity := 99 } h (by rfl) (by rfl)
+    { s13AltExecution with orderDocumentIdentity := 99 } h (by simp [s13AltExecution]) (by simp [s13AltExecution])
   simp [s13AltExecution] at hBound
 
 example : ¬ DVASection13AlternativeServiceExecutionCompliant
