@@ -534,6 +534,26 @@ theorem act_only_core_s6_1A_absent_respondent_route_requires_hearing
     f.hearingCompleted :=
   dva_s6_1A_absent_respondent_route_requires_hearing f h hRoute
 
+theorem act_only_core_s6_1A_further_evidence_if_adduced_is_directed_and_considered
+    (f : DVASection6FinalProtectionOrderFacts)
+    (h : DVASection6FinalProtectionOrderDutyApplies f)
+    (hRoute : f.route = .respondentAbsentAfterSection5_4)
+    (hAdduced : f.furtherEvidenceAdduced) :
+    f.furtherEvidenceDirected ∧
+      f.furtherAffidavitsOrOralEvidenceAsDirectedConsidered :=
+  dva_s6_1A_further_evidence_if_adduced_requires_direction_and_consideration
+    f h hRoute hAdduced
+
+theorem act_only_core_s6_2_further_evidence_if_adduced_is_directed_and_considered
+    (f : DVASection6FinalProtectionOrderFacts)
+    (h : DVASection6FinalProtectionOrderDutyApplies f)
+    (hRoute : f.route = .respondentAppearsAndOpposes)
+    (hAdduced : f.furtherEvidenceAdduced) :
+    f.furtherEvidenceDirected ∧
+      f.furtherAffidavitsOrOralEvidenceAsDirectedConsidered :=
+  dva_s6_2_further_evidence_if_adduced_requires_direction_and_consideration
+    f h hRoute hAdduced
+
 theorem act_only_core_s6_final_order_requires_prescribed_form
     (f : DVASection6FinalProtectionOrderFacts)
     (hDuty : DVASection6FinalProtectionOrderDutyApplies f)
