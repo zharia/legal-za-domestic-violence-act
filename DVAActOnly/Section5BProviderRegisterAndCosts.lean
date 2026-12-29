@@ -89,7 +89,7 @@ theorem dva_s5b8_register_includes_every_eligible_provider
     (hAble : f.providerCanProvideInformation providerFacts) :
     ∃ entry, entry ∈ f.entries ∧
       entry.providerFacts.providerIdentity = providerFacts.providerIdentity :=
-  h.2.2.2.2 providerFacts hProvider hAble
+  h.2.2.2 providerFacts hProvider hAble
 
 structure DVASection5BProviderRegisterChangeFacts where
   directorGeneralOffice : DVASection5BRegisterDirectorGeneralOffice
