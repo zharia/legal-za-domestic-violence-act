@@ -2054,7 +2054,7 @@ theorem act_only_core_s11_2_b_direction_requires_qualified_court_and_interests
     DVASection1CourtQualifies f.courtFacts ∧
       f.courtSatisfiedInterestsOfJustice ∧
       f.informationRelatesToDVAProceedings ∧
-      (f.publicationDateYYYYMMDD ≥ 20230414 ∨
+      (f.textVersion = .substitutedByAct14Of2021 ∨
         f.informationIsFurtherToIdentityProhibition) :=
   h hDirection
 
