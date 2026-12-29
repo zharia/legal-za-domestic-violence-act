@@ -172,16 +172,14 @@ example : DVASection7EmergencyMonetaryReliefOrderMayBeMade
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
-    DVASection1EmergencyMonetaryReliefRespondentMatches]
+    DVASection1EmergencyMonetaryReliefRespondentMatches,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : DVASection7EmergencyMonetaryReliefOrderIssued
     { complainantIdentity := 1
       respondentIdentity := 2
       courtIdentity := 900
-      courtFacts := { courtIdentity := 900
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := s7DistrictCourtFacts 900
       relief := some (s7CompensationFixture 1)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       financialNeedsComplainantIdentity := 1
@@ -192,16 +190,14 @@ example : DVASection7EmergencyMonetaryReliefOrderIssued
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
-    DVASection1EmergencyMonetaryReliefRespondentMatches]
+    DVASection1EmergencyMonetaryReliefRespondentMatches,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : DVASection7EmergencyMonetaryReliefOrderIssued
     { complainantIdentity := 3
       respondentIdentity := 4
       courtIdentity := 900
-      courtFacts := { courtIdentity := 900
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := s7DistrictCourtFacts 900
       relief := some (s7MaintenanceFixture 3 4)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       financialNeedsComplainantIdentity := 3
@@ -215,16 +211,14 @@ example : DVASection7EmergencyMonetaryReliefOrderIssued
     DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
-    DVASection1EmergencyMonetaryReliefRespondentMatches]
+    DVASection1EmergencyMonetaryReliefRespondentMatches,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 5
       respondentIdentity := 6
       courtIdentity := 900
-      courtFacts := { courtIdentity := 900
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := s7DistrictCourtFacts 900
       relief := some (s7CompensationFixture 7)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       financialNeedsComplainantIdentity := 5
@@ -234,16 +228,14 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
-    DVASection1EmergencyMonetaryReliefRespondentMatches]
+    DVASection1EmergencyMonetaryReliefRespondentMatches,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 8
       respondentIdentity := 9
       courtIdentity := 900
-      courtFacts := { courtIdentity := 900
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := s7DistrictCourtFacts 900
       relief := some (s7MaintenanceFixture 8 10)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       financialNeedsComplainantIdentity := 8
@@ -256,16 +248,14 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
-    DVASection1EmergencyMonetaryReliefRespondentMatches]
+    DVASection1EmergencyMonetaryReliefRespondentMatches,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 11
       respondentIdentity := 12
       courtIdentity := 900
-      courtFacts := { courtIdentity := 900
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := s7DistrictCourtFacts 900
       relief := some (s7CompensationFixture 11)
       financialNeedsAndResourcesOfBothPartiesRegarded := False
       financialNeedsComplainantIdentity := 11
@@ -275,16 +265,14 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
-    DVASection1EmergencyMonetaryReliefRespondentMatches]
+    DVASection1EmergencyMonetaryReliefRespondentMatches,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : DVASection7EmergencyMonetaryReliefNoOrderWithoutReliefEvidence
     { complainantIdentity := 13
       respondentIdentity := 14
       courtIdentity := 900
-      courtFacts := { courtIdentity := 900
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := s7DistrictCourtFacts 900
       relief := none
       financialNeedsAndResourcesOfBothPartiesRegarded := False
       financialNeedsComplainantIdentity := 13
@@ -296,10 +284,7 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderIssued
     { complainantIdentity := 15
       respondentIdentity := 16
       courtIdentity := 900
-      courtFacts := { courtIdentity := 900
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := s7DistrictCourtFacts 900
       relief := none
       financialNeedsAndResourcesOfBothPartiesRegarded := False
       financialNeedsComplainantIdentity := 15
@@ -312,10 +297,7 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderIssued
     { complainantIdentity := 1
       respondentIdentity := 2
       courtIdentity := 900
-      courtFacts := { courtIdentity := 900
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := s7DistrictCourtFacts 900
       relief := some (s7CompensationFixture 1)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       financialNeedsComplainantIdentity := 1
@@ -326,16 +308,14 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderIssued
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
-    DVASection1EmergencyMonetaryReliefRespondentMatches]
+    DVASection1EmergencyMonetaryReliefRespondentMatches,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : DVASection7EmergencyMonetaryReliefOrderHasEffect
     { complainantIdentity := 1
       respondentIdentity := 2
       courtIdentity := 900
-      courtFacts := { courtIdentity := 900
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := s7DistrictCourtFacts 900
       relief := some (s7CompensationFixture 1)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       financialNeedsComplainantIdentity := 1
@@ -348,16 +328,14 @@ example : DVASection7EmergencyMonetaryReliefOrderHasEffect
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
-    DVASection1EmergencyMonetaryReliefRespondentMatches]
+    DVASection1EmergencyMonetaryReliefRespondentMatches,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 3
       respondentIdentity := 4
       courtIdentity := 900
-      courtFacts := { courtIdentity := 900
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := s7DistrictCourtFacts 900
       relief := some (.maintenance
         { complainantIdentity := 3
           respondentIdentity := 4
@@ -379,16 +357,14 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
-    DVASection1EmergencyMonetaryReliefRespondentMatches]
+    DVASection1EmergencyMonetaryReliefRespondentMatches,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 41
       respondentIdentity := 42
       courtIdentity := 900
-      courtFacts := { courtIdentity := 900
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := s7DistrictCourtFacts 900
       relief := some (s7CompensationFixture 41)
       financialNeedsComplainantIdentity := 99
       financialNeedsRespondentIdentity := 42
@@ -398,16 +374,14 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
-    DVASection1EmergencyMonetaryReliefRespondentMatches]
+    DVASection1EmergencyMonetaryReliefRespondentMatches,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 71
       respondentIdentity := 72
       courtIdentity := 901
-      courtFacts := { courtIdentity := 900
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := s7DistrictCourtFacts 900
       relief := some (s7CompensationFixture 71)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       financialNeedsComplainantIdentity := 71
@@ -417,7 +391,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
-    DVASection1EmergencyMonetaryReliefRespondentMatches]
+    DVASection1EmergencyMonetaryReliefRespondentMatches,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 71
