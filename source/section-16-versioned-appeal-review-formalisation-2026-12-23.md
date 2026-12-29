@@ -30,4 +30,4 @@ The B1 component heading `DVA:component:s-16` and sole operative unit `DVA:s-16:
 
 ## 5. Verification
 
-**Verified code head:** `1661711995bbfad18b9e13a5e68b38e6a8be27cf`. Exact-head full CI [run 51443625486](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51443625486) passed, including pinned Lean toolchain, full formalisation build, proof-hole scan and executable model inventory.
+The active DVA-only model is included in exact-head full CI [run 52494207544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52494207544) at code head `599b407501fd341bd7aa9cd1fd3dec265b59041e`; the full Lean build and executable model inventory passed.
