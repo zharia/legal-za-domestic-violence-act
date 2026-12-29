@@ -772,4 +772,72 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
 
+
+example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with custodyWeaponIdentity := 99 } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      weaponReturned := True
+      returnConditionsSatisfied := False } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      forfeitureOrderIssued := True
+      forfeitureToState := True
+      forfeitureWeaponIdentity := 99
+      returnNotOrderedWithin12Months := True } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      forfeitureOrderIssued := True
+      forfeitureToState := True
+      weaponValueBelowMinisterGazettedAmount := True
+      courtSatisfiedWeaponValueBelowMinisterGazettedAmount := False } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
+    { s9ParagraphAHandling with retainedWeaponIdentity := 99 } := by
+  simp [DVASection9ParagraphAWeaponHandlingCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ClerkRecordReferralSatisfied,DVASection1ClerkOfCourtQualifies,
+    s9ParagraphAHandling,s9ParagraphASeizureOrder,
+    s9ParagraphAWeaponEvidence,s9ParagraphAClerkFacts,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
 end DomesticViolenceAct
