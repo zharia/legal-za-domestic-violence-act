@@ -34,3 +34,21 @@ No external communications statute, licensing test or prescribed notification fo
 ## Provider identity and section 17(3) actor link — 28 December 2026
 
 The notification record now also carries `notificationProviderFacts`, qualified by the DVA section 1 electronic communications service provider predicate, and `informationProviderIdentity`, which must equal that provider's identity. This binds the provider who furnished information to the court to the same provider who must notify the respondent. The section 17(3) actor-route model requires that, for the notification-failure offence route, a service provider actor or employee actor be linked to the same provider identity carried by the notification facts. This prevents a valid failure record for one provider from being attributed to an unrelated provider or employee. The full notification-provider, same-information-provider equality, section 17 actor-identity and core projection increment passed exact-head full CI [run 52281378731](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281378731) and [run 52281399135](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52281399135), including the executable model inventory.
+
+
+## Section 5B(7) same-information and channel-content composition — 29 December 2026
+
+A further source-to-model review found that the notification predicate could accept a valid electronic communication to the respondent and a separate assertion that information was provided, without requiring that the information was the same information furnished to the court or that the electronic communication carried that information. That left a detached-content gap in the s 5B(7) duty.
+
+The active DVA-only model now carries three correlation identities:
+- informationFurnishedIdentity: the information furnished to the court;
+- informationProvidedIdentity: the information provided to the respondent; and
+- electronicCommunicationInformationIdentity: the information conveyed by the electronic notification.
+
+DVASection5BRespondentNotificationDutySatisfied requires all three identities to be equal. The existing conditions remain independently required: the 48-hour window, a qualifying DVA electronic communication, recipient/respondent identity, provider identity continuity, the fact of disclosure to the respondent, and the direction reference number and issuing court address. General negative theorems reject a mismatch between court-furnished and respondent-provided information, and a mismatch between the information provided and the information carried by the electronic channel. The s 17(3) offence fixture and Act-only core projections were updated.
+
+These identity values are correlation tokens within the formal model. They do not authenticate a real communication, establish evidential provenance, or prove real-world receipt.
+
+**Corrective history:** exact-head runs [52602165774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52602165774), [52602651606](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52602651606) and [52603352640](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52603352640) exposed missing fixture values and incorrect conjunction projections during executable-inventory compilation. Those defects were corrected; no failed run is treated as acceptance.
+
+**Accepted code head:** 96c6cc3da80c7d1164e7981f522876bd666a47c2. **Verification:** exact-head full CI [52603597325](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52603597325) passed the DVA-only import boundary, whitespace check, proof-hole scan, Lake resolution, full Lean build, executable model inventory and cleanup.
