@@ -564,7 +564,8 @@ private def s6EvidenceRecordOrderFacts :
     furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
     hearingCompleted := True
     courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
-    finalProtectionOrderIssued := True }
+    finalProtectionOrderIssued := True
+    finalProtectionOrderInPrescribedForm := True }
 
 private def s6EvidenceRecordFixture :
     DVASection6HearingEvidenceRecordLinkFacts :=
