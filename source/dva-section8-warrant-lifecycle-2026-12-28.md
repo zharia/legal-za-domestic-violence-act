@@ -53,3 +53,8 @@ The first exact-head run [52435617183](https://github.com/zharia/legal-za-domest
 ## Acceptance of s 8(3) complainant affidavit identity
 
 Exact-head full CI [52435855688](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435855688) passed at code head `2c74289a19a986dfd6d0e41d8d4e2fcd1d031a9a`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The affidavit filer is bound to the same complainant when the further-warrant trigger applies; the mismatched-filer negative regression passes. **Accepted.**
+
+
+## Section 8(1) source/context regression audit — 29 December 2026
+
+The source text expressly covers protection orders issued under s 5(2) or s 6. The section 1 `issueSource` enum distinguishes `.section5Interim` from `.section6Final`; `termUsedInSection6` is a use-context flag, and the s 8 use must not be treated as a s 6 use-context. Existing positive fixtures already covered both source variants. Added a negative regression rejecting a s 8 context record incorrectly marked `termUsedInSection6 := True`. The first attempt's executable inventory failed on a fixture unfolding typo; the corrected code commit `8599a4c05a6f5928e683dea3f6e01f58daa2eaf7` passed exact-head full CI [52619939691](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52619939691), including the DVA-only boundary, whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. No statutory source defect was found. This closes only the context-boundary regression increment, not AR-055 or the full s 8 lifecycle semantic/source/version/reverse-traceability review.
