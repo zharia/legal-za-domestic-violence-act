@@ -288,6 +288,24 @@ example : DVASection5And6DirectedServiceCompliant
   simp [DVASection5And6DirectedServiceCompliant,
     DVASection5And6ServiceActorQualifies,DVASection1SheriffQualifies]
 
+example : DVASection5And6DirectedServiceCompliant
+    { serviceActorFacts :=
+        { route := .sheriff
+          actorIdentity := 19
+          clerkFacts := none
+          sheriffFacts := some {
+            personIdentity := 19
+            appointedUnderSheriffsActSection2 := False
+            actingSheriffAppointedUnderSection5 := True }
+          peaceOfficerFacts := none
+          peaceOfficerIdentifiedByCourt := False }
+      courtDirectedService := True
+      statutoryDocumentsServed := True
+      serviceEffectedInPrescribedManner := True } := by
+  simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6ServiceActorQualifies,DVASection1SheriffQualifies]
+
+
 example : ¬ DVASection5And6DirectedServiceCompliant
     { serviceActorFacts :=
         { route := .sheriff
