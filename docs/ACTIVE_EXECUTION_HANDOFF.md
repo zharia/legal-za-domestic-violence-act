@@ -1,5 +1,12 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — A5 sexual abuse (29 December 2026)
+
+**Accepted:** source-first audit and s 5(2) consumer regression. The four alternative effects (abuse, humiliation, degradation, other violation of sexual integrity) remain disjunctive. The DVA's express independence from external sexual-offence classification is preserved; that external field is not a qualification gate. The umbrella preserves complainant identity; positive s 5(2) and negative complainant-mismatch regressions are included. Exact-head full CI [52413037723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413037723) passed. Source: source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md.
+
+A5 remains partial. Continue remaining s 1 definition classes and actual statutory consumers, then source/version/effective-interval reconciliation.
+
+
 ## Continuation update — A5 related-person abuse and child exposure (29 December 2026)
 
 **Accepted:** related-person abuse route/consumer audit and s 5(2) regression. Four routes preserve threat versus completed-act distinction, violence/property-damage alternatives and the common complainant-harm condition; actor/respondent and same complainant/related-person identities are bound. Related person remains family/household/court-assessed close relationship, without importing shared residence. Exact-head CI [52412743964](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412743964) passed.
