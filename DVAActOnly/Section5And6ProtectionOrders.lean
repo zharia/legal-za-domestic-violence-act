@@ -3282,4 +3282,93 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1ResidualDomesticViolenceQualifies,
     DVASection1RespondentAttributionQualifies]
 
+
+/- Unauthorised entry into a complainant's permanent residence is one
+section 1 form. It requires actual entry, absence of consent and, for
+residence premises, that the parties do not share that residence. -/
+private def s5s6UnauthorisedEntryDomesticViolenceFacts :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .unauthorisedEntry
+    evidence := .unauthorisedEntry {
+      respondentIdentity := 10
+      actorIdentity := 10
+      actorAttribution := .respondent
+      complainantIdentity := 20
+      premisesIdentity := 30
+      premisesKind := .permanentResidence
+      entryOccurred := True
+      complainantConsentGiven := False
+      partiesShareSameResidence := False } }
+
+private def s5s6UnauthorisedEntryRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6UnauthorisedEntryDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6UnauthorisedEntryRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6UnauthorisedEntryRespondentDomesticViolenceLink,
+    s5s6UnauthorisedEntryDomesticViolenceFacts,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1UnauthorisedEntryQualifies,
+    DVASection1RespondentAttributionQualifies]
+
+example : ¬ DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink := {
+        respondentFacts := s5s6RespondentFacts
+        domesticViolenceFacts := {
+          s5s6UnauthorisedEntryDomesticViolenceFacts with
+          evidence := .unauthorisedEntry {
+            respondentIdentity := 10
+            actorIdentity := 10
+            actorAttribution := .respondent
+            complainantIdentity := 20
+            premisesIdentity := 30
+            premisesKind := .permanentResidence
+            entryOccurred := True
+            complainantConsentGiven := True
+            partiesShareSameResidence := False } } }
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6UnauthorisedEntryDomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1UnauthorisedEntryQualifies,
+    DVASection1RespondentAttributionQualifies]
+
 end DomesticViolenceAct
