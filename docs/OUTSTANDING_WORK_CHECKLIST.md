@@ -5019,3 +5019,14 @@ Source: `source/dva-section1-coercive-behaviour-operative-consumer-2026-12-29.md
 - [ ] Confirm exact-head full CI (run 52414736266).
 
 Source: `source/dva-section1-controlling-behaviour-operative-consumer-2026-12-29.md`.
+
+
+## A5 — additional operative consumer regressions (29 December 2026)
+
+- [x] Damage-to-property threat route through s 5(2), with vested-interest property nexus (CI 52414033278).
+- [x] Related-person abuse through s 5(2), with same related person and common harm condition (CI 52412743964).
+- [x] Child exposure through s 5(2), with DVA child, intentional causation and same underlying event (CI 52412887822).
+- [x] Emotional abuse through s 5(2), without requiring an illustrative example (CI 52414710271).
+- [x] Confirm previously queued sexual, spiritual, elder, intimidation, harassment, residual, unauthorised-entry, coercive and controlling increments all passed full CI (runs 52413037723, 52413345269, 52413570128, 52413740491, 52413972369, 52414163268, 52414340253 and 52414736266).
+- [ ] Continue remaining section 1 definitions and source/version/effective-interval reconciliation.
+
