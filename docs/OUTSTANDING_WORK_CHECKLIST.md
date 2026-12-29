@@ -5380,3 +5380,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 - [x] Verify six-route domestic-relationship positive/negative regression increment; exact-head full CI [52435092410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435092410) passed.
 - [ ] Resolve U-083 close-relationship criteria interpretation through legal/source review.
+
+
+- [x] Add s 7(4) same-beneficiary evidence identity and same-complainant/respondent financial-needs identity joins; exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed.
