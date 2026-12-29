@@ -11995,3 +11995,8 @@ The active DVA-only section 9 model now binds the paragraph (a) retained weapon 
 ### Section 9 identity-model integration corrections — 29 December 2026
 
 The first full runs after the s 9 identity-field changes exposed incomplete updates in the shared clerk-consumer fixtures and two projection-theorem destructuring patterns. Added the new record/recipient identities to the standalone clerk-consumer fixture and repaired the theorem projections to account for the added conjuncts. Corrected code head `dbcd766a1b1af6007cbbd411b3cad5ab3679d978`; exact-head full CI [52624253625](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52624253625) is queued. The Lean build and executable inventory must both pass before acceptance.
+
+
+### Section 9 core projection correction — 29 December 2026
+
+The active `Section9WeaponSeizure` module and all its new identity/forfeiture examples built successfully, but `DomesticViolenceActCore.lean` still projected the s 9(4)(a) final-order proposition using the pre-extension conjunction depth. Updated `act_only_core_s9_4_a_notification_is_for_section6_final_order` to project through the three new order/respondent/court identity equalities and the existing clerk/recipient identity equalities. Corrected code head `1077a606132c4ce4ec4f8bb2825488e3b9c109ec`; exact-head full CI [52624571258](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52624571258) is queued. The previous run [52624253625](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52624253625) built all DVA-only modules and failed only at this core projection. Do not accept until the corrected exact-head build and executable inventory pass.
