@@ -1,4 +1,5 @@
 import DVAActOnly.MemberOfSAPS
+import DVAActOnly.Complainant
 
 namespace DomesticViolenceAct
 
@@ -15,6 +16,7 @@ structure DVASection2AssistanceFacts where
   memberOfSAPSFact : DVASection1MemberOfSAPSFact
   incidentIdentity : Nat
   complainantIdentity : Nat
+  complainantEvidence : DVASection1ComplainantEvidence
   sceneOrPromptResponseTimingApplies : Prop
   sceneOrPromptResponseIncidentIdentity : Nat
   incidentReportedToMember : Prop
@@ -60,6 +62,9 @@ criminal-complaint right. -/
 def DVASection2AssistanceCompliant
     (f : DVASection2AssistanceFacts) : Prop :=
   DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact ∧
+  DVASection1ComplainantQualifies f.complainantEvidence ∧
+  DVASection1ComplainantPersonIdentity f.complainantEvidence =
+    f.complainantIdentity ∧
   DVASection2AssistanceTrigger f ∧
   (f.sceneOrPromptResponseTimingApplies →
     f.sceneOrPromptResponseIncidentIdentity = f.incidentIdentity) ∧
@@ -98,14 +103,14 @@ theorem dva_s2_assistance_requires_scene_or_prompt_response_or_report_route
     (f : DVASection2AssistanceFacts)
     (h : DVASection2AssistanceCompliant f) :
     f.sceneOrPromptResponseTimingApplies ∨
-      f.incidentReportedToMember := h.2.1
+      f.incidentReportedToMember := h.2.2.2.1
 
 theorem dva_s2_scene_or_prompt_response_binds_same_incident
     (f : DVASection2AssistanceFacts)
     (h : DVASection2AssistanceCompliant f)
     (hSceneOrPrompt : f.sceneOrPromptResponseTimingApplies) :
     f.sceneOrPromptResponseIncidentIdentity = f.incidentIdentity :=
-  h.2.2.1 hSceneOrPrompt
+  h.2.2.2.2.1 hSceneOrPrompt
 
 theorem dva_s2_assistance_is_not_excused_by_notice_impossibility
     (f : DVASection2AssistanceFacts)
@@ -116,11 +121,11 @@ theorem dva_s2_assistance_is_not_excused_by_notice_impossibility
     f.assistanceRendered ∧
       f.suitableShelterAssistanceRendered ∧
       f.medicalTreatmentArranged := by
-  have hAssistance := h.2.2.2.2.1 hAssistanceRequired
+  have hAssistance := h.2.2.2.2.2.2.1 hAssistanceRequired
   rcases hAssistance with ⟨hRendered, _, _⟩
   exact ⟨hRendered,
-    h.2.2.2.2.2.1 hShelterRequired,
-    h.2.2.2.2.2.2.1 hMedicalRequired⟩
+    h.2.2.2.2.2.2.2.1 hShelterRequired,
+    h.2.2.2.2.2.2.2.2.1 hMedicalRequired⟩
 
 theorem dva_s2_notice_conditionally_requires_chosen_official_language
     (f : DVASection2AssistanceFacts)
@@ -130,7 +135,7 @@ theorem dva_s2_notice_conditionally_requires_chosen_official_language
       f.noticeContainsPrescribedInformation ∧
       f.noticeLanguage = f.complainantChosenOfficialLanguage ∧
       f.noticeLanguageIsOfficial := by
-  rcases (h.2.2.2.2.2.2.2.1 hPossible) with
+  rcases (h.2.2.2.2.2.2.2.2.2.1 hPossible) with
     ⟨hHanded, hContent, _, _, hLanguage, hOfficial⟩
   exact ⟨hHanded, hContent, hLanguage, hOfficial⟩
 
@@ -143,7 +148,7 @@ theorem dva_s2_explanation_conditionally_covers_remedies_and_complaint_right
       (f.criminalComplaintRightApplicable →
         f.criminalComplaintRightExplained) ∧
       f.explanationInPrescribedManner := by
-  rcases (h.2.2.2.2.2.2.2.2 hPossible) with
+  rcases (h.2.2.2.2.2.2.2.2.2.2 hPossible) with
     ⟨hContent, hRemedies, hCriminal, hManner, _, _⟩
   exact ⟨hContent, hRemedies, hCriminal, hManner⟩
 
@@ -167,6 +172,22 @@ theorem dva_s2_explanation_binds_same_saps_member_and_complainant
     ⟨_, _, _, _, hOfficer, hRecipient⟩
   exact ⟨hOfficer, hRecipient⟩
 
+theorem dva_s2_requires_dva_defined_complainant
+    (f : DVASection2AssistanceFacts)
+    (h : DVASection2AssistanceCompliant f) :
+    DVASection1ComplainantQualifies f.complainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.complainantEvidence =
+        f.complainantIdentity :=
+  ⟨h.2.1, h.2.2.1⟩
+
+theorem dva_s2_rejects_non_complainant
+    (f : DVASection2AssistanceFacts)
+    (hNotComplainant :
+      ¬ DVASection1ComplainantQualifies f.complainantEvidence) :
+    ¬ DVASection2AssistanceCompliant f := by
+  intro h
+  exact hNotComplainant h.2.1
+
 theorem dva_s2_rejects_non_saps_actor
     (f : DVASection2AssistanceFacts)
     (hNotSAPS : ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact) :
@@ -180,9 +201,46 @@ theorem dva_s2_rejects_no_scene_or_prompt_response_and_no_report
     (hNoReport : ¬ f.incidentReportedToMember) :
     ¬ DVASection2AssistanceCompliant f := by
   intro h
-  rcases h.2.1 with hSceneOrPrompt | hReport
+  rcases h.2.2.2.1 with hSceneOrPrompt | hReport
   · exact hNoSceneOrPrompt hSceneOrPrompt
   · exact hNoReport hReport
+
+private def s2ComplainantEvidence : DVASection1ComplainantEvidence :=
+  .direct {
+    personIdentity := 20
+    respondentIdentity := 30
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence := {
+      complainantIdentity := 20
+      respondentIdentity := 30
+      route := .marriedUnderLawCustomOrReligion
+      marriedUnderLawCustomOrReligion := True
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := False
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False }
+    domesticViolenceFacts := {
+      complainantIdentity := 20
+      form := .physicalAbuse
+      evidence := .physicalAbuse {
+        complainantIdentity := 20
+        mechanism := .physicalViolence
+        directedAtComplainant := True
+        substanceClass := none
+        substanceAdministrationWithoutConsent := False } } }
+
+private theorem s2ComplainantEvidenceQualifies :
+    DVASection1ComplainantQualifies s2ComplainantEvidence := by
+  simp [s2ComplainantEvidence, DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies]
 
 private def s2ReportOnlyFixture : DVASection2AssistanceFacts :=
   { memberOfSAPSFact := {
@@ -190,6 +248,7 @@ private def s2ReportOnlyFixture : DVASection2AssistanceFacts :=
       qualifiesAsMemberUnderReferencedDefinition := True }
     incidentIdentity := 10
     complainantIdentity := 20
+    complainantEvidence := s2ComplainantEvidence
     sceneOrPromptResponseTimingApplies := False
     sceneOrPromptResponseIncidentIdentity := 0
     incidentReportedToMember := True
@@ -221,7 +280,7 @@ private def s2ReportOnlyFixture : DVASection2AssistanceFacts :=
 
 example : DVASection2AssistanceCompliant s2ReportOnlyFixture := by
   simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
-    DVASection1MemberOfSAPSQualifies, s2ReportOnlyFixture]
+    DVASection1MemberOfSAPSQualifies, s2ComplainantEvidenceQualifies, s2ReportOnlyFixture]
 
 example : DVASection2AssistanceCompliant
     { s2ReportOnlyFixture with
@@ -229,11 +288,11 @@ example : DVASection2AssistanceCompliant
       sceneOrPromptResponseIncidentIdentity := 10
       incidentReportedToMember := False } := by
   simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
-    DVASection1MemberOfSAPSQualifies, s2ReportOnlyFixture]
+    DVASection1MemberOfSAPSQualifies, s2ComplainantEvidenceQualifies, s2ReportOnlyFixture]
 
 example : ¬ DVASection2AssistanceCompliant
     { s2ReportOnlyFixture with reportedIncidentIdentity := 11 } := by
   simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
-    DVASection1MemberOfSAPSQualifies, s2ReportOnlyFixture]
+    DVASection1MemberOfSAPSQualifies, s2ComplainantEvidenceQualifies, s2ReportOnlyFixture]
 
 end DomesticViolenceAct
