@@ -197,3 +197,8 @@ Exact-head full CI [52614025299](https://github.com/zharia/legal-za-domestic-vio
 ### AR-051 source/payment branch coverage accepted
 
 Added a positive section 5 protection-order route for s 7(1)(c), complementing the existing section 6 case, and separate positive s 7(3) rent-only and mortgage-only routes, complementing the combined case. Exact-head full CI [52614915186](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52614915186) passed at code head `00e2e70a0338d2e584b285a103fc09aed54cbc5a`. The focused nested-unit review is `source/b2-ar051-nested-unit-semantic-review-2026-12-29.md`. This closes the named regression coverage gap only; AR-051's full nested-unit source/version/semantic/reverse-traceability review remains open.
+
+
+### U-108 — s 7(2)(a)(i)–(ii) conjunction model
+
+The B2 row now records that the printed conjunction is not silently rewritten. The active model exposes both readings as an explicit parameter; a complementary peace-officer-only positive case and neither-term negative case were added. Focused note: `source/b2-s7-2-conjunction-interpretation-2026-12-29.md`; unresolved legal construction is tracked as U-108. Exact-head CI [52615651022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52615651022) is running. No canonical interpretation is asserted pending independent review.
