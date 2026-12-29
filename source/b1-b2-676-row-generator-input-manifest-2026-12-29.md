@@ -741,7 +741,7 @@ The following table is the complete row-level membership manifest, in the order 
 
 The controlling B1–B2 join reports 676 input rows processed, 93/93 ActRule entries with at least one candidate ID, 458 distinct nested-register IDs attached, and 19 IDs attached to more than one ActRule. The separate `source/b1-b2-row-level-attachment-manifest-2026-12-29.md` reproduces the output attachment relation over the current 693-row nested register. The 676 input count and 458 attached-ID count are different measures: 218 input rows need not be attached to the 93 AR anchors, because component headings, section 1 definition parents and other units are outside the join's AR anchor granularity.
 
-The historical join also preserves two legacy component-level identifiers for the s 14 entitlement and s 16 incorporation sentence. Those are output-join aliases, not additional rows in the reconstructed 676 input. Their current statutory paths are separately represented in the 720-row crosswalk.
+The join uses `DVA:component:s-14` and `DVA:component:s-16` for AR-071 and AR-074. Both are component-heading IDs present in the historical 676-row input and current nested register. They are not IDs for the separately represented unnumbered operative sentences: the s 14 entitlement is one of the ten supplemental nodes excluded from the historical 676 categories, and the s 16 operative sentence was added as a distinct node on 29 December. The component-level join anchors therefore remain attached to headings; they do not prove the operative sentence-level units are covered by the AR join.
 
 ## Acceptance boundary
 
