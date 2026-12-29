@@ -527,6 +527,13 @@ theorem act_only_core_s6_2_c_dispute_requires_interim_order_extension
     f.interimProtectionOrderExtended :=
   dva_s6_2_c_dispute_of_fact_requires_extension f hDuty hCompliant
 
+theorem act_only_core_s6_final_order_requires_prescribed_form
+    (f : DVASection6FinalProtectionOrderFacts)
+    (hDuty : DVASection6FinalProtectionOrderDutyApplies f)
+    (hCompliant : DVASection6FinalProtectionOrderCompliant f) :
+    f.finalProtectionOrderInPrescribedForm :=
+  (dva_s6_compliance_requires_prescribed_form f hDuty hCompliant).2
+
 theorem act_only_core_s6_final_order_requires_typed_DVA_respondent_evidence
     (f : DVASection6FinalProtectionOrderFacts)
     (h : DVASection6FinalProtectionOrderDutyApplies f) :
