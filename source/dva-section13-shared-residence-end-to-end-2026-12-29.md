@@ -2,7 +2,7 @@
 
 **Date:** 29 December 2026  
 **Source:** Act 14/2021 s 19, GG 45824, printed p. 54, substituting DVA s 13(1)(a)–(c); retained s 13(2).  
-**Status:** implementation committed; exact-head CI pending.
+**Status:** accepted at exact code head `d12b5e10e84af568aa8fbc2e8672821209575098`; exact-head full CI [52549656289](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52549656289) passed all gates: DVA-only import boundary, pinned Lean toolchain, whitespace, proof-hole scan, Lake resolution, full formalisation build and executable model inventory.
 
 ## Source-unit proposition
 
