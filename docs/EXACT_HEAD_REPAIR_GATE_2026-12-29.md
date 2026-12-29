@@ -115,3 +115,10 @@ The follow-up correction explicitly unfolds `DVASection1ComplainantPersonIdentit
 - `c0b0dfb26e240a0804cfb7c36f87d82664884a4b` — section 6 identity projection.
 
 [Exact-head CI run 52540462783](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52540462783) was queued for the first follow-up commit when this note was written. It must be inspected, as must the later run for `c0b0dfb`. The correction is not accepted before the latest exact-head run passes all gates.
+
+
+### Section 5 capture proof completion correction
+
+The exact-head run at `c0b0dfb` confirmed that all five section 6 capture-evidence regressions compiled successfully. Section 5 still had one residual goal: the respondent-to-complainant definition-link predicate itself had not been unfolded, despite its underlying typed predicates and identity projections being present. This was a proof transparency defect, not a reason to remove the complainant qualification or party-identity requirements.
+
+Commit `c617a3730486b713a8b6bd4add702cecc56e33eb` adds `DVASection1RespondentComplainantDefinitionLinkQualifies` to the simplification sets for all three section 5 capture examples. The correction is awaiting its own exact-head full CI result.
