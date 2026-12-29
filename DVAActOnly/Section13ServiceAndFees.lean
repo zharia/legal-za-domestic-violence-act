@@ -1,4 +1,5 @@
 import DVAActOnly.ClerkConsumersSections7To13
+import DVAActOnly.Complainant
 import DVAActOnly.PeaceOfficer
 
 namespace DomesticViolenceAct
@@ -93,6 +94,7 @@ structure DVASection13ServiceFeeFacts where
   serviceIsUnderThisAct : Prop
   feeForServiceIsPayable : Prop
   complainantIdentity : Nat
+  complainantEvidence : DVASection1ComplainantEvidence
   respondentIdentity : Nat
   beneficiaryRole : DVASection13FeeBeneficiary
   beneficiaryIdentity : Nat
@@ -107,7 +109,10 @@ def DVASection13ServiceFeeAssistanceCompliant
       f.beneficiaryLacksMeansToPayFee →
       ((match f.beneficiaryRole with
         | .complainant =>
-            f.beneficiaryIdentity = f.complainantIdentity ∧
+            DVASection1ComplainantQualifies f.complainantEvidence ∧
+              DVASection1ComplainantPersonIdentity f.complainantEvidence =
+                f.complainantIdentity ∧
+              f.beneficiaryIdentity = f.complainantIdentity ∧
               scheme.complainantWithoutMeansCovered
         | .respondent =>
             f.beneficiaryIdentity = f.respondentIdentity ∧
@@ -134,7 +139,10 @@ theorem dva_s13_2_triggered_fee_requires_scheme_coverage
     (hNoMeans : f.beneficiaryLacksMeansToPayFee) :
     (match f.beneficiaryRole with
      | .complainant =>
-         f.beneficiaryIdentity = f.complainantIdentity ∧
+         DVASection1ComplainantQualifies f.complainantEvidence ∧
+           DVASection1ComplainantPersonIdentity f.complainantEvidence =
+             f.complainantIdentity ∧
+           f.beneficiaryIdentity = f.complainantIdentity ∧
            scheme.complainantWithoutMeansCovered
      | .respondent =>
          f.beneficiaryIdentity = f.respondentIdentity ∧
@@ -283,6 +291,32 @@ example : ¬ DVASection13SharedResidenceServiceDefinitionLinkedCompliant
     DVASection13ServiceActorQualifies,s13SharedPeaceOfficerService,
     DVASection1PeaceOfficerQualifies]
 
+private def s13ComplainantEvidence : DVASection1ComplainantEvidence :=
+  .direct {
+    personIdentity := 3
+    respondentIdentity := 2
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence := {
+      complainantIdentity := 3
+      respondentIdentity := 2
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := True
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False }
+    domesticViolenceFacts := {
+      complainantIdentity := 3
+      form := .physicalAbuse
+      evidence := .physicalAbuse {
+        complainantIdentity := 3
+        mechanism := .physicalViolence
+        directedAtComplainant := True
+        substanceClass := none
+        substanceAdministrationWithoutConsent := False } } }
+
 example : DVASection13ServiceFeeAssistanceCompliant
     { complainantWithoutMeansCovered := True
       respondentWithoutMeansCovered := True }
@@ -290,6 +324,7 @@ example : DVASection13ServiceFeeAssistanceCompliant
       serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       complainantIdentity := 3
+      complainantEvidence := s13ComplainantEvidence
       respondentIdentity := 2
       beneficiaryRole := .respondent
       beneficiaryIdentity := 2
@@ -304,6 +339,7 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
       serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       complainantIdentity := 3
+      complainantEvidence := s13ComplainantEvidence
       respondentIdentity := 2
       beneficiaryRole := .respondent
       beneficiaryIdentity := 2
@@ -318,6 +354,7 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
       serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       complainantIdentity := 3
+      complainantEvidence := s13ComplainantEvidence
       respondentIdentity := 2
       beneficiaryRole := .respondent
       beneficiaryIdentity := 99
@@ -325,5 +362,51 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
   simp [DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant]
 
+
+example : DVASection13ServiceFeeAssistanceCompliant
+    { complainantWithoutMeansCovered := True
+      respondentWithoutMeansCovered := True }
+    { serviceDocumentIdentity := 1
+      serviceIsUnderThisAct := True
+      feeForServiceIsPayable := True
+      complainantIdentity := 3
+      complainantEvidence := s13ComplainantEvidence
+      respondentIdentity := 2
+      beneficiaryRole := .complainant
+      beneficiaryIdentity := 3
+      beneficiaryLacksMeansToPayFee := True } := by
+  simp [DVASection13ServiceFeeAssistanceCompliant,
+    DVASection13FinancialAssistanceSchemeCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s13ComplainantEvidence]
+
+example : ¬ DVASection13ServiceFeeAssistanceCompliant
+    { complainantWithoutMeansCovered := True
+      respondentWithoutMeansCovered := True }
+    { serviceDocumentIdentity := 1
+      serviceIsUnderThisAct := True
+      feeForServiceIsPayable := True
+      complainantIdentity := 3
+      complainantEvidence := s13ComplainantEvidence
+      respondentIdentity := 2
+      beneficiaryRole := .complainant
+      beneficiaryIdentity := 99
+      beneficiaryLacksMeansToPayFee := True } := by
+  simp [DVASection13ServiceFeeAssistanceCompliant,
+    DVASection13FinancialAssistanceSchemeCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s13ComplainantEvidence]
 
 end DomesticViolenceAct
