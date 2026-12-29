@@ -11477,3 +11477,8 @@ The s 5/s 6 peace-officer route now binds the identifying court to the same cour
 ### A5 sheriff and peace-officer definition consumers — accepted
 
 Exact-head full CI [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685) passed at code head `557cef1764b59d9cc3b2e10ef9f0a769aafe0491`. Sections 5(3)(a) and 6(5)(a)–(b) now require same-actor sheriff or peace-officer qualification; the peace officer must be identified by the same court directing service. Both appointed and acting sheriff alternatives are tested. Section 13(1)(a)–(b), including shared-residence and residence-definition consumers, requires same-actor DVA sheriff/peace-officer qualification without adding a court-identification condition. The A5 rows 37 and 47 and section 1 coverage matrix are updated. External Sheriffs Act and CPA qualification tests remain opaque. A5 remains open.
+
+
+### A5 intimidation consumer composition — accepted
+
+The source-use inventory finds no direct statutory use of “intimidation” outside s 1. Its typed paragraph (d) modes compose through the s 1 domestic-violence umbrella into s 4 complainant qualification, s 5(2) respondent prima-facie evidence and s 6 final-order respondent evidence, preserving the same complainant/respondent identities. Exact-head electronic-route CI [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723) passed; the downstream consumer build passed [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685). A5 row 32 updated; bounded acceptance only.
