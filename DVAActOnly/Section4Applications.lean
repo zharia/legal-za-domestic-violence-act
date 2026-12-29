@@ -1521,6 +1521,16 @@ theorem dva_s4_1_b_representative_lodgement_keeps_same_application_and_destinati
   rcases h with ⟨_,_,_,_,_,_,_,_,hSameApplication,hDestination⟩
   exact ⟨hSameApplication,hDestination⟩
 
+theorem dva_s4_1_b_representative_rejects_basis_not_allowed_by_text_version
+    (f : DVASection4RepresentativeApplicationLodgementLinkFacts)
+    (hNotAllowed :
+      ¬ DVASection12BasisAllowed f.jurisdictionFacts.textVersion
+        f.jurisdictionConnectingBasis) :
+    ¬ DVASection4RepresentativeApplicationLodgementLinked f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, hAllowed, _, _, _, _⟩
+  exact hNotAllowed hAllowed
+
 private def section4RepresentativeLodgementFixture :
     DVASection4RepresentativeApplicationLodgementLinkFacts :=
   { representativeApplicationLink := {
@@ -1553,6 +1563,15 @@ private def section4RepresentativeLodgementFixture :
     clerkCourtIdentity := 70
     electronicAddressCourtIdentity := 70
     directSubmissionCourtIdentity := 70 }
+
+example :
+    ¬ DVASection4RepresentativeApplicationLodgementLinked
+      { section4RepresentativeLodgementFixture with
+        jurisdictionFacts :=
+          { section4RepresentativeLodgementFixture.jurisdictionFacts with
+            textVersion := .originalAct116 } } := by
+  apply dva_s4_1_b_representative_rejects_basis_not_allowed_by_text_version
+  simp [DVASection12BasisAllowed]
 
 example : DVASection4RepresentativeApplicationLodgementLinked
     section4RepresentativeLodgementFixture := by
