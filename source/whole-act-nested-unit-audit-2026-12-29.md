@@ -318,7 +318,7 @@ The s 14 permissive representation predicate now binds the party and the represe
 
 ## 28. Stage 1 continuation — s 16 appeal/review proceeding identity
 
-The versioned s 16 cross-reference model now binds the proceeding under the DVA to the same proceeding identity to which the applicable version's appeal/review references are applied. Original and substituted reference sets remain distinct; external appeal/review provisions remain opaque. A wrong-proceeding identity regression rejects the mismatch. Source: `source/section-16-exact-gazette-collation.md`. **Acceptance status:** pending exact-head full CI.
+The versioned s 16 cross-reference model now binds the proceeding under the DVA to the same proceeding identity to which the applicable version's appeal/review references are applied. Original and substituted reference sets remain distinct; external appeal/review provisions remain opaque. A wrong-proceeding identity regression rejects the mismatch. Source: `source/section-16-exact-gazette-collation.md`. **Accepted:** exact-head full CI [52554837491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52554837491) passed at code head `91cb448ef8d72dd81c89c3aed57950eca39adf77`.
 
 
 ## 29. Stage 1 continuation — s 22 commencement date gating
