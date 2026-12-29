@@ -11351,3 +11351,8 @@ Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12
 ### Section 4(2) representative-recipient proof correction — 29 December 2026
 
 Run [52429853214](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52429853214) passed whitespace, proof-hole, Lake and full build stages, then failed the executable model inventory on an over-deep conjunction projection in the new representative identity theorem. Corrected the projections at `34baef52d9224702835749b8dc4194416a7bfd07`. Exact-head CI for the correction is pending; no acceptance claim is made.
+
+
+### Section 4 representative lodgement build repair — 29 December 2026
+
+Run [52429985344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52429985344) exposed private fixture definitions referenced before declaration in the new representative-lodgement examples, alongside the earlier s 4(2) theorem projection. The s 4(2) projection was corrected at `34baef52d9224702835749b8dc4194416a7bfd07`; the representative-lodgement examples were moved after the shared fixture declarations at `6ad6b8abb85a3cd0bda1077d3d2f045bb2c0cae2`. Exact-head CI for the corrected head remains pending.
