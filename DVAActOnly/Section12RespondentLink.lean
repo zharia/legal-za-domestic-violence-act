@@ -9,9 +9,11 @@ namespace DomesticViolenceAct
 The respondent connections in s 12(1)(b) use the DVA-defined respondent
 class. This bridge binds the selected location to the same respondent who
 qualifies under s 1, while retaining the complainant/relationship identity
-links required by the respondent definition. The original text's single
-respondent-residence connection is kept distinct from the substituted
-permanent/temporary-residence, study, business and employment alternatives.
+links required by the respondent definition. It models only the respondent
+side of s 12(1): the original respondent-residence connection is kept
+distinct from the substituted permanent/temporary-residence, study, business
+and employment alternatives. The complainant and cause-of-action connections
+are modelled separately in Section12Jurisdiction.lean.
 -/
 
 inductive DVASection12RespondentConnectionBasis
