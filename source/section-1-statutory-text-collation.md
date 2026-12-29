@@ -1,3 +1,5 @@
+> **Scope correction — 29 December 2026:** The enacted DVA text and Act 14 of 2021 s 2 are the controlling sources. Secondary consolidation wording is not a source of DVA law. U-053 is closed for DVA formalisation; the enacted Gazette wording controls. Any commencement interval dependent on an excluded proclamation remains unresolved.
+
 # Section 1 statutory text collation — 1998 baseline to 2021 replacement
 
 **Review date:** 22 December 2026  
