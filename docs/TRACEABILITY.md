@@ -4049,3 +4049,8 @@ The three statutory alternatives are source-checked and reach the section 1 umbr
 ### A5 third-party actor — accepted bounded consumer increment
 
 The s 1 respondent/third-party actor attribution and s 1(2)(a)–(c) consumers are now composed; s 1(2)(b) binds the same complainant and simultaneous s 4 application. Full CI passed in [51772188889](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772188889) and [52158046272](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52158046272). PHA substantive qualification remains external. See the updated A5 row 50 and the two source records.
+
+
+### A5 sheriff and peace-officer consumers — accepted 29 December 2026
+
+Exact-head CI [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685) passed. The DVA sheriff and peace-officer definitions now flow into ss 5, 6 and 13 service actors with same-person identity; ss 5/6 additionally bind the peace-officer identification to the same directing court. Both sheriff appointment alternatives are represented. Source: `source/dva-section1-sheriff-peace-officer-service-consumers-2026-12-29.md`. External qualification remains opaque.
