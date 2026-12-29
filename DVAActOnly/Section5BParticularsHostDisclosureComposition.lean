@@ -51,4 +51,26 @@ theorem dva_s5b1b5_composed_typed_clue_binds_to_requested_communication
       f.hostDisclosure h.2.1 clue hClue
   simpa [hSameGateway] using hClueIdentity
 
+
+/-- Negative boundary: a host/disclosure consumer using a different
+direction gateway cannot satisfy the composition. -/
+theorem dva_s5b1b5_composition_rejects_mismatched_direction_gateway
+    (f : DVASection5BDirectedParticularsHostDisclosureCompositionFacts)
+    (hMismatch :
+      f.hostDisclosure.directionGateway ≠ f.particulars.directionGateway) :
+    ¬ DVASection5BDirectedParticularsHostDisclosureComposed f := by
+  intro hComposed
+  exact hMismatch hComposed.2.2.1
+
+/-- Negative boundary: a typed consumer for a different textual clue sequence
+cannot satisfy the actual s 5B(1)(b)(v) particulars record. -/
+theorem dva_s5b1b5_composition_rejects_detached_clue_sequence
+    (f : DVASection5BDirectedParticularsHostDisclosureCompositionFacts)
+    (hMismatch :
+      f.hostDisclosure.textualClues ≠
+        f.particulars.hostingOrDisclosureProviderClues) :
+    ¬ DVASection5BDirectedParticularsHostDisclosureComposed f := by
+  intro hComposed
+  exact hMismatch hComposed.2.2.2
+
 end DomesticViolenceAct
