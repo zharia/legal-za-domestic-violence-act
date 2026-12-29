@@ -424,6 +424,7 @@ structure DVASection4ChildIndependentApplicationFacts where
   childAgeInYears : Nat
   applicantIdentity : Nat
   applicantRoute : DVASection4ChildApplicationApplicantRoute
+  applicantActsOnBehalfOfChild : Prop
   applicationMade : Prop
 
 def DVASection4ChildIndependentApplicationPermitted
@@ -433,7 +434,8 @@ def DVASection4ChildIndependentApplicationPermitted
   match f.applicantRoute with
   | .childApplyingPersonally =>
       f.applicantIdentity = f.childIdentity
-  | .personApplyingOnBehalfOfChild => True
+  | .personApplyingOnBehalfOfChild =>
+      f.applicantActsOnBehalfOfChild
 
 theorem dva_s4_4_child_application_requires_under_18
     (f : DVASection4ChildIndependentApplicationFacts)
@@ -448,7 +450,7 @@ theorem dva_s4_4_child_or_person_on_behalf_may_apply
       f.applicantIdentity = f.childIdentity ∨
     f.applicantRoute = .personApplyingOnBehalfOfChild := by
   cases f with
-  | mk childIdentity childAgeInYears applicantIdentity applicantRoute applicationMade =>
+  | mk childIdentity childAgeInYears applicantIdentity applicantRoute applicantActsOnBehalfOfChild applicationMade =>
     cases applicantRoute with
     | childApplyingPersonally =>
         exact Or.inl ⟨rfl,h.2.2⟩
@@ -539,6 +541,7 @@ example : DVASection4ChildIndependentApplicationPermitted
       childAgeInYears := 17
       applicantIdentity := 20
       applicantRoute := .childApplyingPersonally
+      applicantActsOnBehalfOfChild := False
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
     DVASection1Child]
@@ -548,6 +551,7 @@ example : DVASection4ChildIndependentApplicationPermitted
       childAgeInYears := 12
       applicantIdentity := 99
       applicantRoute := .personApplyingOnBehalfOfChild
+      applicantActsOnBehalfOfChild := True
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
     DVASection1Child]
@@ -566,9 +570,27 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
       childAgeInYears := 17
       applicantIdentity := 99
       applicantRoute := .childApplyingPersonally
+      applicantActsOnBehalfOfChild := False
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
     DVASection1Child]
+
+example : ¬ DVASection4ChildIndependentApplicationPermitted
+    { childIdentity := 20
+      childAgeInYears := 17
+      applicantIdentity := 99
+      applicantRoute := .personApplyingOnBehalfOfChild
+      applicantActsOnBehalfOfChild := False
+      applicationMade := True } := by
+  simp [DVASection4ChildIndependentApplicationPermitted,
+    DVASection1Child]
+
+theorem dva_s4_4_representative_route_requires_application_on_behalf_of_child
+    (f : DVASection4ChildIndependentApplicationFacts)
+    (h : DVASection4ChildIndependentApplicationPermitted f)
+    (hRoute : f.applicantRoute = .personApplyingOnBehalfOfChild) :
+    f.applicantActsOnBehalfOfChild := by
+  simpa [DVASection4ChildIndependentApplicationPermitted,hRoute] using h.2.2
 
 
 example : DVASection4OnBehalfApplicationQualifies
