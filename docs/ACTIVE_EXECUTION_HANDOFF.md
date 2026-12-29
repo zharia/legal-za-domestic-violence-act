@@ -2702,3 +2702,8 @@ Added positive/negative route tests for the cohabitation, family and engagement/
 ### A5 domestic-relationship route tests accepted
 
 Run [52435092410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435092410) passed exact-head full CI. All six routes now have route-specific positive/negative test coverage. U-083 remains open; do not convert the five close-relationship criteria into cumulative proof requirements without legal resolution.
+
+
+### Section 8(3) regression placement repair
+
+The initial run [52435617183](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435617183) passed the Lean build but failed executable inventory because the new negative example preceded its private fixture. Moved the test after the fixture at `2c74289a19a986dfd6d0e41d8d4e2fcd1d031a9a`; exact-head CI pending.
