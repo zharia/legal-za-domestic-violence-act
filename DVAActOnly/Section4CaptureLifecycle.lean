@@ -209,6 +209,44 @@ theorem dva_s4_7_b_representative_submission_forwards_captured_affidavit_invento
   h.2.2.2.2.2.1
 
 
+/-!
+# DVA section 4(7)(a)–(b) — direct application capture/submission continuity
+
+The personal complainant route is also joined across the complete capture
+and clerk-submission lifecycle. This composite binds the selected s 12
+party connection, same application and court, same clerk, and the exact
+supporting-affidavit inventory captured and forwarded.
+-/
+
+structure DVASection4DirectClerkSubmissionCaptureLinkFacts where
+  submissionLink : DVASection4ClerkSubmissionApplicationLinkFacts
+  captureLifecycle : DVASection4CaptureLifecycleFacts
+  jurisdictionIdentityLink : DVASection4DirectApplicationJurisdictionIdentityLinkFacts
+
+def DVASection4DirectClerkSubmissionCaptureLinked
+    (f : DVASection4DirectClerkSubmissionCaptureLinkFacts) : Prop :=
+  DVASection4ClerkSubmissionApplicationLinked f.submissionLink ∧
+  DVASection4CaptureLifecycleCompliant f.captureLifecycle ∧
+  DVASection4DirectApplicationJurisdictionIdentityLinked
+    f.jurisdictionIdentityLink ∧
+  f.submissionLink.lodgementLink = f.captureLifecycle.lodgementLink ∧
+  f.jurisdictionIdentityLink.lodgementLink =
+    f.captureLifecycle.lodgementLink ∧
+  f.submissionLink.submissionFacts.clerkIdentity =
+    f.captureLifecycle.captureClerkIdentity ∧
+  f.submissionLink.submissionFacts.supportingAffidavitIdentities =
+    f.captureLifecycle.supportingAffidavits.map (fun a => a.affidavitIdentity)
+
+theorem dva_s4_7_b_direct_submission_forwards_captured_affidavit_inventory
+    (f : DVASection4DirectClerkSubmissionCaptureLinkFacts)
+    (h : DVASection4DirectClerkSubmissionCaptureLinked f) :
+    f.submissionLink.submissionFacts.supportingAffidavitIdentities =
+      f.captureLifecycle.supportingAffidavits.map
+        (fun a => a.affidavitIdentity) := by
+  rcases h with ⟨_,_,_,_,_,_,hInventory⟩
+  exact hInventory
+
+
 private def s4CaptureRelationship
     (person respondent : Nat) : DVASection1DomesticRelationshipEvidence :=
   { complainantIdentity := person
@@ -499,6 +537,102 @@ example : ¬ DVASection4RepresentativeClerkSubmissionApplicationLinked
     DVASection1Child,DVASection1ComplainantPersonIdentity,
     s4RepresentativeSubmissionFixture,s4RepresentativeCaptureLifecycleFixture,
     s4CaptureRepresentativeLodgementLink,s4CaptureConsumerFixture,
+    s4CaptureComplainantEvidence,s4CaptureRelationship,
+    s4CaptureDomesticViolence]
+
+
+private def s4DirectSubmissionCaptureFixture :
+    DVASection4DirectClerkSubmissionCaptureLinkFacts :=
+  { submissionLink := {
+      lodgementLink := s4CaptureLodgementLink
+      submissionFacts := {
+        clerkIdentity := 50
+        clerkFacts := (s4CaptureConsumerFixture .section4Application 100).clerkFacts
+        applicationReferredUnderSection4_1_b_i := True
+        applicationSubmittedToCourt := True
+        applicationSubmittedImmediately := True
+        supportingAffidavitIdentities := [201]
+        submittedSupportingAffidavitIdentities := [201] }
+      submissionApplicationIdentity := 100
+      submissionCourtIdentity := 70 }
+    captureLifecycle := s4CaptureLifecycleFixture
+    jurisdictionIdentityLink := {
+      lodgementLink := s4CaptureLodgementLink
+      jurisdictionConnectingBasis := .complainantTemporaryResidence
+      jurisdictionConnectingPersonIdentity := 90 } }
+
+example : DVASection4DirectClerkSubmissionCaptureLinked
+    s4DirectSubmissionCaptureFixture := by
+  simp [DVASection4DirectClerkSubmissionCaptureLinked,
+    DVASection4ClerkSubmissionApplicationLinked,
+    DVASection4ClerkSubmissionDutySatisfied,
+    DVASection4CaptureLifecycleCompliant,
+    DVASection4CaptureUsesSameClerkAndRepository,
+    DVASection4DirectApplicationJurisdictionIdentityLinked,
+    DVASection4JurisdictionBasisPersonMatches,
+    DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection4SupportingAffidavitMayAccompany,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    s4DirectSubmissionCaptureFixture,s4CaptureLifecycleFixture,
+    s4CaptureLodgementLink,s4CaptureConsumerFixture,
+    s4CaptureComplainantEvidence,s4CaptureRelationship,
+    s4CaptureDomesticViolence]
+
+example : ¬ DVASection4DirectClerkSubmissionCaptureLinked
+    { s4DirectSubmissionCaptureFixture with
+      submissionLink := {
+        s4DirectSubmissionCaptureFixture.submissionLink with
+        submissionFacts := {
+          s4DirectSubmissionCaptureFixture.submissionLink.submissionFacts with
+          supportingAffidavitIdentities := [] } } } := by
+  simp [DVASection4DirectClerkSubmissionCaptureLinked,
+    DVASection4ClerkSubmissionApplicationLinked,
+    DVASection4ClerkSubmissionDutySatisfied,
+    DVASection4CaptureLifecycleCompliant,
+    DVASection4CaptureUsesSameClerkAndRepository,
+    DVASection4DirectApplicationJurisdictionIdentityLinked,
+    DVASection4JurisdictionBasisPersonMatches,
+    DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection4SupportingAffidavitMayAccompany,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    s4DirectSubmissionCaptureFixture,s4CaptureLifecycleFixture,
+    s4CaptureLodgementLink,s4CaptureConsumerFixture,
     s4CaptureComplainantEvidence,s4CaptureRelationship,
     s4CaptureDomesticViolence]
 
