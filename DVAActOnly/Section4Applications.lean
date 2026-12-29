@@ -1663,4 +1663,103 @@ example : ¬ DVASection4RepresentativeApplicationLodgementLinked
     section4ComplainantRelationship,section4ComplainantDV]
 
 
+private def section4RespondentJurisdictionIdentityFixture :
+    DVASection4DirectApplicationJurisdictionIdentityLinkFacts :=
+  { lodgementLink := {
+      section4LodgementLinkBase .electronically with
+      jurisdictionFacts := {
+        section4JurisdictionFacts with
+        connectingBasisMatchesCourtArea := fun basis =>
+          basis = .respondentTemporaryResidence } }
+    jurisdictionConnectingBasis := .respondentTemporaryResidence
+    jurisdictionConnectingPersonIdentity := 20 }
+
+example : DVASection4DirectApplicationJurisdictionIdentityLinked
+    section4RespondentJurisdictionIdentityFixture := by
+  simp [DVASection4DirectApplicationJurisdictionIdentityLinked,
+    DVASection4JurisdictionBasisPersonMatches,
+    DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    section4RespondentJurisdictionIdentityFixture,
+    section4LodgementLinkBase,section4JurisdictionFacts,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
+example : ¬ DVASection4DirectApplicationJurisdictionIdentityLinked
+    { section4RespondentJurisdictionIdentityFixture with
+      jurisdictionConnectingPersonIdentity := 90 } := by
+  simp [DVASection4DirectApplicationJurisdictionIdentityLinked,
+    DVASection4JurisdictionBasisPersonMatches,
+    DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    section4RespondentJurisdictionIdentityFixture,
+    section4LodgementLinkBase,section4JurisdictionFacts,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
+private def section4CauseOfActionJurisdictionIdentityFixture :
+    DVASection4DirectApplicationJurisdictionIdentityLinkFacts :=
+  { lodgementLink := {
+      section4LodgementLinkBase .electronically with
+      jurisdictionFacts := {
+        section4JurisdictionFacts with
+        connectingBasisMatchesCourtArea := fun basis =>
+          basis = .causeOfAction } }
+    jurisdictionConnectingBasis := .causeOfAction
+    jurisdictionConnectingPersonIdentity := 999 }
+
+example : DVASection4DirectApplicationJurisdictionIdentityLinked
+    section4CauseOfActionJurisdictionIdentityFixture := by
+  simp [DVASection4DirectApplicationJurisdictionIdentityLinked,
+    DVASection4JurisdictionBasisPersonMatches,
+    DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    section4CauseOfActionJurisdictionIdentityFixture,
+    section4LodgementLinkBase,section4JurisdictionFacts,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
+
 end DomesticViolenceAct
