@@ -784,7 +784,9 @@ theorem act_only_core_s2a_report_recipient_is_DVA_defined
     (link : DVASection2AReportRecipientDefinitionLink)
     (h : DVASection2AReportRecipientDefinitionLinked link)
     (hTrigger : DVASection2AReportingTrigger link.reportingFacts) :
-    DVASection2AReportProcedureCompliant link.procedureFacts ∧
+    DVASection2AFullCompliance {
+        reportingFacts := link.reportingFacts
+        procedureFacts := link.procedureFacts } ∧
       link.recipientFacts.recipient = link.procedureFacts.recipient ∧
       DVASection2AReportRecipientQualifies link.recipientFacts :=
   dva_s2a_report_recipient_is_DVA_defined_and_identity_bound link h hTrigger
