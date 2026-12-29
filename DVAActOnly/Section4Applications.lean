@@ -1571,9 +1571,9 @@ example :
           { section4RepresentativeLodgementFixture.jurisdictionFacts with
             textVersion := .originalAct116 } } := by
   apply dva_s4_1_b_representative_rejects_basis_not_allowed_by_text_version
-  change ¬ DVASection12BasisAllowed .originalAct116
-    .complainantTemporaryResidence
-  decide
+  change ¬ False
+  intro hImpossible
+  exact hImpossible
 
 example : DVASection4RepresentativeApplicationLodgementLinked
     section4RepresentativeLodgementFixture := by
