@@ -270,18 +270,23 @@ structure DVASection9ParagraphBWeaponCustodyFacts where
   retainedInPoliceCustody : Prop
   custodyWeaponIdentity : Nat
   retentionPeriodIdentity : Nat
+  retentionPeriodCourtIdentity : Nat
   retentionPeriodDeterminedByCourt : Prop
   respondentIsOwner : Prop
   ownerIdentity : Nat
   returnOrderIssued : Prop
   returnOrderMadeByCourt : Prop
+  returnOrderCourtIdentity : Nat
   returnRecipientKind : DVASection9ReturnRecipientKind
   returnRecipientIdentity : Nat
   returnConditionsDeterminedByCourt : Prop
+  returnConditionsCourtIdentity : Nat
   returnWeaponIdentity : Nat
   weaponReturned : Prop
   returnConditionsSatisfied : Prop
   forfeitureOrderIssued : Prop
+  forfeitureOrderMadeByCourt : Prop
+  forfeitureOrderCourtIdentity : Nat
   forfeitureToState : Prop
   forfeitureWeaponIdentity : Nat
   weaponValueBelowMinisterGazettedAmount : Prop
@@ -301,9 +306,12 @@ def DVASection9ParagraphBWeaponCustodyCompliant
       f.custodyWeaponIdentity = f.seizureOrderFacts.weaponIdentity ∧
       f.retainedInPoliceCustody ∧
       f.retentionPeriodDeterminedByCourt ∧
+      f.retentionPeriodCourtIdentity = f.seizureOrderFacts.courtIdentity ∧
       (f.returnOrderIssued →
         (f.returnOrderMadeByCourt ∧
+          f.returnOrderCourtIdentity = f.seizureOrderFacts.courtIdentity ∧
           f.returnConditionsDeterminedByCourt ∧
+          f.returnConditionsCourtIdentity = f.seizureOrderFacts.courtIdentity ∧
           f.returnWeaponIdentity = f.seizureOrderFacts.weaponIdentity ∧
           (f.respondentIsOwner →
             (f.returnRecipientKind = .respondent ∧
@@ -316,7 +324,9 @@ def DVASection9ParagraphBWeaponCustodyCompliant
               f.ownerIdentity ≠ f.seizureOrderFacts.respondentIdentity)))) ∧
       (f.weaponReturned → (f.returnOrderIssued ∧ f.returnConditionsSatisfied)) ∧
       (f.forfeitureOrderIssued →
-        (f.forfeitureToState ∧
+        (f.forfeitureOrderMadeByCourt ∧
+          f.forfeitureOrderCourtIdentity = f.seizureOrderFacts.courtIdentity ∧
+          f.forfeitureToState ∧
           f.forfeitureWeaponIdentity = f.seizureOrderFacts.weaponIdentity ∧
           ((f.weaponValueBelowMinisterGazettedAmount ∧ f.courtSatisfiedWeaponValueBelowMinisterGazettedAmount) ∨
             f.returnNotOrderedWithin12Months ∨
@@ -743,18 +753,23 @@ private def s9ParagraphBWeaponCustody : DVASection9ParagraphBWeaponCustodyFacts 
     retainedInPoliceCustody := True
     custodyWeaponIdentity := 50
     retentionPeriodIdentity := 12
+    retentionPeriodCourtIdentity := 1
     retentionPeriodDeterminedByCourt := True
     respondentIsOwner := False
     ownerIdentity := 5
     returnOrderIssued := True
     returnOrderMadeByCourt := True
+    returnOrderCourtIdentity := 1
     returnRecipientKind := .owner
     returnRecipientIdentity := 5
     returnConditionsDeterminedByCourt := True
+    returnConditionsCourtIdentity := 1
     returnWeaponIdentity := 50
     weaponReturned := True
     returnConditionsSatisfied := True
     forfeitureOrderIssued := False
+    forfeitureOrderMadeByCourt := False
+    forfeitureOrderCourtIdentity := 1
     forfeitureToState := False
     forfeitureWeaponIdentity := 50
     weaponValueBelowMinisterGazettedAmount := False
@@ -1022,6 +1037,79 @@ example : ¬ DVASection9StationCommanderDecisionCompliant
     s9FinalOrderNotificationBase,s9ClerkFacts]
 
 
+
+example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      retentionPeriodCourtIdentity := 99 } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      returnOrderCourtIdentity := 99 } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      returnConditionsCourtIdentity := 99 } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      forfeitureOrderIssued := True
+      forfeitureOrderMadeByCourt := False
+      forfeitureToState := True
+      returnNotOrderedWithin12Months := True } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      forfeitureOrderIssued := True
+      forfeitureOrderMadeByCourt := True
+      forfeitureOrderCourtIdentity := 99
+      forfeitureToState := True
+      returnNotOrderedWithin12Months := True } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
 example : DVASection9ParagraphBWeaponCustodyCompliant
     { s9ParagraphBWeaponCustody with
       respondentIsOwner := True
@@ -1042,6 +1130,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
 example : DVASection9ParagraphBWeaponCustodyCompliant
     { s9ParagraphBWeaponCustody with
       forfeitureOrderIssued := True
+      forfeitureOrderMadeByCourt := True
       forfeitureToState := True
       weaponValueBelowMinisterGazettedAmount := True
       courtSatisfiedWeaponValueBelowMinisterGazettedAmount := True } := by
