@@ -11482,3 +11482,8 @@ Exact-head full CI [52434356685](https://github.com/zharia/legal-za-domestic-vio
 ### A5 intimidation consumer composition — accepted
 
 The source-use inventory finds no direct statutory use of “intimidation” outside s 1. Its typed paragraph (d) modes compose through the s 1 domestic-violence umbrella into s 4 complainant qualification, s 5(2) respondent prima-facie evidence and s 6 final-order respondent evidence, preserving the same complainant/respondent identities. Exact-head electronic-route CI [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723) passed; the downstream consumer build passed [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685). A5 row 32 updated; bounded acceptance only.
+
+
+### A5 sexual-harassment consumer composition — accepted
+
+The source-use inventory finds no operative textual use of “sexual harassment” outside s 1. The paragraph (b) electronic-disclosure route has typed evidence and a separate complainant-disclosure fact; the DVA electronic-communication infrastructure now includes the same-communication/provider/hosting-service s 5B(6)(a) link. Other sexual-harassment forms flow through the s 1 umbrella into s 4, s 5(2) and s 6 respondent-evidence consumers. Exact-head CI [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723), [52419802794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52419802794) and downstream build [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685) passed. A5 row 46 updated; accepted bounded composition.
