@@ -274,3 +274,10 @@ A further semantic composition gap was identified in the existing s 13 models: p
 The new `DVAActOnly/Section13SharedResidenceEndToEnd.lean` composes the ordinary affected-recipient service predicate with the shared-residence personal-service predicate. It binds the same actor identity and route, the actual served person, and the paragraph (b) document-group-selected recipient. Positive regressions cover both the respondent and complainant document groups; negative regressions reject a served-person mismatch and an actor mismatch. Source note: `source/dva-section13-shared-residence-end-to-end-2026-12-29.md`.
 
 **Acceptance status:** pending exact-head CI. This closes no s 13 unit until the new composition passes all CI gates; source/version and reverse traceability remain open.
+
+
+## 22. Stage 1 continuation — s 13(1)(a)–(b) cumulative service accepted
+
+The s 13 shared-residence end-to-end composition is accepted at exact code head `d12b5e10e84af568aa8fbc2e8672821209575098`; full CI [52549656289](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52549656289) passed the DVA-only import boundary, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The accepted predicate composes paragraph (a)'s immediate service on the affected person in the prescribed manner with paragraph (b)'s hand/personal-service and correct-party rule for the specified shared-residence document groups. It binds the same service actor and selected affected/served person. Positive tests cover both respondent and complainant document groups; negative tests reject actor and recipient mismatch. Source: `source/dva-section13-shared-residence-end-to-end-2026-12-29.md`.
+
+This acceptance closes only the identified cumulative composition gap. It does not constitute whole-section or Stage 1 acceptance; other s 13 nested units, source/version disposition and reverse traceability remain subject to the whole-Act pass.
