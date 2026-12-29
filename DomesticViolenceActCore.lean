@@ -2064,20 +2064,18 @@ theorem act_only_core_s12_jurisdiction_requires_DVA_court_and_version_allowed_ba
     (h : DVASection12CourtHasJurisdiction f) :
     DVASection1CourtQualifies f.courtFacts ∧
       ∃ basis, f.connectingBasisMatchesCourtArea basis ∧
-        DVASection12BasisAllowed f.jurisdictionDateYYYYMMDD basis :=
+        DVASection12BasisAllowed f.textVersion basis :=
   h
 
-theorem act_only_core_s12_original_no_minimum_period_applies_to_complainant
-    (dateYYYYMMDD : Nat)
-    (hBefore : dateYYYYMMDD < 20230414) :
-    DVASection12NoMinimumPeriodRuleApplies dateYYYYMMDD .complainant :=
-  Or.inl ⟨hBefore, rfl⟩
+theorem act_only_core_s12_original_no_minimum_period_applies_to_complainant :
+    DVASection12NoMinimumPeriodRuleApplies
+      .originalAct116 .complainant := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
 
-theorem act_only_core_s12_substituted_no_minimum_period_applies_to_respondent
-    (dateYYYYMMDD : Nat)
-    (hFrom : dateYYYYMMDD ≥ 20230414) :
-    DVASection12NoMinimumPeriodRuleApplies dateYYYYMMDD .respondent :=
-  Or.inr ⟨hFrom, Or.inr rfl⟩
+theorem act_only_core_s12_substituted_no_minimum_period_applies_to_respondent :
+    DVASection12NoMinimumPeriodRuleApplies
+      .substitutedByAct14Of2021 .respondent := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
 
 theorem act_only_core_s12_protection_order_enforceable_nationwide
     (f : DVASection12EnforceabilityFacts)
