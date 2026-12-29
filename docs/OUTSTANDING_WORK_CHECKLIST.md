@@ -5376,3 +5376,7 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 - [x] Add positive/negative route regressions for cohabitation, family relationship and engagement/dating/customary/intimate domestic-relationship routes.
 - [ ] Confirm exact-head full CI for `2417655e87c5106047cd85e883b10a42e9ae3ca9`.
 - [ ] Resolve U-083 close-relationship “with regard to” interpretation through legal/source review; do not invent cumulative criteria gates.
+
+
+- [x] Verify six-route domestic-relationship positive/negative regression increment; exact-head full CI [52435092410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435092410) passed.
+- [ ] Resolve U-083 close-relationship criteria interpretation through legal/source review.
