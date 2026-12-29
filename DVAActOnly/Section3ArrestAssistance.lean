@@ -63,6 +63,9 @@ element of violence against the complainant. -/
 def DVASection3MustArrestWithoutWarrant
     (f : DVASection3ArrestFacts) : Prop :=
   DVASection1PeaceOfficerQualifies f.peaceOfficerFacts ∧
+  DVASection1ComplainantQualifies f.complainantEvidence ∧
+  DVASection1ComplainantPersonIdentity f.complainantEvidence =
+    f.complainantIdentity ∧
   f.attendsSceneOfIncident ∧
   f.incidentIsDomesticViolence ∧
   f.respondentAtScene ∧
