@@ -11739,3 +11739,8 @@ The s 5B(1)(b)(v) tests include a positive typed host clue, a positive current-d
 ## 29 December 2026 — Section 5B(8) named-office correction
 
 Found and corrected an actor-identity omission: the s 5B(8) register duties belong to the expressly named Director-General: Communications and Digital Technologies, not the unqualified s 1 Director-General. The office is now explicit in the register, provider update and availability predicates. Added executable boundary cases. Exact-head full CI pending; no semantic acceptance is claimed until it passes.
+
+
+## 29 December 2026 — Section 5B actor and refund-direction corrections
+
+The active s 5B(8) register model now constrains the relevant duties to Director-General: Communications and Digital Technologies, distinct from the s 1 unqualified Director-General. The previously omitted s 5B(10)(d) discretionary State-cost refund power is now represented with its prior State-payment order and conditional same-court, actual-payment and identified-party requirements. The first two exact-head CI runs exposed incomplete fixtures and a stale projection; both defects were repaired. Combined exact-head full CI [52587523008](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52587523008) passed. This is not full s 5B or Stage 1 acceptance.

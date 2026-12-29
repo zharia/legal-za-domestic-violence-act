@@ -403,3 +403,8 @@ The 26 unattached component roots are explicitly classified as structural headin
 ## 43. Section 5B(8) named Director-General office — 29 December 2026
 
 The s 5B(8) source expressly names Director-General: Communications and Digital Technologies for the register and its availability, and requires providers to bring changed particulars to that office. The prior model retained an unused numeric identity and did not constrain the office in its operative predicates. Added a separate office type and constrained the register compilation/maintenance, provider-update and all-courts availability predicates. This office is distinct from the s 1 unqualified Director-General (Justice and Constitutional Development); no external appointment law or incumbent identity is imported. Added positive/negative executable boundaries. Exact-head CI pending; this is a bounded s 5B(8) correction, not acceptance of all s 5B units or Stage 1.
+
+
+## 45. Section 5B(8) actor and 5B(10)(d) refund-power correction — 29 December 2026
+
+The s 5B(8) register functions are constrained to the expressly named Director-General: Communications and Digital Technologies, not the s 1 unqualified Director-General: Justice and Constitutional Development. The s 5B(10)(d) discretionary refund direction, previously absent from the active costs module, now requires a prior State-payment order; if exercised, actual State payment, same-court identity and an identified refunding party. The no-direction branch remains lawful. Exact-head full CI [52587523008](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52587523008) passed at `40fe315c51bd4e4016c1ffca57063a9376ef846b`. The full s 5B nested-unit review, source/version proofing and Stage 1 acceptance remain open.

@@ -300,3 +300,8 @@ The 26 unattached component roots are explicitly classified as structural headin
 ## 18. Section 5B(8) named-office semantic correction — 29 December 2026
 
 Corrected a substantive actor-identity omission in AR-035. The DVA expressly assigns s 5B(8)(a), (c) and (d) functions to Director-General: Communications and Digital Technologies. The model now uses a distinct office type rather than the unqualified s 1 Director-General (Justice and Constitutional Development), and requires that office in the register, provider-change and court-availability predicates. Added boundary examples. No external office-holder or appointment law is assumed. Exact-head CI pending; all remaining Section 5B source/version and semantic units remain open.
+
+
+## 20. Section 5B(8) and 5B(10)(d) — 29 December 2026
+
+Corrected the named statutory actor for s 5B(8): Director-General: Communications and Digital Technologies is now distinct from the s 1 unqualified Director-General. Added the previously omitted s 5B(10)(d) discretionary refund-direction route, gated on the prior State-payment order and, when exercised, actual State payment, same court and identified refunding party. The first two CI attempts exposed incomplete record fixtures and a stale core projection; these were repaired rather than bypassed. Combined exact-head full CI [52587523008](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52587523008) passed at `40fe315c51bd4e4016c1ffca57063a9376ef846b`. This accepts only these bounded corrections. All other s 5B nested units, full source/version review, reverse traceability, A1 currency and whole-Act Stage 1 remain outstanding.
