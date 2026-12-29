@@ -158,7 +158,7 @@ structure DVASection5BDirectedParticularsFacts where
 /-- A non-empty list containing only empty strings is not available identifying
 information. This accepts a useful entry even if the source record also
 contains empty placeholders. -/
-def DVASection5BHasNonEmptyInformation (information : List String) : Prop :=
+@[simp] def DVASection5BHasNonEmptyInformation (information : List String) : Prop :=
   ∃ item, item ∈ information ∧ item ≠ ""
 
 def DVASection5BDirectedParticularsQualify
