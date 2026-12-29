@@ -1195,11 +1195,15 @@ theorem act_only_core_s4_3_care_giver_functionary_applicant_binds_same_applicant
 theorem act_only_core_s4_4_child_application_uses_DVA_child_definition
     (f : DVASection4ChildIndependentApplicationFacts)
     (h : DVASection4ChildIndependentApplicationPermitted f) :
+    DVASection1CourtQualifies f.courtFacts ∧
+    f.courtFacts.courtIdentity = f.applicationCourtIdentity ∧
     DVASection1Child f.childAgeInYears ∧
     (f.applicantRoute = .childApplyingPersonally ∧
       f.applicantIdentity = f.childIdentity ∨
      f.applicantRoute = .personApplyingOnBehalfOfChild) :=
-  ⟨dva_s4_4_child_application_requires_under_18 f h,
+  ⟨dva_s4_4_requires_DVA_defined_court f h,
+   dva_s4_4_binds_application_to_same_DVA_court f h,
+   dva_s4_4_child_application_requires_under_18 f h,
    dva_s4_4_child_or_person_on_behalf_may_apply f h⟩
 
 theorem act_only_core_s4_4_representative_application_binds_same_child
