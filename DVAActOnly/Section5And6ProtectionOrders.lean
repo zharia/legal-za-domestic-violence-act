@@ -1082,6 +1082,25 @@ private def s5s6RespondentDomesticViolenceLink :
     complainantEvidence := s5s6ComplainantEvidence
     domesticViolenceFacts := s5s6DomesticViolenceFacts }
 
+private def s5s6ChildInCareComplainantEvidence :
+    DVASection1ComplainantEvidence :=
+  .childInCare {
+    childIdentity := 21
+    childAgeInYears := 12
+    primaryComplainantFacts := {
+      personIdentity := 20
+      respondentIdentity := 10
+      isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+      domesticRelationshipEvidence := s5s6DomesticRelationshipEvidence
+      domesticViolenceFacts := s5s6DomesticViolenceFacts }
+    childInCareOfPrimaryComplainant := True }
+
+private def s5s6ChildInCareRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    complainantEvidence := s5s6ChildInCareComplainantEvidence
+    domesticViolenceFacts := s5s6DomesticViolenceFacts }
+
 private theorem s5s6DomesticViolenceQualifies :
     DVASection1DomesticViolenceQualifies s5s6DomesticViolenceFacts := by
   simp [DVASection1DomesticViolenceQualifies,
@@ -1108,6 +1127,40 @@ private def s5s6EconomicOpenRouteRespondentDomesticViolenceLink :
   { respondentFacts := s5s6RespondentFacts
     complainantEvidence := s5s6ComplainantEvidence
     domesticViolenceFacts := s5s6EconomicOpenRouteDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 21
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6ChildInCareRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    DVASection1Child,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
+    s5s6ChildInCareRespondentDomesticViolenceLink,
+    s5s6ChildInCareComplainantEvidence,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts]
 
 example : DVASection5InterimProtectionOrderDutyApplies
     { applicationSubmittedUnderSection4_1_b := True
