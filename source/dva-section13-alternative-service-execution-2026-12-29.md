@@ -22,3 +22,8 @@ The module is imported by `DomesticViolenceActCore.lean`.
 ## Acceptance
 
 Not accepted until exact-head full CI passes, including DVA-only import boundary, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+
+## Court-order necessity and identity-bound execution refinement
+
+The execution predicate now additionally requires that any alternative service actually effected must be preceded by a DVA-defined court's alternative-service order. The positive fixture and negative regressions cover order/document mismatch, recipient mismatch, departure from the order's specified alternative, and attempted execution without an order. The alternative remains opaque; the model does not invent a form or service method. **Exact-head full CI remains pending.**
