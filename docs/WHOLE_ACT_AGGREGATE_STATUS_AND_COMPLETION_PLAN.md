@@ -3,11 +3,11 @@
 **Status date:** 29 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Working branch:** `main` only. No branches and no pull requests.  
-**Last exact-head CI-verified main head:** `682885a833447a392d5f9a673ef033c90920a046`  
-**Exact-head full CI:** [run 52436213766](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52436213766) — completed successfully. Subsequent stage-1 audit/documentation commits are pending exact-head CI.  
+**Last completed exact-head CI-verified main head:** `21cfaa5c72341c09c9e5f8a8543e2371b5c75740`  
+**Exact-head full CI:** [run 52441013007](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52441013007) — completed successfully. Later Stage 1 source/documentation commits are pending exact-head CI.  
 **Controlling scope:** [DVA_SCOPE_MANDATE.md](DVA_SCOPE_MANDATE.md) and [AGENTS.md](../AGENTS.md).
 
-This document consolidates the whole-Act report and the execution plan. It is a controlling navigation and accountability record, not a declaration that the Act is complete. The itemised checklist remains the status authority; this report makes the aggregate state, order of work and completion conditions explicit in one place.
+This document consolidates the whole-Act report and the execution plan. It is a controlling navigation and accountability record, not a declaration that the Act is complete. The itemised checklist remains the status authority; this report makes the aggregate state, order of work and completion conditions explicit in one place. The latest Stage 1 increment accepts 27/720 source-path mappings (17 original front-matter units, one Arrangement unit and nine Schedule units); 693 mappings remain candidates. The B1–B2 output attachment manifest now enumerates all 693 nested-register IDs and their 458 attachments across 93 ActRule rows, but the historical 676-row generator/input set remains unresolved. The provision/version register has been corrected to leave proclamation-dependent effective intervals unassigned; only s 19A's publication commencement is stated by the permitted Acts.
 
 ## 1. Non-negotiable execution contract
 
