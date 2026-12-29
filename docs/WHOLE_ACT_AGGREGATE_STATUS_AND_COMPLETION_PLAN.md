@@ -3,8 +3,8 @@
 **Status date:** 29 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Working branch:** `main` only. No branches and no pull requests.  
-**Last completed exact-head CI-verified code head:** `81a4fa6c78ec4d727cd6657dbd5499485013fe11`  
-**Exact-head full CI:** [run 52541025228](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52541025228) — completed successfully, including whitespace validation, proof-hole rejection, Lake resolution, full Lean build and executable model inventory. Subsequent commits in this report are documentation-only. The technical repair gate is closed; the project remains incomplete.  
+**Last completed exact-head CI-verified code head:** `48838849a93b5fba138386b217a1f5ff8ed732ec`  
+**Exact-head full CI:** [run 52542162486](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52542162486) — completed successfully, including whitespace validation, proof-hole rejection, Lake resolution, full Lean build and executable model inventory. Subsequent commits in this report are documentation-only. The technical repair gate is closed; the project remains incomplete.  
 **Controlling scope:** [DVA_SCOPE_MANDATE.md](DVA_SCOPE_MANDATE.md) and [AGENTS.md](../AGENTS.md).
 
 This document consolidates the whole-Act report and the execution plan. It is a controlling navigation and accountability record, not a declaration that the Act is complete. The itemised checklist remains the status authority; this report makes the aggregate state, order of work and completion conditions explicit in one place. The latest Stage 1 increments accept 720/720 source-path mappings; zero candidate statutory paths remain. The final eight structural units (Preamble heading, s 16 operative sentence, s 17 heading, Schedule heading and four nested Schedule/PHA labels) are accepted against the existing permitted Gazette records. The sole operative sentences in ss 14 and 16 are both now attached to their B2 ActRule rows. The B1–B2 output attachment manifest now enumerates all 693 nested-register IDs and their 460 attachments across 93 ActRule rows, and the historical 676-row generator/input membership is now reconstructed in `source/b1-b2-676-row-generator-input-manifest-2026-12-29.md` from the exact 686-row historical register snapshot. The provision/version register has been corrected to leave proclamation-dependent effective intervals unassigned; only s 19A's publication commencement is stated by the permitted Acts.
@@ -227,3 +227,17 @@ The latest executable model inventory exposed active capture-lifecycle defects a
 The section 6 capture module passed in the inventory run at `c0b0dfb`; the remaining section 5 capture predicate projection was corrected at `c617a37`. The inventory then exposed stale core theorem projections for the expanded section 7, 10 and 13 identity obligations. These were updated at `81a4fa6c78ec4d727cd6657dbd5499485013fe11`. Exact-head full CI [52541025228](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52541025228) passed at that exact code head. The technical repair gate is closed. These implementation repairs do not close any Stage 1 semantic, source-proofing, traceability or independent-review acceptance criterion.
 
 Stage 1 remains open. The 720/720 source-path mapping and 93/93 declaration-level active-module routing remain structural/source-path milestones, not per-unit legal acceptance. The ordered completion plan in section 3 remains controlling and unchanged.
+
+
+## 10. Stage 1 — seven unnumbered units: model mapping progress
+
+A dedicated unit-by-unit mapping ledger now links all seven unnumbered operative units to their legal effect, active DVA-only model and proof/test evidence: [Stage 1 unnumbered operative unit semantic mapping](../source/stage1-unnumbered-operative-unit-semantic-mapping-2026-12-29.md).
+
+New bounded formalisation increments:
+
+- **s 20:** exact third-column Schedule incorporation is represented by `DVASection20ScheduleEntryIncorporated` and exposed in the active core. Full CI [52541958671](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52541958671) passed at `78941de`.
+- **s 11(1)(a) proviso:** a positive exclusion regression now complements the existing negative boundary tests. Full CI [52542111094](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52542111094) passed at `f7dcc56`.
+- **s 17(1) connector:** an explicit offence-plus-conviction liability predicate and same-paragraph/version/history penalty selection are now represented, with positive, no-conviction and no-offence regressions. Full CI [52542162486](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52542162486) passed at `4883884`.
+- **s 17(3) connector:** the provider/employee actor-specific penalty join remains explicit through the offence-actor route and same-actor penalty theorem; the same exact-head CI passed.
+
+These increments close only the named technical/model increments. Stage 1 remains open for the remaining nested units, complete source/version/semantic dispositions, reverse traceability and independent legal review. Stages 2–11 remain outstanding.
