@@ -101,7 +101,7 @@ theorem dva_s4_1_b_lodgement_requires_s12_jurisdiction_and_same_court
     DVASection12CourtHasJurisdiction f.jurisdictionFacts ∧
     f.jurisdictionFacts.courtFacts.courtIdentity =
       f.destinationCourtIdentity := by
-  rcases h with ⟨_,_,hJurisdiction,_,hCourtIdentity,_,_⟩
+  rcases h with ⟨_,_,hJurisdiction,_,hCourtIdentity,_,_,_,_,_⟩
   exact ⟨hJurisdiction,hCourtIdentity⟩
 
 theorem dva_s4_1_b_lodgement_keeps_same_application_and_destination
@@ -109,7 +109,7 @@ theorem dva_s4_1_b_lodgement_keeps_same_application_and_destination
     (h : DVASection4ApplicationLodgementDefinitionLinked f) :
     f.applicationIdentity = f.lodgementApplicationIdentity ∧
     DVASection4LodgementDestinationMatchesCourt f := by
-  rcases h with ⟨_,_,_,_,_,hSameApplication,hDestination⟩
+  rcases h with ⟨_,_,_,_,_,_,_,_,hSameApplication,hDestination⟩
   exact ⟨hSameApplication,hDestination⟩
 
 /-!
@@ -842,8 +842,6 @@ private def section4LodgementLinkBase
     lodgementApplicationIdentity := 100
     applicationDateYYYYMMDD := 20230414
     destinationCourtIdentity := 70
-    jurisdictionConnectingBasis := .complainantTemporaryResidence
-    jurisdictionConnectingPersonIdentity := 90
     clerkCourtIdentity := 70
     electronicAddressCourtIdentity := 70
     directSubmissionCourtIdentity := 70 }
@@ -1342,6 +1340,23 @@ respondent identity selected by the territorial basis. A cause-of-action
 connection remains independent of either party's personal location.
 -/
 
+/-- A selected s 12 territorial basis must belong to the same party named
+by the application. Cause-of-action location is an independent basis and
+does not denote either party's residence, study, business or employment. -/
+def DVASection4JurisdictionBasisPersonMatches
+    (basis : DVASection12JurisdictionBasis)
+    (connectingPersonIdentity complainantIdentity respondentIdentity : Nat) : Prop :=
+  match basis with
+  | .complainantPermanentResidence | .complainantTemporaryResidence
+  | .complainantStudy | .complainantBusiness | .complainantEmployment =>
+      connectingPersonIdentity = complainantIdentity
+  | .respondentResidence | .respondentPermanentResidence
+  | .respondentTemporaryResidence | .respondentStudy
+  | .respondentBusiness | .respondentEmployment =>
+      connectingPersonIdentity = respondentIdentity
+  | .causeOfAction => True
+
+
 structure DVASection4DirectApplicationJurisdictionIdentityLinkFacts where
   lodgementLink : DVASection4ApplicationLodgementDefinitionLinkFacts
   jurisdictionConnectingBasis : DVASection12JurisdictionBasis
@@ -1384,22 +1399,6 @@ the actual s 4(3) applicant through the same s 12 jurisdiction and
 destination-court checks.
 -/
 
-
-/-- A selected s 12 territorial basis must belong to the same party named
-by the application. Cause-of-action location is an independent basis and
-does not denote either party's residence, study, business or employment. -/
-def DVASection4JurisdictionBasisPersonMatches
-    (basis : DVASection12JurisdictionBasis)
-    (connectingPersonIdentity complainantIdentity respondentIdentity : Nat) : Prop :=
-  match basis with
-  | .complainantPermanentResidence | .complainantTemporaryResidence
-  | .complainantStudy | .complainantBusiness | .complainantEmployment =>
-      connectingPersonIdentity = complainantIdentity
-  | .respondentResidence | .respondentPermanentResidence
-  | .respondentTemporaryResidence | .respondentStudy
-  | .respondentBusiness | .respondentEmployment =>
-      connectingPersonIdentity = respondentIdentity
-  | .causeOfAction => True
 
 
 structure DVASection4RepresentativeApplicationLodgementLinkFacts where
@@ -1492,6 +1491,8 @@ private def section4RepresentativeLodgementFixture :
     lodgementApplicationIdentity := 100
     applicationDateYYYYMMDD := 20230414
     destinationCourtIdentity := 70
+    jurisdictionConnectingBasis := .complainantTemporaryResidence
+    jurisdictionConnectingPersonIdentity := 90
     clerkCourtIdentity := 70
     electronicAddressCourtIdentity := 70
     directSubmissionCourtIdentity := 70 }
