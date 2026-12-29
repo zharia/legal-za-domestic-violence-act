@@ -3,7 +3,7 @@
 **Generated:** 23 December 2026  
 **Source:** `source/domestic-violence-act-116-of-1998.md`, SAFLII comparison transcription updated 3 April 2024.  
 **Authority boundary:** structural worklist derived from the comparison transcription; Gazette source authority remains in the A1 registers.  
-**Status:** corrected provisional hierarchy extraction with extensive targeted primary-source hierarchy dispositions. The register records 589 labelled candidates, 52 definition-parent candidates, four cross-reference fragments excluded, zero unclassified label shapes and zero repeated candidate paths after contextual hierarchy rules. Section 1 definition parents have completed their targeted parent/child source review; other hierarchy paths remain subject to the complete-provision/Gazette qualifications recorded below and to canonical-ID reconciliation with the B1 locator ledger and B1–B2 join. Eight rows retain exact-head CI-pending notes for semantic/model increments. Section 18 has 16 labelled units plus two separately tracked unnumbered units (shared scope clause and trailing authorisation qualifier). The Schedule's four amendment rows are separately validated in the locator ledger; the nested register records its four labelled PHA child units.
+**Status:** corrected provisional hierarchy extraction with extensive targeted primary-source hierarchy dispositions. The register now contains **693 distinct source-unit IDs**: the existing 686-row hierarchy/source-version register plus seven separately registered unnumbered operative units (s 2 opening clause; s 11(1)(a) proviso; s 12(1) conclusion; s 16 operative sentence; two s 17 consequence connectors; and s 20 operative sentence). The 720-row B1 locator ledger now maps one-to-one to all 693 nested-register rows and all 27 rows in the separate Preamble/Schedule register. The 37 s 1 definition parents and s 2(c) previously absent from the locator ledger have been integrated there. This closes structural row-set reconciliation, not canonical statutory identification or Gazette verification: all candidate paths still require direct permitted-source verification and stable canonical locators. The B1–B2 join's 676-row processing counter remains a separate, unreconciled metric. Eight rows retain exact-head CI-pending notes for semantic/model increments. Section 18 has 16 labelled units plus two separately tracked unnumbered units (shared scope clause and trailing authorisation qualifier). The Schedule's four amendment rows are separately validated in the locator ledger; the nested register records its four labelled PHA child units.
 
 ## 1. Extraction result
 
@@ -13,6 +13,8 @@
 - Compound parenthesised continuations excluded as cross-reference fragments: **4**.
 - Unclassified label shapes: **0**.
 - Repeated candidate statutory paths after contextual hierarchy rules: **0**.
+- Separately registered unnumbered operative units: **7**.
+- Current nested-register rows: **693**.
 
 The extraction reconciles to the earlier snapshot's 589 labelled candidates. Four lines that begin with parenthesised cross-references are excluded because they continue citations rather than create statutory paragraphs: `(1)(b)(i)`, `(3)(a)`, `(7)(c)` and `(a),`. The last was previously counted as a candidate; it is a continuation of “paragraph (a), be produced…”, not a new paragraph.
 
