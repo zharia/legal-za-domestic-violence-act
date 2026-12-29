@@ -875,6 +875,13 @@ theorem act_only_core_s1_emergency_maintenance_requires_DVA_protected_person
   h.1.2
 
 
+theorem act_only_core_s1_emergency_maintenance_binds_same_beneficiary_evidence
+    (f : DVASection1EmergencyMaintenanceFacts)
+    (h : DVASection1EmergencyMaintenanceQualifies f) :
+    f.beneficiaryEvidenceIdentity = f.beneficiaryIdentity :=
+  dva_s1_emergency_maintenance_binds_same_beneficiary_and_evidence f h
+
+
 theorem act_only_core_s1_domestic_violence_requires_typed_constituent_evidence
     (f : DVASection1DomesticViolenceFacts)
     (h : DVASection1DomesticViolenceQualifies f) :
