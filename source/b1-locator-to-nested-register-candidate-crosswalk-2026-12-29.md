@@ -1,6 +1,6 @@
 # B1 source-register reconciliation crosswalk — 29 December 2026
 
-**Status:** structural reconciliation complete; 528/720 mappings have bounded primary-source path acceptance; remaining 192 mappings are candidates; **not Stage 1 legal/source acceptance**.  
+**Status:** structural reconciliation complete; 713/720 mappings have bounded primary-source path acceptance; remaining 7 mappings are candidates; **not Stage 1 legal/source acceptance**.  
 **Branch:** `main` only.  
 **Inputs:** the 720-row locator ledger, 693-row nested register and separate 27-row Preamble/Schedule register, all read from `main`.
 
@@ -30,13 +30,13 @@ A one-to-one destination constraint is enforced separately within each register.
 | Unmatched locator rows | 0 |
 | Destination collisions | 0 |
 | Proposed canonical statutory IDs | 720 |
-| Primary-source path accepted | 528 |
-| Awaiting primary-source path verification | 192 |
+| Primary-source path accepted | 713 |
+| Awaiting primary-source path verification | 7 |
 | Canonical-ID collisions | 0 |
 
 ## Proposed canonical statutory identifier scheme
 
-Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings, 18 section 17 mappings, 47 section 2–3A mappings, 51 sections 4/4A mappings, 123 sections 5–5C mappings, 63 sections 6/6A mappings, 65 sections 7/9/14–16 mappings, 43 sections 10–14 mappings and 69 sections 18–22 mappings and 22 section 8 mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 192 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
+Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings, 18 section 17 mappings, 47 section 2–3A mappings, 51 sections 4/4A mappings, 123 sections 5–5C mappings, 63 sections 6/6A mappings, 65 sections 7/9/14–16 mappings, 43 sections 10–14 mappings and 69 sections 18–22 mappings 22 section 8 mappings and 185 section 1 mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 7 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
 
 ## Candidate crosswalk
 
@@ -1393,6 +1393,199 @@ The 22 section 8 source paths below are accepted against the existing exact-oper
 | `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1655:(c)` | s 8(5)(c) | `DVA:s8(5)(c)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
 | `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1657:(d)` | s 8(5)(d) | `DVA:s8(5)(d)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
 | `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1661:(6)` | s 8(6) | `DVA:s8(6)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+
+
+## Additional primary-source path acceptance — section 1 (185 units)
+
+The 185 section 1 source paths below are accepted against the bounded source collation in `source/section-1-statutory-text-collation.md`, the integrated 52-definition sequence and page-locator reconciliation in `source/section-1-current-definition-sequence-reconciliation.md`, the original-definition identity/version ledger and the dedicated definition-level exact-text collations. Act 14/2021 s 2 substitutes s 1 in full; its printed pages 4–18 contain the current s 1(1) definition sequence and subsection (2). Each definition parent and labelled child is mapped to the Gazette page containing that definition; the section heading and subsection lead-in use the bounded s 2 page range. The existing records establish 24 original definition identities, 31 new definitions, the 52-term current sequence, and a separate exact collation of s 1(2)(a)–(c). This acceptance is limited to the source paths and hierarchy represented in the crosswalk; it does not close the separate Act-wide A1 retained-text/currency gate, B2 semantics, or per-unit Lean verification.
+
+| Source snapshot ID | Accepted statutory path | Accepted canonical ID | Exact permitted source locator |
+|---|---|---|---|
+| `DVA:s1-def:L578:this-act` | s 1(1), definition “this Act” | `DVA:s1(1):definition-this-act` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:whole` | s 1 | `DVA:s1` | Act 14/2021 s 2, GG 45824, printed pp. 4–18 |
+| `DVA:s1-def:L103:capture` | s 1(1), definition “capture” | `DVA:s1(1):definition-capture` | Act 14/2021 s 2, GG 45824, printed p.4 |
+| `DVA:1-definitions:L102:(1)` | s 1(1) | `DVA:s1(1)` | Act 14/2021 s 2, GG 45824, printed pp. 4–18 |
+| `DVA:1-definitions:L106:(a)` | s 1(1), definition “capture”(a) | `DVA:s1(1):definition-capture(a)` | Act 14/2021 s 2, GG 45824, printed p.4 |
+| `DVA:1-definitions:L108:(b)` | s 1(1), definition “capture”(b) | `DVA:s1(1):definition-capture(b)` | Act 14/2021 s 2, GG 45824, printed p.4 |
+| `DVA:1-definitions:L124:(a)` | s 1(1), definition “close relationship”(a) | `DVA:s1(1):definition-close-relationship(a)` | Act 14/2021 s 2, GG 45824, printed p.4 |
+| `DVA:1-definitions:L126:(b)` | s 1(1), definition “close relationship”(b) | `DVA:s1(1):definition-close-relationship(b)` | Act 14/2021 s 2, GG 45824, printed p.4 |
+| `DVA:1-definitions:L128:(c)` | s 1(1), definition “close relationship”(c) | `DVA:s1(1):definition-close-relationship(c)` | Act 14/2021 s 2, GG 45824, printed p.4 |
+| `DVA:1-definitions:L130:(d)` | s 1(1), definition “close relationship”(d) | `DVA:s1(1):definition-close-relationship(d)` | Act 14/2021 s 2, GG 45824, printed p.4 |
+| `DVA:1-definitions:L132:(e)` | s 1(1), definition “close relationship”(e) | `DVA:s1(1):definition-close-relationship(e)` | Act 14/2021 s 2, GG 45824, printed p.4 |
+| `DVA:1-definitions:L150:(a)` | s 1(1), definition “controlling behaviour”(a) | `DVA:s1(1):definition-controlling-behaviour(a)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L152:(b)` | s 1(1), definition “controlling behaviour”(b) | `DVA:s1(1):definition-controlling-behaviour(b)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L154:(c)` | s 1(1), definition “controlling behaviour”(c) | `DVA:s1(1):definition-controlling-behaviour(c)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L156:(d)` | s 1(1), definition “controlling behaviour”(d) | `DVA:s1(1):definition-controlling-behaviour(d)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L162:(a)` | s 1(1), definition “damage to property”(a) | `DVA:s1(1):definition-damage-to-property(a)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L164:(b)` | s 1(1), definition “damage to property”(b) | `DVA:s1(1):definition-damage-to-property(b)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L171:(a)` | s 1(1), definition “disclose by means of an electronic communications service”(a) | `DVA:s1(1):definition-disclose-by-means-of-an-electronic-communications-service(a)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L174:(b)` | s 1(1), definition “disclose by means of an electronic communications service”(b) | `DVA:s1(1):definition-disclose-by-means-of-an-electronic-communications-service(b)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L177:(c)` | s 1(1), definition “disclose by means of an electronic communications service”(c) | `DVA:s1(1):definition-disclose-by-means-of-an-electronic-communications-service(c)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L190:(a)` | s 1(1), definition “domestic relationship”(a) | `DVA:s1(1):definition-domestic-relationship(a)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L193:(b)` | s 1(1), definition “domestic relationship”(b) | `DVA:s1(1):definition-domestic-relationship(b)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L197:(c)` | s 1(1), definition “domestic relationship”(c) | `DVA:s1(1):definition-domestic-relationship(c)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L200:(d)` | s 1(1), definition “domestic relationship”(d) | `DVA:s1(1):definition-domestic-relationship(d)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L202:(e)` | s 1(1), definition “domestic relationship”(e) | `DVA:s1(1):definition-domestic-relationship(e)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L205:(f)` | s 1(1), definition “domestic relationship”(f) | `DVA:s1(1):definition-domestic-relationship(f)` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:1-definitions:L209:(a)` | s 1(1), definition “domestic violence”(a) | `DVA:s1(1):definition-domestic-violence(a)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L211:(b)` | s 1(1), definition “domestic violence”(b) | `DVA:s1(1):definition-domestic-violence(b)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L213:(c)` | s 1(1), definition “domestic violence”(c) | `DVA:s1(1):definition-domestic-violence(c)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L215:(d)` | s 1(1), definition “domestic violence”(d) | `DVA:s1(1):definition-domestic-violence(d)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L217:(e)` | s 1(1), definition “domestic violence”(e) | `DVA:s1(1):definition-domestic-violence(e)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L219:(f)` | s 1(1), definition “domestic violence”(f) | `DVA:s1(1):definition-domestic-violence(f)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L221:(fA)` | s 1(1), definition “domestic violence”(fA) | `DVA:s1(1):definition-domestic-violence(fa)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L223:(fB)` | s 1(1), definition “domestic violence”(fB) | `DVA:s1(1):definition-domestic-violence(fb)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L225:(g)` | s 1(1), definition “domestic violence”(g) | `DVA:s1(1):definition-domestic-violence(g)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L227:(h)` | s 1(1), definition “domestic violence”(h) | `DVA:s1(1):definition-domestic-violence(h)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L229:(hA)` | s 1(1), definition “domestic violence”(hA) | `DVA:s1(1):definition-domestic-violence(ha)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L231:(hB)` | s 1(1), definition “domestic violence”(hB) | `DVA:s1(1):definition-domestic-violence(hb)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L233:(hC)` | s 1(1), definition “domestic violence”(hC) | `DVA:s1(1):definition-domestic-violence(hc)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L235:(hD)` | s 1(1), definition “domestic violence”(hD) | `DVA:s1(1):definition-domestic-violence(hd)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L237:(i)` | s 1(1), definition “domestic violence”(i) | `DVA:s1(1):definition-domestic-violence(i)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L239:(i)` | s 1(1), definition “domestic violence”(i)(i) | `DVA:s1(1):definition-domestic-violence(i)(i)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L242:(ii)` | s 1(1), definition “domestic violence”(i)(ii) | `DVA:s1(1):definition-domestic-violence(i)(ii)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L245:(j)` | s 1(1), definition “domestic violence”(j) | `DVA:s1(1):definition-domestic-violence(j)` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:1-definitions:L253:(a)` | s 1(1), definition “economic abuse”(a) | `DVA:s1(1):definition-economic-abuse(a)` | Act 14/2021 s 2, GG 45824, printed p.8 |
+| `DVA:1-definitions:L258:(b)` | s 1(1), definition “economic abuse”(b) | `DVA:s1(1):definition-economic-abuse(b)` | Act 14/2021 s 2, GG 45824, printed p.8 |
+| `DVA:1-definitions:L261:(c)` | s 1(1), definition “economic abuse”(c) | `DVA:s1(1):definition-economic-abuse(c)` | Act 14/2021 s 2, GG 45824, printed p.8 |
+| `DVA:1-definitions:L263:(d)` | s 1(1), definition “economic abuse”(d) | `DVA:s1(1):definition-economic-abuse(d)` | Act 14/2021 s 2, GG 45824, printed p.8 |
+| `DVA:1-definitions:L265:(i)` | s 1(1), definition “economic abuse”(d)(i) | `DVA:s1(1):definition-economic-abuse(d)(i)` | Act 14/2021 s 2, GG 45824, printed p.8 |
+| `DVA:1-definitions:L267:(ii)` | s 1(1), definition “economic abuse”(d)(ii) | `DVA:s1(1):definition-economic-abuse(d)(ii)` | Act 14/2021 s 2, GG 45824, printed p.8 |
+| `DVA:1-definitions:L304:(a)` | s 1(1), definition “emergency monetary relief”(a) | `DVA:s1(1):definition-emergency-monetary-relief(a)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L307:(i)` | s 1(1), definition “emergency monetary relief”(a)(i) | `DVA:s1(1):definition-emergency-monetary-relief(a)(i)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L309:(ii)` | s 1(1), definition “emergency monetary relief”(a)(ii) | `DVA:s1(1):definition-emergency-monetary-relief(a)(ii)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L311:(iii)` | s 1(1), definition “emergency monetary relief”(a)(iii) | `DVA:s1(1):definition-emergency-monetary-relief(a)(iii)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L313:(iv)` | s 1(1), definition “emergency monetary relief”(a)(iv) | `DVA:s1(1):definition-emergency-monetary-relief(a)(iv)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L315:(v)` | s 1(1), definition “emergency monetary relief”(a)(v) | `DVA:s1(1):definition-emergency-monetary-relief(a)(v)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L317:(vi)` | s 1(1), definition “emergency monetary relief”(a)(vi) | `DVA:s1(1):definition-emergency-monetary-relief(a)(vi)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L319:(vii)` | s 1(1), definition “emergency monetary relief”(a)(vii) | `DVA:s1(1):definition-emergency-monetary-relief(a)(vii)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L321:(b)` | s 1(1), definition “emergency monetary relief”(b) | `DVA:s1(1):definition-emergency-monetary-relief(b)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L329:(a)` | s 1(1), definition “emotional, verbal or psychological abuse”(a) | `DVA:s1(1):definition-emotional-verbal-or-psychological-abuse(a)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L331:(b)` | s 1(1), definition “emotional, verbal or psychological abuse”(b) | `DVA:s1(1):definition-emotional-verbal-or-psychological-abuse(b)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L333:(c)` | s 1(1), definition “emotional, verbal or psychological abuse”(c) | `DVA:s1(1):definition-emotional-verbal-or-psychological-abuse(c)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L336:(d)` | s 1(1), definition “emotional, verbal or psychological abuse”(d) | `DVA:s1(1):definition-emotional-verbal-or-psychological-abuse(d)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L338:(e)` | s 1(1), definition “emotional, verbal or psychological abuse”(e) | `DVA:s1(1):definition-emotional-verbal-or-psychological-abuse(e)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L341:(f)` | s 1(1), definition “emotional, verbal or psychological abuse”(f) | `DVA:s1(1):definition-emotional-verbal-or-psychological-abuse(f)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L344:(g)` | s 1(1), definition “emotional, verbal or psychological abuse”(g) | `DVA:s1(1):definition-emotional-verbal-or-psychological-abuse(g)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L347:(h)` | s 1(1), definition “emotional, verbal or psychological abuse”(h) | `DVA:s1(1):definition-emotional-verbal-or-psychological-abuse(h)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L351:(a)` | s 1(1), definition “expose a child to domestic violence”(a) | `DVA:s1(1):definition-expose-a-child-to-domestic-violence(a)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L353:(b)` | s 1(1), definition “expose a child to domestic violence”(b) | `DVA:s1(1):definition-expose-a-child-to-domestic-violence(b)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L357:(a)` | s 1(1), definition “functionary”(a) | `DVA:s1(1):definition-functionary(a)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:s1-def:L445:member-of-the-south-african-police-service` | s 1(1), definition “member of the South African Police Service” | `DVA:s1(1):definition-member-of-the-south-african-police-service` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:s1-def:L448:minister` | s 1(1), definition “Minister” | `DVA:s1(1):definition-minister` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:s1-def:L458:peace-officer` | s 1(1), definition “peace officer” | `DVA:s1(1):definition-peace-officer` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:s1-def:L482:prescribed` | s 1(1), definition “prescribed” | `DVA:s1(1):definition-prescribed` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:s1-def:L450:official-in-the-employ-of-a-public-health-establishment` | s 1(1), definition “official in the employ of a public health establishment” | `DVA:s1(1):definition-official-in-the-employ-of-a-public-health-establishment` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:s1-def:L442:medical-practitioner` | s 1(1), definition “medical practitioner” | `DVA:s1(1):definition-medical-practitioner` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:1-definitions:L360:(b)` | s 1(1), definition “functionary”(b) | `DVA:s1(1):definition-functionary(b)` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:1-definitions:L364:(a)` | s 1(1), definition “harassment”(a) | `DVA:s1(1):definition-harassment(a)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L366:(i)` | s 1(1), definition “harassment”(a)(i) | `DVA:s1(1):definition-harassment(a)(i)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L369:(ii)` | s 1(1), definition “harassment”(a)(ii) | `DVA:s1(1):definition-harassment(a)(ii)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L375:(b)` | s 1(1), definition “harassment”(b) | `DVA:s1(1):definition-harassment(b)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L378:(i)` | s 1(1), definition “harassment”(b)(i) | `DVA:s1(1):definition-harassment(b)(i)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L380:(ii)` | s 1(1), definition “harassment”(b)(ii) | `DVA:s1(1):definition-harassment(b)(ii)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L382:(c)` | s 1(1), definition “harassment”(c) | `DVA:s1(1):definition-harassment(c)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L386:(d)` | s 1(1), definition “harassment”(d) | `DVA:s1(1):definition-harassment(d)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L388:(e)` | s 1(1), definition “harassment”(e) | `DVA:s1(1):definition-harassment(e)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L392:(f)` | s 1(1), definition “harassment”(f) | `DVA:s1(1):definition-harassment(f)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L395:(g)` | s 1(1), definition “harassment”(g) | `DVA:s1(1):definition-harassment(g)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L398:(h)` | s 1(1), definition “harassment”(h) | `DVA:s1(1):definition-harassment(h)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L401:(i)` | s 1(1), definition “harassment”(h)(i) | `DVA:s1(1):definition-harassment(h)(i)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L403:(ii)` | s 1(1), definition “harassment”(h)(ii) | `DVA:s1(1):definition-harassment(h)(ii)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L405:(iii)` | s 1(1), definition “harassment”(h)(iii) | `DVA:s1(1):definition-harassment(h)(iii)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L408:(i)` | s 1(1), definition “harassment”(i) | `DVA:s1(1):definition-harassment(i)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L411:(i)` | s 1(1), definition “harassment”(i)(i) | `DVA:s1(1):definition-harassment(i)(i)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L413:(ii)` | s 1(1), definition “harassment”(i)(ii) | `DVA:s1(1):definition-harassment(i)(ii)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L415:(iii)` | s 1(1), definition “harassment”(i)(iii) | `DVA:s1(1):definition-harassment(i)(iii)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L417:(iv)` | s 1(1), definition “harassment”(i)(iv) | `DVA:s1(1):definition-harassment(i)(iv)` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:1-definitions:L429:(a)` | s 1(1), definition “intimidation”(a) | `DVA:s1(1):definition-intimidation(a)` | Act 14/2021 s 2, GG 45824, printed p.12 |
+| `DVA:1-definitions:L431:(b)` | s 1(1), definition “intimidation”(b) | `DVA:s1(1):definition-intimidation(b)` | Act 14/2021 s 2, GG 45824, printed p.12 |
+| `DVA:1-definitions:L434:(c)` | s 1(1), definition “intimidation”(c) | `DVA:s1(1):definition-intimidation(c)` | Act 14/2021 s 2, GG 45824, printed p.12 |
+| `DVA:1-definitions:L436:(d)` | s 1(1), definition “intimidation”(d) | `DVA:s1(1):definition-intimidation(d)` | Act 14/2021 s 2, GG 45824, printed p.12 |
+| `DVA:1-definitions:L453:(a)` | s 1(1), definition “official in the employ of a public health establishment”(a) | `DVA:s1(1):definition-official-in-the-employ-of-a-public-health-establishment(a)` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:1-definitions:L456:(b)` | s 1(1), definition “official in the employ of a public health establishment”(b) | `DVA:s1(1):definition-official-in-the-employ-of-a-public-health-establishment(b)` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:1-definitions:L463:(a)` | s 1(1), definition “physical abuse”(a) | `DVA:s1(1):definition-physical-abuse(a)` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:1-definitions:L465:(b)` | s 1(1), definition “physical abuse”(b) | `DVA:s1(1):definition-physical-abuse(b)` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:1-definitions:L467:(c)` | s 1(1), definition “physical abuse”(c) | `DVA:s1(1):definition-physical-abuse(c)` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:1-definitions:L469:(i)` | s 1(1), definition “physical abuse”(c)(i) | `DVA:s1(1):definition-physical-abuse(c)(i)` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:1-definitions:L471:(ii)` | s 1(1), definition “physical abuse”(c)(ii) | `DVA:s1(1):definition-physical-abuse(c)(ii)` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:1-definitions:L476:(iii)` | s 1(1), definition “physical abuse”(c)(iii) | `DVA:s1(1):definition-physical-abuse(c)(iii)` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:1-definitions:L481:(d)` | s 1(1), definition “physical abuse”(d) | `DVA:s1(1):definition-physical-abuse(d)` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:1-definitions:L493:(a)` | s 1(1), definition “related person abuse”(a) | `DVA:s1(1):definition-related-person-abuse(a)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L496:(b)` | s 1(1), definition “related person abuse”(b) | `DVA:s1(1):definition-related-person-abuse(b)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L499:(c)` | s 1(1), definition “related person abuse”(c) | `DVA:s1(1):definition-related-person-abuse(c)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L502:(d)` | s 1(1), definition “related person abuse”(d) | `DVA:s1(1):definition-related-person-abuse(d)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L513:(a)` | s 1(1), definition “respondent”(a) | `DVA:s1(1):definition-respondent(a)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L515:(b)` | s 1(1), definition “respondent”(b) | `DVA:s1(1):definition-respondent(b)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L525:(a)` | s 1(1), definition “sexual harassment”(a) | `DVA:s1(1):definition-sexual-harassment(a)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L528:(b)` | s 1(1), definition “sexual harassment”(b) | `DVA:s1(1):definition-sexual-harassment(b)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L532:(i)` | s 1(1), definition “sexual harassment”(b)(i) | `DVA:s1(1):definition-sexual-harassment(b)(i)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L534:(ii)` | s 1(1), definition “sexual harassment”(b)(ii) | `DVA:s1(1):definition-sexual-harassment(b)(ii)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L540:(c)` | s 1(1), definition “sexual harassment”(c) | `DVA:s1(1):definition-sexual-harassment(c)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L543:(d)` | s 1(1), definition “sexual harassment”(d) | `DVA:s1(1):definition-sexual-harassment(d)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L554:(a)` | s 1(1), definition “spiritual abuse”(a) | `DVA:s1(1):definition-spiritual-abuse(a)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L557:(b)` | s 1(1), definition “spiritual abuse”(b) | `DVA:s1(1):definition-spiritual-abuse(b)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L561:(c)` | s 1(1), definition “spiritual abuse”(c) | `DVA:s1(1):definition-spiritual-abuse(c)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L566:(a)` | s 1(1), definition “third party actor”(a) | `DVA:s1(1):definition-third-party-actor(a)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L568:(b)` | s 1(1), definition “third party actor”(b) | `DVA:s1(1):definition-third-party-actor(b)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L571:(c)` | s 1(1), definition “third party actor”(c) | `DVA:s1(1):definition-third-party-actor(c)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L573:(i)` | s 1(1), definition “third party actor”(c)(i) | `DVA:s1(1):definition-third-party-actor(c)(i)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L576:(ii)` | s 1(1), definition “third party actor”(c)(ii) | `DVA:s1(1):definition-third-party-actor(c)(ii)` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:1-definitions:L583:(a)` | s 1(1), definition “weapon”(a) | `DVA:s1(1):definition-weapon(a)` | Act 14/2021 s 2, GG 45824, printed pp.16–18 |
+| `DVA:1-definitions:L586:(b)` | s 1(1), definition “weapon”(b) | `DVA:s1(1):definition-weapon(b)` | Act 14/2021 s 2, GG 45824, printed pp.16–18 |
+| `DVA:1-definitions:L589:(2)` | s 1(2) | `DVA:s1(2)` | Act 14/2021 s 2, GG 45824, printed p. 18 |
+| `DVA:1-definitions:L590:(a)` | s 1(2)(a) | `DVA:s1(2)(a)` | Act 14/2021 s 2, GG 45824, printed p. 18 |
+| `DVA:1-definitions:L595:(b)` | s 1(2)(b) | `DVA:s1(2)(b)` | Act 14/2021 s 2, GG 45824, printed p. 18 |
+| `DVA:1-definitions:L598:(c)` | s 1(2)(c) | `DVA:s1(2)(c)` | Act 14/2021 s 2, GG 45824, printed p. 18 |
+| `DVA:s1-def:L484:protection-order` | s 1(1), definition “protection order” | `DVA:s1(1):definition-protection-order` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:s1-def:L484:section6-interim-exclusion` | s 1(1), definition “protection order” — section 6 exclusion | `DVA:s1(1):definition-protection-order-section-6-exclusion` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:s1-def:L509:respondent` | s 1(1), definition “respondent” | `DVA:s1(1):definition-respondent` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:s1-def:L518:sexual-abuse` | s 1(1), definition “sexual abuse” | `DVA:s1(1):definition-sexual-abuse` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:s1-def:L548:social-worker` | s 1(1), definition “social worker” | `DVA:s1(1):definition-social-worker` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:s1-def:L516:common-object` | s 1(1), definition “respondent” — shared object | `DVA:s1(1):definition-respondent-shared-object` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:s1-def:L506:residence` | s 1(1), definition “residence” | `DVA:s1(1):definition-residence` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:s1-def:L506:residence-examples` | s 1(1), definition “residence” — examples | `DVA:s1(1):definition-residence-examples` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:s1-def:L507:residence-use-condition` | s 1(1), definition “residence” — natural-person use | `DVA:s1(1):definition-residence-natural-person-use` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:s1-def:L518:sexual-abuse-nonlimitation` | s 1(1), definition “sexual abuse” — sexual-offence non-limitation | `DVA:s1(1):definition-sexual-abuse-sexual-offence-non-limitation` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:s1-def:L563:third-party-actor` | s 1(1), definition “third party actor” | `DVA:s1(1):definition-third-party-actor` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:s1-def:L580:weapon` | s 1(1), definition “weapon” | `DVA:s1(1):definition-weapon` | Act 14/2021 s 2, GG 45824, printed pp.16–18 |
+| `DVA:s1-def:L111:care-giver` | s 1(1), definition “care giver” | `DVA:s1(1):definition-care-giver` | Act 14/2021 s 2, GG 45824, printed p.4 |
+| `DVA:s1-def:L115:child` | s 1(1), definition “child” | `DVA:s1(1):definition-child` | Act 14/2021 s 2, GG 45824, printed p.4 |
+| `DVA:s1-def:L117:clerk-of-the-court` | s 1(1), definition “clerk of the court” | `DVA:s1(1):definition-clerk-of-the-court` | Act 14/2021 s 2, GG 45824, printed p.4 |
+| `DVA:s1-def:L120:close-relationship` | s 1(1), definition “close relationship” | `DVA:s1(1):definition-close-relationship` | Act 14/2021 s 2, GG 45824, printed p.4 |
+| `DVA:s1-def:L135:coercive-behaviour` | s 1(1), definition “coercive behaviour” | `DVA:s1(1):definition-coercive-behaviour` | Act 14/2021 s 2, GG 45824, printed p.4 |
+| `DVA:s1-def:L138:communication` | s 1(1), definition “communication” | `DVA:s1(1):definition-communication` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:s1-def:L142:complainant` | s 1(1), definition “complainant” | `DVA:s1(1):definition-complainant` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:s1-def:L146:controlling-behaviour` | s 1(1), definition “controlling behaviour” | `DVA:s1(1):definition-controlling-behaviour` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:s1-def:L157:court` | s 1(1), definition “court” | `DVA:s1(1):definition-court` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:s1-def:L159:damage-to-property` | s 1(1), definition “damage to property” | `DVA:s1(1):definition-damage-to-property` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:s1-def:L168:disclose-by-means-of-an-electronic-communications-service` | s 1(1), definition “disclose by means of an electronic communications service” | `DVA:s1(1):definition-disclose-by-means-of-an-electronic-communications-service` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:s1-def:L180:director-general` | s 1(1), definition “Director-General” | `DVA:s1(1):definition-director-general` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:s1-def:L182:disability` | s 1(1), definition “disability” | `DVA:s1(1):definition-disability` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:s1-def:L186:domestic-relationship` | s 1(1), definition “domestic relationship” | `DVA:s1(1):definition-domestic-relationship` | Act 14/2021 s 2, GG 45824, printed p.6 |
+| `DVA:s1-def:L206:domestic-violence` | s 1(1), definition “domestic violence” | `DVA:s1(1):definition-domestic-violence` | Act 14/2021 s 2, GG 45824, printed pp.6–8 |
+| `DVA:s1-def:L250:economic-abuse` | s 1(1), definition “economic abuse” | `DVA:s1(1):definition-economic-abuse` | Act 14/2021 s 2, GG 45824, printed p.8 |
+| `DVA:s1-def:L269:educator` | s 1(1), definition “educator” | `DVA:s1(1):definition-educator` | Act 14/2021 s 2, GG 45824, printed p.8 |
+| `DVA:s1-def:L278:elder-abuse` | s 1(1), definition “elder abuse” | `DVA:s1(1):definition-elder-abuse` | Act 14/2021 s 2, GG 45824, printed p.8 |
+| `DVA:s1-def:L281:electronic-communication` | s 1(1), definition “electronic communication” | `DVA:s1(1):definition-electronic-communication` | Act 14/2021 s 2, GG 45824, printed p.8 |
+| `DVA:s1-def:L286:electronic-communications-identity-number` | s 1(1), definition “electronic communications identity number” | `DVA:s1(1):definition-electronic-communications-identity-number` | Act 14/2021 s 2, GG 45824, printed p.8 |
+| `DVA:s1-def:L289:electronic-communications-network` | s 1(1), definition “electronic communications network” | `DVA:s1(1):definition-electronic-communications-network` | Act 14/2021 s 2, GG 45824, printed p.8 |
+| `DVA:s1-def:L293:electronic-communications-service` | s 1(1), definition “electronic communications service” | `DVA:s1(1):definition-electronic-communications-service` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:s1-def:L297:electronic-communications-service-provider` | s 1(1), definition “electronic communications service provider” | `DVA:s1(1):definition-electronic-communications-service-provider` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:s1-def:L301:emergency-monetary-relief` | s 1(1), definition “emergency monetary relief” | `DVA:s1(1):definition-emergency-monetary-relief` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:s1-def:L324:emotional-verbal-or-psychological-abuse` | s 1(1), definition “emotional, verbal or psychological abuse” | `DVA:s1(1):definition-emotional-verbal-or-psychological-abuse` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:s1-def:L348:expose-a-child-to-domestic-violence` | s 1(1), definition “expose a child to domestic violence” | `DVA:s1(1):definition-expose-a-child-to-domestic-violence` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:s1-def:L354:functionary` | s 1(1), definition “functionary” | `DVA:s1(1):definition-functionary` | Act 14/2021 s 2, GG 45824, printed p.10 |
+| `DVA:s1-def:L361:harassment` | s 1(1), definition “harassment” | `DVA:s1(1):definition-harassment` | Act 14/2021 s 2, GG 45824, printed pp.10–12 |
+| `DVA:s1-def:L419:health-care-personnel` | s 1(1), definition “health care personnel” | `DVA:s1(1):definition-health-care-personnel` | Act 14/2021 s 2, GG 45824, printed p.12 |
+| `DVA:s1-def:L423:integrated-electronic-repository` | s 1(1), definition “integrated electronic repository” | `DVA:s1(1):definition-integrated-electronic-repository` | Act 14/2021 s 2, GG 45824, printed p.12 |
+| `DVA:s1-def:L426:intimidation` | s 1(1), definition “intimidation” | `DVA:s1(1):definition-intimidation` | Act 14/2021 s 2, GG 45824, printed p.12 |
+| `DVA:s1-def:L460:physical-abuse` | s 1(1), definition “physical abuse” | `DVA:s1(1):definition-physical-abuse` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:s1-def:L487:related-person` | s 1(1), definition “related person” | `DVA:s1(1):definition-related-person` | Act 14/2021 s 2, GG 45824, printed p.14 |
+| `DVA:s1-def:L490:related-person-abuse` | s 1(1), definition “related person abuse” | `DVA:s1(1):definition-related-person-abuse` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:s1-def:L522:sexual-harassment` | s 1(1), definition “sexual harassment” | `DVA:s1(1):definition-sexual-harassment` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:s1-def:L545:sheriff` | s 1(1), definition “sheriff” | `DVA:s1(1):definition-sheriff` | Act 14/2021 s 2, GG 45824, printed p.16 |
+| `DVA:s1-def:L551:spiritual-abuse` | s 1(1), definition “spiritual abuse” | `DVA:s1(1):definition-spiritual-abuse` | Act 14/2021 s 2, GG 45824, printed p.16 |
 
 ## Nested-register parent-reference integrity
 
