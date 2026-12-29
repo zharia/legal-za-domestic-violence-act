@@ -48,3 +48,8 @@ The s 8(3) trigger requires the complainant to file the prescribed affidavit. Th
 ## Verification correction
 
 The first exact-head run [52435617183](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435617183) passed whitespace, proof-hole, Lake and Lean build checks but failed executable inventory because the new negative example preceded its private fixture declaration. Moved the negative affidavit-filer substitution example after the fixture at `2c74289a19a986dfd6d0e41d8d4e2fcd1d031a9a`. Exact-head CI for the corrected placement is pending.
+
+
+## Acceptance of s 8(3) complainant affidavit identity
+
+Exact-head full CI [52435855688](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435855688) passed at code head `2c74289a19a986dfd6d0e41d8d4e2fcd1d031a9a`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The affidavit filer is bound to the same complainant when the further-warrant trigger applies; the mismatched-filer negative regression passes. **Accepted.**
