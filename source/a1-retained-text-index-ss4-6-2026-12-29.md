@@ -14,7 +14,7 @@
 | s 5 | Act 14/2021 s 9 substitutes the whole section. | None. Original s 5 and the intermediate 2003 s 5(1A) are superseded by the complete 2021 replacement. | section-5-1a-exact-gazette-collation.md; section-5-2021-p28-exact-gazette-collation.md; sections-4-to-6-historical-text-lineage-audit.md |
 | ss 5A–5C | Act 14/2021 s 10 inserts the three complete sections. | None; wholly new DVA text. | section-5a-5c-gazette-page-image-collation.md; sections-5-to-5c-combined-source-status.md |
 | s 6 | Act 14/2021 s 11 substitutes the whole section. | None. The entire original s 6 is superseded. | section-6-exact-gazette-collation.md |
-| s 6A | Act 14/2021 s 12 inserts the whole section. | None; wholly new DVA text. | section-6a-exact-gazette-collation.md |
+| s 6A | Act 14/2021 s 12 inserts the whole section. | None; wholly new DVA text. | b1-primary-source-reconciliation-section-6a-2026-12-25.md; dva-section6a-repository-governance.md |
 
 ## 2. Retained-text conclusion
 
