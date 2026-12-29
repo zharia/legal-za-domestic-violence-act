@@ -5,17 +5,17 @@
 **Provision:** Domestic Violence Act 116 of 1998, section 13, *Service of documents*  
 **Original source:** GG 19537, 2 December 1998, printed p. 18 (s 13)  
 **Amendment:** Domestic Violence Amendment Act 14 of 2021, s 19, GG 45824, printed p. 54  
-**Commencement:** 14 April 2023 under Proclamation R.117 of 2023, GG 48419  
+**Commencement:** not established by permitted Act text; Act 14/2021 s 28(1) requires a proclamation, which is excluded by the binding source mandate.  
 **Existing collation:** `section-13-exact-gazette-collation.md`; retained s 13(2) in `sections-10-to-14-retained-text-collation.md`  
 **Status:** B1 hierarchy and version-operation reconciliation complete for current s 13(1)–(2) units and the nested shared-residence service branches. B2 semantic closure and independent legal review are not claimed.
 
 ## 1. Governing source and version boundary
 
-Act 14/2021 s 19 substitutes s 13(1) in full, effective 14 April 2023. It does not substitute s 13(2), which remains original text. The exact s 13(1) collation records the amendment markup and the current working-text comparison. The retained-text collation records s 13(2) against the original Act, GG 19537, printed p. 18.
+Act 14/2021 s 19 substitutes s 13(1) in full, with effective date not established by permitted Act text. It does not substitute s 13(2), which remains original text. The exact s 13(1) collation records the amendment markup and the current working-text comparison. The retained-text collation records s 13(2) against the original Act, GG 19537, printed p. 18.
 
 Accordingly:
 - original s 13(1): 15 December 1999 through 13 April 2023;
-- substituted s 13(1): from 14 April 2023; and
+- substituted s 13(1): effective interval not established by permitted text; and
 - s 13(2): retained original text from 15 December 1999 onward within the bounded five-Act amendment corpus.
 
 The existing page-image register records Act 14/2021 printed p. 54 as inspected. This note reuses that record; it does not claim a fresh screenshot or blanket line-by-line comparison.
@@ -77,5 +77,5 @@ These are candidate semantic consumers. Their presence does not prove full cover
 
 - Original Act 116 of 1998, GG 19537, 2 December 1998, printed p. 18: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Act 14 of 2021, GG 45824, s 19, printed p. 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+
 - Existing source/version records: `section-13-exact-gazette-collation.md`; `sections-10-to-14-retained-text-collation.md`.
