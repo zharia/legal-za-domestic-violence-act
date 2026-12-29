@@ -5226,7 +5226,7 @@ Source: `source/dva-section4-2-respondent-criminal-complaint-link-2026-12-29.md`
 - [x] Require an explicit “acting on behalf of child” fact for representative applications.
 - [x] Add negative regression for representative application without that fact.
 - [x] Expose the requirement through the Act-only core.
-- [ ] Confirm exact-head full CI.
+- [x] Exact-head full CI passed (run 52426396908).
 
 Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
