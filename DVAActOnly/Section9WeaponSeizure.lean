@@ -228,8 +228,8 @@ theorem dva_s9_2_paragraph_a_weapon_must_be_retained_and_record_referred
       f.stationCommanderRecordCopyIdentity = f.recordIdentity ∧
       f.nationalCommissionerRecordCopyIdentity = f.recordIdentity := by
   rcases h hSeized with
-    ⟨_, _, _, hRetained, hClassified, hReferral, _, _, _, _,
-      _, _, hStationCopy, hCommissionerCopy⟩
+    ⟨_, _, _, hRetained, _, hClassified, hReferral, _, _, _, _, _, _,
+      _, _, _, _, _, _, hStationCopy, hCommissionerCopy⟩
   exact ⟨hRetained,hClassified,hReferral,hStationCopy,hCommissionerCopy⟩
 
 inductive DVASection9ReturnRecipientKind
@@ -380,7 +380,7 @@ theorem dva_s9_3_other_object_requires_marked_police_custody
       f.retainedInPoliceCustody ∧
       f.retentionPeriodDeterminedByCourt := by
   rcases h hSeized with
-    ⟨_, _, _, _, hMark, hCustody, hPeriod, _, _⟩
+    ⟨_, _, _, _, _, hMark, _, hCustody, hPeriod, _, _, _⟩
   exact ⟨hMark,hCustody,hPeriod⟩
 
 theorem dva_s9_4_b_station_commander_must_determine_and_report_fitness
