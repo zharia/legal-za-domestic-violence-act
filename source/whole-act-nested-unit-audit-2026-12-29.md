@@ -309,3 +309,8 @@ The source record's earlier 14 April 2023 commencement claim has also been corre
 The alternative-service execution predicate now requires a court order whenever alternative service is actually effected; it also binds the execution to the order's document, affected person, recipient and specified alternative. A negative no-order execution regression is included. The s 13(2) respondent-definition link has been narrowed to the statutory trigger (service under the Act, payable fee and lack of means), so an untriggered respondent case does not acquire an invented evidential prerequisite. The fee record remains bound to the actual service document. Source notes: `source/dva-section13-alternative-service-execution-2026-12-29.md` and `source/dva-section13-service-and-fees-2026-12-28.md`.
 
 **Acceptance status:** pending exact-head full CI. These changes refine the semantic conditions and exceptions; they do not close s 13 or Stage 1.
+
+
+## 27. Stage 1 continuation — s 14 representation/proceeding identity
+
+The s 14 permissive representation predicate now binds the party and the representative's act to the same proceeding identity, as well as binding the representative to the same party. Positive and negative regressions cover valid representation, a non-party, wrong party and wrong proceeding. Source: `source/dva-section14-legal-representation-2026-12-28.md`. **Acceptance status:** pending exact-head full CI.
