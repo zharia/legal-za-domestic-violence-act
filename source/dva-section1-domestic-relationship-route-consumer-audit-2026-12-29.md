@@ -30,3 +30,8 @@ The close-relationship criterion language remains provisional. The current model
 ## Verification
 
 Implementation commit for the added route-specific positive/negative regressions: `2417655e87c5106047cd85e883b10a42e9ae3ca9`. Exact-head full CI is pending; no acceptance claim is made for the new tests. Existing parent-child and close-relationship links remain as previously verified.
+
+
+## Exact-head verification
+
+Full CI [52435092410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435092410) passed at code head `2417655e87c5106047cd85e883b10a42e9ae3ca9`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The added positive/negative route regressions are accepted. U-083 remains open and is not waived by this test pass.
