@@ -122,3 +122,14 @@ The follow-up correction explicitly unfolds `DVASection1ComplainantPersonIdentit
 The exact-head run at `c0b0dfb` confirmed that all five section 6 capture-evidence regressions compiled successfully. Section 5 still had one residual goal: the respondent-to-complainant definition-link predicate itself had not been unfolded, despite its underlying typed predicates and identity projections being present. This was a proof transparency defect, not a reason to remove the complainant qualification or party-identity requirements.
 
 Commit `c617a3730486b713a8b6bd4add702cecc56e33eb` adds `DVASection1RespondentComplainantDefinitionLinkQualifies` to the simplification sets for all three section 5 capture examples. The correction is awaiting its own exact-head full CI result.
+
+
+### Core theorem projections after capture-link repairs
+
+The section 5 and section 6 capture lifecycle modules both compiled successfully at `c617a37`. The inventory then reached `DomesticViolenceActCore.lean` and found four downstream projection errors in three wrappers:
+
+- s 7(1)(c): the source theorem now also returns DVA complainant qualification and same-person identity; the core wrapper's old tuple destructuring shifted the shared-residence proof into the complainant slot.
+- s 10(1)(a): the source predicate now includes court qualification, DVA complainant qualification, complainant identity and applicant/other-party identity joins. The core wrapper destructured the expanded conjunction using the old positions.
+- s 13(2): the source theorem now returns complainant qualification and identity continuity for the complainant beneficiary branch; the core wrapper still declared the older, weaker match type.
+
+Commit `81a4fa6c78ec4d727cd6657dbd5499485013fe11` updates the three core theorem projections to preserve the expanded legal obligations, rather than discarding them or weakening the source predicates. Exact-head CI for this commit is queued as [run 52541025228](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52541025228). Acceptance remains withheld pending the full workflow and model inventory.
