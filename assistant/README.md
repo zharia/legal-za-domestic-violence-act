@@ -1,3 +1,5 @@
+> **OUT OF SCOPE — INDEPENDENT/HISTORICAL PRODUCT (29 December 2026):** This optional browser-local assistant corpus and its exchange contracts are not part of the DVA-only Lean formalisation or its completion denominator. Its index is not a legal source. Any source/event/corpus content outside Act 116 and permitted DVA amending-Act provisions is excluded under `docs/DVA_SCOPE_MANDATE.md` and must not ground active DVA propositions. No further assistant, search, corpus, schema or UI expansion is authorised as DVA formalisation.
+
 # Assistant corpus and exchange contracts
 
 This directory contains the machine interfaces for the optional browser-local DVA assistant. It is independent of the Lean formalisation and does not certify the legal status of its inputs.
