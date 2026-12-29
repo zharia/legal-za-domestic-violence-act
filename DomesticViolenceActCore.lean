@@ -504,7 +504,17 @@ theorem act_only_core_s5b8_provider_register_requires_qualified_entries
     (h : DVASection5BProviderRegisterQualifies f) :
     ∀ entry, entry ∈ f.entries →
       DVASection5BProviderRegisterEntryQualifies entry :=
-  h.2.2
+  fun entry hEntry => (h.2.2.1 entry hEntry).1
+
+theorem act_only_core_s5b8_provider_register_includes_every_eligible_provider
+    (f : DVASection5BProviderRegisterFacts)
+    (h : DVASection5BProviderRegisterQualifies f)
+    (providerFacts : DVASection1ElectronicCommunicationsServiceProviderFacts)
+    (hProvider : DVASection1ElectronicCommunicationsServiceProviderQualifies providerFacts)
+    (hAble : f.providerCanProvideInformation providerFacts) :
+    ∃ entry, entry ∈ f.entries ∧
+      entry.providerFacts.providerIdentity = providerFacts.providerIdentity :=
+  dva_s5b8_register_includes_every_eligible_provider f h providerFacts hProvider hAble
 
 theorem act_only_core_s5b9_tariff_prescription_requires_all_categories
     (f : DVASection5BTariffPrescriptionFacts)
