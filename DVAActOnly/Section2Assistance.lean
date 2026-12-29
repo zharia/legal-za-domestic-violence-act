@@ -50,7 +50,7 @@ preserves the statutory “at the scene or as soon thereafter as is reasonably
 possible” requirement. -/
 def DVASection2AssistanceTrigger
     (f : DVASection2AssistanceFacts) : Prop :=
-  f.attendedSceneOfIncident ∨ f.incidentReportedToMember
+  f.assistanceRenderedAtSceneOrAsSoonThereafter ∨ f.incidentReportedToMember
 
 /-- DVA s 2 compliance. Assistance, shelter and medical duties are conditional
 on what the circumstances require. Notice and explanation are each conditional
@@ -116,7 +116,7 @@ theorem dva_s2_assistance_is_not_excused_by_notice_impossibility
     f.assistanceRendered ∧
       f.suitableShelterAssistanceRendered ∧
       f.medicalTreatmentArranged := by
-  rcases h with ⟨_, _, _, _, _, hAssistance, hShelter, hMedical, _, _⟩
+  rcases h with ⟨_, _, _, _, hAssistance, hShelter, hMedical, _, _⟩
   rcases hAssistance hAssistanceRequired with ⟨hRendered, _, _⟩
   exact ⟨hRendered, hShelter hShelterRequired, hMedical hMedicalRequired⟩
 
@@ -128,7 +128,7 @@ theorem dva_s2_notice_conditionally_requires_chosen_official_language
       f.noticeContainsPrescribedInformation ∧
       f.noticeLanguage = f.complainantChosenOfficialLanguage ∧
       f.noticeLanguageIsOfficial := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hNotice, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, hNotice, _⟩
   rcases hNotice hPossible with ⟨hHanded, hContent, _, _, hLanguage, hOfficial⟩
   exact ⟨hHanded, hContent, hLanguage, hOfficial⟩
 
@@ -141,7 +141,7 @@ theorem dva_s2_explanation_conditionally_covers_remedies_and_complaint_right
       (f.criminalComplaintRightApplicable →
         f.criminalComplaintRightExplained) ∧
       f.explanationInPrescribedManner := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hExplanation⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hExplanation⟩
   rcases hExplanation hPossible with
     ⟨hContent, hRemedies, hCriminal, hManner, _, _⟩
   exact ⟨hContent, hRemedies, hCriminal, hManner⟩
@@ -152,7 +152,7 @@ theorem dva_s2_notice_binds_same_saps_member_and_complainant
     (hPossible : f.noticeReasonablyPossible) :
     f.noticeOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
       f.noticeRecipientIdentity = f.complainantIdentity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hNotice, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, hNotice, _⟩
   rcases hNotice hPossible with ⟨_, _, hOfficer, hRecipient, _, _⟩
   exact ⟨hOfficer, hRecipient⟩
 
@@ -162,7 +162,7 @@ theorem dva_s2_explanation_binds_same_saps_member_and_complainant
     (hPossible : f.explanationReasonablyPossible) :
     f.explanationOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
       f.explanationRecipientIdentity = f.complainantIdentity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hExplanation⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hExplanation⟩
   rcases hExplanation hPossible with ⟨_, _, _, _, hOfficer, hRecipient⟩
   exact ⟨hOfficer, hRecipient⟩
 
