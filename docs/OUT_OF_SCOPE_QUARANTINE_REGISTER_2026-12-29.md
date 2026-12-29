@@ -93,3 +93,9 @@ The in-scope DVA provisions that refer to those subjects remain in the formalisa
 ## 8. Acceptance rule
 
 A legacy item is quarantined only when it is absent from the active core imports, absent from the DVA completion denominator and clearly labelled as historical/out-of-scope. A DVA statutory reference to an excluded source is accepted only as an opaque symbol, not as a model of the external source. No excluded item can be used to close a DVA legal proposition or commencement interval.
+
+
+## 9. Source-ledger correction status
+
+The A1 master ledger and Gazette page-image register now implement proportionate provision-level source verification. The original Act and primary amendment chronology files explicitly supersede proclamation-derived dates. The exact-gazette, amendment-audit, retained-text and historical-lineage source notes under `source/` have been given scope-correction banners; historical references remain only as provenance and cannot be used as legal authority. U-053 is closed from enacted DVA text, while U-052 and U-054 are quarantined. The controlling version register remains `source/dva-provision-version-interval-register.md`.
+
