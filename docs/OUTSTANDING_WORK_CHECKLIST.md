@@ -5006,7 +5006,7 @@ Source: `source/dva-section1-sexual-harassment-operative-consumer-2026-12-29.md`
 - [x] Exercise the second alternative through s 5(2); the first was already exercised.
 - [x] Preserve absence of actor field and leave respondent attribution to the DVA evidence-link layer.
 - [x] Correct the earlier source-note overstatement about actor identity.
-- [ ] Confirm exact-head full CI (run 52414736266).
+- [x] Exact-head full CI passed (run 52414736266).
 
 Source: `source/dva-section1-coercive-behaviour-operative-consumer-2026-12-29.md`.
 
