@@ -3925,3 +3925,8 @@ The first network-identity implementation run [52419599484](https://github.com/z
 ## A5 — electronic communications network consumer audit — ACCEPTED (29 December 2026)
 
 The plural network definition's Act-only consumers are section 1 storage/link disclosure, harassment electronic communication evidence, and s 5B(6)(a)/s 5B(12) host. The s 5B host provider and hosting service identities are now explicitly linked to the same target provider/service. Host and disclosure providers remain distinct where the DVA allows. Exact-head full CI [52419802794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52419802794) passed. Source: `source/section-1-electronic-disclosure-section-5b-infrastructure-link-2026-12-25.md`.
+
+
+## A5 — emergency monetary relief identity hardening (29 December 2026)
+
+The s 1 maintenance beneficiary evidence now has same-beneficiary identity continuity. The s 7(4) financial-needs consideration is separately bound to the same complainant and respondent as the order. External Maintenance Act and older-person tests remain opaque. Source notes: `source/dva-section1-emergency-monetary-relief-2026-12-28.md`; `source/dva-section7-4-emergency-monetary-relief-2026-12-28.md`. Exact-head full CI pending for latest code head `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`.
