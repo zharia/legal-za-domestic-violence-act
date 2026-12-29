@@ -62,7 +62,7 @@ Key distinctions preserved:
 
 The current transcription in `source/domestic-violence-act-116-of-1998.md`, section 10, matches the operative wording of the two substituted subsections and retains subsection (3). No discrepancy requiring correction was identified in the official Gazette text-layer comparison.
 
-The official Gazette text layer locates the amendment at printed p. 52. The PDF screenshot endpoint was inaccessible during this pass, so no fresh page-image inspection is claimed here. The existing page-image coverage register is not treated as a substitute for a fresh image-level check of the precise amendment text. This limitation is recorded rather than inferred away.
+The official Gazette page image for printed p. 52 (PDF page index 25) was visually inspected. It confirms the heading and exact substituted wording of s 10(1)(a)–(b) and s 10(2), including the 10-day opposition period, both written-notice destinations, the three cumulative court-satisfaction matters and the complainant free-and-voluntary proviso. The image shows the amendment markup changing the former 'shall' to 'may' in the proviso. The image-level check agrees with the text-layer transcription; the effective interval remains unresolved because the commencement instrument is outside the permitted corpus.
 
 ## 6. Version interval and scope
 
