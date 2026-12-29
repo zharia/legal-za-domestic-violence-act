@@ -13,7 +13,17 @@ The live repository contains three related but non-identical B1 inventory artefa
 - The corrected B1 nested source-unit register contains **686 distinct IDs**. Its extraction summary records 589 labelled candidates, 52 definition-parent candidates, four parenthesised cross-reference fragments excluded, zero unclassified label shapes and zero repeated candidate statutory paths after contextual hierarchy rules. It also records contextual hierarchy treatment for s 6(3)(b), s 11(1)(a) and s 17(1), and source-unit hierarchy work for section 1 definitions.
 - The B1–B2 candidate ID join records **676 B1 rows processed**, 93/93 ActRule records linked to at least one candidate ID, and 458 distinct IDs attached to an ActRule. Its input count is not reconciled to the current 686-row nested register.
 
-The three sets use substantially different identifier namespaces: a direct comparison found only 22 IDs common to the 682-row locator ledger and 686-row nested register. The registers therefore cannot be treated as one inventory merely because they concern the same Act. The 682 locator count, 686 nested-register count and 676 crosswalk input count are three different metrics, not competing estimates of a single established statutory denominator.
+The three sets use substantially different identifier namespaces: a direct comparison found only 22 IDs common to the 682-row locator ledger and 686-row nested register. The registers therefore cannot be treated as one inventory merely because they concern the same Act. The 682 locator count, 686 nested-register count and 676 crosswalk processing count are three different metrics, not competing estimates of a single established statutory denominator.
+
+A further inspection of the B1–B2 join output establishes the following:
+
+- The **676** figure is described by the join as B1 rows processed; it is not the number of distinct source-unit IDs attached to ActRule rows.
+- The join output contains **458 distinct IDs** that occur in the 686-row nested register, attached across the 93 ActRule entries.
+- The join text contains two additional legacy locator IDs for the unnumbered s 14 entitlement and s 16 incorporation sentence; these are not IDs in the nested register and require explicit reconciliation to the corresponding component-level records.
+- **228** nested-register IDs do not occur in the join output. This is not, by itself, a defect: the join explicitly excludes or does not target definition-parent units, component headings, Preamble/Schedule units and other material outside the 93 ActRule anchor granularity. Each still requires a separate disposition in the whole-Act register.
+- The join's 676 processing counter cannot presently be reproduced from its published output. The ten-row difference between that counter and the 686-row nested register is therefore **unexplained**, not evidence of ten missing legal units. The generator/input snapshot or a row-level processing manifest is required to reconcile it.
+
+The locator ledger itself states that its IDs are deterministic line-based snapshot locators, not durable statutory identifiers. The nested register also uses line-based IDs. A true canonical crosswalk must therefore map each candidate to a normalized statutory locator (for example, `DVA:s4(2)(a)(i)`), with explicit Gazette/amendment instrument and page/paragraph evidence; ID-string equality or line proximity is not an acceptable substitute.
 
 ## 2. Component count reconciliation
 
