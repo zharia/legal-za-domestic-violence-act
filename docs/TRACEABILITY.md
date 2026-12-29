@@ -4054,3 +4054,8 @@ The s 1 respondent/third-party actor attribution and s 1(2)(a)–(c) consumers a
 ### A5 sheriff and peace-officer consumers — accepted 29 December 2026
 
 Exact-head CI [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685) passed. The DVA sheriff and peace-officer definitions now flow into ss 5, 6 and 13 service actors with same-person identity; ss 5/6 additionally bind the peace-officer identification to the same directing court. Both sheriff appointment alternatives are represented. Source: `source/dva-section1-sheriff-peace-officer-service-consumers-2026-12-29.md`. External qualification remains opaque.
+
+
+### A5 intimidation — accepted bounded consumer chain
+
+No operative textual use outside s 1 was found. The s 1 intimidation alternatives flow through the domestic-violence umbrella into s 4, s 5(2) and s 6 respondent-evidence consumers. Electronic-route and downstream full-build verification passed in [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723) and [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685). Source: `source/dva-section1-intimidation-electronic-communication-link-2026-12-28.md`.
