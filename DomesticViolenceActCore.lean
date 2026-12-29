@@ -380,6 +380,12 @@ theorem act_only_core_s7_1_ga_electronic_disclosure_requires_typed_communication
     DVASection7GAElectronicEvidenceQualifies f :=
   dva_s7_1_ga_electronic_disclosure_requires_typed_communication f h
 
+theorem act_only_core_s5b7_notification_carries_the_same_information_to_respondent
+    (f : DVASection5BRespondentNotificationFacts)
+    (h : DVASection5BRespondentNotificationDutySatisfied f) :
+    f.informationProvidedIdentity = f.informationFurnishedIdentity :=
+  dva_s5b_notification_requires_same_information_identity f h
+
 theorem act_only_core_s5b7_notification_requires_same_information_provider
     (f : DVASection5BRespondentNotificationFacts)
     (h : DVASection5BRespondentNotificationDutySatisfied f) :
