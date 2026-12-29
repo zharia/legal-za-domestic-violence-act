@@ -27,3 +27,8 @@ This is the representative s 4(1)(b) gateway. The separate s 4(7)(a) repository-
 ## Verification
 
 Implementation commit: `eff11e5fc09a0925834e57cdfbd315dd9ee89f79`. Exact-head full CI has not yet been confirmed; **pending acceptance**.
+
+
+## Verification correction
+
+Exact-head run [52429985344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52429985344) passed whitespace and proof-hole checks and Lake resolution, but failed the full Lean build. The new examples referenced private s 4 fixture definitions before their declaration, and the same build also exposed the s 4(2) projection defect recorded in the companion source note. The s 4(2) projection was corrected at `34baef52d9224702835749b8dc4194416a7bfd07`; the representative-lodgement block was moved after the shared fixture declarations at `6ad6b8abb85a3cd0bda1077d3d2f045bb2c0cae2`. Exact-head CI for the relocated block remains pending. No acceptance claim is made.
