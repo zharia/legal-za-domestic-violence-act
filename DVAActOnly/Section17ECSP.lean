@@ -258,7 +258,8 @@ private def s17ProviderOffenceFacts (actor : Section17ECSPActor) :
       { affidavitSource := .directionUnderSection5B1b
         statementFalseInMaterialRespect := False }
     removalOrderFacts :=
-      { removalOrDisablingOrderServedOnProvider := False
+      { orderSource := .initialOrderUnderSection5B6a
+        removalOrDisablingOrderServedOnProvider := False
         removalOrDisablingOrderCompliedWith := True }
     notificationFacts :=
       { informationFurnishedToCourt := False

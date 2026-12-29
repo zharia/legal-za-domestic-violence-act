@@ -116,14 +116,31 @@ def DVASection5BMateriallyFalseAffidavitOffence
   f.affidavitSource ∈ dvaSection5BFalseAffidavitSources ∧
     f.statementFalseInMaterialRespect
 
-/-- Section 5B(6)(a): failure to comply with a served removal/disabling order. -/
+/-- The two order sources expressly covered by s 5B(11)(c). -/
+inductive DVASection5BRemovalOrderSource
+  | initialOrderUnderSection5B6a
+  | variationOrderUnderSection5B6d
+  deriving DecidableEq, Repr
+
+def dvaSection5BRemovalOrderSources :
+    List DVASection5BRemovalOrderSource :=
+  [ .initialOrderUnderSection5B6a
+  , .variationOrderUnderSection5B6d ]
+
+theorem dva_s5b11_c_removal_offence_has_two_enacted_order_sources :
+    dvaSection5BRemovalOrderSources.length = 2 := by decide
+
+/-- Section 5B(11)(c): failure to comply with a served original removal order
+under s 5B(6)(a) or variation order under s 5B(6)(d). -/
 structure DVASection5BRemovalOrderFacts where
+  orderSource : DVASection5BRemovalOrderSource
   removalOrDisablingOrderServedOnProvider : Prop
   removalOrDisablingOrderCompliedWith : Prop
 
 def DVASection5BRemovalOrderFailure
     (f : DVASection5BRemovalOrderFacts) : Prop :=
-  f.removalOrDisablingOrderServedOnProvider ∧
+  f.orderSource ∈ dvaSection5BRemovalOrderSources ∧
+    f.removalOrDisablingOrderServedOnProvider ∧
     ¬ f.removalOrDisablingOrderCompliedWith
 
 /-- Section 5B(7): electronic notification to the respondent within 48 hours
@@ -304,9 +321,24 @@ example :
 
 example :
     DVASection5BRemovalOrderFailure
-      { removalOrDisablingOrderServedOnProvider := True
+      { orderSource := .initialOrderUnderSection5B6a
+        removalOrDisablingOrderServedOnProvider := True
         removalOrDisablingOrderCompliedWith := False } := by
-  simp [DVASection5BRemovalOrderFailure]
+  simp [DVASection5BRemovalOrderFailure,dvaSection5BRemovalOrderSources]
+
+example :
+    DVASection5BRemovalOrderFailure
+      { orderSource := .variationOrderUnderSection5B6d
+        removalOrDisablingOrderServedOnProvider := True
+        removalOrDisablingOrderCompliedWith := False } := by
+  simp [DVASection5BRemovalOrderFailure,dvaSection5BRemovalOrderSources]
+
+example :
+    ¬ DVASection5BRemovalOrderFailure
+      { orderSource := .variationOrderUnderSection5B6d
+        removalOrDisablingOrderServedOnProvider := True
+        removalOrDisablingOrderCompliedWith := True } := by
+  simp [DVASection5BRemovalOrderFailure,dvaSection5BRemovalOrderSources]
 
 example :
     DVASection5BRespondentNotificationFailure
