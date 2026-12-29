@@ -4140,7 +4140,7 @@ The s 1-defined Director-General office is formalised as Justice and Constitutio
 - [x] Bind harassment electronic-communication evidence to the typed DVA electronic-communication facts and event identity.
 - [x] Exact-head full CI [52207852636](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52207852636) passed at ca60921eb374567290c5c7744e974b1c20bc501c.
 - [x] Preserve separate singular service-network and plural disclosure-network conditions; no same-network identity requirement is imposed without enacted support.
-- [ ] Audit every DVA consumer of the plural network definition for correct identity linkage.
+- [x] Audit every Act-only DVA consumer of the plural network definition; correct s 5B host-provider/service identity linkage and preserve the non-equivalence of the singular service-network phrase.
 
 ## A5 scope-corrected audit — 28 December 2026
 
