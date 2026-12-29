@@ -1,5 +1,4 @@
 import DVAActOnly.ClerkConsumers
-import DomesticViolence.Definitions
 
 namespace DomesticViolenceAct
 
@@ -22,8 +21,8 @@ structure DVASection5And6ServiceActorFacts where
   route : DVASection5And6ServiceActorRoute
   actorIdentity : Nat
   clerkFacts : Option DVASection1ClerkOfCourtFacts
-  sheriffFacts : Option SheriffQualification
-  peaceOfficerFacts : Option PeaceOfficerQualification
+  sheriffFacts : Option DVASection1SheriffQualificationFacts
+  peaceOfficerFacts : Option DVASection1PeaceOfficerQualificationFacts
   peaceOfficerIdentifiedByCourt : Prop
 
 def DVASection5And6ServiceActorQualifies
@@ -36,12 +35,12 @@ def DVASection5And6ServiceActorQualifies
         DVASection1ClerkOfCourtQualifies clerkFacts
   | .sheriff =>
       ∃ sheriffFacts,
-        f.sheriffFacts = some sheriffFacts ∧ IsDvaSheriff sheriffFacts
+        f.sheriffFacts = some sheriffFacts ∧ DVASection1SheriffQualifies sheriffFacts
   | .peaceOfficerIdentifiedByCourt =>
       f.peaceOfficerIdentifiedByCourt ∧
       ∃ peaceOfficerFacts,
         f.peaceOfficerFacts = some peaceOfficerFacts ∧
-        IsDvaPeaceOfficer peaceOfficerFacts
+        DVASection1PeaceOfficerQualifies peaceOfficerFacts
 
 /-- Sections 5(3)(a) and 6(5): the court-directed service actor may be the
 qualified DVA clerk, a sheriff, or a peace officer identified by the court. -/
@@ -282,7 +281,7 @@ example : DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
-    DVASection5And6ServiceActorQualifies,IsDvaSheriff]
+    DVASection5And6ServiceActorQualifies,DVASection1SheriffQualifies]
 
 example : ¬ DVASection5And6DirectedServiceCompliant
     { serviceActorFacts :=
@@ -298,7 +297,7 @@ example : ¬ DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
-    DVASection5And6ServiceActorQualifies,IsDvaSheriff]
+    DVASection5And6ServiceActorQualifies,DVASection1SheriffQualifies]
 
 example : DVASection5And6DirectedServiceCompliant
     { serviceActorFacts :=
@@ -313,7 +312,7 @@ example : DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
-    DVASection5And6ServiceActorQualifies,IsDvaPeaceOfficer]
+    DVASection5And6ServiceActorQualifies,DVASection1PeaceOfficerQualifies]
 
 example : ¬ DVASection5And6DirectedServiceCompliant
     { serviceActorFacts :=
@@ -328,7 +327,7 @@ example : ¬ DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
-    DVASection5And6ServiceActorQualifies,IsDvaPeaceOfficer]
+    DVASection5And6ServiceActorQualifies,DVASection1PeaceOfficerQualifies]
 
 
 example : DVASection5ClerkInterimOrderNotificationSatisfied
