@@ -423,6 +423,143 @@ example : ¬ DVASection10OppositionCompliant s10Application
     { s10Opposition with oppositionNoticeDate := 111 } := by
   simp [DVASection10OppositionCompliant,s10Application,s10Opposition]
 
+
+example : ¬ DVASection10VariationApplicationCompliant
+    { s10Application with protectionOrderIssuedUnderSection6 := False } := by
+  simp [DVASection10VariationApplicationCompliant,
+    DVASection10ApplicantIdentityMatches,
+    DVASection10ExpectedOtherPartyIdentity,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s10Application,s10CourtFacts,s10ComplainantEvidence]
+
+example : ¬ DVASection10VariationApplicationCompliant
+    { s10Application with writtenNoticeGivenToOtherParty := False } := by
+  simp [DVASection10VariationApplicationCompliant,
+    DVASection10ApplicantIdentityMatches,
+    DVASection10ExpectedOtherPartyIdentity,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s10Application,s10CourtFacts,s10ComplainantEvidence]
+
+example : ¬ DVASection10VariationApplicationCompliant
+    { s10Application with writtenNoticeGivenToCourt := False } := by
+  simp [DVASection10VariationApplicationCompliant,
+    DVASection10ApplicantIdentityMatches,
+    DVASection10ExpectedOtherPartyIdentity,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s10Application,s10CourtFacts,s10ComplainantEvidence]
+
+example : ¬ DVASection10VariationApplicationCompliant
+    { s10Application with applicationInPrescribedManner := False } := by
+  simp [DVASection10VariationApplicationCompliant,
+    DVASection10ApplicantIdentityMatches,
+    DVASection10ExpectedOtherPartyIdentity,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s10Application,s10CourtFacts,s10ComplainantEvidence]
+
+example : ¬ DVASection10VariationApplicationCompliant
+    { s10Application with otherPartyIdentity := 99 } := by
+  simp [DVASection10VariationApplicationCompliant,
+    DVASection10ApplicantIdentityMatches,
+    DVASection10ExpectedOtherPartyIdentity,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s10Application,s10CourtFacts,s10ComplainantEvidence]
+
+example : ¬ DVASection10VariationApplicationCompliant
+    { s10Application with courtIdentity := 99 } := by
+  simp [DVASection10VariationApplicationCompliant,
+    DVASection10ApplicantIdentityMatches,
+    DVASection10ExpectedOtherPartyIdentity,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s10Application,s10CourtFacts,s10ComplainantEvidence]
+
+example : ¬ DVASection10OppositionCompliant s10Application
+    { s10Opposition with applicationNoticeServedOnOtherParty := False } := by
+  simp [DVASection10OppositionCompliant,s10Application,s10Opposition]
+
+example : ¬ DVASection10OppositionCompliant s10Application
+    { s10Opposition with oppositionNoticeDate := 99 } := by
+  simp [DVASection10OppositionCompliant,s10Application,s10Opposition]
+
+example : ¬ DVASection10OppositionCompliant s10Application
+    { s10Opposition with opposingPartyIdentity := 99 } := by
+  simp [DVASection10OppositionCompliant,s10Application,s10Opposition]
+
+example : ¬ DVASection10OppositionCompliant s10Application
+    { s10Opposition with recipientApplicantIdentity := 99 } := by
+  simp [DVASection10OppositionCompliant,s10Application,s10Opposition]
+
+example : ¬ DVASection10OppositionCompliant s10Application
+    { s10Opposition with protectionOrderIdentity := 99 } := by
+  simp [DVASection10OppositionCompliant,s10Application,s10Opposition]
+
+example : ¬ DVASection10OppositionCompliant s10Application
+    { s10Opposition with courtIdentity := 99 } := by
+  simp [DVASection10OppositionCompliant,s10Application,s10Opposition]
+
+example : ¬ DVASection10OppositionCompliant s10Application
+    { s10Opposition with oppositionNoticeWritten := False } := by
+  simp [DVASection10OppositionCompliant,s10Application,s10Opposition]
+
+example : ¬ DVASection10OppositionCompliant s10Application
+    { s10Opposition with oppositionNoticeGivenToApplicant := False } := by
+  simp [DVASection10OppositionCompliant,s10Application,s10Opposition]
+
+example : ¬ DVASection10OppositionCompliant s10Application
+    { s10Opposition with oppositionNoticeGivenToCourt := False } := by
+  simp [DVASection10OppositionCompliant,s10Application,s10Opposition]
+
+example : ¬ DVASection10OppositionCompliant s10Application
+    { s10Opposition with oppositionGroundsAndFactsSpecified := False } := by
+  simp [DVASection10OppositionCompliant,s10Application,s10Opposition]
+
 private def s10ClerkFacts : DVASection1ClerkOfCourtFacts :=
   { personIdentity := 30
     role := .clerk
