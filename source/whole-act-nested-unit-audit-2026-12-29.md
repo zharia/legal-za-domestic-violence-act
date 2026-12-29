@@ -7,9 +7,13 @@
 
 ## 1. Audit result
 
-The live B1 locator ledger contains **682 distinct candidate rows**, not the 664 rows stated in its structural-totals paragraph. The 682 IDs are unique within the ledger. Of those rows, **355 are explicitly marked Unassessed** and **327 carry some other recorded disposition**. A non-Unassessed label is not, by itself, evidence of closure: several dispositions are provisional, scoped to a narrow source tranche, or expressly retain unresolved issues.
+The live repository contains three related but non-identical B1 inventory artefacts:
 
-This corrects the earlier arithmetic and makes the live ledger count reproducible. It does not establish that 682 is the exhaustive statutory-unit denominator.
+- The B1 locator ledger contains **682 distinct IDs** (its previous stated total of 664 was stale). Of these, **355 are explicitly marked Unassessed** and 327 carry another recorded label; those other labels are not automatically accepted legal dispositions.
+- The corrected B1 nested source-unit register contains **686 distinct IDs**. Its extraction summary records 589 labelled candidates, 52 definition-parent candidates, four parenthesised cross-reference fragments excluded, zero unclassified label shapes and zero repeated candidate statutory paths after contextual hierarchy rules. It also records contextual hierarchy treatment for s 6(3)(b), s 11(1)(a) and s 17(1), and source-unit hierarchy work for section 1 definitions.
+- The B1–B2 candidate ID join records **676 B1 rows processed**, 93/93 ActRule records linked to at least one candidate ID, and 458 distinct IDs attached to an ActRule. Its input count is not reconciled to the current 686-row nested register.
+
+The three sets use substantially different identifier namespaces: a direct comparison found only 22 IDs common to the 682-row locator ledger and 686-row nested register. The registers therefore cannot be treated as one inventory merely because they concern the same Act. The 682 locator count, 686 nested-register count and 676 crosswalk input count are three different metrics, not competing estimates of a single established statutory denominator.
 
 ## 2. Component count reconciliation
 
@@ -54,7 +58,7 @@ The 682 current rows reconcile as follows (including component-heading rows and 
 | Schedule | 14 |
 | **Total** | **682** |
 
-The count is a locator-ledger count, not a count of independently proved operative rules. It includes headings and source-line candidates; it is not safe to use as the completion denominator until hierarchy, omissions, source versions and amendment operations have been reconciled.
+The 682 count is a locator-ledger count, not a count of independently proved operative rules. It includes headings and source-line candidates. The separate 686-row nested register contains parent/child hierarchy work, but its identifiers and row set have not been reconciled with the locator ledger or the 676-row B1–B2 join. None of these counts is yet a safe completion denominator.
 
 ## 3. Source and hierarchy limitations
 
@@ -88,8 +92,9 @@ This audit does not resolve or overwrite U-083, U-096, the s 7(2)(a)(i)–(ii) c
 
 ## 6. Required work to close stage 1
 
-- Reconstruct the full hierarchy of every unit from the permitted Act and amendment texts, including unnumbered operative clauses, provisos, exceptions, subparagraphs, amendment instructions, savings/transitional provisions and Schedule operations.
-- Reconcile every hierarchy node against the B1 locator ledger; identify missing, duplicate, mis-parented and obsolete candidates.
+- Reconcile the 682-row locator ledger, 686-row corrected nested register and 676-row B1–B2 join using a canonical source-unit identifier crosswalk; explain the 22-ID intersection and every unmatched row.
+- Preserve the existing contextual parent/child work; verify each disputed or provisional hierarchy path against the permitted enacted text and amendment instructions.
+- Confirm complete treatment of unnumbered operative clauses, provisos, exceptions, subparagraphs, amendment instructions, savings/transitional provisions and Schedule operations; identify missing, duplicate, mis-parented and obsolete candidates.
 - Give every node a stable source-unit identifier and exact permitted source locator.
 - Record the relevant amending provision and version operation; leave effective intervals unresolved wherever the permitted texts do not establish them.
 - Map each node to its actual Lean/test/proof anchor or an explicit non-mechanisable/unresolved disposition.
