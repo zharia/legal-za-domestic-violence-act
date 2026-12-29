@@ -231,13 +231,14 @@ example : DVASection5BProviderRegisterChangeDutySatisfied
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection5BProviderRegisterChangeDutySatisfied
-    { providerFacts := s5bRegisterProviderFixture
+    { directorGeneralOffice := .communicationsAndDigitalTechnologies
+      providerFacts := s5bRegisterProviderFixture
       changedParticular := .electronicMailAddress
       broughtToDirectorGeneralAttention := True
       inPrescribedManner := True
       withoutUndueDelay := False } := by
   simp [DVASection5BProviderRegisterChangeDutySatisfied,
-    s5bRegisterProviderFixture,
+    dvaSection5BRegisterDirectorGeneralOffice, s5bRegisterProviderFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
@@ -252,10 +253,12 @@ example : DVASection5BProviderRegisterAvailabilityDutySatisfied
 
 example : ¬ DVASection5BProviderRegisterAvailabilityDutySatisfied
     { directorGeneralIdentity := 1
+      directorGeneralOffice := .communicationsAndDigitalTechnologies
       listAndSubsequentAmendmentsAvailableToAllCourts := False
       inPrescribedManner := True
       withoutUndueDelay := True } := by
-  simp [DVASection5BProviderRegisterAvailabilityDutySatisfied]
+  simp [DVASection5BProviderRegisterAvailabilityDutySatisfied,
+    dvaSection5BRegisterDirectorGeneralOffice]
 
 example : DVASection5BProviderRegisterEntryQualifies
     { providerFacts :=
@@ -456,5 +459,83 @@ example : ¬ DVASection5BProviderRegisterAvailabilityDutySatisfied
       withoutUndueDelay := True } := by
   simp [DVASection5BProviderRegisterAvailabilityDutySatisfied,
     dvaSection5BRegisterDirectorGeneralOffice]
+
+/-! Section 5B(10)(d): the court's discretionary refund direction after
+State payment under subsection (10)(c). -/
+
+structure DVASection5BStateCostRefundFacts where
+  stateWasOrderedToPayCosts : Prop
+  statePaymentOrderCourtIdentity : Nat
+  stateActuallyPaidCosts : Prop
+  refundDirectionIssued : Prop
+  refundDirectionCourtIdentity : Nat
+  refundingPartyIdentity : Option Nat
+
+def DVASection5BStateCostRefundDecisionCompliant
+    (f : DVASection5BStateCostRefundFacts) : Prop :=
+  f.stateWasOrderedToPayCosts ∧
+  (f.refundDirectionIssued →
+    (f.stateActuallyPaidCosts ∧
+      f.refundDirectionCourtIdentity = f.statePaymentOrderCourtIdentity ∧
+      f.refundingPartyIdentity.isSome))
+
+theorem dva_s5b10_d_refund_direction_requires_prior_state_payment_order
+    (f : DVASection5BStateCostRefundFacts)
+    (h : DVASection5BStateCostRefundDecisionCompliant f) :
+    f.stateWasOrderedToPayCosts := h.1
+
+theorem dva_s5b10_d_refund_direction_binds_paid_costs_same_court_and_party
+    (f : DVASection5BStateCostRefundFacts)
+    (h : DVASection5BStateCostRefundDecisionCompliant f)
+    (hRefund : f.refundDirectionIssued) :
+    f.stateActuallyPaidCosts ∧
+      f.refundDirectionCourtIdentity = f.statePaymentOrderCourtIdentity ∧
+      f.refundingPartyIdentity.isSome :=
+  h.2 hRefund
+
+example : DVASection5BStateCostRefundDecisionCompliant
+    { stateWasOrderedToPayCosts := True
+      statePaymentOrderCourtIdentity := 10
+      stateActuallyPaidCosts := False
+      refundDirectionIssued := False
+      refundDirectionCourtIdentity := 10
+      refundingPartyIdentity := none } := by
+  simp [DVASection5BStateCostRefundDecisionCompliant]
+
+example : DVASection5BStateCostRefundDecisionCompliant
+    { stateWasOrderedToPayCosts := True
+      statePaymentOrderCourtIdentity := 10
+      stateActuallyPaidCosts := True
+      refundDirectionIssued := True
+      refundDirectionCourtIdentity := 10
+      refundingPartyIdentity := some 20 } := by
+  simp [DVASection5BStateCostRefundDecisionCompliant]
+
+example : ¬ DVASection5BStateCostRefundDecisionCompliant
+    { stateWasOrderedToPayCosts := True
+      statePaymentOrderCourtIdentity := 10
+      stateActuallyPaidCosts := False
+      refundDirectionIssued := True
+      refundDirectionCourtIdentity := 10
+      refundingPartyIdentity := some 20 } := by
+  simp [DVASection5BStateCostRefundDecisionCompliant]
+
+example : ¬ DVASection5BStateCostRefundDecisionCompliant
+    { stateWasOrderedToPayCosts := True
+      statePaymentOrderCourtIdentity := 10
+      stateActuallyPaidCosts := True
+      refundDirectionIssued := True
+      refundDirectionCourtIdentity := 11
+      refundingPartyIdentity := some 20 } := by
+  simp [DVASection5BStateCostRefundDecisionCompliant]
+
+example : ¬ DVASection5BStateCostRefundDecisionCompliant
+    { stateWasOrderedToPayCosts := True
+      statePaymentOrderCourtIdentity := 10
+      stateActuallyPaidCosts := True
+      refundDirectionIssued := True
+      refundDirectionCourtIdentity := 10
+      refundingPartyIdentity := none } := by
+  simp [DVASection5BStateCostRefundDecisionCompliant]
 
 end DomesticViolenceAct
