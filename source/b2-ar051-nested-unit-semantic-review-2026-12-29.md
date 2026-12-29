@@ -37,3 +37,8 @@
 - `source/dva-section1-emergency-monetary-relief-2026-12-28.md`
 - `source/b1-b2-row-level-attachment-manifest-2026-12-29.md`
 - `source/b2-active-module-alignment-audit-2026-12-29.md`
+
+
+## Additional source/payment branch coverage — 29 December 2026
+
+Added a positive s 7(1)(c) regression for the section 5 protection-order source, complementing the existing section 6 positive case. Added separate positive s 7(3) regressions for rent-only and mortgage-only obligations, in addition to the existing both-kinds case. These examples establish that the two named payment kinds are alternatives and that either may be imposed without requiring the other. Code commit `00e2e70a0338d2e584b285a103fc09aed54cbc5a`; exact-head full CI [52614915186](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52614915186) is queued. Do not accept this test increment until all gates, including executable inventory, pass.
