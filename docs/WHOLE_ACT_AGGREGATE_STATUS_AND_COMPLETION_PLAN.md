@@ -3,8 +3,8 @@
 **Status date:** 29 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Working branch:** `main` only. No branches and no pull requests.  
-**Last completed exact-head CI-verified code head:** `a101fb9734a664b882f759fcc48335264831e80a`  
-**Exact-head full CI:** [run 52503444730](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52503444730) — completed successfully on the exact code head above. The run passed whitespace validation, proof-hole rejection, Lake resolution, the full Lean build and executable model inventory. Subsequent commits recorded in this report are documentation-only.  
+**Last completed exact-head CI-verified code head:** `a101fb9734a664b882f759fcc48335264831e80a` (historical baseline only).  
+**Current code head:** `c0b0dfb26e240a0804cfb7c36f87d82664884a4b`. The subsequent section 5C, sections 5–6 and capture-lifecycle repairs have not yet passed the full exact-head gate. The current repair history and CI outcomes are recorded in [Exact-Head Repair Gate](EXACT_HEAD_REPAIR_GATE_2026-12-29.md). The project remains incomplete.  
 **Controlling scope:** [DVA_SCOPE_MANDATE.md](DVA_SCOPE_MANDATE.md) and [AGENTS.md](../AGENTS.md).
 
 This document consolidates the whole-Act report and the execution plan. It is a controlling navigation and accountability record, not a declaration that the Act is complete. The itemised checklist remains the status authority; this report makes the aggregate state, order of work and completion conditions explicit in one place. The latest Stage 1 increments accept 720/720 source-path mappings; zero candidate statutory paths remain. The final eight structural units (Preamble heading, s 16 operative sentence, s 17 heading, Schedule heading and four nested Schedule/PHA labels) are accepted against the existing permitted Gazette records. The sole operative sentences in ss 14 and 16 are both now attached to their B2 ActRule rows. The B1–B2 output attachment manifest now enumerates all 693 nested-register IDs and their 460 attachments across 93 ActRule rows, and the historical 676-row generator/input membership is now reconstructed in `source/b1-b2-676-row-generator-input-manifest-2026-12-29.md` from the exact 686-row historical register snapshot. The provision/version register has been corrected to leave proclamation-dependent effective intervals unassigned; only s 19A's publication commencement is stated by the permitted Acts.
@@ -215,3 +215,15 @@ The 93-row B2 ActRule crosswalk has now been reconciled against the active `DVAA
 Exact-head full CI [52503444730](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52503444730) passed at code head `a101fb9734a664b882f759fcc48335264831e80a`: whitespace validation, proof-hole rejection, Lake dependency resolution, full Lean build and executable model inventory. The subsequent routing/documentation commits do not change Lean code.
 
 **This closes active-module declaration routing only.** It does not close per-nested-unit semantic comparison, exact source/version operation and retained-text review, proof/test coverage, reverse traceability, A1/A2, independent legal review or the remaining ordered completion stages. Stage 1 remains IN PROGRESS — NOT ACCEPTED.
+
+
+## 9. Stage 1 execution update — capture lifecycle repair, 29 December 2026
+
+The latest executable model inventory exposed active capture-lifecycle defects after earlier s 5C and s 5–6 proof repairs:
+
+- Section 5 interim-order capture now includes the required typed direct-complainant evidence, bound to the same complainant, respondent, domestic relationship and domestic-violence evidence as the order. The omitted structure field had caused Lean to insert a proof hole; that was a real defect, not merely a simplifier issue.
+- Section 6 hearing-evidence regressions now explicitly unfold the named complainant evidence and direct-complainant qualification. A subsequent CI run showed the complainant identity projection also needed explicit unfolding; that correction is committed.
+
+The latest code head is `c0b0dfb26e240a0804cfb7c36f87d82664884a4b`. Its exact-head workflow result is pending. The section 5 and section 6 changes are implementation repairs only; they do not close any Stage 1 semantic, source-proofing, traceability or independent-review acceptance criterion.
+
+Stage 1 remains open. The 720/720 source-path mapping and 93/93 declaration-level active-module routing remain structural/source-path milestones, not per-unit legal acceptance. The ordered completion plan in section 3 remains controlling and unchanged.
