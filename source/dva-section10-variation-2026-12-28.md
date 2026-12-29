@@ -44,3 +44,8 @@ Act 14 of 2021, s 16, GG 45824, printed p. 52; exact enacted operation is collat
 ## Section 10(2) application prerequisite correction — 30 December 2026
 
 The active `DVAActOnly/Section10Variation.lean` model now requires a s 10(1) application to have been made before a s 10(2) variation/set-aside order may be issued. The court's discretion remains intact: an application does not compel the court to issue an order. A theorem projects the prerequisite and a negative regression rejects an order with `applicationMade := False`. Exact-head full CI [52630567423](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52630567423) passed all gates, including executable inventory. This accepts the bounded s 10(2) application-prerequisite correction only; AR-064 remains open. The old proclamation-based version selector is quarantined and does not supply an active effective date.
+
+
+## Section 10 procedural regression completeness increment — 30 December 2026
+
+The active DVA-only model now has separate negative regressions across s 10(1)(a) application gateway, written notice, prescribed manner, s 6 order and party/court identity; s 10(1)(b) service, ten-day window, opposing-party/applicant/order/court identity, written form, both notice destinations and grounds/facts; s 10(2) each satisfaction finding and order/applicant identity; and s 10(3) notice to both parties and prescribed manner. A positive boundary preserves the court's discretion not to issue an order. Exact-head full CI [52631494392](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52631494392) is queued; do not accept until all gates pass.
