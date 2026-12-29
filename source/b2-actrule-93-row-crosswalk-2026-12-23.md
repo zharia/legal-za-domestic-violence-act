@@ -427,3 +427,8 @@ AR-035 now constrains the s 5B(8) register, provider-change and court-availabili
 ## AR-038 — s 5B(11)(b) affidavit-source correction — 29 December 2026
 
 The false-affidavit offence model was previously mislabelled and scoped to s 5B(2). It now enumerates the four affidavit sources expressly named by s 5B(11)(b): s 5B(1)(b), s 5B(3)(b), s 5B(6)(b) and s 5B(6)(c). Material falsity remains a separate element. The s 17(3) actor/penalty consumer fixture now uses the typed source. Four positive source examples and a negative non-material-falsity example passed exact-head full CI [52588319476](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52588319476). Other s 5B nested units and full source/version/reverse-traceability acceptance remain open.
+
+
+## AR-038 — s 5B(11)(c) order-source correction — 29 December 2026
+
+The s 5B(11)(c) failure-to-comply offence now explicitly enumerates both enacted order sources: initial order under s 5B(6)(a) and variation under s 5B(6)(d). The s 17(3) consumer fixture uses the typed source. Both positive branches and a complied-with negative case passed exact-head full CI [52589030560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52589030560). This closes the bounded source-typing gap only; remaining s 5B semantic/version and reverse-traceability work remains open.

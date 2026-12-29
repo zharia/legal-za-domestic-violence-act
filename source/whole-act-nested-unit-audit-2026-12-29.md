@@ -413,3 +413,8 @@ The s 5B(8) register functions are constrained to the expressly named Director-G
 ## 46. Section 5B(11)(b) affidavit-source correction — 29 December 2026
 
 The previous active false-affidavit predicate incorrectly referred to s 5B(2). The enacted s 5B(11)(b) enumerates four affidavit sources: s 5B(1)(b), s 5B(3)(b), s 5B(6)(b) and s 5B(6)(c). The model now uses a typed four-case source enumeration and separately requires a materially false statement. The s 17(3) offence composition fixture has been migrated to the typed source. Exact-head full CI [52588319476](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52588319476) passed at `c40fe1ab4c0edf52f5af13e3a72f1ede336d7854`. This is a bounded semantic correction; complete s 5B semantic/source-version review and Stage 1 remain open.
+
+
+## 47. Section 5B(11)(c) order-source correction — 29 December 2026
+
+The provider offence model now distinguishes the two order sources named in s 5B(11)(c): an original removal/disablement order under s 5B(6)(a), or a variation under s 5B(6)(d). This avoids silently narrowing the offence to the original order alone. The s 17(3) composition fixture was migrated. Positive initial-order and variation-order regressions and a negative complied-with-order regression passed exact-head full CI [52589030560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52589030560) at `db62b013a252d854a6df95a08516af145f79397f`. Full s 5B semantic/source-version review and Stage 1 remain open.

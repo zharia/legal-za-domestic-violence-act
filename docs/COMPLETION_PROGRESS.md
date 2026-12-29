@@ -11749,3 +11749,8 @@ The active s 5B(8) register model now constrains the relevant duties to Director
 ## 29 December 2026 — s 5B(11)(b) offence-source correction
 
 Corrected the false-affidavit offence source: the statute names affidavits under s 5B(1)(b), s 5B(3)(b), s 5B(6)(b) and s 5B(6)(c), not s 5B(2). The model now has a typed four-source enumeration and material-falsity condition, with corresponding s 17(3) fixture update. Exact-head full CI [52588319476](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52588319476) passed. The wider s 5B and whole-Act work remains open.
+
+
+## 29 December 2026 — s 5B(11)(c) variation-order source
+
+The s 5B(11)(c) offence now explicitly recognises both the initial s 5B(6)(a) removal order and a variation under s 5B(6)(d). Positive/negative regressions and the s 17(3) consumer fixture passed exact-head full CI [52589030560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52589030560). Wider s 5B and Stage 1 work remains open.

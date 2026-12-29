@@ -310,3 +310,8 @@ Corrected the named statutory actor for s 5B(8): Director-General: Communication
 ## 21. Section 5B(11)(b) offence-source correction — 29 December 2026
 
 Corrected a material statutory scope error: the false-affidavit offence was incorrectly tied to s 5B(2). The enacted offence covers materially false statements in affidavits under s 5B(1)(b), s 5B(3)(b), s 5B(6)(b) and s 5B(6)(c). The DVA-only model now enumerates these four exact sources, with positive coverage for each and a negative materiality case; the s 17(3) consumer fixture is updated. Exact-head full CI [52588319476](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52588319476) passed. This corrects one offence route only; full s 5B, B2, A1, reverse traceability and Stage 1 remain outstanding.
+
+
+## 22. Section 5B(11)(c) variation-order offence source — 29 December 2026
+
+The offence model now covers both original removal/disablement orders under s 5B(6)(a) and variations under s 5B(6)(d), as expressly stated in s 5B(11)(c). The s 17(3) consumer fixture was updated. Exact-head full CI [52589030560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52589030560) passed. This is a bounded correction; all other outstanding s 5B units and whole-Act stages remain.

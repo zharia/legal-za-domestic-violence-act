@@ -147,3 +147,8 @@ The s 5B(8) predicates now require the separately modelled office Director-Gener
 ## Section 5B(11)(b) false-affidavit source correction — 29 December 2026
 
 The prior predicate was incorrectly labelled as a false affidavit under s 5B(2), which is not an affidavit source and is not the scope of s 5B(11)(b). The enacted offence paragraph covers materially false statements in affidavits under s 5B(1)(b), s 5B(3)(b), s 5B(6)(b) or s 5B(6)(c). The active model now enumerates exactly those four sources, requires a materially false statement, and has positive examples for each source plus a false-statement negative. The s 17(3) consumer fixture was updated to the new typed source. Exact-head full CI [52588319476](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52588319476) passed at `c40fe1ab4c0edf52f5af13e3a72f1ede336d7854`, including full Lean build and executable model inventory. This closes the bounded offence-source correction; full s 5B and Stage 1 remain open.
+
+
+## Section 5B(11)(c) original/variation order-source correction — 29 December 2026
+
+The offence predicate now distinguishes the two order sources expressly covered by s 5B(11)(c): the original removal/disablement order under s 5B(6)(a), and a variation under s 5B(6)(d). The s 17(3) consumer fixture has been migrated to the typed source. Positive regressions cover both source routes; a negative regression rejects a complied-with variation order. Exact-head full CI [52589030560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52589030560) passed at `db62b013a252d854a6df95a08516af145f79397f`. The complete s 5B and Stage 1 audits remain open.
