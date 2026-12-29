@@ -11687,3 +11687,8 @@ Verification: run [52562799849](https://github.com/zharia/legal-za-domestic-viol
 ## 29 December 2026 — exact-head repair gate accepted
 
 The Section 12 temporal-model migration and dependent Section 4 application/capture fixtures are repaired without restoring unsupported commencement dates. Exact-head full CI [52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989) passed at code head `cfa406f7ceb2205de435bfd46cf2f384bc5235a2`, including the complete executable model inventory. The synchronised documentation head `89e8c01ff19943c8b63d0228601a5fc4d0a879e2` also passed full CI [52563730613](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563730613). The immediate technical repair gate is closed; no additional statutory stage is thereby closed. Whole-Act Stage 1 and Stages 2–11 remain open.
+
+
+## 29 December 2026 — section 13 commencement-source correction
+
+Corrected `source/section-13-exact-gazette-collation.md`: the substituted s 13(1) effective interval is now explicitly unresolved under the permitted Act-only source boundary. The former 14 April 2023 date, Proclamation R.117/2023 and general South African Government Act-history page are no longer listed as operative authorities. The text collation remains anchored to Act 116/1998 s 13 and Act 14/2021 s 19, GG 45824, printed folio 54. This corrects source/commencement discipline only; it does not close s 13 semantic coverage or Stage 1.

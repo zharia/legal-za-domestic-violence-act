@@ -8,7 +8,7 @@
 
 - Principal Act: Domestic Violence Act 116 of 1998, GG 19537, section 13.
 - Amendment: Domestic Violence Amendment Act 14 of 2021, GG 45824, section 19, printed folio 54.
-- Commencement: 14 April 2023, under Proclamation R.117 of 2023, GG 48419.
+- Effective interval: **unresolved under the permitted source boundary**. Act 14/2021 s 28(1) makes commencement proclamation-dependent; no proclamation is admitted or used to assign an effective date.
 - Operation: substitution of subsection 13(1) only. Subsection 13(2), requiring regulations to provide for State financial assistance with service fees for a complainant or respondent without means, is retained.
 
 ## Enacted replacement text
@@ -49,8 +49,6 @@ This is a provision-level collation of the substituted subsection, not a complet
 ## Authorities
 
 - Act 14 of 2021, GG 45824, s 19, printed p. 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=27
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
-- South African Government Act record: https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
 
 
 ## Section 13(1)(a) recipient identity link — 23 December 2026
@@ -59,3 +57,8 @@ This is a provision-level collation of the substituted subsection, not a complet
 
 
 **Section 13(1)(c) court-definition link — 23 December 2026:** an alternative-service order now requires the supported judicial finding and a court satisfying the section 1 “court” definition (`IsDvaCourt`). The qualification is conditional on an alternative order; the no-order boundary does not fabricate a court qualification requirement. Positive, wrong-decision-maker, unsupported-evidence, non-Magistrates' Court and no-order regressions passed exact-head CI [51422529786](https://github.com/zharia/legal-za-domestic-violence-act).
+
+
+## Commencement/source-boundary reconciliation — 29 December 2026
+
+The effective-date entry has been corrected. Act 14/2021 s 28(1) makes commencement proclamation-dependent, but a proclamation is outside the permitted source boundary and is not used to establish the effective interval of substituted s 13(1). The earlier R.117/2023 date and the general South African Government Act-history page are removed from the authority list and are not relied upon. The admitted operative text sources remain Act 116 of 1998, GG 19537, s 13, and Act 14 of 2021, GG 45824, s 19, printed folio 54. The subsection-level amendment collation remains accepted; A1/source-currency reconciliation, semantic/proof coverage for every nested unit, reverse traceability and independent legal review remain open.
