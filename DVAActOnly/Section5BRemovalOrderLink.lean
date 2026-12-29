@@ -101,12 +101,13 @@ theorem dva_s5b6_host_route_binds_same_provider_and_service
     hostFacts.hostingProviderIdentity = f.providerFacts.providerIdentity ∧
       hostFacts.hostingServiceIdentity =
         f.providerFacts.serviceFacts.serviceIdentity := by
+  rcases h with ⟨_,_,_,_,_,_,_,hUse⟩
   have hHost : DVASection5BHostQualifies
       f.communicationFacts.communicationIdentity
       f.providerFacts.providerIdentity
       f.providerFacts.serviceFacts.serviceIdentity
       hostFacts := by
-    simpa [DVASection5BRemovalOrderTargetQualifies,hRoute] using h
+    simpa [hRoute] using hUse
   exact ⟨hHost.2.1,hHost.2.2.1⟩
 
 private def s5b6CommunicationFixture :
