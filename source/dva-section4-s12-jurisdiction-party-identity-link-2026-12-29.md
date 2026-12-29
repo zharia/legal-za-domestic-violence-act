@@ -25,3 +25,8 @@ For s 4(3) representative applications, `DVASection4RepresentativeApplicationLod
 ## Verification
 
 Implementation commits: `ca48fef6cb7bca9ed7ca2c1cadc94a1cc86e6a91`, `1846b4f69fdd7ee8d0457f3bd9a85812f35a993e`, `ba94f87de5887d32e2295293bd1c3a22f0ad90a6`. Exact-head full CI is pending; no acceptance claim is made.
+
+
+## Verification correction history
+
+Runs [52430724980](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430724980), [52430738516](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430738516) and [52430750490](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430750490) exposed fixture-field placement, helper declaration order and conjunction projection errors. The helper was moved ahead of its consumers, the new fields were confined to the representative-lodgement structure, and the theorem projections were corrected in `33bfe750deaecd333b93daec842f9edddae6d90e`. Additional respondent-basis and cause-of-action boundary regressions were added in `7d8b2b5f03153a1f43c9a5d26ca00f5d4fd36594`. Exact-head CI for the corrected/broadened cases remains pending.
