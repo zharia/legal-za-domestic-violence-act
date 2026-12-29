@@ -20,6 +20,8 @@ The s 6 definition link binds the same order identity, requires s 6 context and 
 
 Section 8(1) is an explicit general-context consumer: the DVA-only warrant-authorisation facts now carry the definition facts, bind them to the same issued protection-order identity, require the definition to qualify outside s 6 context, and then apply the s 8 warrant-authorisation and conditional-suspension duties. Positive regressions exercise both s 5 interim and s 6 final orders; a negative regression rejects a substituted order identity.
 
+Section 6(5) is an explicit s 6-context consumer: the final-order service duty now requires a DVA-only section 6 protection-order definition link, which binds the same order identity and requires a final s 6 order. All six service fixtures carry that link; the s 6 definition predicate rejects an interim s 5 order in this context.
+
 The earlier DomesticViolence/ProtectionOrders.lean implementation is legacy mixed-scope code. The new link is DVA-only and is the one counted for this A5 closure.
 
 ## Boundaries
@@ -28,4 +30,4 @@ No real-world issuance, service, authenticity or legal effect is inferred from t
 
 ## Verification
 
-Integrated code head: e436df1dca76f493310b292a3404e62d2a0703a4. Exact-head full CI [52417502817](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52417502817) is queued. Not yet accepted.
+Integrated code head: 57ff1569e67686396c5308ec471d36a40b525157. Exact-head full CI [52417886500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52417886500) has passed the full Lean build and is running the executable model inventory. Not yet accepted.
