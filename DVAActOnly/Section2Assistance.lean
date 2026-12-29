@@ -17,8 +17,8 @@ structure DVASection2AssistanceFacts where
   complainantIdentity : Nat
   attendedSceneOfIncident : Prop
   sceneIncidentIdentity : Nat
-  asSoonThereafterAsReasonablyPossible : Prop
-  asSoonThereafterIncidentIdentity : Nat
+  assistanceRenderedAtSceneOrAsSoonThereafter : Prop
+  assistanceTimingIncidentIdentity : Nat
   incidentReportedToMember : Prop
   reportedIncidentIdentity : Nat
   assistanceRequiredByCircumstances : Prop
@@ -52,9 +52,7 @@ preserves the statutory “at the scene or as soon thereafter as is reasonably
 possible” requirement. -/
 def DVASection2AssistanceTrigger
     (f : DVASection2AssistanceFacts) : Prop :=
-  f.attendedSceneOfIncident ∨
-    f.asSoonThereafterAsReasonablyPossible ∨
-    f.incidentReportedToMember
+  f.attendedSceneOfIncident ∨ f.incidentReportedToMember
 
 /-- DVA s 2 compliance. Assistance, shelter and medical duties are conditional
 on what the circumstances require. Notice and explanation are each conditional
@@ -65,10 +63,10 @@ def DVASection2AssistanceCompliant
     (f : DVASection2AssistanceFacts) : Prop :=
   DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact ∧
   DVASection2AssistanceTrigger f ∧
+  f.assistanceRenderedAtSceneOrAsSoonThereafter ∧
+  f.assistanceTimingIncidentIdentity = f.incidentIdentity ∧
   (f.attendedSceneOfIncident →
     f.sceneIncidentIdentity = f.incidentIdentity) ∧
-  (f.asSoonThereafterAsReasonablyPossible →
-    f.asSoonThereafterIncidentIdentity = f.incidentIdentity) ∧
   (f.incidentReportedToMember →
     f.reportedIncidentIdentity = f.incidentIdentity) ∧
   (f.assistanceRequiredByCircumstances →
@@ -100,12 +98,18 @@ theorem dva_s2_assistance_requires_saps_member
     (h : DVASection2AssistanceCompliant f) :
     DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact := h.1
 
-theorem dva_s2_assistance_requires_statutory_scene_timing_or_report_trigger
+theorem dva_s2_assistance_requires_scene_attendance_or_report_trigger
     (f : DVASection2AssistanceFacts)
     (h : DVASection2AssistanceCompliant f) :
-    f.attendedSceneOfIncident ∨
-      f.asSoonThereafterAsReasonablyPossible ∨
-      f.incidentReportedToMember := h.2.1
+    f.attendedSceneOfIncident ∨ f.incidentReportedToMember := h.2.1
+
+theorem dva_s2_assistance_requires_statutory_response_timing_for_same_incident
+    (f : DVASection2AssistanceFacts)
+    (h : DVASection2AssistanceCompliant f) :
+    f.assistanceRenderedAtSceneOrAsSoonThereafter ∧
+      f.assistanceTimingIncidentIdentity = f.incidentIdentity := by
+  rcases h with ⟨_, _, hTiming, hTimingIncident, _, _, _, _, _, _, _, _⟩
+  exact ⟨hTiming, hTimingIncident⟩
 
 theorem dva_s2_assistance_is_not_excused_by_notice_impossibility
     (f : DVASection2AssistanceFacts)
@@ -116,7 +120,7 @@ theorem dva_s2_assistance_is_not_excused_by_notice_impossibility
     f.assistanceRendered ∧
       f.suitableShelterAssistanceRendered ∧
       f.medicalTreatmentArranged := by
-  rcases h with ⟨_, _, _, _, _, hAssistance, hShelter, hMedical, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, hAssistance, hShelter, hMedical, _, _⟩
   rcases hAssistance hAssistanceRequired with ⟨hRendered, _, _⟩
   exact ⟨hRendered, hShelter hShelterRequired, hMedical hMedicalRequired⟩
 
@@ -128,7 +132,7 @@ theorem dva_s2_notice_conditionally_requires_chosen_official_language
       f.noticeContainsPrescribedInformation ∧
       f.noticeLanguage = f.complainantChosenOfficialLanguage ∧
       f.noticeLanguageIsOfficial := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hNotice, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hNotice, _⟩
   rcases hNotice hPossible with ⟨hHanded, hContent, _, _, hLanguage, hOfficial⟩
   exact ⟨hHanded, hContent, hLanguage, hOfficial⟩
 
@@ -141,7 +145,7 @@ theorem dva_s2_explanation_conditionally_covers_remedies_and_complaint_right
       (f.criminalComplaintRightApplicable →
         f.criminalComplaintRightExplained) ∧
       f.explanationInPrescribedManner := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hExplanation⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hExplanation⟩
   rcases hExplanation hPossible with
     ⟨hContent, hRemedies, hCriminal, hManner, _, _⟩
   exact ⟨hContent, hRemedies, hCriminal, hManner⟩
@@ -152,7 +156,7 @@ theorem dva_s2_notice_binds_same_saps_member_and_complainant
     (hPossible : f.noticeReasonablyPossible) :
     f.noticeOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
       f.noticeRecipientIdentity = f.complainantIdentity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hNotice, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hNotice, _⟩
   rcases hNotice hPossible with ⟨_, _, hOfficer, hRecipient, _, _⟩
   exact ⟨hOfficer, hRecipient⟩
 
@@ -162,7 +166,7 @@ theorem dva_s2_explanation_binds_same_saps_member_and_complainant
     (hPossible : f.explanationReasonablyPossible) :
     f.explanationOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
       f.explanationRecipientIdentity = f.complainantIdentity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hExplanation⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hExplanation⟩
   rcases hExplanation hPossible with ⟨_, _, _, _, hOfficer, hRecipient⟩
   exact ⟨hOfficer, hRecipient⟩
 
@@ -173,16 +177,21 @@ theorem dva_s2_rejects_non_saps_actor
   intro h
   exact hNotSAPS h.1
 
-theorem dva_s2_rejects_no_scene_no_prompt_response_and_no_report
+theorem dva_s2_rejects_no_scene_attendance_and_no_report
     (f : DVASection2AssistanceFacts)
     (hNoScene : ¬ f.attendedSceneOfIncident)
-    (hNoThereafter : ¬ f.asSoonThereafterAsReasonablyPossible)
     (hNoReport : ¬ f.incidentReportedToMember) :
     ¬ DVASection2AssistanceCompliant f := by
   intro h
-  rcases h.2.1 with hScene | hThereafter | hReport
+  rcases h.2.1 with hScene | hReport
   · exact hNoScene hScene
-  · exact hNoThereafter hThereafter
   · exact hNoReport hReport
+
+theorem dva_s2_rejects_failure_to_assist_at_scene_or_reasonably_soon
+    (f : DVASection2AssistanceFacts)
+    (h : DVASection2AssistanceCompliant f)
+    (hNoTimelyAssistance : ¬ f.assistanceRenderedAtSceneOrAsSoonThereafter) :
+    False :=
+  hNoTimelyAssistance h.2.2.1
 
 end DomesticViolenceAct
