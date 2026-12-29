@@ -117,6 +117,7 @@ import DVAActOnly.Section3Section18BAssistanceLink
 import DVAActOnly.ResidualConduct
 import DVAActOnly.DomesticViolenceUmbrella
 import DVAActOnly.Complainant
+import DVAActOnly.Section12ComplainantLink
 import DVAActOnly.RespondentDomesticViolenceEvidenceLink
 import DVAActOnly.Weapon
 import DVAActOnly.AmendmentChronology
