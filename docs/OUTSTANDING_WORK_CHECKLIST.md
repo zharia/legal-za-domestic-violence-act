@@ -5399,3 +5399,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [ ] Confirm exact-head CI for the section 8(3) affidavit identity link after moving its negative regression behind the fixture at `2c74289a19a986dfd6d0e41d8d4e2fcd1d031a9a`.
+
+
+- [x] Verify s 8(3) same-complainant affidavit-filer identity join and negative substitution regression; exact-head full CI [52435855688](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435855688) passed.
