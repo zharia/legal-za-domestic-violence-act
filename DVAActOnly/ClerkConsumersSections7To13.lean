@@ -1,4 +1,5 @@
 import DVAActOnly.ClerkConsumersSections5And6
+import DomesticViolence.Definitions
 
 namespace DomesticViolenceAct
 
@@ -152,6 +153,8 @@ structure DVASection13ServiceActorFacts where
   route : DVASection13ServiceActorRoute
   actorIdentity : Nat
   clerkFacts : Option DVASection1ClerkOfCourtFacts
+  sheriffFacts : Option SheriffQualification
+  peaceOfficerFacts : Option PeaceOfficerQualification
 
 def DVASection13ServiceActorQualifies
     (f : DVASection13ServiceActorFacts) : Prop :=
@@ -161,8 +164,13 @@ def DVASection13ServiceActorQualifies
         f.clerkFacts = some clerkFacts ∧
         clerkFacts.personIdentity = f.actorIdentity ∧
         DVASection1ClerkOfCourtQualifies clerkFacts
-  | .sheriff => True
-  | .peaceOfficer => True
+  | .sheriff =>
+      ∃ sheriffFacts,
+        f.sheriffFacts = some sheriffFacts ∧ IsDvaSheriff sheriffFacts
+  | .peaceOfficer =>
+      ∃ peaceOfficerFacts,
+        f.peaceOfficerFacts = some peaceOfficerFacts ∧
+        IsDvaPeaceOfficer peaceOfficerFacts
 
 inductive DVASection13ServiceLocation
   | residence
@@ -332,7 +340,9 @@ example : DVASection13ServiceCompliant
     { serviceActorFacts :=
         { route := .clerk
           actorIdentity := 10
-          clerkFacts := some (clerk713Fixture 10) }
+          clerkFacts := some (clerk713Fixture 10)
+          sheriffFacts := none
+          peaceOfficerFacts := none }
       personAffectedIdentity := 20
       documentIdentity := 30
       serviceLocation := .study
@@ -345,7 +355,9 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
     { serviceActorFacts :=
         { route := .clerk
           actorIdentity := 11
-          clerkFacts := some (clerk713Fixture 11) }
+          clerkFacts := some (clerk713Fixture 11)
+          sheriffFacts := none
+          peaceOfficerFacts := none }
       complainantIdentity := 21
       respondentIdentity := 22
       complainantAndRespondentShareSameResidence := True
@@ -362,7 +374,9 @@ example : DVASection13SharedResidencePersonalServiceCompliant
     { serviceActorFacts :=
         { route := .clerk
           actorIdentity := 12
-          clerkFacts := some (clerk713Fixture 12) }
+          clerkFacts := some (clerk713Fixture 12)
+          sheriffFacts := none
+          peaceOfficerFacts := none }
       complainantIdentity := 21
       respondentIdentity := 22
       complainantAndRespondentShareSameResidence := True
@@ -378,7 +392,9 @@ example : DVASection13SharedResidencePersonalServiceCompliant
     { serviceActorFacts :=
         { route := .clerk
           actorIdentity := 13
-          clerkFacts := some (clerk713Fixture 13) }
+          clerkFacts := some (clerk713Fixture 13)
+          sheriffFacts := none
+          peaceOfficerFacts := none }
       complainantIdentity := 21
       respondentIdentity := 22
       complainantAndRespondentShareSameResidence := True
@@ -394,7 +410,9 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
     { serviceActorFacts :=
         { route := .clerk
           actorIdentity := 14
-          clerkFacts := some (clerk713Fixture 14) }
+          clerkFacts := some (clerk713Fixture 14)
+          sheriffFacts := none
+          peaceOfficerFacts := none }
       complainantIdentity := 21
       respondentIdentity := 22
       complainantAndRespondentShareSameResidence := True
@@ -405,5 +423,72 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
   simp [DVASection13SharedResidencePersonalServiceCompliant,
     DVASection13ServiceActorQualifies,clerk713Fixture,
     DVASection1ClerkOfCourtQualifies]
+
+example : DVASection13ServiceCompliant
+    { serviceActorFacts := {
+        route := .sheriff
+        actorIdentity := 31
+        clerkFacts := none
+        sheriffFacts := some {
+          appointedUnderSheriffsActSection2 := True
+          actingSheriffAppointedUnderSection5 := False }
+        peaceOfficerFacts := none }
+      personAffectedIdentity := 32
+      documentIdentity := 33
+      serviceLocation := .residence
+      serviceEffectedImmediately := True
+      serviceInPrescribedManner := True } := by
+  simp [DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
+    IsDvaSheriff]
+
+example : ¬ DVASection13ServiceCompliant
+    { serviceActorFacts := {
+        route := .sheriff
+        actorIdentity := 34
+        clerkFacts := none
+        sheriffFacts := some {
+          appointedUnderSheriffsActSection2 := False
+          actingSheriffAppointedUnderSection5 := False }
+        peaceOfficerFacts := none }
+      personAffectedIdentity := 35
+      documentIdentity := 36
+      serviceLocation := .residence
+      serviceEffectedImmediately := True
+      serviceInPrescribedManner := True } := by
+  simp [DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
+    IsDvaSheriff]
+
+example : DVASection13ServiceCompliant
+    { serviceActorFacts := {
+        route := .peaceOfficer
+        actorIdentity := 37
+        clerkFacts := none
+        sheriffFacts := none
+        peaceOfficerFacts := some {
+          qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := True } }
+      personAffectedIdentity := 38
+      documentIdentity := 39
+      serviceLocation := .residence
+      serviceEffectedImmediately := True
+      serviceInPrescribedManner := True } := by
+  simp [DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
+    IsDvaPeaceOfficer]
+
+example : ¬ DVASection13ServiceCompliant
+    { serviceActorFacts := {
+        route := .peaceOfficer
+        actorIdentity := 40
+        clerkFacts := none
+        sheriffFacts := none
+        peaceOfficerFacts := some {
+          qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := False } }
+      personAffectedIdentity := 41
+      documentIdentity := 42
+      serviceLocation := .residence
+      serviceEffectedImmediately := True
+      serviceInPrescribedManner := True } := by
+  simp [DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
+    IsDvaPeaceOfficer]
+
 
 end DomesticViolenceAct
