@@ -3,9 +3,8 @@
 **Status date:** 29 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Working branch:** `main` only. No branches and no pull requests.  
-**Last verified code head:** `c6e1c92eb45542515993f9f47e08aa7a65560f4a`  
-**Documentation-only update head:** `1085365adc31ca5c1acab348b3ced5cb1709c654`  
-**Exact-head full CI:** [run 52434440096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434440096) — completed successfully.  
+**Last exact-head CI-verified main head:** `682885a833447a392d5f9a673ef033c90920a046`  
+**Exact-head full CI:** [run 52436213766](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52436213766) — completed successfully. Subsequent stage-1 audit/documentation commits are pending exact-head CI.  
 **Controlling scope:** [DVA_SCOPE_MANDATE.md](DVA_SCOPE_MANDATE.md) and [AGENTS.md](../AGENTS.md).
 
 This document consolidates the whole-Act report and the execution plan. It is a controlling navigation and accountability record, not a declaration that the Act is complete. The itemised checklist remains the status authority; this report makes the aggregate state, order of work and completion conditions explicit in one place.
@@ -184,3 +183,12 @@ At `c6e1c92eb45542515993f9f47e08aa7a65560f4a`, exact-head full CI run [524344400
 ---
 
 **Controlling documents:** [Outstanding work checklist](OUTSTANDING_WORK_CHECKLIST.md) · [Source-to-Lean traceability](TRACEABILITY.md) · [Active execution handoff](ACTIVE_EXECUTION_HANDOFF.md) · [Scope mandate](DVA_SCOPE_MANDATE.md) · [Completion specification](COMPLETION_SPECIFICATION.md)
+
+
+## 7. Stage 1 execution update — 29 December 2026
+
+The current audit has reconciled the inventory artefacts sufficiently to identify the actual gap, but stage 1 remains open. The locator ledger has 682 distinct IDs (its previous 664 total was stale); the corrected nested register has 686 distinct IDs and records 589 labelled candidates, 52 definition-parent candidates, four cross-reference fragments excluded, zero unclassified label shapes and zero repeated candidate paths; the B1–B2 join reports 676 rows processed and 458 distinct candidate IDs attached to the 93 ActRule entries. The identifier namespaces substantially differ: only 22 IDs are common between the 682-row locator ledger and 686-row nested register. These are not interchangeable denominators.
+
+The existing contextual hierarchy work is retained, including the special nesting rules for s 6(3)(b), s 11(1)(a) and s 17(1). The remaining stage-1 work is a canonical identifier crosswalk and row-by-row reconciliation of unmatched, duplicated, mis-parented, obsolete and unnumbered units, followed by source/version/model/test disposition. The detailed audit is `source/whole-act-nested-unit-audit-2026-12-29.md`. No stage-1 acceptance or whole-Act completion is claimed.
+
+The last exact-head CI verified `682885a833447a392d5f9a673ef033c90920a046` (run 52436213766). The subsequent audit commits are documentation/source-register changes and require their own exact-head verification before acceptance.
