@@ -2810,3 +2810,10 @@ Corrective code head `881ca553ca16a0a7fe4ee9541a456629d22ef5ea` passed exact-hea
 ## Continuation update — 29 December 2026 (s 5B/s 5C legacy source-record quarantine)
 
 The historical s 5B/s 5C overview was corrected to withdraw its unsupported 14 April 2023 commencement assertion and to quarantine external consolidated-Act links, R.3281 tariff content, prescribed forms and other delegated/external references as historical material only. Under the controlling source boundary, Act 14/2021 s 28(1) is proclamation-dependent and no effective date is assigned because proclamations are excluded. This correction does not accept s 5B or s 5C semantic coverage. The source note is `source/sections-5b-5c-electronic-communications.md`; source-record commit `479f3228ad3cccd2d8e70eb7ebfb3e614d95100b`. Progress is recorded in `docs/COMPLETION_PROGRESS.md`. Exact-head CI for the latest documentation head is pending; do not accept this source-record correction until its exact-head full CI passes.
+
+
+## Continuation — 29 December 2026: s 5B(1)(b)(v) composition
+
+A Stage 1 integration audit identified that typed host/disclosure clues were checked independently of the actual six-category directed-particulars record. The new `DVAActOnly.Section5BParticularsHostDisclosureComposition` joins the two: the direction gateways must be equal, and the ordered textual clue list must equal the particulars record's s 5B(1)(b)(v) list. It is integrated into `DomesticViolenceActCore`.
+
+Commits: `695e8008878058a69b4026becf0f380c77c94874` and `427a4032cb395afbe86a8f1d05facaf3c5bd538b`. Source/progress detail: `source/dva-section5b-host-disclosure-consumer-links-2026-12-29.md`. Exact-head CI [52597075275](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52597075275) was running at the time of this handoff. Do not accept before full CI, including executable inventory, passes. Next inspect/add negative regressions for a detached clue list and mismatched direction gateway; then continue Stage 1 in order. No branches or pull requests.
