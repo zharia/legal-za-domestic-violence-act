@@ -60,13 +60,36 @@ structure DVASection5BProviderRegisterFacts where
   directorGeneralOffice : DVASection5BRegisterDirectorGeneralOffice
   listCompiledAndMaintained : Prop
   entries : List DVASection5BProviderRegisterEntryFacts
+  /-- The Act's own eligibility class: providers able to furnish the
+  information required under s 5B(1)(b). No external capability test is
+  imported. -/
+  providerCanProvideInformation :
+    DVASection1ElectronicCommunicationsServiceProviderFacts → Prop
 
 def DVASection5BProviderRegisterQualifies
     (f : DVASection5BProviderRegisterFacts) : Prop :=
   f.directorGeneralOffice = dvaSection5BRegisterDirectorGeneralOffice ∧
   f.listCompiledAndMaintained ∧
-  ∀ entry, entry ∈ f.entries →
-    DVASection5BProviderRegisterEntryQualifies entry
+  (∀ entry, entry ∈ f.entries →
+    DVASection5BProviderRegisterEntryQualifies entry ∧
+      (entry.canProvideInformationUnderSection5B1b ↔
+        f.providerCanProvideInformation entry.providerFacts)) ∧
+  (∀ providerFacts,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies providerFacts →
+    f.providerCanProvideInformation providerFacts →
+    ∃ entry, entry ∈ f.entries ∧
+      entry.providerFacts.providerIdentity = providerFacts.providerIdentity)
+
+
+theorem dva_s5b8_register_includes_every_eligible_provider
+    (f : DVASection5BProviderRegisterFacts)
+    (h : DVASection5BProviderRegisterQualifies f)
+    (providerFacts : DVASection1ElectronicCommunicationsServiceProviderFacts)
+    (hProvider : DVASection1ElectronicCommunicationsServiceProviderQualifies providerFacts)
+    (hAble : f.providerCanProvideInformation providerFacts) :
+    ∃ entry, entry ∈ f.entries ∧
+      entry.providerFacts.providerIdentity = providerFacts.providerIdentity :=
+  h.2.2.2.2 providerFacts hProvider hAble
 
 structure DVASection5BProviderRegisterChangeFacts where
   directorGeneralOffice : DVASection5BRegisterDirectorGeneralOffice
@@ -226,6 +249,51 @@ private def s5bRegisterProviderFixture :
         conveysElectronicCommunication := True
         overElectronicCommunicationNetwork := True
         isBroadcastingServiceUnderReferencedDefinition := False } }
+
+
+private def s5bRegisterEntryFixture : DVASection5BProviderRegisterEntryFacts :=
+  { providerFacts := s5bRegisterProviderFixture
+    canProvideInformationUnderSection5B1b := True
+    providerName := "Provider"
+    physicalAddress := "Physical address"
+    postalAddress := "Postal address"
+    electronicMailAddress := "provider@example.invalid"
+    telephoneNumber := "000"
+    facsimileNumber := "001"
+    responsiblePersons := [12] }
+
+private def s5bRegisterFactsFixture : DVASection5BProviderRegisterFacts :=
+  { directorGeneralIdentity := 1
+    directorGeneralOffice := .communicationsAndDigitalTechnologies
+    listCompiledAndMaintained := True
+    entries := [s5bRegisterEntryFixture]
+    providerCanProvideInformation := fun providerFacts =>
+      providerFacts.providerIdentity = 30 }
+
+example : DVASection5BProviderRegisterQualifies s5bRegisterFactsFixture := by
+  simp [DVASection5BProviderRegisterQualifies,s5bRegisterFactsFixture,
+    s5bRegisterEntryFixture,s5bRegisterProviderFixture,
+    dvaSection5BRegisterDirectorGeneralOffice,
+    DVASection5BProviderRegisterEntryQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+example : ¬ DVASection5BProviderRegisterQualifies
+    { directorGeneralIdentity := 1
+      directorGeneralOffice := .communicationsAndDigitalTechnologies
+      listCompiledAndMaintained := True
+      entries := []
+      providerCanProvideInformation := fun providerFacts =>
+        providerFacts.providerIdentity = 30 } := by
+  intro h
+  have hIncluded :=
+    dva_s5b8_register_includes_every_eligible_provider
+      _ h s5bRegisterProviderFixture
+      (by simp [s5bRegisterProviderFixture,
+        DVASection1ElectronicCommunicationsServiceProviderQualifies,
+        DVASection1ElectronicCommunicationsServiceQualifies])
+      (by simp [s5bRegisterProviderFixture])
+  simp at hIncluded
 
 example : DVASection5BProviderRegisterChangeDutySatisfied
     { directorGeneralOffice := .communicationsAndDigitalTechnologies
