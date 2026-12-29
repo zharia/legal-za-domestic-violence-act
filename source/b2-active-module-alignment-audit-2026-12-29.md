@@ -192,3 +192,8 @@ The shared-residence prohibition predicate now binds the respondent in direct co
 ### Section 7(1)(c)/(3) respondent identity and finance regressions accepted
 
 Exact-head full CI [52614025299](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52614025299) passed at `c871a49401d189f894ce812c7c60cb072a26794d`. The s 7(1)(c) direct-evidence respondent identity link and negative mismatch regression, child-in-care preservation, section 1 residence-definition consumer proof updates, and separate s 7(3) complainant-finances negative regression are accepted as bounded increments. The full nested-unit semantic/source/version and reverse-traceability review remains open.
+
+
+### AR-051 source/payment branch coverage accepted
+
+Added a positive section 5 protection-order route for s 7(1)(c), complementing the existing section 6 case, and separate positive s 7(3) rent-only and mortgage-only routes, complementing the combined case. Exact-head full CI [52614915186](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52614915186) passed at code head `00e2e70a0338d2e584b285a103fc09aed54cbc5a`. The focused nested-unit review is `source/b2-ar051-nested-unit-semantic-review-2026-12-29.md`. This closes the named regression coverage gap only; AR-051's full nested-unit source/version/semantic/reverse-traceability review remains open.
