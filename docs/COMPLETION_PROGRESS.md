@@ -11332,3 +11332,10 @@ The first identity-refinement run exposed one under-18 negative fixture that sti
 ### Section 4(4) same-child identity model — ACCEPTED
 
 Exact-head full CI [52426396908](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52426396908) passed at code head `8e1dd01b36cc850a2aaa75b251a1a27ab8a8eef6`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The representative route requires `applicationMadeOnBehalfOfChildIdentity = some childIdentity`; the negative regression rejects a mismatched child reference. The s 4(4) route remains independent of s 4(3)'s applicant and consent restrictions. Accepted.
+
+
+## 29 December 2026 — section 4(2) representative recipient identity audit (verification pending)
+
+Source-first review found that the existing subsection 3 applicant branch of the s 4(2) clerk-information link preserved the underlying complainant identity but did not prove that the recipient was the actual applicant on a qualifying s 4(3) application. Added `DVASection4ClerkInformationRepresentativeApplicationLinked` to `DVAActOnly/Section4Applications.lean`. It joins the actual s 4(3) application, applicant identity, complainant identity, DVA complainant/primary-person identity and s 4(2) recipient role. Positive and negative regressions cover the valid representative recipient, applicant-identity substitution and complainant-identity substitution. The s 4(3) applicant qualification and consent exceptions are reused without alteration; the representative remains distinct from the complainant.
+
+Source: `source/dva-section4-2-representative-recipient-identity-link-2026-12-29.md`. Implementation commit: `629c2794575f816daa9a46db096fbf51f70cc851`. Exact-head full CI is not yet confirmed; **pending acceptance**. No branches or pull requests were created.
