@@ -1,6 +1,6 @@
 # B1 source-register reconciliation crosswalk — 29 December 2026
 
-**Status:** structural reconciliation complete; candidate statutory IDs generated; **not Stage 1 legal/source acceptance**.  
+**Status:** structural reconciliation complete; 27/720 mappings have bounded primary-source path acceptance; remaining 693 mappings are candidates; **not Stage 1 legal/source acceptance**.  
 **Branch:** `main` only.  
 **Inputs:** the 720-row locator ledger, 693-row nested register and separate 27-row Preamble/Schedule register, all read from `main`.
 
@@ -30,13 +30,13 @@ A one-to-one destination constraint is enforced separately within each register.
 | Unmatched locator rows | 0 |
 | Destination collisions | 0 |
 | Proposed canonical statutory IDs | 720 |
+| Primary-source path accepted | 27 |
+| Awaiting primary-source path verification | 693 |
 | Canonical-ID collisions | 0 |
 
 ## Proposed canonical statutory identifier scheme
 
-Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**.
-
-These identifiers are stable candidates for traceability, not yet final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
+Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings listed in the bounded acceptance section below have been accepted as source-path-verified canonical units. The remaining 693 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
 
 ## Candidate crosswalk
 
