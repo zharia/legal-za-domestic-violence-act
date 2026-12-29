@@ -11346,3 +11346,8 @@ Source: `source/dva-section4-2-representative-recipient-identity-link-2026-12-29
 The section 4 lifecycle audit found that the existing s 4(1)(b) composite accepted only the personal complainant-applicant facts, so the distinct s 4(3) representative route could not flow through the same lodgement/jurisdiction gateway. Added `DVASection4RepresentativeApplicationLodgementLinked` in `DVAActOnly/Section4Applications.lean`. It joins the qualifying s 4(3) applicant and same complainant to all three s 4(1)(b) lodgement routes, s 12 jurisdiction, application date, court identity and route-specific destination. Positive electronic-lodgement and negative application/court identity regressions are included. The existing direct route remains unchanged.
 
 Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`. Implementation commit: `eff11e5fc09a0925834e57cdfbd315dd9ee89f79`. Exact-head CI pending. The s 4(7)(a) capture and s 4(7)(b) submission models still require the representative-route interface; this is not end-to-end closure.
+
+
+### Section 4(2) representative-recipient proof correction — 29 December 2026
+
+Run [52429853214](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52429853214) passed whitespace, proof-hole, Lake and full build stages, then failed the executable model inventory on an over-deep conjunction projection in the new representative identity theorem. Corrected the projections at `34baef52d9224702835749b8dc4194416a7bfd07`. Exact-head CI for the correction is pending; no acceptance claim is made.
