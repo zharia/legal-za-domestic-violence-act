@@ -100,3 +100,15 @@ The CPA target is paragraph (q), not (g). The existing Gazette page-image audit 
 - Domestic Violence Amendment Act 14 of 2021, s 27 and Schedule, GG 45824, printed folios 64 and 66: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Original DVA s 20, Act 116 of 1998, GG 19537, printed folio 20: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Existing Gazette image audit: `source/act14-2021-s20-schedule-audit.md`.
+
+## Active DVA-only implementation reconciliation — 29 December 2026
+
+The active Lake targets are `DVAActOnly` and `DomesticViolenceActCore` (`lakefile.lean`). The legacy `DomesticViolence` aggregate is excluded from the Act-only build. Earlier references to legacy Schedule declarations therefore did not establish active-build coverage. The active `DVAActOnly.Schedule` module has now been extended with five provision-level DVA Schedule interfaces, imported by `DomesticViolenceActCore`:
+
+- CPA s 40(1)(q): same suspected person and act, reasonable suspicion, DVA s 1 act and offence-under-law condition.
+- FCA Schedule 2 item 7(e): DVA/PHA crime-or-offence class only. FCA conviction, s 103(1) exclusion and enquiry procedure remain external conditions and are deliberately not formalised as part of the DVA-only project.
+- PHA s 1(2): same-person identity binding for the DVA-eligible applicant and PHA applicant.
+- PHA s 10(5)(a): literal disjunctive proviso, both protected refusal outcomes, and competence only for the condition/other-order limb.
+- SCA s 47(1): DVA summons/notice-of-motion exception and role-specific consent for civil subpoenas, with no DVA-application waiver of subpoena consent.
+
+The module contains positive, negative and boundary theorems for these interfaces. The active core exposes the five-target inventory theorem. Exact-head full CI [52486463029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52486463029) passed, including the executable model inventory. This closes the active-code implementation gap for the five DVA Schedule contributions; it does not close the B2 element-by-element semantic acceptance or independent legal review. The FCA target Act is not formalised generally.
