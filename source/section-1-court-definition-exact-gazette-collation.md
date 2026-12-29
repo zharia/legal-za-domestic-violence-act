@@ -11,18 +11,16 @@
 - Original Act 116 of 1998, GG 19537, printed p. 4 (s 1(iv)); original Gazette page image and parsed Gazette text checked.
 - Act 31 of 2008, GG 31579, Schedule 1, Act 116 of 1998 row, item 1, printed p. 5; enacted substitution and omission markup checked.
 - Act 14 of 2021, GG 45824, s 2, printed p. 6; the Gazette's amendment legend and enacted substitution text checked. The original and 2021 s 1 page-image inspections are recorded in the A1 page-image register and section 1 source collation.
-- Commencement: original Act effective 15 December 1999; Act 31 DVA s 1 substitution effective 9 August 2010 under Proclamation R.41; Act 14 s 2 effective 14 April 2023 under Proclamation R.117.
+- Commencement: unresolved under the permitted-source boundary for the original Act and both amending provisions; Act 116 s 22, Act 31 s 11(1) and Act 14 s 28(1) require proclamations.
 
 Primary-source URLs:
 - Original Act: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Act 31/2008: https://www.gov.za/sites/default/files/gcis_document/201409/315791201.pdf
 - Act 14/2021: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.41: https://www.gov.za/sites/default/files/gcis_document/201409/3344841.pdf
-- Proclamation R.117: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
 
 ## 2. Exact enacted wording by interval
 
-### Version 1 — original Act, 15 December 1999 to 8 August 2010
+### Version 1 — original Act text
 
 Original Act 116 of 1998, s 1(iv), GG 19537, printed p. 4:
 
@@ -32,7 +30,7 @@ This original definition has two express alternatives:
 1. any court contemplated in the Magistrates’ Courts Act; and
 2. any family court established in terms of an Act of Parliament.
 
-### Version 2 — Act 31 of 2008 substitution, 9 August 2010 to 13 April 2023
+### Version 2 — Act 31 of 2008 substituted text
 
 Act 31 of 2008, Schedule 1 item 1, substitutes the definition with:
 
@@ -44,7 +42,7 @@ The amendment has two textual operations within the replacement:
 
 The enacted operation is not a mere editorial clarification. It narrows the DVA definition to a magistrate’s court for a district and removes the express family-court alternative.
 
-### Version 3 — Act 14 of 2021 whole-section substitution, effective 14 April 2023
+### Version 3 — Act 14 of 2021 whole-section substitution
 
 Act 14 of 2021, s 2, GG 45824, printed p. 6, provides the current definition with its amendment markup:
 
