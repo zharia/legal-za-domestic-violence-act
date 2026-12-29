@@ -24,6 +24,7 @@ import DVAActOnly.Court
 import DVAActOnly.DirectorGeneral
 import DVAActOnly.CareGiver
 import DVAActOnly.Offences
+import DVAActOnly.Schedule
 import DVAActOnly.ReportingProtection
 import DVAActOnly.Section18ADirectives
 import DVAActOnly.Section18BDirectives
@@ -2393,5 +2394,19 @@ theorem act_only_core_s6_final_order_uses_contextual_protection_order_definition
     f.definitionFacts.orderIdentity = f.protectionOrderIdentity ∧
       f.definitionFacts.issueSource = .section6Final :=
   dva_s6_protection_order_definition_binds_same_final_order f h
+
+
+/-- DVA s 20 gives operative effect to each Schedule row only to the
+extent stated in that row's third-column amendment instruction. The
+external target enactments remain opaque; this projection certifies the
+DVA-side schedule membership and exact instruction binding. -/
+theorem act_only_core_s20_schedule_entry_uses_exact_third_column_instruction
+    (f : DVASection20ScheduleIncorporationFacts)
+    (h : DVASection20ScheduleEntryIncorporated f) :
+    f.entry ∈ dvaScheduleEntries ∧
+      f.thirdColumnInstruction = f.entry.amendmentInstruction ∧
+      f.thirdColumnInstruction ≠ "" :=
+  h
+
 
 end DomesticViolenceAct
