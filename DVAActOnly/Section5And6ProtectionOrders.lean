@@ -1662,6 +1662,8 @@ example : DVASection6FinalOrderServiceDutySatisfied
       serviceInPrescribedManner := True } := by
   simp [DVASection6FinalOrderServiceDutySatisfied,
     DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
     DVASection1ClerkOfCourtQualifies]
 
 example : ¬ DVASection6FinalOrderServiceDutySatisfied
