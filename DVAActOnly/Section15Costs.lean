@@ -29,10 +29,10 @@ interval remains unresolved under the binding source mandate. -/
 def DVASection15DiscretionaryCostsOrderQualifies
     (f : DVASection15DiscretionaryCostsFacts) : Prop :=
   f.courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably ∧
-  f.courtOrdersCostsAgainstParty ∧
-  f.costOrderAgainstPartyIdentity = f.partyIdentity ∧
-  (f.textVersion = .originalAct116 ∨
-    f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant)
+  (f.courtOrdersCostsAgainstParty ∧
+    (f.costOrderAgainstPartyIdentity = f.partyIdentity ∧
+      (f.textVersion = .originalAct116 ∨
+        f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant)))
 
 theorem dva_s15_1_discretionary_costs_requires_stated_conduct_satisfaction
     (f : DVASection15DiscretionaryCostsFacts)
@@ -45,7 +45,8 @@ theorem dva_s15_1_current_version_requires_regard_to_relevant_party_conduct
     (h : DVASection15DiscretionaryCostsOrderQualifies f)
     (hCurrent : f.textVersion = .substitutedByAct14Of2021) :
     f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := by
-  rcases h.2.2 with hOriginal | hCurrentRegard
+  rcases h with ⟨_hConduct, ⟨_hOrder, ⟨_hIdentity, hVersion⟩⟩⟩
+  rcases hVersion with hOriginal | hCurrentRegard
   · rw [hOriginal] at hCurrent
     cases hCurrent
   · exact hCurrentRegard
