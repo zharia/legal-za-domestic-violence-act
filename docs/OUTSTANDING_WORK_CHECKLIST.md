@@ -4928,3 +4928,15 @@ Source: `source/dva-section1-spiritual-abuse-operative-consumer-2026-12-29.md`.
 - [ ] Continue remaining A5 definition classes and source/version/effective-interval reconciliation.
 
 Source: source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md.
+
+
+## A5 — elder abuse operative consumer (29 December 2026)
+
+- [x] Preserve Older Persons Act s 30(2) as an opaque external qualification.
+- [x] Require the DVA domestic relationship for the same complainant/respondent.
+- [x] Bind the older person to the complainant and actor to respondent.
+- [x] Exercise elder abuse through the s 5(2) interim-order gateway.
+- [x] Add negative older-person identity mismatch regression.
+- [ ] Confirm exact-head full CI for `6a330fa6c938d22f8aa9764a8012b4418f36ed38` (run 52413570128 running).
+
+Source: `source/dva-section1-elder-abuse-operative-consumer-2026-12-29.md`.
