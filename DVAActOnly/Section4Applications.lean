@@ -1709,7 +1709,9 @@ example :
       { section4RepresentativeLodgementFixture with
         jurisdictionFacts :=
           { section4RepresentativeLodgementFixture.jurisdictionFacts with
-            textVersion := .originalAct116 } } := by
+            textVersion := .originalAct116
+            connectingBasisMatchesCourtArea := fun basis =>
+              basis = .complainantStudy } } := by
   apply dva_s4_1_b_representative_rejects_basis_not_allowed_by_text_version
   change ¬ False
   intro hImpossible
