@@ -102,6 +102,8 @@ Complete the source-first audit for all 52 candidate section 1 definition terms.
 
 ### 3 — Section 4 closure
 
+**New Stage 1 finding / Stage 3 correction (29 December 2026):** the independent s 4(4) child-route predicate had not identified or qualified the destination court. The active facts now include the current DVA-defined court and bind its identity to the application destination; the child and representative routes remain independent of s 4(3) eligibility/consent and parental consent/assistance. Positive/negative fixtures cover both routes, under-18 boundary, applicant/child identity, representative child-reference identity, non-qualifying court and destination-court mismatch. Exact-head full CI at code head `1a79ac844a7fb1ee2dea2b1fd041202956bb0bc9` is pending; this is not accepted until the executable inventory passes.
+
 Complete the independent s 4(4) child-route boundary review and every remaining s 4 subsection/version disposition. Confirm identity links across applicant, complainant, child, respondent, court, jurisdiction, clerk, record, service and submission where the enacted text requires them. Do not add consent or assistance requirements not stated in the relevant route.
 
 **Acceptance:** each s 4 nested unit source-linked, every route's statutory conditions and exceptions tested, and exact-head CI passed.
