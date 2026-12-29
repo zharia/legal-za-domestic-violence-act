@@ -143,6 +143,10 @@ theorem act_only_core_subsection_inventory :
 theorem act_only_core_schedule_inventory :
     dvaScheduleEntries.length = 4 := dva_schedule_has_four_entries
 
+theorem act_only_core_schedule_has_five_provision_level_targets :
+    dvaScheduleProvisionTargets.length = 5 :=
+  dva_schedule_has_five_provision_level_targets
+
 theorem act_only_core_amendment_map_inventory :
     dva2021AmendmentMap.length = 26 := dva2021_amendment_map_has_26_amending_sections
 
