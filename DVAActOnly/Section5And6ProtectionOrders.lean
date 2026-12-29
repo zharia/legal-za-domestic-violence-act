@@ -197,6 +197,7 @@ def DVASection6FinalProtectionOrderDutyApplies
       f.properServiceEffected ∧
       f.previousEvidenceUnderSection5_1Considered ∧
       f.furtherAffidavitsOrOralEvidenceAsDirectedConsidered ∧
+      f.hearingCompleted ∧
       f.courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred
   | .respondentAppearsAndOpposes =>
       f.previousEvidenceUnderSection5_1Considered ∧
@@ -235,6 +236,24 @@ theorem dva_s6_1_a_absent_respondent_route_requires_proper_service_and_prima_fac
     f.properServiceEffected ∧
       f.applicationContainsPrimaFacieEvidenceOfDomesticViolence := by
   simpa [DVASection6FinalProtectionOrderDutyApplies,hRoute] using h.2.2.2
+
+theorem dva_s6_1A_absent_respondent_route_requires_hearing
+    (f : DVASection6FinalProtectionOrderFacts)
+    (h : DVASection6FinalProtectionOrderDutyApplies f)
+    (hRoute : f.route = .respondentAbsentAfterSection5_4) :
+    f.hearingCompleted := by
+  simp [DVASection6FinalProtectionOrderDutyApplies, hRoute] at h
+  rcases h with ⟨_, _, _, _, _, _, hHearing, _⟩
+  exact hHearing
+
+theorem dva_s6_1A_rejects_absent_respondent_route_without_hearing
+    (f : DVASection6FinalProtectionOrderFacts)
+    (hRoute : f.route = .respondentAbsentAfterSection5_4)
+    (hNoHearing : ¬ f.hearingCompleted) :
+    ¬ DVASection6FinalProtectionOrderDutyApplies f := by
+  intro hDuty
+  exact hNoHearing
+    (dva_s6_1A_absent_respondent_route_requires_hearing f hDuty hRoute)
 
 theorem dva_s6_1_a_absent_respondent_after_section5_4_requires_balance_of_probabilities
     (f : DVASection6FinalProtectionOrderFacts)
