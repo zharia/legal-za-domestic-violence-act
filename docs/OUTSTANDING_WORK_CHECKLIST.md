@@ -5351,3 +5351,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [x] A5 third-party actor: source-first operative consumer inventory, same respondent/complainant attribution, s 1(2)(a) remedy and s 1(2)(b) concurrent s 4 application composition; exact-head CI [52158046272](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52158046272) passed. PHA merits remain external; A5 remains open.
+
+
+- [ ] Confirm exact-head CI after adding sheriff evidence/person identity equality in ss 5/6 and 13: `ad200d973d82ed18a215e77ed519349490437759`.
