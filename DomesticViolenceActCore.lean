@@ -504,7 +504,7 @@ theorem act_only_core_s5b8_provider_register_requires_qualified_entries
     (h : DVASection5BProviderRegisterQualifies f) :
     ∀ entry, entry ∈ f.entries →
       DVASection5BProviderRegisterEntryQualifies entry :=
-  h.2
+  h.2.2
 
 theorem act_only_core_s5b9_tariff_prescription_requires_all_categories
     (f : DVASection5BTariffPrescriptionFacts)
@@ -525,6 +525,15 @@ theorem act_only_core_s5b10_state_payment_order_requires_section15_and_resources
     (hState : f.stateDirectedToPayCosts) :
     f.subjectToSection15 ∧ f.withinAvailableResources :=
   dva_s5b10_c_state_payment_is_subject_to_section15_and_resources f h hState
+
+theorem act_only_core_s5b10d_refund_direction_requires_same_court_and_identified_party
+    (f : DVASection5BStateCostRefundFacts)
+    (h : DVASection5BStateCostRefundDecisionCompliant f)
+    (hRefund : f.refundDirectionIssued) :
+    f.stateActuallyPaidCosts ∧
+      f.refundDirectionCourtIdentity = f.statePaymentOrderCourtIdentity ∧
+      f.refundingPartyIdentity.isSome :=
+  dva_s5b10_d_refund_direction_binds_paid_costs_same_court_and_party f h hRefund
 
 theorem act_only_core_s5b10_complainant_cost_liability_requires_all_categories
     (f : DVASection5BCostLiabilityFacts)
