@@ -1713,9 +1713,7 @@ example :
             connectingBasisMatchesCourtArea := fun basis =>
               basis = .complainantStudy } } := by
   apply dva_s4_1_b_representative_rejects_basis_not_allowed_by_text_version
-  change ¬ False
-  intro hImpossible
-  exact hImpossible
+  simp [DVASection12BasisAllowed]
 
 example : DVASection4RepresentativeApplicationLodgementLinked
     section4RepresentativeLodgementFixture := by
