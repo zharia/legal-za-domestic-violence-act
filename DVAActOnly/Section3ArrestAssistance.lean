@@ -115,6 +115,16 @@ theorem dva_s3_2_must_arrest_requires_violence_element
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hViolence, _⟩
   exact hViolence
 
+theorem dva_s3_2_binds_belief_to_same_officer_respondent_act_and_complainant
+    (f : DVASection3ArrestFacts)
+    (h : DVASection3MustArrestWithoutWarrant f) :
+    f.beliefAssessmentOfficerIdentity = f.peaceOfficerFacts.personIdentity ∧
+      f.beliefAssessmentSubjectIdentity = f.respondentIdentity ∧
+      f.beliefAssessmentActIdentity = f.suspectedActIdentity ∧
+      f.violenceAssessmentComplainantIdentity = f.complainantIdentity := by
+  rcases h with ⟨_, _, _, _, _, hOfficer, hRespondent, hAct, _, _, _, hComplainant⟩
+  exact ⟨hOfficer, hRespondent, hAct, hComplainant⟩
+
 theorem dva_s3_2_rejects_absent_violence_element
     (f : DVASection3ArrestFacts)
     (hNoViolence : ¬ f.actContainsElementOfViolenceAgainstComplainant) :
@@ -187,6 +197,16 @@ theorem dva_s3_3_requires_non_saps_peace_officer
     ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact := by
   rcases h with ⟨_, _, _, _, hNotSAPS, _, _, _⟩
   exact hNotSAPS
+
+theorem dva_s3_3_binds_assistance_to_same_incident_and_non_saps_actor
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f) :
+    f.assistanceIncidentIdentity = f.arrestFacts.incidentIdentity ∧
+      f.memberOfSAPSFact.personIdentity =
+        f.arrestFacts.peaceOfficerFacts.personIdentity ∧
+      ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact := by
+  rcases h with ⟨_, _, hIncident, hActor, hNotSAPS, _, _, _⟩
+  exact ⟨hIncident, hActor, hNotSAPS⟩
 
 theorem dva_s3_3_medical_arrangements_when_necessary
     (f : DVASection3AssistanceFacts)
