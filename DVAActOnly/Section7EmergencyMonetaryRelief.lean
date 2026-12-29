@@ -124,6 +124,18 @@ theorem dva_s7_4_order_power_requires_both_parties_financial_needs_and_resources
   rcases h with ⟨_, _, relief, _, _, _, _, _, _, hNeeds⟩
   exact hNeeds
 
+private def s7DistrictCourtFacts (identity : Nat) : DVASection1CourtFacts :=
+  { courtIdentity := identity
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+private def s7FamilyCourtFacts (identity : Nat) : DVASection1CourtFacts :=
+  { courtIdentity := identity
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := True
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
+
 private def s7CompensationFixture (complainant : Nat) :
     DVASection1EmergencyMonetaryRelief :=
   .compensation
@@ -150,10 +162,7 @@ example : DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 1
       respondentIdentity := 2
       courtIdentity := 900
-      courtFacts := { courtIdentity := 900
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := s7DistrictCourtFacts 900
       relief := some (s7CompensationFixture 1)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       financialNeedsComplainantIdentity := 1
@@ -414,10 +423,7 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 71
       respondentIdentity := 72
       courtIdentity := 900
-      courtFacts := { courtIdentity := 900
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := True
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
+      courtFacts := s7FamilyCourtFacts 900
       relief := some (s7CompensationFixture 71)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
       financialNeedsComplainantIdentity := 71
