@@ -254,6 +254,7 @@ example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies,
+    DVASection1PhysicalAbuseQualifies,
     respondentLinkThirdPartyRespondent,respondentLinkThirdParty,respondentLinkNoRelationshipEvidence,
     respondentLinkRelationship,respondentLinkCoerciveBehaviour]
 
