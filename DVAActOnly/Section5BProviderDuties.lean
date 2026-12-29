@@ -657,4 +657,81 @@ theorem dva_s5b_3_provider_application_binds_same_served_direction_and_provider
         f.serviceFacts.providerFacts.providerIdentity :=
   ⟨h.2.2.1, h.2.2.2⟩
 
+
+/-! ## Sections 5B(3)–(4) — extension/cancellation outcome linked to response duty -/
+
+/-- A granted cancellation removes the response duty; if cancellation is not
+granted, the provider remains subject to the ordinary/validly extended
+response deadline. -/
+def DVASection5BResponseOrCancellationSatisfied
+    (f : DVASection5BResponseFacts) : Prop :=
+  f.directionCancelled ∨ DVASection5BResponseDeadlineSatisfied f
+
+structure DVASection5BExtensionResponseLinkFacts where
+  serviceFacts : DVASection5BDirectionServiceFacts
+  applicationDecisionFacts : DVASection5BProviderApplicationDecisionFacts
+  responseFacts : DVASection5BResponseFacts
+  responseDirectionIdentity : Nat
+  responseProviderIdentity : Nat
+
+def DVASection5BExtensionResponseLinked
+    (f : DVASection5BExtensionResponseLinkFacts) : Prop :=
+  DVASection5BDirectionServiceCompliant f.serviceFacts ∧
+  DVASection5BProviderApplicationDecisionCompliant f.applicationDecisionFacts ∧
+  f.applicationDecisionFacts.applicationFacts.applicationKind = .extension ∧
+  f.applicationDecisionFacts.applicationFacts.directionIdentity =
+    f.serviceFacts.directionIdentity ∧
+  f.applicationDecisionFacts.applicationFacts.applicationProviderIdentity =
+    f.serviceFacts.providerFacts.providerIdentity ∧
+  f.responseFacts.directionServedOnProvider ∧
+  f.responseDirectionIdentity = f.serviceFacts.directionIdentity ∧
+  f.responseProviderIdentity = f.serviceFacts.providerFacts.providerIdentity ∧
+  ¬ f.responseFacts.directionCancelled ∧
+  f.responseFacts.extensionGranted =
+    f.applicationDecisionFacts.courtGrantedRequestedRelief ∧
+  f.responseFacts.extensionAffidavitFiled =
+    f.applicationDecisionFacts.applicationFacts.applicationAffidavitInPrescribedForm ∧
+  f.responseFacts.cannotProvideWithinInitialPeriod =
+    f.applicationDecisionFacts.applicationFacts.cannotProvideInformationTimeously ∧
+  (f.responseFacts.extensionGranted →
+    f.responseFacts.furtherOrdinaryCourtDaysAllowed =
+      f.applicationDecisionFacts.applicationFacts.extensionPeriodRequestedInOrdinaryCourtDays) ∧
+  DVASection5BResponseDeadlineSatisfied f.responseFacts
+
+theorem dva_s5b_extension_response_link_requires_deadline_compliance
+    (f : DVASection5BExtensionResponseLinkFacts)
+    (h : DVASection5BExtensionResponseLinked f) :
+    DVASection5BResponseDeadlineSatisfied f.responseFacts :=
+  h.2.2.2.2.2.2.2.2.2.2.2.2.2
+
+structure DVASection5BCancellationResponseLinkFacts where
+  serviceFacts : DVASection5BDirectionServiceFacts
+  applicationDecisionFacts : DVASection5BProviderApplicationDecisionFacts
+  responseFacts : DVASection5BResponseFacts
+  responseDirectionIdentity : Nat
+  responseProviderIdentity : Nat
+
+def DVASection5BCancellationResponseLinked
+    (f : DVASection5BCancellationResponseLinkFacts) : Prop :=
+  DVASection5BDirectionServiceCompliant f.serviceFacts ∧
+  DVASection5BProviderApplicationDecisionCompliant f.applicationDecisionFacts ∧
+  f.applicationDecisionFacts.applicationFacts.applicationKind = .cancellation ∧
+  f.applicationDecisionFacts.applicationFacts.directionIdentity =
+    f.serviceFacts.directionIdentity ∧
+  f.applicationDecisionFacts.applicationFacts.applicationProviderIdentity =
+    f.serviceFacts.providerFacts.providerIdentity ∧
+  f.responseFacts.directionServedOnProvider ∧
+  f.responseDirectionIdentity = f.serviceFacts.directionIdentity ∧
+  f.responseProviderIdentity = f.serviceFacts.providerFacts.providerIdentity ∧
+  f.responseFacts.directionCancelled =
+    f.applicationDecisionFacts.courtGrantedRequestedRelief ∧
+  DVASection5BResponseOrCancellationSatisfied f.responseFacts
+
+theorem dva_s5b_cancelled_direction_is_not_provider_response_failure
+    (f : DVASection5BResponseFacts)
+    (hCancelled : f.directionCancelled) :
+    ¬ DVASection5BInformationResponseFailure f := by
+  intro hFailure
+  exact hFailure.2.1 hCancelled
+
 end DomesticViolenceAct
