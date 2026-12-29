@@ -997,17 +997,18 @@ private def section4ClerkInformationRelationship
     sharedOrFormerlySharedResidence := False }
 
 private def section4ClerkInformationRespondentFacts
-    (complainant : Nat) : DVASection1RespondentFacts :=
-  { respondentIdentity := 70
+    (complainant respondent : Nat) : DVASection1RespondentFacts :=
+  { respondentIdentity := respondent
     complainantIdentity := complainant
     domesticRelationshipEvidence :=
-      section4ClerkInformationRelationship complainant 70
+      section4ClerkInformationRelationship complainant respondent
     respondentCommittedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
     respondentUsedOrAllegedlyUsedThirdPartyActor := False
     thirdPartyActorEvidence := none }
 
 private def section4ClerkInformationFixture
-    (recipientIdentity complainantIdentity : Nat) :
+    (recipientIdentity complainantIdentity primaryComplainantIdentity
+      respondentIdentity : Nat) :
     DVASection4ClerkInformationFacts :=
   { clerkIdentity := 50
     clerkFacts := {
@@ -1017,8 +1018,11 @@ private def section4ClerkInformationFixture
     recipientRole := .complainant
     recipientIdentity := recipientIdentity
     complainantIdentity := complainantIdentity
-    respondentIdentity := 70
-    respondentFacts := section4ClerkInformationRespondentFacts complainantIdentity
+    respondentIdentity := respondentIdentity
+    respondentRelationshipComplainantIdentity := primaryComplainantIdentity
+    respondentFacts :=
+      section4ClerkInformationRespondentFacts primaryComplainantIdentity
+        respondentIdentity
     subsection3ApplicantIdentity := 60
     recipientNotRepresentedByLegalRepresentative := True
     respondentCommittedCriminalOffence := True
@@ -1027,7 +1031,7 @@ private def section4ClerkInformationFixture
     informationProvidedInPrescribedManner := True }
 
 example : DVASection4ClerkInformationComplainantLinked
-    { informationFacts := section4ClerkInformationFixture 90 90
+    { informationFacts := section4ClerkInformationFixture 90 90 10 20
       recipientEvidence := .complainant section4ChildInCareEvidence } := by
   simp [DVASection4ClerkInformationComplainantLinked,
     DVASection4ClerkInformationDutySatisfied,
@@ -1051,7 +1055,7 @@ example : DVASection4ClerkInformationComplainantLinked
     section4ComplainantDV]
 
 example : ¬ DVASection4ClerkInformationComplainantLinked
-    { informationFacts := section4ClerkInformationFixture 91 90
+    { informationFacts := section4ClerkInformationFixture 91 90 10 20
       recipientEvidence := .complainant section4ChildInCareEvidence } := by
   simp [DVASection4ClerkInformationComplainantLinked,
     DVASection4ClerkInformationDutySatisfied,
@@ -1076,10 +1080,10 @@ example : ¬ DVASection4ClerkInformationComplainantLinked
 
 example : DVASection4ClerkInformationComplainantLinked
     { informationFacts :=
-        { section4ClerkInformationFixture 60 90 with
+        { section4ClerkInformationFixture 60 90 10 20 with
           recipientRole := .subsection3Applicant
           recipientIdentity := 60 }
-      recipientEvidence := .subsection3Applicant } := by
+      recipientEvidence := .subsection3Applicant section4ChildInCareEvidence } := by
   simp [DVASection4ClerkInformationComplainantLinked,
     DVASection4ClerkInformationDutySatisfied,
     DVASection1RespondentQualifies,
