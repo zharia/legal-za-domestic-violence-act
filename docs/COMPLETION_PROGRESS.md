@@ -1,8 +1,19 @@
 # Whole-Act aggregate report and controlling execution baseline — 29 December 2026
 
+## 29 December 2026 — stage 1 whole-Act inventory reconciliation (IN PROGRESS)
+
+Added `source/whole-act-nested-unit-audit-2026-12-29.md`. Recounted the live B1 locator ledger at 682 distinct IDs (correcting its stale 664 total); retained and inspected the separate corrected nested register at 686 distinct IDs; compared it with the B1–B2 join's 676-row input and 458 distinct linked IDs across 93/93 ActRule entries. Only 22 IDs are common between the two B1 registers. The existing contextual hierarchy work is retained, including s 6(3)(b), s 11(1)(a) and s 17(1) special nesting. The audit identifies the remaining task as canonical-ID and unmatched-row reconciliation, then source/version/model/test disposition. No statutory denominator or stage-1 acceptance is claimed.
+
+Updated the B1 locator ledger totals and its caveat; updated the aggregate completion plan, checklist, README, traceability, unresolved-issues register and active execution handoff. Commits: `8ab9efeb98817a58920a1c25cfccb298c41ec050`, `0299827cdb2876e7a5d4e2d9772ab50e37e2f195`, `5e698a0a65cc3a572447fb754a3c68fbae735d0e`, `67ff58e93edf3c3322bf32a33c057a8b03e8739b`, `8c385c93d66a16a9e5a2867f696e968ef70bacd9`, `ab3a0d1f77ff61c06758b93ae0c4966f1dd3ec28`, `746a16231ead6243d5f16d614cf084ecded49588`.
+
+The last exact-head CI-verified main commit remains `682885a833447a392d5f9a673ef033c90920a046`, run `52436213766`; exact-head CI for the subsequent source/documentation commits is pending.
+
+---
+
+
 The consolidated whole-Act report, section-by-section status, binding execution contract, ordered 11-stage completion plan and explicit acceptance criteria are recorded in [WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md).
 
-Verified baseline: `main` commit `c6e1c92eb45542515993f9f47e08aa7a65560f4a`; exact-head full CI [52434440096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434440096) passed. This is technical verification only, not a declaration that the Act is complete.
+Last exact-head CI-verified baseline: `main` commit `682885a833447a392d5f9a673ef033c90920a046`; exact-head full CI [52436213766](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52436213766) passed. Subsequent stage-1 audit commits are pending exact-head verification. This is technical verification only, not a declaration that the Act is complete.
 
 Execution remains locked to `main`, with no branches or pull requests, and to Act 116/1998 plus only those provisions of amending Acts that amend Act 116. The next work is stage 1 of the controlling plan (whole-Act nested-unit audit), followed by stages 2–11 in order. Do not substitute tasks or count excluded material, module presence or CI success as statutory completion.
 
