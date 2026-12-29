@@ -85,18 +85,18 @@ The replacement creates an express exception for an application made in terms of
 
 ## Commencement
 
-Section 27 is subject to section 28(1) of Act 14/2021 and commenced on **14 April 2023** under Proclamation R.117 of 2023. The section 20 substitution and the Schedule insertion therefore share that commencement date.
+Section 27 is subject to section 28(1) of Act 14/2021, which makes commencement proclamation-dependent. Because non-amending instruments are excluded by the binding source mandate, the section 20 substitution and Schedule insertion have no assigned effective date in this formalisation.
 
 ## Source and version conclusions
 
 | Unit | Act 14/2021 operation | Effective date | Result |
 |---|---|---|---|
-| DVA s 20 | s 27 substitutes whole section | 14 April 2023 | Matches |
-| CPA s 40(1)(q) | Schedule substitution | 14 April 2023 | Matches |
-| FCA Schedule 2 Item 7(e) | Schedule substitution | 14 April 2023 | Matches |
-| PFHA s 1(2) | Schedule substitution | 14 April 2023 | Matches |
-| PFHA s 10(5)(a) | Schedule substitution | 14 April 2023 | Matches |
-| Superior Courts Act s 47(1) | Schedule substitution | 14 April 2023 | Matches |
+| DVA s 20 | s 27 substitutes whole section | Unresolved under permitted source boundary | Matches |
+| CPA s 40(1)(q) | Schedule substitution | Unresolved under permitted source boundary | Matches |
+| FCA Schedule 2 Item 7(e) | Schedule substitution | Unresolved under permitted source boundary | Matches |
+| PFHA s 1(2) | Schedule substitution | Unresolved under permitted source boundary | Matches |
+| PFHA s 10(5)(a) | Schedule substitution | Unresolved under permitted source boundary | Matches |
+| Superior Courts Act s 47(1) | Schedule substitution | Unresolved under permitted source boundary | Matches |
 
 ## Limitations and A1 status
 
@@ -108,3 +108,8 @@ Section 27 is subject to section 28(1) of Act 14/2021 and commenced on **14 Apri
 - No Lean source, ontology, executable code or tests were changed.
 
 This closes only the bounded section 20 and Schedule source-text collation. A1 remains **OPEN**.
+
+
+## Binding commencement-source correction — 29 December 2026
+
+The earlier 14 April 2023 effective-date conclusion and reference to Proclamation R.117/2023 are superseded. Act 14/2021 s 28(1) makes commencement proclamation-dependent, but the binding DVA source mandate excludes proclamations and other non-amending instruments. The effective intervals for substituted s 20 and each Schedule amendment are therefore unresolved; no date is assigned. The permitted primary source remains Act 14/2021, GG 45824, s 27 and Schedule. Section 19A's separate publication commencement under s 28(2) does not establish commencement for s 20 or the Schedule.

@@ -9,7 +9,7 @@
 
 Domestic Violence Amendment Act 14 of 2021, Government Gazette 45824, 28 January 2022, printed folios 64 and 66 (Act pages 64 and 66), ss 27–28 and Schedule. Official Justice Department PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf .
 
-Section 27 substitutes DVA s 20 with the short rule that the laws mentioned in the Schedule are amended to the extent indicated in its third column. The Schedule is expressly headed “Laws Amended (Section 20)”. Section 28(1) makes commencement dependent on presidential proclamation, while s 28(2) separately brings s 19A into operation on publication. Proclamation R.117 of 2023, GG 48419, 14 April 2023, fixes 14 April 2023 for the Act except s 6A. The Schedule and s 20 are not within that exception; their operative date is therefore 14 April 2023. The Act was assented to on 25 January 2022 and published on 28 January 2022; neither event is the Schedule's commencement date.
+Section 27 substitutes DVA s 20 with the short rule that the laws mentioned in the Schedule are amended to the extent indicated in its third column. The Schedule is expressly headed “Laws Amended (Section 20)”. Section 28(1) makes commencement dependent on presidential proclamation, while s 28(2) separately brings s 19A into operation on publication. Under the binding DVA source mandate, no proclamation or other non-amending instrument is admitted to establish the commencement of s 20 or the Schedule. Their effective interval is therefore unresolved and no date is assigned. The Act's assent (25 January 2022) and publication (28 January 2022) do not themselves establish commencement of s 20 or the Schedule.
 
 ## Schedule rows — exact DVA dependency and disposition
 
@@ -30,7 +30,7 @@ The Gazette image also confirms the four Schedule rows and the bracketed deletio
 
 The working comparison transcription at `source/domestic-violence-act-116-of-1998.md` contains all four Schedule entries and the correct Criminal Procedure Act paragraph (q) target. This pass checks the Schedule's structure and operative targets against the Gazette page image and text; it is not a character-by-character redline of the four external statutes, nor a certification of their current consolidated versions.
 
-The Schedule's commencement is linked to DVA s 20 and Act 14 of 2021 s 28(1), read with Proclamation R.117/2023. Section 19A's 28 January 2022 commencement is a distinct event and must not be applied to s 20 or the Schedule.
+Act 14/2021 s 28(1) makes commencement of s 20 and the Schedule proclamation-dependent. Because proclamations are excluded by the binding source mandate, the effective interval remains unresolved. Section 19A's 28 January 2022 publication commencement is a distinct event and must not be applied to s 20 or the Schedule.
 
 ## Limits and remaining acceptance work
 
@@ -42,4 +42,8 @@ The Schedule's commencement is linked to DVA s 20 and Act 14 of 2021 s 28(1), re
 ## Sources
 
 - Act 14 of 2021, GG 45824, ss 27–28 and Schedule, printed folios 64 and 66: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+
+
+## Binding commencement-source correction — 29 December 2026
+
+The earlier reference to Proclamation R.117/2023 and the derived 14 April 2023 effective date is superseded. Under the binding DVA source mandate, non-amending commencement instruments are excluded. Act 14/2021 s 28(1) establishes that commencement is proclamation-dependent but does not state the date. Accordingly, DVA s 20 and the inserted Schedule remain date-unassigned in this formalisation. Section 19A's 28 January 2022 publication commencement is distinct and is not imported into s 20/Schedule. The permitted source basis for this audit is Act 14/2021, GG 45824, ss 27–28 and Schedule.

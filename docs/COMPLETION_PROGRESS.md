@@ -11707,3 +11707,8 @@ Updated the AR-069/AR-070 B2 crosswalks and section 13 B1 reconciliation to incl
 ## 29 December 2026 — bounded section 13 B2 semantic acceptance
 
 Completed the bounded adversarial semantic review of s 13(1)(a)–(c) and s 13(2). The B1 section 13 reconciliation now records the active predicates and positive/negative/boundary regressions, and marks the bounded B2 semantic/regression increment accepted. AR-069/070 crosswalk rows now include the current shared-residence end-to-end, alternative-service execution and fee-beneficiary/document-link modules. Exact-head CI [52552899600](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52552899600) and later full inventory [52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989) passed. The full source/version, reverse-traceability, A1 and independent-review gates remain open; Stage 1 is not closed.
+
+
+## 29 December 2026 — section 20/Schedule commencement-source correction
+
+Removed the excluded Proclamation R.117/2023 and the unsupported 14 April 2023 effective-date conclusion from the section 20/Schedule audit and Gazette collation. Act 14/2021 s 28(1) makes commencement proclamation-dependent; under the binding source boundary, no proclamation is used, so the s 20/Schedule effective interval remains unresolved. Section 19A's 28 January 2022 publication commencement is kept distinct. The DVA-only text/model scope is unchanged.
