@@ -301,7 +301,7 @@ The previous full model-inventory failure at [52550635246](https://github.com/zh
 
 The discretionary s 15(1) costs predicate now requires the identity of the party against whom costs are ordered to equal the identity of the party whose conduct is assessed. A positive case and negative wrong-party identity regression have been added to `DVAActOnly/Section15Costs.lean`. Source record: `source/dva-section15-costs-2026-12-28.md`.
 
-The source record's earlier 14 April 2023 commencement claim has also been corrected: the substituted s 15 effective interval is unresolved under the permitted-source boundary because Act 14 of 2021 s 28(1) requires a proclamation excluded from substantive use. The model remains versioned without assigning that date. **Acceptance status:** pending exact-head full CI.
+The source record's earlier 14 April 2023 commencement claim has also been corrected: the substituted s 15 effective interval is unresolved under the permitted-source boundary because Act 14 of 2021 s 28(1) requires a proclamation excluded from substantive use. The model remains versioned without assigning that date. **Accepted:** exact-head full CI [52553541455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52553541455) passed at code head `1115ee953f104e45602210c9bd371ead2a70699b`.
 
 
 ## 26. Stage 1 refinement — s 13(1)(c) order necessity and s 13(2) triggered respondent link
