@@ -4960,6 +4960,18 @@ Source: `source/dva-section1-intimidation-operative-consumer-2026-12-29.md`.
 - [x] Preserve paragraph-specific target, communication, consent, permission, property and disclosure-effect conditions.
 - [x] Retain both paragraph (a) relative-clause scope readings as unresolved.
 - [x] Exercise non-consensual monitoring/tracking through the s 5(2) gateway.
-- [ ] Confirm exact-head full CI for `99f69b69e052daeaefe17af40bda1b4127d9c225`.
+- [x] Exact-head full CI passed (run 52413972369).
 
 Source: `source/dva-section1-harassment-operative-consumer-2026-12-29.md`.
+
+
+## A5 — residual domestic-violence conduct operative consumer (29 December 2026)
+
+- [x] Preserve the six paragraph (j) behaviour natures.
+- [x] Require behaviour towards the complainant and other than forms (a)–(i).
+- [x] Preserve actual harm OR reasonable belief as the residual-only disjunction.
+- [x] Exercise actual-harm route through the s 5(2) gateway.
+- [x] Add negative regression for absence of both harm alternatives.
+- [ ] Confirm exact-head full CI for `4f9f8f1ee80ebe79b5b7b988a0971d367ac37aac` (run 52414163268 running).
+
+Source: `source/dva-section1-residual-conduct-operative-consumer-2026-12-29.md`.
