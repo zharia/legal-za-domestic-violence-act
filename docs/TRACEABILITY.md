@@ -76,3 +76,8 @@ The s 15(1) predicate now binds the party whose conduct is assessed to the same 
 ## Stage 1 increment — s 14 representation/proceeding identity
 
 `DVA:s14` now binds the party and representation to the same proceeding identity in `DVAActOnly/Section14LegalRepresentation.lean`, while preserving the conditional/permissive character of the entitlement. It also binds the representative to the same party. Regressions reject non-party representation, wrong-party representation and wrong-proceeding representation. Source: `source/dva-section14-legal-representation-2026-12-28.md`. **Status:** accepted at code head `ae9859bb2f21719d52799216bc2cd2b4a07feaa7`; exact-head full CI [52553664054](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52553664054) passed.
+
+
+## Stage 1 increment — s 16 appeal/review proceeding identity
+
+`DVA:s16` now binds the DVA proceeding to the proceeding identity receiving the version-appropriate appeal/review cross-reference in `DVAActOnly/Section16AppealReviewCrossReference.lean`, with the constraint exposed through the active core. Original/substituted references remain version-distinct; all external enactment content remains opaque. Positive version tests and a negative wrong-proceeding identity regression are included. Source: `source/section-16-exact-gazette-collation.md`. **Status:** pending exact-head full CI.
