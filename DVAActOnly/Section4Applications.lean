@@ -424,7 +424,7 @@ structure DVASection4ChildIndependentApplicationFacts where
   childAgeInYears : Nat
   applicantIdentity : Nat
   applicantRoute : DVASection4ChildApplicationApplicantRoute
-  applicantActsOnBehalfOfChild : Prop
+  applicationMadeOnBehalfOfChildIdentity : Option Nat
   applicationMade : Prop
 
 def DVASection4ChildIndependentApplicationPermitted
@@ -435,7 +435,7 @@ def DVASection4ChildIndependentApplicationPermitted
   | .childApplyingPersonally =>
       f.applicantIdentity = f.childIdentity
   | .personApplyingOnBehalfOfChild =>
-      f.applicantActsOnBehalfOfChild
+      f.applicationMadeOnBehalfOfChildIdentity = some f.childIdentity
 
 theorem dva_s4_4_child_application_requires_under_18
     (f : DVASection4ChildIndependentApplicationFacts)
@@ -541,7 +541,7 @@ example : DVASection4ChildIndependentApplicationPermitted
       childAgeInYears := 17
       applicantIdentity := 20
       applicantRoute := .childApplyingPersonally
-      applicantActsOnBehalfOfChild := False
+      applicationMadeOnBehalfOfChildIdentity := none
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
     DVASection1Child]
@@ -551,7 +551,7 @@ example : DVASection4ChildIndependentApplicationPermitted
       childAgeInYears := 12
       applicantIdentity := 99
       applicantRoute := .personApplyingOnBehalfOfChild
-      applicantActsOnBehalfOfChild := True
+      applicationMadeOnBehalfOfChildIdentity := some 20
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
     DVASection1Child]
@@ -570,7 +570,7 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
       childAgeInYears := 17
       applicantIdentity := 99
       applicantRoute := .childApplyingPersonally
-      applicantActsOnBehalfOfChild := False
+      applicationMadeOnBehalfOfChildIdentity := none
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
     DVASection1Child]
@@ -580,16 +580,16 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
       childAgeInYears := 17
       applicantIdentity := 99
       applicantRoute := .personApplyingOnBehalfOfChild
-      applicantActsOnBehalfOfChild := False
+      applicationMadeOnBehalfOfChildIdentity := some 21
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
     DVASection1Child]
 
-theorem dva_s4_4_representative_route_requires_application_on_behalf_of_child
+theorem dva_s4_4_representative_route_binds_application_to_same_child
     (f : DVASection4ChildIndependentApplicationFacts)
     (h : DVASection4ChildIndependentApplicationPermitted f)
     (hRoute : f.applicantRoute = .personApplyingOnBehalfOfChild) :
-    f.applicantActsOnBehalfOfChild := by
+    f.applicationMadeOnBehalfOfChildIdentity = some f.childIdentity := by
   simpa [DVASection4ChildIndependentApplicationPermitted,hRoute] using h.2.2
 
 
