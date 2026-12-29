@@ -11538,3 +11538,12 @@ Run [52435617183](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### A5 s 8(3) complainant affidavit identity — accepted
 
 Exact-head full CI [52435855688](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435855688) passed at `2c74289a19a986dfd6d0e41d8d4e2fcd1d031a9a`. The filed prescribed affidavit's complainant identity is now bound to the same complainant who receives the further warrant; the mismatched-filer negative regression is accepted. A5 row 8 updated; other complainant consumers remain open.
+
+
+## Stage 1 — B1 locator/nested-register candidate reconciliation (29 December 2026)
+
+Added `source/b1-locator-to-nested-register-candidate-crosswalk-2026-12-29.md` on `main`. It processes all 682 rows in the B1 locator ledger against the 686-row corrected nested register. The reproducible candidate method maps 35 whole-provision rows to component headings and proposes 522 unique text/line matches, for **557 one-to-one candidate mappings with zero destination collisions**. It leaves **125 rows explicitly unmatched** for manual reconciliation. No candidate mapping is treated as Gazette-verified or legally accepted.
+
+The audit was also corrected to distinguish the B1–B2 join's 676-row processing counter from its 458 distinct nested-register IDs attached to ActRule rows. The join output includes two additional legacy IDs for the s 14 entitlement and s 16 incorporation sentence; 228 nested-register IDs do not occur in that join output. The ten-row difference between 676 processed and 686 nested-register rows remains unexplained because the published join does not include its full generator input/processing manifest.
+
+**Stage 1 remains open.** Next: manually reconcile the 125 unmatched locator rows, validate the 557 candidates against the permitted enacted/Gazette text, bring the separate Preamble/Schedule register into the same canonical scheme, and reproduce the 676-row join processing count. No Lean semantics were changed and no statutory unit was marked complete by this crosswalk.
