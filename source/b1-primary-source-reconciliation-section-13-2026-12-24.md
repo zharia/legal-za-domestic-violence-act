@@ -16,7 +16,7 @@ Act 14/2021 s 19 substitutes s 13(1) in full, with effective date not establishe
 Accordingly:
 - original s 13(1): 15 December 1999 through 13 April 2023;
 - substituted s 13(1): effective interval not established by permitted text; and
-- s 13(2): retained original text from 15 December 1999 onward within the bounded five-Act amendment corpus.
+- s 13(2): retained original text within the bounded five-Act amendment corpus; its effective commencement date is not established by permitted text.
 
 The existing page-image register records Act 14/2021 printed p. 54 as inspected. This note reuses that record; it does not claim a fresh screenshot or blanket line-by-line comparison.
 
