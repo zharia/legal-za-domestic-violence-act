@@ -22,7 +22,7 @@
 ## 3. Remaining AR-051 acceptance work
 
 1. Complete source/version and semantic comparison for every operative phrase and condition in the three nested units, retaining the amendment/retention split above and leaving proclamation-dependent intervals unresolved.
-2. Complete positive, negative and boundary proof/test coverage for each mechanisable condition. In particular, add separate positive s 7(3) rent-only and mortgage-only cases; the current positive fixture exercises both together.
+2. Positive branch coverage now includes a section 5 protection-order source alongside the section 6 route, and separate s 7(3) rent-only, mortgage-only and combined payment-kind cases. Negative and boundary regressions cover the conditions listed above. Remaining per-unit coverage must still be checked against every nested statutory phrase and reverse-traced.
 3. Verify reverse traceability from each active declaration and core projection back to the exact nested source-unit ID and version record, and confirm no active consumer is detached.
 4. Complete the independent legal review gate and record any genuinely unresolved construction rather than silently choosing a reading.
 
@@ -42,3 +42,8 @@
 ## Additional source/payment branch coverage — 29 December 2026
 
 Added a positive s 7(1)(c) regression for the section 5 protection-order source, complementing the existing section 6 positive case. Added separate positive s 7(3) regressions for rent-only and mortgage-only obligations, in addition to the existing both-kinds case. These examples establish that the two named payment kinds are alternatives and that either may be imposed without requiring the other. Code commit `00e2e70a0338d2e584b285a103fc09aed54cbc5a`; exact-head full CI [52614915186](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52614915186) is queued. Do not accept this test increment until all gates, including executable inventory, pass.
+
+
+## Acceptance — source/payment branch tests
+
+The section 5 s 7(1)(c) positive route and separate s 7(3) rent-only/mortgage-only positive routes were added in code commit `00e2e70a0338d2e584b285a103fc09aed54cbc5a`. Exact-head full CI [52614915186](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52614915186) passed all gates, including executable model inventory. The regression coverage for the two payment kinds as alternatives is accepted. This still does not complete AR-051: full nested-unit source/version semantic review, reverse traceability and independent legal review remain open.
