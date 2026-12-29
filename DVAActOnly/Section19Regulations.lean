@@ -40,6 +40,7 @@ def dvaSection19LegalAidRecipients : List DVASection19LegalAidRecipient :=
   [ .complainant,.respondent,.personWithDisability,.olderPerson,.child ]
 
 structure DVASection19LegalAidProvisionFacts where
+  recipientIdentity : Nat
   recipientCovered : DVASection19LegalAidRecipient → Prop
   appropriateCasesOnly : Prop
   consultedLegalAidSouthAfrica : Prop
@@ -58,6 +59,7 @@ def DVASection19LegalAidChildRecipientQualifies
     (e : DVASection19LegalAidChildRecipientEvidence) : Prop :=
   f.recipientCovered .child ∧
   DVASection1Child e.ageInYears ∧
+  e.recipientIdentity = f.recipientIdentity ∧
   e.ageEvidenceRecipientIdentity = e.recipientIdentity
 
 theorem dva_s19_1_c_child_recipient_uses_DVA_child_definition_and_same_identity
@@ -65,8 +67,69 @@ theorem dva_s19_1_c_child_recipient_uses_DVA_child_definition_and_same_identity
     (e : DVASection19LegalAidChildRecipientEvidence)
     (h : DVASection19LegalAidChildRecipientQualifies f e) :
     DVASection1Child e.ageInYears ∧
-      e.ageEvidenceRecipientIdentity = e.recipientIdentity :=
-  ⟨h.2.1, h.2.2⟩
+      e.recipientIdentity = f.recipientIdentity ∧
+      e.ageEvidenceRecipientIdentity = e.recipientIdentity := by
+  rcases h with ⟨hCovered,hChild,hRecipient,hEvidence⟩
+  exact ⟨hChild,hRecipient,hEvidence⟩
+
+
+/-- Identity-bound evidence for the DVA-defined disability class in s 19(1)(c).
+This qualifies a candidate recipient; it does not create an individual
+entitlement to legal aid. -/
+structure DVASection19LegalAidDisabilityRecipientEvidence where
+  recipientIdentity : Nat
+  disabilityEvidenceRecipientIdentity : Nat
+  disabilityFacts : DVASection1DisabilityFacts
+
+def DVASection19LegalAidDisabilityRecipientQualifies
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidDisabilityRecipientEvidence) : Prop :=
+  f.recipientCovered .personWithDisability ∧
+  e.recipientIdentity = f.recipientIdentity ∧
+  e.disabilityEvidenceRecipientIdentity = e.recipientIdentity ∧
+  DVASection1DisabilityQualifies e.disabilityFacts
+
+theorem dva_s19_1_c_disability_recipient_uses_DVA_definition_and_same_identity
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidDisabilityRecipientEvidence)
+    (h : DVASection19LegalAidDisabilityRecipientQualifies f e) :
+    DVASection1DisabilityQualifies e.disabilityFacts ∧
+      e.recipientIdentity = f.recipientIdentity ∧
+      e.disabilityEvidenceRecipientIdentity = e.recipientIdentity := by
+  rcases h with ⟨hCovered,hRecipient,hEvidence,hDisability⟩
+  exact ⟨hDisability,hRecipient,hEvidence⟩
+
+example : DVASection19LegalAidDisabilityRecipientQualifies
+    { recipientIdentity := 71
+      recipientCovered := fun recipient => recipient = .personWithDisability
+      appropriateCasesOnly := True
+      consultedLegalAidSouthAfrica := True
+      assistsWithApplicationForProtectionOrder := True }
+    { recipientIdentity := 71
+      disabilityEvidenceRecipientIdentity := 71
+      disabilityFacts := {
+        impairment := .sensory
+        limitationSeverity := .moderate
+        limitationOfFunctionOrDailyActivities := True
+        impairmentCausesLimitationOfFunctionOrDailyActivities := True } } := by
+  simp [DVASection19LegalAidDisabilityRecipientQualifies,
+    DVASection1DisabilityQualifies]
+
+example : ¬ DVASection19LegalAidDisabilityRecipientQualifies
+    { recipientIdentity := 71
+      recipientCovered := fun recipient => recipient = .personWithDisability
+      appropriateCasesOnly := True
+      consultedLegalAidSouthAfrica := True
+      assistsWithApplicationForProtectionOrder := True }
+    { recipientIdentity := 72
+      disabilityEvidenceRecipientIdentity := 72
+      disabilityFacts := {
+        impairment := .sensory
+        limitationSeverity := .moderate
+        limitationOfFunctionOrDailyActivities := True
+        impairmentCausesLimitationOfFunctionOrDailyActivities := True } } := by
+  simp [DVASection19LegalAidDisabilityRecipientQualifies]
+
 
 
 def DVASection19LegalAidProvisionCompliant
