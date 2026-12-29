@@ -1,5 +1,10 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (A5 electronic communications network)
+
+Completed the Act-only symbol audit for the plural electronic communications network definition. Consumers: section 1 storage/link disclosure; harassment electronic communication evidence; and s 5B(6)(a)/s 5B(12) host. The first two already retained network qualification and same-communication continuity. Corrected the s 5B host route to bind the host provider and hosting service identities to the provider/service targeted by the removal-order record; positive and negative regressions preserve a distinct host versus disclosure provider and reject identity substitution. The singular service-network phrase is not conflated with the plural network definition. Code commits: `af1a4af5c1182dd5448d7da3df8ca738bd07d437`, `dec9bab10cc20f97faca9414009ca02b7c750e2a`. Source: `source/section-1-electronic-disclosure-section-5b-infrastructure-link-2026-12-25.md`. Exact-head full CI pending; do not accept before model inventory passes.
+
+
 ## Continuation update — 29 December 2026 (protection-order A5 closure)
 
 **Accepted:** protection-order definition and all identified Act-only consumers. The context-sensitive definition is linked to s 8(1) general-context warrant authorisation and s 6(5) final-order service; same-order identity continues through the s 6(5)–(7) service, forwarding, repository capture and final-order-effect lifecycle. Exact-head full CI [52419132602](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52419132602) passed all stages, including executable inventory, at `bb1d7a0844f1e7ccbe585b4c08e4158ee7e6bab1`. Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`.
