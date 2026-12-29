@@ -84,6 +84,11 @@ def DVASection8DuplicateOriginalRecipientQualifies
 structure DVASection9ClerkRecordReferralFacts where
   clerkIdentity : Nat
   clerkFacts : DVASection1ClerkOfCourtFacts
+  recordIdentity : Nat
+  stationCommanderIdentity : Nat
+  nationalCommissionerIdentity : Nat
+  recordCopyRecipientStationCommanderIdentity : Nat
+  recordCopyRecipientNationalCommissionerIdentity : Nat
   paragraphAWeaponSeized : Prop
   courtDirectedClerkToReferRecordCopy : Prop
   clerkReferredRecordCopyToStationCommander : Prop
