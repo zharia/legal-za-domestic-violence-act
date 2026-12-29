@@ -2655,3 +2655,10 @@ The direct complainant route now has `DVASection4DirectClerkSubmissionCaptureLin
 ### Direct capture fixture correction
 
 Run [52431701713](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431701713) exposed two misplaced jurisdiction identity fields on the direct base-lodgement fixture. They have been removed; the identity-bearing data remains on the separate jurisdiction link wrapper. Correction commit `8c27c702148b9fceb49741a0110a3f56c62a6424`. Exact-head CI pending.
+
+
+## Section 4 identity/jurisdiction lifecycle milestone — accepted 29 December 2026
+
+Run [52431880757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431880757) passed exact-head full CI at `8c27c702148b9fceb49741a0110a3f56c62a6424`. The direct and representative s 4(1)(b) routes bind party-based s 12 jurisdiction to the correct complainant/respondent identity, and both routes continue through s 4(7)(a) capture and s 4(7)(b) immediate clerk submission with same application/court/clerk and exact affidavit inventory. The s 4(5) consideration is joined to the same direct application, court and complainant. Source records are listed in `docs/COMPLETION_PROGRESS.md`.
+
+Next execution: finish the separate s 4(4) child-route boundary/source review, then resume A5's outstanding definition-consumer inventory and Act-wide source/version reconciliation. Do not treat this bounded section 4 milestone as whole-Act completion.
