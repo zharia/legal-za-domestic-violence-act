@@ -1675,7 +1675,8 @@ example : DVASection5InterimProtectionOrderDutyApplies
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6ControllingRespondentDomesticViolenceLink,s5s6RespondentFacts,
-    s5s6DomesticRelationshipEvidence,s5s6ControllingDomesticViolenceFacts,
+    s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
+    s5s6ControllingDomesticViolenceFacts,
     s5s6ControllingBehaviourFacts,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     s5s6ComplainantEvidence,s5s6ChildInCareComplainantEvidence,
