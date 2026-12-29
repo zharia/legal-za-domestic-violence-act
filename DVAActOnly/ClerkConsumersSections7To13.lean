@@ -431,7 +431,7 @@ example : DVASection13ServiceCompliant
         actorIdentity := 31
         clerkFacts := none
         sheriffFacts := some {
-          personIdentity := 12
+          personIdentity := 31
             appointedUnderSheriffsActSection2 := True
           actingSheriffAppointedUnderSection5 := False }
         peaceOfficerFacts := none }
@@ -449,7 +449,7 @@ example : ¬ DVASection13ServiceCompliant
         actorIdentity := 34
         clerkFacts := none
         sheriffFacts := some {
-          personIdentity := 13
+          personIdentity := 34
             appointedUnderSheriffsActSection2 := False
           actingSheriffAppointedUnderSection5 := False }
         peaceOfficerFacts := none }
@@ -468,7 +468,7 @@ example : DVASection13ServiceCompliant
         clerkFacts := none
         sheriffFacts := none
         peaceOfficerFacts := some {
-          personIdentity := 14
+          personIdentity := 37
             qualifiesAsPeaceOfficerUnderReferencedSection1 := True } }
       personAffectedIdentity := 38
       documentIdentity := 39
@@ -485,7 +485,7 @@ example : ¬ DVASection13ServiceCompliant
         clerkFacts := none
         sheriffFacts := none
         peaceOfficerFacts := some {
-          personIdentity := 15
+          personIdentity := 40
             qualifiesAsPeaceOfficerUnderReferencedSection1 := False } }
       personAffectedIdentity := 41
       documentIdentity := 42
