@@ -47,7 +47,7 @@ theorem dva_s5b_end_to_end_binds_same_provider_across_service_response_order_and
         f.serviceFacts.providerFacts.providerIdentity ∧
       f.notificationFacts.informationProviderIdentity =
         f.serviceFacts.providerFacts.providerIdentity := by
-  exact ⟨h.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2⟩
+  exact ⟨h.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2⟩
 
 theorem dva_s5b_end_to_end_binds_same_direction_and_information
     (f : DVASection5BEndToEndFacts)
