@@ -5155,3 +5155,15 @@ Source: `source/section-1-electronic-disclosure-section-5b-infrastructure-link-2
 - [ ] Confirm exact-head full CI for `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`.
 
 Sources: `source/dva-section1-emergency-monetary-relief-2026-12-28.md`; `source/dva-section7-4-emergency-monetary-relief-2026-12-28.md`.
+
+
+## A5 — emergency monetary relief same-party identity audit — ACCEPTED (29 December 2026)
+
+- [x] Bind maintenance protected-person evidence to the same beneficiary identity.
+- [x] Reject beneficiary evidence identity substitution.
+- [x] Bind s 7(4) financial-needs complainant identity to the order complainant.
+- [x] Bind s 7(4) financial-needs respondent identity to the order respondent.
+- [x] Reject substituted party identity in the financial-needs consideration.
+- [x] Exact-head full CI passed (run 52420449603).
+
+Sources: `source/dva-section1-emergency-monetary-relief-2026-12-28.md`; `source/dva-section7-4-emergency-monetary-relief-2026-12-28.md`.
