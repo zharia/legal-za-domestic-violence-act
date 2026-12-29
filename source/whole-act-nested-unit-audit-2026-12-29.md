@@ -28,7 +28,7 @@ The three-register candidate crosswalk at [`b1-locator-to-nested-register-candid
 
 The 38 nested-register rows previously absent from the locator ledger (37 s 1 definition parents and s 2(c)) have been integrated as distinct locator rows. All 693 nested-register rows and all 27 Preamble/Schedule rows are now reached by the candidate crosswalk. This closes the structural row-set reconciliation between the three registers, but **does not** verify every mapping against the primary Gazette, establish canonical statutory identifiers, or prove that each unit has been semantically formalised and tested.
 
-The locator and nested-register IDs remain deterministic snapshot locators, not durable statutory identifiers. A true canonical register must assign stable normalized statutory locators (for example, `DVA:s4(2)(a)(i)`) and link each to exact permitted Gazette/amendment instrument and page/paragraph evidence. The candidate crosswalk's ID/label/line correspondence is a navigation aid, not a substitute for source verification.
+The locator and nested-register IDs remain deterministic snapshot locators, not durable statutory identifiers. The crosswalk now supplies a proposed path-derived canonical ID for every unit, but these IDs remain candidates until the statutory path is verified against the exact permitted Gazette/amendment instrument and page/paragraph evidence. The normalizer excludes source line numbers; any later correction to a statutory path must use a controlled canonical-ID migration. The candidate crosswalk's ID/label/line correspondence is a navigation aid, not a substitute for source verification.
 
 ## 2. Component count reconciliation
 
