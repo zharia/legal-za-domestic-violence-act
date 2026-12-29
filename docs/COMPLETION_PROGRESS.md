@@ -11980,3 +11980,8 @@ Added negative tests rejecting the insufficient-grounds branch where no notice i
 ### Section 8(5) four-factor negative regression suite — 29 December 2026
 
 Added separate negative tests showing the s 8(4)(b) response model rejects omission of each mandatory s 8(5) consideration: risk to safety/health/wellbeing or property; seriousness of the alleged breach; elapsed time since the breach; and nature/extent of prior harm in the domestic relationship. Code commit `895ef4eef084c64625647dd0bb8c7d1142928167`; exact-head full CI [52621703271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52621703271) passed all gates, including executable model inventory. The four s 8(5) factor-omission regressions are accepted. This strengthens the existing theorem projecting all four factors and the positive arrest/notice fixtures. AR-057/AR-058 remain open for full nested-unit source/version/semantic/reverse-traceability acceptance.
+
+
+### Section 8(6) simultaneous-charge non-applicability boundary — 29 December 2026
+
+Added a positive boundary example where no simultaneous-charge right is applicable, confirming that the s 8(6) information/explanation duty is conditional and need not be performed in that case. Code commit `c53d63b50effc91915626fb666b234e69c909f56`; exact-head full CI [52622290866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52622290866) is queued. This complements the existing positive applicable-right route and negative failure-to-explain regression.
