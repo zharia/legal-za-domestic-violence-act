@@ -120,6 +120,7 @@ structure DVASection8FurtherWarrantIdentityFacts where
   clerkCourtIdentity : Nat
   clerkAttachedToProtectionOrderCourt : Prop
   complainantIdentity : Nat
+  affidavitComplainantIdentity : Nat
   respondentIdentity : Nat
   existingWarrantIdentity : Nat
   existingWarrantProtectionOrderIdentity : Nat
@@ -143,7 +144,8 @@ def DVASection8FurtherWarrantIdentityCompliant
     f.clerkCourtIdentity = f.protectionOrderCourtIdentity ∧
     f.clerkAttachedToProtectionOrderCourt ∧
     (DVASection8FurtherWarrantTrigger f →
-      (f.existingWarrantProtectionOrderIdentity =
+      (f.affidavitComplainantIdentity = f.complainantIdentity ∧
+        f.existingWarrantProtectionOrderIdentity =
           f.protectionOrderIdentity ∧
         f.existingWarrantComplainantIdentity = f.complainantIdentity ∧
         f.existingWarrantRespondentIdentity = f.respondentIdentity ∧
@@ -163,8 +165,16 @@ theorem dva_s8_3_affidavit_triggers_further_warrant_for_same_parties
       f.furtherWarrantProtectionOrderIdentity = f.protectionOrderIdentity ∧
       f.baseFacts.furtherWarrantIssued := by
   rcases h.2.2.2 hTrigger with
-    ⟨_, _, _, hDifferent, hRecipient, hRespondent, hOrder, hIssued⟩
+    ⟨_, _, _, _, hDifferent, hRecipient, hRespondent, hOrder, hIssued⟩
   exact ⟨hDifferent,hRecipient,hRespondent,hOrder,hIssued⟩
+
+
+theorem dva_s8_3_further_warrant_affidavit_belongs_to_same_complainant
+    (f : DVASection8FurtherWarrantIdentityFacts)
+    (h : DVASection8FurtherWarrantIdentityCompliant f)
+    (hTrigger : DVASection8FurtherWarrantTrigger f) :
+    f.affidavitComplainantIdentity = f.complainantIdentity :=
+  (h.2.2.2 hTrigger).1
 
 private def s8CourtFacts : DVASection1CourtFacts :=
   { courtIdentity := 1
@@ -202,6 +212,16 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1ProtectionOrderQualifies,
     s8WarrantAuthorisation,s8CourtFacts]
+
+example : ¬ DVASection8FurtherWarrantIdentityCompliant
+    { s8FurtherWarrant with
+      affidavitComplainantIdentity := 99 } := by
+  simp [DVASection8FurtherWarrantIdentityCompliant,
+    DVASection8FurtherWarrantTrigger,
+    DVASection8FurtherWarrantDutySatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s8FurtherWarrant,s8ClerkFacts]
+
 
 example : DVASection8WarrantStatusCompliant
     { protectionOrderIdentity := 10
@@ -252,6 +272,7 @@ private def s8FurtherWarrant : DVASection8FurtherWarrantIdentityFacts :=
     clerkCourtIdentity := 1
     clerkAttachedToProtectionOrderCourt := True
     complainantIdentity := 2
+    affidavitComplainantIdentity := 2
     respondentIdentity := 3
     existingWarrantIdentity := 20
     existingWarrantProtectionOrderIdentity := 10
