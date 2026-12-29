@@ -1,3 +1,5 @@
+> **OUT OF SCOPE — HISTORICAL ONLY (29 December 2026):** This document contains delegated-instrument, prescribed-form, directive, National Instruction, proclamation or external operational-source material excluded by `docs/DVA_SCOPE_MANDATE.md`. It is retained solely for historical provenance. It is not a source of DVA law, a DVA formalisation deliverable, an active-core dependency or a completion blocker. Do not use its external content or proclamation-derived dates to ground active DVA predicates. The controlling permitted-text version record is `source/dva-provision-version-interval-register.md`.
+
 # Delegated legislation and prescribed forms
 
 This supplement records the official delegated instruments required to operationalise the Domestic Violence Act 116 of 1998. Section 1 defines “this Act” to include the regulations; they are therefore included in the formalisation scope rather than treated as optional commentary.
