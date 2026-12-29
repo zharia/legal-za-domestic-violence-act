@@ -47,3 +47,20 @@ The typed host/disclosure statuses must agree with the pre-existing application 
 ## 5. Remaining boundary
 
 This accepts the two bounded typed consumer links only. It does not close the full 63-unit s 5B source/version and semantic audit, the remaining s 5B nested units, the complete AR-031/AR-032 row review, reverse traceability, A1 currency, Stage 1 or independent legal review.
+
+
+## 6. Directed-particulars composition audit — 29 December 2026
+
+A follow-on integration audit found that the typed host/disclosure consumer was checked in its own facts structure, while the six-category directed-particulars record separately carried the textual s 5B(1)(b)(v) clue list. The earlier link established internal text-to-typed correspondence, but did not itself require that this was the exact clue list in the qualifying directed-particulars record, nor that both structures used the same direction gateway. The two independently valid structures could therefore describe different s 5B(1)(b)(v) records.
+
+Added `DVAActOnly.Section5BParticularsHostDisclosureComposition` and imported it into `DomesticViolenceActCore`. The composed predicate requires:
+- a qualifying six-category directed-particulars record;
+- a qualifying typed host/disclosure consumer;
+- equality of the direction gateway; and
+- exact ordered equality between the textual clue sequence in the consumer and the s 5B(1)(b)(v) clue sequence in the particulars record.
+
+The composition exposes the shared-gateway and exact-clue-list obligations as theorems, and projects the communication identity for every typed clue from the particulars' own direction. This is a bounded source-to-model integration refinement; it does not close the wider s 5B semantic audit.
+
+**Code:** composition module commit `695e8008878058a69b4026becf0f380c77c94874`; core integration commit `427a4032cb395afbe86a8f1d05facaf3c5bd538b`.
+
+**Verification:** exact-head workflow [52597075275](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52597075275) was in progress at the time of this entry. Do not accept this increment until the exact-head run passes the full build and executable model inventory. Additional negative regressions for detached clue lists and mismatched gateways remain a required follow-up if the executable inventory does not already exercise those cases.
