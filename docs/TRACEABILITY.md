@@ -71,3 +71,8 @@ The s 13(1)(c) execution link now requires a court order whenever alternative se
 ## Stage 1 refinement — s 15(1) discretionary costs party identity
 
 The s 15(1) predicate now binds the party whose conduct is assessed to the same party against whom the costs order is made. The wrong-party regression is recorded in `DVAActOnly/Section15Costs.lean`. The substituted text's effective interval remains unresolved under the permitted-source boundary. Exact-head CI is pending.
+
+
+## Stage 1 increment — s 14 representation/proceeding identity
+
+`DVA:s14` now binds the party and representation to the same proceeding identity in `DVAActOnly/Section14LegalRepresentation.lean`, while preserving the conditional/permissive character of the entitlement. It also binds the representative to the same party. Regressions reject non-party representation, wrong-party representation and wrong-proceeding representation. Source: `source/dva-section14-legal-representation-2026-12-28.md`. **Status:** pending exact-head full CI.
