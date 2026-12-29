@@ -99,3 +99,8 @@ A legacy item is quarantined only when it is absent from the active core imports
 
 The A1 master ledger and Gazette page-image register now implement proportionate provision-level source verification. The original Act and primary amendment chronology files explicitly supersede proclamation-derived dates. The exact-gazette, amendment-audit, retained-text and historical-lineage source notes under `source/` have been given scope-correction banners; historical references remain only as provenance and cannot be used as legal authority. U-053 is closed from enacted DVA text, while U-052 and U-054 are quarantined. The controlling version register remains `source/dva-provision-version-interval-register.md`.
 
+
+
+## 10. Section 4/4A commencement-source correction — 29 December 2026
+
+The prior quarantine status said the historical source notes had been given scope banners, but the newer DVA-only section 4/4A consumer notes and their exact collation records still carried unqualified proclamation-derived commencement assertions. Those records are now corrected: enacted amendment operations remain permitted source evidence; proclamation-dependent effective intervals are unresolved. Exact-head full CI [52569757735](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52569757735) passed at `5f7e8d07a36a497f4221eaf6f931b6ee5d038708`. Broader historical/assistant corpus reconciliation remains separately open; those excluded materials do not enter the DVA completion denominator.

@@ -3,7 +3,8 @@
 **Status date:** 29 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Working branch:** `main` only. No branches and no pull requests.  
-**Latest code head:** `cfa406f7ceb2205de435bfd46cf2f384bc5235a2`  
+**Latest substantive code head:** `568669ae5f1980ec7e9995f03c41930dc9c95939`  
+**Latest source/documentation correction head:** `5f7e8d07a36a497f4221eaf6f931b6ee5d038708` — exact-head full CI [52569757735](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52569757735) passed.  
 **Exact-head full CI:** [run 52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989) passed all gates, including executable model inventory. The synchronised documentation head `89e8c01ff19943c8b63d0228601a5fc4d0a879e2` also passed exact-head full CI [52563730613](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563730613). The immediate technical repair gate is closed. Subsequent source-boundary and B1/B2 crosswalk updates through `62991bf055d0628296ad2486c0ad7da1bf62f0f6` passed exact-head full CI [52567247426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52567247426). The project remains incomplete.  
 **Controlling scope:** [DVA_SCOPE_MANDATE.md](DVA_SCOPE_MANDATE.md) and [AGENTS.md](../AGENTS.md).
 
@@ -261,3 +262,8 @@ Source and mapping record: `source/dva-section12-complainant-territorial-connect
 Section 22's active DVA-only model is accepted at the bounded semantic/model level. `DVAActOnly.ClosingProvisions` requires the presidential proclamation, Gazette publication and a recorded date; the date projection is guarded and returns no date when either statutory gateway is absent. Positive parameterised and negative boundary regressions passed exact-head full CI [52554837491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52554837491) at `91cb448ef8d72dd81c89c3aed57950eca39adf77`; later full CI [52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989) also passed with the module in the active inventory.
 
 The section 21–22 source note has been corrected to exclude the Department of Justice consolidation and general amendment-history page as proof sources. The active model is grounded only in the enacted DVA text (Act 116 of 1998, GG 19537, ss 21–22). No proclamation date is imported. Exact source locator/reverse traceability and independent legal review remain open. This closes only the bounded s 22 semantic/model increment; Stage 1 remains open.
+
+
+## 13. Stage 1 source-boundary reconciliation — sections 4 and 4A (29 December 2026)
+
+The source audit found that the section 4 and section 4A exact Gazette collations and focused DVA-only consumer notes still repeated the former 14 April 2023 commencement assertion based on Proclamation R.117/2023. That conflicts with the binding source mandate: Act 14/2021 s 28(1) makes commencement proclamation-dependent, and proclamations are excluded. The records now preserve the enacted amendment operations and exact Gazette text while leaving the original/substituted s 4 and inserted s 4A effective intervals unresolved. Focused s 4/s 4A source notes now carry the same correction. No Lean predicate or legal text model changed. Exact-head full CI [52569757735](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52569757735) passed at `5f7e8d07a36a497f4221eaf6f931b6ee5d038708`, including the DVA-only boundary, proof-hole scan, full Lean build and executable model inventory. This is a source-boundary correction only; it does not close the complete s 4 stage, Stage 1, A1/A2, reverse traceability or independent review.

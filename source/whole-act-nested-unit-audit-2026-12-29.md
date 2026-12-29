@@ -369,3 +369,8 @@ Corrected `act14-2021-s20-schedule-audit.md` and `section-20-schedule-exact-gaze
 ## 36. Verification update — section 20/Schedule source-boundary correction passed CI (29 December 2026)
 
 Exact-head full CI [52567247426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52567247426) passed at source/documentation head `62991bf055d0628296ad2486c0ad7da1bf62f0f6`. The DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed. The s 20/Schedule effective interval remains unresolved; no proclamation date is imported.
+
+
+## 37. Stage 1 source-boundary reconciliation — sections 4 and 4A (29 December 2026)
+
+Corrected the exact Gazette collations for s 4 and s 4A and the focused DVA-only s 4/s 4A source and consumer notes. The enacted operations (Act 14/2021 s 7 substitution of s 4; s 8 insertion of s 4A) remain established by the permitted Acts. Their effective intervals are unresolved because Act 14/2021 s 28(1) requires an excluded proclamation. The original s 4 commencement is likewise not assigned because Act 116 s 22 is proclamation-dependent. No date is inferred from a proclamation, Gazette publication date or secondary source. Exact-head full CI [52569757735](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52569757735) passed at `5f7e8d07a36a497f4221eaf6f931b6ee5d038708`. This corrects source metadata only; it does not accept every nested s 4/s 4A unit or close Stage 1.

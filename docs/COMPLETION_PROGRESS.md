@@ -11717,3 +11717,8 @@ Removed the excluded Proclamation R.117/2023 and the unsupported 14 April 2023 e
 ## 29 December 2026 — section 20/Schedule source-boundary correction verified
 
 The section 20 and Schedule audit/collation corrections passed exact-head full CI [52567247426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52567247426) at `62991bf055d0628296ad2486c0ad7da1bf62f0f6`. All gates passed, including the executable model inventory. The effective interval remains unresolved under the permitted source boundary.
+
+
+## 29 December 2026 — section 4 and 4A commencement-source reconciliation
+
+The section 4 and 4A source notes were reconciled with the binding commencement-source boundary. The exact source records for original/substituted s 4 and inserted s 4A now preserve the enacted text-version operations while leaving proclamation-dependent effective intervals unresolved. The 24 focused s 4/s 4A consumer notes now carry the same correction, and no external proclamation is used as legal evidence. Exact-head full CI [52569757735](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52569757735) passed at `5f7e8d07a36a497f4221eaf6f931b6ee5d038708`: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. This is a source/documentation correction only; it does not accept the complete s 4 stage or close Stage 1.
