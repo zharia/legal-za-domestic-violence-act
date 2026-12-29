@@ -32,7 +32,7 @@ The operative wording is the new s 1(2)(a)–(b) enacted by Act 14 of 2021 s 2. 
 
 ## Limits and remaining A5 work
 
-This increment closes neither A5 nor A1/A2. Remaining A5 work includes full definition-to-use reconciliation throughout the Act, effective-dated interfaces for incorporated enactments, historical definition versions, and review of every declaration against the enacted source. U-053 remains open pending authoritative clarification/erratum evidence. Independent South African legal review remains required.
+This increment closes neither A5 nor A1/A2. Remaining A5 work includes full definition-to-use reconciliation throughout the Act, effective-dated interfaces for incorporated enactments, historical definition versions, and review of every declaration against the enacted source. U-053 is closed for DVA formalisation; no external clarification or erratum search is required or used. Independent South African legal review remains required.
 
 
 ## Section 1(2)(b) — concurrent application identity and paragraph (a) composition — 27 December 2026
