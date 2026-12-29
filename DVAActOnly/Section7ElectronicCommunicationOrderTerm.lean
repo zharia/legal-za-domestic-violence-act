@@ -168,4 +168,25 @@ example : ¬ DVASection7GAProtectionOrderTermQualifies
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
+
+example : ¬ DVASection7GAProtectionOrderTermQualifies
+    { protectionOrderIdentity := 1
+      termProtectionOrderIdentity := 1
+      respondentIdentity := 10
+      termRespondentIdentity := 11
+      specifiedCommunicationIdentity := 700
+      termSpecifiedInProtectionOrder := True
+      prohibitedCommunication := .makeAvailableCommunication 700 } := by
+  simp [DVASection7GAProtectionOrderTermQualifies]
+
+example : ¬ DVASection7GAProtectionOrderTermQualifies
+    { protectionOrderIdentity := 1
+      termProtectionOrderIdentity := 1
+      respondentIdentity := 10
+      termRespondentIdentity := 10
+      specifiedCommunicationIdentity := 700
+      termSpecifiedInProtectionOrder := False
+      prohibitedCommunication := .makeAvailableCommunication 700 } := by
+  simp [DVASection7GAProtectionOrderTermQualifies]
+
 end DomesticViolenceAct
