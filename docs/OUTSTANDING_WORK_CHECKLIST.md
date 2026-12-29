@@ -5581,3 +5581,8 @@ Added a positive status example confirming that once the protection order is set
 ### Section 8(4)(c)–(d) notice and duplicate-forwarding regressions — pending exact-head CI
 
 Added negative regressions rejecting the notice route when no notice is issued despite insufficient arrest grounds, and rejecting failure to forward the duplicate original to the clerk immediately. Code commit `19d622611d478d984c5092e024385c7eceb651ae`; exact-head full CI [52621538096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52621538096) is queued. Accept only after full build and executable inventory pass. This extends the existing s 8 notice content, same-respondent, certificate, prima facie production and clerk/member identity coverage.
+
+
+### Section 8(5) four-factor completeness regressions — pending exact-head CI
+
+Added four separate negative regressions rejecting omission of (a) the risk-to-person/property factor, (b) seriousness of alleged breach, (c) elapsed time since alleged breach, and (d) nature/extent of prior harm in the domestic relationship. Code commit `895ef4eef084c64625647dd0bb8c7d1142928167`; exact-head full CI [52621703271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52621703271) is queued. Accept only after full build and executable inventory pass. This directly exercises the four mandatory s 8(5) considerations as separate gates.
