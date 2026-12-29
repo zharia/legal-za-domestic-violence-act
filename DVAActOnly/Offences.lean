@@ -410,7 +410,7 @@ private def s17IdentityRisk : DVASection11IdentityPublicationFacts :=
 
 private def s17ValidPublicationDirection :
     DVASection11CourtPublicationDirectionFacts :=
-  { publicationDateYYYYMMDD := 20230414
+  { textVersion := .substitutedByAct14Of2021
     informationRelatesToDVAProceedings := True
     informationIsFurtherToIdentityProhibition := False
     courtFacts := s17CourtFacts
