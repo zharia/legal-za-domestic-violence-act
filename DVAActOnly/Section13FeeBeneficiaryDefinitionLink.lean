@@ -23,15 +23,15 @@ structure DVASection13FeeBeneficiaryDefinitionLinkFacts where
 def DVASection13FeeBeneficiaryDefinitionLinkedCompliant
     (f : DVASection13FeeBeneficiaryDefinitionLinkFacts) : Prop :=
   DVASection13ServiceFeeAssistanceCompliant f.scheme f.feeFacts ∧
-  f.feeFacts.serviceDocumentIdentity = f.actualServiceDocumentIdentity ∧
-  (f.feeFacts.beneficiaryRole = .complainant ∨
-    ∃ respondentLink,
-      f.respondentLinkFacts = some respondentLink ∧
-      DVASection1RespondentComplainantDefinitionLinkQualifies respondentLink ∧
-      respondentLink.respondentFacts.respondentIdentity =
-        f.feeFacts.respondentIdentity ∧
-      respondentLink.respondentFacts.complainantIdentity =
-        f.feeFacts.complainantIdentity)
+  (f.feeFacts.serviceDocumentIdentity = f.actualServiceDocumentIdentity ∧
+    (f.feeFacts.beneficiaryRole = .complainant ∨
+      ∃ respondentLink,
+        f.respondentLinkFacts = some respondentLink ∧
+        DVASection1RespondentComplainantDefinitionLinkQualifies respondentLink ∧
+        respondentLink.respondentFacts.respondentIdentity =
+          f.feeFacts.respondentIdentity ∧
+        respondentLink.respondentFacts.complainantIdentity =
+          f.feeFacts.complainantIdentity))
 
 theorem dva_s13_2_respondent_fee_beneficiary_requires_DVA_respondent_link
     (f : DVASection13FeeBeneficiaryDefinitionLinkFacts)
@@ -55,7 +55,7 @@ theorem dva_s13_2_respondent_fee_beneficiary_requires_DVA_respondent_link
             f.feeFacts.respondentIdentity ∧
           respondentLink.respondentFacts.complainantIdentity =
             f.feeFacts.complainantIdentity) at h
-  rcases h with ⟨_hService, _hDocument, hRoleOrLink⟩
+  rcases h with ⟨_hService, ⟨_hDocument, hRoleOrLink⟩⟩
   rcases hRoleOrLink with hComplainant | hRespondentLink
   · exact False.elim (by rw [hRespondent] at hComplainant; contradiction)
   · exact hRespondentLink
