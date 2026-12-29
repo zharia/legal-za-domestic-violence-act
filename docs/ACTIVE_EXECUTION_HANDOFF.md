@@ -1,5 +1,14 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — A5 related-person abuse and child exposure (29 December 2026)
+
+**Accepted:** related-person abuse route/consumer audit and s 5(2) regression. Four routes preserve threat versus completed-act distinction, violence/property-damage alternatives and the common complainant-harm condition; actor/respondent and same complainant/related-person identities are bound. Related person remains family/household/court-assessed close relationship, without importing shared residence. Exact-head CI [52412743964](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412743964) passed.
+
+**Accepted:** child-exposure consumer audit and s 5(2) regression. Three alternative modes, intentional causation, DVA under-18 child, qualifying underlying DV event and same child/event/respondent identities are preserved. Exact-head CI [52412887822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412887822) passed.
+
+Sources: source/dva-section1-related-person-abuse-operative-consumer-2026-12-29.md; source/dva-section1-child-exposure-operative-consumer-2026-12-29.md. A5 remains partial; continue remaining s 1 definition classes and source/version/effective-interval reconciliation.
+
+
 ## Continuation update — A5 physical abuse (29 December 2026)
 
 **Accepted:** the DVA-only physical-abuse predicate now preserves the amended definition's open “includes—” wording through `.otherIncluded`, with external characterisation explicit. The nine enumerated mechanisms remain distinct and retain their prior complainant-direction and substance-class/no-consent gates. The umbrella preserves complainant identity; positive/negative residual and mismatch regressions plus a positive s 5(2) interim-order consumer regression are included. Direct-symbol search found no separate physical-abuse-specific statutory consumer beyond the umbrella; generic consumers are s 1 complainant/respondent qualification, s 4 application qualification and ss 5–6 order evidence.
