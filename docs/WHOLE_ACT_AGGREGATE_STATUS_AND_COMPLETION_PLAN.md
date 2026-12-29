@@ -283,3 +283,10 @@ The 18 newly attached nodes and their active predicates are itemised in `source/
 Section 5B(5)(a) now binds the received-affidavit identity to the affidavit identity carried by the provider affidavit record. The additional negative regression rejects an affidavit-receipt substitution. Eight executable examples passed exact-head full CI [52576567647](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52576567647) at `bc33a3a58355db6168a79e183ff012eb3b7b86af`.
 
 The s 5B(12) node is attached to AR-033 for its s 5B(6)(a) consumer; the typed host predicate binds the same communication, hosting provider and service, DVA network, and at least one view/copy/download capability. Exact-head CI [52575243148](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52575243148) passed. Typed s 5B(1)(b)(v) and s 5B(3)(b)(ii)(cc) host/disclosure joins remain open. Stage 1 remains IN PROGRESS — NOT ACCEPTED.
+
+
+## 16. Section 5B host/disclosure consumer links — 29 December 2026
+
+Section 5B(1)(b)(v) and s 5B(3)(b)(ii)(cc) now have typed DVA-only host/disclosure consumer links in `DVAActOnly.Section5BHostDisclosureConsumers`. The s 5B(1)(b)(v) link binds host/disclosure clues to the same communication and candidate provider/service, without equating the candidate to the directed provider; the host route applies s 5B(12). The s 5B(3)(b)(ii)(cc) link binds the served provider's own service, application affidavit and same communication, and preserves the no-host OR no-disclosure disjunction. The provider's non-use is represented as an application affidavit assertion, not a court finding. Exact-head full CI [52580603178](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52580603178) passed at `e58bbae130a2c878d98d61b06efde30a9238b8fb`.
+
+This closes two bounded consumer links only. The full 63-unit s 5B source/version and semantic review, all remaining Stage 1 per-unit dispositions and reverse traceability remain open.
