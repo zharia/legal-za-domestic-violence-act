@@ -157,9 +157,10 @@ def DVASection22CommencementSatisfied
     f.proclamationPublishedInGazette ∧
     f.fixedCommencementDate.isSome
 
-def DVASection22CommencementDate
-    (f : DVASection22CommencementFacts) : Option Nat :=
-  if f.dateFixedByPresidentByProclamation then
+noncomputable def DVASection22CommencementDate
+    (f : DVASection22CommencementFacts) : Option Nat := by
+  classical
+  exact if f.dateFixedByPresidentByProclamation then
     if f.proclamationPublishedInGazette then f.fixedCommencementDate else none
   else none
 
