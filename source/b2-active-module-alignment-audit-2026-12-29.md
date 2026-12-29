@@ -23,7 +23,7 @@
 |---|---|---|---|
 | AR-001 | s 2 opening clause, (a)–(c) | `DVAActOnly.Section2Assistance` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-002 | s 2A(1) | `DVAActOnly.Section2AMinisterDesignationLink`, `DVAActOnly.Section2AFunctionaryReporting`, `DVAActOnly.ReportingProtection` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
-| AR-003 | s 2A(2) | `DVAActOnly.Section2AMinisterDesignationLink`, `DVAActOnly.Section2AFunctionaryReporting`, `DVAActOnly.ReportingProtection` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-003 | s 2A(2) | `DVAActOnly.Section2AMinisterDesignationLink`, `DVAActOnly.Section2AFunctionaryReporting`, `DVAActOnly.ReportingProtection` | Active modules mapped in the B2 crosswalk; s 2A risk assessment is composed with the s 18B(2)(h) directive topic (CI [52500554819](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52500554819)). Remaining per-unit semantic/source review remains open. |
 | AR-004 | s 2A(3) | `DVAActOnly.Section2AMinisterDesignationLink`, `DVAActOnly.Section2AFunctionaryReporting`, `DVAActOnly.ReportingProtection` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-005 | s 2B(1)-(2) | `DVAActOnly.Reporting`, `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-006 | s 2B(3) | `DVAActOnly.Reporting`, `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
