@@ -288,3 +288,10 @@ This acceptance closes only the identified cumulative composition gap. It does n
 The existing alternative-service model represented the court's order gateway but did not bind that order to the document and person actually served. `DVAActOnly/Section13AlternativeServiceExecution.lean` now composes the order gateway with an execution record: the same document and affected person are bound, the actual served person must be the person affected, and the executed alternative must match the court's specified form or manner. Positive and negative regressions cover a valid execution, document mismatch, recipient mismatch and departure from the order specification. The module is integrated into `DomesticViolenceActCore.lean`.
 
 Source record: `source/dva-section13-alternative-service-execution-2026-12-29.md`. **Acceptance status:** pending exact-head full CI. This is a bounded s 13(1)(c) semantic increment, not closure of the remaining s 13 nested units or Stage 1.
+
+
+## 24. Stage 1 continuation — s 13(2) fee beneficiary/document identity
+
+The s 13(2) fee-beneficiary bridge now binds the fee record's document identity to the actual service-document identity. The respondent branch retains its DVA s 1 respondent/complainant definition link; the complainant branch retains the direct DVA s 1 complainant qualification in the base predicate. A document-identity mismatch regression has been added. Source: `source/dva-section13-service-and-fees-2026-12-28.md`.
+
+The previous full model-inventory failure at [52550635246](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52550635246) exposed an invalid projection in the existing respondent fee-beneficiary theorem; the proof was repaired at code head `c1d492e6fc50d26ec425684241563ab3a7ed480a`. **Acceptance of the repair and document-identity extension is pending exact-head CI.**
