@@ -133,7 +133,8 @@ def DVASection10CourtDecisionCompliant
     (f : DVASection10CourtDecisionFacts) : Prop :=
   DVASection10VariationProceedingsCompliant f.proceedingsFacts ∧
     (f.courtOrderIssued →
-      (f.courtSatisfiedMaterialChangeSinceOriginalOrder ∧
+      (f.proceedingsFacts.applicationFacts.applicationMade ∧
+        f.courtSatisfiedMaterialChangeSinceOriginalOrder ∧
         f.courtSatisfiedGoodCause ∧
         f.courtSatisfiedProperServiceOnRespondent ∧
         f.courtOrderProtectionOrderIdentity =
@@ -153,6 +154,13 @@ theorem dva_s10_1_b_opposition_is_within_ten_days
     f.oppositionNoticeDate ≤ f.applicationNoticeServiceDate + 10 :=
   (h hOpposes).2.2.1
 
+theorem dva_s10_2_court_order_requires_application
+    (f : DVASection10CourtDecisionFacts)
+    (h : DVASection10CourtDecisionCompliant f)
+    (hOrder : f.courtOrderIssued) :
+    f.proceedingsFacts.applicationFacts.applicationMade :=
+  (h.2 hOrder).1
+
 theorem dva_s10_2_court_order_requires_all_statutory_satisfaction_findings
     (f : DVASection10CourtDecisionFacts)
     (h : DVASection10CourtDecisionCompliant f)
@@ -161,7 +169,7 @@ theorem dva_s10_2_court_order_requires_all_statutory_satisfaction_findings
       f.courtSatisfiedGoodCause ∧
       f.courtSatisfiedProperServiceOnRespondent := by
   rcases h.2 hOrder with
-    ⟨hChange,hCause,hService,_,_,_⟩
+    ⟨_,hChange,hCause,hService,_,_,_⟩
   exact ⟨hChange,hCause,hService⟩
 
 theorem dva_s10_2_complainant_application_requires_free_voluntary_choice
@@ -171,7 +179,7 @@ theorem dva_s10_2_complainant_application_requires_free_voluntary_choice
     (hApplicant : f.proceedingsFacts.applicationFacts.applicantRole =
       .complainant) :
     f.complainantApplicationMadeFreelyAndVoluntarily := by
-  have hFree := (h.2 hOrder).2.2.2.2.2
+  have hFree := (h.2 hOrder).2.2.2.2.2.2
   simp [hApplicant] at hFree
   exact hFree
 
@@ -350,6 +358,30 @@ example : DVASection10VariationProceedingsCompliant s10Proceedings := by
     s10Proceedings,s10Application,s10Opposition,s10CourtFacts]
 
 example : DVASection10CourtDecisionCompliant s10Decision := by
+  simp [DVASection10CourtDecisionCompliant,
+    DVASection10VariationProceedingsCompliant,
+    DVASection10VariationApplicationCompliant,
+    DVASection10ApplicantIdentityMatches,
+    DVASection10ExpectedOtherPartyIdentity,
+    DVASection10OppositionCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s10ComplainantEvidence,
+    s10Decision,s10Proceedings,s10Application,s10Opposition,s10CourtFacts]
+
+
+example : ¬ DVASection10CourtDecisionCompliant
+    { s10Decision with
+      proceedingsFacts :=
+        { s10Proceedings with
+          applicationFacts :=
+            { s10Application with applicationMade := False } } } := by
   simp [DVASection10CourtDecisionCompliant,
     DVASection10VariationProceedingsCompliant,
     DVASection10VariationApplicationCompliant,
