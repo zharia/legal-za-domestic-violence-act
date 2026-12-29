@@ -1,0 +1,58 @@
+# Exact-head repair gate — 29 December 2026
+
+**Repository:** `zharia/legal-za-domestic-violence-act`  
+**Branch:** `main` only  
+**Inspected head:** `bc1aae679ec61d06959cebbeccaca4ee1f7d659f`  
+**CI:** [run 52512968545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52512968545) — failed.  
+**Status:** active repair required; this is not a completion declaration.
+
+## Verified state
+
+The current main-branch workflow completed the following steps successfully:
+
+1. Checkout and pinned Lean toolchain installation.
+2. Patch-whitespace validation.
+3. Rejection scan for admitted proofs and proof-hole shortcuts.
+4. Lake workspace resolution.
+5. Full Lean compilation.
+
+The workflow then failed during **Execute model inventory**. Therefore the current head is not accepted, notwithstanding successful compilation.
+
+## Exact failures at the inspected head
+
+### 1. Section 5C
+
+File: `DVAActOnly/Section5CExistingAndReciprocalOrders.lean`
+
+- Line 77: invalid field notation in the projection from `DVASection5CPendingApplicationsDuty`.
+- Lines 186 and 199: invalid projections in the urgent-override negative regressions.
+- Line 422: unresolved proof in the different-parties fixture.
+
+The duty is a right-associated conjunction ending in a conditional obligation. The current projection chains overrun the conjunction structure. Correct the projections by destructuring the conjunction explicitly, and repair the different-parties fixture without weakening the same-party trigger or the independent complainant-qualification requirements.
+
+### 2. Sections 5–6
+
+File: `DVAActOnly/Section5And6ProtectionOrders.lean`
+
+The model-inventory build reports unresolved goals at lines:
+
+`1289, 1344, 1407, 1479, 1543, 1600, 1654, 3447, 3546, 3648, 3749, 3851, 3913, 4020, 4122, 4179`.
+
+The remaining goals expose the DVA complainant/evidence identity and evidence-form projections inside the newly composed respondent/domestic-violence evidence links. Repair the shared fixture/proof composition at its source, then retain the positive, negative and mismatch regressions. Do not suppress the goals, weaken the statutory identity join, or replace the affected examples with trivial propositions.
+
+### 3. Section 18
+
+The section 18 parser/proof failures observed on the preceding commit `d0ff91b80c9afa5b4702a918906e1098b78d650c` are not listed as failures in the exact-head run for `bc1aae6`. The later indentation correction therefore appears to have removed that parser failure. Section 18 still requires a fresh semantic and regression review under the controlling plan; this note does not mark it legally accepted.
+
+## Ordered work remaining
+
+1. Restore a passing exact-head full CI run, including executable model inventory, by repairing the Section 5C and Sections 5–6 failures above.
+2. Re-run and record exact-head CI after each substantive repair; do not accept compile-only success.
+3. Continue the controlling 11-stage plan in order: close Stage 1 semantic dispositions and reverse traceability; then complete Stages 2–11 without skipping or substituting tasks.
+4. Synchronise the README, outstanding-work checklist, aggregate plan, traceability, unresolved-issues register and progress ledger as each gate closes.
+5. Preserve all permitted-source restrictions and retain genuinely unresolved questions (including U-083, U-096, the s 7(2)(a)(i)–(ii) conjunction, and commencement intervals not established by permitted enacted texts).
+6. Obtain independent legal review as required by Stage 10. A technical build cannot satisfy this gate.
+
+## Acceptance rule
+
+This repair gate closes only when the current `main` head passes whitespace validation, proof-hole rejection, Lake resolution, full Lean build and executable model inventory. That closes the immediate technical gate only. The project itself remains incomplete until all eleven stages and their stated acceptance criteria are closed, with any genuinely unresolvable issue explicitly bounded and recorded.
