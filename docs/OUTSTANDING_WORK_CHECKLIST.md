@@ -4972,6 +4972,18 @@ Source: `source/dva-section1-harassment-operative-consumer-2026-12-29.md`.
 - [x] Preserve actual harm OR reasonable belief as the residual-only disjunction.
 - [x] Exercise actual-harm route through the s 5(2) gateway.
 - [x] Add negative regression for absence of both harm alternatives.
-- [ ] Confirm exact-head full CI for `4f9f8f1ee80ebe79b5b7b988a0971d367ac37aac` (run 52414163268 running).
+- [x] Exact-head full CI passed (run 52414163268).
 
 Source: `source/dva-section1-residual-conduct-operative-consumer-2026-12-29.md`.
+
+
+## A5 — unauthorised entry operative consumer (29 December 2026)
+
+- [x] Preserve residence versus workplace/study alternatives.
+- [x] Apply the matching non-sharing condition to the premises kind.
+- [x] Require actual entry and absence of complainant consent.
+- [x] Exercise permanent-residence route through the s 5(2) gateway.
+- [x] Add negative consent regression.
+- [ ] Confirm exact-head full CI for `26c4b9f86b737eddc620e896e86a2d03d7818780` (run 52414340253 running).
+
+Source: `source/dva-section1-unauthorised-entry-operative-consumer-2026-12-29.md`.
