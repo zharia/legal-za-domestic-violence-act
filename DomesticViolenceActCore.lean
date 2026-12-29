@@ -2193,9 +2193,10 @@ theorem act_only_core_s16_appeal_review_cross_references_apply_by_version
     (f : DVASection16AppealReviewFacts)
     (h : DVASection16AppealReviewCrossReferenceCompliant f)
     (hProceedings : f.proceedingsUnderThisAct) :
-    ∀ source,
-      source ∈ DVASection16ApplicableAppealReviewSources f.textVersion →
-      source ∈ f.externalAppealReviewSourcesApplied :=
+    f.appealReviewProceedingIdentity = f.proceedingIdentity ∧
+      ∀ source,
+        source ∈ DVASection16ApplicableAppealReviewSources f.textVersion →
+        source ∈ f.externalAppealReviewSourcesApplied :=
   dva_s16_cross_references_apply_to_DVA_proceedings f h hProceedings
 
 
