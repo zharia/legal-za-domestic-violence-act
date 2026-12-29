@@ -9,7 +9,7 @@
 
 ## 1. Enacted operation and version boundary
 
-Act 14/2021 section 15 substitutes section 9 in full. The former heading's “arms and dangerous” wording is omitted; the operative heading is “Seizure of weapons”. The former section 9 applies through 13 April 2023; the replacement applies from 14 April 2023. The 1998-to-2023 historical text is not treated as current law.
+Act 14/2021 section 15 substitutes section 9 in full. The former heading's “arms and dangerous” wording is omitted; the operative heading is “Seizure of weapons”. The text-version sequence is original s 9 followed by the whole-section substitution in Act 14/2021 s 15; the effective boundary is not established by permitted text. The 1998-to-2023 historical text is not treated as current law.
 
 The dedicated Gazette collation covers the complete replacement and its targeted image-level discrepancy. The official PDF text layer duplicated “be” in subsection (2); the Gazette page image confirms a single “be”. This is an extraction artefact, not an enacted duplication or a defect in the current consolidated transcription. No further text correction is required on that issue.
 
@@ -85,7 +85,7 @@ This is a B1 source-unit and hierarchy reconciliation, not a claim that s 9's le
 
 ## 6. Acceptance and next work
 
-- [x] Confirm Act 14/2021 s 15 whole-section substitution and effective date.
+- [x] Confirm Act 14/2021 s 15 whole-section substitution; record the effective date as unresolved under the permitted-source boundary.
 - [x] Reconcile all 19 labelled B1 units and the component heading to the Gazette collation and statutory parent hierarchy.
 - [x] Preserve the distinction between DVA weapon-definition paragraphs (a) and (b).
 - [x] Preserve the distinction between seizure, custody, return, forfeiture and FCA firearm-fitness determination.
