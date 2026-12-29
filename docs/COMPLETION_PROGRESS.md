@@ -11366,3 +11366,15 @@ Added `DVASection4RepresentativeCaptureLifecycleCompliant` and `DVASection4Repre
 ### Section 4(2) recipient theorem projection — second correction
 
 Run [52430184798](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430184798) passed full Lean build and failed executable inventory on the second representative-recipient theorem: it projected the complainant identity where the recipient/applicant identity equality was required. Corrected at `9224f32942f6d909c8437867589558ce32a0e764`. Exact-head CI is queued; pending acceptance.
+
+
+## 29 December 2026 — section 4(2) recipient and representative application lifecycle accepted
+
+Exact-head full CI [52430415731](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430415731) passed at code head `9224f32942f6d909c8437867589558ce32a0e764`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+Accepted increments:
+- s 4(2): the subsection 3 recipient is joined to the actual qualifying s 4(3) applicant, the same complainant and the same primary-person/respondent relationship. Applicant and complainant substitution regressions are present. Source: `source/dva-section4-2-representative-recipient-identity-link-2026-12-29.md`.
+- s 4(3) → s 4(1)(b): the distinct representative applicant is joined to the s 12 jurisdiction and route-specific destination-court gateway.
+- s 4(7)(a)–(b): the same representative application is joined to integrated-repository capture, supporting-affidavit capture and immediate clerk submission. Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`.
+
+A subsequent strengthening at `7f0d9cf04220413c68688e93ed6625182771618f` explicitly equates the s 4(7)(b) submission affidavit inventory with the captured supporting-affidavit inventory and adds a missing-affidavit negative regression. Its exact-head CI is pending; this refinement is not yet accepted.
