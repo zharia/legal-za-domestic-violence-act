@@ -1207,7 +1207,7 @@ theorem dva_s4_2_representative_recipient_is_actual_s4_3_applicant
       f.representativeApplicationFacts.applicantIdentity ∧
     f.informationLink.informationFacts.complainantIdentity =
       f.representativeApplicationFacts.complainantIdentity := by
-  exact ⟨h.2.1.1,h.2.2.2.2.1,h.2.2.2.2.2⟩
+  exact ⟨h.2.1.1,h.2.2.2.1,h.2.2.2.2.1⟩
 
 theorem dva_s4_2_representative_link_preserves_actual_complainant_and_primary_identity
     (f : DVASection4ClerkInformationRepresentativeApplicationLinkFacts)
