@@ -5057,3 +5057,17 @@ Source: source/dva-section1-weapon-operative-consumer-2026-12-29.md.
 - [x] Exact-head full CI passed (run 52414710271).
 
 Source: source/dva-section1-disability-operative-consumer-2026-12-29.md.
+
+
+## A5 — disability predicate and consumer correction (29 December 2026)
+
+- [x] Require moderate OR severe limitation (reject mild).
+- [x] Require functional/daily-activity limitation.
+- [x] Require explicit impairment-to-limitation causation.
+- [x] Preserve all six DVA impairment domains as alternatives.
+- [x] Update care-giver, s 2A and s 7(4) DVA-only consumer fixtures.
+- [x] Add s 19(1)(c) disability candidate-recipient link with same-recipient identity.
+- [x] Strengthen s 19 child recipient identity link.
+- [x] Predicate/consumer CI passed (run 52415929348); s 19 identity-link CI passed (run 52416381138).
+
+Source: `source/dva-section1-disability-act-only-consumer-2026-12-29.md`.
