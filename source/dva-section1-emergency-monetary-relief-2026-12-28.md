@@ -67,3 +67,6 @@ Code changes: `DVAActOnly/EmergencyMonetaryRelief.lean`, `DVAActOnly/Section7Eme
 Section 7(4) requires regard to the financial needs and resources of both the complainant and respondent. The former model represented this with a single proposition, which did not structurally identify whose needs were considered. Added separate `financialNeedsComplainantIdentity` and `financialNeedsRespondentIdentity` fields and require each to match the corresponding parties in the s 7(4) order facts. A projection theorem exposes both equalities, and a negative regression rejects consideration attributed to a substituted complainant identity. The no-order/no-relief-evidence boundary remains unchanged.
 
 Code commits: `81d6968a3f53f9571157c6b0cc83a3502d1faa58`, `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`. Exact-head full CI pending; this s 7(4) increment is not yet accepted.
+
+
+**Acceptance:** exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed all stages at code head `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`, including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The same-beneficiary evidence join and same-party financial-needs identity joins are accepted.
