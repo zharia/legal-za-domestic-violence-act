@@ -43,3 +43,8 @@ Domestic Violence Act 116 of 1998, s 8; Domestic Violence Amendment Act 14 of 20
 ## A5 complainant affidavit identity — section 8(3) (29 December 2026)
 
 The s 8(3) trigger requires the complainant to file the prescribed affidavit. The existing further-warrant lifecycle bound the protection order, existing warrant, new warrant recipient, respondent and court, but did not record the affidavit's filer identity. Added `affidavitComplainantIdentity` to `DVASection8FurtherWarrantIdentityFacts` and require it to equal the same `complainantIdentity` when the s 8(3) trigger is satisfied. Added a projection theorem and a negative regression rejecting an affidavit attributed to another person. The no-trigger route remains unaffected. Implementation commit: `35bef3091bbbf16cdb0d88435f1d8d95748f56e5`. Exact-head full CI pending.
+
+
+## Verification correction
+
+The first exact-head run [52435617183](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435617183) passed whitespace, proof-hole, Lake and Lean build checks but failed executable inventory because the new negative example preceded its private fixture declaration. Moved the negative affidavit-filer substitution example after the fixture at `2c74289a19a986dfd6d0e41d8d4e2fcd1d031a9a`. Exact-head CI for the corrected placement is pending.
