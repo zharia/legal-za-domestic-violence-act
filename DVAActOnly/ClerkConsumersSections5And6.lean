@@ -276,7 +276,7 @@ example : DVASection5And6DirectedServiceCompliant
           clerkFacts := none
           sheriffFacts := some {
             personIdentity := 12
-          appointedUnderSheriffsActSection2 := True
+            appointedUnderSheriffsActSection2 := True
             actingSheriffAppointedUnderSection5 := False }
           peaceOfficerFacts := none
           peaceOfficerIdentifiedByCourt := False }
@@ -293,7 +293,7 @@ example : ¬ DVASection5And6DirectedServiceCompliant
           clerkFacts := none
           sheriffFacts := some {
             personIdentity := 13
-          appointedUnderSheriffsActSection2 := False
+            appointedUnderSheriffsActSection2 := False
             actingSheriffAppointedUnderSection5 := False }
           peaceOfficerFacts := none
           peaceOfficerIdentifiedByCourt := False }
@@ -311,7 +311,7 @@ example : DVASection5And6DirectedServiceCompliant
           sheriffFacts := none
           peaceOfficerFacts := some {
             personIdentity := 14
-          qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
+            qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
           peaceOfficerIdentifiedByCourt := True }
       courtDirectedService := True
       statutoryDocumentsServed := True
@@ -327,7 +327,7 @@ example : ¬ DVASection5And6DirectedServiceCompliant
           sheriffFacts := none
           peaceOfficerFacts := some {
             personIdentity := 15
-          qualifiesAsPeaceOfficerUnderReferencedSection1 := False }
+            qualifiesAsPeaceOfficerUnderReferencedSection1 := False }
           peaceOfficerIdentifiedByCourt := True }
       courtDirectedService := True
       statutoryDocumentsServed := True
