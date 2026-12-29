@@ -15,8 +15,8 @@ structure DVASection2AssistanceFacts where
   memberOfSAPSFact : DVASection1MemberOfSAPSFact
   incidentIdentity : Nat
   complainantIdentity : Nat
-  assistanceRenderedAtSceneOrAsSoonThereafter : Prop
-  assistanceTimingIncidentIdentity : Nat
+  sceneOrPromptResponseTimingApplies : Prop
+  sceneOrPromptResponseIncidentIdentity : Nat
   incidentReportedToMember : Prop
   reportedIncidentIdentity : Nat
   assistanceRequiredByCircumstances : Prop
@@ -50,7 +50,7 @@ preserves the statutory “at the scene or as soon thereafter as is reasonably
 possible” requirement. -/
 def DVASection2AssistanceTrigger
     (f : DVASection2AssistanceFacts) : Prop :=
-  f.assistanceRenderedAtSceneOrAsSoonThereafter ∨ f.incidentReportedToMember
+  f.sceneOrPromptResponseTimingApplies ∨ f.incidentReportedToMember
 
 /-- DVA s 2 compliance. Assistance, shelter and medical duties are conditional
 on what the circumstances require. Notice and explanation are each conditional
@@ -61,8 +61,8 @@ def DVASection2AssistanceCompliant
     (f : DVASection2AssistanceFacts) : Prop :=
   DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact ∧
   DVASection2AssistanceTrigger f ∧
-  (f.assistanceRenderedAtSceneOrAsSoonThereafter →
-    f.assistanceTimingIncidentIdentity = f.incidentIdentity) ∧
+  (f.sceneOrPromptResponseTimingApplies →
+    f.sceneOrPromptResponseIncidentIdentity = f.incidentIdentity) ∧
   (f.incidentReportedToMember →
     f.reportedIncidentIdentity = f.incidentIdentity) ∧
   (f.assistanceRequiredByCircumstances →
@@ -97,14 +97,14 @@ theorem dva_s2_assistance_requires_saps_member
 theorem dva_s2_assistance_requires_scene_or_prompt_response_or_report_route
     (f : DVASection2AssistanceFacts)
     (h : DVASection2AssistanceCompliant f) :
-    f.assistanceRenderedAtSceneOrAsSoonThereafter ∨
+    f.sceneOrPromptResponseTimingApplies ∨
       f.incidentReportedToMember := h.2.1
 
 theorem dva_s2_scene_or_prompt_response_binds_same_incident
     (f : DVASection2AssistanceFacts)
     (h : DVASection2AssistanceCompliant f)
-    (hSceneOrPrompt : f.assistanceRenderedAtSceneOrAsSoonThereafter) :
-    f.assistanceTimingIncidentIdentity = f.incidentIdentity :=
+    (hSceneOrPrompt : f.sceneOrPromptResponseTimingApplies) :
+    f.sceneOrPromptResponseIncidentIdentity = f.incidentIdentity :=
   h.2.2.1 hSceneOrPrompt
 
 theorem dva_s2_assistance_is_not_excused_by_notice_impossibility
@@ -175,7 +175,7 @@ theorem dva_s2_rejects_non_saps_actor
 
 theorem dva_s2_rejects_no_scene_or_prompt_response_and_no_report
     (f : DVASection2AssistanceFacts)
-    (hNoSceneOrPrompt : ¬ f.assistanceRenderedAtSceneOrAsSoonThereafter)
+    (hNoSceneOrPrompt : ¬ f.sceneOrPromptResponseTimingApplies)
     (hNoReport : ¬ f.incidentReportedToMember) :
     ¬ DVASection2AssistanceCompliant f := by
   intro h
