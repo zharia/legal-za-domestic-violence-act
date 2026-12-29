@@ -1,19 +1,17 @@
 # Whole-Act aggregate report and controlling execution baseline — 29 December 2026
 
-## 29 December 2026 — stage 1 whole-Act inventory reconciliation (IN PROGRESS)
+## 29 December 2026 — initial Stage 1 inventory checkpoint (superseded)
 
-The current live inventory is 720 B1 locator rows, 693 nested-register nodes and 27 separate Preamble/Schedule source units, all mapped one-to-one across the three-register crosswalk. Bounded primary-source path tranches now accept 394/720 mappings: the 27 front-matter/Arrangement/Schedule units, 18 section 17 units, 47 sections 2–3A units, 51 sections 4/4A units, 123 sections 5–5C units, 63 sections 6/6A units and 65 sections 7, 9 and 14–16 units. The remaining 326 mappings still require exact permitted-source verification. A row-level output attachment manifest now enumerates all 693 nested-register IDs and the 458 attachments across 93 ActRule rows; the historical 676-row generator/input membership remains unresolved. The provision/version register and reviewed B1 source notes have been corrected to remove proclamation-derived effective intervals; only s 19A's 28 January 2022 publication commencement is established by permitted text. Stage 1 remains IN PROGRESS — NOT ACCEPTED.
+This is the original checkpoint, retained for audit history. Its initial 394/720 source-path acceptance and unresolved historical 676-row input status were subsequently superseded. The later Stage 1 audit accepted all 720/720 source-path/canonical-ID mappings against the permitted source records, reconstructed the historical 676-row generator input row-by-row, and reconciled the 693-row output attachment relation (458 attached, 235 unattached, 19 multiply attached, zero unknown). The later B2 routing audit mapped all 93 ActRule rows to exact active DVA-only declarations. These closures do not constitute element-by-element semantic acceptance or per-unit Lean proof/test closure. See the dated execution update below and the controlling plan.
 
-Updated the B1 locator ledger totals and its caveat; updated the aggregate completion plan, checklist, README, traceability, unresolved-issues register and active execution handoff. Commits: `8ab9efeb98817a58920a1c25cfccb298c41ec050`, `0299827cdb2876e7a5d4e2d9772ab50e37e2f195`, `5e698a0a65cc3a572447fb754a3c68fbae735d0e`, `67ff58e93edf3c3322bf32a33c057a8b03e8739b`, `8c385c93d66a16a9e5a2867f696e968ef70bacd9`, `ab3a0d1f77ff61c06758b93ae0c4966f1dd3ec28`, `746a16231ead6243d5f16d614cf084ecded49588`, `0034c607e6cb76d3b2a3579913751f2741c08df6`, `57dcc30572d7549800c3e28e67aef270defa49bc`.
-
-The last completed exact-head full CI run remains `52441013007` at code head `21cfaa5c72341c09c9e5f8a8543e2371b5c75740`. Later source/documentation commits, including the 27-unit source-path acceptance and temporal-boundary corrections, are pending exact-head verification.
+The initial inventory tranche updated the B1 locator ledger and project documentation. Its historical commits are retained above in Git history; they are not the current completion checkpoint.
 
 ---
 
 
 The consolidated whole-Act report, section-by-section status, binding execution contract, ordered 11-stage completion plan and explicit acceptance criteria are recorded in [WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md).
 
-Last exact-head CI-verified baseline: `main` commit `682885a833447a392d5f9a673ef033c90920a046`; exact-head full CI [52436213766](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52436213766) passed. Subsequent stage-1 audit commits are pending exact-head verification. This is technical verification only, not a declaration that the Act is complete.
+Historical CI checkpoint: `682885a833447a392d5f9a673ef033c90920a046`; exact-head full CI [52436213766](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52436213766) passed at that earlier stage. The current code checkpoint is the exact-head full CI [52494207544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52494207544) at `599b407501fd341bd7aa9cd1fd3dec265b59041e`, recorded in the later progress update. This is technical verification only, not a declaration that the Act is complete.
 
 Execution remains locked to `main`, with no branches or pull requests, and to Act 116/1998 plus only those provisions of amending Acts that amend Act 116. The next work is stage 1 of the controlling plan (whole-Act nested-unit audit), followed by stages 2–11 in order. Do not substitute tasks or count excluded material, module presence or CI success as statutory completion.
 
