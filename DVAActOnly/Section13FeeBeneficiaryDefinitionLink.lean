@@ -55,7 +55,8 @@ theorem dva_s13_2_respondent_fee_beneficiary_requires_DVA_respondent_link
             f.feeFacts.respondentIdentity ∧
           respondentLink.respondentFacts.complainantIdentity =
             f.feeFacts.complainantIdentity) at h
-  rcases h.2.2 with hComplainant | hRespondentLink
+  rcases h with ⟨_hService, _hDocument, hRoleOrLink⟩
+  rcases hRoleOrLink with hComplainant | hRespondentLink
   · exact False.elim (by rw [hRespondent] at hComplainant; contradiction)
   · exact hRespondentLink
 
