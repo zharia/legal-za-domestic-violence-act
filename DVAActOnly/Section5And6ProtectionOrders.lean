@@ -2838,4 +2838,87 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1SexualAbuseQualifies]
 
+
+/- Spiritual abuse is a distinct section 1 form. This fixture carries the
+constitutional-freedom prevention route, with one of the listed interests,
+through the section 1 umbrella and respondent link into s 5(2). -/
+private def s5s6SpiritualAbuseDomesticViolenceFacts :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .spiritualAbuse
+    evidence := .spiritualAbuse {
+      mechanism := .preventionOfConstitutionalFreedom
+      respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      complainantPreventedFromExercisingConstitutionalFreedom := True
+      spiritualFreedomInterferences := [.conscience] } }
+
+private def s5s6SpiritualAbuseRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6SpiritualAbuseDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6SpiritualAbuseRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6SpiritualAbuseRespondentDomesticViolenceLink,
+    s5s6SpiritualAbuseDomesticViolenceFacts,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1SpiritualAbuseQualifies,
+    DVASection1SpiritualAbuseActorLinked]
+
+example : ¬ DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink := {
+        respondentFacts := s5s6RespondentFacts
+        domesticViolenceFacts := {
+          s5s6SpiritualAbuseDomesticViolenceFacts with
+          evidence := .spiritualAbuse {
+            mechanism := .preventionOfConstitutionalFreedom
+            respondentIdentity := 10
+            actorIdentity := 99
+            complainantIdentity := 20
+            complainantPreventedFromExercisingConstitutionalFreedom := True
+            spiritualFreedomInterferences := [.conscience] } } }
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6SpiritualAbuseDomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1SpiritualAbuseQualifies,
+    DVASection1SpiritualAbuseActorLinked]
+
 end DomesticViolenceAct
