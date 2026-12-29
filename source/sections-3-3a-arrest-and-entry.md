@@ -15,7 +15,7 @@ Section 3(2) is a mandatory warrantless arrest duty. It expressly concerns a res
 
 Under section 3(3), the additional assistance duties attach to a peace officer contemplated in subsection (1) or (2) who is not an SAPS member and who responds to the incident:
 - arrange medical attention where necessary;
-- where no protection order has been issued and no application is pending, provide the prescribed accessible-shelter/public-health-establishment list;
+- where a protection order has not been issued against the respondent, or where there is no pending application for a protection order against that respondent, provide the prescribed accessible-shelter/public-health-establishment list;
 - if reasonably possible, hand the prescribed notice in the complainant's chosen official language and, if reasonably possible, explain it, including remedies and the right to lay a criminal complaint where applicable;
 - provide further assistance contemplated by section 18B.
 
@@ -57,3 +57,9 @@ Sections 3(1)–(2) now use `Section3PeaceOfficerArrestDefinitionLink` in `Domes
 Section 3(3) was already linked through `Section3AssistanceDefinitionLink` in `DomesticViolence/WholeAct.lean`, including same-identity and mismatch theorems for the responding non-SAPS peace officer. A duplicate implementation was removed after CI exposed the existing theorem; the generic link is retained.
 
 Exact-head Lean CI passed in [run 51333904162](https://github.com/zharia/legal-za-domestic-violence-act) for code head `5affaca961b210cb5938b74fcd13d00aae0cf507`. The Criminal Procedure Act qualification remains an external evidence input.
+
+## Active DVA-only implementation reconciliation — 29 December 2026
+
+The active build now includes `DVAActOnly.Section3ArrestAssistance`, imported by `DomesticViolenceActCore`. This supersedes the legacy `DomesticViolence/ArrestAndEntry.lean` references for active-build purposes. The new module models s 3(1) discretionary arrest and s 3(2) mandatory arrest as distinct routes, binding the relevant suspicion/belief to the same peace officer, respondent and act. It preserves the different thresholds: s 3(1) does not add respondent-at-scene as a condition; s 3(2) requires the respondent at the scene and an offence containing an element of violence against the complainant.
+
+The active s 3(3) model binds the assistance record to the same incident and peace officer, requires a non-SAPS peace officer, makes medical arrangements conditional on necessity, preserves the exact disjunction in paragraph (b) (no issued order **or** no pending application), requires the prescribed list contents, and conditions notice handover/explanation on reasonable possibility. The further s 18B assistance assertion remains an explicit input pending a stronger event-level link to the active s 18B model. Section 3A remains in the active `DVAActOnly.Section3APrivateResidenceEntry` module.
