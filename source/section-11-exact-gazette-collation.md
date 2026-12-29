@@ -8,7 +8,7 @@
 
 - Principal Act: Domestic Violence Act 116 of 1998, GG 19537, section 11.
 - Amendment: Domestic Violence Amendment Act 14 of 2021, GG 45824, section 17, printed folio 52.
-- Commencement: 14 April 2023, under Proclamation R.117 of 2023, GG 48419.
+- Commencement: unresolved under the permitted-source boundary; Act 14 s 28(1) requires a proclamation and no proclamation-derived date is used.
 - Operation: substitution of subsection 11(2) only. Subsection 11(1), governing attendance and exclusion from proceedings, is retained.
 
 ## Enacted replacement text
@@ -31,7 +31,7 @@ Square-bracketed words are the amendment's omission markup, not operative words 
 
 The current transcription in `source/domestic-violence-act-116-of-1998.md` reproduces the operative replacement in paragraphs (a) and (b), without carrying the square-bracketed omission words into the operative text. The current wording agrees with the enacted text. No transcription correction was required in this bounded comparison.
 
-The current transcription separately annotates subsection 11(2) as substituted with effect from 14 April 2023. The version interval register already records the original and replacement intervals.
+The current transcription distinguishes the original and substituted text versions. The effective interval of the substituted subsection is unresolved under the permitted-source boundary.
 
 ## Page-image evidence and limits
 
