@@ -7,8 +7,9 @@ namespace DomesticViolenceAct
 /-!
 # DVA section 18A: directives for clerks of court
 
-Section 18A was inserted by Act 14 of 2021, s 24, with effect from
-14 April 2023. This module formalises only the duties stated in s 18A.
+Section 18A was inserted by Act 14 of 2021, s 24. Its commencement is
+proclamation-dependent and not established by permitted Act text. This
+module therefore takes operative status as an explicit input.
 Directive text and external disciplinary procedures remain opaque.
 -/
 
@@ -19,7 +20,7 @@ inductive DVASection18ADirectiveAction
   deriving DecidableEq, Repr
 
 structure DVASection18ADirectiveEventFacts where
-  eventDateYYYYMMDD : Nat
+  section18AOperative : Prop
   action : DVASection18ADirectiveAction
   eventOccurs : Prop
   directorGeneralOffice : DVASection1DirectorGeneralOffice
@@ -33,12 +34,13 @@ structure DVASection18ADirectiveEventFacts where
   submissionBeforeDirectivesTakeEffect : Prop
   disciplinaryStepsAdequateForClerk : DVASection1ClerkOfCourtFacts → Prop
 
-/-- The statutory regime is operative from 14 April 2023. Issue, amendment
-and withdrawal are all governed by the same statutory manner. -/
+/-- If a section 18A directive event occurs, the provision must be operative
+and the statutory manner applies. No proclamation-derived commencement date
+is inferred. Issue, amendment and withdrawal share the same requirements. -/
 def DVASection18ADirectiveEventCompliant
     (f : DVASection18ADirectiveEventFacts) : Prop :=
-  f.eventDateYYYYMMDD ≥ 20230414 →
-    f.eventOccurs →
+  f.eventOccurs →
+    f.section18AOperative ∧
       (f.directorGeneralOffice =
           .justiceAndConstitutionalDevelopment ∧
         f.directorGeneralPerformsAction ∧
@@ -55,8 +57,8 @@ def DVASection18ADirectiveEventCompliant
 theorem dva_s18a_directive_event_requires_director_general_and_publication
     (f : DVASection18ADirectiveEventFacts)
     (h : DVASection18ADirectiveEventCompliant f)
-    (hCommencement : f.eventDateYYYYMMDD ≥ 20230414)
     (hEvent : f.eventOccurs) :
+    f.section18AOperative ∧
     f.directorGeneralOffice =
         .justiceAndConstitutionalDevelopment ∧
       f.directorGeneralPerformsAction ∧
@@ -64,34 +66,34 @@ theorem dva_s18a_directive_event_requires_director_general_and_publication
       f.directiveAppliesToClerkFunctionsUnderThisAct ∧
       f.directivesPublishedInGazette :=
   by
-    rcases h hCommencement hEvent with
-      ⟨hOffice,hAction,hClerks,hScope,hGazette,_,_,_,_,_⟩
-    exact ⟨hOffice,hAction,hClerks,hScope,hGazette⟩
+    rcases h hEvent with
+      ⟨hOperative,hOffice,hAction,hClerks,hScope,hGazette,_,_,_,_,_⟩
+    exact ⟨hOperative,hOffice,hAction,hClerks,hScope,hGazette⟩
 
 theorem dva_s18a_submission_must_precede_effect_and_include_disciplinary_provision
     (f : DVASection18ADirectiveEventFacts)
     (h : DVASection18ADirectiveEventCompliant f)
-    (hCommencement : f.eventDateYYYYMMDD ≥ 20230414)
     (hEvent : f.eventOccurs) :
-    f.ministerSubmittingIdentity = f.ministerFacts.personIdentity ∧
+    f.section18AOperative ∧
+      f.ministerSubmittingIdentity = f.ministerFacts.personIdentity ∧
       f.ministerSubmittedDirectivesToParliament ∧
       f.submissionBeforeDirectivesTakeEffect ∧
       (∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
         f.disciplinaryStepsAdequateForClerk clerkFacts) := by
-  rcases h hCommencement hEvent with
-    ⟨_, _, _, _, _, hMinister, hMinisterIdentity, hSubmitted, hBefore, hDiscipline⟩
-  exact ⟨hMinisterIdentity,hSubmitted,hBefore,hDiscipline⟩
+  rcases h hEvent with
+    ⟨hOperative, _, _, _, _, _, hMinister, hMinisterIdentity, hSubmitted, hBefore, hDiscipline⟩
+  exact ⟨hOperative,hMinisterIdentity,hSubmitted,hBefore,hDiscipline⟩
 
 theorem dva_s18a_disciplinary_steps_cover_every_DVA_defined_clerk
     (f : DVASection18ADirectiveEventFacts)
     (h : DVASection18ADirectiveEventCompliant f)
-    (hCommencement : f.eventDateYYYYMMDD ≥ 20230414)
     (hEvent : f.eventOccurs) :
-    ∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
+    f.section18AOperative ∧
+      ∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
       f.disciplinaryStepsAdequateForClerk clerkFacts := by
-  rcases h hCommencement hEvent with
-    ⟨_, _, _, _, _, _, _, _, _, hDiscipline⟩
-  exact hDiscipline
+  rcases h hEvent with
+    ⟨hOperative, _, _, _, _, _, _, _, _, _, hDiscipline⟩
+  exact ⟨hOperative,hDiscipline⟩
 
 private def s18AMinister : DVASection1MinisterFacts :=
   { personIdentity := 18
@@ -99,7 +101,7 @@ private def s18AMinister : DVASection1MinisterFacts :=
     responsibleForAdministrationOfJustice := True }
 
 private def s18AIssuance : DVASection18ADirectiveEventFacts :=
-  { eventDateYYYYMMDD := 20230414
+  { section18AOperative := True
     action := .issue
     eventOccurs := True
     directorGeneralOffice := .justiceAndConstitutionalDevelopment
@@ -149,11 +151,6 @@ example : ¬ DVASection18ADirectiveEventCompliant
     { s18AIssuance with
       disciplinaryStepsAdequateForClerk := fun _ => False } := by
   intro h
-  have hCommencement :
-      ( { s18AIssuance with
-          disciplinaryStepsAdequateForClerk := fun _ => False } :
-        DVASection18ADirectiveEventFacts).eventDateYYYYMMDD ≥ 20230414 := by
-    simp [s18AIssuance]
   have hEvent :
       ( { s18AIssuance with
           disciplinaryStepsAdequateForClerk := fun _ => False } :
@@ -163,17 +160,17 @@ example : ¬ DVASection18ADirectiveEventCompliant
     dva_s18a_disciplinary_steps_cover_every_DVA_defined_clerk
       { s18AIssuance with
         disciplinaryStepsAdequateForClerk := fun _ => False }
-      h hCommencement hEvent
+      h hEvent
   have hAssistantClerk : DVASection1ClerkOfCourtQualifies
       { personIdentity := 19
         role := .assistantClerk
         appointedUnderReferencedMagistratesCourtsActSection13 := True } := by
     simp [DVASection1ClerkOfCourtQualifies]
-  exact hCoverage _ hAssistantClerk
+  exact hCoverage.2 _ hAssistantClerk
 
 example : DVASection18ADirectiveEventCompliant
     { s18AIssuance with
-      eventDateYYYYMMDD := 20230413
+      section18AOperative := False
       eventOccurs := False
       directorGeneralPerformsAction := False
       directiveRequiresClerksOfCourtToComply := False
