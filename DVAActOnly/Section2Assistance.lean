@@ -140,6 +140,33 @@ theorem dva_s2_explanation_conditionally_covers_remedies_and_complaint_right
     ⟨hContent, hRemedies, hCriminal, hManner, _, _⟩
   exact ⟨hContent, hRemedies, hCriminal, hManner⟩
 
+theorem dva_s2_notice_binds_same_saps_member_and_complainant
+    (f : DVASection2AssistanceFacts)
+    (h : DVASection2AssistanceCompliant f)
+    (hPossible : f.noticeReasonablyPossible) :
+    f.noticeOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
+      f.noticeRecipientIdentity = f.complainantIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hNotice, _⟩
+  rcases hNotice hPossible with ⟨_, _, hOfficer, hRecipient, _, _⟩
+  exact ⟨hOfficer, hRecipient⟩
+
+theorem dva_s2_explanation_binds_same_saps_member_and_complainant
+    (f : DVASection2AssistanceFacts)
+    (h : DVASection2AssistanceCompliant f)
+    (hPossible : f.explanationReasonablyPossible) :
+    f.explanationOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
+      f.explanationRecipientIdentity = f.complainantIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hExplanation⟩
+  rcases hExplanation hPossible with ⟨_, _, _, _, hOfficer, hRecipient⟩
+  exact ⟨hOfficer, hRecipient⟩
+
+theorem dva_s2_rejects_non_saps_actor
+    (f : DVASection2AssistanceFacts)
+    (hNotSAPS : ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact) :
+    ¬ DVASection2AssistanceCompliant f := by
+  intro h
+  exact hNotSAPS h.1
+
 theorem dva_s2_rejects_no_scene_and_no_report
     (f : DVASection2AssistanceFacts)
     (hNoScene : ¬ f.attendedSceneOfIncident)
