@@ -13,7 +13,7 @@ Act 14 of 2021 s 14, GG 45824, printed pp. 48–50, made three operations:
 2. jointly substituted ss 8(4) and 8(5) (s 14(b)); and
 3. substituted s 8(6) (s 14(c)).
 
-Subsections (2) and (3) were not amended by s 14 and remain retained from the prior Act text. The amendments commenced on 14 April 2023 under Proclamation R.117/2023, GG 48419. The existing `section-8-exact-gazette-collation.md` records the enacted replacement text, current transcription comparison and two corrected transcription discrepancies. The existing retained-text and combined ss 7–9 records provide the retained-subsection boundary.
+Subsections (2) and (3) were not amended by s 14 and remain retained from the prior Act text. The amendments has no commencement date established by permitted Act text; Act 14/2021 s 28(1) requires a proclamation, which is excluded by the binding source mandate, GG 48419. The existing `section-8-exact-gazette-collation.md` records the enacted replacement text, current transcription comparison and two corrected transcription discrepancies. The existing retained-text and combined ss 7–9 records provide the retained-subsection boundary.
 
 ## 2. B1 source-unit hierarchy
 
