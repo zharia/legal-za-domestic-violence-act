@@ -5383,3 +5383,7 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [x] Add s 7(4) same-beneficiary evidence identity and same-complainant/respondent financial-needs identity joins; exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed.
+
+
+- [x] Add s 8(3) same-complainant affidavit-filer identity join and negative substitution regression.
+- [ ] Confirm exact-head full CI for `35bef3091bbbf16cdb0d88435f1d8d95748f56e5`.
