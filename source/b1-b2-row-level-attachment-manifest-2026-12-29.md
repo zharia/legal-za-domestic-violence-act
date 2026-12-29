@@ -739,3 +739,8 @@ The current join attaches both the component and operative sentence for each pro
 ## Acceptance boundary
 
 This manifest closes the reproducibility of the current 693-row output attachment relation and canonical-ID join. It does not establish that each attached source unit is semantically covered by the relevant Lean predicate, that every un-attached node is legally irrelevant, or that the 93 ActRule catalogue is a complete inventory of all operative rules. Those matters remain in the B2, A5, traceability and regression stages.
+
+
+## Disposition of the 26 unattached component roots — 29 December 2026
+
+The 26 unattached component-root IDs are classified as structural headings/container roots with no independent operative source proposition. Their child source units remain separately represented. See `source/b1-b2-unattached-component-root-disposition-2026-12-29.md`. This leaves 184 unattached section 1 definition nodes for the A5 consumer audit; the raw output relation remains 483 attached / 210 unattached / 22 multiply attached / zero unknown.
