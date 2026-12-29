@@ -166,6 +166,8 @@ structure DVASection5BRespondentNotificationFacts where
   informationProvidedToRespondent : Prop
   directionReferenceNumberIncluded : Prop
   issuingCourtAddressIncluded : Prop
+  /-- Identity of the information conveyed in the electronic notification. -/
+  electronicCommunicationInformationIdentity : Nat
 
 @[simp] def DVASection5BRespondentNotificationElectronicCommunicationQualifies
     (f : DVASection5BRespondentNotificationFacts) : Prop :=
@@ -190,7 +192,9 @@ def DVASection5BRespondentNotificationDutySatisfied
     DVASection1ElectronicCommunicationsServiceProviderQualifies
       f.notificationProviderFacts ∧
     f.informationProviderIdentity =
-      f.notificationProviderFacts.providerIdentity
+      f.notificationProviderFacts.providerIdentity ∧
+    f.electronicCommunicationInformationIdentity =
+      f.informationProvidedIdentity
 
 def DVASection5BRespondentNotificationFailure
     (f : DVASection5BRespondentNotificationFacts) : Prop :=
@@ -302,6 +306,21 @@ theorem dva_s5b_notification_duty_requires_same_information_and_notification_pro
       f.notificationProviderFacts.providerIdentity :=
   h.2.2.2.2.2.2.2.2.2
 
+theorem dva_s5b_notification_channel_carries_the_provided_information
+    (f : DVASection5BRespondentNotificationFacts)
+    (h : DVASection5BRespondentNotificationDutySatisfied f) :
+    f.electronicCommunicationInformationIdentity = f.informationProvidedIdentity :=
+  h.2.2.2.2.2.2.2.2.2.2.2
+
+theorem dva_s5b_notification_rejects_channel_with_different_information
+    (f : DVASection5BRespondentNotificationFacts)
+    (hMismatch :
+      f.electronicCommunicationInformationIdentity ≠ f.informationProvidedIdentity) :
+    ¬ DVASection5BRespondentNotificationDutySatisfied f := by
+  intro h
+  exact hMismatch
+    (dva_s5b_notification_channel_carries_the_provided_information f h)
+
 def dvaSection5BProviderOffenceRoutes : List String :=
   ["s5B(11)(a): response failure",
    "s5B(11)(b): materially false affidavit",
@@ -371,6 +390,7 @@ example :
         electronicCommunicationRecipientIdentity := 20
         electronicCommunicationUsed := True
         electronicCommunicationFacts := some s5bRespondentNotificationCommunicationFixture
+        electronicCommunicationInformationIdentity := 500
         electronicCommunicationDisclosedToRespondent := True
         informationProvidedToRespondent := True
         directionReferenceNumberIncluded := True
@@ -431,6 +451,7 @@ example :
         electronicCommunicationRecipientIdentity := 20
         electronicCommunicationUsed := True
         electronicCommunicationFacts := some s5bRespondentNotificationCommunicationFixture
+        electronicCommunicationInformationIdentity := 500
         electronicCommunicationDisclosedToRespondent := True
         informationProvidedToRespondent := True
         directionReferenceNumberIncluded := True
@@ -458,6 +479,7 @@ example :
         electronicCommunicationRecipientIdentity := 20
         electronicCommunicationUsed := True
         electronicCommunicationFacts := none
+        electronicCommunicationInformationIdentity := 0
         electronicCommunicationDisclosedToRespondent := True
         informationProvidedToRespondent := True
         directionReferenceNumberIncluded := True
@@ -478,6 +500,7 @@ example :
         electronicCommunicationRecipientIdentity := 21
         electronicCommunicationUsed := True
         electronicCommunicationFacts := some s5bRespondentNotificationCommunicationFixture
+        electronicCommunicationInformationIdentity := 500
         electronicCommunicationDisclosedToRespondent := True
         informationProvidedToRespondent := True
         directionReferenceNumberIncluded := True
@@ -504,6 +527,7 @@ example :
         electronicCommunicationRecipientIdentity := 20
         electronicCommunicationUsed := True
         electronicCommunicationFacts := some s5bRespondentNotificationCommunicationFixture
+        electronicCommunicationInformationIdentity := 500
         electronicCommunicationDisclosedToRespondent := True
         informationProvidedToRespondent := True
         directionReferenceNumberIncluded := True
