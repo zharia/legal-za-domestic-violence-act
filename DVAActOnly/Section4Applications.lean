@@ -842,6 +842,8 @@ private def section4LodgementLinkBase
     lodgementApplicationIdentity := 100
     applicationDateYYYYMMDD := 20230414
     destinationCourtIdentity := 70
+    jurisdictionConnectingBasis := .complainantTemporaryResidence
+    jurisdictionConnectingPersonIdentity := 90
     clerkCourtIdentity := 70
     electronicAddressCourtIdentity := 70
     directSubmissionCourtIdentity := 70 }
@@ -1333,6 +1335,45 @@ example : ¬ DVASection4ClerkInformationRepresentativeApplicationLinked
     section4ComplainantDV]
 
 /-!
+# DVA section 4(1)(b) — identity-bound jurisdiction connection for a direct application
+
+The s 12 court-area connection is tied to the actual complainant or
+respondent identity selected by the territorial basis. A cause-of-action
+connection remains independent of either party's personal location.
+-/
+
+structure DVASection4DirectApplicationJurisdictionIdentityLinkFacts where
+  lodgementLink : DVASection4ApplicationLodgementDefinitionLinkFacts
+  jurisdictionConnectingBasis : DVASection12JurisdictionBasis
+  jurisdictionConnectingPersonIdentity : Nat
+
+def DVASection4DirectApplicationJurisdictionIdentityLinked
+    (f : DVASection4DirectApplicationJurisdictionIdentityLinkFacts) : Prop :=
+  DVASection4ApplicationLodgementDefinitionLinked f.lodgementLink ∧
+  DVASection12BasisAllowed f.lodgementLink.applicationDateYYYYMMDD
+    f.jurisdictionConnectingBasis ∧
+  f.lodgementLink.jurisdictionFacts.connectingBasisMatchesCourtArea
+    f.jurisdictionConnectingBasis ∧
+  DVASection4JurisdictionBasisPersonMatches
+    f.jurisdictionConnectingBasis f.jurisdictionConnectingPersonIdentity
+    (DVASection1ComplainantPersonIdentity
+      f.lodgementLink.applicationFacts.complainantEvidence)
+    (DVASection1ComplainantPrimaryRespondentIdentity
+      f.lodgementLink.applicationFacts.complainantEvidence)
+
+theorem dva_s4_1_b_direct_jurisdiction_basis_binds_same_party_identity
+    (f : DVASection4DirectApplicationJurisdictionIdentityLinkFacts)
+    (h : DVASection4DirectApplicationJurisdictionIdentityLinked f) :
+    DVASection4JurisdictionBasisPersonMatches
+      f.jurisdictionConnectingBasis f.jurisdictionConnectingPersonIdentity
+      (DVASection1ComplainantPersonIdentity
+        f.lodgementLink.applicationFacts.complainantEvidence)
+      (DVASection1ComplainantPrimaryRespondentIdentity
+        f.lodgementLink.applicationFacts.complainantEvidence) :=
+  h.2.2.2
+
+
+/-!
 # DVA section 4(1)(b) — representative s 4(3) application lodgement
 
 The original lodgement composite used only the direct-applicant facts, which
@@ -1343,6 +1384,24 @@ the actual s 4(3) applicant through the same s 12 jurisdiction and
 destination-court checks.
 -/
 
+
+/-- A selected s 12 territorial basis must belong to the same party named
+by the application. Cause-of-action location is an independent basis and
+does not denote either party's residence, study, business or employment. -/
+def DVASection4JurisdictionBasisPersonMatches
+    (basis : DVASection12JurisdictionBasis)
+    (connectingPersonIdentity complainantIdentity respondentIdentity : Nat) : Prop :=
+  match basis with
+  | .complainantPermanentResidence | .complainantTemporaryResidence
+  | .complainantStudy | .complainantBusiness | .complainantEmployment =>
+      connectingPersonIdentity = complainantIdentity
+  | .respondentResidence | .respondentPermanentResidence
+  | .respondentTemporaryResidence | .respondentStudy
+  | .respondentBusiness | .respondentEmployment =>
+      connectingPersonIdentity = respondentIdentity
+  | .causeOfAction => True
+
+
 structure DVASection4RepresentativeApplicationLodgementLinkFacts where
   representativeApplicationLink : DVASection4OnBehalfComplainantDefinitionLinkFacts
   lodgementFacts : DVASection4ApplicationLodgementFacts
@@ -1351,6 +1410,8 @@ structure DVASection4RepresentativeApplicationLodgementLinkFacts where
   lodgementApplicationIdentity : Nat
   applicationDateYYYYMMDD : Nat
   destinationCourtIdentity : Nat
+  jurisdictionConnectingBasis : DVASection12JurisdictionBasis
+  jurisdictionConnectingPersonIdentity : Nat
   clerkCourtIdentity : Nat
   electronicAddressCourtIdentity : Nat
   directSubmissionCourtIdentity : Nat
@@ -1374,6 +1435,16 @@ def DVASection4RepresentativeApplicationLodgementLinked
     f.applicationDateYYYYMMDD ∧
   f.jurisdictionFacts.courtFacts.courtIdentity =
     f.destinationCourtIdentity ∧
+  DVASection12BasisAllowed f.applicationDateYYYYMMDD
+    f.jurisdictionConnectingBasis ∧
+  f.jurisdictionFacts.connectingBasisMatchesCourtArea
+    f.jurisdictionConnectingBasis ∧
+  DVASection4JurisdictionBasisPersonMatches
+    f.jurisdictionConnectingBasis f.jurisdictionConnectingPersonIdentity
+    (DVASection1ComplainantPersonIdentity
+      f.representativeApplicationLink.complainantEvidence)
+    (DVASection1ComplainantPrimaryRespondentIdentity
+      f.representativeApplicationLink.complainantEvidence) ∧
   f.applicationIdentity = f.lodgementApplicationIdentity ∧
   DVASection4RepresentativeLodgementDestinationMatchesCourt f
 
