@@ -722,36 +722,58 @@ example : DVASection4ChildIndependentApplicationPermitted
       applicationMadeOnBehalfOfChildIdentity := some 20
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1Child]
 
 example : ¬ DVASection4ChildIndependentApplicationPermitted
     { childIdentity := 20
+      courtFacts := {
+        courtIdentity := 1
+        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+        familyCourtEstablishedInTermsOfAnActOfParliament := False
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       childAgeInYears := 18
       applicantIdentity := 20
       applicantRoute := .childApplyingPersonally
       applicationMadeOnBehalfOfChildIdentity := none
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1Child]
 
 example : ¬ DVASection4ChildIndependentApplicationPermitted
     { childIdentity := 20
+      courtFacts := {
+        courtIdentity := 1
+        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+        familyCourtEstablishedInTermsOfAnActOfParliament := False
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       childAgeInYears := 17
       applicantIdentity := 99
       applicantRoute := .childApplyingPersonally
       applicationMadeOnBehalfOfChildIdentity := none
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1Child]
 
 example : ¬ DVASection4ChildIndependentApplicationPermitted
     { childIdentity := 20
+      courtFacts := {
+        courtIdentity := 1
+        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+        familyCourtEstablishedInTermsOfAnActOfParliament := False
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       childAgeInYears := 17
       applicantIdentity := 99
       applicantRoute := .personApplyingOnBehalfOfChild
       applicationMadeOnBehalfOfChildIdentity := some 21
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1Child]
 
 theorem dva_s4_4_representative_route_binds_application_to_same_child
