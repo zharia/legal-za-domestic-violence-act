@@ -80,7 +80,7 @@ The s 15(1) predicate now binds the party whose conduct is assessed to the same 
 
 ## Stage 1 increment — s 16 appeal/review proceeding identity
 
-`DVA:s16` now binds the DVA proceeding to the proceeding identity receiving the version-appropriate appeal/review cross-reference in `DVAActOnly/Section16AppealReviewCrossReference.lean`, with the constraint exposed through the active core. Original/substituted references remain version-distinct; all external enactment content remains opaque. Positive version tests and a negative wrong-proceeding identity regression are included. Source: `source/section-16-exact-gazette-collation.md`. **Status:** pending exact-head full CI.
+`DVA:s16` now binds the DVA proceeding to the proceeding identity receiving the version-appropriate appeal/review cross-reference in `DVAActOnly/Section16AppealReviewCrossReference.lean`, with the constraint exposed through the active core. Original/substituted references remain version-distinct; all external enactment content remains opaque. Positive version tests and a negative wrong-proceeding identity regression are included. Source: `source/section-16-exact-gazette-collation.md`. **Status:** accepted at code head `91cb448ef8d72dd81c89c3aed57950eca39adf77`; exact-head full CI [52554837491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52554837491) passed.
 
 
 ## Stage 1 increment — s 22 commencement date gating
