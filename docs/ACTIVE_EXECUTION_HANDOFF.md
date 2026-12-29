@@ -1,5 +1,10 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (A5 related-person consumers — ACCEPTED)
+
+Completed source-first audit of all literal related-person uses in the DVA text and all Act-only consumers: s 1 harassment, related person abuse and sexual harassment; ss 7(5)(a)–(c), 8(5)(a), (d), 9(1)(a)–(b), and 18(1)(b)(i)–(ii). Same-complainant and target/subject identity links are present throughout. Separate statutory risk/prior-harm and threat/best-interests subjects remain separate; the sexual-harassment related-person content route retains the complainant as target. No additional operative use found in ss 3, 11 or 17. Exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed at `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`. Source: `source/dva-section1-related-person-act-only-consumer-audit-2026-12-29.md`. U-083 and overall A5 source/version reconciliation remain open.
+
+
 ## Continuation update — 29 December 2026 (A5 emergency monetary relief — ACCEPTED)
 
 The s 1 maintenance beneficiary evidence is now bound to the same beneficiary identity. Section 7(4) financial-needs consideration carries complainant and respondent identities and requires equality with the order parties. Positive/negative regressions cover beneficiary substitution and party substitution. Exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed all stages at `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`. Sources: `source/dva-section1-emergency-monetary-relief-2026-12-28.md`; `source/dva-section7-4-emergency-monetary-relief-2026-12-28.md`.
