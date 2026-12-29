@@ -74,6 +74,7 @@ import DVAActOnly.Section7SharedResidenceHousingPayments
 import DVAActOnly.ResidenceDefinition
 import DVAActOnly.Section7ProhibitionRoutes
 import DVAActOnly.Section7ResidenceDefinitionLink
+import DVAActOnly.ProtectionOrder
 import DVAActOnly.Section8WarrantLifecycle
 import DVAActOnly.Section8BreachResponse
 import DVAActOnly.Section9WeaponSeizure
@@ -2280,5 +2281,23 @@ theorem act_only_core_s4a_12_necessary_instructions_require_DG_consultation
   rcases dva_s4a_12_necessary_instructions_require_consultation_and_issuance
       f h hNecessary with ⟨hConsulted,hIssued,_⟩
   exact ⟨hConsulted,hIssued⟩
+
+
+theorem act_only_core_s8_1_warrant_requires_contextual_protection_order_definition
+    (f : DVASection8WarrantAuthorisationFacts)
+    (h : DVASection8WarrantAuthorisationCompliant f)
+    (hOrder : f.protectionOrderIssued) :
+    f.protectionOrderDefinitionFacts.orderIdentity = f.protectionOrderIdentity ∧
+      DVASection1ProtectionOrderQualifies f.protectionOrderDefinitionFacts ∧
+      ¬ f.protectionOrderDefinitionFacts.termUsedInSection6 := by
+  rcases h hOrder with ⟨hIdentity,hDefinition,hNotSection6,_,_,_,_,_⟩
+  exact ⟨hIdentity,hDefinition,hNotSection6⟩
+
+theorem act_only_core_s6_final_order_uses_contextual_protection_order_definition
+    (f : DVASection6ProtectionOrderDefinitionLinkFacts)
+    (h : DVASection6ProtectionOrderDefinitionLinked f) :
+    f.definitionFacts.orderIdentity = f.protectionOrderIdentity ∧
+      f.definitionFacts.issueSource = .section6Final :=
+  dva_s6_protection_order_definition_binds_same_final_order f h
 
 end DomesticViolenceAct
