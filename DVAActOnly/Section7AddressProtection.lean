@@ -268,4 +268,33 @@ example : ¬ DVASection7_5AddressProtectionCompliant
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s7_5Complainant,s7_5Direction,s7_5CourtFacts]
 
+
+example : ¬ DVASection7_5AddressProtectionCompliant
+    { omissionFacts :=
+        { protectedPerson := s7_5Complainant
+          detailsIncluded := []
+          natureOfOrderTermsNecessitatesInclusion := False }
+      safetyDirectionFacts :=
+        { s7_5Direction with protectionOrderIdentity := 99 } } := by
+  simp [DVASection7_5AddressProtectionCompliant,
+    DVASection7_5AddressOmissionCompliant,
+    DVASection7_5ProtectedPersonQualifies,
+    DVASection7_5SafetyDirectionCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_5Complainant,s7_5Direction,s7_5CourtFacts]
+
+example : ¬ DVASection7_5AddressProtectionCompliant
+    { omissionFacts :=
+        { protectedPerson := s7_5Complainant
+          detailsIncluded := []
+          natureOfOrderTermsNecessitatesInclusion := False }
+      safetyDirectionFacts :=
+        { s7_5Direction with protectedPersonIdentity := 99 } } := by
+  simp [DVASection7_5AddressProtectionCompliant,
+    DVASection7_5AddressOmissionCompliant,
+    DVASection7_5ProtectedPersonQualifies,
+    DVASection7_5SafetyDirectionCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_5Complainant,s7_5Direction,s7_5CourtFacts]
+
 end DomesticViolenceAct
