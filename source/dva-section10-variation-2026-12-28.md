@@ -2,7 +2,7 @@
 
 **Date:** 28 December 2026  
 **Provision:** DVA s 10(1)–(3); subsections (1) and (2) substituted by Domestic Violence Amendment Act 14 of 2021, s 16; subsection (3) retained  
-**Primary source:** GG 45824, 28 January 2022, printed p. 52; effective 14 April 2023 under Proclamation R.117 of 2023
+**Primary source:** GG 45824, 28 January 2022, printed p. 52; commencement/effective interval unresolved within the permitted Act/amending-Act corpus
 
 ## Statutory structure
 
