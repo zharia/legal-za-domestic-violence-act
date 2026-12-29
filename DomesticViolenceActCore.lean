@@ -405,6 +405,15 @@ theorem act_only_core_s5b7_notification_rejects_wrong_channel_information
     ¬ DVASection5BRespondentNotificationDutySatisfied f :=
   dva_s5b_notification_rejects_channel_with_different_information f hMismatch
 
+theorem act_only_core_s5c2_application_respondents_match_direct_complainant_evidence
+    (f : DVASection5CPendingApplications)
+    (h : DVASection5CPendingApplicationsDuty f) :
+    DVASection5CComplainantRespondentIdentityLinked
+        f.currentComplainantEvidence f.currentRespondentIdentity ∧
+      DVASection5CComplainantRespondentIdentityLinked
+        f.otherComplainantEvidence f.otherRespondentIdentity :=
+  dva_s5c_2_requires_both_direct_complainant_respondent_links f h
+
 theorem act_only_core_s5b7_notification_requires_same_information_provider
     (f : DVASection5BRespondentNotificationFacts)
     (h : DVASection5BRespondentNotificationDutySatisfied f) :
