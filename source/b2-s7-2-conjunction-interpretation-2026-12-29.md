@@ -31,7 +31,7 @@ Additional regressions now cover:
 - positive order with peace-officer accompaniment only under `eitherTermMayBeSelected`;
 - negative `eitherTermMayBeSelected` case when neither subparagraph term is imposed.
 
-The two additional tests were added in code commit `7e6f52be4df28080c6ca31b21f5f173a52bc6444`. Exact-head full CI [52615651022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52615651022) is running; acceptance awaits all gates, including executable model inventory.
+The two additional tests were added in code commit `7e6f52be4df28080c6ca31b21f5f173a52bc6444`. Exact-head full CI [52615651022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52615651022) passed all gates, including executable model inventory, at code head `7e6f52be4df28080c6ca31b21f5f173a52bc6444`.
 
 ## Closure
 
@@ -42,3 +42,8 @@ This is an interpretation issue, not a source-transcription defect. The active m
 4. update the B2 crosswalk, unresolved-issues register and aggregate completion plan.
 
 No reading is selected by this document. U-108 remains open. This issue is distinct from AR-050/AR-051 source/version/semantic and reverse-traceability closure.
+
+
+## Regression tranche accepted
+
+The complementary peace-officer-only positive case and neither-term negative case passed exact-head full CI [52615651022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52615651022) at code head `7e6f52be4df28080c6ca31b21f5f173a52bc6444`. This accepts the bounded regression tranche only. The interpretation remains open under U-108 pending independent legal construction review; the model continues to expose both readings.
