@@ -320,6 +320,11 @@ example : DVASection8DuplicateOriginalRecipientQualifies
 example : DVASection9ClerkRecordReferralSatisfied
     { clerkIdentity := 7
       clerkFacts := clerk713Fixture 7
+      recordIdentity := 90
+      stationCommanderIdentity := 40
+      nationalCommissionerIdentity := 41
+      recordCopyRecipientStationCommanderIdentity := 40
+      recordCopyRecipientNationalCommissionerIdentity := 41
       paragraphAWeaponSeized := True
       courtDirectedClerkToReferRecordCopy := True
       clerkReferredRecordCopyToStationCommander := True
@@ -330,6 +335,9 @@ example : DVASection9ClerkRecordReferralSatisfied
 example : DVASection9ClerkFinalOrderNotificationSatisfied
     { clerkIdentity := 8
       clerkFacts := clerk713Fixture 8
+      protectionOrderIdentity := 10
+      respondentIdentity := 3
+      courtIdentity := 1
       finalProtectionOrderIssuedAgainstRespondent := True
       stationCommanderNotified := True
       nationalCommissionerNotified := True
