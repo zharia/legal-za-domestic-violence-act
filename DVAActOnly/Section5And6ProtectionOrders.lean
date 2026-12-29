@@ -1105,6 +1105,7 @@ private theorem s5s6DomesticViolenceQualifies :
     DVASection1DomesticViolenceQualifies s5s6DomesticViolenceFacts := by
   simp [DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     s5s6DomesticViolenceFacts,DVASection1CoerciveBehaviourQualifies]
@@ -1159,6 +1160,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     s5s6ChildInCareRespondentDomesticViolenceLink,
     s5s6ChildInCareComplainantEvidence,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -1195,6 +1197,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies,
     s5s6ChildInCareRespondentDomesticViolenceLink,
     s5s6ChildInCareComplainantEvidence,
@@ -1235,6 +1238,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     s5s6ChildInCareRespondentDomesticViolenceLink,
     s5s6ChildInCareComplainantEvidence,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -1273,6 +1277,7 @@ example : ¬ DVASection6FinalProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies,
     s5s6ChildInCareRespondentDomesticViolenceLink,
     s5s6ChildInCareComplainantEvidence,
@@ -1313,6 +1318,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1EconomicAbuseQualifies]
 
 
@@ -1369,6 +1375,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies]
 
 
@@ -1433,6 +1440,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1RelatedPersonAbuseQualifies,
     DVASection1RelatedPersonAbuseIdentityLinked,
     DVASection1RelatedPersonAbuseRouteQualifies,
@@ -1506,6 +1514,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1ChildExposureQualifies,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1RespondentAttributionQualifies,
@@ -1571,6 +1580,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1DamageToPropertyQualifies,
     DVASection1DamageToPropertyEvidenceLinked,
     DVASection1PropertyNexusEvidence.Qualifies]
@@ -1629,6 +1639,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1EmotionalAbuseQualifies]
 
 private def s5s6ControllingBehaviourFacts :
@@ -1683,6 +1694,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1ControllingBehaviourQualifies]
 
 example : DVASection5InterimProtectionOrderDutyApplies
@@ -1715,6 +1727,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
 example : DVASection5InterimProtectionOrderDutyApplies
@@ -1747,6 +1760,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
 example : ¬ DVASection5InterimProtectionOrderCompliant
@@ -1780,6 +1794,7 @@ example : ¬ DVASection5InterimProtectionOrderCompliant
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
 example : DVASection6FinalProtectionOrderDutyApplies
@@ -1814,6 +1829,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
 example : DVASection6FinalProtectionOrderDutyApplies
@@ -1848,6 +1864,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
 example : DVASection6FinalProtectionOrderDutyApplies
@@ -1882,6 +1899,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
 example : DVASection6Section5_3NoShowDutySatisfied
@@ -2253,6 +2271,7 @@ example : DVASection5InterimOrderEffectQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -2282,6 +2301,7 @@ example : ¬ DVASection5InterimOrderEffectQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -2311,6 +2331,7 @@ example : ¬ DVASection5InterimOrderEffectQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -2341,6 +2362,7 @@ example : DVASection5InterimOrderEffectQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -2423,6 +2445,7 @@ example : DVASection5InterimOrderDurationQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
 example : ¬ DVASection5InterimOrderDurationQualifies
@@ -2451,6 +2474,7 @@ example : ¬ DVASection5InterimOrderDurationQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
 example : ¬ DVASection5InterimOrderDurationQualifies
@@ -2479,6 +2503,7 @@ example : ¬ DVASection5InterimOrderDurationQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
 example : DVASection5InterimOrderDurationQualifies
@@ -2508,6 +2533,7 @@ example : DVASection5InterimOrderDurationQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
 
@@ -2609,6 +2635,7 @@ example : DVASection6Section5_3NoShowLifecycleCompliant
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -2642,6 +2669,7 @@ example : ¬ DVASection6Section5_3NoShowLifecycleCompliant
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -2675,6 +2703,7 @@ example : ¬ DVASection6Section5_3NoShowLifecycleCompliant
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -2787,6 +2816,7 @@ example : DVASection6Section5_4NoShowApplicationLinked
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -2815,6 +2845,7 @@ example : ¬ DVASection6Section5_4NoShowApplicationLinked
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -2843,6 +2874,7 @@ example : ¬ DVASection6Section5_4NoShowApplicationLinked
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -2880,6 +2912,7 @@ example : DVASection6Section5_4NoShowApplicationLinked
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -2970,6 +3003,7 @@ example : DVASection6ExtendedDateDischargeLifecycleCompliant
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -3006,6 +3040,7 @@ example : ¬ DVASection6ExtendedDateDischargeLifecycleCompliant
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -3042,6 +3077,7 @@ example : ¬ DVASection6ExtendedDateDischargeLifecycleCompliant
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -3140,6 +3176,7 @@ example : DVASection6Section5_3NoShowClerkLinked
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -3176,6 +3213,7 @@ example : ¬ DVASection6Section5_3NoShowClerkLinked
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -3288,6 +3326,7 @@ example : DVASection6Section5_4NoShowClerkLinked
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -3320,6 +3359,7 @@ example : ¬ DVASection6Section5_4NoShowClerkLinked
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -3362,6 +3402,7 @@ example : DVASection6Section5_4NoShowClerkLinked
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -3399,6 +3440,7 @@ example : ¬ DVASection6Section5_3NoShowClerkLinked
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -3431,6 +3473,7 @@ example : ¬ DVASection6Section5_4NoShowClerkLinked
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
@@ -3490,6 +3533,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1SexualAbuseQualifies]
 
 example : ¬ DVASection5InterimProtectionOrderDutyApplies
@@ -3534,6 +3578,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1SexualAbuseQualifies]
 
 
@@ -3591,6 +3636,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1SpiritualAbuseQualifies,
     DVASection1SpiritualAbuseActorLinked]
 
@@ -3636,6 +3682,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1SpiritualAbuseQualifies,
     DVASection1SpiritualAbuseActorLinked]
 
@@ -3695,6 +3742,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1ElderAbuseQualifies,
     DVASection1ElderAbuseDomesticRelationshipLinked]
 
@@ -3740,6 +3788,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1ElderAbuseQualifies,
     DVASection1ElderAbuseDomesticRelationshipLinked]
 
@@ -3798,6 +3847,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1IntimidationQualifies,
     DVASection1IntimidationRouteQualifies,
     DVASection1IntimidationElectronicEvidenceQualifies]
@@ -3843,6 +3893,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1IntimidationQualifies,
     DVASection1IntimidationRouteQualifies,
     DVASection1IntimidationElectronicEvidenceQualifies]
@@ -3902,6 +3953,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1HarassmentQualifies,
     DVASection1HarassmentQualifiesUnder,
     DVASection1HarassmentComplainantTargeted]
@@ -3965,6 +4017,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1ResidualDomesticViolenceQualifies,
     DVASection1RespondentAttributionQualifies]
 
@@ -4013,6 +4066,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1ResidualDomesticViolenceQualifies,
     DVASection1RespondentAttributionQualifies]
 
@@ -4074,6 +4128,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1UnauthorisedEntryQualifies,
     DVASection1RespondentAttributionQualifies]
 
@@ -4122,6 +4177,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1UnauthorisedEntryQualifies,
     DVASection1RespondentAttributionQualifies]
 
@@ -4178,6 +4234,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies]
 
 /- The second controlling-behaviour effect (subservience) independently
@@ -4237,6 +4294,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1ControllingBehaviourQualifies]
 
 end DomesticViolenceAct
