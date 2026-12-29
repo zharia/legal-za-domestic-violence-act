@@ -5229,3 +5229,12 @@ Source: `source/dva-section4-2-respondent-criminal-complaint-link-2026-12-29.md`
 - [ ] Confirm exact-head full CI.
 
 Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
+
+
+### Section 4(4) same-child identity strengthening
+
+- [x] Replace generic representative-action flag with an identity-bearing child reference.
+- [x] Require representative application child identity to equal the same application child identity.
+- [x] Reject a mismatched child identity.
+- [x] Expose same-child equality through the Act-only core.
+- [ ] Confirm exact-head full CI.
