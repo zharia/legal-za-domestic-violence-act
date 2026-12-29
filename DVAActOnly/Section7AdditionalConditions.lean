@@ -19,7 +19,9 @@ Paragraph (a)'s subparagraphs (i) and (ii) are preserved as sibling terms
 inside one order record. The printed conjunction is not silently rewritten:
 the model exposes the unresolved B2 reading as an explicit parameter
 (both terms required, or either term selected) rather than choosing one.
-Paragraph (b)'s police-station recommendation remains a sibling route.
+Both single-term branches under the permissive reading and the no-term
+boundary are regression-tested. Paragraph (b)'s police-station
+recommendation remains a sibling route.
 -/
 
 /-- The two possible readings of the printed "and" between s 7(2)(a)(i)
