@@ -97,10 +97,10 @@ The join is intentionally limited to the anchor syntax recorded in the current B
 | AR-068 | s 12 | `DVA:component:s-12`; `DVA:s-12:L1804:1`; `DVA:s-12:L1806:a`; `DVA:s-12:L1809:b`; `DVA:s-12:L1812:c`; `DVA:s-12:L1817:2`; `DVA:s-12:L1820:3` | 7 |
 | AR-069 | s 13(1) | `DVA:s-13:L1824:1`; `DVA:s-13:L1825:a`; `DVA:s-13:L1829:b`; `DVA:s-13:L1832:i`; `DVA:s-13:L1835:ii`; `DVA:s-13:L1838:c` | 6 |
 | AR-070 | s 13(2) | `DVA:s-13:L1843:2` | 1 |
-| AR-071 | s 14 | `DVA:component:s-14` | 1 |
+| AR-071 | s 14 | `DVA:component:s-14`, `DVA:s-14:L1849:entitlement` | 2 |
 | AR-072 | s 15(1) | `DVA:s-15:L1853:1` | 1 |
 | AR-073 | s 15(2) | `DVA:s-15:L1857:2`; `DVA:s-15:L1860:a`; `DVA:s-15:L1862:b`; `DVA:s-15:L1864:c`; `DVA:s-15:L1866:d` | 5 |
-| AR-074 | s 16 | `DVA:component:s-16` | 1 |
+| AR-074 | s 16 | `DVA:component:s-16`, `DVA:s-16:L1872:incorporation` | 2 |
 | AR-075 | s 17(1)(a) | `DVA:s-17:L1880:a` | 1 |
 | AR-076 | s 17(1)(b); s 17(1)(ii) | `DVA:s-17:L1882:b`; `DVA:s-17:L1900:ii`; `DVA:s-17:L1902:aa`; `DVA:s-17:L1905:bb` | 4 |
 | AR-077 | s 17(1)(c); s 17(1)(ii) | `DVA:s-17:L1884:c`; `DVA:s-17:L1900:ii`; `DVA:s-17:L1902:aa`; `DVA:s-17:L1905:bb` | 4 |
