@@ -82,3 +82,15 @@ The revised PHA s 10(5)(a) predicate applies the competence qualifier only to re
 Source unit `DVA:schedule:PHA:s10(5)(a):L2191`; model `SchedulePHASection10ComplainantLinked` / `SchedulePHARefusalProhibited`; detailed note `source/schedule-pha-s10-5a-competence-and-identity-2026-12-24.md`. Positive, negative and boundary regressions passed exact-head full CI [51554013413](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51554013413), code head `4edf9bb1b87485235fa51356fdac7fa6b21e97c8`.
 
 All five amendment units now have bounded Lean interfaces. A1/B1/B2 source-unit hierarchy, authoritative effective intervals and complete legal-effect disposition remain open; the Schedule is not declared complete.
+
+## Active DVA-only implementation reconciliation — 29 December 2026
+
+The active Lake targets are `DVAActOnly` and `DomesticViolenceActCore` (`lakefile.lean`). The legacy `DomesticViolence` aggregate is excluded from the Act-only build. Earlier references to legacy Schedule declarations therefore did not establish active-build coverage. The active `DVAActOnly.Schedule` module has now been extended with five provision-level DVA Schedule interfaces, imported by `DomesticViolenceActCore`:
+
+- CPA s 40(1)(q): same suspected person and act, reasonable suspicion, DVA s 1 act and offence-under-law condition.
+- FCA Schedule 2 item 7(e): DVA/PHA crime-or-offence class only. FCA conviction, s 103(1) exclusion and enquiry procedure remain external conditions and are deliberately not formalised as part of the DVA-only project.
+- PHA s 1(2): same-person identity binding for the DVA-eligible applicant and PHA applicant.
+- PHA s 10(5)(a): literal disjunctive proviso, both protected refusal outcomes, and competence only for the condition/other-order limb.
+- SCA s 47(1): DVA summons/notice-of-motion exception and role-specific consent for civil subpoenas, with no DVA-application waiver of subpoena consent.
+
+The module contains positive, negative and boundary theorems for these interfaces. The active core exposes the five-target inventory theorem. Exact-head full CI [52486463029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52486463029) passed, including the executable model inventory. This closes the active-code implementation gap for the five DVA Schedule contributions; it does not close the B2 element-by-element semantic acceptance or independent legal review. The FCA target Act is not formalised generally.
