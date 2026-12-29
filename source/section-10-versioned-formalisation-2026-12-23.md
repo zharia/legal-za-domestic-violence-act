@@ -1,3 +1,5 @@
+> **OUT OF SCOPE / QUARANTINED — historical legacy record:** This note describes a versioned model in `DomesticViolence/ProceedingsAndCosts.lean` that selects rules using proclamation-derived commencement dates. The legacy module is not imported by `DomesticViolenceActCore.lean`; it is excluded from the active DVA-only completion path under `docs/DVA_SCOPE_MANDATE.md`. Effective intervals that depend on a non-amending proclamation are unresolved and must not be used as legal authority. The active section 10 representation is `DVAActOnly/Section10Variation.lean`, which models the amended application/opposition/merits text without assigning an excluded commencement date.
+
 # Section 10 — source-versioned formalisation (original 1998 text and Act 14/2021 substitution)
 
 **Date:** 23 December 2026  
