@@ -1,4 +1,4 @@
-.PHONY: setup build build-act-only run verify clean
+.PHONY: setup build build-act-only run verify check-scope clean
 
 setup:
 	lake update
@@ -12,7 +12,10 @@ build-act-only:
 run:
 	lake exe dvaFormalisation
 
-verify: build run
+check-scope:
+	bash scripts/check-dva-only-import-boundary.sh
+
+verify: check-scope build run
 
 clean:
 	lake clean
