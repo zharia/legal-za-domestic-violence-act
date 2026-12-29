@@ -5,7 +5,7 @@
 **Review date:** 20 December 2026  
 **Primary instrument:** Domestic Violence Amendment Act 14 of 2021, s 16, Government Gazette 45824, 28 January 2022.  
 **Primary locator:** printed p. 52; official PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf .  
-**Commencement:** 14 April 2023 under Proclamation R.117 of 2023.  
+**Commencement:** unresolved within the permitted Act/amending-Act corpus; the non-amending proclamation is excluded by the binding project mandate.  
 **Operation:** substitution of DVA s 10(1) and (2) only. Subsection (3) is retained.
 
 ## 1. Enacted operation
@@ -66,7 +66,7 @@ The official Gazette text layer locates the amendment at printed p. 52. The PDF 
 
 ## 6. Version interval and scope
 
-The former versions of DVA s 10(1) and (2) end, and the Act 14/2021 substituted versions begin, on **14 April 2023** under Proclamation R.117 of 2023. The original Act 116/1998, GG 19537, printed p. 16, has now been checked for the original s 10 text: original s 10(1) conferred the same basic application entitlement on either party with notice to the other party and court; original s 10(2) required good cause and retained the complainant free-and-voluntary proviso, but did not yet impose the later material-change and proper-service conditions and had no express paragraph (1)(b) ten-day opposition procedure. Subsection (3) remains continuous across that date.
+Act 14/2021 s 16 establishes the substitution of DVA s 10(1) and (2), while s 10(3) is retained. The commencement instrument is outside the permitted corpus, so the effective interval for the former and substituted text remains unresolved here. The original Act 116/1998, GG 19537, printed p. 16, has been checked for the original s 10 text: original s 10(1) conferred the same basic application entitlement on either party with notice to the other party and court; original s 10(2) required good cause and retained the complainant free-and-voluntary proviso, but did not yet impose the later material-change and proper-service conditions and had no express paragraph (1)(b) ten-day opposition procedure. Subsection (3) is retained by the amendment.
 
 This closes the bounded source-text collation of the two operations in Act 14/2021 s 16. It does not certify the entire historical lineage of retained subsection (3), the whole Act redline, the procedural rules made under the Act, or the application of the section in a particular proceeding. Independent South African legal review remains outstanding. **A1 remains OPEN.**
 
