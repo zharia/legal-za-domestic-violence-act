@@ -1,3 +1,13 @@
+# Whole-Act aggregate report and controlling execution baseline — 29 December 2026
+
+The consolidated whole-Act report, section-by-section status, binding execution contract, ordered 11-stage completion plan and explicit acceptance criteria are recorded in [WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md).
+
+Verified baseline: `main` commit `c6e1c92eb45542515993f9f47e08aa7a65560f4a`; exact-head full CI [52434440096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434440096) passed. This is technical verification only, not a declaration that the Act is complete.
+
+Execution remains locked to `main`, with no branches or pull requests, and to Act 116/1998 plus only those provisions of amending Acts that amend Act 116. The next work is stage 1 of the controlling plan (whole-Act nested-unit audit), followed by stages 2–11 in order. Do not substitute tasks or count excluded material, module presence or CI success as statutory completion.
+
+---
+
 ## 28 December 2026 — section 9(1)–(4) weapon seizure formalisation accepted
 
 Added `DVAActOnly/Section9WeaponSeizure.lean` and integrated it into `DomesticViolenceActCore.lean`. The source boundary is the whole-section substitution by Act 14 of 2021 s 15, effective 14 April 2023. The exact Gazette collation is recorded in `source/section-9-exact-gazette-collation.md`.
