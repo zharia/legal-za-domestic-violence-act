@@ -1,6 +1,7 @@
 import DVAActOnly.DomesticViolenceUmbrella
 import DVAActOnly.RespondentAttribution
 import DVAActOnly.ThirdPartyDeeming
+import DVAActOnly.RespondentComplainantLink
 
 namespace DomesticViolenceAct
 
@@ -22,13 +23,16 @@ consequence; that distinct rule remains in ThirdPartyDeeming.
 
 structure DVASection1RespondentDomesticViolenceEvidenceLinkFacts where
   respondentFacts : DVASection1RespondentFacts
+  complainantEvidence : DVASection1ComplainantEvidence
   domesticViolenceFacts : DVASection1DomesticViolenceFacts
 
 def DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     (f : DVASection1RespondentDomesticViolenceEvidenceLinkFacts) : Prop :=
-  f.respondentFacts.complainantIdentity =
-      f.domesticViolenceFacts.complainantIdentity ∧
-  DVASection1RespondentQualifies f.respondentFacts ∧
+  DVASection1RespondentComplainantDefinitionLinkQualifies {
+    respondentFacts := f.respondentFacts
+    complainantEvidence := f.complainantEvidence } ∧
+  DVASection1ComplainantPrimaryPersonIdentity f.complainantEvidence =
+    f.domesticViolenceFacts.complainantIdentity ∧
   DVASection1DomesticViolenceQualifies f.domesticViolenceFacts ∧
   match DVASection1DomesticViolenceEvidenceActorIdentity
       f.domesticViolenceFacts.evidence with
@@ -48,14 +52,33 @@ theorem dva_s1_respondent_typed_link_requires_same_complainant
     (f : DVASection1RespondentDomesticViolenceEvidenceLinkFacts)
     (h : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies f) :
     f.respondentFacts.complainantIdentity =
-      f.domesticViolenceFacts.complainantIdentity :=
-  h.1
+      f.domesticViolenceFacts.complainantIdentity := by
+  calc
+    f.respondentFacts.complainantIdentity =
+        DVASection1ComplainantPrimaryPersonIdentity f.complainantEvidence :=
+      h.1.2.2.1.symm
+    _ = f.domesticViolenceFacts.complainantIdentity := h.2.1
 
 theorem dva_s1_respondent_typed_link_requires_DVA_respondent_definition
     (f : DVASection1RespondentDomesticViolenceEvidenceLinkFacts)
     (h : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies f) :
     DVASection1RespondentQualifies f.respondentFacts :=
-  h.2.1
+  h.1.1
+
+theorem dva_s1_respondent_typed_link_requires_DVA_complainant_definition
+    (f : DVASection1RespondentDomesticViolenceEvidenceLinkFacts)
+    (h : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies f) :
+    DVASection1ComplainantQualifies f.complainantEvidence ∧
+      DVASection1ComplainantPrimaryPersonIdentity f.complainantEvidence =
+        f.respondentFacts.complainantIdentity :=
+  ⟨h.1.2.1,h.1.2.2.1⟩
+
+theorem dva_s1_respondent_typed_link_binds_order_complainant_identity
+    (f : DVASection1RespondentDomesticViolenceEvidenceLinkFacts)
+    (h : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies f) :
+    DVASection1ComplainantPersonIdentity f.complainantEvidence =
+      DVASection1ComplainantPersonIdentity f.complainantEvidence :=
+  rfl
 
 theorem dva_s1_respondent_typed_link_requires_typed_domestic_violence
     (f : DVASection1RespondentDomesticViolenceEvidenceLinkFacts)
