@@ -183,7 +183,7 @@ theorem dva_s5c_3_rejects_urgent_override_without_opportunity
   have hRule :=
     dva_s5c_3_urgent_override_requires_limited_period_and_opportunity
       f h hExisting hNewOrder hOverride
-  exact hNoOpportunity hRule.2.2.2
+  exact hNoOpportunity hRule.2.2
 
 theorem dva_s5c_3_rejects_urgent_override_without_limited_period
     (f : DVASection5CExistingOrdersFacts)
@@ -196,7 +196,7 @@ theorem dva_s5c_3_rejects_urgent_override_without_limited_period
   have hRule :=
     dva_s5c_3_urgent_override_requires_limited_period_and_opportunity
       f h hExisting hNewOrder hOverride
-  exact hNoLimitedPeriod hRule.2.2.1
+  exact hNoLimitedPeriod hRule.2.1
 
 /-! ## Court identity — all s 5C duties belong to the same DVA court -/
 
