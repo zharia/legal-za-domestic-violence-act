@@ -56,3 +56,13 @@ The section 18 parser/proof failures observed on the preceding commit `d0ff91b80
 ## Acceptance rule
 
 This repair gate closes only when the current `main` head passes whitespace validation, proof-hole rejection, Lake resolution, full Lean build and executable model inventory. That closes the immediate technical gate only. The project itself remains incomplete until all eleven stages and their stated acceptance criteria are closed, with any genuinely unresolvable issue explicitly bounded and recorded.
+
+
+## Subsequent repair work — 29 December 2026
+
+The first repair tranche has been committed directly to `main`:
+
+- Commit `95939b94f4c082094c2c862d991a0e98ef6cfaee`: corrected the s 5C conjunction projection chains and supplied a complainant-evidence fixture whose identities match the deliberately different parties in the negative scenario. Exact-head CI [52539210870](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52539210870) was running at the time this update was written.
+- Commit `f30b2228ce4944363f3004da3de47a50480fcb7e`: added the shared s 5–6 domestic-violence facts definition to the relevant simplification sets, addressing the repeated residual identity/form projections in the model-inventory examples. Exact-head CI [52539262056](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52539262056) was running at the time this update was written.
+
+These are implementation corrections, not accepted closures. The s 5C and s 5–6 regressions remain unaccepted until the exact-head executable model inventory passes. The controlling Stage 1 semantic audit and Stages 2–11 remain open.
