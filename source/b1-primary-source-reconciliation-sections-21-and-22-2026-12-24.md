@@ -5,7 +5,7 @@
 **Provisions:** DVA s 21, *Repeal of laws and savings*; s 22, *Short title and commencement*  
 **Primary source:** Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, printed folio 20  
 **Version disposition:** Original text operative from 15 December 1999; no amendment to ss 21–22 identified in the bounded five-Act corpus (Acts 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023)  
-**Actual commencement:** 15 December 1999 under Proclamation R.97  
+**Actual commencement:** unresolved within the permitted source corpus. Act 116/1998 s 22 requires a date fixed by presidential proclamation; proclamations are excluded by the binding DVA source mandate.  
 **Existing collation:** `source/sections-21-to-22-retained-text-collation.md`  
 **Status:** B1 hierarchy and legal-effect classification reconciled for both headings, s 21's two labelled subsections and the two distinct legal effects within s 22's single sentence. A1 global source-currency and independent legal review remain open.
 
@@ -15,7 +15,7 @@ The original Act's printed folio 20 contains ss 21 and 22. The existing retained
 
 Section 21's heading is “Repeal of laws and savings”. Subsection (1) repeals only the specified provisions of the Prevention of Family Violence Act 133 of 1993. Subsection (2) is the associated deeming rule for applications, proceedings and interdicts under those repealed provisions.
 
-Section 22's enacted heading is “Short title and commencement”. The single operative sentence has two distinct effects: it assigns the Act's short title and establishes that commencement occurs on a date fixed by the President by proclamation in the Gazette. Proclamation R.97 fixed the actual commencement date as 15 December 1999. The statutory commencement mechanism and the later proclamation fixing the date are separate source events.
+Section 22's enacted heading is “Short title and commencement”. The single operative sentence has two distinct effects: it assigns the Act's short title and establishes that commencement occurs on a date fixed by the President by proclamation in the Gazette. Proclamation R.97 fixed the actual commencement date as 15 December 1999. The statutory commencement mechanism is established by s 22; the date-fixing proclamation is outside the permitted source corpus. No actual commencement date is asserted in this formalisation.
 
 ## 2. Hierarchy and legal-effect disposition
 
@@ -41,7 +41,7 @@ This is a model-boundary correction, not a legal opinion that every concluded hi
 - s 21(1) and (2) are original Act text; no amendment was identified in the bounded five-Act corpus.
 - s 22's heading and operative sentence are original Act text; no amendment was identified in the bounded five-Act corpus.
 - The s 22 heading in the working transcription was corrected previously from “Short title” to the enacted “Short title and commencement”; the operative sentence already matched the Gazette.
-- The actual commencement date is fixed by Proclamation R.97 at 15 December 1999. Do not infer the date from assent or publication.
+- Section 22 requires a presidential proclamation to fix the actual commencement date. Because proclamations are excluded, the date remains unresolved here; do not infer it from assent or publication.
 - The source-line IDs for the two s 22 effects share the same source line because the enacted sentence is compound; the B1 split is by distinct legal effect, not by a claim that the Gazette prints two sentences.
 
 ## 4. Existing Lean correspondence — source disposition is not B2 closure
@@ -59,7 +59,7 @@ The s 21 model now treats predecessor-Act origin as the text-level trigger and r
 - [x] Reconcile s 21 heading and both labelled subsections against original Act 116/1998, GG 19537, printed folio 20.
 - [x] Classify the five-provision partial repeal separately from the three-class deeming/savings rule.
 - [x] Reconcile s 22 heading and split its single operative sentence into short-title and proclamation-based commencement effects.
-- [x] Preserve Proclamation R.97 as the actual 15 December 1999 commencement evidence.
+- [x] Preserve the statutory proclamation-based commencement mechanism and classify the actual date as unresolved under the permitted-source boundary.
 - [x] Confirm no amendment to ss 21–22 in the bounded five-Act corpus.
 - [x] Flag the model's additional pending-at-commencement condition as a B2/legal-interpretation issue, not an enacted textual requirement.
 - [x] Resolve U-081 at the model boundary by removing the unexpressed pending-at-commencement prerequisite while retaining pending status as contextual evidence; independent legal review of case-specific consequences remains open.
@@ -70,7 +70,6 @@ The s 21 model now treats predecessor-Act origin as the text-level trigger and r
 ## 6. Primary authorities
 
 - Domestic Violence Act 116 of 1998, GG 19537, printed folio 20: https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf
-- Proclamation R.97, fixing commencement at 15 December 1999: https://www.gov.za/documents/domestic-violence-act
 - Existing retained-text collation: `source/sections-21-to-22-retained-text-collation.md`.
 
 
