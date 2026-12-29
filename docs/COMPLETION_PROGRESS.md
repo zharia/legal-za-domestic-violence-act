@@ -1,5 +1,10 @@
 # Whole-Act aggregate report and controlling execution baseline — 29 December 2026
 
+## Current checkpoint — 29 December 2026
+
+Latest substantive code head `6f88c823f7ea14a55b227b1c7bc1842e5c6207fc` passed exact-head full CI [52590801520](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52590801520). Latest documentation head `34125e3d5827e01b9bd6c4de61f53e6bdfd2892b` passed [52591174844](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52591174844). The s 5B audit has added bounded corrections for the named s 5B(8) office, s 5B(10)(b)/(d), the s 5B(11)(b)/(c) offence sources and the six s 5B(1)(b) particulars categories. Full s 5B semantic/source-version closure and Stage 1 remain open.
+
+
 ## 29 December 2026 — initial Stage 1 inventory checkpoint (superseded)
 
 This is the original checkpoint, retained for audit history. Its initial 394/720 source-path acceptance and unresolved historical 676-row input status were subsequently superseded. The later Stage 1 audit accepted all 720/720 source-path/canonical-ID mappings against the permitted source records, reconstructed the historical 676-row generator input row-by-row, and reconciled the 693-row output attachment relation (460 attached, 233 unattached, 19 multiply attached, zero unknown). The later B2 routing audit mapped all 93 ActRule rows to exact active DVA-only declarations. These closures do not constitute element-by-element semantic acceptance or per-unit Lean proof/test closure. See the dated execution update below and the controlling plan.

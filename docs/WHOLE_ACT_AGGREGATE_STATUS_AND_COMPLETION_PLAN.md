@@ -3,8 +3,8 @@
 **Status date:** 29 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Working branch:** `main` only. No branches and no pull requests.  
-**Latest substantive code head:** `568669ae5f1980ec7e9995f03c41930dc9c95939`  
-**Latest source/documentation correction head:** `5f7e8d07a36a497f4221eaf6f931b6ee5d038708` — exact-head full CI [52569757735](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52569757735) passed.  
+**Latest substantive code head:** `6f88c823f7ea14a55b227b1c7bc1842e5c6207fc` — exact-head full CI [52590801520](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52590801520) passed.  
+**Latest documentation synchronisation head:** `34125e3d5827e01b9bd6c4de61f53e6bdfd2892b` — exact-head full CI [52591174844](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52591174844) passed.  
 **Exact-head full CI:** [run 52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989) passed all gates, including executable model inventory. The synchronised documentation head `89e8c01ff19943c8b63d0228601a5fc4d0a879e2` also passed exact-head full CI [52563730613](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563730613). The immediate technical repair gate is closed. Subsequent source-boundary and B1/B2 crosswalk updates through `62991bf055d0628296ad2486c0ad7da1bf62f0f6` passed exact-head full CI [52567247426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52567247426). The project remains incomplete.  
 **Controlling scope:** [DVA_SCOPE_MANDATE.md](DVA_SCOPE_MANDATE.md) and [AGENTS.md](../AGENTS.md).
 
@@ -325,3 +325,8 @@ Added the omitted requirement that an inquiry, when held, be directed to determi
 ## 24. Section 5B(1)(b) six-category particulars audit — 29 December 2026
 
 Corrected the primary particulars predicate so that the six statutory information classes are no longer merely stored as unused fields. The model now accounts for transmission status or explicit records unavailability, conditionally furnished discloser/provider/host identification information, and a required typed four-way capability assessment. Added regressions for omitted available information and missing assessment. Exact-head full CI [52590801520](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52590801520) passed. The typed host/disclosure consumer join and wider s 5B/Stage 1 acceptance remain open.
+
+
+## 25. Section 5B bounded audit increments — current checkpoint
+
+The latest verified s 5B increments cover: (i) the s 5B(8) Director-General: Communications and Digital Technologies office; (ii) s 5B(10)(b)'s purpose of determining ability to pay and s 5B(10)(d)'s discretionary State-cost refund direction; (iii) all four affidavit sources under s 5B(11)(b); (iv) both initial and variation order sources under s 5B(11)(c); and (v) all six s 5B(1)(b) particulars categories, including explicit unavailable-in-records treatment, conditional availability lists and a required four-part capability assessment. Code head `6f88c823f7ea14a55b227b1c7bc1842e5c6207fc` passed exact-head full CI [52590801520]; documentation head `34125e3d5827e01b9bd6c4de61f53e6bdfd2892b` passed [52591174844]. These are bounded corrections; the complete s 5B semantic/source-version audit and Stage 1 remain open.
