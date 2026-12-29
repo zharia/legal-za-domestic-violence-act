@@ -227,6 +227,122 @@ theorem dva_s7_4a_d_appearance_triggers_contextual_section35_application
 
 /-- The child-specific s 7(5)(c) safeguard is carried alongside the
 general s 7(5)(a)–(b) facts when the protected person is a child. -/
+
+private def s7_4aDistrictCourtFacts (identity : Nat) : DVASection1CourtFacts :=
+  { courtIdentity := identity
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+private def s7_4aAppearanceOrder : DVASection7_4AAppearanceOrderFacts :=
+  { protectionOrderIdentity := 70
+    complainantIdentity := 2
+    respondentIdentity := 3
+    section6HearingIdentity := 10
+    section6HearingRecordIdentity := 11
+    hearingCourtIdentity := 1
+    hearingCourtFacts := s7_4aDistrictCourtFacts 1
+    evidenceAdducedAtSection6Hearing := True
+    courtSatisfiedRespondentProbablyContemplatedByExternalSection33_1 := True
+    specifiedMagistratesCourtIdentity := 2
+    specifiedMagistratesCourtFacts := s7_4aDistrictCourtFacts 2
+    specifiedCourtHasJurisdiction := True
+    specifiedPlaceIdentity := some 30
+    specifiedDateIdentity := some 31
+    specifiedTimeIdentity := some 32
+    enquiryIsInConnectionWithExternalSection35 := True
+    directionIssuedUnderParagraphA := True
+    directionIdentity := some 33
+    appearanceOrderIssued := True }
+
+private def s7_4aWarrant : DVASection7_4AWarrantFacts :=
+  { appearanceOrderFacts := s7_4aAppearanceOrder
+    respondentIdentity := 3
+    failurePlaceIdentity := 30
+    failureDateIdentity := 31
+    failureTimeIdentity := 32
+    respondentFailedToAppear := True
+    magistrateIdentity := 4
+    magistrateBelongsToRelevantCourt := True
+    magistrateCourtFacts := s7_4aDistrictCourtFacts 2
+    prosecutorIdentity := 5
+    prosecutorAttachedToRelevantCourt := True
+    prosecutorCourtIdentity := 2
+    warrantRequestedByProsecutor := True
+    requestingProsecutorIdentity := 5
+    warrantIssued := True
+    warrantReferenceUnderExternalSection33_3Satisfied := True
+    warrantDirectsApprehensionAndProductionBeforeMagistrate := True }
+
+private def s7_4aReport : DVASection7_4AReportFacts :=
+  { appearanceOrderFacts := s7_4aAppearanceOrder
+    prosecutorIdentity := 5
+    prosecutorAttachedToRelevantCourt := True
+    prosecutorCourtIdentity := 2
+    reportIdentity := 40
+    reportObtained := True
+    reportReferenceUnderExternalSection33_4Satisfied := True }
+
+private def s7_4aContextualApplication : DVASection7_4AContextualApplicationFacts :=
+  { appearanceOrderFacts := s7_4aAppearanceOrder
+    reportFacts := s7_4aReport
+    respondentIdentity := 3
+    respondentAppearsPursuantToParagraphAOrder := True
+    reportIdentityAppliedUnderParagraphD := 40
+    section35AppliesWithNecessaryContextualChanges := True
+    respondentTreatedAsBroughtUnderExternalSection33 := True
+    reportTreatedAsExternalSection33_4Report := True }
+
+example : DVASection7_4AAppearanceOrderCompliant s7_4aAppearanceOrder := by
+  simp [DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AAppearanceOrderCompliant
+    { s7_4aAppearanceOrder with
+      evidenceAdducedAtSection6Hearing := False } := by
+  simp [DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : DVASection7_4AWarrantCompliant s7_4aWarrant := by
+  simp [DVASection7_4AWarrantCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_4aWarrant,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AWarrantCompliant
+    { s7_4aWarrant with failurePlaceIdentity := 99 } := by
+  simp [DVASection7_4AWarrantCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_4aWarrant,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : DVASection7_4AReportDutySatisfied s7_4aReport := by
+  simp [DVASection7_4AReportDutySatisfied,
+    s7_4aReport,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AReportDutySatisfied
+    { s7_4aReport with reportObtained := False } := by
+  simp [DVASection7_4AReportDutySatisfied,
+    s7_4aReport,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : DVASection7_4AContextualApplicationSatisfied
+    s7_4aContextualApplication := by
+  simp [DVASection7_4AContextualApplicationSatisfied,
+    DVASection7_4AReportDutySatisfied,
+    s7_4aContextualApplication,s7_4aReport,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AContextualApplicationSatisfied
+    { s7_4aContextualApplication with
+      reportIdentityAppliedUnderParagraphD := 99 } := by
+  simp [DVASection7_4AContextualApplicationSatisfied,
+    DVASection7_4AReportDutySatisfied,
+    s7_4aContextualApplication,s7_4aReport,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
+
 structure DVASection7_4AChildAddressSafeguardFacts where
   protectionOrderIdentity : Nat
   facts : DVASection7ChildAddressNonDisclosureFacts
