@@ -5591,3 +5591,8 @@ Added four separate negative regressions rejecting omission of (a) the risk-to-p
 ### Section 8(6) simultaneous-charge applicability boundary — pending exact-head CI
 
 Added a positive boundary example where the simultaneous-charge right is not applicable: the s 8(6) duty is not triggered, and the member need not provide the information/explanation. Code commit `c53d63b50effc91915626fb666b234e69c909f56`; exact-head full CI [52622290866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52622290866) passed all gates, including DVA-only import boundary, whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The s 8(6) non-applicability boundary is accepted.
+
+
+### Section 9 weapon identity, return and forfeiture semantics — pending exact-head CI
+
+Extended the active DVA-only model (not the legacy namespace) to bind paragraph (a) retained weapon identity to the seizure order; paragraph (b) marking, custody, return and forfeiture to the same seized weapon; actual return to an issued court order and satisfied conditions; and low-value forfeiture to both the below-threshold fact and the court's satisfaction. Added negative regressions for custody/return/forfeiture item substitution, unsatisfied return conditions, and low value without court satisfaction. Also bound s 9(4)(a) clerk notification facts to the same protection-order, respondent and court identities, with negative mismatch tests. Code commit `b229b1b40fe252263c637f51ab7db311ab45ee64`; exact-head full CI [52623444337](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52623444337) is queued. Accept only after full build and executable model inventory pass. AR-059–061 remain open.
