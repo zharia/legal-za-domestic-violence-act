@@ -60,7 +60,14 @@ def DVASection12BasisAllowed
     (version : DVASection12TextVersion)
     (basis : DVASection12JurisdictionBasis) : Prop :=
   match version, basis with
+  | .originalAct116, .complainantPermanentResidence => True
+  | .originalAct116, .complainantTemporaryResidence => True
+  | .originalAct116, .complainantBusiness => True
+  | .originalAct116, .complainantEmployment => True
   | .originalAct116, .respondentResidence => True
+  | .originalAct116, .respondentBusiness => True
+  | .originalAct116, .respondentEmployment => True
+  | .originalAct116, .causeOfAction => True
   | .originalAct116, _ => False
   | .substitutedByAct14Of2021, .respondentResidence => False
   | .substitutedByAct14Of2021, _ => True
@@ -150,6 +157,14 @@ private def s12StudyConnection (version : DVASection12TextVersion) : DVASection1
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis => basis = .complainantStudy
  }
+
+private def s12Connection
+    (version : DVASection12TextVersion)
+    (basis : DVASection12JurisdictionBasis) :
+    DVASection12JurisdictionFacts :=
+  { textVersion := version
+    courtFacts := s12Court
+    connectingBasisMatchesCourtArea := fun candidate => candidate = basis }
 
 example : ¬ DVASection12CourtHasJurisdiction (s12StudyConnection .originalAct116) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
@@ -253,5 +268,72 @@ example : ¬ DVASection12NoMinimumPeriodRuleApplies
 example : DVASection12NoMinimumPeriodRuleApplies
     .substitutedByAct14Of2021 .respondent := by
   simp [DVASection12NoMinimumPeriodRuleApplies]
+
+
+example : DVASection12CourtHasJurisdiction
+    (s12Connection .originalAct116 .complainantPermanentResidence) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12Connection,s12Court,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
+
+example : DVASection12CourtHasJurisdiction
+    (s12Connection .originalAct116 .complainantTemporaryResidence) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12Connection,s12Court,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
+
+example : DVASection12CourtHasJurisdiction
+    (s12Connection .originalAct116 .complainantBusiness) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12Connection,s12Court,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
+
+example : DVASection12CourtHasJurisdiction
+    (s12Connection .originalAct116 .complainantEmployment) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12Connection,s12Court,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
+
+example : DVASection12CourtHasJurisdiction
+    (s12Connection .originalAct116 .respondentBusiness) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12Connection,s12Court,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
+
+example : DVASection12CourtHasJurisdiction
+    (s12Connection .originalAct116 .respondentEmployment) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12Connection,s12Court,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
+
+example : DVASection12CourtHasJurisdiction
+    (s12Connection .originalAct116 .causeOfAction) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12Connection,s12Court,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
+
+example : ¬ DVASection12CourtHasJurisdiction
+    (s12Connection .originalAct116 .respondentStudy) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12Connection,s12Court,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
+
+example : ¬ DVASection12CourtHasJurisdiction
+    (s12Connection .originalAct116 .respondentPermanentResidence) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12Connection,s12Court,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
+
+example : ¬ DVASection12CourtHasJurisdiction
+    (s12Connection .originalAct116 .respondentTemporaryResidence) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12Connection,s12Court,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
+
+example : DVASection12CourtHasJurisdiction
+    (s12Connection .substitutedByAct14Of2021 .causeOfAction) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12Connection,s12Court,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
 
 end DomesticViolenceAct
