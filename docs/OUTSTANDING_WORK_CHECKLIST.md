@@ -5072,3 +5072,15 @@ Source: source/dva-section1-disability-operative-consumer-2026-12-29.md.
 - [x] Theorem-name precision CI passed (run 52416569442).
 
 Source: `source/dva-section1-disability-act-only-consumer-2026-12-29.md`.
+
+
+## A5 — court definition bounded consumer closure (29 December 2026)
+
+- [x] Preserve original Act 116/1998, Act 31/2008 and Act 14/2021 text states.
+- [x] Reconcile operative court consumers in ss 4, 4A, 5, 5A, 5B, 5C, 6–13 and 15.
+- [x] Classify s 16, s 18A and Schedule literal hits as external title/clerk/amended-Act scope, not DVA court consumers.
+- [x] Confirm helper-module compositions and same-court identity links.
+- [x] Bounded full CI passed (run 51825814800).
+- [ ] Verify later authoritative current consolidation under A1/B1; the 3 April 2024 comparison snapshot is not certified as a complete current consolidation.
+
+Source: `source/section-1-court-definition-consumer-closure-2026-12-25.md`.
