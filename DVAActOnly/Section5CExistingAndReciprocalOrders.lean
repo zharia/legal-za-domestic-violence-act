@@ -337,7 +337,10 @@ private def s5cChildInCareComplainantEvidenceFixture :
   .childInCare {
     childIdentity := 30
     childAgeInYears := 12
-    primaryComplainantFacts := s5cComplainantEvidence 10 20
+    primaryComplainantFacts :=
+      match s5cComplainantEvidence 10 20 with
+      | .direct facts => facts
+      | .childInCare childFacts => childFacts.primaryComplainantFacts
     childInCareOfPrimaryComplainant := True }
 
 example : DVASection5CComplainantRespondentIdentityLinked
