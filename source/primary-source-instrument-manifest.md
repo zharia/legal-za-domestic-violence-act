@@ -68,7 +68,7 @@ The Justice Department consolidation of Act 116/1998 states that it is updated t
 
 ## A2 status reconciliation — 20 December 2026
 
-The earlier A2-open sentence in section 5 was superseded by completion of the documentary interval register. A2 is complete for source chronology and provision-version indexing within the identified five-amending-Act corpus. A1 remains open because the complete word-for-word retained-text redline and full Gazette-page reconciliation have not yet been completed. The reserved case-specific temporal questions in the interval register are not unclassified amendment gaps and are not converted into assumed temporal rules.
+The earlier A2-open sentence in section 5 was superseded by completion of the documentary interval register. A2 is complete for source chronology and provision-version indexing within the identified five-amending-Act corpus. A1 remains open for the current-Act-to-permitted-source coverage reconciliation and any specifically identified retained-fragment/source ambiguity. The proportionate A1 standard does not require a blanket word-for-word redline or fresh page-by-page inspection. The reserved case-specific temporal questions in the interval register are not unclassified amendment gaps and are not converted into assumed temporal rules.
 
 
 ## A1 discrepancy-register update — 23 December 2026
@@ -90,7 +90,7 @@ This is a source-index refresh, not universal absence certification. GN R.7372, 
 
 ## U-053 — operative-text disposition (24 December 2026)
 
-U-053 is resolved for formalisation: Act 14/2021 s 2 retains “stalking” within harassment para (a)(i), while deleting the standalone stalking definition and the separate domestic-violence list item. The DOJ consolidated Act's omission of the word from harassment is recorded as a secondary-publication variance; it does not displace the signed amending Gazette. No corrigendum was identified in the bounded official-source search. See `source/u-053-stalking-harassment-disposition-2026-12-24.md`. This closes the source-selection question only; A1 remains open for B1 nested-unit reconciliation and independent review.
+U-053 is closed for DVA formalisation: Act 14/2021 s 2 retains “stalking” within harassment para (a)(i), while deleting the standalone stalking definition and the separate domestic-violence list item. The DOJ consolidated Act's omission of the word from harassment is a secondary-publication variance; it does not displace the enacted DVA text. No external clarification or corrigendum search is required or used. See `source/u-053-stalking-harassment-disposition-2026-12-24.md`.
 
 
 ## Permitted amendment corpus and commencement status — 27 December 2026
