@@ -8,7 +8,7 @@
 
 - Principal Act: Domestic Violence Act 116 of 1998, section 15.
 - Amendment: Domestic Violence Amendment Act 14 of 2021, GG 45824, section 20, printed folio 54.
-- Commencement: 14 April 2023 under Proclamation R.117 of 2023, GG 48419.
+- Commencement: effective interval not established within the permitted Act/amending-Act corpus. Proclamation R.117 is a non-amending commencement instrument excluded by the binding source mandate; no date derived from it is used.
 - Operation: section 20 substitutes section 15 of the principal Act in full.
 
 ## Enacted replacement text
