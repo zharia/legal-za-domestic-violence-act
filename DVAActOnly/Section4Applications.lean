@@ -1,6 +1,7 @@
 import DVAActOnly.Functionary
 import DVAActOnly.Complainant
 import DVAActOnly.RespondentAttribution
+import DVAActOnly.RespondentComplainantLink
 import DVAActOnly.ClerkConsumers
 import DVAActOnly.Court
 import DVAActOnly.Section12Jurisdiction
@@ -743,11 +744,11 @@ theorem dva_s4_2_recipient_link_binds_primary_respondent_relationship
     DVASection1ComplainantPrimaryPersonIdentity evidence =
       f.informationFacts.respondentRelationshipComplainantIdentity := by
   rcases h.2 with hComplainant | hApplicant
-  · obtain ⟨actualEvidence,_,_,_,_,hPrimary⟩ := hComplainant
+  · obtain ⟨actualEvidence,hActual,_,_,_,hPrimary⟩ := hComplainant
     have hSame : actualEvidence = evidence := by
       rcases hRecipient with hDirect | hApplicantRoute
-      · injection (hComplainant.1.symm.trans hDirect)
-      · cases (hApplicantRoute.symm.trans hComplainant.1)
+      · injection (hActual.symm.trans hDirect)
+      · cases (hApplicantRoute.symm.trans hActual)
     subst evidence
     exact hPrimary
   · obtain ⟨actualEvidence,_,_,_,hPerson,hPrimary⟩ := hApplicant
@@ -773,7 +774,7 @@ theorem dva_s4_2_subsection3_applicant_branch_does_not_impose_complainant_status
     cases this
   · obtain ⟨actualEvidence,hEvidence,hRole,_,_⟩ := hSubsection3Applicant
     have hSame : actualEvidence = evidence := by
-      injection (hApplicant.1.symm.trans hEvidence)
+      injection (hEvidence.symm.trans hApplicant)
     subst evidence
     exact hRole
 
