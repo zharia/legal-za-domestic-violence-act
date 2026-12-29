@@ -77,17 +77,6 @@ inductive DVASection12ConnectedParty
   | respondent
   deriving DecidableEq, Repr
 
-/-- The no-specific-minimum-period rule originally applied to the
-complainant connection in s 12(1)(a) only; substituted s 12(2) extends it
-to both complainant and respondent connections in paragraphs (a) and (b). -/
-def DVASection12NoMinimumPeriodRuleApplies
-    (version : DVASection12TextVersion)
-    (party : DVASection12ConnectedParty) : Prop :=
-  match version, party with
-  | .originalAct116, .complainant => True
-  | .originalAct116, .respondent => False
-  | .substitutedByAct14Of2021, _ => True
-
 /-- A DVA-defined court has section 12 jurisdiction where its area matches
 at least one connection allowed by the applicable text version. Residence
 duration is not a threshold for the connections to which s 12(2) applies. -/
