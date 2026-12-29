@@ -133,8 +133,7 @@ theorem dva_s12_current_basis_list_exact :
       basis ∈ dvaSection12JurisdictionBases ↔
         DVASection12BasisAllowed .substitutedByAct14Of2021 basis := by
   intro basis
-  cases basis <;>
-    simp [dvaSection12JurisdictionBases, DVASection12BasisAllowed]
+  cases basis <;> decide
 
 /-- The original-only catalogue contains exactly the undifferentiated
 respondent-residence connection: it is allowed by the original text and
