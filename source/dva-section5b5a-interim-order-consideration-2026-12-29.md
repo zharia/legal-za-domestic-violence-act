@@ -17,7 +17,7 @@ Seven executable examples cover the permitted consideration event, the no-consid
 
 ## B1–B2 attachment
 
-The three nested nodes `DVA:s-5b:L1129:5`, `DVA:s-5b:L1130:a` and `DVA:s-5b:L1136:b` are attached to AR-032, whose coverage is expanded from s 5B(2)–(4) to s 5B(2)–(5). The output relation changes from 461 to 464 attached IDs and from 232 to 229 unattached IDs; 693 total nodes, 19 multiply attached IDs and zero unknown IDs remain unchanged.
+The three nested nodes `DVA:s-5b:L1129:5`, `DVA:s-5b:L1130:a` and `DVA:s-5b:L1136:b` are attached to AR-032, whose coverage is expanded from s 5B(2)–(4) to s 5B(2)–(5). The s 5B(5) attachment changed the output relation to 464 attached IDs and 229 unattached IDs. A subsequent bounded s 5B(12) host-definition attachment to AR-033 changes the current relation to 465 attached IDs and 228 unattached IDs; 693 total nodes, 19 multiply attached IDs and zero unknown IDs remain unchanged.
 
 **Acceptance:** exact-head full CI pending. This increment does not close the wider s 5B source/version audit, s 5B(12) host-definition consumer links, Stage 1 or independent legal review.
 
@@ -30,3 +30,8 @@ The first exact-head full CI attempt [52573786175](https://github.com/zharia/leg
 ## Verification correction — explicit fixture constructor
 
 The second exact-head attempt [52574258351](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52574258351) again failed during parsing: parenthesising the record-update expression did not resolve Lean's record-update parser issue. The regression cases now use a single explicit fixture constructor with parameters for each varied fact, avoiding record-update syntax entirely. The two failed attempts remain recorded; acceptance awaits corrected exact-head full CI.
+
+
+## Verification acceptance
+
+The corrected module passed exact-head full CI [52574779148](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52574779148) at `7071a9ce9de20f4681d3c1b22d1d7bc7243ac4f3`, including the DVA-only boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Earlier failed parser attempts [52573786175](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52573786175), [52573918904](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52573918904) and [52574258351](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52574258351) are retained as failed runs; the final explicit-fixture correction is the accepted head.

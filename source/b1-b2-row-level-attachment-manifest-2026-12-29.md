@@ -23,9 +23,9 @@
 | Measure | Result |
 |---|---:|
 | Current nested-register rows | 693 |
-| Nested-register IDs with one or more AR attachments | 464 |
-| Distinct B1 IDs attached | 464 |
-| Nested-register IDs with no AR attachment | 229 |
+| Nested-register IDs with one or more AR attachments | 465 |
+| Distinct B1 IDs attached | 465 |
+| Nested-register IDs with no AR attachment | 228 |
 | AR rows processed | 93 |
 | AR rows with at least one candidate B1 ID | 93 |
 | Distinct AR IDs represented | 93 |
@@ -437,7 +437,7 @@ The current join attaches both the component and operative sentence for each pro
 | `DVA:s-5b:L1239:b` | `DVA:s5b(11)(b)` | AR-038 |
 | `DVA:s-5b:L1242:c` | `DVA:s5b(11)(c)` | AR-038 |
 | `DVA:s-5b:L1245:d` | `DVA:s5b(11)(d)` | AR-038 |
-| `DVA:s-5b:L1247:12` | `DVA:s5b(12)` | — |
+| `DVA:s-5b:L1247:12` | `DVA:s5b(12)` | AR-033 |
 | `DVA:component:s-5c` | `DVA:s5c` | — |
 | `DVA:s-5c:L1254:1` | `DVA:s5c(1)` | AR-039 |
 | `DVA:s-5c:L1259:2` | `DVA:s5c(2)` | AR-040 |
