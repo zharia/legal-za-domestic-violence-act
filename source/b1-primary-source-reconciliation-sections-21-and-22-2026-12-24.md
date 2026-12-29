@@ -78,3 +78,13 @@ The s 21 model now treats predecessor-Act origin as the text-level trigger and r
 The original rule made deeming follow only from the conjunction of predecessor-Act origin and pending-at-commencement status. The enacted s 21(2) text names the predecessor provisions and the three saved matter classes but does not state that additional pending condition. The rule is now text-first: predecessor-Act origin implies the stated deeming effect. The pending fact remains recorded in the facts structure but is not a gate in the statutory predicate. Positive coverage confirms the deeming consequence can be derived when the pending fact is false; the three matter classes remain separately represented.
 
 This closes U-081 as a model-boundary/source-fidelity defect. It does not decide the case-specific legal consequences of a concluded application, completed proceedings or discharged interdict; those require legal interpretation of the transitional provision and relevant procedural law. No broader transitional rule is inferred.
+
+## Active DVA-only implementation correction — 29 December 2026
+
+The active Lake target is now `DVAActOnly.ClosingProvisions`, imported by `DomesticViolenceActCore`. This supersedes the legacy `DomesticViolence/TransitionAndCommencement.lean` references for active-build purposes.
+
+The active s 21 model enumerates exactly the five repealed predecessor-Act provisions (ss 1, 2, 3, 6 and 7). Its s 21(2) savings predicate covers an application made, proceedings instituted or an interdict granted under the predecessor Act. **It does not require the matter to have been pending at commencement**: the enacted s 21(2) text contains no such condition. The earlier 23 December “pending-at-commencement” model was an over-narrow legacy interpretation and is not active-build evidence. This aligns the active model with the source-only U-081 disposition in `source/b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md`.
+
+The active s 22 model records the exact short title and requires both a date fixed by the President by proclamation and publication in the Gazette. The date remains an input; its historical evidence is separately recorded in `DVAActOnly.AmendmentChronology`.
+
+Exact-head full CI [52488202835](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52488202835) passed at code head `9f435adbd915e12d35c129a820ccbc71760aeac0`, including the full Lean build and executable model inventory. The active s 21–22 code increment is verified; independent legal review and global source/version acceptance remain open.
