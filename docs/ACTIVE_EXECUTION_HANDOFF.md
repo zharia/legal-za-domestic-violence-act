@@ -2609,3 +2609,12 @@ Next audit: ensure s 4(2) recipient information and s 4(5) court consideration c
 ### Second section 4(2) projection correction
 
 Run [52430184798](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430184798) passed the full build but failed executable inventory on the representative-recipient theorem's applicant/complainant projection ordering. Corrected at `9224f32942f6d909c8437867589558ce32a0e764`. Exact-head CI is queued; do not mark the s 4(2) increment accepted yet.
+
+
+## Accepted section 4 representative lifecycle — 29 December 2026
+
+Run [52430415731](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430415731) passed full CI at `9224f32942f6d909c8437867589558ce32a0e764`. The s 4(2) recipient link and representative s 4(3) → s 4(1)(b) → s 4(7)(a)–(b) lifecycle are accepted. Source records: `source/dva-section4-2-representative-recipient-identity-link-2026-12-29.md` and `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`.
+
+Current refinement: commit `7f0d9cf04220413c68688e93ed6625182771618f` binds the s 4(7)(b) submission affidavit list to the captured affidavit inventory and rejects omission. Exact-head CI pending.
+
+Next source-first target: jurisdiction-party identity, then preserve and audit the separate s 4(4) child route and s 4(5) court-consideration boundary.
