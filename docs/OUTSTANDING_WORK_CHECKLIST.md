@@ -5506,3 +5506,8 @@ The first exact-head run [52612116700](https://github.com/zharia/legal-za-domest
 ### Section 7(4) second verification repair — 29 December 2026
 
 Exact-head run [52612460910](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52612460910) exposed twelve unreplaced nested court-facts fixture literals and two simplification obligations. Corrected all fixtures using the typed district-court constructor and added the required court-predicate unfoldings in `3601f2982a99d160ffd14c1fa3e625a96c0f213b`. Exact-head full CI [52612779551](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52612779551) is queued. Do not mark the s 7(4) increment accepted until this run passes all gates.
+
+
+### Section 7(4) court qualification — accepted bounded increment
+
+Exact-head full CI [52613079252](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52613079252) passed at code head `d6df3c43fe918b73086f22a052ebc1ad35a86110`. The s 7(4) order model now consumes the DVA section 1 court definition, binds court identity and includes separate negative regressions for identity mismatch and non-qualifying family-court-only facts. Source: `source/dva-section7-4-emergency-monetary-relief-2026-12-28.md`. This bounded refinement is accepted; it does not close AR-051, the remaining s 7 nested-unit review or Stage 1.
