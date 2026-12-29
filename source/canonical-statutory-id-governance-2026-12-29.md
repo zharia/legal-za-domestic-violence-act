@@ -44,8 +44,13 @@ For the 29 December 2026 inventory, the 720 canonical IDs are frozen against opp
 - reverse traceability and coverage validation;
 - independent legal review.
 
-The 676-row historical B1–B2 input count, 693 nested-register row count, 27 Preamble/Schedule row count, 460 attached-ID count and 233 unattached-ID count are inventory metrics, not alternative canonical denominators.
+The 676-row historical B1–B2 input count, 693 nested-register row count, 27 Preamble/Schedule row count, 461 attached-ID count and 232 unattached-ID count are inventory metrics, not alternative canonical denominators.
 
 ## 5. Verification
 
 The current crosswalk records 720 unique canonical IDs for 720 source units, zero unmatched locator rows and zero destination collisions. The row-level attachment manifest records zero unknown attached IDs and zero nested-register IDs without a canonical crosswalk mapping. A future CI validator should enforce uniqueness, referential integrity, and the migration/alias rules; until that validator exists, this document is the human-controlled migration contract.
+
+
+## Output-attachment metric correction — 29 December 2026
+
+The s 4(6) nested node `DVA:s-4:L794:6` is now attached to AR-017. Current output metrics: 693 nested nodes; 461 attached; 232 unattached; 19 multiply attached; zero unknown. The 720-row canonical locator mapping and 676-row historical input membership are unchanged. Exact-head full CI [52571015881](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52571015881) passed at `ae9ec0b1142c8998bfa9de7ad83f075e199a28cb`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
