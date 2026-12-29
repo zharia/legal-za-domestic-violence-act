@@ -388,6 +388,15 @@ theorem act_only_core_s6_5_final_order_service
       f.originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible :=
   dva_s6_5_final_order_service_requires_respondent_service_and_time f h hIssued
 
+theorem act_only_core_s6_5_service_uses_contextual_final_protection_order_definition
+    (f : DVASection6FinalOrderServiceFacts)
+    (h : DVASection6FinalOrderServiceDutySatisfied f)
+    (hIssued : f.finalProtectionOrderIssued) :
+    DVASection6ProtectionOrderDefinitionLinked
+      f.protectionOrderDefinitionLinkFacts := by
+  rcases h hIssued with ⟨hDefinition,_,_,_,_,_,_,_,_⟩
+  exact hDefinition
+
 theorem act_only_core_s6_6_a_forward_to_complainant_chosen_police_station
     (f : DVASection6PoliceForwardingFacts)
     (h : DVASection6PoliceForwardingDutySatisfied f)
