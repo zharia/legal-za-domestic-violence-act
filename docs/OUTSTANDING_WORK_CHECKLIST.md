@@ -5297,3 +5297,11 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [x] Verify representative s 4(7)(b) submission affidavit inventory equals the same application's captured supporting-affidavit inventory; missing-affidavit negative regression; exact-head full CI [52430573080](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430573080) passed at `7f0d9cf04220413c68688e93ed6625182771618f`.
+
+
+## Section 4(5) identity and discretion — 29 December 2026
+
+- [x] Bind consideration to the same application, court and DVA complainant identity.
+- [x] Add positive and negative identity regressions.
+- [ ] Confirm exact-head full CI for `639c2e1164c9b152b09499938627bad198c13f05`.
+- [ ] Continue s 4(5) timing/trigger boundary audit and ensure s 4(4) child applications are not silently swept into the s 4(1) reference.
