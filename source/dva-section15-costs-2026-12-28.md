@@ -37,3 +37,8 @@ The s 15(1) model now binds the identity of the party against whom the costs ord
 
 
 The identity constraint is exposed by `dva_s15_1_costs_order_targets_same_assessed_party` and the active-core projection `act_only_core_s15_1_costs_order_targets_same_assessed_party`. Exact-head full CI [52553664054](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52553664054) passed at code head `ae9859bb2f21719d52799216bc2cd2b4a07feaa7`, including the DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory. **Accepted.**
+
+
+## Mandatory s 15(2) cost-category omission audit — 30 December 2026
+
+The active model now includes a duplicate-free four-category catalogue theorem and separate negative executable regressions for omission of each statutory cost head: service of process/documents; obtaining s 5B(1)(b) information; providing s 5B(6) information; and removal/disablement under s 5B(7). Existing tests continue to reject omission of the order itself, wrong respondent identity and the pre-substitution/non-trigger boundary. Exact-head full CI [52637414408](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52637414408) passed all gates, including the full Lean build and executable model inventory. This accepts only the bounded completeness of the four-category regression tranche; AR-072/073 remain open for complete nested-unit source/version/semantic review, the unresolved literal s 5B cross-reference construction under U-076, reverse traceability and independent legal review.
