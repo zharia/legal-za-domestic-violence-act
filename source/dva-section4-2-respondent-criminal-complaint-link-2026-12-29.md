@@ -49,3 +49,8 @@ Additional code commits: `2ad1da4909a93acc11f3e92e623ecbf76f00ed3b`, `383cfb1010
 ### Proof and fixture follow-through — 29 December 2026
 
 The first identity-refined CI run [52422532397](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52422532397) passed the Lean build but found a missing unfolding of the primary-person identity function in the s 4(2) subsection (3) applicant regression, along with proof tuple arity/orientation issues in the new generic projection. The import, tuple decomposition and equality orientations are corrected; the applicant regression now explicitly unfolds `DVASection1ComplainantPrimaryPersonIdentity`. Corrected code head: `25a484c6c15d7ca196a03d422bffa03d28c62974`. Exact-head full CI [52423017228](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52423017228) is running; not accepted until it passes.
+
+
+### Final child-in-care regression unfolding — 29 December 2026
+
+Run [52423017228](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52423017228) passed the full Lean build and failed one model-inventory example because the applicant-branch regression had not unfolded the child-in-care fixture and its primary complainant facts. The regression now unfolds `section4ChildInCareEvidence` and `section4PrimaryComplainant`, in addition to the primary-person identity function. Corrected code head: `3195948586de3fd176dab0113abdca00ea2a08a2`; exact-head full CI [52423205294](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52423205294) is queued.
