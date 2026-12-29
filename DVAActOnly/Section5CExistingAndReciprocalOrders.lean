@@ -52,14 +52,30 @@ def DVASection5CPendingApplicationsSameParties
   (f.currentComplainantIdentity = f.otherRespondentIdentity ∧
     f.currentRespondentIdentity = f.otherComplainantIdentity)
 
+/-- For a direct complainant record, bind its respondent to the respondent
+named by the reciprocal application. The child-in-care extension does not
+carry a separate respondent identity in its own facts, so that route retains
+the application-level respondent identity as an explicit input rather than
+inventing an additional section 1 condition. -/
+def DVASection5CComplainantRespondentIdentityLinked
+    (evidence : DVASection1ComplainantEvidence)
+    (respondentIdentity : Nat) : Prop :=
+  match evidence with
+  | .direct facts => facts.respondentIdentity = respondentIdentity
+  | .childInCare _ => True
+
 def DVASection5CPendingApplicationsDuty
     (f : DVASection5CPendingApplications) : Prop :=
   DVASection1ComplainantQualifies f.currentComplainantEvidence ∧
   DVASection1ComplainantPersonIdentity f.currentComplainantEvidence =
     f.currentComplainantIdentity ∧
+  DVASection5CComplainantRespondentIdentityLinked
+    f.currentComplainantEvidence f.currentRespondentIdentity ∧
   DVASection1ComplainantQualifies f.otherComplainantEvidence ∧
   DVASection1ComplainantPersonIdentity f.otherComplainantEvidence =
     f.otherComplainantIdentity ∧
+  DVASection5CComplainantRespondentIdentityLinked
+    f.otherComplainantEvidence f.otherRespondentIdentity ∧
   ((f.otherSection5_1ApplicationPending ∧
     DVASection5CPendingApplicationsSameParties f) →
       f.bothApplicationsOrderedToBeDealtWithTogether ∧
@@ -74,7 +90,9 @@ theorem dva_s5c_2_requires_joint_handling_adjournment_and_directions
     f.bothApplicationsOrderedToBeDealtWithTogether ∧
       f.currentMatterAdjournedForSection6Hearing ∧
       f.directionsForPartyNotificationAndDocumentServiceGiven :=
-  h.2.2.2.2 ⟨hPending, hSameParties⟩
+  by
+    rcases h with ⟨_, _, _, _, _, _, hConditionalDuty⟩
+    exact hConditionalDuty ⟨hPending, hSameParties⟩
 
 theorem dva_s5c_2_requires_two_DVA_defined_complainants
     (f : DVASection5CPendingApplications)
@@ -85,7 +103,22 @@ theorem dva_s5c_2_requires_two_DVA_defined_complainants
       DVASection1ComplainantQualifies f.otherComplainantEvidence ∧
       DVASection1ComplainantPersonIdentity f.otherComplainantEvidence =
         f.otherComplainantIdentity :=
-  ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1⟩
+  by
+    rcases h with
+      ⟨hCurrentQualifies, hCurrentPerson, hCurrentRespondent,
+        hOtherQualifies, hOtherPerson, hOtherRespondent, _⟩
+    exact ⟨hCurrentQualifies, hCurrentPerson, hCurrentRespondent,
+      hOtherQualifies, hOtherPerson, hOtherRespondent⟩
+
+theorem dva_s5c_2_requires_both_direct_complainant_respondent_links
+    (f : DVASection5CPendingApplications)
+    (h : DVASection5CPendingApplicationsDuty f) :
+    DVASection5CComplainantRespondentIdentityLinked
+        f.currentComplainantEvidence f.currentRespondentIdentity ∧
+      DVASection5CComplainantRespondentIdentityLinked
+        f.otherComplainantEvidence f.otherRespondentIdentity := by
+  rcases h with ⟨_, _, hCurrent, _, _, hOther, _⟩
+  exact ⟨hCurrent, hOther⟩
 
 theorem dva_s5c_2_same_parties_allows_role_reversal
     (f : DVASection5CPendingApplications)
@@ -672,6 +705,38 @@ example : ¬ DVASection5CCombinedCompliant
     s5cCombinedFixture, s5cCourtFixture,
     s5cReversedPendingApplicationsFixture,
     s5cUrgentExistingOrdersFixture]
+
+example : ¬ DVASection5CPendingApplicationsDuty
+    { s5cReversedPendingApplicationsFixture with
+      currentRespondentIdentity := 99 } := by
+  simp [DVASection5CPendingApplicationsDuty,
+    DVASection5CComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection5CPendingApplicationsSameParties,
+    s5cReversedPendingApplicationsFixture,s5cComplainantEvidence]
+
+example : ¬ DVASection5CPendingApplicationsDuty
+    { s5cReversedPendingApplicationsFixture with
+      otherRespondentIdentity := 99 } := by
+  simp [DVASection5CPendingApplicationsDuty,
+    DVASection5CComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection5CPendingApplicationsSameParties,
+    s5cReversedPendingApplicationsFixture,s5cComplainantEvidence]
 
 example : ¬ DVASection5CPendingApplicationsDuty
     { s5cReversedPendingApplicationsFixture with
