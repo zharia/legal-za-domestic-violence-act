@@ -85,3 +85,26 @@ The model must not use proclamation-derived date gates. The date-free Act-only s
 
 - Domestic Violence Amendment Act 14 of 2021, s 22, GG 45824, printed folio 56: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Judicial Matters Amendment Act 15 of 2023, s 19, GG 50430, printed page 22: https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf
+
+
+## 6. Unnumbered consequence connectors — active model disposition (29 December 2026)
+
+The two unnumbered connectors remain separate source units and are not collapsed into their parent subsection headings.
+
+### s 17(1) — offence and conviction connector
+
+The unnumbered phrase “is guilty of an offence and liable on conviction—” connects the four s 17(1)(a)–(d) offence routes to the two penalty branches. The active model now represents this as:
+
+- `DVASection17Subsection1LiabilityApplies`: the selected versioned offence predicate and a conviction-established fact must both hold;
+- `DVASection17Subsection1ApplicablePenalty`: selects the penalty by the same paragraph, text version and conviction history; and
+- `act_only_core_s17_1_unnumbered_offence_consequence_connector`: exposes the connector projection in the active core.
+
+Positive, no-conviction and no-offence regressions, plus a same-paragraph penalty-selection regression, passed exact-head full CI [52542162486](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52542162486) at code head `48838849a93b5fba138386b217a1f5ff8ed732ec`.
+
+### s 17(3) — actor-specific penalty connector
+
+The unnumbered phrase “liable on conviction, in the case of—” introduces the distinct provider and employee penalty branches. The active model retains the two actor classes in `DVASection17_3PenaltyForActor`, and `Section17ECSPOffenceActorRouteLinked` binds the penalty actor class to the same provider/employee offence identity. The theorem `dva_s17_3_linked_penalty_uses_offence_actor` projects the same-actor penalty link. The four s 5B(11)(a)–(d) offence routes remain distinct; the cancellation route is excluded from the failure-to-furnish offence.
+
+The provider's fine ceiling and the employee's six-month imprisonment ceiling remain distinct; no employee fine ceiling is invented. This connector mapping is included in the same successful exact-head CI run [52542162486](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52542162486).
+
+**Remaining boundary:** these successful model checks do not close the whole s 17 semantic audit, the exact commencement intervals not established by permitted text, all per-unit proof/test coverage, reverse traceability or independent legal review.
