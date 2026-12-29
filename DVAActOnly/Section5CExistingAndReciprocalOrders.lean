@@ -74,7 +74,7 @@ theorem dva_s5c_2_requires_joint_handling_adjournment_and_directions
     f.bothApplicationsOrderedToBeDealtWithTogether ∧
       f.currentMatterAdjournedForSection6Hearing ∧
       f.directionsForPartyNotificationAndDocumentServiceGiven :=
-  h.2.2.2.2.2 ⟨hPending, hSameParties⟩
+  h.2.2.2.2 ⟨hPending, hSameParties⟩
 
 theorem dva_s5c_2_requires_two_DVA_defined_complainants
     (f : DVASection5CPendingApplications)
@@ -183,7 +183,8 @@ theorem dva_s5c_3_rejects_urgent_override_without_opportunity
   have hRule :=
     dva_s5c_3_urgent_override_requires_limited_period_and_opportunity
       f h hExisting hNewOrder hOverride
-  exact hNoOpportunity hRule.2.1.2.2
+  have hOverrideRule := hRule.2.1 hOverride
+  exact hNoOpportunity hOverrideRule.2.2
 
 theorem dva_s5c_3_rejects_urgent_override_without_limited_period
     (f : DVASection5CExistingOrdersFacts)
@@ -196,7 +197,8 @@ theorem dva_s5c_3_rejects_urgent_override_without_limited_period
   have hRule :=
     dva_s5c_3_urgent_override_requires_limited_period_and_opportunity
       f h hExisting hNewOrder hOverride
-  exact hNoLimitedPeriod hRule.2.1.2.1
+  have hOverrideRule := hRule.2.1 hOverride
+  exact hNoLimitedPeriod hOverrideRule.2.1
 
 /-! ## Court identity — all s 5C duties belong to the same DVA court -/
 
