@@ -50,7 +50,8 @@ theorem dva_s2a_report_recipient_is_DVA_defined_and_identity_bound
     (link : DVASection2AReportRecipientDefinitionLink)
     (h : DVASection2AReportRecipientDefinitionLinked link)
     (hTrigger : DVASection2AReportingTrigger link.reportingFacts) :
-    link.recipientFacts.recipient = link.procedureFacts.recipient ∧
+    DVASection2AReportProcedureCompliant link.procedureFacts ∧
+      link.recipientFacts.recipient = link.procedureFacts.recipient ∧
       DVASection2AReportRecipientQualifies link.recipientFacts :=
   h.2.2 hTrigger
 
@@ -131,7 +132,9 @@ theorem dva_s2b_initial_recipient_uses_DVA_social_worker_or_SAPS_institution
     (link : DVASection2BRecipientDefinitionLinkFacts)
     (h : DVASection2BRecipientDefinitionLinked link)
     (hInitialReport : link.reportFacts.reportMadeToPermittedSection2B1Recipient) :
-    DVASection2BInitialRecipientQualifies link.initialRecipientFacts :=
+    link.procedureFacts.reportMade ∧
+      DVASection2BReportProcedureCompliant link.procedureFacts ∧
+      DVASection2BInitialRecipientQualifies link.initialRecipientFacts :=
   h.2.2.1 hInitialReport
 
 theorem dva_s2b_submission_recipient_uses_DVA_social_worker_or_SAPS_member
