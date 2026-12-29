@@ -860,6 +860,14 @@ theorem act_only_core_s17_3_actor_requires_same_DVA_defined_service_provider
   dva_s17_3_actor_route_requires_same_DVA_defined_service_provider link h
 
 
+theorem act_only_core_s7_4_financial_needs_bind_same_parties
+    (f : DVASection7EmergencyMonetaryReliefOrderFacts)
+    (h : DVASection7EmergencyMonetaryReliefOrderMayBeMade f) :
+    f.financialNeedsComplainantIdentity = f.complainantIdentity ∧
+      f.financialNeedsRespondentIdentity = f.respondentIdentity :=
+  dva_s7_4_financial_needs_are_bound_to_same_parties f h
+
+
 theorem act_only_core_s7_4_issued_emergency_relief_has_civil_judgment_effect
     (f : DVASection7EmergencyMonetaryReliefOrderFacts)
     (h : DVASection7EmergencyMonetaryReliefOrderIssued f) :
