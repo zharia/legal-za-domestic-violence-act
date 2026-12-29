@@ -561,6 +561,7 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
       childAgeInYears := 18
       applicantIdentity := 20
       applicantRoute := .childApplyingPersonally
+      applicationMadeOnBehalfOfChildIdentity := none
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
     DVASection1Child]
