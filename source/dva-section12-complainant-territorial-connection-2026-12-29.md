@@ -34,3 +34,10 @@ This bridge does not formalise external court-area boundaries, external residenc
 ## Acceptance
 
 The code is not accepted until exact-head full CI passes, including Lake build and executable model inventory. This increment closes only the s 12(1)(a) complainant-definition link; the remaining s 12 nested-unit and respondent consumer review remains open.
+
+
+## s 12(1)(b) respondent connection — paired continuation
+
+The five substituted respondent connections and the original single respondent-residence connection are now represented in `DVAActOnly/Section12RespondentLink.lean`, imported by the active core. The bridge composes the DVA s 1 respondent/complainant definition link, binds the same respondent identity, applies the selected s 12 text-version permission, and requires the same selected respondent connection to match the court area. The original respondent-residence version is distinguished from the substituted permanent/temporary residence, study, business and employment alternatives.
+
+Positive substituted respondent temporary-residence and negative respondent-identity/court-area regressions are included. The respondent bridge does not change the separate complainant bridge above. **Exact-head CI for this continuation is pending.**
