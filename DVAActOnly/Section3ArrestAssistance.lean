@@ -81,7 +81,8 @@ theorem dva_s3_1_may_arrest_does_not_require_respondent_at_scene
     (f : DVASection3ArrestFacts)
     (h : DVASection3MayArrestWithoutWarrant f)
     (hRespondentAbsent : ¬ f.respondentAtScene) :
-    DVASection3MayArrestWithoutWarrant f := h
+    DVASection3MayArrestWithoutWarrant f ∧ ¬ f.respondentAtScene := by
+  exact ⟨h, hRespondentAbsent⟩
 
 theorem dva_s3_1_rejects_non_offence
     (f : DVASection3ArrestFacts)
@@ -132,11 +133,17 @@ structure DVASection3AssistanceFacts where
   medicalArrangementsMade : Prop
   protectionOrderIssuedAgainstRespondent : Prop
   pendingApplicationAgainstRespondent : Prop
-  prescribedShelterAndHealthListProvided : Prop
+  prescribedListIncludesNamesAndContactParticulars : Prop
+  prescribedListIncludesAccessibleShelters : Prop
+  prescribedListIncludesPublicHealthEstablishments : Prop
   reasonablyPossibleToHandNotice : Prop
-  noticeHandedInComplainantChosenOfficialLanguage : Prop
+  noticeHanded : Prop
+  complainantChosenOfficialLanguage : Nat
+  noticeLanguage : Nat
+  noticeLanguageIsOfficial : Prop
   reasonablyPossibleToExplainNotice : Prop
-  noticeExplainedDVARemediesAndCriminalComplaintRight : Prop
+  noticeExplainedDVARemedies : Prop
+  noticeExplainedCriminalComplaintRightIfApplicable : Prop
   furtherSection18BAssistanceProvided : Prop
 
 /-- The literal s 3(3)(b) gateway is disjunctive: no protection order has been
@@ -162,11 +169,16 @@ def DVASection3AssistanceCompliant
   ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact ∧
   (f.medicalAttentionNecessary → f.medicalArrangementsMade) ∧
   (DVASection3NoOrderOrNoPendingApplication f →
-    f.prescribedShelterAndHealthListProvided ∧
+    f.prescribedListIncludesNamesAndContactParticulars ∧
+      f.prescribedListIncludesAccessibleShelters ∧
+      f.prescribedListIncludesPublicHealthEstablishments ∧
       (f.reasonablyPossibleToHandNotice →
-        f.noticeHandedInComplainantChosenOfficialLanguage) ∧
+        f.noticeHanded ∧
+          f.noticeLanguage = f.complainantChosenOfficialLanguage ∧
+          f.noticeLanguageIsOfficial) ∧
       (f.reasonablyPossibleToExplainNotice →
-        f.noticeExplainedDVARemediesAndCriminalComplaintRight)) ∧
+        f.noticeExplainedDVARemedies ∧
+          f.noticeExplainedCriminalComplaintRightIfApplicable)) ∧
   f.furtherSection18BAssistanceProvided
 
 theorem dva_s3_3_requires_non_saps_peace_officer
@@ -188,13 +200,28 @@ theorem dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice
     (f : DVASection3AssistanceFacts)
     (h : DVASection3AssistanceCompliant f)
     (hGateway : DVASection3NoOrderOrNoPendingApplication f) :
-    f.prescribedShelterAndHealthListProvided ∧
+    f.prescribedListIncludesNamesAndContactParticulars ∧
+      f.prescribedListIncludesAccessibleShelters ∧
+      f.prescribedListIncludesPublicHealthEstablishments ∧
       (f.reasonablyPossibleToHandNotice →
-        f.noticeHandedInComplainantChosenOfficialLanguage) ∧
+        f.noticeHanded ∧
+          f.noticeLanguage = f.complainantChosenOfficialLanguage ∧
+          f.noticeLanguageIsOfficial) ∧
       (f.reasonablyPossibleToExplainNotice →
-        f.noticeExplainedDVARemediesAndCriminalComplaintRight) := by
+        f.noticeExplainedDVARemedies ∧
+          f.noticeExplainedCriminalComplaintRightIfApplicable) := by
   rcases h with ⟨_, _, _, _, _, _, hGatewayObligations, _⟩
   exact hGatewayObligations hGateway
+
+theorem dva_s3_3_gateway_false_when_order_and_application_both_exist
+    (f : DVASection3AssistanceFacts)
+    (hOrder : f.protectionOrderIssuedAgainstRespondent)
+    (hPending : f.pendingApplicationAgainstRespondent) :
+    ¬ DVASection3NoOrderOrNoPendingApplication f := by
+  intro hGateway
+  rcases hGateway with hNoOrder | hNoPending
+  · exact hNoOrder hOrder
+  · exact hNoPending hPending
 
 theorem dva_s3_3_requires_further_section18b_assistance
     (f : DVASection3AssistanceFacts)
