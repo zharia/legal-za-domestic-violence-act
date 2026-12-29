@@ -11669,3 +11669,16 @@ Exact-head verification attempts exposed proof/fixture issues in the newly expan
 ## 29 December 2026 — s 4(4) court-identity correction accepted
 
 Exact-head full CI [52507473410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52507473410) passed at code head `b54bea35ab0d757fdc0c357d15c3d42d77324847`. Whitespace validation, proof-hole rejection, Lake resolution, full Lean build and executable model inventory all passed. The independent s 4(4) child-route correction is accepted: DVA-defined court qualification and destination identity are now explicit, with positive and negative route/court regressions. This closes the identified s 4(4) omission only; the remaining s 4 subsection/version and lifecycle audit remains open.
+
+
+## 29 December 2026 — section 12 temporal dependency repair and downstream capture fixture correction
+
+The Section 12 version model correctly distinguishes original and substituted statutory text without assigning a commencement date unsupported by the permitted source corpus. Its removal of a stale date field exposed obsolete consumers in the complainant/respondent links and the Section 4 application/capture lifecycle.
+
+Commits directly to `main`:
+
+- `441b3be3c0a8eb2f6594314a9ed2db7016f504bd`: removed the obsolete date assumptions from the Section 12 party-link fixtures and decoupled Section 4 jurisdiction from a fabricated date equality.
+- `35f5051aaac67a9b92b1b479d901f502340750cb`: repaired Section 4 theorem projections after removing the date conjuncts.
+- `cfa406f7ceb2205de435bfd46cf2f384bc5235a2`: removed remaining stale date fields from the ordinary and representative Section 4 capture-lifecycle fixtures.
+
+Verification: run [52562799849](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52562799849) passed import-boundary, whitespace, proof-hole, Lake and full Lean build checks, then failed model inventory on the Section 4 projection shape. Run [52563050607](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563050607) passed those same checks and the Section 4 application module, then exposed the remaining capture-fixture fields. The final correction at `cfa406f` is awaiting exact-head full CI. This is a technical repair only; it closes no additional statutory unit or Stage 1 acceptance criterion.

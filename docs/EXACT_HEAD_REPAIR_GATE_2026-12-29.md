@@ -151,3 +151,21 @@ All required steps passed:
 The final inventory run confirms the section 5 capture evidence fixture, section 6 capture evidence regressions, and the downstream section 7, 10 and 13 core theorem projections all compile and execute. The s 5C and s 5–6 protection-order fixes also remain included in this verified code head.
 
 **Disposition:** the immediate technical repair gate is closed at `81a4fa6`. This is not Stage 1 acceptance and is not whole-Act completion. Stage 1 semantic disposition, source/version proofing, per-unit Lean coverage and reverse traceability remain open; Stages 2–11 remain open and must proceed in the controlling order.
+
+
+## Fourth repair tranche — section 12 temporal-model dependency repair (29 December 2026)
+
+The section 12 jurisdiction model intentionally distinguishes original and substituted text versions without asserting an effective interval that the permitted DVA/amending-Act source corpus does not establish. A later edit removed the obsolete `jurisdictionDateYYYYMMDD` field from `DVASection12JurisdictionFacts`, but three consumers retained stale record fields and date-equality assumptions. These were repaired rather than restoring unsupported commencement dates:
+
+- `DVAActOnly/Section12ComplainantLink.lean`: removed the obsolete 2022 date from the substituted-version fixture.
+- `DVAActOnly/Section12RespondentLink.lean`: removed the obsolete 2022 date from the substituted-version fixture.
+- `DVAActOnly/Section4Applications.lean`: removed the unsupported jurisdiction/application-date coupling from both ordinary and representative lodgement predicates and their fixtures; retained text-version, jurisdiction, court, basis and party-identity conditions. The resulting conjunction projections were corrected to match the new predicate shape.
+- `DVAActOnly/Section4CaptureLifecycle.lean`: removed the remaining obsolete date fields from ordinary and representative capture fixtures.
+
+Commits on `main`: `441b3be3c0a8eb2f6594314a9ed2db7016f504bd`, `35f5051aaac67a9b92b1b479d901f502340750cb`, and `cfa406f7ceb2205de435bfd46cf2f384bc5235a2`.
+
+Exact-head CI evidence:
+- [Run 52562799849](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52562799849) at `441b3be`: import boundary, whitespace, proof-hole scan, Lake resolution and full Lean build passed; executable model inventory failed on stale Section 4 theorem projections.
+- [Run 52563050607](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563050607) at `35f5051`: full Lean build passed; executable model inventory found stale date fields in `Section4CaptureLifecycle.lean`. The final fixture correction is committed at `cfa406f`; exact-head CI for that code head is not yet recorded here.
+
+**Acceptance:** withheld. The Section 13 modules and repaired Section 4 application module compiled in the inventory, but the full executable inventory has not yet passed after the final capture-fixture correction. The DVA-only scope, commencement uncertainty and Stage 1–11 completion plan remain unchanged.
