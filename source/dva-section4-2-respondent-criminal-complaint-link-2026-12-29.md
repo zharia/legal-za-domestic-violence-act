@@ -15,7 +15,9 @@ The prior clerk-information model represented the offence-trigger and informatio
 
 - the respondent facts to satisfy the DVA section 1 respondent definition;
 - the respondent's identity to equal the respondent named in the clerk-information record; and
-- the respondent's complainant identity to equal the complainant named in the same record.
+- the respondent's relationship complainant identity to equal the separately recorded primary complainant identity.
+
+The actual complainant identity remains separately recorded. Where the complainant is a child in the care of a qualifying primary complainant, the respondent's domestic-relationship evidence remains tied to the primary complainant, while the child remains the actual complainant. The higher-level section 4(2) complainant-recipient bridge now binds both identities to the same DVA complainant evidence. The subsection 3 applicant branch also carries evidence for the underlying complainant, but does not treat the applicant as the complainant.
 
 The clerk's recipient remains separately either the complainant or the s 4(3) applicant. The s 4(3) applicant is not thereby treated as the complainant.
 
@@ -33,3 +35,12 @@ The conditional criminal-complaint information rule remains conditional: if the 
 ## Verification
 
 Code commits: `b7067c85948ebc568498d0e04bc3c4903b2d1fe8`, `8c26b6dcf5579b3de46e60244f64b884ae4a312b`, `b66e5e9ff4d08ecfc2c3c8024b0771956e311599`, `9ef5f6603ef6d1ec3b99f74b74f1cdd5799a2cd7`, `a96f91fa086a5f3bc75ea40bc087435b2291b193`, `5dc1dfbfeb700e452549e9ebe31a360f0fce8b3f`. Exact-head full CI pending for latest code head `5dc1dfbfeb700e452549e9ebe31a360f0fce8b3f`; not yet accepted.
+
+
+## Child-in-care identity refinement — 29 December 2026
+
+The first s 4(2) respondent link conflated the actual complainant identity with the identity used by the respondent's domestic-relationship evidence. That would incorrectly force the respondent relationship to the child in a child-in-care case. The accepted s 1 respondent/complainant bridge instead binds the respondent's relationship to the primary complainant while preserving the child as the actual complainant. The s 4(2) record now has a separate `respondentRelationshipComplainantIdentity`; the complainant bridge requires it to equal `DVASection1ComplainantPrimaryPersonIdentity` for both complainant-recipient and s 4(3)-applicant-recipient branches. The applicant remains distinct from the complainant, and the underlying complainant evidence is still DVA-qualified.
+
+The child-in-care regression uses child identity 90, primary complainant identity 10 and respondent identity 20. It demonstrates the correct separation rather than collapsing the identities. The generic section 4(2) direct-complainant fixture continues to use one identity for actual and primary complainant.
+
+Additional code commits: `2ad1da4909a93acc11f3e92e623ecbf76f00ed3b`, `383cfb101026e0a38acb53b9165a5da5b471da47`, `ce200c88955eb7ef41d4b4498779b02fbefef54b`, `89a88c385272f5ecee669da2521bab0df23839e5`, `ebd2400f6e7faf45328fd8771713418229bb8c3d`, `91e0f0fa4502796ce758d565a1e11df103ab4d7f`, `0cf1b80f876f042264dc3cf423024cc60858d855`. Exact-head full CI pending at the time of this update.
