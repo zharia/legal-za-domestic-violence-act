@@ -12,18 +12,13 @@ DVA's opaque cross-reference to the external Magistrates' Courts Act
 appointment provision remain opaque.
 -/
 
-inductive DVASection8ProtectionOrderSource
-  | section5Subsection2
-  | section6
-  deriving DecidableEq, Repr
-
 /-- Section 8(1): issuing a protection order under s 5(2) or s 6 requires
 both the warrant-authorisation order and the conditional suspension order.
 If a warrant is issued, its prescribed form and suspension state are linked
 to compliance with the s 7 terms. -/
 structure DVASection8WarrantAuthorisationFacts where
   protectionOrderIdentity : Nat
-  protectionOrderSource : DVASection8ProtectionOrderSource
+  protectionOrderDefinitionFacts : DVASection1ProtectionOrderFacts
   courtIdentity : Nat
   courtFacts : DVASection1CourtFacts
   protectionOrderIssued : Prop
@@ -38,7 +33,10 @@ structure DVASection8WarrantAuthorisationFacts where
 def DVASection8WarrantAuthorisationCompliant
     (f : DVASection8WarrantAuthorisationFacts) : Prop :=
   f.protectionOrderIssued →
-    (f.courtFacts.courtIdentity = f.courtIdentity ∧
+    (f.protectionOrderDefinitionFacts.orderIdentity = f.protectionOrderIdentity ∧
+      DVASection1ProtectionOrderQualifies f.protectionOrderDefinitionFacts ∧
+      ¬ f.protectionOrderDefinitionFacts.termUsedInSection6 ∧
+      f.courtFacts.courtIdentity = f.courtIdentity ∧
       DVASection1CourtQualifies f.courtFacts ∧
       f.warrantIssueAuthorisationOrderMade ∧
       f.warrantExecutionSuspensionOrderMade ∧
@@ -53,7 +51,9 @@ theorem dva_s8_1_protection_order_requires_both_warrant_orders
     (hOrder : f.protectionOrderIssued) :
     f.warrantIssueAuthorisationOrderMade ∧
       f.warrantExecutionSuspensionOrderMade :=
-  ⟨(h hOrder).2.2.1,(h hOrder).2.2.2.1⟩
+  by
+    rcases h hOrder with ⟨_,_,_,_,_,hAuthorisation,hSuspension,_⟩
+    exact ⟨hAuthorisation,hSuspension⟩
 
 theorem dva_s8_1_execution_suspension_tracks_section7_compliance
     (f : DVASection8WarrantAuthorisationFacts)
@@ -61,7 +61,9 @@ theorem dva_s8_1_execution_suspension_tracks_section7_compliance
     (hOrder : f.protectionOrderIssued)
     (hWarrant : f.warrantIssued) :
     f.warrantExecutionSuspended ↔ f.section7TermsComplied :=
-  (h hOrder).2.2.2.2 hWarrant |>.2.2
+  by
+    rcases h hOrder with ⟨_,_,_,_,_,_,_,hWarrantIssued⟩
+    exact (hWarrantIssued hWarrant).2.2
 
 /-- Section 8(2): the warrant remains in force unless the protection order
 is set aside or the warrant is cancelled after execution. Cancellation
@@ -171,7 +173,10 @@ private def s8CourtFacts : DVASection1CourtFacts :=
 
 private def s8WarrantAuthorisation : DVASection8WarrantAuthorisationFacts :=
   { protectionOrderIdentity := 10
-    protectionOrderSource := .section6
+    protectionOrderDefinitionFacts := {
+      orderIdentity := 10
+      issueSource := .section6Final
+      termUsedInSection6 := False }
     courtIdentity := 1
     courtFacts := s8CourtFacts
     protectionOrderIssued := True
@@ -304,5 +309,31 @@ example : DVASection8FurtherWarrantIdentityCompliant
     DVASection8FurtherWarrantDutySatisfied,
     DVASection1ClerkOfCourtQualifies,
     s8FurtherWarrant,s8ClerkFacts]
+
+
+private def s8InterimWarrantAuthorisation : DVASection8WarrantAuthorisationFacts :=
+  { s8WarrantAuthorisation with
+    protectionOrderDefinitionFacts := {
+      orderIdentity := 10
+      issueSource := .section5Interim
+      termUsedInSection6 := False } }
+
+example : DVASection8WarrantAuthorisationCompliant
+    s8InterimWarrantAuthorisation := by
+  simp [DVASection8WarrantAuthorisationCompliant,
+    DVASection1ProtectionOrderQualifies,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s8InterimWarrantAuthorisation,s8WarrantAuthorisation,s8CourtFacts]
+
+example : ¬ DVASection8WarrantAuthorisationCompliant
+    { s8WarrantAuthorisation with
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 11
+        issueSource := .section6Final
+        termUsedInSection6 := False } } := by
+  simp [DVASection8WarrantAuthorisationCompliant,
+    DVASection1ProtectionOrderQualifies,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s8WarrantAuthorisation,s8CourtFacts]
 
 end DomesticViolenceAct
