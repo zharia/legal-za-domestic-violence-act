@@ -5357,3 +5357,8 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [ ] Confirm exact-head CI after propagating the DVA service actor evidence through `Section13ServiceAndFees.lean` and `Section13ResidenceDefinitionLink.lean` at `7b1642382aee5751d32b5270f280d226dc9580e4`.
+
+
+- [x] Bind s 5/s 6 peace-officer identification to the same directing court; include a different-court negative regression.
+- [x] Test both appointed and acting sheriff qualification alternatives.
+- [ ] Confirm exact-head CI for the full sheriff/peace-officer service consumer chain, including s 13 residence/shared-residence fixtures.
