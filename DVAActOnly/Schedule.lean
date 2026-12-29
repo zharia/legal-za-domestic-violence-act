@@ -99,7 +99,7 @@ theorem dva_s20_every_listed_entry_uses_its_third_column_instruction
 
 private def s20CPAEntry : DVAScheduleEntry :=
   ⟨51, 1977, "Criminal Procedure Act, 1977", "section 40(1)(q)",
-    "Section 40 of the Criminal Procedure Act, 1977, is hereby amended by the substitution in subsection (1) for paragraph (q) of the following paragraph."⟩
+    "Section 40 of the Criminal Procedure Act, 1977, is hereby amended by the substitution in subsection (1) for paragraph (q) of the following paragraph: “(q) who is reasonably suspected of having committed an act of domestic violence, as contemplated in section 1 of the Domestic Violence Act, 1998 and which constitutes an offence in [respect of which violence is an element] terms of any law.”."⟩
 
 example : DVASection20ScheduleEntryIncorporated
     { entry := s20CPAEntry
