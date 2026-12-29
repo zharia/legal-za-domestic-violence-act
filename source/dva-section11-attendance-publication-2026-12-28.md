@@ -63,3 +63,8 @@ and respondent. A zero-count and a fourth-person boundary are both rejected.
 The discretionary permission for another attendee and the interests-of-justice
 exclusion proviso both consume a DVA-defined court qualification. The s 11(1)(b)
 saving clause remains a preservation only; no external court power is imported.
+
+
+## Section 11 attendance/publication regression increment — 30 December 2026
+
+The active s 11 model now has separate negative regressions for a non-qualifying DVA court admitting an otherwise unlisted attendee, direct identity-revealing publication, each law-report safeguard (party names, party identities, witness identities), absence of interests-of-justice satisfaction for a non-publication direction, and a direction concerning information unrelated to DVA proceedings. Exact-head full CI [52632484011](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52632484011) is queued; do not accept until all gates pass.
