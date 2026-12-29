@@ -346,7 +346,9 @@ example : ¬ DVASection4ClerkInformationDutySatisfied
       informedOfRightToLayCriminalComplaint := False
       informationProvidedInPrescribedManner := True } := by
   simp [DVASection4ClerkInformationDutySatisfied,clerkConsumerFixture,
-    DVASection1ClerkOfCourtQualifies]
+    clerkConsumerRespondentFacts,clerkConsumerRespondentRelationship,
+    DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,DVASection1ClerkOfCourtQualifies]
 
 example : ¬ DVASection4ClerkInformationDutySatisfied
     { clerkIdentity := 5
