@@ -53,7 +53,7 @@ The following is the aggregate disposition at the report checkpoint. “Substant
 | s 9 — seizure of weapons | Weapon seizure, custody, return, forfeiture and firearm follow-up formalised | Final source/legal-effect reconciliation; external FCA content remains opaque |
 | s 10 — variation / setting aside | Notice, material change, good cause, service and outcome modelled | Final source/traceability reconciliation |
 | s 11 — proceedings and publication | Attendance/publication restrictions and identity protection modelled | Final source/version reconciliation |
-| s 12 — jurisdiction | Eleven connecting factors, historical/current text distinctions, date-sensitive requirements and Republic-wide enforceability represented; s 4 party identity linked to correct factor | Source/version and consumer reconciliation |
+| s 12 — jurisdiction | All five complainant connections bind the DVA s 1 complainant and same identity; original/substituted respondent connections bind the DVA s 1 respondent and same identity; cause-of-action route, unnumbered conclusion, four-way s 12(2) no-minimum-period matrix and s 12(3) Republic-wide enforceability have proof/regression anchors | Substituted text effective interval remains unresolved under permitted source boundary; final reverse-traceability and independent legal review |
 | s 13 — service | Alternative service, service actors, residence and State fee-assistance scheme modelled | Final source/traceability reconciliation |
 | s 14 — representation | Representation entitlement and represented-party identity modelled | Final source/traceability reconciliation |
 | s 15 — costs | Original/current text distinction, discretionary costs and substituted mandatory respondent costs modelled | Final source/traceability reconciliation |
@@ -241,3 +241,16 @@ New bounded formalisation increments:
 - **s 17(3) connector:** the provider/employee actor-specific penalty join remains explicit through the offence-actor route and same-actor penalty theorem; the same exact-head CI passed.
 
 These increments close only the named technical/model increments. Stage 1 remains open for the remaining nested units, complete source/version/semantic dispositions, reverse traceability and independent legal review. Stages 2–11 remain outstanding.
+
+
+## 11. Stage 1 execution update — s 12 jurisdiction semantic closure increment (29 December 2026)
+
+The s 12 nested-unit pass has advanced beyond module routing. The two party-based territorial limbs are now bound to their DVA section 1 defined classes and identities:
+
+- s 12(1)(a): five complainant connections; direct and child-in-care complainant routes; age-18, identity and court-area negatives. Exact-head full CI [52548170329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548170329) passed.
+- s 12(1)(b): original respondent-residence and five substituted respondent connections; DVA respondent/complainant definition link; same-respondent identity; original/current version boundary and identity/court-area negatives. Exact-head full CI [52548726304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548726304) passed.
+- s 12(1)(c): independent cause-of-action location route with positive/negative tests. Exact-head full CI [52548666676](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548666676) passed.
+- s 12(2): all four original/substituted × complainant/respondent no-minimum-period combinations. Exact-head full CI [52548895220](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548895220) passed.
+- s 12(1) conclusion and s 12(3): explicit proof projections and positive/negative nationwide-enforceability tests in `DVAActOnly/Section12Jurisdiction.lean`.
+
+Source and mapping record: `source/dva-section12-complainant-territorial-connection-2026-12-29.md`. This is bounded semantic acceptance of the s 12 units, not whole Stage 1 acceptance. The substituted s 12 effective interval remains unresolved because the permitted amending-Act text requires a proclamation outside the source boundary. Final reverse traceability and independent legal review remain open.
