@@ -1,0 +1,152 @@
+import DVAActOnly.MemberOfSAPS
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA s 2 — SAPS duty to assist and inform complainant
+
+The model captures the statutory scene/report trigger, assistance required
+by the circumstances, shelter and medical arrangements, and the conditional
+notice/explanation duties. Prescribed notice content and manner remain
+opaque inputs because their detailed specification is external to the Act.
+-/
+
+structure DVASection2AssistanceFacts where
+  memberOfSAPSFact : DVASection1MemberOfSAPSFact
+  incidentIdentity : Nat
+  complainantIdentity : Nat
+  attendedSceneOfIncident : Prop
+  sceneIncidentIdentity : Nat
+  incidentReportedToMember : Prop
+  reportedIncidentIdentity : Nat
+  responseTimingSatisfied : Prop
+  assistanceRequiredByCircumstances : Prop
+  assistanceRendered : Prop
+  assistanceOfficerIdentity : Nat
+  assistanceRecipientIdentity : Nat
+  shelterAssistanceRequired : Prop
+  suitableShelterAssistanceRendered : Prop
+  medicalTreatmentRequired : Prop
+  medicalTreatmentArranged : Prop
+  noticeReasonablyPossible : Prop
+  noticeHandedToComplainant : Prop
+  noticeContainsPrescribedInformation : Prop
+  noticeOfficerIdentity : Nat
+  noticeRecipientIdentity : Nat
+  complainantChosenOfficialLanguage : Nat
+  noticeLanguage : Nat
+  noticeLanguageIsOfficial : Prop
+  explanationReasonablyPossible : Prop
+  noticeContentExplained : Prop
+  remediesExplained : Prop
+  criminalComplaintRightApplicable : Prop
+  criminalComplaintRightExplained : Prop
+  explanationInPrescribedManner : Prop
+  explanationOfficerIdentity : Nat
+  explanationRecipientIdentity : Nat
+
+/-- The duty is triggered where a SAPS member attends the incident scene or
+the incident is reported to that member. The timing condition separately
+preserves the statutory “at the scene or as soon thereafter as is reasonably
+possible” requirement. -/
+def DVASection2AssistanceTrigger
+    (f : DVASection2AssistanceFacts) : Prop :=
+  f.attendedSceneOfIncident ∨ f.incidentReportedToMember
+
+/-- DVA s 2 compliance. Assistance, shelter and medical duties are conditional
+on what the circumstances require. Notice and explanation are each conditional
+on reasonable possibility; the notice must use the complainant's chosen
+official language, and explanation must cover the DVA remedies and applicable
+criminal-complaint right. -/
+def DVASection2AssistanceCompliant
+    (f : DVASection2AssistanceFacts) : Prop :=
+  DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact ∧
+  DVASection2AssistanceTrigger f ∧
+  f.responseTimingSatisfied ∧
+  (f.attendedSceneOfIncident →
+    f.sceneIncidentIdentity = f.incidentIdentity) ∧
+  (f.incidentReportedToMember →
+    f.reportedIncidentIdentity = f.incidentIdentity) ∧
+  (f.assistanceRequiredByCircumstances →
+    f.assistanceRendered ∧
+      f.assistanceOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
+      f.assistanceRecipientIdentity = f.complainantIdentity) ∧
+  (f.shelterAssistanceRequired →
+    f.suitableShelterAssistanceRendered) ∧
+  (f.medicalTreatmentRequired →
+    f.medicalTreatmentArranged) ∧
+  (f.noticeReasonablyPossible →
+    f.noticeHandedToComplainant ∧
+      f.noticeContainsPrescribedInformation ∧
+      f.noticeOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
+      f.noticeRecipientIdentity = f.complainantIdentity ∧
+      f.noticeLanguage = f.complainantChosenOfficialLanguage ∧
+      f.noticeLanguageIsOfficial) ∧
+  (f.explanationReasonablyPossible →
+    f.noticeContentExplained ∧
+      f.remediesExplained ∧
+      (f.criminalComplaintRightApplicable →
+        f.criminalComplaintRightExplained) ∧
+      f.explanationInPrescribedManner ∧
+      f.explanationOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
+      f.explanationRecipientIdentity = f.complainantIdentity)
+
+theorem dva_s2_assistance_requires_saps_member
+    (f : DVASection2AssistanceFacts)
+    (h : DVASection2AssistanceCompliant f) :
+    DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact := h.1
+
+theorem dva_s2_assistance_requires_scene_or_report_trigger
+    (f : DVASection2AssistanceFacts)
+    (h : DVASection2AssistanceCompliant f) :
+    f.attendedSceneOfIncident ∨ f.incidentReportedToMember := h.2.1
+
+theorem dva_s2_assistance_is_not_excused_by_notice_impossibility
+    (f : DVASection2AssistanceFacts)
+    (h : DVASection2AssistanceCompliant f)
+    (hAssistanceRequired : f.assistanceRequiredByCircumstances) :
+    f.assistanceRendered ∧
+      f.suitableShelterAssistanceRendered ∧
+      f.medicalTreatmentArranged := by
+  rcases h with ⟨_, _, _, _, _, hAssistance, hShelter, hMedical, _, _⟩
+  exact ⟨hAssistance hAssistanceRequired |>.1,
+    hShelter (by assumption),
+    hMedical (by assumption)⟩
+
+theorem dva_s2_notice_conditionally_requires_chosen_official_language
+    (f : DVASection2AssistanceFacts)
+    (h : DVASection2AssistanceCompliant f)
+    (hPossible : f.noticeReasonablyPossible) :
+    f.noticeHandedToComplainant ∧
+      f.noticeContainsPrescribedInformation ∧
+      f.noticeLanguage = f.complainantChosenOfficialLanguage ∧
+      f.noticeLanguageIsOfficial := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hNotice, _⟩
+  rcases hNotice hPossible with ⟨hHanded, hContent, _, _, hLanguage, hOfficial⟩
+  exact ⟨hHanded, hContent, hLanguage, hOfficial⟩
+
+theorem dva_s2_explanation_conditionally_covers_remedies_and_complaint_right
+    (f : DVASection2AssistanceFacts)
+    (h : DVASection2AssistanceCompliant f)
+    (hPossible : f.explanationReasonablyPossible) :
+    f.noticeContentExplained ∧
+      f.remediesExplained ∧
+      (f.criminalComplaintRightApplicable →
+        f.criminalComplaintRightExplained) ∧
+      f.explanationInPrescribedManner := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hExplanation⟩
+  rcases hExplanation hPossible with
+    ⟨hContent, hRemedies, hCriminal, hManner, _, _⟩
+  exact ⟨hContent, hRemedies, hCriminal, hManner⟩
+
+theorem dva_s2_rejects_no_scene_and_no_report
+    (f : DVASection2AssistanceFacts)
+    (hNoScene : ¬ f.attendedSceneOfIncident)
+    (hNoReport : ¬ f.incidentReportedToMember) :
+    ¬ DVASection2AssistanceCompliant f := by
+  intro h
+  rcases h.2.1 with hScene | hReport
+  · exact hNoScene hScene
+  · exact hNoReport hReport
+
+end DomesticViolenceAct
