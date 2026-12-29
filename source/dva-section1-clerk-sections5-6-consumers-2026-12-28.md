@@ -35,3 +35,7 @@ Sections 7(4A)(e), 8, 9, 10 and 13 remain for the next source-first tranche. Sec
 ## Verification
 
 Module commit `6cd3754a388c7a50b3625bb0a2d9ec645de6615a`; core integration commit `bcccab3a0ed642132f4e0c4ea93d0dbd1e86ea4d`. Exact-head full CI is pending; no acceptance is claimed.
+
+## Sheriff and peace-officer definition closure — 29 December 2026
+
+The s 5(3)(a) and s 6(5)(a) service-agent alternatives now consume the DVA s 1 sheriff and peace-officer qualifications. A sheriff must satisfy `IsDvaSheriff`; a peace officer must satisfy `IsDvaPeaceOfficer` AND be identified by the court. The external Sheriffs Act and Criminal Procedure Act qualifications remain opaque inputs. Positive and negative regressions are in `DVAActOnly/ClerkConsumersSections5And6.lean`. Exact-head CI pending. Source: `source/dva-section1-sheriff-peace-officer-service-consumers-2026-12-29.md`.
