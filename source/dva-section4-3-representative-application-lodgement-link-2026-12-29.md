@@ -39,3 +39,8 @@ Exact-head run [52429985344](https://github.com/zharia/legal-za-domestic-violenc
 Added `DVASection4RepresentativeCaptureLifecycleCompliant` and `DVASection4RepresentativeClerkSubmissionApplicationLinked` in `DVAActOnly/Section4CaptureLifecycle.lean`. The representative route now carries the same application identity through integrated-repository capture, supporting-affidavit capture and the clerk's immediate submission to the same destination court. Capture requires the same qualified clerk and repository across the application, affidavits and prescribed-information records; the submission wrapper binds the same clerk, application and court. Positive end-to-end and negative application-identity regressions are included.
 
 Implementation commit: `571673c4ccc5fe50a9ed4d99b69483aff3da5a85`. Exact-head full CI is pending; the section 4 representative route is not yet accepted. This completes the model-level connection for s 4(3) through s 4(7)(a)–(b), subject to successful CI and further audit of s 4(2), s 4(4) and s 4(5) joins.
+
+
+## Acceptance of lodgement and capture/submission composites
+
+Exact-head full CI [52430415731](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430415731) passed at code head `9224f32942f6d909c8437867589558ce32a0e764`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The s 4(3) → s 4(1)(b) → s 4(7)(a)–(b) model path is **accepted at this code head**. A subsequent refinement to bind the s 4(7)(b) submission affidavit inventory to the captured affidavit inventory is separately pending verification at `7f0d9cf04220413c68688e93ed6625182771618f`.
