@@ -11356,3 +11356,8 @@ Run [52429853214](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Section 4 representative lodgement build repair — 29 December 2026
 
 Run [52429985344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52429985344) exposed private fixture definitions referenced before declaration in the new representative-lodgement examples, alongside the earlier s 4(2) theorem projection. The s 4(2) projection was corrected at `34baef52d9224702835749b8dc4194416a7bfd07`; the representative-lodgement examples were moved after the shared fixture declarations at `6ad6b8abb85a3cd0bda1077d3d2f045bb2c0cae2`. Exact-head CI for the corrected head remains pending.
+
+
+## 29 December 2026 — representative s 4(3) route through s 4(7)(a)–(b) (verification pending)
+
+Added `DVASection4RepresentativeCaptureLifecycleCompliant` and `DVASection4RepresentativeClerkSubmissionApplicationLinked` in `DVAActOnly/Section4CaptureLifecycle.lean`. The same representative application identity now flows from the s 4(3)/s 4(1)(b) composite into integrated-repository capture, supporting-affidavit capture and immediate clerk submission. The capture path requires the same qualified clerk and repository for the full document set; submission binds the same clerk, application and court. Positive end-to-end and negative application-identity regressions are present. Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`. Code commit: `571673c4ccc5fe50a9ed4d99b69483aff3da5a85`. Exact-head CI pending.
