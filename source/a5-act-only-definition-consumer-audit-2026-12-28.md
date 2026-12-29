@@ -181,3 +181,12 @@ The s 1 sexual-abuse definition has four alternative effects: conduct that abuse
 The Act-only consumer search identifies the section 1 domestic-violence umbrella as the typed predicate's direct consumer. The umbrella binds the sexual-abuse form and same complainant identity. Generic operative pathways are DVA complainant/respondent qualification, s 4 application qualification and ss 5–6 protection-order evidence. No separate sexual-abuse-specific statutory predicate was identified; no additional consumer is invented.
 
 Added a positive s 5(2) interim-order gateway regression using the abuse effect route, plus a negative complainant-identity mismatch regression. Source: `source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md`. Code head `7a87b41c451bd46ed56dafbe9c879ed34a9b77f6`; exact-head full CI [52413037723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413037723) is queued. Not yet accepted.
+
+
+## Continuation audit — spiritual abuse operative consumer (29 December 2026)
+
+The three s 1 spiritual-abuse routes remain distinct: hatred advocacy because of religious/spiritual beliefs with incitement to harm; prevention of constitutional freedom with at least one listed freedom interest; or manipulation of beliefs to justify/rationalise abuse. The actor is bound to the respondent. No external constitutional, religious, policy or case-law test is imported.
+
+Direct symbol search identifies the section 1 domestic-violence umbrella as the typed predicate's direct consumer. The umbrella binds the spiritual-abuse form and same complainant identity. Generic operative pathways are complainant/respondent qualification, s 4 application qualification and ss 5–6 protection-order evidence. No separate spiritual-abuse-specific statutory predicate was identified.
+
+Added a positive s 5(2) regression using prevention of constitutional freedom and the conscience interest, plus a negative actor/respondent identity mismatch regression. Source: `source/dva-section1-spiritual-abuse-operative-consumer-2026-12-29.md`. Code head `73ccb963c2a05ca074384a27d3604e303f4ff181`; exact-head full CI [52413345269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413345269) is running. Not yet accepted.
