@@ -55,3 +55,10 @@ The 355 locator rows previously marked `Unassessed` now carry mapped nested-regi
 `DVA:s13(2)`'s fee-beneficiary bridge in `DVAActOnly/Section13FeeBeneficiaryDefinitionLink.lean` now requires the fee record's service-document identity to equal the actual service-document identity. The respondent branch consumes the DVA s 1 respondent/complainant link; the complainant branch retains the base DVA complainant definition check. A mismatch regression rejects a fee record attached to another service document. Source: `source/dva-section13-service-and-fees-2026-12-28.md`.
 
 **Status:** pending exact-head full CI. The invalid respondent-branch proof projection exposed by earlier model-inventory CI has been repaired; the current exact-head run is the acceptance gate.
+
+
+## Stage 1 increment — s 15(1) discretionary costs identity and source interval
+
+`DVA:s15(1)` now binds the costs-order target to the same party whose conduct is assessed. A wrong-party identity regression rejects mismatched targets. The source record has been corrected to leave the substituted text's effective interval unresolved under the permitted-source boundary; no proclamation-derived date is used as a formalisation premise. Source: `source/dva-section15-costs-2026-12-28.md`.
+
+**Status:** pending exact-head full CI.
