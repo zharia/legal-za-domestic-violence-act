@@ -261,7 +261,8 @@ theorem dva_s6_1_a_absent_respondent_after_section5_4_requires_balance_of_probab
     (hRoute : f.route = .respondentAbsentAfterSection5_4) :
     f.courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := by
   simp [DVASection6FinalProtectionOrderDutyApplies,hRoute] at h
-  exact h.2.2.2.2.2.2
+  rcases h with ⟨_, _, _, _, _, _, _, hBalance⟩
+  exact hBalance
 
 theorem dva_s6_4_hearing_route_requires_balance_of_probabilities
     (f : DVASection6FinalProtectionOrderFacts)
@@ -1254,7 +1255,8 @@ example : DVASection6FinalProtectionOrderDutyApplies
       furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
       hearingCompleted := True
       courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
-      finalProtectionOrderIssued := False } := by
+      finalProtectionOrderIssued := False
+      finalProtectionOrderInPrescribedForm := True } := by
   simp [DVASection6FinalProtectionOrderDutyApplies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     s5s6ComplainantEvidence,s5s6ChildInCareComplainantEvidence,
@@ -1294,7 +1296,8 @@ example : ¬ DVASection6FinalProtectionOrderDutyApplies
       furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
       hearingCompleted := True
       courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
-      finalProtectionOrderIssued := False } := by
+      finalProtectionOrderIssued := False
+      finalProtectionOrderInPrescribedForm := True } := by
   simp [DVASection6FinalProtectionOrderDutyApplies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     s5s6ComplainantEvidence,s5s6ChildInCareComplainantEvidence,
@@ -1846,7 +1849,8 @@ example : DVASection6FinalProtectionOrderDutyApplies
       furtherAffidavitsOrOralEvidenceAsDirectedConsidered := False
       hearingCompleted := False
       courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := False
-      finalProtectionOrderIssued := False } := by
+      finalProtectionOrderIssued := False
+      finalProtectionOrderInPrescribedForm := True } := by
   simp [DVASection6FinalProtectionOrderDutyApplies,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
     s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
@@ -1881,7 +1885,8 @@ example : DVASection6FinalProtectionOrderDutyApplies
       furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
       hearingCompleted := True
       courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
-      finalProtectionOrderIssued := False } := by
+      finalProtectionOrderIssued := False
+      finalProtectionOrderInPrescribedForm := True } := by
   simp [DVASection6FinalProtectionOrderDutyApplies,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
     s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
@@ -1916,7 +1921,8 @@ example : DVASection6FinalProtectionOrderDutyApplies
       furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
       hearingCompleted := True
       courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
-      finalProtectionOrderIssued := False } := by
+      finalProtectionOrderIssued := False
+      finalProtectionOrderInPrescribedForm := True } := by
   simp [DVASection6FinalProtectionOrderDutyApplies,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
     s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
