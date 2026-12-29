@@ -106,7 +106,8 @@ theorem dva_s17_3_paragraph_a_excludes_cancelled_direction
   have hFailure : DVASection5BInformationResponseFailure facts.responseFacts := by
     simpa [DVASection5B11Paragraph.OffenceCommitted,
       Section17ECSPOffenceCommitted, DVASection5B11Paragraph.failure] using h
-  exact hFailure.2.1 hCancelled
+  rcases hFailure with ⟨_, hNotCancelled, _⟩
+  exact hNotCancelled hCancelled
 
 /-! ## Service-provider and employee actor identity -/
 
