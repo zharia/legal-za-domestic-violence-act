@@ -201,4 +201,9 @@ Added a positive section 5 protection-order route for s 7(1)(c), complementing t
 
 ### U-108 — s 7(2)(a)(i)–(ii) conjunction model
 
-The B2 row now records that the printed conjunction is not silently rewritten. The active model exposes both readings as an explicit parameter; a complementary peace-officer-only positive case and neither-term negative case were added. Focused note: `source/b2-s7-2-conjunction-interpretation-2026-12-29.md`; unresolved legal construction is tracked as U-108. Exact-head CI [52615651022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52615651022) is running. No canonical interpretation is asserted pending independent review.
+The B2 row now records that the printed conjunction is not silently rewritten. The active model exposes both readings as an explicit parameter; a complementary peace-officer-only positive case and neither-term negative case were added. Focused note: `source/b2-s7-2-conjunction-interpretation-2026-12-29.md`; unresolved legal construction is tracked as U-108. Exact-head full CI [52615651022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52615651022) passed at code head `7e6f52be4df28080c6ca31b21f5f173a52bc6444`. No canonical interpretation is asserted pending independent review.
+
+
+### U-108 regression tranche accepted
+
+The additional peace-officer-only positive case and neither-term negative case passed exact-head full CI [52615651022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52615651022). The active model remains explicitly parameterised; the legal construction is not resolved by this test acceptance and remains open under U-108.
