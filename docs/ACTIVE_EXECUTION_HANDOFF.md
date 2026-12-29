@@ -2472,3 +2472,8 @@ A source-to-code audit found that the DVA-only disability predicate had omitted 
 The DVA-only s 19(1)(c) legal-aid model now binds the disability candidate recipient and evidence identity, and the child-recipient evidence is bound to the same candidate recipient. Full CI passed [52416381138](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52416381138) at code head `48f270e1821e705d39431d40041e3401987d9be0`. The earlier legacy mixed-scope s 19 model is explicitly excluded from Act-only coverage. Source: `source/dva-section1-disability-act-only-consumer-2026-12-29.md`.
 
 The subsequent code commit `3c238b7c5683aecd03507fc1cad9baa217d15dec` only renames a theorem to say “moderate-to-severe limitation” rather than “impairment”; exact-head full CI [52416569442](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52416569442) passed.
+
+
+## Court definition A5 bounded closure — 29 December 2026
+
+Reconciled the current Act-only code search with the prior s 1 court closure note. The version-aware definition preserves original Act 116/1998, Act 31/2008 and Act 14/2021 text states; the current predicate selects the district magistrates' court formulation. The identified operative court uses in the 3 April 2024 comparison snapshot are linked across ss 4, 4A, 5, 5A, 5B, 5C, 6–13 and 15. Helper modules are grouped by operative provision; s 17 composes the s 11 publication-direction court facts and is not a new literal s 17 court use. Full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800) passed. Later authoritative-current-consolidation verification remains open under A1/B1. Source: `source/section-1-court-definition-consumer-closure-2026-12-25.md`.
