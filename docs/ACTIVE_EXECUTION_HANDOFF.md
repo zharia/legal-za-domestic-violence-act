@@ -2635,3 +2635,8 @@ Run [52430573080](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ## Section 4(5) continuation — 29 December 2026
 
 The out-of-hours/non-ordinary-day court-consideration gateway now binds the same application identity, qualified court and DVA complainant. Positive and negative regressions cover application, court and complainant substitution. The statutory discretion is preserved, and the s 4(5) s 4(1) cross-reference is not expanded to the independent s 4(4) child route. Source: `source/dva-section4-5-outside-hours-consideration-identity-link-2026-12-29.md`. Code commit `639c2e1164c9b152b09499938627bad198c13f05`; exact-head CI pending.
+
+
+### Section 4(5) same-lodgement continuation
+
+The s 4(5) assessment now joins to the same identity-bound direct s 4(1)(b) lodgement, same application ID, destination court and complainant. Positive and negative regressions added. Code commit `45c531d42b6963ec06d7f21ea4046b17ade14e6e`; exact-head CI pending.
