@@ -35,7 +35,7 @@ No Lean change is required for this source disposition.
 
 The discrepancy remains recorded as a secondary-publication variance because the DOJ consolidated PDF still omits the word. The bounded search found no promulgated correction; this is not a claim that every Gazette archive or unindexed record has been exhaustively searched. If an actual later corrigendum or amending enactment is located, the source disposition and version model must be revisited. That monitoring reservation does not make the enacted text ambiguous or prevent the current model from following the Gazette.
 
-**A1 effect:** U-053 is closed for selection of the controlling enacted wording. A1 itself remains open for the B1 nested source-unit hierarchy/reconciliation, any other specifically identified retained-text ambiguity, and independent South African legal review. A5's full definition-use reconciliation also remains open.
+**Scope disposition (29 December 2026):** U-053 is closed for DVA formalisation. Act 14 of 2021 s 2 is the permitted enacted source and controls the wording; the Justice consolidation is a secondary comparison text and is excluded from the source corpus. No external clarification, corrigendum search or consolidation repair is required or used. The recorded variance is retained solely as historical publication provenance. A1's separate source coverage/discrepancy and Stage 1 semantic gates remain open.
 
 ## Primary-source anchors
 
