@@ -281,3 +281,10 @@ The new `DVAActOnly/Section13SharedResidenceEndToEnd.lean` composes the ordinary
 The s 13 shared-residence end-to-end composition is accepted at exact code head `d12b5e10e84af568aa8fbc2e8672821209575098`; full CI [52549656289](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52549656289) passed the DVA-only import boundary, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The accepted predicate composes paragraph (a)'s immediate service on the affected person in the prescribed manner with paragraph (b)'s hand/personal-service and correct-party rule for the specified shared-residence document groups. It binds the same service actor and selected affected/served person. Positive tests cover both respondent and complainant document groups; negative tests reject actor and recipient mismatch. Source: `source/dva-section13-shared-residence-end-to-end-2026-12-29.md`.
 
 This acceptance closes only the identified cumulative composition gap. It does not constitute whole-section or Stage 1 acceptance; other s 13 nested units, source/version disposition and reverse traceability remain subject to the whole-Act pass.
+
+
+## 23. Stage 1 continuation — s 13(1)(c) alternative-service execution binding
+
+The existing alternative-service model represented the court's order gateway but did not bind that order to the document and person actually served. `DVAActOnly/Section13AlternativeServiceExecution.lean` now composes the order gateway with an execution record: the same document and affected person are bound, the actual served person must be the person affected, and the executed alternative must match the court's specified form or manner. Positive and negative regressions cover a valid execution, document mismatch, recipient mismatch and departure from the order specification. The module is integrated into `DomesticViolenceActCore.lean`.
+
+Source record: `source/dva-section13-alternative-service-execution-2026-12-29.md`. **Acceptance status:** pending exact-head full CI. This is a bounded s 13(1)(c) semantic increment, not closure of the remaining s 13 nested units or Stage 1.
