@@ -3977,3 +3977,8 @@ The initial representative-action proposition was strengthened from a Boolean to
 ### Section 4(4) fixture completeness repair — 29 December 2026
 
 The first identity-refinement run exposed one under-18 negative fixture that still lacked the newly required optional child-reference field. Added the explicit `none` value to that personal-applicant fixture. The model itself and representative same-child identity condition are unchanged. Corrected code head: `8e1dd01b36cc850a2aaa75b251a1a27ab8a8eef6`; exact-head full CI pending.
+
+
+### Section 4(4) same-child identity model — ACCEPTED
+
+Exact-head full CI [52426396908](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52426396908) passed at code head `8e1dd01b36cc850a2aaa75b251a1a27ab8a8eef6`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The representative route requires `applicationMadeOnBehalfOfChildIdentity = some childIdentity`; the negative regression rejects a mismatched child reference. The s 4(4) route remains independent of s 4(3)'s applicant and consent restrictions. Accepted.
