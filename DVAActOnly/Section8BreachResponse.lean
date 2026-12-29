@@ -722,6 +722,33 @@ example : ¬ DVASection8BreachResponseCompliant
     s8HarmAssessment,s8HarmSubjectRelatedPerson,
     s8HarmSubjectComplainant,s8RelatedPersonEvidence,s8ChargeRights]
 
+
+example : DVASection8BreachResponseCompliant
+    { s8NoticeResponse with
+      chargeRightsFacts :=
+        { s8ChargeRights with
+          simultaneousChargeApplicable := False
+          memberInformedComplainantOfSimultaneousChargeRight := False
+          memberExplainedHowToLaySimultaneousCharge := False } } := by
+  simp [DVASection8BreachResponseCompliant,
+    DVASection8WarrantHandoverCompliant,
+    DVASection8WarrantLifecycleCompliant,
+    DVASection8WarrantAuthorisationCompliant,
+    DVASection8WarrantStatusCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
+    s8WarrantLifecycle,s8BreachCourtFacts,
+    DVASection8HarmAssessmentComplete,
+    DVASection8HarmSubjectQualifies,
+    DVASection8NoticeCompliant,
+    DVASection8ComplainantChargeRightsCompliant,
+    DVASection1RelatedPersonEstablished,
+    DVASection1ClerkOfCourtQualifies,
+    s8NoticeResponse,s8WarrantHandover,s8BreachAffidavit,
+    s8HarmAssessment,s8HarmSubjectRelatedPerson,
+    s8HarmSubjectComplainant,s8RelatedPersonEvidence,
+    s8Notice,s8BreachCourtFacts,s8ClerkFacts,s8ChargeRights]
+
 /-!
 # DVA section 1 "member of SAPS" — section 8(4)–(6) operative consumer link
 
