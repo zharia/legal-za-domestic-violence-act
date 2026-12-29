@@ -1,5 +1,10 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (s 4(2) proof follow-through)
+
+The identity-refined run [52422532397](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52422532397) passed the Lean build but found missing primary-person identity unfolding in the s 4(3) applicant regression and tuple/proof orientation defects. These are corrected in code head `25a484c6c15d7ca196a03d422bffa03d28c62974`; exact-head full CI [52423017228](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52423017228) is running. Not accepted yet.
+
+
 ## Continuation update — 29 December 2026 (s 4(2) respondent / child-in-care refinement)
 
 Corrected the respondent link to distinguish the actual complainant (which may be a child in care) from the primary complainant whose domestic relationship anchors the DVA respondent definition. Added `respondentRelationshipComplainantIdentity`; the higher-level s 4(2) link binds it to `DVASection1ComplainantPrimaryPersonIdentity` for both recipient branches. The s 4(3) applicant remains distinct from the complainant while the underlying complainant evidence is DVA-qualified. Regression uses child 90, primary complainant 10, respondent 20. Previous integrated head passed run 52422022905; exact-head full CI for refined head is queued as [52422532397](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52422532397). Not accepted yet.
