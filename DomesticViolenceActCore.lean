@@ -51,6 +51,7 @@ import DVAActOnly.MedicalPractitioner
 import DVAActOnly.MemberOfSAPS
 import DVAActOnly.Section2Assistance
 import DVAActOnly.Section2AFunctionaryReporting
+import DVAActOnly.Section2BRecipientDefinitionLink
 import DVAActOnly.Minister
 import DVAActOnly.Section2AMinisterDesignationLink
 import DVAActOnly.MinisterConsumers
