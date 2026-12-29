@@ -298,6 +298,9 @@ structure DVASection9FinalOrderNotificationIdentityFacts where
 def DVASection9FinalOrderNotificationIdentityCompliant
     (f : DVASection9FinalOrderNotificationIdentityFacts) : Prop :=
   DVASection9ClerkFinalOrderNotificationSatisfied f.baseFacts ∧
+    f.baseFacts.protectionOrderIdentity = f.protectionOrderIdentity ∧
+    f.baseFacts.respondentIdentity = f.respondentIdentity ∧
+    f.baseFacts.courtIdentity = f.courtIdentity ∧
     f.clerkCourtIdentity = f.courtIdentity ∧
     f.clerkAttachedToProtectionOrderCourt ∧
     f.notifiedStationCommanderIdentity = f.stationCommanderIdentity ∧
@@ -610,6 +613,9 @@ private def s9ClerkFacts : DVASection1ClerkOfCourtFacts :=
 private def s9FinalOrderNotificationBase : DVASection9ClerkFinalOrderNotificationFacts :=
   { clerkIdentity := 30
     clerkFacts := s9ClerkFacts
+    protectionOrderIdentity := 10
+    respondentIdentity := 3
+    courtIdentity := 1
     finalProtectionOrderIssuedAgainstRespondent := True
     stationCommanderNotified := True
     nationalCommissionerNotified := True
@@ -631,6 +637,28 @@ private def s9FinalOrderNotification : DVASection9FinalOrderNotificationIdentity
 
 example : DVASection9FinalOrderNotificationIdentityCompliant
     s9FinalOrderNotification := by
+  simp [DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9FinalOrderNotification,s9FinalOrderNotificationBase,s9ClerkFacts]
+
+
+example : ¬ DVASection9FinalOrderNotificationIdentityCompliant
+    { s9FinalOrderNotification with protectionOrderIdentity := 99 } := by
+  simp [DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9FinalOrderNotification,s9FinalOrderNotificationBase,s9ClerkFacts]
+
+example : ¬ DVASection9FinalOrderNotificationIdentityCompliant
+    { s9FinalOrderNotification with respondentIdentity := 99 } := by
+  simp [DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9FinalOrderNotification,s9FinalOrderNotificationBase,s9ClerkFacts]
+
+example : ¬ DVASection9FinalOrderNotificationIdentityCompliant
+    { s9FinalOrderNotification with courtIdentity := 99 } := by
   simp [DVASection9FinalOrderNotificationIdentityCompliant,
     DVASection9ClerkFinalOrderNotificationSatisfied,
     DVASection1ClerkOfCourtQualifies,
