@@ -116,7 +116,7 @@ theorem dva_s2_assistance_is_not_excused_by_notice_impossibility
     f.assistanceRendered ∧
       f.suitableShelterAssistanceRendered ∧
       f.medicalTreatmentArranged := by
-  rcases h with ⟨_, _, _, _, hAssistance, hShelter, hMedical, _, _⟩
+  rcases h with ⟨_, _, _, hAssistance, hShelter, hMedical, _, _⟩
   rcases hAssistance hAssistanceRequired with ⟨hRendered, _, _⟩
   exact ⟨hRendered, hShelter hShelterRequired, hMedical hMedicalRequired⟩
 
