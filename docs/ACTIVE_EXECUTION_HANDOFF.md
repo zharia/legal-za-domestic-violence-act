@@ -2413,3 +2413,10 @@ Acceptance roll-up: sexual-abuse CI [52413037723](https://github.com/zharia/lega
 Added a positive s 5(2) regression using the non-consensual monitoring/tracking paragraph. The complainant-target identity, monitoring event and lack of consent are preserved through the section 1 umbrella and respondent link. Existing paragraph (a) syntactic scope remains represented under both readings; no legal resolution is fabricated. Source: `source/dva-section1-harassment-operative-consumer-2026-12-29.md`. Code head `99f69b69e052daeaefe17af40bda1b4127d9c225`; exact-head full CI pending.
 
 Intimidation consumer increment is accepted: full CI [52413740491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413740491) passed at `6e9debe4bfab73cbf260a362334244ecfb314c80`.
+
+
+## A5 residual-conduct continuation — 29 December 2026
+
+Added positive and negative s 5(2) regressions for paragraph (j). The positive path uses actual harm; the negative path rejects the case where neither actual harm nor reasonable belief of harm is present. The predicate continues to require behaviour towards the complainant and other than forms (a)–(i); no global harm condition is added to forms (a)–(i). Source: `source/dva-section1-residual-conduct-operative-consumer-2026-12-29.md`. Code head `4f9f8f1ee80ebe79b5b7b988a0971d367ac37aac`; exact-head full CI [52414163268](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414163268) running, not yet accepted.
+
+Harassment consumer increment is accepted: exact-head full CI [52413972369](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413972369) passed at `99f69b69e052daeaefe17af40bda1b4127d9c225`.
