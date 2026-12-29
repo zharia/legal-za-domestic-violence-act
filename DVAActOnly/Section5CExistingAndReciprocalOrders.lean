@@ -1,4 +1,5 @@
 import DVAActOnly.Court
+import DVAActOnly.Complainant
 
 namespace DomesticViolenceAct
 
@@ -32,8 +33,10 @@ theorem dva_s5c_1_requires_inquiry_before_interim_or_final_order
 
 structure DVASection5CPendingApplications where
   currentComplainantIdentity : Nat
+  currentComplainantEvidence : DVASection1ComplainantEvidence
   currentRespondentIdentity : Nat
   otherComplainantIdentity : Nat
+  otherComplainantEvidence : DVASection1ComplainantEvidence
   otherRespondentIdentity : Nat
   otherSection5_1ApplicationPending : Prop
   bothApplicationsOrderedToBeDealtWithTogether : Prop
@@ -51,6 +54,12 @@ def DVASection5CPendingApplicationsSameParties
 
 def DVASection5CPendingApplicationsDuty
     (f : DVASection5CPendingApplications) : Prop :=
+  DVASection1ComplainantQualifies f.currentComplainantEvidence ∧
+  DVASection1ComplainantPersonIdentity f.currentComplainantEvidence =
+    f.currentComplainantIdentity ∧
+  DVASection1ComplainantQualifies f.otherComplainantEvidence ∧
+  DVASection1ComplainantPersonIdentity f.otherComplainantEvidence =
+    f.otherComplainantIdentity ∧
   (f.otherSection5_1ApplicationPending ∧
     DVASection5CPendingApplicationsSameParties f) →
       f.bothApplicationsOrderedToBeDealtWithTogether ∧
@@ -65,7 +74,18 @@ theorem dva_s5c_2_requires_joint_handling_adjournment_and_directions
     f.bothApplicationsOrderedToBeDealtWithTogether ∧
       f.currentMatterAdjournedForSection6Hearing ∧
       f.directionsForPartyNotificationAndDocumentServiceGiven :=
-  h ⟨hPending, hSameParties⟩
+  h.2 ⟨hPending, hSameParties⟩
+
+theorem dva_s5c_2_requires_two_DVA_defined_complainants
+    (f : DVASection5CPendingApplications)
+    (h : DVASection5CPendingApplicationsDuty f) :
+    DVASection1ComplainantQualifies f.currentComplainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.currentComplainantEvidence =
+        f.currentComplainantIdentity ∧
+      DVASection1ComplainantQualifies f.otherComplainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.otherComplainantEvidence =
+        f.otherComplainantIdentity :=
+  ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1⟩
 
 theorem dva_s5c_2_same_parties_allows_role_reversal
     (f : DVASection5CPendingApplications)
@@ -80,6 +100,8 @@ theorem dva_s5c_2_same_parties_allows_role_reversal
 
 structure DVASection5CExistingOrdersFacts where
   relevantExistingOrdersInPlace : Prop
+  complainantIdentity : Nat
+  complainantEvidence : DVASection1ComplainantEvidence
   relevantExistingOrderSetIdentity : Nat
   existingOrdersRecordedOnCourtFile : Prop
   newProtectionOrderOrSection7OrderIssued : Prop
@@ -100,6 +122,9 @@ def DVASection5CExistingOrdersCompliant
     f.existingOrdersRecordedOnCourtFile) ∧
   (f.relevantExistingOrdersInPlace ∧
     f.newProtectionOrderOrSection7OrderIssued →
+      (DVASection1ComplainantQualifies f.complainantEvidence ∧
+        DVASection1ComplainantPersonIdentity f.complainantEvidence =
+          f.complainantIdentity) ∧
       (f.newOrderIssuedNotwithstandingExistingOrders →
         f.urgentReliefNecessary ∧
           f.limitedPeriodDeterminedByCourt ∧
@@ -122,7 +147,7 @@ theorem dva_s5c_3_nonurgent_order_must_not_contradict
     (hNotOverride : ¬ f.newOrderIssuedNotwithstandingExistingOrders) :
     ¬ f.newOrderContradictsExistingOrders := by
   have hRule := h.2 ⟨hExisting, hNewOrder⟩
-  exact hRule.2 hNotOverride
+  exact hRule.2.2 hNotOverride
 
 theorem dva_s5c_3_urgent_override_requires_limited_period_and_opportunity
     (f : DVASection5CExistingOrdersFacts)
@@ -134,7 +159,17 @@ theorem dva_s5c_3_urgent_override_requires_limited_period_and_opportunity
       f.limitedPeriodDeterminedByCourt ∧
       f.complainantOpportunityToApplyForAmendmentVariationOrSettingAside := by
   have hRule := h.2 ⟨hExisting, hNewOrder⟩
-  exact hRule.1 hOverride
+  exact hRule.2.1 hOverride
+
+theorem dva_s5c_3_requires_DVA_defined_complainant_for_existing_order_route
+    (f : DVASection5CExistingOrdersFacts)
+    (h : DVASection5CExistingOrdersCompliant f)
+    (hExisting : f.relevantExistingOrdersInPlace)
+    (hNewOrder : f.newProtectionOrderOrSection7OrderIssued) :
+    DVASection1ComplainantQualifies f.complainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.complainantEvidence =
+        f.complainantIdentity :=
+  (h.2 ⟨hExisting,hNewOrder⟩).1
 
 theorem dva_s5c_3_rejects_urgent_override_without_opportunity
     (f : DVASection5CExistingOrdersFacts)
@@ -148,7 +183,7 @@ theorem dva_s5c_3_rejects_urgent_override_without_opportunity
   have hRule :=
     dva_s5c_3_urgent_override_requires_limited_period_and_opportunity
       f h hExisting hNewOrder hOverride
-  exact hNoOpportunity hRule.2.2
+  exact hNoOpportunity hRule.2.1.2.2
 
 theorem dva_s5c_3_rejects_urgent_override_without_limited_period
     (f : DVASection5CExistingOrdersFacts)
@@ -161,7 +196,7 @@ theorem dva_s5c_3_rejects_urgent_override_without_limited_period
   have hRule :=
     dva_s5c_3_urgent_override_requires_limited_period_and_opportunity
       f h hExisting hNewOrder hOverride
-  exact hNoLimitedPeriod hRule.2.1
+  exact hNoLimitedPeriod hRule.2.1.2.1
 
 /-! ## Court identity — all s 5C duties belong to the same DVA court -/
 
