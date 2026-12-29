@@ -295,3 +295,10 @@ Source record: `source/dva-section13-alternative-service-execution-2026-12-29.md
 The s 13(2) fee-beneficiary bridge now binds the fee record's document identity to the actual service-document identity. The respondent branch retains its DVA s 1 respondent/complainant definition link; the complainant branch retains the direct DVA s 1 complainant qualification in the base predicate. A document-identity mismatch regression has been added. Source: `source/dva-section13-service-and-fees-2026-12-28.md`.
 
 The previous full model-inventory failure at [52550635246](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52550635246) exposed an invalid projection in the existing respondent fee-beneficiary theorem; the proof was repaired at code head `c1d492e6fc50d26ec425684241563ab3a7ed480a`. **Acceptance of the repair and document-identity extension is pending exact-head CI.**
+
+
+## 25. Stage 1 continuation — s 15(1) costs-order party identity
+
+The discretionary s 15(1) costs predicate now requires the identity of the party against whom costs are ordered to equal the identity of the party whose conduct is assessed. A positive case and negative wrong-party identity regression have been added to `DVAActOnly/Section15Costs.lean`. Source record: `source/dva-section15-costs-2026-12-28.md`.
+
+The source record's earlier 14 April 2023 commencement claim has also been corrected: the substituted s 15 effective interval is unresolved under the permitted-source boundary because Act 14 of 2021 s 28(1) requires a proclamation excluded from substantive use. The model remains versioned without assigning that date. **Acceptance status:** pending exact-head full CI.
