@@ -1,5 +1,12 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — A5 weapon definition and direct consumers (29 December 2026)
+
+**Accepted:** weapon definition and operative consumer audit. Six paragraph (a) categories retain opaque Firearms Control Act s 1 qualification; paragraph (b) is any other object likely to inflict grievous bodily harm OR a dangerous wound if used to commit assault, excluding paragraph (a). Direct consumers: s 7(2) surrender term (same weapon identity as s 9 reference and respondent possession/control); s 9 seizure/custody/marking identity chain; s 18 weapon-threat aggravator (qualifying optional weapon evidence, without inventing a separate threat-item ID); and s 9(3)(b)(i) Minister value reference (same seized weapon, qualified Minister, Gazette determination and court value opinion). Exact-head full CI [52414710271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414710271) passed. Source: source/dva-section1-weapon-operative-consumer-2026-12-29.md.
+
+A5 remains partial; continue the remaining s 1 terms and source/version/effective-interval reconciliation.
+
+
 ## A5 operative-consumer roll-up — 29 December 2026
 
 Accepted s 5(2) consumer regressions now cover damage to property (threat route/property nexus), related-person abuse, child exposure and emotional/verbal/psychological abuse. Exact-head CI passed respectively: [52414033278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414033278), [52412743964](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412743964), [52412887822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412887822), [52414710271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414710271). Each route is bound through the section 1 umbrella and respondent evidence link. For harassment/emotional abuse, where the typed statutory form does not supply an actor identity, no actor identity is invented; respondent direct-act qualification remains separate.
