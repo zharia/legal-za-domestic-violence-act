@@ -11457,3 +11457,8 @@ The DVA-defined sheriff and peace-officer evidence is now tied to the actual ser
 ### A5 third-party actor operative consumers — accepted bounded increment
 
 The source-first textual-use inventory finds no operative use of the defined term outside s 1; the operative consumers are the s 1 respondent definition and s 1(2)(a)–(c). The respondent/third-party actor/complainant identity composition passed full CI in run [51772188889](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772188889). The s 1(2)(a) Protection from Harassment Act remedy gateway and s 1(2)(b) simultaneous DVA s 4 application route consume the actual linked remedy facts; exact-head full CI [52158046272](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52158046272) passed. PHA merits remain external. A5 row 50 is updated; this is not A5 closure.
+
+
+### A5 sheriff actor identity correction
+
+Run [52433387878](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52433387878) passed the Lean build but failed the new negative test because sheriff qualification evidence was not yet tied to the selected service actor identity. Added same-person identity equality in both s 5/s 6 and s 13 actor predicates. Correction commits `aaf5e7276662786c5dc53a69e306ff2ad3bf844b` and `ad200d973d82ed18a215e77ed519349490437759`; exact-head CI pending.
