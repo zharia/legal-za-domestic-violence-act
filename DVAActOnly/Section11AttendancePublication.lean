@@ -235,6 +235,14 @@ example : ¬ DVASection11AttendanceCompliant
       courtSatisfiedExclusionInInterestsOfJustice := False } := by
   simp [DVASection11AttendanceCompliant,s11ComplainantSupport]
 
+example : DVASection11AttendanceCompliant
+    { s11ComplainantSupport with
+      courtExcludesPersonFromPart := True
+      courtSatisfiedExclusionInInterestsOfJustice := True } := by
+  simp [DVASection11AttendanceCompliant,s11ComplainantSupport,
+    s11CourtFacts,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion]
+
 example : ¬ DVASection11AttendanceCompliant
     { s11ComplainantSupport with
       courtExcludesPersonFromPart := True
