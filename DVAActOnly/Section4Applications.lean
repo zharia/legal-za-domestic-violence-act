@@ -154,6 +154,54 @@ theorem dva_s4_7_b_submission_is_immediate_and_includes_supporting_affidavits
         affidavit ∈ f.submissionFacts.submittedSupportingAffidavitIdentities) :=
   h.2.1.2.2 h.2.2.1
 
+/-- A selected s 12 territorial basis must belong to the same party named
+by the application. Cause-of-action location is an independent basis and
+does not denote either party's residence, study, business or employment. -/
+def DVASection4JurisdictionBasisPersonMatches
+    (basis : DVASection12JurisdictionBasis)
+    (connectingPersonIdentity complainantIdentity respondentIdentity : Nat) : Prop :=
+  match basis with
+  | .complainantPermanentResidence | .complainantTemporaryResidence
+  | .complainantStudy | .complainantBusiness | .complainantEmployment =>
+      connectingPersonIdentity = complainantIdentity
+  | .respondentResidence | .respondentPermanentResidence
+  | .respondentTemporaryResidence | .respondentStudy
+  | .respondentBusiness | .respondentEmployment =>
+      connectingPersonIdentity = respondentIdentity
+  | .causeOfAction => True
+
+
+structure DVASection4DirectApplicationJurisdictionIdentityLinkFacts where
+  lodgementLink : DVASection4ApplicationLodgementDefinitionLinkFacts
+  jurisdictionConnectingBasis : DVASection12JurisdictionBasis
+  jurisdictionConnectingPersonIdentity : Nat
+
+def DVASection4DirectApplicationJurisdictionIdentityLinked
+    (f : DVASection4DirectApplicationJurisdictionIdentityLinkFacts) : Prop :=
+  DVASection4ApplicationLodgementDefinitionLinked f.lodgementLink ∧
+  DVASection12BasisAllowed f.lodgementLink.applicationDateYYYYMMDD
+    f.jurisdictionConnectingBasis ∧
+  f.lodgementLink.jurisdictionFacts.connectingBasisMatchesCourtArea
+    f.jurisdictionConnectingBasis ∧
+  DVASection4JurisdictionBasisPersonMatches
+    f.jurisdictionConnectingBasis f.jurisdictionConnectingPersonIdentity
+    (DVASection1ComplainantPersonIdentity
+      f.lodgementLink.applicationFacts.complainantEvidence)
+    (DVASection1ComplainantPrimaryRespondentIdentity
+      f.lodgementLink.applicationFacts.complainantEvidence)
+
+theorem dva_s4_1_b_direct_jurisdiction_basis_binds_same_party_identity
+    (f : DVASection4DirectApplicationJurisdictionIdentityLinkFacts)
+    (h : DVASection4DirectApplicationJurisdictionIdentityLinked f) :
+    DVASection4JurisdictionBasisPersonMatches
+      f.jurisdictionConnectingBasis f.jurisdictionConnectingPersonIdentity
+      (DVASection1ComplainantPersonIdentity
+        f.lodgementLink.applicationFacts.complainantEvidence)
+      (DVASection1ComplainantPrimaryRespondentIdentity
+        f.lodgementLink.applicationFacts.complainantEvidence) :=
+  h.2.2.2
+
+
 /-!
 # DVA section 4(5): consideration outside ordinary court hours
 
@@ -1394,53 +1442,6 @@ The s 12 court-area connection is tied to the actual complainant or
 respondent identity selected by the territorial basis. A cause-of-action
 connection remains independent of either party's personal location.
 -/
-
-/-- A selected s 12 territorial basis must belong to the same party named
-by the application. Cause-of-action location is an independent basis and
-does not denote either party's residence, study, business or employment. -/
-def DVASection4JurisdictionBasisPersonMatches
-    (basis : DVASection12JurisdictionBasis)
-    (connectingPersonIdentity complainantIdentity respondentIdentity : Nat) : Prop :=
-  match basis with
-  | .complainantPermanentResidence | .complainantTemporaryResidence
-  | .complainantStudy | .complainantBusiness | .complainantEmployment =>
-      connectingPersonIdentity = complainantIdentity
-  | .respondentResidence | .respondentPermanentResidence
-  | .respondentTemporaryResidence | .respondentStudy
-  | .respondentBusiness | .respondentEmployment =>
-      connectingPersonIdentity = respondentIdentity
-  | .causeOfAction => True
-
-
-structure DVASection4DirectApplicationJurisdictionIdentityLinkFacts where
-  lodgementLink : DVASection4ApplicationLodgementDefinitionLinkFacts
-  jurisdictionConnectingBasis : DVASection12JurisdictionBasis
-  jurisdictionConnectingPersonIdentity : Nat
-
-def DVASection4DirectApplicationJurisdictionIdentityLinked
-    (f : DVASection4DirectApplicationJurisdictionIdentityLinkFacts) : Prop :=
-  DVASection4ApplicationLodgementDefinitionLinked f.lodgementLink ∧
-  DVASection12BasisAllowed f.lodgementLink.applicationDateYYYYMMDD
-    f.jurisdictionConnectingBasis ∧
-  f.lodgementLink.jurisdictionFacts.connectingBasisMatchesCourtArea
-    f.jurisdictionConnectingBasis ∧
-  DVASection4JurisdictionBasisPersonMatches
-    f.jurisdictionConnectingBasis f.jurisdictionConnectingPersonIdentity
-    (DVASection1ComplainantPersonIdentity
-      f.lodgementLink.applicationFacts.complainantEvidence)
-    (DVASection1ComplainantPrimaryRespondentIdentity
-      f.lodgementLink.applicationFacts.complainantEvidence)
-
-theorem dva_s4_1_b_direct_jurisdiction_basis_binds_same_party_identity
-    (f : DVASection4DirectApplicationJurisdictionIdentityLinkFacts)
-    (h : DVASection4DirectApplicationJurisdictionIdentityLinked f) :
-    DVASection4JurisdictionBasisPersonMatches
-      f.jurisdictionConnectingBasis f.jurisdictionConnectingPersonIdentity
-      (DVASection1ComplainantPersonIdentity
-        f.lodgementLink.applicationFacts.complainantEvidence)
-      (DVASection1ComplainantPrimaryRespondentIdentity
-        f.lodgementLink.applicationFacts.complainantEvidence) :=
-  h.2.2.2
 
 
 /-!
