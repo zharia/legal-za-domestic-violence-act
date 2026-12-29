@@ -4916,3 +4916,15 @@ Sources: source/dva-section1-related-person-abuse-operative-consumer-2026-12-29.
 - [ ] Confirm exact-head full CI for `73ccb963c2a05ca074384a27d3604e303f4ff181` (run 52413345269 running).
 
 Source: `source/dva-section1-spiritual-abuse-operative-consumer-2026-12-29.md`.
+
+
+## A5 — sexual abuse operative consumer (29 December 2026)
+
+- [x] Preserve the four alternative DVA effects.
+- [x] Keep external sexual-offence classification independent of DVA qualification.
+- [x] Confirm section 1 umbrella and complainant identity continuity.
+- [x] Add positive s 5(2) and negative complainant-mismatch regressions.
+- [x] Exact-head full CI passed (run 52413037723).
+- [ ] Continue remaining A5 definition classes and source/version/effective-interval reconciliation.
+
+Source: source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md.
