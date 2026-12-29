@@ -726,7 +726,7 @@ example : ¬ DVASection5CCombinedCompliant
 
 example : ¬ DVASection5CPendingApplicationsDuty
     { s5cReversedPendingApplicationsFixture with
-      currentRespondentIdentity := 99 } := by
+      currentComplainantEvidence := s5cComplainantEvidence 10 99 } := by
   simp [DVASection5CPendingApplicationsDuty,
     DVASection5CComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
@@ -742,7 +742,7 @@ example : ¬ DVASection5CPendingApplicationsDuty
 
 example : ¬ DVASection5CPendingApplicationsDuty
     { s5cReversedPendingApplicationsFixture with
-      otherRespondentIdentity := 99 } := by
+      otherComplainantEvidence := s5cComplainantEvidence 20 99 } := by
   simp [DVASection5CPendingApplicationsDuty,
     DVASection5CComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
