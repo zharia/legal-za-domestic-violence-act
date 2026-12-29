@@ -137,23 +137,44 @@ structure DVASection9WeaponSeizureOrderFacts where
   orderDirectsSAPSMemberToSeize : Prop
   seizureOrderNotLimitedByEmploymentRequirements : Prop
 
+/-- The s 9(1) mandatory-order trigger: a qualifying DVA court is
+satisfied on evidence placed before it that a qualifying weapon is in the
+respondent's possession or control and one of the statutory grounds holds. -/
+def DVASection9WeaponSeizureOrderRequired
+    (f : DVASection9WeaponSeizureOrderFacts) : Prop :=
+  DVASection1CourtQualifies f.courtFacts ∧
+    f.evidencePlacedBeforeCourt ∧
+    f.courtSatisfiedOnEvidence ∧
+    DVASection1WeaponQualifies f.weaponEvidence ∧
+    f.weaponInPossessionOrControlOfRespondent ∧
+    DVASection9WeaponSeizureGroundQualifies
+      f.respondentIdentity f.complainantIdentity f.groundFacts
+
 def DVASection9WeaponSeizureOrderCompliant
     (f : DVASection9WeaponSeizureOrderFacts) : Prop :=
-  f.seizureOrderMade →
-    (f.courtFacts.courtIdentity = f.courtIdentity ∧
-      DVASection1CourtQualifies f.courtFacts ∧
-      f.weaponEvidence.weaponIdentity = f.weaponIdentity ∧
-      DVASection1WeaponQualifies f.weaponEvidence ∧
-      f.weaponInPossessionOrControlOfRespondent ∧
-      f.weaponSpecifiedInOrder ∧
-      f.evidencePlacedBeforeCourt ∧
-      (f.section4_1AffidavitFiled →
-        f.section4_1AffidavitEvidenceIncluded) ∧
-      f.courtSatisfiedOnEvidence ∧
-      DVASection9WeaponSeizureGroundQualifies
-        f.respondentIdentity f.complainantIdentity f.groundFacts ∧
-      f.orderDirectsSAPSMemberToSeize ∧
-      f.seizureOrderNotLimitedByEmploymentRequirements)
+  (DVASection9WeaponSeizureOrderRequired f → f.seizureOrderMade) ∧
+    (f.seizureOrderMade →
+      (f.courtFacts.courtIdentity = f.courtIdentity ∧
+        DVASection1CourtQualifies f.courtFacts ∧
+        f.weaponEvidence.weaponIdentity = f.weaponIdentity ∧
+        DVASection1WeaponQualifies f.weaponEvidence ∧
+        f.weaponInPossessionOrControlOfRespondent ∧
+        f.weaponSpecifiedInOrder ∧
+        f.evidencePlacedBeforeCourt ∧
+        (f.section4_1AffidavitFiled →
+          f.section4_1AffidavitEvidenceIncluded) ∧
+        f.courtSatisfiedOnEvidence ∧
+        DVASection9WeaponSeizureGroundQualifies
+          f.respondentIdentity f.complainantIdentity f.groundFacts ∧
+        f.orderDirectsSAPSMemberToSeize ∧
+        f.seizureOrderNotLimitedByEmploymentRequirements))
+
+theorem dva_s9_1_mandatory_trigger_requires_seizure_order
+    (f : DVASection9WeaponSeizureOrderFacts)
+    (h : DVASection9WeaponSeizureOrderCompliant f)
+    (hRequired : DVASection9WeaponSeizureOrderRequired f) :
+    f.seizureOrderMade :=
+  h.1 hRequired
 
 theorem dva_s9_1_seizure_order_requires_weapon_and_statutory_ground
     (f : DVASection9WeaponSeizureOrderFacts)
@@ -164,7 +185,7 @@ theorem dva_s9_1_seizure_order_requires_weapon_and_statutory_ground
       f.weaponSpecifiedInOrder ∧
       DVASection9WeaponSeizureGroundQualifies
         f.respondentIdentity f.complainantIdentity f.groundFacts := by
-  rcases h hOrder with
+  rcases h.2 hOrder with
     ⟨_, _, _, hWeapon, hPossession, hSpecified, _, _, _, hGround, _, _⟩
   exact ⟨hWeapon,hPossession,hSpecified,hGround⟩
 
@@ -443,6 +464,31 @@ private def s9SeizureOrder : DVASection9WeaponSeizureOrderFacts :=
     seizureOrderMade := True
     orderDirectsSAPSMemberToSeize := True
     seizureOrderNotLimitedByEmploymentRequirements := True }
+
+
+example : ¬ DVASection9WeaponSeizureOrderCompliant
+    { s9SeizureOrder with seizureOrderMade := False } := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+example : DVASection9WeaponSeizureOrderCompliant
+    { s9SeizureOrder with
+      seizureOrderMade := False
+      courtSatisfiedOnEvidence := False } := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
 example : DVASection9WeaponSeizureOrderCompliant s9SeizureOrder := by
   simp [DVASection9WeaponSeizureOrderCompliant,
