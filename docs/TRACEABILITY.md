@@ -3940,3 +3940,8 @@ Maintenance beneficiary identity now matches the identity of the protected-perso
 ## A5 — related-person definition consumer audit — ACCEPTED (29 December 2026)
 
 Related-person evidence is identity-bound across harassment, related person abuse, sexual harassment, ss 7(5), 8(5), 9(1) and 18(1). Distinct statutory targets remain distinct; no shared-residence condition is added to the related-person definition. Exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed. Source: `source/dva-section1-related-person-act-only-consumer-audit-2026-12-29.md`.
+
+
+## A5 — respondent definition: section 4(2)(b) consumer (29 December 2026)
+
+The s 4(2)(b) criminal-complaint information duty now binds its respondent to the DVA section 1 respondent definition and same complainant/respondent identities. Conditional offence trigger remains distinct; the recipient may be the complainant or s 4(3) applicant. Exact-head full CI pending. Source: `source/dva-section4-2-respondent-criminal-complaint-link-2026-12-29.md`.
