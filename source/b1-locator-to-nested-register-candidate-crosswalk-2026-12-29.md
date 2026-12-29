@@ -1,6 +1,6 @@
 # B1 source-register reconciliation crosswalk — 29 December 2026
 
-**Status:** structural reconciliation complete; 506/720 mappings have bounded primary-source path acceptance; remaining 214 mappings are candidates; **not Stage 1 legal/source acceptance**.  
+**Status:** structural reconciliation complete; 528/720 mappings have bounded primary-source path acceptance; remaining 192 mappings are candidates; **not Stage 1 legal/source acceptance**.  
 **Branch:** `main` only.  
 **Inputs:** the 720-row locator ledger, 693-row nested register and separate 27-row Preamble/Schedule register, all read from `main`.
 
@@ -30,13 +30,13 @@ A one-to-one destination constraint is enforced separately within each register.
 | Unmatched locator rows | 0 |
 | Destination collisions | 0 |
 | Proposed canonical statutory IDs | 720 |
-| Primary-source path accepted | 506 |
-| Awaiting primary-source path verification | 214 |
+| Primary-source path accepted | 528 |
+| Awaiting primary-source path verification | 192 |
 | Canonical-ID collisions | 0 |
 
 ## Proposed canonical statutory identifier scheme
 
-Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings, 18 section 17 mappings, 47 section 2–3A mappings, 51 sections 4/4A mappings, 123 sections 5–5C mappings, 63 sections 6/6A mappings, 65 sections 7/9/14–16 mappings, 43 sections 10–14 mappings and 69 sections 18–22 mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 214 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
+Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings, 18 section 17 mappings, 47 section 2–3A mappings, 51 sections 4/4A mappings, 123 sections 5–5C mappings, 63 sections 6/6A mappings, 65 sections 7/9/14–16 mappings, 43 sections 10–14 mappings and 69 sections 18–22 mappings and 22 section 8 mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 192 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
 
 ## Candidate crosswalk
 
@@ -1363,6 +1363,36 @@ The 69 paths below are accepted against the existing consolidated source-lineage
 | Source snapshot ID | Accepted statutory path | Accepted canonical ID | Exact permitted source locator |
 |---|---|---|---|
 
+
+
+## Additional primary-source path acceptance — section 8 (22 units)
+
+The 22 section 8 source paths below are accepted against the existing exact-operation, retained-text and B1 hierarchy records: `source/section-8-exact-gazette-collation.md`, `source/sections-2-8-retained-text-collation.md` and `source/b1-primary-source-reconciliation-section-8-2026-12-24.md`. Act 14/2021 s 14 substitutes s 8(1), jointly substitutes ss 8(4)–(5), and substitutes s 8(6); ss 8(2)–(3) remain original Act text. The section 8 source note confirms all 21 labelled units plus the component heading. The amendment's commencement remains unassigned under the permitted source boundary. This tranche accepts source-path identity and version operations only.
+
+| Source snapshot ID | Accepted statutory path | Accepted canonical ID | Exact permitted source locator |
+|---|---|---|---|
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:whole` | s 8 | `DVA:s8` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1595:(1)` | s 8(1) | `DVA:s8(1)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1598:(a)` | s 8(1)(a) | `DVA:s8(1)(a)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1601:(b)` | s 8(1)(b) | `DVA:s8(1)(b)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1605:(2)` | s 8(2) | `DVA:s8(2)` | Act 116/1998, GG 19537, printed folio 14 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1608:(3)` | s 8(3) | `DVA:s8(3)` | Act 116/1998, GG 19537, printed folio 14 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1612:(a)` | s 8(3)(a) | `DVA:s8(3)(a)` | Act 116/1998, GG 19537, printed folio 14 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1614:(b)` | s 8(3)(b) | `DVA:s8(3)(b)` | Act 116/1998, GG 19537, printed folio 14 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1616:(4)` | s 8(4) | `DVA:s8(4)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1617:(a)` | s 8(4)(a) | `DVA:s8(4)(a)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1622:(b)` | s 8(4)(b) | `DVA:s8(4)(b)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1627:(c)` | s 8(4)(c) | `DVA:s8(4)(c)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1630:(i)` | s 8(4)(c)(i) | `DVA:s8(4)(c)(i)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1633:(ii)` | s 8(4)(c)(ii) | `DVA:s8(4)(c)(ii)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1637:(iii)` | s 8(4)(c)(iii) | `DVA:s8(4)(c)(iii)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1641:(d)` | s 8(4)(d) | `DVA:s8(4)(d)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1647:(5)` | s 8(5) | `DVA:s8(5)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1650:(a)` | s 8(5)(a) | `DVA:s8(5)(a)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1653:(b)` | s 8(5)(b) | `DVA:s8(5)(b)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1655:(c)` | s 8(5)(c) | `DVA:s8(5)(c)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1657:(d)` | s 8(5)(d) | `DVA:s8(5)(d)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1661:(6)` | s 8(6) | `DVA:s8(6)` | Act 14/2021 s 14, GG 45824, printed pp. 48–50 |
 
 ## Nested-register parent-reference integrity
 
