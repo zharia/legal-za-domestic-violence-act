@@ -158,7 +158,7 @@ theorem dva_s2_notice_binds_same_saps_member_and_complainant
     (hPossible : f.noticeReasonablyPossible) :
     f.noticeOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
       f.noticeRecipientIdentity = f.complainantIdentity := by
-  rcases (h.2.2.2.2.2.2.2.1 hPossible) with
+  rcases (h.2.2.2.2.2.2.2.2.2.1 hPossible) with
     ⟨_, _, hOfficer, hRecipient, _, _⟩
   exact ⟨hOfficer, hRecipient⟩
 
@@ -168,7 +168,7 @@ theorem dva_s2_explanation_binds_same_saps_member_and_complainant
     (hPossible : f.explanationReasonablyPossible) :
     f.explanationOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
       f.explanationRecipientIdentity = f.complainantIdentity := by
-  rcases (h.2.2.2.2.2.2.2.2 hPossible) with
+  rcases (h.2.2.2.2.2.2.2.2.2.2 hPossible) with
     ⟨_, _, _, _, hOfficer, hRecipient⟩
   exact ⟨hOfficer, hRecipient⟩
 
@@ -277,6 +277,12 @@ private def s2ReportOnlyFixture : DVASection2AssistanceFacts :=
     explanationInPrescribedManner := False
     explanationOfficerIdentity := 0
     explanationRecipientIdentity := 0 }
+
+example : ¬ DVASection2AssistanceCompliant
+    { s2ReportOnlyFixture with complainantIdentity := 99 } := by
+  simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
+    DVASection1MemberOfSAPSQualifies, s2ComplainantEvidenceQualifies,
+    s2ReportOnlyFixture]
 
 example : DVASection2AssistanceCompliant s2ReportOnlyFixture := by
   simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
