@@ -8,12 +8,13 @@ namespace DomesticViolenceAct
 
 Section 7(1)(c) permits a protection-order prohibition against entering a
 residence shared by the complainant and respondent only where the court
-considers it to be in the complainant's best interests. Direct complainant
+considers it to be in the complainant's best interests. The order source is
+limited to a section 5 or section 6 protection order. Direct complainant
 evidence must name the same respondent as the prohibition facts; the
 child-in-care extension has no invented respondent field. Section 7(3)
-permits rent or mortgage-payment obligations only in that shared-residence
-prohibition setting and having regard to both parties' financial needs and
-resources.
+permits rent, mortgage or both payment obligations only in that same
+shared-residence prohibition setting, with the respondent as payer and
+regard to both parties' financial needs and resources.
 
 The shared-residence fact itself is retained as an opaque DVA factual input.
 No external property, housing, family or financial law is imported.
