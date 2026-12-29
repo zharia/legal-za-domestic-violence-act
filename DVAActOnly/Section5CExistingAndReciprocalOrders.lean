@@ -269,6 +269,33 @@ theorem dva_s5c_combined_binds_existing_order_inquiry_to_same_court
     f.inquiryCourtIdentity = f.courtFacts.courtIdentity :=
   h.2.2.2.2.1 hBefore
 
+private def s5cComplainantEvidence
+    (complainant respondent : Nat) : DVASection1ComplainantEvidence :=
+  .direct {
+    personIdentity := complainant
+    respondentIdentity := respondent
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence := {
+      complainantIdentity := complainant
+      respondentIdentity := respondent
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := True
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False }
+    domesticViolenceFacts := {
+      complainantIdentity := complainant
+      form := .physicalAbuse
+      evidence := .physicalAbuse {
+        complainantIdentity := complainant
+        mechanism := .physicalViolence
+        directedAtComplainant := True
+        substanceClass := none
+        substanceAdministrationWithoutConsent := False } } }
+
 private def s5cCourtFixture : DVASection1CourtFacts :=
   { courtIdentity := 7
     anyCourtContemplatedUnderReferencedMagistratesCourtsAct := True
@@ -278,8 +305,10 @@ private def s5cCourtFixture : DVASection1CourtFacts :=
 private def s5cReversedPendingApplicationsFixture :
     DVASection5CPendingApplications :=
   { currentComplainantIdentity := 10
+    currentComplainantEvidence := s5cComplainantEvidence 10 20
     currentRespondentIdentity := 20
     otherComplainantIdentity := 20
+    otherComplainantEvidence := s5cComplainantEvidence 20 10
     otherRespondentIdentity := 10
     otherSection5_1ApplicationPending := True
     bothApplicationsOrderedToBeDealtWithTogether := True
@@ -289,6 +318,8 @@ private def s5cReversedPendingApplicationsFixture :
 private def s5cNonUrgentExistingOrdersFixture :
     DVASection5CExistingOrdersFacts :=
   { relevantExistingOrdersInPlace := True
+    complainantIdentity := 10
+    complainantEvidence := s5cComplainantEvidence 10 20
     relevantExistingOrderSetIdentity := 31
     existingOrdersRecordedOnCourtFile := True
     newProtectionOrderOrSection7OrderIssued := True
@@ -342,6 +373,14 @@ example : DVASection5CPendingApplicationsSameParties
 example : DVASection5CPendingApplicationsDuty
     s5cReversedPendingApplicationsFixture := by
   simp [DVASection5CPendingApplicationsDuty,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     DVASection5CPendingApplicationsSameParties,
     s5cReversedPendingApplicationsFixture]
 
@@ -365,6 +404,14 @@ private def s5cDifferentPartiesFixture :
 example : DVASection5CPendingApplicationsDuty
     s5cNoPendingApplicationFixture := by
   simp [DVASection5CPendingApplicationsDuty,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     DVASection5CPendingApplicationsSameParties,
     s5cNoPendingApplicationFixture,
     s5cReversedPendingApplicationsFixture]
@@ -372,6 +419,14 @@ example : DVASection5CPendingApplicationsDuty
 example : DVASection5CPendingApplicationsDuty
     s5cDifferentPartiesFixture := by
   simp [DVASection5CPendingApplicationsDuty,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     DVASection5CPendingApplicationsSameParties,
     s5cDifferentPartiesFixture,
     s5cReversedPendingApplicationsFixture]
@@ -392,17 +447,41 @@ private def s5cNoNewOrderFixture :
 example : DVASection5CExistingOrdersCompliant
     s5cNoExistingOrdersFixture := by
   simp [DVASection5CExistingOrdersCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     s5cNoExistingOrdersFixture, s5cNonUrgentExistingOrdersFixture]
 
 example : DVASection5CExistingOrdersCompliant
     s5cNoNewOrderFixture := by
   simp [DVASection5CExistingOrdersCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     s5cNoNewOrderFixture, s5cNonUrgentExistingOrdersFixture]
 
 example : ¬ DVASection5CPendingApplicationsDuty
     { s5cReversedPendingApplicationsFixture with
       bothApplicationsOrderedToBeDealtWithTogether := False } := by
   simp [DVASection5CPendingApplicationsDuty,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     DVASection5CPendingApplicationsSameParties,
     s5cReversedPendingApplicationsFixture]
 
@@ -410,6 +489,14 @@ example : ¬ DVASection5CPendingApplicationsDuty
     { s5cReversedPendingApplicationsFixture with
       currentMatterAdjournedForSection6Hearing := False } := by
   simp [DVASection5CPendingApplicationsDuty,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     DVASection5CPendingApplicationsSameParties,
     s5cReversedPendingApplicationsFixture]
 
@@ -417,47 +504,111 @@ example : ¬ DVASection5CPendingApplicationsDuty
     { s5cReversedPendingApplicationsFixture with
       directionsForPartyNotificationAndDocumentServiceGiven := False } := by
   simp [DVASection5CPendingApplicationsDuty,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     DVASection5CPendingApplicationsSameParties,
     s5cReversedPendingApplicationsFixture]
 
 example : DVASection5CExistingOrdersCompliant
     s5cNonUrgentExistingOrdersFixture := by
   simp [DVASection5CExistingOrdersCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     s5cNonUrgentExistingOrdersFixture]
 
 example : ¬ DVASection5CExistingOrdersCompliant
     { s5cNonUrgentExistingOrdersFixture with
       newOrderContradictsExistingOrders := True } := by
   simp [DVASection5CExistingOrdersCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     s5cNonUrgentExistingOrdersFixture]
 
 example : ¬ DVASection5CExistingOrdersCompliant
     { s5cNonUrgentExistingOrdersFixture with
       existingOrdersRecordedOnCourtFile := False } := by
   simp [DVASection5CExistingOrdersCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     s5cNonUrgentExistingOrdersFixture]
 
 example : DVASection5CExistingOrdersCompliant
     s5cUrgentExistingOrdersFixture := by
   simp [DVASection5CExistingOrdersCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     s5cUrgentExistingOrdersFixture]
 
 example : ¬ DVASection5CExistingOrdersCompliant
     { s5cUrgentExistingOrdersFixture with
       urgentReliefNecessary := False } := by
   simp [DVASection5CExistingOrdersCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     s5cUrgentExistingOrdersFixture]
 
 example : ¬ DVASection5CExistingOrdersCompliant
     { s5cUrgentExistingOrdersFixture with
       complainantOpportunityToApplyForAmendmentVariationOrSettingAside := False } := by
   simp [DVASection5CExistingOrdersCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     s5cUrgentExistingOrdersFixture]
 
 example : ¬ DVASection5CExistingOrdersCompliant
     { s5cUrgentExistingOrdersFixture with
       limitedPeriodDeterminedByCourt := False } := by
   simp [DVASection5CExistingOrdersCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     s5cUrgentExistingOrdersFixture]
 
 example : DVASection5CCombinedCompliant s5cCombinedFixture := by
@@ -484,5 +635,33 @@ example : ¬ DVASection5CCombinedCompliant
     s5cCombinedFixture, s5cCourtFixture,
     s5cReversedPendingApplicationsFixture,
     s5cUrgentExistingOrdersFixture]
+
+example : ¬ DVASection5CPendingApplicationsDuty
+    { s5cReversedPendingApplicationsFixture with
+      currentComplainantIdentity := 99 } := by
+  simp [DVASection5CPendingApplicationsDuty,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection5CPendingApplicationsSameParties,
+    s5cReversedPendingApplicationsFixture,s5cComplainantEvidence]
+
+example : ¬ DVASection5CExistingOrdersCompliant
+    { s5cUrgentExistingOrdersFixture with complainantIdentity := 99 } := by
+  simp [DVASection5CExistingOrdersCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s5cUrgentExistingOrdersFixture,s5cComplainantEvidence]
 
 end DomesticViolenceAct
