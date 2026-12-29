@@ -1,5 +1,4 @@
 import DVAActOnly.ClerkConsumersSections5And6
-import DomesticViolence.Definitions
 
 namespace DomesticViolenceAct
 
@@ -153,8 +152,8 @@ structure DVASection13ServiceActorFacts where
   route : DVASection13ServiceActorRoute
   actorIdentity : Nat
   clerkFacts : Option DVASection1ClerkOfCourtFacts
-  sheriffFacts : Option SheriffQualification
-  peaceOfficerFacts : Option PeaceOfficerQualification
+  sheriffFacts : Option DVASection1SheriffQualificationFacts
+  peaceOfficerFacts : Option DVASection1PeaceOfficerQualificationFacts
 
 def DVASection13ServiceActorQualifies
     (f : DVASection13ServiceActorFacts) : Prop :=
@@ -166,11 +165,11 @@ def DVASection13ServiceActorQualifies
         DVASection1ClerkOfCourtQualifies clerkFacts
   | .sheriff =>
       ∃ sheriffFacts,
-        f.sheriffFacts = some sheriffFacts ∧ IsDvaSheriff sheriffFacts
+        f.sheriffFacts = some sheriffFacts ∧ DVASection1SheriffQualifies sheriffFacts
   | .peaceOfficer =>
       ∃ peaceOfficerFacts,
         f.peaceOfficerFacts = some peaceOfficerFacts ∧
-        IsDvaPeaceOfficer peaceOfficerFacts
+        DVASection1PeaceOfficerQualifies peaceOfficerFacts
 
 inductive DVASection13ServiceLocation
   | residence
@@ -439,7 +438,7 @@ example : DVASection13ServiceCompliant
       serviceEffectedImmediately := True
       serviceInPrescribedManner := True } := by
   simp [DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
-    IsDvaSheriff]
+    DVASection1SheriffQualifies]
 
 example : ¬ DVASection13ServiceCompliant
     { serviceActorFacts := {
@@ -456,7 +455,7 @@ example : ¬ DVASection13ServiceCompliant
       serviceEffectedImmediately := True
       serviceInPrescribedManner := True } := by
   simp [DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
-    IsDvaSheriff]
+    DVASection1SheriffQualifies]
 
 example : DVASection13ServiceCompliant
     { serviceActorFacts := {
@@ -472,7 +471,7 @@ example : DVASection13ServiceCompliant
       serviceEffectedImmediately := True
       serviceInPrescribedManner := True } := by
   simp [DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
-    IsDvaPeaceOfficer]
+    DVASection1PeaceOfficerQualifies]
 
 example : ¬ DVASection13ServiceCompliant
     { serviceActorFacts := {
@@ -488,7 +487,7 @@ example : ¬ DVASection13ServiceCompliant
       serviceEffectedImmediately := True
       serviceInPrescribedManner := True } := by
   simp [DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
-    IsDvaPeaceOfficer]
+    DVASection1PeaceOfficerQualifies]
 
 
 end DomesticViolenceAct
