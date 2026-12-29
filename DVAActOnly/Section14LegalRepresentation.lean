@@ -10,6 +10,9 @@ or court-rule content governing legal representatives.
 
 structure DVASection14LegalRepresentationFacts where
   partyIdentity : Nat
+  proceedingIdentity : Nat
+  partyProceedingIdentity : Nat
+  representationProceedingIdentity : Nat
   personIsPartyToProceedings : Prop
   representationOccurs : Prop
   representativeQualifiesAsLegalRepresentative : Prop
@@ -23,7 +26,9 @@ def DVASection14LegalRepresentationPermitted
   f.representationOccurs →
     (f.personIsPartyToProceedings ∧
       f.representativeQualifiesAsLegalRepresentative ∧
-      f.representativeActsForPartyIdentity = f.partyIdentity)
+      f.representativeActsForPartyIdentity = f.partyIdentity ∧
+      f.partyProceedingIdentity = f.proceedingIdentity ∧
+      f.representationProceedingIdentity = f.proceedingIdentity)
 
 theorem dva_s14_representation_is_available_to_party
     (f : DVASection14LegalRepresentationFacts)
@@ -59,5 +64,30 @@ example : ¬ DVASection14LegalRepresentationPermitted
       representativeActsForPartyIdentity := 15 } := by
   intro h
   cases (h True.intro).2.2
+
+
+example : ¬ DVASection14LegalRepresentationPermitted
+    { partyIdentity := 14
+      proceedingIdentity := 140
+      partyProceedingIdentity := 141
+      representationProceedingIdentity := 140
+      personIsPartyToProceedings := True
+      representationOccurs := True
+      representativeQualifiesAsLegalRepresentative := True
+      representativeActsForPartyIdentity := 14 } := by
+  intro h
+  exact (h True.intro).2.2.1
+
+example : ¬ DVASection14LegalRepresentationPermitted
+    { partyIdentity := 14
+      proceedingIdentity := 140
+      partyProceedingIdentity := 140
+      representationProceedingIdentity := 141
+      personIsPartyToProceedings := True
+      representationOccurs := True
+      representativeQualifiesAsLegalRepresentative := True
+      representativeActsForPartyIdentity := 14 } := by
+  intro h
+  exact (h True.intro).2.2.2
 
 end DomesticViolenceAct
