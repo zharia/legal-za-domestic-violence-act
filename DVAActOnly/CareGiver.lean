@@ -72,7 +72,8 @@ example : DVASection1CareGiverQualifies
       careRecipientFacts := { personIdentity := 4, statusEvidence := .personWithDisability {
         impairment := .sensory
         severity := .moderate
-        limitationOfFunctionOrDailyActivities := True } }
+        limitationOfFunctionOrDailyActivities := True
+        impairmentCausesLimitationOfFunctionOrDailyActivities := True } }
       takesResponsibilityForMeetingDailyNeeds := False
       isInSubstantialContact := True } := by
   simp [DVASection1CareGiverQualifies,
@@ -115,7 +116,8 @@ example : ¬ DVASection1CareGiverQualifies
       careRecipientFacts := { personIdentity := 12, statusEvidence := .personWithDisability {
         impairment := .physical
         severity := .severe
-        limitationOfFunctionOrDailyActivities := False } }
+        limitationOfFunctionOrDailyActivities := False
+        impairmentCausesLimitationOfFunctionOrDailyActivities := True } }
       takesResponsibilityForMeetingDailyNeeds := True
       isInSubstantialContact := False } := by
   simp [DVASection1CareGiverQualifies,
