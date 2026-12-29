@@ -1,5 +1,14 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## A5 operative-consumer roll-up — 29 December 2026
+
+Accepted s 5(2) consumer regressions now cover damage to property (threat route/property nexus), related-person abuse, child exposure and emotional/verbal/psychological abuse. Exact-head CI passed respectively: [52414033278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414033278), [52412743964](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412743964), [52412887822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412887822), [52414710271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414710271). Each route is bound through the section 1 umbrella and respondent evidence link. For harassment/emotional abuse, where the typed statutory form does not supply an actor identity, no actor identity is invented; respondent direct-act qualification remains separate.
+
+The earlier queued/running A5 consumer increments for sexual abuse, spiritual abuse, elder abuse, intimidation, harassment, residual domestic-violence conduct, unauthorised entry and coercive/controlling behaviour have all passed their full CI runs (52413037723, 52413345269, 52413570128, 52413740491, 52413972369, 52414163268, 52414340253, 52414736266). Their source notes and A5 audit rows now record acceptance.
+
+A5 remains partial: remaining s 1 definitions, provision-specific consumer search, Act-wide source/version/effective-interval reconciliation and independent legal review remain open.
+
+
 ## Continuation update — A5 sexual abuse (29 December 2026)
 
 **Accepted:** source-first audit and s 5(2) consumer regression. The four alternative effects (abuse, humiliation, degradation, other violation of sexual integrity) remain disjunctive. The DVA's express independence from external sexual-offence classification is preserved; that external field is not a qualification gate. The umbrella preserves complainant identity; positive s 5(2) and negative complainant-mismatch regressions are included. Exact-head full CI [52413037723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413037723) passed. Source: source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md.
