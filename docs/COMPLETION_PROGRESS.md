@@ -11172,3 +11172,9 @@ Source: source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md.
 
 
 **Harassment:** the nine statutory paragraphs and ten mechanisms remain intact, including paragraph-specific qualifiers and the unresolved paragraph (a) scope alternatives. Added a positive s 5(2) regression for non-consensual monitoring/tracking. Exact-head full CI pending for code head 99f69b69e052daeaefe17af40bda1b4127d9c225. Source: source/dva-section1-harassment-operative-consumer-2026-12-29.md.
+
+
+**Harassment:** source-first review preserves nine paragraphs and ten mechanisms, paragraph-specific conditions, and both unresolved readings of paragraph (a)'s relative clause. Added s 5(2) regression for non-consensual monitoring/tracking. Exact-head full CI [52413972369](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413972369) passed at code head 99f69b69e052daeaefe17af40bda1b4127d9c225. Accepted. Source: source/dva-section1-harassment-operative-consumer-2026-12-29.md.
+
+
+**Residual domestic-violence conduct:** paragraph (j)'s residual-only conditions remain separate from forms (a)–(i). Added positive s 5(2) actual-harm and negative no-harm/no-reasonable-belief regressions. Exact-head full CI [52414163268](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414163268) running at code head 4f9f8f1ee80ebe79b5b7b988a0971d367ac37aac. Not yet accepted. Source: source/dva-section1-residual-conduct-operative-consumer-2026-12-29.md.
