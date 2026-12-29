@@ -103,9 +103,9 @@ Reviewed `DVAActOnly/EmotionalVerbalPsychologicalAbuse.lean` and its umbrella co
 
 The identified operative DVA consumer is likewise the section 1 domestic-violence umbrella, which binds the selected form and complainant identity and delegates to the typed predicate. No separate provision-specific downstream consumer was identified in the searched Act-only code. The source-first audit remains open for other definition classes and for exhaustive text-hit/version reconciliation.
 
-### Section 4A lifecycle finding
+### Section 4A lifecycle finding — superseded by accepted completion
 
-The exact inserted text collation records all twelve subsections. The Act-only code currently contains bounded s 4A(1), (5)–(6) residence-definition linkage, s 4A(9)(b) repository-capture lifecycle, and selected clerk, court, actor, service and execution links. These do not amount to a single complete Act-only lifecycle. The legacy `DomesticViolence/Application.lean` contains broader lifecycle structures, but legacy mixed-scope code is not counted as completion of the DVA-only core. The next s 4A tranche must therefore map and implement the remaining Act-only stages without importing prescribed instruments: filing route and jurisdiction; optional supporting affidavits; clerk submission and court consideration; notice issuance; monitoring direction, service and confidentiality; clerk outcome notification/certified copy; execution; expiry report; and the s 18(3) National Instructions duty as an opaque DVA cross-reference.
+The earlier bounded-status finding above is superseded. The Act-only core now models and composes all twelve subsections: application windows and filing routes; optional supporting affidavits; clerk submission; court consideration and additional evidence; threshold and discretionary issuance; monitoring directions; service and Annexure confidentiality; clerk outcome notification/certified-copy forwarding and repository capture; prescribed execution; expiry reporting; and National Instructions under the opaque s 18(3) cross-reference. The specific module and source-note inventory is recorded in `docs/OUTSTANDING_WORK_CHECKLIST.md` and `source/dva-section4a-exact-gazette-collation.md`. The s 4A(12) integrated code head `21f66db9aa26bb9edf65544e6cba0ed3e8203389` passed exact-head full CI [52410819727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410819727). This closes the bounded Act-only s 4A lifecycle layer only; it does not close B5 forms/instrument review, A5 definition-consumer audit, Act-wide source/version reconciliation or independent legal review.
 
 ### Verification and acceptance
 
@@ -172,3 +172,12 @@ The DVA-only child-exposure predicate was checked against the enacted s 1 defini
 Added a positive s 5(2) regression in Section5And6ProtectionOrders.lean proving the child-exposure form flows through the section 1 umbrella and respondent link into the interim-order prima-facie evidence gateway. No distinct child-exposure-specific statutory consumer beyond the umbrella was identified; generic consumers remain complainant/respondent qualification, s 4 application qualification and ss 5–6 order evidence.
 
 Source: source/dva-section1-child-exposure-operative-consumer-2026-12-29.md. Integration head `7309b6770bc474caa2b38193c7900db72fe64d42` passed exact-head full CI [52412887822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412887822), including executable model inventory. Accepted.
+
+
+## Continuation audit — sexual abuse operative consumer (29 December 2026)
+
+The s 1 sexual-abuse definition has four alternative effects: conduct that abuses, humiliates, degrades or otherwise violates the complainant's sexual integrity. Its express independence from whether the conduct constitutes an offence under the externally referenced Sexual Offences Act is preserved: that classification is not a qualification gate in `DVASection1SexualAbuseQualifies`.
+
+The Act-only consumer search identifies the section 1 domestic-violence umbrella as the typed predicate's direct consumer. The umbrella binds the sexual-abuse form and same complainant identity. Generic operative pathways are DVA complainant/respondent qualification, s 4 application qualification and ss 5–6 protection-order evidence. No separate sexual-abuse-specific statutory predicate was identified; no additional consumer is invented.
+
+Added a positive s 5(2) interim-order gateway regression using the abuse effect route, plus a negative complainant-identity mismatch regression. Source: `source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md`. Code head `7a87b41c451bd46ed56dafbe9c879ed34a9b77f6`; exact-head full CI [52413037723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413037723) is queued. Not yet accepted.
