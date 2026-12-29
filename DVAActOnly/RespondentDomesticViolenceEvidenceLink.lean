@@ -184,6 +184,16 @@ private def respondentLinkPhysicalAbuse
         substanceClass := none
         substanceAdministrationWithoutConsent := False } }
 
+private def respondentLinkDirectComplainantFacts
+    (complainant respondent : Nat) :
+    DVASection1DirectComplainantFacts :=
+  { personIdentity := complainant
+    respondentIdentity := respondent
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence :=
+      respondentLinkRelationship complainant respondent
+    domesticViolenceFacts := respondentLinkPhysicalAbuse complainant }
+
 private def respondentLinkChildExposure
     (respondent complainant actor : Nat)
     (actorFacts : DVASection1ThirdPartyActorFacts) :
@@ -265,7 +275,7 @@ example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
-    respondentLinkDirectRespondent,respondentLinkRelationship,
+    respondentLinkDirectRespondent,respondentLinkDirectComplainantFacts,respondentLinkRelationship,
     respondentLinkPhysicalAbuse]
 
 example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
@@ -350,7 +360,7 @@ example : ¬ DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
-    respondentLinkDirectRespondent,respondentLinkRelationship,
+    respondentLinkDirectRespondent,respondentLinkDirectComplainantFacts,respondentLinkRelationship,
     respondentLinkPhysicalAbuse]
 
 
