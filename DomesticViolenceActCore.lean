@@ -386,6 +386,12 @@ theorem act_only_core_s5b7_notification_carries_the_same_information_to_responde
     f.informationProvidedIdentity = f.informationFurnishedIdentity :=
   dva_s5b_notification_requires_same_information_identity f h
 
+theorem act_only_core_s5b7_notification_rejects_detached_information
+    (f : DVASection5BRespondentNotificationFacts)
+    (hMismatch : f.informationProvidedIdentity ≠ f.informationFurnishedIdentity) :
+    ¬ DVASection5BRespondentNotificationDutySatisfied f :=
+  dva_s5b_notification_rejects_different_information_identity f hMismatch
+
 theorem act_only_core_s5b7_notification_requires_same_information_provider
     (f : DVASection5BRespondentNotificationFacts)
     (h : DVASection5BRespondentNotificationDutySatisfied f) :
