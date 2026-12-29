@@ -3982,3 +3982,8 @@ The first identity-refinement run exposed one under-18 negative fixture that sti
 ### Section 4(4) same-child identity model — ACCEPTED
 
 Exact-head full CI [52426396908](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52426396908) passed at code head `8e1dd01b36cc850a2aaa75b251a1a27ab8a8eef6`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The representative route requires `applicationMadeOnBehalfOfChildIdentity = some childIdentity`; the negative regression rejects a mismatched child reference. The s 4(4) route remains independent of s 4(3)'s applicant and consent restrictions. Accepted.
+
+
+## Section 4(2) representative recipient identity — 29 December 2026
+
+The s 4(2) clerk-information recipient for a subsection 3 application is now joined to the actual qualifying s 4(3) application. `DVASection4ClerkInformationRepresentativeApplicationLinked` binds the unrepresented recipient identity to the actual s 4(3) applicant, the same complainant, and the DVA-defined primary-person identity used by the respondent relationship. Positive and identity-mismatch regressions are recorded in `DVAActOnly/Section4Applications.lean`. Source: `source/dva-section4-2-representative-recipient-identity-link-2026-12-29.md`. Exact-head CI remains pending; this is a bounded s 4(2) consumer correction, not closure of section 4 or the Act-wide traceability crosswalk.
