@@ -5305,3 +5305,7 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 - [x] Add positive and negative identity regressions.
 - [ ] Confirm exact-head full CI for `639c2e1164c9b152b09499938627bad198c13f05`.
 - [ ] Continue s 4(5) timing/trigger boundary audit and ensure s 4(4) child applications are not silently swept into the s 4(1) reference.
+
+
+- [x] Compose s 4(5) out-of-hours consideration with the same direct s 4(1)(b) lodged application, court and complainant identity.
+- [ ] Verify exact-head CI for `45c531d42b6963ec06d7f21ea4046b17ade14e6e` and the selected-basis jurisdiction identity regressions.
