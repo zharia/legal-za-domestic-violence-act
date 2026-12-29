@@ -30,13 +30,34 @@ structure DVASection7_1ProhibitionContextFacts where
   complainantEvidence : DVASection1ComplainantEvidence
   respondentIdentity : Nat
 
+/-- Direct complainant evidence carries the respondent identity and must
+agree with the respondent named by the protection-order context. The
+child-in-care extension has no separate respondent identity in its evidence
+record, so its application-level respondent remains explicit. -/
+def DVASection7_1ComplainantRespondentIdentityLinked
+    (evidence : DVASection1ComplainantEvidence)
+    (respondentIdentity : Nat) : Prop :=
+  match evidence with
+  | .direct facts => facts.respondentIdentity = respondentIdentity
+  | .childInCare _ => True
+
 def DVASection7_1ProhibitionContextQualifies
     (f : DVASection7_1ProhibitionContextFacts) : Prop :=
   f.courtFacts.courtIdentity = f.courtIdentity ∧
     DVASection1CourtQualifies f.courtFacts ∧
     DVASection1ComplainantQualifies f.complainantEvidence ∧
     DVASection1ComplainantPersonIdentity f.complainantEvidence =
-      f.complainantIdentity
+      f.complainantIdentity ∧
+    DVASection7_1ComplainantRespondentIdentityLinked
+      f.complainantEvidence f.respondentIdentity
+
+theorem dva_s7_1_context_binds_direct_complainant_respondent
+    (f : DVASection7_1ProhibitionContextFacts)
+    (h : DVASection7_1ProhibitionContextQualifies f) :
+    DVASection7_1ComplainantRespondentIdentityLinked
+      f.complainantEvidence f.respondentIdentity := by
+  rcases h with ⟨_, _, _, _, hRespondent⟩
+  exact hRespondent
 
 inductive DVASection7_1AConductMode
   | committing
@@ -240,6 +261,21 @@ private def s7_1ComplainantEvidence : DVASection1ComplainantEvidence :=
         directedAtComplainant := True
         substanceClass := none
         substanceAdministrationWithoutConsent := False } } }
+
+example : ¬ DVASection7_1ProhibitionContextQualifies
+    { s7_1ProhibitionContext with respondentIdentity := 99 } := by
+  simp [DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,s7_1ComplainantEvidence]
 
 private def s7_1ProhibitionContext : DVASection7_1ProhibitionContextFacts :=
   { protectionOrderIdentity := 10
