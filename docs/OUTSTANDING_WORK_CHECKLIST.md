@@ -5209,3 +5209,11 @@ Source: `source/dva-section4-2-respondent-criminal-complaint-link-2026-12-29.md`
 - [x] Correct proof tuple arities and equality orientations.
 - [x] Unfold the primary-person identity in the s 4(3) applicant regression.
 - [ ] Confirm exact-head full CI (run 52423017228).
+
+
+### Section 4(2) child-in-care applicant regression — 29 December 2026
+
+- [x] Unfold DVA complainant qualification and direct complainant qualification.
+- [x] Unfold actual complainant identity and primary complainant identity separately.
+- [x] Unfold child-in-care, underlying complainant and domestic-violence evidence fixtures.
+- [ ] Confirm exact-head full CI (run 52425941635).
