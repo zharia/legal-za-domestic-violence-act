@@ -333,7 +333,7 @@ example : DVASection19LegalAidProvisionCompliant
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True } := by
-  simp [DVASection19LegalAidProvisionCompliant]
+  simp [DVASection19LegalAidProvisionCompliant,DVASection19LegalAidComplainantRecipientQualifies]
 
 example : ¬ DVASection19LegalAidProvisionCompliant
     { recipientIdentity := 71
@@ -342,7 +342,7 @@ example : ¬ DVASection19LegalAidProvisionCompliant
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := False
       assistsWithApplicationForProtectionOrder := True } := by
-  simp [DVASection19LegalAidProvisionCompliant]
+  simp [DVASection19LegalAidProvisionCompliant,DVASection19LegalAidComplainantRecipientQualifies]
 
 example : DVASection19LegalAidChildRecipientQualifies
     { recipientIdentity := 71
