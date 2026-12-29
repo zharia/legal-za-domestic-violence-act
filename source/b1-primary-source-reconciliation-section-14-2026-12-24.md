@@ -11,7 +11,7 @@
 
 Section 14 was enacted in the original Domestic Violence Act 116 of 1998, GG 19537, printed p. 18, and is part of the original Act text; Act 116 s 22 requires proclamation commencement, but the date is not established by permitted text.
 
-The provision-level map for the repository's five identified amending Acts (55/2003, 31/2008, 1/2011, 14/2021 and 15/2023) identifies no amendment operation targeting s 14. Act 14/2021's DVA amendment map moves from s 13 to s 15 without amending s 14. The bounded version interval is therefore recorded as 15 December 1999 to the current review date, subject to the remaining Act-wide source-currency audit. This is not a universal assertion that no unexamined source could affect s 14.
+The provision-level map for the repository's five identified amending Acts (55/2003, 31/2008, 1/2011, 14/2021 and 15/2023) identifies no amendment operation targeting s 14. Act 14/2021's DVA amendment map moves from s 13 to s 15 without amending s 14. The text-version sequence within the bounded corpus is the original Act 116/1998 s 14 text. Its effective commencement date is not established by permitted text because Act 116 s 22 requires a proclamation, which is excluded by the binding source mandate. This is not a universal assertion that no unexamined source could affect s 14.
 
 The existing retained-text collation records the sentence against the original Gazette. This note reuses that source evidence; it does not claim a new screenshot or blanket character-level comparison.
 
