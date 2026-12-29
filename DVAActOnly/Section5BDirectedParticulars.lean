@@ -1,6 +1,7 @@
 import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.ElectronicCommunication
 import DVAActOnly.ElectronicServiceProvider
+import DVAActOnly.Complainant
 
 namespace DomesticViolenceAct
 
@@ -60,6 +61,7 @@ provider believed able to furnish the particulars. -/
 structure DVASection5BDirectionGatewayFacts where
   section4ProtectionOrderApplicationMade : Prop
   complainantIdentity : Nat
+  complainantEvidence : DVASection1ComplainantEvidence
   communicationFacts : DVASection1ElectronicCommunicationFacts
   communicationUsedToCommitDomesticViolence : Prop
   necessaryToDetermineWhetherDisclosedByRespondent : Prop
@@ -69,11 +71,22 @@ structure DVASection5BDirectionGatewayFacts where
 def DVASection5BDirectionGatewayQualifies
     (f : DVASection5BDirectionGatewayFacts) : Prop :=
   f.section4ProtectionOrderApplicationMade ∧
+  DVASection1ComplainantQualifies f.complainantEvidence ∧
+  DVASection1ComplainantPersonIdentity f.complainantEvidence =
+    f.complainantIdentity ∧
   DVASection1ElectronicCommunicationQualifies f.communicationFacts ∧
   f.communicationUsedToCommitDomesticViolence ∧
   f.necessaryToDetermineWhetherDisclosedByRespondent ∧
   DVASection1ElectronicCommunicationsServiceProviderQualifies f.directedProviderFacts ∧
   f.directedProviderBelievedAbleToFurnishParticulars
+
+theorem dva_s5b_gateway_requires_DVA_defined_complainant
+    (f : DVASection5BDirectionGatewayFacts)
+    (h : DVASection5BDirectionGatewayQualifies f) :
+    DVASection1ComplainantQualifies f.complainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.complainantEvidence =
+        f.complainantIdentity :=
+  ⟨h.2.1,h.2.2.1⟩
 
 theorem dva_s5b_gateway_requires_section4_application
     (f : DVASection5BDirectionGatewayFacts)
@@ -85,13 +98,13 @@ theorem dva_s5b_gateway_requires_communication_used_to_commit_domestic_violence
     (f : DVASection5BDirectionGatewayFacts)
     (h : DVASection5BDirectionGatewayQualifies f) :
     f.communicationUsedToCommitDomesticViolence :=
-  h.2.2.1
+  h.2.2.2.2.1
 
 theorem dva_s5b_gateway_requires_necessity_to_determine_disclosure_by_respondent
     (f : DVASection5BDirectionGatewayFacts)
     (h : DVASection5BDirectionGatewayQualifies f) :
     f.necessaryToDetermineWhetherDisclosedByRespondent :=
-  h.2.2.2.1
+  h.2.2.2.2.2.1
 
 theorem dva_s5b_gateway_requires_DVA_service_provider
     (f : DVASection5BDirectionGatewayFacts)
@@ -99,7 +112,7 @@ theorem dva_s5b_gateway_requires_DVA_service_provider
     DVASection1ElectronicCommunicationsServiceProviderQualifies
       f.directedProviderFacts := by
   unfold DVASection5BDirectionGatewayQualifies at h
-  exact h.2.2.2.2.1
+  exact h.2.2.2.2.2.2.2.2.1
 
 theorem dva_s5b_gateway_requires_provider_believed_able
     (f : DVASection5BDirectionGatewayFacts)
@@ -234,11 +247,38 @@ private def s5bCommunicationFixture :
             isBroadcastingServiceUnderReferencedDefinition := False }
         route := .sentToPerson 22 .intendedRecipient } }
 
+private def s5bComplainantEvidence : DVASection1ComplainantEvidence :=
+  .direct {
+    personIdentity := 40
+    respondentIdentity := 50
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence := {
+      complainantIdentity := 40
+      respondentIdentity := 50
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := True
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False }
+    domesticViolenceFacts := {
+      complainantIdentity := 40
+      form := .physicalAbuse
+      evidence := .physicalAbuse {
+        complainantIdentity := 40
+        mechanism := .physicalViolence
+        directedAtComplainant := True
+        substanceClass := none
+        substanceAdministrationWithoutConsent := False } } }
+
 private def s5bParticularsFixture :
     DVASection5BDirectedParticularsFacts :=
   { directionGateway :=
       { section4ProtectionOrderApplicationMade := True
         complainantIdentity := 40
+        complainantEvidence := s5bComplainantEvidence
         communicationFacts := s5bCommunicationFixture
         communicationUsedToCommitDomesticViolence := True
         necessaryToDetermineWhetherDisclosedByRespondent := True
