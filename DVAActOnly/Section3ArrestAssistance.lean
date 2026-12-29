@@ -1,0 +1,213 @@
+import DVAActOnly.PeaceOfficer
+import DVAActOnly.MemberOfSAPS
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA s 3 — warrantless arrest and assistance to complainant
+
+This module formalises only the DVA conditions in s 3(1)–(3). It does not
+formalise the CPA's wider arrest, detention or warrantless-entry regimes.
+Reasonable suspicion, reasonable grounds, offence classification and the
+existence of a DVA s 1 act are evidence inputs. Identity fields bind those
+inputs to the same peace officer, respondent, act and complainant.
+-/
+
+structure DVASection3ArrestFacts where
+  peaceOfficerFacts : DVASection1PeaceOfficerFacts
+  incidentIdentity : Nat
+  respondentIdentity : Nat
+  complainantIdentity : Nat
+  attendsSceneOfIncident : Prop
+  incidentIsDomesticViolence : Prop
+  suspectedActIdentity : Nat
+  suspicionAssessmentOfficerIdentity : Nat
+  suspicionAssessmentSubjectIdentity : Nat
+  suspicionAssessmentActIdentity : Nat
+  reasonableSuspicionOfAct : Prop
+  actContemplatedInDVASection1 : Prop
+  actConstitutesOffenceUnderAnyLaw : Prop
+  respondentAtScene : Prop
+  beliefAssessmentOfficerIdentity : Nat
+  beliefAssessmentSubjectIdentity : Nat
+  beliefAssessmentActIdentity : Nat
+  reasonableGroundsToBelieveAct : Prop
+  actContainsElementOfViolenceAgainstComplainant : Prop
+  violenceAssessmentComplainantIdentity : Nat
+
+/-- DVA s 3(1): a qualifying peace officer who attends a domestic-violence
+incident may arrest without warrant a respondent reasonably suspected of
+committing a DVA s 1 act that constitutes an offence under law. Respondent
+presence at the scene is not an additional s 3(1) condition. -/
+def DVASection3MayArrestWithoutWarrant
+    (f : DVASection3ArrestFacts) : Prop :=
+  DVASection1PeaceOfficerQualifies f.peaceOfficerFacts ∧
+  f.attendsSceneOfIncident ∧
+  f.incidentIsDomesticViolence ∧
+  f.reasonableSuspicionOfAct ∧
+  f.suspicionAssessmentOfficerIdentity = f.peaceOfficerFacts.personIdentity ∧
+  f.suspicionAssessmentSubjectIdentity = f.respondentIdentity ∧
+  f.suspicionAssessmentActIdentity = f.suspectedActIdentity ∧
+  f.actContemplatedInDVASection1 ∧
+  f.actConstitutesOffenceUnderAnyLaw
+
+/-- DVA s 3(2): a qualifying peace officer must arrest without warrant a
+respondent at the scene where the officer has reasonable grounds to believe
+that the respondent committed a DVA s 1 act constituting an offence with an
+element of violence against the complainant. -/
+def DVASection3MustArrestWithoutWarrant
+    (f : DVASection3ArrestFacts) : Prop :=
+  DVASection1PeaceOfficerQualifies f.peaceOfficerFacts ∧
+  f.attendsSceneOfIncident ∧
+  f.incidentIsDomesticViolence ∧
+  f.respondentAtScene ∧
+  f.reasonableGroundsToBelieveAct ∧
+  f.beliefAssessmentOfficerIdentity = f.peaceOfficerFacts.personIdentity ∧
+  f.beliefAssessmentSubjectIdentity = f.respondentIdentity ∧
+  f.beliefAssessmentActIdentity = f.suspectedActIdentity ∧
+  f.actContemplatedInDVASection1 ∧
+  f.actConstitutesOffenceUnderAnyLaw ∧
+  f.actContainsElementOfViolenceAgainstComplainant ∧
+  f.violenceAssessmentComplainantIdentity = f.complainantIdentity
+
+/-- The officer contemplated in s 3(1) or (2) is one for whom either statutory
+arrest route is satisfied. The two thresholds remain distinct. -/
+def DVASection3ArrestRouteAvailable
+    (f : DVASection3ArrestFacts) : Prop :=
+  DVASection3MayArrestWithoutWarrant f ∨
+    DVASection3MustArrestWithoutWarrant f
+
+theorem dva_s3_1_may_arrest_does_not_require_respondent_at_scene
+    (f : DVASection3ArrestFacts)
+    (h : DVASection3MayArrestWithoutWarrant f)
+    (hRespondentAbsent : ¬ f.respondentAtScene) :
+    DVASection3MayArrestWithoutWarrant f := h
+
+theorem dva_s3_1_rejects_non_offence
+    (f : DVASection3ArrestFacts)
+    (hNoOffence : ¬ f.actConstitutesOffenceUnderAnyLaw) :
+    ¬ DVASection3MayArrestWithoutWarrant f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, _, _, _, hOffence⟩
+  exact hNoOffence hOffence
+
+theorem dva_s3_1_binds_suspicion_to_same_officer_respondent_and_act
+    (f : DVASection3ArrestFacts)
+    (h : DVASection3MayArrestWithoutWarrant f) :
+    f.suspicionAssessmentOfficerIdentity = f.peaceOfficerFacts.personIdentity ∧
+      f.suspicionAssessmentSubjectIdentity = f.respondentIdentity ∧
+      f.suspicionAssessmentActIdentity = f.suspectedActIdentity := by
+  rcases h with ⟨_, _, _, _, hOfficer, hRespondent, hAct, _, _⟩
+  exact ⟨hOfficer, hRespondent, hAct⟩
+
+theorem dva_s3_2_must_arrest_requires_respondent_at_scene
+    (f : DVASection3ArrestFacts)
+    (h : DVASection3MustArrestWithoutWarrant f) :
+    f.respondentAtScene := by
+  rcases h with ⟨_, _, _, hAtScene, _, _, _, _, _, _, _, _⟩
+  exact hAtScene
+
+theorem dva_s3_2_must_arrest_requires_violence_element
+    (f : DVASection3ArrestFacts)
+    (h : DVASection3MustArrestWithoutWarrant f) :
+    f.actContainsElementOfViolenceAgainstComplainant := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hViolence, _⟩
+  exact hViolence
+
+theorem dva_s3_2_rejects_absent_violence_element
+    (f : DVASection3ArrestFacts)
+    (hNoViolence : ¬ f.actContainsElementOfViolenceAgainstComplainant) :
+    ¬ DVASection3MustArrestWithoutWarrant f := by
+  intro h
+  exact hNoViolence (dva_s3_2_must_arrest_requires_violence_element f h)
+
+/-! ## s 3(3) — assistance by a non-SAPS peace officer -/
+
+structure DVASection3AssistanceFacts where
+  arrestFacts : DVASection3ArrestFacts
+  memberOfSAPSFact : DVASection1MemberOfSAPSFact
+  assistanceIncidentIdentity : Nat
+  respondsToIncident : Prop
+  medicalAttentionNecessary : Prop
+  medicalArrangementsMade : Prop
+  protectionOrderIssuedAgainstRespondent : Prop
+  pendingApplicationAgainstRespondent : Prop
+  prescribedShelterAndHealthListProvided : Prop
+  reasonablyPossibleToHandNotice : Prop
+  noticeHandedInComplainantChosenOfficialLanguage : Prop
+  reasonablyPossibleToExplainNotice : Prop
+  noticeExplainedDVARemediesAndCriminalComplaintRight : Prop
+  furtherSection18BAssistanceProvided : Prop
+
+/-- The literal s 3(3)(b) gateway is disjunctive: no protection order has been
+issued OR no application is pending against the respondent. -/
+def DVASection3NoOrderOrNoPendingApplication
+    (f : DVASection3AssistanceFacts) : Prop :=
+  ¬ f.protectionOrderIssuedAgainstRespondent ∨
+    ¬ f.pendingApplicationAgainstRespondent
+
+/-- DVA s 3(3): the officer must be contemplated in s 3(1) or (2), respond to
+the same incident, and not be a member of SAPS. Medical arrangements are
+conditional on necessity. The shelter/health list and the two notice steps
+apply only through the literal disjunctive order/application gateway; handing
+and explaining the notice are each conditional on reasonable possibility.
+Further s 18B assistance remains an explicit required input. -/
+def DVASection3AssistanceCompliant
+    (f : DVASection3AssistanceFacts) : Prop :=
+  DVASection3ArrestRouteAvailable f.arrestFacts ∧
+  f.respondsToIncident ∧
+  f.assistanceIncidentIdentity = f.arrestFacts.incidentIdentity ∧
+  f.memberOfSAPSFact.personIdentity =
+    f.arrestFacts.peaceOfficerFacts.personIdentity ∧
+  ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact ∧
+  (f.medicalAttentionNecessary → f.medicalArrangementsMade) ∧
+  (DVASection3NoOrderOrNoPendingApplication f →
+    f.prescribedShelterAndHealthListProvided ∧
+      (f.reasonablyPossibleToHandNotice →
+        f.noticeHandedInComplainantChosenOfficialLanguage) ∧
+      (f.reasonablyPossibleToExplainNotice →
+        f.noticeExplainedDVARemediesAndCriminalComplaintRight)) ∧
+  f.furtherSection18BAssistanceProvided
+
+theorem dva_s3_3_requires_non_saps_peace_officer
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f) :
+    ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact := by
+  rcases h with ⟨_, _, _, _, hNotSAPS, _, _, _⟩
+  exact hNotSAPS
+
+theorem dva_s3_3_medical_arrangements_when_necessary
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f)
+    (hNecessary : f.medicalAttentionNecessary) :
+    f.medicalArrangementsMade := by
+  rcases h with ⟨_, _, _, _, _, hMedical, _, _⟩
+  exact hMedical hNecessary
+
+theorem dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f)
+    (hGateway : DVASection3NoOrderOrNoPendingApplication f) :
+    f.prescribedShelterAndHealthListProvided ∧
+      (f.reasonablyPossibleToHandNotice →
+        f.noticeHandedInComplainantChosenOfficialLanguage) ∧
+      (f.reasonablyPossibleToExplainNotice →
+        f.noticeExplainedDVARemediesAndCriminalComplaintRight) := by
+  rcases h with ⟨_, _, _, _, _, _, hGatewayObligations, _⟩
+  exact hGatewayObligations hGateway
+
+theorem dva_s3_3_requires_further_section18b_assistance
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f) :
+    f.furtherSection18BAssistanceProvided := by
+  rcases h with ⟨_, _, _, _, _, _, _, hFurther⟩
+  exact hFurther
+
+theorem dva_s3_3_rejects_saps_member
+    (f : DVASection3AssistanceFacts)
+    (hMember : DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact) :
+    ¬ DVASection3AssistanceCompliant f := by
+  intro h
+  exact (dva_s3_3_requires_non_saps_peace_officer f h) hMember
+
+end DomesticViolenceAct
