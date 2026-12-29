@@ -118,3 +118,9 @@ The B1 candidate source-unit join already records the corresponding statutory lo
 - s 2B(4): `DVA:s-2b:L685:4`.
 
 Exact-head full CI [51760592626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51760592626) passed for code head `2a9fec9c27912fafb7c5f54d5f00bbf0ff124c61`, including the full Lean build and executable model inventory. This closes the two declaration-level partial mappings in B2; it does not close the remaining B1/A1 source-authority or independent legal-review work.
+
+## Addendum — unnumbered section 2 opening clause (29 December 2026)
+
+The later whole-Act inventory registered the opening operative clause of DVA s 2 as a distinct unnumbered source unit: `DVA:s-2:trigger`, canonical path `s 2 unnumbered opening clause`, parent `s 2`. Its source is the original Act 116 of 1998, GG 19537, printed folio 8, immediately before s 2(a)–(c). This is not an additional numbered paragraph and does not contradict the earlier exclusion of a paragraph invented from an unnumbered continuation. It is a distinct opening operative clause in the enacted text and is now included in the 47-row section 2–3A mapping tranche: five component headings, 41 labelled source units and this one unnumbered opening clause.
+
+The existing source/version dispositions for s 2(a)–(c), ss 2A–2B, s 3 and s 3A remain as recorded above. The unnumbered opening clause is sourced to the original Act, folio 8; s 2(c) to Act 14/2021 s 3, printed folio 18; ss 2A–2B to Act 14/2021 s 4, printed folios 18–20; s 3 to Act 14/2021 s 5, printed folio 20; and s 3A to Act 14/2021 s 6, printed folio 22. No commencement date is assigned: Act 116 s 22 and Act 14 s 28(1) are proclamation-dependent and the proclamations are excluded by the binding source mandate.
