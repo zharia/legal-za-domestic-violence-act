@@ -20,3 +20,8 @@ Seven executable examples cover the permitted consideration event, the no-consid
 The three nested nodes `DVA:s-5b:L1129:5`, `DVA:s-5b:L1130:a` and `DVA:s-5b:L1136:b` are attached to AR-032, whose coverage is expanded from s 5B(2)–(4) to s 5B(2)–(5). The output relation changes from 461 to 464 attached IDs and from 232 to 229 unattached IDs; 693 total nodes, 19 multiply attached IDs and zero unknown IDs remain unchanged.
 
 **Acceptance:** exact-head full CI pending. This increment does not close the wider s 5B source/version audit, s 5B(12) host-definition consumer links, Stage 1 or independent legal review.
+
+
+## Verification correction
+
+The first exact-head full CI attempt [52573786175](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52573786175) passed the DVA-only boundary, whitespace, proof-hole, Lake resolution and full workspace build, but failed while parsing the new module's record-update fixtures: Lean requires the updated record expression to be parenthesised as the predicate argument. All affected examples have been corrected with explicit parentheses. The failure is retained as a failed attempt; no acceptance is claimed until corrected exact-head full CI passes.
