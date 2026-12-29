@@ -1,3 +1,10 @@
+> **CONTROLLING WHOLE-ACT COMPLETION PLAN — 29 DECEMBER 2026**  
+> The aggregate report, per-section status, ordered completion sequence and acceptance criteria are consolidated in [WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md). Traceability is incomplete until every nested statutory unit maps to a Lean representation/test or explicit unresolved disposition, and every operative Lean proposition maps back to a permitted DVA source unit.  
+>  
+> **Baseline:** `main` `c6e1c92eb45542515993f9f47e08aa7a65560f4a`; exact-head full CI [52434440096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434440096) passed. Build success is not legal completeness. Preserve the Act-only source lock and execute the controlling plan in order.  
+>  
+> ---
+> 
 # DVA-only formalisation — controlling scope and current execution
 
 **Scope: Act 116 of 1998 + amendments only.**
