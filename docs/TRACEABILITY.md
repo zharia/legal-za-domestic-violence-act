@@ -4019,3 +4019,8 @@ Exact-head CI [52430573080](https://github.com/zharia/legal-za-domestic-violence
 ## Section 4(5) out-of-hours consideration identity — 29 December 2026
 
 The s 4(5) gateway now binds the court assessment to the same application identity, qualified court identity and DVA-defined complainant identity. It retains the information-in-application, reasonable-belief, harm-if-not-immediate and outside-hours/non-ordinary-day conditions. It remains a discretionary power and is not extended to the independent s 4(4) route. Source: `source/dva-section4-5-outside-hours-consideration-identity-link-2026-12-29.md`. Exact-head CI pending.
+
+
+### Section 4(5) same-lodgement join — 29 December 2026
+
+The s 4(5) assessment is now composed with the same identity-bound s 4(1)(b) direct lodgement, preserving application, destination court and complainant identity. Positive and negative regressions are recorded in `DVAActOnly/Section4Applications.lean`. Exact-head CI pending.
