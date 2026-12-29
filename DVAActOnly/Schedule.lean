@@ -138,8 +138,10 @@ theorem dva_schedule_fca_item7e_rejects_other_offence_class
     ¬ DVAActOnlyScheduleFCAItem7EClass f := by
   intro h
   rcases h.2 with hDVA | hPHA
-  · cases hDVA
-  · cases hPHA
+  · rw [hOther] at hDVA
+    cases hDVA
+  · rw [hOther] at hPHA
+    cases hPHA
 
 /-! ### PHA s 1(2) — no exclusion of the same person's alternative application -/
 
@@ -199,8 +201,7 @@ theorem dva_schedule_pha_s10_5a_preserves_disjunctive_proviso
 
 theorem dva_schedule_pha_s10_5a_protection_order_limb_has_no_extra_competence_gate
     (f : DVAActOnlySchedulePHAS10Facts)
-    (h : DVAActOnlySchedulePHARefusalProhibited f)
-    (hOutcome : f.refusalOutcome = .refuseProtectionOrder) :
+    (h : DVAActOnlySchedulePHARefusalProhibited f) :
     f.otherLegalRemediesAvailable ∧
       f.refusalSolelyBecauseOtherLegalRemediesAvailable := by
   rcases h with ⟨_, hRemedies, hSoleReason, _⟩
@@ -211,8 +212,9 @@ theorem dva_schedule_pha_s10_5a_condition_limb_requires_competence
     (h : DVAActOnlySchedulePHARefusalProhibited f)
     (hOutcome : f.refusalOutcome = .refuseConditionOrOtherOrder) :
     f.courtCompetentForConditionOrOtherOrder := by
-  cases hOutcome
-  exact h.2.2.2
+  have hCompetence := h.2.2.2
+  rw [hOutcome] at hCompetence
+  exact hCompetence
 
 /-! ### SCA s 47(1) — DVA summons exception; subpoena consent remains -/
 
@@ -292,8 +294,11 @@ theorem dva_schedule_sca_s47_dva_application_does_not_waive_subpoena_consent
     (hNoConsent :
       f.consentAuthority ≠
         some (DVAActOnlyScheduleSCARequiredConsentAuthority f.judgeCapacity)) :
-    ¬ DVAActOnlyScheduleSCAS47RestrictionSatisfied f := by
-  simp [DVAActOnlyScheduleSCAS47RestrictionSatisfied, hKind, hNoConsent]
+    f.isDVAApplication ∧
+      ¬ DVAActOnlyScheduleSCAS47RestrictionSatisfied f := by
+  constructor
+  · exact hDVA
+  · simp [DVAActOnlyScheduleSCAS47RestrictionSatisfied, hKind, hNoConsent]
 
 theorem dva_schedule_sca_s47_required_consent_authorities_are_role_specific :
     DVAActOnlyScheduleSCARequiredConsentAuthority .ordinaryJudge = .headOfCourt ∧
