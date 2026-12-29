@@ -5541,3 +5541,8 @@ The paragraph (a) order-evidence branch and paragraph (b) recommendation-evidenc
 ### Section 7(2) nested identity regression tranche — pending exact-head verification
 
 Added negative regressions for weapon-term respondent mismatch, accompaniment beneficiary mismatch, paragraph (a) order identity mismatch, and paragraph (b) recommendation complainant mismatch. Code commit `fc01ac5c15d98914df2b06327a64f51faafd4b85`; exact-head full CI [52617134158](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52617134158) passed all gates, including DVA-only import boundary, whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Accepted bounded identity-regression tranche; U-108 remains an independent legal-construction hold.
+
+
+### Section 7(1)(a)–(b) conduct/helper boundary regressions — pending exact-head CI
+
+Added a positive s 7(1)(a) attempting-conduct case and a negative complainant-identity mismatch case. Added separate negative s 7(1)(b) cases where the respondent did not enlist the helper and where the helper was not intended to commit the act. Code commit `ceb1a00794b7fc55365b6af541b0b5af7c8cbec1`; exact-head full CI [52617769271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52617769271) is queued. Accept only after the full Lean build and executable inventory pass. This is a bounded regression tranche within AR-050; full section 7 nested-unit semantic/source/version/reverse-traceability review remains open.
