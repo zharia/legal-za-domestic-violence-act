@@ -67,9 +67,10 @@ theorem dva_s13_2_complainant_fee_beneficiary_uses_existing_DVA_complainant_link
         f.feeFacts.complainantIdentity ∧
       f.feeFacts.beneficiaryIdentity = f.feeFacts.complainantIdentity :=
   by
-    rcases dva_s13_2_triggered_fee_requires_scheme_coverage
-      f.scheme f.feeFacts h.1 hService hFee hNoMeans with
-      ⟨hQualifies,hIdentity,hBeneficiary,hScheme⟩
+    have hTriggered := dva_s13_2_triggered_fee_requires_scheme_coverage
+      f.scheme f.feeFacts h.1 hService hFee hNoMeans
+    rw [hComplainant] at hTriggered
+    rcases hTriggered with ⟨hQualifies,hIdentity,hBeneficiary,_hScheme⟩
     exact ⟨hQualifies,hIdentity,hBeneficiary⟩
 
 private def s13FeeRelationship (complainant respondent : Nat) :
