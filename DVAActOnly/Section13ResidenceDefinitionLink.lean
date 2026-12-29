@@ -143,6 +143,7 @@ private def s13SharedResidenceService : DVASection13SharedResidencePersonalServi
     complainantIdentity := 21
     respondentIdentity := 22
     complainantAndRespondentShareSameResidence := True
+    documentIdentity := 31
     documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
     recipientIdentity := 22
     serviceEffectedByHand := True
