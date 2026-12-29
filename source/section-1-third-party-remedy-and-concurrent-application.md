@@ -28,7 +28,7 @@ The PHA qualification is an explicit external-law input. This repository does no
 
 ## Source and commencement boundary
 
-The operative wording is the new s 1(2)(a)–(b) enacted by Act 14 of 2021 s 2. The general commencement proclamation brought the substituted s 1 into force on 14 April 2023; the s 6A exception does not defer s 1. The 2023 Justice consolidation discrepancy concerning “stalking” in the harassment definition remains U-053; this implementation does not resolve or conceal it.
+The operative wording is the new s 1(2)(a)–(b) enacted by Act 14 of 2021 s 2. Act 14 of 2021 s 28(1) makes commencement proclamation-dependent, and the substituted s 1 effective interval is unresolved under the binding source mandate. U-053 is closed for DVA formalisation: the enacted Gazette wording controls and the secondary Justice consolidation is excluded.
 
 ## Limits and remaining A5 work
 
