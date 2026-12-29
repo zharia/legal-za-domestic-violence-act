@@ -2087,7 +2087,7 @@ theorem act_only_core_s9_4_a_notification_is_for_section6_final_order
     (h : DVASection9FinalOrderNotificationIdentityCompliant f)
     (hFinalOrder : f.baseFacts.finalProtectionOrderIssuedAgainstRespondent) :
     f.finalProtectionOrderIssuedUnderSection6 :=
-  h.2.2.2.2.2 hFinalOrder
+  h.2.2.2.2.2.2.2.2 hFinalOrder
 
 theorem act_only_core_s9_4_b_station_commander_fitness_determination_and_report
     (f : DVASection9StationCommanderDecisionFacts)
