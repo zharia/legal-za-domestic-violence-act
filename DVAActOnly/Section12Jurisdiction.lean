@@ -62,10 +62,7 @@ def DVASection12BasisAllowed
     (basis : DVASection12JurisdictionBasis) : Prop :=
   match version, basis with
   | .originalAct116, .respondentResidence => True
-  | .originalAct116, .respondentPermanentResidence => False
-  | .originalAct116, .respondentTemporaryResidence => False
-  | .originalAct116, .complainantStudy => False
-  | .originalAct116, .respondentStudy => False
+  | .originalAct116, _ => False
   | .substitutedByAct14Of2021, .respondentResidence => False
   | .substitutedByAct14Of2021, _ => True
 
