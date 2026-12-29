@@ -43,7 +43,9 @@ theorem dva_s15_1_current_version_requires_regard_to_relevant_party_conduct
     (hCurrent : f.textVersion = .substitutedByAct14Of2021) :
     f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := by
   rcases h.2.2 with hOriginal | hCurrentRegard
-  · cases hCurrent
+  · cases hVersion : f.textVersion with
+    | originalAct116 => cases hCurrent
+    | substitutedByAct14Of2021 => cases hOriginal
   · exact hCurrentRegard
 
 inductive DVASection15MandatoryCostCategory
@@ -71,7 +73,7 @@ structure DVASection15MandatoryCostsFacts where
   costOrderMade : Prop
   costCategories : List DVASection15MandatoryCostCategory
 
-/-- Substituted s 15(2), operative from 14 April 2023, requires a costs order
+/-- Substituted s 15(2) requires a costs order
 against the respondent whenever a final protection order is issued under
 s 6, covering each of the four enumerated statutory cost categories. This
 duty is independent of the discretionary s 15(1) conduct finding. -/
