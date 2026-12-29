@@ -35,7 +35,7 @@ The following is the aggregate disposition at the report checkpoint. “Substant
 | DVA unit | Aggregate status | Remaining closure work |
 |---|---|---|
 | Preamble / long title | Structural/source inventory exists | Final source-unit and semantic traceability reconciliation |
-| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried | A5 definition-consumer closure; version/effective-interval reconciliation; U-083 remains open |
+| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried | A5 definition-consumer closure for remaining terms; version/effective-interval reconciliation. U-083 is retained as a reasoned unresolved interpretation, satisfying the A5 disposition requirement; independent legal review remains Stage 10 |
 | s 2 — duties of SAPS and clerks | Assistance and rights models exist | Paragraph-level source-to-model disposition and independent review |
 | ss 2A–2B — reporting and protection | Reporting duties, actor attribution, reasonable-grounds, referrals, confidentiality, good-faith protection and offence interfaces modelled | Full nested-unit and bidirectional traceability closure |
 | s 3 — arrest | Substituted arrest framework modelled | Source-to-predicate and boundary review |
@@ -91,6 +91,10 @@ Create and close an exhaustive inventory of every section, subsection, paragraph
 **Acceptance:** no unaccounted nested statutory unit; each disposition cites the exact permitted Act/amendment clause and corresponding Lean declaration/test or explicit reason for non-formalisation.
 
 ### 2 — A5 definition-consumer closure
+
+**Current audit progress (29 December 2026):** the 52-term A5 matrix has been updated with the latest source-first consumer links for the SAPS member, peace officer, social worker, functionary, electronic communications service provider and child/clerk definitions. The s 2A/s 18B(2)(h), s 3(3)/s 18B(2)(d), and s 5B end-to-end provider compositions are now reflected in the A5 rows. The close-relationship U-083 question is explicitly retained as a reasoned unresolved issue rather than silently resolved. The child and clerk bounded consumer inventories are accepted for the current DVA text; source/version/effective-interval work remains under A1.
+
+
 
 Complete the source-first audit for all 52 candidate section 1 definition terms. Identify every actual DVA consumer, bind the correct identities and semantic conditions, distinguish definitions with no operative consumer, and test positive, negative, mismatch and boundary cases. Do not invent consumers or import external definitions.
 
