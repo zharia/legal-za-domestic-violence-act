@@ -274,6 +274,7 @@ example : ¬ DVASection7_1ProhibitionContextQualifies
     { s7_1ProhibitionContext with respondentIdentity := 99 } := by
   simp [DVASection7_1ProhibitionContextQualifies,
     DVASection7_1ComplainantRespondentIdentityLinked,
+    DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection1DomesticRelationshipEstablished,
@@ -305,6 +306,7 @@ example : DVASection7_1ComplainantRespondentIdentityLinked
 example : ¬ DVASection7_1ProhibitionContextQualifies
     { s7_1ProhibitionContext with complainantIdentity := 9 } := by
   simp [DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,
     DVASection1DomesticRelationshipEstablished,
     DVASection1DomesticViolenceQualifies,
@@ -330,6 +332,7 @@ example : DVASection7_1AProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1AProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -357,6 +360,7 @@ example : DVASection7_1BProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1BProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -384,6 +388,7 @@ example : DVASection7_1DSpecifiedPartProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1DSpecifiedPartProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -404,6 +409,7 @@ example : DVASection7_1EComplainantResidenceProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1EComplainantResidenceProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -425,6 +431,7 @@ example : DVASection7_1FPlaceProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1FPlaceProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -450,6 +457,7 @@ example : DVASection7_1GPreventionProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1GPreventionProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -470,6 +478,7 @@ example : DVASection7_1HOtherSpecifiedActProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1HOtherSpecifiedActProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -492,6 +501,7 @@ example : ¬ DVASection7_1BProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1BProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -518,6 +528,7 @@ example : ¬ DVASection7_1DSpecifiedPartProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1DSpecifiedPartProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -594,6 +605,7 @@ example : DVASection7_1AProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1AProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -620,6 +632,7 @@ example : ¬ DVASection7_1AProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1AProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -647,6 +660,7 @@ example : ¬ DVASection7_1BProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1BProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
