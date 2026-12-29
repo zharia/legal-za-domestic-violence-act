@@ -1,5 +1,6 @@
 import DVAActOnly.Relationships
 import DVAActOnly.Weapon
+import DVAActOnly.Complainant
 
 namespace DomesticViolenceAct
 
@@ -67,19 +68,27 @@ def DVASection18WeaponThreatEvidenceQualified
 structure DVASection18ProtectedProsecutionFacts where
   offenceClass : DVASection18OffenceClass
   complainantIdentity : Nat
+  complainantEvidence : DVASection1ComplainantEvidence
   offenceAgainstPersonInDomesticRelationship : Prop
   aggravating : DVASection18AggravatingFacts
 
+def DVASection18ComplainantIdentityLinked
+    (f : DVASection18ProtectedProsecutionFacts) : Prop :=
+  DVASection1ComplainantQualifies f.complainantEvidence ∧
+    DVASection1ComplainantPersonIdentity f.complainantEvidence =
+      f.complainantIdentity
+
 def DVASection18ProtectedProsecutionQualifies
     (f : DVASection18ProtectedProsecutionFacts) : Prop :=
-  f.offenceClass = .contraventionOfSection17_1_a ∨
+  DVASection18ComplainantIdentityLinked f ∧
+    (f.offenceClass = .contraventionOfSection17_1_a ∨
     (f.offenceClass = .otherOffenceAgainstPersonInDomesticRelationship ∧
       f.offenceAgainstPersonInDomesticRelationship ∧
       DVASection18RelatedPersonTargetsQualified
         f.complainantIdentity f.aggravating ∧
       DVASection18WeaponThreatDefinitionLinked f.aggravating ∧
       DVASection18WeaponThreatEvidenceQualified f.aggravating ∧
-      DVASection18AggravatingFactsHasFeature f.aggravating)
+      DVASection18AggravatingFactsHasFeature f.aggravating))
 
 inductive DVASection18AuthorisingOffice
   | directorOfPublicProsecutions
@@ -145,6 +154,7 @@ only to the weapon-threat aggravator in the other-offence limb. The text and
 legal reach remain subject to U-096 review. -/
 def DVASection18WeaponThreatBranchQualifies
     (p : DVASection18ProtectedProsecutionFacts) : Prop :=
+  DVASection18ComplainantIdentityLinked p ∧
   p.offenceClass = .otherOffenceAgainstPersonInDomesticRelationship ∧
   p.offenceAgainstPersonInDomesticRelationship ∧
   (p.aggravating.complainantThreatenedWithWeapon ∨
@@ -230,7 +240,16 @@ example : ¬ DVASection18ProtectedProsecutionQualifies
       complainantIdentity := 1
       offenceAgainstPersonInDomesticRelationship := True
       aggravating := s18NoAggravators } := by
-  simp [DVASection18ProtectedProsecutionQualifies,s18NoAggravators,
+  simp [DVASection18ProtectedProsecutionQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence,s18NoAggravators,
     DVASection18RelatedPersonTargetsQualified,
     DVASection18WeaponThreatDefinitionLinked,
     DVASection18WeaponThreatEvidenceQualified,
@@ -242,7 +261,16 @@ example : DVASection18ProtectedProsecutionQualifies
       offenceAgainstPersonInDomesticRelationship := True
       aggravating := { s18NoAggravators with
         grievousBodilyHarmInflictedOnComplainant := True } } := by
-  simp [DVASection18ProtectedProsecutionQualifies,s18NoAggravators,
+  simp [DVASection18ProtectedProsecutionQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence,s18NoAggravators,
     DVASection18RelatedPersonTargetsQualified,
     DVASection18WeaponThreatDefinitionLinked,
     DVASection18WeaponThreatEvidenceQualified,
@@ -258,7 +286,16 @@ example : DVASection18ProtectedProsecutionQualifies
           weaponIdentity := 77
           weaponClass := .otherObject
           likelyToInflictDangerousWoundIfUsedToCommitAssault := True } } } := by
-  simp [DVASection18ProtectedProsecutionQualifies,s18NoAggravators,
+  simp [DVASection18ProtectedProsecutionQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence,s18NoAggravators,
     DVASection18RelatedPersonTargetsQualified,
     DVASection18WeaponThreatDefinitionLinked,
     DVASection18WeaponThreatEvidenceQualified,
@@ -276,7 +313,16 @@ example : ¬ DVASection18ProtectedProsecutionQualifies
           weaponClass := .otherObject
           likelyToInflictDangerousWoundIfUsedToCommitAssault := False
           likelyToInflictGrievousBodilyHarmIfUsedToCommitAssault := False } } } := by
-  simp [DVASection18ProtectedProsecutionQualifies,s18NoAggravators,
+  simp [DVASection18ProtectedProsecutionQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence,s18NoAggravators,
     DVASection18RelatedPersonTargetsQualified,
     DVASection18WeaponThreatDefinitionLinked,
     DVASection18WeaponThreatEvidenceQualified,
@@ -296,9 +342,36 @@ example : ¬ DVASection18AuthorisationValid
   simp [DVASection18AuthorisationValid]
 
 
+private def s18ComplainantEvidence : DVASection1ComplainantEvidence :=
+  .direct {
+    personIdentity := 1
+    respondentIdentity := 2
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence := {
+      complainantIdentity := 1
+      respondentIdentity := 2
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := True
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False }
+    domesticViolenceFacts := {
+      complainantIdentity := 1
+      form := .physicalAbuse
+      evidence := .physicalAbuse {
+        complainantIdentity := 1
+        mechanism := .physicalViolence
+        directedAtComplainant := True
+        substanceClass := none
+        substanceAdministrationWithoutConsent := False } } }
+
 private def s18Section17ProtectedFixture : DVASection18ProtectedProsecutionFacts :=
   { offenceClass := .contraventionOfSection17_1_a
     complainantIdentity := 1
+    complainantEvidence := s18ComplainantEvidence
     offenceAgainstPersonInDomesticRelationship := False
     aggravating := s18NoAggravators }
 
@@ -329,6 +402,15 @@ example : DVASection18ProtectedProsecutionQualifies
           weaponClass := .otherObject
           likelyToInflictDangerousWoundIfUsedToCommitAssault := True } } } := by
   simp [DVASection18ProtectedProsecutionQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence,
     DVASection18RelatedPersonTargetsQualified,
     DVASection18WeaponThreatDefinitionLinked,
     DVASection18WeaponThreatEvidenceQualified,
@@ -352,6 +434,15 @@ example : ¬ DVASection18ProtectedProsecutionQualifies
           weaponClass := .otherObject
           likelyToInflictDangerousWoundIfUsedToCommitAssault := True } } } := by
   simp [DVASection18ProtectedProsecutionQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence,
     DVASection18RelatedPersonTargetsQualified,
     DVASection18WeaponThreatDefinitionLinked,
     DVASection18WeaponThreatEvidenceQualified,
@@ -367,6 +458,15 @@ example : ¬ DVASection18DecisionPermittedBroad
   simp [DVASection18DecisionPermittedBroad,
     DVASection18ActionProhibited,
     DVASection18ProtectedProsecutionQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence,
     s18Section17ProtectedFixture,s18NoAggravators]
 
 example : DVASection18DecisionPermittedWeaponThreatOnly
@@ -380,6 +480,15 @@ example : ¬ DVASection18DecisionPermittedBroad
   simp [DVASection18DecisionPermittedBroad,
     DVASection18ActionProhibited,
     DVASection18ProtectedProsecutionQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence,
     s18WeaponThreatProtectedFixture,s18NoAggravators,
     DVASection18RelatedPersonTargetsQualified,
     DVASection18WeaponThreatDefinitionLinked,
@@ -487,6 +596,15 @@ example : DVASection18DecisionPermittedBroad
   simp [DVASection18DecisionPermittedBroad,
     DVASection18ActionProhibited,
     DVASection18ProtectedProsecutionQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence,
     s18Section17ProtectedFixture,s18NoAggravators,
     DVASection18AuthorisationValid,DVASection18AuthorisationIdentityLinkedValid,
     s18DppAuthorisationFixture,s18DppAuthorisationIdentityFixture]
@@ -497,6 +615,15 @@ example : ¬ DVASection18DecisionPermittedBroad
   simp [DVASection18DecisionPermittedBroad,
     DVASection18ActionProhibited,
     DVASection18ProtectedProsecutionQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence,
     s18Section17ProtectedFixture,s18NoAggravators,
     DVASection18AuthorisationValid,DVASection18AuthorisationIdentityLinkedValid,
     s18DppAuthorisationFixture,s18DppAuthorisationIdentityFixture,
