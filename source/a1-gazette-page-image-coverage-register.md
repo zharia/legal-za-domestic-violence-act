@@ -1,5 +1,7 @@
 # A1 Gazette page-image coverage and residual verification register
 
+> **Binding scope correction — 29 December 2026:** This register records Gazette page-image inspection only. Proclamations and other non-amending instruments are excluded by `docs/DVA_SCOPE_MANDATE.md` and cannot establish commencement dates. Any date below derived from a proclamation is historical and superseded; treat the effective interval as unresolved. The permitted-text version register is `source/dva-provision-version-interval-register.md`.
+
 **Review date:** 20 December 2026  
 **Branch:** main  
 **Purpose:** distinguish page-image inspections actually recorded in the source audits from pages still requiring inspection and from textual comparisons still incomplete.  
@@ -25,9 +27,18 @@ Printed Gazette page numbers are used, not PDF viewer indices. Where the existin
 | Domestic Violence Amendment Act 14 of 2021, GG 45824 | ss 19–28 and Schedule, DVA ss 13, 15–20 and Schedule, printed pp. 54–66 | Printed pp. 54, 56, 58, 60, 62, 64 and 66 are expressly recorded as inspected in act14-2021-sections-19-to-28-amendment-audit.md. | The relevant amendment operations, Schedule rows and provision-level text are reconciled in the dedicated ss 19–28 and Schedule records. Existing page-image checks are reused; targeted source/transcription comparison is required only where an identified ambiguity or discrepancy remains. |
 | Judicial Matters Amendment Act 15 of 2023, GG 50430 | s 19, DVA s 17(1)(d), printed p. 22 | Printed p. 22 is recorded as the primary Gazette locator and page image in judicial-matters-amendment-act-15-2023-domestic-violence.md. | The exact replacement clause and current paragraph are collated and interval-indexed; printed p. 22 is recorded as visually inspected. The paragraph-only operation and its text-version boundary are explicit; no further blanket redline is required. |
 
-## Commencement instruments
+## Commencement-source boundary
 
-The A2 interval register records Proclamations 97, R.13, R.41, R.3 and R.117 and their dates. For A1 source control, the commencement instrument is evidence of the effective boundary, not a substitute for the amending Act page image. This register does not assert that every page of each proclamation has been visually checked. The source records must be consulted before making that claim.
+Proclamations 97, R.13, R.41, R.3 and R.117 are outside the permitted substantive source corpus. They are not used to establish any DVA text version's effective date. The relevant Act/amending-Act commencement clauses are retained as the only permitted authority:
+
+- Act 116/1998 s 22: commencement date unresolved;
+- Act 55/2003 s 34: commencement date unresolved;
+- Act 31/2008 s 11(1): commencement date unresolved;
+- Act 1/2011 s 37: commencement date unresolved;
+- Act 14/2021 s 28(1): commencement dates for the DVA amendments unresolved; s 28(2) alone expressly commences s 19A on publication, 28 January 2022;
+- Act 15/2023 s 35(2): no permitted commencement date for DVA s 17(1)(d) is established; effective date unresolved.
+
+The A1 page-image register does not treat excluded proclamations as source evidence.
 
 ## Consolidated residuals
 
@@ -118,12 +129,12 @@ Act 14/2021 s 24, printed folios 58–60, has a dedicated insertion collation in
 
 ## Sections 19–19A collation update — 20 December 2026
 
-Act 14/2021 ss 25–26, printed folios 60–62, have dedicated bounded collations in `sections-19-19a-exact-gazette-collation.md`. The working transcription matches the enacted section 19 replacement and section 19A insertion; no correction was required. This pass used Gazette text-layer locators and did not freshly inspect the printed page images. The page-image status for these folios is therefore not upgraded by this entry. The distinct commencement dates are recorded: s 19A on 28 January 2022 and s 19 on 14 April 2023. A1 remains open.
+Act 14/2021 ss 25–26, printed folios 60–62, have dedicated bounded collations in `sections-19-19a-exact-gazette-collation.md`. The working transcription matches the enacted section 19 replacement and section 19A insertion; no correction was required. This pass used Gazette text-layer locators and did not freshly inspect the printed page images. The page-image status for these folios is therefore not upgraded by this entry. The permitted-text commencement is established only for s 19A on publication, 28 January 2022. The s 19 effective interval is unresolved under Act 14 s 28(1). A1 remains open.
 
 
 ## Section 20 and Schedule collation update — 20 December 2026
 
-Act 14/2021 s 27, printed folios 64–66, has a dedicated bounded collation in `section-20-schedule-exact-gazette-collation.md`. The current DVA transcription matches the enacted section 20 replacement and all five Schedule amendment units across four external statutes. No operative wording correction was required. The working transcription's Schedule table heading was structurally malformed (truncated and duplicated column labels) and is corrected to the three column headings in the enacted Schedule. This pass uses Gazette text-layer locators only; printed page images were not freshly inspected and no visual-verification claim is added. Section 27 and the Schedule commenced 14 April 2023. The external statutes' full current text and subsequent amendment history remain outside this DVA collation. A1 remains open.
+Act 14/2021 s 27, printed folios 64–66, has a dedicated bounded collation in `section-20-schedule-exact-gazette-collation.md`. The current DVA transcription matches the enacted section 20 replacement and all five Schedule amendment units across four external statutes. No operative wording correction was required. The working transcription's Schedule table heading was structurally malformed (truncated and duplicated column labels) and is corrected to the three column headings in the enacted Schedule. This pass uses Gazette text-layer locators only; printed page images were not freshly inspected and no visual-verification claim is added. Section 27 and the Schedule have a proclamation-dependent commencement under Act 14 s 28(1); their effective interval is unresolved. The external statutes' full current text and subsequent amendment history remain outside this DVA collation. A1 remains open.
 
 
 **Section 9(2) text-layer discrepancy resolved (20 Dec 2026):** the official Gazette image of Act 14/2021 printed p. 50 was inspected directly. It reads “must be kept by the South African Police Service” with one “be”; the duplicated “be be” exists only in the PDF text layer. The current transcription is correct. The image-level finding and disposition are recorded in section-9-exact-gazette-collation.md. This resolves the specific s 9(2) discrepancy, not the whole-Act discrepancy gate.
