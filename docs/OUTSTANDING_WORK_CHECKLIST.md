@@ -5105,3 +5105,12 @@ Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`.
 - [ ] Confirm exact-head full CI for repaired main head; do not accept until model inventory passes.
 
 Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`.
+
+
+### Protection-order link propagation — 29 December 2026
+
+- [x] Propagate the s 6 final-order definition link into the s 6(5)–(7) capture/effect lifecycle fixture.
+- [x] Propagate the general-context definition facts into the s 8 breach/warrant lifecycle fixture.
+- [ ] Confirm exact-head full CI and executable inventory after propagation.
+
+Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`.
