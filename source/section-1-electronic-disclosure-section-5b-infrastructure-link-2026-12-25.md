@@ -88,7 +88,7 @@ The outstanding A5 network-consumer check covered every direct DVA-only code use
 
 Positive host regression retains a host provider distinct from the disclosure provider. Negative regressions reject both a substituted host-provider identity and a substituted hosting-service identity. This binds the provider whose service was used to host the communication without incorrectly requiring it to be the separate provider whose service was used to disclose it, or the provider identified in the earlier s 5B(1)(b) direction gateway. No external ECA network or Chapter 3 licensing test is imported. No equality is imposed between the network used for storage and the singular network condition inside the service definition.
 
-**Code changes:** `DVAActOnly/Section5BRemovalOrderLink.lean`, commits `af1a4af5c1182dd5448d7da3df8ca738bd07d437` and `dec9bab10cc20f97faca9414009ca02b7c750e2a`. Exact-head full CI pending. This A5 increment is not accepted until the full executable inventory passes.
+**Code changes:** `DVAActOnly/Section5BRemovalOrderLink.lean`, commits `af1a4af5c1182dd5448d7da3df8ca738bd07d437` and `dec9bab10cc20f97faca9414009ca02b7c750e2a`. Exact-head full CI passed [run 52419802794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52419802794) at code head `b3399a12daf463154a80aa522550f023877aa292`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Accepted.
 
 
 ### A5 network host identity proof repair
