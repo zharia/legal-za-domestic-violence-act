@@ -681,9 +681,11 @@ private def section4ChildInCareEvidence :
     childInCareOfPrimaryComplainant := True }
 
 /-- Section 4(2) distinguishes the complainant from the person
-applying on the complainant's behalf under subsection (3). Only the
-complainant-recipient branch consumes the section 1 complainant definition;
-the subsection (3) applicant branch is kept separate. -/
+applying on the complainant's behalf under subsection (3). Both recipient
+branches retain evidence for the underlying DVA-defined complainant and bind
+the respondent's relationship to that complainant's primary-person identity.
+The subsection (3) applicant remains a distinct recipient and is not treated
+as the complainant. -/
 inductive DVASection4ClerkInformationRecipientEvidence
   | complainant (evidence : DVASection1ComplainantEvidence)
   | subsection3Applicant (evidence : DVASection1ComplainantEvidence)
