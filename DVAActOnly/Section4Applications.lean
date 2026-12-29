@@ -404,6 +404,174 @@ theorem dva_s4_3_child_exception_requires_same_complainant_and_under_18
       f.courtConsidersApplicationInChildBestInterests :=
   h
 
+/-!
+# DVA section 4(1)(b) — representative s 4(3) application lodgement
+
+The original lodgement composite used only the direct-applicant facts, which
+require applicant/complainant identity equality. That is correct for the
+personal route but cannot represent a distinct person who validly applies
+on behalf of the complainant under s 4(3). This parallel composite carries
+the actual s 4(3) applicant through the same s 12 jurisdiction and
+destination-court checks.
+-/
+
+structure DVASection4RepresentativeApplicationLodgementLinkFacts where
+  representativeApplicationLink : DVASection4OnBehalfComplainantDefinitionLinkFacts
+  lodgementFacts : DVASection4ApplicationLodgementFacts
+  jurisdictionFacts : DVASection12JurisdictionFacts
+  applicationIdentity : Nat
+  lodgementApplicationIdentity : Nat
+  applicationDateYYYYMMDD : Nat
+  destinationCourtIdentity : Nat
+  clerkCourtIdentity : Nat
+  electronicAddressCourtIdentity : Nat
+  directSubmissionCourtIdentity : Nat
+
+def DVASection4RepresentativeLodgementDestinationMatchesCourt
+    (f : DVASection4RepresentativeApplicationLodgementLinkFacts) : Prop :=
+  match f.lodgementFacts.route with
+  | .withClerk => f.clerkCourtIdentity = f.destinationCourtIdentity
+  | .electronically =>
+      f.electronicAddressCourtIdentity = f.destinationCourtIdentity
+  | .urgentDirectToCourt =>
+      f.directSubmissionCourtIdentity = f.destinationCourtIdentity
+
+def DVASection4RepresentativeApplicationLodgementLinked
+    (f : DVASection4RepresentativeApplicationLodgementLinkFacts) : Prop :=
+  DVASection4OnBehalfComplainantDefinitionLinked
+    f.representativeApplicationLink ∧
+  DVASection4ApplicationLodgementQualifies f.lodgementFacts ∧
+  DVASection12CourtHasJurisdiction f.jurisdictionFacts ∧
+  f.jurisdictionFacts.jurisdictionDateYYYYMMDD =
+    f.applicationDateYYYYMMDD ∧
+  f.jurisdictionFacts.courtFacts.courtIdentity =
+    f.destinationCourtIdentity ∧
+  f.applicationIdentity = f.lodgementApplicationIdentity ∧
+  DVASection4RepresentativeLodgementDestinationMatchesCourt f
+
+theorem dva_s4_1_b_representative_application_requires_s12_jurisdiction_and_same_court
+    (f : DVASection4RepresentativeApplicationLodgementLinkFacts)
+    (h : DVASection4RepresentativeApplicationLodgementLinked f) :
+    DVASection12CourtHasJurisdiction f.jurisdictionFacts ∧
+    f.jurisdictionFacts.courtFacts.courtIdentity =
+      f.destinationCourtIdentity := by
+  rcases h with ⟨_,_,hJurisdiction,_,hCourtIdentity,_,_⟩
+  exact ⟨hJurisdiction,hCourtIdentity⟩
+
+theorem dva_s4_1_b_representative_lodgement_keeps_same_application_and_destination
+    (f : DVASection4RepresentativeApplicationLodgementLinkFacts)
+    (h : DVASection4RepresentativeApplicationLodgementLinked f) :
+    f.applicationIdentity = f.lodgementApplicationIdentity ∧
+    DVASection4RepresentativeLodgementDestinationMatchesCourt f := by
+  rcases h with ⟨_,_,_,_,_,hSameApplication,hDestination⟩
+  exact ⟨hSameApplication,hDestination⟩
+
+private def section4RepresentativeLodgementFixture :
+    DVASection4RepresentativeApplicationLodgementLinkFacts :=
+  { representativeApplicationLink := {
+      applicationFacts := {
+        complainantIdentity := 90
+        applicantIdentity := 60
+        applicantRoute := .otherPersonWithMaterialInterest
+        functionaryEvidence := none
+        otherPersonHasMaterialInterestInComplainantWellbeing := True
+        writtenConsentOfComplainant := True
+        childComplainantEvidence := none
+        courtConsidersApplicationInChildBestInterests := False
+        courtConsidersComplainantUnableToProvideRequiredConsent := False }
+      complainantEvidence := section4ChildInCareEvidence }
+    lodgementFacts := {
+      route := .electronically
+      clerkIdentity := 50
+      clerkFacts := none
+      applicationUrgent := False
+      outsideOrdinaryCourtHours := False
+      notAnOrdinaryCourtDay := False
+      submissionConsistentWithAnyCourtDirection := True }
+    jurisdictionFacts := section4JurisdictionFacts
+    applicationIdentity := 100
+    lodgementApplicationIdentity := 100
+    applicationDateYYYYMMDD := 20230414
+    destinationCourtIdentity := 70
+    clerkCourtIdentity := 70
+    electronicAddressCourtIdentity := 70
+    directSubmissionCourtIdentity := 70 }
+
+example : DVASection4RepresentativeApplicationLodgementLinked
+    section4RepresentativeLodgementFixture := by
+  simp [DVASection4RepresentativeApplicationLodgementLinked,
+    DVASection4RepresentativeLodgementDestinationMatchesCourt,
+    DVASection4OnBehalfComplainantDefinitionLinked,
+    DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4RepresentativeLodgementFixture,section4JurisdictionFacts,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
+example : ¬ DVASection4RepresentativeApplicationLodgementLinked
+    { section4RepresentativeLodgementFixture with
+      lodgementApplicationIdentity := 999 } := by
+  simp [DVASection4RepresentativeApplicationLodgementLinked,
+    DVASection4RepresentativeLodgementDestinationMatchesCourt,
+    DVASection4OnBehalfComplainantDefinitionLinked,
+    DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4RepresentativeLodgementFixture,section4JurisdictionFacts,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
+example : ¬ DVASection4RepresentativeApplicationLodgementLinked
+    { section4RepresentativeLodgementFixture with
+      destinationCourtIdentity := 71 } := by
+  simp [DVASection4RepresentativeApplicationLodgementLinked,
+    DVASection4RepresentativeLodgementDestinationMatchesCourt,
+    DVASection4OnBehalfComplainantDefinitionLinked,
+    DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4RepresentativeLodgementFixture,section4JurisdictionFacts,
+    section4ChildInCareEvidence,section4PrimaryComplainant,
+    section4ComplainantRelationship,section4ComplainantDV]
+
+
 /-! Section 4(4) is a separate route: it does not inherit s 4(3)'s written
 consent requirement or its functionary/material-interest applicant limits. -/
 
