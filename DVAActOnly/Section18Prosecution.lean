@@ -236,16 +236,53 @@ private def s18NoAggravators : DVASection18AggravatingFacts :=
     relatedPersonThreatenedWithWeapon := none
     weaponThreatEvidence := none }
 
+private def s18ComplainantEvidence : DVASection1ComplainantEvidence :=
+  .direct {
+    personIdentity := 1
+    respondentIdentity := 2
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence := {
+      complainantIdentity := 1
+      respondentIdentity := 2
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := True
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False }
+    domesticViolenceFacts := {
+      complainantIdentity := 1
+      form := .physicalAbuse
+      evidence := .physicalAbuse {
+        complainantIdentity := 1
+        mechanism := .physicalViolence
+        directedAtComplainant := True
+        substanceClass := none
+        substanceAdministrationWithoutConsent := False } } }
+
 example : DVASection18ProtectedProsecutionQualifies
     { offenceClass := .contraventionOfSection17_1_a
       complainantIdentity := 1
+      complainantEvidence := s18ComplainantEvidence
       offenceAgainstPersonInDomesticRelationship := False
       aggravating := s18NoAggravators } := by
-  simp [DVASection18ProtectedProsecutionQualifies]
+  simp [DVASection18ProtectedProsecutionQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence]
 
 example : ¬ DVASection18ProtectedProsecutionQualifies
     { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
       complainantIdentity := 1
+      complainantEvidence := s18ComplainantEvidence
       offenceAgainstPersonInDomesticRelationship := True
       aggravating := s18NoAggravators } := by
   simp [DVASection18ProtectedProsecutionQualifies,
@@ -266,6 +303,7 @@ example : ¬ DVASection18ProtectedProsecutionQualifies
 example : DVASection18ProtectedProsecutionQualifies
     { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
       complainantIdentity := 1
+      complainantEvidence := s18ComplainantEvidence
       offenceAgainstPersonInDomesticRelationship := True
       aggravating := { s18NoAggravators with
         grievousBodilyHarmInflictedOnComplainant := True } } := by
@@ -287,6 +325,7 @@ example : DVASection18ProtectedProsecutionQualifies
 example : DVASection18ProtectedProsecutionQualifies
     { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
       complainantIdentity := 1
+      complainantEvidence := s18ComplainantEvidence
       offenceAgainstPersonInDomesticRelationship := True
       aggravating := { s18NoAggravators with
         complainantThreatenedWithWeapon := True
@@ -313,6 +352,7 @@ example : DVASection18ProtectedProsecutionQualifies
 example : ¬ DVASection18ProtectedProsecutionQualifies
     { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
       complainantIdentity := 1
+      complainantEvidence := s18ComplainantEvidence
       offenceAgainstPersonInDomesticRelationship := True
       aggravating := { s18NoAggravators with
         complainantThreatenedWithWeapon := True
@@ -350,32 +390,6 @@ example : ¬ DVASection18AuthorisationValid
   simp [DVASection18AuthorisationValid]
 
 
-private def s18ComplainantEvidence : DVASection1ComplainantEvidence :=
-  .direct {
-    personIdentity := 1
-    respondentIdentity := 2
-    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
-    domesticRelationshipEvidence := {
-      complainantIdentity := 1
-      respondentIdentity := 2
-      route := .familyConsanguinityAffinityOrAdoption
-      marriedUnderLawCustomOrReligion := False
-      cohabitedInNatureOfMarriage := False
-      parentOrHadParentalResponsibility := False
-      familyRelatedByConsanguinityAffinityOrAdoption := True
-      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-      closeRelationshipAssessment := none
-      sharedOrFormerlySharedResidence := False }
-    domesticViolenceFacts := {
-      complainantIdentity := 1
-      form := .physicalAbuse
-      evidence := .physicalAbuse {
-        complainantIdentity := 1
-        mechanism := .physicalViolence
-        directedAtComplainant := True
-        substanceClass := none
-        substanceAdministrationWithoutConsent := False } } }
-
 private def s18Section17ProtectedFixture : DVASection18ProtectedProsecutionFacts :=
   { offenceClass := .contraventionOfSection17_1_a
     complainantIdentity := 1
@@ -386,6 +400,7 @@ private def s18Section17ProtectedFixture : DVASection18ProtectedProsecutionFacts
 private def s18WeaponThreatProtectedFixture : DVASection18ProtectedProsecutionFacts :=
   { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
     complainantIdentity := 1
+      complainantEvidence := s18ComplainantEvidence
     offenceAgainstPersonInDomesticRelationship := True
     aggravating := { s18NoAggravators with
       complainantThreatenedWithWeapon := True
@@ -397,6 +412,7 @@ private def s18WeaponThreatProtectedFixture : DVASection18ProtectedProsecutionFa
 example : DVASection18ProtectedProsecutionQualifies
     { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
       complainantIdentity := 1
+      complainantEvidence := s18ComplainantEvidence
       offenceAgainstPersonInDomesticRelationship := True
       aggravating := { s18NoAggravators with
         relatedPersonThreatenedWithWeapon := some {
@@ -429,6 +445,7 @@ example : DVASection18ProtectedProsecutionQualifies
 example : ¬ DVASection18ProtectedProsecutionQualifies
     { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
       complainantIdentity := 1
+      complainantEvidence := s18ComplainantEvidence
       offenceAgainstPersonInDomesticRelationship := True
       aggravating := { s18NoAggravators with
         relatedPersonThreatenedWithWeapon := some {
