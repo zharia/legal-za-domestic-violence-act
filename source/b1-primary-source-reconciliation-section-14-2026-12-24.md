@@ -9,7 +9,7 @@
 
 ## 1. Governing source and version boundary
 
-Section 14 was enacted in the original Domestic Violence Act 116 of 1998, GG 19537, printed p. 18, and commenced with the principal Act on 15 December 1999 under Proclamation R.97, GG 20469.
+Section 14 was enacted in the original Domestic Violence Act 116 of 1998, GG 19537, printed p. 18, and is part of the original Act text; Act 116 s 22 requires proclamation commencement, but the date is not established by permitted text.
 
 The provision-level map for the repository's five identified amending Acts (55/2003, 31/2008, 1/2011, 14/2021 and 15/2023) identifies no amendment operation targeting s 14. Act 14/2021's DVA amendment map moves from s 13 to s 15 without amending s 14. The bounded version interval is therefore recorded as 15 December 1999 to the current review date, subject to the remaining Act-wide source-currency audit. This is not a universal assertion that no unexamined source could affect s 14.
 
@@ -49,6 +49,6 @@ Existing regressions include a positive party-to-proceedings case and negative c
 ## 5. Primary authorities
 
 - Original Act 116 of 1998, GG 19537, 2 December 1998, printed p. 18: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
-- Proclamation R.97, GG 20469, 13 September 1999 (principal Act commencement).
+
 - Amendment-lineage record: `section-14-version-continuity-audit.md`.
 - Retained-text collation: `sections-10-to-14-retained-text-collation.md`.
