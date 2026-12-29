@@ -3935,3 +3935,8 @@ The s 1 maintenance beneficiary evidence now has same-beneficiary identity conti
 ## A5 — emergency monetary relief — ACCEPTED (29 December 2026)
 
 Maintenance beneficiary identity now matches the identity of the protected-person evidence. Section 7(4) financial-needs consideration is bound to the same complainant and respondent in the order. Exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed. Sources: `source/dva-section1-emergency-monetary-relief-2026-12-28.md`; `source/dva-section7-4-emergency-monetary-relief-2026-12-28.md`.
+
+
+## A5 — related-person definition consumer audit — ACCEPTED (29 December 2026)
+
+Related-person evidence is identity-bound across harassment, related person abuse, sexual harassment, ss 7(5), 8(5), 9(1) and 18(1). Distinct statutory targets remain distinct; no shared-residence condition is added to the related-person definition. Exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed. Source: `source/dva-section1-related-person-act-only-consumer-audit-2026-12-29.md`.
