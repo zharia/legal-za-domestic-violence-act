@@ -2477,3 +2477,8 @@ The subsequent code commit `3c238b7c5683aecd03507fc1cad9baa217d15dec` only renam
 ## Court definition A5 bounded closure — 29 December 2026
 
 Reconciled the current Act-only code search with the prior s 1 court closure note. The version-aware definition preserves original Act 116/1998, Act 31/2008 and Act 14/2021 text states; the current predicate selects the district magistrates' court formulation. The identified operative court uses in the 3 April 2024 comparison snapshot are linked across ss 4, 4A, 5, 5A, 5B, 5C, 6–13 and 15. Helper modules are grouped by operative provision; s 17 composes the s 11 publication-direction court facts and is not a new literal s 17 court use. Full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800) passed. Later authoritative-current-consolidation verification remains open under A1/B1. Source: `source/section-1-court-definition-consumer-closure-2026-12-25.md`.
+
+
+## Protection-order definition formalisation — 29 December 2026
+
+Added `DVAActOnly/ProtectionOrder.lean` with context-sensitive s 1 semantics: an interim s 5 order qualifies generally but not in s 6 context; a final s 6 order qualifies in s 6 context. Integrated it into s 8(1) warrant authorisation and s 6(5) final-order service. Both routes bind the definition facts to the same order identity. The prior implementation in `DomesticViolence/ProtectionOrders.lean` is legacy mixed-scope and is no longer counted as the Act-only link. Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`. Exact-head CI [52417886500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52417886500) has passed Lean build; executable inventory is running, so acceptance remains pending.
