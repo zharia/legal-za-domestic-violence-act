@@ -222,7 +222,8 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryEvidence := .personWithDisability
           { impairment := .physical
             severity := .moderate
-            limitationOfFunctionOrDailyActivities := True }
+            limitationOfFunctionOrDailyActivities := True
+            impairmentCausesLimitationOfFunctionOrDailyActivities := True }
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := False
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -309,7 +310,8 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryEvidence := .personWithDisability
           { impairment := .mental
             severity := .moderate
-            limitationOfFunctionOrDailyActivities := False }
+            limitationOfFunctionOrDailyActivities := False
+            impairmentCausesLimitationOfFunctionOrDailyActivities := True }
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
