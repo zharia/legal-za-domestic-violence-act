@@ -371,6 +371,41 @@ def DVASection17PenaltyForTextVersion
   | .act14Of2021Section22 | .act15Of2023Section19 =>
       DVASection17AmendedPenaltyFor paragraph history
 
+/-!
+The unnumbered s 17(1) phrase "is guilty of an offence and liable on
+conviction" is a connector between the four offence routes and the
+version/paragraph/conviction-history penalty selection. It is not a fifth
+offence paragraph or an independent penalty class.
+-/
+
+structure DVASection17Subsection1LiabilityFacts where
+  textVersion : DVASection17TextVersion
+  offenceFacts : DVASection17Subsection1Facts
+  convictionHistory : DVASection17ConvictionHistory
+  convictionEstablished : Prop
+
+def DVASection17Subsection1LiabilityApplies
+    (f : DVASection17Subsection1LiabilityFacts) : Prop :=
+  DVASection17Subsection1OffenceCommitted f.textVersion f.offenceFacts ∧
+    f.convictionEstablished
+
+def DVASection17Subsection1ApplicablePenalty
+    (f : DVASection17Subsection1LiabilityFacts) : DVASection17PenaltyText :=
+  DVASection17PenaltyForTextVersion f.textVersion
+    f.offenceFacts.paragraph f.convictionHistory
+
+theorem dva_s17_1_unnumbered_connector_requires_offence_and_conviction
+    (f : DVASection17Subsection1LiabilityFacts)
+    (h : DVASection17Subsection1LiabilityApplies f) :
+    DVASection17Subsection1OffenceCommitted f.textVersion f.offenceFacts ∧
+      f.convictionEstablished := h
+
+theorem dva_s17_1_unnumbered_connector_selects_penalty_for_same_paragraph
+    (f : DVASection17Subsection1LiabilityFacts) :
+    DVASection17Subsection1ApplicablePenalty f =
+      DVASection17PenaltyForTextVersion f.textVersion
+        f.offenceFacts.paragraph f.convictionHistory := rfl
+
 theorem dva_s17_act15_changes_paragraph_d_text_not_penalty_band
     (paragraph : DVASection17Subsection1Paragraph)
     (history : DVASection17ConvictionHistory) :
