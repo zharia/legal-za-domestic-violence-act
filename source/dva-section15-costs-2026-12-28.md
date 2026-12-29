@@ -1,7 +1,7 @@
 # DVA section 15 — orders as to costs of service and directions
 
 **Date:** 28 December 2026  
-**Provision:** DVA s 15(1)–(2), substituted by Domestic Violence Amendment Act 14 of 2021, s 20; effective 14 April 2023  
+**Provision:** DVA s 15(1)–(2), substituted by Domestic Violence Amendment Act 14 of 2021, s 20; commencement interval unresolved under the permitted-source boundary  
 **Primary wording:** `source/domestic-violence-act-116-of-1998.md`, section 15. Exact amendment collation: `source/section-15-exact-gazette-collation.md`.
 
 ## Versioned statutory structure
@@ -16,7 +16,7 @@ The s 5B(7) reference in paragraph (d) is preserved literally. No correction or 
 
 Updated `DVAActOnly/Section15Costs.lean` and its core projections.
 
-The discretionary-costs predicate is versioned: the original text requires the stated conduct satisfaction; from 14 April 2023 the relevant-conduct consideration is also required. The mandatory-costs predicate is active only from that date and only when a final protection order is issued under s 6. It requires a costs order against the respondent, identity continuity and all four enumerated categories. It is independent of the discretionary s 15(1) conduct finding.
+The discretionary-costs predicate is versioned: the original text requires the stated conduct satisfaction; the substituted text additionally requires regard to relevant party conduct. The mandatory-costs predicate is associated with the substituted text and only when a final protection order is issued under s 6. The substituted text's commencement interval is not assigned because Act 14 of 2021 s 28(1) depends on a proclamation excluded by the binding source mandate. It requires a costs order against the respondent, identity continuity and all four enumerated categories. It is independent of the discretionary s 15(1) conduct finding.
 
 ## Scope boundary
 
