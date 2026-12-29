@@ -14,11 +14,13 @@ The shared-residence special rule is not a substitute for the general service du
 
 The existing `DVASection13SharedResidencePersonalServiceCompliant` predicate checked the paragraph (b) hand/personal-service and correct-party requirements, while `DVASection13AffectedRecipientCompliant` checked paragraph (a)'s immediate service, prescribed manner, listed actor qualification and actual served-person identity. They were separate predicates and did not themselves prove that both requirements applied to the same service event, actor and affected person.
 
-The new `DVAActOnly/Section13SharedResidenceEndToEnd.lean` composes both duties in `DVASection13SharedResidenceEndToEndCompliant`. It binds:
+The new `DVAActOnly/Section13SharedResidenceEndToEnd.lean` composes both duties in `DVASection13SharedResidenceEndToEndCompliant`, and composes the existing `DVASection13SharedResidenceDefinitionLinked` proof so the shared place itself is a DVA-defined residence linked to the same parties. It binds:
 - the same service actor identity and actor route across paragraphs (a) and (b);
 - the ordinary service's person-affected identity to the paragraph (b) selected recipient;
 - the actual served identity to the person affected by the document;
-- the document-group-specific respondent or complainant recipient; and
+- the document-group-specific respondent or complainant recipient;
+- the DVA-defined shared residence and the same complainant/respondent relationship; and
+- the ordinary service location as that residence; and
 - immediate service, prescribed manner, hand service and personal service.
 
 The module is imported by `DomesticViolenceActCore.lean`.
@@ -34,7 +36,7 @@ These tests ensure the special shared-residence route cannot pass while the ordi
 
 ## Scope limits
 
-The prescribed service manner remains an opaque DVA cross-reference. No regulation, external procedural rule or external actor qualification is imported. The service event's location is carried by paragraph (a)'s ordinary service facts; paragraph (b)'s additional hand/personal-service requirement is represented separately and joined to the same affected recipient and actor.
+The prescribed service manner remains an opaque DVA cross-reference. No regulation, external procedural rule or external actor qualification is imported. The service event's location is required to be the residence under paragraph (a), and the same place is qualified under the DVA section 1 residence definition and linked to the same parties. Paragraph (b)'s additional hand/personal-service requirement is joined to the same affected recipient and actor.
 
 ## Acceptance
 
