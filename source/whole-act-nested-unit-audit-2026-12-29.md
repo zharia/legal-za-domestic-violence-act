@@ -333,3 +333,12 @@ The active s 22 commencement model now represents the fixed date as `Option Nat`
 The active DVA-only build now has a recipient-definition link for s 2A(2)(a)(ii), s 2B(1) and s 2B(2)(c) in `DVAActOnly/Section2BRecipientDefinitionLink.lean`, imported by `DomesticViolenceActCore.lean`. The model preserves the exact statutory distinction between an initial report to the SAPS institution under s 2B(1) and a prescribed submission to an individual SAPS member under s 2B(2)(c); the s 2A route also requires an individual social worker or SAPS member. Report/procedure identities are bound and the two s 2B recipients are not forced to be the same person. Positive and negative qualification regressions are included. Source: `source/dva-section2a-2b-recipient-definition-links-2026-12-29.md`.
 
 **Acceptance status:** pending exact-head full CI. The legacy recipient link is not counted as DVA-only acceptance.
+
+
+## 31. Stage 1 continuation — section 22 commencement gateway semantic acceptance (29 December 2026)
+
+The active `DVAActOnly.ClosingProvisions` module provides the section 22 short-title and commencement model. The commencement predicate requires all three relevant facts: a date fixed by the President by proclamation, publication in the Gazette, and an identified date. The optional date projection returns no value if either gateway condition fails. Positive parameterised and negative missing-date/absent-proclamation/absent-publication regressions are present. No actual proclamation date is imported.
+
+The earlier source note's Department of Justice consolidation and general amendment-history references are now explicitly excluded; the permitted source basis is the enacted Act 116 of 1998, GG 19537, sections 21–22. Source path mapping is already included in the 720/720 locator acceptance; exact source locator and bidirectional source-to-Lean reconciliation remain Stage 1/A1 work.
+
+**Bounded semantic/model acceptance:** exact-head full CI [52554837491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52554837491) passed at `91cb448ef8d72dd81c89c3aed57950eca39adf77`; the subsequent exact-head full CI [52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989) also passed with the active module in the inventory. Section 22's semantic/model increment is accepted; source/version traceability and independent review remain open. Stage 1 remains open.

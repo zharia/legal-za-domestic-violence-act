@@ -66,7 +66,7 @@ The following is the aggregate disposition at the report checkpoint. “Substant
 | s 19A — parliamentary reporting | Deadlines, reporting authority, failure reports, continuing reports and late-submission validity modelled | Source/effective-date reconciliation |
 | s 20 — amendment of other laws | Current s 20 and four literal Schedule amendment instructions have source-unit treatment | Explicit operative-effect and traceability acceptance |
 | s 21 — transitional provisions | Historical source/transitional work exists, including correction of an unsupported pending-at-commencement prerequisite | Complete current Act-only semantic disposition and source/version closure |
-| s 22 — short title and commencement | Structural inventory and amendment chronology exist | Explicit semantic and source-to-Lean traceability confirmation; no proclamation-derived dates |
+| s 22 — short title and commencement | Exact short title, presidential-proclamation gateway, Gazette-publication gateway, date-presence condition and guarded optional date projection are formalised in `DVAActOnly.ClosingProvisions`; positive/negative regressions passed exact-head CI [52554837491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52554837491) | Exact source locator/reverse traceability, effective-date evidence (no date assigned), and independent legal review remain open |
 | Schedule | Four literal amendment instructions represented; external Act content not imported | Final source-unit and s 20 reconciliation |
 
 ### 2.2 Known interpretation/source holds
@@ -254,3 +254,10 @@ The s 12 nested-unit pass has advanced beyond module routing. The two party-base
 - s 12(1) conclusion and s 12(3): explicit proof projections and positive/negative nationwide-enforceability tests in `DVAActOnly/Section12Jurisdiction.lean`.
 
 Source and mapping record: `source/dva-section12-complainant-territorial-connection-2026-12-29.md`. This is bounded semantic acceptance of the s 12 units, not whole Stage 1 acceptance. The substituted s 12 effective interval remains unresolved because the permitted amending-Act text requires a proclamation outside the source boundary. Final reverse traceability and independent legal review remain open.
+
+
+## 12. Stage 1 execution update — section 22 semantic/model acceptance and source-boundary correction (29 December 2026)
+
+Section 22's active DVA-only model is accepted at the bounded semantic/model level. `DVAActOnly.ClosingProvisions` requires the presidential proclamation, Gazette publication and a recorded date; the date projection is guarded and returns no date when either statutory gateway is absent. Positive parameterised and negative boundary regressions passed exact-head full CI [52554837491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52554837491) at `91cb448ef8d72dd81c89c3aed57950eca39adf77`; later full CI [52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989) also passed with the module in the active inventory.
+
+The section 21–22 source note has been corrected to exclude the Department of Justice consolidation and general amendment-history page as proof sources. The active model is grounded only in the enacted DVA text (Act 116 of 1998, GG 19537, ss 21–22). No proclamation date is imported. Exact source locator/reverse traceability and independent legal review remain open. This closes only the bounded s 22 semantic/model increment; Stage 1 remains open.
