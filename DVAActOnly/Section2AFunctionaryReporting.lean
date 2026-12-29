@@ -1,4 +1,5 @@
 import DVAActOnly.Functionary
+import DVAActOnly.Section18BDirectives
 
 namespace DomesticViolenceAct
 
@@ -238,6 +239,32 @@ theorem dva_s2a_compliance_requires_report_and_risk_assessment
     (hCompliant : DVASection2ACompliant f) :
     f.reportCompletedWithoutDelay ∧ f.riskAssessmentConducted :=
   hCompliant hTrigger
+
+/-- Section 2A(2)(b)'s risk assessment is expressly cross-referred to
+section 18B. The Act-only composition therefore keeps the functionary's
+assessment duty distinct from the section 18B(2)(h) requirement that the
+directives provide for the manner of risk assessment used to determine
+further services. Directive content itself remains an opaque input. -/
+theorem dva_s2a_risk_assessment_uses_s18b_manner_topic
+    (reportingFacts : DVASection2AFunctionaryReportingFacts)
+    (hTrigger : DVASection2AReportingTrigger reportingFacts)
+    (hReporting : DVASection2ACompliant reportingFacts)
+    (directiveFacts : DVASection18BDirectiveContentFacts)
+    (hDirectives : DVASection18BSubsection2Compliant directiveFacts) :
+    reportingFacts.riskAssessmentConducted ∧
+      directiveFacts.requiredTopicProvided
+        .riskAssessmentMannerForFurtherServices := by
+  exact ⟨(hReporting hTrigger).2,
+    hDirectives .riskAssessmentMannerForFurtherServices⟩
+
+theorem dva_s18b_2_fails_without_risk_assessment_manner_topic
+    (directiveFacts : DVASection18BDirectiveContentFacts)
+    (hMissing :
+      ¬ directiveFacts.requiredTopicProvided
+        .riskAssessmentMannerForFurtherServices) :
+    ¬ DVASection18BSubsection2Compliant directiveFacts := by
+  intro hCompliant
+  exact hMissing (hCompliant .riskAssessmentMannerForFurtherServices)
 
 theorem dva_s2a_services_or_referral_are_not_mandatory_compliance_elements
     (f : DVASection2AFunctionaryReportingFacts)
