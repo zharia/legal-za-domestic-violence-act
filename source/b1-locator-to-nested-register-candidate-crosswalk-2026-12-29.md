@@ -1,6 +1,6 @@
 # B1 source-register reconciliation crosswalk — 29 December 2026
 
-**Status:** structural reconciliation complete; 329/720 mappings have bounded primary-source path acceptance; remaining 391 mappings are candidates; **not Stage 1 legal/source acceptance**.  
+**Status:** structural reconciliation complete; 394/720 mappings have bounded primary-source path acceptance; remaining 326 mappings are candidates; **not Stage 1 legal/source acceptance**.  
 **Branch:** `main` only.  
 **Inputs:** the 720-row locator ledger, 693-row nested register and separate 27-row Preamble/Schedule register, all read from `main`.
 
@@ -30,8 +30,8 @@ A one-to-one destination constraint is enforced separately within each register.
 | Unmatched locator rows | 0 |
 | Destination collisions | 0 |
 | Proposed canonical statutory IDs | 720 |
-| Primary-source path accepted | 329 |
-| Awaiting primary-source path verification | 391 |
+| Primary-source path accepted | 394 |
+| Awaiting primary-source path verification | 326 |
 | Canonical-ID collisions | 0 |
 
 ## Proposed canonical statutory identifier scheme
@@ -1152,6 +1152,89 @@ The B1 source note records 42 labelled units in s 6 and 19 labelled units in s 6
 | `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1465:(j)` | s 6A(3)(j) | `DVA:s6a(3)(j)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
 
 This accepts source-path identity and enacted version operations only. It does not accept the B2 semantic model, Lean proof/test coverage, reverse traceability or independent legal review. Commencement remains unresolved under Act 14/2021 s 28(1), including s 6A; no status of commencement or operational deployment is inferred. Stage 1 remains open.
+
+## Additional primary-source path acceptance — sections 7, 9 and 14–16 (65 units)
+
+**Accepted source-path tranche: 65 / 720 crosswalk mappings.** Together with the previously accepted 329 mappings, **394 of 720** mappings now have bounded primary-source path acceptance.
+
+The 65 statutory paths and canonical IDs below are accepted against the following enacted sources:
+- s 7: original heading and retained s 7(3), (4) and (6) against Act 116/1998, GG 19537, printed folio 10; the amended s 7 units against Act 14/2021 s 13, GG 45824, printed folios 44–48;
+- s 9: whole-section substitution by Act 14/2021 s 15, GG 45824, printed folios 50–52;
+- s 14: original Act 116/1998, GG 19537, printed folio 18 (no amendment to s 14 is identified in the bounded five-amending-Act corpus);
+- s 15: whole-section substitution by Act 14/2021 s 20, GG 45824, printed folio 54; and
+- s 16: whole-section substitution by Act 14/2021 s 21, GG 45824, printed folio 54.
+
+The detailed source/hierarchy records are source/b1-primary-source-reconciliation-section-7-2026-12-24.md, source/b1-primary-source-reconciliation-section-9-2026-12-24.md, source/b1-primary-source-reconciliation-section-14-2026-12-24.md, source/b1-primary-source-reconciliation-section-15-2026-12-24.md and source/b1-primary-source-reconciliation-section-16-2026-12-24.md. Existing Gazette collations/page checks are reused; no fresh page-image inspection is claimed.
+
+| Source snapshot ID | Accepted statutory path | Accepted canonical ID | Exact permitted source locator |
+|---|---|---|---|
+| `DVA:7-court-s-powers-in-respect-of-protection-order:whole` | s 7 | `DVA:s7` | Act 116/1998, GG 19537, printed folio 10 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1472:(1)` | s 7(1) | `DVA:s7(1)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1475:(a)` | s 7(1)(a) | `DVA:s7(1)(a)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1477:(b)` | s 7(1)(b) | `DVA:s7(1)(b)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1479:(c)` | s 7(1)(c) | `DVA:s7(1)(c)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1483:(d)` | s 7(1)(d) | `DVA:s7(1)(d)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1485:(e)` | s 7(1)(e) | `DVA:s7(1)(e)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1487:(f)` | s 7(1)(f) | `DVA:s7(1)(f)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1489:(g)` | s 7(1)(g) | `DVA:s7(1)(g)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1493:(gA)` | s 7(1)(gA) | `DVA:s7(1)(ga)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1496:(h)` | s 7(1)(h) | `DVA:s7(1)(h)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1499:(2)` | s 7(2) | `DVA:s7(2)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1502:(a)` | s 7(2)(a) | `DVA:s7(2)(a)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1504:(i)` | s 7(2)(a)(i) | `DVA:s7(2)(a)(i)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1507:(ii)` | s 7(2)(a)(ii) | `DVA:s7(2)(a)(ii)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1510:(b)` | s 7(2)(b) | `DVA:s7(2)(b)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1515:(3)` | s 7(3) | `DVA:s7(3)` | Act 116/1998, GG 19537, printed folio 10 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1519:(4)` | s 7(4) | `DVA:s7(4)` | Act 116/1998, GG 19537, printed folio 10 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1523:(4A)` | s 7(4A) | `DVA:s7:(4a)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1524:(a)` | s 7(4A)(a) | `DVA:s7:(4a)(a)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1532:(b)` | s 7(4A)(b) | `DVA:s7:(4a)(b)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1538:(c)` | s 7(4A)(c) | `DVA:s7:(4a)(c)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1541:(d)` | s 7(4A)(d) | `DVA:s7:(4a)(d)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1548:(e)` | s 7(4A)(e) | `DVA:s7:(4a)(e)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1554:(5)` | s 7(5) | `DVA:s7(5)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1555:(a)` | s 7(5)(a) | `DVA:s7(5)(a)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1560:(b)` | s 7(5)(b) | `DVA:s7(5)(b)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1565:(c)` | s 7(5)(c) | `DVA:s7(5)(c)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1570:(6)` | s 7(6) | `DVA:s7(6)` | Act 116/1998, GG 19537, printed folio 10 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1572:(a)` | s 7(6)(a) | `DVA:s7(6)(a)` | Act 116/1998, GG 19537, printed folio 10 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1574:(b)` | s 7(6)(b) | `DVA:s7(6)(b)` | Act 116/1998, GG 19537, printed folio 10 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1576:(7)` | s 7(7) | `DVA:s7(7)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1577:(a)` | s 7(7)(a) | `DVA:s7(7)(a)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1579:(i)` | s 7(7)(a)(i) | `DVA:s7(7)(a)(i)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1581:(ii)` | s 7(7)(a)(ii) | `DVA:s7(7)(a)(ii)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:L1586:(b)` | s 7(7)(b) | `DVA:s7(7)(b)` | Act 14/2021 s 13, GG 45824, printed folios 44–48 |
+| `DVA:9-seizure-of-weapons:whole` | s 9 | `DVA:s9` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1669:(1)` | s 9(1) | `DVA:s9(1)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1675:(a)` | s 9(1)(a) | `DVA:s9(1)(a)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1679:(b)` | s 9(1)(b) | `DVA:s9(1)(b)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1682:(i)` | s 9(1)(b)(i) | `DVA:s9(1)(b)(i)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1684:(ii)` | s 9(1)(b)(ii) | `DVA:s9(1)(b)(ii)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1686:(iii)` | s 9(1)(b)(iii) | `DVA:s9(1)(b)(iii)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1688:(2)` | s 9(2) | `DVA:s9(2)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1695:(3)` | s 9(3) | `DVA:s9(3)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1698:(a)` | s 9(3)(a) | `DVA:s9(3)(a)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1701:(b)` | s 9(3)(b) | `DVA:s9(3)(b)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1707:(i)` | s 9(3)(b)(i) | `DVA:s9(3)(b)(i)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1710:(ii)` | s 9(3)(b)(ii) | `DVA:s9(3)(b)(ii)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1713:(iii)` | s 9(3)(b)(iii) | `DVA:s9(3)(b)(iii)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1717:(4)` | s 9(4) | `DVA:s9(4)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1718:(a)` | s 9(4)(a) | `DVA:s9(4)(a)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1723:(b)` | s 9(4)(b) | `DVA:s9(4)(b)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1726:(i)` | s 9(4)(b)(i) | `DVA:s9(4)(b)(i)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1729:(ii)` | s 9(4)(b)(ii) | `DVA:s9(4)(b)(ii)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:9-seizure-of-weapons:L1732:(iii)` | s 9(4)(b)(iii) | `DVA:s9(4)(b)(iii)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
+| `DVA:14-legal-representation:whole` | s 14 | `DVA:s14` | Act 116/1998, GG 19537, printed folio 18 |
+| `DVA:15-orders-as-to-costs-of-service-and-directions:whole` | s 15 | `DVA:s15` | Act 14/2021 s 20, GG 45824, printed folio 54 |
+| `DVA:15-orders-as-to-costs-of-service-and-directions:L1854:(1)` | s 15(1) | `DVA:s15(1)` | Act 14/2021 s 20, GG 45824, printed folio 54 |
+| `DVA:15-orders-as-to-costs-of-service-and-directions:L1858:(2)` | s 15(2) | `DVA:s15(2)` | Act 14/2021 s 20, GG 45824, printed folio 54 |
+| `DVA:15-orders-as-to-costs-of-service-and-directions:L1861:(a)` | s 15(2)(a) | `DVA:s15(2)(a)` | Act 14/2021 s 20, GG 45824, printed folio 54 |
+| `DVA:15-orders-as-to-costs-of-service-and-directions:L1863:(b)` | s 15(2)(b) | `DVA:s15(2)(b)` | Act 14/2021 s 20, GG 45824, printed folio 54 |
+| `DVA:15-orders-as-to-costs-of-service-and-directions:L1865:(c)` | s 15(2)(c) | `DVA:s15(2)(c)` | Act 14/2021 s 20, GG 45824, printed folio 54 |
+| `DVA:15-orders-as-to-costs-of-service-and-directions:L1867:(d)` | s 15(2)(d) | `DVA:s15(2)(d)` | Act 14/2021 s 20, GG 45824, printed folio 54 |
+| `DVA:16-appeal-and-review:whole` | s 16 | `DVA:s16` | Act 14/2021 s 21, GG 45824, printed folio 54 |
+
+This accepts source-path identity and version operations only. It does not accept B2 semantics, Lean proof/test coverage, reverse traceability or independent legal review. Commencement remains unresolved where Act 116 s 22 or Act 14 s 28(1) requires an excluded proclamation. Stage 1 remains open.
 
 ## Nested-register parent-reference integrity
 
