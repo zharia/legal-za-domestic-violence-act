@@ -3945,3 +3945,8 @@ Related-person evidence is identity-bound across harassment, related person abus
 ## A5 — respondent definition: section 4(2)(b) consumer (29 December 2026)
 
 The s 4(2)(b) criminal-complaint information duty now binds its respondent to the DVA section 1 respondent definition and same complainant/respondent identities. Conditional offence trigger remains distinct; the recipient may be the complainant or s 4(3) applicant. Exact-head full CI pending. Source: `source/dva-section4-2-respondent-criminal-complaint-link-2026-12-29.md`.
+
+
+### Section 4(2) respondent-link child-in-care refinement — 29 December 2026
+
+Respondent domestic-relationship evidence is now tied to the primary complainant identity, not forced onto the child-in-care identity. The actual complainant remains separately identified; the section 4(2) bridge checks both against the same DVA complainant evidence. Exact-head CI pending (run 52422532397).
