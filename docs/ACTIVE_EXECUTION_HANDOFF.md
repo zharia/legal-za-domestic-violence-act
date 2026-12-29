@@ -2625,3 +2625,8 @@ Next source-first target: jurisdiction-party identity, then preserve and audit t
 The audit found that s 4's prior s 12 join checked jurisdiction, date and destination court but not which party's territorial connection supported jurisdiction. Added `DVASection4JurisdictionBasisPersonMatches`; the direct route now has an identity-bound jurisdiction wrapper, and the s 4(3) representative lodgement route carries a selected basis and connecting-person identity. Complainant connections bind to the same DVA complainant, respondent connections to the same primary respondent; cause-of-action location remains independent. Source: `source/dva-section4-s12-jurisdiction-party-identity-link-2026-12-29.md`. Exact-head CI pending.
 
 Next: complete all party-basis regressions, verify the new representative capture/submission path and then continue s 4(4)/s 4(5) boundary review.
+
+
+### Accepted representative affidavit continuity
+
+Run [52430573080](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430573080) passed exact-head full CI at `7f0d9cf04220413c68688e93ed6625182771618f`. The representative s 4(7)(b) submission affidavit inventory now equals the same application's s 4(7)(a) captured supporting-affidavit inventory; a missing-affidavit regression rejects omission. Accepted.
