@@ -82,20 +82,17 @@ theorem dva_s5b1b5_host_clue_binds_candidate_provider_and_service
     (f : DVASection5BHostDisclosureParticularsLinkFacts)
     (h : DVASection5BHostDisclosureParticularsLinked f)
     (clue : DVASection5BTypedHostingOrDisclosureProviderClue)
-    (hostFacts : DVASection5BHostFacts)
     (hClue : clue ∈ f.typedClues)
     (hUse : clue.use = .usedToHostCommunication) :
-    hostFacts.hostingProviderIdentity = clue.providerFacts.providerIdentity ∧
-      hostFacts.hostingServiceIdentity =
-        clue.providerFacts.serviceFacts.serviceIdentity := by
-  have hTyped :=
-    h.2.2.2 clue hClue
-  simp [DVASection5BTypedHostingOrDisclosureProviderClueQualifies,hUse] at hTyped
-  rcases hTyped.2.2.2 with ⟨host, hSome, hHost⟩
-  have hHost' : hostFacts = host := by
-    simpa [hSome] using hSome.symm
-  subst hostFacts
-  exact ⟨hHost.2.1,hHost.2.2.1⟩
+    ∃ hostFacts, clue.hostFacts = some hostFacts ∧
+      DVASection5BHostQualifies
+        f.directionGateway.communicationFacts.communicationIdentity
+        clue.providerFacts.providerIdentity
+        clue.providerFacts.serviceFacts.serviceIdentity
+        hostFacts := by
+  have hTyped := h.2.2.2 clue hClue
+  rw [hUse] at hTyped
+  exact hTyped.2.2.2
 
 /-- Typed s 5B(3)(b)(ii)(cc) evidence for the served provider's own service.
 An absent host/disclosure record is paired with the corresponding provider
@@ -128,6 +125,9 @@ def DVASection5BProviderServiceUseStatusLinked
     f.applicationFacts.serviceUsedToHostCommunication) ∧
   (f.disclosureFacts.isSome = true ↔
     f.applicationFacts.serviceUsedToDiscloseCommunication) ∧
+  f.applicationFacts.providesServiceToComplainant ∧
+  f.applicationFacts.providesServiceToRespondent ∧
+  f.applicationFacts.requestedInformationAvailableInRecords ∧
   (match f.hostFacts with
     | some hostFacts =>
         ¬ f.providerAssertsServiceNotUsedToHost ∧
@@ -150,35 +150,21 @@ def DVASection5BProviderServiceUseStatusLinked
 theorem dva_s5b3_cc_cancellation_ground_is_host_or_disclosure_nonuse
     (f : DVASection5BProviderServiceUseStatusFacts)
     (h : DVASection5BProviderServiceUseStatusLinked f) :
-    f.hostFacts.isNone ∨ f.disclosureFacts.isNone := by
-  rcases h with ⟨hApplication, _, _, _, _, _, _, _, _, _, _⟩
+    ¬ f.applicationFacts.serviceUsedToHostCommunication ∨
+      ¬ f.applicationFacts.serviceUsedToDiscloseCommunication := by
+  rcases h with
+    ⟨hApplication, hCancellation, _, _, _, _, _, _, _, hOtherGrounds, _, _⟩
   have hGround :=
     dva_s5b_cancellation_application_requires_enacted_ground
-      f.applicationFacts hApplication rfl
+      f.applicationFacts hApplication hCancellation
   rcases hGround with hOther | hOther | hHost | hDisclose
-  · exact False.elim (hOther (by
-      rcases h with ⟨_,_,_,_,_,_,_,_,_,hHostFacts,_⟩
-      cases f.hostFacts <;> simp_all))
-  · exact False.elim (hOther (by
-      rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hDisclosureFacts⟩
-      cases f.disclosureFacts <;> simp_all))
-  · exact Or.inl (by
-      rcases h with ⟨_,_,_,_,_,_,_,_,_,hHostFacts,_⟩
-      cases f.hostFacts with
-      | none => rfl
-      | some hostFacts =>
-          have hNonUse := hHost
-          exact False.elim (hNonUse (by
-            rcases hHostFacts with ⟨hNotAsserted,_⟩
-            exact hNotAsserted)))
-  · exact Or.inr (by
-      rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hDisclosureFacts⟩
-      cases f.disclosureFacts with
-      | none => rfl
-      | some disclosureFacts =>
-          exact False.elim (hDisclose (by
-            rcases hDisclosureFacts with ⟨hNotAsserted,_,_,_⟩
-            exact hNotAsserted)))
+  · rcases hOtherGrounds with ⟨hComplainant, hRespondent, _⟩
+    rcases hOther with hNotComplainant | hNotRespondent
+    · exact False.elim (hNotComplainant hComplainant)
+    · exact False.elim (hNotRespondent hRespondent)
+  · exact False.elim (hOther hOtherGrounds.2.2)
+  · exact Or.inl hHost
+  · exact Or.inr hDisclose
 
 private def s5bHostDisclosureComplainantEvidence :
     DVASection1ComplainantEvidence :=
@@ -297,6 +283,7 @@ example : DVASection5BHostDisclosureParticularsLinked
       textualClues := [{ use := .usedToHostCommunication, information := "host-provider clue" }]
       typedClues := [s5bHostClueFixture] } := by
   simp [DVASection5BHostDisclosureParticularsLinked,
+    DVASection5BDirectionGatewayQualifies,
     DVASection5BTypedHostingOrDisclosureProviderClueQualifies,
     s5bHostDisclosureGatewayFixture,s5bHostDisclosureGatewayFacts,
     s5bHostDisclosureComplainantEvidence,s5bHostDisclosureCommunicationFacts,
@@ -423,7 +410,7 @@ example : DVASection5BProviderServiceUseStatusLinked
   simp [DVASection5BProviderServiceUseStatusLinked,
     s5bCancellationUseFacts,s5bCancellationGatewayFixture,
     s5bCancellationApplicationFacts,s5bCancellationProviderFixture,
-    s5bCancellationHostFacts,s5bHostDisclosureGatewayFacts,
+    s5bCancellationHostFacts,s5bHostDisclosureHostFacts,s5bHostDisclosureGatewayFacts,
     s5bHostDisclosureComplainantEvidence,s5bHostDisclosureCommunicationFacts,
     s5bHostDisclosureProviderFacts,DVASection5BProviderApplicationQualifies,
     DVASection5BDirectionGatewayQualifies,
