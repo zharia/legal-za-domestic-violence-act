@@ -21,4 +21,4 @@ No sexual-offence element, threshold, classification rule or other provision fro
 
 ## Verification
 
-Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`, commit `7a87b41c451bd46ed56dafbe9c879ed34a9b77f6`. Exact-head full CI [52413037723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413037723) is queued. This increment is not yet accepted.
+Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`, commit `7a87b41c451bd46ed56dafbe9c879ed34a9b77f6`. Exact-head full CI [52413037723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413037723) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at code head `7a87b41c451bd46ed56dafbe9c879ed34a9b77f6`. Accepted.
