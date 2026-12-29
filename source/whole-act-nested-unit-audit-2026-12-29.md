@@ -251,3 +251,17 @@ The canonical source unit `DVA:s12(1)(a)` is the complainant's permanent/tempora
 The bridge deliberately applies only when the selected s 12 connection is one of the five complainant connections. It does not impose complainant qualification on the separate respondent connections or cause-of-action route. The text-version parameter is retained; no commencement date is inferred from excluded proclamation material.
 
 **Acceptance status:** accepted at exact code head `7fb8e186975aff7360906b8a77387008627a131d`; full CI [52548170329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548170329) passed all gates, including executable model inventory. This is one nested-unit semantic increment, not closure of all s 12 units or Stage 1. Reverse traceability and independent review remain open.
+
+
+## 20. Stage 1 continuation — s 12(1)(b) respondent-definition consumer (29 December 2026)
+
+The s 12(1)(b) respondent territorial-connection unit now has a dedicated DVA-only source-to-Lean bridge in `DVAActOnly/Section12RespondentLink.lean`, integrated by `DomesticViolenceActCore.lean`. It composes the DVA s 1 respondent/complainant definition link, binds the same respondent identity, retains the original single respondent-residence route versus the substituted permanent/temporary residence, study, business and employment alternatives, and requires the selected connection to match the court area.
+
+- source unit: `DVA:s12(1)(b)`;
+- permitted source: Act 14/2021 s 18, GG 45824, printed p. 54;
+- active predicate: `DVASection12RespondentConnectionQualifies`;
+- proof anchors: `dva_s12_respondent_connection_requires_DVA_defined_respondent`, `dva_s12_respondent_connection_binds_same_person`, and `dva_s12_respondent_connection_requires_matching_court_area`;
+- regressions: valid substituted respondent temporary-residence route, respondent identity mismatch, and court-area mismatch;
+- source record: `source/dva-section12-complainant-territorial-connection-2026-12-29.md`.
+
+**Acceptance status:** pending exact-head CI for this continuation. Together with the accepted s 12(1)(a) complainant bridge, this advances both party-based jurisdiction limbs; the s 12(1)(c) cause-of-action route, unnumbered jurisdictional conclusion, s 12(2) temporal rule and s 12(3) enforceability still require separate nested-unit semantic/proof disposition. Stage 1 remains open.
