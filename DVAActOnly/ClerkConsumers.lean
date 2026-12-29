@@ -1,4 +1,5 @@
 import DVAActOnly.ClerkOfCourt
+import DVAActOnly.RespondentAttribution
 
 namespace DomesticViolenceAct
 
@@ -58,6 +59,8 @@ structure DVASection4ClerkInformationFacts where
   recipientRole : DVASection4ClerkInformationRecipient
   recipientIdentity : Nat
   complainantIdentity : Nat
+  respondentIdentity : Nat
+  respondentFacts : DVASection1RespondentFacts
   subsection3ApplicantIdentity : Nat
   recipientNotRepresentedByLegalRepresentative : Prop
   respondentCommittedCriminalOffence : Prop
@@ -71,6 +74,9 @@ if the respondent committed a criminal offence, the right to lay a
 criminal complaint. The prescribed manner remains opaque. -/
 def DVASection4ClerkInformationDutySatisfied
     (f : DVASection4ClerkInformationFacts) : Prop :=
+  DVASection1RespondentQualifies f.respondentFacts ∧
+  f.respondentFacts.respondentIdentity = f.respondentIdentity ∧
+  f.respondentFacts.complainantIdentity = f.complainantIdentity ∧
   DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
   f.clerkFacts.personIdentity = f.clerkIdentity ∧
   (match f.recipientRole with
@@ -87,7 +93,16 @@ theorem dva_s4_2_clerk_information_requires_DVA_defined_clerk
     (f : DVASection4ClerkInformationFacts)
     (h : DVASection4ClerkInformationDutySatisfied f) :
     DVASection1ClerkOfCourtQualifies f.clerkFacts :=
-  h.1
+  h.2.2.2.1
+
+theorem dva_s4_2_clerk_information_binds_DVA_respondent_to_same_parties
+    (f : DVASection4ClerkInformationFacts)
+    (h : DVASection4ClerkInformationDutySatisfied f) :
+    DVASection1RespondentQualifies f.respondentFacts ∧
+      f.respondentFacts.respondentIdentity = f.respondentIdentity ∧
+      f.respondentFacts.complainantIdentity = f.complainantIdentity := by
+  rcases h with ⟨hRespondent,hRespondentId,hComplainantId,_,_,_,_⟩
+  exact ⟨hRespondent,hRespondentId,hComplainantId⟩
 
 theorem dva_s4_2_clerk_information_binds_same_clerk
     (f : DVASection4ClerkInformationFacts)
@@ -246,6 +261,30 @@ private def clerkConsumerFixture (identity : Nat) : DVASection1ClerkOfCourtFacts
     role := .clerk
     appointedUnderReferencedMagistratesCourtsActSection13 := True }
 
+private def clerkConsumerRespondentRelationship
+    (complainant respondent : Nat) :
+    DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := complainant
+    respondentIdentity := respondent
+    route := .familyConsanguinityAffinityOrAdoption
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := True
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+private def clerkConsumerRespondentFacts
+    (complainant respondent : Nat) : DVASection1RespondentFacts :=
+  { respondentIdentity := respondent
+    complainantIdentity := complainant
+    domesticRelationshipEvidence :=
+      clerkConsumerRespondentRelationship complainant respondent
+    respondentCommittedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+    respondentUsedOrAllegedlyUsedThirdPartyActor := False
+    thirdPartyActorEvidence := none }
+
 example : DVASection4ApplicationLodgementQualifies
     { route := .withClerk
       clerkIdentity := 1
@@ -290,7 +329,9 @@ example : DVASection4ClerkInformationDutySatisfied
       informedOfRightToLayCriminalComplaint := True
       informationProvidedInPrescribedManner := True } := by
   simp [DVASection4ClerkInformationDutySatisfied,clerkConsumerFixture,
-    DVASection1ClerkOfCourtQualifies]
+    clerkConsumerRespondentFacts,clerkConsumerRespondentRelationship,
+    DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,DVASection1ClerkOfCourtQualifies]
 
 example : ¬ DVASection4ClerkInformationDutySatisfied
     { clerkIdentity := 3
@@ -306,6 +347,25 @@ example : ¬ DVASection4ClerkInformationDutySatisfied
       informationProvidedInPrescribedManner := True } := by
   simp [DVASection4ClerkInformationDutySatisfied,clerkConsumerFixture,
     DVASection1ClerkOfCourtQualifies]
+
+example : ¬ DVASection4ClerkInformationDutySatisfied
+    { clerkIdentity := 5
+      clerkFacts := clerkConsumerFixture 5
+      recipientRole := .complainant
+      recipientIdentity := 10
+      complainantIdentity := 10
+      respondentIdentity := 99
+      respondentFacts := clerkConsumerRespondentFacts 10 12
+      subsection3ApplicantIdentity := 11
+      recipientNotRepresentedByLegalRepresentative := True
+      respondentCommittedCriminalOffence := True
+      informedOfReliefAvailableUnderThisAct := True
+      informedOfRightToLayCriminalComplaint := True
+      informationProvidedInPrescribedManner := True } := by
+  simp [DVASection4ClerkInformationDutySatisfied,clerkConsumerFixture,
+    clerkConsumerRespondentFacts,clerkConsumerRespondentRelationship,
+    DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,DVASection1ClerkOfCourtQualifies]
 
 example : DVASection4ClerkSubmissionDutySatisfied
     { clerkIdentity := 4
