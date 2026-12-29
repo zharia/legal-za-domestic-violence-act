@@ -38,3 +38,8 @@ Residence duration is not a threshold for connections to which the no-minimum-pe
 ## Remaining limits
 
 The s 12 semantic/model increment is accepted. The substituted text's effective interval remains unresolved under the permitted source boundary. Final Act-wide source/version reconciliation, complete reverse traceability and independent legal review remain outstanding.
+
+
+## Original-version jurisdiction correction — 30 December 2026
+
+The original Act 116/1998 s 12(1) is broader than a single respondent-residence connection. It provides jurisdiction where the complainant permanently or temporarily resides, carries on business or is employed; where the respondent resides, carries on business or is employed; or where the cause of action arose. Original s 12(2) removes a specific minimum-period requirement only for the complainant connection in s 12(1)(a). The Act 14/2021 s 18 substitution adds study to both parties' connections, splits respondent residence into permanent/temporary alternatives, and extends the no-minimum-period rule to both paragraphs (a) and (b). The active `DVASection12BasisAllowed` predicate now preserves these distinct text versions; separate positive tests cover every original connection and negative tests reject amended-only study and respondent-residence refinements in the original version. Exact-head full CI [52633336646](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52633336646) is in progress.
