@@ -47,9 +47,9 @@ theorem dva_s13_1_c_alternative_execution_binds_document_and_person
     f.servedPersonIdentity = some f.personAffectedIdentity ∧
     f.alternativeServiceMatchesOrderSpecification := by
   have hCore := h.2 hOrder
-  exact ⟨hCore.2.2.2.1,hCore.2.2.2.2.1,
-    (hCore.2.2.2.2.2 hExecuted).1,
-    (hCore.2.2.2.2.2 hExecuted).2⟩
+  exact ⟨hCore.2.2.1,hCore.2.2.2.1,
+    (hCore.2.2.2.2 hExecuted).1,
+    (hCore.2.2.2.2 hExecuted).2⟩
 
 private def s13AltCourt : DVASection1CourtFacts :=
   { courtIdentity := 13
