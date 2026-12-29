@@ -2667,3 +2667,8 @@ Next execution: finish the separate s 4(4) child-route boundary/source review, t
 ## A5 continuation — sheriff and peace-officer service consumers
 
 The source-first audit identified s 5(3)(a), s 6(5)(a) and s 13(1)(a)–(b) as operative DVA consumers. The Act-only service actor predicates now require the DVA sheriff/peace-officer qualifications. Court identification is retained for s 5/s 6 peace officers but not imposed on the s 13 route. External Sheriffs Act/Criminal Procedure Act tests remain opaque. Source: `source/dva-section1-sheriff-peace-officer-service-consumers-2026-12-29.md`. Code commits `eaa79b96c9b7dc448a18aaa9cff3b2f9791b6109` and `301e42a6ff1b24094f989a901666933ec8ad4994`; exact-head CI pending.
+
+
+### A5 service-actor interface correction
+
+The attempted `DomesticViolence.Definitions` import was unavailable in the Act-only Lake workspace (runs [52432348197](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52432348197), [52432379817](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52432379817)). Added DVA-only sheriff and peace-officer qualification facts/predicates to `DVAActOnly/Definitions.lean` and rewired s 5/6 and s 13 service actor routes. External appointment/peace-officer law remains opaque. Corrected code head `dc8d221fa5d14fa05537e2425b3fb6acb621b87a`; exact-head CI pending.
