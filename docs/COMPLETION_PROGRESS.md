@@ -11497,3 +11497,8 @@ Reviewed the six statutory relationship alternatives and added positive/negative
 ### A5 domestic-relationship route regressions — accepted; U-083 remains open
 
 Exact-head full CI [52435092410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435092410) passed at `2417655e87c5106047cd85e883b10a42e9ae3ca9`. Positive/negative regressions for cohabitation, family relationship and engagement/dating/customary/intimate routes are accepted, complementing marriage, parent-child and close-relationship coverage. U-083 remains a reserved legal interpretation issue concerning “with regard to” and the five close-relationship criteria; it is not closed by the test pass.
+
+
+### A5 complainant/respondent s 7(4) consumer reconciliation
+
+The s 7(4) emergency monetary relief model binds the same beneficiary identity to the s 1 protected-person evidence and separately binds the financial-needs/resource consideration to the same complainant and respondent. Exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed. The A5 complainant/respondent rows now include this consumer; remaining complainant consumers are still open.
