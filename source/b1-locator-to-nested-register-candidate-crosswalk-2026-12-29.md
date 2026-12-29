@@ -2,7 +2,7 @@
 
 **Status:** candidate reconciliation; **not Stage 1 acceptance**.  
 **Branch:** `main` only.  
-**Inputs:** the 682-row locator ledger, 686-row nested register and separate Preamble/Schedule register, all read from `main`.
+**Inputs:** the 720-row locator ledger, 686-row nested register and separate Preamble/Schedule register, all read from `main`.
 
 ## Method and safeguards
 
@@ -16,23 +16,23 @@ Mapping order:
 5. Unique same-section, same-ID-label candidate within three source lines.
 6. Unique same-section text candidate within three source lines, with token-Jaccard similarity at least 0.75 and a margin of at least 0.10.
 
-A one-to-one destination constraint is enforced separately within each register. This remains a navigation/source-inventory crosswalk, not proof that every unit is correctly transcribed, source-verified, versioned, legally classified, or formally represented. Candidate paths are not promoted to canonical IDs until checked against permitted enacted text and Gazette folio/page/paragraph evidence. Unmatched and unused units remain visible; none is silently discarded. No source outside the permitted corpus was consulted or added.
+A one-to-one destination constraint is enforced separately within each register. This remains a navigation/source-inventory crosswalk, not proof that every unit is correctly transcribed, source-verified, versioned, legally classified, or formally represented. Candidate paths are not promoted to canonical IDs until checked against permitted enacted text and Gazette folio/page/paragraph evidence. Unmatched units remain explicit; none is silently discarded. No source outside the permitted corpus was consulted or added.
 
 ## Locator-ledger reconciliation
 
 | Measure | Result |
 |---|---:|
-| Locator-ledger rows processed | 682 |
-| Unique locator IDs | 682 |
-| Rows mapped to nested register | 648 |
+| Locator-ledger rows processed | 720 |
+| Unique locator IDs | 720 |
+| Rows mapped to nested register | 686 |
 | Rows mapped to Preamble/Schedule register | 27 |
-| Total candidate mappings | 675 |
+| Total candidate mappings | 713 |
 | Unmatched locator rows | 7 |
-| Distinct destination IDs | 675 |
+| Distinct destination IDs | 713 |
 | Destination collisions | 0 |
 | Mapping acceptance | None; all remain subject to source verification |
 
-**Mapping methods:** exact snapshot ID: 22; component identity: 35; exact source-unit ID: 27; section + ID label + source-line: 587; section + text + source-line: 2; manual hierarchy/source-note mapping: 2.
+**Mapping methods:** exact snapshot ID: 60; component identity: 35; exact source-unit ID: 27; section + ID label + source-line: 587; section + text + source-line: 2; manual hierarchy/source-note mapping: 2.
 
 ## Candidate crosswalk
 
@@ -194,7 +194,7 @@ A one-to-one destination constraint is enforced separately within each register.
 | `DVA:1-definitions:L595:(b)` | 595 | A complainant may simultaneously with an application for a protection order in terms of | nested | `DVA:s-1:L594:b` | s 1(2)(b) | s 1(2) | unique label and source-line correspondence |
 | `DVA:1-definitions:L598:(c)` | 598 | A respondent who uses a third party actor to commit an act of domestic violence against | nested | `DVA:s-1:L597:c` | s 1(2)(c) | s 1(2) | unique label and source-line correspondence |
 | `DVA:2-duty-to-assist-and-inform-complainant-of-rights:whole` | 603 | ## 2. Duty to assist and inform complainant of rights | nested | `DVA:component:s-2` | s 2 | Act | component-heading correspondence |
-| `DVA:s-2:trigger` | 605 | Any SAPS member must act at the scene, as soon thereafter as reasonably possible, or when the incident is reported | — | — | s 2 unnumbered opening clause | — | no one-to-one destination in the current registers; preserve as explicit source-unit addition/review |
+| `DVA:s-2:trigger` | 605 | Any SAPS member must act at the scene, as soon thereafter as reasonably possible, or when the incident is reported | — | — | s 2 unnumbered opening clause | — | no one-to-one destination in current registers; preserve as explicit source-unit addition/review |
 | `DVA:2-duty-to-assist-and-inform-complainant-of-rights:L608:(a)` | 608 | render such assistance to the complainant as may be required in the circumstances, | nested | `DVA:s-2:L607:a` | s 2(a) | s 2 | unique label and source-line correspondence |
 | `DVA:2-duty-to-assist-and-inform-complainant-of-rights:L612:(b)` | 612 | if it is reasonably possible to do so, hand a notice containing information as prescribed to | nested | `DVA:s-2:L611:b` | s 2(b) | s 2 | unique label and source-line correspondence |
 | `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:whole` | 620 | ## 2A. Obligations of functionaries relating to domestic violence | nested | `DVA:component:s-2a` | s 2A | Act | component-heading correspondence |
@@ -574,7 +574,7 @@ A one-to-one destination constraint is enforced separately within each register.
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1779:(f)` | 1779 | not more than three persons for the purpose of providing support to the complainant; | nested | `DVA:s-11:L1778:f` | s 11(1)(a), nested list item (f) | — | unique label and source-line correspondence |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1781:(g)` | 1781 | not more than three persons for the purpose of providing support to the respondent; | nested | `DVA:s-11:L1780:g` | s 11(1)(a), nested list item (g) | — | unique label and source-line correspondence |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1784:(h)` | 1784 | any other person whom the court permits to be present: | nested | `DVA:s-11:L1783:h` | s 11(1)(a), nested list item (h) | — | unique label and source-line correspondence |
-| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1785:proviso` | 1785 | Provided that the court may, if it is satisfied that it is in the interests of justice, exclude any person from attending any part of the proceedings. | — | — | s 11(1)(a) unnumbered interests-of-justice proviso | — | no one-to-one destination in the current registers; preserve as explicit source-unit addition/review |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1785:proviso` | 1785 | Provided that the court may, if it is satisfied that it is in the interests of justice, exclude any person from attending any part of the proceedings. | — | — | s 11(1)(a) unnumbered interests-of-justice proviso | — | no one-to-one destination in current registers; preserve as explicit source-unit addition/review |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1789:(b)` | 1789 | Nothing in this subsection limits any other power of the court to hear proceedings in camera | nested | `DVA:s-11:L1788:b` | s 11(1)(b) | — | unique label and source-line correspondence |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1792:(2)` | 1792 |  | nested | `DVA:s-11:L1791:2` | s 11(2) | — | unique label and source-line correspondence |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1793:(a)` | 1793 | No person may publish in any manner any information which might, directly or indirectly, | nested | `DVA:s-11:L1792:a` | s 11(2)(a) | — | unique label and source-line correspondence |
@@ -584,7 +584,7 @@ A one-to-one destination constraint is enforced separately within each register.
 | `DVA:12-jurisdiction:L1807:(a)` | 1807 | the complainant permanently or temporarily resides, studies, carries on business or is | nested | `DVA:s-12:L1806:a` | s 12(1)(a) | — | unique label and source-line correspondence |
 | `DVA:12-jurisdiction:L1810:(b)` | 1810 | the respondent permanently or temporarily resides, studies, carries on business or is | nested | `DVA:s-12:L1809:b` | s 12(1)(b) | — | unique label and source-line correspondence |
 | `DVA:12-jurisdiction:L1813:(c)` | 1813 | the cause of action arose, | nested | `DVA:s-12:L1812:c` | s 12(1)(c) | — | unique label and source-line correspondence |
-| `DVA:12-jurisdiction:L1814:conclusion` | 1814 | has jurisdiction to grant a protection order as contemplated in this Act. | — | — | s 12(1) unnumbered concluding words | — | no one-to-one destination in the current registers; preserve as explicit source-unit addition/review |
+| `DVA:12-jurisdiction:L1814:conclusion` | 1814 | has jurisdiction to grant a protection order as contemplated in this Act. | — | — | s 12(1) unnumbered concluding words | — | no one-to-one destination in current registers; preserve as explicit source-unit addition/review |
 | `DVA:12-jurisdiction:L1818:(2)` | 1818 | No specific minimum period is required in relation to subsection (1)(a) or (b). | nested | `DVA:s-12:L1817:2` | s 12(2) | — | unique label and source-line correspondence |
 | `DVA:12-jurisdiction:L1821:(3)` | 1821 | A protection order is enforceable throughout the Republic. | nested | `DVA:s-12:L1820:3` | s 12(3) | — | unique label and source-line correspondence |
 | `DVA:13-service-of-documents:whole` | 1823 | ## 13. Service of documents | nested | `DVA:component:s-13` | s 13 | Act | component-heading correspondence |
@@ -605,14 +605,14 @@ A one-to-one destination constraint is enforced separately within each register.
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1865:(c)` | 1865 | providing of the information referred to in section 5B(6); or | nested | `DVA:s-15:L1864:c` | s 15(2)(c) | — | unique label and source-line correspondence |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1867:(d)` | 1867 | removal of, or disabling of access to, electronic communication contemplated in section | nested | `DVA:s-15:L1866:d` | s 15(2)(d) | — | unique label and source-line correspondence |
 | `DVA:16-appeal-and-review:whole` | 1871 | ## 16. Appeal and review | nested | `DVA:component:s-16` | s 16 | Act | component-heading correspondence |
-| `DVA:16-appeal-and-review:L1872:incorporation` | 1872 | The provisions in respect of appeal and review contemplated in the Magistrates' Courts Act, 1944 (Act 32 of 1944), and the Superior Courts Act, 2013 (Act No. 10 of 2013), apply to any proceedings in terms of this Act. | — | — | s 16 unnumbered incorporation sentence | — | no one-to-one destination in the current registers; preserve as explicit source-unit addition/review |
+| `DVA:16-appeal-and-review:L1872:incorporation` | 1872 | The provisions in respect of appeal and review contemplated in the Magistrates' Courts Act, 1944 (Act 32 of 1944), and the Superior Courts Act, 2013 (Act No. 10 of 2013), apply to any proceedings in terms of this Act. | — | — | s 16 unnumbered incorporation sentence | — | no one-to-one destination in current registers; preserve as explicit source-unit addition/review |
 | `DVA:17-offences:whole` | 1877 | ## 17. Offences | nested | `DVA:component:s-17` | s 17 | Act | component-heading correspondence |
 | `DVA:17-offences:L1879:(1)` | 1879 | Notwithstanding the provisions of any other law, any person who— | nested | `DVA:s-17:L1878:1` | s 17(1) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1881:(a)` | 1881 | contravenes any prohibition, condition, obligation or order imposed in terms of section 7; | nested | `DVA:s-17:L1880:a` | s 17(1)(a) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1883:(b)` | 1883 | contravenes the provisions of section 11(2)(a); | nested | `DVA:s-17:L1882:b` | s 17(1)(b) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1885:(c)` | 1885 | fails to comply with any direction in terms of the provisions of section 11(2)(b); or | nested | `DVA:s-17:L1884:c` | s 17(1)(c) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1887:(d)` | 1887 | in an affidavit referred to in section 8(4)(a), or in a declaration relating to any application | nested | `DVA:s-17:L1886:d` | s 17(1)(d) | — | unique label and source-line correspondence |
-| `DVA:17-offences:L1890:offence-consequence` | 1890 | is guilty of an offence and liable on conviction— | — | — | s 17(1) unnumbered offence-consequence clause | — | no one-to-one destination in the current registers; preserve as explicit source-unit addition/review |
+| `DVA:17-offences:L1890:offence-consequence` | 1890 | is guilty of an offence and liable on conviction— | — | — | s 17(1) unnumbered offence-consequence clause | — | no one-to-one destination in current registers; preserve as explicit source-unit addition/review |
 | `DVA:17-offences:L1893:(i)` | 1893 | in the case of an offence referred to in paragraph (a)— | nested | `DVA:s-17:L1892:i` | s 17(1)(i) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1895:(aa)` | 1895 | if it is a first conviction, to a fine or imprisonment for a period not exceeding five | nested | `DVA:s-17:L1894:aa` | s 17(1)(i)(aa) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1898:(bb)` | 1898 | if it is a second or subsequent conviction, to a fine or imprisonment for a period not | nested | `DVA:s-17:L1897:bb` | s 17(1)(i)(bb) | — | unique label and source-line correspondence |
@@ -621,7 +621,7 @@ A one-to-one destination constraint is enforced separately within each register.
 | `DVA:17-offences:L1906:(bb)` | 1906 | if it is a second or subsequent conviction, to a fine or imprisonment for a period not | nested | `DVA:s-17:L1905:bb` | s 17(1)(ii)(bb) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1909:(2)` | 1909 | Any person who is convicted of an offence referred to in section 5A(3), is liable on conviction to | nested | `DVA:s-17:L1908:2` | s 17(2) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1913:(3)` | 1913 | Any electronic communications service provider or employee of an electronic communications | nested | `DVA:s-17:L1912:3` | s 17(3) | — | unique label and source-line correspondence |
-| `DVA:17-offences:L1914:actor-penalty-consequence` | 1914 | liable on conviction, in the case of— | — | — | s 17(3) unnumbered actor/penalty consequence clause | — | no one-to-one destination in the current registers; preserve as explicit source-unit addition/review |
+| `DVA:17-offences:L1914:actor-penalty-consequence` | 1914 | liable on conviction, in the case of— | — | — | s 17(3) unnumbered actor/penalty consequence clause | — | no one-to-one destination in current registers; preserve as explicit source-unit addition/review |
 | `DVA:17-offences:L1917:(a)` | 1917 | an electronic communications service provider, to a fine not exceeding R10 000; or | nested | `DVA:s-17:L1916:a` | s 17(3)(a) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1919:(b)` | 1919 | an employee of an electronic communications service provider, to a fine or imprisonment | nested | `DVA:s-17:L1918:b` | s 17(3)(b) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1922:(4)` | 1922 | A person who is convicted of an offence referred to in section 2B(4), is liable on conviction to a | nested | `DVA:s-17:L1921:4` | s 17(4) | — | unique label and source-line correspondence |
@@ -694,7 +694,7 @@ A one-to-one destination constraint is enforced separately within each register.
 | `DVA:s-22:short-title:L2147` | 2147 | This Act shall be called the Domestic Violence Act, 1998 | nested | `DVA:s-22:short-title:L2147` | s 22 short title | s 22 | exact ID equality only; not legal acceptance |
 | `DVA:s-22:commencement-clause:L2147` | 2147 | comes into operation on a date fixed by the President by proclamation in the Gazette | nested | `DVA:s-22:commencement-clause:L2147` | s 22 commencement mechanism | s 22 | exact ID equality only; not legal acceptance |
 | `DVA:schedule:whole` | 2151 | ## Schedule | nested | `DVA:component:schedule` | Schedule | Act | component-heading correspondence |
-| `DVA:s-20:operative-sentence:L2133` | 2133 | The laws mentioned in the Schedule are amended to the extent indicated in the third column of the Schedule. | — | — | s 20 unnumbered operative sentence | — | no one-to-one destination in the current registers; preserve as explicit source-unit addition/review |
+| `DVA:s-20:operative-sentence:L2133` | 2133 | The laws mentioned in the Schedule are amended to the extent indicated in the third column of the Schedule. | — | — | s 20 unnumbered operative sentence | — | no one-to-one destination in current registers; preserve as explicit source-unit addition/review |
 | `DVA:schedule:group:CPA:L2159` | 2159 | Criminal Procedure Act 51 of 1977 | preamble-schedule | `DVA:schedule:group:CPA:L2159` | Schedule row 1 | — | exact ID in separate primary-source Preamble/Schedule register |
 | `DVA:schedule:CPA:s40(1)(q):L2159` | 2159 | Substitutes CPA s 40(1)(q) | preamble-schedule | `DVA:schedule:CPA:s40(1)(q):L2159` | Schedule / CPA s 40(1)(q) | — | exact ID in separate primary-source Preamble/Schedule register |
 | `DVA:schedule:group:FCA:L2170` | 2170 | Firearms Control Act 60 of 2000 | preamble-schedule | `DVA:schedule:group:FCA:L2170` | Schedule row 2 | — | exact ID in separate primary-source Preamble/Schedule register |
@@ -720,6 +720,44 @@ A one-to-one destination constraint is enforced separately within each register.
 | `DVA:s1-def:L518:sexual-abuse-nonlimitation` | 518 | irrespective of whether or not such conduct constitutes a sexual offence as contemplated in the Criminal Law (Sexual Offences and Related Matters) Amendment Act, 2007 | nested | `DVA:s1-def:L518:sexual-abuse-nonlimitation` | s 1(1), definition “sexual abuse” — sexual-offence non-limitation | 'DVA:s1-def:L518:sexual-abuse' | exact ID equality only; not legal acceptance |
 | `DVA:s1-def:L563:third-party-actor` | 563 | “third party actor” means any person— (a) outsider status; (b) respondent conspiracy/procurement/use; and (c) commission or aiding routes | nested | `DVA:s1-def:L563:third-party-actor` | s 1(1), definition “third party actor” | s 1(1) | exact ID equality only; not legal acceptance |
 | `DVA:s1-def:L580:weapon` | 580 | “weapon” means— | nested | `DVA:s1-def:L580:weapon` | s 1(1), definition “weapon” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L111:care-giver` | 111 | “care giver” means any person older than 18 years who, in relation to a child, a person with a disability | nested | `DVA:s1-def:L111:care-giver` | s 1(1), definition “care giver” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L115:child` | 115 | “child” means a person under the age of 18 years; | nested | `DVA:s1-def:L115:child` | s 1(1), definition “child” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L117:clerk-of-the-court` | 117 | “clerk of the court” means a clerk of the court appointed in terms of section 13 of the Magistrates’ | nested | `DVA:s1-def:L117:clerk-of-the-court` | s 1(1), definition “clerk of the court” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L120:close-relationship` | 120 | “close relationship” means a relationship between the complainant and any other person, which the | nested | `DVA:s1-def:L120:close-relationship` | s 1(1), definition “close relationship” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L135:coercive-behaviour` | 135 | “coercive behaviour” means to compel or force a complainant to abstain from doing anything that | nested | `DVA:s1-def:L135:coercive-behaviour` | s 1(1), definition “coercive behaviour” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L138:communication` | 138 | “communication”, referred to in the definition of “harassment”, means anything that is used to impart | nested | `DVA:s1-def:L138:communication` | s 1(1), definition “communication” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L142:complainant` | 142 | “complainant” means any person who is or has been in a domestic relationship with a respondent and | nested | `DVA:s1-def:L142:complainant` | s 1(1), definition “complainant” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L146:controlling-behaviour` | 146 | “controlling behaviour” means behaviour towards a complainant that has the effect of making the | nested | `DVA:s1-def:L146:controlling-behaviour` | s 1(1), definition “controlling behaviour” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L157:court` | 157 | “court” means any magistrate’s court for a district contemplated in the Magistrates’ Courts Act, 1944; | nested | `DVA:s1-def:L157:court` | s 1(1), definition “court” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L159:damage-to-property` | 159 | “damage to property” means— | nested | `DVA:s1-def:L159:damage-to-property` | s 1(1), definition “damage to property” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L168:disclose-by-means-of-an-electronic-communications-service` | 168 | “disclose by means of an electronic communications service” means to— | nested | `DVA:s1-def:L168:disclose-by-means-of-an-electronic-communications-service` | s 1(1), definition “disclose by means of an electronic communications service” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L180:director-general` | 180 | “Director-General” means the Director-General: Justice and Constitutional Development; | nested | `DVA:s1-def:L180:director-general` | s 1(1), definition “Director-General” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L182:disability` | 182 | “disability” means a moderate to severe limitation of a person’s ability to function or perform daily | nested | `DVA:s1-def:L182:disability` | s 1(1), definition “disability” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L186:domestic-relationship` | 186 | “domestic relationship” means a relationship between a complainant and a respondent in any of the | nested | `DVA:s1-def:L186:domestic-relationship` | s 1(1), definition “domestic relationship” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L206:domestic-violence` | 206 | “domestic violence” means— | nested | `DVA:s1-def:L206:domestic-violence` | s 1(1), definition “domestic violence” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L250:economic-abuse` | 250 | “economic abuse” includes— | nested | `DVA:s1-def:L250:economic-abuse` | s 1(1), definition “economic abuse” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L269:educator` | 269 | “educator” means any person, including a person who is appointed to exclusively perform | nested | `DVA:s1-def:L269:educator` | s 1(1), definition “educator” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L278:elder-abuse` | 278 | “elder abuse” means abuse of an older person as contemplated in section 30(2) of the Older Persons | nested | `DVA:s1-def:L278:elder-abuse` | s 1(1), definition “elder abuse” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L281:electronic-communication` | 281 | “electronic communication” means electronic representations of information in any form, and | nested | `DVA:s1-def:L281:electronic-communication` | s 1(1), definition “electronic communication” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L286:electronic-communications-identity-number` | 286 | “electronic communications identity number” means a technical identification label which | nested | `DVA:s1-def:L286:electronic-communications-identity-number` | s 1(1), definition “electronic communications identity number” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L289:electronic-communications-network` | 289 | “electronic communications network” means an “electronic communications network” as | nested | `DVA:s1-def:L289:electronic-communications-network` | s 1(1), definition “electronic communications network” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L293:electronic-communications-service` | 293 | “electronic communications service” means any service which consists wholly or mainly of the | nested | `DVA:s1-def:L293:electronic-communications-service` | s 1(1), definition “electronic communications service” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L297:electronic-communications-service-provider` | 297 | “electronic communications service provider” means an entity or a person who is licensed or | nested | `DVA:s1-def:L297:electronic-communications-service-provider` | s 1(1), definition “electronic communications service provider” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L301:emergency-monetary-relief` | 301 | “emergency monetary relief” means— | nested | `DVA:s1-def:L301:emergency-monetary-relief` | s 1(1), definition “emergency monetary relief” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L324:emotional-verbal-or-psychological-abuse` | 324 | “emotional, verbal or psychological abuse” means degrading, manipulating, threatening, offensive, | nested | `DVA:s1-def:L324:emotional-verbal-or-psychological-abuse` | s 1(1), definition “emotional, verbal or psychological abuse” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L348:expose-a-child-to-domestic-violence` | 348 | “expose a child to domestic violence” means to intentionally cause a child to— | nested | `DVA:s1-def:L348:expose-a-child-to-domestic-violence` | s 1(1), definition “expose a child to domestic violence” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L354:functionary` | 354 | “functionary” means— | nested | `DVA:s1-def:L354:functionary` | s 1(1), definition “functionary” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L361:harassment` | 361 | “harassment” means— | nested | `DVA:s1-def:L361:harassment` | s 1(1), definition “harassment” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L419:health-care-personnel` | 419 | “health care personnel” means health care personnel as defined in section 1 of the National Health | nested | `DVA:s1-def:L419:health-care-personnel` | s 1(1), definition “health care personnel” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L423:integrated-electronic-repository` | 423 | “integrated electronic repository” means the integrated electronic repository for domestic violence | nested | `DVA:s1-def:L423:integrated-electronic-repository` | s 1(1), definition “integrated electronic repository” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L426:intimidation` | 426 | “intimidation” means— | nested | `DVA:s1-def:L426:intimidation` | s 1(1), definition “intimidation” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L460:physical-abuse` | 460 | “physical abuse” includes— | nested | `DVA:s1-def:L460:physical-abuse` | s 1(1), definition “physical abuse” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L487:related-person` | 487 | “related person” means any member of the family or household of a complainant, or a person in a | nested | `DVA:s1-def:L487:related-person` | s 1(1), definition “related person” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L490:related-person-abuse` | 490 | “related person abuse” means to— | nested | `DVA:s1-def:L490:related-person-abuse` | s 1(1), definition “related person abuse” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L522:sexual-harassment` | 522 | “sexual harassment” means any— | nested | `DVA:s1-def:L522:sexual-harassment` | s 1(1), definition “sexual harassment” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L545:sheriff` | 545 | “sheriff” means a sheriff appointed in terms of section 2(1) of the Sheriffs Act, 1986 (Act No. 90 of 1986), | nested | `DVA:s1-def:L545:sheriff` | s 1(1), definition “sheriff” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s1-def:L551:spiritual-abuse` | 551 | “spiritual abuse” means— | nested | `DVA:s1-def:L551:spiritual-abuse` | s 1(1), definition “spiritual abuse” | s 1(1) | exact ID equality only; not legal acceptance |
+| `DVA:s-2:L614:c` | 614 | (c)   if it is reasonably possible to do so, explain to the complainant the content of such notice | nested | `DVA:s-2:L614:c` | s 2(c) | s 2 | exact ID equality only; not legal acceptance |
 
 ## Unmatched locator rows requiring explicit disposition
 
@@ -733,50 +771,13 @@ A one-to-one destination constraint is enforced separately within each register.
 
 ## Nested-register rows not reached from the locator ledger
 
-The nested register contains 686 rows; 648 are used by this crosswalk. The 38 remaining rows are listed below. They include 37 s 1 definition-parent rows and 1 other rows. These are not assumed to be redundant: the locator ledger must be reconciled to them, especially where it lacks a separate definition-parent or nested operative unit.
+The nested register contains 686 rows; 686 are now reached by this crosswalk. The 0 remaining rows are listed below. These require explicit disposition; they are not assumed redundant.
 
-- `DVA:s1-def:L111:care-giver` — s 1(1), definition “care giver”; source row schema: hierarchy
-- `DVA:s1-def:L115:child` — s 1(1), definition “child”; source row schema: hierarchy
-- `DVA:s1-def:L117:clerk-of-the-court` — s 1(1), definition “clerk of the court”; source row schema: hierarchy
-- `DVA:s1-def:L120:close-relationship` — s 1(1), definition “close relationship”; source row schema: hierarchy
-- `DVA:s1-def:L135:coercive-behaviour` — s 1(1), definition “coercive behaviour”; source row schema: hierarchy
-- `DVA:s1-def:L138:communication` — s 1(1), definition “communication”; source row schema: hierarchy
-- `DVA:s1-def:L142:complainant` — s 1(1), definition “complainant”; source row schema: hierarchy
-- `DVA:s1-def:L146:controlling-behaviour` — s 1(1), definition “controlling behaviour”; source row schema: hierarchy
-- `DVA:s1-def:L157:court` — s 1(1), definition “court”; source row schema: hierarchy
-- `DVA:s1-def:L159:damage-to-property` — s 1(1), definition “damage to property”; source row schema: hierarchy
-- `DVA:s1-def:L168:disclose-by-means-of-an-electronic-communications-service` — s 1(1), definition “disclose by means of an electronic communications service”; source row schema: hierarchy
-- `DVA:s1-def:L180:director-general` — s 1(1), definition “Director-General”; source row schema: hierarchy
-- `DVA:s1-def:L182:disability` — s 1(1), definition “disability”; source row schema: hierarchy
-- `DVA:s1-def:L186:domestic-relationship` — s 1(1), definition “domestic relationship”; source row schema: hierarchy
-- `DVA:s1-def:L206:domestic-violence` — s 1(1), definition “domestic violence”; source row schema: hierarchy
-- `DVA:s1-def:L250:economic-abuse` — s 1(1), definition “economic abuse”; source row schema: hierarchy
-- `DVA:s1-def:L269:educator` — s 1(1), definition “educator”; source row schema: hierarchy
-- `DVA:s1-def:L278:elder-abuse` — s 1(1), definition “elder abuse”; source row schema: hierarchy
-- `DVA:s1-def:L281:electronic-communication` — s 1(1), definition “electronic communication”; source row schema: hierarchy
-- `DVA:s1-def:L286:electronic-communications-identity-number` — s 1(1), definition “electronic communications identity number”; source row schema: hierarchy
-- `DVA:s1-def:L289:electronic-communications-network` — s 1(1), definition “electronic communications network”; source row schema: hierarchy
-- `DVA:s1-def:L293:electronic-communications-service` — s 1(1), definition “electronic communications service”; source row schema: hierarchy
-- `DVA:s1-def:L297:electronic-communications-service-provider` — s 1(1), definition “electronic communications service provider”; source row schema: hierarchy
-- `DVA:s1-def:L301:emergency-monetary-relief` — s 1(1), definition “emergency monetary relief”; source row schema: hierarchy
-- `DVA:s1-def:L324:emotional-verbal-or-psychological-abuse` — s 1(1), definition “emotional, verbal or psychological abuse”; source row schema: hierarchy
-- `DVA:s1-def:L348:expose-a-child-to-domestic-violence` — s 1(1), definition “expose a child to domestic violence”; source row schema: hierarchy
-- `DVA:s1-def:L354:functionary` — s 1(1), definition “functionary”; source row schema: hierarchy
-- `DVA:s1-def:L361:harassment` — s 1(1), definition “harassment”; source row schema: hierarchy
-- `DVA:s1-def:L419:health-care-personnel` — s 1(1), definition “health care personnel”; source row schema: hierarchy
-- `DVA:s1-def:L423:integrated-electronic-repository` — s 1(1), definition “integrated electronic repository”; source row schema: hierarchy
-- `DVA:s1-def:L426:intimidation` — s 1(1), definition “intimidation”; source row schema: hierarchy
-- `DVA:s1-def:L460:physical-abuse` — s 1(1), definition “physical abuse”; source row schema: hierarchy
-- `DVA:s1-def:L487:related-person` — s 1(1), definition “related person”; source row schema: hierarchy
-- `DVA:s1-def:L490:related-person-abuse` — s 1(1), definition “related person abuse”; source row schema: hierarchy
-- `DVA:s1-def:L522:sexual-harassment` — s 1(1), definition “sexual harassment”; source row schema: hierarchy
-- `DVA:s1-def:L545:sheriff` — s 1(1), definition “sheriff”; source row schema: hierarchy
-- `DVA:s1-def:L551:spiritual-abuse` — s 1(1), definition “spiritual abuse”; source row schema: hierarchy
-- `DVA:s-2:L614:c` — s 2(c); source row schema: hierarchy
+All nested-register rows are reached.
 
 ## Preamble/Schedule register reconciliation
 
-The separate register contains 27 source-unit rows; all 27 are matched by exact source-unit ID and none is left unreached by the locator ledger.
+The separate register contains 27 source-unit rows; 27 are matched by exact source-unit ID and 0 are not reached by the locator ledger.
 
 No unused Preamble/Schedule register rows.
 
@@ -786,9 +787,8 @@ The B1–B2 join reports 676 B1 rows processed, 458 distinct nested-register IDs
 
 ## Mandatory follow-up
 
-1. Resolve the seven unmatched locator rows, all of which are unnumbered operative-unit candidates: s 2 opening clause; s 11(1)(a) proviso; s 12(1) concluding words; s 16 incorporation sentence; two s 17 consequence clauses; and the s 20 operative sentence. The Preamble/Schedule rows are already linked to their separate register.
-2. Reconcile the 38 nested-only rows, especially the 37 definition parents absent from the locator ledger, and determine whether the locator ledger needs corresponding canonical source-unit rows.
-3. Verify every candidate mapping against the permitted enacted text and primary Gazette/amendment instrument, with exact printed folio/page/paragraph and version operation.
-4. Reconcile the 676-row B1–B2 processing counter from the generator/input snapshot.
-5. Assign stable canonical identifiers from normalized statutory locators and preserve exact parent/child hierarchy.
-6. Only then submit Stage 1 for acceptance.
+1. Resolve the seven unmatched locator rows: s 2 opening clause; s 11(1)(a) proviso; s 12(1) concluding words; s 16 incorporation sentence; two s 17 consequence clauses; and s 20 operative sentence.
+2. Verify all 713 candidate mappings against the permitted enacted text and primary Gazette/amendment instrument, with exact printed folio/page/paragraph and version operation.
+3. Reconcile the 676-row B1–B2 processing counter from its generator/input snapshot.
+4. Assign stable canonical identifiers from normalized statutory locators and preserve exact parent/child hierarchy.
+5. Only then submit Stage 1 for acceptance.
