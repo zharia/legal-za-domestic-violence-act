@@ -11769,3 +11769,8 @@ The costs inquiry predicate now expressly requires the inquiry's enacted purpose
 ## 29 December 2026 — s 5B(1)(b) particulars completeness
 
 The directed-particulars predicate now constrains the six statutory information categories instead of ignoring fields (iii)–(vi). It requires an indication or explicit records-unavailability, available identification data to be included, and a present four-way capability assessment. Regression tests for the missing-information and availability boundaries passed exact-head full CI [52590801520](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52590801520). Full s 5B and Stage 1 remain open.
+
+
+## 29 December 2026 — section 5B identification-information content refinement
+
+The s 5B(1)(b)(iii) and (iv) availability conditions now require at least one non-empty information entry, rather than accepting a non-empty list made entirely of empty strings. The existential rule permits empty placeholders alongside a substantive entry. Two negative Lean regressions cover the empty-only discloser and discloser-service-provider lists. Source: `source/dva-section5b-identification-particulars-nonempty-content-2026-12-29.md`. Code head `ab47e1f5a98f8885e2c8cce0e350878b7e74a4f3`; exact-head full CI [52592760382](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52592760382) was in progress when this record was written. Do not treat this increment as accepted until all CI gates, including executable model inventory, pass. Full s 5B semantic/source-version closure and Stage 1 remain open.
