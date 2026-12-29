@@ -12,8 +12,8 @@
 ## Current alignment result
 
 - ActRule rows reviewed for routing: **93/93**.
-- Rows with active module remapping already recorded in the B2 crosswalk: **68** — AR-001–AR-065 and AR-091–AR-093.
-- Remaining rows requiring exact symbol-to-active-module mapping: **25**.
+- Rows with active module remapping already recorded in the B2 crosswalk: **73** — AR-001–AR-070 and AR-091–AR-093.
+- Remaining rows requiring exact symbol-to-active-module mapping: **20**.
 - The candidate module lists below are drawn from direct imports in `DomesticViolenceActCore.lean` plus the explicitly identified transitive `DVAActOnly.Reporting` dependency. They are routing candidates, not proof of exact predicate equivalence or semantic acceptance.
 - The active s 3 module passed exact-head full CI [52487354538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52487354538). The active s 5B provider, removal-order, register/cost and offence links passed exact-head full CI [52492907576](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52492907576). The active Schedule module passed exact-head full CI [52486463029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52486463029).
 
@@ -86,11 +86,11 @@
 | AR-063 | s 10(1)(a)-(b) | `DVAActOnly.Section10Variation`, `DVAActOnly.ProtectionOrder` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
 | AR-064 | s 10(2) | `DVAActOnly.Section10Variation`, `DVAActOnly.ProtectionOrder` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
 | AR-065 | s 10(3) | `DVAActOnly.Section10Variation`, `DVAActOnly.ProtectionOrder` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
-| AR-066 | s 11(1)(a)-(b) | `DVAActOnly.Section11AttendancePublication`, `DVAActOnly.ClerkConsumersSections7To13` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-067 | s 11(2)(a)-(b) | `DVAActOnly.Section11AttendancePublication`, `DVAActOnly.ClerkConsumersSections7To13` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-068 | s 12(1)-(3) | `DVAActOnly.Section12Jurisdiction`, `DVAActOnly.Court` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-069 | s 13(1) | `DVAActOnly.Section13AlternativeService`, `DVAActOnly.Section13ServiceAndFees`, `DVAActOnly.Section13ResidenceDefinitionLink`, `DVAActOnly.ClerkConsumersSections7To13` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-070 | s 13(2) | `DVAActOnly.Section13AlternativeService`, `DVAActOnly.Section13ServiceAndFees`, `DVAActOnly.Section13ResidenceDefinitionLink`, `DVAActOnly.ClerkConsumersSections7To13` | Candidate module routing only; exact declaration and semantic link not yet audited. |
+| AR-066 | s 11(1)(a)-(b) | `DVAActOnly.Section11AttendancePublication`, `DVAActOnly.ClerkConsumersSections7To13` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-067 | s 11(2)(a)-(b) | `DVAActOnly.Section11AttendancePublication`, `DVAActOnly.ClerkConsumersSections7To13` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-068 | s 12(1)-(3) | `DVAActOnly.Section12Jurisdiction`, `DVAActOnly.Court` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-069 | s 13(1) | `DVAActOnly.Section13AlternativeService`, `DVAActOnly.Section13ServiceAndFees`, `DVAActOnly.Section13ResidenceDefinitionLink`, `DVAActOnly.ClerkConsumersSections7To13` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-070 | s 13(2) | `DVAActOnly.Section13ServiceAndFees`, `DVAActOnly.Section13ResidenceDefinitionLink`, `DVAActOnly.ClerkConsumersSections7To13` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
 | AR-071 | s 14 | `DVAActOnly.Section14LegalRepresentation` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-072 | s 15(1) | `DVAActOnly.Section15Costs` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-073 | s 15(2)(a)-(d) | `DVAActOnly.Section15Costs` | Candidate module routing only; exact declaration and semantic link not yet audited. |
