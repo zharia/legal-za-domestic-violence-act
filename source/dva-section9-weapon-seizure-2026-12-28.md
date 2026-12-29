@@ -2,7 +2,7 @@
 
 **Date:** 28 December 2026  
 **Provision:** DVA s 9(1)–(4), substituted in full by Domestic Violence Amendment Act 14 of 2021, s 15  
-**Primary source:** GG 45824, 28 January 2022, printed pp. 50 and 52; commenced 14 April 2023 under Proclamation R.117 of 2023
+**Primary source:** GG 45824, 28 January 2022, printed pp. 50 and 52; commencement/effective interval unresolved within the permitted Act/amending-Act corpus
 
 ## Statutory structure
 
@@ -43,7 +43,7 @@ Exact-head full CI [52298320494](https://github.com/zharia/legal-za-domestic-vio
 
 ## Primary source
 
-The operative wording is reproduced and reconciled in `source/section-9-exact-gazette-collation.md`. Act 14 of 2021, s 15, GG 45824, printed pp. 50 and 52: https://www.justice.gov.za/legislation/acts/2021-014.pdf . Commencement: Proclamation R.117 of 2023, GG 48419, 14 April 2023.
+The operative wording is reproduced and reconciled in `source/section-9-exact-gazette-collation.md`. Act 14 of 2021, s 15, GG 45824, printed pp. 50 and 52: https://www.justice.gov.za/legislation/acts/2021-014.pdf . The commencement instrument is outside the permitted corpus; the effective interval remains unresolved.
 
 
 ## Section 9(1) mandatory-order semantic correction — 30 December 2026
