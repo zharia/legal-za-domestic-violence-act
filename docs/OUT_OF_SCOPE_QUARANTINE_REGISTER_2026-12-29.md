@@ -88,7 +88,7 @@ The in-scope DVA provisions that refer to those subjects remain in the formalisa
 
 ## 7. Automated boundary enforcement
 
-`scripts/check-dva-only-import-boundary.sh` checks the active core imports, rejects legacy `DomesticViolence` imports and rejects a legacy Lake library declaration. The Lean workflow now watches only active DVA-only Lean paths, the core entry points, source/docs, Lake configuration and the boundary script; changes in quarantined `DomesticViolence/`, `assistant/` and `ontology/` trees do not trigger DVA formalisation CI. `make check-scope` exposes the same check locally. The exact-head workflow for this enforcement is pending.
+`scripts/check-dva-only-import-boundary.sh` checks active core imports, rejects legacy `DomesticViolence` imports and legacy Lake library declarations, and rejects proclamation-derived effective dates or named commencement proclamations in active `DVAActOnly` code. The Lean workflow now watches only active DVA-only Lean paths, the core entry points, source/docs, Lake configuration and the boundary script; changes in quarantined `DomesticViolence/`, `assistant/` and `ontology/` trees do not trigger DVA formalisation CI. `make check-scope` exposes the same check locally. The exact-head workflow for this enforcement is pending.
 
 ## 8. Acceptance rule
 
