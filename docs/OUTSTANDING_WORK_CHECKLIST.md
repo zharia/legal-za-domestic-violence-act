@@ -1,11 +1,14 @@
 > **CONTROLLING WHOLE-ACT PLAN — 29 DECEMBER 2026**  
 > The consolidated report, complete section-by-section status, binding execution contract, ordered 11-stage completion plan and acceptance criteria are maintained in [WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md). That document is mandatory navigation for this checklist; it does not replace the itemised status register below.  
 >  
-> **Latest verified baseline:** `main` at `c6e1c92eb45542515993f9f47e08aa7a65560f4a`; exact-head full CI [52434440096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434440096) passed. This is not a completion claim. Continue the ordered plan at stage 1 (whole-Act nested-unit audit), then stages 2–11 without deviation.  
+> **Last exact-head CI-verified baseline:** `main` at `682885a833447a392d5f9a673ef033c90920a046`; exact-head full CI [52436213766](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52436213766) passed. Later stage-1 audit commits are pending exact-head verification; this is not a completion claim. Continue the ordered plan at stage 1 (whole-Act nested-unit audit), then stages 2–11 without deviation.  
 >  
 > **Execution lock:** `main` only; no branches/PRs; only Act 116 and amendment provisions that amend Act 116; no excluded instruments as substantive sources or commencement proof; no task substitution. Module existence or green CI alone never closes a provision.  
 >  
-> ---
+> > 
+> **Stage 1 audit update (29 December 2026):** B1 locator ledger = 682 distinct IDs; corrected nested register = 686 distinct IDs; B1–B2 join = 676 input rows / 458 distinct linked IDs across 93/93 ActRule records. Only 22 IDs are common between the locator ledger and nested register. Existing contextual hierarchy work is retained; canonical-ID and unmatched-row reconciliation remains open. See `source/whole-act-nested-unit-audit-2026-12-29.md`. Do not treat any of these counts as the statutory completion denominator.
+> 
+---
 > 
 # DVA-only formalisation — controlling scope and current execution
 
