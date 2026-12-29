@@ -301,7 +301,6 @@ private def s4CaptureLodgementLink :
       submissionConsistentWithAnyCourtDirection := True }
     jurisdictionFacts := {
       textVersion := .substitutedByAct14Of2021
-      jurisdictionDateYYYYMMDD := 20230414
       courtFacts := {
         courtIdentity := 70
         anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
@@ -311,7 +310,6 @@ private def s4CaptureLodgementLink :
         basis = .complainantTemporaryResidence }
     applicationIdentity := 100
     lodgementApplicationIdentity := 100
-    applicationDateYYYYMMDD := 20230414
     destinationCourtIdentity := 70
     clerkCourtIdentity := 70
     electronicAddressCourtIdentity := 70
@@ -382,7 +380,6 @@ private def s4CaptureRepresentativeLodgementLink :
       submissionConsistentWithAnyCourtDirection := True }
     jurisdictionFacts := {
       textVersion := .substitutedByAct14Of2021
-      jurisdictionDateYYYYMMDD := 20230414
       courtFacts := {
         courtIdentity := 70
         anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
@@ -392,7 +389,6 @@ private def s4CaptureRepresentativeLodgementLink :
         basis = .complainantTemporaryResidence }
     applicationIdentity := 100
     lodgementApplicationIdentity := 100
-    applicationDateYYYYMMDD := 20230414
     destinationCourtIdentity := 70
     jurisdictionConnectingBasis := .complainantTemporaryResidence
     jurisdictionConnectingPersonIdentity := 90
