@@ -811,6 +811,7 @@ example : DVASection4ApplicationLodgementDefinitionLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ClerkOfCourtQualifies,
     section4LodgementLinkBase,section4JurisdictionFacts,
     section4ChildInCareEvidence,section4PrimaryComplainant,
@@ -833,6 +834,7 @@ example : DVASection4ApplicationLodgementDefinitionLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
     section4LodgementLinkBase,section4JurisdictionFacts,
     section4ChildInCareEvidence,section4PrimaryComplainant,
     section4ComplainantRelationship,section4ComplainantDV]
@@ -854,6 +856,7 @@ example : DVASection4ApplicationLodgementDefinitionLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
     section4LodgementLinkBase,section4JurisdictionFacts,
     section4ChildInCareEvidence,section4PrimaryComplainant,
     section4ComplainantRelationship,section4ComplainantDV]
@@ -878,6 +881,7 @@ example : ¬ DVASection4ApplicationLodgementDefinitionLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
     section4LodgementLinkBase,section4JurisdictionFacts,
     section4ChildInCareEvidence,section4PrimaryComplainant,
     section4ComplainantRelationship,section4ComplainantDV]
@@ -923,6 +927,7 @@ example : DVASection4ClerkSubmissionApplicationLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ClerkOfCourtQualifies,
     section4ClerkSubmissionLink,section4ClerkSubmissionFixture,
     section4LodgementLinkBase,section4JurisdictionFacts,
@@ -949,6 +954,7 @@ example : ¬ DVASection4ClerkSubmissionApplicationLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ClerkOfCourtQualifies,
     section4ClerkSubmissionLink,section4ClerkSubmissionFixture,
     section4LodgementLinkBase,section4JurisdictionFacts,
@@ -975,6 +981,7 @@ example : ¬ DVASection4ClerkSubmissionApplicationLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ClerkOfCourtQualifies,
     section4ClerkSubmissionLink,section4ClerkSubmissionFixture,
     section4LodgementLinkBase,section4JurisdictionFacts,
@@ -1050,6 +1057,7 @@ example : DVASection4ClerkInformationComplainantLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
     section4ClerkInformationFixture,section4ChildInCareEvidence,
     section4PrimaryComplainant,section4ComplainantRelationship,
     section4ComplainantDV]
@@ -1074,6 +1082,7 @@ example : ¬ DVASection4ClerkInformationComplainantLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
     section4ClerkInformationFixture,section4ChildInCareEvidence,
     section4PrimaryComplainant,section4ComplainantRelationship,
     section4ComplainantDV]
