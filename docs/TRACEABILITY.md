@@ -3950,3 +3950,8 @@ The s 4(2)(b) criminal-complaint information duty now binds its respondent to th
 ### Section 4(2) respondent-link child-in-care refinement — 29 December 2026
 
 Respondent domestic-relationship evidence is now tied to the primary complainant identity, not forced onto the child-in-care identity. The actual complainant remains separately identified; the section 4(2) bridge checks both against the same DVA complainant evidence. Exact-head CI pending (run 52422532397).
+
+
+### Proof and fixture follow-through — 29 December 2026
+
+The first identity-refined CI run [52422532397](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52422532397) passed the Lean build but found a missing unfolding of the primary-person identity function in the s 4(2) subsection (3) applicant regression, along with proof tuple arity/orientation issues in the new generic projection. The import, tuple decomposition and equality orientations are corrected; the applicant regression now explicitly unfolds `DVASection1ComplainantPrimaryPersonIdentity`. Corrected code head: `25a484c6c15d7ca196a03d422bffa03d28c62974`. Exact-head full CI [52423017228](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52423017228) is running; not accepted until it passes.
