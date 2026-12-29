@@ -1162,6 +1162,112 @@ example : DVASection5InterimProtectionOrderDutyApplies
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
     s5s6DomesticViolenceFacts]
 
+example : ¬ DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6ChildInCareRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    DVASection1Child,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
+    s5s6ChildInCareRespondentDomesticViolenceLink,
+    s5s6ChildInCareComplainantEvidence,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts]
+
+example : DVASection6FinalProtectionOrderDutyApplies
+    { route := .respondentAbsentAfterSection5_4
+      applicationComplainantIdentity := 21
+      applicationRespondentIdentity := 10
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6ChildInCareRespondentDomesticViolenceLink
+      properServiceEffected := True
+      applicationContainsPrimaFacieEvidenceOfDomesticViolence := False
+      previousEvidenceUnderSection5_1Considered := True
+      furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
+      hearingCompleted := True
+      courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
+      finalProtectionOrderIssued := False } := by
+  simp [DVASection6FinalProtectionOrderDutyApplies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    DVASection1Child,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
+    s5s6ChildInCareRespondentDomesticViolenceLink,
+    s5s6ChildInCareComplainantEvidence,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts]
+
+example : ¬ DVASection6FinalProtectionOrderDutyApplies
+    { route := .respondentAbsentAfterSection5_4
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6ChildInCareRespondentDomesticViolenceLink
+      properServiceEffected := True
+      applicationContainsPrimaFacieEvidenceOfDomesticViolence := False
+      previousEvidenceUnderSection5_1Considered := True
+      furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
+      hearingCompleted := True
+      courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
+      finalProtectionOrderIssued := False } := by
+  simp [DVASection6FinalProtectionOrderDutyApplies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    DVASection1Child,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
+    s5s6ChildInCareRespondentDomesticViolenceLink,
+    s5s6ChildInCareComplainantEvidence,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts]
+
 example : DVASection5InterimProtectionOrderDutyApplies
     { applicationSubmittedUnderSection4_1_b := True
       applicationComplainantIdentity := 20
