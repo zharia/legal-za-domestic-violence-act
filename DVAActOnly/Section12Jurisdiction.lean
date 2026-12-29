@@ -224,4 +224,26 @@ example : ¬ DVASection12EnforceabilityCompliant
   intro h
   exact h True.intro
 
+
+private def s12CauseOfActionConnection :
+    DVASection12JurisdictionFacts :=
+  { textVersion := .substitutedByAct14Of2021
+    jurisdictionDateYYYYMMDD := 20220101
+    courtFacts := s12Court
+    connectingBasisMatchesCourtArea := fun basis =>
+      basis = .causeOfAction }
+
+example : DVASection12CourtHasJurisdiction
+    s12CauseOfActionConnection := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12CauseOfActionConnection,s12Court,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
+example : ¬ DVASection12CourtHasJurisdiction
+    { s12CauseOfActionConnection with
+      connectingBasisMatchesCourtArea := fun _ => False } := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12CauseOfActionConnection,s12Court,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
 end DomesticViolenceAct
