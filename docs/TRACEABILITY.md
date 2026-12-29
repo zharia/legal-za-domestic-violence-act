@@ -156,3 +156,8 @@ The s 5B(7) notification predicate now joins the identity of information furnish
 ## Stage 1 — s 5C(2) reciprocal-party evidence trace
 
 The s 5C(2) predicate now joins each direct complainant evidence record's respondent identity to the respondent identity named by its application, in addition to the existing complainant identity and same-party (including role-reversal) comparisons. Negative regressions hold outer party identities constant and vary only an embedded respondent identity. The child-in-care evidence route remains valid without an invented respondent condition. The Act-only core exposes this link. Code head e8a4d9c4e773b17df4190ac67b5b2dc5379a871d; exact-head CI [52606257755](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52606257755) passed including executable inventory. This is not full s 5C source-unit traceability or legal acceptance.
+
+
+## Stage 1 — s 6 final-order form and hearing/evidence lifecycle
+
+The final-order compliance relation now requires prescribed form for all represented final-order routes. s 6(1A) additionally requires a hearing. Further evidence under s 6(1A)(b) and s 6(2)(b) is conditional on adduction; if adduced, the final-order facts and hearing-record lifecycle bind direction, consideration and record inclusion to the same evidence event. A positive regression covers the no-further-evidence case; s 6(1) remains exempt from this lifecycle. Code head e551e7f4f569110e3cb8513748c83eee430c7d90; exact-head CI [52608806774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52608806774) passed including executable inventory. The prescribed-form content remains opaque and no external form was imported. Full s 6 source-unit traceability remains open.
