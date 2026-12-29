@@ -1261,6 +1261,60 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentAttributionQualifies,
     DVASection1Child]
 
+
+/- Damage to property is a distinct section 1 form. The actual-damage and
+threat routes retain the four complainant-property nexuses and flow through
+the section 1 umbrella into the s 5(2) interim-order gateway. -/
+private def s5s6DamageToPropertyDomesticViolenceFacts :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .damageToProperty
+    evidence := .damageToProperty {
+      mechanism := .threatToDamageOrDestroy
+      respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      propertyIdentity := 30
+      propertyEvidence := {
+        complainantIdentity := 20
+        propertyIdentity := 30
+        nexusKind := .vestedInterestOfComplainant
+        nexusEstablished := True }
+      threatToDamageOrDestroyMade := True } }
+
+private def s5s6DamageToPropertyRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6DamageToPropertyDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6DamageToPropertyRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6DamageToPropertyRespondentDomesticViolenceLink,
+    s5s6DamageToPropertyDomesticViolenceFacts,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DamageToPropertyQualifies,
+    DVASection1DamageToPropertyEvidenceLinked,
+    DVASection1PropertyNexusEvidence.Qualifies]
+
 private def s5s6ControllingBehaviourFacts :
     DVASection1ControllingBehaviourFacts :=
   { respondentIdentity := 10
