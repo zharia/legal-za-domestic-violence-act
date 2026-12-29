@@ -11184,3 +11184,9 @@ Source: source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md.
 
 
 **Sexual harassment:** four statutory routes and paragraph (b) electronic disclosure are joined to the typed DVA predicates. Direct operative consumer includes s 7(1)(a), with same complainant and actor/respondent binding; existing positive/negative regressions cover this route. Electronic-disclosure integration passed full CI [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723). Source: source/dva-section1-sexual-harassment-operative-consumer-2026-12-29.md.
+
+
+**Coercive behaviour:** both lawful-choice alternatives are now exercised through s 5(2). The typed facts do not contain an actor identity; respondent attribution remains in the DVA respondent evidence-link layer. Corrected an earlier source-note overstatement to match the typed model. Exact-head full CI [52414736266](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414736266) running. Source: source/dva-section1-coercive-behaviour-operative-consumer-2026-12-29.md.
+
+
+**Controlling behaviour:** both dependence and subservience effects now reach s 5(2) without requiring one of the four non-exhaustive illustrations. Exact-head full CI [52414736266](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414736266) running. Source: source/dva-section1-controlling-behaviour-operative-consumer-2026-12-29.md.
