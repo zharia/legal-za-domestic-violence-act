@@ -5309,3 +5309,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 - [x] Compose s 4(5) out-of-hours consideration with the same direct s 4(1)(b) lodged application, court and complainant identity.
 - [ ] Verify exact-head CI for `45c531d42b6963ec06d7f21ea4046b17ade14e6e` and the selected-basis jurisdiction identity regressions.
+
+
+- [ ] Confirm exact-head CI after the jurisdiction identity fixture and s 4(5) court/projection corrections: `35fd6b55c394822b5f322bf9e8d156eacb108aed`.
