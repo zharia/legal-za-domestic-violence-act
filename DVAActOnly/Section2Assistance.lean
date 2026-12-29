@@ -17,9 +17,10 @@ structure DVASection2AssistanceFacts where
   complainantIdentity : Nat
   attendedSceneOfIncident : Prop
   sceneIncidentIdentity : Nat
+  asSoonThereafterAsReasonablyPossible : Prop
+  asSoonThereafterIncidentIdentity : Nat
   incidentReportedToMember : Prop
   reportedIncidentIdentity : Nat
-  responseTimingSatisfied : Prop
   assistanceRequiredByCircumstances : Prop
   assistanceRendered : Prop
   assistanceOfficerIdentity : Nat
@@ -51,7 +52,9 @@ preserves the statutory “at the scene or as soon thereafter as is reasonably
 possible” requirement. -/
 def DVASection2AssistanceTrigger
     (f : DVASection2AssistanceFacts) : Prop :=
-  f.attendedSceneOfIncident ∨ f.incidentReportedToMember
+  f.attendedSceneOfIncident ∨
+    f.asSoonThereafterAsReasonablyPossible ∨
+    f.incidentReportedToMember
 
 /-- DVA s 2 compliance. Assistance, shelter and medical duties are conditional
 on what the circumstances require. Notice and explanation are each conditional
@@ -62,9 +65,10 @@ def DVASection2AssistanceCompliant
     (f : DVASection2AssistanceFacts) : Prop :=
   DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact ∧
   DVASection2AssistanceTrigger f ∧
-  f.responseTimingSatisfied ∧
   (f.attendedSceneOfIncident →
     f.sceneIncidentIdentity = f.incidentIdentity) ∧
+  (f.asSoonThereafterAsReasonablyPossible →
+    f.asSoonThereafterIncidentIdentity = f.incidentIdentity) ∧
   (f.incidentReportedToMember →
     f.reportedIncidentIdentity = f.incidentIdentity) ∧
   (f.assistanceRequiredByCircumstances →
@@ -96,10 +100,12 @@ theorem dva_s2_assistance_requires_saps_member
     (h : DVASection2AssistanceCompliant f) :
     DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact := h.1
 
-theorem dva_s2_assistance_requires_scene_or_report_trigger
+theorem dva_s2_assistance_requires_statutory_scene_timing_or_report_trigger
     (f : DVASection2AssistanceFacts)
     (h : DVASection2AssistanceCompliant f) :
-    f.attendedSceneOfIncident ∨ f.incidentReportedToMember := h.2.1
+    f.attendedSceneOfIncident ∨
+      f.asSoonThereafterAsReasonablyPossible ∨
+      f.incidentReportedToMember := h.2.1
 
 theorem dva_s2_assistance_is_not_excused_by_notice_impossibility
     (f : DVASection2AssistanceFacts)
@@ -167,14 +173,16 @@ theorem dva_s2_rejects_non_saps_actor
   intro h
   exact hNotSAPS h.1
 
-theorem dva_s2_rejects_no_scene_and_no_report
+theorem dva_s2_rejects_no_scene_no_prompt_response_and_no_report
     (f : DVASection2AssistanceFacts)
     (hNoScene : ¬ f.attendedSceneOfIncident)
+    (hNoThereafter : ¬ f.asSoonThereafterAsReasonablyPossible)
     (hNoReport : ¬ f.incidentReportedToMember) :
     ¬ DVASection2AssistanceCompliant f := by
   intro h
-  rcases h.2.1 with hScene | hReport
+  rcases h.2.1 with hScene | hThereafter | hReport
   · exact hNoScene hScene
+  · exact hNoThereafter hThereafter
   · exact hNoReport hReport
 
 end DomesticViolenceAct
