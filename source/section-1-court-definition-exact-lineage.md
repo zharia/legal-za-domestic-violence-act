@@ -1,3 +1,5 @@
+> **Binding scope correction — 29 December 2026:** This file preserves the exact DVA s 1 “court” text-version sequence and amendment operations. Proclamation R.97, R.41 and R.117 are outside the permitted source corpus; all effective intervals that depend on them are unresolved. The controlling permitted-text record is `source/dva-provision-version-interval-register.md`. The active model retains the three text versions without assigning commencement dates.
+
 # DVA s 1 “court” — exact historical text and interval collation
 
 **Review date:** 20 December 2026  
@@ -13,7 +15,7 @@ The original s 1(iv) definition, GG 19537, printed folio 4, reads:
 
 > “court” means any court contemplated in the Magistrates’ Courts Act, 1944 (Act No. 32 of 1944) or any family court established in terms of an Act of Parliament;
 
-It became operative with the principal Act on 15 December 1999 under Proclamation R.97.
+Its commencement interval is unresolved under the permitted source boundary; the Act's s 22 requires a proclamation, which is excluded.
 
 ### Act 31 of 2008 — Schedule 1 item 1
 
@@ -26,7 +28,7 @@ Under the Gazette's amendment convention, the bracketed family-court alternative
 - removes the alternative family-court route; and
 - does **not** add courts for regional divisions to the DVA definition.
 
-The Act commenced on 9 August 2010 under Proclamation R.41, so this definition operated from 9 August 2010 until the 2021 whole-section replacement commenced.
+The Act 31/2008 commencement interval is unresolved under the permitted source boundary. The 2021 whole-section replacement is a later text version, but its commencement interval is also unresolved.
 
 ### Act 14 of 2021 — section 2
 
@@ -34,19 +36,19 @@ Act 14 of 2021 s 2 substitutes the whole of DVA s 1, expressly identifying the p
 
 > “court” means any magistrate’s court for a district contemplated in the Magistrates’ Courts Act, 1944 [(Act 32 of 1944)];
 
-The bracketed statutory citation is omitted. The substantive district-court formulation is retained; the family-court alternative is not restored. The 2021 replacement commenced on 14 April 2023 under Proclamation R.117.
+The bracketed statutory citation is omitted. The substantive district-court formulation is retained; the family-court alternative is not restored. The 2021 replacement's commencement interval is unresolved under the permitted source boundary.
 
 ## 2. Version intervals
 
 | Text state | Effective interval | Source operation |
 |---|---|---|
-| Original s 1(iv) definition | [15 Dec 1999, 9 Aug 2010) | Act 116 of 1998, original s 1(iv). |
-| District magistrate's court definition, family-court alternative deleted | [9 Aug 2010, 14 Apr 2023) | Act 31 of 2008, Schedule 1 item 1, DVA row. |
-| Same substantive definition, Act number citation omitted | [14 Apr 2023, current) | Act 14 of 2021 s 2, whole-section substitution. |
+| Original s 1(iv) definition | commencement interval unresolved | Act 116 of 1998, original s 1(iv). |
+| District magistrate's court definition, family-court alternative deleted | commencement interval unresolved | Act 31 of 2008, Schedule 1 item 1, DVA row. |
+| Same substantive definition, Act number citation omitted | commencement interval unresolved | Act 14 of 2021 s 2, whole-section substitution. |
 
 ## 3. Reconciliation result
 
-The repository's current transcription states that a “court” means any magistrate’s court for a district contemplated in the Magistrates’ Courts Act, 1944. This is consistent with the Act 14/2021 replacement. The version note must not imply that the regional-division jurisdiction introduced elsewhere in Act 31 of 2008 was automatically included in the DVA definition: the DVA Schedule row expressly says “for a district”. Nor may the original family-court alternative be carried forward after 9 August 2010.
+The repository's current transcription states that a “court” means any magistrate’s court for a district contemplated in the Magistrates’ Courts Act, 1944. This is consistent with the Act 14/2021 replacement. The version note must not imply that the regional-division jurisdiction introduced elsewhere in Act 31 of 2008 was automatically included in the DVA definition: the DVA Schedule row expressly says “for a district”. The text-version sequence excludes carrying the original family-court alternative into the later text; no effective interval is assigned.
 
 The 2021 omission of “(Act 32 of 1944)” is a citation-only textual deletion. It does not restore the family-court alternative or broaden the defined institutional class.
 
