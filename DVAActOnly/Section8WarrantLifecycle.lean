@@ -192,6 +192,7 @@ private def s8WarrantAuthorisation : DVASection8WarrantAuthorisationFacts :=
 example : DVASection8WarrantAuthorisationCompliant s8WarrantAuthorisation := by
   simp [DVASection8WarrantAuthorisationCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     s8WarrantAuthorisation,s8CourtFacts]
 
 example : ¬ DVASection8WarrantAuthorisationCompliant
@@ -199,6 +200,7 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
       warrantExecutionSuspended := False } := by
   simp [DVASection8WarrantAuthorisationCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     s8WarrantAuthorisation,s8CourtFacts]
 
 example : DVASection8WarrantStatusCompliant
@@ -335,6 +337,7 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
   simp [DVASection8WarrantAuthorisationCompliant,
     DVASection1ProtectionOrderQualifies,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     s8WarrantAuthorisation,s8CourtFacts]
 
 end DomesticViolenceAct
