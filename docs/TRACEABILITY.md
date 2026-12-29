@@ -3992,3 +3992,8 @@ The s 4(2) clerk-information recipient for a subsection 3 application is now joi
 ## Section 4(3) representative application → section 4(1)(b) lodgement — 29 December 2026
 
 Added `DVASection4RepresentativeApplicationLodgementLinked` to join the s 4(3) representative applicant and DVA-defined complainant to the s 4(1)(b) three-route lodgement gateway and s 12 jurisdiction. The route-specific court, application identity and date joins are explicit. Positive and negative regressions are in `DVAActOnly/Section4Applications.lean`. Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`. Exact-head CI pending. The representative route is not yet joined to s 4(7)(a) repository capture or s 4(7)(b) clerk submission.
+
+
+## Section 4(3) representative application — repository capture and clerk submission — 29 December 2026
+
+The s 4(3) representative route is now joined through s 4(7)(a) capture and s 4(7)(b) immediate submission in `DVASection4RepresentativeCaptureLifecycleCompliant` and `DVASection4RepresentativeClerkSubmissionApplicationLinked`. The composite binds the same application, qualified clerk, repository, supporting affidavits, prescribed-information inventory and destination court. Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`. Exact-head CI pending.
