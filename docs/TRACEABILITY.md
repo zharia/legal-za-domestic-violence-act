@@ -3860,3 +3860,10 @@ Sources: `source/dva-section1-damage-to-property-operative-consumer-2026-12-29.m
 
 
 **Coercive and controlling behaviour:** s 1(1) lawful-choice and dependence/subservience routes, all exercised through s 5(2); non-exhaustive controlling illustrations preserved; coercive respondent attribution remains at the DVA evidence-link layer. Exact-head full CI [52414736266](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414736266) passed. Sources: source/dva-section1-coercive-behaviour-operative-consumer-2026-12-29.md; source/dva-section1-controlling-behaviour-operative-consumer-2026-12-29.md.
+
+
+## A5 — weapon definition and direct consumers (29 December 2026)
+
+Source-first review confirms two mutually exclusive DVA routes: six paragraph (a) categories with opaque Firearms Control Act s 1 qualification, and paragraph (b) any other object likely to inflict grievous bodily harm OR a dangerous wound if used to commit assault. Direct consumers are s 7(2) surrender term (same weapon identity as s 9 reference and respondent possession/control), s 9 seizure/custody/marking identity chain, s 18 weapon-threat aggravator (threat feature linked to a qualifying optional weapon-evidence record; no separate threat-item ID invented), and s 9(3)(b)(i) Minister value reference (same seized weapon identity, qualified Minister, Gazette determination and court value opinion). Existing positive/negative regressions cover both definition routes and consumer identity/possession conditions. No external firearms category or licensing rules imported.
+
+Exact-head full CI [52414710271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414710271) passed. Accepted. Source: source/dva-section1-weapon-operative-consumer-2026-12-29.md.
