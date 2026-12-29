@@ -147,7 +147,11 @@ theorem dva_s12_original_only_basis_list_exact :
           ¬ DVASection12BasisAllowed .substitutedByAct14Of2021 basis) := by
   intro basis
   cases basis <;>
-    simp [dvaSection12OriginalOnlyJurisdictionBases, DVASection12BasisAllowed]
+    simp only [dvaSection12OriginalOnlyJurisdictionBases,
+      List.mem_cons, List.mem_singleton, DVASection12BasisAllowed,
+      and_false, false_and, true_and, and_true, not_false_eq_true,
+      not_true_eq_false, iff_true, iff_false, or_false, false_or,
+      true_or, or_true]
 
 /-- The statutory no-specific-minimum-period rule applies to the complainant
 under the original text, and to both parties under the substituted text. -/
