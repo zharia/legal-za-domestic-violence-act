@@ -62,6 +62,8 @@ import DVAActOnly.ElectronicServiceProvider
 import DVAActOnly.Section5BProviderDuties
 import DVAActOnly.Section5BProviderRegisterAndCosts
 import DVAActOnly.Section5And6ProtectionOrders
+import DVAActOnly.Section5AWitness
+import DVAActOnly.Section5CExistingAndReciprocalOrders
 import DVAActOnly.Section6ARepositoryGovernance
 import DVAActOnly.Section17ECSP
 import DVAActOnly.Section5BRemovalOrderLink
