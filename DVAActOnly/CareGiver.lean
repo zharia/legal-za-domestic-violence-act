@@ -71,7 +71,7 @@ example : DVASection1CareGiverQualifies
       careRecipientIdentity := 4
       careRecipientFacts := { personIdentity := 4, statusEvidence := .personWithDisability {
         impairment := .sensory
-        severity := .moderate
+        limitationSeverity := .moderate
         limitationOfFunctionOrDailyActivities := True
         impairmentCausesLimitationOfFunctionOrDailyActivities := True } }
       takesResponsibilityForMeetingDailyNeeds := False
@@ -115,7 +115,7 @@ example : ¬ DVASection1CareGiverQualifies
       careRecipientIdentity := 12
       careRecipientFacts := { personIdentity := 12, statusEvidence := .personWithDisability {
         impairment := .physical
-        severity := .severe
+        limitationSeverity := .severe
         limitationOfFunctionOrDailyActivities := False
         impairmentCausesLimitationOfFunctionOrDailyActivities := True } }
       takesResponsibilityForMeetingDailyNeeds := True
