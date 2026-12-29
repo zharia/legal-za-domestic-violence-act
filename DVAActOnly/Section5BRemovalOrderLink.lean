@@ -174,6 +174,7 @@ example : DVASection5BRemovalOrderTargetQualifies
     { protectionOrderIssued := True
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
+      removalOrderIdentity := 901
       orderedProviderIdentity := 800
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
@@ -209,6 +210,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
     { protectionOrderIssued := True
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
+      removalOrderIdentity := 901
       orderedProviderIdentity := 999
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
@@ -225,6 +227,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
     { protectionOrderIssued := True
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
+      removalOrderIdentity := 901
       orderedProviderIdentity := 800
       orderedCommunicationIdentity := 999
       communicationFacts := s5b6CommunicationFixture
@@ -257,6 +260,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
     { protectionOrderIssued := True
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
+      removalOrderIdentity := 901
       orderedProviderIdentity := 800
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
@@ -276,6 +280,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
     { protectionOrderIssued := True
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
+      removalOrderIdentity := 901
       orderedProviderIdentity := 801
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
@@ -295,6 +300,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
     { protectionOrderIssued := True
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
+      removalOrderIdentity := 901
       orderedProviderIdentity := 801
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
@@ -314,6 +320,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
     { protectionOrderIssued := True
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
+      removalOrderIdentity := 901
       orderedProviderIdentity := 801
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
