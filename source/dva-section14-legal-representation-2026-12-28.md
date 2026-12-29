@@ -25,3 +25,8 @@ Positive party representation; negative non-party representation; negative repre
 ## Verification
 
 The module and core integration are committed on `main`. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at code head `9656bfd1ff7d0a81781c7c676070dffac26eea74`, including the full DVA-only Lean build and executable model inventory. **Accepted.**
+
+
+## Proceeding identity composition — 29 December 2026
+
+The s 14 representation predicate now binds the represented party and the act of representation to the same proceeding identity, in addition to binding the representative to the same party identity. The conditional entitlement remains permissive: it does not require a party to obtain representation. Positive representation and negative non-party, wrong-party and wrong-proceeding regressions are included. Exact-head CI is pending.
