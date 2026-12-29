@@ -2697,3 +2697,8 @@ Sections 5/6 now require the court that identified the peace officer to be the s
 ### A5 domestic-relationship route audit
 
 Added positive/negative route tests for the cohabitation, family and engagement/dating/customary/intimate routes, complementing marriage, parent-child and close-relationship coverage. The common predicate feeds complainant/respondent qualification, elder abuse, third-party attribution and downstream s 4/s 5/s 6 evidence. U-083 remains open for legal review of “with regard to” in the close-relationship criteria; the current model remains provisional. Source: `source/dva-section1-domestic-relationship-route-consumer-audit-2026-12-29.md`. Code commit `2417655e87c5106047cd85e883b10a42e9ae3ca9`; exact-head CI pending.
+
+
+### A5 domestic-relationship route tests accepted
+
+Run [52435092410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435092410) passed exact-head full CI. All six routes now have route-specific positive/negative test coverage. U-083 remains open; do not convert the five close-relationship criteria into cumulative proof requirements without legal resolution.
