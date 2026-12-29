@@ -2,7 +2,7 @@
 
 **Date:** 23 December 2026  
 **Provision:** DVA s 16.  
-**B1 candidate:** `DVA:component:s-16` (unnumbered section body).  
+**B1 units:** `DVA:component:s-16` (component heading) and `DVA:s-16:L1872:incorporation` (sole unnumbered operative sentence). Both are attached to AR-074 in the current B1–B2 output relation.  
 **Primary enactments:**
 - Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, printed p. 18 (official PDF: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf).
 - Domestic Violence Amendment Act 14 of 2021, s 21, GG 45824, 28 January 2022, printed p. 54 (official PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf).
@@ -26,13 +26,8 @@ The original s 16 incorporated the appeal and review provisions contemplated in 
 
 ## 4. B1/B2 disposition
 
-B1 candidate `DVA:component:s-16` is the unnumbered section body. The original source is Act 116/1998, printed p. 18; the substitution is Act 14/2021 s 21, printed p. 54. The effective interval of the substitution remains unassigned under the permitted source boundary. AR-074 remains partial pending full B1/A1 source reconciliation, per-unit proof/test acceptance and legal review of the bounded external-law interface.
+The B1 component heading `DVA:component:s-16` and sole operative unit `DVA:s-16:L1872:incorporation` are both attached to AR-074. The original source is Act 116/1998, printed p. 18; the substitution is Act 14/2021 s 21, printed p. 54. The effective interval of the substitution remains unassigned under the permitted source boundary. AR-074 remains partial pending full B1/A1 source reconciliation, per-unit proof/test acceptance and legal review of the bounded external-law interface.
 
 ## 5. Verification
 
 **Verified code head:** `1661711995bbfad18b9e13a5e68b38e6a8be27cf`. Exact-head full CI [run 51443625486](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51443625486) passed, including pinned Lean toolchain, full formalisation build, proof-hole scan and executable model inventory.
-
-
-### Regulation 33 stable register identity — 27 December 2026
-
-The Regulation 33 register model now gives the register itself a positive identity, separate from the clerk identity and the matter/notice/outcome identities. Each `Regulation33RecordIdentityLink` carries that register identity; `Regulation33RegisterCollectionCompliant` requires every entry in a collection to belong to the same register as well as the same clerk. `Regulation33RegisterSourceEvidence` now carries the register identity and a separate identity recorded in the source record, both joined to the entry's register identity. Added regressions rejecting a row assigned to another register despite sharing the same clerk, a zero register identity, and source evidence naming a different register. This closes the prior gap where a collection was grouped only by clerk, allowing records from two separate registers maintained by the same clerk to be combined and treated as one. Exact-head CI pending.
