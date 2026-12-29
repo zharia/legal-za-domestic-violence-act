@@ -42,3 +42,8 @@ predicate: the DVA section 1 peace-officer evidence must identify the same
 actor who effected service. Positive and mismatch regressions cover the
 end-to-end route. Clerk identity remains bound through the existing qualified
 clerk model; the sheriff remains an opaque DVA-listed actor class.
+
+
+## Sheriff and peace-officer definition closure — 29 December 2026
+
+The s 13(1)(a) ordinary-service and s 13(1)(b) shared-residence service routes now require the DVA s 1 sheriff or peace-officer qualification when that actor route is selected. The s 13 peace-officer route does not add a court-identification requirement absent from s 13(1)(a). External Sheriffs Act and Criminal Procedure Act rules remain opaque. Positive/negative actor regressions are in `DVAActOnly/ClerkConsumersSections7To13.lean`. Exact-head CI pending. Source: `source/dva-section1-sheriff-peace-officer-service-consumers-2026-12-29.md`.
