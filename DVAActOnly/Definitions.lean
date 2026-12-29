@@ -28,13 +28,13 @@ inductive DVASection1DisabilitySeverity
 
 structure DVASection1DisabilityFacts where
   impairment : DVASection1Impairment
-  severity : DVASection1DisabilitySeverity
+  limitationSeverity : DVASection1DisabilitySeverity
   limitationOfFunctionOrDailyActivities : Prop
   impairmentCausesLimitationOfFunctionOrDailyActivities : Prop
 
 def DVASection1DisabilityQualifies
     (f : DVASection1DisabilityFacts) : Prop :=
-  (f.severity = .moderate ∨ f.severity = .severe) ∧
+  (f.limitationSeverity = .moderate ∨ f.limitationSeverity = .severe) ∧
     f.limitationOfFunctionOrDailyActivities ∧
     f.impairmentCausesLimitationOfFunctionOrDailyActivities
 
@@ -76,7 +76,7 @@ theorem dva_s1_age_seventeen_is_child :
 theorem dva_s1_disability_requires_moderate_to_severe_impairment
     (f : DVASection1DisabilityFacts)
     (h : DVASection1DisabilityQualifies f) :
-    f.severity = .moderate ∨ f.severity = .severe :=
+    f.limitationSeverity = .moderate ∨ f.limitationSeverity = .severe :=
   h.1
 
 theorem dva_s1_disability_requires_functional_or_daily_activity_limitation
@@ -115,7 +115,7 @@ example : ¬ DVASection1ProtectedPersonQualifies (.child 18) := by
 example : DVASection1ProtectedPersonQualifies
     (.personWithDisability
       { impairment := .sensory
-        severity := .moderate
+        limitationSeverity := .moderate
         limitationOfFunctionOrDailyActivities := True
         impairmentCausesLimitationOfFunctionOrDailyActivities := True }) := by
   simp [DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
@@ -123,7 +123,7 @@ example : DVASection1ProtectedPersonQualifies
 example : ¬ DVASection1ProtectedPersonQualifies
     (.personWithDisability
       { impairment := .physical
-        severity := .severe
+        limitationSeverity := .severe
         limitationOfFunctionOrDailyActivities := False
         impairmentCausesLimitationOfFunctionOrDailyActivities := True }) := by
   simp [DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
@@ -132,7 +132,7 @@ example : ¬ DVASection1ProtectedPersonQualifies
 example : ¬ DVASection1ProtectedPersonQualifies
     (.personWithDisability
       { impairment := .physical
-        severity := .mild
+        limitationSeverity := .mild
         limitationOfFunctionOrDailyActivities := True
         impairmentCausesLimitationOfFunctionOrDailyActivities := True }) := by
   simp [DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
@@ -140,7 +140,7 @@ example : ¬ DVASection1ProtectedPersonQualifies
 example : ¬ DVASection1ProtectedPersonQualifies
     (.personWithDisability
       { impairment := .communication
-        severity := .moderate
+        limitationSeverity := .moderate
         limitationOfFunctionOrDailyActivities := True
         impairmentCausesLimitationOfFunctionOrDailyActivities := False }) := by
   simp [DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
