@@ -43,6 +43,7 @@ structure DVASection5BRemovalOrderTargetFacts where
   protectionOrderIssued : Prop
   removalOrDisablingOrderIssued : Prop
   removalOrderIssuedAtSameTimeAsProtectionOrder : Prop
+  removalOrderIdentity : Nat
   orderedProviderIdentity : Nat
   orderedCommunicationIdentity : Nat
   communicationFacts : DVASection1ElectronicCommunicationFacts
@@ -189,6 +190,7 @@ example : DVASection5BRemovalOrderTargetQualifies
     { protectionOrderIssued := True
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
+      removalOrderIdentity := 901
       orderedProviderIdentity := 801
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
@@ -326,5 +328,102 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationsNetworkQualifies,
     DVASection1DisclosureCapability]
+
+
+/-! ## Sections 5B(6)(b)–(d) — provider challenge to removal/disabling order -/
+
+structure DVASection5BRemovalOrderChallengeFacts where
+  targetFacts : DVASection5BRemovalOrderTargetFacts
+  removalOrderServedOnProvider : Prop
+  servedRemovalOrderIdentity : Nat
+  challengeProviderIdentity : Nat
+  applicationMade : Prop
+  daysAfterService : Nat
+  applicationInPrescribedManner : Prop
+  applicationAffidavitInPrescribedForm : Prop
+
+def DVASection5BRemovalOrderChallengeApplicationQualifies
+    (f : DVASection5BRemovalOrderChallengeFacts) : Prop :=
+  DVASection5BRemovalOrderTargetQualifies f.targetFacts ∧
+  f.removalOrderServedOnProvider ∧
+  f.servedRemovalOrderIdentity = f.targetFacts.removalOrderIdentity ∧
+  f.challengeProviderIdentity = f.targetFacts.orderedProviderIdentity ∧
+  f.applicationMade ∧
+  f.daysAfterService ≤ 14 ∧
+  f.applicationInPrescribedManner ∧
+  f.applicationAffidavitInPrescribedForm
+
+theorem dva_s5b6_challenge_binds_same_served_order_and_provider
+    (f : DVASection5BRemovalOrderChallengeFacts)
+    (h : DVASection5BRemovalOrderChallengeApplicationQualifies f) :
+    f.servedRemovalOrderIdentity = f.targetFacts.removalOrderIdentity ∧
+      f.challengeProviderIdentity = f.targetFacts.orderedProviderIdentity :=
+  ⟨h.2.2.1, h.2.2.2.1⟩
+
+theorem dva_s5b6_challenge_must_be_within_fourteen_days
+    (f : DVASection5BRemovalOrderChallengeFacts)
+    (h : DVASection5BRemovalOrderChallengeApplicationQualifies f) :
+    f.daysAfterService ≤ 14 :=
+  h.2.2.2.2.2.1
+
+theorem dva_s5b6_challenge_rejects_application_after_fourteen_days
+    (f : DVASection5BRemovalOrderChallengeFacts)
+    (hLate : 14 < f.daysAfterService) :
+    ¬ DVASection5BRemovalOrderChallengeApplicationQualifies f := by
+  intro h
+  exact (Nat.not_lt_of_ge (dva_s5b6_challenge_must_be_within_fourteen_days f h)) hLate
+
+structure DVASection5BRemovalOrderChallengeDecisionFacts where
+  challengeFacts : DVASection5BRemovalOrderChallengeFacts
+  courtFacts : DVASection1CourtFacts
+  decisionCourtIdentity : Nat
+  courtConsideredAsSoonAsReasonablyPossible : Prop
+  additionalEvidenceRequested : Prop
+  additionalEvidenceRequestInPrescribedManner : Prop
+  additionalEvidenceByAffidavitInPrescribedForm : Prop
+  additionalEvidenceIncludedInRecord : Prop
+  courtIssuedVariationOrSetAsideOrder : Prop
+  goodCauseShown : Prop
+  providerInformedOfOutcomeInPrescribedFormAndManner : Prop
+
+def DVASection5BRemovalOrderChallengeDecisionCompliant
+    (f : DVASection5BRemovalOrderChallengeDecisionFacts) : Prop :=
+  DVASection5BRemovalOrderChallengeApplicationQualifies f.challengeFacts ∧
+  DVASection1CourtQualifies f.courtFacts ∧
+  f.decisionCourtIdentity = f.courtFacts.courtIdentity ∧
+  f.courtConsideredAsSoonAsReasonablyPossible ∧
+  (f.additionalEvidenceRequested →
+    f.additionalEvidenceRequestInPrescribedManner ∧
+      f.additionalEvidenceByAffidavitInPrescribedForm ∧
+      f.additionalEvidenceIncludedInRecord) ∧
+  (f.courtIssuedVariationOrSetAsideOrder →
+    f.goodCauseShown ∧
+      f.providerInformedOfOutcomeInPrescribedFormAndManner)
+
+theorem dva_s5b6_challenge_requires_prompt_consideration_by_qualified_court
+    (f : DVASection5BRemovalOrderChallengeDecisionFacts)
+    (h : DVASection5BRemovalOrderChallengeDecisionCompliant f) :
+    DVASection1CourtQualifies f.courtFacts ∧
+      f.decisionCourtIdentity = f.courtFacts.courtIdentity ∧
+      f.courtConsideredAsSoonAsReasonablyPossible :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+theorem dva_s5b6_challenge_additional_evidence_is_affidavit_and_recorded
+    (f : DVASection5BRemovalOrderChallengeDecisionFacts)
+    (h : DVASection5BRemovalOrderChallengeDecisionCompliant f)
+    (hRequested : f.additionalEvidenceRequested) :
+    f.additionalEvidenceRequestInPrescribedManner ∧
+      f.additionalEvidenceByAffidavitInPrescribedForm ∧
+      f.additionalEvidenceIncludedInRecord := by
+  rcases h with ⟨_, _, _, _, hEvidence, _⟩
+  exact hEvidence hRequested
+
+theorem dva_s5b6_challenge_order_requires_good_cause_and_provider_notice
+    (f : DVASection5BRemovalOrderChallengeDecisionFacts)
+    (h : DVASection5BRemovalOrderChallengeDecisionCompliant f)
+    (hOrder : f.courtIssuedVariationOrSetAsideOrder) :
+    f.goodCauseShown ∧
+      f.providerInformedOfOutcomeInPrescribedFormAndManner :=
+  h.2.2.2.2.2.1 hOrder
 
 end DomesticViolenceAct
