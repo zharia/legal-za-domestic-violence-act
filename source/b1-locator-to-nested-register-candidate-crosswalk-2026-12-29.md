@@ -1,6 +1,6 @@
 # B1 source-register reconciliation crosswalk — 29 December 2026
 
-**Status:** structural reconciliation complete; 143/720 mappings have bounded primary-source path acceptance; remaining 577 mappings are candidates; **not Stage 1 legal/source acceptance**.  
+**Status:** structural reconciliation complete; 266/720 mappings have bounded primary-source path acceptance; remaining 454 mappings are candidates; **not Stage 1 legal/source acceptance**.  
 **Branch:** `main` only.  
 **Inputs:** the 720-row locator ledger, 693-row nested register and separate 27-row Preamble/Schedule register, all read from `main`.
 
@@ -30,13 +30,13 @@ A one-to-one destination constraint is enforced separately within each register.
 | Unmatched locator rows | 0 |
 | Destination collisions | 0 |
 | Proposed canonical statutory IDs | 720 |
-| Primary-source path accepted | 143 |
-| Awaiting primary-source path verification | 577 |
+| Primary-source path accepted | 266 |
+| Awaiting primary-source path verification | 454 |
 | Canonical-ID collisions | 0 |
 
 ## Proposed canonical statutory identifier scheme
 
-Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings, 18 section 17 mappings, 47 section 2–3A mappings and 51 sections 4/4A mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 577 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
+Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings, 18 section 17 mappings, 47 section 2–3A mappings, 51 sections 4/4A mappings and 123 sections 5–5C mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 454 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
 
 ## Candidate crosswalk
 
@@ -939,6 +939,145 @@ The B1 source reconciliation records 21 labelled units in s 4 and 28 labelled un
 | `DVA:4a-domestic-violence-safety-monitoring-notice:L897:(12)` | s 4A(12) | `DVA:s4a(12)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
 
 This accepts source-path identity and enacted version operations only. It does not accept the section 4/4A B2 semantic model, Lean proof/test coverage, reverse traceability or independent legal review. The s 4(7)(a) and s 4A(9)(b) repository-capture duties are enacted text, but their effective commencement is not assigned; Act 14/2021 s 28(1) requires an excluded proclamation. Stage 1 remains open.
+
+## Additional primary-source path acceptance — sections 5–5C (123 units)
+
+**Accepted source-path tranche: 123 / 720 crosswalk mappings.** Together with the previously accepted 143 mappings, **266 of 720** mappings now have bounded primary-source path acceptance.
+
+The source/hierarchy records identify 36 labelled units in s 5 and 11 in s 5A, with their two component headings, plus 63 labelled units in s 5B and nine in s 5C, with their two component headings. The current statutory paths and canonical IDs below are accepted against the controlling amendment operations:
+- current s 5 text (whole-section substitution): Act 14/2021 s 9, GG 45824, printed folios 28–30;
+- s 5A insertion: Act 14/2021 s 10, GG 45824, printed folios 32–34; and
+- ss 5B–5C insertions: Act 14/2021 s 10, GG 45824, printed folios 32–38.
+
+The historical Act 55/2003 insertion of former s 5(1A) is retained only as version lineage; the current s 5(1A) text is part of the 2021 whole-section substitution. The source notes and existing page-image collation evidence are source/b1-primary-source-reconciliation-sections-5-and-5a-2026-12-24.md and source/b1-primary-source-reconciliation-sections-5b-and-5c-2026-12-24.md. No fresh page-image inspection is claimed.
+
+| Source snapshot ID | Accepted statutory path | Accepted canonical ID | Exact permitted source locator |
+|---|---|---|---|
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:whole` | s 5 | `DVA:s5` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L904:(1)` | s 5(1) | `DVA:s5(1)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L909:(1A)` | s 5(1A) | `DVA:s5:(1a)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L912:(a)` | s 5(1A)(a) | `DVA:s5:(1a)(a)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L917:(b)` | s 5(1A)(b) | `DVA:s5:(1a)(b)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L922:(2)` | s 5(2) | `DVA:s5(2)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L924:(a)` | s 5(2)(a) | `DVA:s5(2)(a)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L926:(i)` | s 5(2)(a)(i) | `DVA:s5(2)(a)(i)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L928:(ii)` | s 5(2)(a)(ii) | `DVA:s5(2)(a)(ii)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L931:(b)` | s 5(2)(b) | `DVA:s5(2)(b)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L938:(3)` | s 5(3) | `DVA:s5(3)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L939:(a)` | s 5(3)(a) | `DVA:s5(3)(a)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L941:(i)` | s 5(3)(a)(i) | `DVA:s5(3)(a)(i)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L944:(ii)` | s 5(3)(a)(ii) | `DVA:s5(3)(a)(ii)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L946:(iii)` | s 5(3)(a)(iii) | `DVA:s5(3)(a)(iii)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L951:(b)` | s 5(3)(b) | `DVA:s5(3)(b)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L954:(c)` | s 5(3)(c) | `DVA:s5(3)(c)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L956:(i)` | s 5(3)(c)(i) | `DVA:s5(3)(c)(i)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L958:(ii)` | s 5(3)(c)(ii) | `DVA:s5(3)(c)(ii)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L960:(4)` | s 5(4) | `DVA:s5(4)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L961:(a)` | s 5(4)(a) | `DVA:s5(4)(a)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L967:(b)` | s 5(4)(b) | `DVA:s5(4)(b)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L970:(c)` | s 5(4)(c) | `DVA:s5(4)(c)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L974:(5)` | s 5(5) | `DVA:s5(5)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L975:(a)` | s 5(5)(a) | `DVA:s5(5)(a)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L981:(b)` | s 5(5)(b) | `DVA:s5(5)(b)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L983:(6)` | s 5(6) | `DVA:s5(6)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L986:(7)` | s 5(7) | `DVA:s5(7)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L989:(a)` | s 5(7)(a) | `DVA:s5(7)(a)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L991:(b)` | s 5(7)(b) | `DVA:s5(7)(b)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L993:(c)` | s 5(7)(c) | `DVA:s5(7)(c)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L995:(i)` | s 5(7)(c)(i) | `DVA:s5(7)(c)(i)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L997:(ii)` | s 5(7)(c)(ii) | `DVA:s5(7)(c)(ii)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L1001:(8)` | s 5(8) | `DVA:s5(8)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L1004:(a)` | s 5(8)(a) | `DVA:s5(8)(a)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L1006:(b)` | s 5(8)(b) | `DVA:s5(8)(b)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L1010:(9)` | s 5(9) | `DVA:s5(9)` | Act 14/2021 s 9, GG 45824, printed folios 28–30 |
+| `DVA:5a-attendance-of-witnesses:whole` | s 5A | `DVA:s5a` | Act 14/2021 s 10, GG 45824, printed folios 32–34 |
+| `DVA:5a-attendance-of-witnesses:L1017:(1)` | s 5A(1) | `DVA:s5a(1)` | Act 14/2021 s 10, GG 45824, printed folios 32–34 |
+| `DVA:5a-attendance-of-witnesses:L1022:(2)` | s 5A(2) | `DVA:s5a(2)` | Act 14/2021 s 10, GG 45824, printed folios 32–34 |
+| `DVA:5a-attendance-of-witnesses:L1023:(a)` | s 5A(2)(a) | `DVA:s5a(2)(a)` | Act 14/2021 s 10, GG 45824, printed folios 32–34 |
+| `DVA:5a-attendance-of-witnesses:L1026:(b)` | s 5A(2)(b) | `DVA:s5a(2)(b)` | Act 14/2021 s 10, GG 45824, printed folios 32–34 |
+| `DVA:5a-attendance-of-witnesses:L1028:(i)` | s 5A(2)(b)(i) | `DVA:s5a(2)(b)(i)` | Act 14/2021 s 10, GG 45824, printed folios 32–34 |
+| `DVA:5a-attendance-of-witnesses:L1031:(ii)` | s 5A(2)(b)(ii) | `DVA:s5a(2)(b)(ii)` | Act 14/2021 s 10, GG 45824, printed folios 32–34 |
+| `DVA:5a-attendance-of-witnesses:L1034:(3)` | s 5A(3) | `DVA:s5a(3)` | Act 14/2021 s 10, GG 45824, printed folios 32–34 |
+| `DVA:5a-attendance-of-witnesses:L1037:(a)` | s 5A(3)(a) | `DVA:s5a(3)(a)` | Act 14/2021 s 10, GG 45824, printed folios 32–34 |
+| `DVA:5a-attendance-of-witnesses:L1039:(b)` | s 5A(3)(b) | `DVA:s5a(3)(b)` | Act 14/2021 s 10, GG 45824, printed folios 32–34 |
+| `DVA:5a-attendance-of-witnesses:L1042:(c)` | s 5A(3)(c) | `DVA:s5a(3)(c)` | Act 14/2021 s 10, GG 45824, printed folios 32–34 |
+| `DVA:5a-attendance-of-witnesses:L1044:(d)` | s 5A(3)(d) | `DVA:s5a(3)(d)` | Act 14/2021 s 10, GG 45824, printed folios 32–34 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:whole` | s 5B | `DVA:s5b` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1050:(1)` | s 5B(1) | `DVA:s5b(1)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1054:(a)` | s 5B(1)(a) | `DVA:s5b(1)(a)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1057:(b)` | s 5B(1)(b) | `DVA:s5b(1)(b)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1061:(i)` | s 5B(1)(b)(i) | `DVA:s5b(1)(b)(i)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1064:(ii)` | s 5B(1)(b)(ii) | `DVA:s5b(1)(b)(ii)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1067:(iii)` | s 5B(1)(b)(iii) | `DVA:s5b(1)(b)(iii)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1071:(iv)` | s 5B(1)(b)(iv) | `DVA:s5b(1)(b)(iv)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1076:(v)` | s 5B(1)(b)(v) | `DVA:s5b(1)(b)(v)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1081:(vi)` | s 5B(1)(b)(vi) | `DVA:s5b(1)(b)(vi)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1084:(aa)` | s 5B(1)(b)(vi)(aa) | `DVA:s5b(1)(b)(vi)(aa)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1087:(bb)` | s 5B(1)(b)(vi)(bb) | `DVA:s5b(1)(b)(vi)(bb)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1090:(2)` | s 5B(2) | `DVA:s5b(2)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1095:(3)` | s 5B(3) | `DVA:s5b(3)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1096:(a)` | s 5B(3)(a) | `DVA:s5b(3)(a)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1100:(b)` | s 5B(3)(b) | `DVA:s5b(3)(b)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1103:(i)` | s 5B(3)(b)(i) | `DVA:s5b(3)(b)(i)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1107:(ii)` | s 5B(3)(b)(ii) | `DVA:s5b(3)(b)(ii)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1109:(aa)` | s 5B(3)(b)(ii)(aa) | `DVA:s5b(3)(b)(ii)(aa)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1112:(bb)` | s 5B(3)(b)(ii)(bb) | `DVA:s5b(3)(b)(ii)(bb)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1115:(cc)` | s 5B(3)(b)(ii)(cc) | `DVA:s5b(3)(b)(ii)(cc)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1118:(4)` | s 5B(4) | `DVA:s5b(4)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1120:(a)` | s 5B(4)(a) | `DVA:s5b(4)(a)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1122:(b)` | s 5B(4)(b) | `DVA:s5b(4)(b)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1125:(c)` | s 5B(4)(c) | `DVA:s5b(4)(c)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1127:(d)` | s 5B(4)(d) | `DVA:s5b(4)(d)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1130:(5)` | s 5B(5) | `DVA:s5b(5)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1131:(a)` | s 5B(5)(a) | `DVA:s5b(5)(a)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1137:(b)` | s 5B(5)(b) | `DVA:s5b(5)(b)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1140:(6)` | s 5B(6) | `DVA:s5b(6)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1141:(a)` | s 5B(6)(a) | `DVA:s5b(6)(a)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1147:(b)` | s 5B(6)(b) | `DVA:s5b(6)(b)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1153:(c)` | s 5B(6)(c) | `DVA:s5b(6)(c)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1159:(d)` | s 5B(6)(d) | `DVA:s5b(6)(d)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1163:(7)` | s 5B(7) | `DVA:s5b(7)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1167:(a)` | s 5B(7)(a) | `DVA:s5b(7)(a)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1169:(b)` | s 5B(7)(b) | `DVA:s5b(7)(b)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1171:(c)` | s 5B(7)(c) | `DVA:s5b(7)(c)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1173:(8)` | s 5B(8) | `DVA:s5b(8)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1175:(a)` | s 5B(8)(a) | `DVA:s5b(8)(a)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1179:(b)` | s 5B(8)(b) | `DVA:s5b(8)(b)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1182:(i)` | s 5B(8)(b)(i) | `DVA:s5b(8)(b)(i)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1184:(ii)` | s 5B(8)(b)(ii) | `DVA:s5b(8)(b)(ii)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1186:(iii)` | s 5B(8)(b)(iii) | `DVA:s5b(8)(b)(iii)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1188:(iv)` | s 5B(8)(b)(iv) | `DVA:s5b(8)(b)(iv)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1191:(c)` | s 5B(8)(c) | `DVA:s5b(8)(c)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1195:(d)` | s 5B(8)(d) | `DVA:s5b(8)(d)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1199:(9)` | s 5B(9) | `DVA:s5b(9)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1202:(a)` | s 5B(9)(a) | `DVA:s5b(9)(a)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1204:(b)` | s 5B(9)(b) | `DVA:s5b(9)(b)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1206:(c)` | s 5B(9)(c) | `DVA:s5b(9)(c)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1209:(10)` | s 5B(10) | `DVA:s5b(10)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1210:(a)` | s 5B(10)(a) | `DVA:s5b(10)(a)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1216:(b)` | s 5B(10)(b) | `DVA:s5b(10)(b)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1218:(i)` | s 5B(10)(b)(i) | `DVA:s5b(10)(b)(i)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1220:(ii)` | s 5B(10)(b)(ii) | `DVA:s5b(10)(b)(ii)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1224:(c)` | s 5B(10)(c) | `DVA:s5b(10)(c)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1229:(d)` | s 5B(10)(d) | `DVA:s5b(10)(d)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1232:(11)` | s 5B(11) | `DVA:s5b(11)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1235:(a)` | s 5B(11)(a) | `DVA:s5b(11)(a)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1240:(b)` | s 5B(11)(b) | `DVA:s5b(11)(b)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1243:(c)` | s 5B(11)(c) | `DVA:s5b(11)(c)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1246:(d)` | s 5B(11)(d) | `DVA:s5b(11)(d)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1248:(12)` | s 5B(12) | `DVA:s5b(12)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5c-existing-and-reciprocal-orders-or-applications:whole` | s 5C | `DVA:s5c` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5c-existing-and-reciprocal-orders-or-applications:L1255:(1)` | s 5C(1) | `DVA:s5c(1)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5c-existing-and-reciprocal-orders-or-applications:L1260:(2)` | s 5C(2) | `DVA:s5c(2)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5c-existing-and-reciprocal-orders-or-applications:L1264:(a)` | s 5C(2)(a) | `DVA:s5c(2)(a)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5c-existing-and-reciprocal-orders-or-applications:L1266:(b)` | s 5C(2)(b) | `DVA:s5c(2)(b)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5c-existing-and-reciprocal-orders-or-applications:L1268:(c)` | s 5C(2)(c) | `DVA:s5c(2)(c)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5c-existing-and-reciprocal-orders-or-applications:L1270:(3)` | s 5C(3) | `DVA:s5c(3)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5c-existing-and-reciprocal-orders-or-applications:L1272:(a)` | s 5C(3)(a) | `DVA:s5c(3)(a)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5c-existing-and-reciprocal-orders-or-applications:L1274:(b)` | s 5C(3)(b) | `DVA:s5c(3)(b)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+| `DVA:5c-existing-and-reciprocal-orders-or-applications:L1278:(c)` | s 5C(3)(c) | `DVA:s5c(3)(c)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
+
+This accepts source-path identity and version operations only. It does not certify the B2 semantic model, Lean proof/test coverage, reverse traceability or independent legal review. Commencement remains unresolved under Act 14/2021 s 28(1); the 2003 former s 5(1A) commencement date is also not established by permitted text. Stage 1 remains open.
 
 ## Nested-register parent-reference integrity
 
