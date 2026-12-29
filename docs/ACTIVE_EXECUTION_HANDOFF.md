@@ -2692,3 +2692,8 @@ The shared s 13 actor facts are also consumed by `Section13ServiceAndFees.lean` 
 ### A5 same-court peace-officer identification
 
 Sections 5/6 now require the court that identified the peace officer to be the same court directing service; a mismatched-court regression rejects substitution. Appointed and acting sheriff routes both have positive coverage. Section 13 residence/shared-residence fixtures now carry the new actor qualification fields. Code commits `0baf58e3c2d502d7ea86e4ab5385adc3bd940f03`, `accb4c04d14a8131e23987e12db75fb996decb8f`, `557cef1764b59d9cc3b2e10ef9f0a769aafe0491`; exact-head CI pending.
+
+
+### A5 domestic-relationship route audit
+
+Added positive/negative route tests for the cohabitation, family and engagement/dating/customary/intimate routes, complementing marriage, parent-child and close-relationship coverage. The common predicate feeds complainant/respondent qualification, elder abuse, third-party attribution and downstream s 4/s 5/s 6 evidence. U-083 remains open for legal review of “with regard to” in the close-relationship criteria; the current model remains provisional. Source: `source/dva-section1-domestic-relationship-route-consumer-audit-2026-12-29.md`. Code commit `2417655e87c5106047cd85e883b10a42e9ae3ca9`; exact-head CI pending.
