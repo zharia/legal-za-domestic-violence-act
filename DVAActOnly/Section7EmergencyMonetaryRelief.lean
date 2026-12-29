@@ -100,6 +100,7 @@ private def s7MaintenanceFixture (complainant respondent : Nat) :
     { complainantIdentity := complainant
       respondentIdentity := respondent
       beneficiaryIdentity := 30
+      beneficiaryEvidenceIdentity := 30
       beneficiaryKind := .child
       beneficiaryEvidence := .child 17
       beneficiaryInCareOfComplainant := True
@@ -228,6 +229,30 @@ example : DVASection7EmergencyMonetaryReliefOrderHasEffect
     DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyCompensationQualifies,
+    DVASection1EmergencyMonetaryReliefComplainantIdentity,
+    DVASection1EmergencyMonetaryReliefRespondentMatches]
+
+example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
+    { complainantIdentity := 3
+      respondentIdentity := 4
+      relief := some (.maintenance
+        { complainantIdentity := 3
+          respondentIdentity := 4
+          beneficiaryIdentity := 30
+          beneficiaryEvidenceIdentity := 31
+          beneficiaryKind := .child
+          beneficiaryEvidence := .child 17
+          beneficiaryInCareOfComplainant := True
+          respondentHasDutyOfCareToBeneficiary := True
+          maintenanceProceedingsPendingUnderReferencedAct := True })
+      financialNeedsAndResourcesOfBothPartiesRegarded := True
+      courtOrdersRespondentToPay := True } := by
+  simp [DVASection7EmergencyMonetaryReliefOrderMayBeMade,
+    s7MaintenanceFixture,DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches]
 
