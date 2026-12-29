@@ -5330,3 +5330,11 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 - [x] Exact-head full CI [52431880757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431880757) passed at `8c27c702148b9fceb49741a0110a3f56c62a6424`.
 - [ ] Continue the independent s 4(4) child-route boundary review and section 4 source/version reconciliation.
 - [ ] Resume remaining A5 definition-consumer audit and Act-wide source/version reconciliation.
+
+
+## A5 sheriff and peace-officer service consumers — 29 December 2026
+
+- [x] Source-first inventory of s 5(3)(a), s 6(5)(a), s 13(1)(a)–(b).
+- [x] Bind sheriff routes to DVA sheriff qualification; bind peace-officer routes to DVA peace-officer qualification, retaining court identification only where s 5/s 6 expressly require it.
+- [x] Add positive and negative actor qualification regressions in both service modules.
+- [ ] Confirm exact-head full CI for `eaa79b96c9b7dc448a18aaa9cff3b2f9791b6109` and `301e42a6ff1b24094f989a901666933ec8ad4994`.
