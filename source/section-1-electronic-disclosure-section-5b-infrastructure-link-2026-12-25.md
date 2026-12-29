@@ -94,3 +94,8 @@ Positive host regression retains a host provider distinct from the disclosure pr
 ### A5 network host identity proof repair
 
 The first network-identity implementation run [52419599484](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52419599484) passed whitespace, proof-hole, Lake and full Lean build, but the executable inventory found one theorem proof that attempted to simplify the whole target predicate instead of first projecting its final provider-use branch. The theorem now explicitly decomposes the target conjunction, extracts the host-route predicate and then projects provider/service identity equality. Corrected code head: `b3399a12daf463154a80aa522550f023877aa292`. Exact-head full CI pending; do not accept until model inventory passes.
+
+
+## Section 5B(12) nested source-node attachment — 29 December 2026
+
+The source node `DVA:s-5b:L1247:12` for the DVA's definition of “host” is attached to AR-033, the s 5B(6)(a) removal-order target consumer. This is a bounded source-to-consumer attachment only. The s 5B(1)(b)(v) particulars route and s 5B(3)(b)(ii)(cc) cancellation-ground route remain separate typed host/disclosure consumers and are not treated as closed by the AR-033 attachment. Exact-head full CI [52575243148](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52575243148) passed at `7c2cc4cbe9742a38c56dff4b1bf397141623edaf`, including the active host/provider/service identity regressions.
