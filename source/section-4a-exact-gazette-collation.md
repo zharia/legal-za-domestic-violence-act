@@ -1,3 +1,5 @@
+> **Permitted-source commencement correction — 29 December 2026:** Act 14 of 2021 s 28(1) makes commencement of this DVA amendment dependent on a presidential proclamation. The binding DVA scope mandate excludes proclamations and other non-amending instruments. Accordingly, the effective date/interval is **unresolved** in this formalisation. Any historical date or proclamation reference retained below is provenance only and is not admitted as commencement evidence. The enacted amendment operation and exact Gazette text remain valid source evidence. See `source/dva-provision-version-interval-register.md`.
+
 > **Binding scope correction — 29 December 2026:** This is a DVA text/source collation record. Any commencement date or interval below that depends on a proclamation or other non-amending instrument is superseded and must be treated as unresolved under `docs/DVA_SCOPE_MANDATE.md`. The permitted Act/amending-Act text operation remains in scope; external instruments and dates are not used. See `source/dva-provision-version-interval-register.md` for the controlling text-version treatment.
 
 # Section 4A — exact Gazette collation of inserted safety-monitoring notice
@@ -10,7 +12,7 @@
 
 - Domestic Violence Amendment Act 14 of 2021, GG 45824, 28 January 2022, s 8, printed pp. 24 and 26.
 - Official Gazette: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Commencement: 14 April 2023 under Proclamation R.117 of 2023, GG 48419.
+- Commencement: Act 14/2021 s 28(1) requires a presidential proclamation; the effective date is unresolved under the permitted-source boundary.
 
 The Act's general explanatory note states that bold square-bracketed words indicate omissions and underlining indicates insertions. Section 4A is a new insertion, so there is no pre-existing s 4A text or amendment markup within its body to reconstruct.
 
@@ -122,14 +124,13 @@ This is a source-text disposition, not an opinion on constitutional validity, op
 
 ## 6. Commencement and scope
 
-Section 4A was inserted by Act 14/2021 s 8 and commenced on 14 April 2023 under Proclamation R.117 of 2023. There is no original DVA s 4A version to interval-index before that insertion. See `source/dva-provision-version-interval-register.md`.
+Section 4A was inserted by Act 14/2021 s 8. There is no original DVA s 4A text version before that insertion. Its effective date remains unresolved because Act 14/2021 s 28(1) requires a proclamation and that non-amending instrument is excluded. See `source/dva-provision-version-interval-register.md`.
 
 This closes the s 4A textual collation only. It does not close the Act-wide retained/amended text reconciliation, the remaining historical s 1 identities, discrepancy disposition outside this tranche, cross-section model reconciliation, or independent South African legal review.
 
 ## 7. Sources
 
 - Act 14 of 2021, GG 45824, s 8, printed pp. 24 and 26: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
 
 **Disposition:** s 4A inserted text collated; current transcription matches; no discrepancy identified. No Lean code or tests changed.
 
@@ -171,3 +172,8 @@ The complete section 4A lifecycle is now represented in the Act-only Lean core. 
 The latest section 4A(12) integration head `21f66db9aa26bb9edf65544e6cba0ed3e8203389` passed the complete CI workflow [52410819727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52410819727): whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. This run included the earlier section 4A(1), (3), (5)–(8), (10) and (11) increments and the existing (2), (4) and (9) links.
 
 **Status:** section 4A's Act-only lifecycle formalisation is complete at this bounded statutory layer. The wider DVA formalisation, A5 definition-consumer audit and source/version reconciliation remain open.
+
+
+## Commencement-source correction — 29 December 2026
+
+The insertion operation is established by Act 14/2021 s 8. Its effective date is not stated in the permitted Act text: s 28(1) requires a presidential proclamation, which is excluded by the binding source mandate. The effective interval is therefore unresolved. The historical 14 April 2023 statement is superseded.

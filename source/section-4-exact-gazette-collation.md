@@ -1,3 +1,5 @@
+> **Permitted-source commencement correction — 29 December 2026:** Act 14 of 2021 s 28(1) makes commencement of this DVA amendment dependent on a presidential proclamation. The binding DVA scope mandate excludes proclamations and other non-amending instruments. Accordingly, the effective date/interval is **unresolved** in this formalisation. Any historical date or proclamation reference retained below is provenance only and is not admitted as commencement evidence. The enacted amendment operation and exact Gazette text remain valid source evidence. See `source/dva-provision-version-interval-register.md`.
+
 > **Binding scope correction — 29 December 2026:** This is a DVA text/source collation record. Any commencement date or interval below that depends on a proclamation or other non-amending instrument is superseded and must be treated as unresolved under `docs/DVA_SCOPE_MANDATE.md`. The permitted Act/amending-Act text operation remains in scope; external instruments and dates are not used. See `source/dva-provision-version-interval-register.md` for the controlling text-version treatment.
 
 # Section 4 — exact original and substituted Gazette collation
@@ -12,7 +14,7 @@
 - Domestic Violence Amendment Act 14 of 2021, GG 45824, s 7, printed pp. 22–24.
 - Original Gazette: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Act 14 Gazette: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Commencement: 14 April 2023 under Proclamation R.117 of 2023.
+- Commencement: Act 14/2021 s 28(1) requires a presidential proclamation; the date is unresolved under the permitted-source boundary.
 
 The original s 4 page image and Act 14 printed pp. 22 and 24 were visually inspected. The Act 14 general explanatory note states that bold square-bracketed words indicate omissions and underlining indicates insertions. Printed p. 22 contains the substitution heading and subsections 4(1)–(3)(a); printed p. 24 contains the balance of subsection (3) and subsections (4)–(7).
 
@@ -160,7 +162,7 @@ No discrepancy was identified in the checked current text; no transcription corr
 
 ## 6. Version boundary and scope
 
-The original s 4 applied from 15 December 1999 through 13 April 2023. The substituted s 4 applies from 14 April 2023. The effective date is established by Proclamation R.117 of 2023 and is recorded in `source/dva-provision-version-interval-register.md`.
+The original and substituted s 4 texts are separately identified by their enacted source operations. Neither effective interval is assigned here: the original Act's commencement clause and Act 14/2021 s 28(1) require proclamation-based commencement evidence, which is excluded by the binding source mandate. The controlling version register therefore records the text-version sequence but leaves the effective intervals unresolved.
 
 This closes s 4's exact source collation only. It does not close the adjacent inserted s 4A, the remaining amendment clauses or retained fragments, the historical s 1 work, Act-wide discrepancy disposition, or independent South African legal review.
 
@@ -168,7 +170,6 @@ This closes s 4's exact source collation only. It does not close the adjacent in
 
 - Original Act 116 of 1998, GG 19537, printed p. 8: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Act 14 of 2021, GG 45824, s 7, printed pp. 22–24: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419: https://www.justice.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
 
 **Disposition:** no current-transcription discrepancy identified in s 4. No Lean code or tests changed.
 
@@ -179,7 +180,7 @@ Section 4(1)(a) permits an application by “any complainant”. This is an oper
 
 The section 1 child-in-care extension is age-qualified: ComplainantDefinitionAssessment.Qualifies now requires IsChild (under eighteen) when the applicant is not the principal complainant but relies on being a child in that person's care. The principal complainant's domestic relationship and subjected/allegedly-subjected condition remain necessary. Positive and negative regressions cover the principal complainant, a 17-year-old child in care, an identity mismatch, an 18-year-old care-dependent and the missing principal-complainant domestic-violence condition.
 
-Version/source: DVA s 4(1)(a), as substituted by Act 14 of 2021 s 7, GG 45824, printed pp. 22–24; effective 14 April 2023 under Proclamation R.117/2023. The section 1 “child” definition uses the under-eighteen threshold. This is a definition-to-consumer increment; it does not alter s 4(3)'s representative-applicant alternatives or s 4(4)'s independent child application route.
+Version/source: DVA s 4(1)(a), as substituted by Act 14 of 2021 s 7, GG 45824, printed pp. 22–24; effective interval unresolved under the permitted-source boundary. The section 1 “child” definition uses the under-eighteen threshold. This is a definition-to-consumer increment; it does not alter s 4(3)'s representative-applicant alternatives or s 4(4)'s independent child application route.
 
 
 ## Section 4(4) independent child-application capacity — section 1 “child” use — 23 December 2026
@@ -189,3 +190,8 @@ Section 4(4), as substituted by Act 14 of 2021 s 7, provides that any child, or 
 This is deliberately separate from the s 4(1)(a) complainant-applicant route. The s 4(4) capacity predicate does not require the applicant to be the child personally, does not import the s 4(1) “complainant” test as a substitute for the enacted “any child” language, and does not add parental/guardian/other-person consent or assistance as preconditions. The predicate addresses statutory applicant capacity only; it does not itself establish the remaining procedural or substantive conditions for an order.
 
 Regressions accept a 17-year-old applying personally and an identified representative applying on behalf of a child; they reject an 18-year-old and a person who is neither the child nor acting on the child's behalf. The under-eighteen threshold is shared with the section 1 IsChild predicate.
+
+
+## Commencement-source correction — 29 December 2026
+
+The original Act 116 s 22 and Act 14/2021 s 28(1) make the respective commencement events proclamation-dependent. Those proclamations are outside the permitted DVA source corpus. The original and substituted s 4 text versions remain source-collated, but neither effective interval is assigned. The historical date statements in earlier versions of this collation are superseded.
