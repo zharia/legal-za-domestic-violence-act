@@ -11712,3 +11712,8 @@ Completed the bounded adversarial semantic review of s 13(1)(a)–(c) and s 13(2
 ## 29 December 2026 — section 20/Schedule commencement-source correction
 
 Removed the excluded Proclamation R.117/2023 and the unsupported 14 April 2023 effective-date conclusion from the section 20/Schedule audit and Gazette collation. Act 14/2021 s 28(1) makes commencement proclamation-dependent; under the binding source boundary, no proclamation is used, so the s 20/Schedule effective interval remains unresolved. Section 19A's 28 January 2022 publication commencement is kept distinct. The DVA-only text/model scope is unchanged.
+
+
+## 29 December 2026 — section 20/Schedule source-boundary correction verified
+
+The section 20 and Schedule audit/collation corrections passed exact-head full CI [52567247426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52567247426) at `62991bf055d0628296ad2486c0ad7da1bf62f0f6`. All gates passed, including the executable model inventory. The effective interval remains unresolved under the permitted source boundary.

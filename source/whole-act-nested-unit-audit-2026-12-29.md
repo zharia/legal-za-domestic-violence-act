@@ -364,3 +364,8 @@ Exact-head full CI [52563347989](https://github.com/zharia/legal-za-domestic-vio
 ## 35. Stage 1 source-boundary correction — section 20 and Schedule commencement (29 December 2026)
 
 Corrected `act14-2021-s20-schedule-audit.md` and `section-20-schedule-exact-gazette-collation.md`. The former 14 April 2023 commencement conclusion and Proclamation R.117/2023 reference are no longer used. Act 14/2021 s 28(1) makes commencement proclamation-dependent, but the binding DVA source mandate excludes non-amending instruments; s 20 and all Schedule amendment effective intervals remain unresolved. The 28 January 2022 publication commencement of s 19A remains separate. This is a source/commencement correction, not a new B2 semantic acceptance.
+
+
+## 36. Verification update — section 20/Schedule source-boundary correction passed CI (29 December 2026)
+
+Exact-head full CI [52567247426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52567247426) passed at source/documentation head `62991bf055d0628296ad2486c0ad7da1bf62f0f6`. The DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed. The s 20/Schedule effective interval remains unresolved; no proclamation date is imported.

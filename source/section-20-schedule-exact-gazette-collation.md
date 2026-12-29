@@ -113,3 +113,8 @@ This closes only the bounded section 20 and Schedule source-text collation. A1 r
 ## Binding commencement-source correction — 29 December 2026
 
 The earlier 14 April 2023 effective-date conclusion and reference to Proclamation R.117/2023 are superseded. Act 14/2021 s 28(1) makes commencement proclamation-dependent, but the binding DVA source mandate excludes proclamations and other non-amending instruments. The effective intervals for substituted s 20 and each Schedule amendment are therefore unresolved; no date is assigned. The permitted primary source remains Act 14/2021, GG 45824, s 27 and Schedule. Section 19A's separate publication commencement under s 28(2) does not establish commencement for s 20 or the Schedule.
+
+
+## Verification update — exact-head CI
+
+The correction that removes the excluded proclamation and leaves the s 20/Schedule effective interval unresolved passed exact-head full CI [52567247426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52567247426) at `62991bf055d0628296ad2486c0ad7da1bf62f0f6`, including executable model inventory.
