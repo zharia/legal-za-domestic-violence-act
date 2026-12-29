@@ -64,6 +64,19 @@ def DVASection5CComplainantRespondentIdentityLinked
   | .direct facts => facts.respondentIdentity = respondentIdentity
   | .childInCare _ => True
 
+private def s5cChildInCareComplainantEvidenceFixture :
+    DVASection1ComplainantEvidence :=
+  .childInCare {
+    childIdentity := 30
+    childAgeInYears := 12
+    primaryComplainantFacts := s5cComplainantEvidence 10 20
+    childInCareOfPrimaryComplainant := True }
+
+example : DVASection5CComplainantRespondentIdentityLinked
+    s5cChildInCareComplainantEvidenceFixture 999 := by
+  simp [DVASection5CComplainantRespondentIdentityLinked,
+    s5cChildInCareComplainantEvidenceFixture]
+
 def DVASection5CPendingApplicationsDuty
     (f : DVASection5CPendingApplications) : Prop :=
   DVASection1ComplainantQualifies f.currentComplainantEvidence ∧
