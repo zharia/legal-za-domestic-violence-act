@@ -335,6 +335,25 @@ example : DVASection4ClerkInformationDutySatisfied
     DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,DVASection1ClerkOfCourtQualifies]
 
+example : DVASection4ClerkInformationDutySatisfied
+    { clerkIdentity := 6
+      clerkFacts := clerkConsumerFixture 6
+      recipientRole := .complainant
+      recipientIdentity := 10
+      complainantIdentity := 10
+      respondentIdentity := 12
+      respondentFacts := clerkConsumerRespondentFacts 10 12
+      subsection3ApplicantIdentity := 11
+      recipientNotRepresentedByLegalRepresentative := True
+      respondentCommittedCriminalOffence := False
+      informedOfReliefAvailableUnderThisAct := True
+      informedOfRightToLayCriminalComplaint := False
+      informationProvidedInPrescribedManner := True } := by
+  simp [DVASection4ClerkInformationDutySatisfied,clerkConsumerFixture,
+    clerkConsumerRespondentFacts,clerkConsumerRespondentRelationship,
+    DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,DVASection1ClerkOfCourtQualifies]
+
 example : ¬ DVASection4ClerkInformationDutySatisfied
     { clerkIdentity := 3
       clerkFacts := clerkConsumerFixture 3
