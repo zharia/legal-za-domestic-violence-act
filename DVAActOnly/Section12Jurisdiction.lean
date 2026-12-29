@@ -138,22 +138,19 @@ theorem dva_s12_current_basis_list_exact :
     simp [dvaSection12JurisdictionBases, DVASection12BasisAllowed]
 
 /-- The original-only catalogue contains exactly the undifferentiated
-respondent-residence connection: it is allowed by the original text and
-excluded by the substituted text. The other original connections remain
-valid, but are not original-only. -/
+respondent-residence constructor. -/
 theorem dva_s12_original_only_basis_list_exact :
     ∀ basis,
       basis ∈ dvaSection12OriginalOnlyJurisdictionBases ↔
-        (DVASection12BasisAllowed .originalAct116 basis ∧
-          ¬ DVASection12BasisAllowed .substitutedByAct14Of2021 basis) := by
-  classical
+        basis = .respondentResidence := by
   intro basis
   cases basis <;>
-    simp only [dvaSection12OriginalOnlyJurisdictionBases,
-      List.mem_cons, List.mem_singleton, DVASection12BasisAllowed,
-      and_false, false_and, true_and, and_true, not_false_eq_true,
-      not_true_eq_false, iff_true, iff_false, or_false, false_or,
-      true_or, or_true]
+    simp [dvaSection12OriginalOnlyJurisdictionBases]
+
+theorem dva_s12_respondent_residence_is_original_only :
+    DVASection12BasisAllowed .originalAct116 .respondentResidence ∧
+      ¬ DVASection12BasisAllowed .substitutedByAct14Of2021 .respondentResidence := by
+  simp [DVASection12BasisAllowed]
 
 /-- The statutory no-specific-minimum-period rule applies to the complainant
 under the original text, and to both parties under the substituted text. -/
