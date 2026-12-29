@@ -3192,4 +3192,94 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1HarassmentQualifiesUnder,
     DVASection1HarassmentComplainantTargeted]
 
+
+/- Paragraph (j) is a residual domestic-violence form only where the
+behaviour is towards the complainant, is other than forms (a)–(i), and
+causes actual harm or inspires a reasonable belief of harm. This positive
+fixture carries the actual-harm alternative into s 5(2). -/
+private def s5s6ResidualDomesticViolenceFacts :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .residualConduct
+    evidence := .residualConduct {
+      respondentIdentity := 10
+      actorIdentity := 10
+      actorAttribution := .respondent
+      complainantIdentity := 20
+      behaviourNature := .threatening
+      behaviourTowardsComplainant := True
+      isOtherBehaviourThanFormsAThroughI := True
+      actualHarmToComplainant := True
+      inspiresReasonableBeliefHarmMayBeCausedToComplainant := False } }
+
+private def s5s6ResidualRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6ResidualDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6ResidualRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6ResidualRespondentDomesticViolenceLink,
+    s5s6ResidualDomesticViolenceFacts,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1ResidualDomesticViolenceQualifies,
+    DVASection1RespondentAttributionQualifies]
+
+example : ¬ DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink := {
+        respondentFacts := s5s6RespondentFacts
+        domesticViolenceFacts := {
+          s5s6ResidualDomesticViolenceFacts with
+          evidence := .residualConduct {
+            respondentIdentity := 10
+            actorIdentity := 10
+            actorAttribution := .respondent
+            complainantIdentity := 20
+            behaviourNature := .threatening
+            behaviourTowardsComplainant := True
+            isOtherBehaviourThanFormsAThroughI := True
+            actualHarmToComplainant := False
+            inspiresReasonableBeliefHarmMayBeCausedToComplainant := False } } }
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6ResidualDomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1ResidualDomesticViolenceQualifies,
+    DVASection1RespondentAttributionQualifies]
+
 end DomesticViolenceAct
