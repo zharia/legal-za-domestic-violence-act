@@ -1,5 +1,10 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (protection-order CI repair)
+
+Run [52417886500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52417886500) passed whitespace/proof-hole/Lake checks and compiled most modules, but executable inventory exposed two omitted simp unfoldings: section 8 warrant regression lacked `DVASection1ProtectionOrderQualifies`; section 6(5) service regression lacked `DVASection6ProtectionOrderDefinitionLinked` and its underlying qualification. Corrected in `DVAActOnly/Section8WarrantLifecycle.lean` and `DVAActOnly/Section5And6ProtectionOrders.lean` at `5f2be74e52d2423993d48a0814c1c89f5293e450` and `cca268d672057f7bd21710f2938bc5d034c645c8`. Exact-head full CI pending; protection-order increment remains unaccepted until full model inventory passes.
+
+
 ## Continuation update — A5 disability definition and direct consumers (29 December 2026)
 
 **Accepted:** source-first audit of the DVA disability definition and its three direct consumers. The definition preserves six impairment classes, moderate OR severe limitation, function OR daily-activity limitation and causation by impairment. Consumers: s 1 protected-person/care-giver, s 2A functionary reporting and s 7(4) emergency-maintenance beneficiary. Existing positive/negative regressions in all three preserve same-recipient identity and reject inadequate severity/impairment. No external disability definition or clinical threshold is imported. Integrated code head fdf1a52613d7ee5555e1d38602f8877c1903bf34 passed full CI [52414710271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414710271). Source: source/dva-section1-disability-operative-consumer-2026-12-29.md.
