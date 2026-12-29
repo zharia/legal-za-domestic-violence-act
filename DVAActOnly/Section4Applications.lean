@@ -525,6 +525,8 @@ theorem dva_s4_4_has_two_child_application_routes :
 
 structure DVASection4ChildIndependentApplicationFacts where
   childIdentity : Nat
+  courtFacts : DVASection1CourtFacts
+  applicationCourtIdentity : Nat
   childAgeInYears : Nat
   applicantIdentity : Nat
   applicantRoute : DVASection4ChildApplicationApplicantRoute
@@ -533,6 +535,8 @@ structure DVASection4ChildIndependentApplicationFacts where
 
 def DVASection4ChildIndependentApplicationPermitted
     (f : DVASection4ChildIndependentApplicationFacts) : Prop :=
+  DVASection1CourtQualifies f.courtFacts ∧
+  f.courtFacts.courtIdentity = f.applicationCourtIdentity ∧
   DVASection1Child f.childAgeInYears ∧
   f.applicationMade ∧
   match f.applicantRoute with
@@ -541,11 +545,23 @@ def DVASection4ChildIndependentApplicationPermitted
   | .personApplyingOnBehalfOfChild =>
       f.applicationMadeOnBehalfOfChildIdentity = some f.childIdentity
 
+theorem dva_s4_4_requires_DVA_defined_court
+    (f : DVASection4ChildIndependentApplicationFacts)
+    (h : DVASection4ChildIndependentApplicationPermitted f) :
+    DVASection1CourtQualifies f.courtFacts :=
+  h.1
+
+theorem dva_s4_4_binds_application_to_same_DVA_court
+    (f : DVASection4ChildIndependentApplicationFacts)
+    (h : DVASection4ChildIndependentApplicationPermitted f) :
+    f.courtFacts.courtIdentity = f.applicationCourtIdentity :=
+  h.2.1
+
 theorem dva_s4_4_child_application_requires_under_18
     (f : DVASection4ChildIndependentApplicationFacts)
     (h : DVASection4ChildIndependentApplicationPermitted f) :
     DVASection1Child f.childAgeInYears :=
-  h.1
+  h.2.2.1
 
 theorem dva_s4_4_child_or_person_on_behalf_may_apply
     (f : DVASection4ChildIndependentApplicationFacts)
@@ -553,13 +569,47 @@ theorem dva_s4_4_child_or_person_on_behalf_may_apply
     f.applicantRoute = .childApplyingPersonally ∧
       f.applicantIdentity = f.childIdentity ∨
     f.applicantRoute = .personApplyingOnBehalfOfChild := by
-  cases f with
-  | mk childIdentity childAgeInYears applicantIdentity applicantRoute applicantActsOnBehalfOfChild applicationMade =>
-    cases applicantRoute with
-    | childApplyingPersonally =>
-        exact Or.inl ⟨rfl,h.2.2⟩
-    | personApplyingOnBehalfOfChild =>
-        exact Or.inr rfl
+  rcases h with ⟨_, _, _, _, hMade, hRoute⟩
+  cases f.applicantRoute with
+  | childApplyingPersonally =>
+      exact Or.inl ⟨rfl,hRoute⟩
+  | personApplyingOnBehalfOfChild =>
+      exact Or.inr rfl
+
+
+example : ¬ DVASection4ChildIndependentApplicationPermitted
+    { childIdentity := 20
+      courtFacts := {
+        courtIdentity := 1
+        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+        familyCourtEstablishedInTermsOfAnActOfParliament := False
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
+      applicationCourtIdentity := 1
+      childAgeInYears := 17
+      applicantIdentity := 20
+      applicantRoute := .childApplyingPersonally
+      applicationMadeOnBehalfOfChildIdentity := none
+      applicationMade := True } := by
+  simp [DVASection4ChildIndependentApplicationPermitted,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1Child]
+
+example : ¬ DVASection4ChildIndependentApplicationPermitted
+    { childIdentity := 20
+      courtFacts := {
+        courtIdentity := 1
+        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+        familyCourtEstablishedInTermsOfAnActOfParliament := False
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 2
+      childAgeInYears := 17
+      applicantIdentity := 20
+      applicantRoute := .childApplyingPersonally
+      applicationMadeOnBehalfOfChildIdentity := none
+      applicationMade := True } := by
+  simp [DVASection4ChildIndependentApplicationPermitted,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1Child]
 
 
 private def section4FunctionaryCareGiver
@@ -642,6 +692,12 @@ example : ¬ DVASection4OnBehalfApplicationQualifies
 
 example : DVASection4ChildIndependentApplicationPermitted
     { childIdentity := 20
+      courtFacts := {
+        courtIdentity := 1
+        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+        familyCourtEstablishedInTermsOfAnActOfParliament := False
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       childAgeInYears := 17
       applicantIdentity := 20
       applicantRoute := .childApplyingPersonally
@@ -695,7 +751,8 @@ theorem dva_s4_4_representative_route_binds_application_to_same_child
     (h : DVASection4ChildIndependentApplicationPermitted f)
     (hRoute : f.applicantRoute = .personApplyingOnBehalfOfChild) :
     f.applicationMadeOnBehalfOfChildIdentity = some f.childIdentity := by
-  simpa [DVASection4ChildIndependentApplicationPermitted,hRoute] using h.2.2
+  rcases h with ⟨_, _, _, _, hMade, hRouteProof⟩
+  simpa [hRoute] using hRouteProof
 
 
 example : DVASection4OnBehalfApplicationQualifies
