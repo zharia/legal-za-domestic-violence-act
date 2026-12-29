@@ -5201,3 +5201,11 @@ Source: `source/dva-section4-2-respondent-criminal-complaint-link-2026-12-29.md`
 - [x] Bind both recipient branches to DVA complainant evidence without treating the s 4(3) applicant as complainant.
 - [x] Add child-in-care regression with distinct child, primary complainant and respondent identities.
 - [ ] Confirm exact-head full CI (run 52422532397).
+
+
+### Section 4(2) identity-refined proof follow-through
+
+- [x] Import the primary-person identity function from the respondent/complainant bridge.
+- [x] Correct proof tuple arities and equality orientations.
+- [x] Unfold the primary-person identity in the s 4(3) applicant regression.
+- [ ] Confirm exact-head full CI (run 52423017228).
