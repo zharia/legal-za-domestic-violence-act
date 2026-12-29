@@ -5456,3 +5456,8 @@ This closes the two named consumer links only. Full s 5B nested-unit semantic/so
 ## 29 December 2026 — component-root disposition
 
 The 26 unattached component roots are explicitly classified as structural headings/container roots with no independent operative proposition; their child units remain separately represented. The remaining 184 unattached nodes are all section 1 definition units for A5 consumer closure. The raw 693-node relation remains 483 attached / 210 unattached / 22 multiply attached / zero unknown. Disposition ledger: `source/b1-b2-unattached-component-root-disposition-2026-12-29.md`. The 26 root dispositions passed source-register/manifest cross-check. Continue with the 184 section 1 definition units and their actual consumers; do not force component headings into ActRule rows.
+
+
+## 29 December 2026 — section 5B identification-information content refinement
+
+The s 5B(1)(b)(iii) and (iv) availability conditions now require at least one non-empty information entry, rather than accepting a non-empty list made entirely of empty strings. The existential rule permits empty placeholders alongside a substantive entry. Two negative Lean regressions cover the empty-only discloser and discloser-service-provider lists. Source: `source/dva-section5b-identification-particulars-nonempty-content-2026-12-29.md`. Code head `ab47e1f5a98f8885e2c8cce0e350878b7e74a4f3`; exact-head full CI [52592760382](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52592760382) was in progress when this record was written. Do not treat this increment as accepted until all CI gates, including executable model inventory, pass. Full s 5B semantic/source-version closure and Stage 1 remain open.
