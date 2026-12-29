@@ -57,3 +57,12 @@ Code commits: `81d6968a3f53f9571157c6b0cc83a3502d1faa58`, `7c967bd9dc0d9c77f1ecd
 
 
 **Acceptance:** exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed all stages at code head `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`, including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The same-beneficiary evidence join and same-party financial-needs identity joins are accepted.
+
+
+## DVA court-definition composition — 29 December 2026
+
+A focused Stage 1 review found that the s 7(4) order facts represented the court's discretion and financial considerations but did not explicitly qualify the decision-maker under the DVA's section 1 definition of “court”. The s 7(4) text assigns the power to “the court”; the DVA definition therefore governs that actor. The model now imports `DVAActOnly.Court`, carries both the order's court identity and the section 1 court facts, requires those identities to match, and requires `DVASection1CourtQualifies`. The new projection theorem is `dva_s7_4_order_requires_DVA_qualified_court`.
+
+All s 7(4) order fixtures now provide a DVA-qualified court. Separate negative regressions reject (1) a mismatch between the court named by the order and the court facts, and (2) a family-court-only fact pattern that does not satisfy the currently modelled district magistrates' court text. The latter uses the section 1 current-text predicate; the effective interval of the Act 14/2021 substitution remains unresolved because its commencement depends on excluded material. The model does not assert an actual commencement date or import Magistrates' Courts Act criteria.
+
+Code commits: `70e8539d738638545f400c501d0b4f22cce6917f` and `5f15d27798d199879badcfb747391847fc4260ba`. Exact-head full CI run [52612116700](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52612116700) is queued at the corrective code head; this increment is not accepted until all gates, including executable inventory, pass. The section 7(4) source anchor remains original Act 116, GG 19537, printed folio 10, retained by Act 14/2021 s 13; see `source/section-7-exact-gazette-collation.md`.
