@@ -230,7 +230,7 @@ theorem dva_s5b_provider_offence_has_four_routes :
 example :
     DVASection5BInformationResponseFailure
       { directionServedOnProvider := True
-    directionCancelled := False
+        directionCancelled := False
         informationFurnishedToCourt := False
         ordinaryCourtDaysFromService := 6
         extensionGranted := False
@@ -243,6 +243,7 @@ example :
 example :
     ¬ DVASection5BInformationResponseFailure
       { directionServedOnProvider := True
+        directionCancelled := False
         informationFurnishedToCourt := True
         ordinaryCourtDaysFromService := 5
         extensionGranted := False
@@ -287,6 +288,7 @@ example :
 example :
     DVASection5BResponseDeadlineSatisfied
       { directionServedOnProvider := True
+        directionCancelled := False
         informationFurnishedToCourt := True
         ordinaryCourtDaysFromService := 10
         extensionGranted := True
@@ -298,6 +300,7 @@ example :
 example :
     DVASection5BInformationResponseFailure
       { directionServedOnProvider := True
+        directionCancelled := False
         informationFurnishedToCourt := True
         ordinaryCourtDaysFromService := 11
         extensionGranted := True
