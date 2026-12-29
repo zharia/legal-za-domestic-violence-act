@@ -1,3 +1,5 @@
+> **Binding scope correction — 29 December 2026:** This is a DVA text/source collation record. Any commencement date or interval below that depends on a proclamation or other non-amending instrument is superseded and must be treated as unresolved under `docs/DVA_SCOPE_MANDATE.md`. The permitted Act/amending-Act text operation remains in scope; external instruments and dates are not used. See `source/dva-provision-version-interval-register.md` for the controlling text-version treatment.
+
 # Section 5(1A) — exact Gazette collation across the 2003 insertion and 2021 substitution
 
 **Review date:** 23 December 2026  
