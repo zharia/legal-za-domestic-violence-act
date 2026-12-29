@@ -400,7 +400,7 @@ private def s18Section17ProtectedFixture : DVASection18ProtectedProsecutionFacts
 private def s18WeaponThreatProtectedFixture : DVASection18ProtectedProsecutionFacts :=
   { offenceClass := .otherOffenceAgainstPersonInDomesticRelationship
     complainantIdentity := 1
-      complainantEvidence := s18ComplainantEvidence
+    complainantEvidence := s18ComplainantEvidence
     offenceAgainstPersonInDomesticRelationship := True
     aggravating := { s18NoAggravators with
       complainantThreatenedWithWeapon := True
