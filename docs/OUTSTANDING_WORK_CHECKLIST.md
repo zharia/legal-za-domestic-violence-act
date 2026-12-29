@@ -5192,3 +5192,12 @@ Source: `source/dva-section1-related-person-act-only-consumer-audit-2026-12-29.m
 - [ ] Confirm exact-head full CI for `5dc1dfbfeb700e452549e9ebe31a360f0fce8b3f`.
 
 Source: `source/dva-section4-2-respondent-criminal-complaint-link-2026-12-29.md`.
+
+
+### Section 4(2) respondent-link child-in-care identity refinement
+
+- [x] Separate actual complainant identity from primary complainant relationship anchor.
+- [x] Bind respondent relationship evidence to primary complainant identity.
+- [x] Bind both recipient branches to DVA complainant evidence without treating the s 4(3) applicant as complainant.
+- [x] Add child-in-care regression with distinct child, primary complainant and respondent identities.
+- [ ] Confirm exact-head full CI (run 52422532397).
