@@ -746,7 +746,7 @@ theorem dva_s4_2_recipient_link_binds_primary_respondent_relationship
   · obtain ⟨actualEvidence,_,_,_,_,hPrimary⟩ := hComplainant
     have hSame : actualEvidence = evidence := by
       rcases hRecipient with hDirect | hApplicantRoute
-      · injection (hDirect.symm.trans hComplainant.1)
+      · injection (hComplainant.1.symm.trans hDirect)
       · cases (hApplicantRoute.symm.trans hComplainant.1)
     subst evidence
     exact hPrimary
@@ -754,7 +754,7 @@ theorem dva_s4_2_recipient_link_binds_primary_respondent_relationship
     have hSame : actualEvidence = evidence := by
       rcases hRecipient with hDirect | hApplicantRoute
       · cases (hDirect.symm.trans hApplicant.1)
-      · injection (hApplicantRoute.symm.trans hApplicant.1)
+      · injection (hApplicant.1.symm.trans hApplicantRoute)
     subst evidence
     exact hPrimary
 
@@ -773,7 +773,7 @@ theorem dva_s4_2_subsection3_applicant_branch_does_not_impose_complainant_status
     cases this
   · obtain ⟨actualEvidence,hEvidence,hRole,_,_⟩ := hSubsection3Applicant
     have hSame : actualEvidence = evidence := by
-      injection (hEvidence.symm.trans hApplicant)
+      injection (hApplicant.1.symm.trans hEvidence)
     subst evidence
     exact hRole
 
