@@ -44,3 +44,8 @@ Exact-head full CI [52298320494](https://github.com/zharia/legal-za-domestic-vio
 ## Primary source
 
 The operative wording is reproduced and reconciled in `source/section-9-exact-gazette-collation.md`. Act 14 of 2021, s 15, GG 45824, printed pp. 50 and 52: https://www.justice.gov.za/legislation/acts/2021-014.pdf . Commencement: Proclamation R.117 of 2023, GG 48419, 14 April 2023.
+
+
+## Section 9(1) mandatory-order semantic correction — 30 December 2026
+
+The earlier model represented the validity conditions for a seizure order once made, but omitted the statutory duty to make it when the trigger is satisfied. The active model now defines `DVASection9WeaponSeizureOrderRequired`: qualifying DVA court; evidence placed before the court; court satisfaction on that evidence; a qualifying DVA weapon in the respondent's possession/control; and one of the two s 9(1) grounds. Compliance now requires this trigger to imply that the seizure order is made, and separately validates the order's content and direction to SAPS. A negative regression rejects a missing order despite a satisfied trigger; a positive boundary confirms that the duty is not triggered where the court is not satisfied on the evidence. Code commit `d2d090fee5337a9bd7a3645ace9da18ef1f55fad`; exact-head full CI [52627084077](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52627084077) is queued. This corrects the s 9(1) mandatory-modality gap only; complete nested-unit source/version/semantic/reverse-traceability acceptance remains open.
