@@ -1,4 +1,5 @@
 import DVAActOnly.ClerkConsumers
+import DomesticViolence.Definitions
 
 namespace DomesticViolenceAct
 
@@ -21,6 +22,8 @@ structure DVASection5And6ServiceActorFacts where
   route : DVASection5And6ServiceActorRoute
   actorIdentity : Nat
   clerkFacts : Option DVASection1ClerkOfCourtFacts
+  sheriffFacts : Option SheriffQualification
+  peaceOfficerFacts : Option PeaceOfficerQualification
   peaceOfficerIdentifiedByCourt : Prop
 
 def DVASection5And6ServiceActorQualifies
@@ -31,8 +34,14 @@ def DVASection5And6ServiceActorQualifies
         f.clerkFacts = some clerkFacts ∧
         clerkFacts.personIdentity = f.actorIdentity ∧
         DVASection1ClerkOfCourtQualifies clerkFacts
-  | .sheriff => True
-  | .peaceOfficerIdentifiedByCourt => f.peaceOfficerIdentifiedByCourt
+  | .sheriff =>
+      ∃ sheriffFacts,
+        f.sheriffFacts = some sheriffFacts ∧ IsDvaSheriff sheriffFacts
+  | .peaceOfficerIdentifiedByCourt =>
+      f.peaceOfficerIdentifiedByCourt ∧
+      ∃ peaceOfficerFacts,
+        f.peaceOfficerFacts = some peaceOfficerFacts ∧
+        IsDvaPeaceOfficer peaceOfficerFacts
 
 /-- Sections 5(3)(a) and 6(5): the court-directed service actor may be the
 qualified DVA clerk, a sheriff, or a peace officer identified by the court. -/
@@ -235,6 +244,8 @@ example : DVASection5And6DirectedServiceCompliant
         { route := .clerk
           actorIdentity := 1
           clerkFacts := some (clerk56Fixture 1)
+          sheriffFacts := none
+          peaceOfficerFacts := none
           peaceOfficerIdentifiedByCourt := False }
       courtDirectedService := True
       statutoryDocumentsServed := True
@@ -248,12 +259,77 @@ example : ¬ DVASection5And6DirectedServiceCompliant
         { route := .peaceOfficerIdentifiedByCourt
           actorIdentity := 2
           clerkFacts := none
+          sheriffFacts := none
+          peaceOfficerFacts := none
           peaceOfficerIdentifiedByCourt := False }
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
     DVASection5And6ServiceActorQualifies]
+
+example : DVASection5And6DirectedServiceCompliant
+    { serviceActorFacts :=
+        { route := .sheriff
+          actorIdentity := 12
+          clerkFacts := none
+          sheriffFacts := some {
+            appointedUnderSheriffsActSection2 := True
+            actingSheriffAppointedUnderSection5 := False }
+          peaceOfficerFacts := none
+          peaceOfficerIdentifiedByCourt := False }
+      courtDirectedService := True
+      statutoryDocumentsServed := True
+      serviceEffectedInPrescribedManner := True } := by
+  simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6ServiceActorQualifies,IsDvaSheriff]
+
+example : ¬ DVASection5And6DirectedServiceCompliant
+    { serviceActorFacts :=
+        { route := .sheriff
+          actorIdentity := 13
+          clerkFacts := none
+          sheriffFacts := some {
+            appointedUnderSheriffsActSection2 := False
+            actingSheriffAppointedUnderSection5 := False }
+          peaceOfficerFacts := none
+          peaceOfficerIdentifiedByCourt := False }
+      courtDirectedService := True
+      statutoryDocumentsServed := True
+      serviceEffectedInPrescribedManner := True } := by
+  simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6ServiceActorQualifies,IsDvaSheriff]
+
+example : DVASection5And6DirectedServiceCompliant
+    { serviceActorFacts :=
+        { route := .peaceOfficerIdentifiedByCourt
+          actorIdentity := 14
+          clerkFacts := none
+          sheriffFacts := none
+          peaceOfficerFacts := some {
+            qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := True }
+          peaceOfficerIdentifiedByCourt := True }
+      courtDirectedService := True
+      statutoryDocumentsServed := True
+      serviceEffectedInPrescribedManner := True } := by
+  simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6ServiceActorQualifies,IsDvaPeaceOfficer]
+
+example : ¬ DVASection5And6DirectedServiceCompliant
+    { serviceActorFacts :=
+        { route := .peaceOfficerIdentifiedByCourt
+          actorIdentity := 15
+          clerkFacts := none
+          sheriffFacts := none
+          peaceOfficerFacts := some {
+            qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := False }
+          peaceOfficerIdentifiedByCourt := True }
+      courtDirectedService := True
+      statutoryDocumentsServed := True
+      serviceEffectedInPrescribedManner := True } := by
+  simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6ServiceActorQualifies,IsDvaPeaceOfficer]
+
 
 example : DVASection5ClerkInterimOrderNotificationSatisfied
     { clerkIdentity := 3
