@@ -227,6 +227,7 @@ private def s13EndToEndComplainantService :
         complainantIdentity := 21
         respondentIdentity := 22
         complainantAndRespondentShareSameResidence := True
+        documentIdentity := 32
         documentGroup := .documentsUnderSection5_7cOr6_5b
         recipientIdentity := 21
         serviceEffectedByHand := True
