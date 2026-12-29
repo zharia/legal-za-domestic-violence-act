@@ -29,7 +29,7 @@ A source reference in the DVA to another Act, instrument, authority or concept r
 
 This tree contains historical models of DVA regulations, prescribed forms, directives, National Instructions, external statutes, delegated instruments, external institutional/ministerial transfers and other operational material. It is **not imported by `DomesticViolenceActCore`**, is not declared as a Lake library, and is excluded from the DVA-only completion denominator and acceptance evidence.
 
-The tree is preserved for historical provenance only. No further edits, tests, dependency expansion or feature work may be counted as DVA formalisation. A directory-level README is added to make this boundary visible at the source location.
+The tree is preserved for historical provenance only. No further edits, tests, dependency expansion or feature work may be counted as DVA formalisation. A directory-level README and a root `DomesticViolence.lean` quarantine banner make this boundary visible at the source location.
 
 ### Other historical/out-of-scope repositories files
 
@@ -44,7 +44,7 @@ The following classes are preserved only as historical discovery/implementation 
 - legacy ministerial-transfer intervals sourced from Proclamation 199 of 2024;
 - assistant/ontology material that relies on any of the above as substantive DVA law.
 
-The DVA's own statutory provisions about regulations, directives, prescribed matters, legal aid, reports, appointments, external definitions and Schedule amendments remain in scope only to the extent the proposition is stated in Act 116 or an amending-Act provision. The external instrument or external legal regime itself remains out of scope.
+The optional `assistant/` corpus and exchange contracts have a directory-level out-of-scope banner; the `ontology/` tree has a quarantine README. Neither is part of the active DVA completion denominator. The DVA's own statutory provisions about regulations, directives, prescribed matters, legal aid, reports, appointments, external definitions and Schedule amendments remain in scope only to the extent the proposition is stated in Act 116 or an amending-Act provision. The external instrument or external legal regime itself remains out of scope.
 
 ## 4. Commencement corrections
 
@@ -63,7 +63,7 @@ The controlling records are `source/dva-provision-version-interval-register.md` 
 
 ## 5. Unresolved-issues register reclassification
 
-The following historic issue classes are removed from the DVA completion denominator:
+The following historic issue classes are removed from the DVA completion denominator. U-053 is closed for DVA formalisation because the enacted s 1 text controls and the secondary consolidation is excluded; U-054 is quarantined as excluded proclamation metadata; U-052 is quarantined as external FCA/CPA procedure. See `docs/UNRESOLVED_ISSUES.md` for the updated row dispositions.
 
 - actual s 18A/18B directive texts, publication, parliamentary tabling and operational compliance records;
 - actual s 19A reports, external reporting evidence and actual six-monthly reports;
