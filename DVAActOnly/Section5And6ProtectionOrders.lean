@@ -3417,4 +3417,98 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1UnauthorisedEntryQualifies,
     DVASection1RespondentAttributionQualifies]
 
+
+/- The second coercive-behaviour alternative is independently exercised:
+compelling the complainant to do something they have a lawful right to
+abstain from doing. -/
+private def s5s6CoerciveActionDomesticViolenceFacts :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .coerciveBehaviour
+    evidence := .coerciveBehaviour {
+      mechanism := .compelComplainantToDoActTheyMayLawfullyAbstainFrom
+      complainantIdentity := 20
+      complainantWasCompelledOrForced := True
+      complainantHasLawfulRightToAbstainFromAct := True } }
+
+private def s5s6CoerciveActionRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6CoerciveActionDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6CoerciveActionRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6CoerciveActionRespondentDomesticViolenceLink,
+    s5s6CoerciveActionDomesticViolenceFacts,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies]
+
+/- The second controlling-behaviour effect (subservience) independently
+reaches s 5(2) without requiring any of the four non-exhaustive illustrations. -/
+private def s5s6ControllingSubservienceFacts :
+    DVASection1ControllingBehaviourFacts :=
+  { respondentIdentity := 10
+    actorIdentity := 10
+    complainantIdentity := 20
+    behaviourTowardsComplainant := True
+    effects := [.makesComplainantSubservientToRespondent]
+    expressIllustrationsPresent := [] }
+
+private def s5s6ControllingSubservienceDomesticViolenceFacts :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .controllingBehaviour
+    evidence := .controllingBehaviour s5s6ControllingSubservienceFacts }
+
+private def s5s6ControllingSubservienceRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6ControllingSubservienceDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6ControllingSubservienceRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6ControllingSubservienceRespondentDomesticViolenceLink,
+    s5s6ControllingSubservienceDomesticViolenceFacts,
+    s5s6ControllingSubservienceFacts,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1ControllingBehaviourQualifies]
+
 end DomesticViolenceAct
