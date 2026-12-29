@@ -236,7 +236,9 @@ example : ¬ DVASection7_1_CSharedResidenceProhibitionPermitted
 
 example : ¬ DVASection7_1_CSharedResidenceProhibitionPermitted
     { s7_1_cFixture with courtSatisfiedBestInterestsOfComplainant := False } := by
-  simp [DVASection7_1_CSharedResidenceProhibitionPermitted,s7_1_cFixture]
+  simp [DVASection7_1_CSharedResidenceProhibitionPermitted,
+    DVASection7_1_CComplainantRespondentIdentityLinked,s7_1_cFixture,
+    s7_1_cComplainantEvidence]
 
 example : DVASection7_1_CSharedResidenceProhibitionPermitted
     { s7_1_cFixture with prohibitionImposed := False } := by
