@@ -64,3 +64,12 @@ The composition exposes the shared-gateway and exact-clue-list obligations as th
 **Code:** composition module commit `695e8008878058a69b4026becf0f380c77c94874`; core integration commit `427a4032cb395afbe86a8f1d05facaf3c5bd538b`.
 
 **Verification:** exact-head workflow [52597075275](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52597075275) was in progress at the time of this entry. Do not accept this increment until the exact-head run passes the full build and executable model inventory. Additional negative regressions for detached clue lists and mismatched gateways remain a required follow-up if the executable inventory does not already exercise those cases.
+
+
+## 7. Detached-record negative regressions and exact-head acceptance — 29 December 2026
+
+Added explicit negative theorems proving that the composed s 5B(1)(b)(v) predicate cannot hold when (a) the typed host/disclosure consumer uses a different direction gateway, or (b) its textual clue sequence differs from the actual directed-particulars clue sequence. These are logical rejection theorems over arbitrary facts, not merely one negative fixture. They supplement the positive composition projections recorded above.
+
+**Code:** negative-theorem commit `6f3572683e33646b0eff5abf7ee91e8fa1ae662e`.
+
+**Verification:** exact-head full CI [52597343752](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52597343752) completed successfully. The DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build, executable model inventory and job cleanup all passed. This accepts the bounded composition increment only; it does not close the s 5B semantic/source-version audit, reverse traceability, Stage 1 or independent legal review.
