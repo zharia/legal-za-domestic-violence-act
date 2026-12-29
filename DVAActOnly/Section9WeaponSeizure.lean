@@ -128,6 +128,7 @@ structure DVASection9WeaponSeizureOrderFacts where
   weaponInPossessionOrControlOfRespondent : Prop
   weaponSpecifiedInOrder : Prop
   evidencePlacedBeforeCourt : Prop
+  evidenceRecordIdentity : Nat
   section4_1AffidavitFiled : Prop
   section4_1AffidavitEvidenceIncluded : Prop
   courtSatisfiedOnEvidence : Prop
@@ -199,6 +200,12 @@ def DVASection9ParagraphAWeaponHandlingCompliant
       f.retainedWeaponIdentity = f.seizureOrderFacts.weaponIdentity ∧
       f.clerkReferralFacts.paragraphAWeaponSeized ∧
       DVASection9ClerkRecordReferralSatisfied f.clerkReferralFacts ∧
+      f.recordIdentity = f.seizureOrderFacts.evidenceRecordIdentity ∧
+      f.clerkReferralFacts.recordIdentity = f.recordIdentity ∧
+      f.clerkReferralFacts.stationCommanderIdentity = f.stationCommanderIdentity ∧
+      f.clerkReferralFacts.nationalCommissionerIdentity = f.nationalCommissionerIdentity ∧
+      f.clerkReferralFacts.recordCopyRecipientStationCommanderIdentity = f.recordCopyRecipientStationCommanderIdentity ∧
+      f.clerkReferralFacts.recordCopyRecipientNationalCommissionerIdentity = f.recordCopyRecipientNationalCommissionerIdentity ∧
       f.protectionOrderCourtIdentity =
         f.seizureOrderFacts.courtIdentity ∧
       f.clerkCourtIdentity = f.protectionOrderCourtIdentity ∧
@@ -424,6 +431,7 @@ private def s9SeizureOrder : DVASection9WeaponSeizureOrderFacts :=
     weaponInPossessionOrControlOfRespondent := True
     weaponSpecifiedInOrder := True
     evidencePlacedBeforeCourt := True
+    evidenceRecordIdentity := 90
     section4_1AffidavitFiled := True
     section4_1AffidavitEvidenceIncluded := True
     courtSatisfiedOnEvidence := True
@@ -579,6 +587,11 @@ private def s9ParagraphAHandling : DVASection9ParagraphAWeaponHandlingFacts :=
     clerkReferralFacts :=
       { clerkIdentity := 31
         clerkFacts := s9ParagraphAClerkFacts
+        recordIdentity := 90
+        stationCommanderIdentity := 40
+        nationalCommissionerIdentity := 41
+        recordCopyRecipientStationCommanderIdentity := 40
+        recordCopyRecipientNationalCommissionerIdentity := 41
         paragraphAWeaponSeized := True
         courtDirectedClerkToReferRecordCopy := True
         clerkReferredRecordCopyToStationCommander := True
