@@ -4878,3 +4878,15 @@ Source: `source/dva-section1-economic-abuse-open-includes-act-only-link-2026-12-
 - [ ] Continue A5 for remaining definition classes and complete source/version/effective-interval reconciliation.
 
 Source: `source/dva-section1-physical-abuse-open-includes-act-only-link-2026-12-29.md`.
+
+
+## A5 — sexual abuse operative consumer (29 December 2026)
+
+- [x] Preserve the four alternative s 1 sexual-abuse effects.
+- [x] Keep the external Sexual Offences Act classification outside the DVA qualification predicate.
+- [x] Confirm umbrella form and same-complainant identity linkage.
+- [x] Exercise the sexual-abuse route through the s 5(2) interim-order prima-facie evidence gateway.
+- [x] Add negative complainant-identity mismatch regression.
+- [ ] Confirm exact-head full CI for `7a87b41c451bd46ed56dafbe9c879ed34a9b77f6` (run 52413037723 queued).
+
+Source: `source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md`.
