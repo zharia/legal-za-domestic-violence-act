@@ -57,3 +57,8 @@ A further semantic-vacuity review found that selecting `.orderUnderParagraphA` o
 ## Selected branch activation accepted
 
 Exact-head full CI [52616487008](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52616487008) passed all gates, including executable model inventory, at `5b3031728018492179b2e285cd5cd1d8b5f5cbb7`. The selected paragraph (a) order and paragraph (b) recommendation branches now require their nested order/recommendation to exist. This closes the identified vacuity defect only; U-108 remains open for the conjunction's legal construction.
+
+
+## Selected-branch activation and identity regressions — accepted
+
+The paragraph (a) and paragraph (b) evidence branches require affirmative `orderImposed` and `recommendationMade` facts. Negative regressions reject an unmade order and an unmade recommendation; exact-head full CI [52616487008](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52616487008) passed all gates at `5b3031728018492179b2e285cd5cd1d8b5f5cbb7`. A further set of negative regressions rejects weapon-term respondent mismatch, accompaniment beneficiary mismatch, paragraph (a) protection-order identity mismatch and paragraph (b) recommendation complainant mismatch. Exact-head full CI [52617134158](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52617134158) passed all gates at `fc01ac5c15d98914df2b06327a64f51faafd4b85`, including executable model inventory. These are bounded code/test acceptances only. The printed-conjunction legal construction remains open under U-108; neither reading has been selected.
