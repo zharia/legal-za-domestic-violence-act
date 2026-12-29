@@ -5,15 +5,15 @@
 ## Active build boundary
 
 - `lakefile.lean` defines the active `DVAActOnly` library and `DomesticViolenceActCore` target.
-- `DomesticViolenceActCore.lean` imports **117** `DVAActOnly.*` modules.
+- `DomesticViolenceActCore.lean` imports **118** `DVAActOnly.*` modules.
 - The legacy `DomesticViolence` aggregate and its `DomesticViolence/Verification.lean` references are not the active DVA-only build target.
 - The 93-row B2 crosswalk was originally written against legacy `DomesticViolence` modules. Those legacy names cannot, by themselves, establish that the corresponding predicate or proof is compiled in the current active core.
 
 ## Current alignment result
 
 - ActRule rows reviewed for routing: **93/93**.
-- Rows with active module remapping already recorded in the B2 crosswalk: **4** — AR-008, AR-009, AR-010 and AR-091.
-- Remaining rows requiring exact symbol-to-active-module mapping: **89**.
+- Rows with active module remapping already recorded in the B2 crosswalk: **6** — AR-008, AR-009, AR-010 and AR-091–AR-093.
+- Remaining rows requiring exact symbol-to-active-module mapping: **87**.
 - The candidate module lists below are drawn only from direct imports in `DomesticViolenceActCore.lean`. They are routing candidates, not proof of exact predicate equivalence or semantic acceptance.
 - The active s 3 module passed exact-head full CI [52487354538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52487354538). The active Schedule module passed exact-head full CI [52486463029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52486463029).
 
@@ -28,9 +28,9 @@
 | AR-005 | s 2B(1)-(2) | `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-006 | s 2B(3) | `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-007 | s 2B(4); s 17(4) | `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-008 | s 3(1) | `DVAActOnly.Section3ArrestAssistance` | Active s 3 module mapped; semantic/source review remains open. |
-| AR-009 | s 3(2) | `DVAActOnly.Section3ArrestAssistance` | Active s 3 module mapped; semantic/source review remains open. |
-| AR-010 | s 3(3)(a)–(c) | `DVAActOnly.Section3ArrestAssistance` | Active s 3 module mapped; semantic/source review remains open. |
+| AR-008 | s 3(1) | `DVAActOnly.Section3ArrestAssistance` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-009 | s 3(2) | `DVAActOnly.Section3ArrestAssistance` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-010 | s 3(3)(a)–(c) | `DVAActOnly.Section3ArrestAssistance` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-011 | s 3A(1) | `DVAActOnly.Section3APrivateResidenceEntry` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-012 | s 3A(2) | `DVAActOnly.Section3APrivateResidenceEntry` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-013 | s 4(1) | `DVAActOnly.Section4Applications`, `DVAActOnly.Section4CaptureLifecycle`, `DVAActOnly.CaptureConsumers` | Candidate module routing only; exact declaration and semantic link not yet audited. |
@@ -111,9 +111,9 @@
 | AR-088 | s 18B | `DVAActOnly.Section18BDirectives`, `DVAActOnly.Section18BFunctionaryConsumer`, `DVAActOnly.Section18BSceneAssistanceActorLink` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-089 | s 19(1)-(2) | `DVAActOnly.Section19Regulations` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-090 | s 19A | `DVAActOnly.Section19AParliamentaryDeadlines`, `DVAActOnly.Section19ADirectorGeneralConsumer` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-091 | s 20; Schedule | `DVAActOnly.Schedule` | Active Schedule module mapped; semantic/source review remains open. |
-| AR-092 | s 21 | `DVAActOnly.AmendmentChronology` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-093 | s 22 | `DVAActOnly.AmendmentChronology` | Candidate module routing only; exact declaration and semantic link not yet audited. |
+| AR-091 | s 20; Schedule | `DVAActOnly.Schedule` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-092 | s 21 | `DVAActOnly.ClosingProvisions`, `DVAActOnly.AmendmentChronology` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-093 | s 22 | `DVAActOnly.ClosingProvisions`, `DVAActOnly.AmendmentChronology` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 
 ## Known routing questions requiring resolution
 
@@ -122,6 +122,7 @@
 3. **Section 3(3)(c):** the active s 3 model currently requires an opaque `furtherSection18BAssistanceProvided` proposition. It still needs an event-level link to the active s 18B assistance model.
 4. **Sections 21–22:** the active core imports `AmendmentChronology`, but no dedicated closing-provision module was identified in the direct import list. Verify whether s 21 and s 22 have substantive legal effects beyond title/commencement and whether the current chronology module covers them.
 5. **All other rows:** map each AR anchor to the exact active declaration(s), prove that the declaration is imported by the core, and record positive/negative/boundary regressions. Legacy `DomesticViolence` declarations must not be used as substitutes.
+6. **Sections 21–22:** the active `DVAActOnly.ClosingProvisions` module supersedes the legacy `TransitionAndCommencement` reference. The active s 21 savings predicate intentionally has no pending-at-commencement gate because the enacted s 21(2) text does not state one.
 
 ## Acceptance rule
 
