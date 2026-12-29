@@ -2645,3 +2645,8 @@ The s 4(5) assessment now joins to the same identity-bound direct s 4(1)(b) lodg
 ### Jurisdiction/capture fixture correction
 
 Run [52431272795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431272795) passed the Section4Applications build but failed the representative capture example because its fixture lacked the newly required jurisdiction basis and connecting-person identity. Corrected at `35fd6b55c394822b5f322bf9e8d156eacb108aed`. The direct/representative theorem projections and s 4(5) court unfolding were corrected at `b9e08332deddec04b4f64b0f2872cc2ee62bdf65` and `72de5ab304b55220711b04c1ba59ce0adbcad7cd`. Exact-head CI pending.
+
+
+### Direct-route s 4(7) parity — current verification target
+
+The direct complainant route now has `DVASection4DirectClerkSubmissionCaptureLinked`, matching the representative route's full capture/submission identity continuity and affidavit inventory equality. It also consumes the identity-bound s 12 connection. Code commits `972e0c469676e4c7cc505cd0c9344a70eb12ecb2` and `4c4fb8dd2a525a945571728e802b31005f58fe07`; exact-head CI pending.
