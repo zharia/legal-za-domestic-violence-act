@@ -2569,3 +2569,14 @@ The first identity-refinement run exposed one under-18 negative fixture that sti
 ### Section 4(4) same-child identity model — ACCEPTED
 
 Exact-head full CI [52426396908](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52426396908) passed at code head `8e1dd01b36cc850a2aaa75b251a1a27ab8a8eef6`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The representative route requires `applicationMadeOnBehalfOfChildIdentity = some childIdentity`; the negative regression rejects a mismatched child reference. The s 4(4) route remains independent of s 4(3)'s applicant and consent restrictions. Accepted.
+
+
+## Current continuation — section 4(2) representative recipient identity (29 December 2026)
+
+**Latest implementation:** `629c2794575f816daa9a46db096fbf51f70cc851` on `main`. No branches or pull requests.
+
+The section 4 source-first lifecycle audit identified a gap in the s 4(2) subsection 3 recipient branch: it carried the underlying complainant evidence but did not establish that the person receiving the clerk's information was the actual applicant on a qualifying s 4(3) application. Added `DVASection4ClerkInformationRepresentativeApplicationLinked` with positive and negative regressions. It joins the actual representative applicant, same complainant, respondent relationship and s 4(2) recipient. The s 4(3) functionary/material-interest and written-consent/exception rules are reused, not duplicated.
+
+Source record: `source/dva-section4-2-representative-recipient-identity-link-2026-12-29.md`.
+
+**Verification:** exact-head full CI is not yet confirmed. The increment remains pending acceptance. Next: establish the exact-head CI result, repair any compile/inventory defects, then continue the source-first s 4 cross-stage audit—especially application route identity continuity into lodgement, repository capture and clerk submission. Do not count the section 4 lifecycle as closed until these connections and regressions are reconciled.
