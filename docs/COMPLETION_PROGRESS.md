@@ -11569,3 +11569,13 @@ Added `source/b1-primary-source-reconciliation-section-17-2026-12-29.md`. It rec
 The note relies on existing Act 14/Act 15 Gazette collation and page-image records; it makes no fresh page-image claim. This is B1 source/hierarchy work only. Section 17 B2 semantics, exact canonical-ID verification, reverse traceability and independent legal review remain open.
 
 Commit: `3088bff61db39a913edffa8afb2704c003aa57d3`; checklist sync: `c4ce227b29251b5f031f92a725f05d0c373ad8b6`. Exact-head CI pending.
+
+## 29 December 2026 — source-path and B1–B2 provenance closure increment
+
+The three-register B1 crosswalk now has **720/720** source paths accepted against the permitted enacted/Gazette sources, with 720 unique canonical statutory IDs, zero unmatched locator rows and zero destination collisions. The final eight structural units were accepted against the existing source records: Preamble heading, s 16 operative sentence, s 17 heading, Schedule heading and four nested PHA Schedule labels. The earlier s 14 duplicate was removed from the incremental count; all totals now count unique crosswalk mappings.
+
+The historical **676-row** B1–B2 input membership is now reconstructed row-by-row from the exact 686-row historical nested-register snapshot at `9702a29a13676f5b11770272186eaea76f0106c2`: 35 component headings, 589 labelled candidates and 52 definition parents. Ten supplemental hierarchy/source-version nodes are listed as exclusions; the seven unnumbered nodes integrated later on 29 December are outside that historical snapshot. See `source/b1-b2-676-row-generator-input-manifest-2026-12-29.md`.
+
+The B1–B2 output attachment manifest was regenerated against the complete canonical crosswalk. It covers all 693 current nested-register IDs and reproduces 458 attached IDs across 93 ActRule rows, 19 multiply attached IDs, 235 unattached IDs and zero unknown IDs. The s 14/s 16 join references are the component-heading IDs, not their separately represented unnumbered operative sentences. See `source/b1-b2-row-level-attachment-manifest-2026-12-29.md`.
+
+**Stage 1 remains IN PROGRESS — NOT ACCEPTED.** The source-path and historical input/output inventory provenance subtasks are closed. Remaining work is B2 semantic acceptance, per-unit Lean proof/test coverage, bidirectional traceability, A1 retained-text/source-currency closure, the remaining A2/A5 gates and independent legal review. The source-only documentation increments have not yet passed exact-head CI; no CI result is claimed for these latest documentation commits.
