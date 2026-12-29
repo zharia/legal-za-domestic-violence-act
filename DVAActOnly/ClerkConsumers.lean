@@ -326,6 +326,7 @@ example : DVASection4ClerkInformationDutySatisfied
       recipientIdentity := 10
       complainantIdentity := 10
       respondentIdentity := 12
+      respondentRelationshipComplainantIdentity := 10
       respondentFacts := clerkConsumerRespondentFacts 10 12
       subsection3ApplicantIdentity := 11
       recipientNotRepresentedByLegalRepresentative := True
@@ -345,6 +346,7 @@ example : DVASection4ClerkInformationDutySatisfied
       recipientIdentity := 10
       complainantIdentity := 10
       respondentIdentity := 12
+      respondentRelationshipComplainantIdentity := 10
       respondentFacts := clerkConsumerRespondentFacts 10 12
       subsection3ApplicantIdentity := 11
       recipientNotRepresentedByLegalRepresentative := True
@@ -364,6 +366,7 @@ example : ¬ DVASection4ClerkInformationDutySatisfied
       recipientIdentity := 11
       complainantIdentity := 10
       respondentIdentity := 12
+      respondentRelationshipComplainantIdentity := 10
       respondentFacts := clerkConsumerRespondentFacts 10 12
       subsection3ApplicantIdentity := 11
       recipientNotRepresentedByLegalRepresentative := True
