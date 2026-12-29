@@ -202,6 +202,8 @@ example : DVASection2AReportRecipientDefinitionLinked
         socialWorkerEvidence := s2RecipientSocialWorker 41
         sapsMemberEvidence := s2RecipientMember 41 } } := by
   simp [DVASection2AReportRecipientDefinitionLinked,
+    DVASection2AFullCompliance,DVASection2AReportProcedureCompliant,
+    DVASection2AReportingComplianceLinked,DVASection2ACompliant,
     DVASection2AReportingTrigger,DVASection2AReportRecipientQualifies,
     DVASection1FunctionaryDetailedQualifies,s2RecipientSection2AFacts,
     s2RecipientSocialWorker,s2RecipientMember,DVASection1ProtectedPersonQualifies,
@@ -257,6 +259,7 @@ example : DVASection2BRecipientDefinitionLinked
         socialWorkerEvidence := s2RecipientSocialWorker 51
         sapsMemberEvidence := s2RecipientMember 51 } } := by
   simp [DVASection2BRecipientDefinitionLinked,
+    DVASection2BReportProcedureCompliant,
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
     s2RecipientSection2AFacts,s2RecipientSocialWorker,s2RecipientMember,
