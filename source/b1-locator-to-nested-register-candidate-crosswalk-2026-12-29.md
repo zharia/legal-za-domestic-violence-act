@@ -1,6 +1,6 @@
 # B1 source-register reconciliation crosswalk — 29 December 2026
 
-**Status:** structural reconciliation complete; 45/720 mappings have bounded primary-source path acceptance; remaining 675 mappings are candidates; **not Stage 1 legal/source acceptance**.  
+**Status:** structural reconciliation complete; 92/720 mappings have bounded primary-source path acceptance; remaining 628 mappings are candidates; **not Stage 1 legal/source acceptance**.  
 **Branch:** `main` only.  
 **Inputs:** the 720-row locator ledger, 693-row nested register and separate 27-row Preamble/Schedule register, all read from `main`.
 
@@ -30,13 +30,13 @@ A one-to-one destination constraint is enforced separately within each register.
 | Unmatched locator rows | 0 |
 | Destination collisions | 0 |
 | Proposed canonical statutory IDs | 720 |
-| Primary-source path accepted | 45 |
-| Awaiting primary-source path verification | 675 |
+| Primary-source path accepted | 92 |
+| Awaiting primary-source path verification | 628 |
 | Canonical-ID collisions | 0 |
 
 ## Proposed canonical statutory identifier scheme
 
-Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings and 18 section 17 mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 675 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
+Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings, 18 section 17 mappings and 47 section 2–3A mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 628 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
 
 ## Candidate crosswalk
 
@@ -812,6 +812,71 @@ All 18 current s 17 source units listed below have an exact statutory path and c
 | `DVA:s-17:L1921:4` | s 17(4) | `DVA:s17(4)` | Act 14/2021 s 22, printed folio 56 |
 
 The s 17 whole-section and paragraph-only amendment operations are source-path accepted; this does not certify s 17 B2 semantics, Lean proof/test coverage or independent legal review. Commencement/effective intervals remain unresolved under Act 14/2021 s 28(1) and Act 15/2023 s 35(2). Stage 1 remains open.
+
+## Additional primary-source path acceptance — sections 2–3A (47 units)
+
+**Accepted source-path tranche: 47 / 720 crosswalk mappings.** Together with the 27 Preamble/Arrangement/Schedule units and 18 section 17 units above, **92 of 720** mappings now have bounded primary-source path acceptance.
+
+The 47 rows comprise five component headings, 41 labelled source units and the distinct unnumbered opening operative clause of s 2. Each path and path-derived canonical ID below matches the B1 source/hierarchy record and the primary enacted text. The exact source/page allocation is:
+- original DVA s 2 heading, opening clause and s 2(a)–(b): Act 116/1998, GG 19537, printed folio 8;
+- s 2(c): Act 14/2021 s 3, GG 45824, printed folio 18;
+- ss 2A–2B: Act 14/2021 s 4, GG 45824, printed folios 18–20;
+- s 3: Act 14/2021 s 5, GG 45824, printed folio 20; and
+- s 3A: Act 14/2021 s 6, GG 45824, printed folio 22.
+
+The unnumbered s 2 opening clause is separately reconciled in the addendum to `source/b1-primary-source-reconciliation-sections-2-to-3a-2026-12-24.md`. It is not an invented numbered paragraph. The existing section-level source collation/page checks are reused; no fresh page-image inspection is claimed.
+
+| Source snapshot ID | Accepted statutory path | Accepted canonical ID | Exact permitted source locator |
+|---|---|---|---|
+| `DVA:2-duty-to-assist-and-inform-complainant-of-rights:whole` | s 2 | `DVA:s2` | Act 116/1998, GG 19537, printed folio 8 |
+| `DVA:s-2:trigger` | s 2 unnumbered opening clause | `DVA:s2:unnumbered-opening-clause` | Act 116/1998, GG 19537, printed folio 8 |
+| `DVA:2-duty-to-assist-and-inform-complainant-of-rights:L608:(a)` | s 2(a) | `DVA:s2(a)` | Act 116/1998, GG 19537, printed folio 8 |
+| `DVA:2-duty-to-assist-and-inform-complainant-of-rights:L612:(b)` | s 2(b) | `DVA:s2(b)` | Act 116/1998, GG 19537, printed folio 8 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:whole` | s 2A | `DVA:s2a` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L622:(1)` | s 2A(1) | `DVA:s2a(1)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L624:(a)` | s 2A(1)(a) | `DVA:s2a(1)(a)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L626:(b)` | s 2A(1)(b) | `DVA:s2a(1)(b)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L628:(2)` | s 2A(2) | `DVA:s2a(2)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L633:(a)` | s 2A(2)(a) | `DVA:s2a(2)(a)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L635:(i)` | s 2A(2)(a)(i) | `DVA:s2a(2)(a)(i)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L638:(ii)` | s 2A(2)(a)(ii) | `DVA:s2a(2)(a)(ii)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L640:(aa)` | s 2A(2)(a)(ii)(aa) | `DVA:s2a(2)(a)(ii)(aa)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L642:(bb)` | s 2A(2)(a)(ii)(bb) | `DVA:s2a(2)(a)(ii)(bb)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L644:(b)` | s 2A(2)(b) | `DVA:s2a(2)(b)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L646:(c)` | s 2A(2)(c) | `DVA:s2a(2)(c)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L649:(3)` | s 2A(3) | `DVA:s2a(3)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L651:(a)` | s 2A(3)(a) | `DVA:s2a(3)(a)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L655:(b)` | s 2A(3)(b) | `DVA:s2a(3)(b)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:whole` | s 2B | `DVA:s2b` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L661:(1)` | s 2B(1) | `DVA:s2b(1)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L668:(2)` | s 2B(2) | `DVA:s2b(2)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L670:(a)` | s 2B(2)(a) | `DVA:s2b(2)(a)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L672:(b)` | s 2B(2)(b) | `DVA:s2b(2)(b)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L674:(c)` | s 2B(2)(c) | `DVA:s2b(2)(c)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L677:(3)` | s 2B(3) | `DVA:s2b(3)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L679:(a)` | s 2B(3)(a) | `DVA:s2b(3)(a)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L683:(b)` | s 2B(3)(b) | `DVA:s2b(3)(b)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L686:(4)` | s 2B(4) | `DVA:s2b(4)` | Act 14/2021 s 4, GG 45824, printed folios 18–20 |
+| `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:whole` | s 3 | `DVA:s3` | Act 14/2021 s 5, GG 45824, printed folio 20 |
+| `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L691:(1)` | s 3(1) | `DVA:s3(1)` | Act 14/2021 s 5, GG 45824, printed folio 20 |
+| `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L695:(2)` | s 3(2) | `DVA:s3(2)` | Act 14/2021 s 5, GG 45824, printed folio 20 |
+| `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L700:(3)` | s 3(3) | `DVA:s3(3)` | Act 14/2021 s 5, GG 45824, printed folio 20 |
+| `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L703:(a)` | s 3(3)(a) | `DVA:s3(3)(a)` | Act 14/2021 s 5, GG 45824, printed folio 20 |
+| `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L705:(b)` | s 3(3)(b) | `DVA:s3(3)(b)` | Act 14/2021 s 5, GG 45824, printed folio 20 |
+| `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L708:(i)` | s 3(3)(b)(i) | `DVA:s3(3)(b)(i)` | Act 14/2021 s 5, GG 45824, printed folio 20 |
+| `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L711:(ii)` | s 3(3)(b)(ii) | `DVA:s3(3)(b)(ii)` | Act 14/2021 s 5, GG 45824, printed folio 20 |
+| `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L714:(iii)` | s 3(3)(b)(iii) | `DVA:s3(3)(b)(iii)` | Act 14/2021 s 5, GG 45824, printed folio 20 |
+| `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L718:(c)` | s 3(3)(c) | `DVA:s3(3)(c)` | Act 14/2021 s 5, GG 45824, printed folio 20 |
+| `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:whole` | s 3A | `DVA:s3a` | Act 14/2021 s 6, GG 45824, printed folio 22 |
+| `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:L724:(1)` | s 3A(1) | `DVA:s3a(1)` | Act 14/2021 s 6, GG 45824, printed folio 22 |
+| `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:L726:(a)` | s 3A(1)(a) | `DVA:s3a(1)(a)` | Act 14/2021 s 6, GG 45824, printed folio 22 |
+| `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:L729:(b)` | s 3A(1)(b) | `DVA:s3a(1)(b)` | Act 14/2021 s 6, GG 45824, printed folio 22 |
+| `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:L734:(2)` | s 3A(2) | `DVA:s3a(2)` | Act 14/2021 s 6, GG 45824, printed folio 22 |
+| `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:L736:(a)` | s 3A(2)(a) | `DVA:s3a(2)(a)` | Act 14/2021 s 6, GG 45824, printed folio 22 |
+| `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:L739:(b)` | s 3A(2)(b) | `DVA:s3a(2)(b)` | Act 14/2021 s 6, GG 45824, printed folio 22 |
+| `DVA:s-2:L614:c` | s 2(c) | `DVA:s2(c)` | Act 14/2021 s 3, GG 45824, printed folio 18 |
+
+This accepts source-path identity and text-version operations only. It does not certify B2 semantics, Lean proof/test coverage, reverse traceability or independent legal review. Commencement remains unresolved where Act 116 s 22 or Act 14 s 28(1) requires an excluded proclamation. Stage 1 remains open.
 
 ## Nested-register parent-reference integrity
 
