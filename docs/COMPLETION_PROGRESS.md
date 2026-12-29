@@ -11447,3 +11447,8 @@ The first implementation imported an unavailable `DomesticViolence.Definitions` 
 ### A5 spiritual abuse operative consumer — accepted
 
 The three s 1 routes are now explicitly consumed through the domestic-violence umbrella and s 5(2) interim-order prima-facie evidence gateway. Positive conscience-freedom prevention and negative actor/respondent identity-substitution regressions are included. Exact-head full CI [52413345269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413345269) passed at `73ccb963c2a05ca074384a27d3604e303f4ff181`. The A5 inventory row 49 is updated. Source: `source/dva-section1-spiritual-abuse-operative-consumer-2026-12-29.md`.
+
+
+### A5 service actor identity boundaries
+
+The DVA-defined sheriff and peace-officer evidence is now tied to the actual service actor identity. Added negative cases rejecting a different qualified person's evidence; ss 5/6 additionally reject a qualified peace officer not identified by the court. Test commits `24b2edb635dcdb643e1fa0a819c80e16ed5b0cc1` and `c4c8bd366147b75dd0490e0e73e1f14fe02ab42e`. Exact-head CI pending.
