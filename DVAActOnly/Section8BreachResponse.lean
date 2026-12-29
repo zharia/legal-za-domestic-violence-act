@@ -639,6 +639,89 @@ example : ¬ DVASection8BreachResponseCompliant
     s8HarmSubjectComplainant,s8RelatedPersonEvidence,
     s8Notice,s8BreachCourtFacts,s8ClerkFacts,s8ChargeRights]
 
+
+example : ¬ DVASection8BreachResponseCompliant
+    { s8ArrestResponse with
+      harmAssessmentFacts :=
+        { s8HarmAssessment with
+          riskToSafetyHealthWellbeingOrPropertyDamageConsidered := False } } := by
+  simp [DVASection8BreachResponseCompliant,
+    DVASection8WarrantHandoverCompliant,
+    DVASection8WarrantLifecycleCompliant,
+    DVASection8WarrantAuthorisationCompliant,
+    DVASection8WarrantStatusCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
+    s8WarrantLifecycle,s8BreachCourtFacts,
+    DVASection8HarmAssessmentComplete,
+    DVASection8HarmSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    DVASection8ComplainantChargeRightsCompliant,
+    s8ArrestResponse,s8WarrantHandover,s8BreachAffidavit,
+    s8HarmAssessment,s8HarmSubjectRelatedPerson,
+    s8HarmSubjectComplainant,s8RelatedPersonEvidence,s8ChargeRights]
+
+example : ¬ DVASection8BreachResponseCompliant
+    { s8ArrestResponse with
+      harmAssessmentFacts :=
+        { s8HarmAssessment with seriousnessOfAllegedBreachConsidered := False } } := by
+  simp [DVASection8BreachResponseCompliant,
+    DVASection8WarrantHandoverCompliant,
+    DVASection8WarrantLifecycleCompliant,
+    DVASection8WarrantAuthorisationCompliant,
+    DVASection8WarrantStatusCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
+    s8WarrantLifecycle,s8BreachCourtFacts,
+    DVASection8HarmAssessmentComplete,
+    DVASection8HarmSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    DVASection8ComplainantChargeRightsCompliant,
+    s8ArrestResponse,s8WarrantHandover,s8BreachAffidavit,
+    s8HarmAssessment,s8HarmSubjectRelatedPerson,
+    s8HarmSubjectComplainant,s8RelatedPersonEvidence,s8ChargeRights]
+
+example : ¬ DVASection8BreachResponseCompliant
+    { s8ArrestResponse with
+      harmAssessmentFacts :=
+        { s8HarmAssessment with lengthOfTimeSinceAllegedBreachConsidered := False } } := by
+  simp [DVASection8BreachResponseCompliant,
+    DVASection8WarrantHandoverCompliant,
+    DVASection8WarrantLifecycleCompliant,
+    DVASection8WarrantAuthorisationCompliant,
+    DVASection8WarrantStatusCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
+    s8WarrantLifecycle,s8BreachCourtFacts,
+    DVASection8HarmAssessmentComplete,
+    DVASection8HarmSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    DVASection8ComplainantChargeRightsCompliant,
+    s8ArrestResponse,s8WarrantHandover,s8BreachAffidavit,
+    s8HarmAssessment,s8HarmSubjectRelatedPerson,
+    s8HarmSubjectComplainant,s8RelatedPersonEvidence,s8ChargeRights]
+
+example : ¬ DVASection8BreachResponseCompliant
+    { s8ArrestResponse with
+      harmAssessmentFacts :=
+        { s8HarmAssessment with
+          natureAndExtentOfPriorHarmInDomesticRelationshipConsidered := False } } := by
+  simp [DVASection8BreachResponseCompliant,
+    DVASection8WarrantHandoverCompliant,
+    DVASection8WarrantLifecycleCompliant,
+    DVASection8WarrantAuthorisationCompliant,
+    DVASection8WarrantStatusCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
+    s8WarrantLifecycle,s8BreachCourtFacts,
+    DVASection8HarmAssessmentComplete,
+    DVASection8HarmSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    DVASection8ComplainantChargeRightsCompliant,
+    s8ArrestResponse,s8WarrantHandover,s8BreachAffidavit,
+    s8HarmAssessment,s8HarmSubjectRelatedPerson,
+    s8HarmSubjectComplainant,s8RelatedPersonEvidence,s8ChargeRights]
+
 /-!
 # DVA section 1 "member of SAPS" — section 8(4)–(6) operative consumer link
 
