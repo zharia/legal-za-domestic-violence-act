@@ -26,12 +26,16 @@ structure DVASection7_1ProhibitionContextFacts where
   courtIdentity : Nat
   courtFacts : DVASection1CourtFacts
   complainantIdentity : Nat
+  complainantEvidence : DVASection1ComplainantEvidence
   respondentIdentity : Nat
 
 def DVASection7_1ProhibitionContextQualifies
     (f : DVASection7_1ProhibitionContextFacts) : Prop :=
   f.courtFacts.courtIdentity = f.courtIdentity ∧
-    DVASection1CourtQualifies f.courtFacts
+    DVASection1CourtQualifies f.courtFacts ∧
+    DVASection1ComplainantQualifies f.complainantEvidence ∧
+    DVASection1ComplainantPersonIdentity f.complainantEvidence =
+      f.complainantIdentity
 
 inductive DVASection7_1AConductMode
   | committing
@@ -210,13 +214,53 @@ private def s7_1ProhibitionCourtFacts : DVASection1CourtFacts :=
     familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
+private def s7_1ComplainantEvidence : DVASection1ComplainantEvidence :=
+  .direct {
+    personIdentity := 2
+    respondentIdentity := 3
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence := {
+      complainantIdentity := 2
+      respondentIdentity := 3
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := True
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False }
+    domesticViolenceFacts := {
+      complainantIdentity := 2
+      form := .physicalAbuse
+      evidence := .physicalAbuse {
+        complainantIdentity := 2
+        mechanism := .physicalViolence
+        directedAtComplainant := True
+        substanceClass := none
+        substanceAdministrationWithoutConsent := False } } }
+
 private def s7_1ProhibitionContext : DVASection7_1ProhibitionContextFacts :=
   { protectionOrderIdentity := 10
     protectionOrderSource := .section6
     courtIdentity := 1
     courtFacts := s7_1ProhibitionCourtFacts
     complainantIdentity := 2
+    complainantEvidence := s7_1ComplainantEvidence
     respondentIdentity := 3 }
+
+example : ¬ DVASection7_1ProhibitionContextQualifies
+    { s7_1ProhibitionContext with complainantIdentity := 9 } := by
+  simp [DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,s7_1ComplainantEvidence]
 
 private def s7_1PhysicalViolenceEvidence : DVASection1DomesticViolenceEvidence :=
   .physicalAbuse
@@ -233,6 +277,15 @@ example : DVASection7_1AProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1AProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s7_1ComplainantEvidence,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1DomesticViolenceEvidenceActorIdentity,
@@ -250,6 +303,15 @@ example : DVASection7_1BProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1BProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s7_1ComplainantEvidence,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1DomesticViolenceEvidenceActorIdentity,
@@ -267,6 +329,15 @@ example : DVASection7_1DSpecifiedPartProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1DSpecifiedPartProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s7_1ComplainantEvidence,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
@@ -277,6 +348,15 @@ example : DVASection7_1EComplainantResidenceProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1EComplainantResidenceProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s7_1ComplainantEvidence,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
@@ -288,6 +368,15 @@ example : DVASection7_1FPlaceProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1FPlaceProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s7_1ComplainantEvidence,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
@@ -303,6 +392,15 @@ example : DVASection7_1GPreventionProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1GPreventionProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s7_1ComplainantEvidence,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
@@ -313,6 +411,15 @@ example : DVASection7_1HOtherSpecifiedActProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1HOtherSpecifiedActProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s7_1ComplainantEvidence,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
@@ -325,6 +432,15 @@ example : ¬ DVASection7_1BProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1BProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s7_1ComplainantEvidence,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1DomesticViolenceEvidenceActorIdentity,
@@ -341,6 +457,15 @@ example : ¬ DVASection7_1DSpecifiedPartProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1DSpecifiedPartProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s7_1ComplainantEvidence,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
 example : ¬ DVASection7_1EComplainantResidenceProhibitionPermitted
@@ -407,6 +532,15 @@ example : DVASection7_1AProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1AProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s7_1ComplainantEvidence,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1DomesticViolenceEvidenceActorIdentity,
@@ -423,6 +557,15 @@ example : ¬ DVASection7_1AProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1AProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s7_1ComplainantEvidence,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1DomesticViolenceEvidenceActorIdentity,
@@ -440,6 +583,15 @@ example : ¬ DVASection7_1BProhibitionPermitted
       prohibitionImposed := True } := by
   simp [DVASection7_1BProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s7_1ComplainantEvidence,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1DomesticViolenceEvidenceActorIdentity,
