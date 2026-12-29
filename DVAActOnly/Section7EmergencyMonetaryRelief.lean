@@ -173,7 +173,8 @@ example : DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : DVASection7EmergencyMonetaryReliefOrderIssued
     { complainantIdentity := 1
@@ -191,7 +192,8 @@ example : DVASection7EmergencyMonetaryReliefOrderIssued
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : DVASection7EmergencyMonetaryReliefOrderIssued
     { complainantIdentity := 3
@@ -212,7 +214,8 @@ example : DVASection7EmergencyMonetaryReliefOrderIssued
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 5
@@ -229,7 +232,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 8
@@ -249,7 +253,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 11
@@ -266,7 +271,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : DVASection7EmergencyMonetaryReliefNoOrderWithoutReliefEvidence
     { complainantIdentity := 13
@@ -309,7 +315,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderIssued
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : DVASection7EmergencyMonetaryReliefOrderHasEffect
     { complainantIdentity := 1
@@ -329,7 +336,8 @@ example : DVASection7EmergencyMonetaryReliefOrderHasEffect
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 3
@@ -358,7 +366,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 41
@@ -375,7 +384,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 71
@@ -392,7 +402,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     { complainantIdentity := 71
@@ -409,6 +420,7 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 end DomesticViolenceAct
