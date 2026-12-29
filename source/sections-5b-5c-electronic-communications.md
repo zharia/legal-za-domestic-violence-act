@@ -81,3 +81,10 @@ The current s 5B numbering is:
 - **s 5B(7):** the provider's electronic notification to the respondent within 48 hours after furnishing information to the court.
 
 Compare the s 15(2)(c) reference to “providing of the information referred to in section 5B(6)” and s 15(2)(d) reference to removal/disabling “contemplated in section 5B(7)”. The enacted s 15 references appear reversed relative to the subject matter of s 5B(6) and (7). The mismatch is recorded in source/section-15-exact-gazette-collation.md and U-076. The source text and model labels remain literal; no silent correction is made.
+
+
+## Source-boundary supersession — 29 December 2026
+
+**This historical overview is not an admissible source-proof record and must not be relied on for commencement or current delegated-law content.** The opening statement that sections 5B and 5C were effective from 14 April 2023 is withdrawn: the effective interval depends on Act 14/2021 s 28(1), which requires a proclamation outside the controlling source corpus. Preserve the enacted text/version operation without assigning that date. The two external Justice URLs above, the R.3281 tariff material, prescribed forms, and any other delegated or external material are excluded from substantive proof under the controlling DVA-only source mandate. They are retained here only as historical references in this legacy overview; they are not authority for a formalisation predicate.
+
+The historical model summary and older verification entries above describe prior work and are not proof that the current DVA-only modules satisfy every nested statutory unit. Current acceptance must be established from the active DVA-only module, permitted Act source record, nested-unit mapping, regressions and exact-head CI. In particular, the current source/version and semantic audit of s 5B remains open; s 5C and the wider Stage 1 audit remain open. See `docs/OUT_OF_SCOPE_QUARANTINE_REGISTER_2026-12-29.md`, `docs/WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md`, and `source/whole-act-nested-unit-audit-2026-12-29.md`.
