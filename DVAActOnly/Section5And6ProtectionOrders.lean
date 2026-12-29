@@ -3089,4 +3089,53 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1IntimidationRouteQualifies,
     DVASection1IntimidationElectronicEvidenceQualifies]
 
+
+/- The non-consensual monitoring/tracking paragraph of harassment is a
+distinct section 1 route. This positive fixture carries it through the
+umbrella and respondent link into the s 5(2) interim-order gateway. -/
+private def s5s6HarassmentDomesticViolenceFacts :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .harassment
+    evidence := .harassment {
+      mechanism := .nonConsensualMonitoringOrTracking
+      complainantIdentity := 20
+      targetIdentity := 20
+      target := .complainant
+      monitoringOrTrackingOfMovementsActivitiesOrAssociations := True
+      complainantConsentedToMonitoringOrTracking := False } }
+
+private def s5s6HarassmentRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6HarassmentDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6HarassmentRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6HarassmentRespondentDomesticViolenceLink,
+    s5s6HarassmentDomesticViolenceFacts,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1HarassmentQualifies,
+    DVASection1HarassmentQualifiesUnder,
+    DVASection1HarassmentComplainantTargeted]
+
 end DomesticViolenceAct
