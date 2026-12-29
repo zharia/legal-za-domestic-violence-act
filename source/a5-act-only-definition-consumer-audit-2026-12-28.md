@@ -70,7 +70,7 @@ The consolidated section 1 inventory contains these 52 candidate terms. Listing 
 | 49 | spiritual abuse | Typed form predicate exists; DVA consumer composition requires source-first review. |
 | 50 | third party actor | DVA outsider/attribution and typed-evidence links exist; DVA consumers require source-first review. |
 | 51 | this Act | The literal “regulations” reference is represented only by `DVASection1ThisActExternalReference.regulations`; opaque, with no imported or formalised regulation content. |
-| 52 | weapon | DVA weapon categories and ss 7/9/18 uses require source-first review; referenced Firearms Control Act content remains opaque. |
+| 52 | weapon | Source-first audit complete: six para (a) Firearms Control Act s 1 categories remain one opaque external qualification; para (b) is any other object likely to inflict grievous bodily harm OR a dangerous wound if used to commit assault, excluding para (a). Direct consumers: s 7(2) surrender term (same weapon identity as s 9 reference, respondent possession/control); s 9 seizure/custody/marking identity chain; s 18 weapon-threat aggravator (optional evidence presence plus DVA weapon qualification; no invented threat-item ID); s 9(3)(b)(i) Minister value reference (same seized-weapon identity, qualified Minister, Gazette determination, court opinion). Existing positive/negative regressions cover both definition routes and consumer identity/possession conditions. Exact-head full CI [52414710271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414710271) passed. Source: source/dva-section1-weapon-operative-consumer-2026-12-29.md. |
 
 ## Completed in this pass: Minister → s 2A(1)
 
@@ -284,3 +284,12 @@ Source: source/dva-section1-emotional-abuse-operative-consumer-2026-12-29.md. Ex
 ### Damage-to-property s 5(2) regression follow-up
 
 The s 5(2) consumer regression is now recorded in `source/dva-section1-damage-to-property-operative-consumer-2026-12-29.md`: it uses the threat-to-damage route and the complainant's vested-interest property nexus, with the same complainant/property and actor/respondent identities. Exact-head full CI [52414033278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414033278) passed. This is a generic s 5(2) operative consumer, not a separate bespoke damage-to-property statutory gateway.
+
+
+## Continuation audit — weapon definition operative consumers (29 December 2026)
+
+The six paragraph (a) classes retain the opaque Firearms Control Act s 1 qualification. The paragraph (b) residual-object route requires likely grievous bodily harm OR a dangerous wound if used to commit assault and excludes paragraph (a) objects. No external firearms category or licensing rule is imported.
+
+Direct Act-only consumers were traced: s 7(2) weapon-surrender additional condition (same weapon identity as s 9 reference and respondent possession/control); s 9 seizure order plus seizure/marking/custody identity chain; s 18 weapon-threat aggravator (threat feature linked to presence of a qualifying optional weapon-evidence record, without inventing a separate threat-item ID); and s 9(3)(b)(i) Minister value reference (same seized weapon identity, qualified Minister, Gazette-published determination and court value opinion). Existing positive/negative regressions cover both definition routes and the operative identity/possession conditions.
+
+Source: source/dva-section1-weapon-operative-consumer-2026-12-29.md. Full exact-head CI [52414710271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414710271) passed. Accepted.
