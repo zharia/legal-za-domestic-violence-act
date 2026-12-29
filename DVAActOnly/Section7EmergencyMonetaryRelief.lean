@@ -78,6 +78,21 @@ theorem dva_s7_4_issued_emergency_relief_order_has_civil_judgment_effect
       .civilJudgmentOfMagistratesCourt :=
   ⟨h, rfl⟩
 
+theorem dva_s7_4_maintenance_order_binds_same_beneficiary_evidence
+    (f : DVASection7EmergencyMonetaryReliefOrderFacts)
+    (h : DVASection7EmergencyMonetaryReliefOrderMayBeMade f)
+    (maintenanceFacts : DVASection1EmergencyMaintenanceFacts)
+    (hMaintenance : f.relief = some (.maintenance maintenanceFacts)) :
+    maintenanceFacts.beneficiaryEvidenceIdentity =
+      maintenanceFacts.beneficiaryIdentity := by
+  rcases h with ⟨relief,hRelief,hQualifies,_,_,_⟩
+  have hSame : relief = .maintenance maintenanceFacts :=
+    Option.some.inj (hRelief.symm.trans hMaintenance)
+  subst relief
+  exact dva_s1_emergency_maintenance_binds_same_beneficiary_and_evidence
+    maintenanceFacts (by
+      simpa [DVASection1EmergencyMonetaryReliefQualifies] using hQualifies)
+
 theorem dva_s7_4_order_power_requires_both_parties_financial_needs_and_resources
     (f : DVASection7EmergencyMonetaryReliefOrderFacts)
     (h : DVASection7EmergencyMonetaryReliefOrderMayBeMade f) :
