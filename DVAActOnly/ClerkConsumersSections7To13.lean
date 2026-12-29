@@ -365,6 +365,7 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
       complainantIdentity := 21
       respondentIdentity := 22
       complainantAndRespondentShareSameResidence := True
+      documentIdentity := 301
       documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
       recipientIdentity := 21
       serviceEffectedByHand := True
@@ -384,6 +385,7 @@ example : DVASection13SharedResidencePersonalServiceCompliant
       complainantIdentity := 21
       respondentIdentity := 22
       complainantAndRespondentShareSameResidence := True
+      documentIdentity := 302
       documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
       recipientIdentity := 22
       serviceEffectedByHand := True
@@ -402,6 +404,7 @@ example : DVASection13SharedResidencePersonalServiceCompliant
       complainantIdentity := 21
       respondentIdentity := 22
       complainantAndRespondentShareSameResidence := True
+      documentIdentity := 303
       documentGroup := .documentsUnderSection5_7cOr6_5b
       recipientIdentity := 21
       serviceEffectedByHand := True
@@ -420,6 +423,7 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
       complainantIdentity := 21
       respondentIdentity := 22
       complainantAndRespondentShareSameResidence := True
+      documentIdentity := 304
       documentGroup := .documentsUnderSection5_7cOr6_5b
       recipientIdentity := 21
       serviceEffectedByHand := False
