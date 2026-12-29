@@ -5217,3 +5217,15 @@ Source: `source/dva-section4-2-respondent-criminal-complaint-link-2026-12-29.md`
 - [x] Unfold actual complainant identity and primary complainant identity separately.
 - [x] Unfold child-in-care, underlying complainant and domestic-violence evidence fixtures.
 - [ ] Confirm exact-head full CI (run 52425941635).
+
+
+## Section 4(4) representative child application — 29 December 2026
+
+- [x] Preserve separate child-personal and representative application routes.
+- [x] Bind personal application to the child's identity.
+- [x] Require an explicit “acting on behalf of child” fact for representative applications.
+- [x] Add negative regression for representative application without that fact.
+- [x] Expose the requirement through the Act-only core.
+- [ ] Confirm exact-head full CI.
+
+Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
