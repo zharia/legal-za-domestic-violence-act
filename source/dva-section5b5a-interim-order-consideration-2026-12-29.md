@@ -25,3 +25,8 @@ The three nested nodes `DVA:s-5b:L1129:5`, `DVA:s-5b:L1130:a` and `DVA:s-5b:L113
 ## Verification correction
 
 The first exact-head full CI attempt [52573786175](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52573786175) passed the DVA-only boundary, whitespace, proof-hole, Lake resolution and full workspace build, but failed while parsing the new module's record-update fixtures: Lean requires the updated record expression to be parenthesised as the predicate argument. All affected examples have been corrected with explicit parentheses. The failure is retained as a failed attempt; no acceptance is claimed until corrected exact-head full CI passes.
+
+
+## Verification correction — explicit fixture constructor
+
+The second exact-head attempt [52574258351](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52574258351) again failed during parsing: parenthesising the record-update expression did not resolve Lean's record-update parser issue. The regression cases now use a single explicit fixture constructor with parameters for each varied fact, avoiding record-update syntax entirely. The two failed attempts remain recorded; acceptance awaits corrected exact-head full CI.
