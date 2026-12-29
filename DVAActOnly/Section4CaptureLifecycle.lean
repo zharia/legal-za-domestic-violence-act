@@ -185,6 +185,8 @@ def DVASection4RepresentativeClerkSubmissionApplicationLinked
     f.captureLifecycle.lodgementLink.applicationIdentity ∧
   f.submissionCourtIdentity =
     f.captureLifecycle.lodgementLink.destinationCourtIdentity ∧
+  f.submissionFacts.supportingAffidavitIdentities =
+    f.captureLifecycle.supportingAffidavits.map (fun a => a.affidavitIdentity) ∧
   DVASection4RepresentativeCaptureLifecycleCompliant f.captureLifecycle
 
 theorem dva_s4_7_b_representative_submission_binds_same_application_court_and_clerk
@@ -194,8 +196,17 @@ theorem dva_s4_7_b_representative_submission_binds_same_application_court_and_cl
     f.submissionApplicationIdentity =
       f.captureLifecycle.lodgementLink.applicationIdentity ∧
     f.submissionCourtIdentity =
-      f.captureLifecycle.lodgementLink.destinationCourtIdentity :=
-  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2.1⟩
+      f.captureLifecycle.lodgementLink.destinationCourtIdentity := by
+  rcases h with ⟨_,_,hClerk,hApplication,hCourt,_,_⟩
+  exact ⟨hClerk,hApplication,hCourt⟩
+
+theorem dva_s4_7_b_representative_submission_forwards_captured_affidavit_inventory
+    (f : DVASection4RepresentativeClerkSubmissionApplicationLinkFacts)
+    (h : DVASection4RepresentativeClerkSubmissionApplicationLinked f) :
+    f.submissionFacts.supportingAffidavitIdentities =
+      f.captureLifecycle.supportingAffidavits.map
+        (fun a => a.affidavitIdentity) :=
+  h.2.2.2.2.2.1
 
 
 private def s4CaptureRelationship
@@ -570,6 +581,44 @@ example : ¬ DVASection4CaptureLifecycleCompliant
     s4CaptureLifecycleFixture,s4CaptureConsumerFixture,
     s4CaptureLodgementLink,s4CaptureComplainantEvidence,
     s4CaptureRelationship,s4CaptureDomesticViolence]
+
+
+example : ¬ DVASection4RepresentativeClerkSubmissionApplicationLinked
+    { s4RepresentativeSubmissionFixture with
+      submissionFacts := {
+        s4RepresentativeSubmissionFixture.submissionFacts with
+        supportingAffidavitIdentities := [] } } := by
+  simp [DVASection4RepresentativeClerkSubmissionApplicationLinked,
+    DVASection4ClerkSubmissionDutySatisfied,
+    DVASection4RepresentativeCaptureLifecycleCompliant,
+    DVASection4RepresentativeCaptureUsesSameClerkAndRepository,
+    DVASection4RepresentativeApplicationLodgementLinked,
+    DVASection4RepresentativeLodgementDestinationMatchesCourt,
+    DVASection4OnBehalfComplainantDefinitionLinked,
+    DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4SupportingAffidavitMayAccompany,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    s4RepresentativeSubmissionFixture,s4RepresentativeCaptureLifecycleFixture,
+    s4CaptureRepresentativeLodgementLink,s4CaptureConsumerFixture,
+    s4CaptureComplainantEvidence,s4CaptureRelationship,
+    s4CaptureDomesticViolence]
 
 
 /-!
