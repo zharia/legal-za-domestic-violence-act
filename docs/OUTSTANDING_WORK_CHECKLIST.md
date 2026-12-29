@@ -5126,3 +5126,9 @@ Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`.
 - [x] Exact-head full CI passed (run 52419132602).
 
 Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`.
+
+
+### A5 network host identity proof repair
+
+- [x] Correct host-route projection theorem to decompose the provider-use branch explicitly.
+- [ ] Confirm exact-head full CI for `b3399a12daf463154a80aa522550f023877aa292`.
