@@ -4,7 +4,7 @@
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Working branch:** `main` only. No branches and no pull requests.  
 **Latest accepted substantive code head:** `881ca553ca16a0a7fe4ee9541a456629d22ef5ea` — exact-head full CI [52594565024](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52594565024) passed all gates, including executable model inventory.  
-**Latest documentation synchronisation head:** `34125e3d5827e01b9bd6c4de61f53e6bdfd2892b` — exact-head full CI [52591174844](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52591174844) passed.  
+**Previously verified documentation synchronisation head:** `34125e3d5827e01b9bd6c4de61f53e6bdfd2892b` — exact-head full CI [52591174844](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52591174844) passed. Later documentation updates are tracked in the dated execution entries below.  
 **Exact-head full CI:** [run 52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989) passed all gates, including executable model inventory. The synchronised documentation head `89e8c01ff19943c8b63d0228601a5fc4d0a879e2` also passed exact-head full CI [52563730613](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563730613). The immediate technical repair gate is closed. Subsequent source-boundary and B1/B2 crosswalk updates through `62991bf055d0628296ad2486c0ad7da1bf62f0f6` passed exact-head full CI [52567247426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52567247426). The project remains incomplete.  
 **Controlling scope:** [DVA_SCOPE_MANDATE.md](DVA_SCOPE_MANDATE.md) and [AGENTS.md](../AGENTS.md).
 
@@ -354,7 +354,7 @@ The provider-register predicate now requires completeness, not merely validity o
 
 ## 29 December 2026 — section 5B(8) register completeness proof repair
 
-The initial register-completeness implementation exposed three executable-inventory defects: the positive fixture needed an explicit proof of the universal inclusion obligation; an existing empty-register fixture needed the newly required eligibility predicate; and the core projection used a mistaken conjunction index. These are corrected in `04eb65b40ecaafb72c076ecd8a60af3b9ad5eed4`. Exact-head full CI [52594322103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52594322103) is running. Do not accept until the exact corrective head passes the complete inventory. The source note is `source/dva-section5b8-provider-register-completeness-2026-12-29.md`.
+The initial register-completeness implementation exposed three executable-inventory defects: the positive fixture needed an explicit proof of the universal inclusion obligation; an existing empty-register fixture needed the newly required eligibility predicate; and the core projection used a mistaken conjunction index. These are corrected in `04eb65b40ecaafb72c076ecd8a60af3b9ad5eed4`. Exact-head full CI [52594322103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52594322103) failed in executable model inventory. The remaining proof/fixture issues were corrected in `881ca553ca16a0a7fe4ee9541a456629d22ef5ea`, which passed exact-head full CI [52594565024](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52594565024). The earlier pending status is superseded. The source note is `source/dva-section5b8-provider-register-completeness-2026-12-29.md`.
 
 
 ## 29 December 2026 — section 5B(8) provider-register completeness ACCEPTED
