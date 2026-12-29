@@ -11385,3 +11385,8 @@ A subsequent strengthening at `7f0d9cf04220413c68688e93ed6625182771618f` explici
 A further source-first audit found that the s 12 jurisdiction predicate and s 4 lodgement links bound the court and date but did not bind a party-based territorial connection to the same complainant or respondent in the application. Added `DVASection4JurisdictionBasisPersonMatches`, an identity-bearing direct-application wrapper, and strengthened the s 4(3) representative lodgement composite. Complainant residence/study/business/employment bases bind to the DVA complainant identity; respondent bases bind to the primary respondent identity. Cause-of-action location remains independent. Positive and wrong-party negative regressions are included. The representative capture fixture uses the same identity-bound connection.
 
 Source: `source/dva-section4-s12-jurisdiction-party-identity-link-2026-12-29.md`. Code commits: `ca48fef6cb7bca9ed7ca2c1cadc94a1cc86e6a91`, `1846b4f69fdd7ee8d0457f3bd9a85812f35a993e`, `ba94f87de5887d32e2295293bd1c3a22f0ad90a6`. Exact-head CI pending.
+
+
+### Representative s 4(7)(a)–(b) affidavit inventory continuity — accepted
+
+Exact-head full CI [52430573080](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430573080) passed at `7f0d9cf04220413c68688e93ed6625182771618f`. The s 4(7)(b) submission affidavit inventory is now explicitly equal to the supporting-affidavit inventory attached to the same s 4(7)(a) captured representative application; the existing duty requires each listed affidavit to be submitted. A missing-affidavit negative regression is present. **Accepted.**
