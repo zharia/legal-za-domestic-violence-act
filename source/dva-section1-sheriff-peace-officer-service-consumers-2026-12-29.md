@@ -1,0 +1,46 @@
+# DVA section 1 sheriff and peace-officer definition consumers — 29 December 2026
+
+**A5 scope:** Act 116 of 1998 only, including the DVA's own definitions and operative provisions.  
+**Source anchors:** s 1(1), definitions of “sheriff” and “peace officer”; ss 5(3)(a), 6(5)(a), 13(1)(a)–(b). Exact operative source records: `source/section-13-exact-gazette-collation.md`, `source/section-6-exact-gazette-collation.md`, and the s 5 collation/working-text records.
+
+## Source-first consumer inventory
+
+Direct Act-only consumer search identified:
+
+- **s 5(3)(a):** the court may direct service of the interim-order packet on the respondent by the clerk, sheriff or peace officer identified by the court.
+- **s 6(5)(a):** the final-order service actor alternatives likewise include the clerk, sheriff or peace officer identified by the court.
+- **s 13(1)(a):** immediate prescribed service on the person affected by the document at the listed locations by the clerk, sheriff or peace officer.
+- **s 13(1)(b):** the special shared-residence personal hand-service branches reuse the same s 13 service actor qualification through the common service predicate.
+
+The DVA-defined sheriff is a sheriff appointed under Sheriffs Act s 2(1), or an acting sheriff appointed under s 5(1). The DVA-defined peace officer is a peace officer under Criminal Procedure Act s 1. Those external qualification tests remain opaque evidence inputs; this audit does not formalise either external Act.
+
+## Act-only corrections
+
+In `DVAActOnly/ClerkConsumersSections5And6.lean`, `DVASection5And6ServiceActorQualifies` now requires:
+
+- clerk route: same-identity DVA-qualified clerk;
+- sheriff route: evidence satisfying `IsDvaSheriff`;
+- peace-officer route: both court identification and evidence satisfying `IsDvaPeaceOfficer`.
+
+In `DVAActOnly/ClerkConsumersSections7To13.lean`, `DVASection13ServiceActorQualifies` now requires:
+
+- clerk route: same-identity DVA-qualified clerk;
+- sheriff route: evidence satisfying `IsDvaSheriff`;
+- peace-officer route: evidence satisfying `IsDvaPeaceOfficer`.
+
+The s 13 peace-officer route does not acquire the distinct court-identification condition that the text places on the s 5/s 6 service route. The ordinary, shared-residence and court-authorised alternative-service distinctions remain intact.
+
+## Regression coverage
+
+For ss 5/6 and s 13 separately:
+
+- positive appointed-sheriff route;
+- negative unappointed/non-acting sheriff;
+- positive qualified peace-officer route;
+- negative person who is not qualified as a peace officer.
+
+Existing clerk route tests remain. No Sheriffs Act or Criminal Procedure Act provisions are imported.
+
+## Verification
+
+Implementation commits: `eaa79b96c9b7dc448a18aaa9cff3b2f9791b6109` and `301e42a6ff1b24094f989a901666933ec8ad4994`. Exact-head full CI is pending; no acceptance claim is made.
