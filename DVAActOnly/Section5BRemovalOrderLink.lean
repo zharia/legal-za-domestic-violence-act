@@ -226,7 +226,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
 example : ¬ DVASection5BRemovalOrderTargetQualifies
     { protectionOrderIssued := True
       removalOrDisablingOrderIssued := True
-      removalOrderIssuedAtSameTimeAsProtectionOrder := True
+      removalOrderIssuedAtSameTimeAsProtectionOrder := False
       removalOrderIdentity := 901
       orderedProviderIdentity := 800
       orderedCommunicationIdentity := 999
