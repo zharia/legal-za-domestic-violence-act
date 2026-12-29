@@ -2427,3 +2427,10 @@ Harassment consumer increment is accepted: exact-head full CI [52413972369](http
 Added positive and negative s 5(2) regressions for paragraph (i). The positive path uses actual entry into a non-shared permanent residence without complainant consent; the negative path rejects the same entry where consent is present. Premises-specific non-sharing rules remain distinct, and no residual paragraph (j) harm condition is imported. Source: `source/dva-section1-unauthorised-entry-operative-consumer-2026-12-29.md`. Code head `26c4b9f86b737eddc620e896e86a2d03d7818780`; exact-head full CI [52414340253](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414340253) running, not yet accepted.
 
 Residual-conduct consumer increment is accepted: exact-head full CI [52414163268](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414163268) passed at `4f9f8f1ee80ebe79b5b7b988a0971d367ac37aac`.
+
+
+## A5 sexual-harassment consumer audit — 29 December 2026
+
+Confirmed the section 1 sexual-harassment umbrella consumer and the provision-specific s 7(1)(a) prohibition consumer. The s 7 model binds the same complainant and, because sexual-harassment evidence carries an actor identity, requires actor/respondent identity. Existing positive and negative regressions exercise the direct prohibition and reject respondent substitution; the s 7(1)(b) helper route is separately tested. The paragraph (b) electronic-disclosure route is already joined to typed DVA electronic-communication evidence and passed full CI [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723). Source: `source/dva-section1-sexual-harassment-operative-consumer-2026-12-29.md`.
+
+Unauthorised-entry consumer increment is accepted: exact-head full CI [52414340253](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414340253) passed at `26c4b9f86b737eddc620e896e86a2d03d7818780`.
