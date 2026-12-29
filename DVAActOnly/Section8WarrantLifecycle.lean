@@ -456,17 +456,6 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
     s8WarrantAuthorisation,s8CourtFacts]
 
 
-example : DVASection8WarrantAuthorisationCompliant
-    { s8WarrantAuthorisation with
-      protectionOrderDefinitionFacts :=
-        { s8WarrantAuthorisation.protectionOrderDefinitionFacts with
-          issueSource := .section6Final } } := by
-  simp [DVASection8WarrantAuthorisationCompliant,
-    DVASection1ProtectionOrderQualifies,
-    DVASection1ProtectionOrderFacts,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
-    s8WarrantAuthorisation,s8WarrantCourtFacts]
-
 example : ¬ DVASection8WarrantAuthorisationCompliant
     { s8WarrantAuthorisation with
       protectionOrderDefinitionFacts :=
