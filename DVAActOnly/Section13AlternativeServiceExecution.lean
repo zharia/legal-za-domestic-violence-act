@@ -28,6 +28,8 @@ must match the order's specified form or manner. -/
 def DVASection13AlternativeServiceExecutionCompliant
     (f : DVASection13AlternativeServiceExecutionFacts) : Prop :=
   DVASection13AlternativeServiceOrderCompliant f.orderFacts ∧
+  (f.alternativeServiceWasEffected →
+    f.orderFacts.courtMadeAlternativeServiceOrder) ∧
   (f.orderFacts.courtMadeAlternativeServiceOrder →
     f.orderFacts.courtSatisfiedPrescribedServiceCannotBeEffected ∧
     f.orderFacts.orderSpecifiesAlternativeFormOrManner ∧
@@ -46,10 +48,20 @@ theorem dva_s13_1_c_alternative_execution_binds_document_and_person
     f.orderAffectedPersonIdentity = f.personAffectedIdentity ∧
     f.servedPersonIdentity = some f.personAffectedIdentity ∧
     f.alternativeServiceMatchesOrderSpecification := by
-  have hCore := h.2 hOrder
+  rcases h with ⟨_hOrderCompliant, _hExecutionRequiresOrder, hOrderDetails⟩
+  have hCore := hOrderDetails hOrder
   rcases hCore with ⟨_hSatisfied, _hSpecified, hDocument, hAffected, hExecution⟩
   rcases hExecution hExecuted with ⟨hRecipient, hMatches⟩
   exact ⟨hDocument, hAffected, hRecipient, hMatches⟩
+
+
+theorem dva_s13_1_c_alternative_execution_requires_court_order
+    (f : DVASection13AlternativeServiceExecutionFacts)
+    (h : DVASection13AlternativeServiceExecutionCompliant f)
+    (hExecuted : f.alternativeServiceWasEffected) :
+    f.orderFacts.courtMadeAlternativeServiceOrder :=
+  h.2.1 hExecuted
+
 
 private def s13AltCourt : DVASection1CourtFacts :=
   { courtIdentity := 13
@@ -99,5 +111,16 @@ example : ¬ DVASection13AlternativeServiceExecutionCompliant
     DVASection13AlternativeServiceOrderCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s13AltExecution,s13AltCourt]
+
+
+example : ¬ DVASection13AlternativeServiceExecutionCompliant
+    { s13AltExecution with
+      orderFacts := { s13AltExecution.orderFacts with
+        courtMadeAlternativeServiceOrder := False } } := by
+  simp [DVASection13AlternativeServiceExecutionCompliant,
+    DVASection13AlternativeServiceOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s13AltExecution,s13AltCourt]
+
 
 end DomesticViolenceAct
