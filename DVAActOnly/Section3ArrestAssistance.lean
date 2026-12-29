@@ -201,7 +201,8 @@ theorem dva_s3_3_requires_non_saps_peace_officer
     (f : DVASection3AssistanceFacts)
     (h : DVASection3AssistanceCompliant f) :
     ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact := by
-  rcases h with ⟨_, _, _, _, hNotSAPS, _, _, _, _, _⟩
+  rcases h with ⟨hRoute, hResponds, hIncident, hActor, hNotSAPS,
+    hAssisting, hDistinct, hMedical, hGateway, hFurther⟩
   exact hNotSAPS
 
 theorem dva_s3_3_requires_distinct_qualifying_assisting_saps_member
@@ -210,7 +211,10 @@ theorem dva_s3_3_requires_distinct_qualifying_assisting_saps_member
     DVASection1MemberOfSAPSQualifies f.assistingMemberOfSAPSFact ∧
       f.assistingMemberOfSAPSFact.personIdentity ≠
         f.arrestFacts.peaceOfficerFacts.personIdentity :=
-  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+  by
+    rcases h with ⟨hRoute, hResponds, hIncident, hActor, hNotSAPS,
+      hAssisting, hDistinct, hMedical, hGateway, hFurther⟩
+    exact ⟨hAssisting, hDistinct⟩
 
 theorem dva_s3_3_binds_assistance_to_same_incident_and_non_saps_actor
     (f : DVASection3AssistanceFacts)
@@ -219,7 +223,8 @@ theorem dva_s3_3_binds_assistance_to_same_incident_and_non_saps_actor
       f.memberOfSAPSFact.personIdentity =
         f.arrestFacts.peaceOfficerFacts.personIdentity ∧
       ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact := by
-  rcases h with ⟨_, _, hIncident, hActor, hNotSAPS, _, _, _, _, _⟩
+  rcases h with ⟨hRoute, hResponds, hIncident, hActor, hNotSAPS,
+    hAssisting, hDistinct, hMedical, hGateway, hFurther⟩
   exact ⟨hIncident, hActor, hNotSAPS⟩
 
 theorem dva_s3_3_medical_arrangements_when_necessary
@@ -227,7 +232,8 @@ theorem dva_s3_3_medical_arrangements_when_necessary
     (h : DVASection3AssistanceCompliant f)
     (hNecessary : f.medicalAttentionNecessary) :
     f.medicalArrangementsMade := by
-  rcases h with ⟨_, _, _, _, _, _, _, hMedical, _, _⟩
+  rcases h with ⟨hRoute, hResponds, hIncident, hActor, hNotSAPS,
+    hAssisting, hDistinct, hMedical, hGateway, hFurther⟩
   exact hMedical hNecessary
 
 theorem dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice
@@ -244,7 +250,8 @@ theorem dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice
       (f.reasonablyPossibleToExplainNotice →
         f.noticeExplainedDVARemedies ∧
           f.noticeExplainedCriminalComplaintRightIfApplicable) := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hGatewayObligations, _⟩
+  rcases h with ⟨hRoute, hResponds, hIncident, hActor, hNotSAPS,
+    hAssisting, hDistinct, hMedical, hGatewayObligations, hFurther⟩
   exact hGatewayObligations hGateway
 
 theorem dva_s3_3_gateway_false_when_order_and_application_both_exist
@@ -261,7 +268,8 @@ theorem dva_s3_3_requires_further_section18b_assistance
     (f : DVASection3AssistanceFacts)
     (h : DVASection3AssistanceCompliant f) :
     f.furtherSection18BAssistanceProvided := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hFurther⟩
+  rcases h with ⟨hRoute, hResponds, hIncident, hActor, hNotSAPS,
+    hAssisting, hDistinct, hMedical, hGateway, hFurther⟩
   exact hFurther
 
 theorem dva_s3_3_rejects_saps_member
