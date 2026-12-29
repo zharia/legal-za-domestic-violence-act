@@ -281,7 +281,7 @@ private def s2ReportOnlyFixture : DVASection2AssistanceFacts :=
 example : ¬ DVASection2AssistanceCompliant
     { s2ReportOnlyFixture with complainantIdentity := 99 } := by
   simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
-    DVASection1MemberOfSAPSQualifies, s2ComplainantEvidenceQualifies,
+    DVASection1MemberOfSAPSQualifies, DVASection1ComplainantPersonIdentity, s2ComplainantEvidence, s2ComplainantEvidenceQualifies,
     s2ReportOnlyFixture]
 
 example : DVASection2AssistanceCompliant s2ReportOnlyFixture := by
