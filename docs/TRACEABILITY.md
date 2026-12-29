@@ -3832,4 +3832,7 @@ Source-first audit confirms four alternative effects: abuse, humiliation, degrad
 **Residual domestic-violence conduct:** s 1(1) paragraph (j), its residual scope, same complainant and disjunctive harm conditions; s 5(2) consumer regressions. Exact-head full CI [52414163268](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414163268) passed. Source: source/dva-section1-residual-conduct-operative-consumer-2026-12-29.md.
 
 
-**Unauthorised entry:** s 1(1) paragraph (i) premises-specific conditions and s 5(2) consumer. Exact-head full CI [52414340253](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414340253) running. Source: source/dva-section1-unauthorised-entry-operative-consumer-2026-12-29.md.
+**Unauthorised entry:** s 1(1) paragraph (i) premises-specific conditions and s 5(2) consumer. Exact-head full CI [52414340253](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414340253) passed. Source: source/dva-section1-unauthorised-entry-operative-consumer-2026-12-29.md.
+
+
+**Sexual harassment:** s 1(1) four-route model, paragraph (b) typed electronic-disclosure join and s 7(1)(a) prohibition consumer with same-party/actor binding. Existing integrated regressions and electronic-disclosure CI [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723). Source: source/dva-section1-sexual-harassment-operative-consumer-2026-12-29.md.
