@@ -43,9 +43,8 @@ theorem dva_s15_1_current_version_requires_regard_to_relevant_party_conduct
     (hCurrent : f.textVersion = .substitutedByAct14Of2021) :
     f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := by
   rcases h.2.2 with hOriginal | hCurrentRegard
-  · cases hVersion : f.textVersion with
-    | originalAct116 => cases hCurrent
-    | substitutedByAct14Of2021 => cases hOriginal
+  · rw [hOriginal] at hCurrent
+    cases hCurrent
   · exact hCurrentRegard
 
 inductive DVASection15MandatoryCostCategory
