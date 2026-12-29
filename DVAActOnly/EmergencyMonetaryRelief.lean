@@ -64,6 +64,7 @@ structure DVASection1EmergencyMaintenanceFacts where
   complainantIdentity : Nat
   respondentIdentity : Nat
   beneficiaryIdentity : Nat
+  beneficiaryEvidenceIdentity : Nat
   beneficiaryKind : DVASection1EmergencyMaintenanceBeneficiary
   beneficiaryEvidence : DVASection1ProtectedPersonEvidence
   beneficiaryInCareOfComplainant : Prop
@@ -90,6 +91,7 @@ def DVASection1EmergencyMaintenanceQualifies
     (f : DVASection1EmergencyMaintenanceFacts) : Prop :=
   DVASection1EmergencyMaintenanceBeneficiaryQualifies
     f.beneficiaryKind f.beneficiaryEvidence ∧
+  f.beneficiaryEvidenceIdentity = f.beneficiaryIdentity ∧
   f.beneficiaryInCareOfComplainant ∧
   f.respondentHasDutyOfCareToBeneficiary ∧
   f.maintenanceProceedingsPendingUnderReferencedAct
@@ -111,12 +113,18 @@ theorem dva_s1_emergency_compensation_requires_timing_and_causation
     f.lossWasResultOfDomesticViolence :=
   ⟨h.2.1,h.2.2⟩
 
+theorem dva_s1_emergency_maintenance_binds_same_beneficiary_and_evidence
+    (f : DVASection1EmergencyMaintenanceFacts)
+    (h : DVASection1EmergencyMaintenanceQualifies f) :
+    f.beneficiaryEvidenceIdentity = f.beneficiaryIdentity :=
+  h.2.1
+
 theorem dva_s1_emergency_maintenance_requires_beneficiary_care_and_duty
     (f : DVASection1EmergencyMaintenanceFacts)
     (h : DVASection1EmergencyMaintenanceQualifies f) :
     f.beneficiaryInCareOfComplainant ∧
     f.respondentHasDutyOfCareToBeneficiary :=
-  ⟨h.2.1,h.2.2.1⟩
+  ⟨h.2.2.1,h.2.2.2.1⟩
 
 /-- When the maintenance beneficiary class is "child", the matching
 section 1 evidence must be a DVA child and therefore under 18. -/
@@ -186,6 +194,7 @@ example : DVASection1EmergencyMonetaryReliefQualifies
       { complainantIdentity := 5
         respondentIdentity := 6
         beneficiaryIdentity := 7
+        beneficiaryEvidenceIdentity := 7
         beneficiaryKind := .olderPerson
         beneficiaryEvidence := .olderPerson True
         beneficiaryInCareOfComplainant := True
@@ -202,6 +211,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
       { complainantIdentity := 8
         respondentIdentity := 9
         beneficiaryIdentity := 10
+        beneficiaryEvidenceIdentity := 10
         beneficiaryKind := .child
         beneficiaryEvidence := .child 17
         beneficiaryInCareOfComplainant := False
@@ -218,6 +228,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
       { complainantIdentity := 11
         respondentIdentity := 12
         beneficiaryIdentity := 13
+        beneficiaryEvidenceIdentity := 13
         beneficiaryKind := .personWithDisability
         beneficiaryEvidence := .personWithDisability
           { impairment := .physical
@@ -239,6 +250,7 @@ example : DVASection1EmergencyMonetaryReliefQualifies
       { complainantIdentity := 14
         respondentIdentity := 15
         beneficiaryIdentity := 16
+        beneficiaryEvidenceIdentity := 16
         beneficiaryKind := .child
         beneficiaryEvidence := .child 17
         beneficiaryInCareOfComplainant := True
@@ -255,6 +267,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
       { complainantIdentity := 20
         respondentIdentity := 21
         beneficiaryIdentity := 22
+        beneficiaryEvidenceIdentity := 22
         beneficiaryKind := .child
         beneficiaryEvidence := .child 18
         beneficiaryInCareOfComplainant := True
@@ -271,6 +284,7 @@ example : DVASection1EmergencyMonetaryReliefQualifies
       { complainantIdentity := 17
         respondentIdentity := 18
         beneficiaryIdentity := 19
+        beneficiaryEvidenceIdentity := 19
         beneficiaryKind := .personWithDisability
         beneficiaryEvidence := .personWithDisability
           { impairment := .sensory
@@ -291,6 +305,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
       { complainantIdentity := 20
         respondentIdentity := 21
         beneficiaryIdentity := 22
+        beneficiaryEvidenceIdentity := 22
         beneficiaryKind := .child
         beneficiaryEvidence := .child 18
         beneficiaryInCareOfComplainant := True
@@ -307,6 +322,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
       { complainantIdentity := 23
         respondentIdentity := 24
         beneficiaryIdentity := 25
+        beneficiaryEvidenceIdentity := 25
         beneficiaryKind := .personWithDisability
         beneficiaryEvidence := .personWithDisability
           { impairment := .mental
@@ -327,6 +343,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
       { complainantIdentity := 26
         respondentIdentity := 27
         beneficiaryIdentity := 28
+        beneficiaryEvidenceIdentity := 28
         beneficiaryKind := .olderPerson
         beneficiaryEvidence := .olderPerson False
         beneficiaryInCareOfComplainant := True
@@ -343,6 +360,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
       { complainantIdentity := 29
         respondentIdentity := 30
         beneficiaryIdentity := 31
+        beneficiaryEvidenceIdentity := 31
         beneficiaryKind := .child
         beneficiaryEvidence := .olderPerson True
         beneficiaryInCareOfComplainant := True
@@ -353,5 +371,22 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
     DVASection1ProtectedPersonQualifies]
+
+example : ¬ DVASection1EmergencyMonetaryReliefQualifies
+    (.maintenance
+      { complainantIdentity := 32
+        respondentIdentity := 33
+        beneficiaryIdentity := 34
+        beneficiaryEvidenceIdentity := 35
+        beneficiaryKind := .child
+        beneficiaryEvidence := .child 17
+        beneficiaryInCareOfComplainant := True
+        respondentHasDutyOfCareToBeneficiary := True
+        maintenanceProceedingsPendingUnderReferencedAct := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 end DomesticViolenceAct
