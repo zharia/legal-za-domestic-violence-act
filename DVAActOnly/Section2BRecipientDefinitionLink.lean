@@ -1,0 +1,328 @@
+import DVAActOnly.Reporting
+import DVAActOnly.MemberOfSAPS
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA sections 2A(2)(a)(ii) and 2B(1),(2)(c): DVA-only recipient links
+
+The Act distinguishes the two section 2B recipient stages:
+* subsection (1) permits a social worker or the SAPS institution; and
+* subsection (2)(c) requires submission to a social worker or a SAPS member.
+
+Section 2A(2)(a)(ii) requires an individual social worker or SAPS member.
+External professional registration and SAPS membership remain opaque DVA
+qualification inputs. The identity of the institution is not fabricated.
+-/
+
+structure DVASection2AReportRecipientDefinitionFacts where
+  recipient : DVASection2AReportRecipient
+  recipientIdentity : Nat
+  socialWorkerEvidence : DVASection1FunctionaryDetailedEvidence
+  sapsMemberEvidence : DVASection1MemberOfSAPSFact
+
+def DVASection2AReportRecipientQualifies
+    (f : DVASection2AReportRecipientDefinitionFacts) : Prop :=
+  match f.recipient with
+  | .socialWorker =>
+      f.socialWorkerEvidence.personIdentity = f.recipientIdentity ∧
+      f.socialWorkerEvidence.route = .socialWorker ∧
+      DVASection1FunctionaryDetailedQualifies f.socialWorkerEvidence
+  | .memberOfSAPS =>
+      f.sapsMemberEvidence.personIdentity = f.recipientIdentity ∧
+      DVASection1MemberOfSAPSQualifies f.sapsMemberEvidence
+
+structure DVASection2AReportRecipientDefinitionLink where
+  reportingFacts : DVASection2AFunctionaryReportingFacts
+  procedureFacts : DVASection2AReportProcedureFacts
+  recipientFacts : DVASection2AReportRecipientDefinitionFacts
+
+def DVASection2AReportRecipientDefinitionLinked
+    (link : DVASection2AReportRecipientDefinitionLink) : Prop :=
+  link.reportingFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
+  link.reportingFacts.reporterIdentity = link.procedureFacts.reporterIdentity ∧
+  (DVASection2AReportingTrigger link.reportingFacts →
+    (link.recipientFacts.recipient = link.procedureFacts.recipient ∧
+      DVASection2AReportRecipientQualifies link.recipientFacts))
+
+theorem dva_s2a_report_recipient_is_DVA_defined_and_identity_bound
+    (link : DVASection2AReportRecipientDefinitionLink)
+    (h : DVASection2AReportRecipientDefinitionLinked link)
+    (hTrigger : DVASection2AReportingTrigger link.reportingFacts) :
+    link.recipientFacts.recipient = link.procedureFacts.recipient ∧
+      DVASection2AReportRecipientQualifies link.recipientFacts :=
+  h.2.2 hTrigger
+
+/-! ## Section 2B(1): initial recipient -/
+
+inductive DVASection2BInitialRecipient
+  | socialWorker
+  | southAfricanPoliceService
+  deriving DecidableEq, Repr
+
+structure DVASection2BInitialRecipientFacts where
+  recipient : DVASection2BInitialRecipient
+  socialWorkerIdentity : Option Nat
+  socialWorkerEvidence : Option DVASection1FunctionaryDetailedEvidence
+
+/-- The SAPS branch is institutional, as enacted in s 2B(1); it does not
+require an individual SAPS member identity. The social-worker branch is
+bound to the DVA-defined individual. -/
+def DVASection2BInitialRecipientQualifies
+    (f : DVASection2BInitialRecipientFacts) : Prop :=
+  match f.recipient with
+  | .socialWorker =>
+      ∃ identity evidence,
+        f.socialWorkerIdentity = some identity ∧
+        f.socialWorkerEvidence = some evidence ∧
+        evidence.personIdentity = identity ∧
+        evidence.route = .socialWorker ∧
+        DVASection1FunctionaryDetailedQualifies evidence
+  | .southAfricanPoliceService => True
+
+/-! ## Section 2B(2)(c): prescribed-submission recipient -/
+
+inductive DVASection2BSubmissionRecipient
+  | socialWorker
+  | memberOfSAPS
+  deriving DecidableEq, Repr
+
+structure DVASection2BSubmissionRecipientFacts where
+  recipient : DVASection2BSubmissionRecipient
+  recipientIdentity : Nat
+  socialWorkerEvidence : DVASection1FunctionaryDetailedEvidence
+  sapsMemberEvidence : DVASection1MemberOfSAPSFact
+
+def DVASection2BSubmissionRecipientQualifies
+    (f : DVASection2BSubmissionRecipientFacts) : Prop :=
+  match f.recipient with
+  | .socialWorker =>
+      f.socialWorkerEvidence.personIdentity = f.recipientIdentity ∧
+      f.socialWorkerEvidence.route = .socialWorker ∧
+      DVASection1FunctionaryDetailedQualifies f.socialWorkerEvidence
+  | .memberOfSAPS =>
+      f.sapsMemberEvidence.personIdentity = f.recipientIdentity ∧
+      DVASection1MemberOfSAPSQualifies f.sapsMemberEvidence
+
+structure DVASection2BRecipientDefinitionLinkFacts where
+  reportFacts : DVASection2BFailureFacts
+  procedureFacts : DVASection2BReportProcedureFacts
+  initialRecipientFacts : DVASection2BInitialRecipientFacts
+  submissionRecipientFacts : DVASection2BSubmissionRecipientFacts
+
+/-- The two s 2B recipient stages remain separate and may identify different
+people. When an initial report is made to a permitted recipient, that
+recipient must qualify under the appropriate DVA route; when the prescribed
+submission is made, its recipient must qualify under the individual DVA
+social-worker/SAPS-member route. -/
+def DVASection2BRecipientDefinitionLinked
+    (link : DVASection2BRecipientDefinitionLinkFacts) : Prop :=
+  link.reportFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
+  link.reportFacts.reporterIdentity = link.procedureFacts.reporterIdentity ∧
+  (link.reportFacts.reportMadeToPermittedSection2B1Recipient →
+    DVASection2BInitialRecipientQualifies link.initialRecipientFacts) ∧
+  (link.procedureFacts.reportMade →
+    DVASection2BSubmissionRecipientQualifies link.submissionRecipientFacts)
+
+theorem dva_s2b_initial_recipient_uses_DVA_social_worker_or_SAPS_institution
+    (link : DVASection2BRecipientDefinitionLinkFacts)
+    (h : DVASection2BRecipientDefinitionLinked link)
+    (hInitialReport : link.reportFacts.reportMadeToPermittedSection2B1Recipient) :
+    DVASection2BInitialRecipientQualifies link.initialRecipientFacts :=
+  h.2.2.1 hInitialReport
+
+theorem dva_s2b_submission_recipient_uses_DVA_social_worker_or_SAPS_member
+    (link : DVASection2BRecipientDefinitionLinkFacts)
+    (h : DVASection2BRecipientDefinitionLinked link)
+    (hSubmission : link.procedureFacts.reportMade) :
+    DVASection2BSubmissionRecipientQualifies link.submissionRecipientFacts :=
+  h.2.2.2 hSubmission
+
+theorem dva_s2b_recipient_stages_do_not_require_same_individual
+    (link : DVASection2BRecipientDefinitionLinkFacts)
+    (h : DVASection2BRecipientDefinitionLinked link) :
+    link.reportFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
+    link.reportFacts.reporterIdentity = link.procedureFacts.reporterIdentity :=
+  ⟨h.1,h.2.1⟩
+
+private def s2RecipientSocialWorker (identity : Nat) :
+    DVASection1FunctionaryDetailedEvidence :=
+  { personIdentity := identity
+    route := .socialWorker
+    medicalPractitionerEvidence := none
+    healthCarePersonnelEvidence := none
+    socialWorkerQualifies := True
+    publicHealthEstablishmentOfficialEvidence := none
+    educatorEvidence := none
+    careGiverEvidence := none
+    section2A1Designation := none }
+
+private def s2RecipientMember (identity : Nat) :
+    DVASection1MemberOfSAPSFact :=
+  { personIdentity := identity
+    qualifiesAsMemberUnderReferencedDefinition := True }
+
+private def s2RecipientSection2AFacts :
+    DVASection2AFunctionaryReportingFacts :=
+  { reporterIdentity := 40
+    reportIdentity := 240
+    functionaryEvidence := s2RecipientSocialWorker 40
+    informationObtainedInCourseOfDuties := True
+    protectedPersonEvidence := .child 12
+    protectedPersonMayBeComplainant := True
+    reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+    reportCompletedWithoutDelay := True
+    riskAssessmentConducted := True
+    furtherServicesProvided := False
+    referralMade := False }
+
+example : DVASection2AReportRecipientDefinitionLinked
+    { reportingFacts := s2RecipientSection2AFacts
+      procedureFacts := {
+        reportIdentity := 240
+        reporterIdentity := 40
+        recipient := .socialWorker
+        madeInPrescribedForm := True
+        reasonsForBeliefOrSuspicionSetOut := True
+        submittedInPrescribedManner := True
+        submittedWithoutDelay := True }
+      recipientFacts := {
+        recipient := .socialWorker
+        recipientIdentity := 41
+        socialWorkerEvidence := s2RecipientSocialWorker 41
+        sapsMemberEvidence := s2RecipientMember 41 } } := by
+  simp [DVASection2AReportRecipientDefinitionLinked,
+    DVASection2AReportingTrigger,DVASection2AReportRecipientQualifies,
+    DVASection1FunctionaryDetailedQualifies,s2RecipientSection2AFacts,
+    s2RecipientSocialWorker,s2RecipientMember,DVASection1ProtectedPersonQualifies,
+    DVASection1Child]
+
+example : ¬ DVASection2AReportRecipientDefinitionLinked
+    { reportingFacts := s2RecipientSection2AFacts
+      procedureFacts := {
+        reportIdentity := 240
+        reporterIdentity := 40
+        recipient := .socialWorker
+        madeInPrescribedForm := True
+        reasonsForBeliefOrSuspicionSetOut := True
+        submittedInPrescribedManner := True
+        submittedWithoutDelay := True }
+      recipientFacts := {
+        recipient := .memberOfSAPS
+        recipientIdentity := 41
+        socialWorkerEvidence := s2RecipientSocialWorker 41
+        sapsMemberEvidence := s2RecipientMember 41 } } := by
+  simp [DVASection2AReportRecipientDefinitionLinked,
+    DVASection2AReportingTrigger,DVASection2AReportRecipientQualifies,
+    DVASection1FunctionaryDetailedQualifies,s2RecipientSection2AFacts,
+    s2RecipientSocialWorker,s2RecipientMember,DVASection1ProtectedPersonQualifies,
+    DVASection1Child]
+
+example : DVASection2BRecipientDefinitionLinked
+    { reportFacts := {
+        reporterIdentity := 50
+        reportIdentity := 250
+        section2AFacts := s2RecipientSection2AFacts
+        reporterAgeInYears := 30
+        protectedPersonEvidence := .child 12
+        knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
+        believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
+        reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
+        reportMadeToPermittedSection2B1Recipient := True
+        reportMadeAsSoonAsPossible := True }
+      procedureFacts := {
+        reportIdentity := 250
+        reporterIdentity := 50
+        reportMade := True
+        madeInPrescribedForm := True
+        madeInPrescribedManner := True
+        reasonsForReportSetOut := True }
+      initialRecipientFacts := {
+        recipient := .southAfricanPoliceService
+        socialWorkerIdentity := none
+        socialWorkerEvidence := none }
+      submissionRecipientFacts := {
+        recipient := .memberOfSAPS
+        recipientIdentity := 51
+        socialWorkerEvidence := s2RecipientSocialWorker 51
+        sapsMemberEvidence := s2RecipientMember 51 } } := by
+  simp [DVASection2BRecipientDefinitionLinked,
+    DVASection2BInitialRecipientQualifies,
+    DVASection2BSubmissionRecipientQualifies,
+    s2RecipientSection2AFacts,s2RecipientSocialWorker,s2RecipientMember,
+    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
+
+example : ¬ DVASection2BRecipientDefinitionLinked
+    { reportFacts := {
+        reporterIdentity := 50
+        reportIdentity := 250
+        section2AFacts := s2RecipientSection2AFacts
+        reporterAgeInYears := 30
+        protectedPersonEvidence := .child 12
+        knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
+        believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
+        reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
+        reportMadeToPermittedSection2B1Recipient := True
+        reportMadeAsSoonAsPossible := True }
+      procedureFacts := {
+        reportIdentity := 250
+        reporterIdentity := 50
+        reportMade := True
+        madeInPrescribedForm := True
+        madeInPrescribedManner := True
+        reasonsForReportSetOut := True }
+      initialRecipientFacts := {
+        recipient := .socialWorker
+        socialWorkerIdentity := some 51
+        socialWorkerEvidence := some (s2RecipientSocialWorker 51) }
+      submissionRecipientFacts := {
+        recipient := .memberOfSAPS
+        recipientIdentity := 52
+        socialWorkerEvidence := s2RecipientSocialWorker 52
+        sapsMemberEvidence := {
+          personIdentity := 52
+          qualifiesAsMemberUnderReferencedDefinition := False } } } := by
+  simp [DVASection2BRecipientDefinitionLinked,
+    DVASection2BInitialRecipientQualifies,
+    DVASection2BSubmissionRecipientQualifies,
+    s2RecipientSection2AFacts,s2RecipientSocialWorker,s2RecipientMember,
+    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
+
+example : DVASection2BRecipientDefinitionLinked
+    { reportFacts := {
+        reporterIdentity := 50
+        reportIdentity := 250
+        section2AFacts := s2RecipientSection2AFacts
+        reporterAgeInYears := 30
+        protectedPersonEvidence := .child 12
+        knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
+        believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
+        reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
+        reportMadeToPermittedSection2B1Recipient := True
+        reportMadeAsSoonAsPossible := True }
+      procedureFacts := {
+        reportIdentity := 250
+        reporterIdentity := 50
+        reportMade := True
+        madeInPrescribedForm := True
+        madeInPrescribedManner := True
+        reasonsForReportSetOut := True }
+      initialRecipientFacts := {
+        recipient := .southAfricanPoliceService
+        socialWorkerIdentity := none
+        socialWorkerEvidence := none }
+      submissionRecipientFacts := {
+        recipient := .socialWorker
+        recipientIdentity := 53
+        socialWorkerEvidence := s2RecipientSocialWorker 53
+        sapsMemberEvidence := s2RecipientMember 53 } } := by
+  simp [DVASection2BRecipientDefinitionLinked,
+    DVASection2BInitialRecipientQualifies,
+    DVASection2BSubmissionRecipientQualifies,
+    s2RecipientSection2AFacts,s2RecipientSocialWorker,s2RecipientMember,
+    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
+
+end DomesticViolenceAct
