@@ -5,13 +5,13 @@
 **Provision:** Domestic Violence Act 116 of 1998, section 15, *Orders as to costs of service and directions*  
 **Original source:** GG 19537, 2 December 1998, printed p. 18  
 **Amendment:** Domestic Violence Amendment Act 14 of 2021, s 20, GG 45824, printed p. 54  
-**Commencement:** 14 April 2023 under Proclamation R.117 of 2023, GG 48419  
+**Commencement:** not established by permitted Act text; Act 14/2021 s 28(1) requires a proclamation, which is excluded by the binding source mandate.  
 **Existing collation:** `section-15-exact-gazette-collation.md`  
 **Status:** B1 hierarchy and whole-section substitution reconciled for the current labelled units. The s 15(2)(c)–(d) internal cross-reference anomaly remains explicitly unresolved; B2 semantics and independent legal review are not closed.
 
 ## 1. Governing source and version boundary
 
-Act 14/2021 s 20 substitutes s 15 in full, effective 14 April 2023. The current section's heading and both subsections belong to the substituted version. The prior original s 15 contained the discretionary conduct-based costs rule; the current section preserves a modified form of that rule in subsection (1) and adds the mandatory respondent-cost rule in subsection (2).
+Act 14/2021 s 20 substitutes s 15 in full, with effective date not established by permitted Act text. The current section's heading and both subsections belong to the substituted version. The prior original s 15 contained the discretionary conduct-based costs rule; the current section preserves a modified form of that rule in subsection (1) and adds the mandatory respondent-cost rule in subsection (2).
 
 Accordingly, the original s 15 applies from 15 December 1999 through 13 April 2023; the substituted s 15 applies from 14 April 2023. No current subsection is to be treated as a retained fragment of the original s 15.
 
@@ -57,7 +57,7 @@ These are candidate semantic consumers. The B1 source hierarchy does not settle 
 ## 5. Acceptance and remaining boundary
 
 - [x] Confirm whole-section substitution by Act 14/2021 s 20.
-- [x] Preserve the 14 April 2023 effective boundary.
+- [x] Preserve the original/substituted version sequence and leave effective boundaries unresolved.
 - [x] Distinguish discretionary s 15(1) from mandatory s 15(2).
 - [x] Reconcile the four sibling mandatory cost heads.
 - [x] Preserve literal s 5B(6)/(7) references and record the subject-matter mismatch without correction.
@@ -73,5 +73,5 @@ These are candidate semantic consumers. The B1 source hierarchy does not settle 
 
 - Original Act 116 of 1998, GG 19537, 2 December 1998, printed p. 18: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Act 14 of 2021, GG 45824, s 20, printed p. 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+
 - Exact collation and discrepancy record: `section-15-exact-gazette-collation.md`.
