@@ -175,7 +175,7 @@ theorem dva_s22_commencement_requires_presidential_proclamation
 theorem dva_s22_commencement_requires_gazette_publication
     (f : DVASection22CommencementFacts)
     (h : DVASection22CommencementSatisfied f) :
-    f.proclamationPublishedInGazette := h.2
+    f.proclamationPublishedInGazette := h.2.1
 
 theorem dva_s22_no_presidential_proclamation_no_commencement
     (f : DVASection22CommencementFacts)
@@ -189,7 +189,7 @@ theorem dva_s22_no_gazette_publication_no_commencement
     (hNoGazette : ¬ f.proclamationPublishedInGazette) :
     ¬ DVASection22CommencementSatisfied f := by
   intro h
-  exact hNoGazette h.2
+  exact hNoGazette h.2.1
 
 
 theorem dva_s22_commencement_satisfied_requires_recorded_date
