@@ -1,7 +1,9 @@
+> **Permitted-source commencement correction — 29 December 2026:** The relevant DVA text version is established by its enacted amendment operation. Act 14 of 2021 s 28(1) makes commencement dependent on a presidential proclamation; the binding DVA scope mandate excludes proclamations and other non-amending instruments. The effective date/interval is therefore **unresolved**. Any historical date or proclamation reference retained below is provenance only, not admitted commencement evidence. See `source/dva-provision-version-interval-register.md`.
+
 # DVA section 4 — s 12 jurisdiction connection bound to the same party identity
 
 **Date:** 29 December 2026  
-**Sources:** Domestic Violence Act 116 of 1998, s 4(1)(b)(i) and s 12(1)–(3), as amended by Domestic Violence Amendment Act 14 of 2021 s 18, GG 45824, printed p. 54; effective 14 April 2023 under Proclamation R.117 of 2023. See `source/section-4-exact-gazette-collation.md`, `source/section-12-exact-gazette-collation.md` and `source/b1-primary-source-reconciliation-section-12-2026-12-24.md`.
+**Sources:** Domestic Violence Act 116 of 1998, s 4(1)(b)(i) and s 12(1)–(3), as amended by Domestic Violence Amendment Act 14 of 2021 s 18, GG 45824, printed p. 54; effective interval unresolved under the permitted-source boundary. See `source/section-4-exact-gazette-collation.md`, `source/section-12-exact-gazette-collation.md` and `source/b1-primary-source-reconciliation-section-12-2026-12-24.md`.
 
 ## Source-first finding
 
@@ -44,3 +46,8 @@ The exact-head run [52431701713](https://github.com/zharia/legal-za-domestic-vio
 ## Exact-head acceptance
 
 Full CI [52431880757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431880757) passed at code head `8c27c702148b9fceb49741a0110a3f56c62a6424`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The direct and representative s 4(1)(b) routes now carry identity-bound s 12 jurisdiction into s 4(7)(a) capture and s 4(7)(b) clerk submission. Both require the same application, court and clerk and exact captured/submitted supporting-affidavit inventory equality. The s 4(5) consideration route is joined to the same direct s 4(1)(b) application, court and DVA complainant. **Accepted at this exact head.**
+
+
+## Commencement-source correction — 29 December 2026
+
+Act 14/2021 s 28(1) requires a proclamation to establish the effective date of the relevant amendment. The proclamation is excluded by the binding DVA scope mandate. The text-version sequence remains established by the amending Act, but its effective interval is unresolved. No commencement date is asserted by this source note.
