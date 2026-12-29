@@ -223,3 +223,13 @@ The source-first definition review confirms two alternatives: wilful damage/dest
 The section 1 umbrella is the direct typed consumer; generic operative consumers are s 1 complainant/respondent qualification, s 4 application qualification and ss 5–6 protection-order evidence. Added a positive s 5(2) regression using a threat to damage property in which the complainant has a vested interest, bound through the umbrella and respondent link into the interim-order prima-facie gateway. No separate damage-to-property-specific statutory predicate beyond the umbrella was identified.
 
 Source: source/dva-section1-damage-to-property-operative-consumer-2026-12-29.md. Integration head a8af9d8345c27472bd59f2fe57264d51fa6d1df7; exact-head full CI [52414033278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414033278) is running. Not yet accepted.
+
+
+**Harassment:** source-first review preserves nine paragraphs and ten mechanisms, paragraph-specific conditions, and both unresolved readings of paragraph (a)'s relative clause. Added s 5(2) regression for non-consensual monitoring/tracking. Exact-head full CI [52413972369](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413972369) passed at code head 99f69b69e052daeaefe17af40bda1b4127d9c225. Accepted. Source: source/dva-section1-harassment-operative-consumer-2026-12-29.md.
+
+
+## Continuation audit — residual domestic-violence conduct operative consumer (29 December 2026)
+
+Paragraph (j) remains a residual route: behaviour towards the complainant, other than forms (a)–(i), of one of the six stated natures, plus either actual harm or reasonable belief that harm may be caused. The harm/reasonable-belief condition remains confined to paragraph (j) and is not imposed globally on forms (a)–(i). Respondent/third-party attribution remains governed by the DVA attribution model.
+
+Direct symbol search identifies the section 1 umbrella as the direct typed consumer. The umbrella binds the residual form and same complainant identity. Generic operative pathways are complainant/respondent qualification, s 4 application qualification and ss 5–6 protection-order evidence. Added positive s 5(2) actual-harm regression and a negative regression rejecting absence of both harm alternatives. Source: `source/dva-section1-residual-conduct-operative-consumer-2026-12-29.md`. Code head `4f9f8f1ee80ebe79b5b7b988a0971d367ac37aac`; exact-head full CI [52414163268](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414163268) running. Not yet accepted.
