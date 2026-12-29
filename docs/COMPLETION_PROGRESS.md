@@ -11579,3 +11579,15 @@ The historical **676-row** B1–B2 input membership is now reconstructed row-by-
 The B1–B2 output attachment manifest was regenerated against the complete canonical crosswalk. It covers all 693 current nested-register IDs and reproduces 458 attached IDs across 93 ActRule rows, 19 multiply attached IDs, 235 unattached IDs and zero unknown IDs. The s 14/s 16 join references are the component-heading IDs, not their separately represented unnumbered operative sentences. See `source/b1-b2-row-level-attachment-manifest-2026-12-29.md`.
 
 **Stage 1 remains IN PROGRESS — NOT ACCEPTED.** The source-path and historical input/output inventory provenance subtasks are closed. Remaining work is B2 semantic acceptance, per-unit Lean proof/test coverage, bidirectional traceability, A1 retained-text/source-currency closure, the remaining A2/A5 gates and independent legal review. The source-only documentation increments have not yet passed exact-head CI; no CI result is claimed for these latest documentation commits.
+
+## 29 December 2026 — active DVA Schedule interfaces and CI acceptance
+
+A substantive B2 gap was identified: the legacy `DomesticViolence.Schedule` material was not part of the active Lake targets, and the active `DVAActOnly.Schedule` module contained only the four-entry amendment inventory. The active module has now been extended with five DVA-only provision-level interfaces and positive, negative and boundary theorems for all five DVA Schedule contributions:
+
+- CPA s 40(1)(q): reasonable suspicion, same suspected person and act, DVA s 1 act, offence-under-law condition.
+- FCA Schedule 2 item 7(e): DVA/PHA crime-or-offence class; FCA conviction and enquiry conditions remain external, consistent with the DVA-only boundary.
+- PHA s 1(2): same-person non-exclusion.
+- PHA s 10(5)(a): disjunctive DVA-order proviso, both refusal outcomes, competence only for the condition/other-order limb.
+- SCA s 47(1): DVA summons/notice exception and role-specific subpoena consent, not waived by a DVA application.
+
+The active core now exposes a theorem that the Schedule contains five provision-level targets across four amendment groups. Exact-head full CI [52486463029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52486463029) passed, including the executable model inventory. AR-091 in the B2 crosswalk now points to the active module and records the remaining semantic/legal-review boundary. This closes the active-code implementation gap for the five DVA Schedule contributions; the overall B2 semantic audit and independent legal review remain open.
