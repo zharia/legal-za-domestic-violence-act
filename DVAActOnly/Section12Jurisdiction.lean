@@ -47,7 +47,6 @@ inductive DVASection12TextVersion
 
 structure DVASection12JurisdictionFacts where
   textVersion : DVASection12TextVersion
-  jurisdictionDateYYYYMMDD : Nat
   courtFacts : DVASection1CourtFacts
   connectingBasisMatchesCourtArea :
     DVASection12JurisdictionBasis → Prop
@@ -141,7 +140,6 @@ private def s12Court : DVASection1CourtFacts :=
 private def s12ComplainantTemporaryResidence :
     DVASection12JurisdictionFacts :=
   { textVersion := .substitutedByAct14Of2021
-    jurisdictionDateYYYYMMDD := 20220101
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis =>
       basis = .complainantTemporaryResidence
@@ -149,7 +147,6 @@ private def s12ComplainantTemporaryResidence :
 
 private def s12StudyConnection (version : DVASection12TextVersion) : DVASection12JurisdictionFacts :=
   { textVersion := version
-    jurisdictionDateYYYYMMDD := 20220101
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis => basis = .complainantStudy
  }
@@ -167,7 +164,6 @@ example : DVASection12CourtHasJurisdiction (s12StudyConnection .substitutedByAct
 private def s12HistoricalRespondentResidence :
     DVASection12JurisdictionFacts :=
   { textVersion := .originalAct116
-    jurisdictionDateYYYYMMDD := 20220101
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis =>
       basis = .respondentResidence }
@@ -228,7 +224,6 @@ example : ¬ DVASection12EnforceabilityCompliant
 private def s12CauseOfActionConnection :
     DVASection12JurisdictionFacts :=
   { textVersion := .substitutedByAct14Of2021
-    jurisdictionDateYYYYMMDD := 20220101
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis =>
       basis = .causeOfAction }
