@@ -11402,3 +11402,8 @@ Source: `source/dva-section4-5-outside-hours-consideration-identity-link-2026-12
 ### Section 4(5) same-lodgement join — 29 December 2026 (verification pending)
 
 Added `DVASection4OutsideHoursApplicationLinked` to join the s 4(5) court-consideration record to the same identity-bound direct s 4(1)(b) lodgement, application identity, destination court and DVA complainant. Positive urgent-direct-to-court and negative application/party-substitution regressions are included. Code commit `45c531d42b6963ec06d7f21ea4046b17ade14e6e`; exact-head CI pending. Source: `source/dva-section4-5-outside-hours-consideration-identity-link-2026-12-29.md`.
+
+
+### Jurisdiction and s 4(5) verification corrections
+
+The selected-basis identity extension exposed a missing jurisdiction identity in the representative capture fixture. Exact-head run [52431272795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431272795) passed the Section4Applications build but failed the capture example. Added the missing selected-basis and connecting-person identity fields in `35fd6b55c394822b5f322bf9e8d156eacb108aed`. Earlier direct/representative theorem projections and s 4(5) court-fixture unfolding were corrected at `b9e08332deddec04b4f64b0f2872cc2ee62bdf65` and `72de5ab304b55220711b04c1ba59ce0adbcad7cd`. Exact-head CI for the corrected combined head remains pending.
