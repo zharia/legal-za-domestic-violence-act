@@ -22,7 +22,7 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 - Parenthesised locator candidates in the first extraction: 589.
 - Additional manually registered source units: 58 (the initial 40 additions plus 18 subsequent source-unit additions/reconciliations).
 - Additional nested-register units integrated on 29 December: 38 (37 s 1 definition parents plus s 2(c)).
-- Total current ledger rows: 720 (the original 624-row extraction plus 58 manually registered units and 38 nested-register units integrated on 29 December). The earlier 664 total was stale; the 29 December 2026 audit counted 682 distinct `DVA:` candidate IDs and reconciled the component totals in `source/whole-act-nested-unit-audit-2026-12-29.md`.
+- Total current ledger rows: 720 (the original 624-row extraction plus 58 manually registered units and 38 nested-register units integrated on 29 December). The pre-integration total was 682; the 38 nested-register units added on 29 December bring the current locator ledger to 720 distinct `DVA:` IDs. See `source/whole-act-nested-unit-audit-2026-12-29.md`.
 
 | Act component | Rows (component heading + labelled and manually added unnumbered units) |
 |---|---:|
