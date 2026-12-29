@@ -56,7 +56,7 @@ theorem dva_s3_3_further_assistance_actor_is_same_peace_officer_or_saps_member
     f.furtherAssistanceActorIdentity =
         f.section3AssistanceFacts.arrestFacts.peaceOfficerFacts.personIdentity ∨
       f.furtherAssistanceActorIdentity =
-        f.section3AssistanceFacts.memberOfSAPSFact.personIdentity :=
+        f.section3AssistanceFacts.assistingMemberOfSAPSFact.personIdentity :=
   h.2.2.2.2.1
 
 theorem dva_s3_3_rejects_further_assistance_for_different_incident
