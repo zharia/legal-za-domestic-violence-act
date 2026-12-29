@@ -1,0 +1,91 @@
+# DVA-only scope quarantine register — 29 December 2026
+
+**Authority:** `docs/DVA_SCOPE_MANDATE.md` (binding user instruction; effective 27 December 2026).  
+**Purpose:** isolate legacy or out-of-scope work from the Act-only completion path without deleting the historical record.  
+**Status:** active core boundary verified; legacy documentation/code quarantine and progress-denominator reconciliation in progress.
+
+## 1. Permitted completion corpus
+
+Only the following substantive legal sources may ground DVA propositions:
+
+1. Domestic Violence Act 116 of 1998, including its enacted Schedule.
+2. Provisions of Acts 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023 only insofar as those provisions amend, insert, substitute, delete, repeal, save, transition or otherwise expressly alter Act 116, including the amending Act's own commencement provision insofar as it governs that DVA amendment.
+
+A source reference in the DVA to another Act, instrument, authority or concept remains an opaque external symbol. Its contents, definitions, procedures, legal consequences and commencement history are not formalised.
+
+## 2. Active Lean boundary — verified
+
+- `lakefile.lean` declares `lean_lib DVAActOnly`, `lean_lib DomesticViolenceActCore` and the `dvaFormalisation` executable. It does **not** declare the legacy `DomesticViolence` tree as a library.
+- `DomesticViolenceActCore.lean` imports the DVA-only modules and explicitly documents that it excludes the legacy `DomesticViolence` aggregate.
+- The core's external statutory references are represented as opaque qualification inputs or literal cross-references. Target statutes are not imported.
+- `DVAActOnly.AmendmentChronology` records only text-version operations and commencement dates stated by the permitted Act text. Proclamation-required intervals have no date; the only date currently established by permitted text is DVA s 19A's commencement on publication under Act 14/2021 s 28(2).
+- `DVAActOnly.Schedule` represents the DVA's own four Schedule groupings and five provision-level instructions. It does not formalise the external target Acts.
+- The `DVAActOnly` modules for s 18A, s 18B, s 19 and s 4A(12) represent the DVA's own statutory requirements only; the contents of actual directives, regulations, prescribed forms and National Instructions remain opaque.
+- `DVAActOnly.DomesticViolenceForms` is the s 1 inventory of domestic-violence forms of conduct, not an inventory or schema of prescribed court forms.
+
+## 3. Legacy code quarantined
+
+### `DomesticViolence/` tree
+
+This tree contains historical models of DVA regulations, prescribed forms, directives, National Instructions, external statutes, delegated instruments, external institutional/ministerial transfers and other operational material. It is **not imported by `DomesticViolenceActCore`**, is not declared as a Lake library, and is excluded from the DVA-only completion denominator and acceptance evidence.
+
+The tree is preserved for historical provenance only. No further edits, tests, dependency expansion or feature work may be counted as DVA formalisation. A directory-level README is added to make this boundary visible at the source location.
+
+### Other historical/out-of-scope repositories files
+
+The following classes are preserved only as historical discovery/implementation records and are not current DVA source authority:
+
+- `source/delegated-instrument-register-2026-12-19.md`, `source/instruments/`, `source/regulations-and-commencement-supplement.md`, and source audits of R.3289, R.5966, R.7372, R.3281–R.3283, R.3364 and R.7372;
+- prescribed-form field schemas, form rendering/validation/privacy work, including Form 6A and Forms 1–42;
+- National Instruction 7/1999 and its revision;
+- actual directive texts, departmental directive issuance evidence, policy directives and external parliamentary/operational compliance records;
+- Legal Aid SA rules/procedures and external statutory definitions/procedures;
+- proclamation searches and proclamation-derived commencement intervals;
+- legacy ministerial-transfer intervals sourced from Proclamation 199 of 2024;
+- assistant/ontology material that relies on any of the above as substantive DVA law.
+
+The DVA's own statutory provisions about regulations, directives, prescribed matters, legal aid, reports, appointments, external definitions and Schedule amendments remain in scope only to the extent the proposition is stated in Act 116 or an amending-Act provision. The external instrument or external legal regime itself remains out of scope.
+
+## 4. Commencement corrections
+
+The following effective dates are **unresolved** because they depend on commencement instruments excluded by the binding mandate:
+
+- Act 116 of 1998 commencement under s 22;
+- Act 55 of 2003 commencement under s 34 (including former DVA s 5(1A));
+- Act 31 of 2008 commencement under s 11(1) (including the s 1 “court” substitution);
+- Act 1 of 2011 commencement under s 37 (including the s 18 amendments);
+- Act 14 of 2021 s 28(1) amendments, including the s 6A exception: no commencement status is inferred for s 6A;
+- Act 15 of 2023 s 19 amendment to DVA s 17(1)(d), because the permitted text does not state its effective date.
+
+Act 14 of 2021 s 28(2) expressly states that DVA s 19A comes into operation on publication; 28 January 2022 is therefore retained. Assent and publication dates may be recorded as events, but they are not substituted for commencement dates unless the permitted Act text says so.
+
+The controlling records are `source/dva-provision-version-interval-register.md` and `DVAActOnly/AmendmentChronology.lean`. Older documents that state proclamation-derived dates are historical and superseded; they must not be used to ground active DVA propositions.
+
+## 5. Unresolved-issues register reclassification
+
+The following historic issue classes are removed from the DVA completion denominator:
+
+- actual s 18A/18B directive texts, publication, parliamentary tabling and operational compliance records;
+- actual s 19A reports, external reporting evidence and actual six-monthly reports;
+- National Policy Directives for prosecutors and National Instruction 7/1999;
+- prescribed-form schemas, form field validation and form privacy/service flows;
+- delegated-instrument currency and regulations/form amendments;
+- external statute definition/procedure expansion;
+- commencement proclamation searches and proclamation-derived dates;
+- external ministerial-transfer instruments and dates.
+
+The in-scope DVA provisions that refer to those subjects remain in the formalisation: the model must preserve the DVA's own statutory actor, duty, trigger, conditions, exception and consequence, with external text/status represented as opaque or unresolved where the DVA itself requires it.
+
+## 6. Remaining in-scope completion gates
+
+1. Stage 1: all 693 nested statutory units and 27 Preamble/Schedule units require semantic/version disposition, exact active model or reasoned non-formalisation, positive/negative/boundary evidence, reverse traceability and proportionate source review.
+2. A1: complete current-Act-to-permitted-source coverage reconciliation and specifically identified retained-text/discrepancy checks under the proportionate standard; no blanket character-by-character redline.
+3. B2: complete element-by-element semantic acceptance for all 93 ActRule rows and their nested source units.
+4. Lean: continue the semantic-vacuity audit of active DVA-only predicates and preserve source-grounded identity, actor, trigger, modality, exception and consequence joins.
+5. Reverse traceability: every active declaration/test must map back to an exact DVA provision or permitted amending-Act provision; no orphaned or externally grounded declarations.
+6. Independent South African legal review of the DVA-only formalisation.
+7. Final exact-head CI and completion accounting.
+
+## 7. Acceptance rule
+
+A legacy item is quarantined only when it is absent from the active core imports, absent from the DVA completion denominator and clearly labelled as historical/out-of-scope. A DVA statutory reference to an excluded source is accepted only as an opaque symbol, not as a model of the external source. No excluded item can be used to close a DVA legal proposition or commencement interval.
