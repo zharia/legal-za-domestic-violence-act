@@ -5294,3 +5294,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 - [x] Add direct-route positive/wrong-party regressions and representative-route wrong-party regression.
 - [ ] Confirm exact-head full CI for jurisdiction identity commits `ca48fef6cb7bca9ed7ca2c1cadc94a1cc86e6a91`, `1846b4f69fdd7ee8d0457f3bd9a85812f35a993e`, `ba94f87de5887d32e2295293bd1c3a22f0ad90a6`.
 - [ ] Audit the remaining s 12 connection bases and ensure every route's party mapping is exercised, including respondent alternatives and the cause-of-action alternative.
+
+
+- [x] Verify representative s 4(7)(b) submission affidavit inventory equals the same application's captured supporting-affidavit inventory; missing-affidavit negative regression; exact-head full CI [52430573080](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430573080) passed at `7f0d9cf04220413c68688e93ed6625182771618f`.
