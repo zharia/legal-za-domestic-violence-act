@@ -36,7 +36,7 @@ A one-to-one destination constraint is enforced separately within each register.
 
 ## Proposed canonical statutory identifier scheme
 
-Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings, 18 section 17 mappings, 47 section 2–3A mappings, 51 sections 4/4A mappings, 123 sections 5–5C mappings, 63 sections 6/6A mappings, 65 sections 7/9/14–16 mappings, 43 sections 10–14 mappings and 69 sections 18–22 mappings 22 section 8 mappings and 185 section 1 mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 7 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
+Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings, 18 section 17 mappings, 47 section 2–3A mappings, 51 sections 4/4A mappings, 123 sections 5–5C mappings, 63 sections 6/6A mappings, 65 sections 7/9/14–16 mappings, 42 additional sections 10–14 mappings and 69 sections 18–22 mappings 22 section 8 mappings and 185 section 1 mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 7 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
 
 ## Candidate crosswalk
 
@@ -1224,7 +1224,6 @@ The detailed source/hierarchy records are source/b1-primary-source-reconciliatio
 | `DVA:9-seizure-of-weapons:L1726:(i)` | s 9(4)(b)(i) | `DVA:s9(4)(b)(i)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
 | `DVA:9-seizure-of-weapons:L1729:(ii)` | s 9(4)(b)(ii) | `DVA:s9(4)(b)(ii)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
 | `DVA:9-seizure-of-weapons:L1732:(iii)` | s 9(4)(b)(iii) | `DVA:s9(4)(b)(iii)` | Act 14/2021 s 15, GG 45824, printed folios 50–52 |
-| `DVA:14-legal-representation:whole` | s 14 | `DVA:s14` | Act 116/1998, GG 19537, printed folio 18 |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:whole` | s 15 | `DVA:s15` | Act 14/2021 s 20, GG 45824, printed folio 54 |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1854:(1)` | s 15(1) | `DVA:s15(1)` | Act 14/2021 s 20, GG 45824, printed folio 54 |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1858:(2)` | s 15(2) | `DVA:s15(2)` | Act 14/2021 s 20, GG 45824, printed folio 54 |
@@ -1237,9 +1236,9 @@ The detailed source/hierarchy records are source/b1-primary-source-reconciliatio
 This accepts source-path identity and version operations only. It does not accept B2 semantics, Lean proof/test coverage, reverse traceability or independent legal review. Commencement remains unresolved where Act 116 s 22 or Act 14 s 28(1) requires an excluded proclamation. Stage 1 remains open.
 
 
-## Additional primary-source path acceptance — sections 10–14 (43 units)
+## Additional primary-source path acceptance — sections 10–14 (42 additional units)
 
-The 43 source paths below are accepted against the existing exact-operation and retained-text collations consolidated in `source/sections-10-to-14-combined-source-status.md`. The acceptance is limited to the provision paths and version operations stated in that record: Act 14/2021 ss 16–19 substitute the identified subsections of ss 10–13; the listed remaining subsections and s 14 are retained from Act 116/1998. It does not claim a new page-image inspection or expand the permitted source corpus.
+The 42 additional source paths below are accepted against the existing exact-operation and retained-text collations consolidated in `source/sections-10-to-14-combined-source-status.md`. The acceptance is limited to the provision paths and version operations stated in that record: Act 14/2021 ss 16–19 substitute the identified subsections of ss 10–13; the listed remaining subsections and s 14 are retained from Act 116/1998. It does not claim a new page-image inspection or expand the permitted source corpus.
 
 | Source snapshot ID | Accepted statutory path | Accepted canonical ID | Exact permitted source locator |
 |---|---|---|---|
