@@ -11412,3 +11412,8 @@ The selected-basis identity extension exposed a missing jurisdiction identity in
 ### Direct s 4(7)(a)–(b) capture/submission parity — verification pending
 
 Added `DVASection4DirectClerkSubmissionCaptureLinked` to join the personal complainant's s 4(1)(b) lodgement, s 12 identity-bound jurisdiction, s 4(7)(a) repository capture and s 4(7)(b) immediate clerk submission. It requires the same application, court and clerk and exact equality of captured/submitted supporting-affidavit inventories; omission is rejected. Code commits `972e0c469676e4c7cc505cd0c9344a70eb12ecb2` and `4c4fb8dd2a525a945571728e802b31005f58fe07`. Exact-head CI pending.
+
+
+### Direct capture fixture correction
+
+Run [52431701713](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431701713) passed the formalisation build stage but failed the model inventory because the direct base-lodgement fixture had been given identity-link fields belonging on its separate jurisdiction wrapper. Removed the misplaced fields; correction commit `8c27c702148b9fceb49741a0110a3f56c62a6424`. Exact-head CI pending.
