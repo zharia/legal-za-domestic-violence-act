@@ -5551,3 +5551,8 @@ Added a positive s 7(1)(a) attempting-conduct case and a negative complainant-id
 ### Section 7(4A)(a)–(d) referral/warrant/report/context regression tranche — pending exact-head CI
 
 Added positive and negative examples for the paragraph (a) appearance-order gateway, paragraph (b) warrant route, paragraph (c) prosecutor report duty, and paragraph (d) contextual application. Negative cases reject missing section 6 hearing evidence, a failure-to-appear location mismatch, an absent report, and a substituted report identity. Code commit `ecdd5eae4903da8f4c249b638e9dd7a29c25dfa1`; exact-head full CI [52618048198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52618048198) passed all gates, including DVA-only import boundary, whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. This bounded s 7(4A)(a)–(d) regression tranche is accepted. External PTSAA ss 33 and 35 remain opaque DVA cross-reference interfaces.
+
+
+### Section 7(5)(b) direction identity regressions — pending exact-head CI
+
+Added negative regressions rejecting a safety direction attached to a different protection order and one naming a different protected person. Code commit `54011761c8d29cfe7e3dffed90017163d46f090a`; exact-head full CI [52618769961](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52618769961) is queued. Accept only after all gates and executable inventory pass. AR-053 nested-unit source/version/semantic/reverse-traceability acceptance remains open.
