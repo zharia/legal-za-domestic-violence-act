@@ -2,7 +2,7 @@
 
 **Source:** `source/domestic-violence-act-116-of-1998.md`, lines 34–57 and 2151–2229.  
 **A1 authority:** original Act 116/1998, GG 19537 (Preamble/long title); Act 14/2021 s 27, GG 45824 (Schedule insertion).  
-**Status:** Preamble, long title, enacting formula and Arrangement source units are now primary-source located and legally classified in `b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`. The Preamble text collation reuses the existing page-image checked record; the Arrangement insertion and commencement are anchored to Act 14/2021 s 1 and Proclamation R.117/2023. Schedule parent/child hierarchy is separately validated in `b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`. A1 and B1 remain globally open.
+**Status:** Preamble, long title, enacting formula and Arrangement source units are now primary-source located and legally classified in `b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`. The Preamble text collation reuses the existing page-image checked record; the Arrangement insertion is anchored to Act 14/2021 s 1. Act 14/2021 s 28(1) makes commencement proclamation-dependent, but proclamations are excluded by the binding DVA source mandate, so the actual commencement date remains unresolved. Schedule parent/child hierarchy is separately validated in `b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`. A1 and B1 remain globally open.
 
 ## 1. Long title, Preamble and enacting formula
 
@@ -32,7 +32,7 @@
 
 | Source-unit ID | Locator | Source line(s) | Disposition |
 |---|---|---:|---|
-| DVA:arrangement-of-sections:L59 | Arrangement of Sections | 58–95 | Inserted by Act 14/2021 s 1, GG 45824, printed folios 2 and 4; effective 14 April 2023 under Proclamation R.117/2023. It is a navigation/arrangement index with 34 entries (33 numbered section headings and the Schedule). The Preamble is not listed; it is counted separately in the repository's 35-component inventory. The titles do not independently create duties, powers, offences or remedies. |
+| DVA:arrangement-of-sections:L59 | Arrangement of Sections | 58–95 | Inserted by Act 14/2021 s 1, GG 45824, printed folios 2 and 4. Act 14/2021 s 28(1) makes commencement proclamation-dependent; the actual commencement date is unresolved under the permitted source boundary. It is a navigation/arrangement index with 34 entries (33 numbered section headings and the Schedule). The Preamble is not listed; it is counted separately in the repository's 35-component inventory. The titles do not independently create duties, powers, offences or remedies. |
 
 The arrangement list is kept separate from the operative source-unit count. It is checked against the 35-component inventory, not modelled as 35 additional legal rules.
 
@@ -94,4 +94,4 @@ The current s 20 operative sentence is separately registered as `DVA:s-20:operat
 
 The original long title, all three Preamble recitals and the enacting formula are anchored to Act 116/1998, GG 19537, printed folio 2. The existing page-image checked retained-text collation is reused; no fresh image inspection is claimed. The 15 typed Preamble items are classified as six recognitions, two constitutional regards, four international regards/named referents and three purposes. None is converted into an independent offence, remedy, deadline or actor-specific duty.
 
-The Arrangement is separately anchored to Act 14/2021 s 1, GG 45824, printed folios 2 and 4, and its 14 April 2023 commencement to Proclamation R.117/2023, GG 48419, printed folio 3. It contains 34 entries (33 numbered sections plus Schedule), not 35; the Preamble is a separate component in the repository's 35-component inventory. See `b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`.
+The Arrangement is separately anchored to Act 14/2021 s 1, GG 45824, printed folios 2 and 4. Its actual commencement date remains unresolved because Act 14/2021 s 28(1) requires a proclamation, which is excluded by the binding source mandate. It contains 34 entries (33 numbered sections plus Schedule), not 35; the Preamble is a separate component in the repository's 35-component inventory. See `b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`.
