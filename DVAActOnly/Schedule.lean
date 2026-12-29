@@ -17,7 +17,7 @@ structure DVAScheduleEntry where
   targetActShortTitle : String
   targetProvision : String
   amendmentInstruction : String
-  deriving Repr
+  deriving DecidableEq, Repr
 
 /-- Literal inventory of the four rows in the DVA Schedule. Each instruction
 is text from the third column; it is not an executable rule about the target
@@ -59,8 +59,63 @@ def dvaScheduleProvisionTargets : List String :=
   , "SCA s 47(1)"
   ]
 
+
 theorem dva_schedule_has_five_provision_level_targets :
     dvaScheduleProvisionTargets.length = 5 := by decide
+
+/-!
+## DVA section 20 — incorporation of the Schedule's third-column instructions
+
+Section 20 gives the four Schedule rows operative effect to the extent stated
+in each row's third column. The interface below binds an incorporated row to
+its own literal third-column instruction. It does not claim to execute or
+formalise the resulting law of any external enactment.
+-/
+
+structure DVASection20ScheduleIncorporationFacts where
+  entry : DVAScheduleEntry
+  thirdColumnInstruction : String
+
+def DVASection20ScheduleEntryIncorporated
+    (f : DVASection20ScheduleIncorporationFacts) : Prop :=
+  f.entry ∈ dvaScheduleEntries ∧
+    f.thirdColumnInstruction = f.entry.amendmentInstruction ∧
+    f.thirdColumnInstruction ≠ ""
+
+theorem dva_s20_schedule_entry_instruction_is_nonempty
+    (entry : DVAScheduleEntry)
+    (hEntry : entry ∈ dvaScheduleEntries) :
+    entry.amendmentInstruction ≠ "" := by
+  simp [dvaScheduleEntries] at hEntry
+  rcases hEntry with h | h | h | h <;> cases h <;> decide
+
+theorem dva_s20_every_listed_entry_uses_its_third_column_instruction
+    (entry : DVAScheduleEntry)
+    (hEntry : entry ∈ dvaScheduleEntries) :
+    DVASection20ScheduleEntryIncorporated
+      { entry := entry
+        thirdColumnInstruction := entry.amendmentInstruction } :=
+  ⟨hEntry, rfl, dva_s20_schedule_entry_instruction_is_nonempty entry hEntry⟩
+
+private def s20CPAEntry : DVAScheduleEntry :=
+  ⟨51, 1977, "Criminal Procedure Act, 1977", "section 40(1)(q)",
+    "Section 40 of the Criminal Procedure Act, 1977, is hereby amended by the substitution in subsection (1) for paragraph (q) of the following paragraph."⟩
+
+example : DVASection20ScheduleEntryIncorporated
+    { entry := s20CPAEntry
+      thirdColumnInstruction := s20CPAEntry.amendmentInstruction } := by
+  apply dva_s20_every_listed_entry_uses_its_third_column_instruction
+  simp [s20CPAEntry,dvaScheduleEntries]
+
+example : ¬ DVASection20ScheduleEntryIncorporated
+    { entry := s20CPAEntry
+      thirdColumnInstruction := "an unrelated amendment instruction" } := by
+  simp [DVASection20ScheduleEntryIncorporated,s20CPAEntry,dvaScheduleEntries]
+
+example : ¬ DVASection20ScheduleEntryIncorporated
+    { entry := { s20CPAEntry with targetActNumber := 999 }
+      thirdColumnInstruction := s20CPAEntry.amendmentInstruction } := by
+  simp [DVASection20ScheduleEntryIncorporated,s20CPAEntry,dvaScheduleEntries]
 
 /-! ### CPA s 40(1)(q) — DVA act / offence / reasonable-suspicion ground -/
 
