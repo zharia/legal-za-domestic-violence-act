@@ -1,5 +1,10 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (A5 respondent / s 4(2)(b))
+
+Found and corrected an unbound respondent reference in the s 4(2)(b) clerk-information duty. The record now requires a qualified DVA respondent and binds its respondent and complainant identities to the same clerk-information event. The complainant and s 4(3) applicant remain distinct recipients. Positive tests cover criminal-offence trigger true/false; negative test rejects respondent identity substitution. Core theorem added. Source: `source/dva-section4-2-respondent-criminal-complaint-link-2026-12-29.md`. Latest code head `5dc1dfbfeb700e452549e9ebe31a360f0fce8b3f`; exact-head full CI pending.
+
+
 ## Continuation update — 29 December 2026 (A5 related-person consumers — ACCEPTED)
 
 Completed source-first audit of all literal related-person uses in the DVA text and all Act-only consumers: s 1 harassment, related person abuse and sexual harassment; ss 7(5)(a)–(c), 8(5)(a), (d), 9(1)(a)–(b), and 18(1)(b)(i)–(ii). Same-complainant and target/subject identity links are present throughout. Separate statutory risk/prior-harm and threat/best-interests subjects remain separate; the sexual-harassment related-person content route retains the complainant as target. No additional operative use found in ss 3, 11 or 17. Exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed at `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`. Source: `source/dva-section1-related-person-act-only-consumer-audit-2026-12-29.md`. U-083 and overall A5 source/version reconciliation remain open.
