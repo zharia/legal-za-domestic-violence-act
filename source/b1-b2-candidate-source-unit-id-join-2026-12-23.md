@@ -161,7 +161,7 @@ The six B1 candidates for s 12(1)–(3) are checked against the original Act and
 
 ## Bounded primary-source validation — section 16 (23 December 2026)
 
-The sole B1 candidate for AR-074, `DVA:component:s-16`, is confirmed as the unnumbered section body. The original reference to the Supreme Court Act 1959 is replaced by the Superior Courts Act 2013 reference by Act 14/2021 s 21, effective 14 April 2023; the Magistrates' Courts Act reference remains. Original and amended Gazette locators, effective interval and legal-effect class are recorded in the B1 register. This is a bounded source slice; AR-074 remains partial pending complete source/semantic review.
+The sole B1 candidate for AR-074, `DVA:component:s-16`, is confirmed as the unnumbered section body. The original reference to the Supreme Court Act 1959 is replaced by the Superior Courts Act 2013 reference by Act 14/2021 s 21; the Magistrates' Courts Act reference remains. Act 14/2021 s 28(1) makes commencement proclamation-dependent. The proclamation is excluded by the binding source mandate, so the effective interval remains unassigned; the B1 register records the original and substituted text versions without a derived date. This is a bounded source slice; AR-074 remains partial pending complete source/semantic review.
 
 
 ## Bounded primary-source validation — section 17 (23 December 2026)
