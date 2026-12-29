@@ -5344,3 +5344,7 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [x] A5 spiritual abuse: source-first three-route audit, s 5(2) positive consumer and actor/respondent negative regression; exact-head full CI [52413345269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413345269) passed.
+
+
+- [x] Add same-actor identity mismatch regressions for sheriff and peace-officer routes in ss 5/6 and s 13; add the s 5/s 6 peace-officer court-identification negative.
+- [ ] Confirm exact-head CI for the DVA-only sheriff/peace-officer service consumer increment.
