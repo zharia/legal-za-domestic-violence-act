@@ -1,0 +1,22 @@
+# DVA section 5B(5)(a) — interim-order consideration after provider affidavit
+
+**Date:** 29 December 2026  
+**Source:** DVA s 5B(5)(a), inserted with s 5B by Act 14 of 2021 s 10, GG 45824, printed pp. 32–38. Effective interval unresolved under the permitted-source boundary because Act 14/2021 s 28(1) requires an excluded proclamation. Exact enacted wording is collated in `source/section-5a-5c-gazette-page-image-collation.md` and the current working text.
+
+## Audit finding
+
+The B1 nested register contains three distinct operative nodes for s 5B(5), (a) and (b). The active model represented only s 5B(5)(b), under `DVASection5BInformationEvidenceLinked`, which records that information furnished under s 5B(1)(b) forms part of the evidence a court may consider under s 5(1). The distinct s 5B(5)(a) power was not formalised or attached to an AR row.
+
+## Formalisation
+
+Added `DVAActOnly.Section5BInterimOrderConsideration`, integrated into `DomesticViolenceActCore.lean`. The predicate requires receipt by the court of an affidavit from a DVA-defined electronic communications service provider containing s 5B(1)(b) information, identity continuity for the affidavit/provider/information, the same adjourned s 4 application and DVA-defined respondent, and the same qualified court. If the court elects to consider issuing an interim protection order under s 5(2), the consideration must occur on the date to which the proceedings were adjourned.
+
+The model preserves the statutory discretion: the court is not compelled to consider the question or to issue an interim order. The s 5B(5)(a) pathway does not import the separate s 5B(5)(b) evidentiary consequence as a mandatory condition.
+
+Six executable examples cover the permitted consideration event, the no-consideration branch, wrong date, missing affidavit, missing s 5B(1)(b) information and substituted respondent.
+
+## B1–B2 attachment
+
+The three nested nodes `DVA:s-5b:L1129:5`, `DVA:s-5b:L1130:a` and `DVA:s-5b:L1136:b` are attached to AR-032, whose coverage is expanded from s 5B(2)–(4) to s 5B(2)–(5). The output relation changes from 461 to 464 attached IDs and from 232 to 229 unattached IDs; 693 total nodes, 19 multiply attached IDs and zero unknown IDs remain unchanged.
+
+**Acceptance:** exact-head full CI pending. This increment does not close the wider s 5B source/version audit, s 5B(12) host-definition consumer links, Stage 1 or independent legal review.

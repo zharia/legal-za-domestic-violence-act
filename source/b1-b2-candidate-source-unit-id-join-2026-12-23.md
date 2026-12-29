@@ -58,7 +58,7 @@ The join is intentionally limited to the anchor syntax recorded in the current B
 | AR-029 | s 5A(1) | `DVA:s-5a:L1016:1` | 1 |
 | AR-030 | s 5A(2)-(3); s 17(2) | `DVA:s-5a:L1021:2`; `DVA:s-5a:L1022:a`; `DVA:s-5a:L1025:b`; `DVA:s-5a:L1027:i`; `DVA:s-5a:L1030:ii`; `DVA:s-5a:L1033:3`; `DVA:s-5a:L1036:a`; `DVA:s-5a:L1038:b`; `DVA:s-5a:L1041:c`; `DVA:s-5a:L1043:d`; `DVA:s-17:L1908:2` | 11 |
 | AR-031 | s 5B(1) | `DVA:s-5b:L1049:1`; `DVA:s-5b:L1053:a`; `DVA:s-5b:L1056:b`; `DVA:s-5b:L1060:i`; `DVA:s-5b:L1063:ii`; `DVA:s-5b:L1066:iii`; `DVA:s-5b:L1070:iv`; `DVA:s-5b:L1075:v`; `DVA:s-5b:L1080:vi`; `DVA:s-5b:L1083:aa`; `DVA:s-5b:L1086:bb` | 11 |
-| AR-032 | s 5B(2)-(4) | `DVA:s-5b:L1089:2`; `DVA:s-5b:L1094:3`; `DVA:s-5b:L1095:a`; `DVA:s-5b:L1099:b`; `DVA:s-5b:L1102:i`; `DVA:s-5b:L1106:ii`; `DVA:s-5b:L1108:aa`; `DVA:s-5b:L1111:bb`; `DVA:s-5b:L1114:cc`; `DVA:s-5b:L1117:4`; `DVA:s-5b:L1119:a`; `DVA:s-5b:L1121:b`; `DVA:s-5b:L1124:c`; `DVA:s-5b:L1126:d` | 14 |
+| AR-032 | s 5B(2)–(5) | `DVA:s-5b:L1089:2`; `DVA:s-5b:L1094:3`; `DVA:s-5b:L1095:a`; `DVA:s-5b:L1099:b`; `DVA:s-5b:L1102:i`; `DVA:s-5b:L1106:ii`; `DVA:s-5b:L1108:aa`; `DVA:s-5b:L1111:bb`; `DVA:s-5b:L1114:cc`; `DVA:s-5b:L1117:4`; `DVA:s-5b:L1119:a`; `DVA:s-5b:L1121:b`; `DVA:s-5b:L1124:c`; `DVA:s-5b:L1126:d`; `DVA:s-5b:L1129:5`; `DVA:s-5b:L1130:a`; `DVA:s-5b:L1136:b` | 17 |
 | AR-033 | s 5B(6) | `DVA:s-5b:L1139:6`; `DVA:s-5b:L1140:a`; `DVA:s-5b:L1146:b`; `DVA:s-5b:L1152:c`; `DVA:s-5b:L1158:d` | 5 |
 | AR-034 | s 5B(7) | `DVA:s-5b:L1162:7`; `DVA:s-5b:L1166:a`; `DVA:s-5b:L1168:b`; `DVA:s-5b:L1170:c` | 4 |
 | AR-035 | s 5B(8) | `DVA:s-5b:L1172:8`; `DVA:s-5b:L1174:a`; `DVA:s-5b:L1178:b`; `DVA:s-5b:L1181:i`; `DVA:s-5b:L1183:ii`; `DVA:s-5b:L1185:iii`; `DVA:s-5b:L1187:iv`; `DVA:s-5b:L1190:c`; `DVA:s-5b:L1194:d` | 9 |
