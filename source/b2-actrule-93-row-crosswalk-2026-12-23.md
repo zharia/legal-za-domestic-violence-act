@@ -214,9 +214,9 @@ The descriptor column is copied from the exact `wholeActRules` row; the last quo
 
 ## 4. B1 source-unit ID join — canonical path mapping accepted; semantic assessment outstanding
 
-The candidate join expands the 93 current ActRule anchors into **458 distinct B1 source-unit IDs**. All 93 AR entries have at least one candidate ID; 19 IDs are shared across more than one AR entry. The join's 676-row historical input membership is reconstructed in `source/b1-b2-676-row-generator-input-manifest-2026-12-29.md`; the current output relation is regenerated in `source/b1-b2-row-level-attachment-manifest-2026-12-29.md`. The output manifest maps all 693 current nested-register nodes to canonical IDs and AR attachments, with 458 attached, 235 unattached, 19 multiply attached and zero unknown IDs.
+The candidate join expands the 93 current ActRule anchors into **460 distinct B1 source-unit IDs**. All 93 AR entries have at least one candidate ID; 19 IDs are shared across more than one AR entry. The join's 676-row historical input membership is reconstructed in `source/b1-b2-676-row-generator-input-manifest-2026-12-29.md`; the current output relation is regenerated in `source/b1-b2-row-level-attachment-manifest-2026-12-29.md`. The output manifest maps all 693 current nested-register nodes to canonical IDs and AR attachments, with 460 attached, 233 unattached, 19 multiply attached and zero unknown IDs.
 
-All 720 B1 locator rows now have accepted source paths and unique canonical statutory IDs. The join's component-level anchors for s 14 and s 16 are confirmed as component-heading IDs; they do not establish sentence-level semantic coverage of the separately registered operative units. The 235 unattached nodes are not automatically omissions: they include definition parents, component headings and source units outside the 93 AR anchor granularity, but each requires a legal-effect/coverage disposition.
+All 720 B1 locator rows now have accepted source paths and unique canonical statutory IDs. The join now attaches both the component-heading and the separately registered operative sentence for s 14 (AR-071) and s 16 (AR-074). The previous component-only gap is closed at the B1–B2 attachment level. The 233 unattached nodes are not automatically omissions: they include definition parents, component headings and source units outside the 93 AR anchor granularity, but each requires a legal-effect/coverage disposition.
 
 The next B2 pass must:
 1. compare each attached source unit's legal-effect class with its Lean predicate, including actors, triggers, thresholds, exceptions, discretion, deadlines and consequences;
@@ -269,7 +269,7 @@ AR-001–AR-093 now all have candidate declaration/proof mappings. AR-004 and AR
 
 ### B1/B2 candidate source-unit ID join — 23 December 2026
 
-Generated `source/b1-b2-candidate-source-unit-id-join-2026-12-23.md`. All 93 ActRule anchors now have at least one candidate B1 source-unit ID; 458 distinct IDs are linked, with 19 IDs shared by multiple AR entries. The mapping is deliberately marked as a candidate join: source IDs remain snapshot locators, nested hierarchy and Gazette authority still require validation, and no semantic closure is inferred. Section 1 definition parents and unnumbered Preamble/Schedule units remain separate A5/B1 work.
+Generated `source/b1-b2-candidate-source-unit-id-join-2026-12-23.md`. All 93 ActRule anchors now have at least one candidate B1 source-unit ID; 460 distinct IDs are linked, with 19 IDs shared by multiple AR entries. The mapping is deliberately marked as a candidate join: source IDs remain snapshot locators, nested hierarchy and Gazette authority still require validation, and no semantic closure is inferred. Section 1 definition parents and unnumbered Preamble/Schedule units remain separate A5/B1 work.
 
 
 ## AR-091 / Schedule SCA s 47(1) semantic refinement — 24 December 2026
