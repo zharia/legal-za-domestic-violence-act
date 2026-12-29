@@ -11492,3 +11492,8 @@ The source-use inventory finds no operative textual use of “sexual harassment�
 ### A5 domestic-relationship route consumer audit — verification pending
 
 Reviewed the six statutory relationship alternatives and added positive/negative route regressions for cohabitation, family relationship and engagement/dating/customary/intimate relationship, complementing the existing marriage, parent-child and close-relationship tests. The common relationship predicate is consumed by complainant/respondent qualification, elder abuse, third-party attribution and downstream s 4/s 5/s 6 evidence links. U-083 remains open: the close-relationship phrase “with regard to” still requires legal review; the model does not convert all five criteria into cumulative evidence gates. Source: `source/dva-section1-domestic-relationship-route-consumer-audit-2026-12-29.md`. Code commit `2417655e87c5106047cd85e883b10a42e9ae3ca9`; exact-head CI pending.
+
+
+### A5 domestic-relationship route regressions — accepted; U-083 remains open
+
+Exact-head full CI [52435092410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435092410) passed at `2417655e87c5106047cd85e883b10a42e9ae3ca9`. Positive/negative regressions for cohabitation, family relationship and engagement/dating/customary/intimate routes are accepted, complementing marriage, parent-child and close-relationship coverage. U-083 remains a reserved legal interpretation issue concerning “with regard to” and the five close-relationship criteria; it is not closed by the test pass.
