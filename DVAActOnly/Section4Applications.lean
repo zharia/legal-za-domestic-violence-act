@@ -728,7 +728,7 @@ theorem dva_s4_2_complainant_information_recipient_uses_DVA_definition
       injection (hActual.symm.trans hEvidence)
     subst evidence
     exact ⟨hQualifies,hIdentity,hPrimary⟩
-  · obtain ⟨actualEvidence,hActual,_,_,_⟩ := hApplicant
+  · obtain ⟨actualEvidence,hActual,_,_,_,_⟩ := hApplicant
     have : DVASection4ClerkInformationRecipientEvidence.subsection3Applicant actualEvidence =
         DVASection4ClerkInformationRecipientEvidence.complainant evidence :=
       hActual.symm.trans hEvidence
@@ -751,11 +751,11 @@ theorem dva_s4_2_recipient_link_binds_primary_respondent_relationship
       · cases (hApplicantRoute.symm.trans hActual)
     subst evidence
     exact hPrimary
-  · obtain ⟨actualEvidence,_,_,_,hPerson,hPrimary⟩ := hApplicant
+  · obtain ⟨actualEvidence,hActual,_,_,_,hPrimary⟩ := hApplicant
     have hSame : actualEvidence = evidence := by
       rcases hRecipient with hDirect | hApplicantRoute
-      · cases (hDirect.symm.trans hApplicant.1)
-      · injection (hApplicant.1.symm.trans hApplicantRoute)
+      · cases (hDirect.symm.trans hActual)
+      · injection (hActual.symm.trans hApplicantRoute)
     subst evidence
     exact hPrimary
 
@@ -767,12 +767,12 @@ theorem dva_s4_2_subsection3_applicant_branch_does_not_impose_complainant_status
       .subsection3Applicant evidence) :
     f.informationFacts.recipientRole = .subsection3Applicant := by
   rcases h.2 with hComplainant | hSubsection3Applicant
-  · obtain ⟨actualEvidence,hEvidence,_,_,_⟩ := hComplainant
+  · obtain ⟨actualEvidence,hEvidence,_,_,_,_⟩ := hComplainant
     have : DVASection4ClerkInformationRecipientEvidence.complainant actualEvidence =
         DVASection4ClerkInformationRecipientEvidence.subsection3Applicant evidence :=
       hEvidence.symm.trans hApplicant
     cases this
-  · obtain ⟨actualEvidence,hEvidence,hRole,_,_⟩ := hSubsection3Applicant
+  · obtain ⟨actualEvidence,hEvidence,hRole,_,_,_⟩ := hSubsection3Applicant
     have hSame : actualEvidence = evidence := by
       injection (hEvidence.symm.trans hApplicant)
     subst evidence
