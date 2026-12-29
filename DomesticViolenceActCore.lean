@@ -2208,7 +2208,7 @@ theorem act_only_core_s18a_submission_precedes_effect_and_provides_discipline
       (∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
         f.disciplinaryStepsAdequateForClerk clerkFacts) :=
   dva_s18a_submission_must_precede_effect_and_include_disciplinary_provision
-    f h hCommencement hEvent
+    f h hEvent
 
 theorem act_only_core_s18a_discipline_covers_defined_clerk_class
     (f : DVASection18ADirectiveEventFacts)
@@ -2218,7 +2218,7 @@ theorem act_only_core_s18a_discipline_covers_defined_clerk_class
       ∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
       f.disciplinaryStepsAdequateForClerk clerkFacts :=
   dva_s18a_disciplinary_steps_cover_every_DVA_defined_clerk
-    f h hCommencement hEvent
+    f h hEvent
 
 
 theorem act_only_core_s19_regulation_requires_DVA_minister
