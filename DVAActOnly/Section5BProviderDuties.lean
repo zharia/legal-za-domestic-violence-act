@@ -148,6 +148,10 @@ after the provider furnishes information to the court, with the information,
 direction reference number and issuing court address. -/
 structure DVASection5BRespondentNotificationFacts where
   informationFurnishedToCourt : Prop
+  /-- Identity of the information furnished to the court. -/
+  informationFurnishedIdentity : Nat
+  /-- Identity of the information actually supplied to the respondent. -/
+  informationProvidedIdentity : Nat
   informationFurnishedToCourtAtHour : Nat
   respondentNotifiedAtHour : Option Nat
   respondentIdentity : Nat
@@ -179,6 +183,7 @@ def DVASection5BRespondentNotificationDutySatisfied
       notifiedAt ≤ f.informationFurnishedToCourtAtHour + 48) ∧
     f.electronicCommunicationUsed ∧
     f.informationProvidedToRespondent ∧
+    f.informationProvidedIdentity = f.informationFurnishedIdentity ∧
     f.directionReferenceNumberIncluded ∧
     f.issuingCourtAddressIncluded ∧
     DVASection5BRespondentNotificationElectronicCommunicationQualifies f ∧
@@ -213,6 +218,19 @@ theorem dva_s5b_notification_compliance_requires_electronic_notice_and_details
       f.directionReferenceNumberIncluded ∧
       f.issuingCourtAddressIncluded :=
   ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1⟩
+
+theorem dva_s5b_notification_requires_same_information_identity
+    (f : DVASection5BRespondentNotificationFacts)
+    (h : DVASection5BRespondentNotificationDutySatisfied f) :
+    f.informationProvidedIdentity = f.informationFurnishedIdentity :=
+  h.2.2.2.2.2.2.2.1
+
+theorem dva_s5b_notification_rejects_different_information_identity
+    (f : DVASection5BRespondentNotificationFacts)
+    (hMismatch : f.informationProvidedIdentity ≠ f.informationFurnishedIdentity) :
+    ¬ DVASection5BRespondentNotificationDutySatisfied f := by
+  intro h
+  exact hMismatch (dva_s5b_notification_requires_same_information_identity f h)
 
 theorem dva_s5b_notification_compliance_requires_typed_electronic_communication
     (f : DVASection5BRespondentNotificationFacts)
