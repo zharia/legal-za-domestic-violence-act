@@ -51,12 +51,16 @@ theorem dva_s5b_response_failure_requires_service
 theorem dva_s5b_response_failure_requires_uncancelled_direction
     (f : DVASection5BResponseFacts)
     (h : DVASection5BInformationResponseFailure f) :
-    ¬ f.directionCancelled := h.2.1
+    ¬ f.directionCancelled := by
+  rcases h with ⟨_, hNotCancelled, _⟩
+  exact hNotCancelled
 
 theorem dva_s5b_response_failure_requires_missing_or_late_information
     (f : DVASection5BResponseFacts)
     (h : DVASection5BInformationResponseFailure f) :
-    ¬ DVASection5BResponseDeadlineSatisfied f := h.2.2
+    ¬ DVASection5BResponseDeadlineSatisfied f := by
+  rcases h with ⟨_, _, hDeadline⟩
+  exact hDeadline
 
 theorem dva_s5b_response_deadline_is_five_ordinary_court_days_without_extension
     (f : DVASection5BResponseFacts)
@@ -734,6 +738,7 @@ theorem dva_s5b_cancelled_direction_is_not_provider_response_failure
     (hCancelled : f.directionCancelled) :
     ¬ DVASection5BInformationResponseFailure f := by
   intro hFailure
-  exact hFailure.2.1 hCancelled
+  rcases hFailure with ⟨_, hNotCancelled, _⟩
+  exact hNotCancelled hCancelled
 
 end DomesticViolenceAct
