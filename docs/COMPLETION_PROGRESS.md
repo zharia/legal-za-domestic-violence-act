@@ -11472,3 +11472,8 @@ Added the acting-sheriff positive alternative in ss 5/6 and s 13. The full build
 ### A5 peace-officer court identity and s 13 downstream propagation
 
 The s 5/s 6 peace-officer route now binds the identifying court to the same court directing service; a different-court negative regression is included. The DVA sheriff predicate supports both appointed and acting sheriffs, with positive tests for both routes. Section 13's residence/shared-residence consumers now carry the same DVA service-actor evidence fields. The s 6 service citation is s 6(5)(a)–(b). Code commits `0baf58e3c2d502d7ea86e4ab5385adc3bd940f03`, `accb4c04d14a8131e23987e12db75fb996decb8f`, `557cef1764b59d9cc3b2e10ef9f0a769aafe0491`; exact-head CI pending.
+
+
+### A5 sheriff and peace-officer definition consumers — accepted
+
+Exact-head full CI [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685) passed at code head `557cef1764b59d9cc3b2e10ef9f0a769aafe0491`. Sections 5(3)(a) and 6(5)(a)–(b) now require same-actor sheriff or peace-officer qualification; the peace officer must be identified by the same court directing service. Both appointed and acting sheriff alternatives are tested. Section 13(1)(a)–(b), including shared-residence and residence-definition consumers, requires same-actor DVA sheriff/peace-officer qualification without adding a court-identification condition. The A5 rows 37 and 47 and section 1 coverage matrix are updated. External Sheriffs Act and CPA qualification tests remain opaque. A5 remains open.
