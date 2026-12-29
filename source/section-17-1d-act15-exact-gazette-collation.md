@@ -1,3 +1,5 @@
+> **Binding scope correction — 29 December 2026:** Act 15 of 2023 s 19 is a permitted amendment to DVA s 17(1)(d), and its exact amendment text remains in scope. The Gazette publication date (3 April 2024) is not a commencement date. Act 15 s 35(2) does not state a commencement date for s 19; the effective date is unresolved under the DVA scope mandate. The text-version change is formalised without a date selector in `DVAActOnly/Offences.lean`. See `source/dva-provision-version-interval-register.md`.
+
 # DVA section 17(1)(d) — Act 15 of 2023 exact Gazette collation
 
 **Review date:** 23 December 2026  
@@ -25,11 +27,11 @@ The source image confirms the amendment markup and punctuation, including the te
 
 | Version | Paragraph (1)(d) document route | Effective interval |
 |---|---|---|
-| Original DVA s 17 | Original paragraph, as enacted in Act 116/1998 | 15 Dec 1999 to 13 Apr 2023 |
-| Act 14/2021 s 22 replacement | Affidavit referred to in s 8(4)(a) | 14 Apr 2023 to 2 Apr 2024 |
-| Act 15/2023 s 19 replacement | Affidavit referred to in s 8(4)(a), or declaration relating to any application contemplated in the Act | From 3 Apr 2024 |
+| Original DVA s 17 | Original paragraph, as enacted in Act 116/1998 | commencement interval unresolved under permitted text |
+| Act 14/2021 s 22 replacement | Affidavit referred to in s 8(4)(a) | commencement interval unresolved under permitted text |
+| Act 15/2023 s 19 replacement | Affidavit referred to in s 8(4)(a), or declaration relating to any application contemplated in the Act | commencement date not specified by permitted text |
 
-The new declaration route is prospective from 3 April 2024. It must not be backdated into the Act 14 version. This note does not resolve case-specific temporal or constitutional questions concerning conduct spanning commencement.
+The new declaration route is a distinct later text version created by Act 15/2023 s 19. Its commencement date is not specified by permitted text; no prospective date or retroactivity boundary is inferred. This note does not resolve case-specific temporal or constitutional questions concerning conduct spanning commencement.
 
 ## Current working-text comparison
 
@@ -37,7 +39,7 @@ The current transcription in `source/domestic-violence-act-116-of-1998.md`, s 17
 
 > (d) in an affidavit referred to in section 8(4)(a), or in a declaration relating to any application contemplated in this Act, wilfully makes a false statement in a material respect,
 
-It matches the Act 15 enacted replacement, including the disjunctive document routes, the preserved wilfulness and material-respect requirements, and the terminal comma. The existing amendment annotation correctly identifies substitution by s 19 of Act 15 of 2023 with effect from 3 April 2024. No transcription correction was required.
+It matches the Act 15 enacted replacement, including the disjunctive document routes, the preserved wilfulness and material-respect requirements, and the terminal comma. The amendment annotation correctly identifies substitution by s 19 of Act 15 of 2023. Its effective date is unresolved under the permitted source boundary. No transcription correction was required.
 
 ## Model boundary
 
@@ -45,7 +47,7 @@ The existing Lean offence model already represents the affidavit and declaration
 
 ## A1 disposition
 
-Closed for the exact Gazette clause, image inspection, paragraph-level amendment operation, commencement boundary and current transcription comparison for s 17(1)(d). Not closed for original s 17 full historical redline, the rest of Act 15/2023, the Act-wide retained-text redline, complete discrepancy disposition or independent legal review.
+Closed for the exact Gazette clause, image inspection, paragraph-level amendment operation and current transcription comparison for s 17(1)(d). Commencement remains unresolved. Not closed for original s 17 full historical redline, the rest of Act 15/2023, the Act-wide retained-text redline, complete discrepancy disposition or independent legal review.
 
 ## Evidence
 
