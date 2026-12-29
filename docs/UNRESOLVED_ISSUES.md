@@ -1281,18 +1281,15 @@ The first identity-linked implementation used proposition-level list membership 
 - Combined code head `31970306031d3bcffc6f8839b4a9d4382f65623f` remains unaccepted pending full CI run 51770442140.
 
 
-## U-095 — Section 10 transitional version selection for pending applications
+## U-095 — OUT OF SCOPE / QUARANTINED — legacy section 10 commencement-version selector
 
-**Severity:** High  
-**Category:** B2 temporal semantics / transitional-law interpretation  
-**Anchors:** DVA s 10(1)(b) and s 10(2), as substituted by Act 14 of 2021 s 16; commencement 14 April 2023 under Proclamation R.117 of 2023.
+**Disposition:** removed from the active DVA completion denominator under `docs/DVA_SCOPE_MANDATE.md`.
 
-**Prior semantic defect:** the versioned opposition and merits predicates used a field named conductDate to select the pre-/post-commencement rule. That made the procedural version depend on the date of the underlying domestic-violence conduct.
+The historical versioned opposition/merits predicates reside in `DomesticViolence/ProceedingsAndCosts.lean`, outside the active DVA-only core. They select between text versions using a date derived from Proclamation R.117, a non-amending commencement instrument excluded by the binding mandate. The legacy module is not imported by `DomesticViolenceActCore.lean`; its source notes are now explicitly labelled historical/out-of-scope.
 
-**Bounded correction:** both predicates now use applicationDate, the date of the s 10 variation/set-aside application. The field rename and regression update passed exact-head full CI [51773324420](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51773324420) for code head 75efba06e1fe647800b14bf6725e143d952c71d6, including full Lean build and executable model inventory. Source notes: source/section-10-versioned-formalisation-2026-12-23.md and source/section-10-1b-opposition-notice-destinations-2026-12-23.md.
+The active representation is `DVAActOnly/Section10Variation.lean`. It models the amended s 10(1)–(2) application, opposition and court-decision requirements and retained s 10(3) notice duty without assigning a proclamation-derived effective date. The effective interval for the former and substituted s 10(1)–(2) text remains unresolved within the permitted corpus.
 
-**Remaining legal question:** the source record does not yet settle the transition for an application already pending on 14 April 2023, particularly where the opposing party takes the s 10(1)(b) step after commencement in an application filed before commencement. The current model uses applicationDate as its version selector, but does not claim that this resolves every pending-proceeding case. Obtain authoritative transitional analysis and independent South African legal review before closing U-095. Do not revert to underlying conduct date or silently apply a single version to all straddling proceedings.
-
+The historical `applicationDate` correction and its prior CI result are retained only as provenance for quarantined legacy work; they do not establish a permitted commencement date or close any active DVA proposition. No external transitional-law analysis is imported. This item is excluded from active completion accounting.
 
 ## U-096 — Section 18(1) trailing authorisation proviso scope
 
