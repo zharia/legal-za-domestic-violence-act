@@ -1,0 +1,36 @@
+# A5 / Stage 1 — section 12 complainant territorial-connection link
+
+**Date:** 29 December 2026  
+**Scope:** DVA Act 116/1998 s 1(1) definition of “complainant”; s 12(1)(a) as substituted by Act 14/2021 s 18; permitted DVA source corpus only.  
+**Status:** implemented; exact-head CI pending.
+
+## Source proposition
+
+Section 12(1)(a) identifies the complainant's permanent or temporary residence, place of study, place of business or place of employment within the court area as alternative territorial connections. The defined term “complainant” is the DVA s 1(1) class. The selected geographic connection must belong to the same person who qualifies as the complainant; a free-standing label or a location attributed to another person is insufficient.
+
+The s 12(1)(b) respondent connections and s 12(1)(c) cause-of-action connection are separate statutory alternatives. This bridge does not impose complainant qualification on those other routes. It formalises only the five complainant-based connections.
+
+## Active Lean implementation
+
+- Module: `DVAActOnly/Section12ComplainantLink.lean`
+- Integrated by: `DomesticViolenceActCore.lean`
+- Existing territorial basis/version logic: `DVAActOnly/Section12Jurisdiction.lean`
+- DVA complainant predicate and identity projection: `DVAActOnly/Complainant.lean`
+
+The new typed `DVASection12ComplainantConnectionFacts` binds:
+1. the DVA-defined complainant evidence;
+2. the complainant identity;
+3. one of the five complainant territorial-connection alternatives;
+4. the selected original/substituted text-version permission;
+5. the same selected connection's match to the court area; and
+6. the DVA-defined court qualification.
+
+The proof surface includes projections for the DVA complainant qualification, same-person identity and matching court-area connection. Regressions include a valid temporary-residence route, a mismatched complainant identity, and a connection that does not match the court area. No excluded commencement date is inferred; the existing explicit text-version parameter remains.
+
+## Scope limits
+
+This bridge does not formalise external court-area boundaries, external residence/employment/study evidence law, or the respondent/cause-of-action alternatives. It does not determine whether the substituted s 12 text was in force on a particular date; the effective interval remains unresolved under the permitted source boundary.
+
+## Acceptance
+
+The code is not accepted until exact-head full CI passes, including Lake build and executable model inventory. This increment closes only the s 12(1)(a) complainant-definition link; the remaining s 12 nested-unit and respondent consumer review remains open.
