@@ -24,8 +24,8 @@ The module is imported by `DomesticViolenceActCore.lean`. Core projections expos
 
 ## Regression coverage
 
-- s 2A: valid social-worker recipient; reject a recipient route that does not match the report procedure.
-- s 2B: valid SAPS-institution initial report with a distinct SAPS-member prescribed-submission recipient;
+- s 2A: valid social-worker and SAPS-member recipient alternatives; reject a recipient route that does not match the report procedure.
+- s 2B: valid social-worker and SAPS-institution initial-recipient alternatives, each with a distinct SAPS-member or social-worker prescribed-submission recipient;
 - s 2B: valid SAPS-institution initial report with a distinct social-worker prescribed-submission recipient;
 - s 2B: reject a purported SAPS member whose DVA qualification input is false.
 
