@@ -1,5 +1,10 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (protection-order A5 closure)
+
+**Accepted:** protection-order definition and all identified Act-only consumers. The context-sensitive definition is linked to s 8(1) general-context warrant authorisation and s 6(5) final-order service; same-order identity continues through the s 6(5)–(7) service, forwarding, repository capture and final-order-effect lifecycle. Exact-head full CI [52419132602](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52419132602) passed all stages, including executable inventory, at `bb1d7a0844f1e7ccbe585b4c08e4158ee7e6bab1`. Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`.
+
+
 ## Continuation update — 29 December 2026 (protection-order downstream propagation)
 
 Run [52418902471](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52418902471) passed the Lean build for the first two proof repairs, then executable inventory found missing propagation in s 6 capture/effect lifecycle and s 8 breach-response fixtures. The s 6 fixture now carries a same-identity final-order link in s 6 context; the s 8 fixture carries the same final-order definition facts in general context. Relevant simp lists unfold the Act-only predicate. Commits: `9329079fa29d985884863433f791aeca564425af`, `bb1d7a0844f1e7ccbe585b4c08e4158ee7e6bab1`. No statutory condition was relaxed. Exact-head full CI pending; protection-order increment remains unaccepted.
