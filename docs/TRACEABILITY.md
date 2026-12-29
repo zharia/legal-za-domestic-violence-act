@@ -3813,3 +3813,8 @@ Source: source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md.
 
 
 **Spiritual abuse:** s 1(1) spiritual-abuse route audit and s 5(2) consumer regression. The three alternative routes and their conjunctive conditions are preserved; actor identity is bound to the respondent. The section 1 umbrella is the direct typed consumer. Exact-head full CI [52413345269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413345269) running at 73ccb963c2a05ca074384a27d3604e303f4ff181. Source: source/dva-section1-spiritual-abuse-operative-consumer-2026-12-29.md.
+
+
+## A5 — sexual abuse operative consumer (29 December 2026)
+
+Source-first audit confirms four alternative effects: abuse, humiliation, degradation or other violation of the complainant's sexual integrity. The DVA's express independence from external sexual-offence classification is preserved; the external offence field is not a qualification gate. The section 1 umbrella preserves the same complainant identity. Generic consumers are s 1 complainant/respondent qualification, s 4 application qualification and ss 5–6 order evidence. Added positive s 5(2) and negative complainant-mismatch regressions. Exact-head full CI [52413037723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413037723) passed at code head 7a87b41c451bd46ed56dafbe9c879ed34a9b77f6. Accepted. Source: source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md.
