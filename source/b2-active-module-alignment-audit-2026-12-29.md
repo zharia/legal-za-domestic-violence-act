@@ -25,9 +25,9 @@
 | AR-002 | s 2A(1) | `DVAActOnly.Section2AMinisterDesignationLink`, `DVAActOnly.Section2AFunctionaryReporting`, `DVAActOnly.ReportingProtection` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-003 | s 2A(2) | `DVAActOnly.Section2AMinisterDesignationLink`, `DVAActOnly.Section2AFunctionaryReporting`, `DVAActOnly.ReportingProtection` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-004 | s 2A(3) | `DVAActOnly.Section2AMinisterDesignationLink`, `DVAActOnly.Section2AFunctionaryReporting`, `DVAActOnly.ReportingProtection` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
-| AR-005 | s 2B(1)-(2) | `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-005 | s 2B(1)-(2) | `DVAActOnly.Reporting` (transitive), `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-006 | s 2B(3) | `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
-| AR-007 | s 2B(4); s 17(4) | `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-007 | s 2B(4); s 17(4) | `DVAActOnly.Reporting` (transitive), `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-008 | s 3(1) | `DVAActOnly.Section3ArrestAssistance` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-009 | s 3(2) | `DVAActOnly.Section3ArrestAssistance` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-010 | s 3(3)(a)–(c) | `DVAActOnly.Section3ArrestAssistance` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
