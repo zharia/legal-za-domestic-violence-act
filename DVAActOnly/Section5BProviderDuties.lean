@@ -310,7 +310,7 @@ theorem dva_s5b_notification_channel_carries_the_provided_information
     (f : DVASection5BRespondentNotificationFacts)
     (h : DVASection5BRespondentNotificationDutySatisfied f) :
     f.electronicCommunicationInformationIdentity = f.informationProvidedIdentity :=
-  h.2.2.2.2.2.2.2.2.2.2.2
+  h.2.2.2.2.2.2.2.2.2.2
 
 theorem dva_s5b_notification_rejects_channel_with_different_information
     (f : DVASection5BRespondentNotificationFacts)
