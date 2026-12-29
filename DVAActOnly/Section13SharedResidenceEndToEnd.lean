@@ -38,6 +38,8 @@ def DVASection13SharedResidenceEndToEndCompliant
   f.affectedRecipientFacts.serviceFacts.serviceActorFacts.route =
     f.sharedResidenceFacts.serviceFacts.serviceActorFacts.route ∧
   f.affectedRecipientFacts.serviceFacts.serviceLocation = .residence ∧
+  f.affectedRecipientFacts.serviceFacts.documentIdentity =
+    f.sharedResidenceFacts.serviceFacts.documentIdentity ∧
   f.affectedRecipientFacts.serviceFacts.personAffectedIdentity =
     DVASection13SharedResidenceExpectedRecipient
       f.sharedResidenceFacts.serviceFacts ∧
