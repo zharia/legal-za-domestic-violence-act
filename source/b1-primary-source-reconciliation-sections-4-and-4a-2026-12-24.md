@@ -23,7 +23,7 @@ The B1 register records the parent-child structure for all 21 labelled units in 
 - **s 4(6):** supporting affidavits may accompany the application; this is permissive.
 - **s 4(7):** paragraphs (a) and (b) are siblings. Paragraph (a) requires the clerk to capture applications, supporting affidavits and prescribed information in the repository. Paragraph (b) requires immediate submission to the court of the application lodged under s 4(1)(b)(i) and supporting affidavits.
 
-The repository capture duties in s 4(7)(a) are part of the commenced section 4 text. Their technical implementation must nevertheless be read alongside the separate commencement and operational status of s 6A; this source note does not treat an uncommenced repository-establishment provision as if it had commenced.
+The repository capture duties in s 4(7)(a) are part of the enacted section 4 text. Their effective commencement date is not established by permitted text because Act 14/2021 s 28(1) requires a proclamation. Their technical implementation must be read alongside s 6A, whose commencement and operational status this project does not assert.
 
 ## 3. Section 4A hierarchy and legal-effect disposition
 
