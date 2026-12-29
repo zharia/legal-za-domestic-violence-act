@@ -20,7 +20,7 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 
 - Whole-provision heading rows: 35.
 - Parenthesised locator candidates in the first extraction: 589.
-- Additional manually registered source units: 40 (38 previously registered front-matter/unnumbered units, one s 1 definition parent and the s 2 unnumbered opening trigger).
+- Additional manually registered source units: 58 (the initial 40 additions plus 18 subsequent source-unit additions/reconciliations).
 - Total current ledger rows: 682 (the original 624-row extraction plus manually registered and subsequently reconciled source units). The earlier 664 total was stale; the 29 December 2026 audit counted 682 distinct `DVA:` candidate IDs and reconciled the component totals in `source/whole-act-nested-unit-audit-2026-12-29.md`.
 
 | Act component | Rows (component heading + labelled and manually added unnumbered units) |
