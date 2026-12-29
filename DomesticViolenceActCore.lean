@@ -1190,6 +1190,14 @@ theorem act_only_core_s4_4_child_application_uses_DVA_child_definition
   ⟨dva_s4_4_child_application_requires_under_18 f h,
    dva_s4_4_child_or_person_on_behalf_may_apply f h⟩
 
+theorem act_only_core_s4_4_non_child_applicant_acts_on_childs_behalf
+    (f : DVASection4ChildIndependentApplicationFacts)
+    (h : DVASection4ChildIndependentApplicationPermitted f)
+    (hRoute : f.applicantRoute = .personApplyingOnBehalfOfChild) :
+    f.applicantActsOnBehalfOfChild :=
+  dva_s4_4_representative_route_requires_application_on_behalf_of_child
+    f h hRoute
+
 theorem act_only_core_s4_4_child_application_route_inventory :
     dvaSection4ChildApplicationApplicantRoutes.length = 2 :=
   dva_s4_4_has_two_child_application_routes
