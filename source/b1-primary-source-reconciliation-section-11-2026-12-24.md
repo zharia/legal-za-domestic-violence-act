@@ -5,18 +5,18 @@
 **Provision:** Domestic Violence Act 116 of 1998, section 11  
 **Original source:** GG 19537, 2 December 1998, printed p. 16  
 **Amendment:** Domestic Violence Amendment Act 14 of 2021, s 17, GG 45824, printed p. 52  
-**Commencement:** 14 April 2023 under Proclamation R.117 of 2023, GG 48419  
+**Commencement:** not established by permitted Act text; Act 14/2021 s 28(1) requires a proclamation, which is excluded by the binding source mandate.  
 **Existing collations:** `section-11-exact-gazette-collation.md`; `sections-10-to-14-retained-text-collation.md`  
 **Status:** B1 hierarchy and version-operation reconciliation complete for the current labelled units and the separately recorded unnumbered proviso. B2 semantic closure and independent legal review are not claimed.
 
 ## 1. Governing source and version boundary
 
-The original Act's section 11 appears at printed p. 16 of GG 19537. The retained-text collation records s 11(1) as unchanged against that original provision. Act 14/2021 s 17 substitutes s 11(2) only; it does not amend s 11(1). The replacement s 11(2) commenced on 14 April 2023 under Proclamation R.117/2023.
+The original Act's section 11 appears at printed p. 16 of GG 19537. The retained-text collation records s 11(1) as unchanged against that original provision. Act 14/2021 s 17 substitutes s 11(2) only; it does not amend s 11(1). Act 14/2021 s 28(1) makes commencement of substituted s 11(2) proclamation-dependent; the date is not established by permitted text.
 
 Accordingly:
 - s 11(1) is the original enacted text, operative from 15 December 1999 and retained through the bounded five-Act amendment corpus;
 - original s 11(2) applies through 13 April 2023; and
-- substituted s 11(2) applies from 14 April 2023.
+- substituted s 11(2) is a distinct text version; its effective interval is not established by permitted text.
 
 The original Act's page-image inspection is recorded in `a1-gazette-page-image-coverage-register.md` and `original-act-gazette-reconciliation.md`. The Act 14/2021 printed p. 52 inspection is recorded in the same page-image register and the exact s 11(2) collation. This note reuses that evidence; it does not claim a fresh screenshot or a blanket line-by-line comparison.
 
@@ -70,7 +70,7 @@ These are candidate semantic consumers, not proof that all elements are faithful
 ## 5. Acceptance and remaining boundary
 
 - [x] Confirm original s 11(1) is retained and Act 14/2021 s 17 substitutes s 11(2) only.
-- [x] Confirm the original and substituted s 11(2) effective intervals.
+- [x] Confirm the original/substituted text lineage; leave effective intervals unresolved where the permitted Act requires proclamation.
 - [x] Reconcile the s 11(1) parent/child hierarchy, eight nested attendee entries, unnumbered exclusion proviso and sibling non-derogation clause.
 - [x] Classify the s 11(2)(a) prohibition separately from the s 11(2)(b) discretionary direction and its law-report proviso.
 - [x] Link labelled source units to existing Lean anchors without representing the pointers as semantic closure.
@@ -84,5 +84,5 @@ These are candidate semantic consumers, not proof that all elements are faithful
 
 - Original Act 116 of 1998, GG 19537, 2 December 1998, printed p. 16: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Act 14 of 2021, GG 45824, s 17, printed p. 52: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+
 - Original-text and version collation: `sections-10-to-14-retained-text-collation.md`; `section-11-exact-gazette-collation.md`.
