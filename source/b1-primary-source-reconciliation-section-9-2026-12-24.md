@@ -3,7 +3,7 @@
 **Review date:** 24 December 2026  
 **Provision:** Domestic Violence Act 116 of 1998, section 9, *Seizure of weapons*  
 **Amendment:** Domestic Violence Amendment Act 14 of 2021, section 15, GG 45824, printed pp. 50–52  
-**Effective date:** 14 April 2023, under Proclamation R.117 of 2023  
+**Effective date:** not established by permitted Act text; Act 14/2021 s 28(1) requires a proclamation, which is excluded by the binding source mandate.  
 **Source collation:** `source/section-9-exact-gazette-collation.md`  
 **Status:** B1 hierarchy and source-version reconciliation complete for the 19 labelled units and component heading in the current register. A1 and B2 remain open.
 
