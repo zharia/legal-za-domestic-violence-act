@@ -2,7 +2,7 @@
 
 **Date:** 29 December 2026  
 **Source:** Act 14/2021 s 19, GG 45824, printed p. 54, substituting DVA s 13(1)(c).  
-**Status:** implementation committed; exact-head CI pending.
+**Status:** accepted at code head `bb43a7c367c6f57d82e4eea149b21830424fa61c`; exact-head full CI [52552899600](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52552899600) passed the DVA-only import boundary, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The accepted model requires a court order whenever alternative service is effected and binds document, affected person, recipient and ordered alternative.
 
 ## Proposition and model correction
 
