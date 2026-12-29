@@ -779,6 +779,32 @@ theorem act_only_core_s2a_report_recipient_inventory :
     dvaSection2AReportRecipients.length = 2 :=
   dva_s2a_has_two_report_recipient_routes
 
+
+theorem act_only_core_s2a_report_recipient_is_DVA_defined
+    (link : DVASection2AReportRecipientDefinitionLink)
+    (h : DVASection2AReportRecipientDefinitionLinked link)
+    (hTrigger : DVASection2AReportingTrigger link.reportingFacts) :
+    link.recipientFacts.recipient = link.procedureFacts.recipient ∧
+      DVASection2AReportRecipientQualifies link.recipientFacts :=
+  dva_s2a_report_recipient_is_DVA_defined_and_identity_bound link h hTrigger
+
+theorem act_only_core_s2b_initial_recipient_is_DVA_defined
+    (link : DVASection2BRecipientDefinitionLinkFacts)
+    (h : DVASection2BRecipientDefinitionLinked link)
+    (hInitialReport : link.reportFacts.reportMadeToPermittedSection2B1Recipient) :
+    DVASection2BInitialRecipientQualifies link.initialRecipientFacts :=
+  dva_s2b_initial_recipient_uses_DVA_social_worker_or_SAPS_institution
+    link h hInitialReport
+
+theorem act_only_core_s2b_submission_recipient_is_DVA_defined
+    (link : DVASection2BRecipientDefinitionLinkFacts)
+    (h : DVASection2BRecipientDefinitionLinked link)
+    (hSubmission : link.procedureFacts.reportMade) :
+    DVASection2BSubmissionRecipientQualifies link.submissionRecipientFacts :=
+  dva_s2b_submission_recipient_uses_DVA_social_worker_or_SAPS_member
+    link h hSubmission
+
+
 theorem act_only_core_s18b_director_general_inventory :
     dvaSection18BResponsibleDirectorGenerals.length = 5 :=
   dva_s18b_has_five_responsible_director_general_classes
