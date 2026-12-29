@@ -29,3 +29,8 @@ The gateway remains confined to the s 4(1) application route. It does not silent
 ## Verification
 
 Implementation commit: `639c2e1164c9b152b09499938627bad198c13f05`. Exact-head full CI is pending; no acceptance claim is made.
+
+
+## Same lodged application join
+
+Added `DVASection4OutsideHoursApplicationLinked` to join the s 4(5) consideration record to the same identity-bound direct s 4(1)(b) lodgement, same application identity, same destination court and same DVA complainant. A positive urgent-direct-to-court route and negative application-identity and jurisdiction-party substitution regressions are included. Implementation commit: `45c531d42b6963ec06d7f21ea4046b17ade14e6e`. Exact-head CI pending.
