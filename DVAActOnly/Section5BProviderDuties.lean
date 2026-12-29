@@ -40,6 +40,7 @@ def DVASection5BResponseDeadlineSatisfied
 def DVASection5BInformationResponseFailure
     (f : DVASection5BResponseFacts) : Prop :=
   f.directionServedOnProvider ∧
+    ¬ f.directionCancelled ∧
     ¬ DVASection5BResponseDeadlineSatisfied f
 
 theorem dva_s5b_response_failure_requires_service
