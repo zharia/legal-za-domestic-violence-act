@@ -19,4 +19,4 @@ No external property-law, criminal-law or evidence definition is imported. The f
 
 ## Verification
 
-Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`, commit `a8af9d8345c27472bd59f2fe57264d51fa6d1df7`. Exact-head full CI pending; this increment is not yet accepted.
+Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`, commit `a8af9d8345c27472bd59f2fe57264d51fa6d1df7`. Exact-head full CI [52414033278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414033278) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at code head `a8af9d8345c27472bd59f2fe57264d51fa6d1df7`. Accepted.
