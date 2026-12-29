@@ -1,0 +1,24 @@
+# Stage 1 — DVA section 13(1)(c) alternative-service order/execution link
+
+**Date:** 29 December 2026  
+**Source:** Act 14/2021 s 19, GG 45824, printed p. 54, substituting DVA s 13(1)(c).  
+**Status:** implementation committed; exact-head CI pending.
+
+## Proposition and model correction
+
+The existing `DVASection13AlternativeServiceOrderCompliant` model represented the judicial gateway: the court must be DVA-qualified, be satisfied that service cannot be effected in the prescribed manner, and specify the alternative form or manner in its order. It did not bind that order to the document/person actually served or test that an execution record matched the court's specification.
+
+`DVAActOnly/Section13AlternativeServiceExecution.lean` adds `DVASection13AlternativeServiceExecutionCompliant`, joining the order to an execution record. It binds the same document and person affected, requires the actual recipient to be that person, and records that the executed alternative matches the court's specified form or manner. The content of the alternative remains opaque; no procedure or external source is imported.
+
+## Regression evidence
+
+- Positive: qualified court, inability finding, specified alternative, matching document/person and executed matching alternative.
+- Negative: order-document mismatch.
+- Negative: served-recipient mismatch.
+- Negative: execution does not match the order specification.
+
+The module is imported by `DomesticViolenceActCore.lean`.
+
+## Acceptance
+
+Not accepted until exact-head full CI passes, including DVA-only import boundary, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
