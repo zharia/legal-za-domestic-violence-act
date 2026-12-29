@@ -11,15 +11,15 @@ The previous Act-only model correctly separated the two routes, required the DVA
 
 ## Act-only correction
 
-`DVASection4ChildIndependentApplicationFacts` now carries `applicantActsOnBehalfOfChild`. The .personApplyingOnBehalfOfChild branch requires that fact. The personal route remains bound by equality of applicant and child identities; the representative route does not impose that identity equality.
+`DVASection4ChildIndependentApplicationFacts` now carries `applicationMadeOnBehalfOfChildIdentity`. The `.personApplyingOnBehalfOfChild` branch requires this value to equal the same `childIdentity` recorded on the application. The personal route remains bound by equality of applicant and child identities; the representative route does not impose that identity equality.
 
 Added:
-- a negative regression rejecting a non-child applicant where the “acting on behalf” fact is false;
-- a theorem projecting the required representative-action fact;
+- a negative regression rejecting a representative application whose child-reference identity differs from the application child;
+- a theorem projecting the same-child identity equality;
 - a core theorem exposing the requirement through `DomesticViolenceActCore.lean`.
 
 The model still does not require parent/guardian consent, assistance, functionary status or material interest under s 4(4).
 
 ## Verification
 
-Code commits: `d778587d2fc9e60e2c9e140325e199d80ba123c6`, `bfcb28f4c52be60f587f48107e37fdfecda4a0e3`, and same-child identity refinement `a97825ebf7517526e3ad0257f5e4fbdeb1757e86` with core integration `5f19d35f61d7464f01b9fe6bc825e1d3ca2590e4`. Exact-head full CI pending. This increment is not accepted until whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory pass.
+Code commits: `d778587d2fc9e60e2c9e140325e199d80ba123c6`, `bfcb28f4c52be60f587f48107e37fdfecda4a0e3`, same-child identity refinement `a97825ebf7517526e3ad0257f5e4fbdeb1757e86`, core integration `5f19d35f61d7464f01b9fe6bc825e1d3ca2590e4`, and remaining-fixture correction `8e1dd01b36cc850a2aaa75b251a1a27ab8a8eef6`. Exact-head full CI pending. This increment is not accepted until whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory pass.
