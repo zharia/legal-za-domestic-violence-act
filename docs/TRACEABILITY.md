@@ -4059,3 +4059,8 @@ Exact-head CI [52434356685](https://github.com/zharia/legal-za-domestic-violence
 ### A5 intimidation — accepted bounded consumer chain
 
 No operative textual use outside s 1 was found. The s 1 intimidation alternatives flow through the domestic-violence umbrella into s 4, s 5(2) and s 6 respondent-evidence consumers. Electronic-route and downstream full-build verification passed in [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723) and [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685). Source: `source/dva-section1-intimidation-electronic-communication-link-2026-12-28.md`.
+
+
+### A5 sexual harassment — accepted bounded consumer composition
+
+No operative textual use outside s 1 was found. Paragraph (b) electronic disclosure links to the typed electronic-communication definition and s 5B(6)(a) host-removal infrastructure; other forms flow through the domestic-violence umbrella into s 4, s 5(2) and s 6. Exact-head CI [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723), [52419802794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52419802794) and [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685) passed. Source: `source/dva-section1-sexual-harassment-electronic-communication-link-2026-12-28.md`.
