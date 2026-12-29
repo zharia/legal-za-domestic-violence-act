@@ -5586,3 +5586,8 @@ Added negative regressions rejecting the notice route when no notice is issued d
 ### Section 8(5) four-factor completeness regressions — pending exact-head CI
 
 Added four separate negative regressions rejecting omission of (a) the risk-to-person/property factor, (b) seriousness of alleged breach, (c) elapsed time since alleged breach, and (d) nature/extent of prior harm in the domestic relationship. Code commit `895ef4eef084c64625647dd0bb8c7d1142928167`; exact-head full CI [52621703271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52621703271) passed all gates, including DVA-only import boundary, whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. All four s 8(5) factor-omission regressions are accepted. This directly exercises the four mandatory s 8(5) considerations as separate gates.
+
+
+### Section 8(6) simultaneous-charge applicability boundary — pending exact-head CI
+
+Added a positive boundary example where the simultaneous-charge right is not applicable: the s 8(6) duty is not triggered, and the member need not provide the information/explanation. Code commit `c53d63b50effc91915626fb666b234e69c909f56`; exact-head full CI [52622290866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52622290866) is queued. Accept only after all gates and executable inventory pass.
