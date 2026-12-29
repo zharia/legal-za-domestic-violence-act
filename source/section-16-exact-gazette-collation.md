@@ -46,3 +46,8 @@ This is a bounded collation of the whole substituted section, not a complete tok
 
 - Act 14 of 2021, GG 45824, s 21, printed p. 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=27
 - Department of Justice consolidated Domestic Violence Act 116 of 1998, updated to GG 48419, s 16: https://justice.gov.za/legislation/acts/1998-116.pdf
+
+
+## Proceeding identity link — 29 December 2026
+
+The active s 16 model now binds the DVA proceeding to the proceeding identity to which the applicable appeal/review references are applied. This is an identity continuity constraint only; it does not import any procedure, jurisdictional rule, time limit or other content from the referenced external Acts. Positive original/substituted version cases and a negative wrong-proceeding identity regression are included. The substituted text's commencement interval remains unresolved under the permitted-source boundary. Exact-head CI is pending.
