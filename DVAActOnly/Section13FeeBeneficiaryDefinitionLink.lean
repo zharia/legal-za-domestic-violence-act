@@ -42,8 +42,18 @@ theorem dva_s13_2_respondent_fee_beneficiary_requires_DVA_respondent_link
         f.feeFacts.respondentIdentity ∧
       respondentLink.respondentFacts.complainantIdentity =
         f.feeFacts.complainantIdentity := by
+  change
+    DVASection13ServiceFeeAssistanceCompliant f.scheme f.feeFacts ∧
+      (f.feeFacts.beneficiaryRole = .complainant ∨
+        ∃ respondentLink,
+          f.respondentLinkFacts = some respondentLink ∧
+          DVASection1RespondentComplainantDefinitionLinkQualifies respondentLink ∧
+          respondentLink.respondentFacts.respondentIdentity =
+            f.feeFacts.respondentIdentity ∧
+          respondentLink.respondentFacts.complainantIdentity =
+            f.feeFacts.complainantIdentity) at h
   rcases h.2 with hComplainant | hRespondentLink
-  · exact False.elim (by simp [hRespondent] at hComplainant)
+  · exact False.elim (by rw [hRespondent] at hComplainant; contradiction)
   · exact hRespondentLink
 
 theorem dva_s13_2_complainant_fee_beneficiary_uses_existing_DVA_complainant_link
