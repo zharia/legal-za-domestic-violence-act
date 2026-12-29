@@ -5,7 +5,7 @@
 **Inputs and exact revisions**
 - B1 nested register: `source/b1-nested-source-unit-register-2026-12-23.md` (blob `a0f2cc7b6f689846f887f9704c104d9c09fa078b`).
 - B1–B2 candidate join: `source/b1-b2-candidate-source-unit-id-join-2026-12-23.md` (blob `0321b3e45b94faa5363ac1d21c096103cb88bb7a`).
-- Three-register candidate crosswalk: `source/b1-locator-to-nested-register-candidate-crosswalk-2026-12-29.md` (blob `89a33f0a8001c4a2a0d777b2d5bb898d78fe657c`; 329 source paths accepted, 391 mappings remain candidates).
+- Three-register candidate crosswalk: `source/b1-locator-to-nested-register-candidate-crosswalk-2026-12-29.md` (blob `a11b60707a621dfbb5dc53e25967db76b63bc845`; 394 source paths accepted, 326 mappings remain candidates).
 
 ## Reproduction method
 
