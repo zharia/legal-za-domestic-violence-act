@@ -11417,3 +11417,18 @@ Added `DVASection4DirectClerkSubmissionCaptureLinked` to join the personal compl
 ### Direct capture fixture correction
 
 Run [52431701713](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431701713) passed the formalisation build stage but failed the model inventory because the direct base-lodgement fixture had been given identity-link fields belonging on its separate jurisdiction wrapper. Removed the misplaced fields; correction commit `8c27c702148b9fceb49741a0110a3f56c62a6424`. Exact-head CI pending.
+
+
+## Section 4 application-to-court lifecycle — identity and jurisdiction audit accepted (29 December 2026)
+
+Exact-head full CI [52431880757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431880757) passed at code head `8c27c702148b9fceb49741a0110a3f56c62a6424`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+Accepted additions:
+- s 4(2) recipient is joined to the actual qualifying s 4(3) applicant, same complainant and primary identity.
+- Direct and representative s 4(1)(b) routes bind the selected s 12 territorial basis to the same complainant or respondent identity; cause-of-action remains independent.
+- Direct and representative routes both flow through s 4(7)(a) repository capture and s 4(7)(b) immediate clerk submission, with same application, court, clerk and exact captured/submitted supporting-affidavit inventory.
+- s 4(5) consideration is bound to the same direct application, court and DVA complainant; discretionary character and s 4(1) cross-reference are preserved.
+
+Source records: `source/dva-section4-2-representative-recipient-identity-link-2026-12-29.md`, `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`, `source/dva-section4-s12-jurisdiction-party-identity-link-2026-12-29.md`, and `source/dva-section4-5-outside-hours-consideration-identity-link-2026-12-29.md`.
+
+Section 4 is not declared globally closed: continue the independent s 4(4) child-route boundary review and the remaining section 4 source/version reconciliation. Then resume A5's remaining definition-consumer audit and Act-wide source/version reconciliation.
