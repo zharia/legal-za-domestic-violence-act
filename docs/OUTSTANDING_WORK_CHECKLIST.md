@@ -4890,3 +4890,17 @@ Source: `source/dva-section1-physical-abuse-open-includes-act-only-link-2026-12-
 - [ ] Confirm exact-head full CI for `7a87b41c451bd46ed56dafbe9c879ed34a9b77f6` (run 52413037723 queued).
 
 Source: `source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md`.
+
+
+## A5 — related-person abuse and child exposure (29 December 2026)
+
+- [x] Related-person abuse: four routes, shared harm condition, actor/respondent and same complainant/related-person identities audited.
+- [x] Confirm related-person routes are family, household or court-assessed close relationship; no shared-residence requirement.
+- [x] Add s 5(2) interim-order regression for related-person abuse.
+- [x] Exact-head full CI passed (run 52412743964).
+- [x] Child exposure: three alternative modes, under-18 DVA child, intentional causation and same underlying event audited.
+- [x] Add s 5(2) interim-order regression for child exposure.
+- [x] Exact-head full CI passed (run 52412887822).
+- [ ] Continue A5 remaining definition classes and complete source/version/effective-interval reconciliation.
+
+Sources: source/dva-section1-related-person-abuse-operative-consumer-2026-12-29.md; source/dva-section1-child-exposure-operative-consumer-2026-12-29.md.
