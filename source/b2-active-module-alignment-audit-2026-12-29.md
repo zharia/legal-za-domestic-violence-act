@@ -5,7 +5,7 @@
 ## Active build boundary
 
 - `lakefile.lean` defines the active `DVAActOnly` library and `DomesticViolenceActCore` target.
-- `DomesticViolenceActCore.lean` directly imports **122** `DVAActOnly.*` modules. The table also includes the known transitive dependency `DVAActOnly.Reporting`, imported by `DVAActOnly.ReportingProtection`.
+- `DomesticViolenceActCore.lean` directly imports **124** `DVAActOnly.*` modules. The table also includes the known transitive dependency `DVAActOnly.Reporting`, imported by `DVAActOnly.ReportingProtection`.
 - The legacy `DomesticViolence` aggregate and its `DomesticViolence/Verification.lean` references are not the active DVA-only build target.
 - The 93-row B2 crosswalk was originally written against legacy `DomesticViolence` modules. The crosswalk now maps every AR row to exact active `DVAActOnly` modules and the active core. This closes declaration-level routing only; it does not accept the semantic adequacy, every nested source unit, version, test/proof or reverse-traceability requirements.
 
