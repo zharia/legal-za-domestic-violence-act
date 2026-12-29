@@ -1,7 +1,7 @@
 # A5 Act-only consumer audit — weapon definition and operative uses
 
 **Date:** 29 December 2026  
-**DVA anchor:** s 1(1), definition of “weapon”, inserted by Domestic Violence Amendment Act 14 of 2021 s 2, GG 45824, printed p. 16. Effective 14 April 2023 under Proclamation R.117 of 2023. Primary source/model reconciliation: `source/dva-section1-weapon-2026-12-27.md` and `source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md`.
+**DVA anchor:** s 1(1), definition of “weapon”, inserted by Domestic Violence Amendment Act 14 of 2021 s 2, GG 45824, printed p. 16. Effective interval unresolved under the permitted Act/amending-Act-only corpus; do not use proclamation-derived dates. Primary source/model reconciliation: `source/dva-section1-weapon-2026-12-27.md` and `source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md`.
 
 ## Source-first definition
 
