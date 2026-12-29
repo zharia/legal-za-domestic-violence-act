@@ -46,7 +46,7 @@ def DVASection1CourtQualifiesForVersion :
   | .act14Of2021Section2, f =>
       f.magistratesCourtForDistrictContemplatedUnderReferencedAct
 
-/-- Current DVA text: Act 14 of 2021, s 2, as in force from 14 April 2023. -/
+/-- Current DVA text as substituted by Act 14 of 2021, s 2. Its commencement interval is unresolved under the binding source mandate because the amending Act requires a proclamation and that proclamation is outside the permitted corpus. -/
 def DVASection1CourtQualifies (f : DVASection1CourtFacts) : Prop :=
   DVASection1CourtQualifiesForVersion .act14Of2021Section2 f
 
