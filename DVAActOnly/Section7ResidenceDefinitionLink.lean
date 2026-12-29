@@ -171,6 +171,7 @@ private def s7SharedResidenceLink : DVASection7_1_CResidenceDefinitionLinkFacts 
       courtIdentity := 1
       courtFacts := s7ResidenceCourt
       complainantIdentity := 2
+      complainantEvidence := s7ResidenceComplainantEvidence
       respondentIdentity := 3
       sharedResidenceIdentity := 40
       sharedByComplainantAndRespondent := True
@@ -225,6 +226,14 @@ private def s7ComplainantResidenceLink : DVASection7_1_EResidenceDefinitionLinkF
 example : DVASection7_1_CResidenceDefinitionLinked s7SharedResidenceLink := by
   simp [DVASection7_1_CResidenceDefinitionLinked,
     DVASection7_1_CSharedResidenceProhibitionPermitted,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7ResidenceComplainantEvidence,
     DVASection1ResidenceQualifies,DVASection1CourtQualifies,
     DVASection1CourtQualifiesForVersion,s7SharedResidenceLink,
     s7ResidenceEvidence,s7SharedResidenceRelation,s7ResidenceCourt]
@@ -269,6 +278,14 @@ example : ¬ DVASection7_1_CResidenceDefinitionLinked
         s7SharedResidenceRelation with residenceIdentity := 99 } } := by
   simp [DVASection7_1_CResidenceDefinitionLinked,
     DVASection7_1_CSharedResidenceProhibitionPermitted,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7ResidenceComplainantEvidence,
     DVASection1ResidenceQualifies,DVASection1CourtQualifies,
     DVASection1CourtQualifiesForVersion,s7SharedResidenceLink,
     s7ResidenceEvidence,s7SharedResidenceRelation,s7ResidenceCourt]
@@ -279,6 +296,14 @@ example : ¬ DVASection7_1_CResidenceDefinitionLinked
         s7ResidenceEvidence with usedAsPlaceOfResidenceByNaturalPerson := False } } := by
   simp [DVASection7_1_CResidenceDefinitionLinked,
     DVASection7_1_CSharedResidenceProhibitionPermitted,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7ResidenceComplainantEvidence,
     DVASection1ResidenceQualifies,DVASection1CourtQualifies,
     DVASection1CourtQualifiesForVersion,s7SharedResidenceLink,
     s7ResidenceEvidence,s7SharedResidenceRelation,s7ResidenceCourt]
