@@ -255,7 +255,8 @@ example : DVASection7_3HousingPaymentPermitted s7_3Fixture := by
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies,s7_1_cComplainantEvidence]
+    DVASection1PhysicalAbuseQualifies,s7_1_cComplainantEvidence,
+    DVASection7_1_CComplainantRespondentIdentityLinked]
 
 example : ¬ DVASection7_3HousingPaymentPermitted
     { s7_3Fixture with respondentIdentity := 99 } := by
