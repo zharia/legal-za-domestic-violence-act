@@ -273,7 +273,7 @@ example : DVASection2ACompliant
       informationObtainedInCourseOfDuties := True
       protectedPersonEvidence := .personWithDisability {
         impairment := .physical
-        severity := .moderate
+        limitationSeverity := .moderate
         limitationOfFunctionOrDailyActivities := True
         impairmentCausesLimitationOfFunctionOrDailyActivities := True }
       protectedPersonMayBeComplainant := True
