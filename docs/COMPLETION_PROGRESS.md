@@ -11591,3 +11591,13 @@ A substantive B2 gap was identified: the legacy `DomesticViolence.Schedule` mate
 - SCA s 47(1): DVA summons/notice exception and role-specific subpoena consent, not waived by a DVA application.
 
 The active core now exposes a theorem that the Schedule contains five provision-level targets across four amendment groups. Exact-head full CI [52486463029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52486463029) passed, including the executable model inventory. AR-091 in the B2 crosswalk now points to the active module and records the remaining semantic/legal-review boundary. This closes the active-code implementation gap for the five DVA Schedule contributions; the overall B2 semantic audit and independent legal review remain open.
+
+## 29 December 2026 — active s 3(1)–(3) formalisation and exact-head CI
+
+The active build now imports `DVAActOnly.Section3ArrestAssistance`. This closes the active-build gap left by the legacy `DomesticViolence/ArrestAndEntry.lean` module, which is not part of the current DVA-only Lake target. The new active module formalises:
+
+- s 3(1) discretionary warrantless arrest: qualifying peace officer, attendance at a domestic-violence incident, reasonable suspicion, same officer/respondent/act identity, DVA s 1 act and offence-under-law condition. Respondent-at-scene is not added as a s 3(1) requirement.
+- s 3(2) mandatory warrantless arrest: respondent at scene, reasonable grounds to believe, same officer/respondent/act/complainant identity, DVA s 1 act, offence and violence element.
+- s 3(3) non-SAPS assistance: same incident and officer, medical arrangements when necessary, exact disjunctive no-order/no-pending-application gateway, prescribed shelter/public-health list contents, notice handover in the complainant's chosen official language and explanation when reasonably possible, and further s 18B assistance as an explicit input.
+
+The source note's previous “and” paraphrase for s 3(3)(b) was corrected to the enacted **or**. The event-level link from s 3(3)(c) to the active s 18B assistance model remains open. Exact-head full CI [52487354538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52487354538) passed at code head `8edc4e7d6e6abba6d9ef6a71fee5dcf379f06ffc`, including the executable model inventory and active core import. AR-008–AR-010 are now remapped to the active module; source/legal review remains open.
