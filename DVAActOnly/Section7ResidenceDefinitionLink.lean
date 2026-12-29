@@ -117,6 +117,33 @@ theorem dva_s7_1_e_complainant_residence_uses_DVA_definition_without_sharedness
     ⟨hResidence,hResidenceIdentity,_,hComplainant,hUses,_⟩
   exact ⟨hResidence,hResidenceIdentity,hComplainant,hUses⟩
 
+private def s7ResidenceComplainantEvidence :
+    DVASection1ComplainantEvidence :=
+  .direct {
+    personIdentity := 2
+    respondentIdentity := 3
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence := {
+      complainantIdentity := 2
+      respondentIdentity := 3
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := True
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False }
+    domesticViolenceFacts := {
+      complainantIdentity := 2
+      form := .physicalAbuse
+      evidence := .physicalAbuse {
+        complainantIdentity := 2
+        mechanism := .physicalViolence
+        directedAtComplainant := True
+        substanceClass := none
+        substanceAdministrationWithoutConsent := False } } }
+
 private def s7ResidenceCourt : DVASection1CourtFacts :=
   { courtIdentity := 1
     anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
@@ -160,6 +187,7 @@ private def s7SpecifiedPartResidenceLink : DVASection7_1_DResidenceDefinitionLin
         courtIdentity := 1
         courtFacts := s7ResidenceCourt
         complainantIdentity := 2
+        complainantEvidence := s7ResidenceComplainantEvidence
         respondentIdentity := 3 }
       sharedResidenceIdentity := 40
       sharedByComplainantAndRespondent := True
@@ -206,6 +234,14 @@ example : DVASection7_1_DResidenceDefinitionLinked
   simp [DVASection7_1_DResidenceDefinitionLinked,
     DVASection7_1DSpecifiedPartProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7ResidenceComplainantEvidence,
     DVASection1ResidenceQualifies,DVASection1CourtQualifies,
     DVASection1CourtQualifiesForVersion,s7SpecifiedPartResidenceLink,
     s7ResidenceEvidence,s7SharedResidenceRelation,s7ResidenceCourt]
@@ -215,6 +251,14 @@ example : DVASection7_1_EResidenceDefinitionLinked
   simp [DVASection7_1_EResidenceDefinitionLinked,
     DVASection7_1EComplainantResidenceProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7ResidenceComplainantEvidence,
     DVASection1ResidenceQualifies,DVASection1CourtQualifies,
     DVASection1CourtQualifiesForVersion,s7ComplainantResidenceLink,
     s7ResidenceCourt]
@@ -247,6 +291,14 @@ example : DVASection7_1_EResidenceDefinitionLinked
   simp [DVASection7_1_EResidenceDefinitionLinked,
     DVASection7_1EComplainantResidenceProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7ResidenceComplainantEvidence,
     DVASection1ResidenceQualifies,DVASection1CourtQualifies,
     DVASection1CourtQualifiesForVersion,s7ComplainantResidenceLink,
     s7ResidenceCourt]
