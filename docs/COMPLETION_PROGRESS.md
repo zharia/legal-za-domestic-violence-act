@@ -11560,3 +11560,12 @@ Created `source/b1-b2-row-level-attachment-manifest-2026-12-29.md` from the curr
 This closes the output attachment visibility gap. It does **not** reconstruct the 676-row generator input set; that remains open because the historical input snapshot and exact inclusion/exclusion rules are absent. The manifest is explicitly not a statutory completion denominator or semantic acceptance record. Linked from `source/whole-act-nested-unit-audit-2026-12-29.md` and the controlling checklist.
 
 Commit: `d1f93b5cf155ee1986624bc5bf7f9dc3c2a71aa2` (manifest); `ce4fba384a51a961b3a8c1f79b8b139c6ba05df0` (count clarification); `4a759a535a63d13a58890e4b56d7b163c9707e9d` (audit link); `253868a2158905fe055eaf83a10e0d5d2a7ba549` (checklist sync). Exact-head CI pending.
+
+
+### Stage 1 — section 17 B1 source/hierarchy reconciliation — 29 December 2026
+
+Added `source/b1-primary-source-reconciliation-section-17-2026-12-29.md`. It records all 18 current section 17 source units, including the two unnumbered consequence connectors; separates the four s 17(1) offence routes from the two penalty branches; preserves provider/employee penalty distinctions; and records the Act 14/2021 s 22 whole-section substitution and Act 15/2023 s 19 paragraph-only substitution. The s 17(3) cross-reference is fixed to the enacted s 5B(11)(a)–(d) target. Effective dates remain unresolved where the permitted amending-Act texts do not state them.
+
+The note relies on existing Act 14/Act 15 Gazette collation and page-image records; it makes no fresh page-image claim. This is B1 source/hierarchy work only. Section 17 B2 semantics, exact canonical-ID verification, reverse traceability and independent legal review remain open.
+
+Commit: `3088bff61db39a913edffa8afb2704c003aa57d3`; checklist sync: `c4ce227b29251b5f031f92a725f05d0c373ad8b6`. Exact-head CI pending.
