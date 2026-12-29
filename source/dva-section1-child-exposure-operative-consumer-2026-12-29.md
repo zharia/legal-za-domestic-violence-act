@@ -19,4 +19,4 @@ No external child-protection test, custody relationship, age rule or harm thresh
 
 ## Verification
 
-Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`. Exact-head full CI pending; this increment is not yet accepted.
+Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`. Exact-head full CI [52412887822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412887822) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at code head `7309b6770bc474caa2b38193c7900db72fe64d42`. Accepted.
