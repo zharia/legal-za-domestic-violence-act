@@ -307,4 +307,126 @@ theorem dva_schedule_sca_s47_required_consent_authorities_are_role_specific :
         .presidentOfSupremeCourtOfAppeal := by
   exact ⟨rfl, rfl, rfl⟩
 
+
+/-! ## Negative and positive boundary regressions for all five interfaces -/
+
+theorem dva_schedule_cpa_s40_rejects_mismatched_person
+    (f : DVAActOnlyScheduleCPAS40Facts)
+    (hMismatch :
+      f.suspectedPersonIdentity ≠ f.assessmentSubjectIdentity) :
+    ¬ DVAActOnlyScheduleCPAS40Ground f := by
+  intro h
+  exact hMismatch h.2.1
+
+theorem dva_schedule_cpa_s40_rejects_mismatched_act
+    (f : DVAActOnlyScheduleCPAS40Facts)
+    (hMismatch : f.suspectedActIdentity ≠ f.assessmentActIdentity) :
+    ¬ DVAActOnlyScheduleCPAS40Ground f := by
+  intro h
+  exact hMismatch h.2.2.1
+
+theorem dva_schedule_fca_item7e_rejects_non_crime_or_offence
+    (f : DVAActOnlyScheduleFCAItem7EFacts)
+    (hNoOffence : ¬ f.offenceIsCrimeOrOffence) :
+    ¬ DVAActOnlyScheduleFCAItem7EClass f := by
+  intro h
+  exact hNoOffence h.1
+
+theorem dva_schedule_pha_s1_2_rejects_substituted_applicant
+    (f : DVAActOnlySchedulePHAS1Facts)
+    (hMismatch : f.dvaEligiblePersonIdentity ≠ f.phaApplicantIdentity) :
+    ¬ DVAActOnlySchedulePHAS1NoExclusion f := by
+  intro h
+  exact hMismatch h.2
+
+theorem dva_schedule_pha_s10_5a_rejects_when_both_dva_order_routes_active
+    (f : DVAActOnlySchedulePHAS10Facts)
+    (hHasOrder : f.complainantHasDVAHarassmentProtectionOrder)
+    (hApplying : f.complainantApplyingForDVAHarassmentProtectionOrder) :
+    ¬ DVAActOnlySchedulePHARefusalProhibited f := by
+  intro h
+  rcases h.1 with hNotHasOrder | hNotApplying
+  · exact hHasOrder hNotHasOrder
+  · exact hApplying hNotApplying
+
+theorem dva_schedule_pha_s10_5a_rejects_no_other_remedy
+    (f : DVAActOnlySchedulePHAS10Facts)
+    (hNoRemedy : ¬ f.otherLegalRemediesAvailable) :
+    ¬ DVAActOnlySchedulePHARefusalProhibited f := by
+  intro h
+  exact hNoRemedy h.2.1
+
+theorem dva_schedule_pha_s10_5a_rejects_nonexclusive_reason
+    (f : DVAActOnlySchedulePHAS10Facts)
+    (hNotSole : ¬ f.refusalSolelyBecauseOtherLegalRemediesAvailable) :
+    ¬ DVAActOnlySchedulePHARefusalProhibited f := by
+  intro h
+  exact hNotSole h.2.2.1
+
+theorem dva_schedule_pha_s10_5a_protection_order_outcome_positive
+    (f : DVAActOnlySchedulePHAS10Facts)
+    (hGateway :
+      ¬ f.complainantHasDVAHarassmentProtectionOrder ∨
+        ¬ f.complainantApplyingForDVAHarassmentProtectionOrder)
+    (hRemedies : f.otherLegalRemediesAvailable)
+    (hSole : f.refusalSolelyBecauseOtherLegalRemediesAvailable) :
+    DVAActOnlySchedulePHARefusalProhibited
+      { f with refusalOutcome := .refuseProtectionOrder } := by
+  exact ⟨hGateway, hRemedies, hSole, True.intro⟩
+
+theorem dva_schedule_pha_s10_5a_condition_outcome_positive
+    (f : DVAActOnlySchedulePHAS10Facts)
+    (hGateway :
+      ¬ f.complainantHasDVAHarassmentProtectionOrder ∨
+        ¬ f.complainantApplyingForDVAHarassmentProtectionOrder)
+    (hRemedies : f.otherLegalRemediesAvailable)
+    (hSole : f.refusalSolelyBecauseOtherLegalRemediesAvailable)
+    (hCompetent : f.courtCompetentForConditionOrOtherOrder) :
+    DVAActOnlySchedulePHARefusalProhibited
+      { f with refusalOutcome := .refuseConditionOrOtherOrder } := by
+  exact ⟨hGateway, hRemedies, hSole, hCompetent⟩
+
+theorem dva_schedule_sca_s47_rejects_consent_for_different_judge
+    (f : DVAActOnlyScheduleSCAS47Facts)
+    (hKind : f.proceedingKind = .civilSubpoena)
+    (hMismatch : f.consentJudgeIdentity ≠ f.judgeIdentity) :
+    ¬ DVAActOnlyScheduleSCAS47RestrictionSatisfied f := by
+  simp [DVAActOnlyScheduleSCAS47RestrictionSatisfied, hKind, hMismatch]
+
+theorem dva_schedule_sca_s47_ordinary_judge_subpoena_positive
+    (judgeIdentity : Nat) :
+    DVAActOnlyScheduleSCAS47RestrictionSatisfied
+      { proceedingKind := .civilSubpoena
+        isDVAApplication := False
+        judgeCapacity := .ordinaryJudge
+        judgeIdentity := judgeIdentity
+        consentJudgeIdentity := judgeIdentity
+        consentAuthority := some .headOfCourt } := by
+  simp [DVAActOnlyScheduleSCAS47RestrictionSatisfied,
+    DVAActOnlyScheduleSCARequiredConsentAuthority]
+
+theorem dva_schedule_sca_s47_head_of_court_subpoena_positive
+    (judgeIdentity : Nat) :
+    DVAActOnlyScheduleSCAS47RestrictionSatisfied
+      { proceedingKind := .civilSubpoena
+        isDVAApplication := False
+        judgeCapacity := .headOfCourt
+        judgeIdentity := judgeIdentity
+        consentJudgeIdentity := judgeIdentity
+        consentAuthority := some .chiefJustice } := by
+  simp [DVAActOnlyScheduleSCAS47RestrictionSatisfied,
+    DVAActOnlyScheduleSCARequiredConsentAuthority]
+
+theorem dva_schedule_sca_s47_chief_justice_subpoena_positive
+    (judgeIdentity : Nat) :
+    DVAActOnlyScheduleSCAS47RestrictionSatisfied
+      { proceedingKind := .civilSubpoena
+        isDVAApplication := False
+        judgeCapacity := .chiefJustice
+        judgeIdentity := judgeIdentity
+        consentJudgeIdentity := judgeIdentity
+        consentAuthority := some .presidentOfSupremeCourtOfAppeal } := by
+  simp [DVAActOnlyScheduleSCAS47RestrictionSatisfied,
+    DVAActOnlyScheduleSCARequiredConsentAuthority]
+
 end DomesticViolenceAct
