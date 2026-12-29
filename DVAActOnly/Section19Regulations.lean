@@ -7,9 +7,10 @@ namespace DomesticViolenceAct
 /-!
 # DVA section 19: regulation-making power and conditions
 
-Section 19 is the substituted text under Act 14 of 2021, s 25, effective
-14 April 2023. This module formalises only the subject-matter options and
-conditions in the DVA. It does not import or reproduce regulations.
+Section 19 is the substituted text under Act 14 of 2021, s 25. Its
+commencement interval is unresolved under the binding source mandate. This
+module formalises only the subject-matter options and conditions in the DVA;
+it does not import or reproduce regulations.
 -/
 
 inductive DVASection19RegulationSubject
