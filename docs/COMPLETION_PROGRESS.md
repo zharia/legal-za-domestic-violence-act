@@ -11390,3 +11390,10 @@ Source: `source/dva-section4-s12-jurisdiction-party-identity-link-2026-12-29.md`
 ### Representative s 4(7)(a)–(b) affidavit inventory continuity — accepted
 
 Exact-head full CI [52430573080](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430573080) passed at `7f0d9cf04220413c68688e93ed6625182771618f`. The s 4(7)(b) submission affidavit inventory is now explicitly equal to the supporting-affidavit inventory attached to the same s 4(7)(a) captured representative application; the existing duty requires each listed affidavit to be submitted. A missing-affidavit negative regression is present. **Accepted.**
+
+
+## 29 December 2026 — section 4(5) out-of-hours consideration identity link (verification pending)
+
+Strengthened `DVASection4OutsideHoursConsiderationAvailable` to bind the court's out-of-hours/non-ordinary-day consideration to the same application identity, qualified court identity and DVA-defined complainant identity. Added positive and negative regressions for application substitution, wrong assessing court and wrong complainant identity. The discretionary power remains distinct from an obligation to hear every application; this route remains limited to the s 4(1) application reference and is not extended to the independent s 4(4) route.
+
+Source: `source/dva-section4-5-outside-hours-consideration-identity-link-2026-12-29.md`. Code commit: `639c2e1164c9b152b09499938627bad198c13f05`. Exact-head CI pending.
