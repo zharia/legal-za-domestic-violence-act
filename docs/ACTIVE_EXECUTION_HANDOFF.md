@@ -2604,3 +2604,8 @@ Run [52429985344](https://github.com/zharia/legal-za-domestic-violence-act/actio
 The representative route now has an Act-only model path from s 4(3) through s 4(1)(b) lodgement/jurisdiction to s 4(7)(a) integrated-repository capture and s 4(7)(b) immediate clerk submission. New composites in `DVAActOnly/Section4CaptureLifecycle.lean` preserve same application, qualified clerk, repository, affidavit and court identities. Positive and negative application-identity regressions are included. Code commit: `571673c4ccc5fe50a9ed4d99b69483aff3da5a85`; exact-head CI pending. Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`.
 
 Next audit: ensure s 4(2) recipient information and s 4(5) court consideration can be composed with the appropriate direct/representative route, while s 4(4) remains an independent child route without s 4(3) consent or applicant restrictions.
+
+
+### Second section 4(2) projection correction
+
+Run [52430184798](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430184798) passed the full build but failed executable inventory on the representative-recipient theorem's applicant/complainant projection ordering. Corrected at `9224f32942f6d909c8437867589558ce32a0e764`. Exact-head CI is queued; do not mark the s 4(2) increment accepted yet.
