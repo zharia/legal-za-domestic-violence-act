@@ -262,6 +262,14 @@ private def s7_1ComplainantEvidence : DVASection1ComplainantEvidence :=
         substanceClass := none
         substanceAdministrationWithoutConsent := False } } }
 
+private def s7_1ProhibitionContext : DVASection7_1ProhibitionContextFacts :=
+  { protectionOrderIdentity := 10
+    protectionOrderSource := .section6
+    courtIdentity := 1
+    courtFacts := s7_1ProhibitionCourtFacts
+    complainantIdentity := 2
+    complainantEvidence := s7_1ComplainantEvidence
+    respondentIdentity := 3 }
 example : ¬ DVASection7_1ProhibitionContextQualifies
     { s7_1ProhibitionContext with respondentIdentity := 99 } := by
   simp [DVASection7_1ProhibitionContextQualifies,
@@ -277,14 +285,22 @@ example : ¬ DVASection7_1ProhibitionContextQualifies
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,s7_1ComplainantEvidence]
 
-private def s7_1ProhibitionContext : DVASection7_1ProhibitionContextFacts :=
-  { protectionOrderIdentity := 10
-    protectionOrderSource := .section6
-    courtIdentity := 1
-    courtFacts := s7_1ProhibitionCourtFacts
-    complainantIdentity := 2
-    complainantEvidence := s7_1ComplainantEvidence
-    respondentIdentity := 3 }
+
+private def s7_1ChildInCareComplainantEvidence : DVASection1ComplainantEvidence :=
+  .childInCare {
+    childIdentity := 5
+    childAgeInYears := 12
+    primaryComplainantFacts :=
+      match s7_1ComplainantEvidence with
+      | .direct facts => facts
+      | .childInCare childFacts => childFacts.primaryComplainantFacts
+    childInCareOfPrimaryComplainant := True }
+
+example : DVASection7_1ComplainantRespondentIdentityLinked
+    s7_1ChildInCareComplainantEvidence 99 := by
+  simp [DVASection7_1ComplainantRespondentIdentityLinked,
+    s7_1ChildInCareComplainantEvidence]
+
 
 example : ¬ DVASection7_1ProhibitionContextQualifies
     { s7_1ProhibitionContext with complainantIdentity := 9 } := by
