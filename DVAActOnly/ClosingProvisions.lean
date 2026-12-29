@@ -23,17 +23,24 @@ theorem dva_s21_repeal_list_is_exact :
 theorem dva_s21_repeals_five_specified_sections :
     DVASection21RepealedPFVASections.length = 5 := by decide
 
-theorem dva_s21_repeals_section_1 : DVASection21RepealsPFVASection 1 := by decide
-theorem dva_s21_repeals_section_2 : DVASection21RepealsPFVASection 2 := by decide
-theorem dva_s21_repeals_section_3 : DVASection21RepealsPFVASection 3 := by decide
-theorem dva_s21_repeals_section_6 : DVASection21RepealsPFVASection 6 := by decide
-theorem dva_s21_repeals_section_7 : DVASection21RepealsPFVASection 7 := by decide
+theorem dva_s21_repeals_section_1 : DVASection21RepealsPFVASection 1 := by
+  simp [DVASection21RepealsPFVASection, DVASection21RepealedPFVASections]
+theorem dva_s21_repeals_section_2 : DVASection21RepealsPFVASection 2 := by
+  simp [DVASection21RepealsPFVASection, DVASection21RepealedPFVASections]
+theorem dva_s21_repeals_section_3 : DVASection21RepealsPFVASection 3 := by
+  simp [DVASection21RepealsPFVASection, DVASection21RepealedPFVASections]
+theorem dva_s21_repeals_section_6 : DVASection21RepealsPFVASection 6 := by
+  simp [DVASection21RepealsPFVASection, DVASection21RepealedPFVASections]
+theorem dva_s21_repeals_section_7 : DVASection21RepealsPFVASection 7 := by
+  simp [DVASection21RepealsPFVASection, DVASection21RepealedPFVASections]
 
 theorem dva_s21_does_not_list_section_4_for_repeal :
-    ¬ DVASection21RepealsPFVASection 4 := by decide
+    ¬ DVASection21RepealsPFVASection 4 := by
+  simp [DVASection21RepealsPFVASection, DVASection21RepealedPFVASections]
 
 theorem dva_s21_does_not_list_section_5_for_repeal :
-    ¬ DVASection21RepealsPFVASection 5 := by decide
+    ¬ DVASection21RepealsPFVASection 5 := by
+  simp [DVASection21RepealsPFVASection, DVASection21RepealedPFVASections]
 
 /-! ## Section 21(2) — deeming of legacy applications, proceedings and interdicts -/
 
