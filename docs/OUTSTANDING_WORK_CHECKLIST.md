@@ -5409,10 +5409,10 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 ## Stage 1 — three-register source-unit reconciliation (29 December 2026)
 
-- [x] Integrate the 38 nested-register rows previously absent from the locator ledger: 37 s 1 definition parents and s 2(c). Current locator ledger: 720 rows (s 1: 185; s 2: 5).
-- [x] Reconcile the locator ledger against the nested register and separate Preamble/Schedule register: 686 nested rows and 27 Preamble/Schedule rows now have one-to-one candidate mappings; 713 total candidate mappings; zero destination collisions.
-- [ ] Resolve the seven unmatched locator units: s 2 opening clause; s 11(1)(a) interests-of-justice proviso; s 12(1) concluding words; s 16 incorporation sentence; s 17(1) offence-consequence clause; s 17(3) actor/penalty-consequence clause; s 20 operative sentence. Add distinct nested nodes only where the enacted hierarchy warrants them.
-- [ ] Verify all 713 candidate mappings against permitted enacted/Gazette text; record exact source instrument, printed folio/page/paragraph, amendment operation and effective interval only where established.
+- [x] Integrate the 38 nested-register rows previously absent from the locator ledger: 37 s 1 definition parents and s 2(c). Current locator ledger: 720 rows.
+- [x] Add seven unnumbered operative nodes to the nested register: s 2 opening clause; s 11(1)(a) proviso; s 12(1) conclusion; s 16 incorporation sentence; two s 17 consequence connectors; s 20 operative sentence. Current nested register: 693 rows.
+- [x] Reconcile all 720 locator rows across the nested register and separate Preamble/Schedule register: 720 one-to-one candidate mappings, zero unmatched rows, zero destination collisions.
+- [ ] Verify all 720 candidate mappings against permitted enacted/Gazette text; record exact source instrument, printed folio/page/paragraph, amendment operation and effective interval only where established.
 - [ ] Assign stable normalized statutory identifiers; do not treat line-based snapshot IDs as canonical legal identifiers.
 - [ ] Reconcile the 676-row B1–B2 processing counter against its generator/input snapshot; distinguish it from the 458 distinct IDs attached to ActRule entries.
-- [ ] Complete Stage 1 acceptance review before proceeding to Stage 2.
+- [ ] Complete Stage 1 source/version/model/test acceptance review before proceeding to Stage 2.
