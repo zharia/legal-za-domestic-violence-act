@@ -222,8 +222,15 @@ private def respondentLinkCoerciveBehaviour
 
 example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     { respondentFacts := respondentLinkThirdPartyRespondent 10 20 30
+      complainantEvidence := .direct (respondentLinkDirectComplainantFacts 20 10)
       domesticViolenceFacts := respondentLinkCoerciveBehaviour 20 } := by
   simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1RespondentThirdPartyRouteQualifies,
@@ -240,8 +247,15 @@ example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
 
 example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     { respondentFacts := respondentLinkDirectRespondent 10 20
+      complainantEvidence := .direct (respondentLinkDirectComplainantFacts 20 10)
       domesticViolenceFacts := respondentLinkPhysicalAbuse 20 } := by
   simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
@@ -256,10 +270,17 @@ example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
 
 example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     { respondentFacts := respondentLinkThirdPartyRespondent 10 20 30
+      complainantEvidence := .direct (respondentLinkDirectComplainantFacts 20 10)
       domesticViolenceFacts :=
         respondentLinkChildExposure 10 20 30
           (respondentLinkThirdParty 10 20 30) } := by
   simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1RespondentThirdPartyRouteQualifies,
@@ -280,10 +301,17 @@ example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
 
 example : ¬ DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     { respondentFacts := respondentLinkThirdPartyRespondent 10 20 30
+      complainantEvidence := .direct (respondentLinkDirectComplainantFacts 20 10)
       domesticViolenceFacts :=
         respondentLinkChildExposure 10 20 31
           (respondentLinkThirdParty 10 20 31) } := by
   simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1RespondentThirdPartyRouteQualifies,
@@ -304,8 +332,15 @@ example : ¬ DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
 
 example : ¬ DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
     { respondentFacts := respondentLinkDirectRespondent 10 20
+      complainantEvidence := .direct (respondentLinkDirectComplainantFacts 20 10)
       domesticViolenceFacts := respondentLinkPhysicalAbuse 21 } := by
   simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
