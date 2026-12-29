@@ -1,9 +1,11 @@
 # Unresolved issues register
 
-**Last reviewed:** 25 December 2026  
+**Last reviewed:** 29 December 2026  
 **Overall status:** Open — the repository is not a complete legal formalisation.
 
 This register is intentionally conservative. “Not located” means that the specified primary evidence has not been verified in the repository; it does not prove that an instrument or report does not exist.
+
+**Whole-Act inventory reconciliation (29 December 2026):** stage 1 remains open. The B1 locator ledger (682 IDs), corrected nested register (686 IDs) and B1–B2 join (676 input rows / 458 linked IDs) are distinct artefacts. Their identifiers and unmatched rows must be reconciled before the exhaustive statutory-unit denominator can be fixed. This is a source-register integrity hold, not a new substantive legal interpretation. See `source/whole-act-nested-unit-audit-2026-12-29.md`.
 
 | ID | Priority | Unresolved issue | Evidence / current state | Required closure evidence |
 |---|---|---|---|---|
