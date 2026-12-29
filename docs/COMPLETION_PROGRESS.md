@@ -11270,3 +11270,8 @@ Source note: `source/section-1-electronic-disclosure-section-5b-infrastructure-l
 ### A5 network host identity proof repair
 
 The first network-identity implementation run [52419599484](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52419599484) passed whitespace, proof-hole, Lake and full Lean build, but the executable inventory found one theorem proof that attempted to simplify the whole target predicate instead of first projecting its final provider-use branch. The theorem now explicitly decomposes the target conjunction, extracts the host-route predicate and then projects provider/service identity equality. Corrected code head: `b3399a12daf463154a80aa522550f023877aa292`. Exact-head full CI pending; do not accept until model inventory passes.
+
+
+## A5 — electronic communications network consumer audit — ACCEPTED (29 December 2026)
+
+The Act-only network-consumer audit covers section 1 disclosure storage/link routes, harassment electronic communication evidence, and s 5B(6)(a)/s 5B(12) host. Corrected the host route to bind hosting provider and service identities to the removal-order target provider/service, while preserving distinct host and disclosure providers. Negative regressions reject provider and service substitution; no singular/plural network identity equivalence is invented. Exact-head full CI [52419802794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52419802794) passed all stages at code head `b3399a12daf463154a80aa522550f023877aa292`. Source: `source/section-1-electronic-disclosure-section-5b-infrastructure-link-2026-12-25.md`.
