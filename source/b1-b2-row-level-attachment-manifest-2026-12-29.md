@@ -23,9 +23,9 @@
 | Measure | Result |
 |---|---:|
 | Current nested-register rows | 693 |
-| Nested-register IDs with one or more AR attachments | 465 |
-| Distinct B1 IDs attached | 465 |
-| Nested-register IDs with no AR attachment | 228 |
+| Nested-register IDs with one or more AR attachments | 483 |
+| Distinct B1 IDs attached | 483 |
+| Nested-register IDs with no AR attachment | 210 |
 | AR rows processed | 93 |
 | AR rows with at least one candidate B1 ID | 93 |
 | Distinct AR IDs represented | 93 |
@@ -602,10 +602,10 @@ The current join attaches both the component and operative sentence for each pro
 | `DVA:s-18:L1928:1` | `DVA:s18(1)` | AR-082 |
 | `DVA:s-18:L1930:a` | `DVA:s18(1)(a)` | AR-082 |
 | `DVA:s-18:L1932:b` | `DVA:s18(1)(b)` | AR-082 |
-| `DVA:s-18:L1934:scope` | `DVA:s18(1):shared-scope-clause` | — |
+| `DVA:s-18:L1934:scope` | `DVA:s18(1):shared-scope-clause` | AR-082 |
 | `DVA:s-18:L1937:i` | `DVA:s18(1)(i)` | AR-082 |
 | `DVA:s-18:L1940:ii` | `DVA:s18(1)(ii)` | AR-082 |
-| `DVA:s-18:L1940:authorisation-exception` | `DVA:s18(1)(ii):trailing-authorisation-qualifier` | — |
+| `DVA:s-18:L1940:authorisation-exception` | `DVA:s18(1)(ii):trailing-authorisation-qualifier` | AR-082 |
 | `DVA:s-18:L1947:2` | `DVA:s18(2)` | AR-083 |
 | `DVA:s-18:L1953:3` | `DVA:s18(3)` | AR-084 |
 | `DVA:s-18:L1958:4` | `DVA:s18(4)` | AR-085 |
@@ -664,13 +664,13 @@ The current join attaches both the component and operative sentence for each pro
 | `DVA:s-21:L2139:1` | `DVA:s21(1)` | AR-092 |
 | `DVA:s-21:L2142:2` | `DVA:s21(2)` | AR-092 |
 | `DVA:component:s-22` | `DVA:s22` | AR-093 |
-| `DVA:s-22:short-title:L2147` | `DVA:s22:short-title` | — |
-| `DVA:s-22:commencement-clause:L2147` | `DVA:s22:commencement-mechanism` | — |
+| `DVA:s-22:short-title:L2147` | `DVA:s22:short-title` | AR-093 |
+| `DVA:s-22:commencement-clause:L2147` | `DVA:s22:commencement-mechanism` | AR-093 |
 | `DVA:component:schedule` | `DVA:schedule` | — |
-| `DVA:schedule:L2181:a` | `DVA:schedule(a)` | — |
-| `DVA:schedule:L2191:b` | `DVA:schedule(b)` | — |
-| `DVA:schedule:L2202:i` | `DVA:schedule(b)(i)` | — |
-| `DVA:schedule:L2203:ii` | `DVA:schedule(b)(ii)` | — |
+| `DVA:schedule:L2181:a` | `DVA:schedule(a)` | AR-091 |
+| `DVA:schedule:L2191:b` | `DVA:schedule(b)` | AR-091 |
+| `DVA:schedule:L2202:i` | `DVA:schedule(b)(i)` | AR-091 |
+| `DVA:schedule:L2203:ii` | `DVA:schedule(b)(ii)` | AR-091 |
 | `DVA:s-15:L1853:1` | `DVA:s15(1)` | AR-072 |
 | `DVA:s-15:L1857:2` | `DVA:s15(2)` | AR-073 |
 | `DVA:s-15:L1860:a` | `DVA:s15(2)(a)` | AR-073 |
@@ -712,14 +712,14 @@ The current join attaches both the component and operative sentence for each pro
 | `DVA:s-12:L1812:c` | `DVA:s12(1)(c)` | AR-068 |
 | `DVA:s-12:L1817:2` | `DVA:s12(2)` | AR-068 |
 | `DVA:s-12:L1820:3` | `DVA:s12(3)` | AR-068 |
-| `DVA:s-17:L1878:1` | `DVA:s17(1)` | — |
+| `DVA:s-17:L1878:1` | `DVA:s17(1)` | AR-075, AR-076, AR-077, AR-078 |
 | `DVA:s-17:L1880:a` | `DVA:s17(1)(a)` | AR-075 |
 | `DVA:s-17:L1882:b` | `DVA:s17(1)(b)` | AR-076 |
 | `DVA:s-17:L1884:c` | `DVA:s17(1)(c)` | AR-077 |
 | `DVA:s-17:L1886:d` | `DVA:s17(1)(d)` | AR-078 |
-| `DVA:s-17:L1892:i` | `DVA:s17(1)(i)` | — |
-| `DVA:s-17:L1894:aa` | `DVA:s17(1)(i)(aa)` | — |
-| `DVA:s-17:L1897:bb` | `DVA:s17(1)(i)(bb)` | — |
+| `DVA:s-17:L1892:i` | `DVA:s17(1)(i)` | AR-075 |
+| `DVA:s-17:L1894:aa` | `DVA:s17(1)(i)(aa)` | AR-075 |
+| `DVA:s-17:L1897:bb` | `DVA:s17(1)(i)(bb)` | AR-075 |
 | `DVA:s-17:L1900:ii` | `DVA:s17(1)(ii)` | AR-076, AR-077 |
 | `DVA:s-17:L1902:aa` | `DVA:s17(1)(ii)(aa)` | AR-076, AR-077 |
 | `DVA:s-17:L1905:bb` | `DVA:s17(1)(ii)(bb)` | AR-076, AR-077 |
@@ -728,13 +728,13 @@ The current join attaches both the component and operative sentence for each pro
 | `DVA:s-17:L1916:a` | `DVA:s17(3)(a)` | AR-038, AR-080 |
 | `DVA:s-17:L1918:b` | `DVA:s17(3)(b)` | AR-038, AR-080 |
 | `DVA:s-17:L1921:4` | `DVA:s17(4)` | AR-007, AR-081 |
-| `DVA:s-2:trigger` | `DVA:s2:unnumbered-opening-clause` | — |
-| `DVA:s-11:L1785:proviso` | `DVA:s11(1)(a):unnumbered-interests-of-justice-exclusion-proviso` | — |
-| `DVA:s-12:L1814:conclusion` | `DVA:s12(1):unnumbered-jurisdictional-conclusion` | — |
+| `DVA:s-2:trigger` | `DVA:s2:unnumbered-opening-clause` | AR-001 |
+| `DVA:s-11:L1785:proviso` | `DVA:s11(1)(a):unnumbered-interests-of-justice-exclusion-proviso` | AR-066 |
+| `DVA:s-12:L1814:conclusion` | `DVA:s12(1):unnumbered-jurisdictional-conclusion` | AR-068 |
 | `DVA:s-16:L1872:incorporation` | `DVA:s16:sole-unnumbered-operative-sentence` | AR-074 |
-| `DVA:s-17:L1890:offence-consequence` | `DVA:s17(1):unnumbered-offence-consequence-connector` | — |
-| `DVA:s-17:L1914:actor-penalty-consequence` | `DVA:s17(3):unnumbered-actor-penalty-connector` | — |
-| `DVA:s-20:operative-sentence:L2133` | `DVA:s20:sole-unnumbered-operative-sentence` | — |
+| `DVA:s-17:L1890:offence-consequence` | `DVA:s17(1):unnumbered-offence-consequence-connector` | AR-075, AR-076, AR-077, AR-078 |
+| `DVA:s-17:L1914:actor-penalty-consequence` | `DVA:s17(3):unnumbered-actor-penalty-connector` | AR-038, AR-080 |
+| `DVA:s-20:operative-sentence:L2133` | `DVA:s20:sole-unnumbered-operative-sentence` | AR-091 |
 
 ## Acceptance boundary
 
