@@ -5275,3 +5275,14 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [ ] Confirm exact-head CI for `9224f32942f6d909c8437867589558ce32a0e764` after the second s 4(2) theorem projection correction; prior run [52430184798](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430184798) failed executable inventory on that projection.
+
+
+## Section 4 representative route — verification roll-up (29 December 2026)
+
+- [x] s 4(2) representative recipient is the actual s 4(3) applicant; same complainant/primary identity regressions.
+- [x] s 4(3) representative application → s 4(1)(b) lodgement and s 12 jurisdiction.
+- [x] s 4(7)(a) representative application/affidavit/prescribed-information capture.
+- [x] s 4(7)(b) same clerk/application/court immediate submission.
+- [x] Exact-head full CI [52430415731](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430415731) passed at `9224f32942f6d909c8437867589558ce32a0e764`.
+- [ ] Verify subsequent submission-vs-capture affidavit inventory equality and missing-affidavit negative regression at `7f0d9cf04220413c68688e93ed6625182771618f`.
+- [ ] Continue s 4 jurisdiction-party identity audit, s 4(4) independent child route boundaries and s 4(5) court-consideration identity/timing audit.
