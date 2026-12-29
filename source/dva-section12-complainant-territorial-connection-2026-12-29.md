@@ -25,7 +25,7 @@ The new typed `DVASection12ComplainantConnectionFacts` binds:
 5. the same selected connection's match to the court area; and
 6. the DVA-defined court qualification.
 
-The proof surface includes projections for the DVA complainant qualification, same-person identity and matching court-area connection. Regressions include a valid temporary-residence route, a mismatched complainant identity, and a connection that does not match the court area. No excluded commencement date is inferred; the existing explicit text-version parameter remains.
+The proof surface includes projections for the DVA complainant qualification, same-person identity and matching court-area connection. Regressions include a valid direct-complainant temporary-residence route, a valid child-in-care route, rejection of an adult child at age 18, a mismatched complainant identity, and a connection that does not match the court area. No excluded commencement date is inferred; the existing explicit text-version parameter remains.
 
 ## Scope limits
 
