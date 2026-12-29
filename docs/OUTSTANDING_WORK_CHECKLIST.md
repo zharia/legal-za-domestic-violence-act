@@ -5286,3 +5286,11 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 - [x] Exact-head full CI [52430415731](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430415731) passed at `9224f32942f6d909c8437867589558ce32a0e764`.
 - [ ] Verify subsequent submission-vs-capture affidavit inventory equality and missing-affidavit negative regression at `7f0d9cf04220413c68688e93ed6625182771618f`.
 - [ ] Continue s 4 jurisdiction-party identity audit, s 4(4) independent child route boundaries and s 4(5) court-consideration identity/timing audit.
+
+
+## Section 4 / s 12 jurisdiction identity audit — 29 December 2026
+
+- [x] Add explicit selected-basis → complainant/respondent identity mapping; keep cause-of-action independent.
+- [x] Add direct-route positive/wrong-party regressions and representative-route wrong-party regression.
+- [ ] Confirm exact-head full CI for jurisdiction identity commits `ca48fef6cb7bca9ed7ca2c1cadc94a1cc86e6a91`, `1846b4f69fdd7ee8d0457f3bd9a85812f35a993e`, `ba94f87de5887d32e2295293bd1c3a22f0ad90a6`.
+- [ ] Audit the remaining s 12 connection bases and ensure every route's party mapping is exercised, including respondent alternatives and the cause-of-action alternative.
