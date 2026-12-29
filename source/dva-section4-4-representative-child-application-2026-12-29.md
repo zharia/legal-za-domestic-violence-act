@@ -22,4 +22,4 @@ The model still does not require parent/guardian consent, assistance, functionar
 
 ## Verification
 
-Code commits: `d778587d2fc9e60e2c9e140325e199d80ba123c6` and core integration `bfcb28f4c52be60f587f48107e37fdfecda4a0e3`. Exact-head full CI pending. This increment is not accepted until whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory pass.
+Code commits: `d778587d2fc9e60e2c9e140325e199d80ba123c6`, `bfcb28f4c52be60f587f48107e37fdfecda4a0e3`, and same-child identity refinement `a97825ebf7517526e3ad0257f5e4fbdeb1757e86` with core integration `5f19d35f61d7464f01b9fe6bc825e1d3ca2590e4`. Exact-head full CI pending. This increment is not accepted until whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory pass.
