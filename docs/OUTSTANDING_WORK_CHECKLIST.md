@@ -5636,3 +5636,8 @@ Expanded s 10(1)(a) negative coverage for a non-s 6 order, missing written notic
 ### Section 11 attendance/publication exception regressions — pending exact-head CI
 
 Expanded s 11 coverage with a negative test for an other attendee without a qualifying DVA court, a separate direct-identity publication prohibition test, three negative law-report exception tests (party names, party identity, witness identity), and negative court-direction tests for lack of interests-of-justice satisfaction and information unrelated to DVA proceedings. Code commit `fd0c0f98295b8fdc98958808730520ea42ada57a`; exact-head full CI [52632484011](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52632484011) passed all gates, including full Lean build and executable model inventory. The s 11 attendance/publication exception tranche is accepted as bounded regression coverage.
+
+
+### Section 12 original-version jurisdiction correction — pending exact-head CI
+
+The historical source audit found that `DVASection12BasisAllowed` admitted only the generic respondent-residence constructor under the original Act, omitting the original complainant residence/business/employment, respondent business/employment and cause-of-action connections. Corrected the original-version predicate and added separate positive regressions for each restored connection, plus negative tests for study and the amended respondent residence refinements that were not present in the original text. Code commit `083c3a58640a922664ee673b03214bb8dd2a68ad`; exact-head full CI [52633336646](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52633336646) is in progress. Accept only after full build and executable inventory pass.
