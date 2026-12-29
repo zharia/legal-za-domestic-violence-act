@@ -1,3 +1,5 @@
+> **Permitted-source commencement correction — 29 December 2026:** The relevant DVA text version is established by its enacted amendment operation. Act 14 of 2021 s 28(1) makes commencement dependent on a presidential proclamation; the binding DVA scope mandate excludes proclamations and other non-amending instruments. The effective date/interval is therefore **unresolved**. Any historical date or proclamation reference retained below is provenance only, not admitted commencement evidence. See `source/dva-provision-version-interval-register.md`.
+
 # DVA section 4(4) — child application route and defined-court closure
 
 **Date:** 29 December 2026  
@@ -41,3 +43,8 @@ Code commits: `589a38dea6ea4189c57a18750293814c868b2f8b` (initial module), `564c
 ## Remaining section 4 closure
 
 This correction closes the identified s 4(4) destination-court omission only. The full s 4 closure still requires the provision-by-provision source/version and semantic audit across s 4(1)(a)–(b), (2), (3)(a)–(b), (4), (5), (6), and (7)(a)–(b), plus all party/court/clerk/record/service/submission joins and exact-head CI.
+
+
+## Commencement-source correction — 29 December 2026
+
+Act 14/2021 s 28(1) requires a proclamation to establish the effective date of the relevant amendment. The proclamation is excluded by the binding DVA scope mandate. The text-version sequence remains established by the amending Act, but its effective interval is unresolved. No commencement date is asserted by this source note.
