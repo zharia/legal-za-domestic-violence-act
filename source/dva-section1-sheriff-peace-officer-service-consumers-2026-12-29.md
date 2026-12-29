@@ -59,3 +59,8 @@ The service actor evidence is person-bound: sheriff qualification evidence must 
 ## Sheriff actor-identity correction
 
 Run [52433387878](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52433387878) passed the Lean build but failed the negative sheriff identity-substitution regression. The sheriff evidence predicate had not yet required its `personIdentity` to equal the selected service actor identity (the peace-officer route already did). Added that equality in both s 5/s 6 and s 13 actor predicates at `aaf5e7276662786c5dc53a69e306ff2ad3bf844b` and `ad200d973d82ed18a215e77ed519349490437759`. Exact-head full CI pending.
+
+
+## Acting-sheriff and downstream-consumer propagation
+
+Added positive acting-sheriff regressions for ss 5/6 and s 13, complementing the appointed-sheriff route. The next full build exposed downstream s 13 service actor records in `DVAActOnly/Section13ServiceAndFees.lean` and `DVAActOnly/Section13ResidenceDefinitionLink.lean` that also consume the shared actor facts. Their fixtures now carry the same DVA sheriff/peace-officer evidence fields; the Section13ServiceAndFees peace-officer records carry matching inner actor evidence as well as the existing outer identity link. Run [52433901048](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52433901048) failed on the residence-link fixture fields; propagated the new fields at `7b1642382aee5751d32b5270f280d226dc9580e4`. Exact-head CI pending.
