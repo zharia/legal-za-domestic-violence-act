@@ -5417,5 +5417,7 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 - [ ] Verify all 720 candidate mappings and proposed IDs against permitted enacted/Gazette text; record exact source instrument, printed folio/page/paragraph, amendment operation and effective interval only where established.
 - [ ] Accept/freeze the canonical ID scheme and document controlled migration rules for future source-path corrections.
 - [x] Reproduce the 676-row B1–B2 processing counter at category level: 35 component headings + 589 labelled candidates + 52 definition-parent candidates = 676.
-- [ ] Reconcile the join's row-level generator/input manifest to verify exact membership/exclusions; distinguish the 676 processed subset from the 458 distinct IDs attached to ActRule entries and the 693 nested-register nodes.
+- [x] Publish the 693-row B1–B2 output attachment manifest, listing each nested-register ID, its proposed canonical ID where available, all AR attachments, and unattached rows; 458 IDs attach across 93 AR entries, with 19 IDs attached to multiple AR entries. See `source/b1-b2-row-level-attachment-manifest-2026-12-29.md`.
+- [ ] Reconstruct the join's historical 676-row generator/input manifest to verify exact membership/exclusions; the output attachment manifest does not substitute for the input set.
+- [x] Add section 17's 18-unit B1 primary-source/hierarchy reconciliation, including both unnumbered consequence connectors and the Act 14 whole-section / Act 15 paragraph-only amendment operations. See `source/b1-primary-source-reconciliation-section-17-2026-12-29.md`.
 - [ ] Complete Stage 1 source/version/model/test acceptance review before proceeding to Stage 2.
