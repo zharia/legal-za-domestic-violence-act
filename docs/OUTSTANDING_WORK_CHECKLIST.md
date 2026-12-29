@@ -5238,3 +5238,9 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 - [x] Reject a mismatched child identity.
 - [x] Expose same-child equality through the Act-only core.
 - [ ] Confirm exact-head full CI.
+
+
+### Section 4(4) fixture repair
+
+- [x] Add the new child-reference field to the remaining personal-applicant negative fixture.
+- [ ] Confirm exact-head full CI for `8e1dd01b36cc850a2aaa75b251a1a27ab8a8eef6`.
