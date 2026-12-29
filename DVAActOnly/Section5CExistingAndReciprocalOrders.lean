@@ -100,15 +100,18 @@ theorem dva_s5c_2_requires_two_DVA_defined_complainants
     DVASection1ComplainantQualifies f.currentComplainantEvidence ∧
       DVASection1ComplainantPersonIdentity f.currentComplainantEvidence =
         f.currentComplainantIdentity ∧
+      DVASection5CComplainantRespondentIdentityLinked
+        f.currentComplainantEvidence f.currentRespondentIdentity ∧
       DVASection1ComplainantQualifies f.otherComplainantEvidence ∧
       DVASection1ComplainantPersonIdentity f.otherComplainantEvidence =
-        f.otherComplainantIdentity :=
-  by
-    rcases h with
-      ⟨hCurrentQualifies, hCurrentPerson, hCurrentRespondent,
-        hOtherQualifies, hOtherPerson, hOtherRespondent, _⟩
-    exact ⟨hCurrentQualifies, hCurrentPerson, hCurrentRespondent,
-      hOtherQualifies, hOtherPerson, hOtherRespondent⟩
+        f.otherComplainantIdentity ∧
+      DVASection5CComplainantRespondentIdentityLinked
+        f.otherComplainantEvidence f.otherRespondentIdentity := by
+  rcases h with
+    ⟨hCurrentQualifies, hCurrentPerson, hCurrentRespondent,
+      hOtherQualifies, hOtherPerson, hOtherRespondent, _⟩
+  exact ⟨hCurrentQualifies, hCurrentPerson, hCurrentRespondent,
+    hOtherQualifies, hOtherPerson, hOtherRespondent⟩
 
 theorem dva_s5c_2_requires_both_direct_complainant_respondent_links
     (f : DVASection5CPendingApplications)
@@ -410,6 +413,7 @@ example : DVASection5CPendingApplicationsDuty
   simp [DVASection5CPendingApplicationsDuty,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
+    DVASection5CComplainantRespondentIdentityLinked,
     DVASection1DomesticRelationshipEstablished,
     DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceForm,
