@@ -5253,3 +5253,11 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 - [ ] Confirm exact-head full CI for implementation commit `629c2794575f816daa9a46db096fbf51f70cc851`; do not mark accepted before all gates and executable inventory pass.
 - [ ] Continue s 4 lifecycle cross-stage audit: ensure representative/direct/child application identity is carried consistently into the applicable lodgement, capture and submission route; keep the s 4(5) out-of-hours consideration gateway distinct from ordinary eligibility; reconcile clerk information and capture actor identities where the statute requires continuity.
 - [ ] Reconcile all s 4 models against the exact substituted Gazette wording and the effective interval; retain opaque prescribed-form/manner and external-law boundaries.
+
+
+## Section 4 representative application lifecycle — 29 December 2026
+
+- [x] Add a representative s 4(3) → s 4(1)(b) lodgement/jurisdiction composite with positive and negative regressions.
+- [ ] Confirm exact-head full CI for `eff11e5fc09a0925834e57cdfbd315dd9ee89f79`.
+- [ ] Connect representative s 4(1)(b) lodgement to s 4(7)(a) repository capture and s 4(7)(b) immediate clerk submission; preserve the same application, clerk, court and affidavit identities.
+- [ ] Verify the direct and representative routes remain distinct, and that the s 4(4) child route is not accidentally forced through s 4(3) applicant/consent restrictions.
