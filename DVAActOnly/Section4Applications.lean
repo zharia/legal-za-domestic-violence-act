@@ -1129,9 +1129,20 @@ example : DVASection4ClerkInformationComplainantLinked
     section4ClerkInformationRespondentFacts,
     section4ClerkInformationRelationship,
     DVASection1ClerkOfCourtQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,
     section4ClerkInformationFixture,section4ChildInCareEvidence,
-    section4PrimaryComplainant]
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
 
 
 end DomesticViolenceAct
