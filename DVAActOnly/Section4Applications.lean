@@ -1817,7 +1817,8 @@ example : DVASection4OutsideHoursConsiderationAvailable
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1Child,DVASection1ComplainantPersonIdentity,
-    section4OutsideHoursConsiderationFixture,section4ChildInCareEvidence,
+    section4OutsideHoursConsiderationFixture,section4JurisdictionFacts,
+    section4ChildInCareEvidence,
     section4PrimaryComplainant,section4ComplainantRelationship,
     section4ComplainantDV]
 
@@ -1836,7 +1837,8 @@ example : ¬ DVASection4OutsideHoursConsiderationAvailable
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1Child,DVASection1ComplainantPersonIdentity,
-    section4OutsideHoursConsiderationFixture,section4ChildInCareEvidence,
+    section4OutsideHoursConsiderationFixture,section4JurisdictionFacts,
+    section4ChildInCareEvidence,
     section4PrimaryComplainant,section4ComplainantRelationship,
     section4ComplainantDV]
 
@@ -1855,7 +1857,8 @@ example : ¬ DVASection4OutsideHoursConsiderationAvailable
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1Child,DVASection1ComplainantPersonIdentity,
-    section4OutsideHoursConsiderationFixture,section4ChildInCareEvidence,
+    section4OutsideHoursConsiderationFixture,section4JurisdictionFacts,
+    section4ChildInCareEvidence,
     section4PrimaryComplainant,section4ComplainantRelationship,
     section4ComplainantDV]
 
@@ -1874,7 +1877,8 @@ example : ¬ DVASection4OutsideHoursConsiderationAvailable
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     DVASection1Child,DVASection1ComplainantPersonIdentity,
-    section4OutsideHoursConsiderationFixture,section4ChildInCareEvidence,
+    section4OutsideHoursConsiderationFixture,section4JurisdictionFacts,
+    section4ChildInCareEvidence,
     section4PrimaryComplainant,section4ComplainantRelationship,
     section4ComplainantDV]
 
