@@ -39,3 +39,8 @@ Module commit `6cd3754a388c7a50b3625bb0a2d9ec645de6615a`; core integration commi
 ## Sheriff and peace-officer definition closure — 29 December 2026
 
 The s 5(3)(a) and s 6(5)(a) service-agent alternatives now consume the DVA s 1 sheriff and peace-officer qualifications. A sheriff must satisfy `IsDvaSheriff`; a peace officer must satisfy `IsDvaPeaceOfficer` AND be identified by the court. The external Sheriffs Act and Criminal Procedure Act qualifications remain opaque inputs. Positive and negative regressions are in `DVAActOnly/ClerkConsumersSections5And6.lean`. Exact-head CI pending. Source: `source/dva-section1-sheriff-peace-officer-service-consumers-2026-12-29.md`.
+
+
+## Sheriff and peace-officer service actor qualification — accepted 29 December 2026
+
+Sections 5(3)(a) and 6(5)(a)–(b) now consume DVA sheriff and peace-officer qualifications. Sheriff status is identity-bound and accepts either appointment under Sheriffs Act s 2(1) or acting appointment under s 5(1). Peace-officer status is identity-bound and requires identification by the same court directing service. Exact-head full CI [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685) passed at `557cef1764b59d9cc3b2e10ef9f0a769aafe0491`. External qualifications remain opaque.
