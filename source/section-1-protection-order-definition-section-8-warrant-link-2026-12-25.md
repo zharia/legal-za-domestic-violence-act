@@ -27,3 +27,8 @@ Positive interim and final order routes; rejection of an interim order treated a
 The model does not establish real-world issuance, service, authenticity or legal effect. The identity is a correlation token. This is a bounded section 8(1) consumer; other uses of “protection order” must be assessed separately rather than assumed covered by the generic link.
 
 **Verification — accepted:** exact-head full CI passed for code head `36a60964ef9aff70bc590b887f956016fd6b1a8c` in [run 51830997026](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51830997026), including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. U-106 is resolved for this bounded s 8(1) consumer.
+
+
+## Scope clarification — legacy versus Act-only consumer (29 December 2026)
+
+The original implementation described above is in the legacy mixed-scope DomesticViolence/ProtectionOrders.lean and is not counted as the Act-only consumer. The DVA-only model is now in DVAActOnly/ProtectionOrder.lean and is consumed directly by DVAActOnly/Section8WarrantLifecycle.lean (s 8(1), general context) and DVAActOnly/Section5And6ProtectionOrders.lean (s 6(5), s 6 context). The s 8 route binds the definition facts to the same order identity and admits either an interim s 5 or final s 6 order outside s 6 context. The s 6(5) service route binds the same final-order identity and excludes an interim order. Exact-head full CI [52417886500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52417886500) has passed the full Lean build; executable inventory is still running.
