@@ -87,6 +87,8 @@ example : DVASection16AppealReviewCrossReferenceCompliant
 
 example : DVASection16AppealReviewCrossReferenceCompliant
     { proceedingsUnderThisAct := True
+      proceedingIdentity := 160
+      appealReviewProceedingIdentity := 160
       textVersion := .substitutedByAct14Of2021
       externalAppealReviewSourcesApplied :=
         dvaSection16CurrentAppealReviewSources } := by
@@ -96,6 +98,8 @@ example : DVASection16AppealReviewCrossReferenceCompliant
 
 example : ¬ DVASection16AppealReviewCrossReferenceCompliant
     { proceedingsUnderThisAct := True
+      proceedingIdentity := 160
+      appealReviewProceedingIdentity := 160
       textVersion := .substitutedByAct14Of2021
       externalAppealReviewSourcesApplied :=
         dvaSection16OriginalAppealReviewSources } := by
