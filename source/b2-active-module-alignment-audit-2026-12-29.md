@@ -207,3 +207,8 @@ The B2 row now records that the printed conjunction is not silently rewritten. T
 ### U-108 regression tranche accepted
 
 The additional peace-officer-only positive case and neither-term negative case passed exact-head full CI [52615651022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52615651022). The active model remains explicitly parameterised; the legal construction is not resolved by this test acceptance and remains open under U-108.
+
+
+### Section 7(2) selected branch and identity acceptance
+
+The selected order/recommendation branches now require affirmative evidence of the order or recommendation being made; exact-head CI [52616487008](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52616487008) passed. Four negative regressions for party/order identity substitution passed exact-head CI [52617134158](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52617134158). This accepts bounded semantic refinements and regression evidence only; U-108's conjunction construction and the AR-050/AR-051 nested source/version/semantic/reverse-traceability audit remain open.
