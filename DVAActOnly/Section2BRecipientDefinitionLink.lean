@@ -297,6 +297,7 @@ example : ¬ DVASection2BRecipientDefinitionLinked
           personIdentity := 52
           qualifiesAsMemberUnderReferencedDefinition := False } } } := by
   simp [DVASection2BRecipientDefinitionLinked,
+    DVASection2BReportProcedureCompliant,
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
     s2RecipientSection2AFacts,s2RecipientSocialWorker,s2RecipientMember,
