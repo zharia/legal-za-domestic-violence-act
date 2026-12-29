@@ -2187,22 +2187,22 @@ theorem act_only_core_s17_1_c_offence_requires_valid_section11_2_b_direction_and
 theorem act_only_core_s18a_directive_event_requires_DG_publication_and_clerk_duty
     (f : DVASection18ADirectiveEventFacts)
     (h : DVASection18ADirectiveEventCompliant f)
-    (hCommencement : f.eventDateYYYYMMDD ≥ 20230414)
     (hEvent : f.eventOccurs) :
-    f.directorGeneralOffice = .justiceAndConstitutionalDevelopment ∧
+    f.section18AOperative ∧
+      f.directorGeneralOffice = .justiceAndConstitutionalDevelopment ∧
       f.directorGeneralPerformsAction ∧
       f.directiveRequiresClerksOfCourtToComply ∧
       f.directiveAppliesToClerkFunctionsUnderThisAct ∧
       f.directivesPublishedInGazette :=
   dva_s18a_directive_event_requires_director_general_and_publication
-    f h hCommencement hEvent
+    f h hEvent
 
 theorem act_only_core_s18a_submission_precedes_effect_and_provides_discipline
     (f : DVASection18ADirectiveEventFacts)
     (h : DVASection18ADirectiveEventCompliant f)
-    (hCommencement : f.eventDateYYYYMMDD ≥ 20230414)
     (hEvent : f.eventOccurs) :
-    f.ministerSubmittingIdentity = f.ministerFacts.personIdentity ∧
+    f.section18AOperative ∧
+      f.ministerSubmittingIdentity = f.ministerFacts.personIdentity ∧
       f.ministerSubmittedDirectivesToParliament ∧
       f.submissionBeforeDirectivesTakeEffect ∧
       (∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
@@ -2213,9 +2213,9 @@ theorem act_only_core_s18a_submission_precedes_effect_and_provides_discipline
 theorem act_only_core_s18a_discipline_covers_defined_clerk_class
     (f : DVASection18ADirectiveEventFacts)
     (h : DVASection18ADirectiveEventCompliant f)
-    (hCommencement : f.eventDateYYYYMMDD ≥ 20230414)
     (hEvent : f.eventOccurs) :
-    ∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
+    f.section18AOperative ∧
+      ∀ clerkFacts, DVASection1ClerkOfCourtQualifies clerkFacts →
       f.disciplinaryStepsAdequateForClerk clerkFacts :=
   dva_s18a_disciplinary_steps_cover_every_DVA_defined_clerk
     f h hCommencement hEvent
