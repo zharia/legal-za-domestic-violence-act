@@ -41,3 +41,10 @@ The 355 locator rows previously marked `Unassessed` now carry mapped nested-regi
 `DVA:s13(1)(a)` and `DVA:s13(1)(b)` now have an explicit end-to-end composition in `DVAActOnly/Section13SharedResidenceEndToEnd.lean`, integrated by `DomesticViolenceActCore.lean`. The new predicate composes immediate service on the affected person in the prescribed manner with the paragraph (b) hand/personal-service rule for the specified shared-residence document groups, binding the same actor and recipient. Both respondent and complainant document groups have positive regressions; wrong served-person and wrong actor cases are rejected. Source: `source/dva-section13-shared-residence-end-to-end-2026-12-29.md`.
 
 **Status:** pending exact-head CI. This is a new composition check; it does not yet close the full s 13 source/version or reverse-traceability audit.
+
+
+## Stage 1 increment — s 13(1)(c) alternative-service execution
+
+`DVA:s13(1)(c)` now has an execution binding in `DVAActOnly/Section13AlternativeServiceExecution.lean`, imported by `DomesticViolenceActCore.lean`. The court-order gateway is joined to the actual execution record; document and affected-person identities are bound, actual recipient identity is checked, and the executed alternative must match the court's specified form or manner. Positive and negative regressions cover the valid route and document, recipient and specification mismatches. Source: `source/dva-section13-alternative-service-execution-2026-12-29.md`.
+
+**Status:** pending exact-head full CI. The order's alternative remains opaque; no external procedural content is imported.
