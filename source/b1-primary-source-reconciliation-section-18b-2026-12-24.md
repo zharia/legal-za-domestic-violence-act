@@ -4,14 +4,14 @@
 **Gate:** A1 source authority / B1 nested source-unit hierarchy  
 **Provision:** Domestic Violence Act 116 of 1998, s 18B, *Directives by Departments of Health, Social Development, Basic Education, Higher Education and Training and Communications and Digital Technologies*  
 **Insertion:** Domestic Violence Amendment Act 14 of 2021, s 24, GG 45824, 28 January 2022, printed folios 58–60  
-**Commencement:** 14 April 2023 under Proclamation R.117 of 2023, GG 48419  
+**Commencement:** not established by permitted Act text; Act 14/2021 s 28(1) requires a proclamation, which is excluded by the binding source mandate.  
 **Existing collation:** `source/sections-18a-18b-exact-gazette-collation.md`  
 **Existing B1 locator and identity records:** `source/b1-source-unit-locator-ledger-2026-12-23.md`; `source/b1-nested-source-unit-register-2026-12-23.md`; `source/section-18b-joint-issuer-identity-2026-12-23.md`  
 **Status:** B1 hierarchy and legal-effect classification reconciled for the inserted heading and all 14 labelled source units. B2 semantic review, actual-instrument evidence and independent legal review remain open.
 
 ## 1. Governing source and version boundary
 
-Section 18B was inserted after s 18 by s 24 of Act 14/2021. It is a new provision; no former DVA s 18B text is displaced or retained. The provision commenced on 14 April 2023 under Proclamation R.117/2023.
+Section 18B was inserted after s 18 by s 24 of Act 14/2021. It is a new provision; no former DVA s 18B text is displaced or retained. Act 14/2021 s 28(1) makes commencement of s 24 proclamation-dependent; the date is not established by permitted text.
 
 Section 19A is a separate insertion under Act 14/2021 s 26. It commenced on publication, 28 January 2022, and establishes a separate 12-month submission/failure-reporting framework for directives under ss 18A and 18B and regulations. That earlier commencement and deadline do not postpone s 18B's 14 April 2023 commencement, and s 19A's deadline is not an additional element of s 18B(1)–(4).
 
@@ -63,7 +63,7 @@ This B1 note validates the source hierarchy and legal-effect classes; it does no
 
 ## 5. Acceptance and remaining boundary
 
-- [x] Confirm insertion by Act 14/2021 s 24 and the 14 April 2023 commencement boundary.
+- [x] Confirm insertion by Act 14/2021 s 24; leave the commencement boundary unresolved under the permitted source rule.
 - [x] Reconcile the heading and all 14 labelled source units to the existing Gazette collation.
 - [x] Classify the two consultation limbs, Gazette publication, open-ended purpose gateway, eight mandatory minimum-content items, disciplinary-content requirement and pre-effect Parliamentary submission separately.
 - [x] Preserve the “without limiting” connector as non-exhaustive mandatory minimum content.
@@ -79,5 +79,5 @@ This B1 note validates the source hierarchy and legal-effect classes; it does no
 ## 6. Primary authorities
 
 - Domestic Violence Amendment Act 14 of 2021, ss 24, 26 and 28, GG 45824, printed folios 58–60: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=29
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+
 - Existing exact collation: `source/sections-18a-18b-exact-gazette-collation.md`.
