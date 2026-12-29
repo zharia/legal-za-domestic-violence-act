@@ -5,7 +5,7 @@
 
 This register is intentionally conservative. “Not located” means that the specified primary evidence has not been verified in the repository; it does not prove that an instrument or report does not exist.
 
-**Whole-Act inventory reconciliation (29 December 2026):** stage 1 remains open. The B1 locator ledger (682 IDs), corrected nested register (686 IDs) and B1–B2 join (676 input rows / 458 linked IDs) are distinct artefacts. Their identifiers and unmatched rows must be reconciled before the exhaustive statutory-unit denominator can be fixed. This is a source-register integrity hold, not a new substantive legal interpretation. See `source/whole-act-nested-unit-audit-2026-12-29.md`.
+**Whole-Act inventory reconciliation (29 December 2026):** the structural three-register crosswalk is now complete: 720 locator rows map one-to-one to 693 nested-register nodes and 27 Preamble/Schedule units, with zero unmatched rows and zero destination collisions. The nested register now includes seven unnumbered operative units, and the locator ledger includes 37 definition parents plus s 2(c) previously absent from its row set. Stage 1 remains open for direct primary-source verification of all 720 candidate mappings, stable canonical statutory identifiers, amendment/version evidence and bidirectional Lean/test/proof traceability. The B1–B2 join remains separate (676 rows processed / 458 linked IDs); its processing counter is not the source-unit denominator. See `source/whole-act-nested-unit-audit-2026-12-29.md` and `source/b1-locator-to-nested-register-candidate-crosswalk-2026-12-29.md`.
 
 | ID | Priority | Unresolved issue | Evidence / current state | Required closure evidence |
 |---|---|---|---|---|
