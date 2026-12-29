@@ -319,3 +319,10 @@ The s 14 permissive representation predicate now binds the party and the represe
 ## 28. Stage 1 continuation — s 16 appeal/review proceeding identity
 
 The versioned s 16 cross-reference model now binds the proceeding under the DVA to the same proceeding identity to which the applicable version's appeal/review references are applied. Original and substituted reference sets remain distinct; external appeal/review provisions remain opaque. A wrong-proceeding identity regression rejects the mismatch. Source: `source/section-16-exact-gazette-collation.md`. **Acceptance status:** pending exact-head full CI.
+
+
+## 29. Stage 1 continuation — s 22 commencement date gating
+
+The active s 22 commencement model now represents the fixed date as `Option Nat`, requires an actual date input in addition to the statutory presidential-fixing and Gazette-publication conditions, and returns no date unless both gateway conditions hold. Positive parameterised and negative missing-date regressions are included. No actual proclamation date is imported or inferred; the date remains unresolved under the permitted source boundary. The B2 AR-093 row and section 21–22 source record have been corrected to remove the inaccurate statement that a s 22 date is separately sourced from `DVAActOnly.AmendmentChronology`. Source: `source/sections-21-22-repeal-savings-commencement-formalisation-2026-12-23.md`.
+
+**Acceptance status:** pending exact-head full CI.
