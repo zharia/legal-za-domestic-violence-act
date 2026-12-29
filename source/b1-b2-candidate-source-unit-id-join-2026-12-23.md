@@ -43,7 +43,7 @@ The join is intentionally limited to the anchor syntax recorded in the current B
 | AR-014 | s 4(2) | `DVA:s-4:L763:2`; `DVA:s-4:L767:a`; `DVA:s-4:L769:b` | 3 |
 | AR-015 | s 4(3) | `DVA:s-4:L772:3`; `DVA:s-4:L773:a`; `DVA:s-4:L777:b`; `DVA:s-4:L780:i`; `DVA:s-4:L783:ii` | 5 |
 | AR-016 | s 4(4) | `DVA:s-4:L785:4` | 1 |
-| AR-017 | s 4(5) | `DVA:s-4:L789:5` | 1 |
+| AR-017 | s 4(5)–(6) | `DVA:s-4:L789:5`; `DVA:s-4:L794:6` | 2 |
 | AR-018 | s 4(7) | `DVA:s-4:L797:7`; `DVA:s-4:L798:a`; `DVA:s-4:L802:b` | 3 |
 | AR-019 | s 4A(1)-(4) | `DVA:s-4a:L808:1`; `DVA:s-4a:L810:a`; `DVA:s-4a:L814:b`; `DVA:s-4a:L818:2`; `DVA:s-4a:L820:a`; `DVA:s-4a:L822:b`; `DVA:s-4a:L825:3`; `DVA:s-4a:L828:4` | 8 |
 | AR-020 | s 4A(5)-(8) | `DVA:s-4a:L831:5`; `DVA:s-4a:L836:6`; `DVA:s-4a:L839:a`; `DVA:s-4a:L842:b`; `DVA:s-4a:L846:7`; `DVA:s-4a:L851:a`; `DVA:s-4a:L855:b`; `DVA:s-4a:L858:c`; `DVA:s-4a:L860:i`; `DVA:s-4a:L863:ii`; `DVA:s-4a:L867:8` | 11 |

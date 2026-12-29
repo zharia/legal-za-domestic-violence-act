@@ -355,6 +355,63 @@ theorem dva_s4_6_affidavit_is_linked_to_same_application
     f.affidavitFacts.applicationIdentity = f.applicationIdentity :=
   h.2.1
 
+/-- An application remains valid when no supporting affidavit accompanies it:
+s 4(6) is permissive, not a universal affidavit prerequisite. -/
+example (applicationIdentity : Nat) :
+    DVASection4SupportingAffidavitApplicationLinked
+      { applicationIdentity := applicationIdentity
+        applicationWasMade := True
+        affidavitFacts := {
+          applicationIdentity := applicationIdentity
+          affidavitIdentity := 2
+          affiantIdentity := 3
+          affiantHasKnowledgeOfMatter := False
+          affidavitAccompaniesApplication := False } } := by
+  simp [DVASection4SupportingAffidavitApplicationLinked,
+    DVASection4SupportingAffidavitMayAccompany]
+
+/-- A knowledgeable deponent's affidavit may accompany the same application. -/
+example (applicationIdentity : Nat) :
+    DVASection4SupportingAffidavitApplicationLinked
+      { applicationIdentity := applicationIdentity
+        applicationWasMade := True
+        affidavitFacts := {
+          applicationIdentity := applicationIdentity
+          affidavitIdentity := 2
+          affiantIdentity := 3
+          affiantHasKnowledgeOfMatter := True
+          affidavitAccompaniesApplication := True } } := by
+  simp [DVASection4SupportingAffidavitApplicationLinked,
+    DVASection4SupportingAffidavitMayAccompany]
+
+/-- An accompanying affidavit from a person without knowledge is rejected. -/
+example (applicationIdentity : Nat) :
+    ¬ DVASection4SupportingAffidavitApplicationLinked
+      { applicationIdentity := applicationIdentity
+        applicationWasMade := True
+        affidavitFacts := {
+          applicationIdentity := applicationIdentity
+          affidavitIdentity := 2
+          affiantIdentity := 3
+          affiantHasKnowledgeOfMatter := False
+          affidavitAccompaniesApplication := True } } := by
+  simp [DVASection4SupportingAffidavitApplicationLinked,
+    DVASection4SupportingAffidavitMayAccompany]
+
+/-- An affidavit for another application cannot be attached to this one. -/
+example (applicationIdentity : Nat) :
+    ¬ DVASection4SupportingAffidavitApplicationLinked
+      { applicationIdentity := applicationIdentity
+        applicationWasMade := True
+        affidavitFacts := {
+          applicationIdentity := applicationIdentity + 1
+          affidavitIdentity := 2
+          affiantIdentity := 3
+          affiantHasKnowledgeOfMatter := True
+          affidavitAccompaniesApplication := True } } := by
+  simp [DVASection4SupportingAffidavitApplicationLinked,
+    DVASection4SupportingAffidavitMayAccompany]
+
 /-!
 # DVA section 4(3)–(4): applications on behalf of complainants and child applications
 
