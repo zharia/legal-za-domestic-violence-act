@@ -79,4 +79,4 @@ The section 2A(2) recipient and report-procedure model, full-compliance predicat
 
 The active s 2A model now imports the Act-only s 18B directive-topic model and exposes `dva_s2a_risk_assessment_uses_s18b_manner_topic`. Given the s 2A trigger and compliant functionary response, the theorem projects both the duty to conduct the risk assessment and the s 18B(2)(h) requirement that directives provide for the manner of risk assessment used to determine further services. A negative regression rejects s 18B(2) compliance when that required topic is absent. The actual directive and its detailed method remain opaque; no directive text or external instrument is imported.
 
-Exact-head full CI [52500554819](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52500554819) passed at code head `86d6195903c7ba2a7ce0016698e3522ab8a3db0e`, including full Lean build and executable model inventory.
+Exact-head full CI [52503444730](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52503444730) passed at code head `a101fb9734a664b882f759fcc48335264831e80a`, including full Lean build and executable model inventory.
