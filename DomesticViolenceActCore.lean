@@ -338,14 +338,14 @@ theorem act_only_core_s5b_origin_number_binds_same_communication
 theorem act_only_core_s15_current_discretionary_costs_requires_regard_to_relevant_conduct
     (f : DVASection15DiscretionaryCostsFacts)
     (h : DVASection15DiscretionaryCostsOrderQualifies f)
-    (hCurrent : f.costsOrderDateYYYYMMDD ≥ 20230414) :
+    (hCurrent : f.textVersion = .substitutedByAct14Of2021) :
     f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant :=
   dva_s15_1_current_version_requires_regard_to_relevant_party_conduct f h hCurrent
 
 theorem act_only_core_s15_mandatory_cost_order_requires_all_enumerated_categories
     (f : DVASection15MandatoryCostsFacts)
     (h : DVASection15MandatoryCostsOrderQualifies f)
-    (hCurrent : f.costsOrderDateYYYYMMDD ≥ 20230414)
+    (hCurrent : f.textVersion = .substitutedByAct14Of2021)
     (hFinal : f.finalProtectionOrderIssuedUnderSection6) :
     f.costOrderMade ∧
       f.costOrderAgainstRespondentIdentity = f.respondentIdentity ∧
