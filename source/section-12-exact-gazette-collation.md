@@ -50,3 +50,12 @@ This is a provision-level collation of the two substituted subsections. It is no
 
 - Act 14 of 2021, GG 45824, s 18, printed p. 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=27
 - South African Government Act record: https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
+
+
+## Original Act 116/1998 wording and version boundary — 30 December 2026
+
+The original Act 116/1998 s 12(1), printed p. 16, provides jurisdiction within the area in which (a) the complainant permanently or temporarily resides, carries on business or is employed; (b) the respondent resides, carries on business or is employed; or (c) the cause of action arose. Original s 12(2) states that no specific minimum period is required in relation to subsection (1)(a) only. Original s 12(3) already provides Republic-wide enforceability.
+
+Act 14/2021 s 18 substitutes subsections (1) and (2): paragraph (a) retains the complainant's permanent/temporary residence, business and employment connections and adds study; paragraph (b) provides the respondent's permanent/temporary residence, study, business and employment connections; paragraph (c) retains the cause-of-action connection; subsection (2) extends the no-specific-minimum-period rule to both paragraphs (a) and (b). Subsection (3) is retained.
+
+The original Act 116/1998 official Gazette image for printed p. 16 (PDF page index 8) was visually inspected. It confirms the original complainant/respondent/cause-of-action structure and the limited subsection (1)(a) no-minimum-period rule. The Act 14/2021 image for printed p. 54 (PDF page index 26) remains covered by the A1 page-image register; the amendment's operation is recorded above. The active Lean version selector must therefore allow the original complainant residence/business/employment, respondent residence/business/employment and cause-of-action bases, while excluding study and the split respondent residence refinements until the substituted text applies. No proclamation-derived commencement date is assigned.
