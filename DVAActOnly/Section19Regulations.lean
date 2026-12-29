@@ -1,4 +1,5 @@
 import DVAActOnly.Minister
+import DVAActOnly.Complainant
 import DVAActOnly.Definitions
 
 namespace DomesticViolenceAct
@@ -42,6 +43,7 @@ def dvaSection19LegalAidRecipients : List DVASection19LegalAidRecipient :=
 structure DVASection19LegalAidProvisionFacts where
   recipientIdentity : Nat
   recipientCovered : DVASection19LegalAidRecipient → Prop
+  complainantEvidence : Option DVASection1ComplainantEvidence
   appropriateCasesOnly : Prop
   consultedLegalAidSouthAfrica : Prop
   assistsWithApplicationForProtectionOrder : Prop
@@ -99,9 +101,36 @@ theorem dva_s19_1_c_disability_recipient_uses_DVA_definition_and_same_identity
   rcases h with ⟨hCovered,hRecipient,hEvidence,hDisability⟩
   exact ⟨hDisability,hRecipient,hEvidence⟩
 
+private def s19ComplainantEvidence : DVASection1ComplainantEvidence :=
+  .direct {
+    personIdentity := 71
+    respondentIdentity := 72
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence := {
+      complainantIdentity := 71
+      respondentIdentity := 72
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := True
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False }
+    domesticViolenceFacts := {
+      complainantIdentity := 71
+      form := .physicalAbuse
+      evidence := .physicalAbuse {
+        complainantIdentity := 71
+        mechanism := .physicalViolence
+        directedAtComplainant := True
+        substanceClass := none
+        substanceAdministrationWithoutConsent := False } } }
+
 example : DVASection19LegalAidDisabilityRecipientQualifies
     { recipientIdentity := 71
       recipientCovered := fun recipient => recipient = .personWithDisability
+      complainantEvidence := none
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
@@ -132,9 +161,26 @@ example : ¬ DVASection19LegalAidDisabilityRecipientQualifies
 
 
 
+def DVASection19LegalAidComplainantRecipientQualifies
+    (f : DVASection19LegalAidProvisionFacts) : Prop :=
+  f.recipientCovered .complainant →
+    ∃ evidence, f.complainantEvidence = some evidence ∧
+      DVASection1ComplainantQualifies evidence ∧
+      DVASection1ComplainantPersonIdentity evidence = f.recipientIdentity
+
+theorem dva_s19_1_c_complainant_recipient_uses_DVA_definition_and_same_identity
+    (f : DVASection19LegalAidProvisionFacts)
+    (h : DVASection19LegalAidComplainantRecipientQualifies f)
+    (hCovered : f.recipientCovered .complainant) :
+    ∃ evidence, f.complainantEvidence = some evidence ∧
+      DVASection1ComplainantQualifies evidence ∧
+      DVASection1ComplainantPersonIdentity evidence = f.recipientIdentity :=
+  h hCovered
+
 def DVASection19LegalAidProvisionCompliant
     (f : DVASection19LegalAidProvisionFacts) : Prop :=
   (∃ recipient, f.recipientCovered recipient) ∧
+    DVASection19LegalAidComplainantRecipientQualifies f ∧
     f.appropriateCasesOnly ∧
     f.consultedLegalAidSouthAfrica ∧
     f.assistsWithApplicationForProtectionOrder
@@ -282,6 +328,7 @@ example : ¬ DVASection19RegulationPenaltyCompliant (.imprisonmentMonths 13) := 
 example : DVASection19LegalAidProvisionCompliant
     { recipientIdentity := 71
       recipientCovered := fun recipient => recipient = .child
+      complainantEvidence := none
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True } := by
@@ -355,5 +402,39 @@ example : ¬ DVASection19LegalAidChildRecipientQualifies
   simp [DVASection19LegalAidChildRecipientQualifies,
     DVASection1Child]
 
+
+example : DVASection19LegalAidComplainantRecipientQualifies
+    { recipientIdentity := 71
+      recipientCovered := fun recipient => recipient = .complainant
+      complainantEvidence := some s19ComplainantEvidence
+      appropriateCasesOnly := True
+      consultedLegalAidSouthAfrica := True
+      assistsWithApplicationForProtectionOrder := True } := by
+  simp [DVASection19LegalAidComplainantRecipientQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s19ComplainantEvidence]
+
+example : ¬ DVASection19LegalAidComplainantRecipientQualifies
+    { recipientIdentity := 73
+      recipientCovered := fun recipient => recipient = .complainant
+      complainantEvidence := some s19ComplainantEvidence
+      appropriateCasesOnly := True
+      consultedLegalAidSouthAfrica := True
+      assistsWithApplicationForProtectionOrder := True } := by
+  simp [DVASection19LegalAidComplainantRecipientQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s19ComplainantEvidence]
 
 end DomesticViolenceAct
