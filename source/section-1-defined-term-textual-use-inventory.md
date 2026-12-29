@@ -93,7 +93,7 @@ This tranche establishes a reproducible location index for all 52 defined-term l
 4. test negative/boundary cases where a definition's statutory scope is narrower than ordinary language;
 5. repeat the classification against primary amending instruments wherever the comparison text's currency is not established.
 
-The source/version gates remain open: A1/A2 still lack a complete Act-wide paragraph reconstruction and full commencement/transitional disposition; A3's section 6A status remains awaiting express commencement evidence, subject to the dated bounded search recorded in U-010. U-053 and U-054 remain unresolved. No character-level redline, transcription pass, or adjacent-statute formalisation was undertaken in this increment.
+The source/version gates remain open for the proportionate A1 coverage/discrepancy disposition and explicit unresolved commencement intervals under the permitted Act text. Act 14 s 28(1) makes s 6A commencement proclamation-dependent; its status is unresolved, not commenced or uncommenced. U-053 is closed for DVA formalisation; U-054 is quarantined as proclamation metadata. No character-level redline or adjacent-statute formalisation is required.
 
 ## First-pass disposition of terms with no exact literal hit — 20 December 2026
 
