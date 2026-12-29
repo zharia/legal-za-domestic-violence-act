@@ -17,7 +17,7 @@ The join is intentionally limited to the anchor syntax recorded in the current B
 - B1 table rows processed: **676** (includes component headings, definition parents and labelled source-unit candidates).
 - B2 rules processed: **93 / 93**.
 - B2 rules with at least one candidate B1 ID: **93 / 93**.
-- Candidate B1 IDs attached to at least one AR: **460** distinct IDs in the current output relation (the historical join snapshot had 458 before the two supplemental s 14/s 16 operative sentences were attached).
+- Candidate B1 IDs attached to at least one AR: **461** distinct IDs in the current output relation (the historical join snapshot had 458 before three later attachments: the s 14 and s 16 operative sentences and the s 4(6) supporting-affidavit unit).
 - Candidate B1 IDs appearing under more than one AR: **19**.
 - B2 rules with no candidate ID: **0**.
 - Section 1 definition-parent IDs are not in this join and remain part of A5.

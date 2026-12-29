@@ -22,4 +22,4 @@ The model preserves the statutory permissive “may accompany” wording; it doe
 
 ## Acceptance boundary
 
-The s 4(6) nested node is now structurally attached to the active DVA-only semantic row and has executable positive, negative and optionality coverage. Exact-head full CI is required before this increment is accepted. This correction does not close all s 4 source/version work, the whole-Act Stage 1 audit, reverse traceability or independent legal review.
+The s 4(6) nested node is now structurally attached to the active DVA-only semantic row and has executable positive, negative and optionality coverage. **Accepted:** exact-head full CI [52571015881](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52571015881) passed at `ae9ec0b1142c8998bfa9de7ad83f075e199a28cb`, including the full Lean build and executable model inventory. This correction does not close all s 4 source/version work, the whole-Act Stage 1 audit, reverse traceability or independent legal review.
