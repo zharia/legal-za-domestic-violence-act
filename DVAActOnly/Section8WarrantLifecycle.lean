@@ -465,6 +465,6 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
     DVASection1ProtectionOrderQualifies,
     DVASection1ProtectionOrderFacts,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
-    s8WarrantAuthorisation,s8WarrantCourtFacts]
+    s8WarrantAuthorisation,s8CourtFacts]
 
 end DomesticViolenceAct
