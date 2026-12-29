@@ -5,7 +5,7 @@
 **Review date:** 20 December 2026  
 **Primary instrument:** Domestic Violence Amendment Act 14 of 2021, s 15, Government Gazette 45824, 28 January 2022.  
 **Primary locator:** printed pp. 50 and 52 (Act pages 50 and 52); official PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf .  
-**Commencement:** 14 April 2023 under Proclamation R.117 of 2023.  
+**Commencement:** unresolved within the permitted Act/amending-Act corpus; the non-amending proclamation is excluded by the binding project mandate.  
 **Operation:** whole-section substitution of DVA s 9.
 
 ## 1. Enacted operation
@@ -89,7 +89,7 @@ The section 9 collation now has image-level disposition for the identified text-
 
 ## 5. Version interval and external-law boundary
 
-The whole-section replacement took effect on **14 April 2023** under Proclamation R.117 of 2023. The former DVA s 9 version runs from the Act's commencement on 15 December 1999 until 14 April 2023; the Act 14/2021 replacement runs from 14 April 2023 onward within the reviewed corpus.
+The permitted corpus establishes that Act 14/2021 s 15 substitutes the whole of DVA s 9, but the commencement instrument/date is outside the binding project scope. Accordingly, the effective interval for the former and replacement s 9 text remains unresolved here; do not assign a commencement date or use proclamation-derived dates in the version model.
 
 The section cross-refers to Firearms Control Act 60 of 2000, particularly s 102, and assigns duties to SAPS station commanders and the National Commissioner. This collation verifies the DVA wording and its cross-reference; it does not independently reconcile or certify the external Firearms Control Act, its regulations, SAPS procedures, or the exercise of a particular firearm-fitness decision.
 
