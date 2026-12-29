@@ -13,7 +13,7 @@ The active `DomesticViolenceActCore` now imports the following DVA-only modules:
 
 ## Section 2
 
-`DVASection2AssistanceFacts` / `DVASection2AssistanceCompliant` model the three statutory trigger alternatives: at the scene, as soon thereafter as reasonably possible, or when the incident is reported to the member. Scene/report/afterward incident identities are bound to the same incident. The model requires a DVA-defined SAPS member, assistance required by the circumstances, shelter and medical arrangements when required, and conditional notice/explanation duties. The notice is bound to the complainant's chosen official language; prescribed notice content and prescribed explanation manner remain explicit opaque inputs.
+`DVASection2AssistanceFacts` / `DVASection2AssistanceCompliant` model the two statutory timing/report routes: the member's duty applies at the scene or as soon thereafter as reasonably possible, or when the incident is reported to the member. The scene/prompt-response and report routes are distinct and each is bound to the same incident. The model requires a DVA-defined SAPS member, assistance required by the circumstances, shelter and medical arrangements when required, and conditional notice/explanation duties. The notice is bound to the complainant's chosen official language; prescribed notice content and prescribed explanation manner remain explicit opaque inputs.
 
 Positive projections and negative regressions cover the SAPS actor gate, scene/timing/report trigger, notice language, explanation content, and the fact that notice impossibility does not excuse otherwise-required assistance.
 
