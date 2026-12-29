@@ -19,6 +19,6 @@ The eligibility predicate is deliberately not expanded into an external statutor
 
 ## Verification
 
-Code head `f4ecb40868f5f46d98a4cceff520737341a6d846`; exact-head full CI [52594010767](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52594010767) is queued. Acceptance is pending until the DVA-only boundary, whitespace, proof-hole, Lake, full Lean build and executable model inventory gates pass.
+The initial implementation heads `40ccb225b3530c111d1776f92421d287a70abed7`, `6af0eee6331b442f3be244c89ede1575d1217b35` and `f4ecb40868f5f46d98a4cceff520737341a6d846` failed executable inventory: first, the positive fixture did not discharge the universal completeness proof and an existing empty-register fixture lacked the new field; then the completeness theorem used an incorrect conjunction projection. These were corrected with an explicit universal proof, the required fixture field and the corrected projection in code head `04eb65b40ecaafb72c076ecd8a60af3b9ad5eed4`. Exact-head full CI [52594322103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52594322103) is running. Acceptance is pending until every gate, including executable model inventory, passes.
 
 This closes only the identified s 5B(8) register-completeness omission. It does not close the remaining s 5B semantic/source-version audit, Stage 1, or independent legal review.
