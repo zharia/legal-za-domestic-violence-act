@@ -7,7 +7,7 @@
 
 ## 1. Controlling instrument and commencement
 
-Act 14 of 2021, section 7 substitutes section 4 of the principal Act; section 8 inserts section 4A after section 4. Both provisions fall within the general commencement proclamation of 14 April 2023. The enacted amendment is in GG 45824, printed pp. 22–28.
+Act 14 of 2021, section 7 substitutes section 4 of the principal Act; section 8 inserts section 4A after section 4. Act 14/2021 s 28(1) makes their commencement proclamation-dependent; the actual date is not established by permitted text. The enacted amendment is in GG 45824, printed pp. 22–28.
 
 Primary source: [Act 14 of 2021, official Gazette PDF](https://www.justice.gov.za/legislation/acts/2021-014.pdf), especially s 7 at printed pp. 22–24 and s 8 at pp. 24–28.
 
