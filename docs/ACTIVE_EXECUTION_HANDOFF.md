@@ -2580,3 +2580,10 @@ The section 4 source-first lifecycle audit identified a gap in the s 4(2) subsec
 Source record: `source/dva-section4-2-representative-recipient-identity-link-2026-12-29.md`.
 
 **Verification:** exact-head full CI is not yet confirmed. The increment remains pending acceptance. Next: establish the exact-head CI result, repair any compile/inventory defects, then continue the source-first s 4 cross-stage audit—especially application route identity continuity into lodgement, repository capture and clerk submission. Do not count the section 4 lifecycle as closed until these connections and regressions are reconciled.
+
+
+## Section 4 representative-route continuation — 29 December 2026
+
+Implementation commit `eff11e5fc09a0925834e57cdfbd315dd9ee89f79` adds `DVASection4RepresentativeApplicationLodgementLinked`. The source-first audit established that the prior s 4(1)(b) link only accepted direct applicant facts, despite s 4(3)'s separate representative application route. The new composite binds a qualifying s 4(3) applicant and the same DVA-defined complainant to the three s 4(1)(b) routes, s 12 jurisdiction, same date/court/application and route-specific destination. Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`.
+
+Exact-head CI is pending. The remaining substantive connection is s 4(7)(a) capture and s 4(7)(b) clerk submission for the representative route. The direct-applicant model remains unchanged; do not claim complete section 4 lifecycle closure until representative, direct and independent child routes have been reconciled across the applicable stages.
