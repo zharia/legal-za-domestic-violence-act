@@ -3857,3 +3857,6 @@ The A5 source audit and per-definition notes record the exact statutory boundari
 **Acceptance-status correction:** the previously described queued/running runs for sexual abuse (52413037723), spiritual abuse (52413345269), elder abuse (52413570128), intimidation (52413740491), harassment (52413972369), residual conduct (52414163268), unauthorised entry (52414340253), and coercive/controlling behaviour (52414736266) have all completed successfully, including executable model inventory. These increments are accepted.
 
 Sources: `source/dva-section1-damage-to-property-operative-consumer-2026-12-29.md`; `source/dva-section1-related-person-abuse-operative-consumer-2026-12-29.md`; `source/dva-section1-child-exposure-operative-consumer-2026-12-29.md`; `source/dva-section1-emotional-abuse-operative-consumer-2026-12-29.md`.
+
+
+**Coercive and controlling behaviour:** s 1(1) lawful-choice and dependence/subservience routes, all exercised through s 5(2); non-exhaustive controlling illustrations preserved; coercive respondent attribution remains at the DVA evidence-link layer. Exact-head full CI [52414736266](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414736266) passed. Sources: source/dva-section1-coercive-behaviour-operative-consumer-2026-12-29.md; source/dva-section1-controlling-behaviour-operative-consumer-2026-12-29.md.
