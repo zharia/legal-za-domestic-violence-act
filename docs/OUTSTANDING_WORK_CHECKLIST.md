@@ -4887,7 +4887,7 @@ Source: `source/dva-section1-physical-abuse-open-includes-act-only-link-2026-12-
 - [x] Confirm umbrella form and same-complainant identity linkage.
 - [x] Exercise the sexual-abuse route through the s 5(2) interim-order prima-facie evidence gateway.
 - [x] Add negative complainant-identity mismatch regression.
-- [ ] Confirm exact-head full CI for `7a87b41c451bd46ed56dafbe9c879ed34a9b77f6` (run 52413037723 queued).
+- [x] Exact-head full CI passed (run 52413037723).
 
 Source: `source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md`.
 
@@ -4913,7 +4913,7 @@ Sources: source/dva-section1-related-person-abuse-operative-consumer-2026-12-29.
 - [x] Confirm umbrella form and complainant identity linkage.
 - [x] Exercise the constitutional-freedom route through the s 5(2) gateway.
 - [x] Add negative actor/respondent identity mismatch regression.
-- [ ] Confirm exact-head full CI for `73ccb963c2a05ca074384a27d3604e303f4ff181` (run 52413345269 running).
+- [x] Exact-head full CI passed (run 52413345269).
 
 Source: `source/dva-section1-spiritual-abuse-operative-consumer-2026-12-29.md`.
 
@@ -4937,6 +4937,18 @@ Source: source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md.
 - [x] Bind the older person to the complainant and actor to respondent.
 - [x] Exercise elder abuse through the s 5(2) interim-order gateway.
 - [x] Add negative older-person identity mismatch regression.
-- [ ] Confirm exact-head full CI for `6a330fa6c938d22f8aa9764a8012b4418f36ed38` (run 52413570128 running).
+- [x] Exact-head full CI passed (run 52413570128).
 
 Source: `source/dva-section1-elder-abuse-operative-consumer-2026-12-29.md`.
+
+
+## A5 — intimidation operative consumer (29 December 2026)
+
+- [x] Preserve four statutory paragraphs and eight concrete routes.
+- [x] Preserve common compulsion intent and lawful-right conditions across all routes.
+- [x] Preserve electronic conveyance, induced fear and received-threat distinctions for paragraph (d).
+- [x] Exercise violence against another person through the s 5(2) gateway.
+- [x] Add negative lawful-right regression.
+- [ ] Confirm exact-head full CI for `6e9debe4bfab73cbf260a362334244ecfb314c80` (run 52413740491 running).
+
+Source: `source/dva-section1-intimidation-operative-consumer-2026-12-29.md`.
