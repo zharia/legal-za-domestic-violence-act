@@ -2420,3 +2420,10 @@ Intimidation consumer increment is accepted: full CI [52413740491](https://githu
 Added positive and negative s 5(2) regressions for paragraph (j). The positive path uses actual harm; the negative path rejects the case where neither actual harm nor reasonable belief of harm is present. The predicate continues to require behaviour towards the complainant and other than forms (a)–(i); no global harm condition is added to forms (a)–(i). Source: `source/dva-section1-residual-conduct-operative-consumer-2026-12-29.md`. Code head `4f9f8f1ee80ebe79b5b7b988a0971d367ac37aac`; exact-head full CI [52414163268](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414163268) running, not yet accepted.
 
 Harassment consumer increment is accepted: exact-head full CI [52413972369](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413972369) passed at `99f69b69e052daeaefe17af40bda1b4127d9c225`.
+
+
+## A5 unauthorised-entry continuation — 29 December 2026
+
+Added positive and negative s 5(2) regressions for paragraph (i). The positive path uses actual entry into a non-shared permanent residence without complainant consent; the negative path rejects the same entry where consent is present. Premises-specific non-sharing rules remain distinct, and no residual paragraph (j) harm condition is imported. Source: `source/dva-section1-unauthorised-entry-operative-consumer-2026-12-29.md`. Code head `26c4b9f86b737eddc620e896e86a2d03d7818780`; exact-head full CI [52414340253](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414340253) running, not yet accepted.
+
+Residual-conduct consumer increment is accepted: exact-head full CI [52414163268](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414163268) passed at `4f9f8f1ee80ebe79b5b7b988a0971d367ac37aac`.
