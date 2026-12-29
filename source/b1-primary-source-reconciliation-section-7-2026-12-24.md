@@ -14,7 +14,7 @@ The existing `section-7-exact-gazette-collation.md` records the four operations 
 3. s 7(5) substituted by s 13(c); and
 4. s 7(7) substituted by s 13(d).
 
-Subsections (3), (4) and (6) were not amended by s 13 and are retained from the principal Act, subject to the bounded retained-text limitation recorded below. Proclamation R.117/2023, GG 48419, commenced these amendments on 14 April 2023. No later s 7 amendment is identified in the bounded principal-instrument register.
+Subsections (3), (4) and (6) were not amended by s 13 and are retained from the principal Act, subject to the bounded retained-text limitation recorded below. Act 14/2021 s 28(1) makes commencement of these amendments proclamation-dependent; the permitted text does not establish the date. No later s 7 amendment is identified in the bounded principal-instrument register.
 
 This is not a whole-section substitution. The current section must be reconstructed as the amended subsections plus the retained subsections, not treated as a single new text enacted in 2021.
 
@@ -89,7 +89,7 @@ No Lean source changed and no new Lean CI was run for this documentation/registe
 
 - [Domestic Violence Amendment Act 14 of 2021, GG 45824](https://www.justice.gov.za/legislation/acts/2021-014.pdf), s 13, printed pp. 44–48.
 - [Domestic Violence Act 116 of 1998, GG 19537](https://www.justice.gov.za/legislation/acts/1998-116.pdf), original s 7, printed folio 10.
-- [Proclamation R.117 of 2023, GG 48419](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf).
+
 - Existing targeted collation: `source/section-7-exact-gazette-collation.md`.
 - Retained-text record: `source/sections-2-8-retained-text-collation.md`.
 - Combined provision record: `source/sections-7-to-9-combined-source-status.md`.
