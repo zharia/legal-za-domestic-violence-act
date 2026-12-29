@@ -11926,3 +11926,12 @@ The accepted s 7(2) source/model note is `source/b2-s7-2-conjunction-interpretat
 ### Section 7(1)(a)–(b) conduct/helper boundary regressions — 29 December 2026
 
 The section 7(1)(a) model now has a positive attempting-conduct case alongside the committing case, plus a negative complainant-identity mismatch regression. Section 7(1)(b) now has separate negative cases rejecting an un-enlisted helper and a helper not intended to commit the act, in addition to the existing respondent/helper identity and actor/helper mismatch coverage. Code commit `ceb1a00794b7fc55365b6af541b0b5af7c8cbec1`; exact-head full CI [52617769271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52617769271) is queued. This remains a bounded proof/test tranche, not AR-050 or Stage 1 acceptance.
+
+
+### Section 7(1)(a)–(b) regression tranche accepted — 29 December 2026
+
+Exact-head full CI [52617769271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52617769271) passed at code head `ceb1a00794b7fc55365b6af541b0b5af7c8cbec1`, including the DVA-only boundary, whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Accepted coverage now demonstrates the committing and attempting modes under s 7(1)(a), rejects complainant identity mismatch, and rejects s 7(1)(b) where the helper was not enlisted or was not intended to commit the act. The broader AR-050 nested-unit review remains open.
+
+### Section 7(4A)(a)–(d) regression tranche — pending exact-head CI
+
+Added positive and negative examples for the appearance-order, warrant, prosecutor-report and contextual-application stages. The negative cases reject missing s 6 hearing evidence, failure at a different specified place, no report, and report identity substitution. Code commit `ecdd5eae4903da8f4c249b638e9dd7a29c25dfa1`; exact-head full CI [52618048198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52618048198) is queued. PTSAA ss 33 and 35 remain opaque interfaces; no external substantive rule is imported.
