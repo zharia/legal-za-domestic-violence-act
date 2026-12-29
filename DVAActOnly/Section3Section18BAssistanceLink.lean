@@ -31,7 +31,7 @@ def DVASection3Section18BAssistanceLinked
   (f.furtherAssistanceActorIdentity =
       f.section3AssistanceFacts.arrestFacts.peaceOfficerFacts.personIdentity ∨
     f.furtherAssistanceActorIdentity =
-      f.section3AssistanceFacts.memberOfSAPSFact.personIdentity) ∧
+      f.section3AssistanceFacts.assistingMemberOfSAPSFact.personIdentity) ∧
   f.section3AssistanceFacts.furtherSection18BAssistanceProvided
 
 theorem dva_s3_3_further_assistance_requires_s18b_scene_topic
