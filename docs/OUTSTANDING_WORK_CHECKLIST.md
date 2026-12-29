@@ -5114,3 +5114,15 @@ Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`.
 - [ ] Confirm exact-head full CI and executable inventory after propagation.
 
 Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`.
+
+
+## A5 — protection-order definition and consumers (29 December 2026)
+
+- [x] Distinguish interim s 5 and final s 6 order sources.
+- [x] Include interim orders in general context; exclude them in s 6 context.
+- [x] Bind s 8(1) warrant authorisation to the same issued order identity.
+- [x] Bind s 6(5) service to the same final s 6 order identity.
+- [x] Propagate the definition link through s 6(5)–(7) service, forwarding, capture and effect.
+- [x] Exact-head full CI passed (run 52419132602).
+
+Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`.
