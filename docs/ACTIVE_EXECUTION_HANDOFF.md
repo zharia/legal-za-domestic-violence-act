@@ -2399,3 +2399,10 @@ Added positive and negative s 5(2) regressions in `DVAActOnly/Section5And6Protec
 ## A5 elder-abuse continuation — 29 December 2026
 
 Added positive and negative s 5(2) regressions. The positive path carries the elder-abuse form through the section 1 umbrella and respondent link, requiring the Older Persons Act s 30(2) qualification as an opaque fact, the DVA domestic relationship for the same parties, and the same complainant as older person. The negative path rejects an older-person identity mismatch. Source: `source/dva-section1-elder-abuse-operative-consumer-2026-12-29.md`. Code head `6a330fa6c938d22f8aa9764a8012b4418f36ed38`; exact-head full CI [52413570128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413570128) running, not yet accepted.
+
+
+## A5 intimidation continuation — 29 December 2026
+
+Added positive and negative s 5(2) regressions. The positive route uses physical violence against another person while the common intent is directed at compelling the complainant; the lawful-right condition is retained. The negative regression rejects the route when the selected lawful-right condition is absent. The four statutory paragraphs/eight concrete routes, paragraph (d) electronic/fear requirements and received-threat distinction remain unchanged. Source: `source/dva-section1-intimidation-operative-consumer-2026-12-29.md`. Code head `6e9debe4bfab73cbf260a362334244ecfb314c80`; exact-head full CI [52413740491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413740491) running, not yet accepted.
+
+Acceptance roll-up: sexual-abuse CI [52413037723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413037723), spiritual-abuse CI [52413345269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413345269), and elder-abuse CI [52413570128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413570128) all passed full Lean build and executable inventory.
