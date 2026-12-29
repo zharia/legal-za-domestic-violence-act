@@ -82,7 +82,7 @@ The current Act-to-source crosswalk is `a1-current-act-to-source-register-crossw
 ## 6. Remaining A1 acceptance work
 
 1. Reconcile the B1 nested source-unit ledger to the 35 current components and the provision-version register. The 52 section 1 definition parents and the section-level labelled/unnumbered units have primary-source hierarchy dispositions; remaining acceptance is the complete locator-to-version-interval join and any specifically identified legal-effect/source ambiguity.
-3. Bounded currency check refreshed on 26 December 2026 against the official South African Government DVA Act record, DOJ Acts-administered index, DOJ consolidated Act, DOJ 2025 notices index and the 17 April 2026 regulation-amendment notice. No sixth principal-Act amending Act was listed; the 2025/2026 notices are delegated-instrument changes. This is a bounded result, not universal absence proof.
+3. The permitted-source manifest contains the five identified DVA-targeting amending Acts. The 26 December official-index refresh is retained as historical discovery only and is not substantive evidence or an active completion task. No further external index, delegated-instrument or proclamation search is authorised. Any additional DVA-targeting amending Act must be established from a permitted Act source before the manifest is changed.
 4. Confirm no remaining source discrepancy is left without a disposition in the provision-level collations; focus only on known ambiguous, partial-amendment and retained-text boundaries.
 5. Obtain independent South African legal review. This cannot be self-certified by the repository author or Lean proofs.
 
@@ -106,7 +106,7 @@ The current Act-to-source crosswalk is `a1-current-act-to-source-register-crossw
 
 ## U-053 operative-text disposition (24 December 2026)
 
-The Act 14/2021 Gazette clearly retains “stalking” in harassment para (a)(i), while deleting the standalone definition and separate domestic-violence list item. The DOJ consolidated omission is a secondary-publication variance, not an enacted amendment. U-053 is closed for controlling-text selection; continue to monitor for a later promulgated correction. See `source/u-053-stalking-harassment-disposition-2026-12-24.md`. The existing Lean mechanism and regressions are aligned. A1 remains open for B1 nested-unit reconciliation and independent review.
+The Act 14/2021 Gazette clearly retains “stalking” in harassment para (a)(i), while deleting the standalone definition and separate domestic-violence list item. The DOJ consolidated omission is a secondary-publication variance, not an enacted amendment. U-053 is closed for DVA formalisation; no later external correction or secondary-source search is required or used. See `source/u-053-stalking-harassment-disposition-2026-12-24.md`. The existing Lean mechanism and regressions are aligned. A1 remains open for the remaining permitted-source coverage/discrepancy disposition and independent review.
 
 
 ## U-081 disposition — 26 December 2026
