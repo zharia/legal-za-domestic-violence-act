@@ -1,0 +1,27 @@
+# DVA section 4 — s 12 jurisdiction connection bound to the same party identity
+
+**Date:** 29 December 2026  
+**Sources:** Domestic Violence Act 116 of 1998, s 4(1)(b)(i) and s 12(1)–(3), as amended by Domestic Violence Amendment Act 14 of 2021 s 18, GG 45824, printed p. 54; effective 14 April 2023 under Proclamation R.117 of 2023. See `source/section-4-exact-gazette-collation.md`, `source/section-12-exact-gazette-collation.md` and `source/b1-primary-source-reconciliation-section-12-2026-12-24.md`.
+
+## Source-first finding
+
+The existing s 4 lodgement composites required a valid s 12 jurisdiction predicate, the application date, and the same destination/jurisdiction court. However, `DVASection12JurisdictionFacts.connectingBasisMatchesCourtArea` represented a selected geographic connection as a proposition without recording which complainant or respondent the party-based connection belonged to. Consequently, a court-area match for a different person's residence, study, business or employment could satisfy the composite without being joined to the parties in the application.
+
+## Act-only correction
+
+Added `DVASection4JurisdictionBasisPersonMatches` in `DVAActOnly/Section4Applications.lean`. It distinguishes complainant-based and respondent-based s 12 connections. A cause-of-action connection remains independent and does not falsely require either party's personal location.
+
+For direct applications, `DVASection4DirectApplicationJurisdictionIdentityLinked` adds an identity-bearing selected-basis link to the existing s 4(1)(b)/s 12 composite. It binds the selected connecting person's identity to the DVA-defined complainant identity or the primary respondent identity derived from the same complainant evidence.
+
+For s 4(3) representative applications, `DVASection4RepresentativeApplicationLodgementLinked` now carries the same selected basis and connecting-person identity. The representative remains the applicant; the underlying complainant and respondent identities are derived from the same s 4(3) complainant-definition evidence. The representative capture fixture carries the identity-bound route into s 4(7)(a)–(b).
+
+## Regression coverage
+
+- Positive direct application using the complainant's temporary-residence connection.
+- Negative direct application where the connecting-person identity differs from the complainant.
+- Negative representative application where the selected complainant connection is assigned to a different person.
+- The cause-of-action basis remains an independent route and is not forced to equal either party identity.
+
+## Verification
+
+Implementation commits: `ca48fef6cb7bca9ed7ca2c1cadc94a1cc86e6a91`, `1846b4f69fdd7ee8d0457f3bd9a85812f35a993e`, `ba94f87de5887d32e2295293bd1c3a22f0ad90a6`. Exact-head full CI is pending; no acceptance claim is made.
