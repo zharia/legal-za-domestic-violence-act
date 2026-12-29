@@ -8,11 +8,11 @@
 ## Method and safeguards
 
 - All 682 locator-ledger table rows were processed.
-- Whole-provision locator rows were mapped to the corresponding `DVA:component:...` row by section/component identity.
-- Other rows were mapped only where the nested register supplied a **unique** candidate with source-line distance no greater than two and token-Jaccard text similarity of at least 0.75, with a margin of at least 0.10 over the next candidate.
+- Whole-provision rows were mapped to the corresponding component-heading row by section/component identity.
+- Other rows were mapped only where the nested register supplied a unique candidate with source-line distance no greater than two and token-Jaccard text similarity of at least 0.75, with a margin of at least 0.10 over the next candidate.
 - This is a reproducible text/navigation crosswalk, not source proof. It does not establish exact statutory wording, Gazette folio, amendment operation, commencement, legal effect, or completeness.
 - An unmatched row is **not** treated as a missing statutory unit. It remains an explicit reconciliation hold.
-- The nested register's fifth column is preserved as a candidate statutory path; it is not promoted to a canonical identifier until reconciled to the permitted enacted text and primary Gazette locators.
+- The nested register's statutory-path column is preserved as a candidate path; it is not promoted to a canonical identifier until reconciled to the permitted enacted text and primary Gazette locators.
 - No source outside the project's permitted source corpus was consulted or added.
 
 ## Reconciliation result
@@ -21,9 +21,9 @@
 |---|---:|
 | Locator-ledger rows processed | 682 |
 | Unique locator IDs | 682 |
-| Candidate mappings | 522 |
-| Unmatched / manual review | 160 |
-| Distinct nested-register destinations used | 522 |
+| Candidate mappings | 557 |
+| Unmatched / manual review | 125 |
+| Distinct nested-register destinations used | 557 |
 | Destination collisions | 0 |
 | Mapping acceptance | None; all remain candidates pending source verification |
 
@@ -36,7 +36,7 @@ No locator rows map to the same nested-register destination under this method.
 | Locator snapshot ID | Locator line | Locator excerpt | Nested snapshot ID | Candidate statutory path | Parent snapshot ID | Match basis | Similarity | Line delta |
 |---|---:|---|---|---|---|---|---:|---:|
 | `DVA:s1-def:L578:this-act` | 578 | “this Act” includes the regulations; and | `DVA:s1-def:L578:this-act` | s 1(1), definition “this Act” | s 1(1) | unique text+line candidate | 1.000 | 0 |
-| `DVA:preamble:whole` | 37 | ## Preamble | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:preamble:whole` | 37 | ## Preamble | `DVA:component:preamble` | Preamble | Act | component-heading identity | 1.000 | 0 |
 | `DVA:long-title:L34` | 34 | To provide for the issuing of protection orders with regard to domestic violence; and for matters connected therewith. | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:preamble:recognition:01:L39` | 39 | Domestic violence is a serious social evil. | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:preamble:recognition:02:L39` | 39 | High incidence of domestic violence within South African society. | — | UNRESOLVED | — | manual reconciliation required | — | — |
@@ -55,7 +55,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:preamble:purpose:03:L51` | 51 | Convey State commitment to elimination of domestic violence. | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:enacting-formula:L56` | 56 | BE IT THEREFORE ENACTED by the Parliament of the Republic of South Africa, as follows:— | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:arrangement-of-sections:L59` | 58 | Informational list of section numbers and titles. | — | UNRESOLVED | — | manual reconciliation required | — | — |
-| `DVA:1-definitions:whole` | 100 | ## 1. Definitions | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:1-definitions:whole` | 100 | ## 1. Definitions | `DVA:component:s-1` | s 1 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:s1-def:L103:capture` | 103 | “capture” means to store documents in the— | `DVA:s1-def:L103:capture` | s 1(1), definition “capture” | s 1(1) | unique text+line candidate | 1.000 | 0 |
 | `DVA:1-definitions:L102:(1)` | 102 | In this Act, unless the context indicates otherwise— | `DVA:s-1:L101:1` | s 1(1) | s 1 | unique text+line candidate | 1.000 | 1 |
 | `DVA:1-definitions:L106:(a)` | 106 | manner; and | `DVA:s-1:L105:a` | s 1(1), definition “capture”(a) | s 1(1), definition “capture” | unique text+line candidate | 1.000 | 1 |
@@ -190,11 +190,11 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:1-definitions:L590:(a)` | 590 | This Act does not prevent a complainant from applying for relief in terms of the Protection | `DVA:s-1:L589:a` | s 1(2)(a) | s 1(2) | unique text+line candidate | 1.000 | 1 |
 | `DVA:1-definitions:L595:(b)` | 595 | A complainant may simultaneously with an application for a protection order in terms of | `DVA:s-1:L594:b` | s 1(2)(b) | s 1(2) | unique text+line candidate | 1.000 | 1 |
 | `DVA:1-definitions:L598:(c)` | 598 | A respondent who uses a third party actor to commit an act of domestic violence against | `DVA:s-1:L597:c` | s 1(2)(c) | s 1(2) | unique text+line candidate | 1.000 | 1 |
-| `DVA:2-duty-to-assist-and-inform-complainant-of-rights:whole` | 603 | ## 2. Duty to assist and inform complainant of rights | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:2-duty-to-assist-and-inform-complainant-of-rights:whole` | 603 | ## 2. Duty to assist and inform complainant of rights | `DVA:component:s-2` | s 2 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:s-2:trigger` | 605 | Any SAPS member must act at the scene, as soon thereafter as reasonably possible, or when the incident is reported | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:2-duty-to-assist-and-inform-complainant-of-rights:L608:(a)` | 608 | render such assistance to the complainant as may be required in the circumstances, | `DVA:s-2:L607:a` | s 2(a) | s 2 | unique text+line candidate | 1.000 | 1 |
 | `DVA:2-duty-to-assist-and-inform-complainant-of-rights:L612:(b)` | 612 | if it is reasonably possible to do so, hand a notice containing information as prescribed to | `DVA:s-2:L611:b` | s 2(b) | s 2 | unique text+line candidate | 1.000 | 1 |
-| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:whole` | 620 | ## 2A. Obligations of functionaries relating to domestic violence | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:whole` | 620 | ## 2A. Obligations of functionaries relating to domestic violence | `DVA:component:s-2a` | s 2A | Act | component-heading identity | 1.000 | 1 |
 | `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L622:(1)` | 622 | The Minister may, by notice in the Gazette, designate any other person— | `DVA:s-2a:L621:1` | s 2A(1) | s 2A | unique text+line candidate | 1.000 | 1 |
 | `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L624:(a)` | 624 | belonging to a class or category of persons; or | `DVA:s-2a:L623:a` | s 2A(1)(a) | s 2A(1) | unique text+line candidate | 1.000 | 1 |
 | `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L626:(b)` | 626 | who is in the employ of any class or category of entities, as a functionary. | `DVA:s-2a:L625:b` | s 2A(1)(b) | s 2A(1) | unique text+line candidate | 1.000 | 1 |
@@ -209,7 +209,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L649:(3)` | 649 | A functionary referred to in subsection (2)— | `DVA:s-2a:L648:3` | s 2A(3) | s 2A | unique text+line candidate | 1.000 | 1 |
 | `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L651:(a)` | 651 | who makes the report, referred to in subsection (2)(a), in good faith, is not liable to civil, | `DVA:s-2a:L650:a` | s 2A(3)(a) | s 2A(3) | unique text+line candidate | 1.000 | 1 |
 | `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:L655:(b)` | 655 | is entitled to have their identity kept confidential, unless the interests of justice require | `DVA:s-2a:L654:b` | s 2A(3)(b) | s 2A(3) | unique text+line candidate | 1.000 | 1 |
-| `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:whole` | 659 | ## 2B. Obligation to report domestic violence and to provide information | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:whole` | 659 | ## 2B. Obligation to report domestic violence and to provide information | `DVA:component:s-2b` | s 2B | Act | component-heading identity | 1.000 | 1 |
 | `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L661:(1)` | 661 | In circumstances, other than those contemplated in section 2A(2), an adult person who knows, | `DVA:s-2b:L660:1` | s 2B(1) | s 2B | unique text+line candidate | 1.000 | 1 |
 | `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L668:(2)` | 668 | The report referred to in subsection (1) must— | `DVA:s-2b:L667:2` | s 2B(2) | s 2B | unique text+line candidate | 1.000 | 1 |
 | `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L670:(a)` | 670 | be made in the prescribed form; | `DVA:s-2b:L669:a` | s 2B(2)(a) | s 2B(2) | unique text+line candidate | 1.000 | 1 |
@@ -219,7 +219,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L679:(a)` | 679 | who makes the report in good faith, is not liable to civil, criminal or disciplinary action on | `DVA:s-2b:L678:a` | s 2B(3)(a) | s 2B(3) | unique text+line candidate | 1.000 | 1 |
 | `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L683:(b)` | 683 | is entitled to have their identity kept confidential, unless the interests of justice require | `DVA:s-2b:L682:b` | s 2B(3)(b) | s 2B(3) | unique text+line candidate | 1.000 | 1 |
 | `DVA:2b-obligation-to-report-domestic-violence-and-to-provide-information:L686:(4)` | 686 | A person who fails to comply with subsection (1), is guilty of an offence. | `DVA:s-2b:L685:4` | s 2B(4) | s 2B | unique text+line candidate | 1.000 | 1 |
-| `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:whole` | 689 | ## 3. Arrest by peace officer without warrant and assistance to complainant | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:whole` | 689 | ## 3. Arrest by peace officer without warrant and assistance to complainant | `DVA:component:s-3` | s 3 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L691:(1)` | 691 | A peace officer who attends the scene of an incident of domestic violence, may without a warrant, | `DVA:s-3:L690:1` | s 3(1) | s 3 | unique text+line candidate | 1.000 | 1 |
 | `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L695:(2)` | 695 | A peace officer must, without a warrant, arrest any respondent at the scene of an incident of | `DVA:s-3:L694:2` | s 3(2) | s 3 | unique text+line candidate | 1.000 | 1 |
 | `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L700:(3)` | 700 | A peace officer contemplated in subsection (1) or (2), who is not a member of the South African | `DVA:s-3:L699:3` | s 3(3) | s 3 | unique text+line candidate | 1.000 | 1 |
@@ -229,14 +229,14 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L711:(ii)` | 711 | if it is reasonably possible to do so, hand a notice containing information as | `DVA:s-3:L710:ii` | s 3(3)(b)(ii) | s 3(3)(b) | unique text+line candidate | 1.000 | 1 |
 | `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L714:(iii)` | 714 | if it is reasonably possible to do so, explain to the complainant the content of such | `DVA:s-3:L713:iii` | s 3(3)(b)(iii) | s 3(3)(b) | unique text+line candidate | 0.875 | 1 |
 | `DVA:3-arrest-by-peace-officer-without-warrant-and-assistance-to-complainant:L718:(c)` | 718 | provide such further | `DVA:s-3:L717:c` | s 3(3)(c) | s 3(3) | unique text+line candidate | 1.000 | 1 |
-| `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:whole` | 722 | ## 3A. Entering of private residence for purposes of obtaining evidence | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:whole` | 722 | ## 3A. Entering of private residence for purposes of obtaining evidence | `DVA:component:s-3a` | s 3A | Act | component-heading identity | 1.000 | 1 |
 | `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:L724:(1)` | 724 | If a member of the South African Police Service— | `DVA:s-3a:L723:1` | s 3A(1) | s 3A | unique text+line candidate | 1.000 | 1 |
 | `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:L726:(a)` | 726 | receives a report that an offence containing an element of physical violence has allegedly | `DVA:s-3a:L725:a` | s 3A(1)(a) | s 3A(1) | unique text+line candidate | 1.000 | 1 |
 | `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:L729:(b)` | 729 | reasonably suspects that a person who may furnish information regarding that alleged | `DVA:s-3a:L728:b` | s 3A(1)(b) | s 3A(1) | unique text+line candidate | 1.000 | 1 |
 | `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:L734:(2)` | 734 | Any member referred to in subsection (1)— | `DVA:s-3a:L733:2` | s 3A(2) | s 3A | unique text+line candidate | 1.000 | 1 |
 | `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:L736:(a)` | 736 | must audibly demand admission to the residence and notify of the purpose for which the | `DVA:s-3a:L735:a` | s 3A(2)(a) | s 3A(2) | unique text+line candidate | 1.000 | 1 |
 | `DVA:3a-entering-of-private-residence-for-purposes-of-obtaining-evidence:L739:(b)` | 739 | may, if an occupier of the residence does not provide admission to the residence, use such | `DVA:s-3a:L738:b` | s 3A(2)(b) | s 3A(2) | unique text+line candidate | 1.000 | 1 |
-| `DVA:4-application-for-protection-order:whole` | 744 | ## 4. Application for protection order | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:4-application-for-protection-order:whole` | 744 | ## 4. Application for protection order | `DVA:component:s-4` | s 4 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:4-application-for-protection-order:L746:(1)` | 746 |  | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:4-application-for-protection-order:L747:(a)` | 747 | Any complainant may, on an ex parte basis, in the prescribed form and manner, apply to | `DVA:s-4:L746:a` | s 4(1)(a) | s 4(1) | unique text+line candidate | 1.000 | 1 |
 | `DVA:4-application-for-protection-order:L750:(b)` | 750 |  | — | UNRESOLVED | — | manual reconciliation required | — | — |
@@ -258,7 +258,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:4-application-for-protection-order:L798:(7)` | 798 |  | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:4-application-for-protection-order:L799:(a)` | 799 | The clerk of the court must capture all applications referred to in subsection (1)(b), any | `DVA:s-4:L798:a` | s 4(7)(a) | s 4(7) | unique text+line candidate | 1.000 | 1 |
 | `DVA:4-application-for-protection-order:L803:(b)` | 803 | The clerk of the court must immediately submit an application referred to in subsection | `DVA:s-4:L802:b` | s 4(7)(b) | s 4(7) | unique text+line candidate | 1.000 | 1 |
-| `DVA:4a-domestic-violence-safety-monitoring-notice:whole` | 807 | ## 4A. Domestic violence safety monitoring notice | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:whole` | 807 | ## 4A. Domestic violence safety monitoring notice | `DVA:component:s-4a` | s 4A | Act | component-heading identity | 1.000 | 1 |
 | `DVA:4a-domestic-violence-safety-monitoring-notice:L809:(1)` | 809 | A complainant, who shares a joint residence with the respondent, may— | `DVA:s-4a:L808:1` | s 4A(1) | s 4A | unique text+line candidate | 1.000 | 1 |
 | `DVA:4a-domestic-violence-safety-monitoring-notice:L811:(a)` | 811 | simultaneously with the application for a protection order in terms of section 4(1), or where | `DVA:s-4a:L810:a` | s 4A(1)(a) | s 4A(1) | unique text+line candidate | 1.000 | 1 |
 | `DVA:4a-domestic-violence-safety-monitoring-notice:L815:(b)` | 815 | where an interim protection order contemplated in section 5(2), or a final protection order | `DVA:s-4a:L814:b` | s 4A(1)(b) | s 4A(1) | unique text+line candidate | 1.000 | 1 |
@@ -287,7 +287,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:4a-domestic-violence-safety-monitoring-notice:L890:(10)` | 890 | For purposes of subsection (7)(b) and (c), a member must execute the notice in the prescribed | `DVA:s-4a:L889:10` | s 4A(10) | s 4A | unique text+line candidate | 1.000 | 1 |
 | `DVA:4a-domestic-violence-safety-monitoring-notice:L893:(11)` | 893 | At the expiry of the period for which the notice was issued, a report containing the prescribed | `DVA:s-4a:L892:11` | s 4A(11) | s 4A | unique text+line candidate | 1.000 | 1 |
 | `DVA:4a-domestic-violence-safety-monitoring-notice:L897:(12)` | 897 | The National Commissioner of the South African Police Service in consultation with the Director- | `DVA:s-4a:L896:12` | s 4A(12) | s 4A | unique text+line candidate | 1.000 | 1 |
-| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:whole` | 902 | ## 5. Consideration of application and issuing of interim protection order | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:whole` | 902 | ## 5. Consideration of application and issuing of interim protection order | `DVA:component:s-5` | s 5 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L904:(1)` | 904 | The court must as soon as is reasonably possible consider an application submitted to it in terms | `DVA:s-5:L903:1` | s 5(1) | s 5 | unique text+line candidate | 1.000 | 1 |
 | `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L909:(1A)` | 909 | Where circumstances permit, a court that considers an application referred to in subsection (1), | `DVA:s-5:L908:1A` | s 5(1A) | s 5 | unique text+line candidate | 1.000 | 1 |
 | `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L912:(a)` | 912 | by a Family Advocate contemplated in the Mediation in Certain Divorce Matters Act, 1987 | `DVA:s-5:L911:a` | s 5(1A)(a) | s 5(1A) | unique text+line candidate | 1.000 | 1 |
@@ -324,7 +324,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L1004:(a)` | 1004 | capture the return of service in the integrated electronic repository; and | `DVA:s-5:L1003:a` | s 5(8)(a) | s 5(8) | unique text+line candidate | 1.000 | 1 |
 | `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L1006:(b)` | 1006 | in the prescribed manner, forward certified copies of the interim protection order and of the | `DVA:s-5:L1005:b` | s 5(8)(b) | s 5(8) | unique text+line candidate | 1.000 | 1 |
 | `DVA:5-consideration-of-application-and-issuing-of-interim-protection-order:L1010:(9)` | 1010 | An interim protection order issued in terms of this section remains in force until it is set aside by | `DVA:s-5:L1009:9` | s 5(9) | s 5 | unique text+line candidate | 1.000 | 1 |
-| `DVA:5a-attendance-of-witnesses:whole` | 1015 | ## 5A. Attendance of witnesses | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:5a-attendance-of-witnesses:whole` | 1015 | ## 5A. Attendance of witnesses | `DVA:component:s-5a` | s 5A | Act | component-heading identity | 1.000 | 1 |
 | `DVA:5a-attendance-of-witnesses:L1017:(1)` | 1017 | The court may, in the prescribed manner and at any stage of proceedings under this Act, cause | `DVA:s-5a:L1016:1` | s 5A(1) | s 5A | unique text+line candidate | 1.000 | 1 |
 | `DVA:5a-attendance-of-witnesses:L1022:(2)` | 1022 |  | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:5a-attendance-of-witnesses:L1023:(a)` | 1023 | A person who is subpoenaed as provided for in subsection (1) must attend the proceedings | `DVA:s-5a:L1022:a` | s 5A(2)(a) | s 5A(2) | unique text+line candidate | 1.000 | 1 |
@@ -336,7 +336,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:5a-attendance-of-witnesses:L1039:(b)` | 1039 | appear at the place and on the date and at the time to which the proceedings in question | `DVA:s-5a:L1038:b` | s 5A(3)(b) | s 5A(3) | unique text+line candidate | 1.000 | 1 |
 | `DVA:5a-attendance-of-witnesses:L1042:(c)` | 1042 | remain in attendance at those proceedings as so adjourned; or | `DVA:s-5a:L1041:c` | s 5A(3)(c) | s 5A(3) | unique text+line candidate | 1.000 | 1 |
 | `DVA:5a-attendance-of-witnesses:L1044:(d)` | 1044 | produce any book, document, object or thing specified in the subpoena, is guilty of an | `DVA:s-5a:L1043:d` | s 5A(3)(d) | s 5A(3) | unique text+line candidate | 1.000 | 1 |
-| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:whole` | 1048 | ## 5B. Electronic communications service provider to furnish particulars to court | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:whole` | 1048 | ## 5B. Electronic communications service provider to furnish particulars to court | `DVA:component:s-5b` | s 5B | Act | component-heading identity | 1.000 | 1 |
 | `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1050:(1)` | 1050 | If an application for a protection order is made in terms of section 4 and it is necessary to | `DVA:s-5b:L1049:1` | s 5B(1) | s 5B | unique text+line candidate | 1.000 | 1 |
 | `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1054:(a)` | 1054 | adjourn the proceedings to any time and date on the terms and conditions which the court | `DVA:s-5b:L1053:a` | s 5B(1)(a) | s 5B(1) | unique text+line candidate | 1.000 | 1 |
 | `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1057:(b)` | 1057 | issue a direction in the prescribed form, directing an electronic communications service | `DVA:s-5b:L1056:b` | s 5B(1)(b) | s 5B(1) | unique text+line candidate | 1.000 | 1 |
@@ -400,7 +400,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1243:(c)` | 1243 | fails to comply with an order to remove or disable access to the electronic communications | `DVA:s-5b:L1242:c` | s 5B(11)(c) | s 5B(11) | unique text+line candidate | 1.000 | 1 |
 | `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1246:(d)` | 1246 | fails to comply with subsection (7), is guilty of an offence. | `DVA:s-5b:L1245:d` | s 5B(11)(d) | s 5B(11) | unique text+line candidate | 1.000 | 1 |
 | `DVA:5b-electronic-communications-service-provider-to-furnish-particulars-to-court:L1248:(12)` | 1248 | For purposes of this section “host” means to store an electronic communication on an electronic | `DVA:s-5b:L1247:12` | s 5B(12) | s 5B | unique text+line candidate | 1.000 | 1 |
-| `DVA:5c-existing-and-reciprocal-orders-or-applications:whole` | 1253 | ## 5C. Existing and reciprocal orders or applications | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:5c-existing-and-reciprocal-orders-or-applications:whole` | 1253 | ## 5C. Existing and reciprocal orders or applications | `DVA:component:s-5c` | s 5C | Act | component-heading identity | 1.000 | 1 |
 | `DVA:5c-existing-and-reciprocal-orders-or-applications:L1255:(1)` | 1255 | The court must, before it issues an interim protection order referred to in section 5(2) or a final | `DVA:s-5c:L1254:1` | s 5C(1) | s 5C | unique text+line candidate | 1.000 | 1 |
 | `DVA:5c-existing-and-reciprocal-orders-or-applications:L1260:(2)` | 1260 | Where it is established by the court, that considers an application in terms of section 5(1), that | `DVA:s-5c:L1259:2` | s 5C(2) | s 5C | unique text+line candidate | 1.000 | 1 |
 | `DVA:5c-existing-and-reciprocal-orders-or-applications:L1264:(a)` | 1264 | order that both applications be dealt with together; | `DVA:s-5c:L1263:a` | s 5C(2)(a) | s 5C(2) | unique text+line candidate | 1.000 | 1 |
@@ -410,7 +410,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:5c-existing-and-reciprocal-orders-or-applications:L1272:(a)` | 1272 | must record those orders on the court file; | `DVA:s-5c:L1271:a` | s 5C(3)(a) | s 5C(3) | unique text+line candidate | 1.000 | 1 |
 | `DVA:5c-existing-and-reciprocal-orders-or-applications:L1274:(b)` | 1274 | must, where it issues a protection order, or imposes any condition or makes any order | `DVA:s-5c:L1273:b` | s 5C(3)(b) | s 5C(3) | unique text+line candidate | 1.000 | 1 |
 | `DVA:5c-existing-and-reciprocal-orders-or-applications:L1278:(c)` | 1278 | may, where it is satisfied that urgent relief against an act of domestic violence is necessary, | `DVA:s-5c:L1277:c` | s 5C(3)(c) | s 5C(3) | unique text+line candidate | 1.000 | 1 |
-| `DVA:6-issuing-of-final-protection-order:whole` | 1285 | ## 6. Issuing of final protection order | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:6-issuing-of-final-protection-order:whole` | 1285 | ## 6. Issuing of final protection order | `DVA:component:s-6` | s 6 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:6-issuing-of-final-protection-order:L1287:(1)` | 1287 | If the respondent does not appear on a return date contemplated in section 5(3), and if the court | `DVA:s-6:L1286:1` | s 6(1) | s 6 | unique text+line candidate | 1.000 | 1 |
 | `DVA:6-issuing-of-final-protection-order:L1290:(a)` | 1290 | proper service has been effected on the respondent; and | `DVA:s-6:L1289:a` | s 6(1)(a) | s 6(1) | unique text+line candidate | 1.000 | 1 |
 | `DVA:6-issuing-of-final-protection-order:L1292:(b)` | 1292 | the application contains prima facie evidence that the respondent has committed or is | `DVA:s-6:L1291:b` | s 6(1)(b) | s 6(1) | unique text+line candidate | 1.000 | 1 |
@@ -453,7 +453,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:6-issuing-of-final-protection-order:L1404:(7)` | 1404 | Subject to the provisions of sections 5C(3)(c) and 7(7)(b), a final protection order issued in terms | `DVA:s-6:L1403:7` | s 6(7) | s 6 | unique text+line candidate | 1.000 | 1 |
 | `DVA:6-issuing-of-final-protection-order:L1407:(a)` | 1407 | is of force and effect from the time that the existence and content of the order have been | `DVA:s-6:L1406:a` | s 6(7)(a) | s 6(7) | unique text+line candidate | 1.000 | 1 |
 | `DVA:6-issuing-of-final-protection-order:L1410:(b)` | 1410 | remains in force until it is set aside, and the execution of such order is not automatically | `DVA:s-6:L1409:b` | s 6(7)(b) | s 6(7) | unique text+line candidate | 1.000 | 1 |
-| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:whole` | 1414 | ## 6A. Integrated electronic repository for domestic violence protection orders | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:whole` | 1414 | ## 6A. Integrated electronic repository for domestic violence protection orders | `DVA:component:s-6a` | s 6A | Act | component-heading identity | 1.000 | 1 |
 | `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1416:(1)` | 1416 | The Director-General must develop, establish and maintain the integrated electronic repository | `DVA:s-6a:L1415:1` | s 6A(1) | s 6A | unique text+line candidate | 1.000 | 1 |
 | `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1419:(2)` | 1419 |  | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1420:(a)` | 1420 | The Director-General must appoint or designate a fit and proper person, with due regard | `DVA:s-6a:L1419:a` | s 6A(2)(a) | s 6A(2) | unique text+line candidate | 1.000 | 1 |
@@ -473,7 +473,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1459:(h)` | 1459 | the secure retention and subsequent production of documents or any other electronic | `DVA:s-6a:L1458:h` | s 6A(3)(h) | s 6A(3) | unique text+line candidate | 1.000 | 1 |
 | `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1463:(i)` | 1463 | the capturing of documents in the integrated electronic repository; and | `DVA:s-6a:L1462:i` | s 6A(3) | s 6A(3)(h) | unique text+line candidate | 1.000 | 1 |
 | `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1465:(j)` | 1465 | any other matter which may be necessary or expedient to prescribe in order to achieve or | `DVA:s-6a:L1464:j` | s 6A(3)(j) | s 6A(3) | unique text+line candidate | 1.000 | 1 |
-| `DVA:7-court-s-powers-in-respect-of-protection-order:whole` | 1470 | ## 7. Court’s powers in respect of protection order | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:7-court-s-powers-in-respect-of-protection-order:whole` | 1470 | ## 7. Court’s powers in respect of protection order | `DVA:component:s-7` | s 7 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:7-court-s-powers-in-respect-of-protection-order:L1472:(1)` | 1472 | The court may, by means of a protection order referred to in section 5 or 6, prohibit the respondent | `DVA:s-7:L1471:1` | s 7(1) | s 7 | unique text+line candidate | 1.000 | 1 |
 | `DVA:7-court-s-powers-in-respect-of-protection-order:L1475:(a)` | 1475 | committing or attempting to commit any act of domestic violence; | `DVA:s-7:L1474:a` | s 7(1)(a) | s 7(1) | unique text+line candidate | 1.000 | 1 |
 | `DVA:7-court-s-powers-in-respect-of-protection-order:L1477:(b)` | 1477 | enlisting the help of another person to commit any such act; | `DVA:s-7:L1476:b` | s 7(1)(b) | s 7(1) | unique text+line candidate | 1.000 | 1 |
@@ -509,7 +509,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:7-court-s-powers-in-respect-of-protection-order:L1579:(i)` | 1579 | to issue a protection order; or | `DVA:s-7:L1578:i` | s 7(7)(a)(i) | s 7(7)(a) | unique text+line candidate | 1.000 | 1 |
 | `DVA:7-court-s-powers-in-respect-of-protection-order:L1581:(ii)` | 1581 | to impose any condition or make any order which it is competent to impose or make | `DVA:s-7:L1580:ii` | s 7(7)(a)(ii) | s 7(7)(a) | unique text+line candidate | 1.000 | 1 |
 | `DVA:7-court-s-powers-in-respect-of-protection-order:L1586:(b)` | 1586 | If the court is of the opinion that any provision of a protection order deals with a matter that | `DVA:s-7:L1585:b` | s 7(7)(b) | s 7(7) | unique text+line candidate | 1.000 | 1 |
-| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:whole` | 1593 | ## 8. Warrant of arrest upon issuing of protection order | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:whole` | 1593 | ## 8. Warrant of arrest upon issuing of protection order | `DVA:component:s-8` | s 8 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1595:(1)` | 1595 | Whenever a court issues a protection order in terms of section 5(2) or 6, the court must make an | `DVA:s-8:L1594:1` | s 8(1) | s 8 | unique text+line candidate | 1.000 | 1 |
 | `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1598:(a)` | 1598 | authorising the issue of a warrant for the arrest of the respondent, in the prescribed form; | `DVA:s-8:L1597:a` | s 8(1)(a) | s 8(1) | unique text+line candidate | 1.000 | 1 |
 | `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1601:(b)` | 1601 | suspending the execution of such warrant subject to compliance with any prohibition, | `DVA:s-8:L1600:b` | s 8(1)(b) | s 8(1) | unique text+line candidate | 1.000 | 1 |
@@ -531,7 +531,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1655:(c)` | 1655 | the length of time since the alleged breach occurred; and | `DVA:s-8:L1654:c` | s 8(5)(c) | s 8(5) | unique text+line candidate | 1.000 | 1 |
 | `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1657:(d)` | 1657 | the nature and extent of the harm previously suffered in the domestic relationship by the | `DVA:s-8:L1656:d` | s 8(5)(d) | s 8(5) | unique text+line candidate | 1.000 | 1 |
 | `DVA:8-warrant-of-arrest-upon-issuing-of-protection-order:L1661:(6)` | 1661 | Whenever a warrant of arrest is handed to a member of the South African Police Service in terms | `DVA:s-8:L1660:6` | s 8(6) | s 8 | unique text+line candidate | 1.000 | 1 |
-| `DVA:9-seizure-of-weapons:whole` | 1667 | ## 9. Seizure of weapons | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:9-seizure-of-weapons:whole` | 1667 | ## 9. Seizure of weapons | `DVA:component:s-9` | s 9 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:9-seizure-of-weapons:L1669:(1)` | 1669 | The court must order a member of the South African Police Service to seize any weapon in the | `DVA:s-9:L1668:1` | s 9(1) | s 9 | unique text+line candidate | 1.000 | 1 |
 | `DVA:9-seizure-of-weapons:L1675:(a)` | 1675 | the respondent has threatened or expressed the intention to kill or injure themselves, any | `DVA:s-9:L1674:a` | s 9(1)(a) | s 9(1) | unique text+line candidate | 1.000 | 1 |
 | `DVA:9-seizure-of-weapons:L1679:(b)` | 1679 | the possession of such weapon is not in the best interests of the respondent or any other | `DVA:s-9:L1678:b` | s 9(1)(b) | s 9(1) | unique text+line candidate | 1.000 | 1 |
@@ -551,7 +551,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:9-seizure-of-weapons:L1726:(i)` | 1726 | determine whether the respondent holds a licence, permit, competency certificate | `DVA:s-9:L1725:i` | s 9(4)(b)(i) | s 9(4)(b) | unique text+line candidate | 1.000 | 1 |
 | `DVA:9-seizure-of-weapons:L1729:(ii)` | 1729 | in terms of section 102 of the Firearms Control Act, 2000, determine whether the | `DVA:s-9:L1728:ii` | s 9(4)(b)(ii) | s 9(4)(b) | unique text+line candidate | 1.000 | 1 |
 | `DVA:9-seizure-of-weapons:L1732:(iii)` | 1732 | inform the National Commissioner of the South African Police Service of their | `DVA:s-9:L1731:iii` | s 9(4)(b)(iii) | s 9(4)(b) | unique text+line candidate | 0.900 | 1 |
-| `DVA:10-variation-or-setting-aside-of-protection-order:whole` | 1736 | ## 10. Variation or setting aside of protection order | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:10-variation-or-setting-aside-of-protection-order:whole` | 1736 | ## 10. Variation or setting aside of protection order | `DVA:component:s-10` | s 10 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:10-variation-or-setting-aside-of-protection-order:L1738:(1)` | 1738 |  | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:10-variation-or-setting-aside-of-protection-order:L1739:(a)` | 1739 | A complainant or a respondent may, upon written notice to the other party and the court | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:10-variation-or-setting-aside-of-protection-order:L1743:(b)` | 1743 | The other party must, if they oppose the application, within 10 days of the notice referred | — | UNRESOLVED | — | manual reconciliation required | — | — |
@@ -560,7 +560,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:10-variation-or-setting-aside-of-protection-order:L1752:(b)` | 1752 | good cause has been shown for the variation or setting aside of the protection order; and | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:10-variation-or-setting-aside-of-protection-order:L1754:(c)` | 1754 | proper service has been effected on the respondent, | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:10-variation-or-setting-aside-of-protection-order:L1760:(3)` | 1760 | The clerk of the court must forward a notice as prescribed to the complainant and the respondent | — | UNRESOLVED | — | manual reconciliation required | — | — |
-| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:whole` | 1763 | ## 11. Attendance of proceedings and prohibition of publication of certain information | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:whole` | 1763 | ## 11. Attendance of proceedings and prohibition of publication of certain information | `DVA:component:s-11` | s 11 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1765:(1)` | 1765 |  | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1766:(a)` | 1766 | No person may be present during any proceedings in terms of this Act except— | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1768:(a)` | 1768 | officers of the court; | — | UNRESOLVED | — | manual reconciliation required | — | — |
@@ -576,7 +576,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1792:(2)` | 1792 |  | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1793:(a)` | 1793 | No person may publish in any manner any information which might, directly or indirectly, | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1796:(b)` | 1796 | The court, if it is satisfied that it is in the interests of justice, may direct that any information | — | UNRESOLVED | — | manual reconciliation required | — | — |
-| `DVA:12-jurisdiction:whole` | 1803 | ## 12. Jurisdiction | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:12-jurisdiction:whole` | 1803 | ## 12. Jurisdiction | `DVA:component:s-12` | s 12 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:12-jurisdiction:L1805:(1)` | 1805 | Any court within the area in which— | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:12-jurisdiction:L1807:(a)` | 1807 | the complainant permanently or temporarily resides, studies, carries on business or is | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:12-jurisdiction:L1810:(b)` | 1810 | the respondent permanently or temporarily resides, studies, carries on business or is | — | UNRESOLVED | — | manual reconciliation required | — | — |
@@ -584,7 +584,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:12-jurisdiction:L1814:conclusion` | 1814 | has jurisdiction to grant a protection order as contemplated in this Act. | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:12-jurisdiction:L1818:(2)` | 1818 | No specific minimum period is required in relation to subsection (1)(a) or (b). | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:12-jurisdiction:L1821:(3)` | 1821 | A protection order is enforceable throughout the Republic. | — | UNRESOLVED | — | manual reconciliation required | — | — |
-| `DVA:13-service-of-documents:whole` | 1823 | ## 13. Service of documents | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:13-service-of-documents:whole` | 1823 | ## 13. Service of documents | `DVA:component:s-13` | s 13 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:13-service-of-documents:L1825:(1)` | 1825 |  | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:13-service-of-documents:L1826:(a)` | 1826 | Service of any document in terms of this Act must [forthwith] be effected immediately on | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:13-service-of-documents:L1830:(b)` | 1830 | Where the complainant and respondent share the same residence, the service of | — | UNRESOLVED | — | manual reconciliation required | — | — |
@@ -592,18 +592,18 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:13-service-of-documents:L1836:(ii)` | 1836 | referred to in sections 5(7)(c) and 6(5)(b), must be effected by hand on the | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:13-service-of-documents:L1839:(c)` | 1839 | If the court is satisfied that service of any document cannot be effected in the prescribed | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:13-service-of-documents:L1844:(2)` | 1844 | The regulations contemplated in section 19 must make provision for financial assistance by the | — | UNRESOLVED | — | manual reconciliation required | — | — |
-| `DVA:14-legal-representation:whole` | 1848 | ## 14. Legal representation | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:14-legal-representation:whole` | 1848 | ## 14. Legal representation | `DVA:component:s-14` | s 14 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:14-legal-representation:L1849:entitlement` | 1849 | Any party to proceedings in terms of this Act may be represented by a legal representative. | `DVA:s-14:L1849:entitlement` | s 14, sole operative sentence | s 14 | unique text+line candidate | 1.000 | 0 |
-| `DVA:15-orders-as-to-costs-of-service-and-directions:whole` | 1852 | ## 15. Orders as to costs of service and directions | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:15-orders-as-to-costs-of-service-and-directions:whole` | 1852 | ## 15. Orders as to costs of service and directions | `DVA:component:s-15` | s 15 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1854:(1)` | 1854 | The court may, having regard to the conduct of the parties as far as it may be relevant, make an | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1858:(2)` | 1858 | Notwithstanding subsection (1), the court must where a final protection order is issued in terms | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1861:(a)` | 1861 | service of any process or documents; | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1863:(b)` | 1863 | obtaining of information as contemplated in section 5B(1)(b); | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1865:(c)` | 1865 | providing of the information referred to in section 5B(6); or | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1867:(d)` | 1867 | removal of, or disabling of access to, electronic communication contemplated in section | — | UNRESOLVED | — | manual reconciliation required | — | — |
-| `DVA:16-appeal-and-review:whole` | 1871 | ## 16. Appeal and review | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:16-appeal-and-review:whole` | 1871 | ## 16. Appeal and review | `DVA:component:s-16` | s 16 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:16-appeal-and-review:L1872:incorporation` | 1872 | The provisions in respect of appeal and review contemplated in the Magistrates' Courts Act, 1944 (Act 32 of 1944), and the Superior Courts Act, 2013 (Act No. 10 of 2013), apply to any proceedings in terms of this Act. | — | UNRESOLVED | — | manual reconciliation required | — | — |
-| `DVA:17-offences:whole` | 1877 | ## 17. Offences | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:17-offences:whole` | 1877 | ## 17. Offences | `DVA:component:s-17` | s 17 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:17-offences:L1879:(1)` | 1879 | Notwithstanding the provisions of any other law, any person who— | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:17-offences:L1881:(a)` | 1881 | contravenes any prohibition, condition, obligation or order imposed in terms of section 7; | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:17-offences:L1883:(b)` | 1883 | contravenes the provisions of section 11(2)(a); | — | UNRESOLVED | — | manual reconciliation required | — | — |
@@ -622,7 +622,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:17-offences:L1917:(a)` | 1917 | an electronic communications service provider, to a fine not exceeding R10 000; or | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:17-offences:L1919:(b)` | 1919 | an employee of an electronic communications service provider, to a fine or imprisonment | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:17-offences:L1922:(4)` | 1922 | A person who is convicted of an offence referred to in section 2B(4), is liable on conviction to a | — | UNRESOLVED | — | manual reconciliation required | — | — |
-| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:whole` | 1927 | ## 18. Application of Act by prosecuting authority and members of South African Police Service | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:whole` | 1927 | ## 18. Application of Act by prosecuting authority and members of South African Police Service | `DVA:component:s-18` | s 18 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1929:(1)` | 1929 | No prosecutor may— | `DVA:s-18:L1928:1` | s 18(1) | s 18 | unique text+line candidate | 1.000 | 1 |
 | `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1931:(a)` | 1931 | refuse to institute a prosecution; or | `DVA:s-18:L1930:a` | s 18(1)(a) | s 18(1) | unique text+line candidate | 1.000 | 1 |
 | `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1933:(b)` | 1933 | withdraw a charge, | `DVA:s-18:L1932:b` | s 18(1)(b) | s 18(1) | unique text+line candidate | 1.000 | 1 |
@@ -641,12 +641,12 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1984:(c)` | 1984 | The Secretariat must, every six months, submit a report to Parliament regarding the | `DVA:s-18:L1983:c` | s 18(5)(c) | s 18(5) | unique text+line candidate | 1.000 | 1 |
 | `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1989:(d)` | 1989 | The National Commissioner of the South African Police Service must, every six months, | `DVA:s-18:L1988:d` | s 18(5)(d) | s 18(5) | unique text+line candidate | 1.000 | 1 |
 | `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1992:(iii)` | 1992 | steps taken as a result of recommendations made by the Secretariat. | `DVA:s-18:L1991:iii` | s 18(5)(d)(iii) | s 18(5)(d) | unique text+line candidate | 0.875 | 1 |
-| `DVA:18a-directives-for-clerks-of-court:whole` | 1995 | ## 18A. Directives for clerks of court | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:18a-directives-for-clerks-of-court:whole` | 1995 | ## 18A. Directives for clerks of court | `DVA:component:s-18a` | s 18A | Act | component-heading identity | 1.000 | 1 |
 | `DVA:18a-directives-for-clerks-of-court:L1997:(1)` | 1997 | The Director-General must issue directives with which clerks of the court must comply in the | `DVA:s-18a:L1996:1` | s 18A(1) | s 18A | unique text+line candidate | 1.000 | 1 |
 | `DVA:18a-directives-for-clerks-of-court:L2001:(2)` | 2001 | The Minister must submit any directives issued in terms of subsection (1) to Parliament before | `DVA:s-18a:L2000:2` | s 18A(2) | s 18A | unique text+line candidate | 1.000 | 1 |
 | `DVA:18a-directives-for-clerks-of-court:L2004:(3)` | 2004 | The directives referred to in this section must ensure that adequate disciplinary steps will be | `DVA:s-18a:L2003:3` | s 18A(3) | s 18A | unique text+line candidate | 1.000 | 1 |
 | `DVA:18a-directives-for-clerks-of-court:L2006:(4)` | 2006 | Any directive issued under this section may be amended or withdrawn in like manner. | `DVA:s-18a:L2005:4` | s 18A(4) | s 18A | unique text+line candidate | 1.000 | 1 |
-| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:whole` | 2009 | ## 18B. Directives by Departments of Health, Social Development, Basic Education, Higher | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:whole` | 2009 | ## 18B. Directives by Departments of Health, Social Development, Basic Education, Higher | `DVA:component:s-18b` | s 18B | Act | component-heading identity | 1.000 | 1 |
 | `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2013:(1)` | 2013 | The Directors-General: Health, Social Development, Basic Education, Higher Education and | `DVA:s-18b:L2012:1` | s 18B(1) | s 18B | unique text+line candidate | 1.000 | 1 |
 | `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2016:(a)` | 2016 | in consultation with the Cabinet members responsible for health, social development, basic | `DVA:s-18b:L2015:a` | s 18B(1)(a) | s 18B(1) | unique text+line candidate | 1.000 | 1 |
 | `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2020:(b)` | 2020 | after consultation with the Director-General, National Director of Public Prosecutions and | `DVA:s-18b:L2019:b` | s 18B(1)(b) | s 18B(1) | unique text+line candidate | 1.000 | 1 |
@@ -661,7 +661,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2051:(h)` | 2051 | the manner in which a risk assessment must be conducted in respect of a complainant to | `DVA:s-18b:L2050:h` | s 18B(2)(h) | s 18B(2) | unique text+line candidate | 1.000 | 1 |
 | `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2054:(3)` | 2054 | The directives referred to in this section must ensure that adequate disciplinary steps are taken | `DVA:s-18b:L2053:3` | s 18B(3) | s 18B | unique text+line candidate | 1.000 | 1 |
 | `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2057:(4)` | 2057 | Any directives issued in terms of subsection (1) must be submitted to Parliament before those | `DVA:s-18b:L2056:4` | s 18B(4) | s 18B | unique text+line candidate | 1.000 | 1 |
-| `DVA:19-regulations:whole` | 2061 | ## 19. Regulations | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:19-regulations:whole` | 2061 | ## 19. Regulations | `DVA:component:s-19` | s 19 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:19-regulations:L2063:(1)` | 2063 | The Minister may make regulations regarding— | `DVA:s-19:L2062:1` | s 19(1) | s 19 | unique text+line candidate | 1.000 | 1 |
 | `DVA:19-regulations:L2065:(a)` | 2065 | any form required to be prescribed in terms of this Act; | `DVA:s-19:L2064:a` | s 19(1)(a) | s 19(1) | unique text+line candidate | 1.000 | 1 |
 | `DVA:19-regulations:L2067:(b)` | 2067 | financial assistance to be provided by the State— | `DVA:s-19:L2066:b` | s 19(1)(b) | s 19(1) | unique text+line candidate | 1.000 | 1 |
@@ -674,7 +674,7 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:19-regulations:L2085:(a)` | 2085 | must be submitted to Parliament prior to publication thereof in the Gazette; | `DVA:s-19:L2084:a` | s 19(2)(a) | s 19(2) | unique text+line candidate | 1.000 | 1 |
 | `DVA:19-regulations:L2087:(b)` | 2087 | which may result in expenditure for the State, must be made in consultation with the | `DVA:s-19:L2086:b` | s 19(2)(b) | s 19(2) | unique text+line candidate | 1.000 | 1 |
 | `DVA:19-regulations:L2090:(c)` | 2090 | may provide that any person who contravenes a provision thereof or fails to comply | `DVA:s-19:L2089:c` | s 19(2)(c) | s 19(2) | unique text+line candidate | 1.000 | 1 |
-| `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:whole` | 2095 | ## 19A. Period within which directives and regulations must be submitted to Parliament | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:whole` | 2095 | ## 19A. Period within which directives and regulations must be submitted to Parliament | `DVA:component:s-19a` | s 19A | Act | component-heading identity | 1.000 | 1 |
 | `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2097:(1)` | 2097 |  | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2098:(a)` | 2098 | The directives referred to in sections 18A and 18B must be submitted to Parliament within | `DVA:s-19a:L2097:a` | s 19A(1)(a) | s 19A(1) | unique text+line candidate | 1.000 | 1 |
 | `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2101:(b)` | 2101 | A Director-General who is in terms of section 18A or 18B, responsible for the issuing of | `DVA:s-19a:L2100:b` | s 19A(1)(b) | s 19A(1) | unique text+line candidate | 1.000 | 1 |
@@ -683,14 +683,14 @@ No locator rows map to the same nested-register destination under this method.
 | `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2115:(a)` | 2115 | The Minister must, in terms of section 19(2) submit regulations that are necessary or | `DVA:s-19a:L2114:a` | s 19A(2)(a) | s 19A(2) | unique text+line candidate | 1.000 | 1 |
 | `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2120:(b)` | 2120 | The Minister must, in the event of a failure to submit the regulations referred to in | `DVA:s-19a:L2119:b` | s 19A(2)(b) | s 19A(2) | unique text+line candidate | 1.000 | 1 |
 | `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2126:(c)` | 2126 | The failure to submit the regulations referred to in paragraph (a) to Parliament within 12 | `DVA:s-19a:L2125:c` | s 19A(2)(c) | s 19A(2) | unique text+line candidate | 1.000 | 1 |
-| `DVA:20-amendment-of-laws:whole` | 2132 | ## 20. Amendment of laws | — | UNRESOLVED | — | manual reconciliation required | — | — |
-| `DVA:21-repeal-of-laws-and-savings:whole` | 2138 | ## 21. Repeal of laws and savings | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:20-amendment-of-laws:whole` | 2132 | ## 20. Amendment of laws | `DVA:component:s-20` | s 20 | Act | component-heading identity | 1.000 | 1 |
+| `DVA:21-repeal-of-laws-and-savings:whole` | 2138 | ## 21. Repeal of laws and savings | `DVA:component:s-21` | s 21 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:21-repeal-of-laws-and-savings:L2140:(1)` | 2140 | Sections 1, 2, 3, 6 and 7 of the Prevention of Family Violence Act, 1993 (Act 133 of 1993), are | `DVA:s-21:L2139:1` | s 21(1) | s 21 | unique text+line candidate | 1.000 | 1 |
 | `DVA:21-repeal-of-laws-and-savings:L2143:(2)` | 2143 | Any application made, proceedings instituted or interdict granted in terms of the Act referred to | `DVA:s-21:L2142:2` | s 21(2) | s 21 | unique text+line candidate | 1.000 | 1 |
-| `DVA:22-short-title-and-commencement:whole` | 2146 | ## 22. Short title and commencement | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:22-short-title-and-commencement:whole` | 2146 | ## 22. Short title and commencement | `DVA:component:s-22` | s 22 | Act | component-heading identity | 1.000 | 1 |
 | `DVA:s-22:short-title:L2147` | 2147 | This Act shall be called the Domestic Violence Act, 1998 | `DVA:s-22:short-title:L2147` | s 22 short title | s 22 | unique text+line candidate | 1.000 | 0 |
 | `DVA:s-22:commencement-clause:L2147` | 2147 | comes into operation on a date fixed by the President by proclamation in the Gazette | `DVA:s-22:commencement-clause:L2147` | s 22 commencement mechanism | s 22 | unique text+line candidate | 1.000 | 0 |
-| `DVA:schedule:whole` | 2151 | ## Schedule | — | UNRESOLVED | — | manual reconciliation required | — | — |
+| `DVA:schedule:whole` | 2151 | ## Schedule | `DVA:component:schedule` | Schedule | Act | component-heading identity | 1.000 | 1 |
 | `DVA:s-20:operative-sentence:L2133` | 2133 | The laws mentioned in the Schedule are amended to the extent indicated in the third column of the Schedule. | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:schedule:group:CPA:L2159` | 2159 | Criminal Procedure Act 51 of 1977 | — | UNRESOLVED | — | manual reconciliation required | — | — |
 | `DVA:schedule:CPA:s40(1)(q):L2159` | 2159 | Substitutes CPA s 40(1)(q) | — | UNRESOLVED | — | manual reconciliation required | — | — |
@@ -726,4 +726,3 @@ No locator rows map to the same nested-register destination under this method.
 4. Reconcile all nested-register rows not represented in the 93-row ActRule join, including s 1 definition parents, Preamble, Schedule, unnumbered clauses and non-operative/informational units.
 5. Reproduce the 676-row join processing counter from its generator/input snapshot; do not infer the ten-row difference from the 686-row nested register.
 6. Only after these steps may Stage 1 be submitted for acceptance.
-
