@@ -118,7 +118,6 @@ private def s12LinkedComplainantConnection :
     DVASection12ComplainantConnectionFacts :=
   { jurisdictionFacts :=
       { textVersion := .substitutedByAct14Of2021
-        jurisdictionDateYYYYMMDD := 20220101
         courtFacts := s12LinkedCourt
         connectingBasisMatchesCourtArea := fun basis =>
           basis = .complainantTemporaryResidence }

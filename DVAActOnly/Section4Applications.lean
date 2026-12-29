@@ -68,7 +68,6 @@ structure DVASection4ApplicationLodgementDefinitionLinkFacts where
   jurisdictionFacts : DVASection12JurisdictionFacts
   applicationIdentity : Nat
   lodgementApplicationIdentity : Nat
-  applicationDateYYYYMMDD : Nat
   destinationCourtIdentity : Nat
   clerkCourtIdentity : Nat
   electronicAddressCourtIdentity : Nat
@@ -88,8 +87,6 @@ def DVASection4ApplicationLodgementDefinitionLinked
   DVASection4DirectApplicationPermitted f.applicationFacts ∧
   DVASection4ApplicationLodgementQualifies f.lodgementFacts ∧
   DVASection12CourtHasJurisdiction f.jurisdictionFacts ∧
-  f.jurisdictionFacts.jurisdictionDateYYYYMMDD =
-    f.applicationDateYYYYMMDD ∧
   f.jurisdictionFacts.courtFacts.courtIdentity =
     f.destinationCourtIdentity ∧
   f.applicationIdentity = f.lodgementApplicationIdentity ∧
@@ -1003,7 +1000,6 @@ theorem dva_s4_2_subsection3_applicant_branch_does_not_impose_complainant_status
 private def section4JurisdictionFacts :
     DVASection12JurisdictionFacts :=
   { textVersion := .substitutedByAct14Of2021
-    jurisdictionDateYYYYMMDD := 20230414
     courtFacts := {
       courtIdentity := 70
       anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
@@ -1036,7 +1032,6 @@ private def section4LodgementLinkBase
     jurisdictionFacts := section4JurisdictionFacts
     applicationIdentity := 100
     lodgementApplicationIdentity := 100
-    applicationDateYYYYMMDD := 20230414
     destinationCourtIdentity := 70
     clerkCourtIdentity := 70
     electronicAddressCourtIdentity := 70
@@ -1556,7 +1551,6 @@ structure DVASection4RepresentativeApplicationLodgementLinkFacts where
   jurisdictionFacts : DVASection12JurisdictionFacts
   applicationIdentity : Nat
   lodgementApplicationIdentity : Nat
-  applicationDateYYYYMMDD : Nat
   destinationCourtIdentity : Nat
   jurisdictionConnectingBasis : DVASection12JurisdictionBasis
   jurisdictionConnectingPersonIdentity : Nat
@@ -1579,8 +1573,6 @@ def DVASection4RepresentativeApplicationLodgementLinked
     f.representativeApplicationLink ∧
   DVASection4ApplicationLodgementQualifies f.lodgementFacts ∧
   DVASection12CourtHasJurisdiction f.jurisdictionFacts ∧
-  f.jurisdictionFacts.jurisdictionDateYYYYMMDD =
-    f.applicationDateYYYYMMDD ∧
   f.jurisdictionFacts.courtFacts.courtIdentity =
     f.destinationCourtIdentity ∧
   DVASection12BasisAllowed f.jurisdictionFacts.textVersion
@@ -1648,7 +1640,6 @@ private def section4RepresentativeLodgementFixture :
     jurisdictionFacts := section4JurisdictionFacts
     applicationIdentity := 100
     lodgementApplicationIdentity := 100
-    applicationDateYYYYMMDD := 20230414
     destinationCourtIdentity := 70
     jurisdictionConnectingBasis := .complainantTemporaryResidence
     jurisdictionConnectingPersonIdentity := 90

@@ -130,7 +130,6 @@ private def s12RespondentConnection :
     DVASection12RespondentConnectionFacts :=
   { jurisdictionFacts :=
       { textVersion := .substitutedByAct14Of2021
-        jurisdictionDateYYYYMMDD := 20220101
         courtFacts := s12RespondentCourt
         connectingBasisMatchesCourtArea := fun basis =>
           basis = .respondentTemporaryResidence }
