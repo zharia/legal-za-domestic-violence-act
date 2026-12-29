@@ -1,5 +1,10 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (protection-order downstream propagation)
+
+Run [52418902471](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52418902471) passed the Lean build for the first two proof repairs, then executable inventory found missing propagation in s 6 capture/effect lifecycle and s 8 breach-response fixtures. The s 6 fixture now carries a same-identity final-order link in s 6 context; the s 8 fixture carries the same final-order definition facts in general context. Relevant simp lists unfold the Act-only predicate. Commits: `9329079fa29d985884863433f791aeca564425af`, `bb1d7a0844f1e7ccbe585b4c08e4158ee7e6bab1`. No statutory condition was relaxed. Exact-head full CI pending; protection-order increment remains unaccepted.
+
+
 ## Continuation update — 29 December 2026 (protection-order CI repair)
 
 Run [52417886500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52417886500) passed whitespace/proof-hole/Lake checks and compiled most modules, but executable inventory exposed two omitted simp unfoldings: section 8 warrant regression lacked `DVASection1ProtectionOrderQualifies`; section 6(5) service regression lacked `DVASection6ProtectionOrderDefinitionLinked` and its underlying qualification. Corrected in `DVAActOnly/Section8WarrantLifecycle.lean` and `DVAActOnly/Section5And6ProtectionOrders.lean` at `5f2be74e52d2423993d48a0814c1c89f5293e450` and `cca268d672057f7bd21710f2938bc5d034c645c8`. Exact-head full CI pending; protection-order increment remains unaccepted until full model inventory passes.
