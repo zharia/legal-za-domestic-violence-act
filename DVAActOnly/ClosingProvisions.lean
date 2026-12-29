@@ -146,19 +146,22 @@ def DVASection22ShortTitle : String := "Domestic Violence Act, 1998"
 structure DVASection22CommencementFacts where
   dateFixedByPresidentByProclamation : Prop
   proclamationPublishedInGazette : Prop
-  fixedCommencementDate : Nat
+  fixedCommencementDate : Option Nat
 
 /-- Section 22 requires a date fixed by the President by proclamation in the
-Gazette. The date itself is not invented here; the commencement chronology
-supplies dated proclamation evidence separately. -/
+Gazette. The date remains optional evidence and is not populated from an
+excluded proclamation or external commencement record. -/
 def DVASection22CommencementSatisfied
     (f : DVASection22CommencementFacts) : Prop :=
   f.dateFixedByPresidentByProclamation ∧
-    f.proclamationPublishedInGazette
+    f.proclamationPublishedInGazette ∧
+    f.fixedCommencementDate.isSome
 
 def DVASection22CommencementDate
-    (f : DVASection22CommencementFacts) : Nat :=
-  f.fixedCommencementDate
+    (f : DVASection22CommencementFacts) : Option Nat :=
+  if f.dateFixedByPresidentByProclamation then
+    if f.proclamationPublishedInGazette then f.fixedCommencementDate else none
+  else none
 
 theorem dva_s22_short_title_is_exact :
     DVASection22ShortTitle = "Domestic Violence Act, 1998" := rfl
@@ -186,5 +189,38 @@ theorem dva_s22_no_gazette_publication_no_commencement
     ¬ DVASection22CommencementSatisfied f := by
   intro h
   exact hNoGazette h.2
+
+
+theorem dva_s22_commencement_satisfied_requires_recorded_date
+    (f : DVASection22CommencementFacts)
+    (h : DVASection22CommencementSatisfied f) :
+    f.fixedCommencementDate.isSome :=
+  h.2.2
+
+theorem dva_s22_commencement_date_is_absent_without_proclamation
+    (f : DVASection22CommencementFacts)
+    (h : ¬ f.dateFixedByPresidentByProclamation) :
+    DVASection22CommencementDate f = none := by
+  simp [DVASection22CommencementDate,h]
+
+theorem dva_s22_commencement_date_is_absent_without_gazette_publication
+    (f : DVASection22CommencementFacts)
+    (h : ¬ f.proclamationPublishedInGazette) :
+    DVASection22CommencementDate f = none := by
+  simp [DVASection22CommencementDate,h]
+
+example (date : Nat) :
+    DVASection22CommencementSatisfied
+      { dateFixedByPresidentByProclamation := True
+        proclamationPublishedInGazette := True
+        fixedCommencementDate := some date } := by
+  simp [DVASection22CommencementSatisfied]
+
+example :
+    ¬ DVASection22CommencementSatisfied
+      { dateFixedByPresidentByProclamation := True
+        proclamationPublishedInGazette := True
+        fixedCommencementDate := none } := by
+  simp [DVASection22CommencementSatisfied]
 
 end DomesticViolenceAct
