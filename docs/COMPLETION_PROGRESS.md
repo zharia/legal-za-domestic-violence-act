@@ -11507,3 +11507,8 @@ The s 7(4) emergency monetary relief model binds the same beneficiary identity t
 ### A5 complainant identity — s 8(3) further-warrant affidavit (verification pending)
 
 The s 8(3) further-warrant lifecycle now binds the identity of the person who filed the prescribed affidavit to the same complainant who is protected by the existing and further warrants. A projection theorem and negative mismatched-filer regression are included; the no-trigger route remains unaffected. Code commit `35bef3091bbbf16cdb0d88435f1d8d95748f56e5`; exact-head CI pending. Source: `source/dva-section8-warrant-lifecycle-2026-12-28.md`.
+
+
+### Section 8(3) affidavit identity test correction
+
+Run [52435617183](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435617183) passed the Lean build but failed executable inventory because the new negative example appeared before its private fixture. Moved it after the fixture at `2c74289a19a986dfd6d0e41d8d4e2fcd1d031a9a`; exact-head CI pending.
