@@ -439,4 +439,61 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
     s7_2PeaceOfficerTerm,s7_2CourtFacts]
 
+
+example : ¬ DVASection7_2AdditionalConditionPermitted
+    { s7_2OrderCondition with
+      conditionEvidence := .orderUnderParagraphA
+        { s7_2BothTermsOrder with
+          weaponSeizureTerm :=
+            { s7_2WeaponTerm with respondentIdentity := 99 } } } := by
+  simp [DVASection7_2AdditionalConditionPermitted,
+    DVASection7_2ConditionEvidenceQualifies,
+    DVASection7_2OrderTermsCompliant,
+    DVASection7_2WeaponSeizureTermCompliant,
+    DVASection7_2PeaceOfficerAccompanimentTermCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
+    s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
+    s7_2PeaceOfficerTerm,s7_2CourtFacts]
+
+example : ¬ DVASection7_2AdditionalConditionPermitted
+    { s7_2OrderCondition with
+      conditionEvidence := .orderUnderParagraphA
+        { s7_2BothTermsOrder with
+          peaceOfficerAccompanimentTerm :=
+            { s7_2PeaceOfficerTerm with accompaniedComplainantIdentity := 99 } } } := by
+  simp [DVASection7_2AdditionalConditionPermitted,
+    DVASection7_2ConditionEvidenceQualifies,
+    DVASection7_2OrderTermsCompliant,
+    DVASection7_2WeaponSeizureTermCompliant,
+    DVASection7_2PeaceOfficerAccompanimentTermCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
+    s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
+    s7_2PeaceOfficerTerm,s7_2CourtFacts]
+
+example : ¬ DVASection7_2AdditionalConditionPermitted
+    { s7_2OrderCondition with
+      conditionEvidence := .orderUnderParagraphA
+        { s7_2BothTermsOrder with protectionOrderIdentity := 99 } } := by
+  simp [DVASection7_2AdditionalConditionPermitted,
+    DVASection7_2ConditionEvidenceQualifies,
+    DVASection7_2OrderTermsCompliant,
+    DVASection7_2WeaponSeizureTermCompliant,
+    DVASection7_2PeaceOfficerAccompanimentTermCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
+    s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
+    s7_2PeaceOfficerTerm,s7_2CourtFacts]
+
+example : ¬ DVASection7_2AdditionalConditionPermitted
+    { s7_2RecommendationCondition with
+      conditionEvidence := .recommendationUnderParagraphB
+        { s7_2Recommendation with complainantIdentity := 99 } } := by
+  simp [DVASection7_2AdditionalConditionPermitted,
+    DVASection7_2ConditionEvidenceQualifies,
+    DVASection7_2PoliceStationRecommendationCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_2RecommendationCondition,s7_2Recommendation,s7_2CourtFacts]
+
 end DomesticViolenceAct
