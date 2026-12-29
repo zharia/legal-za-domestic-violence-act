@@ -11442,3 +11442,8 @@ Source-first inventory identified the DVA's own service-agent consumers in ss 5(
 ### A5 sheriff/peace-officer interface correction
 
 The first implementation imported an unavailable `DomesticViolence.Definitions` module prefix; runs [52432348197](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52432348197) and [52432379817](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52432379817) rejected it. Replaced that dependency with Act-only qualification evidence types and predicates in `DVAActOnly/Definitions.lean`, retaining the Sheriffs Act/Criminal Procedure Act tests as opaque evidence inputs. Updated s 5/6 and s 13 service actor predicates to consume the DVA-only definitions. Corrected code heads `fab7836b5d3093570d6f714d4ecd5588c7baafb9`, `04b287ac4aafad2a278ecb900004779179d64521`, `dc8d221fa5d14fa05537e2425b3fb6acb621b87a`; exact-head CI pending.
+
+
+### A5 spiritual abuse operative consumer — accepted
+
+The three s 1 routes are now explicitly consumed through the domestic-violence umbrella and s 5(2) interim-order prima-facie evidence gateway. Positive conscience-freedom prevention and negative actor/respondent identity-substitution regressions are included. Exact-head full CI [52413345269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413345269) passed at `73ccb963c2a05ca074384a27d3604e303f4ff181`. The A5 inventory row 49 is updated. Source: `source/dva-section1-spiritual-abuse-operative-consumer-2026-12-29.md`.
