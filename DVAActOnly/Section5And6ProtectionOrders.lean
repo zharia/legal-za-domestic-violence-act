@@ -1315,6 +1315,52 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DamageToPropertyEvidenceLinked,
     DVASection1PropertyNexusEvidence.Qualifies]
 
+
+/- Emotional/verbal/psychological abuse requires conduct towards the
+complainant that causes mental or psychological harm. The eight illustrations
+are inclusive, not mandatory gateways. -/
+private def s5s6EmotionalAbuseDomesticViolenceFacts :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .emotionalVerbalPsychologicalAbuse
+    evidence := .emotionalVerbalPsychologicalAbuse {
+      complainantIdentity := 20
+      conductKind := .degrading
+      conductTowardsComplainant := True
+      causesMentalOrPsychologicalHarm := True
+      illustrativeEvidence := none } }
+
+private def s5s6EmotionalAbuseRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6EmotionalAbuseDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6EmotionalAbuseRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6EmotionalAbuseRespondentDomesticViolenceLink,
+    s5s6EmotionalAbuseDomesticViolenceFacts,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1EmotionalAbuseQualifies]
+
 private def s5s6ControllingBehaviourFacts :
     DVASection1ControllingBehaviourFacts :=
   { respondentIdentity := 10
