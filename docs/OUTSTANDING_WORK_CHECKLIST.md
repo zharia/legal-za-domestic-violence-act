@@ -5371,3 +5371,8 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [x] A5 sexual harassment: source-use inventory, typed paragraph (b) electronic-disclosure route, s 5B(6)(a) host/provider/service join, and s 4/s 5(2)/s 6 umbrella consumer composition; CI [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723), [52419802794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52419802794), [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685) passed.
+
+
+- [x] Add positive/negative route regressions for cohabitation, family relationship and engagement/dating/customary/intimate domestic-relationship routes.
+- [ ] Confirm exact-head full CI for `2417655e87c5106047cd85e883b10a42e9ae3ca9`.
+- [ ] Resolve U-083 close-relationship “with regard to” interpretation through legal/source review; do not invent cumulative criteria gates.
