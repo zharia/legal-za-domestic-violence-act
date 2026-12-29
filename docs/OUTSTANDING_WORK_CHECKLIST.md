@@ -5261,3 +5261,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 - [ ] Confirm exact-head full CI for `eff11e5fc09a0925834e57cdfbd315dd9ee89f79`.
 - [ ] Connect representative s 4(1)(b) lodgement to s 4(7)(a) repository capture and s 4(7)(b) immediate clerk submission; preserve the same application, clerk, court and affidavit identities.
 - [ ] Verify the direct and representative routes remain distinct, and that the s 4(4) child route is not accidentally forced through s 4(3) applicant/consent restrictions.
+
+
+- [ ] Re-run and confirm exact-head CI after the section 4(2) projection repair at `34baef52d9224702835749b8dc4194416a7bfd07`; prior run [52429853214](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52429853214) failed executable inventory on this projection.
