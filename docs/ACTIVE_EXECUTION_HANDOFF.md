@@ -2682,3 +2682,8 @@ Sheriff and peace-officer qualification evidence is now required to identify the
 ### A5 sheriff identity correction
 
 The first identity-mismatch regression exposed that the sheriff qualification evidence was not bound to the selected service actor (unlike the peace-officer route). Added that equality to both s 5/s 6 and s 13 predicates at `aaf5e7276662786c5dc53a69e306ff2ad3bf844b` and `ad200d973d82ed18a215e77ed519349490437759`. Exact-head CI pending.
+
+
+### A5 s 13 downstream service actor propagation
+
+The shared s 13 actor facts are also consumed by `Section13ServiceAndFees.lean` and `Section13ResidenceDefinitionLink.lean`. Their fixtures now carry the new DVA sheriff/peace-officer evidence. The s 13 residence-link fixture omissions exposed by run [52433901048](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52433901048) were corrected at `7b1642382aee5751d32b5270f280d226dc9580e4`. Exact-head CI pending.
