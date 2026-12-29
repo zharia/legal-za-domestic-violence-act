@@ -1711,7 +1711,8 @@ example :
           { section4RepresentativeLodgementFixture.jurisdictionFacts with
             textVersion := .originalAct116
             connectingBasisMatchesCourtArea := fun basis =>
-              basis = .complainantStudy } } := by
+              basis = .complainantStudy }
+        jurisdictionConnectingBasis := .complainantStudy } := by
   apply dva_s4_1_b_representative_rejects_basis_not_allowed_by_text_version
   simp [DVASection12BasisAllowed, section4RepresentativeLodgementFixture,
     section4JurisdictionFacts]
