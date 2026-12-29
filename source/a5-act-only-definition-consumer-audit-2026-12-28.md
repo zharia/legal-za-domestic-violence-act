@@ -190,3 +190,10 @@ The three s 1 spiritual-abuse routes remain distinct: hatred advocacy because of
 Direct symbol search identifies the section 1 domestic-violence umbrella as the typed predicate's direct consumer. The umbrella binds the spiritual-abuse form and same complainant identity. Generic operative pathways are complainant/respondent qualification, s 4 application qualification and ss 5–6 protection-order evidence. No separate spiritual-abuse-specific statutory predicate was identified.
 
 Added a positive s 5(2) regression using prevention of constitutional freedom and the conscience interest, plus a negative actor/respondent identity mismatch regression. Source: `source/dva-section1-spiritual-abuse-operative-consumer-2026-12-29.md`. Code head `73ccb963c2a05ca074384a27d3604e303f4ff181`; exact-head full CI [52413345269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413345269) is running. Not yet accepted.
+
+
+## Continuation audit — elder abuse operative consumer (29 December 2026)
+
+The s 1 elder-abuse definition requires abuse of an older person as contemplated in Older Persons Act s 30(2), occurring within a domestic relationship. The external s 30(2) content remains opaque; the DVA's own domestic-relationship predicate is separately required. The typed evidence binds the older person to the complainant, the relationship evidence to the same complainant/respondent pair, and the actor to the respondent.
+
+Direct symbol search identifies the section 1 domestic-violence umbrella as the direct typed consumer. Generic operative pathways are complainant/respondent qualification, s 4 application qualification and ss 5–6 protection-order evidence. Added a positive s 5(2) gateway regression and a negative older-person/complainant identity mismatch regression. Source: `source/dva-section1-elder-abuse-operative-consumer-2026-12-29.md`. Code head `6a330fa6c938d22f8aa9764a8012b4418f36ed38`; exact-head full CI [52413570128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413570128) is running. Not yet accepted.
