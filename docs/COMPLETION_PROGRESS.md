@@ -12050,3 +12050,8 @@ Added separate negative coverage for non-qualifying court permission to admit an
 ### Section 11(2) Gazette image verification — 30 December 2026
 
 The official Act 14/2021 Gazette image for printed p. 52 (PDF page index 25) was visually checked against the section 11(2) exact collation. It confirms the amended paragraph (a) identity-publication prohibition and paragraph (b) interests-of-justice direction, omission of “further”, and bona fide law-report proviso. The source note now records the fresh image check and removes the excluded proclamation from its authority list. Effective interval remains unresolved under the permitted-source boundary.
+
+
+### Section 12 historical jurisdiction version correction — 30 December 2026
+
+A comparison against original Act 116/1998 exposed a material version-selection defect: the original section 12(1) included complainant permanent/temporary residence, business and employment; respondent residence, business and employment; and the cause-of-action area. The active predicate had admitted only the generic respondent-residence constructor for that version. Restored all original statutory bases and retained the distinct amended alternatives (study and split permanent/temporary respondent residence) only for the Act 14/2021 version. Added positive/negative regressions for original bases and excluded amended-only bases. Code commit `083c3a58640a922664ee673b03214bb8dd2a68ad`; exact-head full CI [52633336646](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52633336646) is in progress. AR-068 remains open pending full nested-unit source/version/semantic/reverse-traceability review.
