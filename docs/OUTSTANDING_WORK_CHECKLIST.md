@@ -5043,3 +5043,17 @@ Source: `source/dva-section1-controlling-behaviour-operative-consumer-2026-12-29
 - [x] Exact-head full CI passed (run 52414710271).
 
 Source: source/dva-section1-weapon-operative-consumer-2026-12-29.md.
+
+
+## A5 — disability definition and direct consumers (29 December 2026)
+
+- [x] Preserve six impairment classes.
+- [x] Preserve moderate OR severe limitation.
+- [x] Preserve function OR daily-activity limitation and causation by impairment.
+- [x] Trace s 1 protected-person/care-giver consumer.
+- [x] Trace s 2A functionary reporting consumer.
+- [x] Trace s 7(4) emergency-maintenance beneficiary consumer.
+- [x] Confirm positive/negative regressions and same-recipient identity in all three.
+- [x] Exact-head full CI passed (run 52414710271).
+
+Source: source/dva-section1-disability-operative-consumer-2026-12-29.md.
