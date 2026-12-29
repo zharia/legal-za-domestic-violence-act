@@ -250,4 +250,4 @@ The canonical source unit `DVA:s12(1)(a)` is the complainant's permanent/tempora
 
 The bridge deliberately applies only when the selected s 12 connection is one of the five complainant connections. It does not impose complainant qualification on the separate respondent connections or cause-of-action route. The text-version parameter is retained; no commencement date is inferred from excluded proclamation material.
 
-**Acceptance status:** pending exact-head CI for the implementation and its regressions. This is one nested-unit semantic increment, not closure of all s 12 units or Stage 1. Reverse traceability and independent review remain open.
+**Acceptance status:** accepted at exact code head `7fb8e186975aff7360906b8a77387008627a131d`; full CI [52548170329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548170329) passed all gates, including executable model inventory. This is one nested-unit semantic increment, not closure of all s 12 units or Stage 1. Reverse traceability and independent review remain open.
