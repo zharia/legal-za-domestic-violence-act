@@ -2126,7 +2126,9 @@ theorem act_only_core_s14_party_may_be_represented_by_legal_representative
     (hRepresentation : f.representationOccurs) :
     f.personIsPartyToProceedings ∧
       f.representativeQualifiesAsLegalRepresentative ∧
-      f.representativeActsForPartyIdentity = f.partyIdentity :=
+      f.representativeActsForPartyIdentity = f.partyIdentity ∧
+      f.partyProceedingIdentity = f.proceedingIdentity ∧
+      f.representationProceedingIdentity = f.proceedingIdentity :=
   dva_s14_representation_is_available_to_party f h hRepresentation
 
 
