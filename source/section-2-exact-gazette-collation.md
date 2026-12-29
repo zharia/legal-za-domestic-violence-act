@@ -12,7 +12,7 @@
 - Domestic Violence Amendment Act 14 of 2021, GG 45824, s 3, printed p. 18.
 - Original Gazette: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Act 14 Gazette: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Commencement: Act 14 s 3 took effect on 14 April 2023 under Proclamation R.117/2023.
+- Commencement: unresolved under the permitted-source boundary; Act 14 s 28(1) requires a proclamation and no proclamation-derived date is used.
 
 The original and amending Gazette page images are recorded as inspected in the relevant page-image coverage register. The amendment legend in Act 14 identifies bold square-bracketed words as omissions and underlining as insertions.
 
