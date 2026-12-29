@@ -36,3 +36,6 @@ The subsequent exact-head attempt [52430968634](https://github.com/zharia/legal-
 
 
 The exact-head run [52431272795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431272795) passed the Section4Applications build but failed the capture lifecycle examples because the representative capture fixture had not yet been extended with the newly required jurisdiction-basis and connecting-person fields. Added those fields to the representative capture fixture at `35fd6b55c394822b5f322bf9e8d156eacb108aed`. Exact-head CI for the fully corrected fixture and the subsequent s 4(5) same-lodgement wrapper is pending.
+
+
+The exact-head run [52431701713](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431701713) found that the direct capture base fixture had mistakenly been given the two identity fields that belong on the separate identity-link wrapper. Removed those fields from the base `DVASection4ApplicationLodgementDefinitionLinkFacts` fixture; the direct capture wrapper retains them in its `DVASection4DirectApplicationJurisdictionIdentityLinkFacts` value. Correction commit: `8c27c702148b9fceb49741a0110a3f56c62a6424`. Exact-head CI pending.
