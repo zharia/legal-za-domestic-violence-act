@@ -107,6 +107,30 @@ theorem dva_s21_interdict_is_deemed_as_interdict :
 theorem dva_s21_other_matter_is_not_in_deeming_classes :
     DVASection21DeemedMatterKind .other = none := rfl
 
+theorem dva_s21_savings_rejects_non_predecessor_act_origin
+    (f : DVASection21SavingsFacts)
+    (hNoOrigin : ¬ f.sourceActIsPreventionOfFamilyViolenceAct) :
+    ¬ DVASection21SavingsApplies f := by
+  intro h
+  exact hNoOrigin h.1
+
+theorem dva_s21_savings_rejects_matter_not_made_under_predecessor_act
+    (f : DVASection21SavingsFacts)
+    (hNoMatter : ¬ f.matterMadeInstitutedOrGrantedUnderThatAct) :
+    ¬ DVASection21SavingsApplies f := by
+  intro h
+  exact hNoMatter h.2.1
+
+theorem dva_s21_savings_always_maps_to_one_of_three_deemed_classes
+    (f : DVASection21SavingsFacts)
+    (h : DVASection21SavingsApplies f) :
+    DVASection21DeemedMatterKind f.sourceMatterKind ≠ none := by
+  cases f.sourceMatterKind with
+  | application => simp [DVASection21DeemedMatterKind]
+  | proceeding => simp [DVASection21DeemedMatterKind]
+  | interdict => simp [DVASection21DeemedMatterKind]
+  | other => exact (h.2.2 rfl).elim
+
 theorem dva_s21_savings_excludes_other_matter
     (f : DVASection21SavingsFacts)
     (hOther : f.sourceMatterKind = .other) :
