@@ -1,5 +1,10 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (s 4(2) respondent / child-in-care refinement)
+
+Corrected the respondent link to distinguish the actual complainant (which may be a child in care) from the primary complainant whose domestic relationship anchors the DVA respondent definition. Added `respondentRelationshipComplainantIdentity`; the higher-level s 4(2) link binds it to `DVASection1ComplainantPrimaryPersonIdentity` for both recipient branches. The s 4(3) applicant remains distinct from the complainant while the underlying complainant evidence is DVA-qualified. Regression uses child 90, primary complainant 10, respondent 20. Previous integrated head passed run 52422022905; exact-head full CI for refined head is queued as [52422532397](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52422532397). Not accepted yet.
+
+
 ## Continuation update — 29 December 2026 (A5 respondent / s 4(2)(b))
 
 Found and corrected an unbound respondent reference in the s 4(2)(b) clerk-information duty. The record now requires a qualified DVA respondent and binds its respondent and complainant identities to the same clerk-information event. The complainant and s 4(3) applicant remain distinct recipients. Positive tests cover criminal-offence trigger true/false; negative test rejects respondent identity substitution. Core theorem added. Source: `source/dva-section4-2-respondent-criminal-complaint-link-2026-12-29.md`. Latest code head `5dc1dfbfeb700e452549e9ebe31a360f0fce8b3f`; exact-head full CI pending.
