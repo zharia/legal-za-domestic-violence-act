@@ -8,6 +8,8 @@
 
 **Binding authority:** [DVA Scope Mandate](docs/DVA_SCOPE_MANDATE.md), [AGENTS.md](AGENTS.md), and [Active Execution Handoff](docs/ACTIVE_EXECUTION_HANDOFF.md).
 
+**Scope quarantine:** the legacy `DomesticViolence/` model tree and delegated-instrument/form/directive/National-Instruction/external-statute work are excluded from the active DVA completion denominator. The active core is `DVAActOnly` plus `DomesticViolenceActCore`; see the [Out-of-Scope Quarantine Register](docs/OUT_OF_SCOPE_QUARANTINE_REGISTER_2026-12-29.md) and the directory-level [`DomesticViolence/README.md`](DomesticViolence/README.md). Proclamation-dependent commencement dates are unresolved except where the amending Act itself states the date (DVA s 19A).
+
 No other statute, regulation, prescribed form, directive, National Instruction, Legal Aid rule/manual, case law, policy, administrative instrument or inferred obligation is within scope. Where the DVA itself cross-refers to an external source, retain only the literal uninterpreted qualification needed to represent that DVA clause; do not import the external source.
 
 ### Latest accepted substantive increment — DVA section 10 (28 December 2026)
