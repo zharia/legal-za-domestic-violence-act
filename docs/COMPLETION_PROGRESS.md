@@ -11462,3 +11462,8 @@ The source-first textual-use inventory finds no operative use of the defined ter
 ### A5 sheriff actor identity correction
 
 Run [52433387878](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52433387878) passed the Lean build but failed the new negative test because sheriff qualification evidence was not yet tied to the selected service actor identity. Added same-person identity equality in both s 5/s 6 and s 13 actor predicates. Correction commits `aaf5e7276662786c5dc53a69e306ff2ad3bf844b` and `ad200d973d82ed18a215e77ed519349490437759`; exact-head CI pending.
+
+
+### A5 sheriff/peace-officer downstream service consumers
+
+Added the acting-sheriff positive alternative in ss 5/6 and s 13. The full build then identified further s 13 actor consumers in `Section13ServiceAndFees.lean` and `Section13ResidenceDefinitionLink.lean`; their actor fixtures now carry the same DVA sheriff/peace-officer evidence. Run [52433901048](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52433901048) failed on missing fields in the s 13 residence-link fixtures; corrected at `7b1642382aee5751d32b5270f280d226dc9580e4`. Exact-head CI pending.
