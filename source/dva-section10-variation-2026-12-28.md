@@ -39,3 +39,8 @@ Exact-head full CI [52299325433](https://github.com/zharia/legal-za-domestic-vio
 ## Primary source
 
 Act 14 of 2021, s 16, GG 45824, printed p. 52; exact enacted operation is collated in `source/section-10-exact-gazette-collation.md`: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+
+
+## Section 10(2) application prerequisite correction — 30 December 2026
+
+The active `DVAActOnly/Section10Variation.lean` model now requires a s 10(1) application to have been made before a s 10(2) variation/set-aside order may be issued. The court's discretion remains intact: an application does not compel the court to issue an order. A theorem projects the prerequisite and a negative regression rejects an order with `applicationMade := False`. Exact-head full CI [52630567423](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52630567423) is queued; do not accept until all gates pass. The old proclamation-based version selector is quarantined and does not supply an active effective date.
