@@ -287,7 +287,7 @@ This acceptance closes only the identified cumulative composition gap. It does n
 
 The existing alternative-service model represented the court's order gateway but did not bind that order to the document and person actually served. `DVAActOnly/Section13AlternativeServiceExecution.lean` now composes the order gateway with an execution record: the same document and affected person are bound, the actual served person must be the person affected, and the executed alternative must match the court's specified form or manner. Positive and negative regressions cover a valid execution, document mismatch, recipient mismatch and departure from the order specification. The module is integrated into `DomesticViolenceActCore.lean`.
 
-Source record: `source/dva-section13-alternative-service-execution-2026-12-29.md`. **Acceptance status:** pending exact-head full CI. This is a bounded s 13(1)(c) semantic increment, not closure of the remaining s 13 nested units or Stage 1.
+Source record: `source/dva-section13-alternative-service-execution-2026-12-29.md`. **Accepted:** exact-head full CI [52552899600](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52552899600) passed at code head `bb43a7c367c6f57d82e4eea149b21830424fa61c`. This is a bounded s 13(1)(c) semantic increment, not closure of the remaining s 13 nested units or Stage 1.
 
 
 ## 24. Stage 1 continuation — s 13(2) fee beneficiary/document identity
@@ -308,7 +308,7 @@ The source record's earlier 14 April 2023 commencement claim has also been corre
 
 The alternative-service execution predicate now requires a court order whenever alternative service is actually effected; it also binds the execution to the order's document, affected person, recipient and specified alternative. A negative no-order execution regression is included. The s 13(2) respondent-definition link has been narrowed to the statutory trigger (service under the Act, payable fee and lack of means), so an untriggered respondent case does not acquire an invented evidential prerequisite. The fee record remains bound to the actual service document. Source notes: `source/dva-section13-alternative-service-execution-2026-12-29.md` and `source/dva-section13-service-and-fees-2026-12-28.md`.
 
-**Acceptance status:** pending exact-head full CI. These changes refine the semantic conditions and exceptions; they do not close s 13 or Stage 1.
+**Accepted:** exact-head full CI [52552899600](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52552899600) passed at code head `bb43a7c367c6f57d82e4eea149b21830424fa61c`. These changes refine the semantic conditions and exceptions; they do not close s 13 or Stage 1.
 
 
 ## 27. Stage 1 continuation — s 14 representation/proceeding identity
