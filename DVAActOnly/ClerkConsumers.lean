@@ -60,6 +60,7 @@ structure DVASection4ClerkInformationFacts where
   recipientIdentity : Nat
   complainantIdentity : Nat
   respondentIdentity : Nat
+  respondentRelationshipComplainantIdentity : Nat
   respondentFacts : DVASection1RespondentFacts
   subsection3ApplicantIdentity : Nat
   recipientNotRepresentedByLegalRepresentative : Prop
@@ -76,7 +77,8 @@ def DVASection4ClerkInformationDutySatisfied
     (f : DVASection4ClerkInformationFacts) : Prop :=
   DVASection1RespondentQualifies f.respondentFacts ∧
   f.respondentFacts.respondentIdentity = f.respondentIdentity ∧
-  f.respondentFacts.complainantIdentity = f.complainantIdentity ∧
+  f.respondentFacts.complainantIdentity =
+    f.respondentRelationshipComplainantIdentity ∧
   DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
   f.clerkFacts.personIdentity = f.clerkIdentity ∧
   (match f.recipientRole with
@@ -100,7 +102,8 @@ theorem dva_s4_2_clerk_information_binds_DVA_respondent_to_same_parties
     (h : DVASection4ClerkInformationDutySatisfied f) :
     DVASection1RespondentQualifies f.respondentFacts ∧
       f.respondentFacts.respondentIdentity = f.respondentIdentity ∧
-      f.respondentFacts.complainantIdentity = f.complainantIdentity := by
+      f.respondentFacts.complainantIdentity =
+        f.respondentRelationshipComplainantIdentity := by
   rcases h with ⟨hRespondent,hRespondentId,hComplainantId,_,_,_,_⟩
   exact ⟨hRespondent,hRespondentId,hComplainantId⟩
 
@@ -380,6 +383,7 @@ example : ¬ DVASection4ClerkInformationDutySatisfied
       recipientIdentity := 10
       complainantIdentity := 10
       respondentIdentity := 99
+      respondentRelationshipComplainantIdentity := 10
       respondentFacts := clerkConsumerRespondentFacts 10 12
       subsection3ApplicantIdentity := 11
       recipientNotRepresentedByLegalRepresentative := True
