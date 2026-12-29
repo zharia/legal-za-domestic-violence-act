@@ -1,4 +1,5 @@
 import DVAActOnly.ClerkConsumers
+import DVAActOnly.PeaceOfficer
 
 namespace DomesticViolenceAct
 
@@ -22,7 +23,7 @@ structure DVASection5And6ServiceActorFacts where
   actorIdentity : Nat
   clerkFacts : Option DVASection1ClerkOfCourtFacts
   sheriffFacts : Option DVASection1SheriffQualificationFacts
-  peaceOfficerFacts : Option DVASection1PeaceOfficerQualificationFacts
+  peaceOfficerFacts : Option DVASection1PeaceOfficerFacts
   peaceOfficerIdentifiedByCourt : Prop
 
 def DVASection5And6ServiceActorQualifies
@@ -40,6 +41,7 @@ def DVASection5And6ServiceActorQualifies
       f.peaceOfficerIdentifiedByCourt ∧
       ∃ peaceOfficerFacts,
         f.peaceOfficerFacts = some peaceOfficerFacts ∧
+        peaceOfficerFacts.personIdentity = f.actorIdentity ∧
         DVASection1PeaceOfficerQualifies peaceOfficerFacts
 
 /-- Sections 5(3)(a) and 6(5): the court-directed service actor may be the
@@ -273,6 +275,7 @@ example : DVASection5And6DirectedServiceCompliant
           actorIdentity := 12
           clerkFacts := none
           sheriffFacts := some {
+            personIdentity := 12
             appointedUnderSheriffsActSection2 := True
             actingSheriffAppointedUnderSection5 := False }
           peaceOfficerFacts := none
@@ -289,6 +292,7 @@ example : ¬ DVASection5And6DirectedServiceCompliant
           actorIdentity := 13
           clerkFacts := none
           sheriffFacts := some {
+            personIdentity := 13
             appointedUnderSheriffsActSection2 := False
             actingSheriffAppointedUnderSection5 := False }
           peaceOfficerFacts := none
@@ -306,7 +310,8 @@ example : DVASection5And6DirectedServiceCompliant
           clerkFacts := none
           sheriffFacts := none
           peaceOfficerFacts := some {
-            qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := True }
+            personIdentity := 14
+            qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
           peaceOfficerIdentifiedByCourt := True }
       courtDirectedService := True
       statutoryDocumentsServed := True
@@ -321,7 +326,8 @@ example : ¬ DVASection5And6DirectedServiceCompliant
           clerkFacts := none
           sheriffFacts := none
           peaceOfficerFacts := some {
-            qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := False }
+            personIdentity := 15
+            qualifiesAsPeaceOfficerUnderReferencedSection1 := False }
           peaceOfficerIdentifiedByCourt := True }
       courtDirectedService := True
       statutoryDocumentsServed := True
