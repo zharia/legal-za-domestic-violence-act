@@ -145,11 +145,13 @@ def DVASection7_2ConditionEvidenceQualifies
     (expectedOrder expectedComplainant expectedRespondent : Nat) : Prop :=
   match e with
   | .orderUnderParagraphA facts =>
+      facts.orderImposed ∧
       facts.protectionOrderIdentity = expectedOrder ∧
       facts.complainantIdentity = expectedComplainant ∧
       facts.respondentIdentity = expectedRespondent ∧
       DVASection7_2OrderTermsCompliant facts
   | .recommendationUnderParagraphB facts =>
+      facts.recommendationMade ∧
       DVASection7_2PoliceStationRecommendationCompliant facts
         expectedOrder expectedComplainant expectedRespondent
   | .otherConditionSpecified conditionSpecified =>
@@ -284,6 +286,31 @@ example : DVASection7_2AdditionalConditionPermitted s7_2OrderCondition := by
     s7_2PeaceOfficerTerm,s7_2CourtFacts]
 
 example : DVASection7_2AdditionalConditionPermitted s7_2RecommendationCondition := by
+  simp [DVASection7_2AdditionalConditionPermitted,
+    DVASection7_2ConditionEvidenceQualifies,
+    DVASection7_2PoliceStationRecommendationCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_2RecommendationCondition,s7_2Recommendation,s7_2CourtFacts]
+
+
+example : ¬ DVASection7_2AdditionalConditionPermitted
+    { s7_2OrderCondition with
+      conditionEvidence := .orderUnderParagraphA
+        { s7_2BothTermsOrder with orderImposed := False } } := by
+  simp [DVASection7_2AdditionalConditionPermitted,
+    DVASection7_2ConditionEvidenceQualifies,
+    DVASection7_2OrderTermsCompliant,
+    DVASection7_2WeaponSeizureTermCompliant,
+    DVASection7_2PeaceOfficerAccompanimentTermCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
+    s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
+    s7_2PeaceOfficerTerm,s7_2CourtFacts]
+
+example : ¬ DVASection7_2AdditionalConditionPermitted
+    { s7_2RecommendationCondition with
+      conditionEvidence := .recommendationUnderParagraphB
+        { s7_2Recommendation with recommendationMade := False } } := by
   simp [DVASection7_2AdditionalConditionPermitted,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2PoliceStationRecommendationCompliant,
