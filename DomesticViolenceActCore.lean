@@ -113,6 +113,7 @@ import DVAActOnly.Complainant
 import DVAActOnly.RespondentDomesticViolenceEvidenceLink
 import DVAActOnly.Weapon
 import DVAActOnly.AmendmentChronology
+import DVAActOnly.ClosingProvisions
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
 
