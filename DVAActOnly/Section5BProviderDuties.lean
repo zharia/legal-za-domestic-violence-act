@@ -490,6 +490,7 @@ theorem dva_s5b_cancellation_application_requires_enacted_ground
 
 structure DVASection5BProviderApplicationDecisionFacts where
   applicationFacts : DVASection5BProviderApplicationFacts
+  decisionKind : DVASection5BProviderApplicationKind
   decisionDirectionIdentity : Nat
   decisionProviderIdentity : Nat
   courtConsideredApplication : Prop
@@ -508,6 +509,7 @@ provided by affidavit. -/
 def DVASection5BProviderApplicationDecisionCompliant
     (f : DVASection5BProviderApplicationDecisionFacts) : Prop :=
   DVASection5BProviderApplicationQualifies f.applicationFacts ∧
+  f.decisionKind = f.applicationFacts.applicationKind ∧
   f.decisionDirectionIdentity = f.applicationFacts.directionIdentity ∧
   f.decisionProviderIdentity = f.applicationFacts.applicationProviderIdentity ∧
   f.courtConsideredApplication ∧
@@ -525,7 +527,7 @@ theorem dva_s5b_provider_application_decision_requires_consideration_decision_an
       f.courtDecisionGiven ∧
       f.providerInformedOfOutcomeInPrescribedFormAndManner ∧
       f.providerInformedOutcomeMatchesDecision := by
-  rcases h with ⟨_, _, _, hConsidered, _, hDecision, hNotice, hMatches⟩
+  rcases h with ⟨_, _, _, _, hConsidered, _, hDecision, hNotice, hMatches⟩
   exact ⟨hConsidered, hDecision, hNotice, hMatches⟩
 
 theorem dva_s5b_provider_application_additional_evidence_is_conditional_affidavit
@@ -534,7 +536,7 @@ theorem dva_s5b_provider_application_additional_evidence_is_conditional_affidavi
     (hRequested : f.additionalEvidenceRequested) :
     f.additionalEvidenceRequestInPrescribedManner ∧
       f.additionalEvidenceProvidedByAffidavit := by
-  rcases h with ⟨_, _, _, _, hEvidence, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, hEvidence, _, _, _⟩
   exact hEvidence hRequested
 
 /-! ## Section 5B(5) — information is evidence available under s 5(1) -/
