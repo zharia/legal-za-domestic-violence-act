@@ -2382,3 +2382,8 @@ Added `DVAActOnly/Section4AResidenceDefinitionLink.lean` and integrated it into 
 ## A5 sexual-abuse continuation — 29 December 2026
 
 Added positive and negative s 5(2) regressions for the section 1 sexual-abuse form. The positive route passes through the typed predicate, umbrella form/complainant binding and respondent link into the interim-order prima-facie evidence gateway; the negative route rejects complainant identity substitution. The DVA's express independence from external sexual-offence classification is unchanged. Source: `source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md`. Code head `7a87b41c451bd46ed56dafbe9c879ed34a9b77f6`; exact-head full CI [52413037723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413037723) queued, not yet accepted.
+
+
+## A5 spiritual-abuse continuation — 29 December 2026
+
+Added positive and negative s 5(2) regressions in `DVAActOnly/Section5And6ProtectionOrders.lean`. The positive route carries the constitutional-freedom prevention form (including the conscience interest) through the section 1 umbrella and respondent link into the interim-order prima-facie evidence gateway. The negative route rejects actor/respondent identity substitution. All three statutory routes and their route-specific conditions remain intact. Source: `source/dva-section1-spiritual-abuse-operative-consumer-2026-12-29.md`. Code head `73ccb963c2a05ca074384a27d3604e303f4ff181`; exact-head full CI [52413345269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413345269) running, not yet accepted.
