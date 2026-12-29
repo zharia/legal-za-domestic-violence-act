@@ -5561,3 +5561,8 @@ Added negative regressions rejecting a safety direction attached to a different 
 ### Section 7(1)(gA) communication-term identity and specification regressions — pending exact-head CI
 
 Added negative regressions rejecting a communication term bound to the wrong respondent and a purported term not specified in the protection order. Code commit `67f5e830b3100e241c2ad6986295893a418b2c4f`; exact-head full CI [52618928327](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52618928327) passed all gates, including DVA-only import boundary, whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The two s 7(1)(gA) respondent/order-specification regressions are accepted. The electronic-disclosure route continues to use the DVA s 1 definition; the make-available route remains an opaque communication identity as required by the source boundary.
+
+
+### Section 8(1) explicit section 6 final-order source regression — pending exact-head CI
+
+The s 8(1) source audit confirmed that `termUsedInSection6` is a use-context flag, not the originating order source. The current predicate permits `.section6Final` when the defined term is used in the s 8 context, but the prior positive fixture only exercised `.section5Interim`. Added a positive s 8(1) section 6 final-order regression and a negative context-flag regression. Code commit `6c70d4512af18be757d92c5b3fc782af6ef1ac76`; exact-head full CI [52619633207](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52619633207) is queued. Accept only after all gates and executable model inventory pass. The earlier apparent exclusion concern is resolved by the definition's context semantics; this tranche closes the explicit route-coverage gap only.
