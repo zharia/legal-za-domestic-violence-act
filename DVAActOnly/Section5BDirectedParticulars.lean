@@ -137,15 +137,23 @@ structure DVASection5BDirectedParticularsFacts where
   /-- Any information indicating whether transmission from the assigned
   person's number to the complainant's number did or did not occur. -/
   transmissionIndication : Option DVASection5BTransmissionIndication
+  transmissionInformationUnavailableInRecords : Prop
+  /-- True when the provider has information available that may assist
+  identification of the discloser. -/
+  discloserIdentificationInformationAvailable : Prop
   /-- Available information that may assist identification of the discloser. -/
   informationToIdentifyDiscloser : List String
   /-- Available information that may assist identification of the service
   provider serving the person who disclosed the communication. -/
+  discloserServiceProviderIdentificationInformationAvailable : Prop
   informationToIdentifyDiscloserServiceProvider : List String
+  /-- True when information is available that may assist identification of
+  the provider whose service hosted or was/is used to disclose the communication. -/
+  hostingOrDisclosureProviderInformationAvailable : Prop
   /-- Available information that may assist identification of the provider
   whose service hosted or was/is used to disclose the communication. -/
   hostingOrDisclosureProviderClues : List DVASection5BHostingOrDisclosureProviderClue
-  capabilityAssessment : DVASection5BCapabilityAssessment
+  capabilityAssessment : Option DVASection5BCapabilityAssessment
 
 def DVASection5BDirectedParticularsQualify
     (f : DVASection5BDirectedParticularsFacts) : Prop :=
@@ -164,7 +172,15 @@ def DVASection5BDirectedParticularsQualify
   f.assignedPerson.surname ≠ "" ∧
   f.assignedPerson.identityNumber ≠ "" ∧
   f.assignedPerson.address ≠ "" ∧
-  f.complainantIdentityNumber.technicalIdentityNumber.technicalIdentificationLabel ≠ ""
+  f.complainantIdentityNumber.technicalIdentityNumber.technicalIdentificationLabel ≠ "" ∧
+  (f.transmissionInformationUnavailableInRecords ↔ f.transmissionIndication.isNone) ∧
+  (f.discloserIdentificationInformationAvailable →
+    f.informationToIdentifyDiscloser ≠ []) ∧
+  (f.discloserServiceProviderIdentificationInformationAvailable →
+    f.informationToIdentifyDiscloserServiceProvider ≠ []) ∧
+  (f.hostingOrDisclosureProviderInformationAvailable →
+    f.hostingOrDisclosureProviderClues ≠ []) ∧
+  f.capabilityAssessment.isSome
 
 theorem dva_s5b_particulars_require_DVA_service_provider
     (f : DVASection5BDirectedParticularsFacts)
@@ -299,12 +315,16 @@ private def s5bParticularsFixture :
           { technicalIdentificationLabel := "destination-88", role := .destination } }
     complainantDestinationIdentityNumberCommunicationIdentity := 20
     transmissionIndication := some .sentFromAssignedNumberToComplainantNumber
+    transmissionInformationUnavailableInRecords := False
+    discloserIdentificationInformationAvailable := False
     informationToIdentifyDiscloser := []
+    discloserServiceProviderIdentificationInformationAvailable := False
     informationToIdentifyDiscloserServiceProvider := []
+    hostingOrDisclosureProviderInformationAvailable := True
     hostingOrDisclosureProviderClues :=
       [ { use := .usedToHostCommunication, information := "host clue" }
       , { use := .previouslyUsedToDiscloseCommunication, information := "prior disclosure clue" } ]
-    capabilityAssessment :=
+    capabilityAssessment := some
       { canRemoveCommunication := true
         canRemoveLink := false
         canDisableCommunicationAccess := true
@@ -409,10 +429,14 @@ example : ¬ DVASection5BDirectedParticularsQualify
 example : DVASection5BDirectedParticularsQualify
     { s5bParticularsFixture with
       transmissionIndication := none
+      transmissionInformationUnavailableInRecords := True
+      discloserIdentificationInformationAvailable := False
       informationToIdentifyDiscloser := []
+      discloserServiceProviderIdentificationInformationAvailable := False
       informationToIdentifyDiscloserServiceProvider := []
+      hostingOrDisclosureProviderInformationAvailable := False
       hostingOrDisclosureProviderClues := []
-      capabilityAssessment :=
+      capabilityAssessment := some
         { canRemoveCommunication := false
           canRemoveLink := false
           canDisableCommunicationAccess := false
@@ -424,6 +448,37 @@ example : DVASection5BDirectedParticularsQualify
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies]
+
+example : ¬ DVASection5BDirectedParticularsQualify
+    { s5bParticularsFixture with
+      capabilityAssessment := none } := by
+  simp [DVASection5BDirectedParticularsQualify,
+    DVASection5BDirectionGatewayQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
+    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
+
+example : ¬ DVASection5BDirectedParticularsQualify
+    { s5bParticularsFixture with
+      hostingOrDisclosureProviderInformationAvailable := True
+      hostingOrDisclosureProviderClues := [] } := by
+  simp [DVASection5BDirectedParticularsQualify,
+    DVASection5BDirectionGatewayQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
+    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
 
 example : ¬ DVASection5BDirectedParticularsQualify
     { s5bParticularsFixture with
