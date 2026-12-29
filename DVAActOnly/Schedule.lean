@@ -346,8 +346,8 @@ theorem dva_schedule_pha_s10_5a_rejects_when_both_dva_order_routes_active
     ¬ DVAActOnlySchedulePHARefusalProhibited f := by
   intro h
   rcases h.1 with hNotHasOrder | hNotApplying
-  · exact hHasOrder hNotHasOrder
-  · exact hApplying hNotApplying
+  · exact hNotHasOrder hHasOrder
+  · exact hNotApplying hApplying
 
 theorem dva_schedule_pha_s10_5a_rejects_no_other_remedy
     (f : DVAActOnlySchedulePHAS10Facts)
