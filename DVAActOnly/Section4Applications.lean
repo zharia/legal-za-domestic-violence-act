@@ -230,6 +230,42 @@ theorem dva_s4_5_consideration_binds_same_application_court_and_complainant
   rcases h with ⟨_,_,_,_,hApplication,hCourt,hComplainant,_,_,_,_,_⟩
   exact ⟨hApplication,hCourt,hComplainant⟩
 
+
+/-!
+# DVA section 4(5) — consideration joined to the same lodged application
+
+The out-of-hours consideration power is joined to the same direct
+s 4(1)(b) application and destination court. This does not make consideration
+mandatory and does not extend the s 4(1) cross-reference to the independent
+s 4(4) child route.
+-/
+
+structure DVASection4OutsideHoursApplicationLinkFacts where
+  considerationFacts : DVASection4OutsideHoursConsiderationFacts
+  lodgementLink : DVASection4DirectApplicationJurisdictionIdentityLinkFacts
+
+def DVASection4OutsideHoursApplicationLinked
+    (f : DVASection4OutsideHoursApplicationLinkFacts) : Prop :=
+  DVASection4OutsideHoursConsiderationAvailable f.considerationFacts ∧
+  DVASection4DirectApplicationJurisdictionIdentityLinked f.lodgementLink ∧
+  f.considerationFacts.applicationIdentity =
+    f.lodgementLink.lodgementLink.applicationIdentity ∧
+  f.considerationFacts.courtIdentity =
+    f.lodgementLink.lodgementLink.destinationCourtIdentity ∧
+  DVASection1ComplainantPersonIdentity
+    f.considerationFacts.applicationFacts.complainantEvidence =
+  DVASection1ComplainantPersonIdentity
+    f.lodgementLink.lodgementLink.applicationFacts.complainantEvidence
+
+theorem dva_s4_5_consideration_is_for_same_lodged_application_and_court
+    (f : DVASection4OutsideHoursApplicationLinkFacts)
+    (h : DVASection4OutsideHoursApplicationLinked f) :
+    f.considerationFacts.applicationIdentity =
+      f.lodgementLink.lodgementLink.applicationIdentity ∧
+    f.considerationFacts.courtIdentity =
+      f.lodgementLink.lodgementLink.destinationCourtIdentity := by
+  exact ⟨h.2.2.1,h.2.2.2.1⟩
+
 /-!
 # DVA section 4(6): supporting affidavits
 
@@ -1879,6 +1915,105 @@ example : ¬ DVASection4OutsideHoursConsiderationAvailable
     DVASection1Child,DVASection1ComplainantPersonIdentity,
     section4OutsideHoursConsiderationFixture,section4JurisdictionFacts,
     section4ChildInCareEvidence,
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
+
+
+private def section4OutsideHoursApplicationLinkFixture :
+    DVASection4OutsideHoursApplicationLinkFacts :=
+  { considerationFacts := section4OutsideHoursConsiderationFixture
+    lodgementLink := {
+      lodgementLink := section4LodgementLinkBase .urgentDirectToCourt
+      jurisdictionConnectingBasis := .complainantTemporaryResidence
+      jurisdictionConnectingPersonIdentity := 90 } }
+
+example : DVASection4OutsideHoursApplicationLinked
+    section4OutsideHoursApplicationLinkFixture := by
+  simp [DVASection4OutsideHoursApplicationLinked,
+    DVASection4OutsideHoursConsiderationAvailable,
+    DVASection4DirectApplicationJurisdictionIdentityLinked,
+    DVASection4JurisdictionBasisPersonMatches,
+    DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    section4OutsideHoursApplicationLinkFixture,
+    section4OutsideHoursConsiderationFixture,section4LodgementLinkBase,
+    section4JurisdictionFacts,section4ChildInCareEvidence,
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
+
+example : ¬ DVASection4OutsideHoursApplicationLinked
+    { section4OutsideHoursApplicationLinkFixture with
+      considerationFacts := {
+        section4OutsideHoursConsiderationFixture with
+        applicationIdentity := 999 } } := by
+  simp [DVASection4OutsideHoursApplicationLinked,
+    DVASection4OutsideHoursConsiderationAvailable,
+    DVASection4DirectApplicationJurisdictionIdentityLinked,
+    DVASection4JurisdictionBasisPersonMatches,
+    DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    section4OutsideHoursApplicationLinkFixture,
+    section4OutsideHoursConsiderationFixture,section4LodgementLinkBase,
+    section4JurisdictionFacts,section4ChildInCareEvidence,
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
+
+example : ¬ DVASection4OutsideHoursApplicationLinked
+    { section4OutsideHoursApplicationLinkFixture with
+      lodgementLink := {
+        section4OutsideHoursApplicationLinkFixture.lodgementLink with
+        jurisdictionConnectingPersonIdentity := 91 } } := by
+  simp [DVASection4OutsideHoursApplicationLinked,
+    DVASection4OutsideHoursConsiderationAvailable,
+    DVASection4DirectApplicationJurisdictionIdentityLinked,
+    DVASection4JurisdictionBasisPersonMatches,
+    DVASection4ApplicationLodgementDefinitionLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection4ApplicationLodgementQualifies,
+    DVASection4LodgementDestinationMatchesCourt,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    section4OutsideHoursApplicationLinkFixture,
+    section4OutsideHoursConsiderationFixture,section4LodgementLinkBase,
+    section4JurisdictionFacts,section4ChildInCareEvidence,
     section4PrimaryComplainant,section4ComplainantRelationship,
     section4ComplainantDV]
 
