@@ -1,4 +1,5 @@
 import DVAActOnly.ClerkConsumersSections5And6
+import DVAActOnly.PeaceOfficer
 
 namespace DomesticViolenceAct
 
@@ -153,7 +154,7 @@ structure DVASection13ServiceActorFacts where
   actorIdentity : Nat
   clerkFacts : Option DVASection1ClerkOfCourtFacts
   sheriffFacts : Option DVASection1SheriffQualificationFacts
-  peaceOfficerFacts : Option DVASection1PeaceOfficerQualificationFacts
+  peaceOfficerFacts : Option DVASection1PeaceOfficerFacts
 
 def DVASection13ServiceActorQualifies
     (f : DVASection13ServiceActorFacts) : Prop :=
@@ -169,6 +170,7 @@ def DVASection13ServiceActorQualifies
   | .peaceOfficer =>
       ∃ peaceOfficerFacts,
         f.peaceOfficerFacts = some peaceOfficerFacts ∧
+        peaceOfficerFacts.personIdentity = f.actorIdentity ∧
         DVASection1PeaceOfficerQualifies peaceOfficerFacts
 
 inductive DVASection13ServiceLocation
@@ -429,7 +431,8 @@ example : DVASection13ServiceCompliant
         actorIdentity := 31
         clerkFacts := none
         sheriffFacts := some {
-          appointedUnderSheriffsActSection2 := True
+          personIdentity := 12
+            appointedUnderSheriffsActSection2 := True
           actingSheriffAppointedUnderSection5 := False }
         peaceOfficerFacts := none }
       personAffectedIdentity := 32
@@ -446,7 +449,8 @@ example : ¬ DVASection13ServiceCompliant
         actorIdentity := 34
         clerkFacts := none
         sheriffFacts := some {
-          appointedUnderSheriffsActSection2 := False
+          personIdentity := 13
+            appointedUnderSheriffsActSection2 := False
           actingSheriffAppointedUnderSection5 := False }
         peaceOfficerFacts := none }
       personAffectedIdentity := 35
@@ -464,7 +468,8 @@ example : DVASection13ServiceCompliant
         clerkFacts := none
         sheriffFacts := none
         peaceOfficerFacts := some {
-          qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := True } }
+          personIdentity := 14
+            qualifiesAsPeaceOfficerUnderReferencedSection1 := True } }
       personAffectedIdentity := 38
       documentIdentity := 39
       serviceLocation := .residence
@@ -480,7 +485,8 @@ example : ¬ DVASection13ServiceCompliant
         clerkFacts := none
         sheriffFacts := none
         peaceOfficerFacts := some {
-          qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 := False } }
+          personIdentity := 15
+            qualifiesAsPeaceOfficerUnderReferencedSection1 := False } }
       personAffectedIdentity := 41
       documentIdentity := 42
       serviceLocation := .residence
