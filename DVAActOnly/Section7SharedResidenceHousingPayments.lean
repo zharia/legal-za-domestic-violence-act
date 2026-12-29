@@ -1,4 +1,5 @@
 import DVAActOnly.Court
+import DVAActOnly.Complainant
 
 namespace DomesticViolenceAct
 
@@ -30,6 +31,7 @@ structure DVASection7_1_CSharedResidenceProhibitionFacts where
   courtIdentity : Nat
   courtFacts : DVASection1CourtFacts
   complainantIdentity : Nat
+  complainantEvidence : DVASection1ComplainantEvidence
   respondentIdentity : Nat
   sharedResidenceIdentity : Nat
   sharedByComplainantAndRespondent : Prop
@@ -41,6 +43,9 @@ def DVASection7_1_CSharedResidenceProhibitionPermitted
   f.prohibitionImposed →
     (f.courtFacts.courtIdentity = f.courtIdentity ∧
       DVASection1CourtQualifies f.courtFacts ∧
+      DVASection1ComplainantQualifies f.complainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.complainantEvidence =
+        f.complainantIdentity ∧
       f.sharedByComplainantAndRespondent ∧
       f.courtSatisfiedBestInterestsOfComplainant)
 
@@ -50,6 +55,9 @@ theorem dva_s7_1_c_shared_residence_prohibition_requires_DVA_court_and_best_inte
     (hImposed : f.prohibitionImposed) :
     f.courtFacts.courtIdentity = f.courtIdentity ∧
       DVASection1CourtQualifies f.courtFacts ∧
+      DVASection1ComplainantQualifies f.complainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.complainantEvidence =
+        f.complainantIdentity ∧
       f.sharedByComplainantAndRespondent ∧
       f.courtSatisfiedBestInterestsOfComplainant :=
   h hImposed
@@ -116,6 +124,32 @@ theorem dva_s7_3_housing_payment_requires_shared_residence_prohibition_and_both_
   exact ⟨hProhibition,hProhibitionPermitted,hPaymentKinds,
     hComplainantFinances,hRespondentFinances⟩
 
+private def s7_1_cComplainantEvidence : DVASection1ComplainantEvidence :=
+  .direct {
+    personIdentity := 2
+    respondentIdentity := 3
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence := {
+      complainantIdentity := 2
+      respondentIdentity := 3
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := True
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False }
+    domesticViolenceFacts := {
+      complainantIdentity := 2
+      form := .physicalAbuse
+      evidence := .physicalAbuse {
+        complainantIdentity := 2
+        mechanism := .physicalViolence
+        directedAtComplainant := True
+        substanceClass := none
+        substanceAdministrationWithoutConsent := False } } }
+
 private def s7_1_cFixture : DVASection7_1_CSharedResidenceProhibitionFacts :=
   { protectionOrderIdentity := 10
     protectionOrderSource := .section6
@@ -126,6 +160,7 @@ private def s7_1_cFixture : DVASection7_1_CSharedResidenceProhibitionFacts :=
         familyCourtEstablishedInTermsOfAnActOfParliament := False
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
     complainantIdentity := 2
+    complainantEvidence := s7_1_cComplainantEvidence
     respondentIdentity := 3
     sharedResidenceIdentity := 4
     sharedByComplainantAndRespondent := True
@@ -146,7 +181,28 @@ private def s7_3Fixture : DVASection7_3HousingPaymentFacts :=
 
 example : DVASection7_1_CSharedResidenceProhibitionPermitted s7_1_cFixture := by
   simp [DVASection7_1_CSharedResidenceProhibitionPermitted,s7_1_cFixture,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7_1_cComplainantEvidence]
+
+example : ¬ DVASection7_1_CSharedResidenceProhibitionPermitted
+    { s7_1_cFixture with complainantIdentity := 9 } := by
+  simp [DVASection7_1_CSharedResidenceProhibitionPermitted,s7_1_cFixture,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7_1_cComplainantEvidence]
 
 example : ¬ DVASection7_1_CSharedResidenceProhibitionPermitted
     { s7_1_cFixture with courtSatisfiedBestInterestsOfComplainant := False } := by
@@ -159,7 +215,15 @@ example : DVASection7_1_CSharedResidenceProhibitionPermitted
 example : DVASection7_3HousingPaymentPermitted s7_3Fixture := by
   simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture,
     DVASection7_1_CSharedResidenceProhibitionPermitted,s7_1_cFixture,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7_1_cComplainantEvidence]
 
 example : ¬ DVASection7_3HousingPaymentPermitted
     { s7_3Fixture with respondentIdentity := 99 } := by
