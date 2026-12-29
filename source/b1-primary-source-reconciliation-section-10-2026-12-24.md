@@ -4,7 +4,7 @@
 **Provision:** Domestic Violence Act 116 of 1998, section 10, *Variation or setting aside of protection order*  
 **Amendment:** Domestic Violence Amendment Act 14 of 2021, section 16, GG 45824, printed p. 52  
 **Original source:** Act 116 of 1998, GG 19537, printed p. 16  
-**Effective date of substituted text:** 14 April 2023, under Proclamation R.117 of 2023  
+**Effective date:** not established by permitted Act text; Act 14/2021 s 28(1) requires a proclamation, which is excluded by the binding source mandate.  
 **Source collation:** `source/section-10-exact-gazette-collation.md`  
 **Status:** B1 hierarchy and source-version reconciliation complete for the eight labelled units and component heading. A1 remains open; B2 semantic closure and independent legal review are not claimed.
 
