@@ -17,6 +17,7 @@ it is not silently redirected to s 5B(6)(a).
 structure DVASection15DiscretionaryCostsFacts where
   textVersion : DVASection15TextVersion
   partyIdentity : Nat
+  costOrderAgainstPartyIdentity : Nat
   courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant : Prop
   courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably : Prop
   courtOrdersCostsAgainstParty : Prop
@@ -29,6 +30,7 @@ def DVASection15DiscretionaryCostsOrderQualifies
     (f : DVASection15DiscretionaryCostsFacts) : Prop :=
   f.courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably ∧
   f.courtOrdersCostsAgainstParty ∧
+  f.costOrderAgainstPartyIdentity = f.partyIdentity ∧
   (f.textVersion = .originalAct116 ∨
     f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant)
 
@@ -47,6 +49,16 @@ theorem dva_s15_1_current_version_requires_regard_to_relevant_party_conduct
   · rw [hOriginal] at hCurrent
     cases hCurrent
   · exact hCurrentRegard
+
+
+example : ¬ DVASection15DiscretionaryCostsOrderQualifies
+    { textVersion := .originalAct116
+      partyIdentity := 10
+      costOrderAgainstPartyIdentity := 11
+      courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := False
+      courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := True
+      courtOrdersCostsAgainstParty := True } := by
+  simp [DVASection15DiscretionaryCostsOrderQualifies]
 
 inductive DVASection15MandatoryCostCategory
   | serviceOfProcessOrDocuments
@@ -117,6 +129,7 @@ theorem dva_s15_2_mandatory_costs_include_all_four_enumerated_categories
 example : DVASection15DiscretionaryCostsOrderQualifies
     { textVersion := .originalAct116
       partyIdentity := 10
+      costOrderAgainstPartyIdentity := 10
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := False
       courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := True
       courtOrdersCostsAgainstParty := True } := by
