@@ -3,8 +3,8 @@
 **Status date:** 29 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Working branch:** `main` only. No branches and no pull requests.  
-**Last completed exact-head CI-verified main head:** `21cfaa5c72341c09c9e5f8a8543e2371b5c75740`  
-**Exact-head full CI:** [run 52441013007](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52441013007) — completed successfully. Later Stage 1 source/documentation commits are pending exact-head CI.  
+**Last completed exact-head CI-verified main head:** `696dc67c1d791063b364bee29ebce7d69de8789e`  
+**Exact-head full CI:** [run 52444332325](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52444332325) — completed successfully on the exact `main` head above. The run passed whitespace validation, proof-hole rejection, Lake resolution, the full Lean build and executable model inventory.  
 **Controlling scope:** [DVA_SCOPE_MANDATE.md](DVA_SCOPE_MANDATE.md) and [AGENTS.md](../AGENTS.md).
 
 This document consolidates the whole-Act report and the execution plan. It is a controlling navigation and accountability record, not a declaration that the Act is complete. The itemised checklist remains the status authority; this report makes the aggregate state, order of work and completion conditions explicit in one place. The latest Stage 1 increments accept 394/720 source-path mappings (27 front-matter/Arrangement/Schedule units, 18 section 17 units, 47 sections 2–3A units, 51 sections 4/4A units, 123 sections 5–5C units, 63 sections 6/6A units and 65 sections 7, 9 and 14–16 units); 326 mappings remain candidates. The B1–B2 output attachment manifest now enumerates all 693 nested-register IDs and their 458 attachments across 93 ActRule rows, but the historical 676-row generator/input set remains unresolved. The provision/version register has been corrected to leave proclamation-dependent effective intervals unassigned; only s 19A's publication commencement is stated by the permitted Acts.
