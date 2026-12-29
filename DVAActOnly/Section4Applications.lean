@@ -98,7 +98,7 @@ theorem dva_s4_1_b_lodgement_requires_s12_jurisdiction_and_same_court
     DVASection12CourtHasJurisdiction f.jurisdictionFacts ∧
     f.jurisdictionFacts.courtFacts.courtIdentity =
       f.destinationCourtIdentity := by
-  rcases h with ⟨_,_,hJurisdiction,_,hCourtIdentity,_,_⟩
+  rcases h with ⟨_,_,hJurisdiction,hCourtIdentity,_,_⟩
   exact ⟨hJurisdiction,hCourtIdentity⟩
 
 theorem dva_s4_1_b_lodgement_keeps_same_application_and_destination
@@ -106,7 +106,7 @@ theorem dva_s4_1_b_lodgement_keeps_same_application_and_destination
     (h : DVASection4ApplicationLodgementDefinitionLinked f) :
     f.applicationIdentity = f.lodgementApplicationIdentity ∧
     DVASection4LodgementDestinationMatchesCourt f := by
-  rcases h with ⟨_,_,_,_,_,hSameApplication,hDestination⟩
+  rcases h with ⟨_,_,_,_,hSameApplication,hDestination⟩
   exact ⟨hSameApplication,hDestination⟩
 
 /-!
@@ -1594,7 +1594,7 @@ theorem dva_s4_1_b_representative_application_requires_s12_jurisdiction_and_same
     DVASection12CourtHasJurisdiction f.jurisdictionFacts ∧
     f.jurisdictionFacts.courtFacts.courtIdentity =
       f.destinationCourtIdentity := by
-  rcases h with ⟨_,_,hJurisdiction,_,hCourtIdentity,_,_,_,_,_⟩
+  rcases h with ⟨_,_,hJurisdiction,hCourtIdentity,_,_,_,_,_⟩
   exact ⟨hJurisdiction,hCourtIdentity⟩
 
 theorem dva_s4_1_b_representative_lodgement_keeps_same_application_and_destination
@@ -1602,7 +1602,7 @@ theorem dva_s4_1_b_representative_lodgement_keeps_same_application_and_destinati
     (h : DVASection4RepresentativeApplicationLodgementLinked f) :
     f.applicationIdentity = f.lodgementApplicationIdentity ∧
     DVASection4RepresentativeLodgementDestinationMatchesCourt f := by
-  rcases h with ⟨_,_,_,_,_,_,_,_,hSameApplication,hDestination⟩
+  rcases h with ⟨_,_,_,_,_,_,_,hSameApplication,hDestination⟩
   exact ⟨hSameApplication,hDestination⟩
 
 theorem dva_s4_1_b_representative_rejects_basis_not_allowed_by_text_version
@@ -1612,7 +1612,7 @@ theorem dva_s4_1_b_representative_rejects_basis_not_allowed_by_text_version
         f.jurisdictionConnectingBasis) :
     ¬ DVASection4RepresentativeApplicationLodgementLinked f := by
   intro h
-  rcases h with ⟨_, _, _, _, _, hAllowed, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, hAllowed, _, _, _, _⟩
   exact hNotAllowed hAllowed
 
 private def section4RepresentativeLodgementFixture :
