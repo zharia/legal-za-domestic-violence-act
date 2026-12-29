@@ -1,0 +1,187 @@
+import DVAActOnly.Court
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA s 5C — existing orders and reciprocal pending applications
+
+This module formalises the DVA's s 5C coordination duties. It does not import
+or formalise the wider civil procedure rules of another enactment.
+-/
+
+/-! ## Section 5C(1) — inquiry into other relevant orders -/
+
+structure DVASection5CExistingOrderInquiry where
+  beforeInterimOrFinalProtectionOrder : Prop
+  courtEstablishedWhetherOtherRelevantOrderExists : Prop
+
+def DVASection5CExistingOrderInquiryDuty
+    (f : DVASection5CExistingOrderInquiry) : Prop :=
+  f.beforeInterimOrFinalProtectionOrder →
+    f.courtEstablishedWhetherOtherRelevantOrderExists
+
+theorem dva_s5c_1_requires_inquiry_before_interim_or_final_order
+    (f : DVASection5CExistingOrderInquiry)
+    (h : DVASection5CExistingOrderInquiryDuty f)
+    (hBefore : f.beforeInterimOrFinalProtectionOrder) :
+    f.courtEstablishedWhetherOtherRelevantOrderExists :=
+  h hBefore
+
+/-! ## Section 5C(2) — applications pending between the same parties -/
+
+structure DVASection5CPendingApplications where
+  currentComplainantIdentity : Nat
+  currentRespondentIdentity : Nat
+  otherComplainantIdentity : Nat
+  otherRespondentIdentity : Nat
+  otherSection5_1ApplicationPending : Prop
+  bothApplicationsOrderedToBeDealtWithTogether : Prop
+  currentMatterAdjournedForSection6Hearing : Prop
+  directionsForPartyNotificationAndDocumentServiceGiven : Prop
+
+/-- "Between the same parties" permits the parties to occupy reversed
+complainant/respondent roles in the two applications. -/
+def DVASection5CPendingApplicationsSameParties
+    (f : DVASection5CPendingApplications) : Prop :=
+  (f.currentComplainantIdentity = f.otherComplainantIdentity ∧
+    f.currentRespondentIdentity = f.otherRespondentIdentity) ∨
+  (f.currentComplainantIdentity = f.otherRespondentIdentity ∧
+    f.currentRespondentIdentity = f.otherComplainantIdentity)
+
+def DVASection5CPendingApplicationsDuty
+    (f : DVASection5CPendingApplications) : Prop :=
+  (f.otherSection5_1ApplicationPending ∧
+    DVASection5CPendingApplicationsSameParties f) →
+      f.bothApplicationsOrderedToBeDealtWithTogether ∧
+      f.currentMatterAdjournedForSection6Hearing ∧
+      f.directionsForPartyNotificationAndDocumentServiceGiven
+
+theorem dva_s5c_2_requires_joint_handling_adjournment_and_directions
+    (f : DVASection5CPendingApplications)
+    (h : DVASection5CPendingApplicationsDuty f)
+    (hPending : f.otherSection5_1ApplicationPending)
+    (hSameParties : DVASection5CPendingApplicationsSameParties f) :
+    f.bothApplicationsOrderedToBeDealtWithTogether ∧
+      f.currentMatterAdjournedForSection6Hearing ∧
+      f.directionsForPartyNotificationAndDocumentServiceGiven :=
+  h ⟨hPending, hSameParties⟩
+
+theorem dva_s5c_2_same_parties_allows_role_reversal
+    (f : DVASection5CPendingApplications)
+    (hComplainantIsOtherRespondent :
+      f.currentComplainantIdentity = f.otherRespondentIdentity)
+    (hRespondentIsOtherComplainant :
+      f.currentRespondentIdentity = f.otherComplainantIdentity) :
+    DVASection5CPendingApplicationsSameParties f :=
+  Or.inr ⟨hComplainantIsOtherRespondent, hRespondentIsOtherComplainant⟩
+
+/-! ## Section 5C(3) — recording, consistency and urgent temporary relief -/
+
+structure DVASection5CExistingOrdersFacts where
+  relevantExistingOrdersInPlace : Prop
+  existingOrdersRecordedOnCourtFile : Prop
+  newProtectionOrderOrSection7OrderIssued : Prop
+  newOrderContradictsExistingOrders : Prop
+  newOrderIssuedNotwithstandingExistingOrders : Prop
+  urgentReliefNecessary : Prop
+  limitedPeriodDeterminedByCourt : Prop
+  complainantOpportunityToApplyForAmendmentVariationOrSettingAside : Prop
+
+/-- Existing relevant orders must be recorded. A new protection order or
+section 7 order must not contradict them, unless the court uses the express
+urgent-relief route; that route requires urgency, a limited duration and an
+opportunity for the complainant to seek amendment, variation or setting aside
+of the existing order. -/
+def DVASection5CExistingOrdersCompliant
+    (f : DVASection5CExistingOrdersFacts) : Prop :=
+  (f.relevantExistingOrdersInPlace →
+    f.existingOrdersRecordedOnCourtFile) ∧
+  (f.relevantExistingOrdersInPlace ∧
+    f.newProtectionOrderOrSection7OrderIssued →
+      (if f.newOrderIssuedNotwithstandingExistingOrders then
+        f.urgentReliefNecessary ∧
+          f.limitedPeriodDeterminedByCourt ∧
+          f.complainantOpportunityToApplyForAmendmentVariationOrSettingAside
+      else
+        ¬ f.newOrderContradictsExistingOrders))
+
+theorem dva_s5c_3_records_existing_relevant_orders
+    (f : DVASection5CExistingOrdersFacts)
+    (h : DVASection5CExistingOrdersCompliant f)
+    (hExisting : f.relevantExistingOrdersInPlace) :
+    f.existingOrdersRecordedOnCourtFile :=
+  h.1 hExisting
+
+theorem dva_s5c_3_nonurgent_order_must_not_contradict
+    (f : DVASection5CExistingOrdersFacts)
+    (h : DVASection5CExistingOrdersCompliant f)
+    (hExisting : f.relevantExistingOrdersInPlace)
+    (hNewOrder : f.newProtectionOrderOrSection7OrderIssued)
+    (hNotOverride : ¬ f.newOrderIssuedNotwithstandingExistingOrders) :
+    ¬ f.newOrderContradictsExistingOrders := by
+  have hRule := h.2 ⟨hExisting, hNewOrder⟩
+  simpa [hNotOverride] using hRule
+
+theorem dva_s5c_3_urgent_override_requires_limited_period_and_opportunity
+    (f : DVASection5CExistingOrdersFacts)
+    (h : DVASection5CExistingOrdersCompliant f)
+    (hExisting : f.relevantExistingOrdersInPlace)
+    (hNewOrder : f.newProtectionOrderOrSection7OrderIssued)
+    (hOverride : f.newOrderIssuedNotwithstandingExistingOrders) :
+    f.urgentReliefNecessary ∧
+      f.limitedPeriodDeterminedByCourt ∧
+      f.complainantOpportunityToApplyForAmendmentVariationOrSettingAside := by
+  have hRule := h.2 ⟨hExisting, hNewOrder⟩
+  simpa [hOverride] using hRule
+
+theorem dva_s5c_3_rejects_urgent_override_without_limited_period
+    (f : DVASection5CExistingOrdersFacts)
+    (hNoLimitedPeriod : ¬ f.limitedPeriodDeterminedByCourt)
+    (hExisting : f.relevantExistingOrdersInPlace)
+    (hNewOrder : f.newProtectionOrderOrSection7OrderIssued)
+    (hOverride : f.newOrderIssuedNotwithstandingExistingOrders) :
+    ¬ DVASection5CExistingOrdersCompliant f := by
+  intro h
+  have hRule :=
+    dva_s5c_3_urgent_override_requires_limited_period_and_opportunity
+      f h hExisting hNewOrder hOverride
+  exact hNoLimitedPeriod hRule.2.1
+
+/-! ## Court identity — all s 5C duties belong to the same DVA court -/
+
+structure DVASection5CCombinedFacts where
+  courtFacts : DVASection1CourtFacts
+  existingOrderInquiry : DVASection5CExistingOrderInquiry
+  pendingApplications : DVASection5CPendingApplications
+  existingOrders : DVASection5CExistingOrdersFacts
+  inquiryCourtIdentity : Nat
+  pendingApplicationsCourtIdentity : Nat
+  existingOrdersCourtIdentity : Nat
+
+def DVASection5CCombinedCompliant
+    (f : DVASection5CCombinedFacts) : Prop :=
+  DVASection1CourtQualifies f.courtFacts ∧
+  DVASection5CExistingOrderInquiryDuty f.existingOrderInquiry ∧
+  DVASection5CPendingApplicationsDuty f.pendingApplications ∧
+  DVASection5CExistingOrdersCompliant f.existingOrders ∧
+  (f.existingOrderInquiry.beforeInterimOrFinalProtectionOrder →
+    f.inquiryCourtIdentity = f.courtFacts.courtIdentity) ∧
+  ((f.pendingApplications.otherSection5_1ApplicationPending ∧
+      DVASection5CPendingApplicationsSameParties f.pendingApplications) →
+    f.pendingApplicationsCourtIdentity = f.courtFacts.courtIdentity) ∧
+  (f.existingOrders.relevantExistingOrdersInPlace →
+    f.existingOrdersCourtIdentity = f.courtFacts.courtIdentity)
+
+theorem dva_s5c_combined_requires_qualifying_court
+    (f : DVASection5CCombinedFacts)
+    (h : DVASection5CCombinedCompliant f) :
+    DVASection1CourtQualifies f.courtFacts := h.1
+
+theorem dva_s5c_combined_binds_existing_order_inquiry_to_same_court
+    (f : DVASection5CCombinedFacts)
+    (h : DVASection5CCombinedCompliant f)
+    (hBefore : f.existingOrderInquiry.beforeInterimOrFinalProtectionOrder) :
+    f.inquiryCourtIdentity = f.courtFacts.courtIdentity :=
+  h.2.2.2.2.1 hBefore
+
+end DomesticViolenceAct
