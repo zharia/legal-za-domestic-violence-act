@@ -66,3 +66,19 @@ The first repair tranche has been committed directly to `main`:
 - Commit `f30b2228ce4944363f3004da3de47a50480fcb7e`: added the shared s 5–6 domestic-violence facts definition to the relevant simplification sets, addressing the repeated residual identity/form projections in the model-inventory examples. Exact-head CI [52539262056](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52539262056) was running at the time this update was written.
 
 These are implementation corrections, not accepted closures. The s 5C and s 5–6 regressions remain unaccepted until the exact-head executable model inventory passes. The controlling Stage 1 semantic audit and Stages 2–11 remain open.
+
+
+## Second repair tranche — exact CI findings and corrections
+
+The first two repair commits did not pass executable model inventory. The failures were read from the exact workflow logs, not inferred:
+
+- Run [52539210870](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52539210870) at `95939b9` showed that the s 5C urgent-override projection was still incorrect and that the different-parties fixture still lacked matching evidence for its changed identities. The sections 5–6 residual goals were unchanged.
+- Run [52539262056](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52539262056) at `f30b222` showed the sections 5–6 residual goals reduce to the unexpanded `DVASection1CoerciveBehaviourQualifies` predicate. The s 5C projection/fixture defects also remained in that commit.
+
+Corrections subsequently committed:
+
+- `df49e64fa4340a24a49bb5425b170a7c38b937da`: the s 5C override regressions now project the returned triple directly (`urgent`, `limited period`, `opportunity)); the different-parties fixture now updates its other complainant evidence to the same 99/98 identities as its party fields. Exact-head run [52539474998](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52539474998) was still executing model inventory when this update was made.
+- `8ca32e7fb8f21fadd1928252407400294632103b`: added `DVASection1CoerciveBehaviourQualifies` to the affected sections 5–6 simplification sets. Exact-head run [52539517318](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52539517318) was queued.
+- `e04212d4035f4bdc19ac93fc22f3c4d28723dc37`: corrected the final s 5C projection depths after checking the theorem's right-associated conjunction structure. Exact-head run [52539549005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52539549005) was queued.
+
+**Acceptance remains withheld.** The next controlling result is the exact-head CI for the latest code commit, and its model-inventory output must be inspected. The project remains incomplete and Stage 1 remains open.
