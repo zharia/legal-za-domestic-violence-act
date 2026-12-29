@@ -1,5 +1,10 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (A5 emergency monetary relief — ACCEPTED)
+
+The s 1 maintenance beneficiary evidence is now bound to the same beneficiary identity. Section 7(4) financial-needs consideration carries complainant and respondent identities and requires equality with the order parties. Positive/negative regressions cover beneficiary substitution and party substitution. Exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed all stages at `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`. Sources: `source/dva-section1-emergency-monetary-relief-2026-12-28.md`; `source/dva-section7-4-emergency-monetary-relief-2026-12-28.md`.
+
+
 ## Continuation update — 29 December 2026 (A5 emergency monetary relief)
 
 Source-first review found two missing identity joins. The s 1 maintenance beneficiary's protected-person evidence is now bound to the same beneficiary identity; positive/negative evidence-substitution regressions added. The s 7(4) financial-needs/resources record now carries complainant and respondent identities and requires them to match the order parties; a negative substituted-party regression and core projection were added. The earlier identity-only code head passed exact-head CI [52420040606](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420040606). Further party-identity hardening is at code head `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`; exact-head full CI pending. Not yet accepted.
