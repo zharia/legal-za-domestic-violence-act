@@ -38,3 +38,6 @@ Implementation commit: `629c2794575f816daa9a46db096fbf51f70cc851`.
 ## Verification correction
 
 The first exact-head run [52429853214](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52429853214) passed whitespace validation, proof-hole scan, Lake resolution and the full Lean build, but failed the executable model inventory while elaborating the new projection theorem: the proof selected a conjunction pair where a single equality was required. Corrected the projections in commit `34baef52d9224702835749b8dc4194416a7bfd07`. Exact-head CI for the corrected commit remains pending; acceptance is not claimed.
+
+
+A subsequent exact-head run [52430184798](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430184798) passed the full Lean build but failed executable inventory on the second theorem's conjunction projection: the proof returned the complainant-identity equality where the applicant-recipient equality was required. Corrected the projection in `9224f32942f6d909c8437867589558ce32a0e764`. Exact-head CI for this corrected code is queued; acceptance remains pending.
