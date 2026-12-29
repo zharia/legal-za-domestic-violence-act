@@ -93,6 +93,8 @@ The locator ledger's original 589-candidate extraction was line-based and did no
 
 Accordingly, **no exhaustive legal-unit acceptance is claimed**. Every candidate path must still be verified against the permitted enacted text and amendment instructions, with the exact primary Gazette locator recorded.
 
+A reproducible row-level output attachment manifest has now been added at `source/b1-b2-row-level-attachment-manifest-2026-12-29.md`. It lists all 693 current nested-register IDs, their proposed canonical IDs where mapped, and every attached AR ID; it reproduces 458 attached IDs across 93 AR rows and leaves all unattached rows visible. This closes the output-relation visibility gap only. It does not reconstruct the historical 676-row generator input set or establish its exact inclusion/exclusion rules.
+
 ## 4. Disposition rules applied
 
 Each candidate must ultimately be assigned one of the controlling plan's dispositions:
