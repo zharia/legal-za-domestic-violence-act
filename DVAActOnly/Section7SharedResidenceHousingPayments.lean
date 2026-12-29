@@ -207,6 +207,21 @@ example : DVASection7_1_CSharedResidenceProhibitionPermitted s7_1_cFixture := by
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7_1_cComplainantEvidence,DVASection7_1_CComplainantRespondentIdentityLinked]
 
+
+example : DVASection7_1_CSharedResidenceProhibitionPermitted
+    { s7_1_cFixture with protectionOrderSource := .section5 } := by
+  simp [DVASection7_1_CSharedResidenceProhibitionPermitted,
+    DVASection7_1_CComplainantRespondentIdentityLinked,s7_1_cFixture,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7_1_cComplainantEvidence]
+
 example : ¬ DVASection7_1_CSharedResidenceProhibitionPermitted
     { s7_1_cFixture with complainantIdentity := 9 } := by
   simp [DVASection7_1_CSharedResidenceProhibitionPermitted,s7_1_cFixture,
@@ -259,6 +274,37 @@ example : DVASection7_3HousingPaymentPermitted s7_3Fixture := by
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7_1_cComplainantEvidence,
     DVASection7_1_CComplainantRespondentIdentityLinked]
+
+
+example : DVASection7_3HousingPaymentPermitted
+    { s7_3Fixture with paymentKinds := [.rent] } := by
+  simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture,
+    DVASection7_1_CSharedResidenceProhibitionPermitted,
+    DVASection7_1_CComplainantRespondentIdentityLinked,s7_1_cFixture,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7_1_cComplainantEvidence]
+
+example : DVASection7_3HousingPaymentPermitted
+    { s7_3Fixture with paymentKinds := [.mortgage] } := by
+  simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture,
+    DVASection7_1_CSharedResidenceProhibitionPermitted,
+    DVASection7_1_CComplainantRespondentIdentityLinked,s7_1_cFixture,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7_1_cComplainantEvidence]
 
 example : ¬ DVASection7_3HousingPaymentPermitted
     { s7_3Fixture with respondentIdentity := 99 } := by
