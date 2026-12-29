@@ -1,3 +1,5 @@
+> **Scope correction — 29 December 2026:** This register is retained for historical source/transcription variance provenance. Secondary consolidations and government web pages are not substantive DVA sources. The enacted Act 116 and permitted amending-Act provisions control. U-053 is closed for DVA formalisation because the enacted DVA text controls; secondary wording differences do not create unresolved DVA law. Any commencement date sourced from a proclamation is unresolved. No further secondary-source clarification or external search is part of completion.
+
 # A1 consolidated transcription discrepancy and publication-variance register — 23 December 2026
 
 **Checklist:** A1 (source authority and currency)  
