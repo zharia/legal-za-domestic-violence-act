@@ -100,6 +100,20 @@ def DVASection12CourtHasJurisdiction
 theorem dva_s12_has_eleven_current_jurisdiction_bases :
     dvaSection12JurisdictionBases.length = 11 := by decide
 
+def dvaSection12OriginalJurisdictionBases :
+    List DVASection12JurisdictionBasis :=
+  [ .complainantPermanentResidence
+  , .complainantTemporaryResidence
+  , .complainantBusiness
+  , .complainantEmployment
+  , .respondentResidence
+  , .respondentBusiness
+  , .respondentEmployment
+  , .causeOfAction ]
+
+theorem dva_s12_has_eight_original_jurisdiction_bases :
+    dvaSection12OriginalJurisdictionBases.length = 8 := by decide
+
 def dvaSection12OriginalOnlyJurisdictionBases :
     List DVASection12JurisdictionBasis :=
   [.respondentResidence]
