@@ -424,6 +424,6 @@ theorem dva_s5b6_challenge_order_requires_good_cause_and_provider_notice
     (hOrder : f.courtIssuedVariationOrSetAsideOrder) :
     f.goodCauseShown ∧
       f.providerInformedOfOutcomeInPrescribedFormAndManner :=
-  h.2.2.2.2.2.1 hOrder
+  h.2.2.2.2.2 hOrder
 
 end DomesticViolenceAct
