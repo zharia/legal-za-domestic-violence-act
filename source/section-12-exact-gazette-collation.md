@@ -42,7 +42,7 @@ The enacted replacement and current working text agree in this bounded compariso
 
 ## Page-image evidence and limits
 
-The A1 Gazette page-image coverage register records printed folio 54 as visually inspected within the complete Act 14/2021 ss 9–18 page sequence. This collation relies on that existing coverage record and the official Gazette text; it does not claim a new screenshot or fresh image inspection in this pass.
+The official Act 14/2021 Gazette image for printed p. 54 (PDF page index 26) was freshly visually inspected. It confirms the substituted s 12(1)(a)–(c) connections, the inclusion of “studies” for both parties, the respondent permanent/temporary residence wording, and the extension of the no-specific-minimum-period rule to both paragraphs (a) and (b). The original Act 116/1998 image for printed p. 16 (PDF page index 8) was also visually inspected and confirms the original complainant/resident/business/employment, respondent residence/business/employment and cause-of-action connections, with the no-minimum-period rule confined to subsection (1)(a). The image-level readings agree with the versioned source text recorded above.
 
 This is a provision-level collation of the two substituted subsections. It is not a complete token-level redline of all retained text on the page or of the entire Act, and it is not an independent legal opinion on disputed factual applications of territorial jurisdiction.
 
