@@ -5030,3 +5030,16 @@ Source: `source/dva-section1-controlling-behaviour-operative-consumer-2026-12-29
 - [x] Confirm previously queued sexual, spiritual, elder, intimidation, harassment, residual, unauthorised-entry, coercive and controlling increments all passed full CI (runs 52413037723, 52413345269, 52413570128, 52413740491, 52413972369, 52414163268, 52414340253 and 52414736266).
 - [ ] Continue remaining section 1 definitions and source/version/effective-interval reconciliation.
 
+
+
+## A5 — weapon definition and direct consumers (29 December 2026)
+
+- [x] Preserve six paragraph (a) Firearms Control Act categories as opaque DVA cross-reference.
+- [x] Preserve paragraph (b) other-object likelihood: grievous bodily harm OR dangerous wound, excluding paragraph (a).
+- [x] Trace s 7(2) surrender term and same weapon/s 9 identity link.
+- [x] Trace s 9 seizure/custody/marking weapon identity chain.
+- [x] Trace s 18 weapon-threat aggravator and optional evidence qualification without inventing a separate threat-item ID.
+- [x] Trace s 9(3)(b)(i) Minister value reference and same seized-weapon identity.
+- [x] Exact-head full CI passed (run 52414710271).
+
+Source: source/dva-section1-weapon-operative-consumer-2026-12-29.md.
