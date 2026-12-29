@@ -5,17 +5,17 @@
 **Provision:** Domestic Violence Act 116 of 1998, section 16, *Appeal and review*  
 **Original source:** GG 19537, 2 December 1998, printed p. 18  
 **Amendment:** Domestic Violence Amendment Act 14 of 2021, s 21, GG 45824, printed p. 54  
-**Commencement:** 14 April 2023 under Proclamation R.117 of 2023, GG 48419  
+**Commencement:** not established by permitted Act text; Act 14/2021 s 28(1) requires a proclamation, which is excluded by the binding source mandate.  
 **Existing collation:** `section-16-exact-gazette-collation.md`; `sections-15-to-17-combined-source-status.md`  
 **Status:** B1 source-unit and whole-section version reconciliation complete. A bounded official-consolidation variance is preserved; external appeal/review procedure remains outside this source-only tranche.
 
 ## 1. Governing source and version boundary
 
-Section 16 is a single unnumbered operative sentence. Act 14/2021 s 21 substitutes the whole section, effective 14 April 2023. The original version refers to the Magistrates' Courts Act, 1944 and the Supreme Court Act, 1959. The substituted version retains the Magistrates' Courts Act reference and replaces the Supreme Court Act reference with the Superior Courts Act, 2013.
+Section 16 is a single unnumbered operative sentence. Act 14/2021 s 21 substitutes the whole section, with effective date not established by permitted Act text. The original version refers to the Magistrates' Courts Act, 1944 and the Supreme Court Act, 1959. The substituted version retains the Magistrates' Courts Act reference and replaces the Supreme Court Act reference with the Superior Courts Act, 2013.
 
 Accordingly:
 - original s 16 applies from 15 December 1999 through 13 April 2023; and
-- substituted s 16 applies from 14 April 2023 onward.
+- substituted s 16 is a distinct text version; its effective interval is not established by permitted text.
 
 The enacted replacement in Act 14/2021 s 21 expressly includes “(Act 32 of 1944)” after the Magistrates' Courts Act reference and “(Act No. 10 of 2013)” after the Superior Courts Act reference. The repository working transcription was corrected to match both details.
 
@@ -47,7 +47,7 @@ The existing versioned interface distinguishes the original Supreme Court Act re
 ## 5. Acceptance and remaining boundary
 
 - [x] Confirm Act 14/2021 s 21 substitutes s 16 in full.
-- [x] Preserve the 14 April 2023 version boundary and the original/substituted external statute references.
+- [x] Preserve the original/substituted text lineage and the distinct external references; leave effective boundary unresolved.
 - [x] Classify the sole operative sentence as an incorporation/applicability rule for any DVA proceedings.
 - [x] Add the unnumbered operative sentence as a distinct B1 source-unit row.
 - [x] Preserve the discrepancy between the enacted Gazette and the Department of Justice consolidated publication.
@@ -62,6 +62,6 @@ The existing versioned interface distinguishes the original Supreme Court Act re
 
 - Original Act 116 of 1998, GG 19537, 2 December 1998, printed p. 18: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Act 14 of 2021, GG 45824, s 21, printed p. 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+
 - Department of Justice consolidated DVA, updated to GG 48419: https://justice.gov.za/legislation/acts/1998-116.pdf
 - Exact collation and publication-variance record: `section-16-exact-gazette-collation.md`.
