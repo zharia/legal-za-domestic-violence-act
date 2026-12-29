@@ -5,17 +5,17 @@
 **Provision:** Domestic Violence Act 116 of 1998, section 12, *Jurisdiction*  
 **Original source:** GG 19537, 2 December 1998, printed p. 16  
 **Amendment:** Domestic Violence Amendment Act 14 of 2021, s 18, GG 45824, printed p. 54  
-**Commencement:** 14 April 2023 under Proclamation R.117 of 2023, GG 48419  
+**Commencement:** not established by permitted Act text; Act 14/2021 s 28(1) requires a proclamation, which is excluded by the binding source mandate.  
 **Existing collations:** `section-12-exact-gazette-collation.md`; `sections-10-to-14-retained-text-collation.md`; `section-12-versioned-jurisdiction-formalisation-2026-12-23.md`  
 **Status:** B1 hierarchy and version-operation reconciliation complete for the labelled units and the unnumbered conclusion of s 12(1). B2 semantic closure and independent legal review are not claimed.
 
 ## 1. Governing source and version boundary
 
-Original s 12 appears at printed p. 16 of GG 19537. Act 14/2021 s 18 substitutes s 12(1) and (2) only; subsection (3) is retained. The substituted subsections commenced on 14 April 2023 under Proclamation R.117/2023.
+Original s 12 appears at printed p. 16 of GG 19537. Act 14/2021 s 18 substitutes s 12(1) and (2) only; subsection (3) is retained. Act 14/2021 s 28(1) makes commencement of substituted subsections proclamation-dependent; the date is not established by permitted text.
 
 The operative intervals are:
 - original s 12(1) and (2): principal-Act commencement, 15 December 1999, through 13 April 2023;
-- substituted s 12(1) and (2): 14 April 2023 onward; and
+- substituted s 12(1) and (2): effective interval not established by permitted text; and
 - s 12(3): retained original text from 15 December 1999 onward within the bounded five-Act amendment corpus.
 
 The exact amendment collation establishes the complete substituted wording and the precise amendment boundary. The retained-text collation establishes the original s 12(3) sentence and confirms that Act 14/2021 s 18 did not replace it. This note reuses those existing source checks; no blanket character-level comparison or fresh image inspection is claimed.
@@ -79,5 +79,5 @@ These declarations represent candidate consumers. Their existence and prior CI d
 
 - Original Act 116 of 1998, GG 19537, 2 December 1998, printed p. 16: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Act 14 of 2021, GG 45824, s 18, printed p. 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+
 - Existing source/version records: `section-12-exact-gazette-collation.md`; `sections-10-to-14-retained-text-collation.md`; `section-12-versioned-jurisdiction-formalisation-2026-12-23.md`.
