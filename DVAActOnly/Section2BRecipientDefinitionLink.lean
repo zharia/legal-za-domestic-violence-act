@@ -42,7 +42,8 @@ def DVASection2AReportRecipientDefinitionLinked
   link.reportingFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
   link.reportingFacts.reporterIdentity = link.procedureFacts.reporterIdentity ∧
   (DVASection2AReportingTrigger link.reportingFacts →
-    (link.recipientFacts.recipient = link.procedureFacts.recipient ∧
+    (DVASection2AReportProcedureCompliant link.procedureFacts ∧
+      link.recipientFacts.recipient = link.procedureFacts.recipient ∧
       DVASection2AReportRecipientQualifies link.recipientFacts))
 
 theorem dva_s2a_report_recipient_is_DVA_defined_and_identity_bound
@@ -120,7 +121,9 @@ def DVASection2BRecipientDefinitionLinked
   link.reportFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
   link.reportFacts.reporterIdentity = link.procedureFacts.reporterIdentity ∧
   (link.reportFacts.reportMadeToPermittedSection2B1Recipient →
-    DVASection2BInitialRecipientQualifies link.initialRecipientFacts) ∧
+    (link.procedureFacts.reportMade ∧
+      DVASection2BReportProcedureCompliant link.procedureFacts ∧
+      DVASection2BInitialRecipientQualifies link.initialRecipientFacts)) ∧
   (link.procedureFacts.reportMade →
     DVASection2BSubmissionRecipientQualifies link.submissionRecipientFacts)
 
