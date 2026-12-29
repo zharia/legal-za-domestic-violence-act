@@ -49,7 +49,7 @@ The following is the aggregate disposition at the report checkpoint. “Substant
 | s 5C — reciprocal orders | Reciprocal protection-order model and court links exist | Final source/version and semantic reconciliation |
 | s 6 — final protection orders | Merits, hearing, service, forwarding, capture and effects extensively modelled | Source/traceability reconciliation |
 | s 6A — repository administrator | Appointment, qualifications, administrative duties, consultation and repository identity modelled | Commencement remains unestablished within the permitted source corpus; do not assign an effective date |
-| s 7 — terms and conditions | Prohibitions, monetary relief, housing, children, address protection, substance-abuse enquiry and other remedies substantially modelled | Resolve s 7(2)(a)(i)–(ii) conjunction interpretation; final nested-unit/source closure |
+| s 7 — terms and conditions | Prohibitions, monetary relief, housing, children, address protection, substance-abuse enquiry and other remedies substantially modelled | U-108: s 7(2)(a)(i)–(ii) printed-conjunction reading remains explicitly parameterised (both terms required / either may be selected) pending independent legal construction review; final nested-unit/source closure |
 | s 8 — warrant and breach response | Warrant lifecycle and police response extensively formalised | Final source/traceability reconciliation |
 | s 9 — seizure of weapons | Weapon seizure, custody, return, forfeiture and firearm follow-up formalised | Final source/legal-effect reconciliation; external FCA content remains opaque |
 | s 10 — variation / setting aside | Notice, material change, good cause, service and outcome modelled | Final source/traceability reconciliation |
