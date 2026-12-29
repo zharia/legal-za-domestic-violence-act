@@ -1,3 +1,12 @@
+> **CONTROLLING WHOLE-ACT PLAN — 29 DECEMBER 2026**  
+> The consolidated report, complete section-by-section status, binding execution contract, ordered 11-stage completion plan and acceptance criteria are maintained in [WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md). That document is mandatory navigation for this checklist; it does not replace the itemised status register below.  
+>  
+> **Latest verified baseline:** `main` at `c6e1c92eb45542515993f9f47e08aa7a65560f4a`; exact-head full CI [52434440096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434440096) passed. This is not a completion claim. Continue the ordered plan at stage 1 (whole-Act nested-unit audit), then stages 2–11 without deviation.  
+>  
+> **Execution lock:** `main` only; no branches/PRs; only Act 116 and amendment provisions that amend Act 116; no excluded instruments as substantive sources or commencement proof; no task substitution. Module existence or green CI alone never closes a provision.  
+>  
+> ---
+> 
 # DVA-only formalisation — controlling scope and current execution
 
 **Scope: Act 116 of 1998 and provisions of amending Acts that amend Act 116 only.**
