@@ -197,3 +197,14 @@ The final eight mappings are accepted against the existing exact permitted-sourc
 
 This completes the B1 source-path/canonical-ID mapping subtask only. It does not close A1 global source-currency and retained-text acceptance, B2 semantic acceptance, per-unit Lean proof/test coverage, reverse traceability, or independent legal review. Stage 1 remains IN PROGRESS — NOT ACCEPTED.
 
+
+
+## 7. Seven unnumbered operative units — model mapping update
+
+The seven unnumbered units integrated on 29 December now have a dedicated semantic/model mapping ledger at [`source/stage1-unnumbered-operative-unit-semantic-mapping-2026-12-29.md`](stage1-unnumbered-operative-unit-semantic-mapping-2026-12-29.md). It records the exact canonical statutory ID, operative effect, active DVA-only model anchor, proof/test evidence and remaining boundary for each unit.
+
+A specific Stage 1 gap has been corrected for current s 20: `DVAActOnly.Schedule` now represents the s 20 incorporation of each Schedule row by binding it to its exact non-empty third-column instruction, and the module is imported into `DomesticViolenceActCore`. The five provision-level DVA-only interfaces remain distinct from the Schedule's four enactment groupings. Exact-head full CI [52541958671](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52541958671) passed at code head `78941de9b3067cd609891f77740602bec4adf654`.
+
+The s 11(1)(a) proviso now has a positive exclusion regression in addition to the existing negative boundaries; exact-head CI [52542111094](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52542111094) passed at `f7dcc567296c1d2e6d61eec7c1940a7f23dd1740`. The s 17(1) unnumbered offence-consequence connector now has an explicit offence-plus-conviction predicate, same-paragraph/version/history penalty projection and positive/negative regressions; its latest exact-head run is pending.
+
+These are bounded unit-level advances only. Stage 1 remains **IN PROGRESS — NOT ACCEPTED** until every one of the 693 nested-register units and 27 Preamble/Schedule units has an accepted semantic/version disposition, active model or reasoned non-formalisation, positive/negative/boundary evidence, bidirectional traceability and source review. Stages 2–11 remain outstanding.
