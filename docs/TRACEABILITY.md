@@ -3842,3 +3842,18 @@ Source-first audit confirms four alternative effects: abuse, humiliation, degrad
 
 
 **Controlling behaviour:** s 1(1) dependence/subservience gateway and non-exhaustive illustrations; s 5(2) consumer regressions for both effects without illustrations. Source: source/dva-section1-controlling-behaviour-operative-consumer-2026-12-29.md.
+
+
+## A5 consumer-verification roll-up — 29 December 2026
+
+**New operative regressions accepted:**
+- Damage to property: s 5(2) threat-to-damage route, with complainant vested-interest property nexus, same property/complainant and actor/respondent identities. CI [52414033278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414033278) passed.
+- Related-person abuse: s 5(2) route with threat/completed-act distinction, same complainant/related person and respondent/actor identities, common harm-capability condition. CI [52412743964](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412743964) passed.
+- Child exposure: s 5(2) route with DVA-defined child under 18, intentional causation, qualifying underlying event and same child/event/respondent/complainant links. CI [52412887822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412887822) passed.
+- Emotional/verbal/psychological abuse: s 5(2) route with conduct towards complainant and resulting mental/psychological harm, without requiring one of the eight inclusive illustrations. CI [52414710271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414710271) passed.
+
+The A5 source audit and per-definition notes record the exact statutory boundaries and the generic operative consumer paths. No actor identity is invented where the relevant DVA typed form does not supply one; respondent direct-act qualification remains separately represented.
+
+**Acceptance-status correction:** the previously described queued/running runs for sexual abuse (52413037723), spiritual abuse (52413345269), elder abuse (52413570128), intimidation (52413740491), harassment (52413972369), residual conduct (52414163268), unauthorised entry (52414340253), and coercive/controlling behaviour (52414736266) have all completed successfully, including executable model inventory. These increments are accepted.
+
+Sources: `source/dva-section1-damage-to-property-operative-consumer-2026-12-29.md`; `source/dva-section1-related-person-abuse-operative-consumer-2026-12-29.md`; `source/dva-section1-child-exposure-operative-consumer-2026-12-29.md`; `source/dva-section1-emotional-abuse-operative-consumer-2026-12-29.md`.
