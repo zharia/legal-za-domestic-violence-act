@@ -87,6 +87,10 @@ def dvaSection15MandatoryCostCategories :
 theorem dva_s15_2_has_four_enumerated_cost_categories :
     dvaSection15MandatoryCostCategories.length = 4 := by decide
 
+theorem dva_s15_2_mandatory_cost_categories_have_no_duplicates :
+    dvaSection15MandatoryCostCategories.Nodup := by
+  decide
+
 structure DVASection15MandatoryCostsFacts where
   textVersion : DVASection15TextVersion
   finalProtectionOrderIssuedUnderSection6 : Prop
@@ -213,5 +217,45 @@ example : DVASection15MandatoryCostsOrderQualifies
       costOrderMade := False
       costCategories := [] } := by
   simp [DVASection15MandatoryCostsOrderQualifies]
+
+example : ¬ DVASection15MandatoryCostsOrderQualifies
+    { textVersion := .substitutedByAct14Of2021
+      finalProtectionOrderIssuedUnderSection6 := True
+      respondentIdentity := 20
+      costOrderAgainstRespondentIdentity := 20
+      costOrderMade := True
+      costCategories :=
+        [ .obtainingInformationUnderSection5B1b
+        , .providingInformationReferredToInSection5B6
+        , .removalOrDisablingAccessToElectronicCommunicationReferredToInSection5B7 ] } := by
+  simp [DVASection15MandatoryCostsOrderQualifies,
+    dvaSection15MandatoryCostCategories]
+
+example : ¬ DVASection15MandatoryCostsOrderQualifies
+    { textVersion := .substitutedByAct14Of2021
+      finalProtectionOrderIssuedUnderSection6 := True
+      respondentIdentity := 20
+      costOrderAgainstRespondentIdentity := 20
+      costOrderMade := True
+      costCategories :=
+        [ .serviceOfProcessOrDocuments
+        , .providingInformationReferredToInSection5B6
+        , .removalOrDisablingAccessToElectronicCommunicationReferredToInSection5B7 ] } := by
+  simp [DVASection15MandatoryCostsOrderQualifies,
+    dvaSection15MandatoryCostCategories]
+
+example : ¬ DVASection15MandatoryCostsOrderQualifies
+    { textVersion := .substitutedByAct14Of2021
+      finalProtectionOrderIssuedUnderSection6 := True
+      respondentIdentity := 20
+      costOrderAgainstRespondentIdentity := 20
+      costOrderMade := True
+      costCategories :=
+        [ .serviceOfProcessOrDocuments
+        , .obtainingInformationUnderSection5B1b
+        , .removalOrDisablingAccessToElectronicCommunicationReferredToInSection5B7 ] } := by
+  simp [DVASection15MandatoryCostsOrderQualifies,
+    dvaSection15MandatoryCostCategories]
+
 
 end DomesticViolenceAct
