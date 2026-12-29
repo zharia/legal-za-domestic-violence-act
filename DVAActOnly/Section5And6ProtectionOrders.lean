@@ -175,6 +175,8 @@ structure DVASection6FinalProtectionOrderFacts where
   applicationContainsPrimaFacieEvidenceOfDomesticViolence : Prop
   previousEvidenceUnderSection5_1Considered : Prop
   furtherAffidavitsOrOralEvidenceAsDirectedConsidered : Prop
+  furtherEvidenceDirected : Prop
+  furtherEvidenceAdduced : Prop
   hearingCompleted : Prop
   courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred : Prop
   finalProtectionOrderIssued : Prop
@@ -196,12 +198,16 @@ def DVASection6FinalProtectionOrderDutyApplies
   | .respondentAbsentAfterSection5_4 =>
       f.properServiceEffected ∧
       f.previousEvidenceUnderSection5_1Considered ∧
-      f.furtherAffidavitsOrOralEvidenceAsDirectedConsidered ∧
+      (f.furtherEvidenceAdduced →
+        (f.furtherEvidenceDirected ∧
+          f.furtherAffidavitsOrOralEvidenceAsDirectedConsidered)) ∧
       f.hearingCompleted ∧
       f.courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred
   | .respondentAppearsAndOpposes =>
       f.previousEvidenceUnderSection5_1Considered ∧
-      f.furtherAffidavitsOrOralEvidenceAsDirectedConsidered ∧
+      (f.furtherEvidenceAdduced →
+        (f.furtherEvidenceDirected ∧
+          f.furtherAffidavitsOrOralEvidenceAsDirectedConsidered)) ∧
       f.hearingCompleted ∧
       f.courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred
 
@@ -1253,6 +1259,8 @@ example : DVASection6FinalProtectionOrderDutyApplies
       applicationContainsPrimaFacieEvidenceOfDomesticViolence := False
       previousEvidenceUnderSection5_1Considered := True
       furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
+      furtherEvidenceDirected := True
+      furtherEvidenceAdduced := True
       hearingCompleted := True
       courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
       finalProtectionOrderIssued := False
@@ -1294,6 +1302,8 @@ example : ¬ DVASection6FinalProtectionOrderDutyApplies
       applicationContainsPrimaFacieEvidenceOfDomesticViolence := False
       previousEvidenceUnderSection5_1Considered := True
       furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
+      furtherEvidenceDirected := True
+      furtherEvidenceAdduced := True
       hearingCompleted := True
       courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
       finalProtectionOrderIssued := False
@@ -1847,6 +1857,8 @@ example : DVASection6FinalProtectionOrderDutyApplies
       applicationContainsPrimaFacieEvidenceOfDomesticViolence := True
       previousEvidenceUnderSection5_1Considered := False
       furtherAffidavitsOrOralEvidenceAsDirectedConsidered := False
+      furtherEvidenceDirected := False
+      furtherEvidenceAdduced := False
       hearingCompleted := False
       courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := False
       finalProtectionOrderIssued := False
@@ -1883,6 +1895,8 @@ example : DVASection6FinalProtectionOrderDutyApplies
       applicationContainsPrimaFacieEvidenceOfDomesticViolence := False
       previousEvidenceUnderSection5_1Considered := True
       furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
+      furtherEvidenceDirected := True
+      furtherEvidenceAdduced := True
       hearingCompleted := True
       courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
       finalProtectionOrderIssued := False
@@ -1919,6 +1933,8 @@ example : DVASection6FinalProtectionOrderDutyApplies
       applicationContainsPrimaFacieEvidenceOfDomesticViolence := False
       previousEvidenceUnderSection5_1Considered := True
       furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
+      furtherEvidenceDirected := True
+      furtherEvidenceAdduced := True
       hearingCompleted := True
       courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
       finalProtectionOrderIssued := False
