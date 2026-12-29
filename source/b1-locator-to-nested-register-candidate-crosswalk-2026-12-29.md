@@ -785,7 +785,7 @@ The locator ledger's 355 rows previously marked `Unassessed` have had their B1 s
 
 ## B1–B2 join remains a separate reconciliation
 
-The B1–B2 join reports 676 B1 rows processed, 458 distinct nested-register IDs attached to 93 ActRule rows, and 19 IDs appearing under more than one ActRule. The output includes two legacy IDs for the s 14 entitlement and s 16 incorporation sentence that are not nested-register IDs. The 676 processing counter is not reproducible from the published output. It is not the number of IDs attached and must not be used as the legal-unit denominator.
+The B1–B2 join reports 676 B1 rows processed, 458 distinct nested-register IDs attached to 93 ActRule rows, and 19 IDs appearing under more than one ActRule. The output includes two legacy IDs for the s 14 entitlement and s 16 incorporation sentence that are not nested-register IDs. The 676 processing counter is reproducible at the extraction-category level: 35 component headings + 589 labelled candidates + 52 definition-parent candidates = 676. The current 693-row nested register additionally contains 10 supplemental hierarchy/source-version nodes already present in the corrected register and seven unnumbered operative nodes added on 29 December. The 676 count is a defined processing subset, not the number of IDs attached and not the legal-unit denominator. A row-level generator/input manifest is still required to verify exact membership and exclusions.
 
 ## Mandatory follow-up
 
