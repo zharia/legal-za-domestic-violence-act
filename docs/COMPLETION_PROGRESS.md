@@ -11754,3 +11754,8 @@ Corrected the false-affidavit offence source: the statute names affidavits under
 ## 29 December 2026 — s 5B(11)(c) variation-order source
 
 The s 5B(11)(c) offence now explicitly recognises both the initial s 5B(6)(a) removal order and a variation under s 5B(6)(d). Positive/negative regressions and the s 17(3) consumer fixture passed exact-head full CI [52589030560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52589030560). Wider s 5B and Stage 1 work remains open.
+
+
+## 29 December 2026 — s 5B(10)(b) inquiry-purpose correction
+
+The costs inquiry predicate now expressly requires the inquiry's enacted purpose: determining the complainant's ability to pay costs, when the court elects to hold it. A negative purpose-mismatch regression passed exact-head full CI [52589680934](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52589680934). This is not full s 5B or Stage 1 acceptance.

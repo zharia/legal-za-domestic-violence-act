@@ -418,3 +418,8 @@ The previous active false-affidavit predicate incorrectly referred to s 5B(2). T
 ## 47. Section 5B(11)(c) order-source correction — 29 December 2026
 
 The provider offence model now distinguishes the two order sources named in s 5B(11)(c): an original removal/disablement order under s 5B(6)(a), or a variation under s 5B(6)(d). This avoids silently narrowing the offence to the original order alone. The s 17(3) composition fixture was migrated. Positive initial-order and variation-order regressions and a negative complied-with-order regression passed exact-head full CI [52589030560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52589030560) at `db62b013a252d854a6df95a08516af145f79397f`. Full s 5B semantic/source-version review and Stage 1 remain open.
+
+
+## 48. Section 5B(10)(b) cost-inquiry purpose — 29 December 2026
+
+The prior s 5B(10)(b) predicate represented the timing, means and other relevant circumstances but omitted the express purpose of determining the complainant's ability to pay the costs. Added an explicit purpose fact required whenever the court holds the inquiry, plus a theorem and negative regression. The discretionary gateway remains: if no inquiry is held, the conditional inquiry obligations do not apply. Exact-head full CI [52589680934](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52589680934) passed at `77a3cdd0328151a919184f34afe67dd7990daa73`, including full Lean build and executable model inventory. This is a bounded semantic correction only; full s 5B and Stage 1 remain open.

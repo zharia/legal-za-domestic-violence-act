@@ -432,3 +432,8 @@ The false-affidavit offence model was previously mislabelled and scoped to s 5B(
 ## AR-038 — s 5B(11)(c) order-source correction — 29 December 2026
 
 The s 5B(11)(c) failure-to-comply offence now explicitly enumerates both enacted order sources: initial order under s 5B(6)(a) and variation under s 5B(6)(d). The s 17(3) consumer fixture uses the typed source. Both positive branches and a complied-with negative case passed exact-head full CI [52589030560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52589030560). This closes the bounded source-typing gap only; remaining s 5B semantic/version and reverse-traceability work remains open.
+
+
+## AR-037 — s 5B(10)(b) inquiry-purpose correction — 29 December 2026
+
+The cost inquiry model now requires the express statutory purpose of determining the complainant's ability to pay costs, whenever the court elects to hold the inquiry. This is separate from consideration of means and other circumstances; it does not make the inquiry mandatory. Positive existing scenarios and a new negative purpose-mismatch regression passed Exact-head full CI [52589680934](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52589680934) passed at `77a3cdd0328151a919184f34afe67dd7990daa73`, including full Lean build and executable model inventory. Complete s 5B nested-unit/source-version and reverse-traceability acceptance remains open.

@@ -315,3 +315,8 @@ Corrected a material statutory scope error: the false-affidavit offence was inco
 ## 22. Section 5B(11)(c) variation-order offence source — 29 December 2026
 
 The offence model now covers both original removal/disablement orders under s 5B(6)(a) and variations under s 5B(6)(d), as expressly stated in s 5B(11)(c). The s 17(3) consumer fixture was updated. Exact-head full CI [52589030560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52589030560) passed. This is a bounded correction; all other outstanding s 5B units and whole-Act stages remain.
+
+
+## 23. Section 5B(10)(b) statutory inquiry purpose — 29 December 2026
+
+Added the omitted requirement that an inquiry, when held, be directed to determining the complainant's ability to pay costs. The model retains the court's discretion whether to hold an inquiry and the conditional consideration of other relevant circumstances. Exact-head full CI [52589680934](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52589680934) passed. Remaining s 5B units, full A1/B2 and Stage 1 remain outstanding.
