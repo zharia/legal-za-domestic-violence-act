@@ -4949,6 +4949,17 @@ Source: `source/dva-section1-elder-abuse-operative-consumer-2026-12-29.md`.
 - [x] Preserve electronic conveyance, induced fear and received-threat distinctions for paragraph (d).
 - [x] Exercise violence against another person through the s 5(2) gateway.
 - [x] Add negative lawful-right regression.
-- [ ] Confirm exact-head full CI for `6e9debe4bfab73cbf260a362334244ecfb314c80` (run 52413740491 running).
+- [x] Exact-head full CI passed (run 52413740491).
 
 Source: `source/dva-section1-intimidation-operative-consumer-2026-12-29.md`.
+
+
+## A5 — harassment operative consumer (29 December 2026)
+
+- [x] Preserve nine statutory paragraphs and ten operational mechanisms.
+- [x] Preserve paragraph-specific target, communication, consent, permission, property and disclosure-effect conditions.
+- [x] Retain both paragraph (a) relative-clause scope readings as unresolved.
+- [x] Exercise non-consensual monitoring/tracking through the s 5(2) gateway.
+- [ ] Confirm exact-head full CI for `99f69b69e052daeaefe17af40bda1b4127d9c225`.
+
+Source: `source/dva-section1-harassment-operative-consumer-2026-12-29.md`.
