@@ -147,6 +147,7 @@ example : DVASection19LegalAidDisabilityRecipientQualifies
 example : ¬ DVASection19LegalAidDisabilityRecipientQualifies
     { recipientIdentity := 71
       recipientCovered := fun recipient => recipient = .personWithDisability
+      complainantEvidence := none
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
@@ -337,6 +338,7 @@ example : DVASection19LegalAidProvisionCompliant
 example : ¬ DVASection19LegalAidProvisionCompliant
     { recipientIdentity := 71
       recipientCovered := fun recipient => recipient = .child
+      complainantEvidence := none
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := False
       assistsWithApplicationForProtectionOrder := True } := by
@@ -345,6 +347,7 @@ example : ¬ DVASection19LegalAidProvisionCompliant
 example : DVASection19LegalAidChildRecipientQualifies
     { recipientIdentity := 71
       recipientCovered := fun recipient => recipient = .child
+      complainantEvidence := none
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
@@ -357,6 +360,7 @@ example : DVASection19LegalAidChildRecipientQualifies
 example : ¬ DVASection19LegalAidChildRecipientQualifies
     { recipientIdentity := 71
       recipientCovered := fun recipient => recipient = .child
+      complainantEvidence := none
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
@@ -369,6 +373,7 @@ example : ¬ DVASection19LegalAidChildRecipientQualifies
 example : ¬ DVASection19LegalAidChildRecipientQualifies
     { recipientIdentity := 71
       recipientCovered := fun recipient => recipient = .child
+      complainantEvidence := none
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
@@ -381,6 +386,7 @@ example : ¬ DVASection19LegalAidChildRecipientQualifies
 example : ¬ DVASection19LegalAidChildRecipientQualifies
     { recipientIdentity := 71
       recipientCovered := fun _ => False
+      complainantEvidence := none
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
@@ -393,6 +399,7 @@ example : ¬ DVASection19LegalAidChildRecipientQualifies
 example : ¬ DVASection19LegalAidChildRecipientQualifies
     { recipientIdentity := 71
       recipientCovered := fun recipient => recipient = .child
+      complainantEvidence := none
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
