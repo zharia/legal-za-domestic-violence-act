@@ -11970,3 +11970,8 @@ Added negative regressions rejecting omission of either mandatory s 8(1) order (
 ### Section 8(2) set-aside termination branch — 29 December 2026
 
 Added a positive status regression confirming that when the protection order is set aside, the warrant no longer remains in force even if it has not been executed or cancelled. This complements the existing positive cancellation-after-execution route and negative cases for continued force after set-aside and cancellation before execution. Code commit `048457eb09915e5a44f78edacbbd531472168a8e`; exact-head full CI [52620894695](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52620894695) passed all gates, including executable model inventory. The s 8(2) set-aside termination branch is accepted. No AR-055 closure is claimed.
+
+
+### Section 8(4)(c)–(d) notice/duplicate-forwarding regressions — 29 December 2026
+
+Added negative tests rejecting the insufficient-grounds branch where no notice is issued, and rejecting a notice route where the duplicate original is not immediately forwarded to the clerk. Code commit `19d622611d478d984c5092e024385c7eceb651ae`; exact-head full CI [52621538096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52621538096) is queued. This supplements existing positive/negative notice content, respondent identity, signed certificate, duplicate-original prima facie effect and member/clerk identity coverage. AR-057 and the whole-Act audit remain open.
