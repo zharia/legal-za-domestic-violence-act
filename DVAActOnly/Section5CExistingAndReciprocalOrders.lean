@@ -98,11 +98,11 @@ def DVASection5CExistingOrdersCompliant
     f.existingOrdersRecordedOnCourtFile) ∧
   (f.relevantExistingOrdersInPlace ∧
     f.newProtectionOrderOrSection7OrderIssued →
-      (if f.newOrderIssuedNotwithstandingExistingOrders then
+      (f.newOrderIssuedNotwithstandingExistingOrders →
         f.urgentReliefNecessary ∧
           f.limitedPeriodDeterminedByCourt ∧
-          f.complainantOpportunityToApplyForAmendmentVariationOrSettingAside
-      else
+          f.complainantOpportunityToApplyForAmendmentVariationOrSettingAside) ∧
+      (¬ f.newOrderIssuedNotwithstandingExistingOrders →
         ¬ f.newOrderContradictsExistingOrders))
 
 theorem dva_s5c_3_records_existing_relevant_orders
@@ -120,7 +120,7 @@ theorem dva_s5c_3_nonurgent_order_must_not_contradict
     (hNotOverride : ¬ f.newOrderIssuedNotwithstandingExistingOrders) :
     ¬ f.newOrderContradictsExistingOrders := by
   have hRule := h.2 ⟨hExisting, hNewOrder⟩
-  simpa [hNotOverride] using hRule
+  exact hRule.2 hNotOverride
 
 theorem dva_s5c_3_urgent_override_requires_limited_period_and_opportunity
     (f : DVASection5CExistingOrdersFacts)
@@ -132,7 +132,7 @@ theorem dva_s5c_3_urgent_override_requires_limited_period_and_opportunity
       f.limitedPeriodDeterminedByCourt ∧
       f.complainantOpportunityToApplyForAmendmentVariationOrSettingAside := by
   have hRule := h.2 ⟨hExisting, hNewOrder⟩
-  simpa [hOverride] using hRule
+  exact hRule.1 hOverride
 
 theorem dva_s5c_3_rejects_urgent_override_without_limited_period
     (f : DVASection5CExistingOrdersFacts)
