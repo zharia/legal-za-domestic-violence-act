@@ -105,6 +105,9 @@ def DVASection9ClerkRecordReferralSatisfied
 structure DVASection9ClerkFinalOrderNotificationFacts where
   clerkIdentity : Nat
   clerkFacts : DVASection1ClerkOfCourtFacts
+  protectionOrderIdentity : Nat
+  respondentIdentity : Nat
+  courtIdentity : Nat
   finalProtectionOrderIssuedAgainstRespondent : Prop
   stationCommanderNotified : Prop
   nationalCommissionerNotified : Prop
