@@ -2732,17 +2732,8 @@ Run [52435855688](https://github.com/zharia/legal-za-domestic-violence-act/actio
 
 The controlling target remains Stage 1 of the 11-stage plan. Work remains on `main`; no branch or pull request was created.
 
-The locator ledger now contains **720 rows** after integrating 38 rows previously present only in the corrected nested register: 37 s 1 definition parents and s 2(c). The three-register crosswalk now maps **all 686 nested-register rows** and all **27 Preamble/Schedule rows**, for **713 one-to-one candidate mappings with zero destination collisions**.
+The locator ledger now contains **720 rows**. The corrected nested register contains **693 distinct nodes**, including seven separately registered unnumbered operative units; the Preamble/Schedule register contains **27 rows**. The crosswalk now maps all 720 locator rows one-to-one across the three registers: **720 mappings, zero unmatched rows and zero destination collisions**. The 38 nested units previously absent from the locator ledger (37 s 1 definition parents and s 2(c)) have been integrated.
 
-Seven locator rows remain unmatched and require explicit hierarchy/legal-effect disposition:
-- s 2 unnumbered opening clause;
-- s 11(1)(a) interests-of-justice proviso;
-- s 12(1) concluding words;
-- s 16 incorporation sentence;
-- s 17(1) offence-consequence clause;
-- s 17(3) actor/penalty-consequence clause; and
-- s 20 operative sentence.
-
-The 713 mappings remain candidates, not Gazette-verified acceptance. Next actions, in order: (1) resolve the seven unmatched units and add distinct nested nodes only where the enacted structure warrants; (2) verify all 713 mappings against permitted enacted/Gazette text with exact folio/page/paragraph and amendment/version operation; (3) assign stable canonical statutory identifiers; (4) reproduce the B1–B2 join's 676-row processing counter from its generator/input snapshot; then complete the remaining Stage 1 acceptance checks. Do not start Stage 2 until Stage 1 acceptance criteria are met.
+This closes the structural register-to-register reconciliation only. It does not close source verification, canonical statutory identification, legal-effect acceptance or B2 semantic/test coverage. Next actions, in order: (1) verify all 720 candidate mappings against the permitted enacted/Gazette sources and record exact printed folio/page/paragraph and amendment/version operation; (2) assign stable canonical statutory identifiers and preserve exact parent/child paths; (3) reproduce the B1–B2 join's 676-row processing counter from its generator/input snapshot; then complete the remaining Stage 1 acceptance checks. Do not start Stage 2 until Stage 1 acceptance criteria are met.
 
 The B1–B2 join remains a separate metric: 676 rows processed, 458 distinct IDs attached to 93 ActRule entries, and two legacy IDs for s 14/s 16 not represented in the nested-register namespace. The 676 count is not the legal-unit denominator. Exact-head CI for the latest documentation head is pending; prior exact-head success does not transfer automatically to later commits.
