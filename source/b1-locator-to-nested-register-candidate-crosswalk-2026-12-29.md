@@ -763,6 +763,22 @@ These identifiers are stable candidates for traceability, not yet final legal id
 | `DVA:s1-def:L551:spiritual-abuse` | 551 | “spiritual abuse” means— | nested | `DVA:s1-def:L551:spiritual-abuse` | s 1(1), definition “spiritual abuse” | `DVA:s1(1):definition-spiritual-abuse` | s 1(1) | exact ID equality only; not legal acceptance |
 | `DVA:s-2:L614:c` | 614 | (c)   if it is reasonably possible to do so, explain to the complainant the content of such notice | nested | `DVA:s-2:L614:c` | s 2(c) | `DVA:s2(c)` | s 2 | exact ID equality only; not legal acceptance |
 
+
+## Nested-register parent-reference integrity
+
+A structural parent-pointer audit of the 693 nested-register rows found:
+
+| Measure | Result |
+|---|---:|
+| Hierarchy-schema rows | 636 |
+| Source/version-schema rows with full statutory locator | 57 |
+| Component roots using the `Act` root sentinel | 35 |
+| Explicit non-root parent references resolved to a register node/path | 601 |
+| Orphan or unresolved parent references | 0 |
+| Child-path prefix exceptions | 2 |
+
+The two prefix exceptions are the s 18(1)(i) and s 18(1)(ii) child units. Their parent is the separately recorded unnumbered shared scope clause, whose descriptive path is `s 18(1) shared scope clause`; the statutory child paths correctly remain `s 18(1)(i)` and `s 18(1)(ii)`. The s 18 source note expressly validates this parent/child relationship. They are not orphan references or mis-parenting. The 35 component rows use `Act` as a root sentinel, not as an unregistered source-unit ID.
+
 ## B1 disposition synchronization
 
 The locator ledger's 355 rows previously marked `Unassessed` have had their B1 source/hierarchy disposition synchronized from the corresponding nested-register row. The nested-register disposition is preserved in the locator ledger with an explicit prefix and the verification field records the mapped source/hierarchy evidence. The other 365 locator rows retain their existing B1 dispositions. The current locator ledger therefore has **zero rows labelled Unassessed**. This is only a source-register disposition synchronization: it does not establish B2 semantic acceptance, Lean proof/test coverage, or independent legal review. A missing Lean anchor remains an explicit separate gap.
