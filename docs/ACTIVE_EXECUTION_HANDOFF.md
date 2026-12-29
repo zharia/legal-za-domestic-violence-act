@@ -2547,3 +2547,10 @@ Added `DVAActOnly/ProtectionOrder.lean` with context-sensitive s 1 semantics: an
 ### Section 4(2) child-in-care applicant regression — final unfolding correction (29 December 2026)
 
 Run [52423205294](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52423205294) passed whitespace, proof-hole scan, Lake resolution and full Lean build, then failed the executable inventory at the s 4(3)-applicant / child-in-care clerk-information regression. The remaining goals were the DVA complainant qualification and actual child identity. The regression's simp set now unfolds the complainant qualification, direct complainant qualification, complainant-person identity, primary-person identity, child constructor, physical-abuse and domestic-violence predicates, and the underlying child/primary complainant fixtures. Corrected code head: `c23e8978b1c5f0638863549e0fb909e4d23777fc`. Exact-head full CI [52425941635](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52425941635) is running; acceptance remains pending.
+
+
+## Section 4(4) representative child-application correction — 29 December 2026
+
+Source-first review found that the .personApplyingOnBehalfOfChild route accepted an arbitrary applicant without recording that the application was actually made on behalf of the child. Added `applicantActsOnBehalfOfChild` to `DVASection4ChildIndependentApplicationFacts`; the representative route now requires it. The child-personal route still requires applicant/child identity equality. A negative regression rejects the representative route when the fact is false, and a theorem plus core projection expose the condition. The s 4(4) route remains independent of s 4(3): no functionary/material-interest, written-consent, parental-consent, guardian-consent or assistance prerequisite has been introduced.
+
+Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`. Code commits: `d778587d2fc9e60e2c9e140325e199d80ba123c6`, `bfcb28f4c52be60f587f48107e37fdfecda4a0e3`. Exact-head full CI pending.
