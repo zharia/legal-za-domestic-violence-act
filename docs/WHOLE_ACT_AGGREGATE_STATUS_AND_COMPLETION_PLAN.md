@@ -320,3 +320,8 @@ The offence model now covers both original removal/disablement orders under s 5B
 ## 23. Section 5B(10)(b) statutory inquiry purpose — 29 December 2026
 
 Added the omitted requirement that an inquiry, when held, be directed to determining the complainant's ability to pay costs. The model retains the court's discretion whether to hold an inquiry and the conditional consideration of other relevant circumstances. Exact-head full CI [52589680934](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52589680934) passed. Remaining s 5B units, full A1/B2 and Stage 1 remain outstanding.
+
+
+## 24. Section 5B(1)(b) six-category particulars audit — 29 December 2026
+
+Corrected the primary particulars predicate so that the six statutory information classes are no longer merely stored as unused fields. The model now accounts for transmission status or explicit records unavailability, conditionally furnished discloser/provider/host identification information, and a required typed four-way capability assessment. Added regressions for omitted available information and missing assessment. Exact-head full CI [52590801520](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52590801520) passed. The typed host/disclosure consumer join and wider s 5B/Stage 1 acceptance remain open.
