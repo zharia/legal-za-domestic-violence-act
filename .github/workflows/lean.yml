@@ -4,16 +4,23 @@ on:
   push:
     branches: [main]
     paths:
-      - '**.lean'
+      - 'DVAActOnly/**/*.lean'
+      - 'DomesticViolenceActCore.lean'
+      - 'DVAActOnly.lean'
+      - 'Main.lean'
+      - 'scripts/check-dva-only-import-boundary.sh'
       - 'source/**'
-      - 'ontology/**'
       - 'docs/**'
       - 'lakefile.lean'
       - 'lean-toolchain'
       - '.github/workflows/lean.yml'
   pull_request:
     paths:
-      - '**.lean'
+      - 'DVAActOnly/**/*.lean'
+      - 'DomesticViolenceActCore.lean'
+      - 'DVAActOnly.lean'
+      - 'Main.lean'
+      - 'scripts/check-dva-only-import-boundary.sh'
       - 'lakefile.lean'
       - 'lean-toolchain'
       - '.github/workflows/lean.yml'
@@ -28,6 +35,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Enforce DVA-only import boundary
+        run: bash scripts/check-dva-only-import-boundary.sh
       - name: Install elan and pinned Lean toolchain
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
