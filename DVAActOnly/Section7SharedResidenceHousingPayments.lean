@@ -22,6 +22,16 @@ inductive DVASection7ProtectionOrderSource
   | section6
   deriving DecidableEq, Repr
 
+/-- Direct complainant evidence must identify the respondent named in the
+section 7(1)(c) prohibition. The child-in-care extension carries no separate
+respondent identity, so its application-level respondent remains explicit. -/
+def DVASection7_1_CComplainantRespondentIdentityLinked
+    (evidence : DVASection1ComplainantEvidence)
+    (respondentIdentity : Nat) : Prop :=
+  match evidence with
+  | .direct facts => facts.respondentIdentity = respondentIdentity
+  | .childInCare _ => True
+
 /-- Section 7(1)(c): the court's discretionary shared-residence entry
 prohibition. The prohibition is available only through a protection order
 under section 5 or 6 and only on the complainant's best-interests basis. -/
@@ -46,6 +56,8 @@ def DVASection7_1_CSharedResidenceProhibitionPermitted
       DVASection1ComplainantQualifies f.complainantEvidence ∧
       DVASection1ComplainantPersonIdentity f.complainantEvidence =
         f.complainantIdentity ∧
+      DVASection7_1_CComplainantRespondentIdentityLinked
+        f.complainantEvidence f.respondentIdentity ∧
       f.sharedByComplainantAndRespondent ∧
       f.courtSatisfiedBestInterestsOfComplainant)
 
@@ -58,6 +70,8 @@ theorem dva_s7_1_c_shared_residence_prohibition_requires_DVA_court_and_best_inte
       DVASection1ComplainantQualifies f.complainantEvidence ∧
       DVASection1ComplainantPersonIdentity f.complainantEvidence =
         f.complainantIdentity ∧
+      DVASection7_1_CComplainantRespondentIdentityLinked
+        f.complainantEvidence f.respondentIdentity ∧
       f.sharedByComplainantAndRespondent ∧
       f.courtSatisfiedBestInterestsOfComplainant :=
   h hImposed
@@ -124,10 +138,10 @@ theorem dva_s7_3_housing_payment_requires_shared_residence_prohibition_and_both_
   exact ⟨hProhibition,hProhibitionPermitted,hPaymentKinds,
     hComplainantFinances,hRespondentFinances⟩
 
-private def s7_1_cComplainantEvidence : DVASection1ComplainantEvidence :=
+private def s7_1_cComplainantEvidence (respondent : Nat) : DVASection1ComplainantEvidence :=
   .direct {
     personIdentity := 2
-    respondentIdentity := 3
+    respondentIdentity := respondent
     isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
     domesticRelationshipEvidence := {
       complainantIdentity := 2
@@ -160,7 +174,7 @@ private def s7_1_cFixture : DVASection7_1_CSharedResidenceProhibitionFacts :=
         familyCourtEstablishedInTermsOfAnActOfParliament := False
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
     complainantIdentity := 2
-    complainantEvidence := s7_1_cComplainantEvidence
+    complainantEvidence := s7_1_cComplainantEvidence 3
     respondentIdentity := 3
     sharedResidenceIdentity := 4
     sharedByComplainantAndRespondent := True
@@ -189,11 +203,27 @@ example : DVASection7_1_CSharedResidenceProhibitionPermitted s7_1_cFixture := by
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies,s7_1_cComplainantEvidence]
+    DVASection1PhysicalAbuseQualifies,s7_1_cComplainantEvidence,DVASection7_1_CComplainantRespondentIdentityLinked]
 
 example : ¬ DVASection7_1_CSharedResidenceProhibitionPermitted
     { s7_1_cFixture with complainantIdentity := 9 } := by
   simp [DVASection7_1_CSharedResidenceProhibitionPermitted,s7_1_cFixture,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7_1_cComplainantEvidence,DVASection7_1_CComplainantRespondentIdentityLinked]
+
+
+example : ¬ DVASection7_1_CSharedResidenceProhibitionPermitted
+    { s7_1_cFixture with
+      complainantEvidence := s7_1_cComplainantEvidence 99 } := by
+  simp [DVASection7_1_CSharedResidenceProhibitionPermitted,
+    DVASection7_1_CComplainantRespondentIdentityLinked,s7_1_cFixture,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -237,6 +267,12 @@ example : ¬ DVASection7_3HousingPaymentPermitted
 example : ¬ DVASection7_3HousingPaymentPermitted
     { s7_3Fixture with
       courtHadRegardToRespondentFinancialNeedsAndResources := False } := by
+  simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture]
+
+
+example : ¬ DVASection7_3HousingPaymentPermitted
+    { s7_3Fixture with
+      courtHadRegardToComplainantFinancialNeedsAndResources := False } := by
   simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture]
 
 example : DVASection7_3HousingPaymentPermitted
