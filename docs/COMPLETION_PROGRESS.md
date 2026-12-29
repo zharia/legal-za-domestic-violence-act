@@ -11407,3 +11407,8 @@ Added `DVASection4OutsideHoursApplicationLinked` to join the s 4(5) court-consid
 ### Jurisdiction and s 4(5) verification corrections
 
 The selected-basis identity extension exposed a missing jurisdiction identity in the representative capture fixture. Exact-head run [52431272795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431272795) passed the Section4Applications build but failed the capture example. Added the missing selected-basis and connecting-person identity fields in `35fd6b55c394822b5f322bf9e8d156eacb108aed`. Earlier direct/representative theorem projections and s 4(5) court-fixture unfolding were corrected at `b9e08332deddec04b4f64b0f2872cc2ee62bdf65` and `72de5ab304b55220711b04c1ba59ce0adbcad7cd`. Exact-head CI for the corrected combined head remains pending.
+
+
+### Direct s 4(7)(a)–(b) capture/submission parity — verification pending
+
+Added `DVASection4DirectClerkSubmissionCaptureLinked` to join the personal complainant's s 4(1)(b) lodgement, s 12 identity-bound jurisdiction, s 4(7)(a) repository capture and s 4(7)(b) immediate clerk submission. It requires the same application, court and clerk and exact equality of captured/submitted supporting-affidavit inventories; omission is rejected. Code commits `972e0c469676e4c7cc505cd0c9344a70eb12ecb2` and `4c4fb8dd2a525a945571728e802b31005f58fe07`. Exact-head CI pending.
