@@ -21,13 +21,13 @@ Rows in the original extraction began as **Unassessed**. Bounded primary-source 
 - Whole-provision heading rows: 35.
 - Parenthesised locator candidates in the first extraction: 589.
 - Additional manually registered source units: 40 (38 previously registered front-matter/unnumbered units, one s 1 definition parent and the s 2 unnumbered opening trigger).
-- Total current ledger rows: 664 (the original 624-row extraction plus 40 manually registered source units).
+- Total current ledger rows: 682 (the original 624-row extraction plus manually registered and subsequently reconciled source units). The earlier 664 total was stale; the 29 December 2026 audit counted 682 distinct `DVA:` candidate IDs and reconciled the component totals in `source/whole-act-nested-unit-audit-2026-12-29.md`.
 
 | Act component | Rows (component heading + labelled and manually added unnumbered units) |
 |---|---:|
-| Preamble and front matter | 18 |
-| 1. Definitions | 129 |
-| 2. Duty to assist and inform complainant of rights | 5 |
+| Preamble and front matter | 19 |
+| 1. Definitions | 148 |
+| 2. Duty to assist and inform complainant of rights | 4 |
 | 2A. Obligations of functionaries relating to domestic violence | 15 |
 | 2B. Obligation to report domestic violence and to provide information | 10 |
 | 3. Arrest by peace officer without warrant and assistance to complainant | 10 |
@@ -836,3 +836,8 @@ The current canonical hierarchy is `DVA:s-1:L101:1` → `DVA:s1-def:L103:capture
 | `DVA:s1-def:L563:third-party-actor` | definition parent | 563–576 | “third party actor” means any person— (a) outsider status; (b) respondent conspiracy/procurement/use; and (c) commission or aiding routes | **Validated: three cumulative limbs with nested alternatives** | `ThirdPartyActorDefinitionAssessment; RespondentThirdPartyAttributionLinked` | Inserted by Act 14/2021 s 2, GG 45824 printed p. 18. Paragraphs (a)/(b)/(c) cumulative; (b) contains three alternatives; (c)(i)/(ii) are alternatives. See `source/b1-primary-source-reconciliation-section-1-third-party-actor-2026-12-25.md`. |
 
 | `DVA:s1-def:L580:weapon` | definition parent | 580–587 | “weapon” means— | **Validated: two sibling alternative paragraph routes (a)/(b)** | `WeaponDefinitionEvidence; IsDvaWeapon` | Act 14/2021 s 2, GG 45824 printed p. 18. Paragraph (a) incorporates six Firearms Control Act s 1 classes; paragraph (b) excludes paragraph (a) objects and requires likelihood of grievous bodily harm OR a dangerous wound if used to commit an assault. The FCA classification remains an external evidence input. See `source/b1-primary-source-reconciliation-section-1-weapon-2026-12-25.md`. |
+
+
+## 29 December 2026 — live row-count correction
+
+The live table contains 682 distinct `DVA:` locator IDs. The previous structural total of 664 was stale by 18 rows. Component totals are corrected above. This count remains a locator-ledger count only: it is not an exhaustive statutory-unit denominator because the initial extraction is based on a secondary comparison transcription, nested hierarchy is not reconstructed globally, and unnumbered units/source versions require reconciliation. See `source/whole-act-nested-unit-audit-2026-12-29.md`. B1 remains open.
