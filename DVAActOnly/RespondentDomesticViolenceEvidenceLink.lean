@@ -73,13 +73,6 @@ theorem dva_s1_respondent_typed_link_requires_DVA_complainant_definition
         f.respondentFacts.complainantIdentity :=
   ⟨h.1.2.1,h.1.2.2.1⟩
 
-theorem dva_s1_respondent_typed_link_binds_order_complainant_identity
-    (f : DVASection1RespondentDomesticViolenceEvidenceLinkFacts)
-    (h : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies f) :
-    DVASection1ComplainantPersonIdentity f.complainantEvidence =
-      DVASection1ComplainantPersonIdentity f.complainantEvidence :=
-  rfl
-
 theorem dva_s1_respondent_typed_link_requires_typed_domestic_violence
     (f : DVASection1RespondentDomesticViolenceEvidenceLinkFacts)
     (h : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies f) :
