@@ -54,3 +54,8 @@ Added an explicit equality between the s 4(7)(b) submission's supporting-affidav
 ## Direct-route capture/submission parity
 
 Added `DVASection4DirectClerkSubmissionCaptureLinked` in `DVAActOnly/Section4CaptureLifecycle.lean`. It joins the existing direct s 4(1)(b) submission record to the same s 4(7)(a) capture lifecycle and identity-bound s 12 connection, requiring the same application, court and clerk and exact equality between the submitted supporting-affidavit inventory and the captured supporting-affidavit inventory. Positive and missing-affidavit negative regressions are included. Implementation commit: `972e0c469676e4c7cc505cd0c9344a70eb12ecb2`; the jurisdiction identity definitions were then moved before the s 4(5) consumer in `4c4fb8dd2a525a945571728e802b31005f58fe07`. Exact-head CI pending.
+
+
+## Exact-head acceptance
+
+Full CI [52431880757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431880757) passed at code head `8c27c702148b9fceb49741a0110a3f56c62a6424`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The direct and representative s 4(1)(b) routes now carry identity-bound s 12 jurisdiction into s 4(7)(a) capture and s 4(7)(b) clerk submission. Both require the same application, court and clerk and exact captured/submitted supporting-affidavit inventory equality. The s 4(5) consideration route is joined to the same direct s 4(1)(b) application, court and DVA complainant. **Accepted at this exact head.**
