@@ -530,9 +530,18 @@ private def s6EvidenceDomesticViolenceFacts : DVASection1DomesticViolenceFacts :
         complainantWasCompelledOrForced := True
         complainantHasLawfulRightToDoAct := True } }
 
+private def s6EvidenceComplainantEvidence : DVASection1ComplainantEvidence :=
+  .direct {
+    personIdentity := 20
+    respondentIdentity := 10
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence := s6EvidenceRelationshipEvidence
+    domesticViolenceFacts := s6EvidenceDomesticViolenceFacts }
+
 private def s6EvidenceRespondentLink :
     DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
   { respondentFacts := s6EvidenceRespondentFacts
+    complainantEvidence := s6EvidenceComplainantEvidence
     domesticViolenceFacts := s6EvidenceDomesticViolenceFacts }
 
 private theorem s6EvidenceDomesticViolenceQualifies :
@@ -577,6 +586,12 @@ example : DVASection6HearingEvidenceRecordLinked
     s6EvidenceRespondentLink,s6EvidenceRespondentFacts,
     s6EvidenceRelationshipEvidence,s6EvidenceDomesticViolenceFacts,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
@@ -597,6 +612,12 @@ example : ¬ DVASection6HearingEvidenceRecordLinked
     s6EvidenceRespondentLink,s6EvidenceRespondentFacts,
     s6EvidenceRelationshipEvidence,s6EvidenceDomesticViolenceFacts,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
@@ -617,6 +638,12 @@ example : ¬ DVASection6HearingEvidenceRecordLinked
     s6EvidenceRespondentLink,s6EvidenceRespondentFacts,
     s6EvidenceRelationshipEvidence,s6EvidenceDomesticViolenceFacts,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
@@ -640,6 +667,12 @@ example : ¬ DVASection6HearingEvidenceRecordLinked
     s6EvidenceRespondentLink,s6EvidenceRespondentFacts,
     s6EvidenceRelationshipEvidence,s6EvidenceDomesticViolenceFacts,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
@@ -661,6 +694,12 @@ example : ¬ DVASection6HearingEvidenceRecordLinked
     s6EvidenceRespondentLink,s6EvidenceRespondentFacts,
     s6EvidenceRelationshipEvidence,s6EvidenceDomesticViolenceFacts,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
