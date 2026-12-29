@@ -237,4 +237,4 @@ The official-copy/corrigendum check was repeated against the Justice and OCJ Gaz
 
 The current working transcription was rechecked for the five textual differences in the table above. It preserves “stalking” in harassment, “education psychological services”, singular “electronic communication”, “irrespective of whether”, and “a directive”. The corresponding harassment and residence semantic anchors remain present in Lean. This confirms the existing bounded dispositions; it does not resolve the request for formal official clarification or certify the entire Act text.
 
-See `source/act14-section-1-official-copy-corrigendum-check.md`. U-053 remains open; A1 remains open.
+See `source/act14-section-1-official-copy-corrigendum-check.md`. U-053 is closed for DVA formalisation because the enacted Gazette text controls and the secondary consolidation is excluded. A1 remains open for its other bounded source-coverage/discrepancy items.
