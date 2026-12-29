@@ -496,4 +496,40 @@ example : ¬ DVASection13ServiceCompliant
     DVASection1PeaceOfficerQualifies]
 
 
+example : ¬ DVASection13ServiceCompliant
+    { serviceActorFacts := {
+        route := .sheriff
+        actorIdentity := 43
+        clerkFacts := none
+        sheriffFacts := some {
+          personIdentity := 99
+          appointedUnderSheriffsActSection2 := True
+          actingSheriffAppointedUnderSection5 := False }
+        peaceOfficerFacts := none }
+      personAffectedIdentity := 44
+      documentIdentity := 45
+      serviceLocation := .residence
+      serviceEffectedImmediately := True
+      serviceInPrescribedManner := True } := by
+  simp [DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
+    DVASection1SheriffQualifies]
+
+example : ¬ DVASection13ServiceCompliant
+    { serviceActorFacts := {
+        route := .peaceOfficer
+        actorIdentity := 46
+        clerkFacts := none
+        sheriffFacts := none
+        peaceOfficerFacts := some {
+          personIdentity := 99
+          qualifiesAsPeaceOfficerUnderReferencedSection1 := True } }
+      personAffectedIdentity := 47
+      documentIdentity := 48
+      serviceLocation := .residence
+      serviceEffectedImmediately := True
+      serviceInPrescribedManner := True } := by
+  simp [DVASection13ServiceCompliant,DVASection13ServiceActorQualifies,
+    DVASection1PeaceOfficerQualifies]
+
+
 end DomesticViolenceAct
