@@ -178,6 +178,8 @@ structure DVASection6FinalProtectionOrderFacts where
   hearingCompleted : Prop
   courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred : Prop
   finalProtectionOrderIssued : Prop
+  /-- Sections 6(1), 6(1A) and 6(4) require the prescribed order form. -/
+  finalProtectionOrderInPrescribedForm : Prop
 
 def DVASection6FinalProtectionOrderDutyApplies
     (f : DVASection6FinalProtectionOrderFacts) : Prop :=
@@ -205,7 +207,7 @@ def DVASection6FinalProtectionOrderDutyApplies
 def DVASection6FinalProtectionOrderCompliant
     (f : DVASection6FinalProtectionOrderFacts) : Prop :=
   DVASection6FinalProtectionOrderDutyApplies f →
-    f.finalProtectionOrderIssued
+    f.finalProtectionOrderIssued ∧ f.finalProtectionOrderInPrescribedForm
 
 theorem dva_s6_final_order_binds_defined_complainant_and_application
     (f : DVASection6FinalProtectionOrderFacts)
@@ -255,7 +257,23 @@ theorem dva_s6_compliance_issues_final_order_when_duty_applies
     (hDuty : DVASection6FinalProtectionOrderDutyApplies f)
     (hCompliant : DVASection6FinalProtectionOrderCompliant f) :
     f.finalProtectionOrderIssued :=
+  (hCompliant hDuty).1
+
+theorem dva_s6_compliance_requires_prescribed_form
+    (f : DVASection6FinalProtectionOrderFacts)
+    (hDuty : DVASection6FinalProtectionOrderDutyApplies f)
+    (hCompliant : DVASection6FinalProtectionOrderCompliant f) :
+    f.finalProtectionOrderIssued ∧ f.finalProtectionOrderInPrescribedForm :=
   hCompliant hDuty
+
+theorem dva_s6_compliance_rejects_order_outside_prescribed_form
+    (f : DVASection6FinalProtectionOrderFacts)
+    (hDuty : DVASection6FinalProtectionOrderDutyApplies f)
+    (hNotPrescribedForm : ¬ f.finalProtectionOrderInPrescribedForm) :
+    ¬ DVASection6FinalProtectionOrderCompliant f := by
+  intro hCompliant
+  exact hNotPrescribedForm
+    (dva_s6_compliance_requires_prescribed_form f hDuty hCompliant).2
 
 inductive DVASection6Section5_3NoShowRoute
   | respondentAppearsComplainantAbsent
