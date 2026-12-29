@@ -12045,3 +12045,8 @@ Visually inspected the official Act 14/2021 Gazette page images for printed pp. 
 ### Section 11 attendance/publication regressions — 30 December 2026
 
 Added separate negative coverage for non-qualifying court permission to admit an otherwise unlisted attendee; direct identity-revealing publication; each of the three statutory bona fide law-report safeguards (no party names, no party identity disclosure, no witness identity disclosure); and court non-publication directions without interests-of-justice satisfaction or relating to non-DVA proceedings. Code commit `fd0c0f98295b8fdc98958808730520ea42ada57a`; exact-head full CI [52632484011](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52632484011) passed all gates, including executable inventory. The s 11 attendance/publication exception tranche is accepted as bounded regression coverage; AR-066/AR-067 remain open pending full nested-unit semantic/source/version/reverse-traceability review.
+
+
+### Section 11(2) Gazette image verification — 30 December 2026
+
+The official Act 14/2021 Gazette image for printed p. 52 (PDF page index 25) was visually checked against the section 11(2) exact collation. It confirms the amended paragraph (a) identity-publication prohibition and paragraph (b) interests-of-justice direction, omission of “further”, and bona fide law-report proviso. The source note now records the fresh image check and removes the excluded proclamation from its authority list. Effective interval remains unresolved under the permitted-source boundary.
