@@ -100,3 +100,18 @@ Exact-head CI:
 - [Run 52540246529](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52540246529) — at `ed8ad85`; full Lean build passed, executable model inventory was still running at the time of this update.
 
 Neither run is accepted until the full workflow completes successfully. The project remains incomplete; this tranche closes no statutory stage.
+
+
+### Follow-up from the capture lifecycle runs
+
+The two runs recorded above completed unsuccessfully:
+
+- [52540232437](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52540232437), at `cfa3ad3`, still left the section 5 primary complainant identity projection and the section 6 direct complainant predicate/identity projection opaque to `simp`.
+- [52540246529](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52540246529), at `ed8ad85`, reported the same two proof goals. This confirms the prior section 6 unfolding alone was insufficient.
+
+The follow-up correction explicitly unfolds `DVASection1ComplainantPersonIdentity` in the three section 5 capture examples and ten section 6 capture examples:
+
+- `d06d82ba5e469918df399ce763b79e8bad018d3e` — section 5 identity projection.
+- `c0b0dfb26e240a0804cfb7c36f87d82664884a4b` — section 6 identity projection.
+
+[Exact-head CI run 52540462783](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52540462783) was queued for the first follow-up commit when this note was written. It must be inspected, as must the later run for `c0b0dfb`. The correction is not accepted before the latest exact-head run passes all gates.
