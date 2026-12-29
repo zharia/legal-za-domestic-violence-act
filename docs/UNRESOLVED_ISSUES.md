@@ -2179,3 +2179,8 @@ The s 5B(7) model now requires equality among the information furnished to court
 ## s 5C(2) direct respondent-evidence link — bounded increment accepted; wider audit open
 
 The s 5C(2) same-party duty now requires both direct complainant evidence records to identify the respondent named by their respective applications. Negative regressions isolate each mismatch while retaining outer same-party identities. Child-in-care evidence remains admissible without adding a respondent condition that its evidence type does not carry. Code head e8a4d9c4e773b17df4190ac67b5b2dc5379a871d; exact-head CI [52606257755](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52606257755) passed all gates including executable inventory. Full AR-040 source/version/semantic audit, remaining s 5C(1)/(3) review, U-028 and Stage 1 remain open.
+
+
+## s 6 final-order conditions — bounded increment accepted; wider audit open
+
+The final-order model now requires prescribed form for s 6(1), s 6(1A) and s 6(4); s 6(1A) requires the hearing to occur; and further evidence under s 6(1A)(b)/s 6(2)(b) is conditional on adduction. If adduced, it must be directed, considered and included in the proceedings record. A no-further-evidence regression ensures the model does not require evidence in every hearing. The s 6(1) route remains exempt from the further-evidence lifecycle. Exact-head CI [52608806774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52608806774) passed at e551e7f4f569110e3cb8513748c83eee430c7d90, including executable inventory. Full AR-042–AR-044 source/version/semantic audit and remaining Stage 1 work remain open.
