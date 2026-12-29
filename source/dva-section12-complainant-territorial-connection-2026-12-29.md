@@ -2,7 +2,7 @@
 
 **Date:** 29 December 2026  
 **Scope:** DVA Act 116/1998 s 1(1) definition of “complainant”; s 12(1)(a) as substituted by Act 14/2021 s 18; permitted DVA source corpus only.  
-**Status:** implemented; exact-head CI pending.
+**Status:** accepted — exact-head full CI [52548170329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548170329) passed at code head `7fb8e186975aff7360906b8a77387008627a131d`, including DVA-only import boundary, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Source proposition
 
