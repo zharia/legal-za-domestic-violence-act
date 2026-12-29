@@ -236,7 +236,7 @@ theorem dva_s5b_notification_compliance_requires_typed_electronic_communication
     (f : DVASection5BRespondentNotificationFacts)
     (h : DVASection5BRespondentNotificationDutySatisfied f) :
     DVASection5BRespondentNotificationElectronicCommunicationQualifies f :=
-  h.2.2.2.2.2.2.1
+  h.2.2.2.2.2.2.2.1
 
 example : DVASection5BMateriallyFalseAffidavitOffence
     { affidavitSource := .providerApplicationUnderSection5B3b
@@ -300,7 +300,7 @@ theorem dva_s5b_notification_duty_requires_same_information_and_notification_pro
     (h : DVASection5BRespondentNotificationDutySatisfied f) :
     f.informationProviderIdentity =
       f.notificationProviderFacts.providerIdentity :=
-  h.2.2.2.2.2.2.2.2
+  h.2.2.2.2.2.2.2.2.1
 
 def dvaSection5BProviderOffenceRoutes : List String :=
   ["s5B(11)(a): response failure",
@@ -361,6 +361,8 @@ example :
 example :
     DVASection5BRespondentNotificationFailure
       { informationFurnishedToCourt := True
+        informationFurnishedIdentity := 500
+        informationProvidedIdentity := 500
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := some 149
         respondentIdentity := 20
@@ -419,6 +421,8 @@ example :
 example :
     DVASection5BRespondentNotificationDutySatisfied
       { informationFurnishedToCourt := True
+        informationFurnishedIdentity := 500
+        informationProvidedIdentity := 500
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := some 148
         respondentIdentity := 20
@@ -444,6 +448,8 @@ example :
 example :
     ¬ DVASection5BRespondentNotificationDutySatisfied
       { informationFurnishedToCourt := True
+        informationFurnishedIdentity := 500
+        informationProvidedIdentity := 500
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := some 148
         respondentIdentity := 20
@@ -462,6 +468,8 @@ example :
 example :
     ¬ DVASection5BRespondentNotificationDutySatisfied
       { informationFurnishedToCourt := True
+        informationFurnishedIdentity := 500
+        informationProvidedIdentity := 500
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := some 148
         respondentIdentity := 20
@@ -486,6 +494,8 @@ example :
 example :
     ¬ DVASection5BRespondentNotificationDutySatisfied
       { informationFurnishedToCourt := True
+        informationFurnishedIdentity := 500
+        informationProvidedIdentity := 500
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := some 148
         respondentIdentity := 20
