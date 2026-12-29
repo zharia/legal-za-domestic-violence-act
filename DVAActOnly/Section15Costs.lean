@@ -1,5 +1,10 @@
 namespace DomesticViolenceAct
 
+inductive DVASection15TextVersion
+  | originalAct116
+  | substitutedByAct14Of2021
+  deriving DecidableEq, Repr
+
 /-!
 # DVA section 15: orders as to costs of service and directions
 
@@ -10,7 +15,7 @@ it is not silently redirected to s 5B(6)(a).
 -/
 
 structure DVASection15DiscretionaryCostsFacts where
-  costsOrderDateYYYYMMDD : Nat
+  textVersion : DVASection15TextVersion
   partyIdentity : Nat
   courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant : Prop
   courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably : Prop
@@ -23,7 +28,7 @@ def DVASection15DiscretionaryCostsOrderQualifies
     (f : DVASection15DiscretionaryCostsFacts) : Prop :=
   f.courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably ∧
   f.courtOrdersCostsAgainstParty ∧
-  (f.costsOrderDateYYYYMMDD < 20230414 ∨
+  (f.textVersion = .originalAct116 ∨
     f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant)
 
 theorem dva_s15_1_discretionary_costs_requires_stated_conduct_satisfaction
@@ -35,10 +40,10 @@ theorem dva_s15_1_discretionary_costs_requires_stated_conduct_satisfaction
 theorem dva_s15_1_current_version_requires_regard_to_relevant_party_conduct
     (f : DVASection15DiscretionaryCostsFacts)
     (h : DVASection15DiscretionaryCostsOrderQualifies f)
-    (hCurrent : f.costsOrderDateYYYYMMDD ≥ 20230414) :
+    (hCurrent : f.textVersion = .substitutedByAct14Of2021) :
     f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := by
   rcases h.2.2 with hOriginal | hCurrentRegard
-  · exact False.elim ((Nat.not_lt_of_ge hCurrent) hOriginal)
+  · cases hCurrent
   · exact hCurrentRegard
 
 inductive DVASection15MandatoryCostCategory
@@ -59,7 +64,7 @@ theorem dva_s15_2_has_four_enumerated_cost_categories :
     dvaSection15MandatoryCostCategories.length = 4 := by decide
 
 structure DVASection15MandatoryCostsFacts where
-  costsOrderDateYYYYMMDD : Nat
+  textVersion : DVASection15TextVersion
   finalProtectionOrderIssuedUnderSection6 : Prop
   respondentIdentity : Nat
   costOrderAgainstRespondentIdentity : Nat
@@ -72,7 +77,7 @@ s 6, covering each of the four enumerated statutory cost categories. This
 duty is independent of the discretionary s 15(1) conduct finding. -/
 def DVASection15MandatoryCostsOrderQualifies
     (f : DVASection15MandatoryCostsFacts) : Prop :=
-  (f.costsOrderDateYYYYMMDD ≥ 20230414 ∧
+  (f.textVersion = .substitutedByAct14Of2021 ∧
     f.finalProtectionOrderIssuedUnderSection6) →
   (f.costOrderMade ∧
     f.costOrderAgainstRespondentIdentity = f.respondentIdentity ∧
@@ -82,7 +87,7 @@ def DVASection15MandatoryCostsOrderQualifies
 theorem dva_s15_2_mandatory_costs_requires_final_protection_order_trigger
     (f : DVASection15MandatoryCostsFacts)
     (h : DVASection15MandatoryCostsOrderQualifies f)
-    (hCurrent : f.costsOrderDateYYYYMMDD ≥ 20230414)
+    (hCurrent : f.textVersion = .substitutedByAct14Of2021)
     (hFinal : f.finalProtectionOrderIssuedUnderSection6) :
     f.costOrderMade ∧
       f.costOrderAgainstRespondentIdentity = f.respondentIdentity ∧
@@ -93,7 +98,7 @@ theorem dva_s15_2_mandatory_costs_requires_final_protection_order_trigger
 theorem dva_s15_2_mandatory_costs_are_against_respondent
     (f : DVASection15MandatoryCostsFacts)
     (h : DVASection15MandatoryCostsOrderQualifies f)
-    (hCurrent : f.costsOrderDateYYYYMMDD ≥ 20230414)
+    (hCurrent : f.textVersion = .substitutedByAct14Of2021)
     (hFinal : f.finalProtectionOrderIssuedUnderSection6) :
     f.costOrderAgainstRespondentIdentity = f.respondentIdentity :=
   (h ⟨hCurrent,hFinal⟩).2.1
@@ -101,14 +106,14 @@ theorem dva_s15_2_mandatory_costs_are_against_respondent
 theorem dva_s15_2_mandatory_costs_include_all_four_enumerated_categories
     (f : DVASection15MandatoryCostsFacts)
     (h : DVASection15MandatoryCostsOrderQualifies f)
-    (hCurrent : f.costsOrderDateYYYYMMDD ≥ 20230414)
+    (hCurrent : f.textVersion = .substitutedByAct14Of2021)
     (hFinal : f.finalProtectionOrderIssuedUnderSection6) :
     ∀ category, category ∈ dvaSection15MandatoryCostCategories →
       category ∈ f.costCategories :=
   (h ⟨hCurrent,hFinal⟩).2.2
 
 example : DVASection15DiscretionaryCostsOrderQualifies
-    { costsOrderDateYYYYMMDD := 20230413
+    { textVersion := .originalAct116
       partyIdentity := 10
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := False
       courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := True
@@ -116,7 +121,7 @@ example : DVASection15DiscretionaryCostsOrderQualifies
   simp [DVASection15DiscretionaryCostsOrderQualifies]
 
 example : DVASection15DiscretionaryCostsOrderQualifies
-    { costsOrderDateYYYYMMDD := 20230414
+    { textVersion := .substitutedByAct14Of2021
       partyIdentity := 10
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := True
       courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := True
@@ -124,7 +129,7 @@ example : DVASection15DiscretionaryCostsOrderQualifies
   simp [DVASection15DiscretionaryCostsOrderQualifies]
 
 example : ¬ DVASection15DiscretionaryCostsOrderQualifies
-    { costsOrderDateYYYYMMDD := 20230414
+    { textVersion := .substitutedByAct14Of2021
       partyIdentity := 10
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := False
       courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := True
@@ -132,7 +137,7 @@ example : ¬ DVASection15DiscretionaryCostsOrderQualifies
   simp [DVASection15DiscretionaryCostsOrderQualifies]
 
 example : DVASection15MandatoryCostsOrderQualifies
-    { costsOrderDateYYYYMMDD := 20230414
+    { textVersion := .substitutedByAct14Of2021
       finalProtectionOrderIssuedUnderSection6 := True
       respondentIdentity := 20
       costOrderAgainstRespondentIdentity := 20
@@ -142,7 +147,7 @@ example : DVASection15MandatoryCostsOrderQualifies
     dvaSection15MandatoryCostCategories]
 
 example : ¬ DVASection15MandatoryCostsOrderQualifies
-    { costsOrderDateYYYYMMDD := 20230414
+    { textVersion := .substitutedByAct14Of2021
       finalProtectionOrderIssuedUnderSection6 := True
       respondentIdentity := 20
       costOrderAgainstRespondentIdentity := 20
@@ -151,7 +156,7 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
   simp [DVASection15MandatoryCostsOrderQualifies]
 
 example : ¬ DVASection15MandatoryCostsOrderQualifies
-    { costsOrderDateYYYYMMDD := 20230414
+    { textVersion := .substitutedByAct14Of2021
       finalProtectionOrderIssuedUnderSection6 := True
       respondentIdentity := 20
       costOrderAgainstRespondentIdentity := 21
@@ -161,7 +166,7 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
     dvaSection15MandatoryCostCategories]
 
 example : ¬ DVASection15MandatoryCostsOrderQualifies
-    { costsOrderDateYYYYMMDD := 20230414
+    { textVersion := .substitutedByAct14Of2021
       finalProtectionOrderIssuedUnderSection6 := True
       respondentIdentity := 20
       costOrderAgainstRespondentIdentity := 20
@@ -174,7 +179,7 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
     dvaSection15MandatoryCostCategories]
 
 example : DVASection15MandatoryCostsOrderQualifies
-    { costsOrderDateYYYYMMDD := 20230413
+    { textVersion := .originalAct116
       finalProtectionOrderIssuedUnderSection6 := True
       respondentIdentity := 20
       costOrderAgainstRespondentIdentity := 20
