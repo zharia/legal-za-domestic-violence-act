@@ -422,3 +422,8 @@ The lifecycle identity wrapper now requires an expiry-report identity packet if 
 ## AR-035 / AR-037 — bounded Section 5B corrections (29 December 2026)
 
 AR-035 now constrains the s 5B(8) register, provider-change and court-availability duties to the expressly named Director-General: Communications and Digital Technologies, distinct from the s 1 unqualified Director-General. AR-037 now includes the omitted s 5B(10)(d) discretionary State-cost refund direction. An exercised direction requires the prior State-payment order, actual State payment, same court and identified refunding party; the court is not compelled to issue a refund direction. Combined exact-head full CI [52587523008](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52587523008) passed at `40fe315c51bd4e4016c1ffca57063a9376ef846b`. Complete s 5B semantic/source-version and reverse-traceability acceptance remains open.
+
+
+## AR-038 — s 5B(11)(b) affidavit-source correction — 29 December 2026
+
+The false-affidavit offence model was previously mislabelled and scoped to s 5B(2). It now enumerates the four affidavit sources expressly named by s 5B(11)(b): s 5B(1)(b), s 5B(3)(b), s 5B(6)(b) and s 5B(6)(c). Material falsity remains a separate element. The s 17(3) actor/penalty consumer fixture now uses the typed source. Four positive source examples and a negative non-material-falsity example passed exact-head full CI [52588319476](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52588319476). Other s 5B nested units and full source/version/reverse-traceability acceptance remain open.

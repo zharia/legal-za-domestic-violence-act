@@ -408,3 +408,8 @@ The s 5B(8) source expressly names Director-General: Communications and Digital 
 ## 45. Section 5B(8) actor and 5B(10)(d) refund-power correction — 29 December 2026
 
 The s 5B(8) register functions are constrained to the expressly named Director-General: Communications and Digital Technologies, not the s 1 unqualified Director-General: Justice and Constitutional Development. The s 5B(10)(d) discretionary refund direction, previously absent from the active costs module, now requires a prior State-payment order; if exercised, actual State payment, same-court identity and an identified refunding party. The no-direction branch remains lawful. Exact-head full CI [52587523008](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52587523008) passed at `40fe315c51bd4e4016c1ffca57063a9376ef846b`. The full s 5B nested-unit review, source/version proofing and Stage 1 acceptance remain open.
+
+
+## 46. Section 5B(11)(b) affidavit-source correction — 29 December 2026
+
+The previous active false-affidavit predicate incorrectly referred to s 5B(2). The enacted s 5B(11)(b) enumerates four affidavit sources: s 5B(1)(b), s 5B(3)(b), s 5B(6)(b) and s 5B(6)(c). The model now uses a typed four-case source enumeration and separately requires a materially false statement. The s 17(3) offence composition fixture has been migrated to the typed source. Exact-head full CI [52588319476](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52588319476) passed at `c40fe1ab4c0edf52f5af13e3a72f1ede336d7854`. This is a bounded semantic correction; complete s 5B semantic/source-version review and Stage 1 remain open.

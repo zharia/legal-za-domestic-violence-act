@@ -11744,3 +11744,8 @@ Found and corrected an actor-identity omission: the s 5B(8) register duties belo
 ## 29 December 2026 — Section 5B actor and refund-direction corrections
 
 The active s 5B(8) register model now constrains the relevant duties to Director-General: Communications and Digital Technologies, distinct from the s 1 unqualified Director-General. The previously omitted s 5B(10)(d) discretionary State-cost refund power is now represented with its prior State-payment order and conditional same-court, actual-payment and identified-party requirements. The first two exact-head CI runs exposed incomplete fixtures and a stale projection; both defects were repaired. Combined exact-head full CI [52587523008](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52587523008) passed. This is not full s 5B or Stage 1 acceptance.
+
+
+## 29 December 2026 — s 5B(11)(b) offence-source correction
+
+Corrected the false-affidavit offence source: the statute names affidavits under s 5B(1)(b), s 5B(3)(b), s 5B(6)(b) and s 5B(6)(c), not s 5B(2). The model now has a typed four-source enumeration and material-falsity condition, with corresponding s 17(3) fixture update. Exact-head full CI [52588319476](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52588319476) passed. The wider s 5B and whole-Act work remains open.
