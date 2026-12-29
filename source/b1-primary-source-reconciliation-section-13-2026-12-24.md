@@ -79,3 +79,13 @@ These are candidate semantic consumers. Their presence does not prove full cover
 - Act 14 of 2021, GG 45824, s 19, printed p. 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 
 - Existing source/version records: `section-13-exact-gazette-collation.md`; `sections-10-to-14-retained-text-collation.md`.
+
+
+## 7. Latest B2 implementation correspondence — bounded section 13 semantic increments (29 December 2026)
+
+The active module map above is now current for the latest s 13 implementation:
+
+- s 13(1): `DVASection13SharedResidenceEndToEndCompliant` composes immediate service and the shared-residence personal hand-service rule over the same actor, document, affected recipient and DVA-defined residence; `DVASection13AlternativeServiceExecutionCompliant` binds actual execution to the court order, document, affected person, recipient and specified alternative form/manner, and rejects alternative execution without an order.
+- s 13(2): `DVASection13FeeBeneficiaryDefinitionLinkedCompliant` binds fee assistance to the actual service document and beneficiary identity, with the respondent-definition link required only when the statutory respondent trigger is met.
+
+Exact-head full CI [52552899600](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52552899600) accepted the refined Section 13 increment; later full inventory [52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989) compiled and executed these modules again. These are bounded semantic increments, not closure of AR-069/070. The source-unit/version audit, full row-level B2 review, complete per-unit test coverage, reverse traceability and independent legal review remain open.

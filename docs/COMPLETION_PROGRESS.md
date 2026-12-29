@@ -11697,3 +11697,8 @@ Corrected `source/section-13-exact-gazette-collation.md`: the substituted s 13(1
 ## 29 December 2026 — section 13 source-boundary correction verified
 
 The corrected section 13 collation and nested-unit audit passed exact-head full CI [52565087248](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52565087248) at `568669ae5f1980ec7e9995f03c41930dc9c95939`. All gates passed, including the executable model inventory. This accepts the source-boundary correction only; it does not close the section 13 semantic or whole-Act audit gates.
+
+
+## 29 December 2026 — B2 section 13 module map synchronisation
+
+Updated the AR-069/AR-070 B2 crosswalks and section 13 B1 reconciliation to include the current `Section13SharedResidenceEndToEnd`, `Section13AlternativeServiceExecution` and `Section13FeeBeneficiaryDefinitionLink` modules. The documentation now records the precise joins and the exact-head CI evidence [52552899600](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52552899600) and [52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989). AR-069/070 remain open for complete nested-unit/version review, full B2 acceptance, per-unit coverage and bidirectional traceability.
