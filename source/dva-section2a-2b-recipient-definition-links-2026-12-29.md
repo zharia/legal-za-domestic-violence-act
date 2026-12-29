@@ -2,7 +2,7 @@
 
 **Date:** 29 December 2026  
 **Permitted source:** DVA ss 2A(2)(a)(ii), 2B(1), 2B(2)(c), and s 1 definitions of “social worker” and “member of the South African Police Service”; Act 14 of 2021 s 4 inserted ss 2A and 2B.  
-**Status:** implementation committed; exact-head full CI pending.
+**Status:** bounded recipient-definition increment accepted at exact-head full CI [52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989), including full Lean build and executable model inventory. This does not close all s 2A/2B nested units or Stage 1.
 
 ## Statutory recipient distinctions
 
@@ -30,3 +30,8 @@ The module is imported by `DomesticViolenceActCore.lean`. Core projections expos
 - s 2B: reject a purported SAPS member whose DVA qualification input is false.
 
 The identity token is a formal correlation input, not authentication. External professional registration and SAPS membership remain opaque evidence inputs. Prescribed form, manner and external recipient designation rules are not imported. No directive or regulation content is reconstructed.
+
+
+## Verification update — recipient-definition link accepted
+
+The active recipient-definition module and core projections passed exact-head full CI [52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989) at code head `cfa406f7ceb2205de435bfd46cf2f384bc5235a2`. The DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory all passed. The bounded s 2A(2)(a)(ii), s 2B(1) initial-recipient and s 2B(2)(c) prescribed-submission recipient links are accepted. The rest of s 2A/2B semantic/source coverage and reverse traceability remain open.

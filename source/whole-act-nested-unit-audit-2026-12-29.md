@@ -332,7 +332,7 @@ The active s 22 commencement model now represents the fixed date as `Option Nat`
 
 The active DVA-only build now has a recipient-definition link for s 2A(2)(a)(ii), s 2B(1) and s 2B(2)(c) in `DVAActOnly/Section2BRecipientDefinitionLink.lean`, imported by `DomesticViolenceActCore.lean`. The model preserves the exact statutory distinction between an initial report to the SAPS institution under s 2B(1) and a prescribed submission to an individual SAPS member under s 2B(2)(c); the s 2A route also requires an individual social worker or SAPS member. Report/procedure identities are bound and the two s 2B recipients are not forced to be the same person. Positive and negative qualification regressions are included. Source: `source/dva-section2a-2b-recipient-definition-links-2026-12-29.md`.
 
-**Acceptance status:** pending exact-head full CI. The legacy recipient link is not counted as DVA-only acceptance.
+**Acceptance status:** the bounded DVA-only recipient-definition increment passed exact-head full CI [52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989), including executable model inventory. The legacy recipient link is not counted as DVA-only acceptance. The s 2A(2)(a)(ii), s 2B(1) initial-recipient and s 2B(2)(c) prescribed-submission links are accepted at the bounded consumer level; complete nested-unit/source-version review and reverse traceability remain open.
 
 
 ## 31. Stage 1 continuation — section 22 commencement gateway semantic acceptance (29 December 2026)
@@ -352,3 +352,10 @@ The section 13(1) exact Gazette collation no longer assigns 14 April 2023 as an 
 ## 33. Verification update — section 13 commencement source-boundary correction accepted (29 December 2026)
 
 The corrected section 13 exact-Gazette collation, nested-unit audit and completion ledger passed exact-head full CI [52565087248](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52565087248) at `568669ae5f1980ec7e9995f03c41930dc9c95939`. The DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory all passed. The correction is accepted as a source-boundary/commencement-record correction only; it does not close section 13 B2 semantic coverage, A1 source currency, reverse traceability or Stage 1.
+
+
+## 34. Stage 1 continuation — DVA-only recipient-definition links for ss 2A and 2B accepted (29 December 2026)
+
+The active `DVAActOnly.Section2BRecipientDefinitionLink` module supplies recipient-definition links for s 2A(2)(a)(ii), s 2B(1) and s 2B(2)(c). It distinguishes an individual social-worker/SAPS-member recipient under s 2A(2)(a)(ii), the social-worker/SAPS-institution alternatives for the initial s 2B(1) report, and the individual social-worker/SAPS-member recipient for the later s 2B(2)(c) submission. The initial and later recipients are not forced to be the same person, and no member requirement is invented for the institutional initial-report route.
+
+Exact-head full CI [52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989) passed at `cfa406f7ceb2205de435bfd46cf2f384bc5235a2`, including the DVA-only boundary, proof-hole scan, full Lean build and executable model inventory. The B2 crosswalk and active-module alignment rows AR-003 and AR-005 now include the new module. This is bounded recipient-consumer acceptance only; complete s 2A/2B nested-unit semantic/source review, reverse traceability and independent review remain open.
