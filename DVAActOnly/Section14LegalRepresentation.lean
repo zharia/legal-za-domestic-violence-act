@@ -36,7 +36,9 @@ theorem dva_s14_representation_is_available_to_party
     (hRepresentation : f.representationOccurs) :
     f.personIsPartyToProceedings ∧
       f.representativeQualifiesAsLegalRepresentative ∧
-      f.representativeActsForPartyIdentity = f.partyIdentity :=
+      f.representativeActsForPartyIdentity = f.partyIdentity ∧
+      f.partyProceedingIdentity = f.proceedingIdentity ∧
+      f.representationProceedingIdentity = f.proceedingIdentity :=
   h hRepresentation
 
 example : DVASection14LegalRepresentationPermitted
@@ -63,7 +65,7 @@ example : ¬ DVASection14LegalRepresentationPermitted
       representativeQualifiesAsLegalRepresentative := True
       representativeActsForPartyIdentity := 15 } := by
   intro h
-  cases (h True.intro).2.2
+  cases (h True.intro).2.2.1
 
 
 example : ¬ DVASection14LegalRepresentationPermitted
@@ -76,7 +78,7 @@ example : ¬ DVASection14LegalRepresentationPermitted
       representativeQualifiesAsLegalRepresentative := True
       representativeActsForPartyIdentity := 14 } := by
   intro h
-  exact (h True.intro).2.2.1
+  exact (h True.intro).2.2.2.1
 
 example : ¬ DVASection14LegalRepresentationPermitted
     { partyIdentity := 14
@@ -88,6 +90,6 @@ example : ¬ DVASection14LegalRepresentationPermitted
       representativeQualifiesAsLegalRepresentative := True
       representativeActsForPartyIdentity := 14 } := by
   intro h
-  exact (h True.intro).2.2.2
+  exact (h True.intro).2.2.2.2
 
 end DomesticViolenceAct
