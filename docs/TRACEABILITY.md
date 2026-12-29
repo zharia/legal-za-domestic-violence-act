@@ -4034,3 +4034,8 @@ The direct applicant route now has a composite joining identity-bound s 12 juris
 ## Section 4 lifecycle identity/jurisdiction chain — accepted 29 December 2026
 
 Exact-head full CI [52431880757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431880757) passed at `8c27c702148b9fceb49741a0110a3f56c62a6424`. Direct and representative s 4(1)(b) routes now bind party-based s 12 jurisdiction to the same complainant/respondent identity, then carry the same application, court and clerk through s 4(7)(a) capture and s 4(7)(b) immediate submission. The submitted supporting-affidavit inventory equals the captured inventory. The s 4(5) consideration wrapper joins the same direct application, court and complainant. See the four section 4 source records referenced in `docs/COMPLETION_PROGRESS.md`. This is bounded lifecycle acceptance, not Act-wide or entire section 4 closure.
+
+
+## A5 — sheriff/peace-officer service actor links (verification pending)
+
+The s 5(3)(a), s 6(5)(a) and s 13(1)(a)–(b) Act-only service routes now consume the DVA s 1 sheriff and peace-officer definitions. s 5/s 6 preserve court identification for peace officers; s 13 does not invent it. External appointment/peace-officer qualification remains opaque. Source: `source/dva-section1-sheriff-peace-officer-service-consumers-2026-12-29.md`. Exact-head CI pending.
