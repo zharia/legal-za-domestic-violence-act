@@ -11378,3 +11378,10 @@ Accepted increments:
 - s 4(7)(a)–(b): the same representative application is joined to integrated-repository capture, supporting-affidavit capture and immediate clerk submission. Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`.
 
 A subsequent strengthening at `7f0d9cf04220413c68688e93ed6625182771618f` explicitly equates the s 4(7)(b) submission affidavit inventory with the captured supporting-affidavit inventory and adds a missing-affidavit negative regression. Its exact-head CI is pending; this refinement is not yet accepted.
+
+
+## 29 December 2026 — section 4 jurisdiction-party identity strengthening (verification pending)
+
+A further source-first audit found that the s 12 jurisdiction predicate and s 4 lodgement links bound the court and date but did not bind a party-based territorial connection to the same complainant or respondent in the application. Added `DVASection4JurisdictionBasisPersonMatches`, an identity-bearing direct-application wrapper, and strengthened the s 4(3) representative lodgement composite. Complainant residence/study/business/employment bases bind to the DVA complainant identity; respondent bases bind to the primary respondent identity. Cause-of-action location remains independent. Positive and wrong-party negative regressions are included. The representative capture fixture uses the same identity-bound connection.
+
+Source: `source/dva-section4-s12-jurisdiction-party-identity-link-2026-12-29.md`. Code commits: `ca48fef6cb7bca9ed7ca2c1cadc94a1cc86e6a91`, `1846b4f69fdd7ee8d0457f3bd9a85812f35a993e`, `ba94f87de5887d32e2295293bd1c3a22f0ad90a6`. Exact-head CI pending.
