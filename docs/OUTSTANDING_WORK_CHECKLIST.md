@@ -5264,3 +5264,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [ ] Re-run and confirm exact-head CI after the section 4(2) projection repair at `34baef52d9224702835749b8dc4194416a7bfd07`; prior run [52429853214](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52429853214) failed executable inventory on this projection.
+
+
+- [ ] Confirm full Lean build and executable inventory after the representative-lodgement fixture-order correction at `6ad6b8abb85a3cd0bda1077d3d2f045bb2c0cae2`; run [52429985344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52429985344) failed on fixture declaration order and the s 4(2) projection.
