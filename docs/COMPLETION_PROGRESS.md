@@ -11432,3 +11432,8 @@ Accepted additions:
 Source records: `source/dva-section4-2-representative-recipient-identity-link-2026-12-29.md`, `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`, `source/dva-section4-s12-jurisdiction-party-identity-link-2026-12-29.md`, and `source/dva-section4-5-outside-hours-consideration-identity-link-2026-12-29.md`.
 
 Section 4 is not declared globally closed: continue the independent s 4(4) child-route boundary review and the remaining section 4 source/version reconciliation. Then resume A5's remaining definition-consumer audit and Act-wide source/version reconciliation.
+
+
+## A5 — sheriff and peace-officer service consumers (verification pending)
+
+Source-first inventory identified the DVA's own service-agent consumers in ss 5(3)(a), 6(5)(a) and 13(1)(a)–(b). The Act-only service predicates now require `IsDvaSheriff` for sheriff routes and `IsDvaPeaceOfficer` for peace-officer routes. Sections 5/6 additionally require court identification of the peace officer; s 13 does not acquire that extra condition. The external Sheriffs Act and Criminal Procedure Act tests remain opaque. Positive/negative regressions cover appointed/unappointed sheriff and qualified/unqualified peace officer in both service modules. Source: `source/dva-section1-sheriff-peace-officer-service-consumers-2026-12-29.md`. Code commits `eaa79b96c9b7dc448a18aaa9cff3b2f9791b6109` and `301e42a6ff1b24094f989a901666933ec8ad4994`; exact-head CI pending.
