@@ -322,8 +322,8 @@ example : DVASection4ClerkInformationDutySatisfied
       recipientRole := .complainant
       recipientIdentity := 10
       complainantIdentity := 10
-       respondentIdentity := 12
-       respondentFacts := clerkConsumerRespondentFacts 10 12
+      respondentIdentity := 12
+      respondentFacts := clerkConsumerRespondentFacts 10 12
       subsection3ApplicantIdentity := 11
       recipientNotRepresentedByLegalRepresentative := True
       respondentCommittedCriminalOffence := True
@@ -360,8 +360,8 @@ example : ¬ DVASection4ClerkInformationDutySatisfied
       recipientRole := .subsection3Applicant
       recipientIdentity := 11
       complainantIdentity := 10
-       respondentIdentity := 12
-       respondentFacts := clerkConsumerRespondentFacts 10 12
+      respondentIdentity := 12
+      respondentFacts := clerkConsumerRespondentFacts 10 12
       subsection3ApplicantIdentity := 11
       recipientNotRepresentedByLegalRepresentative := True
       respondentCommittedCriminalOffence := True
