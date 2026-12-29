@@ -3877,3 +3877,6 @@ Integrated code head fdf1a52613d7ee5555e1d38602f8877c1903bf34 passed exact-head 
 
 
 **Disability:** s 1(1) exact definition, DVA-only predicate requiring moderate/severe limitation, functional limitation and impairment causation; consumers in care giver, s 2A, s 7(4) and s 19(1)(c). Predicate CI [52415929348](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52415929348) and s 19 identity-link CI [52416381138](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52416381138) passed. Source: source/dva-section1-disability-act-only-consumer-2026-12-29.md.
+
+
+**Court:** s 1(1) three-version amendment history, current Act 14/2021 district-court definition, and bounded operative consumer closure across ss 4, 4A, 5–13 and 15. Full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800) passed. Current authoritative consolidation remains an A1/B1 task. Source: source/section-1-court-definition-consumer-closure-2026-12-25.md.
