@@ -5531,3 +5531,8 @@ The printed “and” is preserved. `DVASection7_2OrderConjunctionReading` expli
 ### U-108 — section 7(2)(a)(i)–(ii) conjunction interpretation
 
 The B1 source hierarchy preserves “and” between sibling subparagraphs. The active model exposes both `bothTermsRequired` and `eitherTermMayBeSelected` readings; added peace-officer-only positive and neither-term negative regressions. The focused source/model note is `source/b2-s7-2-conjunction-interpretation-2026-12-29.md`; U-108 is in `docs/UNRESOLVED_ISSUES.md`. Exact-head full CI [52615651022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52615651022) passed at code head `7e6f52be4df28080c6ca31b21f5f173a52bc6444`; the added regressions are accepted, while the legal construction remains open under U-108. Independent legal construction review remains required; do not choose a reading by assumption.
+
+
+### Section 7(2) selected-branch activation — pending exact-head CI
+
+The paragraph (a) order-evidence branch and paragraph (b) recommendation-evidence branch now require their respective nested `orderImposed` / `recommendationMade` propositions to be true when selected. Negative regressions reject an absent order and an absent recommendation. This corrects a vacuous implication path without resolving U-108's conjunction interpretation. Code commit `5b3031728018492179b2e285cd5cd1d8b5f5cbb7`; exact-head CI [52616487008](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52616487008) is queued. The s 7(2) source/model note is `source/b2-s7-2-conjunction-interpretation-2026-12-29.md`.
