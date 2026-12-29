@@ -233,4 +233,4 @@ The A1 page-image register and master collation ledger now use proportionate sou
 
 The source notes that contained proclamation-derived dates now carry scope-correction banners; the legacy external-source reviews are labelled historical/out of scope. See `docs/OUT_OF_SCOPE_QUARANTINE_REGISTER_2026-12-29.md`.
 
-**CI status:** the new import/date-boundary check passed in the workflow for code head `6bf8afa90ef76ff550feeb6106fa7703207ae90c`; full Lean build passed and executable model inventory was still running at the time of this audit update. Whole-Act completion remains open.
+**CI status:** exact-head full CI [52545723283](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52545723283) passed at code head `6bf8afa90ef76ff550feeb6106fa7703207ae90c`, including the import/date-boundary check, whitespace validation, proof-hole rejection, Lake resolution, full Lean build and executable model inventory. Whole-Act completion remains open.
