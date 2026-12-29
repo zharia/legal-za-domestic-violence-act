@@ -1,3 +1,15 @@
+# CONTROLLING HANDOFF — WHOLE-ACT COMPLETION (29 DECEMBER 2026)
+
+**Read first:** [Whole-Act aggregate status and completion plan](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md).
+
+The whole-Act report and ordered 11-stage plan are now consolidated. They are binding for continuation. Do not replace, reorder or narrow that plan. Continue on `main` only; no branches or pull requests. The source boundary remains Act 116 of 1998, its Schedule, and only those provisions of amending Acts that amend Act 116. Excluded instruments and external statutes cannot be used as substantive proof or commencement evidence.
+
+**Verified baseline:** `c6e1c92eb45542515993f9f47e08aa7a65560f4a`; exact-head full CI [52434440096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434440096) passed. This is a green technical baseline, not completion of the Act.
+
+**Next authorised work:** stage 1 of the controlling plan — exhaustive whole-Act nested-unit audit and explicit disposition of every section, subsection, paragraph, proviso, definition, Schedule item and DVA amendment operation. Then proceed through stages 2–11 in their recorded order. Every increment must include source proof, Lean mapping, appropriate regressions, synchronised documentation, a `main` commit and exact-head verification. If permitted source evidence is genuinely unavailable, record the precise blocker and continue with the next independent item in the established order.
+
+---
+
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
 ## Continuation update — 29 December 2026 (s 4(2) proof follow-through)
