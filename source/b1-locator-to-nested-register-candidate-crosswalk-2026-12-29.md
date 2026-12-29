@@ -764,6 +764,26 @@ These identifiers are stable candidates for traceability, not yet final legal id
 | `DVA:s-2:L614:c` | 614 | (c)   if it is reasonably possible to do so, explain to the complainant the content of such notice | nested | `DVA:s-2:L614:c` | s 2(c) | `DVA:s2(c)` | s 2 | exact ID equality only; not legal acceptance |
 
 
+## Bounded primary-source path acceptance — 27 Preamble/Arrangement/Schedule units
+
+**Accepted source-path tranche: 27 / 720 crosswalk mappings.** This is a bounded Stage 1 acceptance increment, not whole-Act acceptance.
+
+The 27 units in the separate Preamble/Schedule register are now accepted as source-path-verified canonical units against the permitted promulgated texts:
+
+| Unit group | Count | Permitted primary source and exact locator | Accepted canonical-ID family |
+|---|---:|---|---|
+| Long title, 15 Preamble propositions, enacting formula | 17 | Act 116 of 1998, GG 19537, printed folio 2 | `DVA:long-title`; six `DVA:preamble-recognition-*`; two `DVA:preamble-constitutional-regard-*`; four `DVA:preamble-international-regard-*`; three `DVA:preamble-purpose-*`; `DVA:enacting-formula` |
+| Arrangement of Sections | 1 | Act 14 of 2021, s 1, GG 45824, printed folios 2 and 4 | `DVA:arrangement-of-sections` |
+| Four Schedule parent enactment rows | 4 | Act 14 of 2021, s 27 and Schedule, GG 45824, printed folios 64 and 66 | `DVA:schedule-row-1` through `DVA:schedule-row-4` |
+| Five Schedule operative amendment units | 5 | Act 14 of 2021, s 27 and Schedule, GG 45824, printed folios 64 and 66 | `DVA:schedule-cpa-s-40(1)(q)`; `DVA:schedule-fca-schedule-2-item-7(e)`; `DVA:schedule-pha-s-1(2)`; `DVA:schedule-pha-s-10(5)(a)`; `DVA:schedule-sca-s-47(1)` |
+| **Total** | **27** | | |
+
+The source-unit identities, exact printed locators and legal-effect classifications are supported by `source/b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`, `source/b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md` and `source/b1-preamble-and-schedule-source-units-2026-12-23.md`. The existing Preamble page-image checked collation is reused; no fresh image inspection is claimed. The Schedule CPA target is paragraph (q), supported by the existing printed-page image check. Only the DVA's Schedule amendment instructions are represented; the target statutes' wider content is not imported.
+
+**Temporal status is deliberately separate and unresolved.** Act 116/1998 s 22 and Act 14/2021 s 28(1) make commencement proclamation-dependent. Proclamations are excluded by the binding source mandate. No effective date or interval is assigned to these 27 units on the basis of an excluded instrument.
+
+The 27 source-path acceptances do not accept the Preamble/Schedule component-heading rows, the four nested PHA label rows in the locator register, the current s 20 operative sentence, or any other nested-register row by implication. The remaining 693 nested-register mappings and their semantic/proof/test dispositions remain subject to the Stage 1 acceptance criteria. Stage 1 remains open.
+
 ## Nested-register parent-reference integrity
 
 A structural parent-pointer audit of the 693 nested-register rows found:
