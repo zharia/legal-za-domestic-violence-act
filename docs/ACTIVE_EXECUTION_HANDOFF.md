@@ -2630,3 +2630,8 @@ Next: complete all party-basis regressions, verify the new representative captur
 ### Accepted representative affidavit continuity
 
 Run [52430573080](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430573080) passed exact-head full CI at `7f0d9cf04220413c68688e93ed6625182771618f`. The representative s 4(7)(b) submission affidavit inventory now equals the same application's s 4(7)(a) captured supporting-affidavit inventory; a missing-affidavit regression rejects omission. Accepted.
+
+
+## Section 4(5) continuation — 29 December 2026
+
+The out-of-hours/non-ordinary-day court-consideration gateway now binds the same application identity, qualified court and DVA complainant. Positive and negative regressions cover application, court and complainant substitution. The statutory discretion is preserved, and the s 4(5) s 4(1) cross-reference is not expanded to the independent s 4(4) child route. Source: `source/dva-section4-5-outside-hours-consideration-identity-link-2026-12-29.md`. Code commit `639c2e1164c9b152b09499938627bad198c13f05`; exact-head CI pending.
