@@ -25,7 +25,7 @@
 | Rows with no AR attachment | 235 |
 | AR rows in source join | 93 |
 | Distinct AR IDs represented in attachments | 93 |
-| Duplicate ID-to-AR attachments retained | 0 |
+| B1 IDs attached to more than one AR row | 19 |
 
 The expected historical summary is 458 distinct attached IDs, 93 AR rows with at least one ID, and 19 IDs attached to multiple AR rows. This manifest reproduces the *output attachment relation* only. It does **not** certify the 676-row generator input count, because the historical generator/input snapshot and row-level inclusion/exclusion rules were not present in the join artifact. The 676 counter therefore remains open and must not be inferred from this output manifest.
 
