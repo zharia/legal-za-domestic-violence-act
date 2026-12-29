@@ -5167,3 +5167,16 @@ Sources: `source/dva-section1-emergency-monetary-relief-2026-12-28.md`; `source/
 - [x] Exact-head full CI passed (run 52420449603).
 
 Sources: `source/dva-section1-emergency-monetary-relief-2026-12-28.md`; `source/dva-section7-4-emergency-monetary-relief-2026-12-28.md`.
+
+
+## A5 — related-person definition consumer audit — ACCEPTED (29 December 2026)
+
+- [x] Search the current DVA text for all operative related-person occurrences.
+- [x] Reconcile all direct Act-only consumer modules.
+- [x] Bind each related-person record to the same complainant and target/subject identity.
+- [x] Preserve distinct risk/prior-harm and threat/best-interests subjects where the DVA does not require one person.
+- [x] Preserve complainant as sexual-harassment target when related-person characteristics are the subject of the content.
+- [x] Confirm no additional operative uses in ss 3, 11 or 17.
+- [x] Exact-head full CI passed (run 52420449603).
+
+Source: `source/dva-section1-related-person-act-only-consumer-audit-2026-12-29.md`. U-083 and A5 source/version/effective-interval reconciliation remain open.
