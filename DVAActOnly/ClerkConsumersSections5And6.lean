@@ -24,7 +24,7 @@ structure DVASection5And6ServiceActorFacts where
   clerkFacts : Option DVASection1ClerkOfCourtFacts
   sheriffFacts : Option DVASection1SheriffQualificationFacts
   peaceOfficerFacts : Option DVASection1PeaceOfficerFacts
-  peaceOfficerIdentifiedByCourt : Prop
+  peaceOfficerIdentifyingCourtIdentity : Option Nat
 
 def DVASection5And6ServiceActorQualifies
     (f : DVASection5And6ServiceActorFacts) : Prop :=
@@ -40,7 +40,6 @@ def DVASection5And6ServiceActorQualifies
         sheriffFacts.personIdentity = f.actorIdentity ∧
         DVASection1SheriffQualifies sheriffFacts
   | .peaceOfficerIdentifiedByCourt =>
-      f.peaceOfficerIdentifiedByCourt ∧
       ∃ peaceOfficerFacts,
         f.peaceOfficerFacts = some peaceOfficerFacts ∧
         peaceOfficerFacts.personIdentity = f.actorIdentity ∧
@@ -50,6 +49,7 @@ def DVASection5And6ServiceActorQualifies
 qualified DVA clerk, a sheriff, or a peace officer identified by the court. -/
 structure DVASection5And6DirectedServiceFacts where
   serviceActorFacts : DVASection5And6ServiceActorFacts
+  directingCourtIdentity : Nat
   courtDirectedService : Prop
   statutoryDocumentsServed : Prop
   serviceEffectedInPrescribedManner : Prop
@@ -57,6 +57,9 @@ structure DVASection5And6DirectedServiceFacts where
 def DVASection5And6DirectedServiceCompliant
     (f : DVASection5And6DirectedServiceFacts) : Prop :=
   DVASection5And6ServiceActorQualifies f.serviceActorFacts ∧
+  (f.serviceActorFacts.route = .peaceOfficerIdentifiedByCourt →
+    f.serviceActorFacts.peaceOfficerIdentifyingCourtIdentity =
+      some f.directingCourtIdentity) ∧
   f.courtDirectedService ∧
   f.statutoryDocumentsServed ∧
   f.serviceEffectedInPrescribedManner
@@ -70,6 +73,15 @@ theorem dva_s5_s6_directed_service_clerk_route_requires_same_DVA_clerk
       clerkFacts.personIdentity = f.serviceActorFacts.actorIdentity ∧
       DVASection1ClerkOfCourtQualifies clerkFacts := by
   simpa [DVASection5And6ServiceActorQualifies,hClerkRoute] using h.1
+
+
+theorem dva_s5_s6_peace_officer_identification_binds_same_directing_court
+    (f : DVASection5And6DirectedServiceFacts)
+    (h : DVASection5And6DirectedServiceCompliant f)
+    (hPeaceOfficer : f.serviceActorFacts.route = .peaceOfficerIdentifiedByCourt) :
+    f.serviceActorFacts.peaceOfficerIdentifyingCourtIdentity =
+      some f.directingCourtIdentity := by
+  exact h.2.1 hPeaceOfficer
 
 structure DVASection5ClerkInterimOrderNotificationFacts where
   clerkIdentity : Nat
@@ -249,7 +261,8 @@ example : DVASection5And6DirectedServiceCompliant
           clerkFacts := some (clerk56Fixture 1)
           sheriffFacts := none
           peaceOfficerFacts := none
-          peaceOfficerIdentifiedByCourt := False }
+          peaceOfficerIdentifyingCourtIdentity := none }
+      directingCourtIdentity := 70
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
@@ -264,7 +277,8 @@ example : ¬ DVASection5And6DirectedServiceCompliant
           clerkFacts := none
           sheriffFacts := none
           peaceOfficerFacts := none
-          peaceOfficerIdentifiedByCourt := False }
+          peaceOfficerIdentifyingCourtIdentity := none }
+      directingCourtIdentity := 70
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
@@ -281,7 +295,8 @@ example : DVASection5And6DirectedServiceCompliant
             appointedUnderSheriffsActSection2 := True
             actingSheriffAppointedUnderSection5 := False }
           peaceOfficerFacts := none
-          peaceOfficerIdentifiedByCourt := False }
+          peaceOfficerIdentifyingCourtIdentity := none }
+      directingCourtIdentity := 70
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
@@ -298,7 +313,8 @@ example : DVASection5And6DirectedServiceCompliant
             appointedUnderSheriffsActSection2 := False
             actingSheriffAppointedUnderSection5 := True }
           peaceOfficerFacts := none
-          peaceOfficerIdentifiedByCourt := False }
+          peaceOfficerIdentifyingCourtIdentity := none }
+      directingCourtIdentity := 70
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
@@ -316,7 +332,8 @@ example : ¬ DVASection5And6DirectedServiceCompliant
             appointedUnderSheriffsActSection2 := False
             actingSheriffAppointedUnderSection5 := False }
           peaceOfficerFacts := none
-          peaceOfficerIdentifiedByCourt := False }
+          peaceOfficerIdentifyingCourtIdentity := none }
+      directingCourtIdentity := 70
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
@@ -332,7 +349,8 @@ example : DVASection5And6DirectedServiceCompliant
           peaceOfficerFacts := some {
             personIdentity := 14
             qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
-          peaceOfficerIdentifiedByCourt := True }
+          peaceOfficerIdentifyingCourtIdentity := some 70 }
+      directingCourtIdentity := 70
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
@@ -348,7 +366,8 @@ example : ¬ DVASection5And6DirectedServiceCompliant
           peaceOfficerFacts := some {
             personIdentity := 15
             qualifiesAsPeaceOfficerUnderReferencedSection1 := False }
-          peaceOfficerIdentifiedByCourt := True }
+          peaceOfficerIdentifyingCourtIdentity := some 70 }
+      directingCourtIdentity := 70
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
@@ -366,7 +385,8 @@ example : ¬ DVASection5And6DirectedServiceCompliant
             appointedUnderSheriffsActSection2 := True
             actingSheriffAppointedUnderSection5 := False }
           peaceOfficerFacts := none
-          peaceOfficerIdentifiedByCourt := False }
+          peaceOfficerIdentifyingCourtIdentity := none }
+      directingCourtIdentity := 70
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
@@ -382,7 +402,8 @@ example : ¬ DVASection5And6DirectedServiceCompliant
           peaceOfficerFacts := some {
             personIdentity := 99
             qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
-          peaceOfficerIdentifiedByCourt := True }
+          peaceOfficerIdentifyingCourtIdentity := some 70 }
+      directingCourtIdentity := 70
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
@@ -398,7 +419,8 @@ example : ¬ DVASection5And6DirectedServiceCompliant
           peaceOfficerFacts := some {
             personIdentity := 18
             qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
-          peaceOfficerIdentifiedByCourt := False }
+          peaceOfficerIdentifyingCourtIdentity := none }
+      directingCourtIdentity := 70
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
