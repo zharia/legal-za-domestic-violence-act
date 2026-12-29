@@ -11452,3 +11452,8 @@ The three s 1 routes are now explicitly consumed through the domestic-violence u
 ### A5 service actor identity boundaries
 
 The DVA-defined sheriff and peace-officer evidence is now tied to the actual service actor identity. Added negative cases rejecting a different qualified person's evidence; ss 5/6 additionally reject a qualified peace officer not identified by the court. Test commits `24b2edb635dcdb643e1fa0a819c80e16ed5b0cc1` and `c4c8bd366147b75dd0490e0e73e1f14fe02ab42e`. Exact-head CI pending.
+
+
+### A5 third-party actor operative consumers — accepted bounded increment
+
+The source-first textual-use inventory finds no operative use of the defined term outside s 1; the operative consumers are the s 1 respondent definition and s 1(2)(a)–(c). The respondent/third-party actor/complainant identity composition passed full CI in run [51772188889](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772188889). The s 1(2)(a) Protection from Harassment Act remedy gateway and s 1(2)(b) simultaneous DVA s 4 application route consume the actual linked remedy facts; exact-head full CI [52158046272](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52158046272) passed. PHA merits remain external. A5 row 50 is updated; this is not A5 closure.
