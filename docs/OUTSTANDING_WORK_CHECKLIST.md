@@ -4904,3 +4904,15 @@ Source: `source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md`.
 - [ ] Continue A5 remaining definition classes and complete source/version/effective-interval reconciliation.
 
 Sources: source/dva-section1-related-person-abuse-operative-consumer-2026-12-29.md; source/dva-section1-child-exposure-operative-consumer-2026-12-29.md.
+
+
+## A5 — spiritual abuse operative consumer (29 December 2026)
+
+- [x] Preserve all three statutory routes and their route-specific conditions.
+- [x] Preserve actor/respondent identity binding.
+- [x] Confirm umbrella form and complainant identity linkage.
+- [x] Exercise the constitutional-freedom route through the s 5(2) gateway.
+- [x] Add negative actor/respondent identity mismatch regression.
+- [ ] Confirm exact-head full CI for `73ccb963c2a05ca074384a27d3604e303f4ff181` (run 52413345269 running).
+
+Source: `source/dva-section1-spiritual-abuse-operative-consumer-2026-12-29.md`.
