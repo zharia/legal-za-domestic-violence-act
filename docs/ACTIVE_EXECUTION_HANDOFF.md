@@ -4,7 +4,9 @@
 
 The whole-Act report and ordered 11-stage plan are now consolidated. They are binding for continuation. Do not replace, reorder or narrow that plan. Continue on `main` only; no branches or pull requests. The source boundary remains Act 116 of 1998, its Schedule, and only those provisions of amending Acts that amend Act 116. Excluded instruments and external statutes cannot be used as substantive proof or commencement evidence.
 
-**Verified baseline:** `c6e1c92eb45542515993f9f47e08aa7a65560f4a`; exact-head full CI [52434440096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434440096) passed. This is a green technical baseline, not completion of the Act.
+**Last exact-head CI-verified baseline:** `682885a833447a392d5f9a673ef033c90920a046`; exact-head full CI [52436213766](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52436213766) passed. Later stage-1 audit commits are pending exact-head verification. This is a green technical baseline, not completion of the Act.
+
+**Stage 1 findings (29 December 2026):** the B1 locator ledger has 682 distinct IDs; the corrected nested register has 686 distinct IDs and retains contextual hierarchy work; the B1–B2 join records 676 input rows and 458 distinct linked IDs across 93 ActRule entries. Only 22 IDs are shared between the two B1 registers. The next task is canonical-ID reconciliation and a complete unmatched-row disposition, not re-running the existing hierarchy extraction. Detailed record: `source/whole-act-nested-unit-audit-2026-12-29.md`. Stage 1 remains open.
 
 **Next authorised work:** stage 1 of the controlling plan — exhaustive whole-Act nested-unit audit and explicit disposition of every section, subsection, paragraph, proviso, definition, Schedule item and DVA amendment operation. Then proceed through stages 2–11 in their recorded order. Every increment must include source proof, Lean mapping, appropriate regressions, synchronised documentation, a `main` commit and exact-head verification. If permitted source evidence is genuinely unavailable, record the precise blocker and continue with the next independent item in the established order.
 
