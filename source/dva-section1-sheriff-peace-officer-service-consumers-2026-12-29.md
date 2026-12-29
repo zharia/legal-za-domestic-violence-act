@@ -71,3 +71,15 @@ Added positive acting-sheriff regressions for ss 5/6 and s 13, complementing the
 A further source-first check found that the s 5/s 6 model's earlier court-identification proposition did not record which court identified the peace officer. Replaced the bare proposition with `peaceOfficerIdentifyingCourtIdentity` and added `directingCourtIdentity` to the directed-service facts. A peace officer must be DVA-qualified, have the same actor identity, and be identified by the same court that directed service. Added a negative regression for a different identifying court. Commits: `0baf58e3c2d502d7ea86e4ab5385adc3bd940f03`, `accb4c04d14a8131e23987e12db75fb996decb8f`.
 
 The s 13 shared-residence residence-link fixture was also updated to carry the new DVA service-actor evidence fields at `557cef1764b59d9cc3b2e10ef9f0a769aafe0491`. Exact-head full CI remains pending.
+
+
+## Exact-head acceptance
+
+Full CI [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685) passed at code head `557cef1764b59d9cc3b2e10ef9f0a769aafe0491`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+Accepted consumer chain:
+- s 5(3)(a) and s 6(5)(a)–(b): clerk/sheriff/peace-officer service actor alternatives; sheriff evidence must identify the selected actor and satisfy either appointed-sheriff or acting-sheriff route; peace-officer evidence must identify the selected actor, satisfy the DVA definition, and be identified by the same court directing service.
+- s 13(1)(a)–(b): ordinary and shared-residence service use the same DVA-qualified actor identities; sheriff and peace-officer alternatives are qualification-bound, with no court-identification condition invented for s 13.
+- s 13 service-fee and residence-definition consumers now carry the same actor evidence fields and continue to bind the affected recipient and shared-residence parties.
+
+The Sheriffs Act and Criminal Procedure Act substantive qualification tests remain opaque evidence inputs. **Accepted bounded A5 consumer increment; A5 remains open.**
