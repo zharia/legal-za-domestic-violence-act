@@ -1,5 +1,6 @@
 import DVAActOnly.PeaceOfficer
 import DVAActOnly.MemberOfSAPS
+import DVAActOnly.Complainant
 
 namespace DomesticViolenceAct
 
@@ -18,6 +19,7 @@ structure DVASection3ArrestFacts where
   incidentIdentity : Nat
   respondentIdentity : Nat
   complainantIdentity : Nat
+  complainantEvidence : DVASection1ComplainantEvidence
   attendsSceneOfIncident : Prop
   incidentIsDomesticViolence : Prop
   suspectedActIdentity : Nat
@@ -42,6 +44,9 @@ presence at the scene is not an additional s 3(1) condition. -/
 def DVASection3MayArrestWithoutWarrant
     (f : DVASection3ArrestFacts) : Prop :=
   DVASection1PeaceOfficerQualifies f.peaceOfficerFacts ∧
+  DVASection1ComplainantQualifies f.complainantEvidence ∧
+  DVASection1ComplainantPersonIdentity f.complainantEvidence =
+    f.complainantIdentity ∧
   f.attendsSceneOfIncident ∧
   f.incidentIsDomesticViolence ∧
   f.reasonableSuspicionOfAct ∧
@@ -77,6 +82,38 @@ def DVASection3ArrestRouteAvailable
   DVASection3MayArrestWithoutWarrant f ∨
     DVASection3MustArrestWithoutWarrant f
 
+theorem dva_s3_1_requires_DVA_defined_complainant
+    (f : DVASection3ArrestFacts)
+    (h : DVASection3MayArrestWithoutWarrant f) :
+    DVASection1ComplainantQualifies f.complainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.complainantEvidence =
+        f.complainantIdentity :=
+  ⟨h.2.1,h.2.2.1⟩
+
+theorem dva_s3_2_requires_DVA_defined_complainant
+    (f : DVASection3ArrestFacts)
+    (h : DVASection3MustArrestWithoutWarrant f) :
+    DVASection1ComplainantQualifies f.complainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.complainantEvidence =
+        f.complainantIdentity :=
+  ⟨h.2.1,h.2.2.1⟩
+
+theorem dva_s3_1_rejects_unqualified_complainant
+    (f : DVASection3ArrestFacts)
+    (hNotComplainant :
+      ¬ DVASection1ComplainantQualifies f.complainantEvidence) :
+    ¬ DVASection3MayArrestWithoutWarrant f := by
+  intro h
+  exact hNotComplainant h.2.1
+
+theorem dva_s3_2_rejects_unqualified_complainant
+    (f : DVASection3ArrestFacts)
+    (hNotComplainant :
+      ¬ DVASection1ComplainantQualifies f.complainantEvidence) :
+    ¬ DVASection3MustArrestWithoutWarrant f := by
+  intro h
+  exact hNotComplainant h.2.1
+
 theorem dva_s3_1_may_arrest_does_not_require_respondent_at_scene
     (f : DVASection3ArrestFacts)
     (h : DVASection3MayArrestWithoutWarrant f)
@@ -89,7 +126,7 @@ theorem dva_s3_1_rejects_non_offence
     (hNoOffence : ¬ f.actConstitutesOffenceUnderAnyLaw) :
     ¬ DVASection3MayArrestWithoutWarrant f := by
   intro h
-  rcases h with ⟨_, _, _, _, _, _, _, _, hOffence⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hOffence⟩
   exact hNoOffence hOffence
 
 theorem dva_s3_1_binds_suspicion_to_same_officer_respondent_and_act
@@ -98,21 +135,21 @@ theorem dva_s3_1_binds_suspicion_to_same_officer_respondent_and_act
     f.suspicionAssessmentOfficerIdentity = f.peaceOfficerFacts.personIdentity ∧
       f.suspicionAssessmentSubjectIdentity = f.respondentIdentity ∧
       f.suspicionAssessmentActIdentity = f.suspectedActIdentity := by
-  rcases h with ⟨_, _, _, _, hOfficer, hRespondent, hAct, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, hOfficer, hRespondent, hAct, _, _⟩
   exact ⟨hOfficer, hRespondent, hAct⟩
 
 theorem dva_s3_2_must_arrest_requires_respondent_at_scene
     (f : DVASection3ArrestFacts)
     (h : DVASection3MustArrestWithoutWarrant f) :
     f.respondentAtScene := by
-  rcases h with ⟨_, _, _, hAtScene, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, hAtScene, _, _, _, _, _, _, _, _⟩
   exact hAtScene
 
 theorem dva_s3_2_must_arrest_requires_violence_element
     (f : DVASection3ArrestFacts)
     (h : DVASection3MustArrestWithoutWarrant f) :
     f.actContainsElementOfViolenceAgainstComplainant := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hViolence, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hViolence, _⟩
   exact hViolence
 
 theorem dva_s3_2_binds_belief_to_same_officer_respondent_act_and_complainant
@@ -122,7 +159,7 @@ theorem dva_s3_2_binds_belief_to_same_officer_respondent_act_and_complainant
       f.beliefAssessmentSubjectIdentity = f.respondentIdentity ∧
       f.beliefAssessmentActIdentity = f.suspectedActIdentity ∧
       f.violenceAssessmentComplainantIdentity = f.complainantIdentity := by
-  rcases h with ⟨_, _, _, _, _, hOfficer, hRespondent, hAct, _, _, _, hComplainant⟩
+  rcases h with ⟨_, _, _, _, _, _, _, hOfficer, hRespondent, hAct, _, _, _, hComplainant⟩
   exact ⟨hOfficer, hRespondent, hAct, hComplainant⟩
 
 theorem dva_s3_2_rejects_absent_violence_element
