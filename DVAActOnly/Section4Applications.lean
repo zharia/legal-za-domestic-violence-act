@@ -179,7 +179,7 @@ structure DVASection4DirectApplicationJurisdictionIdentityLinkFacts where
 def DVASection4DirectApplicationJurisdictionIdentityLinked
     (f : DVASection4DirectApplicationJurisdictionIdentityLinkFacts) : Prop :=
   DVASection4ApplicationLodgementDefinitionLinked f.lodgementLink ∧
-  DVASection12BasisAllowed f.lodgementLink.applicationDateYYYYMMDD
+  DVASection12BasisAllowed f.lodgementLink.jurisdictionFacts.textVersion
     f.jurisdictionConnectingBasis ∧
   f.lodgementLink.jurisdictionFacts.connectingBasisMatchesCourtArea
     f.jurisdictionConnectingBasis ∧
@@ -910,7 +910,8 @@ theorem dva_s4_2_subsection3_applicant_branch_does_not_impose_complainant_status
 
 private def section4JurisdictionFacts :
     DVASection12JurisdictionFacts :=
-  { jurisdictionDateYYYYMMDD := 20230414
+  { textVersion := .substitutedByAct14Of2021
+    jurisdictionDateYYYYMMDD := 20230414
     courtFacts := {
       courtIdentity := 70
       anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
