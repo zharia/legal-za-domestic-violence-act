@@ -271,12 +271,21 @@ private def s5bRegisterFactsFixture : DVASection5BProviderRegisterFacts :=
       providerFacts.providerIdentity = 30 }
 
 example : DVASection5BProviderRegisterQualifies s5bRegisterFactsFixture := by
-  simp [DVASection5BProviderRegisterQualifies,s5bRegisterFactsFixture,
-    s5bRegisterEntryFixture,s5bRegisterProviderFixture,
-    dvaSection5BRegisterDirectorGeneralOffice,
-    DVASection5BProviderRegisterEntryQualifies,
-    DVASection1ElectronicCommunicationsServiceProviderQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+  refine ⟨rfl, True.intro, ?_, ?_⟩
+  · intro entry hEntry
+    simp only [s5bRegisterFactsFixture, List.mem_singleton] at hEntry
+    subst entry
+    constructor
+    · simp [DVASection5BProviderRegisterEntryQualifies,
+        s5bRegisterEntryFixture,s5bRegisterProviderFixture,
+        DVASection1ElectronicCommunicationsServiceProviderQualifies,
+        DVASection1ElectronicCommunicationsServiceQualifies]
+    · rfl
+  · intro providerFacts hProvider hAble
+    have hIdentity : providerFacts.providerIdentity = 30 := hAble
+    refine ⟨s5bRegisterEntryFixture, ?_, ?_⟩
+    · simp [s5bRegisterFactsFixture,s5bRegisterEntryFixture]
+    · simp [s5bRegisterEntryFixture,hIdentity]
 
 example : ¬ DVASection5BProviderRegisterQualifies
     { directorGeneralIdentity := 1
@@ -529,7 +538,8 @@ example : ¬ DVASection5BProviderRegisterQualifies
     { directorGeneralIdentity := 1
       directorGeneralOffice := .communicationsAndDigitalTechnologies
       listCompiledAndMaintained := False
-      entries := [] } := by
+      entries := []
+      providerCanProvideInformation := fun _ => False } := by
   simp [DVASection5BProviderRegisterQualifies,
     dvaSection5BRegisterDirectorGeneralOffice]
 
