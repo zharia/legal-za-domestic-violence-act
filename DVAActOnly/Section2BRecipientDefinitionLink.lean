@@ -335,4 +335,64 @@ example : DVASection2BRecipientDefinitionLinked
     DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,
     DVASection1ProtectedPersonQualifies,DVASection1Child]
 
+
+example : DVASection2AReportRecipientDefinitionLinked
+    { reportingFacts := s2RecipientSection2AFacts
+      procedureFacts := {
+        reportIdentity := 240
+        reporterIdentity := 40
+        recipient := .memberOfSAPS
+        madeInPrescribedForm := True
+        reasonsForBeliefOrSuspicionSetOut := True
+        submittedInPrescribedManner := True
+        submittedWithoutDelay := True }
+      recipientFacts := {
+        recipient := .memberOfSAPS
+        recipientIdentity := 41
+        socialWorkerEvidence := s2RecipientSocialWorker 41
+        sapsMemberEvidence := s2RecipientMember 41 } } := by
+  simp [DVASection2AReportRecipientDefinitionLinked,
+    DVASection2AFullCompliance,DVASection2AReportingComplianceLinked,
+    DVASection2AReportingTrigger,DVASection2ACompliant,
+    DVASection2AReportProcedureCompliant,DVASection2AReportRecipientQualifies,
+    DVASection1FunctionaryDetailedQualifies,s2RecipientSection2AFacts,
+    s2RecipientSocialWorker,s2RecipientMember,DVASection1ProtectedPersonQualifies,
+    DVASection1Child]
+
+example : DVASection2BRecipientDefinitionLinked
+    { reportFacts := {
+        reporterIdentity := 50
+        reportIdentity := 250
+        section2AFacts := s2RecipientSection2AFacts
+        reporterAgeInYears := 30
+        protectedPersonEvidence := .child 12
+        knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
+        believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
+        reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
+        reportMadeToPermittedSection2B1Recipient := True
+        reportMadeAsSoonAsPossible := True }
+      procedureFacts := {
+        reportIdentity := 250
+        reporterIdentity := 50
+        reportMade := True
+        madeInPrescribedForm := True
+        madeInPrescribedManner := True
+        reasonsForReportSetOut := True }
+      initialRecipientFacts := {
+        recipient := .socialWorker
+        socialWorkerIdentity := some 51
+        socialWorkerEvidence := some (s2RecipientSocialWorker 51) }
+      submissionRecipientFacts := {
+        recipient := .memberOfSAPS
+        recipientIdentity := 52
+        socialWorkerEvidence := s2RecipientSocialWorker 52
+        sapsMemberEvidence := s2RecipientMember 52 } } := by
+  simp [DVASection2BRecipientDefinitionLinked,
+    DVASection2BInitialRecipientQualifies,
+    DVASection2BSubmissionRecipientQualifies,
+    DVASection2BReportProcedureCompliant,
+    s2RecipientSection2AFacts,s2RecipientSocialWorker,s2RecipientMember,
+    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
+
 end DomesticViolenceAct
