@@ -34,3 +34,8 @@ Implementation commit: `639c2e1164c9b152b09499938627bad198c13f05`. Exact-head fu
 ## Same lodged application join
 
 Added `DVASection4OutsideHoursApplicationLinked` to join the s 4(5) consideration record to the same identity-bound direct s 4(1)(b) lodgement, same application identity, same destination court and same DVA complainant. A positive urgent-direct-to-court route and negative application-identity and jurisdiction-party substitution regressions are included. Implementation commit: `45c531d42b6963ec06d7f21ea4046b17ade14e6e`. Exact-head CI pending.
+
+
+## Verification corrections
+
+Run [52431083203](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431083203) exposed the same s 4 lodgement theorem projection correction and a fixture unfolding issue for the qualified court. The direct and representative theorem projections were corrected at `b9e08332deddec04b4f64b0f2872cc2ee62bdf65`; the s 4(5) fixtures now unfold the shared jurisdiction court facts at `72de5ab304b55220711b04c1ba59ce0adbcad7cd`. The representative capture fixture was then updated to carry the new jurisdiction party identity at `35fd6b55c394822b5f322bf9e8d156eacb108aed`. Exact-head CI remains pending.
