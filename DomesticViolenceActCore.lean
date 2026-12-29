@@ -2160,7 +2160,7 @@ theorem act_only_core_s16_appeal_review_cross_references_apply_by_version
     (h : DVASection16AppealReviewCrossReferenceCompliant f)
     (hProceedings : f.proceedingsUnderThisAct) :
     ∀ source,
-      source ∈ DVASection16ApplicableAppealReviewSources f.dateYYYYMMDD →
+      source ∈ DVASection16ApplicableAppealReviewSources f.textVersion →
       source ∈ f.externalAppealReviewSourcesApplied :=
   dva_s16_cross_references_apply_to_DVA_proceedings f h hProceedings
 
