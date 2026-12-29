@@ -2640,3 +2640,8 @@ The out-of-hours/non-ordinary-day court-consideration gateway now binds the same
 ### Section 4(5) same-lodgement continuation
 
 The s 4(5) assessment now joins to the same identity-bound direct s 4(1)(b) lodgement, same application ID, destination court and complainant. Positive and negative regressions added. Code commit `45c531d42b6963ec06d7f21ea4046b17ade14e6e`; exact-head CI pending.
+
+
+### Jurisdiction/capture fixture correction
+
+Run [52431272795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431272795) passed the Section4Applications build but failed the representative capture example because its fixture lacked the newly required jurisdiction basis and connecting-person identity. Corrected at `35fd6b55c394822b5f322bf9e8d156eacb108aed`. The direct/representative theorem projections and s 4(5) court unfolding were corrected at `b9e08332deddec04b4f64b0f2872cc2ee62bdf65` and `72de5ab304b55220711b04c1ba59ce0adbcad7cd`. Exact-head CI pending.
