@@ -1303,6 +1303,15 @@ theorem act_only_core_s4_2_clerk_information_requires_DVA_defined_clerk
     DVASection1ClerkOfCourtQualifies f.clerkFacts :=
   dva_s4_2_clerk_information_requires_DVA_defined_clerk f h
 
+theorem act_only_core_s4_2_clerk_information_binds_DVA_respondent
+    (f : DVASection4ClerkInformationFacts)
+    (h : DVASection4ClerkInformationDutySatisfied f) :
+    DVASection1RespondentQualifies f.respondentFacts ∧
+      f.respondentFacts.respondentIdentity = f.respondentIdentity ∧
+      f.respondentFacts.complainantIdentity = f.complainantIdentity :=
+  dva_s4_2_clerk_information_binds_DVA_respondent_to_same_parties f h
+
+
 theorem act_only_core_s4_7_b_submission_requires_same_qualified_clerk
     (f : DVASection4ClerkSubmissionFacts)
     (h : DVASection4ClerkSubmissionDutySatisfied f) :
