@@ -11839,3 +11839,10 @@ Code head e8a4d9c4e773b17df4190ac67b5b2dc5379a871d; exact-head full CI [52606257
 The active s 6 final-order compliance predicate now requires issuance in the prescribed form across the s 6(1), s 6(1A) and s 6(2)/(4) routes. The s 6(1A) absent-respondent route now requires the court to have proceeded to a hearing; s 6(1) remains unaffected. Further evidence under ss 6(1A)(b) and 6(2)(b) is conditional: if adduced, it must have been directed and considered, and the linked hearing-record lifecycle requires it to form part of the proceedings record. No further evidence is required in every hearing; a positive no-further-evidence regression was added. The s 6(1) route remains exempt from the s 6(1A)/(2) further-evidence lifecycle.
 
 Code head e551e7f4f569110e3cb8513748c83eee430c7d90; exact-head full CI [52608806774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52608806774) passed all gates including executable model inventory. Source: source/dva-section6-final-order-form-hearing-and-evidence-conditionality-2026-12-29.md. Full s 6 source/version/semantic audit remains open.
+
+
+## 29 December 2026 — s 7(1) prohibition-context respondent link ACCEPTED
+
+The shared s 7(1) prohibition context now requires the respondent identity in direct complainant evidence to match the respondent named by the protection-order context. A negative regression changes only the context respondent and is rejected. The child-in-care route remains available without inventing a separate respondent identity condition absent from its evidence structure. The residence-definition regressions and Act-only core were updated.
+
+Code head f2affc46900c2067354cc24828952aa4ed65068d; exact-head full CI [52610063947](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52610063947) passed all gates including executable model inventory. Source: source/dva-section7-prohibition-context-respondent-identity-link-2026-12-29.md. Full s 7 route/source/version/semantic review remains open.
