@@ -11921,3 +11921,8 @@ The selected paragraph (a) order and paragraph (b) recommendation branches now r
 
 
 The accepted s 7(2) source/model note is `source/b2-s7-2-conjunction-interpretation-2026-12-29.md`. The identity regressions specifically reject cross-party and cross-order evidence substitution; they do not resolve the statutory conjunction question. U-108 remains open.
+
+
+### Section 7(1)(a)–(b) conduct/helper boundary regressions — 29 December 2026
+
+The section 7(1)(a) model now has a positive attempting-conduct case alongside the committing case, plus a negative complainant-identity mismatch regression. Section 7(1)(b) now has separate negative cases rejecting an un-enlisted helper and a helper not intended to commit the act, in addition to the existing respondent/helper identity and actor/helper mismatch coverage. Code commit `ceb1a00794b7fc55365b6af541b0b5af7c8cbec1`; exact-head full CI [52617769271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52617769271) is queued. This remains a bounded proof/test tranche, not AR-050 or Stage 1 acceptance.
