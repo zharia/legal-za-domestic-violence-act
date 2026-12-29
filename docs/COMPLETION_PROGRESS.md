@@ -11317,3 +11317,8 @@ Run [52423205294](https://github.com/zharia/legal-za-domestic-violence-act/actio
 Source-first review found that the .personApplyingOnBehalfOfChild route accepted an arbitrary applicant without recording that the application was actually made on behalf of the child. Added `applicantActsOnBehalfOfChild` to `DVASection4ChildIndependentApplicationFacts`; the representative route now requires it. The child-personal route still requires applicant/child identity equality. A negative regression rejects the representative route when the fact is false, and a theorem plus core projection expose the condition. The s 4(4) route remains independent of s 4(3): no functionary/material-interest, written-consent, parental-consent, guardian-consent or assistance prerequisite has been introduced.
 
 Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`. Code commits: `d778587d2fc9e60e2c9e140325e199d80ba123c6`, `bfcb28f4c52be60f587f48107e37fdfecda4a0e3`. Exact-head full CI pending.
+
+
+### Section 4(4) same-child identity strengthening — 29 December 2026
+
+The initial representative-action proposition was strengthened from a Boolean to an identity-bearing field. `applicationMadeOnBehalfOfChildIdentity` must equal the `childIdentity` on the same application. A negative regression now rejects a representative application recorded against a different child; the core theorem exposes the exact identity equality. This prevents a true “acting on behalf” flag from being reused for the wrong child. Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`. Code heads: `a97825ebf7517526e3ad0257f5e4fbdeb1757e86`, `5f19d35f61d7464f01b9fe6bc825e1d3ca2590e4`. Exact-head full CI pending.
