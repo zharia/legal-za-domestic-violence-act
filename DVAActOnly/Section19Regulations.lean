@@ -350,7 +350,7 @@ example : ¬ DVASection19LegalAidChildRecipientQualifies
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
     { ageInYears := 17
-      recipientIdentity := 71
+      recipientIdentity := 72
       ageEvidenceRecipientIdentity := 72 } := by
   simp [DVASection19LegalAidChildRecipientQualifies,
     DVASection1Child]
