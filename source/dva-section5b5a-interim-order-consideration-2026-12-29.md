@@ -9,11 +9,11 @@ The B1 nested register contains three distinct operative nodes for s 5B(5), (a) 
 
 ## Formalisation
 
-Added `DVAActOnly.Section5BInterimOrderConsideration`, integrated into `DomesticViolenceActCore.lean`. The predicate requires receipt by the court of an affidavit from a DVA-defined electronic communications service provider containing s 5B(1)(b) information, identity continuity for the affidavit/provider/information, the same adjourned s 4 application and DVA-defined respondent, and the same qualified court. If the court elects to consider issuing an interim protection order under s 5(2), the consideration must occur on the date to which the proceedings were adjourned.
+Added `DVAActOnly.Section5BInterimOrderConsideration`, integrated into `DomesticViolenceActCore.lean`. The predicate requires receipt by the court of an affidavit from a DVA-defined electronic communications service provider containing s 5B(1)(b) information, identity continuity for the affidavit/provider/information, the same s 4 / s 5(1) application, adjourned proceeding and DVA-defined respondent, and the same qualified court. If the court elects to consider issuing an interim protection order under s 5(2), the consideration must occur on the date to which the proceedings were adjourned.
 
 The model preserves the statutory discretion: the court is not compelled to consider the question or to issue an interim order. The s 5B(5)(a) pathway does not import the separate s 5B(5)(b) evidentiary consequence as a mandatory condition.
 
-Six executable examples cover the permitted consideration event, the no-consideration branch, wrong date, missing affidavit, missing s 5B(1)(b) information and substituted respondent.
+Seven executable examples cover the permitted consideration event, the no-consideration branch, wrong date, missing affidavit, missing s 5B(1)(b) information and substituted respondent and substituted s 5(1) application.
 
 ## B1–B2 attachment
 

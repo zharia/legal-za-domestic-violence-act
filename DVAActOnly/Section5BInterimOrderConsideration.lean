@@ -50,6 +50,7 @@ def DVASection5BInterimOrderConsiderationCompliant
   f.informationFacts.informationFurnishedUnderSection5B1b ∧
   f.informationFacts.informationIdentity = f.affidavitInformationIdentity ∧
   f.informationFacts.originatingSection4ApplicationIdentity = f.applicationIdentity ∧
+  f.informationFacts.section5_1ApplicationIdentity = f.applicationIdentity ∧
   f.affidavitReceivedByCourt ∧
   f.affidavitContainsSection5B1bInformation ∧
   f.affidavitProviderIdentity = f.providerFacts.providerIdentity ∧
@@ -193,6 +194,20 @@ example : ¬ DVASection5BInterimOrderConsiderationCompliant
 /-- The affidavit cannot support consideration against a different respondent. -/
 example : ¬ DVASection5BInterimOrderConsiderationCompliant
     { s5b5Fixture with consideredRespondentIdentity := 999 } := by
+  simp [DVASection5BInterimOrderConsiderationCompliant,
+    s5b5Fixture,s5b5CourtFixture,s5b5ProviderFixture,
+    s5b5RespondentFixture,s5b5InformationFixture,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+/-- A different s 5(1) application cannot be substituted into the adjourned proceedings. -/
+example : ¬ DVASection5BInterimOrderConsiderationCompliant
+    { s5b5Fixture with
+      informationFacts :=
+        { s5b5InformationFixture with section5_1ApplicationIdentity := 999 } } := by
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5Fixture,s5b5CourtFixture,s5b5ProviderFixture,
     s5b5RespondentFixture,s5b5InformationFixture,
