@@ -36,7 +36,7 @@
 
 ## Important component-versus-operative-unit distinction
 
-The join uses `DVA:component:s-14` for AR-071 and `DVA:component:s-16` for AR-074. Both are component-heading IDs in the nested register and in the historical 676-row input. They do not identify the separately registered unnumbered operative sentences: the s 14 entitlement is a supplemental node, and the s 16 incorporation sentence was added as a distinct node on 29 December. Therefore the AR attachment to the component heading does not, by itself, establish sentence-level semantic coverage for those provisions.
+The current join attaches both the component and operative sentence for each provision: AR-071 attaches `DVA:component:s-14` and `DVA:s-14:L1849:entitlement`; AR-074 attaches `DVA:component:s-16` and `DVA:s-16:L1872:incorporation`. The two operative nodes are supplemental to the historical 676-row input but are included in the current 693-row output relation. This closes the B1–B2 attachment gap for the sole operative sentences of ss 14 and 16; full element-level semantic and proof/test acceptance remains a separate Stage 1 requirement.
 
 ## Complete row-level attachment relation
 
