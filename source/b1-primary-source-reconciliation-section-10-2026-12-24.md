@@ -10,7 +10,7 @@
 
 ## 1. Enacted operation and version boundary
 
-Act 14/2021 section 16 substitutes DVA section 10(1) and (2) only. It does not replace the whole section. The former wording of subsections (1) and (2) applies through 13 April 2023; the substituted wording applies from 14 April 2023. Subsection (3), which requires the clerk to forward notice of a variation or setting aside to the complainant and respondent, is retained continuously from the original Act.
+Act 14/2021 section 16 substitutes DVA section 10(1) and (2) only. It does not replace the whole section. The text-version sequence is original s 10(1)–(2), followed by the substitution in Act 14/2021 s 16; the effective boundary is not established by permitted text. Subsection (3) remains part of the original text version. Subsection (3), which requires the clerk to forward notice of a variation or setting aside to the complainant and respondent, is retained continuously from the original Act.
 
 The existing exact-collation record compares the substituted subsections against GG 45824 printed p. 52 and the current working transcription. The original section 10 text is recorded against GG 19537 printed p. 16. The targeted image review and text comparison are inherited from those dated source records; this note does not claim a new image inspection.
 
@@ -58,7 +58,7 @@ These pointers identify existing model consumers; they do not establish that eve
 ## 5. Acceptance and remaining boundary
 
 - [x] Confirm Act 14/2021 s 16 substitutes s 10(1)–(2), not the whole section.
-- [x] Confirm the 14 April 2023 effective boundary and preserve the original version interval.
+- [x] Confirm the subsection-specific substitution and retained-text boundary; leave effective dates unresolved where the permitted Acts require proclamation.
 - [x] Reconcile s 10(1)(a)–(b), s 10(2)(a)–(c), and retained s 10(3) to the statutory parent hierarchy.
 - [x] Link each labelled source unit to its existing Lean model anchor without representing the pointer as semantic closure.
 - [ ] Complete B2 semantic assessment and regression coverage for AR-062–065.
