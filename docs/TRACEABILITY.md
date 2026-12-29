@@ -86,3 +86,8 @@ The s 15(1) predicate now binds the party whose conduct is assessed to the same 
 ## Stage 1 increment — s 22 commencement date gating
 
 `DVA:s22` now represents the fixed commencement date as an optional value and requires its presence alongside the DVA's presidential-fixing and Gazette-publication gateway conditions. The active date projection returns `none` when either gateway condition is absent. No actual proclamation date is imported. The s 22 date remains unresolved under the permitted-source boundary. The B2 AR-093 mapping and source record have been corrected accordingly. Source: `source/sections-21-22-repeal-savings-commencement-formalisation-2026-12-23.md`. **Status:** pending exact-head full CI.
+
+
+## Stage 1 increment — s 2A/2B DVA-only recipient qualification
+
+`DVA:s2A(2)(a)(ii)`, `DVA:s2B(1)` and `DVA:s2B(2)(c)` now have active DVA-only recipient links in `DVAActOnly/Section2BRecipientDefinitionLink.lean`, imported by the core. The links consume the DVA-defined social-worker and SAPS-member qualification inputs, preserve the institutional SAPS initial-recipient route, and keep the two s 2B recipient stages distinct. Source: `source/dva-section2a-2b-recipient-definition-links-2026-12-29.md`. **Status:** pending exact-head full CI.
