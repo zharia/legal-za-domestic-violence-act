@@ -868,6 +868,17 @@ theorem act_only_core_s7_4_issued_emergency_relief_has_civil_judgment_effect
   dva_s7_4_issued_emergency_relief_order_has_civil_judgment_effect f h
 
 
+theorem act_only_core_s7_4_maintenance_order_binds_same_beneficiary_evidence
+    (f : DVASection7EmergencyMonetaryReliefOrderFacts)
+    (h : DVASection7EmergencyMonetaryReliefOrderMayBeMade f)
+    (maintenanceFacts : DVASection1EmergencyMaintenanceFacts)
+    (hMaintenance : f.relief = some (.maintenance maintenanceFacts)) :
+    maintenanceFacts.beneficiaryEvidenceIdentity =
+      maintenanceFacts.beneficiaryIdentity :=
+  dva_s7_4_maintenance_order_binds_same_beneficiary_evidence
+    f h maintenanceFacts hMaintenance
+
+
 theorem act_only_core_s1_emergency_maintenance_requires_DVA_protected_person
     (f : DVASection1EmergencyMaintenanceFacts)
     (h : DVASection1EmergencyMaintenanceQualifies f) :
