@@ -1308,8 +1308,22 @@ theorem act_only_core_s4_2_clerk_information_binds_DVA_respondent
     (h : DVASection4ClerkInformationDutySatisfied f) :
     DVASection1RespondentQualifies f.respondentFacts ∧
       f.respondentFacts.respondentIdentity = f.respondentIdentity ∧
-      f.respondentFacts.complainantIdentity = f.complainantIdentity :=
+      f.respondentFacts.complainantIdentity =
+        f.respondentRelationshipComplainantIdentity :=
   dva_s4_2_clerk_information_binds_DVA_respondent_to_same_parties f h
+
+
+theorem act_only_core_s4_2_recipient_link_binds_primary_complainant
+    (f : DVASection4ClerkInformationComplainantLinkFacts)
+    (h : DVASection4ClerkInformationComplainantLinked f)
+    (evidence : DVASection1ComplainantEvidence)
+    (hRecipient :
+      f.recipientEvidence = .complainant evidence ∨
+        f.recipientEvidence = .subsection3Applicant evidence) :
+    DVASection1ComplainantPrimaryPersonIdentity evidence =
+      f.informationFacts.respondentRelationshipComplainantIdentity :=
+  dva_s4_2_recipient_link_binds_primary_respondent_relationship
+    f h evidence hRecipient
 
 
 theorem act_only_core_s4_7_b_submission_requires_same_qualified_clerk
