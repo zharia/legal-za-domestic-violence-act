@@ -74,6 +74,7 @@ import DVAActOnly.Section6ARepositoryGovernance
 import DVAActOnly.Section17ECSP
 import DVAActOnly.Section5BRemovalOrderLink
 import DVAActOnly.Section5BHostDisclosureConsumers
+import DVAActOnly.Section5BParticularsHostDisclosureComposition
 import DVAActOnly.Section7ElectronicCommunicationOrderTerm
 import DVAActOnly.Section15Costs
 import DVAActOnly.Section16AppealReviewCrossReference
