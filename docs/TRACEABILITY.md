@@ -3987,3 +3987,8 @@ Exact-head full CI [52426396908](https://github.com/zharia/legal-za-domestic-vio
 ## Section 4(2) representative recipient identity — 29 December 2026
 
 The s 4(2) clerk-information recipient for a subsection 3 application is now joined to the actual qualifying s 4(3) application. `DVASection4ClerkInformationRepresentativeApplicationLinked` binds the unrepresented recipient identity to the actual s 4(3) applicant, the same complainant, and the DVA-defined primary-person identity used by the respondent relationship. Positive and identity-mismatch regressions are recorded in `DVAActOnly/Section4Applications.lean`. Source: `source/dva-section4-2-representative-recipient-identity-link-2026-12-29.md`. Exact-head CI remains pending; this is a bounded s 4(2) consumer correction, not closure of section 4 or the Act-wide traceability crosswalk.
+
+
+## Section 4(3) representative application → section 4(1)(b) lodgement — 29 December 2026
+
+Added `DVASection4RepresentativeApplicationLodgementLinked` to join the s 4(3) representative applicant and DVA-defined complainant to the s 4(1)(b) three-route lodgement gateway and s 12 jurisdiction. The route-specific court, application identity and date joins are explicit. Positive and negative regressions are in `DVAActOnly/Section4Applications.lean`. Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`. Exact-head CI pending. The representative route is not yet joined to s 4(7)(a) repository capture or s 4(7)(b) clerk submission.
