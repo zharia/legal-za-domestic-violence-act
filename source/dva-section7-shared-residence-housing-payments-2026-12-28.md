@@ -78,3 +78,8 @@ A focused B2 review found that the s 7(1)(c) shared-residence facts named the re
 The s 7(3) predicate already required regard to both parties' financial needs/resources; the existing negative regression isolated only the respondent side. Added a separate negative regression for failure to regard the complainant's financial needs/resources. This is test-coverage completion for an existing conjunct, not a change to the statutory rule.
 
 Code commits: `d009c6f0d6b4af21d541752b42a0518f2d751663`, `07d9b12affb89aef77af10598d77be345676dbe6`, `1e4c6ac13781a6ea31a19af950eb60b041ef4c5d`, `c871a49401d189f894ce812c7c60cb072a26794d`. Exact-head full CI [52614025299](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52614025299) is running; do not accept this increment until all gates, including executable model inventory, pass.
+
+
+## Acceptance — respondent identity and two-party finance regressions
+
+Corrective code head `c871a49401d189f894ce812c7c60cb072a26794d` passed exact-head full CI [52614025299](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52614025299). All gates passed: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The s 7(1)(c) direct-evidence respondent identity link, its negative mismatch regression, the child-in-care boundary, and the additional s 7(3) complainant-finances negative regression are accepted as bounded increments. This does not close the complete nested-unit/source/version audit for AR-050/AR-051 or Stage 1.
