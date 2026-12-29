@@ -11945,3 +11945,8 @@ Exact-head full CI [52618048198](https://github.com/zharia/legal-za-domestic-vio
 ### Section 7(5)(b) safety-direction identity regressions — 29 December 2026
 
 Added negative regressions to the address/contact protection model rejecting a s 7(5)(b) direction attached to a different protection order and a direction naming a different protected person. Code commit `54011761c8d29cfe7e3dffed90017163d46f090a`; exact-head full CI [52618769961](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52618769961) passed all gates, including executable model inventory. The bounded s 7(5)(b) identity regression tranche is accepted. The s 7(5)(a) default-omission/necessity exception and s 7(5)(c) child-specific rule remain distinct. No AR-053 acceptance is claimed pending full nested-unit/source/version/reverse-traceability review.
+
+
+### Section 7(1)(gA) communication-term identity regressions accepted — 29 December 2026
+
+Exact-head full CI [52618928327](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52618928327) passed at code head `67f5e830b3100e241c2ad6986295893a418b2c4f`, including the DVA-only boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Added negative regressions reject a communication term bound to the wrong respondent and a term not specified in the protection order. The electronic-disclosure branch continues to consume the DVA section 1 electronic-communication definition; the make-available branch remains an opaque communication identity. This is bounded AR-050 coverage, not full nested-unit acceptance.
