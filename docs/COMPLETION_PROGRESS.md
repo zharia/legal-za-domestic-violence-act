@@ -11241,3 +11241,13 @@ The protection-order Act-only definition and its s 8(1)/s 6(5) consumers were ad
 - `DVAActOnly/Section5And6ProtectionOrders.lean`: the s 6(5) service regression did not unfold the s 6 protection-order definition-link predicate and its underlying qualification predicate.
 
 Both are proof-script omissions, not changes to the statutory predicate. The section 8 regression now unfolds `DVASection1ProtectionOrderQualifies`; the section 6(5) regression unfolds `DVASection6ProtectionOrderDefinitionLinked` and `DVASection1ProtectionOrderQualifies`. Repairs are at `5f2be74e52d2423993d48a0814c1c89f5293e450` and `cca268d672057f7bd21710f2938bc5d034c645c8` respectively. Exact-head full CI for the repaired main head is pending; do not mark this protection-order increment accepted until it passes.
+
+
+### Downstream propagation repair — section 6 and section 8 consumers
+
+The next full run [52418902471](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52418902471) compiled the repaired section 8 warrant regression and section 6(5) service regression, then exposed downstream fixture propagation gaps caused by the newly required protection-order definition link:
+
+- `DVAActOnly/Section6CaptureLifecycle.lean` now supplies the same s 6 final-order definition link in its lifecycle service fixture, with matching order identity and s 6 context. The positive and negative lifecycle regressions now unfold both the link and its underlying context-sensitive predicate.
+- `DVAActOnly/Section8BreachResponse.lean` now supplies protection-order definition facts to its s 8 warrant lifecycle fixture and unfolds the Act-only qualification predicate throughout the positive/negative breach-response regressions. Its order is modelled as a final s 6 order used in the general s 8 context; the context flag remains false because the term is not being used in s 6 there.
+
+Changes: `9329079fa29d985884863433f791aeca564425af` and `bb1d7a0844f1e7ccbe585b4c08e4158ee7e6bab1`. The run's section 6 and section 8 errors were compile-time fixture/proof propagation failures; no statutory condition was relaxed. Exact-head full CI for the propagated fixes is pending. The protection-order increment remains unaccepted until full executable inventory passes.
