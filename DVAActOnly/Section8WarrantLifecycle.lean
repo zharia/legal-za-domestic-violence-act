@@ -256,6 +256,17 @@ example : DVASection8WarrantStatusCompliant
       warrantRemainsInForce := True } := by
   simp [DVASection8WarrantStatusCompliant]
 
+
+example : DVASection8WarrantStatusCompliant
+    { protectionOrderIdentity := 10
+      warrantIdentity := 20
+      warrantIssued := True
+      protectionOrderSetAside := True
+      warrantExecuted := False
+      warrantCancelledAfterExecution := False
+      warrantRemainsInForce := False } := by
+  simp [DVASection8WarrantStatusCompliant]
+
 example : ¬ DVASection8WarrantStatusCompliant
     { protectionOrderIdentity := 10
       warrantIdentity := 20
