@@ -136,6 +136,20 @@ theorem dva_s5c_3_urgent_override_requires_limited_period_and_opportunity
   have hRule := h.2 ⟨hExisting, hNewOrder⟩
   exact hRule.1 hOverride
 
+theorem dva_s5c_3_rejects_urgent_override_without_opportunity
+    (f : DVASection5CExistingOrdersFacts)
+    (hNoOpportunity :
+      ¬ f.complainantOpportunityToApplyForAmendmentVariationOrSettingAside)
+    (hExisting : f.relevantExistingOrdersInPlace)
+    (hNewOrder : f.newProtectionOrderOrSection7OrderIssued)
+    (hOverride : f.newOrderIssuedNotwithstandingExistingOrders) :
+    ¬ DVASection5CExistingOrdersCompliant f := by
+  intro h
+  have hRule :=
+    dva_s5c_3_urgent_override_requires_limited_period_and_opportunity
+      f h hExisting hNewOrder hOverride
+  exact hNoOpportunity hRule.2.2
+
 theorem dva_s5c_3_rejects_urgent_override_without_limited_period
     (f : DVASection5CExistingOrdersFacts)
     (hNoLimitedPeriod : ¬ f.limitedPeriodDeterminedByCourt)
