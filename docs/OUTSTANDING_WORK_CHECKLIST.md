@@ -5272,3 +5272,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 - [x] Add representative s 4(3) → s 4(1)(b) → s 4(7)(a) repository capture → s 4(7)(b) immediate clerk submission composite, with positive and application-identity negative regressions.
 - [ ] Confirm exact-head CI for representative lifecycle commit `571673c4ccc5fe50a9ed4d99b69483aff3da5a85`.
 - [ ] Continue cross-stage audit of s 4(2), independent s 4(4) child applications and s 4(5) out-of-hours consideration; do not conflate their applicant routes.
+
+
+- [ ] Confirm exact-head CI for `9224f32942f6d909c8437867589558ce32a0e764` after the second s 4(2) theorem projection correction; prior run [52430184798](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430184798) failed executable inventory on that projection.
