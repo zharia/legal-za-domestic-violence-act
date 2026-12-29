@@ -125,11 +125,11 @@ theorem dva_s21_savings_always_maps_to_one_of_three_deemed_classes
     (f : DVASection21SavingsFacts)
     (h : DVASection21SavingsApplies f) :
     DVASection21DeemedMatterKind f.sourceMatterKind ≠ none := by
-  cases f.sourceMatterKind with
-  | application => simp [DVASection21DeemedMatterKind]
-  | proceeding => simp [DVASection21DeemedMatterKind]
-  | interdict => simp [DVASection21DeemedMatterKind]
-  | other => exact (h.2.2 rfl).elim
+  cases hKind : f.sourceMatterKind with
+  | application => simp [DVASection21DeemedMatterKind, hKind]
+  | proceeding => simp [DVASection21DeemedMatterKind, hKind]
+  | interdict => simp [DVASection21DeemedMatterKind, hKind]
+  | other => exact False.elim (h.2.2 hKind)
 
 theorem dva_s21_savings_excludes_other_matter
     (f : DVASection21SavingsFacts)
