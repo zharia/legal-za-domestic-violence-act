@@ -5535,4 +5535,9 @@ The B1 source hierarchy preserves “and” between sibling subparagraphs. The a
 
 ### Section 7(2) selected-branch activation — pending exact-head CI
 
-The paragraph (a) order-evidence branch and paragraph (b) recommendation-evidence branch now require their respective nested `orderImposed` / `recommendationMade` propositions to be true when selected. Negative regressions reject an absent order and an absent recommendation. This corrects a vacuous implication path without resolving U-108's conjunction interpretation. Code commit `5b3031728018492179b2e285cd5cd1d8b5f5cbb7`; exact-head CI [52616487008](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52616487008) is queued. The s 7(2) source/model note is `source/b2-s7-2-conjunction-interpretation-2026-12-29.md`.
+The paragraph (a) order-evidence branch and paragraph (b) recommendation-evidence branch now require their respective nested `orderImposed` / `recommendationMade` propositions to be true when selected. Negative regressions reject an absent order and an absent recommendation. This corrects a vacuous implication path without resolving U-108's conjunction interpretation. Code commit `5b3031728018492179b2e285cd5cd1d8b5f5cbb7`; exact-head full CI [52616487008](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52616487008) passed all gates, including DVA-only import boundary, whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The s 7(2) source/model note is `source/b2-s7-2-conjunction-interpretation-2026-12-29.md`.
+
+
+### Section 7(2) nested identity regression tranche — pending exact-head verification
+
+Added negative regressions for weapon-term respondent mismatch, accompaniment beneficiary mismatch, paragraph (a) order identity mismatch, and paragraph (b) recommendation complainant mismatch. Code commit `fc01ac5c15d98914df2b06327a64f51faafd4b85`; verify exact-head full CI and executable inventory before accepting. This extends the accepted selected-branch activation; U-108 remains an independent legal-construction hold.
