@@ -320,6 +320,7 @@ inductive DVASection6FinalOrderServiceActor
 
 structure DVASection6FinalOrderServiceFacts where
   finalProtectionOrderIssued : Prop
+  protectionOrderDefinitionLinkFacts : DVASection6ProtectionOrderDefinitionLinkFacts
   serviceActor : DVASection6FinalOrderServiceActor
   serviceActorIdentity : Nat
   serviceActorClerkFacts : Option DVASection1ClerkOfCourtFacts
@@ -349,7 +350,9 @@ def DVASection6FinalOrderServiceActorQualifies
 def DVASection6FinalOrderServiceDutySatisfied
     (f : DVASection6FinalOrderServiceFacts) : Prop :=
   f.finalProtectionOrderIssued →
-    (f.respondentServiceRecipientIdentity = f.respondentIdentity ∧
+    (DVASection6ProtectionOrderDefinitionLinked
+        f.protectionOrderDefinitionLinkFacts ∧
+      f.respondentServiceRecipientIdentity = f.respondentIdentity ∧
       f.complainantServiceRecipientIdentity = f.complainantIdentity ∧
       DVASection6FinalOrderServiceActorQualifies f ∧
       f.originalOrderServedOnRespondent ∧
@@ -363,16 +366,18 @@ theorem dva_s6_5_final_order_service_requires_respondent_service_and_time
     (h : DVASection6FinalOrderServiceDutySatisfied f)
     (hIssued : f.finalProtectionOrderIssued) :
     f.originalOrderServedOnRespondent ∧
-      f.originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible :=
-  ⟨(h hIssued).2.2.2.1,(h hIssued).2.2.2.2.1⟩
+      f.originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible := by
+  rcases h hIssued with ⟨_,_,_,_,hServed,hTime,_,_,_⟩
+  exact ⟨hServed,hTime⟩
 
 theorem dva_s6_5_final_order_service_binds_both_recipient_identities
     (f : DVASection6FinalOrderServiceFacts)
     (h : DVASection6FinalOrderServiceDutySatisfied f)
     (hIssued : f.finalProtectionOrderIssued) :
     f.respondentServiceRecipientIdentity = f.respondentIdentity ∧
-      f.complainantServiceRecipientIdentity = f.complainantIdentity :=
-  ⟨(h hIssued).1,(h hIssued).2.1⟩
+      f.complainantServiceRecipientIdentity = f.complainantIdentity := by
+  rcases h hIssued with ⟨_,hRespondent,hComplainant,_,_,_,_,_,_⟩
+  exact ⟨hRespondent,hComplainant⟩
 
 theorem dva_s6_5_service_actor_is_DVA_qualified_clerk_when_clerk_route
     (f : DVASection6FinalOrderServiceFacts)
@@ -383,7 +388,7 @@ theorem dva_s6_5_service_actor_is_DVA_qualified_clerk_when_clerk_route
       f.serviceActorClerkFacts = some clerkFacts ∧
       clerkFacts.personIdentity = f.serviceActorIdentity ∧
       DVASection1ClerkOfCourtQualifies clerkFacts := by
-  have hActor := (h hIssued).2.2.1
+  have hActor := (h hIssued).2.2.2.1
   simpa [DVASection6FinalOrderServiceActorQualifies,hClerk] using hActor
 
 structure DVASection6PoliceForwardingFacts where
@@ -1635,6 +1640,12 @@ example : ¬ DVASection6Section5_4NoShowRouteQualifies
 
 example : DVASection6FinalOrderServiceDutySatisfied
     { finalProtectionOrderIssued := True
+      protectionOrderDefinitionLinkFacts := {
+        protectionOrderIdentity := 600
+        definitionFacts := {
+          orderIdentity := 600
+          issueSource := .section6Final
+          termUsedInSection6 := True } }
       serviceActor := .peaceOfficerIdentifiedByCourt
       serviceActorIdentity := 50
       serviceActorClerkFacts := none
@@ -1654,6 +1665,12 @@ example : DVASection6FinalOrderServiceDutySatisfied
 
 example : ¬ DVASection6FinalOrderServiceDutySatisfied
     { finalProtectionOrderIssued := True
+      protectionOrderDefinitionLinkFacts := {
+        protectionOrderIdentity := 600
+        definitionFacts := {
+          orderIdentity := 600
+          issueSource := .section6Final
+          termUsedInSection6 := True } }
       serviceActor := .clerkOfCourt
       serviceActorIdentity := 10
       serviceActorClerkFacts := some {
@@ -1676,6 +1693,12 @@ example : ¬ DVASection6FinalOrderServiceDutySatisfied
 
 example : DVASection6FinalOrderServiceActorQualifies
     { finalProtectionOrderIssued := True
+      protectionOrderDefinitionLinkFacts := {
+        protectionOrderIdentity := 600
+        definitionFacts := {
+          orderIdentity := 600
+          issueSource := .section6Final
+          termUsedInSection6 := True } }
       serviceActor := .clerkOfCourt
       serviceActorIdentity := 10
       serviceActorClerkFacts := some {
@@ -1697,6 +1720,12 @@ example : DVASection6FinalOrderServiceActorQualifies
 
 example : DVASection6FinalOrderServiceActorQualifies
     { finalProtectionOrderIssued := True
+      protectionOrderDefinitionLinkFacts := {
+        protectionOrderIdentity := 600
+        definitionFacts := {
+          orderIdentity := 600
+          issueSource := .section6Final
+          termUsedInSection6 := True } }
       serviceActor := .sheriff
       serviceActorIdentity := 40
       serviceActorClerkFacts := none
@@ -1714,6 +1743,12 @@ example : DVASection6FinalOrderServiceActorQualifies
 
 example : ¬ DVASection6FinalOrderServiceActorQualifies
     { finalProtectionOrderIssued := True
+      protectionOrderDefinitionLinkFacts := {
+        protectionOrderIdentity := 600
+        definitionFacts := {
+          orderIdentity := 600
+          issueSource := .section6Final
+          termUsedInSection6 := True } }
       serviceActor := .clerkOfCourt
       serviceActorIdentity := 10
       serviceActorClerkFacts := none
@@ -1732,6 +1767,12 @@ example : ¬ DVASection6FinalOrderServiceActorQualifies
 
 example : ¬ DVASection6FinalOrderServiceActorQualifies
     { finalProtectionOrderIssued := True
+      protectionOrderDefinitionLinkFacts := {
+        protectionOrderIdentity := 600
+        definitionFacts := {
+          orderIdentity := 600
+          issueSource := .section6Final
+          termUsedInSection6 := True } }
       serviceActor := .peaceOfficerIdentifiedByCourt
       serviceActorIdentity := 50
       serviceActorClerkFacts := none
