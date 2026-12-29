@@ -26,8 +26,7 @@ structure DVASection5BResponseFacts where
 def DVASection5BExtensionValid (f : DVASection5BResponseFacts) : Prop :=
   f.extensionGranted →
     (f.extensionAffidavitFiled ∧ f.cannotProvideWithinInitialPeriod ∧
-      0 < f.furtherOrdinaryCourtDaysAllowed ∧
-      f.furtherOrdinaryCourtDaysAllowed ≤ 5)
+      f.furtherOrdinaryCourtDaysAllowed = 5)
 
 def DVASection5BResponseDeadlineSatisfied
     (f : DVASection5BResponseFacts) : Prop :=
@@ -61,12 +60,20 @@ theorem dva_s5b_response_deadline_is_five_ordinary_court_days_without_extension
   · exact False.elim (hNoExtension hExtended.1)
   · exact ⟨hInformation,hDefault.2⟩
 
+theorem dva_s5b_extension_is_exactly_five_additional_ordinary_court_days
+    (f : DVASection5BResponseFacts)
+    (hValid : DVASection5BExtensionValid f)
+    (hGranted : f.extensionGranted) :
+    f.furtherOrdinaryCourtDaysAllowed = 5 :=
+  (hValid hGranted).2.2
+
 theorem dva_s5b_extension_cannot_exceed_five_additional_ordinary_court_days
     (f : DVASection5BResponseFacts)
     (hValid : DVASection5BExtensionValid f)
     (hGranted : f.extensionGranted) :
-    f.furtherOrdinaryCourtDaysAllowed ≤ 5 :=
-  (hValid hGranted).2.2.2
+    f.furtherOrdinaryCourtDaysAllowed ≤ 5 := by
+  rw [dva_s5b_extension_is_exactly_five_additional_ordinary_court_days f hValid hGranted]
+  exact Nat.le_refl 5
 
 /-- Section 5B(2): materially false statement in the provider affidavit. -/
 structure DVASection5BFalseAffidavitFacts where
@@ -388,5 +395,157 @@ example :
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationsServiceProviderQualifies]
+
+
+/-! ## Sections 5B(3)(b)–(4) — provider extension/cancellation applications -/
+
+inductive DVASection5BProviderApplicationKind
+  | extension
+  | cancellation
+  deriving DecidableEq, Repr
+
+structure DVASection5BProviderApplicationFacts where
+  directionServedOnProvider : Prop
+  directionIdentity : Nat
+  servedDirectionIdentity : Nat
+  providerFacts : DVASection1ElectronicCommunicationsServiceProviderFacts
+  applicationProviderIdentity : Nat
+  applicationInPrescribedManner : Prop
+  applicationAffidavitInPrescribedForm : Prop
+  applicationKind : DVASection5BProviderApplicationKind
+  cannotProvideInformationTimeously : Prop
+  extensionPeriodRequestedInOrdinaryCourtDays : Nat
+  providesServiceToComplainant : Prop
+  providesServiceToRespondent : Prop
+  requestedInformationAvailableInRecords : Prop
+  serviceUsedToHostCommunication : Prop
+  serviceUsedToDiscloseCommunication : Prop
+
+/-- A provider application under s 5B(3)(b) must be made by the directed
+provider, in the prescribed manner and by prescribed-form affidavit. The
+extension route requires inability to provide timeously and a further period
+of exactly five ordinary court days. The cancellation route requires at least
+one of the three enacted grounds. -/
+def DVASection5BProviderApplicationQualifies
+    (f : DVASection5BProviderApplicationFacts) : Prop :=
+  f.directionServedOnProvider ∧
+  f.directionIdentity = f.servedDirectionIdentity ∧
+  DVASection1ElectronicCommunicationsServiceProviderQualifies f.providerFacts ∧
+  f.applicationProviderIdentity = f.providerFacts.providerIdentity ∧
+  f.applicationInPrescribedManner ∧
+  f.applicationAffidavitInPrescribedForm ∧
+  (match f.applicationKind with
+    | .extension =>
+        f.cannotProvideInformationTimeously ∧
+          f.extensionPeriodRequestedInOrdinaryCourtDays = 5
+    | .cancellation =>
+        (¬ f.providesServiceToComplainant ∨
+          ¬ f.providesServiceToRespondent) ∨
+        ¬ f.requestedInformationAvailableInRecords ∨
+        ¬ f.serviceUsedToHostCommunication ∨
+        ¬ f.serviceUsedToDiscloseCommunication)
+
+theorem dva_s5b_provider_application_binds_same_served_direction_and_provider
+    (f : DVASection5BProviderApplicationFacts)
+    (h : DVASection5BProviderApplicationQualifies f) :
+    f.directionIdentity = f.servedDirectionIdentity ∧
+      f.applicationProviderIdentity = f.providerFacts.providerIdentity := by
+  rcases h with ⟨_, hDirection, _, hProvider, _, _, _⟩
+  exact ⟨hDirection, hProvider⟩
+
+theorem dva_s5b_extension_application_requires_inability_and_five_days
+    (f : DVASection5BProviderApplicationFacts)
+    (h : DVASection5BProviderApplicationQualifies f)
+    (hExtension : f.applicationKind = .extension) :
+    f.cannotProvideInformationTimeously ∧
+      f.extensionPeriodRequestedInOrdinaryCourtDays = 5 := by
+  rw [hExtension] at h
+  exact h.2.2.2.2.2.2
+
+theorem dva_s5b_cancellation_application_requires_enacted_ground
+    (f : DVASection5BProviderApplicationFacts)
+    (h : DVASection5BProviderApplicationQualifies f)
+    (hCancellation : f.applicationKind = .cancellation) :
+    (¬ f.providesServiceToComplainant ∨
+      ¬ f.providesServiceToRespondent) ∨
+    ¬ f.requestedInformationAvailableInRecords ∨
+    ¬ f.serviceUsedToHostCommunication ∨
+    ¬ f.serviceUsedToDiscloseCommunication := by
+  rw [hCancellation] at h
+  exact h.2.2.2.2.2.2
+
+structure DVASection5BProviderApplicationDecisionFacts where
+  applicationFacts : DVASection5BProviderApplicationFacts
+  decisionDirectionIdentity : Nat
+  decisionProviderIdentity : Nat
+  courtConsideredApplication : Prop
+  additionalEvidenceRequested : Prop
+  additionalEvidenceRequestInPrescribedManner : Prop
+  additionalEvidenceProvidedByAffidavit : Prop
+  courtDecisionGiven : Prop
+  courtGrantedRequestedRelief : Prop
+  providerInformedOfOutcomeInPrescribedFormAndManner : Prop
+
+/-- Section 5B(4): after receipt of an extension/cancellation application the
+court must consider it, decide it and notify the same provider of the outcome.
+Any additional evidence requested is requested in the prescribed manner and
+provided by affidavit. -/
+def DVASection5BProviderApplicationDecisionCompliant
+    (f : DVASection5BProviderApplicationDecisionFacts) : Prop :=
+  DVASection5BProviderApplicationQualifies f.applicationFacts ∧
+  f.decisionDirectionIdentity = f.applicationFacts.directionIdentity ∧
+  f.decisionProviderIdentity = f.applicationFacts.applicationProviderIdentity ∧
+  f.courtConsideredApplication ∧
+  (f.additionalEvidenceRequested →
+    f.additionalEvidenceRequestInPrescribedManner ∧
+      f.additionalEvidenceProvidedByAffidavit) ∧
+  f.courtDecisionGiven ∧
+  f.providerInformedOfOutcomeInPrescribedFormAndManner
+
+theorem dva_s5b_provider_application_decision_requires_consideration_decision_and_notice
+    (f : DVASection5BProviderApplicationDecisionFacts)
+    (h : DVASection5BProviderApplicationDecisionCompliant f) :
+    f.courtConsideredApplication ∧
+      f.courtDecisionGiven ∧
+      f.providerInformedOfOutcomeInPrescribedFormAndManner := by
+  rcases h with ⟨_, _, _, hConsidered, _, hDecision, hNotice⟩
+  exact ⟨hConsidered, hDecision, hNotice⟩
+
+theorem dva_s5b_provider_application_additional_evidence_is_conditional_affidavit
+    (f : DVASection5BProviderApplicationDecisionFacts)
+    (h : DVASection5BProviderApplicationDecisionCompliant f)
+    (hRequested : f.additionalEvidenceRequested) :
+    f.additionalEvidenceRequestInPrescribedManner ∧
+      f.additionalEvidenceProvidedByAffidavit := by
+  rcases h with ⟨_, _, _, _, hEvidence, _, _⟩
+  exact hEvidence hRequested
+
+/-! ## Section 5B(5) — information is evidence available under s 5(1) -/
+
+structure DVASection5BInformationEvidenceFacts where
+  informationFurnishedUnderSection5B1b : Prop
+  informationIdentity : Nat
+  evidenceItemIdentity : Nat
+  originatingSection4ApplicationIdentity : Nat
+  section5_1ApplicationIdentity : Nat
+  evidenceAvailableForSection5_1Consideration : Prop
+
+def DVASection5BInformationEvidenceLinked
+    (f : DVASection5BInformationEvidenceFacts) : Prop :=
+  f.informationFurnishedUnderSection5B1b →
+    f.informationIdentity = f.evidenceItemIdentity ∧
+      f.originatingSection4ApplicationIdentity =
+        f.section5_1ApplicationIdentity ∧
+      f.evidenceAvailableForSection5_1Consideration
+
+theorem dva_s5b_5_furnished_information_forms_part_of_section5_1_evidence
+    (f : DVASection5BInformationEvidenceFacts)
+    (h : DVASection5BInformationEvidenceLinked f)
+    (hFurnished : f.informationFurnishedUnderSection5B1b) :
+    f.informationIdentity = f.evidenceItemIdentity ∧
+      f.originatingSection4ApplicationIdentity =
+        f.section5_1ApplicationIdentity ∧
+      f.evidenceAvailableForSection5_1Consideration :=
+  h hFurnished
 
 end DomesticViolenceAct
