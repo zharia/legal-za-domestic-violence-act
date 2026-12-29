@@ -5,14 +5,14 @@
 **DVA units:** long title; Preamble; enacting formula; Arrangement of Sections  
 **Original primary instrument:** Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, Vol. 402, Notice 1551, printed folio 2  
 **Arrangement amendment:** Domestic Violence Amendment Act 14 of 2021, GG 45824, 28 January 2022, s 1, printed folios 2 and 4  
-**Commencement:** Proclamation R.117 of 2023, GG 48419, 14 April 2023, printed folio 3; Act 14/2021 (except s 6A) commenced 14 April 2023  
+**Commencement status under the binding source boundary:** unresolved. Act 14/2021 s 28(1) makes commencement proclamation-dependent; proclamations are excluded from this DVA formalisation's permitted substantive source corpus.  
 **Status:** B1 primary-source locators and legal-effect classes reconciled for the long title, all 15 Preamble propositions, the formal enacting formula and the inserted Arrangement index. The Preamble's original text collation is reused from the prior page-image checked source record; no fresh page-image inspection is claimed. A1 global source reconciliation and B1/B2 closure remain open.
 
 ## 1. Source hierarchy and version boundaries
 
 The original Act's long title, Preamble and enacting formula appear on printed folio 2 of GG 19537. The existing retained-text collation records direct page-image inspection and comparison with the working transcription; no textual discrepancy was identified. The official South African Government Gazette PDF was independently consulted for this reconciliation. The long title and Preamble remain original 1998 enactment text in the bounded five-amending-Act corpus. No operation in those five identified amending Acts targets the long title or Preamble.
 
-The Arrangement of Sections is different. It was not part of the original 1998 Act. Section 1 of Act 14 of 2021 inserted it into the principal Act. The inserted table is printed across folios 2 and 4 of GG 45824. Proclamation R.117 of 2023, issued under s 28(1) of Act 14/2021 and published in GG 48419, fixed 14 April 2023 as the commencement date for that Act except s 6A. Accordingly, the Arrangement's operative-in-the-document interval begins 14 April 2023; its publication on 28 January 2022 is not its commencement date.
+The Arrangement of Sections is different. It was not part of the original 1998 Act. Section 1 of Act 14 of 2021 inserted it into the principal Act. The inserted table is printed across folios 2 and 4 of GG 45824. Act 14/2021 s 28(1) makes commencement dependent on a proclamation. Because proclamations are excluded by the binding DVA source mandate, the Arrangement's actual commencement date and effective interval are not established within the permitted corpus. Its publication on 28 January 2022 is not treated as its commencement date.
 
 The Arrangement contains **34 listed entries**: 33 numbered section headings (including inserted lettered sections) and the Schedule. It does not list the Preamble. The repository's 35-component Whole-Act inventory separately includes the Preamble as a component; that 35 count must not be attributed to the Arrangement table itself.
 
@@ -64,7 +64,7 @@ The earlier supplement described the Arrangement titles as identifying “35 com
 - [x] Confirm original Act source: GG 19537, 2 December 1998, printed folio 2.
 - [x] Classify all 15 Preamble propositions without converting them into independent operative duties or remedies.
 - [x] Confirm the Arrangement was inserted by Act 14/2021 s 1, GG 45824, printed folios 2 and 4.
-- [x] Confirm commencement on 14 April 2023 under Proclamation R.117/2023, subject to the proclamation's express s 6A exception.
+- [x] Confirm that Act 14/2021 s 28(1) makes commencement proclamation-dependent; leave the actual Arrangement commencement date unresolved because the required proclamation is outside the permitted source corpus.
 - [x] Correct the distinction between 34 Arrangement entries and the 35-component inventory that separately includes the Preamble.
 - [ ] Complete A1's remaining principal-Act source-currency/discrepancy disposition.
 - [ ] Complete B1 for all remaining section 1 definitions and operative source units.
@@ -77,7 +77,6 @@ The earlier supplement described the Arrangement titles as identifying “35 com
 - Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, printed folio 2: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Parliament-hosted facsimile of the same original Gazette: https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf
 - Domestic Violence Amendment Act 14 of 2021, GG 45824, 28 January 2022, s 1, printed folios 2 and 4: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023, printed folio 3: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
 - Existing page-image checked retained-text collation: `source/long-title-and-preamble-retained-text-collation.md`
 - Existing original instrument folio index: `source/original-act-gazette-reconciliation.md`
 - Existing structural inventory: `source/b1-preamble-and-schedule-source-units-2026-12-23.md`
