@@ -5341,3 +5341,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [ ] Confirm exact-head full CI for the DVA-only sheriff/peace-officer qualification implementation at `dc8d221fa5d14fa05537e2425b3fb6acb621b87a`; the prior external module import was rejected and has been replaced by DVA-only facts/predicates.
+
+
+- [x] A5 spiritual abuse: source-first three-route audit, s 5(2) positive consumer and actor/respondent negative regression; exact-head full CI [52413345269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413345269) passed.
