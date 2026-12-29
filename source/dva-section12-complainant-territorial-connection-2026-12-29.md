@@ -41,3 +41,10 @@ The code is not accepted until exact-head full CI passes, including Lake build a
 The five substituted respondent connections and the original single respondent-residence connection are now represented in `DVAActOnly/Section12RespondentLink.lean`, imported by the active core. The bridge composes the DVA s 1 respondent/complainant definition link, binds the same respondent identity, applies the selected s 12 text-version permission, and requires the same selected respondent connection to match the court area. The original respondent-residence version is distinguished from the substituted permanent/temporary residence, study, business and employment alternatives.
 
 Positive substituted respondent temporary-residence and negative respondent-identity/court-area regressions are included. The respondent bridge does not change the separate complainant bridge above. **Exact-head CI for this continuation is pending.**
+
+
+## s 12(1)(c) cause-of-action territorial connection
+
+The existing general jurisdiction predicate also has an explicit positive and negative regression for the independent cause-of-action location route in `DVAActOnly/Section12Jurisdiction.lean`. This route is not forced through either party's residence/study/business/employment evidence. The s 12(1) unnumbered conclusion remains represented by the requirement for a DVA-defined court and at least one permitted territorial basis. Subsection (2)'s version-specific no-minimum-period rule and subsection (3)'s Republic-wide enforceability retain their separate proof anchors in the same module.
+
+**Exact-head CI for the s 12(1)(c) regressions is pending.**
