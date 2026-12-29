@@ -3005,4 +3005,88 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1ElderAbuseQualifies,
     DVASection1ElderAbuseDomesticRelationshipLinked]
 
+
+/- Intimidation's common compulsion intent and lawful-choice condition apply
+to every route. This fixture uses physical violence against another person,
+with the intent directed at compelling the complainant, and carries that
+typed form into the s 5(2) prima-facie evidence gateway. -/
+private def s5s6IntimidationDomesticViolenceFacts :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 20
+    form := .intimidation
+    evidence := .intimidation {
+      complainantIdentity := 20
+      route := .physicalViolence 30 True
+      intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
+      compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
+      lawfulRightForCompelledChoice := True } }
+
+private def s5s6IntimidationRespondentDomesticViolenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := s5s6RespondentFacts
+    domesticViolenceFacts := s5s6IntimidationDomesticViolenceFacts }
+
+example : DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink :=
+        s5s6IntimidationRespondentDomesticViolenceLink
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6IntimidationRespondentDomesticViolenceLink,
+    s5s6IntimidationDomesticViolenceFacts,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1IntimidationQualifies,
+    DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies]
+
+example : ¬ DVASection5InterimProtectionOrderDutyApplies
+    { applicationSubmittedUnderSection4_1_b := True
+      applicationComplainantIdentity := 20
+      applicationRespondentIdentity := 10
+      respondentNoticeGiven := False
+      respondentDomesticViolenceEvidenceLink := {
+        respondentFacts := s5s6RespondentFacts
+        domesticViolenceFacts := {
+          s5s6IntimidationDomesticViolenceFacts with
+          evidence := .intimidation {
+            complainantIdentity := 20
+            route := .physicalViolence 30 True
+            intentToCompelComplainantToDoOrAbstainFromLawfulAct := True
+            compelledChoice := .abstainFromSomethingComplainantHasLawfulRightToDo
+            lawfulRightForCompelledChoice := False } } }
+      courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+      complainantSufferingOrMaySufferHarmAsResult := True
+      issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      interimProtectionOrderIssued := False } := by
+  simp [DVASection5InterimProtectionOrderDutyApplies,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6IntimidationDomesticViolenceFacts,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1IntimidationQualifies,
+    DVASection1IntimidationRouteQualifies,
+    DVASection1IntimidationElectronicEvidenceQualifies]
+
 end DomesticViolenceAct
