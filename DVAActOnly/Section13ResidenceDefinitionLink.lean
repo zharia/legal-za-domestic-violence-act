@@ -137,7 +137,9 @@ private def s13SharedResidenceService : DVASection13SharedResidencePersonalServi
   { serviceActorFacts := {
       route := .clerk
       actorIdentity := 13
-      clerkFacts := some s13ResidenceClerk }
+      clerkFacts := some s13ResidenceClerk
+      sheriffFacts := none
+      peaceOfficerFacts := none }
     complainantIdentity := 21
     respondentIdentity := 22
     complainantAndRespondentShareSameResidence := True
