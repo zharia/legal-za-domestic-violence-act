@@ -215,4 +215,63 @@ example : ¬ DVASection12RespondentConnectionQualifies
     s12RespondentComplainantEvidence,s12RespondentRelationship,
     s12RespondentDomesticViolence,s12RespondentCourt]
 
+
+example : DVASection12RespondentConnectionQualifies
+    { s12RespondentConnection with
+      jurisdictionFacts :=
+        { s12RespondentConnection.jurisdictionFacts with
+          textVersion := .originalAct116
+          connectingBasisMatchesCourtArea := fun basis =>
+            basis = .respondentResidence }
+      connectionBasis := .originalResidence } := by
+  simp [DVASection12RespondentConnectionQualifies,
+    DVASection12RespondentConnectionMapsToJurisdictionBasis,
+    DVASection12BasisAllowed,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s12RespondentConnection,s12RespondentFacts,
+    s12RespondentComplainantEvidence,s12RespondentRelationship,
+    s12RespondentDomesticViolence,s12RespondentCourt]
+
+example : ¬ DVASection12RespondentConnectionQualifies
+    { s12RespondentConnection with
+      jurisdictionFacts :=
+        { s12RespondentConnection.jurisdictionFacts with
+          textVersion := .originalAct116 }
+      connectionBasis := .temporaryResidence } := by
+  simp [DVASection12RespondentConnectionQualifies,
+    DVASection12RespondentConnectionMapsToJurisdictionBasis,
+    DVASection12BasisAllowed,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s12RespondentConnection,s12RespondentFacts,
+    s12RespondentComplainantEvidence,s12RespondentRelationship,
+    s12RespondentDomesticViolence,s12RespondentCourt]
+
 end DomesticViolenceAct
