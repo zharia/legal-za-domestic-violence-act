@@ -406,6 +406,74 @@ theorem dva_s17_1_unnumbered_connector_selects_penalty_for_same_paragraph
       DVASection17PenaltyForTextVersion f.textVersion
         f.offenceFacts.paragraph f.convictionHistory := rfl
 
+private def s17ConnectorCourtFacts : DVASection1CourtFacts :=
+  { courtIdentity := 17
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+private def s17ConnectorIdentityFacts : DVASection11IdentityPublicationFacts :=
+  { publicationOccurs := False
+    informationMightDirectlyRevealPartyIdentity := False
+    informationMightIndirectlyRevealPartyIdentity := False }
+
+private def s17ConnectorDirectionFacts :
+    DVASection11CourtPublicationDirectionFacts :=
+  { textVersion := .substitutedByAct14Of2021
+    informationRelatesToDVAProceedings := False
+    informationIsFurtherToIdentityProhibition := False
+    courtFacts := s17ConnectorCourtFacts
+    courtDirectedNoPublication := False
+    courtSatisfiedInterestsOfJustice := False
+    publicationOccurs := False
+    bonaFideLawReport := False
+    lawReportMentionsPartyNames := False
+    lawReportRevealsPartyIdentities := False
+    lawReportRevealsWitnessIdentities := False }
+
+private def s17ConnectorFacts
+    (section7Contravention : Prop) : DVASection17Subsection1Facts :=
+  { paragraph := .paragraphA
+    section7ContraventionEstablished := section7Contravention
+    identityPublicationFacts := s17ConnectorIdentityFacts
+    section11DirectionFacts := s17ConnectorDirectionFacts
+    failureToComplyWithSection11_2_bDirection := False
+    paragraphDFacts :=
+      { affidavitReferredToInSection8_4_a := False
+        declarationRelatingToApplicationContemplatedInAct := False
+        statementFalseInMaterialRespect := False
+        statementMadeWilfully := False } }
+
+private def s17ConnectorLiabilityFacts
+    (section7Contravention convictionEstablished : Prop) :
+    DVASection17Subsection1LiabilityFacts :=
+  { textVersion := .act14Of2021Section22
+    offenceFacts := s17ConnectorFacts section7Contravention
+    convictionHistory := .firstConviction
+    convictionEstablished := convictionEstablished }
+
+example : DVASection17Subsection1LiabilityApplies
+    (s17ConnectorLiabilityFacts True True) := by
+  simp [DVASection17Subsection1LiabilityApplies,
+    DVASection17Subsection1OffenceCommitted,
+    s17ConnectorLiabilityFacts,s17ConnectorFacts]
+
+example : ¬ DVASection17Subsection1LiabilityApplies
+    (s17ConnectorLiabilityFacts True False) := by
+  simp [DVASection17Subsection1LiabilityApplies,
+    DVASection17Subsection1OffenceCommitted,
+    s17ConnectorLiabilityFacts,s17ConnectorFacts]
+
+example : ¬ DVASection17Subsection1LiabilityApplies
+    (s17ConnectorLiabilityFacts False True) := by
+  simp [DVASection17Subsection1LiabilityApplies,
+    DVASection17Subsection1OffenceCommitted,
+    s17ConnectorLiabilityFacts,s17ConnectorFacts]
+
+example :
+    (DVASection17Subsection1ApplicablePenalty
+      (s17ConnectorLiabilityFacts True True)).maximumImprisonmentMonths = 5 := rfl
+
 theorem dva_s17_act15_changes_paragraph_d_text_not_penalty_band
     (paragraph : DVASection17Subsection1Paragraph)
     (history : DVASection17ConvictionHistory) :
