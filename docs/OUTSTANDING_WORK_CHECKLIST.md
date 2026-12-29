@@ -5451,3 +5451,8 @@ The 18 additional previously unattached operative nodes are attached to their ac
 Section 5B(1)(b)(v) and s 5B(3)(b)(ii)(cc) now have typed DVA-only host/disclosure consumer links in `DVAActOnly.Section5BHostDisclosureConsumers`. The first binds candidate host/disclosure clues to the same communication and provider/service, with the DVA s 5B(12) definition on the host route and no invented equality with the directed provider. The second binds the served provider's own service, affidavit assertions and same communication, preserving the no-host OR no-disclosure cancellation ground. Non-use remains an applicant assertion, not a court finding. Exact-head full CI [52580603178](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52580603178) passed at `e58bbae130a2c878d98d61b06efde30a9238b8fb`.
 
 This closes the two named consumer links only. Full s 5B nested-unit semantic/source-version review and the whole-Act Stage 1 audit remain outstanding.
+
+
+## 29 December 2026 — component-root disposition
+
+The 26 unattached component roots are explicitly classified as structural headings/container roots with no independent operative proposition; their child units remain separately represented. The remaining 184 unattached nodes are all section 1 definition units for A5 consumer closure. The raw 693-node relation remains 483 attached / 210 unattached / 22 multiply attached / zero unknown. Disposition ledger: `source/b1-b2-unattached-component-root-disposition-2026-12-29.md`. The 26 root dispositions passed source-register/manifest cross-check. Continue with the 184 section 1 definition units and their actual consumers; do not force component headings into ActRule rows.
