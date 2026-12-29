@@ -106,6 +106,7 @@ import DVAActOnly.ControllingBehaviour
 import DVAActOnly.ChildExposure
 import DVAActOnly.UnauthorisedEntry
 import DVAActOnly.Section3APrivateResidenceEntry
+import DVAActOnly.Section3ArrestAssistance
 import DVAActOnly.ResidualConduct
 import DVAActOnly.DomesticViolenceUmbrella
 import DVAActOnly.Complainant
