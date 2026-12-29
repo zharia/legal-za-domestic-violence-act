@@ -8,8 +8,9 @@ The DVA defines coercive behaviour as compelling or forcing a complainant either
 
 ## Formalisation
 
-Added `DVAActOnly/CoerciveBehaviour.lean`. The two alternatives are distinct mechanisms. Each requires:
-- the respondent to be the actor;
+Added `DVAActOnly/CoerciveBehaviour.lean`. The two alternatives are distinct mechanisms. The typed facts do not model a separate actor identity. They preserve the coercion and lawful-right conditions; respondent/third-party attribution remains governed by the DVA respondent definition and the operative respondent evidence link.
+
+Each route requires:
 - the complainant to have been compelled or forced; and
 - the lawful-right proposition corresponding to the selected alternative.
 
@@ -34,3 +35,8 @@ The module is integrated into `DomesticViolenceActCore`; the executable reports 
 ## Subsequent core-integration verification
 
 The current core import and executable inventory were re-run at exact code head `766894e8e3cc51a5f287f56c7fefd9eb521f7f24`. Full CI [52174227555](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52174227555) passed, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable inventory. A later hygiene pass removed duplicate import/inventory/output lines; its exact-head CI is pending.
+
+
+## A5 source-note correction — 29 December 2026
+
+The earlier draft incorrectly stated that the coercive-behaviour typed facts require a separate respondent-as-actor identity field. The DVA-only structure does not carry such a field, and the section 1 umbrella explicitly returns no actor identity for this constructor. The operative respondent attribution remains at the DVA respondent evidence-link layer. The source note is corrected to avoid claiming a statutory/typed actor condition that the model does not encode.
