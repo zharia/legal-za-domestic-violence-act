@@ -1,6 +1,6 @@
 # B1 source-register reconciliation crosswalk — 29 December 2026
 
-**Status:** structural reconciliation complete; 266/720 mappings have bounded primary-source path acceptance; remaining 454 mappings are candidates; **not Stage 1 legal/source acceptance**.  
+**Status:** structural reconciliation complete; 329/720 mappings have bounded primary-source path acceptance; remaining 391 mappings are candidates; **not Stage 1 legal/source acceptance**.  
 **Branch:** `main` only.  
 **Inputs:** the 720-row locator ledger, 693-row nested register and separate 27-row Preamble/Schedule register, all read from `main`.
 
@@ -30,8 +30,8 @@ A one-to-one destination constraint is enforced separately within each register.
 | Unmatched locator rows | 0 |
 | Destination collisions | 0 |
 | Proposed canonical statutory IDs | 720 |
-| Primary-source path accepted | 266 |
-| Awaiting primary-source path verification | 454 |
+| Primary-source path accepted | 329 |
+| Awaiting primary-source path verification | 391 |
 | Canonical-ID collisions | 0 |
 
 ## Proposed canonical statutory identifier scheme
@@ -1078,6 +1078,80 @@ The historical Act 55/2003 insertion of former s 5(1A) is retained only as versi
 | `DVA:5c-existing-and-reciprocal-orders-or-applications:L1278:(c)` | s 5C(3)(c) | `DVA:s5c(3)(c)` | Act 14/2021 s 10, GG 45824, printed folios 32–38 |
 
 This accepts source-path identity and version operations only. It does not certify the B2 semantic model, Lean proof/test coverage, reverse traceability or independent legal review. Commencement remains unresolved under Act 14/2021 s 28(1); the 2003 former s 5(1A) commencement date is also not established by permitted text. Stage 1 remains open.
+
+## Additional primary-source path acceptance — sections 6 and 6A (63 units)
+
+**Accepted source-path tranche: 63 / 720 crosswalk mappings.** Together with the previously accepted 266 mappings, **329 of 720** mappings now have bounded primary-source path acceptance.
+
+The B1 source note records 42 labelled units in s 6 and 19 labelled units in s 6A, together with the two component headings. The corresponding 63 crosswalk paths and canonical IDs are accepted against Act 14/2021 s 11, GG 45824, printed folios 40 and 42 (whole-section substitution of s 6), and Act 14/2021 s 12, GG 45824, printed folios 42–44 (insertion of s 6A). Detailed hierarchy and model boundaries are recorded in source/b1-primary-source-reconciliation-section-6-2026-12-24.md and source/b1-primary-source-reconciliation-section-6a-2026-12-25.md. No fresh page-image inspection is claimed for this tranche.
+
+| Source snapshot ID | Accepted statutory path | Accepted canonical ID | Exact permitted source locator |
+|---|---|---|---|
+| `DVA:6-issuing-of-final-protection-order:whole` | s 6 | `DVA:s6` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1287:(1)` | s 6(1) | `DVA:s6(1)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1290:(a)` | s 6(1)(a) | `DVA:s6(1)(a)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1292:(b)` | s 6(1)(b) | `DVA:s6(1)(b)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1297:(1A)` | s 6(1A) | `DVA:s6:(1a)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1301:(a)` | s 6(1A)(a) | `DVA:s6:(1a)(a)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1303:(b)` | s 6(1A)(b) | `DVA:s6:(1a)(b)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1309:(2)` | s 6(2) | `DVA:s6(2)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1312:(a)` | s 6(2)(a) | `DVA:s6(2)(a)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1314:(b)` | s 6(2)(b) | `DVA:s6(2)(b)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1317:(c)` | s 6(2)(c) | `DVA:s6(2)(c)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1319:(i)` | s 6(2)(c)(i) | `DVA:s6(2)(c)(i)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1324:(ii)` | s 6(2)(c)(ii) | `DVA:s6(2)(c)(ii)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1326:(2A)` | s 6(2A) | `DVA:s6:(2a)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1327:(a)` | s 6(2A)(a) | `DVA:s6:(2a)(a)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1332:(i)` | s 6(2A)(a)(i) | `DVA:s6:(2a)(a)(i)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1334:(ii)` | s 6(2A)(a)(ii) | `DVA:s6:(2a)(a)(ii)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1338:(b)` | s 6(2A)(b) | `DVA:s6:(2a)(b)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1341:(2B)` | s 6(2B) | `DVA:s6:(2b)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1342:(a)` | s 6(2B)(a) | `DVA:s6:(2b)(a)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1347:(i)` | s 6(2B)(a)(i) | `DVA:s6:(2b)(a)(i)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1349:(ii)` | s 6(2B)(a)(ii) | `DVA:s6:(2b)(a)(ii)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1351:(b)` | s 6(2B)(b) | `DVA:s6:(2b)(b)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1354:(3)` | s 6(3) | `DVA:s6(3)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1355:(a)` | s 6(3)(a) | `DVA:s6(3)(a)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1358:(b)` | s 6(3)(b) | `DVA:s6(3)(b)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1364:(a)` | s 6(3)(b)(a) | `DVA:s6(3)(b)(a)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1366:(b)` | s 6(3)(b)(b) | `DVA:s6(3)(b)(b)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1371:(4)` | s 6(4) | `DVA:s6(4)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1375:(5)` | s 6(5) | `DVA:s6(5)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1377:(a)` | s 6(5)(a) | `DVA:s6(5)(a)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1380:(b)` | s 6(5)(b) | `DVA:s6(5)(b)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1385:(6)` | s 6(6) | `DVA:s6(6)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1386:(a)` | s 6(6)(a) | `DVA:s6(6)(a)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1390:(b)` | s 6(6)(b) | `DVA:s6(6)(b)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1392:(i)` | s 6(6)(b)(i) | `DVA:s6(6)(b)(i)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1394:(ii)` | s 6(6)(b)(ii) | `DVA:s6(6)(b)(ii)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1396:(iii)` | s 6(6)(b)(iii) | `DVA:s6(6)(b)(iii)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1398:(aa)` | s 6(6)(b)(iii)(aa) | `DVA:s6(6)(b)(iii)(aa)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1400:(bb)` | s 6(6)(b)(iii)(bb) | `DVA:s6(6)(b)(iii)(bb)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1404:(7)` | s 6(7) | `DVA:s6(7)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1407:(a)` | s 6(7)(a) | `DVA:s6(7)(a)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6-issuing-of-final-protection-order:L1410:(b)` | s 6(7)(b) | `DVA:s6(7)(b)` | Act 14/2021 s 11, GG 45824, printed folios 40 and 42 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:whole` | s 6A | `DVA:s6a` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1416:(1)` | s 6A(1) | `DVA:s6a(1)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1419:(2)` | s 6A(2) | `DVA:s6a(2)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1420:(a)` | s 6A(2)(a) | `DVA:s6a(2)(a)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1424:(b)` | s 6A(2)(b) | `DVA:s6a(2)(b)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1426:(i)` | s 6A(2)(b)(i) | `DVA:s6a(2)(b)(i)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1429:(ii)` | s 6A(2)(b)(ii) | `DVA:s6a(2)(b)(ii)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1432:(iii)` | s 6A(2)(b)(iii) | `DVA:s6a(2)(b)(iii)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1434:(iv)` | s 6A(2)(b)(iv) | `DVA:s6a(2)(b)(iv)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1438:(3)` | s 6A(3) | `DVA:s6a(3)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1443:(a)` | s 6A(3)(a) | `DVA:s6a(3)(a)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1445:(b)` | s 6A(3)(b) | `DVA:s6a(3)(b)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1447:(c)` | s 6A(3)(c) | `DVA:s6a(3)(c)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1450:(d)` | s 6A(3)(d) | `DVA:s6a(3)(d)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1453:(e)` | s 6A(3)(e) | `DVA:s6a(3)(e)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1455:(f)` | s 6A(3)(f) | `DVA:s6a(3)(f)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1457:(g)` | s 6A(3)(g) | `DVA:s6a(3)(g)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1459:(h)` | s 6A(3)(h) | `DVA:s6a(3)(h)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1463:(i)` | s 6A(3)(i) | `DVA:s6a(3)(i)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+| `DVA:6a-integrated-electronic-repository-for-domestic-violence-protection-orders:L1465:(j)` | s 6A(3)(j) | `DVA:s6a(3)(j)` | Act 14/2021 s 12, GG 45824, printed folios 42–44 |
+
+This accepts source-path identity and enacted version operations only. It does not accept the B2 semantic model, Lean proof/test coverage, reverse traceability or independent legal review. Commencement remains unresolved under Act 14/2021 s 28(1), including s 6A; no status of commencement or operational deployment is inferred. Stage 1 remains open.
 
 ## Nested-register parent-reference integrity
 
