@@ -107,6 +107,43 @@ def dvaSection12OriginalOnlyJurisdictionBases :
 theorem dva_s12_has_one_original_only_respondent_residence_basis :
     dvaSection12OriginalOnlyJurisdictionBases.length = 1 := by decide
 
+theorem dva_s12_current_basis_list_has_no_duplicates :
+    dvaSection12JurisdictionBases.Nodup := by
+  decide
+
+/-- The current basis catalogue is extensionally exact: it contains every
+connection admitted by substituted s 12(1), and excludes the superseded
+single respondent-residence constructor. -/
+theorem dva_s12_current_basis_list_exact :
+    ∀ basis,
+      basis ∈ dvaSection12JurisdictionBases ↔
+        DVASection12BasisAllowed .substitutedByAct14Of2021 basis := by
+  intro basis
+  cases basis <;>
+    simp [dvaSection12JurisdictionBases, DVASection12BasisAllowed]
+
+/-- Under the original text, the sole connection absent from the current
+catalogue is respondent residence in its undifferentiated form. -/
+theorem dva_s12_original_basis_list_exact :
+    ∀ basis,
+      basis ∈ dvaSection12OriginalOnlyJurisdictionBases ↔
+        DVASection12BasisAllowed .originalAct116 basis := by
+  intro basis
+  cases basis <;>
+    simp [dvaSection12OriginalOnlyJurisdictionBases, DVASection12BasisAllowed]
+
+/-- The statutory no-specific-minimum-period rule applies to the complainant
+under the original text, and to both parties under the substituted text. -/
+theorem dva_s12_no_minimum_period_rule_exact :
+    ∀ version party,
+      DVASection12NoMinimumPeriodRuleApplies version party ↔
+        (version = .originalAct116 ∧ party = .complainant) ∨
+          version = .substitutedByAct14Of2021 := by
+  intro version party
+  cases version <;> cases party <;>
+    simp [DVASection12NoMinimumPeriodRuleApplies]
+
+
 theorem dva_s12_jurisdiction_requires_DVA_defined_court
     (f : DVASection12JurisdictionFacts)
     (h : DVASection12CourtHasJurisdiction f) :
