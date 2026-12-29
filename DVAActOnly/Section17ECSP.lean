@@ -286,6 +286,7 @@ private def s17ProviderOffenceFacts (actor : Section17ECSPActor) :
         electronicCommunicationRecipientIdentity := 0
         electronicCommunicationUsed := False
         electronicCommunicationFacts := none
+        electronicCommunicationInformationIdentity := 0
         electronicCommunicationDisclosedToRespondent := False
         informationProvidedToRespondent := False
         directionReferenceNumberIncluded := False
@@ -310,6 +311,7 @@ private def s17NotificationOffenceFacts
         electronicCommunicationRecipientIdentity := 20
         electronicCommunicationUsed := False
         electronicCommunicationFacts := none
+        electronicCommunicationInformationIdentity := 0
         electronicCommunicationDisclosedToRespondent := False
         informationProvidedToRespondent := False
         directionReferenceNumberIncluded := False
