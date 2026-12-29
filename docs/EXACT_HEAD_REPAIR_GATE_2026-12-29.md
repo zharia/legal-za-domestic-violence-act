@@ -82,3 +82,21 @@ Corrections subsequently committed:
 - `e04212d4035f4bdc19ac93fc22f3c4d28723dc37`: corrected the final s 5C projection depths after checking the theorem's right-associated conjunction structure. Exact-head run [52539549005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52539549005) was queued.
 
 **Acceptance remains withheld.** The next controlling result is the exact-head CI for the latest code commit, and its model-inventory output must be inspected. The project remains incomplete and Stage 1 remains open.
+
+
+## Third repair tranche — capture lifecycle identity joins
+
+The executable model inventory at `ddc9d8237d272ec29850ea411393fe6f91de8af1` advanced beyond the s 5C and s 5–6 protection-order examples and exposed further defects:
+
+- `DVAActOnly/Section5CaptureLifecycle.lean`: the interim-order evidence link omitted its required `complainantEvidence` field. Lean inserted a proof hole during elaboration, which caused the positive and two negative capture examples to inherit `sorry` warnings. The fixture now supplies a direct DVA complainant whose person, respondent, relationship and domestic-violence evidence identities match the order and respondent facts. The proof simplification explicitly unfolds the complainant qualification and primary identity/relationship projections.
+- `DVAActOnly/Section6CaptureLifecycle.lean`: the hearing-evidence fixture's simplification did not unfold its named complainant-evidence definition or the direct-complainant predicate. The five affected proof blocks now unfold those facts and the predicate explicitly; this preserves the typed complainant/evidence join rather than weakening it.
+
+Commits:
+- `cfa3ad3f9c334e6eada9f40d736bfd9f5a2c0c78` — section 5 typed complainant evidence fixture.
+- `ed8ad85b5f825d35741d630175f9387f7ab2c0ee` — section 6 complainant evidence unfolding.
+
+Exact-head CI:
+- [Run 52540232437](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52540232437) — at `cfa3ad3`; full Lean build passed, executable model inventory was still running at the time of this update.
+- [Run 52540246529](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52540246529) — at `ed8ad85`; full Lean build passed, executable model inventory was still running at the time of this update.
+
+Neither run is accepted until the full workflow completes successfully. The project remains incomplete; this tranche closes no statutory stage.
