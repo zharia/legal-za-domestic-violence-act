@@ -17,6 +17,7 @@ External qualifications referenced by the DVA remain opaque inputs.
 /-- Section 5B(2)–(3): provider response to a served direction. -/
 structure DVASection5BResponseFacts where
   directionServedOnProvider : Prop
+  directionCancelled : Prop
   informationFurnishedToCourt : Prop
   ordinaryCourtDaysFromService : Nat
   extensionGranted : Prop
@@ -46,10 +47,15 @@ theorem dva_s5b_response_failure_requires_service
     (h : DVASection5BInformationResponseFailure f) :
     f.directionServedOnProvider := h.1
 
+theorem dva_s5b_response_failure_requires_uncancelled_direction
+    (f : DVASection5BResponseFacts)
+    (h : DVASection5BInformationResponseFailure f) :
+    ¬ f.directionCancelled := h.2.1
+
 theorem dva_s5b_response_failure_requires_missing_or_late_information
     (f : DVASection5BResponseFacts)
     (h : DVASection5BInformationResponseFailure f) :
-    ¬ DVASection5BResponseDeadlineSatisfied f := h.2
+    ¬ DVASection5BResponseDeadlineSatisfied f := h.2.2
 
 theorem dva_s5b_response_deadline_is_five_ordinary_court_days_without_extension
     (f : DVASection5BResponseFacts)
@@ -224,6 +230,7 @@ theorem dva_s5b_provider_offence_has_four_routes :
 example :
     DVASection5BInformationResponseFailure
       { directionServedOnProvider := True
+    directionCancelled := False
         informationFurnishedToCourt := False
         ordinaryCourtDaysFromService := 6
         extensionGranted := False
