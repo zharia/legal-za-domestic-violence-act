@@ -22,8 +22,9 @@ structure DVASection15DiscretionaryCostsFacts where
   courtOrdersCostsAgainstParty : Prop
 
 /-- Original s 15 permitted a discretionary costs order only on the stated
-conduct finding. From 14 April 2023, substituted s 15(1) additionally
-requires regard to the parties' conduct as far as relevant. -/
+conduct finding. The text substituted by Act 14 of 2021, s 20, additionally
+requires regard to the parties' conduct as far as relevant. The commencement
+interval remains unresolved under the binding source mandate. -/
 def DVASection15DiscretionaryCostsOrderQualifies
     (f : DVASection15DiscretionaryCostsFacts) : Prop :=
   f.courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably ∧
