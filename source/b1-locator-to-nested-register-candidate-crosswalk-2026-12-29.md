@@ -775,6 +775,11 @@ The separate register contains 27 source-unit rows; 27 are matched by exact sour
 
 No unused Preamble/Schedule register rows.
 
+
+## B1 disposition synchronization
+
+The locator ledger's 355 rows previously marked `Unassessed` have now had their B1 source/hierarchy disposition synchronized from the corresponding nested-register row. The nested-register disposition is preserved in the locator ledger with an explicit prefix and the verification field points back to the mapped nested row. The 365 other locator rows retain their existing B1 dispositions. The current locator ledger therefore has **zero rows labelled Unassessed**, but this is only a source-register disposition synchronization: it does not establish B2 semantic acceptance, Lean proof/test coverage, or independent legal review. A missing Lean anchor remains an explicit separate gap.
+
 ## B1–B2 join remains a separate reconciliation
 
 The B1–B2 join reports 676 B1 rows processed, 458 distinct nested-register IDs attached to 93 ActRule rows, and 19 IDs appearing under more than one ActRule. The output includes two legacy IDs for the s 14 entitlement and s 16 incorporation sentence that are not nested-register IDs. The 676 processing counter is not reproducible from the published output. It is not the number of IDs attached and must not be used as the legal-unit denominator.
