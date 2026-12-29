@@ -5405,3 +5405,16 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [x] Verify s 8(3) same-complainant affidavit-filer identity join and negative substitution regression; exact-head full CI [52435855688](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435855688) passed.
+
+
+## Stage 1 — three-register source-unit reconciliation (29 December 2026)
+
+- [x] Reconcile the 682-row locator ledger, 686-row nested register and separate 27-row Preamble/Schedule register into a reproducible candidate crosswalk.
+- [x] Map 648 locator rows to nested-register rows and all 27 Preamble/Schedule rows by exact source-unit ID; no destination collisions.
+- [x] Identify the seven unmatched locator rows and the 38 nested-only rows; retain them as explicit open work rather than silently omitting them.
+- [ ] Add/reconcile the 37 nested-only s 1 definition parents and s 2(c) into the canonical locator inventory, preserving exact parent/child hierarchy.
+- [ ] Resolve the seven unnumbered locator units: s 2 opening clause; s 11(1)(a) proviso; s 12(1) conclusion; s 16 incorporation sentence; two s 17 consequence clauses; s 20 operative sentence.
+- [ ] Verify all 675 candidate mappings against permitted enacted/Gazette text; record exact source instrument, printed folio/page/paragraph, amendment operation and effective interval only where established.
+- [ ] Reconcile the 676-row B1–B2 processing counter against its generator/input snapshot; distinguish it from the 458 distinct IDs attached to ActRule entries.
+- [ ] Assign stable normalized statutory identifiers; do not treat line-based snapshot IDs as canonical legal identifiers.
+- [ ] Complete Stage 1 acceptance review before proceeding to Stage 2.
