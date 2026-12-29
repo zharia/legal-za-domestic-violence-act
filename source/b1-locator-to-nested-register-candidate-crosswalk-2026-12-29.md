@@ -1,6 +1,6 @@
 # B1 source-register reconciliation crosswalk — 29 December 2026
 
-**Status:** structural reconciliation complete; 394/720 mappings have bounded primary-source path acceptance; remaining 326 mappings are candidates; **not Stage 1 legal/source acceptance**.  
+**Status:** structural reconciliation complete; 506/720 mappings have bounded primary-source path acceptance; remaining 214 mappings are candidates; **not Stage 1 legal/source acceptance**.  
 **Branch:** `main` only.  
 **Inputs:** the 720-row locator ledger, 693-row nested register and separate 27-row Preamble/Schedule register, all read from `main`.
 
@@ -30,13 +30,13 @@ A one-to-one destination constraint is enforced separately within each register.
 | Unmatched locator rows | 0 |
 | Destination collisions | 0 |
 | Proposed canonical statutory IDs | 720 |
-| Primary-source path accepted | 394 |
-| Awaiting primary-source path verification | 326 |
+| Primary-source path accepted | 506 |
+| Awaiting primary-source path verification | 214 |
 | Canonical-ID collisions | 0 |
 
 ## Proposed canonical statutory identifier scheme
 
-Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings, 18 section 17 mappings, 47 section 2–3A mappings, 51 sections 4/4A mappings and 123 sections 5–5C mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 454 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
+Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings, 18 section 17 mappings, 47 section 2–3A mappings, 51 sections 4/4A mappings, 123 sections 5–5C mappings, 63 sections 6/6A mappings, 65 sections 7/9/14–16 mappings, 43 sections 10–14 mappings and 69 sections 18–22 mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 214 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
 
 ## Candidate crosswalk
 
@@ -1235,6 +1235,134 @@ The detailed source/hierarchy records are source/b1-primary-source-reconciliatio
 | `DVA:16-appeal-and-review:whole` | s 16 | `DVA:s16` | Act 14/2021 s 21, GG 45824, printed folio 54 |
 
 This accepts source-path identity and version operations only. It does not accept B2 semantics, Lean proof/test coverage, reverse traceability or independent legal review. Commencement remains unresolved where Act 116 s 22 or Act 14 s 28(1) requires an excluded proclamation. Stage 1 remains open.
+
+
+## Additional primary-source path acceptance — sections 10–14 (43 units)
+
+The 43 source paths below are accepted against the existing exact-operation and retained-text collations consolidated in `source/sections-10-to-14-combined-source-status.md`. The acceptance is limited to the provision paths and version operations stated in that record: Act 14/2021 ss 16–19 substitute the identified subsections of ss 10–13; the listed remaining subsections and s 14 are retained from Act 116/1998. It does not claim a new page-image inspection or expand the permitted source corpus.
+
+| Source snapshot ID | Accepted statutory path | Accepted canonical ID | Exact permitted source locator |
+|---|---|---|---|
+| `DVA:10-variation-or-setting-aside-of-protection-order:whole` | s 10 | `DVA:s10` | Act 14/2021 s 16, GG 45824, printed p. 52 |
+| `DVA:10-variation-or-setting-aside-of-protection-order:L1738:(1)` | s 10(1) | `DVA:s10(1)` | Act 14/2021 s 16, GG 45824, printed p. 52 |
+| `DVA:10-variation-or-setting-aside-of-protection-order:L1739:(a)` | s 10(1)(a) | `DVA:s10(1)(a)` | Act 14/2021 s 16, GG 45824, printed p. 52 |
+| `DVA:10-variation-or-setting-aside-of-protection-order:L1743:(b)` | s 10(1)(b) | `DVA:s10(1)(b)` | Act 14/2021 s 16, GG 45824, printed p. 52 |
+| `DVA:10-variation-or-setting-aside-of-protection-order:L1748:(2)` | s 10(2) | `DVA:s10(2)` | Act 14/2021 s 16, GG 45824, printed p. 52 |
+| `DVA:10-variation-or-setting-aside-of-protection-order:L1750:(a)` | s 10(2)(a) | `DVA:s10(2)(a)` | Act 14/2021 s 16, GG 45824, printed p. 52 |
+| `DVA:10-variation-or-setting-aside-of-protection-order:L1752:(b)` | s 10(2)(b) | `DVA:s10(2)(b)` | Act 14/2021 s 16, GG 45824, printed p. 52 |
+| `DVA:10-variation-or-setting-aside-of-protection-order:L1754:(c)` | s 10(2)(c) | `DVA:s10(2)(c)` | Act 14/2021 s 16, GG 45824, printed p. 52 |
+| `DVA:10-variation-or-setting-aside-of-protection-order:L1760:(3)` | s 10(3) | `DVA:s10(3)` | Act 116/1998, GG 19537, printed folio 16 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:whole` | s 11 | `DVA:s11` | Act 14/2021 s 17, GG 45824, printed p. 52 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1765:(1)` | s 11(1) | `DVA:s11(1)` | Act 116/1998, GG 19537, printed folio 16 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1766:(a)` | s 11(1)(a) | `DVA:s11(1)(a)` | Act 116/1998, GG 19537, printed folio 16 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1768:(a)` | s 11(1)(a), nested list item (a) | `DVA:s11(1)(a):nested-list-item-(a)` | Act 116/1998, GG 19537, printed folio 16 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1770:(b)` | s 11(1)(a), nested list item (b) | `DVA:s11(1)(a):nested-list-item-(b)` | Act 116/1998, GG 19537, printed folio 16 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1772:(c)` | s 11(1)(a), nested list item (c) | `DVA:s11(1)(a):nested-list-item-(c)` | Act 116/1998, GG 19537, printed folio 16 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1775:(d)` | s 11(1)(a), nested list item (d) | `DVA:s11(1)(a):nested-list-item-(d)` | Act 116/1998, GG 19537, printed folio 16 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1777:(e)` | s 11(1)(a), nested list item (e) | `DVA:s11(1)(a):nested-list-item-(e)` | Act 116/1998, GG 19537, printed folio 16 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1779:(f)` | s 11(1)(a), nested list item (f) | `DVA:s11(1)(a):nested-list-item-(f)` | Act 116/1998, GG 19537, printed folio 16 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1781:(g)` | s 11(1)(a), nested list item (g) | `DVA:s11(1)(a):nested-list-item-(g)` | Act 116/1998, GG 19537, printed folio 16 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1784:(h)` | s 11(1)(a), nested list item (h) | `DVA:s11(1)(a):nested-list-item-(h)` | Act 116/1998, GG 19537, printed folio 16 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1785:proviso` | s 11(1)(a) unnumbered interests-of-justice exclusion proviso | `DVA:s11(1)(a):unnumbered-interests-of-justice-exclusion-proviso` | Act 116/1998, GG 19537, printed folio 16 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1789:(b)` | s 11(1)(b) | `DVA:s11(1)(b)` | Act 116/1998, GG 19537, printed folio 16 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1792:(2)` | s 11(2) | `DVA:s11(2)` | Act 14/2021 s 17, GG 45824, printed p. 52 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1793:(a)` | s 11(2)(a) | `DVA:s11(2)(a)` | Act 14/2021 s 17, GG 45824, printed p. 52 |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1796:(b)` | s 11(2)(b) | `DVA:s11(2)(b)` | Act 14/2021 s 17, GG 45824, printed p. 52 |
+| `DVA:12-jurisdiction:whole` | s 12 | `DVA:s12` | Act 14/2021 s 18, GG 45824, printed p. 54 |
+| `DVA:12-jurisdiction:L1805:(1)` | s 12(1) | `DVA:s12(1)` | Act 14/2021 s 18, GG 45824, printed p. 54 |
+| `DVA:12-jurisdiction:L1807:(a)` | s 12(1)(a) | `DVA:s12(1)(a)` | Act 14/2021 s 18, GG 45824, printed p. 54 |
+| `DVA:12-jurisdiction:L1810:(b)` | s 12(1)(b) | `DVA:s12(1)(b)` | Act 14/2021 s 18, GG 45824, printed p. 54 |
+| `DVA:12-jurisdiction:L1813:(c)` | s 12(1)(c) | `DVA:s12(1)(c)` | Act 14/2021 s 18, GG 45824, printed p. 54 |
+| `DVA:12-jurisdiction:L1814:conclusion` | s 12(1) unnumbered jurisdictional conclusion | `DVA:s12(1):unnumbered-jurisdictional-conclusion` | Act 14/2021 s 18, GG 45824, printed p. 54 |
+| `DVA:12-jurisdiction:L1818:(2)` | s 12(2) | `DVA:s12(2)` | Act 14/2021 s 18, GG 45824, printed p. 54 |
+| `DVA:12-jurisdiction:L1821:(3)` | s 12(3) | `DVA:s12(3)` | Act 116/1998, GG 19537, printed folio 16 |
+| `DVA:13-service-of-documents:whole` | s 13 | `DVA:s13` | Act 14/2021 s 19, GG 45824, printed p. 54 |
+| `DVA:13-service-of-documents:L1825:(1)` | s 13(1) | `DVA:s13(1)` | Act 14/2021 s 19, GG 45824, printed p. 54 |
+| `DVA:13-service-of-documents:L1826:(a)` | s 13(1)(a) | `DVA:s13(1)(a)` | Act 14/2021 s 19, GG 45824, printed p. 54 |
+| `DVA:13-service-of-documents:L1830:(b)` | s 13(1)(b) | `DVA:s13(1)(b)` | Act 14/2021 s 19, GG 45824, printed p. 54 |
+| `DVA:13-service-of-documents:L1833:(i)` | s 13(1)(b)(i) | `DVA:s13(1)(b)(i)` | Act 14/2021 s 19, GG 45824, printed p. 54 |
+| `DVA:13-service-of-documents:L1836:(ii)` | s 13(1)(b)(ii) | `DVA:s13(1)(b)(ii)` | Act 14/2021 s 19, GG 45824, printed p. 54 |
+| `DVA:13-service-of-documents:L1839:(c)` | s 13(1)(c) | `DVA:s13(1)(c)` | Act 14/2021 s 19, GG 45824, printed p. 54 |
+| `DVA:13-service-of-documents:L1844:(2)` | s 13(2) | `DVA:s13(2)` | Act 116/1998, GG 19537, printed folio 18 |
+| `DVA:14-legal-representation:whole` | s 14 | `DVA:s14` | Act 116/1998, GG 19537, printed folio 18 |
+| `DVA:14-legal-representation:L1849:entitlement` | s 14, sole operative sentence | `DVA:s14:sole-operative-sentence` | Act 116/1998, GG 19537, printed folio 18 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:whole` | s 18 | `DVA:s18` | Act 116/1998, GG 19537, printed folio 20; Act 14/2021 s 23, GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1929:(1)` | s 18(1) | `DVA:s18(1)` | Act 116/1998, GG 19537, printed folio 20; Act 14/2021 s 23, GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1931:(a)` | s 18(1)(a) | `DVA:s18(1)(a)` | Act 116/1998, GG 19537, printed folio 20; Act 14/2021 s 23, GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1933:(b)` | s 18(1)(b) | `DVA:s18(1)(b)` | Act 116/1998, GG 19537, printed folio 20; Act 14/2021 s 23, GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1934:scope` | s 18(1) shared scope clause | `DVA:s18(1):shared-scope-clause` | Act 116/1998, GG 19537, printed folio 20; Act 14/2021 s 23, GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1938:(i)` | s 18(1)(i) | `DVA:s18(1)(i)` | Act 116/1998, GG 19537, printed folio 20; Act 14/2021 s 23, GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1941:(ii)` | s 18(1)(ii) | `DVA:s18(1)(ii)` | Act 116/1998, GG 19537, printed folio 20; Act 14/2021 s 23, GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1940:authorisation-exception` | s 18(1)(ii) trailing authorisation qualifier | `DVA:s18(1)(ii):trailing-authorisation-qualifier` | Act 116/1998, GG 19537, printed folio 20; Act 14/2021 s 23, GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1948:(2)` | s 18(2) | `DVA:s18(2)` | Act 116/1998, GG 19537, printed folio 20; Act 14/2021 s 23, GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1954:(3)` | s 18(3) | `DVA:s18(3)` | Act 116/1998, GG 19537, printed folio 20; Act 14/2021 s 23, GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1959:(4)` | s 18(4) | `DVA:s18(4)` | Act 1/2011, Schedule 1 item 1, GG 34298, printed pp. 34, 36; Act 14/2021 s 23(b), GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1960:(a)` | s 18(4)(a) | `DVA:s18(4)(a)` | Act 1/2011, Schedule 1 item 1, GG 34298, printed pp. 34, 36; Act 14/2021 s 23(b), GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1968:(b)` | s 18(4)(b) | `DVA:s18(4)(b)` | Act 1/2011, Schedule 1 item 1, GG 34298, printed pp. 34, 36; Act 14/2021 s 23(b), GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1973:(5)` | s 18(5) | `DVA:s18(5)` | Act 1/2011, Schedule 1 item 1, GG 34298, printed pp. 34, 36; Act 14/2021 s 23(b), GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1974:(a)` | s 18(5)(a) | `DVA:s18(5)(a)` | Act 1/2011, Schedule 1 item 1, GG 34298, printed pp. 34, 36; Act 14/2021 s 23(b), GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1979:(b)` | s 18(5)(b) | `DVA:s18(5)(b)` | Act 1/2011, Schedule 1 item 1, GG 34298, printed pp. 34, 36; Act 14/2021 s 23(b), GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1984:(c)` | s 18(5)(c) | `DVA:s18(5)(c)` | Act 1/2011, Schedule 1 item 1, GG 34298, printed pp. 34, 36; Act 14/2021 s 23(b), GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1989:(d)` | s 18(5)(d) | `DVA:s18(5)(d)` | Act 1/2011, Schedule 1 item 1, GG 34298, printed pp. 34, 36; Act 14/2021 s 23(b), GG 45824, printed pp. 54–56 |
+| `DVA:18-application-of-act-by-prosecuting-authority-and-members-of-south-african-police-service:L1992:(iii)` | s 18(5)(d)(iii) | `DVA:s18(5)(d)(iii)` | Act 1/2011, Schedule 1 item 1, GG 34298, printed pp. 34, 36; Act 14/2021 s 23(b), GG 45824, printed pp. 54–56 |
+| `DVA:18a-directives-for-clerks-of-court:whole` | s 18A | `DVA:s18a` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18a-directives-for-clerks-of-court:L1997:(1)` | s 18A(1) | `DVA:s18a(1)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18a-directives-for-clerks-of-court:L2001:(2)` | s 18A(2) | `DVA:s18a(2)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18a-directives-for-clerks-of-court:L2004:(3)` | s 18A(3) | `DVA:s18a(3)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18a-directives-for-clerks-of-court:L2006:(4)` | s 18A(4) | `DVA:s18a(4)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:whole` | s 18B | `DVA:s18b` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2013:(1)` | s 18B(1) | `DVA:s18b(1)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2016:(a)` | s 18B(1)(a) | `DVA:s18b(1)(a)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2020:(b)` | s 18B(1)(b) | `DVA:s18b(1)(b)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2026:(2)` | s 18B(2) | `DVA:s18b(2)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2029:(a)` | s 18B(2)(a) | `DVA:s18b(2)(a)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2032:(b)` | s 18B(2)(b) | `DVA:s18b(2)(b)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2036:(c)` | s 18B(2)(c) | `DVA:s18b(2)(c)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2038:(d)` | s 18B(2)(d) | `DVA:s18b(2)(d)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2042:(e)` | s 18B(2)(e) | `DVA:s18b(2)(e)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2047:(f)` | s 18B(2)(f) | `DVA:s18b(2)(f)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2049:(g)` | s 18B(2)(g) | `DVA:s18b(2)(g)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2051:(h)` | s 18B(2)(h) | `DVA:s18b(2)(h)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2054:(3)` | s 18B(3) | `DVA:s18b(3)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:18b-directives-by-departments-of-health-social-development-basic-education-higher:L2057:(4)` | s 18B(4) | `DVA:s18b(4)` | Act 14/2021 s 24, GG 45824, printed folios 58–60 |
+| `DVA:19-regulations:whole` | s 19 | `DVA:s19` | Act 14/2021 s 25, GG 45824, printed folio 60 |
+| `DVA:19-regulations:L2063:(1)` | s 19(1) | `DVA:s19(1)` | Act 14/2021 s 25, GG 45824, printed folio 60 |
+| `DVA:19-regulations:L2065:(a)` | s 19(1)(a) | `DVA:s19(1)(a)` | Act 14/2021 s 25, GG 45824, printed folio 60 |
+| `DVA:19-regulations:L2067:(b)` | s 19(1)(b) | `DVA:s19(1)(b)` | Act 14/2021 s 25, GG 45824, printed folio 60 |
+| `DVA:19-regulations:L2069:(i)` | s 19(1)(b)(i) | `DVA:s19(1)(b)(i)` | Act 14/2021 s 25, GG 45824, printed folio 60 |
+| `DVA:19-regulations:L2072:(ii)` | s 19(1)(b)(ii) | `DVA:s19(1)(b)(ii)` | Act 14/2021 s 25, GG 45824, printed folio 60 |
+| `DVA:19-regulations:L2074:(c)` | s 19(1)(c) | `DVA:s19(1)(c)` | Act 14/2021 s 25, GG 45824, printed folio 60 |
+| `DVA:19-regulations:L2078:(d)` | s 19(1)(d) | `DVA:s19(1)(d)` | Act 14/2021 s 25, GG 45824, printed folio 60 |
+| `DVA:19-regulations:L2080:(e)` | s 19(1)(e) | `DVA:s19(1)(e)` | Act 14/2021 s 25, GG 45824, printed folio 60 |
+| `DVA:19-regulations:L2083:(2)` | s 19(2) | `DVA:s19(2)` | Act 14/2021 s 25, GG 45824, printed folio 60 |
+| `DVA:19-regulations:L2085:(a)` | s 19(2)(a) | `DVA:s19(2)(a)` | Act 14/2021 s 25, GG 45824, printed folio 60 |
+| `DVA:19-regulations:L2087:(b)` | s 19(2)(b) | `DVA:s19(2)(b)` | Act 14/2021 s 25, GG 45824, printed folio 60 |
+| `DVA:19-regulations:L2090:(c)` | s 19(2)(c) | `DVA:s19(2)(c)` | Act 14/2021 s 25, GG 45824, printed folio 60 |
+| `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:whole` | s 19A | `DVA:s19a` | Act 14/2021 s 26, GG 45824, printed folios 60–62 |
+| `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2097:(1)` | s 19A(1) | `DVA:s19a(1)` | Act 14/2021 s 26, GG 45824, printed folios 60–62 |
+| `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2098:(a)` | s 19A(1)(a) | `DVA:s19a(1)(a)` | Act 14/2021 s 26, GG 45824, printed folios 60–62 |
+| `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2101:(b)` | s 19A(1)(b) | `DVA:s19a(1)(b)` | Act 14/2021 s 26, GG 45824, printed folios 60–62 |
+| `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2109:(c)` | s 19A(1)(c) | `DVA:s19a(1)(c)` | Act 14/2021 s 26, GG 45824, printed folios 60–62 |
+| `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2114:(2)` | s 19A(2) | `DVA:s19a(2)` | Act 14/2021 s 26, GG 45824, printed folios 60–62 |
+| `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2115:(a)` | s 19A(2)(a) | `DVA:s19a(2)(a)` | Act 14/2021 s 26, GG 45824, printed folios 60–62 |
+| `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2120:(b)` | s 19A(2)(b) | `DVA:s19a(2)(b)` | Act 14/2021 s 26, GG 45824, printed folios 60–62 |
+| `DVA:19a-period-within-which-directives-and-regulations-must-be-submitted-to-parliament:L2126:(c)` | s 19A(2)(c) | `DVA:s19a(2)(c)` | Act 14/2021 s 26, GG 45824, printed folios 60–62 |
+| `DVA:20-amendment-of-laws:whole` | s 20 | `DVA:s20` | Act 14/2021 s 27, GG 45824, printed folios 62–66 |
+| `DVA:21-repeal-of-laws-and-savings:whole` | s 21 | `DVA:s21` | Act 116/1998, GG 19537, printed folio 20; no amendment operation identified in the bounded five-Act corpus |
+| `DVA:21-repeal-of-laws-and-savings:L2140:(1)` | s 21(1) | `DVA:s21(1)` | Act 116/1998, GG 19537, printed folio 20; no amendment operation identified in the bounded five-Act corpus |
+| `DVA:21-repeal-of-laws-and-savings:L2143:(2)` | s 21(2) | `DVA:s21(2)` | Act 116/1998, GG 19537, printed folio 20; no amendment operation identified in the bounded five-Act corpus |
+| `DVA:22-short-title-and-commencement:whole` | s 22 | `DVA:s22` | Act 116/1998, GG 19537, printed folio 20; no amendment operation identified in the bounded five-Act corpus |
+| `DVA:s-22:short-title:L2147` | s 22 short title | `DVA:s22:short-title` | Act 116/1998, GG 19537, printed folio 20; no amendment operation identified in the bounded five-Act corpus |
+| `DVA:s-22:commencement-clause:L2147` | s 22 commencement mechanism | `DVA:s22:commencement-mechanism` | Act 116/1998, GG 19537, printed folio 20; no amendment operation identified in the bounded five-Act corpus |
+| `DVA:s-20:operative-sentence:L2133` | s 20 sole unnumbered operative sentence | `DVA:s20:sole-unnumbered-operative-sentence` | Act 14/2021 s 27, GG 45824, printed folios 62–66 |
+
+## Additional primary-source path acceptance — sections 18–22 (69 units)
+
+The 69 paths below are accepted against the existing consolidated source-lineage record `source/sections-18-to-22-combined-source-status.md` and its underlying exact Gazette collations. The table preserves the 2011 replacement lineage for the specified s 18 paragraphs, the 2021 amendment operations for ss 18–20 and Schedule, and the original retained text for ss 21–22. Commencement holds remain as recorded in the source notes; acceptance of source path does not infer commencement where the permitted Act text requires proclamation.
+
+| Source snapshot ID | Accepted statutory path | Accepted canonical ID | Exact permitted source locator |
+|---|---|---|---|
+
 
 ## Nested-register parent-reference integrity
 
