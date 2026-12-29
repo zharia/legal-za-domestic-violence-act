@@ -37,7 +37,7 @@ The locator and nested-register IDs remain deterministic snapshot locators, not 
 
 ## 2. Component count reconciliation
 
-The 720 current rows reconcile as follows (including component-heading rows and manually added unnumbered units):
+The 720 current rows reconcile as follows (including component-heading rows and manually added unnumbered units). The 720-row source-path acceptance is complete; this table is an inventory count, not an operative-rule count:
 
 | Component | Current locator rows |
 |---|---:|
@@ -114,16 +114,16 @@ This audit does not resolve or overwrite U-083, U-096, the s 7(2)(a)(i)–(ii) c
 
 ## 6. Required work to close stage 1
 
-- Verify the remaining 693 candidate mappings in the three-register crosswalk against the permitted enacted/Gazette sources; assign stable canonical statutory locators and exact source folio/page/paragraph evidence.
+- Preserve the accepted 720/720 source-path mappings; perform a controlled correction only if a later source discrepancy is found. Do not reopen the completed locator-to-register/source-path mapping task without new contradictory evidence.
 - Verify the seven newly added unnumbered nodes and their parent/child/legal-effect classifications against the permitted enacted text; preserve the existing contextual parent/child work and verify each disputed hierarchy path against permitted enacted text and amendment instructions.
-- Confirm complete treatment of unnumbered operative clauses, provisos, exceptions, subparagraphs, amendment instructions, savings/transitional provisions and Schedule operations; identify missing, duplicate, mis-parented and obsolete candidates.
+- Complete semantic disposition of every accepted source unit: operative proposition, actor, trigger, conditions, exceptions, consequence, amendment/version operation, active Lean declaration or reasoned non-formalisation, and positive/negative/boundary evidence. The structural hierarchy and canonical path mapping are reconciled; legal semantics and proof/test acceptance are not.
 - Give every node a stable canonical statutory identifier and exact permitted source locator; do not rely on line-based snapshot IDs.
 - Record the relevant amending provision and version operation; leave effective intervals unresolved wherever the permitted texts do not establish them.
 - Map each node to its actual Lean/test/proof anchor or an explicit non-mechanisable/unresolved disposition.
 - Reconcile the Preamble, long title, enacting formula, inserted sections, s 20 amendment operations, ss 21–22 and every Schedule operation.
 - Obtain exact-head verification after any implementation changes and synchronise the controlling checklist, traceability and progress ledger.
 
-**Acceptance remains open** until no in-scope nested statutory unit is unaccounted for and every node has the evidence required by stage 1 of the controlling plan.
+**Structural/source-path inventory acceptance is complete at 720/720. Stage 1 as a whole remains IN PROGRESS — NOT ACCEPTED** until every node has the semantic, amendment/version, Lean disposition, proof/test and reverse-traceability evidence required by the controlling plan.
 
 ## 7. Verification note
 
