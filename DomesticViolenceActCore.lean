@@ -783,8 +783,18 @@ theorem act_only_core_s19_1_c_child_legal_aid_uses_DVA_child_definition_and_same
     (e : DVASection19LegalAidChildRecipientEvidence)
     (h : DVASection19LegalAidChildRecipientQualifies f e) :
     DVASection1Child e.ageInYears ∧
+      e.recipientIdentity = f.recipientIdentity ∧
       e.ageEvidenceRecipientIdentity = e.recipientIdentity :=
   dva_s19_1_c_child_recipient_uses_DVA_child_definition_and_same_identity f e h
+
+theorem act_only_core_s19_1_c_disability_legal_aid_uses_DVA_definition_and_same_identity
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidDisabilityRecipientEvidence)
+    (h : DVASection19LegalAidDisabilityRecipientQualifies f e) :
+    DVASection1DisabilityQualifies e.disabilityFacts ∧
+      e.recipientIdentity = f.recipientIdentity ∧
+      e.disabilityEvidenceRecipientIdentity = e.recipientIdentity :=
+  dva_s19_1_c_disability_recipient_uses_DVA_definition_and_same_identity f e h
 
 theorem act_only_core_s2a1_designation_route_inventory :
     dvaSection2A1DesignationRoutes.length = 2 :=
