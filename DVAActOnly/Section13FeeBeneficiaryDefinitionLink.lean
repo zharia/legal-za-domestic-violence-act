@@ -25,9 +25,9 @@ def DVASection13FeeBeneficiaryDefinitionLinkedCompliant
   DVASection13ServiceFeeAssistanceCompliant f.scheme f.feeFacts ∧
   (f.feeFacts.serviceDocumentIdentity = f.actualServiceDocumentIdentity ∧
     (f.feeFacts.beneficiaryRole = .complainant ∨
-      (f.feeFacts.serviceIsUnderThisAct ∧
+      ((f.feeFacts.serviceIsUnderThisAct ∧
         f.feeFacts.feeForServiceIsPayable ∧
-        f.feeFacts.beneficiaryLacksMeansToPayFee →
+        f.feeFacts.beneficiaryLacksMeansToPayFee) →
         ∃ respondentLink,
           f.respondentLinkFacts = some respondentLink ∧
           DVASection1RespondentComplainantDefinitionLinkQualifies respondentLink ∧
