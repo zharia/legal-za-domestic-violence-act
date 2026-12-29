@@ -776,7 +776,7 @@ The nested register contains 686 rows; 648 are used by this crosswalk. The 38 re
 
 ## Preamble/Schedule register reconciliation
 
-The separate register contains 27 source-unit rows; undefined are matched by exact source-unit ID and 0 are not reached by the locator ledger.
+The separate register contains 27 source-unit rows; all 27 are matched by exact source-unit ID and none is left unreached by the locator ledger.
 
 No unused Preamble/Schedule register rows.
 
@@ -786,7 +786,7 @@ The B1–B2 join reports 676 B1 rows processed, 458 distinct nested-register IDs
 
 ## Mandatory follow-up
 
-1. Resolve the 7 unmatched locator rows, including the seven unnumbered operative-unit additions and Preamble/Schedule units now mapped through their separate register.
+1. Resolve the seven unmatched locator rows, all of which are unnumbered operative-unit candidates: s 2 opening clause; s 11(1)(a) proviso; s 12(1) concluding words; s 16 incorporation sentence; two s 17 consequence clauses; and the s 20 operative sentence. The Preamble/Schedule rows are already linked to their separate register.
 2. Reconcile the 38 nested-only rows, especially the 37 definition parents absent from the locator ledger, and determine whether the locator ledger needs corresponding canonical source-unit rows.
 3. Verify every candidate mapping against the permitted enacted text and primary Gazette/amendment instrument, with exact printed folio/page/paragraph and version operation.
 4. Reconcile the 676-row B1–B2 processing counter from the generator/input snapshot.
