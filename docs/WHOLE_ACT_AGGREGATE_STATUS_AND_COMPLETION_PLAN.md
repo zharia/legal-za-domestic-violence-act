@@ -3,7 +3,8 @@
 **Status date:** 29 December 2026  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Working branch:** `main` only. No branches and no pull requests.  
-**Last verified main head:** `c6e1c92eb45542515993f9f47e08aa7a65560f4a`  
+**Last verified code head:** `c6e1c92eb45542515993f9f47e08aa7a65560f4a`  
+**Documentation-only update head:** `1085365adc31ca5c1acab348b3ced5cb1709c654`  
 **Exact-head full CI:** [run 52434440096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434440096) — completed successfully.  
 **Controlling scope:** [DVA_SCOPE_MANDATE.md](DVA_SCOPE_MANDATE.md) and [AGENTS.md](../AGENTS.md).
 
