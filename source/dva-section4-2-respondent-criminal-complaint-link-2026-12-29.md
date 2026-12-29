@@ -44,3 +44,8 @@ The first s 4(2) respondent link conflated the actual complainant identity with 
 The child-in-care regression uses child identity 90, primary complainant identity 10 and respondent identity 20. It demonstrates the correct separation rather than collapsing the identities. The generic section 4(2) direct-complainant fixture continues to use one identity for actual and primary complainant.
 
 Additional code commits: `2ad1da4909a93acc11f3e92e623ecbf76f00ed3b`, `383cfb101026e0a38acb53b9165a5da5b471da47`, `ce200c88955eb7ef41d4b4498779b02fbefef54b`, `89a88c385272f5ecee669da2521bab0df23839e5`, `ebd2400f6e7faf45328fd8771713418229bb8c3d`, `91e0f0fa4502796ce758d565a1e11df103ab4d7f`, `0cf1b80f876f042264dc3cf423024cc60858d855`. Exact-head full CI pending at the time of this update.
+
+
+### Proof and fixture follow-through — 29 December 2026
+
+The first identity-refined CI run [52422532397](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52422532397) passed the Lean build but found a missing unfolding of the primary-person identity function in the s 4(2) subsection (3) applicant regression, along with proof tuple arity/orientation issues in the new generic projection. The import, tuple decomposition and equality orientations are corrected; the applicant regression now explicitly unfolds `DVASection1ComplainantPrimaryPersonIdentity`. Corrected code head: `25a484c6c15d7ca196a03d422bffa03d28c62974`. Exact-head full CI [52423017228](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52423017228) is running; not accepted until it passes.
