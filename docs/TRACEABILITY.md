@@ -4091,3 +4091,8 @@ The s 7(4) emergency relief consumer binds beneficiary evidence identity and bot
 ### A5 s 8(3) complainant affidavit identity — pending verification
 
 The further-warrant lifecycle now requires the s 8(3) prescribed affidavit's filer to be the same complainant who receives the further warrant; a mismatched-filer regression is included. Source: `source/dva-section8-warrant-lifecycle-2026-12-28.md`. Exact-head CI pending.
+
+
+### A5 s 8(3) affidavit complainant identity — accepted
+
+The further-warrant trigger now binds the prescribed affidavit filer to the same complainant as the protection order and further warrant. Exact-head full CI [52435855688](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435855688) passed. Source: `source/dva-section8-warrant-lifecycle-2026-12-28.md`.
