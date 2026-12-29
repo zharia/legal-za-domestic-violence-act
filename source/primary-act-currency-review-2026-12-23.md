@@ -1,3 +1,5 @@
+> **OUT OF SCOPE — HISTORICAL DISCOVERY RECORD (29 December 2026):** This review used government/Justice index pages and commencement-proclamation discovery outside the permitted DVA substantive source corpus. It is retained only as a historical discovery record. It does not establish DVA amendments, commencement dates or legal propositions. Proclamation-derived dates are unresolved. The controlling source inventory is `source/primary-source-instrument-manifest.md` (historical manifest with excluded instruments marked) and `source/dva-provision-version-interval-register.md` (permitted-text intervals). No further external index/proclamation research is authorised.
+
 # Primary Act currency refresh — 23 December 2026
 
 **Checklist:** A1 (principal Act authority and currency), A3 (commencement evidence)  
