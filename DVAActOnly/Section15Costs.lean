@@ -139,6 +139,7 @@ example : DVASection15DiscretionaryCostsOrderQualifies
 example : DVASection15DiscretionaryCostsOrderQualifies
     { textVersion := .substitutedByAct14Of2021
       partyIdentity := 10
+      costOrderAgainstPartyIdentity := 10
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := True
       courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := True
       courtOrdersCostsAgainstParty := True } := by
@@ -147,6 +148,7 @@ example : DVASection15DiscretionaryCostsOrderQualifies
 example : ¬ DVASection15DiscretionaryCostsOrderQualifies
     { textVersion := .substitutedByAct14Of2021
       partyIdentity := 10
+      costOrderAgainstPartyIdentity := 10
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := False
       courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := True
       courtOrdersCostsAgainstParty := True } := by
