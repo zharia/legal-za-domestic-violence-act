@@ -341,6 +341,7 @@ example : ¬ DVASection5CExistingOrdersCompliant
 example : DVASection5CCombinedCompliant s5cCombinedFixture := by
   simp [DVASection5CCombinedCompliant,
     DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion,
     DVASection5CExistingOrderInquiryDuty,
     DVASection5CPendingApplicationsDuty,
     DVASection5CPendingApplicationsSameParties,
@@ -353,6 +354,7 @@ example : ¬ DVASection5CCombinedCompliant
     { s5cCombinedFixture with pendingApplicationsCourtIdentity := 8 } := by
   simp [DVASection5CCombinedCompliant,
     DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion,
     DVASection5CExistingOrderInquiryDuty,
     DVASection5CPendingApplicationsDuty,
     DVASection5CPendingApplicationsSameParties,
