@@ -1,0 +1,35 @@
+# DVA section 4(2) — representative recipient identity joined to the actual s 4(3) application
+
+**Date:** 29 December 2026  
+**Source:** Domestic Violence Act 116 of 1998, s 4(2)–(3), as substituted by Domestic Violence Amendment Act 14 of 2021 s 7, GG 45824, printed pp. 22–24; effective 14 April 2023 under Proclamation R.117 of 2023. Exact enacted and operative wording is recorded in `source/section-4-exact-gazette-collation.md`.
+
+## Source-first finding
+
+Section 4(2) directs the clerk to inform an unrepresented complainant or a person referred to in s 4(3). Section 4(3) identifies the latter recipient as the person who actually brings the application on behalf of the complainant, subject to the functionary/material-interest and written-consent/statutory-exception requirements.
+
+The pre-existing `DVASection4ClerkInformationComplainantLinked` predicate checked the clerk-information recipient role and preserved evidence for the underlying complainant. In the subsection 3 applicant branch, however, the evidence constructor carried complainant evidence rather than the actual s 4(3) application facts. It therefore did not prove that the recipient identity was the applicant identity on a qualifying s 4(3) application.
+
+## Act-only correction
+
+Added `DVASection4ClerkInformationRepresentativeApplicationLinked` in `DVAActOnly/Section4Applications.lean`. The composite requires:
+
+- the existing clerk-information duty and DVA complainant/relationship link;
+- a qualifying s 4(3) application and DVA-defined complainant evidence;
+- the clerk-information recipient role to be `subsection3Applicant`;
+- recipient identity to equal the actual s 4(3) applicant identity;
+- the application complainant identity to equal the clerk-information complainant identity; and
+- the respondent relationship's primary-complainant identity to equal the same DVA-defined complainant's primary-person identity.
+
+The representative remains distinct from the complainant. Existing s 4(3) applicant qualification, written-consent baseline and its two statutory exceptions are reused, not restated or weakened. The conditional nature of the s 4(2) information duty for an unrepresented recipient is preserved.
+
+## Regression coverage
+
+- Positive: a materially interested representative with written consent is the actual recipient of the s 4(2) explanation for the same complainant.
+- Negative: recipient identity differs from the actual s 4(3) applicant.
+- Negative: the s 4(3) application identifies a different complainant.
+
+## Verification status
+
+Implementation commit: `629c2794575f816daa9a46db096fbf51f70cc851`.
+
+**Exact-head full CI has not yet been confirmed.** This increment is implemented but remains pending acceptance until whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory pass on the exact code head. No branch or pull request was created.
