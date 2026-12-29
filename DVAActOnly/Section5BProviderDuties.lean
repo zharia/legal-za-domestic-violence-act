@@ -304,7 +304,7 @@ theorem dva_s5b_notification_duty_requires_same_information_and_notification_pro
     (h : DVASection5BRespondentNotificationDutySatisfied f) :
     f.informationProviderIdentity =
       f.notificationProviderFacts.providerIdentity :=
-  h.2.2.2.2.2.2.2.2.2
+  h.2.2.2.2.2.2.2.2.2.1
 
 theorem dva_s5b_notification_channel_carries_the_provided_information
     (f : DVASection5BRespondentNotificationFacts)
