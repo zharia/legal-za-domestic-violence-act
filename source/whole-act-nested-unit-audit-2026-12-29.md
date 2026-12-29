@@ -19,7 +19,7 @@ The three source-unit registers use related but non-identical identifier namespa
 A further inspection of the B1–B2 join output establishes the following:
 
 - The **676** figure is described by the join as B1 rows processed; it is not the number of distinct source-unit IDs attached to ActRule rows.
-- The join output contains **458 distinct IDs** that occur in the 686-row nested register, attached across the 93 ActRule entries.
+- The join output contains **458 distinct IDs** that occur in the 693-row nested register, attached across the 93 ActRule entries.
 - The join text contains two additional legacy locator IDs for the unnumbered s 14 entitlement and s 16 incorporation sentence; these are not IDs in the nested register and require explicit reconciliation to the corresponding component-level records.
 - **235** nested-register IDs do not occur in the join output. This is not, by itself, a defect: the join explicitly excludes or does not target definition-parent units, component headings, Preamble/Schedule units and other material outside the 93 ActRule anchor granularity. Each still requires a separate disposition in the whole-Act register.
 - The join's 676 processing counter cannot presently be reproduced from its published output. Its numerical difference from the 693-row nested register is **not a meaningful row-set difference**, because the join counter records processed input rows while the nested register counts source-unit nodes. The generator/input snapshot or a row-level processing manifest is required to reconcile it.
@@ -73,7 +73,7 @@ The 720 current rows reconcile as follows (including component-heading rows and 
 | Schedule | 14 |
 | **Total** | **720** |
 
-The 682 count is a locator-ledger count, not a count of independently proved operative rules. It includes headings and source-line candidates. The 693-row nested register contains parent/child hierarchy work; the three-register candidate crosswalk now accounts for 648 of its rows, leaving 38 nested-only rows, and accounts for all 27 rows in the separate Preamble/Schedule register. Seven locator rows remain unmatched. The 676 B1–B2 processing counter is a separate metric and is not a legal-unit denominator. None of these counts is yet a safe completion denominator.
+The 720 count is a locator-ledger count, not a count of independently proved operative rules. It includes headings and source-line candidates. The three-register candidate crosswalk maps all 693 nested-register rows and all 27 Preamble/Schedule rows, with no unmatched locator rows. The 676 B1–B2 processing counter is a separate metric and is not a legal-unit denominator. None of these counts is yet a safe completion denominator.
 
 ## 3. Source and hierarchy limitations
 
