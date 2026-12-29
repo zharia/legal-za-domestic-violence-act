@@ -140,7 +140,7 @@ The authoritative provision/version register has been corrected to record text-v
 
 The section 17 B1 reconciliation identifies 18 current source units with exact statutory paths and parent/child relationships. The crosswalk's corresponding canonical IDs have been accepted against Act 14/2021 s 22, GG 45824, printed folio 56, and Act 15/2023 s 19, GG 50430, printed page 22 for the paragraph-only s 17(1)(d) overlay. The existing exact Gazette collations record the page-image checks; no fresh image inspection is claimed. The accepted 18-unit tranche is listed in the crosswalk and detailed in `source/b1-primary-source-reconciliation-section-17-2026-12-29.md`.
 
-This accepts source-path identity and the enacted version operations only. Commencement/effective intervals remain unresolved under Act 14/2021 s 28(1) and Act 15/2023 s 35(2). B2 semantic, Lean proof/test, reverse-traceability and independent legal review remain open. Combined with the 27 Preamble/Schedule units, **45 of 720 mappings are accepted; 675 remain candidates**. Stage 1 remains IN PROGRESS — NOT ACCEPTED.
+This accepts source-path identity and the enacted version operations only. Commencement/effective intervals remain unresolved under Act 14/2021 s 28(1) and Act 15/2023 s 35(2). B2 semantic, Lean proof/test, reverse-traceability and independent legal review remain open. At that tranche point, 45 of 720 mappings had been accepted. The subsequent section 2–3A tranche in section 9 raises the current total to **92 accepted mappings; 628 remain candidates**. Stage 1 remains IN PROGRESS — NOT ACCEPTED.
 
 ## 9. Bounded primary-source path acceptance — sections 2–3A (47 units)
 
