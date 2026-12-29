@@ -1,3 +1,5 @@
+> **Scope correction — 29 December 2026:** This file's source authority is the enacted DVA text and Act 14 of 2021 s 2. The Justice consolidation is a secondary comparison artefact only and is excluded from the DVA source corpus. Proclamation-derived commencement dates are unresolved. U-053 is closed for DVA formalisation; the enacted wording controls.
+
 > **Binding scope correction — 29 December 2026:** This is a DVA text/source collation record. Any commencement date or interval below that depends on a proclamation or other non-amending instrument is superseded and must be treated as unresolved under `docs/DVA_SCOPE_MANDATE.md`. The permitted Act/amending-Act text operation remains in scope; external instruments and dates are not used. See `source/dva-provision-version-interval-register.md` for the controlling text-version treatment.
 
 # Section 1 source lineage — definitions and interpretation
