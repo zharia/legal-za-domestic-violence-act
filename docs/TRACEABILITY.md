@@ -61,7 +61,7 @@ The 355 locator rows previously marked `Unassessed` now carry mapped nested-regi
 
 `DVA:s15(1)` now binds the costs-order target to the same party whose conduct is assessed. A wrong-party identity regression rejects mismatched targets. The source record has been corrected to leave the substituted text's effective interval unresolved under the permitted-source boundary; no proclamation-derived date is used as a formalisation premise. Source: `source/dva-section15-costs-2026-12-28.md`.
 
-**Status:** pending exact-head full CI.
+**Status:** accepted at code head `1115ee953f104e45602210c9bd371ead2a70699b`; exact-head full CI [52553541455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52553541455) passed.
 
 
 ## Stage 1 refinement — s 13(1)(c) order necessity and s 13(2) trigger boundary
