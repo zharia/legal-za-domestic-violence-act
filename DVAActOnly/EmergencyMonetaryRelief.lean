@@ -275,7 +275,8 @@ example : DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryEvidence := .personWithDisability
           { impairment := .sensory
             limitationSeverity := .severe
-            limitationOfFunctionOrDailyActivities := True }
+            limitationOfFunctionOrDailyActivities := True
+            impairmentCausesLimitationOfFunctionOrDailyActivities := True }
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
