@@ -11940,3 +11940,8 @@ Added positive and negative examples for the appearance-order, warrant, prosecut
 ### Section 7(4A)(a)–(d) regression tranche accepted — 29 December 2026
 
 Exact-head full CI [52618048198](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52618048198) passed at code head `ecdd5eae4903da8f4c249b638e9dd7a29c25dfa1`, including the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Added positive/negative examples now exercise: (a) s 6 hearing evidence and probability gateway; (b) failure to appear at the exact ordered place/date/time and prosecutor/magistrate warrant route; (c) the mandatory prosecutor report; and (d) respondent appearance and same-report identity through the contextual application. The review is `source/b2-s7-4a-regression-review-2026-12-29.md`; B2 crosswalk and active-module audit updated. PTSAA ss 33 and 35 remain opaque interfaces. AR-052's complete nested-unit semantic/source/version/reverse-traceability review remains open.
+
+
+### Section 7(5)(b) safety-direction identity regressions — 29 December 2026
+
+Added negative regressions to the address/contact protection model rejecting a s 7(5)(b) direction attached to a different protection order and a direction naming a different protected person. Code commit `54011761c8d29cfe7e3dffed90017163d46f090a`; exact-head full CI [52618769961](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52618769961) is queued. The s 7(5)(a) default-omission/necessity exception and s 7(5)(c) child-specific rule remain distinct. No AR-053 acceptance is claimed pending full nested-unit/source/version/reverse-traceability review.
