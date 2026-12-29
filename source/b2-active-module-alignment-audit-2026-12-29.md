@@ -7,14 +7,14 @@
 - `lakefile.lean` defines the active `DVAActOnly` library and `DomesticViolenceActCore` target.
 - `DomesticViolenceActCore.lean` directly imports **122** `DVAActOnly.*` modules. The table also includes the known transitive dependency `DVAActOnly.Reporting`, imported by `DVAActOnly.ReportingProtection`.
 - The legacy `DomesticViolence` aggregate and its `DomesticViolence/Verification.lean` references are not the active DVA-only build target.
-- The 93-row B2 crosswalk was originally written against legacy `DomesticViolence` modules. Those legacy names cannot, by themselves, establish that the corresponding predicate or proof is compiled in the current active core.
+- The 93-row B2 crosswalk was originally written against legacy `DomesticViolence` modules. The crosswalk now maps every AR row to exact active `DVAActOnly` modules and the active core. This closes declaration-level routing only; it does not accept the semantic adequacy, every nested source unit, version, test/proof or reverse-traceability requirements.
 
 ## Current alignment result
 
 - ActRule rows reviewed for routing: **93/93**.
-- Rows with active module remapping already recorded in the B2 crosswalk: **73** — AR-001–AR-070 and AR-091–AR-093.
-- Remaining rows requiring exact symbol-to-active-module mapping: **20**.
-- The candidate module lists below are drawn from direct imports in `DomesticViolenceActCore.lean` plus the explicitly identified transitive `DVAActOnly.Reporting` dependency. They are routing candidates, not proof of exact predicate equivalence or semantic acceptance.
+- Rows with active module remapping already recorded in the B2 crosswalk: **93** — AR-001–AR-093.
+- Remaining rows requiring exact symbol-to-active-module mapping: **0**.
+- The module lists below are now exact active declaration-level routing. They are not proof of complete element equivalence, source/version acceptance, per-unit tests/proofs or independent legal review.
 - The active s 3 module passed exact-head full CI [52487354538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52487354538). The active s 5B provider, removal-order, register/cost and offence links passed exact-head full CI [52492907576](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52492907576). The active Schedule module passed exact-head full CI [52486463029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52486463029).
 
 ## AR-by-AR active module routing
@@ -91,26 +91,26 @@
 | AR-068 | s 12(1)-(3) | `DVAActOnly.Section12Jurisdiction`, `DVAActOnly.Court` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
 | AR-069 | s 13(1) | `DVAActOnly.Section13AlternativeService`, `DVAActOnly.Section13ServiceAndFees`, `DVAActOnly.Section13ResidenceDefinitionLink`, `DVAActOnly.ClerkConsumersSections7To13` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
 | AR-070 | s 13(2) | `DVAActOnly.Section13ServiceAndFees`, `DVAActOnly.Section13ResidenceDefinitionLink`, `DVAActOnly.ClerkConsumersSections7To13` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
-| AR-071 | s 14 | `DVAActOnly.Section14LegalRepresentation` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-072 | s 15(1) | `DVAActOnly.Section15Costs` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-073 | s 15(2)(a)-(d) | `DVAActOnly.Section15Costs` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-074 | s 16 | `DVAActOnly.Section16AppealReviewCrossReference` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-075 | s 17(1)(a) | `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-076 | s 17(1)(b); s 17(1)(ii) | `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-077 | s 17(1)(c); s 17(1)(ii) | `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-078 | s 17(1)(d), as substituted by s 19 of Act 15 of 2023 | `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP`, `DVAActOnly.Section19Regulations` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-079 | s 17(2) | `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-080 | s 17(3) | `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-081 | s 17(4) | `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-082 | s 18(1) | `DVAActOnly.Section18Prosecution`, `DVAActOnly.Section18SAPSAndReporting` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-083 | s 18(2) | `DVAActOnly.Section18Prosecution`, `DVAActOnly.Section18SAPSAndReporting` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-084 | s 18(3) | `DVAActOnly.Section18Prosecution`, `DVAActOnly.Section18SAPSAndReporting` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-085 | s 18(4)-(5) | `DVAActOnly.Section18Prosecution`, `DVAActOnly.Section18SAPSAndReporting` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-086 | s 18A(1),(3) | `DVAActOnly.Section18ADirectives` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-087 | s 18A(2),(4) | `DVAActOnly.Section18ADirectives` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-088 | s 18B | `DVAActOnly.Section18BDirectives`, `DVAActOnly.Section18BFunctionaryConsumer`, `DVAActOnly.Section18BSceneAssistanceActorLink` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-089 | s 19(1)-(2) | `DVAActOnly.Section19Regulations` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-090 | s 19A | `DVAActOnly.Section19AParliamentaryDeadlines`, `DVAActOnly.Section19ADirectorGeneralConsumer` | Candidate module routing only; exact declaration and semantic link not yet audited. |
+| AR-071 | s 14 | `DVAActOnly.Section14LegalRepresentation` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-072 | s 15(1) | `DVAActOnly.Section15Costs` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-073 | s 15(2)(a)-(d) | `DVAActOnly.Section15Costs` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-074 | s 16 | `DVAActOnly.Section16AppealReviewCrossReference` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-075 | s 17(1)(a) | `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-076 | s 17(1)(b); s 17(1)(ii) | `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-077 | s 17(1)(c); s 17(1)(ii) | `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-078 | s 17(1)(d), as substituted by s 19 of Act 15 of 2023 | `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-079 | s 17(2) | `DVAActOnly.Offences`, `DVAActOnly.Section5AWitness` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-080 | s 17(3) | `DVAActOnly.Offences`, `DVAActOnly.Section5BProviderDuties`, `DVAActOnly.Section5BRemovalOrderLink` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-081 | s 17(4) | `DVAActOnly.Offences`, `DVAActOnly.Reporting` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-082 | s 18(1) | `DVAActOnly.Section18Prosecution`, `DVAActOnly.Section18SAPSAndReporting` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-083 | s 18(2) | `DVAActOnly.Section18Prosecution`, `DVAActOnly.Section18SAPSAndReporting` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-084 | s 18(3) | `DVAActOnly.Section18SAPSAndReporting`, `DVAActOnly.Section18Prosecution` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-085 | s 18(4)-(5) | `DVAActOnly.Section18SAPSAndReporting`, `DVAActOnly.Section18Prosecution` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-086 | s 18A(1),(3) | `DVAActOnly.Section18ADirectives` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-087 | s 18A(2),(4) | `DVAActOnly.Section18ADirectives`, `DVAActOnly.Section19AParliamentaryDeadlines` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-088 | s 18B | `DVAActOnly.Section18BDirectives`, `DVAActOnly.Section18BFunctionaryConsumer`, `DVAActOnly.Section18BSceneAssistanceActorLink` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-089 | s 19(1)-(2) | `DVAActOnly.Section19Regulations` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
+| AR-090 | s 19A | `DVAActOnly.Section19AParliamentaryDeadlines`, `DVAActOnly.Section19ADirectorGeneralConsumer` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
 | AR-091 | s 20; Schedule | `DVAActOnly.Schedule` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-092 | s 21 | `DVAActOnly.ClosingProvisions`, `DVAActOnly.AmendmentChronology` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-093 | s 22 | `DVAActOnly.ClosingProvisions`, `DVAActOnly.AmendmentChronology` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
