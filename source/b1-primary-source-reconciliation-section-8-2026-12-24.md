@@ -13,7 +13,7 @@ Act 14 of 2021 s 14, GG 45824, printed pp. 48–50, made three operations:
 2. jointly substituted ss 8(4) and 8(5) (s 14(b)); and
 3. substituted s 8(6) (s 14(c)).
 
-Subsections (2) and (3) were not amended by s 14 and remain retained from the prior Act text. The amendments has no commencement date established by permitted Act text; Act 14/2021 s 28(1) requires a proclamation, which is excluded by the binding source mandate, GG 48419. The existing `section-8-exact-gazette-collation.md` records the enacted replacement text, current transcription comparison and two corrected transcription discrepancies. The existing retained-text and combined ss 7–9 records provide the retained-subsection boundary.
+Subsections (2) and (3) were not amended by s 14 and remain retained from the prior Act text. Act 14/2021 s 28(1) makes commencement of the amendments proclamation-dependent; the permitted text does not establish the date. The existing `section-8-exact-gazette-collation.md` records the enacted replacement text, current transcription comparison and two corrected transcription discrepancies. The existing retained-text and combined ss 7–9 records provide the retained-subsection boundary.
 
 ## 2. B1 source-unit hierarchy
 
@@ -68,7 +68,7 @@ No Lean source changed and no new Lean CI was run for this documentation/registe
 
 - [Domestic Violence Amendment Act 14 of 2021, GG 45824](https://www.justice.gov.za/legislation/acts/2021-014.pdf), s 14, printed pp. 48–50.
 - [Domestic Violence Act 116 of 1998, GG 19537](https://www.justice.gov.za/legislation/acts/1998-116.pdf), retained ss 8(2)–(3).
-- [Proclamation R.117 of 2023, GG 48419](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf).
+
 - Existing targeted collation: `source/section-8-exact-gazette-collation.md`.
 - Retained-text record: `source/sections-2-8-retained-text-collation.md`.
 - Combined lineage record: `source/sections-7-to-9-combined-source-status.md`.
