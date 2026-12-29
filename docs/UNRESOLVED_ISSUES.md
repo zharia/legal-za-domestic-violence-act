@@ -2159,3 +2159,8 @@ The earlier U-026 narrative records work on the legacy `DomesticViolence/ArrestA
 
 
 **Component-root disposition (29 December 2026):** The 26 unattached component roots are explicitly classified as structural headings/container roots with no independent operative proposition; their children remain separately represented. The remaining 184 unattached nodes are all section 1 definition units for A5 consumer closure. The raw 693-node relation remains 483 attached / 210 unattached / 22 multiply attached / zero unknown. Disposition ledger: `source/b1-b2-unattached-component-root-disposition-2026-12-29.md`.
+
+
+## Stage 1 continuation — s 5B(1)(b)(v) typed clue composition (29 December 2026)
+
+The host/disclosure consumer and the six-category directed-particulars record previously qualified independently. The new composition module joins them by requiring identical direction gateways and exact ordered equality between the consumer's textual clue sequence and the particulars' s 5B(1)(b)(v) clue sequence. This removes the specific detached-parallel-record gap, but does not close U-001/U-002 or U-028. The code is at `427a4032cb395afbe86a8f1d05facaf3c5bd538b`; exact-head full CI [52597075275](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52597075275) was still in progress when recorded. Negative regression coverage for detached clue lists and mismatched direction gateways must be checked before accepting the increment. Full s 5B source/version/semantic closure, reverse traceability and independent legal review remain open.
