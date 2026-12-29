@@ -1,0 +1,43 @@
+# DVA section 4(4) — child application route and defined-court closure
+
+**Date:** 29 December 2026  
+**Plan:** Stage 1 whole-Act provision audit; Stage 3 section 4 closure  
+**Source:** Act 116/1998 s 4(4), as substituted by Act 14/2021 s 7, GG 45824, printed pp. 22–24. The controlling enacted wording and source collation are in `source/section-4-exact-gazette-collation.md`.
+
+## Audit finding
+
+The previous independent s 4(4) predicate already preserved the two applicant routes, the under-18 threshold, the child's identity, and the absence of any parent/guardian/other-person consent or assistance precondition. It also correctly avoided importing the s 4(3) functionary/material-interest and written-consent conditions.
+
+The audit found one omitted operative element: s 4(4) authorises an application **to the court**, but the independent child-route fact record did not identify or qualify the destination court. The general s 4(1)(b) filing model was not an adequate substitute because s 4(4) is an independent route and its destination must be represented in its own facts.
+
+## Correction
+
+`DVASection4ChildIndependentApplicationFacts` now carries:
+- the DVA section 1 court facts;
+- the court identity to which the application is made;
+- the child identity and age;
+- the applicant identity and personal/representative route; and
+- the child identity on whose behalf a representative application is made.
+
+`DVASection4ChildIndependentApplicationPermitted` now requires the current DVA-defined court class and equality between the court's identity and the application destination. It does **not** impose s 12 territorial jurisdiction, s 4(3) eligibility/consent, or parental consent/assistance as additional s 4(4) conditions.
+
+The active core projection now exposes the court qualification and same-court identity alongside the two child routes and under-18 threshold.
+
+## Regression coverage
+
+- Existing positive personal-child route retained.
+- Existing positive person-on-behalf route retained.
+- Existing age-18 rejection retained.
+- Existing personal-applicant/child identity mismatch rejected.
+- Existing representative/child-reference mismatch rejected.
+- New negative regression rejects a destination that does not qualify as a current DVA court.
+- New negative regression rejects a mismatch between the qualifying court identity and the application destination identity.
+- Theorem projections expose the DVA court qualification and same-court identity.
+
+## Verification
+
+Code commits: `589a38dea6ea4189c57a18750293814c868b2f8b` (module) and `564cd76e72696a33601a421aa52b5a0152d5ff6f` (active core projection). Exact-head full CI is required before acceptance. Do not mark this correction accepted until the exact final code head passes whitespace validation, proof-hole rejection, Lake resolution, full Lean build and executable model inventory.
+
+## Remaining section 4 closure
+
+This correction closes the identified s 4(4) destination-court omission only. The full s 4 closure still requires the provision-by-provision source/version and semantic audit across s 4(1)(a)–(b), (2), (3)(a)–(b), (4), (5), (6), and (7)(a)–(b), plus all party/court/clerk/record/service/submission joins and exact-head CI.
