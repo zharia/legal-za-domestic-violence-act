@@ -21,7 +21,7 @@ The composition requires the same provider identity across direction service, re
 
 ## Verification
 
-Exact-head full CI [52502209978](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52502209978) passed at code head `fc8ee13530ab174c76d494fbbc96be4cfe1eee97`, including whitespace validation, proof-hole rejection, Lake resolution, full Lean build and executable model inventory.
+Exact-head full CI [52503444730](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52503444730) passed at code head `a101fb9734a664b882f759fcc48335264831e80a`, including whitespace validation, proof-hole rejection, Lake resolution, full Lean build and executable model inventory.
 
 ## Remaining acceptance
 
