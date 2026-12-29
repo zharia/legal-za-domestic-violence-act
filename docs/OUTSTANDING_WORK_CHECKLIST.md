@@ -5319,3 +5319,14 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [ ] Confirm exact-head CI after the direct capture fixture correction at `8c27c702148b9fceb49741a0110a3f56c62a6424`.
+
+
+## Section 4 lifecycle identity/jurisdiction chain — accepted 29 December 2026
+
+- [x] s 4(2) actual representative recipient/applicant and complainant identity.
+- [x] Direct and representative s 4(1)(b) selected s 12 basis → same complainant/respondent identity; cause-of-action independent.
+- [x] Direct and representative s 4(7)(a) repository capture → s 4(7)(b) immediate clerk submission; same application, court, clerk and exact affidavit inventory.
+- [x] s 4(5) same direct application/court/complainant identity.
+- [x] Exact-head full CI [52431880757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431880757) passed at `8c27c702148b9fceb49741a0110a3f56c62a6424`.
+- [ ] Continue the independent s 4(4) child-route boundary review and section 4 source/version reconciliation.
+- [ ] Resume remaining A5 definition-consumer audit and Act-wide source/version reconciliation.
