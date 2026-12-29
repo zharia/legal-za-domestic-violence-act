@@ -108,7 +108,7 @@ theorem dva_s4_2_clerk_information_binds_same_clerk
     (f : DVASection4ClerkInformationFacts)
     (h : DVASection4ClerkInformationDutySatisfied f) :
     f.clerkFacts.personIdentity = f.clerkIdentity :=
-  h.2.1
+  h.2.2.2.2.1
 
 structure DVASection4ClerkSubmissionFacts where
   clerkIdentity : Nat
