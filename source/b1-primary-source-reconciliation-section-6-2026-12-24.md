@@ -7,7 +7,7 @@
 
 ## 1. Governing authority and version
 
-Act 14 of 2021 s 11, GG 45824, substitutes the whole of DVA s 6, printed pp. 40 and 42. Proclamation R.117/2023, GG 48419, commenced this substitution on 14 April 2023. The existing `section-6-exact-gazette-collation.md` records the full replacement, page-image inspection and current transcription comparison; the existing `section-6-final-protection-order.md` and associated Lean code provide the separate model audit. This tranche reuses the targeted source evidence and reconciles the B1 hierarchy.
+Act 14 of 2021 s 11, GG 45824, substitutes the whole of DVA s 6, printed pp. 40 and 42. Act 14/2021 s 28(1) makes commencement of this substitution proclamation-dependent; its date is not established by permitted text. The existing `section-6-exact-gazette-collation.md` records the full replacement, page-image inspection and current transcription comparison; the existing `section-6-final-protection-order.md` and associated Lean code provide the separate model audit. This tranche reuses the targeted source evidence and reconciles the B1 hierarchy.
 
 ## 2. B1 source-unit hierarchy
 
@@ -39,5 +39,5 @@ The s 6 B1 source-unit hierarchy is reconciled for the 42 labelled units. A1 rem
 ## 5. Primary authorities
 
 - [Domestic Violence Amendment Act 14 of 2021, GG 45824](https://www.justice.gov.za/legislation/acts/2021-014.pdf), s 11, printed pp. 40 and 42.
-- [Proclamation R.117 of 2023, GG 48419](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf).
+
 - Existing source collation: `source/section-6-exact-gazette-collation.md`.
