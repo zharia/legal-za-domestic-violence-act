@@ -11231,3 +11231,13 @@ Integrated code head fdf1a52613d7ee5555e1d38602f8877c1903bf34 passed exact-head 
 
 
 **Protection order:** added DVA-only context-sensitive s 1 definition, distinguishing s 5 interim and s 6 final orders and excluding interim orders in s 6 context. Integrated into s 8(1) warrant authorisation and s 6(5) final-order service with same-order identity continuity. The prior mixed-scope implementation is not counted. Exact-head full CI [52417886500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52417886500) has passed Lean build; executable inventory is running. Source: source/dva-section1-protection-order-act-only-consumer-2026-12-29.md.
+
+
+## Protection-order consumer CI repair — 29 December 2026
+
+The protection-order Act-only definition and its s 8(1)/s 6(5) consumers were added at code head `57ff1569e67686396c5308ec471d36a40b525157`. The full workflow [52417886500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52417886500) passed whitespace validation, proof-hole scan, Lake resolution and the full Lean build up to two model-inventory compile failures:
+
+- `DVAActOnly/Section8WarrantLifecycle.lean`: the s 8 warrant regression did not unfold the DVA-only context-sensitive protection-order qualification predicate.
+- `DVAActOnly/Section5And6ProtectionOrders.lean`: the s 6(5) service regression did not unfold the s 6 protection-order definition-link predicate and its underlying qualification predicate.
+
+Both are proof-script omissions, not changes to the statutory predicate. The section 8 regression now unfolds `DVASection1ProtectionOrderQualifies`; the section 6(5) regression unfolds `DVASection6ProtectionOrderDefinitionLinked` and `DVASection1ProtectionOrderQualifies`. Repairs are at `5f2be74e52d2423993d48a0814c1c89f5293e450` and `cca268d672057f7bd21710f2938bc5d034c645c8` respectively. Exact-head full CI for the repaired main head is pending; do not mark this protection-order increment accepted until it passes.
