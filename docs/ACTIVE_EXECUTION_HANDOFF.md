@@ -2662,3 +2662,8 @@ Run [52431701713](https://github.com/zharia/legal-za-domestic-violence-act/actio
 Run [52431880757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431880757) passed exact-head full CI at `8c27c702148b9fceb49741a0110a3f56c62a6424`. The direct and representative s 4(1)(b) routes bind party-based s 12 jurisdiction to the correct complainant/respondent identity, and both routes continue through s 4(7)(a) capture and s 4(7)(b) immediate clerk submission with same application/court/clerk and exact affidavit inventory. The s 4(5) consideration is joined to the same direct application, court and complainant. Source records are listed in `docs/COMPLETION_PROGRESS.md`.
 
 Next execution: finish the separate s 4(4) child-route boundary/source review, then resume A5's outstanding definition-consumer inventory and Act-wide source/version reconciliation. Do not treat this bounded section 4 milestone as whole-Act completion.
+
+
+## A5 continuation — sheriff and peace-officer service consumers
+
+The source-first audit identified s 5(3)(a), s 6(5)(a) and s 13(1)(a)–(b) as operative DVA consumers. The Act-only service actor predicates now require the DVA sheriff/peace-officer qualifications. Court identification is retained for s 5/s 6 peace officers but not imposed on the s 13 route. External Sheriffs Act/Criminal Procedure Act tests remain opaque. Source: `source/dva-section1-sheriff-peace-officer-service-consumers-2026-12-29.md`. Code commits `eaa79b96c9b7dc448a18aaa9cff3b2f9791b6109` and `301e42a6ff1b24094f989a901666933ec8ad4994`; exact-head CI pending.
