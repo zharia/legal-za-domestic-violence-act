@@ -12,6 +12,7 @@ is retained as an opaque qualification and is not imported or reconstructed.
 /-- The DVA's sheriff definition: the Sheriffs Act appointment tests remain
 opaque evidence inputs; the Act-only model preserves the two enacted routes. -/
 structure DVASection1SheriffQualificationFacts where
+  personIdentity : Nat
   appointedUnderSheriffsActSection2 : Prop
   actingSheriffAppointedUnderSection5 : Prop
 
@@ -19,15 +20,6 @@ def DVASection1SheriffQualifies
     (f : DVASection1SheriffQualificationFacts) : Prop :=
   f.appointedUnderSheriffsActSection2 ∨
   f.actingSheriffAppointedUnderSection5
-
-/-- The DVA's peace-officer definition: Criminal Procedure Act s 1
-qualification remains an opaque evidence input. -/
-structure DVASection1PeaceOfficerQualificationFacts where
-  qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1 : Prop
-
-def DVASection1PeaceOfficerQualifies
-    (f : DVASection1PeaceOfficerQualificationFacts) : Prop :=
-  f.qualifiesAsPeaceOfficerUnderCriminalProcedureActSection1
 
 def DVASection1Child (ageInYears : Nat) : Prop :=
   ageInYears < 18
