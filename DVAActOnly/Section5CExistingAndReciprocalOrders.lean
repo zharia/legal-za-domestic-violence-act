@@ -14,6 +14,7 @@ or formalise the wider civil procedure rules of another enactment.
 structure DVASection5CExistingOrderInquiry where
   beforeInterimOrFinalProtectionOrder : Prop
   courtEstablishedWhetherOtherRelevantOrderExists : Prop
+  relevantExistingOrderSetIdentity : Nat
 
 def DVASection5CExistingOrderInquiryDuty
     (f : DVASection5CExistingOrderInquiry) : Prop :=
@@ -79,6 +80,7 @@ theorem dva_s5c_2_same_parties_allows_role_reversal
 
 structure DVASection5CExistingOrdersFacts where
   relevantExistingOrdersInPlace : Prop
+  relevantExistingOrderSetIdentity : Nat
   existingOrdersRecordedOnCourtFile : Prop
   newProtectionOrderOrSection7OrderIssued : Prop
   newOrderContradictsExistingOrders : Prop
@@ -170,12 +172,46 @@ def DVASection5CCombinedCompliant
       DVASection5CPendingApplicationsSameParties f.pendingApplications) →
     f.pendingApplicationsCourtIdentity = f.courtFacts.courtIdentity) ∧
   (f.existingOrders.relevantExistingOrdersInPlace →
-    f.existingOrdersCourtIdentity = f.courtFacts.courtIdentity)
+    f.existingOrdersCourtIdentity = f.courtFacts.courtIdentity) ∧
+  (f.existingOrderInquiry.beforeInterimOrFinalProtectionOrder →
+    f.existingOrderInquiry.courtEstablishedWhetherOtherRelevantOrderExists =
+      f.existingOrders.relevantExistingOrdersInPlace ∧
+    (f.existingOrders.relevantExistingOrdersInPlace →
+      f.existingOrderInquiry.relevantExistingOrderSetIdentity =
+        f.existingOrders.relevantExistingOrderSetIdentity))
 
 theorem dva_s5c_combined_requires_qualifying_court
     (f : DVASection5CCombinedFacts)
     (h : DVASection5CCombinedCompliant f) :
     DVASection1CourtQualifies f.courtFacts := h.1
+
+theorem dva_s5c_combined_binds_pending_application_coordination_to_same_court
+    (f : DVASection5CCombinedFacts)
+    (h : DVASection5CCombinedCompliant f)
+    (hTrigger :
+      f.pendingApplications.otherSection5_1ApplicationPending ∧
+        DVASection5CPendingApplicationsSameParties f.pendingApplications) :
+    f.pendingApplicationsCourtIdentity = f.courtFacts.courtIdentity :=
+  h.2.2.2.2.2.1 hTrigger
+
+theorem dva_s5c_combined_binds_existing_order_management_to_same_court
+    (f : DVASection5CCombinedFacts)
+    (h : DVASection5CCombinedCompliant f)
+    (hExisting : f.existingOrders.relevantExistingOrdersInPlace) :
+    f.existingOrdersCourtIdentity = f.courtFacts.courtIdentity :=
+  h.2.2.2.2.2.2.1 hExisting
+
+theorem dva_s5c_combined_binds_inquiry_result_to_recorded_order_set
+    (f : DVASection5CCombinedFacts)
+    (h : DVASection5CCombinedCompliant f)
+    (hBefore : f.existingOrderInquiry.beforeInterimOrFinalProtectionOrder) :
+    f.existingOrderInquiry.courtEstablishedWhetherOtherRelevantOrderExists =
+      f.existingOrders.relevantExistingOrdersInPlace ∧
+    (f.existingOrders.relevantExistingOrdersInPlace →
+      f.existingOrderInquiry.relevantExistingOrderSetIdentity =
+        f.existingOrders.relevantExistingOrderSetIdentity) := by
+  rcases h with ⟨_, _, _, _, _, _, _, hStatus⟩
+  exact hStatus hBefore
 
 theorem dva_s5c_combined_binds_existing_order_inquiry_to_same_court
     (f : DVASection5CCombinedFacts)
