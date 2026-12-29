@@ -91,8 +91,7 @@ theorem dva_s5b1b5_host_clue_binds_candidate_provider_and_service
         clue.providerFacts.serviceFacts.serviceIdentity
         hostFacts := by
   have hTyped := h.2.2.2 clue hClue
-  rw [hUse] at hTyped
-  exact hTyped.2.2.2
+  simpa [DVASection5BTypedHostingOrDisclosureProviderClueQualifies,hUse] using hTyped.2.2.2
 
 /-- Typed s 5B(3)(b)(ii)(cc) evidence for the served provider's own service.
 An absent host/disclosure record is paired with the corresponding provider
@@ -153,16 +152,15 @@ theorem dva_s5b3_cc_cancellation_ground_is_host_or_disclosure_nonuse
     ¬ f.applicationFacts.serviceUsedToHostCommunication ∨
       ¬ f.applicationFacts.serviceUsedToDiscloseCommunication := by
   rcases h with
-    ⟨hApplication, hCancellation, _, _, _, _, _, _, _, hOtherGrounds, _, _⟩
+    ⟨hApplication, hCancellation, _, _, _, _, _, _, _, hProvidesComplainant, hProvidesRespondent, hInformationAvailable, _, _⟩
   have hGround :=
     dva_s5b_cancellation_application_requires_enacted_ground
       f.applicationFacts hApplication hCancellation
   rcases hGround with hOther | hOther | hHost | hDisclose
-  · rcases hOtherGrounds with ⟨hComplainant, hRespondent, _⟩
-    rcases hOther with hNotComplainant | hNotRespondent
-    · exact False.elim (hNotComplainant hComplainant)
-    · exact False.elim (hNotRespondent hRespondent)
-  · exact False.elim (hOther hOtherGrounds.2.2)
+  · rcases hOther with hNotComplainant | hNotRespondent
+    · exact False.elim (hNotComplainant hProvidesComplainant)
+    · exact False.elim (hNotRespondent hProvidesRespondent)
+  · exact False.elim (hOther hInformationAvailable)
   · exact Or.inl hHost
   · exact Or.inr hDisclose
 
@@ -287,7 +285,7 @@ example : DVASection5BHostDisclosureParticularsLinked
     DVASection5BTypedHostingOrDisclosureProviderClueQualifies,
     s5bHostDisclosureGatewayFixture,s5bHostDisclosureGatewayFacts,
     s5bHostDisclosureComplainantEvidence,s5bHostDisclosureCommunicationFacts,
-    s5bHostDisclosureProviderFixture,s5bHostDisclosureHostProviderFixture,
+    s5bHostDisclosureProviderFixture,s5bHostDisclosureHostProviderFixture,s5bHostDisclosureProviderFacts,
     s5bHostDisclosureHostFacts,s5bHostClueFixture,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
@@ -305,10 +303,11 @@ example : DVASection5BHostDisclosureParticularsLinked
       textualClues := [{ use := .currentlyUsedToDiscloseCommunication, information := "disclosure-provider clue" }]
       typedClues := [s5bDisclosureClueFixture] } := by
   simp [DVASection5BHostDisclosureParticularsLinked,
+    DVASection5BDirectionGatewayQualifies,
     DVASection5BTypedHostingOrDisclosureProviderClueQualifies,
     s5bHostDisclosureGatewayFixture,s5bHostDisclosureGatewayFacts,
     s5bHostDisclosureComplainantEvidence,s5bHostDisclosureCommunicationFacts,
-    s5bHostDisclosureProviderFixture,s5bHostDisclosureDisclosureProviderFixture,
+    s5bHostDisclosureProviderFixture,s5bHostDisclosureDisclosureProviderFixture,s5bHostDisclosureProviderFacts,
     s5bDisclosureClueFixture,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
@@ -324,10 +323,11 @@ example : ¬ DVASection5BHostDisclosureParticularsLinked
       textualClues := [{ use := .usedToHostCommunication, information := "host-provider clue" }]
       typedClues := [{ s5bHostClueFixture with communicationIdentity := 999 }] } := by
   simp [DVASection5BHostDisclosureParticularsLinked,
+    DVASection5BDirectionGatewayQualifies,
     DVASection5BTypedHostingOrDisclosureProviderClueQualifies,
     s5bHostDisclosureGatewayFixture,s5bHostDisclosureGatewayFacts,
     s5bHostDisclosureComplainantEvidence,s5bHostDisclosureCommunicationFacts,
-    s5bHostDisclosureProviderFixture,s5bHostDisclosureHostProviderFixture,
+    s5bHostDisclosureProviderFixture,s5bHostDisclosureHostProviderFixture,s5bHostDisclosureProviderFacts,
     s5bHostDisclosureHostFacts,s5bHostClueFixture,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
@@ -432,7 +432,7 @@ example : ¬ DVASection5BProviderServiceUseStatusLinked
   simp [DVASection5BProviderServiceUseStatusLinked,
     s5bCancellationUseFacts,s5bCancellationGatewayFixture,
     s5bCancellationApplicationFacts,s5bCancellationProviderFixture,
-    s5bCancellationHostFacts,s5bHostDisclosureGatewayFacts,
+    s5bCancellationHostFacts,s5bHostDisclosureHostFacts,s5bHostDisclosureGatewayFacts,
     s5bHostDisclosureComplainantEvidence,s5bHostDisclosureCommunicationFacts,
     s5bHostDisclosureProviderFacts,DVASection5BProviderApplicationQualifies,
     DVASection5BDirectionGatewayQualifies,
