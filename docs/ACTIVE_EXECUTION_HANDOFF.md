@@ -1,5 +1,10 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (A5 emergency monetary relief)
+
+Source-first review found two missing identity joins. The s 1 maintenance beneficiary's protected-person evidence is now bound to the same beneficiary identity; positive/negative evidence-substitution regressions added. The s 7(4) financial-needs/resources record now carries complainant and respondent identities and requires them to match the order parties; a negative substituted-party regression and core projection were added. The earlier identity-only code head passed exact-head CI [52420040606](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420040606). Further party-identity hardening is at code head `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`; exact-head full CI pending. Not yet accepted.
+
+
 ## Continuation update — 29 December 2026 (A5 electronic communications network — ACCEPTED)
 
 Completed source-first audit of the plural network definition's Act-only consumers: section 1 disclosure storage/link, harassment electronic communication evidence, and s 5B(6)(a)/s 5B(12) host. The s 5B host route now binds hosting provider and hosting service identities to the provider/service selected by the removal-order target; it preserves a host provider distinct from the disclosure provider. The singular service-network phrase is not conflated with the plural network definition. Exact-head full CI [52419802794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52419802794) passed all stages at `b3399a12daf463154a80aa522550f023877aa292`. Source: `source/section-1-electronic-disclosure-section-5b-infrastructure-link-2026-12-25.md`.
