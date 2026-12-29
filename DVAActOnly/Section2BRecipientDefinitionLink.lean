@@ -42,7 +42,9 @@ def DVASection2AReportRecipientDefinitionLinked
   link.reportingFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
   link.reportingFacts.reporterIdentity = link.procedureFacts.reporterIdentity ∧
   (DVASection2AReportingTrigger link.reportingFacts →
-    (DVASection2AReportProcedureCompliant link.procedureFacts ∧
+    (DVASection2AFullCompliance {
+        reportingFacts := link.reportingFacts
+        procedureFacts := link.procedureFacts } ∧
       link.recipientFacts.recipient = link.procedureFacts.recipient ∧
       DVASection2AReportRecipientQualifies link.recipientFacts))
 
@@ -50,7 +52,9 @@ theorem dva_s2a_report_recipient_is_DVA_defined_and_identity_bound
     (link : DVASection2AReportRecipientDefinitionLink)
     (h : DVASection2AReportRecipientDefinitionLinked link)
     (hTrigger : DVASection2AReportingTrigger link.reportingFacts) :
-    DVASection2AReportProcedureCompliant link.procedureFacts ∧
+    DVASection2AFullCompliance {
+        reportingFacts := link.reportingFacts
+        procedureFacts := link.procedureFacts } ∧
       link.recipientFacts.recipient = link.procedureFacts.recipient ∧
       DVASection2AReportRecipientQualifies link.recipientFacts :=
   h.2.2 hTrigger
