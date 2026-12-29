@@ -924,6 +924,70 @@ example : ¬ DVASection9FinalOrderNotificationIdentityCompliant
     DVASection1ClerkOfCourtQualifies,
     s9FinalOrderNotification,s9FinalOrderNotificationBase,s9ClerkFacts]
 
+
+example : ¬ DVASection9FinalOrderNotificationIdentityCompliant
+    { s9FinalOrderNotification with
+      baseFacts :=
+        { s9FinalOrderNotificationBase with
+          stationCommanderNotified := False } } := by
+  simp [DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9FinalOrderNotification,s9FinalOrderNotificationBase,s9ClerkFacts]
+
+example : ¬ DVASection9FinalOrderNotificationIdentityCompliant
+    { s9FinalOrderNotification with
+      baseFacts :=
+        { s9FinalOrderNotificationBase with
+          nationalCommissionerNotified := False } } := by
+  simp [DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9FinalOrderNotification,s9FinalOrderNotificationBase,s9ClerkFacts]
+
+example : ¬ DVASection9FinalOrderNotificationIdentityCompliant
+    { s9FinalOrderNotification with
+      baseFacts :=
+        { s9FinalOrderNotificationBase with
+          notificationAsSoonAsReasonablyPossible := False } } := by
+  simp [DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9FinalOrderNotification,s9FinalOrderNotificationBase,s9ClerkFacts]
+
+example : ¬ DVASection9FinalOrderNotificationIdentityCompliant
+    { s9FinalOrderNotification with
+      baseFacts :=
+        { s9FinalOrderNotificationBase with
+          notificationInPrescribedManner := False } } := by
+  simp [DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9FinalOrderNotification,s9FinalOrderNotificationBase,s9ClerkFacts]
+
+example : ¬ DVASection9FinalOrderNotificationIdentityCompliant
+    { s9FinalOrderNotification with
+      finalProtectionOrderIssuedUnderSection6 := False } := by
+  simp [DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9FinalOrderNotification,s9FinalOrderNotificationBase,s9ClerkFacts]
+
+example : DVASection9FinalOrderNotificationIdentityCompliant
+    { s9FinalOrderNotification with
+      baseFacts :=
+        { s9FinalOrderNotificationBase with
+          finalProtectionOrderIssuedAgainstRespondent := False
+          stationCommanderNotified := False
+          nationalCommissionerNotified := False
+          notificationAsSoonAsReasonablyPossible := False
+          notificationInPrescribedManner := False }
+      finalProtectionOrderIssuedUnderSection6 := False } := by
+  simp [DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9FinalOrderNotification,s9FinalOrderNotificationBase,s9ClerkFacts]
+
 private def s9StationCommanderDecision : DVASection9StationCommanderDecisionFacts :=
   { notificationFacts := s9FinalOrderNotification
     stationCommanderIdentity := 40
