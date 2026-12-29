@@ -1147,6 +1147,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticRelationshipEstablished,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1181,6 +1182,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticRelationshipEstablished,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1217,6 +1219,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
     DVASection1DomesticRelationshipEstablished,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1253,6 +1256,7 @@ example : ¬ DVASection6FinalProtectionOrderDutyApplies
     DVASection1DomesticRelationshipEstablished,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1287,6 +1291,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1340,6 +1345,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1401,6 +1407,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1471,6 +1478,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1533,6 +1541,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1588,6 +1597,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1640,6 +1650,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1670,6 +1681,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1700,6 +1712,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1731,6 +1744,7 @@ example : ¬ DVASection5InterimProtectionOrderCompliant
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1763,6 +1777,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1795,6 +1810,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -1827,6 +1843,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2195,6 +2212,7 @@ example : DVASection5InterimOrderEffectQualifies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2221,6 +2239,7 @@ example : ¬ DVASection5InterimOrderEffectQualifies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2247,6 +2266,7 @@ example : ¬ DVASection5InterimOrderEffectQualifies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2274,6 +2294,7 @@ example : DVASection5InterimOrderEffectQualifies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2354,6 +2375,7 @@ example : DVASection5InterimOrderDurationQualifies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2380,6 +2402,7 @@ example : ¬ DVASection5InterimOrderDurationQualifies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2406,6 +2429,7 @@ example : ¬ DVASection5InterimOrderDurationQualifies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2433,6 +2457,7 @@ example : DVASection5InterimOrderDurationQualifies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2531,6 +2556,7 @@ example : DVASection6Section5_3NoShowLifecycleCompliant
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2561,6 +2587,7 @@ example : ¬ DVASection6Section5_3NoShowLifecycleCompliant
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2591,6 +2618,7 @@ example : ¬ DVASection6Section5_3NoShowLifecycleCompliant
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2701,6 +2729,7 @@ example : DVASection6Section5_4NoShowApplicationLinked
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2727,6 +2756,7 @@ example : ¬ DVASection6Section5_4NoShowApplicationLinked
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2753,6 +2783,7 @@ example : ¬ DVASection6Section5_4NoShowApplicationLinked
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2788,6 +2819,7 @@ example : DVASection6Section5_4NoShowApplicationLinked
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2875,6 +2907,7 @@ example : DVASection6ExtendedDateDischargeLifecycleCompliant
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2908,6 +2941,7 @@ example : ¬ DVASection6ExtendedDateDischargeLifecycleCompliant
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -2941,6 +2975,7 @@ example : ¬ DVASection6ExtendedDateDischargeLifecycleCompliant
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3036,6 +3071,7 @@ example : DVASection6Section5_3NoShowClerkLinked
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3069,6 +3105,7 @@ example : ¬ DVASection6Section5_3NoShowClerkLinked
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3179,6 +3216,7 @@ example : DVASection6Section5_4NoShowClerkLinked
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3209,6 +3247,7 @@ example : ¬ DVASection6Section5_4NoShowClerkLinked
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3249,6 +3288,7 @@ example : DVASection6Section5_4NoShowClerkLinked
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3283,6 +3323,7 @@ example : ¬ DVASection6Section5_3NoShowClerkLinked
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3313,6 +3354,7 @@ example : ¬ DVASection6Section5_4NoShowClerkLinked
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3369,6 +3411,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3389,6 +3432,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
       respondentNoticeGiven := False
       respondentDomesticViolenceEvidenceLink := {
         respondentFacts := s5s6RespondentFacts
+        complainantEvidence := s5s6ComplainantEvidence
         domesticViolenceFacts := {
           s5s6SexualAbuseDomesticViolenceFacts with
           evidence := .sexualAbuse {
@@ -3409,6 +3453,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3463,6 +3508,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3484,6 +3530,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
       respondentNoticeGiven := False
       respondentDomesticViolenceEvidenceLink := {
         respondentFacts := s5s6RespondentFacts
+        complainantEvidence := s5s6ComplainantEvidence
         domesticViolenceFacts := {
           s5s6SpiritualAbuseDomesticViolenceFacts with
           evidence := .spiritualAbuse {
@@ -3504,6 +3551,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3560,6 +3608,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3581,6 +3630,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
       respondentNoticeGiven := False
       respondentDomesticViolenceEvidenceLink := {
         respondentFacts := s5s6RespondentFacts
+        complainantEvidence := s5s6ComplainantEvidence
         domesticViolenceFacts := {
           s5s6ElderAbuseDomesticViolenceFacts with
           evidence := .elderAbuse {
@@ -3601,6 +3651,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3656,6 +3707,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3678,6 +3730,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
       respondentNoticeGiven := False
       respondentDomesticViolenceEvidenceLink := {
         respondentFacts := s5s6RespondentFacts
+        complainantEvidence := s5s6ComplainantEvidence
         domesticViolenceFacts := {
           s5s6IntimidationDomesticViolenceFacts with
           evidence := .intimidation {
@@ -3697,6 +3750,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3753,6 +3807,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3813,6 +3868,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3834,6 +3890,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
       respondentNoticeGiven := False
       respondentDomesticViolenceEvidenceLink := {
         respondentFacts := s5s6RespondentFacts
+        complainantEvidence := s5s6ComplainantEvidence
         domesticViolenceFacts := {
           s5s6ResidualDomesticViolenceFacts with
           evidence := .residualConduct {
@@ -3857,6 +3914,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3915,6 +3973,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -3936,6 +3995,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
       respondentNoticeGiven := False
       respondentDomesticViolenceEvidenceLink := {
         respondentFacts := s5s6RespondentFacts
+        complainantEvidence := s5s6ComplainantEvidence
         domesticViolenceFacts := {
           s5s6UnauthorisedEntryDomesticViolenceFacts with
           evidence := .unauthorisedEntry {
@@ -3959,6 +4019,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -4012,6 +4073,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
@@ -4068,6 +4130,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
     DVASection1ComplainantPrimaryPersonIdentity,
     DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection1ComplainantPrimaryRelationshipEvidence,
