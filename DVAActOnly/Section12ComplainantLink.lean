@@ -177,4 +177,59 @@ example : ¬ DVASection12ComplainantConnectionQualifies
     s12LinkedComplainantConnection,s12LinkedComplainant,
     s12LinkedRelationship,s12LinkedDomesticViolence,s12LinkedCourt]
 
+
+example : DVASection12ComplainantConnectionQualifies
+    { s12LinkedComplainantConnection with
+      complainantEvidence := .childInCare {
+        childIdentity := 30
+        childAgeInYears := 12
+        primaryComplainantFacts := {
+          personIdentity := 10
+          respondentIdentity := 20
+          isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+          domesticRelationshipEvidence := s12LinkedRelationship 10 20
+          domesticViolenceFacts := s12LinkedDomesticViolence 10 }
+        childInCareOfPrimaryComplainant := True }
+      complainantIdentity := 30 } := by
+  simp [DVASection12ComplainantConnectionQualifies,
+    DVASection12ComplainantConnectionMapsToJurisdictionBasis,
+    DVASection12BasisAllowed,DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s12LinkedComplainantConnection,s12LinkedRelationship,
+    s12LinkedDomesticViolence,s12LinkedCourt]
+
+example : ¬ DVASection12ComplainantConnectionQualifies
+    { s12LinkedComplainantConnection with
+      complainantEvidence := .childInCare {
+        childIdentity := 30
+        childAgeInYears := 18
+        primaryComplainantFacts := {
+          personIdentity := 10
+          respondentIdentity := 20
+          isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+          domesticRelationshipEvidence := s12LinkedRelationship 10 20
+          domesticViolenceFacts := s12LinkedDomesticViolence 10 }
+        childInCareOfPrimaryComplainant := True }
+      complainantIdentity := 30 } := by
+  simp [DVASection12ComplainantConnectionQualifies,
+    DVASection12ComplainantConnectionMapsToJurisdictionBasis,
+    DVASection12BasisAllowed,DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s12LinkedComplainantConnection,s12LinkedRelationship,
+    s12LinkedDomesticViolence,s12LinkedCourt]
+
 end DomesticViolenceAct
