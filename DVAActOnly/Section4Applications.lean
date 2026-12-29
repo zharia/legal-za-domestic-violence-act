@@ -569,12 +569,13 @@ theorem dva_s4_4_child_or_person_on_behalf_may_apply
     f.applicantRoute = .childApplyingPersonally ∧
       f.applicantIdentity = f.childIdentity ∨
     f.applicantRoute = .personApplyingOnBehalfOfChild := by
-  rcases h with ⟨_, _, _, _, hMade, hRoute⟩
-  cases f.applicantRoute with
-  | childApplyingPersonally =>
-      exact Or.inl ⟨rfl,hRoute⟩
-  | personApplyingOnBehalfOfChild =>
-      exact Or.inr rfl
+  cases f with
+  | mk childIdentity courtFacts applicationCourtIdentity childAgeInYears applicantIdentity applicantRoute applicationMadeOnBehalfOfChildIdentity applicationMade =>
+    cases applicantRoute with
+    | childApplyingPersonally =>
+        exact Or.inl ⟨rfl,h.2.2.2.2⟩
+    | personApplyingOnBehalfOfChild =>
+        exact Or.inr rfl
 
 
 example : ¬ DVASection4ChildIndependentApplicationPermitted
@@ -704,10 +705,17 @@ example : DVASection4ChildIndependentApplicationPermitted
       applicationMadeOnBehalfOfChildIdentity := none
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     DVASection1Child]
 
 example : DVASection4ChildIndependentApplicationPermitted
     { childIdentity := 20
+      courtFacts := {
+        courtIdentity := 1
+        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+        familyCourtEstablishedInTermsOfAnActOfParliament := False
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       childAgeInYears := 12
       applicantIdentity := 99
       applicantRoute := .personApplyingOnBehalfOfChild
@@ -751,8 +759,13 @@ theorem dva_s4_4_representative_route_binds_application_to_same_child
     (h : DVASection4ChildIndependentApplicationPermitted f)
     (hRoute : f.applicantRoute = .personApplyingOnBehalfOfChild) :
     f.applicationMadeOnBehalfOfChildIdentity = some f.childIdentity := by
-  rcases h with ⟨_, _, _, _, hMade, hRouteProof⟩
-  simpa [hRoute] using hRouteProof
+  cases f with
+  | mk childIdentity courtFacts applicationCourtIdentity childAgeInYears applicantIdentity applicantRoute applicationMadeOnBehalfOfChildIdentity applicationMade =>
+    cases applicantRoute with
+    | childApplyingPersonally =>
+        cases hRoute
+    | personApplyingOnBehalfOfChild =>
+        simpa [DVASection4ChildIndependentApplicationPermitted] using h.2.2.2.2
 
 
 example : DVASection4OnBehalfApplicationQualifies
