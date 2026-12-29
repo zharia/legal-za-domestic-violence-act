@@ -18,6 +18,6 @@ Two negative executable regressions reject a discloser-information list containi
 
 ## Verification
 
-Initial code commit `ab47e1f5a98f8885e2c8cce0e350878b7e74a4f3` exposed a Lean simplification failure in the two existing empty-list regressions: the new helper was not unfolded by `simp`. The helper is now marked `[simp]` in corrective code commit `369fedca4a7e0fb1f4578e520915174e310eb0e3`. Exact-head full CI [52593096471](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52593096471) is running; acceptance remains pending until all gates, including executable model inventory, pass.
+Initial code commit `ab47e1f5a98f8885e2c8cce0e350878b7e74a4f3` exposed a Lean simplification failure in the two existing empty-list regressions: the new helper was not unfolded by `simp`. The helper is now marked `[simp]` in corrective code commit `369fedca4a7e0fb1f4578e520915174e310eb0e3`. Exact-head full CI [52593096471](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52593096471) passed at `369fedca4a7e0fb1f4578e520915174e310eb0e3`: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. This bounded increment is accepted.
 
 This closes only the identified empty-only-list weakness. It does not close all of s 5B, A5, Stage 1, or independent legal review.
