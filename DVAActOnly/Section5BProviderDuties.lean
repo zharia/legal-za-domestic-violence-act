@@ -217,13 +217,13 @@ theorem dva_s5b_notification_compliance_requires_electronic_notice_and_details
       f.informationProvidedToRespondent ∧
       f.directionReferenceNumberIncluded ∧
       f.issuingCourtAddressIncluded :=
-  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1⟩
+  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2.2.1,h.2.2.2.2.2.2.1⟩
 
 theorem dva_s5b_notification_requires_same_information_identity
     (f : DVASection5BRespondentNotificationFacts)
     (h : DVASection5BRespondentNotificationDutySatisfied f) :
     f.informationProvidedIdentity = f.informationFurnishedIdentity :=
-  h.2.2.2.2.2.2.2.1
+  h.2.2.2.2.1
 
 theorem dva_s5b_notification_rejects_different_information_identity
     (f : DVASection5BRespondentNotificationFacts)
