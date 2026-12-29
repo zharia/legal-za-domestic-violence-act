@@ -11950,3 +11950,8 @@ Added negative regressions to the address/contact protection model rejecting a s
 ### Section 7(1)(gA) communication-term identity regressions accepted — 29 December 2026
 
 Exact-head full CI [52618928327](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52618928327) passed at code head `67f5e830b3100e241c2ad6986295893a418b2c4f`, including the DVA-only boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Added negative regressions reject a communication term bound to the wrong respondent and a term not specified in the protection order. The electronic-disclosure branch continues to consume the DVA section 1 electronic-communication definition; the make-available branch remains an opaque communication identity. This is bounded AR-050 coverage, not full nested-unit acceptance.
+
+
+### Section 8(1) explicit section 6 final-order route regression — 29 December 2026
+
+The source audit's s 8(1) wording expressly covers protection orders issued under s 5(2) or s 6. The section 1 `termUsedInSection6` field is a context flag, not the order's originating source; the s 8 use context is not s 6, while `issueSource` separately distinguishes `.section5Interim` and `.section6Final`. Added a positive s 8(1) fixture for `.section6Final` and a negative test when the definition is incorrectly marked as being used in the s 6 context. Code commit `6c70d4512af18be757d92c5b3fc782af6ef1ac76`; exact-head full CI [52619633207](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52619633207) is queued. This adds explicit coverage for both statutory originating routes; it does not claim full AR-055 or section 8 semantic acceptance.
