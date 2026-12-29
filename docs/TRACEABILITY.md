@@ -4044,3 +4044,8 @@ The s 5(3)(a), s 6(5)(a) and s 13(1)(a)–(b) Act-only service routes now consum
 ### A5 spiritual abuse — accepted 29 December 2026
 
 The three statutory alternatives are source-checked and reach the section 1 umbrella and s 5(2) consumer; exact-head CI [52413345269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413345269) passed. No external constitutional/religious test imported. Source: `source/dva-section1-spiritual-abuse-operative-consumer-2026-12-29.md`.
+
+
+### A5 third-party actor — accepted bounded consumer increment
+
+The s 1 respondent/third-party actor attribution and s 1(2)(a)–(c) consumers are now composed; s 1(2)(b) binds the same complainant and simultaneous s 4 application. Full CI passed in [51772188889](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51772188889) and [52158046272](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52158046272). PHA substantive qualification remains external. See the updated A5 row 50 and the two source records.
