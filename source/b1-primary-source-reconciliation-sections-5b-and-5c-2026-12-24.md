@@ -7,7 +7,7 @@
 
 ## 1. Governing authority and version
 
-Both provisions were inserted after s 5 by s 10 of the Domestic Violence Amendment Act 14 of 2021, GG 45824, 28 January 2022, printed pp. 32–38. Proclamation R.117/2023, GG 48419, commenced Act 14/2021 except s 6A on 14 April 2023; ss 5B and 5C therefore commenced on that date.
+Both provisions were inserted after s 5 by s 10 of the Domestic Violence Amendment Act 14 of 2021, GG 45824, 28 January 2022, printed pp. 32–38. Act 14/2021 s 28(1) makes commencement of ss 5B and 5C proclamation-dependent; the permitted text does not establish their effective date or a special s 6A exception.
 
 The existing targeted primary-source record `section-5a-5c-gazette-page-image-collation.md` compares the enacted insertion against the current transcription, including printed pp. 32, 34, 36 and 38. `sections-5-to-5c-combined-source-status.md` records the consolidated version and source status. This audit reuses those page-image and textual checks; it does not repeat a blanket character-by-character collation.
 
@@ -39,7 +39,7 @@ The B1 register now marks 63 labelled source units in s 5B and 9 labelled source
 ## 3. Legal and temporal qualifications
 
 - The three s 5C mechanisms are not interchangeable: prior-order discovery before issue (1), same-party pending-application coordination (2), and existing-order recording/consistency with a limited urgent override (3).
-- The existing combined source note flags whether s 5C applies to proceedings already pending on 14 April 2023 as an interpretive issue. This tranche does not decide that question; retain it as an explicit unresolved legal issue rather than assume retrospective or purely prospective operation.
+- The existing combined source note flags whether s 5C applies to proceedings already pending at the commencement date, which is not established by permitted text as an interpretive issue. This tranche does not decide that question; retain it as an explicit unresolved legal issue rather than assume retrospective or purely prospective operation.
 - s 5B(10)(c) is expressly subject to s 15 and available resources; no unconditional State liability is inferred.
 - s 5B(11) offence routes must not be merged; each has a distinct act/omission, trigger, and (for (a)) statutory time period.
 - No new Lean declaration or test is added by this source-only tranche. B2 must assess the exact actors, triggers, service events, deadlines, discretionary standards, exceptions, offence branches and identity links.
@@ -51,5 +51,5 @@ The B1 source-unit hierarchy is reconciled for the labelled units in ss 5B and 5
 ## 5. Primary authorities
 
 - [Domestic Violence Amendment Act 14 of 2021, GG 45824](https://www.justice.gov.za/legislation/acts/2021-014.pdf), s 10, printed pp. 32–38.
-- [Proclamation R.117 of 2023, GG 48419](https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf).
+
 - Current working transcription: `source/domestic-violence-act-116-of-1998.md`, ss 5B–5C.
