@@ -19,8 +19,9 @@ The new `DVAActOnly/Section13SharedResidenceEndToEnd.lean` composes both duties 
 - the ordinary service's person-affected identity to the paragraph (b) selected recipient;
 - the actual served identity to the person affected by the document;
 - the document-group-specific respondent or complainant recipient;
-- the DVA-defined shared residence and the same complainant/respondent relationship; and
-- the ordinary service location as that residence; and
+- the DVA-defined shared residence and the same complainant/respondent relationship;
+- the ordinary service location identity to that same DVA-defined residence; and
+- the same document identity across ordinary and shared-residence service; and
 - immediate service, prescribed manner, hand service and personal service.
 
 The module is imported by `DomesticViolenceActCore.lean`.
@@ -36,7 +37,7 @@ These tests ensure the special shared-residence route cannot pass while the ordi
 
 ## Scope limits
 
-The prescribed service manner remains an opaque DVA cross-reference. No regulation, external procedural rule or external actor qualification is imported. The service event's location is required to be the residence under paragraph (a), and the same place is qualified under the DVA section 1 residence definition and linked to the same parties. Paragraph (b)'s additional hand/personal-service requirement is joined to the same affected recipient and actor.
+The prescribed service manner remains an opaque DVA cross-reference. No regulation, external procedural rule or external actor qualification is imported. The service event's location is required to be the residence under paragraph (a); the ordinary-service residence identity is explicitly bound to the same place qualified under the DVA section 1 residence definition and linked to the same parties. The document identity is also bound across the two predicates. Paragraph (b)'s additional hand/personal-service requirement is joined to the same affected recipient and actor.
 
 ## Acceptance
 
