@@ -274,6 +274,8 @@ private def s4CaptureLodgementLink :
     lodgementApplicationIdentity := 100
     applicationDateYYYYMMDD := 20230414
     destinationCourtIdentity := 70
+    jurisdictionConnectingBasis := .complainantTemporaryResidence
+    jurisdictionConnectingPersonIdentity := 90
     clerkCourtIdentity := 70
     electronicAddressCourtIdentity := 70
     directSubmissionCourtIdentity := 70 }
@@ -397,6 +399,8 @@ example : DVASection4RepresentativeCaptureLifecycleCompliant
     DVASection4RepresentativeCaptureUsesSameClerkAndRepository,
     DVASection4RepresentativeApplicationLodgementLinked,
     DVASection4RepresentativeLodgementDestinationMatchesCourt,
+    DVASection4JurisdictionBasisPersonMatches,
+    DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection4OnBehalfComplainantDefinitionLinked,
     DVASection4OnBehalfApplicationQualifies,
     DVASection4OnBehalfApplicantQualifies,
@@ -431,6 +435,8 @@ example : DVASection4RepresentativeClerkSubmissionApplicationLinked
     DVASection4RepresentativeCaptureUsesSameClerkAndRepository,
     DVASection4RepresentativeApplicationLodgementLinked,
     DVASection4RepresentativeLodgementDestinationMatchesCourt,
+    DVASection4JurisdictionBasisPersonMatches,
+    DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection4OnBehalfComplainantDefinitionLinked,
     DVASection4OnBehalfApplicationQualifies,
     DVASection4OnBehalfApplicantQualifies,
@@ -466,6 +472,8 @@ example : ¬ DVASection4RepresentativeClerkSubmissionApplicationLinked
     DVASection4RepresentativeCaptureUsesSameClerkAndRepository,
     DVASection4RepresentativeApplicationLodgementLinked,
     DVASection4RepresentativeLodgementDestinationMatchesCourt,
+    DVASection4JurisdictionBasisPersonMatches,
+    DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection4OnBehalfComplainantDefinitionLinked,
     DVASection4OnBehalfApplicationQualifies,
     DVASection4OnBehalfApplicantQualifies,
@@ -594,6 +602,8 @@ example : ¬ DVASection4RepresentativeClerkSubmissionApplicationLinked
     DVASection4RepresentativeCaptureUsesSameClerkAndRepository,
     DVASection4RepresentativeApplicationLodgementLinked,
     DVASection4RepresentativeLodgementDestinationMatchesCourt,
+    DVASection4JurisdictionBasisPersonMatches,
+    DVASection1ComplainantPrimaryRespondentIdentity,
     DVASection4OnBehalfComplainantDefinitionLinked,
     DVASection4OnBehalfApplicationQualifies,
     DVASection4OnBehalfApplicantQualifies,
