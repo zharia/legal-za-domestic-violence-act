@@ -5526,3 +5526,8 @@ Created `source/b2-ar051-nested-unit-semantic-review-2026-12-29.md` for the thre
 ### U-108 — section 7(2)(a)(i)–(ii) conjunction interpretation
 
 The printed “and” is preserved. `DVASection7_2OrderConjunctionReading` explicitly parameterises `bothTermsRequired` and `eitherTermMayBeSelected`; no interpretation is silently selected. Added the complementary peace-officer-only positive case and neither-term negative case under the permissive reading. Code commit `7e6f52be4df28080c6ca31b21f5f173a52bc6444`; exact-head CI [52615651022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52615651022) is running. The unresolved legal construction is now tracked as U-108 in `docs/UNRESOLVED_ISSUES.md` and explained in `source/b2-s7-2-conjunction-interpretation-2026-12-29.md`. Closure requires independent legal construction review or an explicit, reasoned retention of the dual model. Do not choose one reading by assumption.
+
+
+### U-108 — section 7(2)(a)(i)–(ii) conjunction interpretation
+
+The B1 source hierarchy preserves “and” between sibling subparagraphs. The active model exposes both `bothTermsRequired` and `eitherTermMayBeSelected` readings; added peace-officer-only positive and neither-term negative regressions. The focused source/model note is `source/b2-s7-2-conjunction-interpretation-2026-12-29.md`; U-108 is in `docs/UNRESOLVED_ISSUES.md`. Exact-head CI [52615651022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52615651022) is running. Independent legal construction review remains required; do not choose a reading by assumption.
