@@ -8,7 +8,7 @@
 Direct Act-only consumer search identified:
 
 - **s 5(3)(a):** the court may direct service of the interim-order packet on the respondent by the clerk, sheriff or peace officer identified by the court.
-- **s 6(5)(a):** the final-order service actor alternatives likewise include the clerk, sheriff or peace officer identified by the court.
+- **s 6(5)(a)–(b):** the final-order service actor alternatives likewise include the clerk, sheriff or peace officer identified by the court.
 - **s 13(1)(a):** immediate prescribed service on the person affected by the document at the listed locations by the clerk, sheriff or peace officer.
 - **s 13(1)(b):** the special shared-residence personal hand-service branches reuse the same s 13 service actor qualification through the common service predicate.
 
@@ -34,7 +34,7 @@ The s 13 peace-officer route does not acquire the distinct court-identification 
 
 For ss 5/6 and s 13 separately:
 
-- positive appointed-sheriff route;
+- positive appointed-sheriff and acting-sheriff routes;
 - negative unappointed/non-acting sheriff;
 - positive qualified peace-officer route;
 - negative person who is not qualified as a peace officer.
@@ -64,3 +64,10 @@ Run [52433387878](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ## Acting-sheriff and downstream-consumer propagation
 
 Added positive acting-sheriff regressions for ss 5/6 and s 13, complementing the appointed-sheriff route. The next full build exposed downstream s 13 service actor records in `DVAActOnly/Section13ServiceAndFees.lean` and `DVAActOnly/Section13ResidenceDefinitionLink.lean` that also consume the shared actor facts. Their fixtures now carry the same DVA sheriff/peace-officer evidence fields; the Section13ServiceAndFees peace-officer records carry matching inner actor evidence as well as the existing outer identity link. Run [52433901048](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52433901048) failed on the residence-link fixture fields; propagated the new fields at `7b1642382aee5751d32b5270f280d226dc9580e4`. Exact-head CI pending.
+
+
+## Section 5/6 peace-officer identifying-court continuity
+
+A further source-first check found that the s 5/s 6 model's earlier court-identification proposition did not record which court identified the peace officer. Replaced the bare proposition with `peaceOfficerIdentifyingCourtIdentity` and added `directingCourtIdentity` to the directed-service facts. A peace officer must be DVA-qualified, have the same actor identity, and be identified by the same court that directed service. Added a negative regression for a different identifying court. Commits: `0baf58e3c2d502d7ea86e4ab5385adc3bd940f03`, `accb4c04d14a8131e23987e12db75fb996decb8f`.
+
+The s 13 shared-residence residence-link fixture was also updated to carry the new DVA service-actor evidence fields at `557cef1764b59d9cc3b2e10ef9f0a769aafe0491`. Exact-head full CI remains pending.
