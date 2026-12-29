@@ -392,6 +392,19 @@ theorem act_only_core_s5b7_notification_rejects_detached_information
     ¬ DVASection5BRespondentNotificationDutySatisfied f :=
   dva_s5b_notification_rejects_different_information_identity f hMismatch
 
+theorem act_only_core_s5b7_notification_channel_carries_furnished_information
+    (f : DVASection5BRespondentNotificationFacts)
+    (h : DVASection5BRespondentNotificationDutySatisfied f) :
+    f.electronicCommunicationInformationIdentity = f.informationProvidedIdentity :=
+  dva_s5b_notification_channel_carries_the_provided_information f h
+
+theorem act_only_core_s5b7_notification_rejects_wrong_channel_information
+    (f : DVASection5BRespondentNotificationFacts)
+    (hMismatch :
+      f.electronicCommunicationInformationIdentity ≠ f.informationProvidedIdentity) :
+    ¬ DVASection5BRespondentNotificationDutySatisfied f :=
+  dva_s5b_notification_rejects_channel_with_different_information f hMismatch
+
 theorem act_only_core_s5b7_notification_requires_same_information_provider
     (f : DVASection5BRespondentNotificationFacts)
     (h : DVASection5BRespondentNotificationDutySatisfied f) :
