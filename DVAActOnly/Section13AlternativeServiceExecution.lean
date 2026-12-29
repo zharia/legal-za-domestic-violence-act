@@ -47,9 +47,9 @@ theorem dva_s13_1_c_alternative_execution_binds_document_and_person
     f.servedPersonIdentity = some f.personAffectedIdentity ∧
     f.alternativeServiceMatchesOrderSpecification := by
   have hCore := h.2 hOrder
-  exact ⟨hCore.2.2.1,hCore.2.2.2.1,
-    (hCore.2.2.2.2 hExecuted).1,
-    (hCore.2.2.2.2 hExecuted).2⟩
+  rcases hCore with ⟨_hSatisfied, _hSpecified, hDocument, hAffected, hExecution⟩
+  rcases hExecution hExecuted with ⟨hRecipient, hMatches⟩
+  exact ⟨hDocument, hAffected, hRecipient, hMatches⟩
 
 private def s13AltCourt : DVASection1CourtFacts :=
   { courtIdentity := 13
@@ -80,10 +80,10 @@ example : DVASection13AlternativeServiceExecutionCompliant
 
 example : ¬ DVASection13AlternativeServiceExecutionCompliant
     { s13AltExecution with orderDocumentIdentity := 99 } := by
-  simp [DVASection13AlternativeServiceExecutionCompliant,
-    DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
-    s13AltExecution,s13AltCourt]
+  intro h
+  have hBound := dva_s13_1_c_alternative_execution_binds_document_and_person
+    { s13AltExecution with orderDocumentIdentity := 99 } h (by rfl) (by rfl)
+  simp [s13AltExecution] at hBound
 
 example : ¬ DVASection13AlternativeServiceExecutionCompliant
     { s13AltExecution with servedPersonIdentity := some 22 } := by
