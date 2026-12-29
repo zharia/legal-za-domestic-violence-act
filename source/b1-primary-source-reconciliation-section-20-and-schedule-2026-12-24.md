@@ -4,13 +4,13 @@
 **Gate:** A1 source authority / B1 nested source-unit hierarchy  
 **Provisions:** DVA s 20, *Amendment of laws*, and the Schedule, *Laws Amended*  
 **Amending instrument:** Domestic Violence Amendment Act 14 of 2021, s 27 and Schedule, GG 45824, 28 January 2022, printed folios 64 and 66  
-**Commencement:** 14 April 2023 under Proclamation R.117 of 2023, GG 48419  
+**Commencement status under the binding source boundary:** unresolved. Act 14/2021 s 28(1) makes commencement proclamation-dependent; proclamations are excluded from the permitted DVA source corpus.  
 **Existing collations:** `source/section-20-schedule-exact-gazette-collation.md`; `source/act14-2021-s20-schedule-audit.md`; `source/b1-preamble-and-schedule-source-units-2026-12-23.md`  
 **Status:** B1 hierarchy and legal-effect classification reconciled for the s 20 operative sentence, Schedule heading, four parent enactment rows, five operative amendment units and four nested PHA outcome labels. External Acts' full histories remain outside scope.
 
 ## 1. Governing source and version boundary
 
-Act 14/2021 s 27 substitutes DVA s 20 in full and inserts the Schedule. Both commenced on 14 April 2023 under Proclamation R.117/2023. The current s 20 is a one-sentence cross-reference directing that the laws listed in the Schedule are amended to the extent shown in the third column.
+Act 14/2021 s 27 substitutes DVA s 20 in full and inserts the Schedule. Act 14/2021 s 28(1) makes commencement proclamation-dependent; because the required proclamation is excluded by the binding source mandate, the actual commencement date for s 20 and the Schedule remains unresolved in this project. The current s 20 is a one-sentence cross-reference directing that the laws listed in the Schedule are amended to the extent shown in the third column.
 
 This current s 20 must not be confused with **original DVA s 20**, which was a direct consequential amendment to Criminal Procedure Act 51 of 1977 s 40(1). The original provision was displaced by the 2021 whole-section substitution. The current DVA Schedule is a later insertion and is not part of the original 1998 Act.
 
@@ -86,7 +86,7 @@ The CPA target is paragraph (q), not (g). The existing Gazette page-image audit 
 - [x] Reconcile the current s 20 operative sentence as a Schedule cross-reference.
 - [x] Reconcile four Schedule parent enactment rows and five operative amendment units.
 - [x] Reconcile the two nested PHA outcomes under the PHA s 10(5)(a) amendment.
-- [x] Confirm 14 April 2023 commencement for s 20 and Schedule under Proclamation R.117/2023.
+- [x] Confirm that Act 14/2021 s 28(1) makes commencement proclamation-dependent; leave the actual commencement date for s 20 and the Schedule unresolved within the permitted source corpus.
 - [x] Reuse the existing printed p. 66 image verification for the CPA paragraph (q) target; make no new image-inspection claim.
 - [x] Map current source IDs to existing typed DVA Schedule-interface anchors.
 - [ ] Complete B2 semantic review and adversarial regressions for the five Schedule amendment units and s 20 cross-reference.
@@ -98,6 +98,5 @@ The CPA target is paragraph (q), not (g). The existing Gazette page-image audit 
 ## 7. Primary authorities
 
 - Domestic Violence Amendment Act 14 of 2021, s 27 and Schedule, GG 45824, printed folios 64 and 66: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 - Original DVA s 20, Act 116 of 1998, GG 19537, printed folio 20: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Existing Gazette image audit: `source/act14-2021-s20-schedule-audit.md`.
