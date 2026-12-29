@@ -1123,4 +1123,108 @@ example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
     s9ParagraphAWeaponEvidence,s9ParagraphAClerkFacts,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
+
+example : DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      forfeitureOrderIssued := True
+      forfeitureToState := True
+      returnNotOrderedWithin12Months := True } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+example : DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      forfeitureOrderIssued := True
+      forfeitureToState := True
+      courtSatisfiedForfeitureIsInSafetyInterest := True } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
+    { s9ParagraphBWeaponCustody with
+      forfeitureOrderIssued := True
+      forfeitureToState := False
+      returnNotOrderedWithin12Months := True } := by
+  simp [DVASection9ParagraphBWeaponCustodyCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
+    s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9StationCommanderDecisionCompliant
+    { s9StationCommanderDecision with
+      firearmAuthorisationStatusDetermined := False } := by
+  simp [DVASection9StationCommanderDecisionCompliant,
+    DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9StationCommanderDecision,s9FinalOrderNotification,
+    s9FinalOrderNotificationBase,s9ClerkFacts]
+
+example : ¬ DVASection9StationCommanderDecisionCompliant
+    { s9StationCommanderDecision with
+      section102FitnessDeterminationMade := False } := by
+  simp [DVASection9StationCommanderDecisionCompliant,
+    DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9StationCommanderDecision,s9FinalOrderNotification,
+    s9FinalOrderNotificationBase,s9ClerkFacts]
+
+example : ¬ DVASection9StationCommanderDecisionCompliant
+    { s9StationCommanderDecision with
+      nationalCommissionerInformedOfFitnessDecision := False } := by
+  simp [DVASection9StationCommanderDecisionCompliant,
+    DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9StationCommanderDecision,s9FinalOrderNotification,
+    s9FinalOrderNotificationBase,s9ClerkFacts]
+
+example : ¬ DVASection9StationCommanderDecisionCompliant
+    { s9StationCommanderDecision with
+      stationCommanderReceivedNotification := False } := by
+  simp [DVASection9StationCommanderDecisionCompliant,
+    DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9StationCommanderDecision,s9FinalOrderNotification,
+    s9FinalOrderNotificationBase,s9ClerkFacts]
+
+example : DVASection9StationCommanderDecisionCompliant
+    { s9StationCommanderDecision with
+      notificationFacts :=
+        { s9FinalOrderNotification with
+          baseFacts :=
+            { s9FinalOrderNotificationBase with
+              finalProtectionOrderIssuedAgainstRespondent := False } }
+      stationCommanderReceivedNotification := False
+      firearmAuthorisationStatusDetermined := False
+      section102FitnessDeterminationMade := False
+      nationalCommissionerInformedOfFitnessDecision := False } := by
+  simp [DVASection9StationCommanderDecisionCompliant,
+    DVASection9FinalOrderNotificationIdentityCompliant,
+    DVASection9ClerkFinalOrderNotificationSatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s9StationCommanderDecision,s9FinalOrderNotification,
+    s9FinalOrderNotificationBase,s9ClerkFacts]
+
 end DomesticViolenceAct
