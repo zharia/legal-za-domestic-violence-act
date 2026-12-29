@@ -4024,3 +4024,8 @@ The s 4(5) gateway now binds the court assessment to the same application identi
 ### Section 4(5) same-lodgement join — 29 December 2026
 
 The s 4(5) assessment is now composed with the same identity-bound s 4(1)(b) direct lodgement, preserving application, destination court and complainant identity. Positive and negative regressions are recorded in `DVAActOnly/Section4Applications.lean`. Exact-head CI pending.
+
+
+### Direct-route s 4(7)(a)–(b) continuity — verification pending
+
+The direct applicant route now has a composite joining identity-bound s 12 jurisdiction, repository capture and immediate clerk submission, including same clerk/application/court and captured/submitted affidavit inventory equality. Positive and omission regressions added. Exact-head CI pending.
