@@ -213,14 +213,6 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
     DVASection1ProtectionOrderQualifies,
     s8WarrantAuthorisation,s8CourtFacts]
 
-example : ¬ DVASection8FurtherWarrantIdentityCompliant
-    { s8FurtherWarrant with
-      affidavitComplainantIdentity := 99 } := by
-  simp [DVASection8FurtherWarrantIdentityCompliant,
-    DVASection8FurtherWarrantTrigger,
-    DVASection8FurtherWarrantDutySatisfied,
-    DVASection1ClerkOfCourtQualifies,
-    s8FurtherWarrant,s8ClerkFacts]
 
 
 example : DVASection8WarrantStatusCompliant
@@ -328,6 +320,15 @@ example : DVASection8FurtherWarrantIdentityCompliant
         { s8FurtherWarrant.baseFacts with
           existingWarrantExecutedAndCancelled := True
           existingWarrantLostOrDestroyed := False } } := by
+  simp [DVASection8FurtherWarrantIdentityCompliant,
+    DVASection8FurtherWarrantTrigger,
+    DVASection8FurtherWarrantDutySatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    s8FurtherWarrant,s8ClerkFacts]
+
+example : ¬ DVASection8FurtherWarrantIdentityCompliant
+    { s8FurtherWarrant with
+      affidavitComplainantIdentity := 99 } := by
   simp [DVASection8FurtherWarrantIdentityCompliant,
     DVASection8FurtherWarrantTrigger,
     DVASection8FurtherWarrantDutySatisfied,
