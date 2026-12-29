@@ -48,3 +48,10 @@ Act 14/2021 s 18, GG 45824, printed p. 54, confirms the substitution of (1) and 
 ## 5. Verification
 
 **Verified code head:** `94f1069d160de1b1c88b0107d0effa644dac8caa`. Exact-head full CI [run 51442828612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51442828612) passed, including pinned Lean toolchain, full formalisation build, proof-hole scan and executable model inventory. Earlier failed proof attempts were corrected before this exact-head run.
+
+
+## 6. Active-core catalogue and version-table audit — 30 December 2026
+
+The active DVA-only module `DVAActOnly/Section12Jurisdiction.lean` now proves that its current jurisdiction-basis list is duplicate-free and extensionally exact for substituted s 12(1): every listed basis is admitted and the superseded undifferentiated respondent-residence constructor is excluded. A corresponding theorem proves that the original-version-only catalogue is exactly the original respondent-residence basis. A further theorem exhaustively checks the no-specific-minimum-period rule across both text versions and both party classes: original complainant only; substituted complainant and respondent. These proofs guard against drift between the enumerated catalogue and the version predicate. This is a bounded consistency increment, not closure of AR-068; court-area/connection evidence, nested source-unit review, temporal interval qualification, complete semantic acceptance and reverse traceability remain open.
+
+**Code commit:** `8c8e4ebb729d0c4c3aa20355cd9a187193ad0ab3`. Exact-head full CI [52633490287](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52633490287) is pending; do not accept until the full build and executable inventory pass.
