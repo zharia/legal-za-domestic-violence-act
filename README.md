@@ -1,3 +1,5 @@
+> **Whole-Act completion status (29 December 2026):** The Act-only formalisation is substantial but **not complete**. The authoritative aggregate report, section-by-section status, binding source boundary, ordered 11-stage completion plan and acceptance criteria are in [the Whole-Act Aggregate Status and Completion Plan](docs/WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md). Work continues on `main` only, with no branches or pull requests. The verified baseline is `c6e1c92eb45542515993f9f47e08aa7a65560f4a`; exact-head full CI [52434440096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434440096) passed. A green build is not a claim of legal completeness.
+>
 # DVA-only formalisation — controlling scope and current execution
 
 **Scope: South Africa's Domestic Violence Act 116 of 1998 and amendments to that Act only.**
