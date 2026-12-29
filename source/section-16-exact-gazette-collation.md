@@ -51,3 +51,6 @@ This is a bounded collation of the whole substituted section, not a complete tok
 ## Proceeding identity link — 29 December 2026
 
 The active s 16 model now binds the DVA proceeding to the proceeding identity to which the applicable appeal/review references are applied. This is an identity continuity constraint only; it does not import any procedure, jurisdictional rule, time limit or other content from the referenced external Acts. Positive original/substituted version cases and a negative wrong-proceeding identity regression are included. The substituted text's commencement interval remains unresolved under the permitted-source boundary. Exact-head CI is pending.
+
+
+The same-proceeding identity increment is accepted at code head `91cb448ef8d72dd81c89c3aed57950eca39adf77`; exact-head full CI [52554837491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52554837491) passed the DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory. The identity join does not import any external appeal/review rule or assign a commencement interval.
