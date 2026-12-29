@@ -255,7 +255,7 @@ private def s17ProviderOffenceFacts (actor : Section17ECSPActor) :
         cannotProvideWithinInitialPeriod := False
         furtherOrdinaryCourtDaysAllowed := 0 }
     affidavitFacts :=
-      { affidavitFurnishedUnderSection5B2 := False
+      { affidavitSource := .directionUnderSection5B1b
         statementFalseInMaterialRespect := False }
     removalOrderFacts :=
       { removalOrDisablingOrderServedOnProvider := False

@@ -87,14 +87,34 @@ theorem dva_s5b_extension_cannot_exceed_five_additional_ordinary_court_days
   rw [dva_s5b_extension_is_exactly_five_additional_ordinary_court_days f hValid hGranted]
   exact Nat.le_refl 5
 
-/-- Section 5B(2): materially false statement in the provider affidavit. -/
+/-- The four affidavit sources enumerated by s 5B(11)(b). -/
+inductive DVASection5BFalseAffidavitSource
+  | directionUnderSection5B1b
+  | providerApplicationUnderSection5B3b
+  | removalOrderChallengeUnderSection5B6b
+  | additionalEvidenceUnderSection5B6c
+  deriving DecidableEq, Repr
+
+def dvaSection5BFalseAffidavitSources :
+    List DVASection5BFalseAffidavitSource :=
+  [ .directionUnderSection5B1b
+  , .providerApplicationUnderSection5B3b
+  , .removalOrderChallengeUnderSection5B6b
+  , .additionalEvidenceUnderSection5B6c ]
+
+theorem dva_s5b11_b_false_affidavit_has_four_enacted_sources :
+    dvaSection5BFalseAffidavitSources.length = 4 := by decide
+
+/-- Section 5B(11)(b): a materially false statement in an affidavit under
+one of the four subsections expressly enumerated by the offence paragraph. -/
 structure DVASection5BFalseAffidavitFacts where
-  affidavitFurnishedUnderSection5B2 : Prop
+  affidavitSource : DVASection5BFalseAffidavitSource
   statementFalseInMaterialRespect : Prop
 
 def DVASection5BMateriallyFalseAffidavitOffence
     (f : DVASection5BFalseAffidavitFacts) : Prop :=
-  f.affidavitFurnishedUnderSection5B2 ∧ f.statementFalseInMaterialRespect
+  f.affidavitSource ∈ dvaSection5BFalseAffidavitSources ∧
+    f.statementFalseInMaterialRespect
 
 /-- Section 5B(6)(a): failure to comply with a served removal/disabling order. -/
 structure DVASection5BRemovalOrderFacts where
@@ -182,6 +202,30 @@ theorem dva_s5b_notification_compliance_requires_typed_electronic_communication
     (h : DVASection5BRespondentNotificationDutySatisfied f) :
     DVASection5BRespondentNotificationElectronicCommunicationQualifies f :=
   h.2.2.2.2.2.2.1
+
+example : DVASection5BMateriallyFalseAffidavitOffence
+    { affidavitSource := .providerApplicationUnderSection5B3b
+      statementFalseInMaterialRespect := True } := by
+  simp [DVASection5BMateriallyFalseAffidavitOffence,
+    dvaSection5BFalseAffidavitSources]
+
+example : DVASection5BMateriallyFalseAffidavitOffence
+    { affidavitSource := .removalOrderChallengeUnderSection5B6b
+      statementFalseInMaterialRespect := True } := by
+  simp [DVASection5BMateriallyFalseAffidavitOffence,
+    dvaSection5BFalseAffidavitSources]
+
+example : DVASection5BMateriallyFalseAffidavitOffence
+    { affidavitSource := .additionalEvidenceUnderSection5B6c
+      statementFalseInMaterialRespect := True } := by
+  simp [DVASection5BMateriallyFalseAffidavitOffence,
+    dvaSection5BFalseAffidavitSources]
+
+example : ¬ DVASection5BMateriallyFalseAffidavitOffence
+    { affidavitSource := .directionUnderSection5B1b
+      statementFalseInMaterialRespect := False } := by
+  simp [DVASection5BMateriallyFalseAffidavitOffence,
+    dvaSection5BFalseAffidavitSources]
 
 private def s5bRespondentNotificationProviderFixture :
     DVASection1ElectronicCommunicationsServiceProviderFacts :=
@@ -317,9 +361,10 @@ example :
 
 example :
     DVASection5BMateriallyFalseAffidavitOffence
-      { affidavitFurnishedUnderSection5B2 := True
+      { affidavitSource := .directionUnderSection5B1b
         statementFalseInMaterialRespect := True } := by
-  simp [DVASection5BMateriallyFalseAffidavitOffence]
+  simp [DVASection5BMateriallyFalseAffidavitOffence,
+    dvaSection5BFalseAffidavitSources]
 
 example :
     DVASection5BRespondentNotificationDutySatisfied
