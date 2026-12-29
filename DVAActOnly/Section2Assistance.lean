@@ -104,14 +104,15 @@ theorem dva_s2_assistance_requires_scene_or_report_trigger
 theorem dva_s2_assistance_is_not_excused_by_notice_impossibility
     (f : DVASection2AssistanceFacts)
     (h : DVASection2AssistanceCompliant f)
-    (hAssistanceRequired : f.assistanceRequiredByCircumstances) :
+    (hAssistanceRequired : f.assistanceRequiredByCircumstances)
+    (hShelterRequired : f.shelterAssistanceRequired)
+    (hMedicalRequired : f.medicalTreatmentRequired) :
     f.assistanceRendered ∧
       f.suitableShelterAssistanceRendered ∧
       f.medicalTreatmentArranged := by
   rcases h with ⟨_, _, _, _, _, hAssistance, hShelter, hMedical, _, _⟩
-  exact ⟨hAssistance hAssistanceRequired |>.1,
-    hShelter (by assumption),
-    hMedical (by assumption)⟩
+  rcases hAssistance hAssistanceRequired with ⟨hRendered, _, _⟩
+  exact ⟨hRendered, hShelter hShelterRequired, hMedical hMedicalRequired⟩
 
 theorem dva_s2_notice_conditionally_requires_chosen_official_language
     (f : DVASection2AssistanceFacts)
