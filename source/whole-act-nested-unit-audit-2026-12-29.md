@@ -326,3 +326,10 @@ The versioned s 16 cross-reference model now binds the proceeding under the DVA 
 The active s 22 commencement model now represents the fixed date as `Option Nat`, requires an actual date input in addition to the statutory presidential-fixing and Gazette-publication conditions, and returns no date unless both gateway conditions hold. Positive parameterised and negative missing-date regressions are included. No actual proclamation date is imported or inferred; the date remains unresolved under the permitted source boundary. The B2 AR-093 row and section 21–22 source record have been corrected to remove the inaccurate statement that a s 22 date is separately sourced from `DVAActOnly.AmendmentChronology`. Source: `source/sections-21-22-repeal-savings-commencement-formalisation-2026-12-23.md`.
 
 **Acceptance status:** pending exact-head full CI.
+
+
+## 30. Stage 1 continuation — DVA-only recipient links for ss 2A and 2B
+
+The active DVA-only build now has a recipient-definition link for s 2A(2)(a)(ii), s 2B(1) and s 2B(2)(c) in `DVAActOnly/Section2BRecipientDefinitionLink.lean`, imported by `DomesticViolenceActCore.lean`. The model preserves the exact statutory distinction between an initial report to the SAPS institution under s 2B(1) and a prescribed submission to an individual SAPS member under s 2B(2)(c); the s 2A route also requires an individual social worker or SAPS member. Report/procedure identities are bound and the two s 2B recipients are not forced to be the same person. Positive and negative qualification regressions are included. Source: `source/dva-section2a-2b-recipient-definition-links-2026-12-29.md`.
+
+**Acceptance status:** pending exact-head full CI. The legacy recipient link is not counted as DVA-only acceptance.
