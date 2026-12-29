@@ -2587,3 +2587,8 @@ Source record: `source/dva-section4-2-representative-recipient-identity-link-202
 Implementation commit `eff11e5fc09a0925834e57cdfbd315dd9ee89f79` adds `DVASection4RepresentativeApplicationLodgementLinked`. The source-first audit established that the prior s 4(1)(b) link only accepted direct applicant facts, despite s 4(3)'s separate representative application route. The new composite binds a qualifying s 4(3) applicant and the same DVA-defined complainant to the three s 4(1)(b) routes, s 12 jurisdiction, same date/court/application and route-specific destination. Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`.
 
 Exact-head CI is pending. The remaining substantive connection is s 4(7)(a) capture and s 4(7)(b) clerk submission for the representative route. The direct-applicant model remains unchanged; do not claim complete section 4 lifecycle closure until representative, direct and independent child routes have been reconciled across the applicable stages.
+
+
+### Verification correction — section 4(2)
+
+Run [52429853214](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52429853214) exposed an over-deep conjunction projection in the representative-recipient theorem during executable model inventory. The theorem now projects the applicant and complainant identity equalities at the correct conjunction depth. Correction commit: `34baef52d9224702835749b8dc4194416a7bfd07`. Exact-head CI pending. Do not mark this increment accepted until the corrected exact head passes all stages.
