@@ -2597,3 +2597,10 @@ Run [52429853214](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Representative lodgement verification repair
 
 Run [52429985344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52429985344) failed full Lean build because the new representative-lodgement examples referenced private fixtures before declaration; it also contained the s 4(2) projection issue already corrected at `34baef52d9224702835749b8dc4194416a7bfd07`. The representative-lodgement block has been moved after the fixture declarations at `6ad6b8abb85a3cd0bda1077d3d2f045bb2c0cae2`. Exact-head verification remains pending.
+
+
+### Representative s 4(3) application lifecycle — 29 December 2026
+
+The representative route now has an Act-only model path from s 4(3) through s 4(1)(b) lodgement/jurisdiction to s 4(7)(a) integrated-repository capture and s 4(7)(b) immediate clerk submission. New composites in `DVAActOnly/Section4CaptureLifecycle.lean` preserve same application, qualified clerk, repository, affidavit and court identities. Positive and negative application-identity regressions are included. Code commit: `571673c4ccc5fe50a9ed4d99b69483aff3da5a85`; exact-head CI pending. Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`.
+
+Next audit: ensure s 4(2) recipient information and s 4(5) court consideration can be composed with the appropriate direct/representative route, while s 4(4) remains an independent child route without s 4(3) consent or applicant restrictions.
