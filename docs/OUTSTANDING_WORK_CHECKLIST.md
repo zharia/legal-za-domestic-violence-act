@@ -5556,3 +5556,8 @@ Added positive and negative examples for the paragraph (a) appearance-order gate
 ### Section 7(5)(b) direction identity regressions — pending exact-head CI
 
 Added negative regressions rejecting a safety direction attached to a different protection order and one naming a different protected person. Code commit `54011761c8d29cfe7e3dffed90017163d46f090a`; exact-head full CI [52618769961](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52618769961) is queued. Accept only after all gates and executable inventory pass. AR-053 nested-unit source/version/semantic/reverse-traceability acceptance remains open.
+
+
+### Section 7(1)(gA) communication-term identity and specification regressions — pending exact-head CI
+
+Added negative regressions rejecting a communication term bound to the wrong respondent and a purported term not specified in the protection order. Code commit `67f5e830b3100e241c2ad6986295893a418b2c4f`; exact-head full CI [52618928327](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52618928327) is queued. Accept only after the DVA-only boundary, full build and executable inventory pass. The electronic-disclosure route continues to use the DVA s 1 definition; the make-available route remains an opaque communication identity as required by the source boundary.
