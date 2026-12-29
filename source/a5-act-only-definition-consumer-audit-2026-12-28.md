@@ -253,3 +253,17 @@ Direct symbol search identifies the section 1 domestic-violence umbrella as the 
 The four statutory routes remain distinct: unwelcome sexual attention with knowledge/constructive knowledge; unwelcome specified conduct/communication with the specified nature and effect; reward promise conditional on a sexually oriented request; or threat/actual reprisal for refusal of such a request. Actor/respondent and target/complainant identity links are required. The paragraph (b) electronic-disclosure route is joined to the DVA typed electronic-communication disclosure/service predicate and a separate disclosure-to-complainant fact.
 
 Direct symbol search identifies the section 1 umbrella and s 7(1)(a) as consumers. Section 7(1)(a) permits a prohibition on committing or attempting an act of domestic violence; its Act-only model requires the same complainant, the typed form predicate and, because sexual-harassment evidence carries an actor, actor/respondent identity. Existing positive/negative regressions cover a qualifying unwelcome-attention route, respondent substitution and the distinct s 7(1)(b) helper route. The paragraph (b) electronic-disclosure join separately passed full CI [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723). Source: `source/dva-section1-sexual-harassment-operative-consumer-2026-12-29.md`.
+
+
+## Continuation audit — coercive behaviour operative consumer (29 December 2026)
+
+The two s 1 routes remain distinct: compelling/forcing the complainant to abstain from an act they have a lawful right to do, or compelling/forcing them to do an act they have a lawful right to abstain from doing. Each requires compulsion/force and the matching lawful-right proposition. No repetition or separate effect condition is added.
+
+The typed facts have no separate actor-identity field; no actor/respondent equality is invented. Respondent attribution remains governed by the DVA respondent/third-party definitions and the consuming evidence link. The umbrella binds form and complainant identity. The existing s 5(2) consumer exercised the first route; added a second s 5(2) regression for the lawful-abstention alternative. The s 6 capture lifecycle also consumes the coercive form. Source: `source/dva-section1-coercive-behaviour-operative-consumer-2026-12-29.md`.
+
+
+## Continuation audit — controlling behaviour operative consumer (29 December 2026)
+
+The opening s 1 gateway requires behaviour towards the complainant having the effect of making the complainant dependent on the respondent OR subservient to the respondent. The four “includes” illustrations remain non-exhaustive and are not mandatory elements. The typed predicate binds actor/respondent identity and does not add repetition or course-of-conduct requirements.
+
+Direct symbol search identifies the section 1 umbrella and s 5(2) gateway as consumers. The existing s 5(2) regression exercised dependence without an illustration; added a second positive regression exercising subservience without an illustration. Source: `source/dva-section1-controlling-behaviour-operative-consumer-2026-12-29.md`. Both regressions are included in code head `ae9c53b15a129201b86556bed7e7acec13916bcb`; exact-head full CI [52414736266](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414736266) running. Not yet accepted.
