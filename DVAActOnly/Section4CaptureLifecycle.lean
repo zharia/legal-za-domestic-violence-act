@@ -300,6 +300,7 @@ private def s4CaptureLodgementLink :
       notAnOrdinaryCourtDay := False
       submissionConsistentWithAnyCourtDirection := True }
     jurisdictionFacts := {
+      textVersion := .substitutedByAct14Of2021
       jurisdictionDateYYYYMMDD := 20230414
       courtFacts := {
         courtIdentity := 70
@@ -380,6 +381,7 @@ private def s4CaptureRepresentativeLodgementLink :
       notAnOrdinaryCourtDay := False
       submissionConsistentWithAnyCourtDirection := True }
     jurisdictionFacts := {
+      textVersion := .substitutedByAct14Of2021
       jurisdictionDateYYYYMMDD := 20230414
       courtFacts := {
         courtIdentity := 70
