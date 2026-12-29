@@ -48,6 +48,8 @@ import DVAActOnly.HealthCarePersonnel
 import DVAActOnly.IntegratedElectronicRepository
 import DVAActOnly.MedicalPractitioner
 import DVAActOnly.MemberOfSAPS
+import DVAActOnly.Section2Assistance
+import DVAActOnly.Section2AFunctionaryReporting
 import DVAActOnly.Minister
 import DVAActOnly.Section2AMinisterDesignationLink
 import DVAActOnly.MinisterConsumers
