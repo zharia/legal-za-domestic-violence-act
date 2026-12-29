@@ -4014,3 +4014,8 @@ The s 4 lodgement jurisdiction connection now identifies the party whose territo
 ### Section 4(7)(a)–(b) affidavit inventory continuity — accepted
 
 Exact-head CI [52430573080](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430573080) passed at `7f0d9cf04220413c68688e93ed6625182771618f`. The representative submission inventory is bound to the same application's captured supporting-affidavit inventory; omission is rejected. Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`.
+
+
+## Section 4(5) out-of-hours consideration identity — 29 December 2026
+
+The s 4(5) gateway now binds the court assessment to the same application identity, qualified court identity and DVA-defined complainant identity. It retains the information-in-application, reasonable-belief, harm-if-not-immediate and outside-hours/non-ordinary-day conditions. It remains a discretionary power and is not extended to the independent s 4(4) route. Source: `source/dva-section4-5-outside-hours-consideration-identity-link-2026-12-29.md`. Exact-head CI pending.
