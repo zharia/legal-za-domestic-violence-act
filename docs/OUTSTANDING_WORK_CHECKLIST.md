@@ -4984,6 +4984,17 @@ Source: `source/dva-section1-residual-conduct-operative-consumer-2026-12-29.md`.
 - [x] Require actual entry and absence of complainant consent.
 - [x] Exercise permanent-residence route through the s 5(2) gateway.
 - [x] Add negative consent regression.
-- [ ] Confirm exact-head full CI for `26c4b9f86b737eddc620e896e86a2d03d7818780` (run 52414340253 running).
+- [x] Exact-head full CI passed (run 52414340253).
 
 Source: `source/dva-section1-unauthorised-entry-operative-consumer-2026-12-29.md`.
+
+
+## A5 — sexual harassment operative consumer (29 December 2026)
+
+- [x] Preserve four alternative routes and their route-specific requirements.
+- [x] Bind actor to respondent and target to complainant.
+- [x] Join paragraph (b) electronic disclosure to typed DVA electronic-communication evidence and recipient fact.
+- [x] Confirm s 7(1)(a) prohibition consumer and existing positive/negative regressions.
+- [x] Preserve distinction between s 7(1)(a) direct prohibition and s 7(1)(b) helper route.
+
+Source: `source/dva-section1-sexual-harassment-operative-consumer-2026-12-29.md`.
