@@ -5387,3 +5387,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 - [x] Add s 8(3) same-complainant affidavit-filer identity join and negative substitution regression.
 - [ ] Confirm exact-head full CI for `35bef3091bbbf16cdb0d88435f1d8d95748f56e5`.
+
+
+- [ ] Confirm exact-head CI for the section 8(3) affidavit identity link after moving its negative regression behind the fixture at `2c74289a19a986dfd6d0e41d8d4e2fcd1d031a9a`.
