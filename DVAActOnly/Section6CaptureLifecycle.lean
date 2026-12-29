@@ -455,6 +455,8 @@ def DVASection6HearingEvidenceRecordLinked
   f.respondentIdentity =
     f.orderFacts.respondentDomesticViolenceEvidenceLink.respondentFacts.respondentIdentity ∧
   f.evidenceRespondentIdentity = f.respondentIdentity ∧
+  f.orderFacts.furtherEvidenceDirected = f.furtherEvidenceDirected ∧
+  f.orderFacts.furtherEvidenceAdduced = f.furtherEvidenceAdduced ∧
   match f.evidenceRoute with
   | .notApplicableUnderSection6_1 => True
   | .respondentAbsentUnderSection6_1A
@@ -477,7 +479,7 @@ theorem dva_s6_directed_further_evidence_when_adduced_is_considered_and_recorded
     f.furtherEvidenceFormsPartOfProceedingsRecord ∧
     f.orderFacts.furtherAffidavitsOrOralEvidenceAsDirectedConsidered =
       f.furtherEvidenceConsidered := by
-  have hEvidence := h.2.2.2.2
+  rcases h with ⟨_, _, _, _, _, _, hEvidence⟩
   cases hRoute : f.evidenceRoute with
   | notApplicableUnderSection6_1 =>
       exact False.elim (hNotSection6_1 hRoute)
@@ -562,6 +564,8 @@ private def s6EvidenceRecordOrderFacts :
     applicationContainsPrimaFacieEvidenceOfDomesticViolence := False
     previousEvidenceUnderSection5_1Considered := True
     furtherAffidavitsOrOralEvidenceAsDirectedConsidered := True
+    furtherEvidenceDirected := True
+    furtherEvidenceAdduced := True
     hearingCompleted := True
     courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := True
     finalProtectionOrderIssued := True
