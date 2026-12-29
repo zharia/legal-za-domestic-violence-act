@@ -33,6 +33,8 @@ structure DVASection7EmergencyMonetaryReliefOrderFacts where
   complainantIdentity : Nat
   respondentIdentity : Nat
   relief : Option DVASection1EmergencyMonetaryRelief
+  financialNeedsComplainantIdentity : Nat
+  financialNeedsRespondentIdentity : Nat
   financialNeedsAndResourcesOfBothPartiesRegarded : Prop
   courtOrdersRespondentToPay : Prop
 
@@ -46,6 +48,8 @@ def DVASection7EmergencyMonetaryReliefOrderMayBeMade
       f.complainantIdentity ∧
     DVASection1EmergencyMonetaryReliefRespondentMatches
       relief f.respondentIdentity ∧
+    f.financialNeedsComplainantIdentity = f.complainantIdentity ∧
+    f.financialNeedsRespondentIdentity = f.respondentIdentity ∧
     f.financialNeedsAndResourcesOfBothPartiesRegarded
 
 /-- The court's discretionary choice is represented separately from the
@@ -93,11 +97,19 @@ theorem dva_s7_4_maintenance_order_binds_same_beneficiary_evidence
     maintenanceFacts (by
       simpa [DVASection1EmergencyMonetaryReliefQualifies] using hQualifies)
 
+theorem dva_s7_4_financial_needs_are_bound_to_same_parties
+    (f : DVASection7EmergencyMonetaryReliefOrderFacts)
+    (h : DVASection7EmergencyMonetaryReliefOrderMayBeMade f) :
+    f.financialNeedsComplainantIdentity = f.complainantIdentity ∧
+      f.financialNeedsRespondentIdentity = f.respondentIdentity := by
+  rcases h with ⟨_,_,_,_,_,hComplainant,hRespondent,_⟩
+  exact ⟨hComplainant,hRespondent⟩
+
 theorem dva_s7_4_order_power_requires_both_parties_financial_needs_and_resources
     (f : DVASection7EmergencyMonetaryReliefOrderFacts)
     (h : DVASection7EmergencyMonetaryReliefOrderMayBeMade f) :
     f.financialNeedsAndResourcesOfBothPartiesRegarded := by
-  rcases h with ⟨relief, _, _, _, _, hNeeds⟩
+  rcases h with ⟨relief, _, _, _, _, _, _, hNeeds⟩
   exact hNeeds
 
 private def s7CompensationFixture (complainant : Nat) :
@@ -127,6 +139,8 @@ example : DVASection7EmergencyMonetaryReliefOrderMayBeMade
       respondentIdentity := 2
       relief := some (s7CompensationFixture 1)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
+      financialNeedsComplainantIdentity := 1
+      financialNeedsRespondentIdentity := 2
       courtOrdersRespondentToPay := False } := by
   simp [DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
@@ -139,6 +153,8 @@ example : DVASection7EmergencyMonetaryReliefOrderIssued
       respondentIdentity := 2
       relief := some (s7CompensationFixture 1)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
+      financialNeedsComplainantIdentity := 1
+      financialNeedsRespondentIdentity := 2
       courtOrdersRespondentToPay := True } := by
   simp [DVASection7EmergencyMonetaryReliefOrderIssued,
     DVASection7EmergencyMonetaryReliefOrderMayBeMade,
@@ -152,6 +168,8 @@ example : DVASection7EmergencyMonetaryReliefOrderIssued
       respondentIdentity := 4
       relief := some (s7MaintenanceFixture 3 4)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
+      financialNeedsComplainantIdentity := 3
+      financialNeedsRespondentIdentity := 4
       courtOrdersRespondentToPay := True } := by
   simp [DVASection7EmergencyMonetaryReliefOrderIssued,
     DVASection7EmergencyMonetaryReliefOrderMayBeMade,
@@ -168,6 +186,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
       respondentIdentity := 6
       relief := some (s7CompensationFixture 7)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
+      financialNeedsComplainantIdentity := 5
+      financialNeedsRespondentIdentity := 6
       courtOrdersRespondentToPay := True } := by
   simp [DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
@@ -180,6 +200,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
       respondentIdentity := 9
       relief := some (s7MaintenanceFixture 8 10)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
+      financialNeedsComplainantIdentity := 8
+      financialNeedsRespondentIdentity := 9
       courtOrdersRespondentToPay := True } := by
   simp [DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7MaintenanceFixture,DVASection1EmergencyMonetaryReliefQualifies,
@@ -195,6 +217,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
       respondentIdentity := 12
       relief := some (s7CompensationFixture 11)
       financialNeedsAndResourcesOfBothPartiesRegarded := False
+      financialNeedsComplainantIdentity := 11
+      financialNeedsRespondentIdentity := 12
       courtOrdersRespondentToPay := True } := by
   simp [DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
@@ -207,6 +231,8 @@ example : DVASection7EmergencyMonetaryReliefNoOrderWithoutReliefEvidence
       respondentIdentity := 14
       relief := none
       financialNeedsAndResourcesOfBothPartiesRegarded := False
+      financialNeedsComplainantIdentity := 13
+      financialNeedsRespondentIdentity := 14
       courtOrdersRespondentToPay := False } := by
   simp [DVASection7EmergencyMonetaryReliefNoOrderWithoutReliefEvidence]
 
@@ -215,6 +241,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderIssued
       respondentIdentity := 16
       relief := none
       financialNeedsAndResourcesOfBothPartiesRegarded := False
+      financialNeedsComplainantIdentity := 15
+      financialNeedsRespondentIdentity := 16
       courtOrdersRespondentToPay := True } := by
   simp [DVASection7EmergencyMonetaryReliefOrderIssued,
     DVASection7EmergencyMonetaryReliefOrderMayBeMade]
@@ -224,6 +252,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderIssued
       respondentIdentity := 2
       relief := some (s7CompensationFixture 1)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
+      financialNeedsComplainantIdentity := 1
+      financialNeedsRespondentIdentity := 2
       courtOrdersRespondentToPay := False } := by
   simp [DVASection7EmergencyMonetaryReliefOrderIssued,
     DVASection7EmergencyMonetaryReliefOrderMayBeMade,
@@ -237,6 +267,8 @@ example : DVASection7EmergencyMonetaryReliefOrderHasEffect
       respondentIdentity := 2
       relief := some (s7CompensationFixture 1)
       financialNeedsAndResourcesOfBothPartiesRegarded := True
+      financialNeedsComplainantIdentity := 1
+      financialNeedsRespondentIdentity := 2
       courtOrdersRespondentToPay := True }
     .civilJudgmentOfMagistratesCourt := by
   apply dva_s7_4_issued_emergency_relief_order_has_civil_judgment_effect
@@ -261,6 +293,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
           respondentHasDutyOfCareToBeneficiary := True
           maintenanceProceedingsPendingUnderReferencedAct := True })
       financialNeedsAndResourcesOfBothPartiesRegarded := True
+      financialNeedsComplainantIdentity := 3
+      financialNeedsRespondentIdentity := 4
       courtOrdersRespondentToPay := True } := by
   simp [DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7MaintenanceFixture,DVASection1EmergencyMonetaryReliefQualifies,
@@ -268,6 +302,20 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
     DVASection1ProtectedPersonQualifies,DVASection1Child,
+    DVASection1EmergencyMonetaryReliefComplainantIdentity,
+    DVASection1EmergencyMonetaryReliefRespondentMatches]
+
+example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
+    { complainantIdentity := 41
+      respondentIdentity := 42
+      relief := some (s7CompensationFixture 41)
+      financialNeedsComplainantIdentity := 99
+      financialNeedsRespondentIdentity := 42
+      financialNeedsAndResourcesOfBothPartiesRegarded := True
+      courtOrdersRespondentToPay := True } := by
+  simp [DVASection7EmergencyMonetaryReliefOrderMayBeMade,
+    s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches]
 
