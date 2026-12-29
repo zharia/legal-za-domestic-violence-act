@@ -14,7 +14,7 @@
 The original Act's section 11 appears at printed p. 16 of GG 19537. The retained-text collation records s 11(1) as unchanged against that original provision. Act 14/2021 s 17 substitutes s 11(2) only; it does not amend s 11(1). Act 14/2021 s 28(1) makes commencement of substituted s 11(2) proclamation-dependent; the date is not established by permitted text.
 
 Accordingly:
-- s 11(1) is the original enacted text, operative from 15 December 1999 and retained through the bounded five-Act amendment corpus;
+- s 11(1) is the original enacted text, retained through the bounded five-Act amendment corpus; its effective commencement date is not established by permitted text because Act 116 s 22 requires a proclamation.
 - original s 11(2) applies through 13 April 2023; and
 - substituted s 11(2) is a distinct text version; its effective interval is not established by permitted text.
 
