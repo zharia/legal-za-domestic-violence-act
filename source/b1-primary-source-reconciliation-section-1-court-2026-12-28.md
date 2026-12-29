@@ -22,7 +22,7 @@ The original family-court route must not be carried into the post-9 August 2010 
 
 ## Consumer boundary
 
-Existing repository work maps the DVA court definition to numerous operative provisions. The new module preserves the definition and amendment lineage in the isolated core. A fresh Act-only consumer-by-consumer identity-link audit remains outstanding.
+Existing repository work maps the DVA court definition to numerous operative provisions. The new module preserves the definition and amendment lineage in the isolated core. The bounded Act-only consumer-by-consumer identity-link audit is closed for the identified operative uses in the 3 April 2024 comparison snapshot. See `source/section-1-court-definition-consumer-closure-2026-12-25.md`, including its expanded current code-search reconciliation. This does not certify that the comparison snapshot is a complete authoritative current consolidation or close A1/B1 source verification.
 
 ## Verification
 
