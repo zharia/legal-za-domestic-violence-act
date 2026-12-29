@@ -451,6 +451,55 @@ example : DVASection5BDirectedParticularsQualify
 
 example : ¬ DVASection5BDirectedParticularsQualify
     { s5bParticularsFixture with
+      transmissionIndication := none
+      transmissionInformationUnavailableInRecords := False } := by
+  simp [DVASection5BDirectedParticularsQualify,
+    DVASection5BDirectionGatewayQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
+    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
+
+example : ¬ DVASection5BDirectedParticularsQualify
+    { s5bParticularsFixture with
+      discloserIdentificationInformationAvailable := True
+      informationToIdentifyDiscloser := [] } := by
+  simp [DVASection5BDirectedParticularsQualify,
+    DVASection5BDirectionGatewayQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
+    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
+
+example : ¬ DVASection5BDirectedParticularsQualify
+    { s5bParticularsFixture with
+      discloserServiceProviderIdentificationInformationAvailable := True
+      informationToIdentifyDiscloserServiceProvider := [] } := by
+  simp [DVASection5BDirectedParticularsQualify,
+    DVASection5BDirectionGatewayQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
+    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
+
+
+example : ¬ DVASection5BDirectedParticularsQualify
+    { s5bParticularsFixture with
       capabilityAssessment := none } := by
   simp [DVASection5BDirectedParticularsQualify,
     DVASection5BDirectionGatewayQualifies,
