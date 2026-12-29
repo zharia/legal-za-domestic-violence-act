@@ -7,11 +7,12 @@
 
 ## 1. Audit result
 
-The live repository contains three related but non-identical B1 inventory artefacts:
+The live repository contains four related but non-identical B1 inventory artefacts:
 
 - The B1 locator ledger contains **682 distinct IDs** (its previous stated total of 664 was stale). Of these, **355 are explicitly marked Unassessed** and 327 carry another recorded label; those other labels are not automatically accepted legal dispositions.
 - The corrected B1 nested source-unit register contains **686 distinct IDs**. Its extraction summary records 589 labelled candidates, 52 definition-parent candidates, four parenthesised cross-reference fragments excluded, zero unclassified label shapes and zero repeated candidate statutory paths after contextual hierarchy rules. It also records contextual hierarchy treatment for s 6(3)(b), s 11(1)(a) and s 17(1), and source-unit hierarchy work for section 1 definitions.
-- The B1–B2 candidate ID join records **676 B1 rows processed**, 93/93 ActRule records linked to at least one candidate ID, and 458 distinct IDs attached to an ActRule. Its input count is not reconciled to the current 686-row nested register.
+- The separate Preamble/Schedule register contains **27 source-unit rows** covering the long title, Preamble recitals, enacting formula, Arrangement and Schedule parent/operative amendment units.
+- The B1–B2 candidate ID join records **676 B1 rows processed**, 93/93 ActRule records linked to at least one candidate ID, and 458 distinct IDs attached to an ActRule. Its processing count is not a count of attached IDs and is not reproducible from the published output.
 
 The three sets use substantially different identifier namespaces: a direct comparison found only 22 IDs common to the 682-row locator ledger and 686-row nested register. The registers therefore cannot be treated as one inventory merely because they concern the same Act. The 682 locator count, 686 nested-register count and 676 crosswalk processing count are three different metrics, not competing estimates of a single established statutory denominator.
 
@@ -23,9 +24,11 @@ A further inspection of the B1–B2 join output establishes the following:
 - **228** nested-register IDs do not occur in the join output. This is not, by itself, a defect: the join explicitly excludes or does not target definition-parent units, component headings, Preamble/Schedule units and other material outside the 93 ActRule anchor granularity. Each still requires a separate disposition in the whole-Act register.
 - The join's 676 processing counter cannot presently be reproduced from its published output. The ten-row difference between that counter and the 686-row nested register is therefore **unexplained**, not evidence of ten missing legal units. The generator/input snapshot or a row-level processing manifest is required to reconcile it.
 
-A reproducible candidate crosswalk has now been added at [`b1-locator-to-nested-register-candidate-crosswalk-2026-12-29.md`](b1-locator-to-nested-register-candidate-crosswalk-2026-12-29.md). It processes all 682 locator rows and proposes **557 one-to-one mappings** to distinct nested-register rows: 35 component-heading identity mappings and 522 unique text/line candidates. It records **125 unmatched rows** for manual reconciliation and reports no destination collisions. These are navigation candidates only; none is accepted as a legal or Gazette-verified mapping. The 522 text/line proposals still require direct review against the permitted source, and the 125 unmatched rows must be reconciled rather than silently dropped.
+A three-register candidate crosswalk has now been added at [`b1-locator-to-nested-register-candidate-crosswalk-2026-12-29.md`](b1-locator-to-nested-register-candidate-crosswalk-2026-12-29.md). It processes all 682 locator rows and proposes **675 one-to-one mappings with zero destination collisions**: **648** to the nested register and **27** to the separate Preamble/Schedule register. The nested-register mappings comprise 22 exact snapshot-ID matches, 35 component-heading mappings, 587 unique section/label/source-line mappings, two text/source-line mappings and two s 11 hierarchy mappings tied to the existing section 11 source note. **Seven locator rows remain unmatched**: the s 2 opening clause; s 11(1)(a) proviso; s 12(1) concluding words; s 16 incorporation sentence; two s 17 consequence clauses; and the s 20 operative sentence. These are candidates only; none is accepted as a legal or Gazette-verified mapping.
 
-The locator ledger itself states that its IDs are deterministic line-based snapshot locators, not durable statutory identifiers. The nested register also uses line-based IDs. A true canonical crosswalk must therefore map each candidate to a normalized statutory locator (for example, `DVA:s4(2)(a)(i)`), with explicit Gazette/amendment instrument and page/paragraph evidence; ID-string equality or line proximity is not an acceptable substitute.
+The crosswalk also identifies **38 nested-register rows not reached by the locator ledger**: **37 s 1 definition-parent rows** and the distinct s 2(c) paragraph. This is an actual inventory-reconciliation gap, not a finding that the statutory text is absent. The locator ledger therefore cannot stand as the complete source-unit inventory until those 38 rows are reconciled and the seven unmatched locator rows receive explicit dispositions. The Preamble/Schedule register's 27 rows are all reached by exact source-unit ID.
+
+The locator ledger itself states that its IDs are deterministic line-based snapshot locators, not durable statutory identifiers. The nested register also uses line-based IDs. A true canonical register must assign stable normalized statutory locators (for example, `DVA:s4(2)(a)(i)`) and link each to exact permitted Gazette/amendment instrument and page/paragraph evidence. The candidate crosswalk's ID/label/line correspondence is a navigation aid, not a substitute for that source verification.
 
 ## 2. Component count reconciliation
 
@@ -70,7 +73,7 @@ The 682 current rows reconcile as follows (including component-heading rows and 
 | Schedule | 14 |
 | **Total** | **682** |
 
-The 682 count is a locator-ledger count, not a count of independently proved operative rules. It includes headings and source-line candidates. The separate 686-row nested register contains parent/child hierarchy work, but its identifiers and row set have not been reconciled with the locator ledger or the 676-row B1–B2 join. None of these counts is yet a safe completion denominator.
+The 682 count is a locator-ledger count, not a count of independently proved operative rules. It includes headings and source-line candidates. The 686-row nested register contains parent/child hierarchy work; the three-register candidate crosswalk now accounts for 648 of its rows, leaving 38 nested-only rows, and accounts for all 27 rows in the separate Preamble/Schedule register. Seven locator rows remain unmatched. The 676 B1–B2 processing counter is a separate metric and is not a legal-unit denominator. None of these counts is yet a safe completion denominator.
 
 ## 3. Source and hierarchy limitations
 
