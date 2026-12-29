@@ -2650,3 +2650,8 @@ Run [52431272795](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Direct-route s 4(7) parity — current verification target
 
 The direct complainant route now has `DVASection4DirectClerkSubmissionCaptureLinked`, matching the representative route's full capture/submission identity continuity and affidavit inventory equality. It also consumes the identity-bound s 12 connection. Code commits `972e0c469676e4c7cc505cd0c9344a70eb12ecb2` and `4c4fb8dd2a525a945571728e802b31005f58fe07`; exact-head CI pending.
+
+
+### Direct capture fixture correction
+
+Run [52431701713](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431701713) exposed two misplaced jurisdiction identity fields on the direct base-lodgement fixture. They have been removed; the identity-bearing data remains on the separate jurisdiction link wrapper. Correction commit `8c27c702148b9fceb49741a0110a3f56c62a6424`. Exact-head CI pending.
