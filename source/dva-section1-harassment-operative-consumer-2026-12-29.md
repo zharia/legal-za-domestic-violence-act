@@ -30,4 +30,4 @@ No regulation, National Instruction, external statute or case-law proposition is
 
 ## Verification
 
-Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`, commit `99f69b69e052daeaefe17af40bda1b4127d9c225`. Exact-head full CI pending; this increment is not yet accepted.
+Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`, commit `99f69b69e052daeaefe17af40bda1b4127d9c225`. Exact-head full CI [52413972369](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413972369) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at code head `99f69b69e052daeaefe17af40bda1b4127d9c225`. Accepted.
