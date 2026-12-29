@@ -510,9 +510,10 @@ theorem dva_s5b_provider_application_decision_requires_consideration_decision_an
     (h : DVASection5BProviderApplicationDecisionCompliant f) :
     f.courtConsideredApplication ∧
       f.courtDecisionGiven ∧
-      f.providerInformedOfOutcomeInPrescribedFormAndManner := by
-  rcases h with ⟨_, _, _, hConsidered, _, hDecision, hNotice⟩
-  exact ⟨hConsidered, hDecision, hNotice⟩
+      f.providerInformedOfOutcomeInPrescribedFormAndManner ∧
+      f.providerInformedOutcomeMatchesDecision := by
+  rcases h with ⟨_, _, _, hConsidered, _, hDecision, hNotice, hMatches⟩
+  exact ⟨hConsidered, hDecision, hNotice, hMatches⟩
 
 theorem dva_s5b_provider_application_additional_evidence_is_conditional_affidavit
     (f : DVASection5BProviderApplicationDecisionFacts)
@@ -520,7 +521,7 @@ theorem dva_s5b_provider_application_additional_evidence_is_conditional_affidavi
     (hRequested : f.additionalEvidenceRequested) :
     f.additionalEvidenceRequestInPrescribedManner ∧
       f.additionalEvidenceProvidedByAffidavit := by
-  rcases h with ⟨_, _, _, _, hEvidence, _, _⟩
+  rcases h with ⟨_, _, _, _, hEvidence, _, _, _⟩
   exact hEvidence hRequested
 
 /-! ## Section 5B(5) — information is evidence available under s 5(1) -/
