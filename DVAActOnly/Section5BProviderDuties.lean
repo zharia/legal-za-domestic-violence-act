@@ -460,6 +460,7 @@ theorem dva_s5b_extension_application_requires_inability_and_five_days
     (hExtension : f.applicationKind = .extension) :
     f.cannotProvideInformationTimeously ∧
       f.extensionPeriodRequestedInOrdinaryCourtDays = 5 := by
+  unfold DVASection5BProviderApplicationQualifies at h
   rw [hExtension] at h
   exact h.2.2.2.2.2.2
 
@@ -472,6 +473,7 @@ theorem dva_s5b_cancellation_application_requires_enacted_ground
     ¬ f.requestedInformationAvailableInRecords ∨
     ¬ f.serviceUsedToHostCommunication ∨
     ¬ f.serviceUsedToDiscloseCommunication := by
+  unfold DVASection5BProviderApplicationQualifies at h
   rw [hCancellation] at h
   exact h.2.2.2.2.2.2
 
