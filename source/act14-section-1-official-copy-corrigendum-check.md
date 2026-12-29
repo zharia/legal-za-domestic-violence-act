@@ -62,7 +62,7 @@ Official source surfaces:
 
 The repository's current Act transcription preserves these forms. The Lean model also retains the stalking route in `HarassmentMechanism.followingWatchingStalkingPursuingAccosting`; the residence model does not add an exclusive-occupancy condition. This is a consistency check, not a new semantic closure.
 
-**Disposition:** the 24 December refresh strengthens the bounded negative-search evidence and confirms that the existing source transcription and identified Lean anchors continue to follow the enacted Gazette. U-053 remains open for any formal Department/Government Printer clarification or later promulgated correction; no correction is inferred from the consolidation. This is not an exhaustive search of every Gazette archive or unindexed record.
+**Scope disposition (29 December 2026):** the enacted Gazette wording is the permitted source and controls. The Justice consolidation is secondary and excluded. U-053 is closed for DVA formalisation; no Department/Government Printer clarification, corrigendum search or secondary-publication repair is required or used. The working transcription and Lean anchors follow the enacted DVA text.
 
 No Lean code or tests changed. No CI result is claimed for this source-only update.
 
