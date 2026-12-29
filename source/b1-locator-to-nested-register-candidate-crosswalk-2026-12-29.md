@@ -1615,3 +1615,23 @@ The B1–B2 join reports 676 B1 rows processed, 458 distinct nested-register IDs
 2. Confirm that every parent pointer and legal-effect classification matches the enacted hierarchy; preserve known commencement holds and statutory exclusions.
 3. Reconcile the 676-row B1–B2 processing counter from its generator/input snapshot.
 4. Complete B2 semantic, Lean proof/test and reverse traceability acceptance before Stage 1 closure.
+
+## Final primary-source path acceptance — remaining eight structural units
+
+The final eight mappings are now accepted against the existing source records and exact permitted Gazette locators. These are structural or unnumbered units whose source identity was already established in the relevant B1 registers; the table completes their crosswalk path/canonical-ID disposition without treating headings as independent operative rules.
+
+| Source snapshot ID | Accepted statutory path | Accepted canonical ID | Exact permitted source locator and basis |
+|---|---|---|---|
+| `DVA:preamble:whole` | Preamble component heading | `DVA:preamble` | Act 116/1998, GG 19537, printed folio 2; component heading only. |
+| `DVA:16-appeal-and-review:L1872:incorporation` | s 16 sole unnumbered operative sentence | `DVA:s16:sole-unnumbered-operative-sentence` | Act 14/2021 s 21, GG 45824, printed p. 54; whole-section replacement and sole operative sentence. |
+| `DVA:17-offences:whole` | s 17 component heading | `DVA:s17` | Act 14/2021 s 22, GG 45824, printed folio 56; component heading only. |
+| `DVA:schedule:whole` | Schedule component heading | `DVA:schedule` | Act 14/2021 s 27 and Schedule, GG 45824, printed folios 64 and 66; component heading only. |
+| `DVA:schedule:L2182:(a)` | Schedule(a), PHA s 1(2) amendment child | `DVA:schedule(a)` | Act 14/2021 s 27 and Schedule, GG 45824, printed folio 66; child label for the PHA s 1(2) substitution. |
+| `DVA:schedule:L2192:(b)` | Schedule(b), PHA s 10(5)(a) amendment child | `DVA:schedule(b)` | Act 14/2021 s 27 and Schedule, GG 45824, printed folio 66; child label for the PHA s 10(5)(a) substitution. |
+| `DVA:schedule:L2203:(i)` | Schedule(b)(i), first protected PHA outcome | `DVA:schedule(b)(i)` | Act 14/2021 s 27 and Schedule, GG 45824, printed folio 66; nested outcome under the PHA s 10(5)(a) replacement. |
+| `DVA:schedule:L2204:(ii)` | Schedule(b)(ii), second protected PHA outcome | `DVA:schedule(b)(ii)` | Act 14/2021 s 27 and Schedule, GG 45824, printed folio 66; nested outcome under the PHA s 10(5)(a) replacement. |
+
+The Preamble and Schedule hierarchy/meaning are established in `source/b1-preamble-and-schedule-source-units-2026-12-23.md` and `source/b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`; the s 16 and s 17 units are established in their dedicated B1 reconciliations. The final eight mappings are accepted as source-path identities and canonical IDs. They do not add legal duties, remedies or offences beyond the enacted text.
+
+**Result: 720/720 crosswalk mappings now have bounded primary-source path acceptance and a unique proposed canonical statutory ID; zero candidate mappings remain.** This closes the path-mapping subtask only. It does not close A1 global source-currency/retained-text acceptance, B2 semantic acceptance, Lean proof/test coverage, the 676-row historical input provenance, reverse traceability, or independent legal review. Stage 1 remains IN PROGRESS — NOT ACCEPTED.
+
