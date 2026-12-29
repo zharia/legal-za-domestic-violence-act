@@ -5354,3 +5354,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [ ] Confirm exact-head CI after adding sheriff evidence/person identity equality in ss 5/6 and 13: `ad200d973d82ed18a215e77ed519349490437759`.
+
+
+- [ ] Confirm exact-head CI after propagating the DVA service actor evidence through `Section13ServiceAndFees.lean` and `Section13ResidenceDefinitionLink.lean` at `7b1642382aee5751d32b5270f280d226dc9580e4`.
