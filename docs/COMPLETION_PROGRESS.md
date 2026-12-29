@@ -11163,3 +11163,6 @@ Source: source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md.
 
 
 **Spiritual abuse:** source-first audit confirms three alternative statutory routes, with their route-specific cumulative conditions and actor/respondent identity binding. The direct consumer is the section 1 umbrella; a positive s 5(2) regression exercises the constitutional-freedom prevention route and a negative regression rejects actor/respondent mismatch. Exact-head full CI [52413345269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413345269) is running at code head 73ccb963c2a05ca074384a27d3604e303f4ff181. Not yet accepted. Source: source/dva-section1-spiritual-abuse-operative-consumer-2026-12-29.md.
+
+
+**Elder abuse:** source-first review preserves the DVA's s 30(2) Older Persons Act cross-reference as opaque while separately requiring the DVA domestic relationship, same complainant as older person, and actor/respondent identity. Added positive s 5(2) gateway and negative older-person identity mismatch regressions. Exact-head full CI [52413570128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413570128) running at code head 6a330fa6c938d22f8aa9764a8012b4418f36ed38. Not yet accepted. Source: source/dva-section1-elder-abuse-operative-consumer-2026-12-29.md.
