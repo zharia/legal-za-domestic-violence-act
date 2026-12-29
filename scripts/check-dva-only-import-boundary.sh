@@ -33,6 +33,15 @@ while IFS= read -r line; do
   esac
 done < <(grep -HnE '^[[:space:]]*import[[:space:]]+' DomesticViolenceActCore.lean DVAActOnly/*.lean || true)
 
+# No proclamation-derived effective dates may enter the active DVA model.
+if grep -R -nEi '(effective( from| on)?|commenced( on)?|in force from)[^[:cntrl:]]*(15 December 1999|31 March 2005|9 August 2010|1 April 2012|14 April 2023|3 April 2024)' DVAActOnly; then
+  fail "proclamation-derived commencement date found in active DVAActOnly source"
+fi
+
+if grep -R -nE 'Proclamation[[:space:]]+(97|R[.]13|R[.]41|R[.]3|R[.]117)' DVAActOnly; then
+  fail "excluded commencement proclamation cited in active DVAActOnly source"
+fi
+
 # Main is an inventory executable for the active DVA-only core, not a legacy
 # aggregate or assistant/ontology runner.
 if grep -Eq '^[[:space:]]*import[[:space:]]+(DomesticViolence[.]|assistant[.]|ontology[.])' Main.lean; then
