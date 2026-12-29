@@ -133,16 +133,21 @@ theorem dva_s12_current_basis_list_exact :
       basis ∈ dvaSection12JurisdictionBases ↔
         DVASection12BasisAllowed .substitutedByAct14Of2021 basis := by
   intro basis
-  cases basis <;> decide
+  cases basis <;>
+    simp [dvaSection12JurisdictionBases, DVASection12BasisAllowed]
 
-/-- Under the original text, the sole connection absent from the current
-catalogue is respondent residence in its undifferentiated form. -/
-theorem dva_s12_original_basis_list_exact :
+/-- The original-only catalogue contains exactly the undifferentiated
+respondent-residence connection: it is allowed by the original text and
+excluded by the substituted text. The other original connections remain
+valid, but are not original-only. -/
+theorem dva_s12_original_only_basis_list_exact :
     ∀ basis,
       basis ∈ dvaSection12OriginalOnlyJurisdictionBases ↔
-        DVASection12BasisAllowed .originalAct116 basis := by
+        (DVASection12BasisAllowed .originalAct116 basis ∧
+          ¬ DVASection12BasisAllowed .substitutedByAct14Of2021 basis) := by
   intro basis
-  cases basis <;> decide
+  cases basis <;>
+    simp [dvaSection12OriginalOnlyJurisdictionBases, DVASection12BasisAllowed]
 
 /-- The statutory no-specific-minimum-period rule applies to the complainant
 under the original text, and to both parties under the substituted text. -/
