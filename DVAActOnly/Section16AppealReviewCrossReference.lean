@@ -14,6 +14,15 @@ inductive DVASection16AppealReviewSource
   | superiorCourtsAct2013
   deriving DecidableEq, Repr
 
+/-- The amending Act substitutes the external statute reference, but the
+permitted source corpus does not establish the proclamation-dependent
+commencement interval. The text version is therefore an explicit input, not
+a date inferred from an excluded proclamation. -/
+inductive DVASection16TextVersion
+  | originalAct116
+  | substitutedByAct14Of2021
+  deriving DecidableEq, Repr
+
 def dvaSection16OriginalAppealReviewSources :
     List DVASection16AppealReviewSource :=
   [ .magistratesCourtsAct1944, .supremeCourtAct1959 ]
@@ -22,18 +31,17 @@ def dvaSection16CurrentAppealReviewSources :
     List DVASection16AppealReviewSource :=
   [ .magistratesCourtsAct1944, .superiorCourtsAct2013 ]
 
-/-- The DVA's original section 16 reference applies until the substitution
-commenced; the substituted reference applies from 14 April 2023. -/
+/-- Return the enacted reference set for an explicitly selected text
+version. This does not determine when the substituted version commenced. -/
 def DVASection16ApplicableAppealReviewSources
-    (dateYYYYMMDD : Nat) : List DVASection16AppealReviewSource :=
-  if dateYYYYMMDD < 20230414 then
-    dvaSection16OriginalAppealReviewSources
-  else
-    dvaSection16CurrentAppealReviewSources
+    (version : DVASection16TextVersion) : List DVASection16AppealReviewSource :=
+  match version with
+  | .originalAct116 => dvaSection16OriginalAppealReviewSources
+  | .substitutedByAct14Of2021 => dvaSection16CurrentAppealReviewSources
 
 structure DVASection16AppealReviewFacts where
   proceedingsUnderThisAct : Prop
-  dateYYYYMMDD : Nat
+  textVersion : DVASection16TextVersion
   externalAppealReviewSourcesApplied :
     List DVASection16AppealReviewSource
 
@@ -44,7 +52,7 @@ def DVASection16AppealReviewCrossReferenceCompliant
     (f : DVASection16AppealReviewFacts) : Prop :=
   f.proceedingsUnderThisAct →
     ∀ source,
-      source ∈ DVASection16ApplicableAppealReviewSources f.dateYYYYMMDD →
+      source ∈ DVASection16ApplicableAppealReviewSources f.textVersion →
       source ∈ f.externalAppealReviewSourcesApplied
 
 theorem dva_s16_original_cross_references_are_two :
@@ -64,7 +72,7 @@ theorem dva_s16_cross_references_apply_to_DVA_proceedings
 
 example : DVASection16AppealReviewCrossReferenceCompliant
     { proceedingsUnderThisAct := True
-      dateYYYYMMDD := 20230413
+      textVersion := .originalAct116
       externalAppealReviewSourcesApplied :=
         dvaSection16OriginalAppealReviewSources } := by
   simp [DVASection16AppealReviewCrossReferenceCompliant,
@@ -73,7 +81,7 @@ example : DVASection16AppealReviewCrossReferenceCompliant
 
 example : DVASection16AppealReviewCrossReferenceCompliant
     { proceedingsUnderThisAct := True
-      dateYYYYMMDD := 20230414
+      textVersion := .substitutedByAct14Of2021
       externalAppealReviewSourcesApplied :=
         dvaSection16CurrentAppealReviewSources } := by
   simp [DVASection16AppealReviewCrossReferenceCompliant,
