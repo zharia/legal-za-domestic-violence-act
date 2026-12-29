@@ -1168,4 +1168,168 @@ example : DVASection4ClerkInformationComplainantLinked
     section4ComplainantDV]
 
 
+/-!
+# DVA section 4(2) — representative recipient joined to the actual s 4(3) application
+
+The earlier recipient link established the underlying complainant identity
+but did not prove that the person receiving the clerk's explanation was the
+same person who actually brought the qualifying s 4(3) application. This
+composite closes that identity gap without treating the representative as
+the complainant.
+-/
+
+structure DVASection4ClerkInformationRepresentativeApplicationLinkFacts where
+  informationLink : DVASection4ClerkInformationComplainantLinkFacts
+  representativeApplicationFacts : DVASection4OnBehalfApplicationFacts
+  representativeComplainantEvidence : DVASection1ComplainantEvidence
+
+def DVASection4ClerkInformationRepresentativeApplicationLinked
+    (f : DVASection4ClerkInformationRepresentativeApplicationLinkFacts) : Prop :=
+  DVASection4ClerkInformationComplainantLinked f.informationLink ∧
+  DVASection4OnBehalfComplainantDefinitionLinked {
+    applicationFacts := f.representativeApplicationFacts
+    complainantEvidence := f.representativeComplainantEvidence } ∧
+  f.informationLink.informationFacts.recipientRole = .subsection3Applicant ∧
+  f.informationLink.informationFacts.recipientIdentity =
+    f.representativeApplicationFacts.applicantIdentity ∧
+  f.informationLink.informationFacts.complainantIdentity =
+    f.representativeApplicationFacts.complainantIdentity ∧
+  f.informationLink.informationFacts.respondentRelationshipComplainantIdentity =
+    DVASection1ComplainantPrimaryPersonIdentity
+      f.representativeComplainantEvidence
+
+theorem dva_s4_2_representative_recipient_is_actual_s4_3_applicant
+    (f : DVASection4ClerkInformationRepresentativeApplicationLinkFacts)
+    (h : DVASection4ClerkInformationRepresentativeApplicationLinked f) :
+    DVASection4OnBehalfApplicationQualifies f.representativeApplicationFacts ∧
+    f.informationLink.informationFacts.recipientIdentity =
+      f.representativeApplicationFacts.applicantIdentity ∧
+    f.informationLink.informationFacts.complainantIdentity =
+      f.representativeApplicationFacts.complainantIdentity := by
+  exact ⟨h.2.1.1,h.2.2.2.1,h.2.2.2.2⟩
+
+theorem dva_s4_2_representative_link_preserves_actual_complainant_and_primary_identity
+    (f : DVASection4ClerkInformationRepresentativeApplicationLinkFacts)
+    (h : DVASection4ClerkInformationRepresentativeApplicationLinked f) :
+    DVASection1ComplainantPersonIdentity f.representativeComplainantEvidence =
+      f.representativeApplicationFacts.complainantIdentity ∧
+    f.informationLink.informationFacts.respondentRelationshipComplainantIdentity =
+      DVASection1ComplainantPrimaryPersonIdentity
+        f.representativeComplainantEvidence := by
+  exact ⟨h.2.1.2.2,h.2.2.2.2.2⟩
+
+private def section4ClerkInformationRepresentativeApplicationFixture :
+    DVASection4ClerkInformationRepresentativeApplicationLinkFacts :=
+  { informationLink := {
+      informationFacts :=
+        { section4ClerkInformationFixture 60 90 10 20 with
+          recipientRole := .subsection3Applicant
+          recipientIdentity := 60 }
+      recipientEvidence := .subsection3Applicant section4ChildInCareEvidence }
+    representativeApplicationFacts := {
+      complainantIdentity := 90
+      applicantIdentity := 60
+      applicantRoute := .otherPersonWithMaterialInterest
+      functionaryEvidence := none
+      otherPersonHasMaterialInterestInComplainantWellbeing := True
+      writtenConsentOfComplainant := True
+      childComplainantEvidence := none
+      courtConsidersApplicationInChildBestInterests := False
+      courtConsidersComplainantUnableToProvideRequiredConsent := False }
+    representativeComplainantEvidence := section4ChildInCareEvidence }
+
+example : DVASection4ClerkInformationRepresentativeApplicationLinked
+    section4ClerkInformationRepresentativeApplicationFixture := by
+  simp [DVASection4ClerkInformationRepresentativeApplicationLinked,
+    DVASection4ClerkInformationComplainantLinked,
+    DVASection4ClerkInformationDutySatisfied,
+    DVASection4OnBehalfComplainantDefinitionLinked,
+    DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    section4ClerkInformationRespondentFacts,
+    section4ClerkInformationRelationship,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    section4ClerkInformationRepresentativeApplicationFixture,
+    section4ClerkInformationFixture,section4ChildInCareEvidence,
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
+
+example : ¬ DVASection4ClerkInformationRepresentativeApplicationLinked
+    { section4ClerkInformationRepresentativeApplicationFixture with
+      representativeApplicationFacts := {
+        section4ClerkInformationRepresentativeApplicationFixture.representativeApplicationFacts with
+        applicantIdentity := 61 } } := by
+  simp [DVASection4ClerkInformationRepresentativeApplicationLinked,
+    DVASection4ClerkInformationComplainantLinked,
+    DVASection4ClerkInformationDutySatisfied,
+    DVASection4OnBehalfComplainantDefinitionLinked,
+    DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    section4ClerkInformationRespondentFacts,
+    section4ClerkInformationRelationship,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    section4ClerkInformationRepresentativeApplicationFixture,
+    section4ClerkInformationFixture,section4ChildInCareEvidence,
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
+
+example : ¬ DVASection4ClerkInformationRepresentativeApplicationLinked
+    { section4ClerkInformationRepresentativeApplicationFixture with
+      representativeApplicationFacts := {
+        section4ClerkInformationRepresentativeApplicationFixture.representativeApplicationFacts with
+        complainantIdentity := 91 } } := by
+  simp [DVASection4ClerkInformationRepresentativeApplicationLinked,
+    DVASection4ClerkInformationComplainantLinked,
+    DVASection4ClerkInformationDutySatisfied,
+    DVASection4OnBehalfComplainantDefinitionLinked,
+    DVASection4OnBehalfApplicationQualifies,
+    DVASection4OnBehalfApplicantQualifies,
+    DVASection4OnBehalfConsentRequirementSatisfied,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    section4ClerkInformationRespondentFacts,
+    section4ClerkInformationRelationship,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    section4ClerkInformationRepresentativeApplicationFixture,
+    section4ClerkInformationFixture,section4ChildInCareEvidence,
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
+
+
 end DomesticViolenceAct
