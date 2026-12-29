@@ -93,6 +93,21 @@ theorem dva_s17_3_s5b_paragraph_selects_its_own_failure_predicate
       Section17ECSPOffenceCommitted
         { facts with failure := paragraph.failure } := rfl
 
+theorem dva_s17_3_paragraph_a_is_s5b_response_failure
+    (facts : Section17ECSPOffenceFacts) :
+    DVASection5B11Paragraph.OffenceCommitted .paragraphA facts =
+      DVASection5BInformationResponseFailure facts.responseFacts := rfl
+
+theorem dva_s17_3_paragraph_a_excludes_cancelled_direction
+    (facts : Section17ECSPOffenceFacts)
+    (hCancelled : facts.responseFacts.directionCancelled) :
+    ¬ DVASection5B11Paragraph.OffenceCommitted .paragraphA facts := by
+  intro h
+  have hFailure : DVASection5BInformationResponseFailure facts.responseFacts := by
+    simpa [DVASection5B11Paragraph.OffenceCommitted,
+      Section17ECSPOffenceCommitted, DVASection5B11Paragraph.failure] using h
+  exact hFailure.2.1 hCancelled
+
 /-! ## Service-provider and employee actor identity -/
 
 structure Section17ECSPActorIdentityLink where
