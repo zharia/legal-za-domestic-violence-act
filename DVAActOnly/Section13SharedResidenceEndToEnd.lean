@@ -66,6 +66,13 @@ theorem dva_s13_shared_residence_end_to_end_binds_same_service_actor
       f.sharedResidenceFacts.serviceFacts.serviceActorFacts.actorIdentity :=
   h.2.2.2.1
 
+theorem dva_s13_shared_residence_end_to_end_binds_same_document
+    (f : DVASection13SharedResidenceEndToEndFacts)
+    (h : DVASection13SharedResidenceEndToEndCompliant f) :
+    f.affectedRecipientFacts.serviceFacts.documentIdentity =
+      f.sharedResidenceFacts.serviceFacts.documentIdentity :=
+  h.2.2.2.2.2.2.1
+
 theorem dva_s13_shared_residence_end_to_end_selects_correct_person
     (f : DVASection13SharedResidenceEndToEndFacts)
     (h : DVASection13SharedResidenceEndToEndCompliant f) :
@@ -259,5 +266,24 @@ example : DVASection13SharedResidenceEndToEndCompliant
     DVASection13SharedResidencePersonalServiceCompliant,
     DVASection1ClerkOfCourtQualifies,DVASection1ResidenceQualifies,
     s13EndToEndComplainantService,s13EndToEndClerk]
+
+
+example : ¬ DVASection13SharedResidenceEndToEndCompliant
+    { s13EndToEndFixture with
+      sharedResidenceFacts := {
+        s13EndToEndSharedFacts with
+        serviceFacts := {
+          s13EndToEndSharedFacts.serviceFacts with
+          documentIdentity := 99 } } } := by
+  simp [DVASection13SharedResidenceEndToEndCompliant,
+    DVASection13SharedResidenceExpectedRecipient,
+    DVASection13AffectedRecipientCompliant,
+    DVASection13ServiceActorDefinitionLinkedQualifies,
+    DVASection13ServiceActorQualifies,
+    DVASection13SharedResidenceDefinitionLinked,
+    DVASection13SharedResidencePersonalServiceCompliant,
+    DVASection1ClerkOfCourtQualifies,DVASection1ResidenceQualifies,
+    s13EndToEndFixture,s13EndToEndOrdinaryFacts,
+    s13EndToEndSharedFacts,s13EndToEndClerk]
 
 end DomesticViolenceAct
