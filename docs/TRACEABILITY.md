@@ -161,3 +161,8 @@ The s 5C(2) predicate now joins each direct complainant evidence record's respon
 ## Stage 1 — s 6 final-order form and hearing/evidence lifecycle
 
 The final-order compliance relation now requires prescribed form for all represented final-order routes. s 6(1A) additionally requires a hearing. Further evidence under s 6(1A)(b) and s 6(2)(b) is conditional on adduction; if adduced, the final-order facts and hearing-record lifecycle bind direction, consideration and record inclusion to the same evidence event. A positive regression covers the no-further-evidence case; s 6(1) remains exempt from this lifecycle. Code head e551e7f4f569110e3cb8513748c83eee430c7d90; exact-head CI [52608806774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52608806774) passed including executable inventory. The prescribed-form content remains opaque and no external form was imported. Full s 6 source-unit traceability remains open.
+
+
+## Stage 1 — s 7(1) prohibition-context respondent trace
+
+DVASection7_1ProhibitionContextQualifies now requires the respondent embedded in direct complainant evidence to match the respondent named by the protection-order context. A negative mismatch regression rejects the context; child-in-care evidence remains available without an invented respondent identity requirement. The s 7 residence-definition consumers and Act-only core use the strengthened context. Code head f2affc46900c2067354cc24828952aa4ed65068d; exact-head CI [52610063947](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52610063947) passed including executable model inventory. This is a bounded context link, not complete s 7 traceability.
