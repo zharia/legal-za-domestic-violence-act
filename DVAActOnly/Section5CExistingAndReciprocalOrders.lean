@@ -364,6 +364,27 @@ example : DVASection5CExistingOrdersCompliant
   simp [DVASection5CExistingOrdersCompliant,
     s5cNoNewOrderFixture, s5cNonUrgentExistingOrdersFixture]
 
+example : ¬ DVASection5CPendingApplicationsDuty
+    { s5cReversedPendingApplicationsFixture with
+      bothApplicationsOrderedToBeDealtWithTogether := False } := by
+  simp [DVASection5CPendingApplicationsDuty,
+    DVASection5CPendingApplicationsSameParties,
+    s5cReversedPendingApplicationsFixture]
+
+example : ¬ DVASection5CPendingApplicationsDuty
+    { s5cReversedPendingApplicationsFixture with
+      currentMatterAdjournedForSection6Hearing := False } := by
+  simp [DVASection5CPendingApplicationsDuty,
+    DVASection5CPendingApplicationsSameParties,
+    s5cReversedPendingApplicationsFixture]
+
+example : ¬ DVASection5CPendingApplicationsDuty
+    { s5cReversedPendingApplicationsFixture with
+      directionsForPartyNotificationAndDocumentServiceGiven := False } := by
+  simp [DVASection5CPendingApplicationsDuty,
+    DVASection5CPendingApplicationsSameParties,
+    s5cReversedPendingApplicationsFixture]
+
 example : DVASection5CExistingOrdersCompliant
     s5cNonUrgentExistingOrdersFixture := by
   simp [DVASection5CExistingOrdersCompliant,
@@ -372,6 +393,12 @@ example : DVASection5CExistingOrdersCompliant
 example : ¬ DVASection5CExistingOrdersCompliant
     { s5cNonUrgentExistingOrdersFixture with
       newOrderContradictsExistingOrders := True } := by
+  simp [DVASection5CExistingOrdersCompliant,
+    s5cNonUrgentExistingOrdersFixture]
+
+example : ¬ DVASection5CExistingOrdersCompliant
+    { s5cNonUrgentExistingOrdersFixture with
+      existingOrdersRecordedOnCourtFile := False } := by
   simp [DVASection5CExistingOrdersCompliant,
     s5cNonUrgentExistingOrdersFixture]
 
