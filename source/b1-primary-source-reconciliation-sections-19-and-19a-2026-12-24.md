@@ -4,7 +4,7 @@
 **Gate:** A1 source authority / B1 nested source-unit hierarchy  
 **Provisions:** DVA s 19, *Regulations*; s 19A, *Period within which directives and regulations must be submitted to Parliament*  
 **Amending instruments:** Domestic Violence Amendment Act 14 of 2021, ss 25 and 26, GG 45824, 28 January 2022, printed folios 60–62  
-**Commencement:** s 19 — 14 April 2023 under Proclamation R.117/2023; s 19A — 28 January 2022 on publication under Act 14 s 28(2)  
+**Commencement:** s 19 — not established by permitted Act text because Act 14 s 28(1) requires proclamation; s 19A — 28 January 2022 on publication under Act 14 s 28(2).  
 **Existing collation:** `source/sections-19-19a-exact-gazette-collation.md`  
 **Status:** B1 hierarchy and legal-effect classification reconciled for both component headings and all 20 labelled units. B2 semantics, actual instrument/report evidence and independent legal review remain open.
 
@@ -12,13 +12,13 @@
 
 ### Section 19 — whole-section substitution
 
-Act 14/2021 s 25 substitutes DVA s 19 in full. The original section's prior version ends on 14 April 2023; the replacement is operative from that date. Some subject matter and controls continue in the replacement, but the legal operation is a whole-section substitution: no old subsection is treated as an independently retained current unit.
+Act 14/2021 s 25 substitutes DVA s 19 in full. The original and substituted s 19 are distinct text versions; the effective boundary is not established by permitted text. Some subject matter and controls continue in the replacement, but the legal operation is a whole-section substitution: no old subsection is treated as an independently retained current unit.
 
 The replacement preserves the discretionary regulation-making chapeau and form-prescription subject; expands the State financial-assistance subject to complainants/respondents without means and witnesses attending proceedings; adds legal aid at State expense in appropriate cases with Legal Aid South Africa consultation; retains the general prescribed-matter and necessary/expedient subjects; preserves prior Parliamentary submission before Gazette publication; updates the finance-consultation portfolio reference; and modernises the offence formulation while retaining a maximum one-year imprisonment term.
 
 ### Section 19A — new insertion and earlier commencement
 
-Act 14/2021 s 26 inserts a new s 19A after s 19. No prior s 19A text is retained or substituted. Under Act 14 s 28(2), it commenced on publication, 28 January 2022. This is earlier than the commencement of substituted s 19 on 14 April 2023.
+Act 14/2021 s 26 inserts a new s 19A after s 19. No prior s 19A text is retained or substituted. Under Act 14 s 28(2), it commenced on publication, 28 January 2022. This is The publication commencement of s 19A is established; no commencement date is assigned to substituted s 19.
 
 The 12-month periods in s 19A(1)(a) and (2)(a) are expressly measured from assent on 25 January 2022, not from publication or from s 19's later commencement. The 12-month period therefore expired on 25 January 2023. Where the submission was missed, the statutory initial failure-report window is before the end of the month following the month of expiry (February 2023), with later reporting at intervals Parliament may determine.
 
@@ -92,7 +92,7 @@ These are candidate semantic correspondences, not proof that every source unit i
 
 ## 5. Acceptance and remaining boundary
 
-- [x] Confirm s 19 whole-section substitution by Act 14/2021 s 25 and 14 April 2023 commencement.
+- [x] Confirm s 19 whole-section substitution by Act 14/2021 s 25; leave its commencement date unresolved under the permitted source boundary.
 - [x] Confirm s 19A insertion by Act 14/2021 s 26 and 28 January 2022 publication commencement.
 - [x] Reconcile s 19 heading and all 12 labelled units by hierarchy and legal-effect class.
 - [x] Reconcile s 19A heading and all eight labelled units by hierarchy and legal-effect class.
@@ -110,5 +110,5 @@ These are candidate semantic correspondences, not proof that every source unit i
 ## 6. Primary authorities
 
 - Domestic Violence Amendment Act 14 of 2021, ss 25, 26 and 28, GG 45824, printed folios 60–62: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+
 - Existing exact collation: `source/sections-19-19a-exact-gazette-collation.md`.
