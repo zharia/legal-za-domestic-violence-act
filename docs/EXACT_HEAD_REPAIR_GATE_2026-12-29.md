@@ -169,3 +169,10 @@ Exact-head CI evidence:
 - [Run 52563050607](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563050607) at `35f5051`: full Lean build passed; executable model inventory found stale date fields in `Section4CaptureLifecycle.lean`. The final fixture correction is committed at `cfa406f`; exact-head CI for that code head is not yet recorded here.
 
 **Acceptance:** withheld. The Section 13 modules and repaired Section 4 application module compiled in the inventory, but the full executable inventory has not yet passed after the final capture-fixture correction. The DVA-only scope, commencement uncertainty and Stage 1–11 completion plan remain unchanged.
+
+
+## Acceptance update — exact-head repair gate closed (29 December 2026)
+
+The final capture-fixture correction at `cfa406f7ceb2205de435bfd46cf2f384bc5235a2` passed exact-head full CI [52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989): DVA-only import boundary, pinned Lean installation, whitespace validation, proof-hole rejection, Lake resolution, full Lean build and executable model inventory all succeeded. The synchronised documentation head `89e8c01ff19943c8b63d0228601a5fc4d0a879e2` independently passed the same complete workflow in [52563730613](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563730613).
+
+**Disposition:** immediate technical repair gate accepted at `cfa406f`; documentation head independently verified at `89e8c01`. This does not close the whole-Act Stage 1 audit or any of Stages 2–11. Section 12 text-version distinctions remain without invented effective dates. Section 13's three latest semantic joins are included in the passing executable inventory.

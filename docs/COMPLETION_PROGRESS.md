@@ -11682,3 +11682,8 @@ Commits directly to `main`:
 - `cfa406f7ceb2205de435bfd46cf2f384bc5235a2`: removed remaining stale date fields from the ordinary and representative Section 4 capture-lifecycle fixtures.
 
 Verification: run [52562799849](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52562799849) passed import-boundary, whitespace, proof-hole, Lake and full Lean build checks, then failed model inventory on the Section 4 projection shape. Run [52563050607](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563050607) passed those same checks and the Section 4 application module, then exposed the remaining capture-fixture fields. The final correction at `cfa406f` is awaiting exact-head full CI. This is a technical repair only; it closes no additional statutory unit or Stage 1 acceptance criterion.
+
+
+## 29 December 2026 — exact-head repair gate accepted
+
+The Section 12 temporal-model migration and dependent Section 4 application/capture fixtures are repaired without restoring unsupported commencement dates. Exact-head full CI [52563347989](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563347989) passed at code head `cfa406f7ceb2205de435bfd46cf2f384bc5235a2`, including the complete executable model inventory. The synchronised documentation head `89e8c01ff19943c8b63d0228601a5fc4d0a879e2` also passed full CI [52563730613](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52563730613). The immediate technical repair gate is closed; no additional statutory stage is thereby closed. Whole-Act Stage 1 and Stages 2–11 remain open.
