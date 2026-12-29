@@ -31,13 +31,13 @@ def DVASection13AlternativeServiceExecutionCompliant
   (f.alternativeServiceWasEffected →
     f.orderFacts.courtMadeAlternativeServiceOrder) ∧
   (f.orderFacts.courtMadeAlternativeServiceOrder →
-    f.orderFacts.courtSatisfiedPrescribedServiceCannotBeEffected ∧
-    f.orderFacts.orderSpecifiesAlternativeFormOrManner ∧
-    f.orderDocumentIdentity = f.documentIdentity ∧
-    f.orderAffectedPersonIdentity = f.personAffectedIdentity ∧
-    f.alternativeServiceWasEffected →
-      f.servedPersonIdentity = some f.personAffectedIdentity ∧
-      f.alternativeServiceMatchesOrderSpecification)
+    (f.orderFacts.courtSatisfiedPrescribedServiceCannotBeEffected ∧
+      f.orderFacts.orderSpecifiesAlternativeFormOrManner ∧
+      f.orderDocumentIdentity = f.documentIdentity ∧
+      f.orderAffectedPersonIdentity = f.personAffectedIdentity ∧
+      (f.alternativeServiceWasEffected →
+        (f.servedPersonIdentity = some f.personAffectedIdentity ∧
+          f.alternativeServiceMatchesOrderSpecification))))
 
 theorem dva_s13_1_c_alternative_execution_binds_document_and_person
     (f : DVASection13AlternativeServiceExecutionFacts)
