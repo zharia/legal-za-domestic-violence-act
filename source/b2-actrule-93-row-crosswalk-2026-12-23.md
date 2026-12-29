@@ -2,7 +2,7 @@
 
 **Source catalogue:** `DomesticViolence/WholeAct.lean` — `wholeActRules` (93 entries).  
 **Source-unit worklist:** `b1-nested-source-unit-register-2026-12-23.md` (589 labelled candidates, 52 definition parents, 35 components), `b1-preamble-and-schedule-source-units-2026-12-23.md`, and candidate join `b1-b2-candidate-source-unit-id-join-2026-12-23.md`.  
-**Status:** declaration-level mapping now covers AR-001–AR-093; all 93 rows have substantive or conditional declaration-level mappings, with no remaining declaration-level partials. The B1 source-unit ID join, element-by-element semantic audit and independent legal review remain open.
+**Status:** declaration-level mapping covers AR-001–AR-093. The B1 source-path/canonical-ID crosswalk is now accepted for all 720 rows, the historical 676-row input membership is reconstructed, and the 693-row output attachment relation is reproducible. The element-by-element B2 semantic audit, per-unit proof/test acceptance and independent legal review remain open.
 
 ## 1. Current disposition
 
@@ -212,19 +212,18 @@ The descriptor column is copied from the exact `wholeActRules` row; the last quo
 | AR-092 | s 21 | `TransitionAndCommencement.lean`, `Verification.lean` | s 21: `TransitionAndCommencement.lean` — `section21RepealedProvisions`, `Section21SavedMatterClasses`, `Section21TransitionSavingsFacts`, `Section21TransitionSavingsRule`; proofs require predecessor-Act origin and pending-at-commencement status, and prove the five repeal targets/three savings classes distinct. Exact-head verification in run 51394740990 for the s 21/22 code head. |
 | AR-093 | s 22 | `TransitionAndCommencement.lean`, `Verification.lean` | s 22: `TransitionAndCommencement.lean` — `section22ShortTitle`, `Section22CommencementFacts`, `Section22CommencementAuthorised`; proofs require presidential proclamation, Gazette publication and identified date. Regressions in `Verification.lean` reject each missing gateway limb. Exact-head verification in run 51394740990 for the s 21/22 code head. |
 
-## 4. B1 source-unit ID join — candidate mapping generated; legal assessment outstanding
+## 4. B1 source-unit ID join — canonical path mapping accepted; semantic assessment outstanding
 
-The new `source/b1-b2-candidate-source-unit-id-join-2026-12-23.md` expands the 93 current ActRule anchors into **458 distinct candidate B1 source-unit IDs**. All 93 AR entries have at least one candidate ID; 19 candidate IDs are shared across more than one AR entry. The join records the source-unit IDs explicitly rather than relying only on section labels. It is generated from the current 3 April 2024 comparison transcription and the corrected B1 parent/child candidate paths.
+The candidate join expands the 93 current ActRule anchors into **458 distinct B1 source-unit IDs**. All 93 AR entries have at least one candidate ID; 19 IDs are shared across more than one AR entry. The join's 676-row historical input membership is reconstructed in `source/b1-b2-676-row-generator-input-manifest-2026-12-29.md`; the current output relation is regenerated in `source/b1-b2-row-level-attachment-manifest-2026-12-29.md`. The output manifest maps all 693 current nested-register nodes to canonical IDs and AR attachments, with 458 attached, 235 unattached, 19 multiply attached and zero unknown IDs.
 
-This is a material traceability increment, not legal closure. The candidate IDs remain snapshot locators; the B1 hierarchy has not yet been fully Gazette-validated, and the join does not prove semantic coverage. Section 1 definition parents, Preamble and Schedule unnumbered units remain in their separate source registers and require separate A5/B1 disposition.
+All 720 B1 locator rows now have accepted source paths and unique canonical statutory IDs. The join's component-level anchors for s 14 and s 16 are confirmed as component-heading IDs; they do not establish sentence-level semantic coverage of the separately registered operative units. The 235 unattached nodes are not automatically omissions: they include definition parents, component headings and source units outside the 93 AR anchor granularity, but each requires a legal-effect/coverage disposition.
 
-The next B1/B2 pass must:
-1. validate the parent/child hierarchy and each joined source unit against its controlling enacted instrument and version interval;
-2. identify units that support multiple ActRules and ActRules that span multiple units, resolving any false-positive or missing joins;
-3. assign Gazette folio/paragraph source locators and effective-version intervals to each joined unit;
-4. identify unnumbered Preamble, Arrangement and Schedule units through their dedicated supplement;
-5. compare each joined unit's legal-effect class with the Lean predicate, including actors, triggers, thresholds, exceptions, discretion, deadlines and consequences;
-6. mark each link as exact, partial, absent, non-mechanisable with reason, or awaiting legal review.
+The next B2 pass must:
+1. compare each attached source unit's legal-effect class with its Lean predicate, including actors, triggers, thresholds, exceptions, discretion, deadlines and consequences;
+2. identify units that support multiple ActRules and ActRules that span multiple units, resolving false-positive or missing semantic joins;
+3. mark each link as exact, partial, absent, non-mechanisable with reason, or awaiting legal review;
+4. verify every substantive model has positive, negative and boundary regressions where mechanisable, and theorem/proof evidence for its mandatory implications;
+5. provide reverse traceability from every operative Lean proposition to its accepted canonical statutory ID and source/version record.
 
 ## 5. Explicit partials and open items
 
@@ -275,7 +274,7 @@ Generated `source/b1-b2-candidate-source-unit-id-join-2026-12-23.md`. All 93 Act
 
 ## AR-091 / Schedule SCA s 47(1) semantic refinement — 24 December 2026
 
-The SCA interface now distinguishes the DVA summons/notice-of-motion exception from the independent civil-subpoena consent rule, with three typed consent authorities keyed to the judge's statutory capacity. The candidate Lean anchor is `ScheduleSuperiorCourtsActSection47Compliant`; source unit `DVA:schedule:SCA:s47(1):L2209`. Exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. PHA s 10(5)(a) is now substantively modelled. AR-091 remains partial pending full five-unit source/version reconciliation, B1 canonicalisation, complete semantic coverage and independent legal review.
+The SCA interface now distinguishes the DVA summons/notice-of-motion exception from the independent civil-subpoena consent rule, with three typed consent authorities keyed to the judge's statutory capacity. The candidate Lean anchor is `ScheduleSuperiorCourtsActSection47Compliant`; source unit `DVA:schedule:SCA:s47(1):L2209`. Exact-head full CI [51553349213](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51553349213) passed against semantic code head `0c23db3777bcb43a0ddbd16c33298b08109b7959`. PHA s 10(5)(a) is now substantively modelled. AR-091 remains partial pending complete element-by-element semantic coverage, per-unit proof/test acceptance and independent legal review; its source-path/canonical-ID mapping is now accepted in the 720-row crosswalk.
 
 
 ## AR-091 / Schedule PHA s 10(5)(a) semantic refinement — 24 December 2026
