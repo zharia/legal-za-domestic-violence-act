@@ -5365,3 +5365,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [x] A5 peace officer and sheriff: source-first ss 5(3)(a), 6(5)(a)–(b), 13(1)(a)–(b) consumer audit, same-actor identity, same directing court for ss 5/6 peace officer, appointed/acting sheriff alternatives; exact-head CI [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685) passed.
+
+
+- [x] A5 intimidation: source-use inventory, electronic paragraph (d) modes and s 4/s 5(2)/s 6 umbrella-consumer composition; CI [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723) and downstream build [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685) passed.
