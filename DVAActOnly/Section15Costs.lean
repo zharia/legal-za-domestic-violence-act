@@ -52,6 +52,15 @@ theorem dva_s15_1_current_version_requires_regard_to_relevant_party_conduct
   · exact hCurrentRegard
 
 
+
+theorem dva_s15_1_costs_order_targets_same_assessed_party
+    (f : DVASection15DiscretionaryCostsFacts)
+    (h : DVASection15DiscretionaryCostsOrderQualifies f) :
+    f.costOrderAgainstPartyIdentity = f.partyIdentity := by
+  rcases h with ⟨_hConduct, ⟨_hOrder, ⟨hIdentity, _hVersion⟩⟩⟩
+  exact hIdentity
+
+
 example : ¬ DVASection15DiscretionaryCostsOrderQualifies
     { textVersion := .originalAct116
       partyIdentity := 10
