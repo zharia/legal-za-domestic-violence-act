@@ -5590,4 +5590,4 @@ Added four separate negative regressions rejecting omission of (a) the risk-to-p
 
 ### Section 8(6) simultaneous-charge applicability boundary — pending exact-head CI
 
-Added a positive boundary example where the simultaneous-charge right is not applicable: the s 8(6) duty is not triggered, and the member need not provide the information/explanation. Code commit `c53d63b50effc91915626fb666b234e69c909f56`; exact-head full CI [52622290866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52622290866) is queued. Accept only after all gates and executable inventory pass.
+Added a positive boundary example where the simultaneous-charge right is not applicable: the s 8(6) duty is not triggered, and the member need not provide the information/explanation. Code commit `c53d63b50effc91915626fb666b234e69c909f56`; exact-head full CI [52622290866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52622290866) passed all gates, including DVA-only import boundary, whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The s 8(6) non-applicability boundary is accepted.
