@@ -227,6 +227,7 @@ private def s7ComplainantResidenceLink : DVASection7_1_EResidenceDefinitionLinkF
 example : DVASection7_1_CResidenceDefinitionLinked s7SharedResidenceLink := by
   simp [DVASection7_1_CResidenceDefinitionLinked,
     DVASection7_1_CSharedResidenceProhibitionPermitted,
+    DVASection7_1_CComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection1DomesticRelationshipEstablished,
@@ -281,6 +282,7 @@ example : ¬ DVASection7_1_CResidenceDefinitionLinked
         s7SharedResidenceRelation with residenceIdentity := 99 } } := by
   simp [DVASection7_1_CResidenceDefinitionLinked,
     DVASection7_1_CSharedResidenceProhibitionPermitted,
+    DVASection7_1_CComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection1DomesticRelationshipEstablished,
@@ -299,6 +301,7 @@ example : ¬ DVASection7_1_CResidenceDefinitionLinked
         s7ResidenceEvidence with usedAsPlaceOfResidenceByNaturalPerson := False } } := by
   simp [DVASection7_1_CResidenceDefinitionLinked,
     DVASection7_1_CSharedResidenceProhibitionPermitted,
+    DVASection7_1_CComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection1DomesticRelationshipEstablished,
