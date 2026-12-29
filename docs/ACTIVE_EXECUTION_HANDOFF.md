@@ -2377,3 +2377,8 @@ Added `DVAActOnly/Section1DomesticRelationshipResidenceLink.lean` and integrated
 ## Current continuation — DVA section 1 residence → s 4A(1), (5)–(6)
 
 Added `DVAActOnly/Section4AResidenceDefinitionLink.lean` and integrated it into the Act-only core. It binds the DVA complainant/respondent and one qualifying joint residence, then preserves the conjunctive s 4A(6) reasonable-grounds tests based on sworn/affirmed information and additional evidence. Notice issuance remains discretionary. This is a bounded A5 consumer link, not full s 4A lifecycle formalisation. Module `c3e70f071351d0901cbdc2aefe34e31d52279cf6`; core integration `e7200c392a70f6792e27c4b82d6535a619ec1b04`; exact-head full CI [52402835079](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52402835079) passed all gates, including executable model inventory. **Accepted.** Source: `source/dva-section1-residence-act-only-section4a-consumer-link-2026-12-29.md`.
+
+
+## A5 sexual-abuse continuation — 29 December 2026
+
+Added positive and negative s 5(2) regressions for the section 1 sexual-abuse form. The positive route passes through the typed predicate, umbrella form/complainant binding and respondent link into the interim-order prima-facie evidence gateway; the negative route rejects complainant identity substitution. The DVA's express independence from external sexual-offence classification is unchanged. Source: `source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md`. Code head `7a87b41c451bd46ed56dafbe9c879ed34a9b77f6`; exact-head full CI [52413037723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413037723) queued, not yet accepted.
