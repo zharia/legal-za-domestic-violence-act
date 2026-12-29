@@ -41,3 +41,8 @@ The first exact-head run [52429853214](https://github.com/zharia/legal-za-domest
 
 
 A subsequent exact-head run [52430184798](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430184798) passed the full Lean build but failed executable inventory on the second theorem's conjunction projection: the proof returned the complainant-identity equality where the applicant-recipient equality was required. Corrected the projection in `9224f32942f6d909c8437867589558ce32a0e764`. Exact-head CI for this corrected code is queued; acceptance remains pending.
+
+
+## Acceptance
+
+Exact-head full CI [52430415731](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430415731) passed at code head `9224f32942f6d909c8437867589558ce32a0e764`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
