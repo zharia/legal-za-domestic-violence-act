@@ -5416,5 +5416,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 - [x] Synchronize the 355 previously Unassessed locator entries from their mapped nested-register B1 source/hierarchy dispositions; zero locator rows remain labelled Unassessed.
 - [ ] Verify all 720 candidate mappings and proposed IDs against permitted enacted/Gazette text; record exact source instrument, printed folio/page/paragraph, amendment operation and effective interval only where established.
 - [ ] Accept/freeze the canonical ID scheme and document controlled migration rules for future source-path corrections.
-- [ ] Reconcile the 676-row B1–B2 processing counter against its generator/input snapshot; distinguish it from the 458 distinct IDs attached to ActRule entries.
+- [x] Reproduce the 676-row B1–B2 processing counter at category level: 35 component headings + 589 labelled candidates + 52 definition-parent candidates = 676.
+- [ ] Reconcile the join's row-level generator/input manifest to verify exact membership/exclusions; distinguish the 676 processed subset from the 458 distinct IDs attached to ActRule entries and the 693 nested-register nodes.
 - [ ] Complete Stage 1 source/version/model/test acceptance review before proceeding to Stage 2.
