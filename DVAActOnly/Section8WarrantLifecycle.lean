@@ -220,6 +220,32 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
 
 
 
+
+example : ¬ DVASection8WarrantAuthorisationCompliant
+    { s8WarrantAuthorisation with
+      warrantIssueAuthorisationOrderMade := False } := by
+  simp [DVASection8WarrantAuthorisationCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
+    s8WarrantAuthorisation,s8CourtFacts]
+
+example : ¬ DVASection8WarrantAuthorisationCompliant
+    { s8WarrantAuthorisation with
+      warrantExecutionSuspensionOrderMade := False } := by
+  simp [DVASection8WarrantAuthorisationCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
+    s8WarrantAuthorisation,s8CourtFacts]
+
+example : DVASection8WarrantAuthorisationCompliant
+    { s8WarrantAuthorisation with
+      section7TermsComplied := False
+      warrantExecutionSuspended := False } := by
+  simp [DVASection8WarrantAuthorisationCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
+    s8WarrantAuthorisation,s8CourtFacts]
+
 example : DVASection8WarrantStatusCompliant
     { protectionOrderIdentity := 10
       warrantIdentity := 20
