@@ -11794,3 +11794,8 @@ The provider-register predicate now requires completeness, not merely validity o
 ## 29 December 2026 — section 5B(8) register completeness proof repair
 
 The initial register-completeness implementation exposed three executable-inventory defects: the positive fixture needed an explicit proof of the universal inclusion obligation; an existing empty-register fixture needed the newly required eligibility predicate; and the core projection used a mistaken conjunction index. These are corrected in `04eb65b40ecaafb72c076ecd8a60af3b9ad5eed4`. Exact-head full CI [52594322103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52594322103) is running. Do not accept until the exact corrective head passes the complete inventory. The source note is `source/dva-section5b8-provider-register-completeness-2026-12-29.md`.
+
+
+## 29 December 2026 — section 5B(8) provider-register completeness ACCEPTED
+
+Corrective code head `881ca553ca16a0a7fe4ee9541a456629d22ef5ea` passed exact-head full CI [52594565024](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52594565024), including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The model now requires every provider satisfying the DVA-defined ability predicate to be represented in the s 5B(8) register, while every listed entry must qualify and match the eligibility predicate. The Act's ability criterion remains explicit and does not import an external test. The earlier failed proof attempts and repairs are retained in the execution history. Source: `source/dva-section5b8-provider-register-completeness-2026-12-29.md`. Full s 5B semantic/source-version closure and Stage 1 remain open.
