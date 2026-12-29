@@ -4998,3 +4998,24 @@ Source: `source/dva-section1-unauthorised-entry-operative-consumer-2026-12-29.md
 - [x] Preserve distinction between s 7(1)(a) direct prohibition and s 7(1)(b) helper route.
 
 Source: `source/dva-section1-sexual-harassment-operative-consumer-2026-12-29.md`.
+
+
+## A5 — coercive behaviour operative consumer (29 December 2026)
+
+- [x] Preserve both compulsion/force alternatives and corresponding lawful-right conditions.
+- [x] Exercise the second alternative through s 5(2); the first was already exercised.
+- [x] Preserve absence of actor field and leave respondent attribution to the DVA evidence-link layer.
+- [x] Correct the earlier source-note overstatement about actor identity.
+- [ ] Confirm exact-head full CI (run 52414736266).
+
+Source: `source/dva-section1-coercive-behaviour-operative-consumer-2026-12-29.md`.
+
+
+## A5 — controlling behaviour operative consumer (29 December 2026)
+
+- [x] Preserve dependence OR subservience as the opening gateway.
+- [x] Keep four illustrations non-exhaustive and non-mandatory.
+- [x] Exercise subservience through s 5(2) without an illustration; dependence was already covered.
+- [ ] Confirm exact-head full CI (run 52414736266).
+
+Source: `source/dva-section1-controlling-behaviour-operative-consumer-2026-12-29.md`.
