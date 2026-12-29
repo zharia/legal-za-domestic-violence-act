@@ -63,7 +63,7 @@ The active s 9(3) regression suite now positively exercises all three forfeiture
 
 ## Section 9(4)(a) clerk notification duty regressions — 30 December 2026
 
-The active model now has separate negative regressions for omission of notice to the relevant station commander, notice to the National Commissioner, the as-soon-as-reasonably-possible timing requirement, and the prescribed-manner requirement. It rejects a purported final-order notice not bound to a section 6 order and positively confirms that no notice duty is triggered before a final section 6 order exists. Prescribed manner remains an opaque DVA cross-reference; no regulation or prescribed form content is imported. Exact-head full CI [52628831323](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52628831323) is queued; do not accept until all gates pass.
+The active model now has separate negative regressions for omission of notice to the relevant station commander, notice to the National Commissioner, the as-soon-as-reasonably-possible timing requirement, and the prescribed-manner requirement. It rejects a purported final-order notice not bound to a section 6 order and positively confirms that no notice duty is triggered before a final section 6 order exists. Prescribed manner remains an opaque DVA cross-reference; no regulation or prescribed form content is imported. Exact-head full CI [52628831323](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52628831323) passed all gates, including executable inventory. This accepts the bounded s 9(4)(a) notification regression tranche only; AR-061 remains open.
 
 
 ## Section 9(3) court authority and same-court identity correction — 30 December 2026
