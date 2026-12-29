@@ -2618,3 +2618,10 @@ Run [52430415731](https://github.com/zharia/legal-za-domestic-violence-act/actio
 Current refinement: commit `7f0d9cf04220413c68688e93ed6625182771618f` binds the s 4(7)(b) submission affidavit list to the captured affidavit inventory and rejects omission. Exact-head CI pending.
 
 Next source-first target: jurisdiction-party identity, then preserve and audit the separate s 4(4) child route and s 4(5) court-consideration boundary.
+
+
+## Current continuation — section 4 / s 12 jurisdiction-party identity
+
+The audit found that s 4's prior s 12 join checked jurisdiction, date and destination court but not which party's territorial connection supported jurisdiction. Added `DVASection4JurisdictionBasisPersonMatches`; the direct route now has an identity-bound jurisdiction wrapper, and the s 4(3) representative lodgement route carries a selected basis and connecting-person identity. Complainant connections bind to the same DVA complainant, respondent connections to the same primary respondent; cause-of-action location remains independent. Source: `source/dva-section4-s12-jurisdiction-party-identity-link-2026-12-29.md`. Exact-head CI pending.
+
+Next: complete all party-basis regressions, verify the new representative capture/submission path and then continue s 4(4)/s 4(5) boundary review.
