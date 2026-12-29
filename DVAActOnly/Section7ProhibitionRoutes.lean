@@ -679,4 +679,103 @@ example : ¬ DVASection7_1BProhibitionPermitted
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,
     s7_1SexualHarassmentEvidence]
 
+
+example : DVASection7_1AProhibitionPermitted
+    { context := s7_1ProhibitionContext
+      actEvidence := s7_1SexualHarassmentEvidence
+      conductMode := .attempting
+      prohibitionImposed := True } := by
+  simp [DVASection7_1AProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s7_1ComplainantEvidence,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,
+    s7_1SexualHarassmentEvidence]
+
+example : ¬ DVASection7_1AProhibitionPermitted
+    { context := { s7_1ProhibitionContext with complainantIdentity := 99 }
+      actEvidence := s7_1SexualHarassmentEvidence
+      conductMode := .attempting
+      prohibitionImposed := True } := by
+  simp [DVASection7_1AProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s7_1ComplainantEvidence,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1SexualHarassmentQualifies,
+    DVASection1SexualHarassmentActorTargetLinked,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,
+    s7_1SexualHarassmentEvidence]
+
+example : ¬ DVASection7_1BProhibitionPermitted
+    { context := s7_1ProhibitionContext
+      actEvidence := s7_1PhysicalViolenceEvidence
+      helperIdentity := 4
+      respondentEnlistedHelper := False
+      helperIntendedToCommitAct := True
+      prohibitionImposed := True } := by
+  simp [DVASection7_1BProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    s7_1ComplainantEvidence,s7_1PhysicalViolenceEvidence,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
+
+example : ¬ DVASection7_1BProhibitionPermitted
+    { context := s7_1ProhibitionContext
+      actEvidence := s7_1PhysicalViolenceEvidence
+      helperIdentity := 4
+      respondentEnlistedHelper := True
+      helperIntendedToCommitAct := False
+      prohibitionImposed := True } := by
+  simp [DVASection7_1BProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    s7_1ComplainantEvidence,s7_1PhysicalViolenceEvidence,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
+
 end DomesticViolenceAct
