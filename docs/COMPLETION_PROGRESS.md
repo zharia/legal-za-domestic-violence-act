@@ -11974,7 +11974,7 @@ Added a positive status regression confirming that when the protection order is 
 
 ### Section 8(4)(c)–(d) notice/duplicate-forwarding regressions — 29 December 2026
 
-Added negative tests rejecting the insufficient-grounds branch where no notice is issued, and rejecting a notice route where the duplicate original is not immediately forwarded to the clerk. Code commit `19d622611d478d984c5092e024385c7eceb651ae`; exact-head full CI [52621538096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52621538096) is queued. This supplements existing positive/negative notice content, respondent identity, signed certificate, duplicate-original prima facie effect and member/clerk identity coverage. AR-057 and the whole-Act audit remain open.
+Added negative tests rejecting the insufficient-grounds branch where no notice is issued, and rejecting a notice route where the duplicate original is not immediately forwarded to the clerk. Code commit `19d622611d478d984c5092e024385c7eceb651ae`; exact-head full CI [52621538096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52621538096) passed all gates, including executable model inventory. The bounded notice/duplicate-forwarding regression tranche is accepted. This supplements existing positive/negative notice content, respondent identity, signed certificate, duplicate-original prima facie effect and member/clerk identity coverage. AR-057 and the whole-Act audit remain open.
 
 
 ### Section 8(5) four-factor negative regression suite — 29 December 2026
