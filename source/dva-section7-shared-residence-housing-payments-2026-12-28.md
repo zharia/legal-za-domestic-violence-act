@@ -69,3 +69,12 @@ The first integrated run [52289891408](https://github.com/zharia/legal-za-domest
 
 - Original Act 116 of 1998, GG 19537, printed folio 12: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Act 14 of 2021, s 13(a), GG 45824, printed folios 44–48: https://www.justice.gov.za/legislation/acts/2021-014.pdf
+
+
+## Same-respondent evidence binding and two-party finance regressions — 29 December 2026
+
+A focused B2 review found that the s 7(1)(c) shared-residence facts named the respondent but did not require the respondent identity carried by direct complainant evidence to match it. Added `DVASection7_1_CComplainantRespondentIdentityLinked`: direct evidence must name the same respondent; the child-in-care extension remains without an invented respondent field. The requirement is included in `DVASection7_1_CSharedResidenceProhibitionPermitted`, exposed by `dva_s7_1_c_shared_residence_prohibition_requires_DVA_court_and_best_interests`, and carried through the active core theorem. A negative regression substitutes the respondent identity in direct complainant evidence. The section 1 residence-definition consumer regressions were updated to unfold and preserve the same link.
+
+The s 7(3) predicate already required regard to both parties' financial needs/resources; the existing negative regression isolated only the respondent side. Added a separate negative regression for failure to regard the complainant's financial needs/resources. This is test-coverage completion for an existing conjunct, not a change to the statutory rule.
+
+Code commits: `d009c6f0d6b4af21d541752b42a0518f2d751663`, `07d9b12affb89aef77af10598d77be345676dbe6`, `1e4c6ac13781a6ea31a19af950eb60b041ef4c5d`, `c871a49401d189f894ce812c7c60cb072a26794d`. Exact-head full CI [52614025299](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52614025299) is running; do not accept this increment until all gates, including executable model inventory, pass.
