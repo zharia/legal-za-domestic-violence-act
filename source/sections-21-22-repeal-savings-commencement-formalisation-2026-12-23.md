@@ -77,3 +77,10 @@ The active s 21 model enumerates exactly the five repealed predecessor-Act provi
 The active s 22 model records the exact short title and requires both a date fixed by the President by proclamation and publication in the Gazette. The date remains an input; its historical evidence is separately recorded in `DVAActOnly.AmendmentChronology`.
 
 Exact-head full CI [52488202835](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52488202835) passed at code head `9f435adbd915e12d35c129a820ccbc71760aeac0`, including the full Lean build and executable model inventory. The active s 21–22 code increment is verified; independent legal review and global source/version acceptance remain open.
+
+
+## Section 22 date-evidence correction — 29 December 2026
+
+The active DVA-only model has been tightened. `DVASection22CommencementFacts.fixedCommencementDate` is now `Option Nat`, and `DVASection22CommencementSatisfied` requires that a date be present as well as the statutory presidential-fixing and Gazette-publication conditions. `DVASection22CommencementDate` returns `none` unless both statutory gateway facts are true; the model does not return an unqualified date from an invalid commencement record. Positive parameterised and negative missing-date regressions are included.
+
+No actual proclamation date is supplied or sourced. The earlier statement that historical proclamation evidence was separately recorded in `DVAActOnly.AmendmentChronology` was inaccurate: that module records only commencement rules and dates stated in permitted Acts, and it records no date for s 22. The section 22 date therefore remains unresolved under the binding source boundary. Exact-head full CI is pending.
