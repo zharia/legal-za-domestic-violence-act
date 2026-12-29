@@ -53,7 +53,7 @@ The current crosswalk records 720 unique canonical IDs for 720 source units, zer
 
 ## Output-attachment metric correction — 29 December 2026
 
-The s 4(6) nested node `DVA:s-4:L794:6` is now attached to AR-017. Current output metrics: 693 nested nodes; 483 attached; 210 unattached; 19 multiply attached; zero unknown. The 720-row canonical locator mapping and 676-row historical input membership are unchanged. Exact-head full CI [52571015881](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52571015881) passed at `ae9ec0b1142c8998bfa9de7ad83f075e199a28cb`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+The s 4(6) nested node `DVA:s-4:L794:6` is now attached to AR-017. Historical s 4(6) checkpoint metrics: 693 nested nodes; 483 attached; 210 unattached; 22 multiply attached; zero unknown. The 720-row canonical locator mapping and 676-row historical input membership are unchanged. Exact-head full CI [52571015881](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52571015881) passed at `ae9ec0b1142c8998bfa9de7ad83f075e199a28cb`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 
 ## Output attachment metric update — 29 December 2026

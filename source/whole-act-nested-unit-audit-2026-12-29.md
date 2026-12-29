@@ -94,7 +94,7 @@ The locator ledger's original 589-candidate extraction was line-based and did no
 
 Accordingly, **no exhaustive legal-unit acceptance is claimed**. Every candidate path must still be verified against the permitted enacted text and amendment instructions, with the exact primary Gazette locator recorded.
 
-The row-level output attachment manifest at `source/b1-b2-row-level-attachment-manifest-2026-12-29.md` has been regenerated against the complete canonical crosswalk. It lists all 693 current nested-register IDs, all canonical IDs and every attached AR ID; it reproduces 483 attached IDs across 93 AR rows, 19 multiply attached IDs and 232 unattached rows, with zero unknown attachment IDs. The separate 676-row input manifest reconstructs the historical generator/input membership. Together these close the B1–B2 input/output inventory provenance subtask; semantic coverage and proof/test acceptance remain open.
+The row-level output attachment manifest at `source/b1-b2-row-level-attachment-manifest-2026-12-29.md` has been regenerated against the complete canonical crosswalk. It lists all 693 current nested-register IDs, all canonical IDs and every attached AR ID; it reproduces 483 attached IDs across 93 AR rows, 22 multiply attached IDs and 210 unattached rows, with zero unknown attachment IDs. The separate 676-row input manifest reconstructs the historical generator/input membership. Together these close the B1–B2 input/output inventory provenance subtask; semantic coverage and proof/test acceptance remain open.
 
 ## 4. Disposition rules applied
 
