@@ -2396,6 +2396,16 @@ theorem act_only_core_s6_final_order_uses_contextual_protection_order_definition
   dva_s6_protection_order_definition_binds_same_final_order f h
 
 
+/-- The unnumbered s 17(1) consequence connector joins the selected
+offence route to conviction; its penalty remains selected by the same
+paragraph, text version and conviction history. -/
+theorem act_only_core_s17_1_unnumbered_offence_consequence_connector
+    (f : DVASection17Subsection1LiabilityFacts)
+    (h : DVASection17Subsection1LiabilityApplies f) :
+    DVASection17Subsection1OffenceCommitted f.textVersion f.offenceFacts ∧
+      f.convictionEstablished :=
+  dva_s17_1_unnumbered_connector_requires_offence_and_conviction f h
+
 /-- DVA s 20 gives operative effect to each Schedule row only to the
 extent stated in that row's third-column amendment instruction. The
 external target enactments remain opaque; this projection certifies the
