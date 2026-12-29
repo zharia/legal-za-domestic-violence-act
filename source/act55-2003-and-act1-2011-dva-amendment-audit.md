@@ -1,3 +1,5 @@
+> **Binding scope correction — 29 December 2026:** This is a DVA text/source collation record. Any commencement date or interval below that depends on a proclamation or other non-amending instrument is superseded and must be treated as unresolved under `docs/DVA_SCOPE_MANDATE.md`. The permitted Act/amending-Act text operation remains in scope; external instruments and dates are not used. See `source/dva-provision-version-interval-register.md` for the controlling text-version treatment.
+
 # Pre-2021 amendments to DVA sections 5 and 18 — primary-source audit
 
 **Review date:** 20 December 2026  
