@@ -54,3 +54,10 @@ The correction adds same-party projection theorems and updates positive close-ro
 **Code commits:** Model.lean `e548ce92c2206dbc980ade9b39cb89062cbc8afa`; Definitions.lean `b8463e6741d55af1c71d6b7ea3bc7d4aeb734b0e`; Verification.lean / exact code head `1aaf9401f9552405f61864eeb10ac6abccd18017`.
 
 **Verification:** exact-head full CI [52156748150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52156748150) is in progress. The prior global run for s 1(2)(a)–(b) passed the full Lean build but failed executable inventory in two separate Regulation 35 Legal Aid fixtures; that unrelated issue remains recorded and is not silently treated as accepted verification.
+
+
+## Act-only full consumer reconciliation — 29 December 2026
+
+The active DVA-only implementation was searched by exact symbol and the enacted DVA transcription was searched for each literal “related person” occurrence. The complete current consumer map is recorded in `source/dva-section1-related-person-act-only-consumer-audit-2026-12-29.md`: s 1 harassment, related person abuse and sexual harassment; ss 7(5)(a)–(c), 8(5)(a), (d), 9(1)(a)–(b), and 18(1)(b)(i)–(ii). The source-text search found no additional operative related-person use in ss 3, 11 or 17. All listed DVA-only consumer links bind evidence to the same complainant and target/subject identity. Where the Act specifies separate risk/prior-harm or threat/best-interests subjects, the model does not force them to be one person. The sexual-harassment content route identifies the related person while retaining the complainant as the harassment target.
+
+Exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed at code head `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`. This closes the identified related-person consumer inventory for the current DVA text; it does not close A5 source/version reconciliation, U-083 or independent review.
