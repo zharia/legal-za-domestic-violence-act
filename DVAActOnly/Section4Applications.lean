@@ -733,6 +733,31 @@ theorem dva_s4_2_complainant_information_recipient_uses_DVA_definition
       hActual.symm.trans hEvidence
     cases this
 
+theorem dva_s4_2_recipient_link_binds_primary_respondent_relationship
+    (f : DVASection4ClerkInformationComplainantLinkFacts)
+    (h : DVASection4ClerkInformationComplainantLinked f)
+    (evidence : DVASection1ComplainantEvidence)
+    (hRecipient :
+      f.recipientEvidence = .complainant evidence ∨
+        f.recipientEvidence = .subsection3Applicant evidence) :
+    DVASection1ComplainantPrimaryPersonIdentity evidence =
+      f.informationFacts.respondentRelationshipComplainantIdentity := by
+  rcases h.2 with hComplainant | hApplicant
+  · obtain ⟨actualEvidence,_,_,_,_,hPrimary⟩ := hComplainant
+    have hSame : actualEvidence = evidence := by
+      rcases hRecipient with hDirect | hApplicantRoute
+      · injection (hDirect.symm.trans hComplainant.1)
+      · cases (hApplicantRoute.symm.trans hComplainant.1)
+    subst evidence
+    exact hPrimary
+  · obtain ⟨actualEvidence,_,_,_,hPerson,hPrimary⟩ := hApplicant
+    have hSame : actualEvidence = evidence := by
+      rcases hRecipient with hDirect | hApplicantRoute
+      · cases (hDirect.symm.trans hApplicant.1)
+      · injection (hApplicantRoute.symm.trans hApplicant.1)
+    subst evidence
+    exact hPrimary
+
 theorem dva_s4_2_subsection3_applicant_branch_does_not_impose_complainant_status
     (f : DVASection4ClerkInformationComplainantLinkFacts)
     (h : DVASection4ClerkInformationComplainantLinked f)
