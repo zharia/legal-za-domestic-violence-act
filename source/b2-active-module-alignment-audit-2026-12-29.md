@@ -127,3 +127,8 @@
 ## Acceptance rule
 
 A row is not B2-accepted merely because a candidate module exists or compiles. Acceptance requires (a) an exact active declaration reference, (b) source-unit/canonical-ID linkage, (c) comparison of every actor, trigger, threshold, exception, discretion, deadline and consequence against the enacted DVA text, (d) proof and regression evidence for mechanisable implications, and (e) reverse traceability from the active predicate to its source/version record. Rows without a faithful active model remain open and must be implemented or explicitly classified as non-mechanisable with a reason.
+
+
+## Section 2A/2B recipient qualification correction — 29 December 2026
+
+The legacy A5 recipient bridges are not accepted as active DVA-only formalisation. The new `DVAActOnly/Section2BRecipientDefinitionLink.lean` is now imported by the active core and provides DVA-only recipient qualification links for s 2A(2)(a)(ii), s 2B(1) and s 2B(2)(c). It preserves the s 2B(1) SAPS-institution route without inventing a member requirement, and keeps the initial recipient distinct from the prescribed-submission recipient. Exact-head CI is pending; see `source/dva-section2a-2b-recipient-definition-links-2026-12-29.md`.
