@@ -374,6 +374,13 @@ theorem act_only_core_s15_mandatory_cost_order_requires_all_enumerated_categorie
   dva_s15_2_mandatory_costs_requires_final_protection_order_trigger
     f h hCurrent hFinal
 
+theorem act_only_core_s7_prohibition_context_binds_direct_complainant_respondent
+    (f : DVASection7_1ProhibitionContextFacts)
+    (h : DVASection7_1ProhibitionContextQualifies f) :
+    DVASection7_1ComplainantRespondentIdentityLinked
+      f.complainantEvidence f.respondentIdentity :=
+  dva_s7_1_context_binds_direct_complainant_respondent f h
+
 theorem act_only_core_s7_1_ga_electronic_disclosure_requires_typed_communication
     (f : DVASection7GAProtectionOrderTermFacts)
     (h : DVASection7GAProtectionOrderTermQualifies f) :
