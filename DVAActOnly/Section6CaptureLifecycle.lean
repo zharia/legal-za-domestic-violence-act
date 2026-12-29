@@ -131,6 +131,12 @@ private def s6FinalOrderCaptureLifecycleFixture :
     DVASection6FinalOrderCaptureLifecycleFacts :=
   { serviceFacts := {
       finalProtectionOrderIssued := True
+      protectionOrderDefinitionLinkFacts := {
+        protectionOrderIdentity := 1000
+        definitionFacts := {
+          orderIdentity := 1000
+          issueSource := .section6Final
+          termUsedInSection6 := True } }
       serviceActor := .peaceOfficerIdentifiedByCourt
       serviceActorIdentity := 80
       serviceActorClerkFacts := none
@@ -188,6 +194,8 @@ example : DVASection6FinalOrderCaptureLifecycleCompliant
   simp [DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
     DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection1IntegratedElectronicRepositoryQualifies,
@@ -204,6 +212,8 @@ example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
   simp [DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
     DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection1IntegratedElectronicRepositoryQualifies,
@@ -220,6 +230,8 @@ example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
   simp [DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
     DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection1IntegratedElectronicRepositoryQualifies,
@@ -236,6 +248,8 @@ example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
   simp [DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
     DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection1IntegratedElectronicRepositoryQualifies,
@@ -321,6 +335,8 @@ example : DVASection6FinalOrderEffectLifecycleCompliant
     DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
     DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection6FinalOrderEffectQualifies,
@@ -338,6 +354,8 @@ example : ¬ DVASection6FinalOrderEffectLifecycleCompliant
     DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
     DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection6FinalOrderEffectQualifies,
@@ -359,6 +377,8 @@ example : DVASection6FinalOrderEffectLifecycleCompliant
     DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
     DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection6FinalOrderEffectQualifies,
@@ -380,6 +400,8 @@ example : ¬ DVASection6FinalOrderEffectLifecycleCompliant
     DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
     DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
     DVASection6PoliceForwardingDutySatisfied,
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection6FinalOrderEffectQualifies,
