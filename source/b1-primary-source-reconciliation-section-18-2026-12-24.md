@@ -4,20 +4,20 @@
 **Gate:** A1 source authority / B1 nested source-unit hierarchy  
 **Provision:** Domestic Violence Act 116 of 1998, section 18, *Application of Act by prosecuting authority and members of South African Police Service*  
 **Original source:** GG 19537, 2 December 1998  
-**Earlier amendment:** Independent Police Investigative Directorate Act 1 of 2011, Schedule 1 item 1, GG 34298, printed pp. 34 and 36; effective 1 April 2012 under Proclamation R.3, GG 35018  
-**Later amendment:** Domestic Violence Amendment Act 14 of 2021, s 23(a)–(b), GG 45824, printed pp. 56–58; effective 14 April 2023 under Proclamation R.117, GG 48419  
+**Earlier amendment:** Independent Police Investigative Directorate Act 1 of 2011, Schedule 1 item 1, GG 34298, printed pp. 34 and 36; Act 1 s 37 requires proclamation commencement, and the date is not established by permitted text.  
+**Later amendment:** Domestic Violence Amendment Act 14 of 2021, s 23(a)–(b), GG 45824, printed pp. 56–58; Act 14 s 28(1) requires proclamation commencement, and the date is not established by permitted text.  
 **Existing collation:** `section-18-exact-gazette-collation.md`  
 **Status:** B1 hierarchy and bounded amendment-operation reconciliation complete for the labelled units and two separately recorded unnumbered operative clauses. A1 retained-text currency and independent legal review remain open.
 
 ## 1. Governing source and version boundary
 
 Section 18 has a multi-instrument history:
-- Act 1 of 2011 Schedule 1 item 1 substituted s 18(4), including paragraphs (a) and (b), and s 18(5)(c) and (d), effective 1 April 2012.
-- Act 14/2021 s 23(a) substituted s 18(1) and (2); s 23(b) substituted only s 18(4)(a), effective 14 April 2023.
+- Act 1 of 2011 Schedule 1 item 1 substituted s 18(4), including paragraphs (a) and (b), and s 18(5)(c) and (d), with effective date not established by permitted text.
+- Act 14/2021 s 23(a) substituted s 18(1) and (2); s 23(b) substituted only s 18(4)(a), with effective date not established by permitted text.
 - Section 18(3), s 18(4)(b), and s 18(5) remain outside the 2021 operation; the earlier 2011 operations continue to govern the specified parts.
 
 The current section must therefore not be represented as a single 2021 re-enactment. The operative history is component-specific:
-- s 18(1), (2) and (4)(a): current Act 14/2021 text from 14 April 2023;
+- s 18(1), (2) and (4)(a): current Act 14/2021 text version; effective interval not established by permitted text;
 - s 18(4)(b), s 18(5)(c) and (d): Act 1/2011 text from 1 April 2012;
 - s 18(3), s 18(5)(a) and (b): original text, retained within the bounded amendment corpus.
 
@@ -91,6 +91,6 @@ These are candidate semantic consumers. The current `Section18DecisionPermitted`
 - Original Act 116 of 1998, GG 19537, s 18.
 - Independent Police Investigative Directorate Act 1 of 2011, Schedule 1 item 1, GG 34298, printed pp. 34 and 36: https://www.gov.za/sites/default/files/gcis_document/201409/a12011.pdf
 - Domestic Violence Amendment Act 14 of 2021, s 23, GG 45824, printed pp. 56–58: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.3, GG 35018, 10 February 2012.
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023.
+
+
 - Existing exact source collation: `section-18-exact-gazette-collation.md`.
