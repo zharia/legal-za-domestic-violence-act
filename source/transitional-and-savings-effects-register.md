@@ -1,3 +1,5 @@
+> **Binding scope correction — 29 December 2026:** Only express transitional/savings propositions in Act 116 and the provisions of amending Acts that alter Act 116 are in scope. Proclamations, external statutes, regulations and operational records mentioned below are excluded and cannot establish DVA commencement or substantive effects. Any date dependent on an excluded proclamation is unresolved. This register is historical where it discusses external material; the controlling permitted-text version record is `source/dva-provision-version-interval-register.md`.
+
 # DVA transitional and savings effects register
 
 **Review date:** 20 December 2026  
@@ -61,4 +63,4 @@ A1 remains open under the separate acceptance standard in `source/a1-master-coll
 - Proclamation R.117 of 2023, GG 48419, 14 Apr 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 - Act 15 of 2023, GG 50430, 3 Apr 2024, s 19: https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf
 
-**Verification boundary:** classifies the identified express DVA saving and principal amendment-related transition clauses located in the bounded source set. It does not claim exhaustive jurisprudential research into retroactivity, pending proceedings or external statutes. Independent South African legal review remains outstanding.
+**Verification boundary:** only express DVA savings/transitional provisions in Act 116 and permitted amending-Act provisions are part of the completion path. No external statute or proclamation is used to determine legal effect or commencement. Any proposition requiring external law remains opaque or unresolved. Independent South African legal review remains outstanding.
