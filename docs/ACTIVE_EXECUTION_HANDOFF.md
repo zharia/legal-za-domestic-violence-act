@@ -2822,3 +2822,10 @@ Commits: `695e8008878058a69b4026becf0f380c77c94874` and `427a4032cb395afbe86a8f1
 ## Continuation — 29 December 2026: s 5B(1)(b)(v) composition ACCEPTED
 
 The composition of typed host/disclosure evidence with the actual s 5B(1)(b)(v) particulars record is accepted. It requires the same direction gateway and exact ordered equality of clue lists. General negative theorems reject either a gateway mismatch or detached clue sequence. Exact-head CI [52597343752](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52597343752) passed the import-boundary, whitespace, proof-hole, Lake, full-build and executable-inventory gates. Code head `6f3572683e33646b0eff5abf7ee91e8fa1ae662e`. Next: continue Stage 1 source/version/semantic audit of the remaining s 5B units, then s 5C in the established order; preserve reverse traceability and independent review as open gates. No branches or pull requests.
+
+
+## Continuation — 29 December 2026: s 5B(7) same-information notification ACCEPTED
+
+The notification model now composes the information furnished to court, information provided to the respondent, and information carried by the electronic communication through three equal correlation identities. It retains the 48-hour deadline, qualifying DVA electronic communication, respondent recipient, same provider, reference number and issuing court address. General negative theorems reject either detached information or a channel carrying different information. s 17(3) fixture and core projections are updated.
+
+Accepted code head 96c6cc3da80c7d1164e7981f522876bd666a47c2; exact-head full CI [52603597325](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52603597325) passed all gates, including executable inventory. Correction history and limitations are in source/dva-section5b7-respondent-notification-electronic-communication-2026-12-28.md. Next continue the ordered Stage 1 review of remaining s 5B units, then s 5C; do not infer source-version commencement dates or import excluded material. No branches or pull requests.
