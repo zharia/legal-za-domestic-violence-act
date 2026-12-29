@@ -8,10 +8,10 @@
 ## 1. Governing instruments and version sequence
 
 - Domestic Violence Act 116 of 1998, GG 19537, printed pp. 8–10: original s 5.
-- Judicial Matters Second Amendment Act 55 of 2003, s 19, GG 26206, printed p. 16: inserted the former s 5(1A), effective 31 March 2005 under Proclamation R.13.
+- Judicial Matters Second Amendment Act 55 of 2003, s 19, GG 26206, printed p. 16: inserted the former s 5(1A); Act 55 s 34 requires proclamation commencement, and the date is not established by permitted text.
 - Domestic Violence Amendment Act 14 of 2021, s 9, GG 45824, printed pp. 28–30: substituted s 5 in full, expressly including its prior amendment by Act 55/2003. The former 2003 subsection is therefore displaced, not cumulatively retained. Current s 5(1A) is the 2021 version.
 - Act 14/2021 s 10, GG 45824, printed pp. 32–34: inserted s 5A after s 5.
-- Proclamation R.117/2023, GG 48419: ss 5 and 5A commenced 14 April 2023. The s 6A exception does not defer these provisions.
+- Act 14/2021 s 28(1) makes commencement of ss 5 and 5A proclamation-dependent; no date is established by permitted text and no s 6A exception is inferred.
 
 The existing A1 records `section-5-1a-exact-gazette-collation.md`, `section-5-2021-p28-exact-gazette-collation.md`, `section-5a-5c-gazette-page-image-collation.md` and `sections-5-to-5c-combined-source-status.md` provide the targeted textual and page-image comparison. This tranche reuses that evidence; it does not repeat a full-page character audit.
 
@@ -70,5 +70,5 @@ The repository's current `s 5(7)` and `s 5(8)` capture duties refer to the integ
 - [Domestic Violence Act 116 of 1998, GG 19537](https://www.justice.gov.za/legislation/acts/1998-116.pdf)
 - [Judicial Matters Second Amendment Act 55 of 2003, GG 26206](https://www.justice.gov.za/legislation/acts/2003-055.pdf)
 - [Domestic Violence Amendment Act 14 of 2021, GG 45824](https://www.justice.gov.za/legislation/acts/2021-014.pdf)
-- Proclamation R.13, GG 27406 (commencement of Act 55/2003 s 19).
-- Proclamation R.117/2023, GG 48419 (commencement of Act 14/2021 ss 9–10 on 14 April 2023).
+- Act 55/2003 s 34 (proclamation-required commencement; date not established by permitted text).
+- Act 14/2021 s 28(1) (proclamation-required commencement; date not established by permitted text).
