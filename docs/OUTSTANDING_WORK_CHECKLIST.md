@@ -5368,3 +5368,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [x] A5 intimidation: source-use inventory, electronic paragraph (d) modes and s 4/s 5(2)/s 6 umbrella-consumer composition; CI [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723) and downstream build [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685) passed.
+
+
+- [x] A5 sexual harassment: source-use inventory, typed paragraph (b) electronic-disclosure route, s 5B(6)(a) host/provider/service join, and s 4/s 5(2)/s 6 umbrella consumer composition; CI [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723), [52419802794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52419802794), [52434356685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434356685) passed.
