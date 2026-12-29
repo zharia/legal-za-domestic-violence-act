@@ -190,6 +190,85 @@ example : DVASection1DomesticRelationshipEstablished
       sharedOrFormerlySharedResidence := False } := by
   simp [DVASection1DomesticRelationshipEstablished]
 
+example : DVASection1DomesticRelationshipEstablished
+    { complainantIdentity := 1
+      respondentIdentity := 2
+      route := .cohabitingInNatureOfMarriage
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := True
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := False
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False } := by
+  simp [DVASection1DomesticRelationshipEstablished]
+
+example : ¬ DVASection1DomesticRelationshipEstablished
+    { complainantIdentity := 1
+      respondentIdentity := 2
+      route := .cohabitingInNatureOfMarriage
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := False
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := True } := by
+  simp [DVASection1DomesticRelationshipEstablished]
+
+example : DVASection1DomesticRelationshipEstablished
+    { complainantIdentity := 1
+      respondentIdentity := 2
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := True
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False } := by
+  simp [DVASection1DomesticRelationshipEstablished]
+
+example : ¬ DVASection1DomesticRelationshipEstablished
+    { complainantIdentity := 1
+      respondentIdentity := 2
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := False
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False } := by
+  simp [DVASection1DomesticRelationshipEstablished]
+
+example : DVASection1DomesticRelationshipEstablished
+    { complainantIdentity := 1
+      respondentIdentity := 2
+      route := .engagedDatingCustomaryOrActualOrPerceivedIntimate
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := False
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := True
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False } := by
+  simp [DVASection1DomesticRelationshipEstablished]
+
+example : ¬ DVASection1DomesticRelationshipEstablished
+    { complainantIdentity := 1
+      respondentIdentity := 2
+      route := .engagedDatingCustomaryOrActualOrPerceivedIntimate
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := False
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False } := by
+  simp [DVASection1DomesticRelationshipEstablished]
+
+
 example : ¬ DVASection1DomesticRelationshipEstablished
     { complainantIdentity := 1
       respondentIdentity := 2
