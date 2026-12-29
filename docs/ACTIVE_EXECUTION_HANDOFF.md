@@ -2672,3 +2672,8 @@ The source-first audit identified s 5(3)(a), s 6(5)(a) and s 13(1)(a)–(b) as o
 ### A5 service-actor interface correction
 
 The attempted `DomesticViolence.Definitions` import was unavailable in the Act-only Lake workspace (runs [52432348197](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52432348197), [52432379817](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52432379817)). Added DVA-only sheriff and peace-officer qualification facts/predicates to `DVAActOnly/Definitions.lean` and rewired s 5/6 and s 13 service actor routes. External appointment/peace-officer law remains opaque. Corrected code head `dc8d221fa5d14fa05537e2425b3fb6acb621b87a`; exact-head CI pending.
+
+
+### A5 service actor identity regressions
+
+Sheriff and peace-officer qualification evidence is now required to identify the actual service actor; ss 5/s 6 also require court identification of the peace officer. Negative regressions reject qualified-but-different actors and missing court identification. Test commits `24b2edb635dcdb643e1fa0a819c80e16ed5b0cc1` and `c4c8bd366147b75dd0490e0e73e1f14fe02ab42e`; exact-head CI pending.
