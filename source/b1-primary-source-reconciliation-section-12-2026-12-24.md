@@ -14,9 +14,9 @@
 Original s 12 appears at printed p. 16 of GG 19537. Act 14/2021 s 18 substitutes s 12(1) and (2) only; subsection (3) is retained. Act 14/2021 s 28(1) makes commencement of substituted subsections proclamation-dependent; the date is not established by permitted text.
 
 The operative intervals are:
-- original s 12(1) and (2): principal-Act commencement, 15 December 1999, through 13 April 2023;
+- original s 12(1) and (2): original text version, superseded by Act 14/2021 s 18; effective boundaries are not established by permitted text.
 - substituted s 12(1) and (2): effective interval not established by permitted text; and
-- s 12(3): retained original text from 15 December 1999 onward within the bounded five-Act amendment corpus.
+- s 12(3): retained original text within the bounded five-Act amendment corpus; its effective commencement date is not established by permitted text.
 
 The exact amendment collation establishes the complete substituted wording and the precise amendment boundary. The retained-text collation establishes the original s 12(3) sentence and confirms that Act 14/2021 s 18 did not replace it. This note reuses those existing source checks; no blanket character-level comparison or fresh image inspection is claimed.
 
@@ -64,7 +64,7 @@ These declarations represent candidate consumers. Their existence and prior CI d
 ## 5. Acceptance and remaining boundary
 
 - [x] Confirm Act 14/2021 s 18 substitutes s 12(1) and (2) only.
-- [x] Preserve original/substituted intervals and the retained s 12(3).
+- [x] Preserve original/substituted text sequence and the retained s 12(3), without assigning unsupported effective dates.
 - [x] Reconcile the three alternative territorial connections and the parent-child hierarchy.
 - [x] Record the unnumbered jurisdictional conclusion as a distinct source unit.
 - [x] Distinguish the no-minimum-period rule from the cause-of-action basis and from nationwide enforceability.
