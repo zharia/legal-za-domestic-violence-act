@@ -5511,3 +5511,8 @@ Exact-head run [52612460910](https://github.com/zharia/legal-za-domestic-violenc
 ### Section 7(4) court qualification — accepted bounded increment
 
 Exact-head full CI [52613079252](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52613079252) passed at code head `d6df3c43fe918b73086f22a052ebc1ad35a86110`. The s 7(4) order model now consumes the DVA section 1 court definition, binds court identity and includes separate negative regressions for identity mismatch and non-qualifying family-court-only facts. Source: `source/dva-section7-4-emergency-monetary-relief-2026-12-28.md`. This bounded refinement is accepted; it does not close AR-051, the remaining s 7 nested-unit review or Stage 1.
+
+
+### Section 7(1)(c)/(3) identity and finance regression increment — pending verification
+
+The s 7(1)(c) shared-residence predicate now binds direct complainant evidence's respondent identity to the respondent named in the prohibition facts; a negative mismatch regression was added, and the child-in-care route remains without an invented respondent identity. The s 7(3) model already required regard to both parties' financial needs/resources; a separate complainant-side negative regression now complements the respondent-side test. The section 1 residence-definition consumer tests and core theorem were updated. Source: `source/dva-section7-shared-residence-housing-payments-2026-12-28.md`. Code commits: `d009c6f0d6b4af21d541752b42a0518f2d751663`, `07d9b12affb89aef77af10598d77be345676dbe6`, `1e4c6ac13781a6ea31a19af950eb60b041ef4c5d`, `c871a49401d189f894ce812c7c60cb072a26794`. Exact-head CI [52614025299](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52614025299) is running; do not accept this increment until it passes.
