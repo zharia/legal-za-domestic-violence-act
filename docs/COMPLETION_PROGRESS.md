@@ -1,6 +1,8 @@
 # Whole-Act aggregate report and controlling execution baseline — 29 December 2026
 
-## Current checkpoint — 29 December 2026
+## Current checkpoint — 30 December 2026
+
+Latest accepted substantive code head `cb055fd1616d553eede1ca988bde13dc0c6700d1` passed exact-head full CI [52636451477](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52636451477). The section 12 jurisdiction catalogue now proves the exact eleven substituted connections and eight original connections, distinguishes the original-only respondent-residence basis, and ties the no-minimum-period rule to statutory version, party and actual paragraph (a)/(b) basis. The section 4 negative study-connection regression now uses the same study basis in the outer selection and nested area-match evidence. This is a bounded AR-068 increment; complete nested-unit semantic/source/version review, court-area evidence, temporal interval qualification, reverse traceability and independent legal review remain open. Stage 1 and the whole Act remain incomplete.
 
 Latest substantive code head `6f88c823f7ea14a55b227b1c7bc1842e5c6207fc` passed exact-head full CI [52590801520](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52590801520). Latest documentation head `34125e3d5827e01b9bd6c4de61f53e6bdfd2892b` passed [52591174844](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52591174844). The s 5B audit has added bounded corrections for the named s 5B(8) office, s 5B(10)(b)/(d), the s 5B(11)(b)/(c) offence sources and the six s 5B(1)(b) particulars categories. Full s 5B semantic/source-version closure and Stage 1 remain open.
 
