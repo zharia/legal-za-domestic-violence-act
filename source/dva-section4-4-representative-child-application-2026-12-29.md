@@ -1,0 +1,25 @@
+# DVA section 4(4) — representative child application identity
+
+**Date:** 29 December 2026  
+**Source:** Domestic Violence Act 116 of 1998, s 4(4), as substituted by Domestic Violence Amendment Act 14 of 2021 s 7, GG 45824, printed pp. 22–24; effective 14 April 2023 under Proclamation R.117 of 2023. Exact enacted wording is recorded in `source/section-4-exact-gazette-collation.md`.
+
+## Source-first finding
+
+Section 4(4) provides two distinct routes: a child may apply personally, or any person may apply on behalf of a child. It is an independent route and must not inherit the s 4(3) applicant's functionary/material-interest restriction or the s 4(3) written-consent requirement. Nor may parental, guardian or other-person consent or assistance be introduced as a precondition.
+
+The previous Act-only model correctly separated the two routes, required the DVA under-18 child definition, and bound the personal-applicant identity to the child. However, the representative route returned `True` without carrying a fact that the application was actually made on behalf of the child. This left the operative phrase “on behalf of a child” unrepresented.
+
+## Act-only correction
+
+`DVASection4ChildIndependentApplicationFacts` now carries `applicantActsOnBehalfOfChild`. The .personApplyingOnBehalfOfChild branch requires that fact. The personal route remains bound by equality of applicant and child identities; the representative route does not impose that identity equality.
+
+Added:
+- a negative regression rejecting a non-child applicant where the “acting on behalf” fact is false;
+- a theorem projecting the required representative-action fact;
+- a core theorem exposing the requirement through `DomesticViolenceActCore.lean`.
+
+The model still does not require parent/guardian consent, assistance, functionary status or material interest under s 4(4).
+
+## Verification
+
+Code commits: `d778587d2fc9e60e2c9e140325e199d80ba123c6` and core integration `bfcb28f4c52be60f587f48107e37fdfecda4a0e3`. Exact-head full CI pending. This increment is not accepted until whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory pass.
