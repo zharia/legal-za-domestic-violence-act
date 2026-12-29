@@ -22,7 +22,7 @@ The legacy mixed-scope model in DomesticViolence/Definitions.lean represents the
 
 ## 4. A5 consumer links
 
-The DVA-only consumers are the section 1 care-giver protected-person class, the s 2A protected-person reporting trigger, and the s 7(4) emergency-maintenance beneficiary. The DVA-only s 19(1)(c) legal-aid class includes a person with a disability and now has an identity-bound candidate-recipient link to the corrected DVA predicate. No separate s 2B disability-evidence link is counted. The child and older-person routes remain separate; the older-person qualification remains opaque. The s 18B(1)–(2) aggregate duty to specify services remains a distinct obligation, not an individual clinical assessment.
+The DVA-only consumers are the section 1 care-giver protected-person class, the s 2A protected-person reporting trigger, and the s 7(4) emergency-maintenance beneficiary. The DVA-only s 19(1)(c) legal-aid class includes a person with a disability and now has an identity-bound candidate-recipient link to the corrected DVA predicate. No separate s 2B disability-evidence link is counted. The s 19 link and strengthened child-recipient identity join passed exact-head full CI [52416381138](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52416381138) at code head `48f270e1821e705d39431d40041e3401987d9be0`. The child and older-person routes remain separate; the older-person qualification remains opaque. The s 18B(1)–(2) aggregate duty to specify services remains a distinct obligation, not an individual clinical assessment.
 
 ## 5. Verification boundary
 
