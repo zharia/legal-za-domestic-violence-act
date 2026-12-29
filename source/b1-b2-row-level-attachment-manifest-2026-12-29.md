@@ -29,7 +29,7 @@
 | AR rows processed | 93 |
 | AR rows with at least one candidate B1 ID | 93 |
 | Distinct AR IDs represented | 93 |
-| B1 IDs attached to more than one AR row | 19 |
+| B1 IDs attached to more than one AR row | 22 |
 | Attached IDs absent from the current nested register | 0 |
 | Attached IDs absent from the 720-row canonical crosswalk | 0 |
 | Current nested-register IDs without a canonical crosswalk mapping | 0 |

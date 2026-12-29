@@ -17,7 +17,7 @@ The join is intentionally limited to the anchor syntax recorded in the current B
 - B1 table rows processed: **676** (includes component headings, definition parents and labelled source-unit candidates).
 - B2 rules processed: **93 / 93**.
 - B2 rules with at least one candidate B1 ID: **93 / 93**.
-- Candidate B1 IDs attached to at least one AR: **465** distinct IDs in the current output relation (the historical join snapshot had 458 before seven later attachments: the s 14 and s 16 operative sentences, s 4(6), the three s 5B(5) units, and the s 5B(12) host-definition unit).
+- Candidate B1 IDs attached to at least one AR: **483** distinct IDs in the current output relation (the historical join snapshot had 458 before 25 later attachments: the s 14 and s 16 operative sentences; s 4(6); the three s 5B(5) nodes; s 5B(12); and 18 unnumbered/nested operative nodes attached across the existing AR rows).
 - Candidate B1 IDs appearing under more than one AR: **19**.
 - B2 rules with no candidate ID: **0**.
 - Section 1 definition-parent IDs are not in this join and remain part of A5.
@@ -27,7 +27,7 @@ The join is intentionally limited to the anchor syntax recorded in the current B
 
 | AR ID | DVA anchor | Candidate B1 source-unit IDs | Count |
 |---|---|---|---:|
-| AR-001 | s 2(a)-(c) | `DVA:s-2:L607:a`; `DVA:s-2:L611:b`; `DVA:s-2:L614:c`; `DVA:s-2:trigger` | 4 |
+| AR-001 | s 2 opening clause; s 2(a)–(c) | `DVA:s-2:L607:a`; `DVA:s-2:L611:b`; `DVA:s-2:L614:c`; `DVA:s-2:trigger` | 4 |
 | AR-002 | s 2A(1) | `DVA:s-2a:L621:1`; `DVA:s-2a:L623:a`; `DVA:s-2a:L625:b` | 3 |
 | AR-003 | s 2A(2) | `DVA:s-2a:L627:2`; `DVA:s-2a:L632:a`; `DVA:s-2a:L634:i`; `DVA:s-2a:L637:ii`; `DVA:s-2a:L639:aa`; `DVA:s-2a:L641:bb`; `DVA:s-2a:L643:b`; `DVA:s-2a:L645:c` | 8 |
 | AR-004 | s 2A(3) | `DVA:s-2a:L648:3`; `DVA:s-2a:L650:a`; `DVA:s-2a:L654:b` | 3 |
@@ -64,7 +64,7 @@ The join is intentionally limited to the anchor syntax recorded in the current B
 | AR-035 | s 5B(8) | `DVA:s-5b:L1172:8`; `DVA:s-5b:L1174:a`; `DVA:s-5b:L1178:b`; `DVA:s-5b:L1181:i`; `DVA:s-5b:L1183:ii`; `DVA:s-5b:L1185:iii`; `DVA:s-5b:L1187:iv`; `DVA:s-5b:L1190:c`; `DVA:s-5b:L1194:d` | 9 |
 | AR-036 | s 5B(9) | `DVA:s-5b:L1198:9`; `DVA:s-5b:L1201:a`; `DVA:s-5b:L1203:b`; `DVA:s-5b:L1205:c` | 4 |
 | AR-037 | s 5B(10) | `DVA:s-5b:L1208:10`; `DVA:s-5b:L1209:a`; `DVA:s-5b:L1215:b`; `DVA:s-5b:L1217:i`; `DVA:s-5b:L1219:ii`; `DVA:s-5b:L1223:c`; `DVA:s-5b:L1228:d` | 7 |
-| AR-038 | s 5B(11); s 17(3) | `DVA:s-5b:L1231:11`; `DVA:s-5b:L1234:a`; `DVA:s-5b:L1239:b`; `DVA:s-5b:L1242:c`; `DVA:s-5b:L1245:d`; `DVA:s-17:L1912:3`; `DVA:s-17:L1916:a`; `DVA:s-17:L1918:b`; `DVA:s-17:L1914:actor-penalty-consequence` | 9 |
+| AR-038 | s 5B(11); s 17(3), actor/penalty connector | `DVA:s-5b:L1231:11`; `DVA:s-5b:L1234:a`; `DVA:s-5b:L1239:b`; `DVA:s-5b:L1242:c`; `DVA:s-5b:L1245:d`; `DVA:s-17:L1912:3`; `DVA:s-17:L1916:a`; `DVA:s-17:L1918:b`; `DVA:s-17:L1914:actor-penalty-consequence` | 9 |
 | AR-039 | s 5C(1) | `DVA:s-5c:L1254:1` | 1 |
 | AR-040 | s 5C(2) | `DVA:s-5c:L1259:2`; `DVA:s-5c:L1263:a`; `DVA:s-5c:L1265:b`; `DVA:s-5c:L1267:c` | 4 |
 | AR-041 | s 5C(3) | `DVA:s-5c:L1269:3`; `DVA:s-5c:L1271:a`; `DVA:s-5c:L1273:b`; `DVA:s-5c:L1277:c` | 4 |
@@ -101,14 +101,14 @@ The join is intentionally limited to the anchor syntax recorded in the current B
 | AR-072 | s 15(1) | `DVA:s-15:L1853:1` | 1 |
 | AR-073 | s 15(2) | `DVA:s-15:L1857:2`; `DVA:s-15:L1860:a`; `DVA:s-15:L1862:b`; `DVA:s-15:L1864:c`; `DVA:s-15:L1866:d` | 5 |
 | AR-074 | s 16 | `DVA:component:s-16`, `DVA:s-16:L1872:incorporation` | 2 |
-| AR-075 | s 17(1)(a) | `DVA:s-17:L1880:a`; `DVA:s-17:L1878:1`; `DVA:s-17:L1890:offence-consequence`; `DVA:s-17:L1892:i`; `DVA:s-17:L1894:aa`; `DVA:s-17:L1897:bb` | 6 |
-| AR-076 | s 17(1)(b); s 17(1)(ii) | `DVA:s-17:L1882:b`; `DVA:s-17:L1900:ii`; `DVA:s-17:L1902:aa`; `DVA:s-17:L1905:bb`; `DVA:s-17:L1878:1`; `DVA:s-17:L1890:offence-consequence` | 6 |
-| AR-077 | s 17(1)(c); s 17(1)(ii) | `DVA:s-17:L1884:c`; `DVA:s-17:L1900:ii`; `DVA:s-17:L1902:aa`; `DVA:s-17:L1905:bb`; `DVA:s-17:L1878:1`; `DVA:s-17:L1890:offence-consequence` | 6 |
-| AR-078 | s 17(1)(d), as substituted by s 19 of Act 15 of 2023 | `DVA:s-17:L1886:d`; `DVA:s-17:L1878:1`; `DVA:s-17:L1890:offence-consequence` | 3 |
+| AR-075 | s 17(1)(a), shared s 17(1) connector and penalty subunits | `DVA:s-17:L1880:a`; `DVA:s-17:L1878:1`; `DVA:s-17:L1890:offence-consequence`; `DVA:s-17:L1892:i`; `DVA:s-17:L1894:aa`; `DVA:s-17:L1897:bb` | 6 |
+| AR-076 | s 17(1)(b); s 17(1)(ii), shared s 17(1) connector | `DVA:s-17:L1882:b`; `DVA:s-17:L1900:ii`; `DVA:s-17:L1902:aa`; `DVA:s-17:L1905:bb`; `DVA:s-17:L1878:1`; `DVA:s-17:L1890:offence-consequence` | 6 |
+| AR-077 | s 17(1)(c); s 17(1)(ii), shared s 17(1) connector | `DVA:s-17:L1884:c`; `DVA:s-17:L1900:ii`; `DVA:s-17:L1902:aa`; `DVA:s-17:L1905:bb`; `DVA:s-17:L1878:1`; `DVA:s-17:L1890:offence-consequence` | 6 |
+| AR-078 | s 17(1)(d), shared s 17(1) connector | `DVA:s-17:L1886:d`; `DVA:s-17:L1878:1`; `DVA:s-17:L1890:offence-consequence` | 3 |
 | AR-079 | s 17(2) | `DVA:s-17:L1908:2` | 1 |
-| AR-080 | s 17(3) | `DVA:s-17:L1912:3`; `DVA:s-17:L1916:a`; `DVA:s-17:L1918:b`; `DVA:s-17:L1914:actor-penalty-consequence` | 4 |
+| AR-080 | s 17(3), actor/penalty connector | `DVA:s-17:L1912:3`; `DVA:s-17:L1916:a`; `DVA:s-17:L1918:b`; `DVA:s-17:L1914:actor-penalty-consequence` | 4 |
 | AR-081 | s 17(4) | `DVA:s-17:L1921:4` | 1 |
-| AR-082 | s 18(1) | `DVA:s-18:L1928:1`; `DVA:s-18:L1930:a`; `DVA:s-18:L1932:b`; `DVA:s-18:L1937:i`; `DVA:s-18:L1940:ii`; `DVA:s-18:L1934:scope`; `DVA:s-18:L1940:authorisation-exception` | 7 |
+| AR-082 | s 18(1), shared scope and trailing authorisation qualifier | `DVA:s-18:L1928:1`; `DVA:s-18:L1930:a`; `DVA:s-18:L1932:b`; `DVA:s-18:L1937:i`; `DVA:s-18:L1940:ii`; `DVA:s-18:L1934:scope`; `DVA:s-18:L1940:authorisation-exception` | 7 |
 | AR-083 | s 18(2) | `DVA:s-18:L1947:2` | 1 |
 | AR-084 | s 18(3) | `DVA:s-18:L1953:3` | 1 |
 | AR-085 | s 18(4)-(5) | `DVA:s-18:L1958:4`; `DVA:s-18:L1959:a`; `DVA:s-18:L1967:b`; `DVA:s-18:L1972:5`; `DVA:s-18:L1973:a`; `DVA:s-18:L1978:b`; `DVA:s-18:L1983:c`; `DVA:s-18:L1988:d`; `DVA:s-18:L1991:iii` | 9 |
@@ -117,9 +117,9 @@ The join is intentionally limited to the anchor syntax recorded in the current B
 | AR-088 | s 18B | `DVA:component:s-18b`; `DVA:s-18b:L2012:1`; `DVA:s-18b:L2015:a`; `DVA:s-18b:L2019:b`; `DVA:s-18b:L2025:2`; `DVA:s-18b:L2028:a`; `DVA:s-18b:L2031:b`; `DVA:s-18b:L2035:c`; `DVA:s-18b:L2037:d`; `DVA:s-18b:L2041:e`; `DVA:s-18b:L2046:f`; `DVA:s-18b:L2048:g`; `DVA:s-18b:L2050:h`; `DVA:s-18b:L2053:3`; `DVA:s-18b:L2056:4` | 15 |
 | AR-089 | s 19 | `DVA:component:s-19`; `DVA:s-19:L2062:1`; `DVA:s-19:L2064:a`; `DVA:s-19:L2066:b`; `DVA:s-19:L2068:i`; `DVA:s-19:L2071:ii`; `DVA:s-19:L2073:c`; `DVA:s-19:L2077:d`; `DVA:s-19:L2079:e`; `DVA:s-19:L2082:2`; `DVA:s-19:L2084:a`; `DVA:s-19:L2086:b`; `DVA:s-19:L2089:c` | 13 |
 | AR-090 | s 19A | `DVA:component:s-19a`; `DVA:s-19a:L2096:1`; `DVA:s-19a:L2097:a`; `DVA:s-19a:L2100:b`; `DVA:s-19a:L2108:c`; `DVA:s-19a:L2113:2`; `DVA:s-19a:L2114:a`; `DVA:s-19a:L2119:b`; `DVA:s-19a:L2125:c` | 9 |
-| AR-091 | s 20; Schedule | `DVA:component:s-20`; `DVA:s-20:operative-sentence:L2133`; `DVA:schedule:L2181:a`; `DVA:schedule:L2191:b`; `DVA:schedule:L2202:i`; `DVA:schedule:L2203:ii` | 6 |
+| AR-091 | s 20 operative sentence; Schedule | `DVA:component:s-20`; `DVA:s-20:operative-sentence:L2133`; `DVA:schedule:L2181:a`; `DVA:schedule:L2191:b`; `DVA:schedule:L2202:i`; `DVA:schedule:L2203:ii` | 6 |
 | AR-092 | s 21 | `DVA:component:s-21`; `DVA:s-21:L2139:1`; `DVA:s-21:L2142:2` | 3 |
-| AR-093 | s 22 | `DVA:component:s-22`; `DVA:s-22:short-title:L2147`; `DVA:s-22:commencement-clause:L2147` | 3 |
+| AR-093 | s 22 short title and commencement mechanism | `DVA:component:s-22`; `DVA:s-22:short-title:L2147`; `DVA:s-22:commencement-clause:L2147` | 3 |
 
 ## Mandatory next audit
 

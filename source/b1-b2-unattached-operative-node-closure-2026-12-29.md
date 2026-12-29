@@ -28,3 +28,8 @@ The row-level output relation now has **483 attached IDs**, **210 unattached IDs
 ## Acceptance boundary
 
 This closes the identified unnumbered/nested attachment gaps for these 18 units. It does not assert that every legal proposition is independently source-verified or that reverse traceability is complete. Section 18's broad/narrow authorisation reading remains open; section 20 effective intervals remain unresolved; the 210 remaining unattached nodes are predominantly section 1 definition parents, component roots and other non-AR-anchor units requiring separate disposition. Stage 1 remains open.
+
+
+## s 5B(5)(a) and final operative-node attachment status
+
+The s 5B(5)(a) predicate now also binds the identity of the affidavit received by the court to the affidavit whose provider and information are modelled; a negative regression rejects substitution of a different received affidavit. Exact-head full CI [52576567647](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52576567647) passed at `bc33a3a58355db6168a79e183ff012eb3b7b86af`. The current 693-node attachment relation has 483 attached, 210 unattached and 22 multiply attached IDs; the 210 unattached nodes are 184 section 1 definition nodes and 26 component roots.

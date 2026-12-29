@@ -11,7 +11,7 @@ The B1 nested register contains three distinct operative nodes for s 5B(5), (a) 
 
 Added `DVAActOnly.Section5BInterimOrderConsideration`, integrated into `DomesticViolenceActCore.lean`. The predicate requires receipt by the court of an affidavit from a DVA-defined electronic communications service provider containing s 5B(1)(b) information, identity continuity for the affidavit/provider/information, the same s 4 / s 5(1) application, adjourned proceeding and DVA-defined respondent, and the same qualified court. If the court elects to consider issuing an interim protection order under s 5(2), the consideration must occur on the date to which the proceedings were adjourned.
 
-The model preserves the statutory discretion: the court is not compelled to consider the question or to issue an interim order. The s 5B(5)(a) pathway does not import the separate s 5B(5)(b) evidentiary consequence as a mandatory condition.
+The model preserves the statutory discretion: the court is not compelled to consider the question or to issue an interim order. The identity of the affidavit received by the court is explicitly equated with the affidavit whose provider and information are modelled; a negative regression rejects substitution of a different received affidavit. The s 5B(5)(a) pathway does not import the separate s 5B(5)(b) evidentiary consequence as a mandatory condition.
 
 Seven executable examples cover the permitted consideration event, the no-consideration branch, wrong date, missing affidavit, missing s 5B(1)(b) information and substituted respondent and substituted s 5(1) application.
 
@@ -19,7 +19,7 @@ Seven executable examples cover the permitted consideration event, the no-consid
 
 The three nested nodes `DVA:s-5b:L1129:5`, `DVA:s-5b:L1130:a` and `DVA:s-5b:L1136:b` are attached to AR-032, whose coverage is expanded from s 5B(2)–(4) to s 5B(2)–(5). The s 5B(5) attachment changed the output relation to 464 attached IDs and 229 unattached IDs. A subsequent bounded s 5B(12) host-definition attachment to AR-033 changes the current relation to 465 attached IDs and 228 unattached IDs; 693 total nodes, 19 multiply attached IDs and zero unknown IDs remain unchanged.
 
-**Acceptance:** exact-head full CI pending. This increment does not close the wider s 5B source/version audit, s 5B(12) host-definition consumer links, Stage 1 or independent legal review.
+**Accepted:** exact-head full CI [52576567647](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52576567647) passed at `bc33a3a58355db6168a79e183ff012eb3b7b86af`, including the full Lean build and executable model inventory. This increment does not close the wider s 5B source/version audit, s 5B(12) host-definition consumer links, Stage 1 or independent legal review.
 
 
 ## Verification correction
