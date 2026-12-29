@@ -1,4 +1,5 @@
 import DVAActOnly.Section5BDirectedParticulars
+import DVAActOnly.Court
 import DVAActOnly.ElectronicCommunication
 import DVAActOnly.ElectronicServiceProvider
 
@@ -485,6 +486,7 @@ structure DVASection5BProviderApplicationDecisionFacts where
   courtDecisionGiven : Prop
   courtGrantedRequestedRelief : Prop
   providerInformedOfOutcomeInPrescribedFormAndManner : Prop
+  providerInformedOutcomeMatchesDecision : Prop
 
 /-- Section 5B(4): after receipt of an extension/cancellation application the
 court must consider it, decide it and notify the same provider of the outcome.
@@ -500,7 +502,8 @@ def DVASection5BProviderApplicationDecisionCompliant
     f.additionalEvidenceRequestInPrescribedManner ∧
       f.additionalEvidenceProvidedByAffidavit) ∧
   f.courtDecisionGiven ∧
-  f.providerInformedOfOutcomeInPrescribedFormAndManner
+  f.providerInformedOfOutcomeInPrescribedFormAndManner ∧
+  f.providerInformedOutcomeMatchesDecision
 
 theorem dva_s5b_provider_application_decision_requires_consideration_decision_and_notice
     (f : DVASection5BProviderApplicationDecisionFacts)
@@ -547,5 +550,97 @@ theorem dva_s5b_5_furnished_information_forms_part_of_section5_1_evidence
         f.section5_1ApplicationIdentity ∧
       f.evidenceAvailableForSection5_1Consideration :=
   h hFurnished
+
+
+/-! ## Section 5B(2) — prescribed service and alternative service -/
+
+structure DVASection5BDirectionServiceFacts where
+  courtFacts : DVASection1CourtFacts
+  providerFacts : DVASection1ElectronicCommunicationsServiceProviderFacts
+  directionIdentity : Nat
+  directionIssued : Prop
+  directionServedOnProvider : Prop
+  directionIssuerCourtIdentity : Nat
+  prescribedServiceMethodUsed : Prop
+  courtSatisfiedPrescribedServiceNotPossible : Prop
+  alternativeServiceAuthorisedByCourt : Prop
+  alternativeServiceOrderCourtIdentity : Nat
+  alternativeServiceFormAndMannerSpecifiedInOrder : Prop
+  alternativeServiceEffectedAsSpecified : Prop
+
+def DVASection5BDirectionServiceCompliant
+    (f : DVASection5BDirectionServiceFacts) : Prop :=
+  DVASection1CourtQualifies f.courtFacts ∧
+  DVASection1ElectronicCommunicationsServiceProviderQualifies f.providerFacts ∧
+  f.directionIssued ∧
+  f.directionServedOnProvider ∧
+  f.directionIssuerCourtIdentity = f.courtFacts.courtIdentity ∧
+  (f.prescribedServiceMethodUsed ∨
+    (f.courtSatisfiedPrescribedServiceNotPossible ∧
+      f.alternativeServiceAuthorisedByCourt ∧
+      f.alternativeServiceOrderCourtIdentity = f.courtFacts.courtIdentity ∧
+      f.alternativeServiceFormAndMannerSpecifiedInOrder ∧
+      f.alternativeServiceEffectedAsSpecified))
+
+theorem dva_s5b_2_service_requires_same_qualified_court_and_provider
+    (f : DVASection5BDirectionServiceFacts)
+    (h : DVASection5BDirectionServiceCompliant f) :
+    DVASection1CourtQualifies f.courtFacts ∧
+      DVASection1ElectronicCommunicationsServiceProviderQualifies f.providerFacts :=
+  ⟨h.1, h.2.1⟩
+
+theorem dva_s5b_2_alternative_service_requires_court_authorisation_and_order_specification
+    (f : DVASection5BDirectionServiceFacts)
+    (h : DVASection5BDirectionServiceCompliant f)
+    (hNotPrescribed : ¬ f.prescribedServiceMethodUsed) :
+    f.courtSatisfiedPrescribedServiceNotPossible ∧
+      f.alternativeServiceAuthorisedByCourt ∧
+      f.alternativeServiceOrderCourtIdentity = f.courtFacts.courtIdentity ∧
+      f.alternativeServiceFormAndMannerSpecifiedInOrder ∧
+      f.alternativeServiceEffectedAsSpecified := by
+  rcases h with ⟨_, _, _, _, _, hService⟩
+  rcases hService with hPrescribed | hAlternative
+  · exact False.elim (hNotPrescribed hPrescribed)
+  · exact hAlternative
+
+structure DVASection5BResponseServiceLinkFacts where
+  serviceFacts : DVASection5BDirectionServiceFacts
+  responseFacts : DVASection5BResponseFacts
+  responseDirectionIdentity : Nat
+  responseProviderIdentity : Nat
+
+def DVASection5BResponseServiceLinked
+    (f : DVASection5BResponseServiceLinkFacts) : Prop :=
+  DVASection5BDirectionServiceCompliant f.serviceFacts ∧
+  f.responseFacts.directionServedOnProvider ∧
+  f.responseDirectionIdentity = f.serviceFacts.directionIdentity ∧
+  f.responseProviderIdentity = f.serviceFacts.providerFacts.providerIdentity
+
+theorem dva_s5b_3_response_clock_is_bound_to_lawful_service
+    (f : DVASection5BResponseServiceLinkFacts)
+    (h : DVASection5BResponseServiceLinked f) :
+    f.responseDirectionIdentity = f.serviceFacts.directionIdentity ∧
+      f.responseProviderIdentity = f.serviceFacts.providerFacts.providerIdentity :=
+  ⟨h.2.2.1, h.2.2.2⟩
+
+structure DVASection5BProviderApplicationServiceLinkFacts where
+  serviceFacts : DVASection5BDirectionServiceFacts
+  applicationFacts : DVASection5BProviderApplicationFacts
+
+def DVASection5BProviderApplicationServiceLinked
+    (f : DVASection5BProviderApplicationServiceLinkFacts) : Prop :=
+  DVASection5BDirectionServiceCompliant f.serviceFacts ∧
+  DVASection5BProviderApplicationQualifies f.applicationFacts ∧
+  f.applicationFacts.directionIdentity = f.serviceFacts.directionIdentity ∧
+  f.applicationFacts.applicationProviderIdentity =
+    f.serviceFacts.providerFacts.providerIdentity
+
+theorem dva_s5b_3_provider_application_binds_same_served_direction_and_provider
+    (f : DVASection5BProviderApplicationServiceLinkFacts)
+    (h : DVASection5BProviderApplicationServiceLinked f) :
+    f.applicationFacts.directionIdentity = f.serviceFacts.directionIdentity ∧
+      f.applicationFacts.applicationProviderIdentity =
+        f.serviceFacts.providerFacts.providerIdentity :=
+  ⟨h.2.2.1, h.2.2.2⟩
 
 end DomesticViolenceAct
