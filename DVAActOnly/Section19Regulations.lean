@@ -280,21 +280,24 @@ example : ¬ DVASection19RegulationPenaltyCompliant (.imprisonmentMonths 13) := 
   simp [DVASection19RegulationPenaltyCompliant]
 
 example : DVASection19LegalAidProvisionCompliant
-    { recipientCovered := fun recipient => recipient = .child
+    { recipientIdentity := 71
+      recipientCovered := fun recipient => recipient = .child
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True } := by
   simp [DVASection19LegalAidProvisionCompliant]
 
 example : ¬ DVASection19LegalAidProvisionCompliant
-    { recipientCovered := fun recipient => recipient = .child
+    { recipientIdentity := 71
+      recipientCovered := fun recipient => recipient = .child
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := False
       assistsWithApplicationForProtectionOrder := True } := by
   simp [DVASection19LegalAidProvisionCompliant]
 
 example : DVASection19LegalAidChildRecipientQualifies
-    { recipientCovered := fun recipient => recipient = .child
+    { recipientIdentity := 71
+      recipientCovered := fun recipient => recipient = .child
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
@@ -305,7 +308,8 @@ example : DVASection19LegalAidChildRecipientQualifies
     DVASection1Child]
 
 example : ¬ DVASection19LegalAidChildRecipientQualifies
-    { recipientCovered := fun recipient => recipient = .child
+    { recipientIdentity := 71
+      recipientCovered := fun recipient => recipient = .child
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
@@ -316,7 +320,8 @@ example : ¬ DVASection19LegalAidChildRecipientQualifies
     DVASection1Child]
 
 example : ¬ DVASection19LegalAidChildRecipientQualifies
-    { recipientCovered := fun recipient => recipient = .child
+    { recipientIdentity := 71
+      recipientCovered := fun recipient => recipient = .child
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
@@ -327,7 +332,8 @@ example : ¬ DVASection19LegalAidChildRecipientQualifies
     DVASection1Child]
 
 example : ¬ DVASection19LegalAidChildRecipientQualifies
-    { recipientCovered := fun _ => False
+    { recipientIdentity := 71
+      recipientCovered := fun _ => False
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
@@ -336,5 +342,18 @@ example : ¬ DVASection19LegalAidChildRecipientQualifies
       ageEvidenceRecipientIdentity := 71 } := by
   simp [DVASection19LegalAidChildRecipientQualifies,
     DVASection1Child]
+
+example : ¬ DVASection19LegalAidChildRecipientQualifies
+    { recipientIdentity := 71
+      recipientCovered := fun recipient => recipient = .child
+      appropriateCasesOnly := True
+      consultedLegalAidSouthAfrica := True
+      assistsWithApplicationForProtectionOrder := True }
+    { ageInYears := 17
+      recipientIdentity := 71
+      ageEvidenceRecipientIdentity := 72 } := by
+  simp [DVASection19LegalAidChildRecipientQualifies,
+    DVASection1Child]
+
 
 end DomesticViolenceAct
