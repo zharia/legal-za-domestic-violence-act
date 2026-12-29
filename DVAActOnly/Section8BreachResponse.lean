@@ -325,7 +325,10 @@ private def s8BreachCourtFacts : DVASection1CourtFacts :=
 private def s8WarrantLifecycle : DVASection8WarrantLifecycleFacts :=
   { authorisationFacts :=
       { protectionOrderIdentity := 10
-        protectionOrderSource := .section6
+        protectionOrderDefinitionFacts := {
+          orderIdentity := 10
+          issueSource := .section6Final
+          termUsedInSection6 := False }
         courtIdentity := 1
         courtFacts := s8BreachCourtFacts
         protectionOrderIssued := True
@@ -470,6 +473,7 @@ example : DVASection8BreachResponseCompliant s8ArrestResponse := by
     DVASection8WarrantAuthorisationCompliant,
     DVASection8WarrantStatusCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
     DVASection8HarmAssessmentComplete,
     DVASection8HarmSubjectQualifies,
@@ -486,6 +490,7 @@ example : DVASection8BreachResponseCompliant s8NoticeResponse := by
     DVASection8WarrantAuthorisationCompliant,
     DVASection8WarrantStatusCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
     DVASection8HarmAssessmentComplete,
     DVASection8HarmSubjectQualifies,
@@ -493,6 +498,7 @@ example : DVASection8BreachResponseCompliant s8NoticeResponse := by
     DVASection8ComplainantChargeRightsCompliant,
     DVASection1RelatedPersonEstablished,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     DVASection1ClerkOfCourtQualifies,
     s8NoticeResponse,s8WarrantHandover,s8BreachAffidavit,
     s8HarmAssessment,s8HarmSubjectRelatedPerson,
@@ -507,6 +513,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection8WarrantAuthorisationCompliant,
     DVASection8WarrantStatusCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
     DVASection8HarmAssessmentComplete,
     DVASection8HarmSubjectQualifies,
@@ -528,6 +535,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection8WarrantAuthorisationCompliant,
     DVASection8WarrantStatusCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
     DVASection8HarmAssessmentComplete,
     DVASection8HarmSubjectQualifies,
@@ -535,6 +543,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection8ComplainantChargeRightsCompliant,
     DVASection1RelatedPersonEstablished,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     DVASection1ClerkOfCourtQualifies,
     s8NoticeResponse,s8WarrantHandover,s8BreachAffidavit,
     s8HarmAssessment,s8HarmSubjectRelatedPerson,
@@ -552,6 +561,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection8WarrantAuthorisationCompliant,
     DVASection8WarrantStatusCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
     DVASection8HarmAssessmentComplete,
     DVASection8HarmSubjectQualifies,
@@ -559,6 +569,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection8ComplainantChargeRightsCompliant,
     DVASection1RelatedPersonEstablished,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     DVASection1ClerkOfCourtQualifies,
     s8NoticeResponse,s8WarrantHandover,s8BreachAffidavit,
     s8HarmAssessment,s8HarmSubjectRelatedPerson,
@@ -572,6 +583,7 @@ example : DVASection8NoticeCompliant
       duplicateOriginalProductionIsPrimaFacieProofOriginalHandedToRespondent := True } := by
   simp [DVASection8NoticeCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     DVASection1ClerkOfCourtQualifies,
     s8Notice,s8BreachCourtFacts,s8ClerkFacts]
 
@@ -655,6 +667,7 @@ example : DVASection8BreachResponseMemberDefinitionLinked
     DVASection8WarrantStatusCompliant,
     DVASection1MemberOfSAPSQualifies,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     s8BreachResponseMemberLinkFixture,s8ArrestResponse,
     s8WarrantHandover,s8BreachAffidavit,s8WarrantLifecycle,
     s8BreachCourtFacts,s8HarmAssessment,
@@ -677,6 +690,7 @@ example : ¬ DVASection8BreachResponseMemberDefinitionLinked
     DVASection8WarrantStatusCompliant,
     DVASection1MemberOfSAPSQualifies,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     s8BreachResponseMemberLinkFixture,s8ArrestResponse,
     s8WarrantHandover,s8BreachAffidavit,s8WarrantLifecycle,
     s8BreachCourtFacts,s8HarmAssessment,
@@ -699,6 +713,7 @@ example : ¬ DVASection8BreachResponseMemberDefinitionLinked
     DVASection8WarrantStatusCompliant,
     DVASection1MemberOfSAPSQualifies,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     s8BreachResponseMemberLinkFixture,s8ArrestResponse,
     s8WarrantHandover,s8BreachAffidavit,s8WarrantLifecycle,
     s8BreachCourtFacts,s8HarmAssessment,
@@ -723,6 +738,7 @@ example : DVASection8BreachResponseMemberDefinitionLinked
     DVASection8WarrantStatusCompliant,
     DVASection1MemberOfSAPSQualifies,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ProtectionOrderQualifies,
     s8ArrestResponse,s8WarrantHandover,s8BreachAffidavit,
     s8WarrantLifecycle,s8BreachCourtFacts,s8HarmAssessment,
     DVASection8HarmAssessmentComplete,DVASection8HarmSubjectQualifies,
