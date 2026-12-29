@@ -20,7 +20,8 @@ structure DVASection14LegalRepresentationFacts where
 
 /-- Section 14 permits a legal representative to represent any party to
 proceedings under the Act. The predicate is conditional: it does not require
-a party to obtain representation. -/
+a party to obtain representation. When representation occurs, party and
+representation are bound to the same proceeding and party identity. -/
 def DVASection14LegalRepresentationPermitted
     (f : DVASection14LegalRepresentationFacts) : Prop :=
   f.representationOccurs →
@@ -41,55 +42,37 @@ theorem dva_s14_representation_is_available_to_party
       f.representationProceedingIdentity = f.proceedingIdentity :=
   h hRepresentation
 
-example : DVASection14LegalRepresentationPermitted
-    { partyIdentity := 14
-      personIsPartyToProceedings := True
-      representationOccurs := True
-      representativeQualifiesAsLegalRepresentative := True
-      representativeActsForPartyIdentity := 14 } := by
-  exact fun _ => ⟨True.intro,True.intro,rfl⟩
+private def s14Valid : DVASection14LegalRepresentationFacts :=
+  { partyIdentity := 14
+    proceedingIdentity := 140
+    partyProceedingIdentity := 140
+    representationProceedingIdentity := 140
+    personIsPartyToProceedings := True
+    representationOccurs := True
+    representativeQualifiesAsLegalRepresentative := True
+    representativeActsForPartyIdentity := 14 }
+
+example : DVASection14LegalRepresentationPermitted s14Valid := by
+  exact fun _ => ⟨True.intro,True.intro,rfl,rfl,rfl⟩
 
 example : ¬ DVASection14LegalRepresentationPermitted
-    { partyIdentity := 14
-      personIsPartyToProceedings := False
-      representationOccurs := True
-      representativeQualifiesAsLegalRepresentative := True
-      representativeActsForPartyIdentity := 14 } := by
+    { s14Valid with personIsPartyToProceedings := False } := by
   intro h
   exact (h True.intro).1
 
 example : ¬ DVASection14LegalRepresentationPermitted
-    { partyIdentity := 14
-      personIsPartyToProceedings := True
-      representationOccurs := True
-      representativeQualifiesAsLegalRepresentative := True
-      representativeActsForPartyIdentity := 15 } := by
+    { s14Valid with representativeActsForPartyIdentity := 15 } := by
   intro h
   cases (h True.intro).2.2.1
 
+example : ¬ DVASection14LegalRepresentationPermitted
+    { s14Valid with partyProceedingIdentity := 141 } := by
+  intro h
+  cases (h True.intro).2.2.2.1
 
 example : ¬ DVASection14LegalRepresentationPermitted
-    { partyIdentity := 14
-      proceedingIdentity := 140
-      partyProceedingIdentity := 141
-      representationProceedingIdentity := 140
-      personIsPartyToProceedings := True
-      representationOccurs := True
-      representativeQualifiesAsLegalRepresentative := True
-      representativeActsForPartyIdentity := 14 } := by
+    { s14Valid with representationProceedingIdentity := 141 } := by
   intro h
-  exact (h True.intro).2.2.2.1
-
-example : ¬ DVASection14LegalRepresentationPermitted
-    { partyIdentity := 14
-      proceedingIdentity := 140
-      partyProceedingIdentity := 140
-      representationProceedingIdentity := 141
-      personIsPartyToProceedings := True
-      representationOccurs := True
-      representativeQualifiesAsLegalRepresentative := True
-      representativeActsForPartyIdentity := 14 } := by
-  intro h
-  exact (h True.intro).2.2.2.2
+  cases (h True.intro).2.2.2.2
 
 end DomesticViolenceAct
