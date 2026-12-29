@@ -39,3 +39,8 @@ The exact-head run [52431272795](https://github.com/zharia/legal-za-domestic-vio
 
 
 The exact-head run [52431701713](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431701713) found that the direct capture base fixture had mistakenly been given the two identity fields that belong on the separate identity-link wrapper. Removed those fields from the base `DVASection4ApplicationLodgementDefinitionLinkFacts` fixture; the direct capture wrapper retains them in its `DVASection4DirectApplicationJurisdictionIdentityLinkFacts` value. Correction commit: `8c27c702148b9fceb49741a0110a3f56c62a6424`. Exact-head CI pending.
+
+
+## Exact-head acceptance
+
+Full CI [52431880757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431880757) passed at code head `8c27c702148b9fceb49741a0110a3f56c62a6424`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The direct and representative s 4(1)(b) routes now carry identity-bound s 12 jurisdiction into s 4(7)(a) capture and s 4(7)(b) clerk submission. Both require the same application, court and clerk and exact captured/submitted supporting-affidavit inventory equality. The s 4(5) consideration route is joined to the same direct s 4(1)(b) application, court and DVA complainant. **Accepted at this exact head.**
