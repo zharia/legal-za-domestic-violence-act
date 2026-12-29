@@ -685,7 +685,7 @@ complainant-recipient branch consumes the section 1 complainant definition;
 the subsection (3) applicant branch is kept separate. -/
 inductive DVASection4ClerkInformationRecipientEvidence
   | complainant (evidence : DVASection1ComplainantEvidence)
-  | subsection3Applicant
+  | subsection3Applicant (evidence : DVASection1ComplainantEvidence)
 
 structure DVASection4ClerkInformationComplainantLinkFacts where
   informationFacts : DVASection4ClerkInformationFacts
@@ -699,9 +699,17 @@ def DVASection4ClerkInformationComplainantLinked
       f.informationFacts.recipientRole = .complainant ∧
       DVASection1ComplainantQualifies evidence ∧
       DVASection1ComplainantPersonIdentity evidence =
-        f.informationFacts.complainantIdentity) ∨
-    (f.recipientEvidence = .subsection3Applicant ∧
-      f.informationFacts.recipientRole = .subsection3Applicant))
+        f.informationFacts.complainantIdentity ∧
+      DVASection1ComplainantPrimaryPersonIdentity evidence =
+        f.informationFacts.respondentRelationshipComplainantIdentity) ∨
+    (∃ evidence,
+      f.recipientEvidence = .subsection3Applicant evidence ∧
+      f.informationFacts.recipientRole = .subsection3Applicant ∧
+      DVASection1ComplainantQualifies evidence ∧
+      DVASection1ComplainantPersonIdentity evidence =
+        f.informationFacts.complainantIdentity ∧
+      DVASection1ComplainantPrimaryPersonIdentity evidence =
+        f.informationFacts.respondentRelationshipComplainantIdentity))
 
 theorem dva_s4_2_complainant_information_recipient_uses_DVA_definition
     (f : DVASection4ClerkInformationComplainantLinkFacts)
@@ -710,31 +718,39 @@ theorem dva_s4_2_complainant_information_recipient_uses_DVA_definition
     (hEvidence : f.recipientEvidence = .complainant evidence) :
     DVASection1ComplainantQualifies evidence ∧
     DVASection1ComplainantPersonIdentity evidence =
-      f.informationFacts.complainantIdentity := by
+      f.informationFacts.complainantIdentity ∧
+    DVASection1ComplainantPrimaryPersonIdentity evidence =
+      f.informationFacts.respondentRelationshipComplainantIdentity := by
   rcases h.2 with hComplainant | hApplicant
-  · obtain ⟨actualEvidence,hActual,hRole,hQualifies,hIdentity⟩ := hComplainant
+  · obtain ⟨actualEvidence,hActual,hRole,hQualifies,hIdentity,hPrimary⟩ := hComplainant
     have hSame : actualEvidence = evidence := by
       injection (hActual.symm.trans hEvidence)
     subst evidence
-    exact ⟨hQualifies,hIdentity⟩
-  · exact False.elim (by
-      have : DVASection4ClerkInformationRecipientEvidence.subsection3Applicant =
-          DVASection4ClerkInformationRecipientEvidence.complainant evidence :=
-        hApplicant.1.symm.trans hEvidence
-      cases this)
+    exact ⟨hQualifies,hIdentity,hPrimary⟩
+  · obtain ⟨actualEvidence,hActual,_,_,_⟩ := hApplicant
+    have : DVASection4ClerkInformationRecipientEvidence.subsection3Applicant actualEvidence =
+        DVASection4ClerkInformationRecipientEvidence.complainant evidence :=
+      hActual.symm.trans hEvidence
+    cases this
 
 theorem dva_s4_2_subsection3_applicant_branch_does_not_impose_complainant_status
     (f : DVASection4ClerkInformationComplainantLinkFacts)
     (h : DVASection4ClerkInformationComplainantLinked f)
-    (hApplicant : f.recipientEvidence = .subsection3Applicant) :
+    (evidence : DVASection1ComplainantEvidence)
+    (hApplicant : f.recipientEvidence =
+      .subsection3Applicant evidence) :
     f.informationFacts.recipientRole = .subsection3Applicant := by
   rcases h.2 with hComplainant | hSubsection3Applicant
-  · obtain ⟨evidence,hEvidence,hRole,hQualifies,hIdentity⟩ := hComplainant
-    have : DVASection4ClerkInformationRecipientEvidence.complainant evidence =
-        DVASection4ClerkInformationRecipientEvidence.subsection3Applicant :=
+  · obtain ⟨actualEvidence,hEvidence,_,_,_⟩ := hComplainant
+    have : DVASection4ClerkInformationRecipientEvidence.complainant actualEvidence =
+        DVASection4ClerkInformationRecipientEvidence.subsection3Applicant evidence :=
       hEvidence.symm.trans hApplicant
     cases this
-  · exact hSubsection3Applicant.2
+  · obtain ⟨actualEvidence,hEvidence,hRole,_,_⟩ := hSubsection3Applicant
+    have hSame : actualEvidence = evidence := by
+      injection (hEvidence.symm.trans hApplicant)
+    subst evidence
+    exact hRole
 
 
 private def section4JurisdictionFacts :
