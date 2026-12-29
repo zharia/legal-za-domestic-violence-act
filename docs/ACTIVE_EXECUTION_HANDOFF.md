@@ -1,5 +1,10 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — A5 disability definition and direct consumers (29 December 2026)
+
+**Accepted:** source-first audit of the DVA disability definition and its three direct consumers. The definition preserves six impairment classes, moderate OR severe limitation, function OR daily-activity limitation and causation by impairment. Consumers: s 1 protected-person/care-giver, s 2A functionary reporting and s 7(4) emergency-maintenance beneficiary. Existing positive/negative regressions in all three preserve same-recipient identity and reject inadequate severity/impairment. No external disability definition or clinical threshold is imported. Integrated code head fdf1a52613d7ee5555e1d38602f8877c1903bf34 passed full CI [52414710271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414710271). Source: source/dva-section1-disability-operative-consumer-2026-12-29.md.
+
+
 ## Continuation update — A5 weapon definition and direct consumers (29 December 2026)
 
 **Accepted:** weapon definition and operative consumer audit. Six paragraph (a) categories retain opaque Firearms Control Act s 1 qualification; paragraph (b) is any other object likely to inflict grievous bodily harm OR a dangerous wound if used to commit assault, excluding paragraph (a). Direct consumers: s 7(2) surrender term (same weapon identity as s 9 reference and respondent possession/control); s 9 seizure/custody/marking identity chain; s 18 weapon-threat aggravator (qualifying optional weapon evidence, without inventing a separate threat-item ID); and s 9(3)(b)(i) Minister value reference (same seized weapon, qualified Minister, Gazette determination and court value opinion). Exact-head full CI [52414710271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414710271) passed. Source: source/dva-section1-weapon-operative-consumer-2026-12-29.md.
