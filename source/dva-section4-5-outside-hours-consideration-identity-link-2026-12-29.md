@@ -1,0 +1,31 @@
+# DVA section 4(5) — out-of-hours consideration identity and lifecycle link
+
+**Date:** 29 December 2026  
+**Source:** Domestic Violence Act 116 of 1998, s 4(5), as substituted by Domestic Violence Amendment Act 14 of 2021 s 7, GG 45824, printed pp. 22–24; effective 14 April 2023 under Proclamation R.117 of 2023. Exact wording is in `source/section-4-exact-gazette-collation.md`.
+
+## Source-first finding
+
+Section 4(5) is a discretionary court power to consider an application referred to in s 4(1) outside ordinary court hours or on a non-ordinary court day. The court must be satisfied, from information provided in the application, that a reasonable belief exists that the complainant is suffering or may suffer harm if the application is not dealt with immediately.
+
+The prior predicate represented the information, belief, harm and timing conditions, and checked the qualified court and application court. It did not bind the court's assessment to a particular application identity, assessing court identity or the actual DVA complainant identity.
+
+## Act-only correction
+
+Extended `DVASection4OutsideHoursConsiderationFacts` and its gateway to require:
+
+- the considered application identity to equal the application identity;
+- the assessing court identity to equal the qualified application court; and
+- the complainant assessed for harm to equal `DVASection1ComplainantPersonIdentity` from the same application facts.
+
+The gateway remains confined to the s 4(1) application route. It does not silently extend s 4(5) to the independent s 4(4) child-application route. The court's discretion remains permissive; the model does not turn the power into a mandatory duty to consider every application outside ordinary hours.
+
+## Regression coverage
+
+- Positive: same application, qualified court and same DVA complainant; reasonable belief and immediate-harm conditions; outside ordinary hours.
+- Negative: consideration identity substitution.
+- Negative: assessment attributed to a different court.
+- Negative: harm assessment targets the primary complainant rather than the child complainant identity in the child-in-care fixture.
+
+## Verification
+
+Implementation commit: `639c2e1164c9b152b09499938627bad198c13f05`. Exact-head full CI is pending; no acceptance claim is made.
