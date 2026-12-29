@@ -39,3 +39,18 @@ Positive cases cover compensation and maintenance orders. The maintenance benefi
 ## Scope boundary
 
 Only DVA s 1's defined term and DVA s 7(4) are formalised here. The Maintenance Act remains an uninterpreted cross-reference. No external procedure, eligibility rule, enforcement mechanism or court jurisdiction rule is imported.
+
+
+## A5 same-beneficiary identity audit — 29 December 2026
+
+The source wording in paragraph (b) refers to one child, person with a disability or older person: that beneficiary is in the complainant's care and is the person to whom the respondent owes a duty of care. The earlier Act-only structure carried `beneficiaryIdentity` but its `DVASection1ProtectedPersonEvidence` field had no identity join. A qualifying class/evidence pair could therefore be attached to a different beneficiary.
+
+Added `beneficiaryEvidenceIdentity` and require it to equal `beneficiaryIdentity`. Added a projection theorem and a negative regression where all maintenance conditions are satisfied but the evidence identity is substituted. The s 7(4) order module also has a negative order-level regression; its positive maintenance fixture binds the same beneficiary evidence. The core now exposes the identity projection. The external Maintenance Act proceedings condition and Older Persons Act qualification remain opaque.
+
+Code changes: `DVAActOnly/EmergencyMonetaryRelief.lean`, `DVAActOnly/Section7EmergencyMonetaryRelief.lean`, `DomesticViolenceActCore.lean`; commits `ab5c99f285ec667101d7a64e10b2645a5f0a8795`, `294d58fe6ed4f4f6259ea7efe77e5fa99aa1ac49`, `a9fa2e754f6fc4ae72d1631bb53156c8ef0994f4`, `44f048a3d9e38bdd1c4794a315ee68fea43a26d0`, `cc649d0d6dd71cb147b23b9864a5007750770622`. The initial identity-only code head `a9fa2e754f6fc4ae72d1631bb53156c8ef0994f4` passed exact-head full CI [52420040606](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420040606). Subsequent s 7(4) party-identity hardening is in progress; exact-head full CI pending.
+
+## A5 same-party financial-needs audit — 29 December 2026
+
+Section 7(4) requires regard to the financial needs and resources of both the complainant and respondent. The former model represented this with a single proposition, which did not structurally identify whose needs were considered. Added separate `financialNeedsComplainantIdentity` and `financialNeedsRespondentIdentity` fields and require each to match the corresponding parties in the s 7(4) order facts. A projection theorem exposes both equalities, and a negative regression rejects consideration attributed to a substituted complainant identity. The no-order/no-relief-evidence boundary remains unchanged.
+
+Code commits: `81d6968a3f53f9571157c6b0cc83a3502d1faa58`, `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`. Exact-head full CI pending; this s 7(4) increment is not yet accepted.
