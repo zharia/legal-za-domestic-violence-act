@@ -2184,3 +2184,8 @@ The s 5C(2) same-party duty now requires both direct complainant evidence record
 ## s 6 final-order conditions — bounded increment accepted; wider audit open
 
 The final-order model now requires prescribed form for s 6(1), s 6(1A) and s 6(4); s 6(1A) requires the hearing to occur; and further evidence under s 6(1A)(b)/s 6(2)(b) is conditional on adduction. If adduced, it must be directed, considered and included in the proceedings record. A no-further-evidence regression ensures the model does not require evidence in every hearing. The s 6(1) route remains exempt from the further-evidence lifecycle. Exact-head CI [52608806774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52608806774) passed at e551e7f4f569110e3cb8513748c83eee430c7d90, including executable inventory. Full AR-042–AR-044 source/version/semantic audit and remaining Stage 1 work remain open.
+
+
+## s 7(1) prohibition context — bounded respondent link accepted; wider audit open
+
+The shared s 7(1) context now joins direct complainant evidence's respondent identity to the protection-order context respondent. The child-in-care route is preserved without adding a condition not carried by that evidence type. Exact-head CI [52610063947](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52610063947) passed at f2affc46900c2067354cc24828952aa4ed65068d including executable inventory. Full AR-050 source/version/semantic review and remaining Stage 1 work remain open.
