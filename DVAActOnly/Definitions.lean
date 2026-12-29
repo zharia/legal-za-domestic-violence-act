@@ -73,7 +73,7 @@ theorem dva_s1_age_seventeen_is_child :
     DVASection1Child 17 := by
   simp [DVASection1Child]
 
-theorem dva_s1_disability_requires_moderate_to_severe_impairment
+theorem dva_s1_disability_requires_moderate_to_severe_limitation
     (f : DVASection1DisabilityFacts)
     (h : DVASection1DisabilityQualifies f) :
     f.limitationSeverity = .moderate ∨ f.limitationSeverity = .severe :=
