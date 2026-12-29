@@ -1,4 +1,5 @@
 import DVAActOnly.ProtectionOrder
+import DVAActOnly.Complainant
 import DVAActOnly.Court
 import DVAActOnly.ClerkOfCourt
 import DVAActOnly.ClerkConsumersSections7To13
@@ -120,6 +121,7 @@ structure DVASection8FurtherWarrantIdentityFacts where
   clerkCourtIdentity : Nat
   clerkAttachedToProtectionOrderCourt : Prop
   complainantIdentity : Nat
+  complainantEvidence : DVASection1ComplainantEvidence
   affidavitComplainantIdentity : Nat
   respondentIdentity : Nat
   existingWarrantIdentity : Nat
@@ -164,7 +166,7 @@ theorem dva_s8_3_affidavit_triggers_further_warrant_for_same_parties
       f.furtherWarrantRespondentIdentity = f.respondentIdentity ∧
       f.furtherWarrantProtectionOrderIdentity = f.protectionOrderIdentity ∧
       f.baseFacts.furtherWarrantIssued := by
-  rcases h.2.2.2 hTrigger with
+  rcases h.2.2.2.2.2 hTrigger with
     ⟨_, _, _, _, hDifferent, hRecipient, hRespondent, hOrder, hIssued⟩
   exact ⟨hDifferent,hRecipient,hRespondent,hOrder,hIssued⟩
 
@@ -174,7 +176,7 @@ theorem dva_s8_3_further_warrant_affidavit_belongs_to_same_complainant
     (h : DVASection8FurtherWarrantIdentityCompliant f)
     (hTrigger : DVASection8FurtherWarrantTrigger f) :
     f.affidavitComplainantIdentity = f.complainantIdentity :=
-  (h.2.2.2 hTrigger).1
+  (h.2.2.2.2.2 hTrigger).1
 
 private def s8CourtFacts : DVASection1CourtFacts :=
   { courtIdentity := 1
@@ -250,6 +252,32 @@ private def s8ClerkFacts : DVASection1ClerkOfCourtFacts :=
     role := .clerk
     appointedUnderReferencedMagistratesCourtsActSection13 := True }
 
+private def s8ComplainantEvidence : DVASection1ComplainantEvidence :=
+  .direct {
+    personIdentity := 2
+    respondentIdentity := 3
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence := {
+      complainantIdentity := 2
+      respondentIdentity := 3
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := True
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False }
+    domesticViolenceFacts := {
+      complainantIdentity := 2
+      form := .physicalAbuse
+      evidence := .physicalAbuse {
+        complainantIdentity := 2
+        mechanism := .physicalViolence
+        directedAtComplainant := True
+        substanceClass := none
+        substanceAdministrationWithoutConsent := False } } }
+
 private def s8FurtherWarrant : DVASection8FurtherWarrantIdentityFacts :=
   { baseFacts :=
       { clerkIdentity := 30
@@ -264,6 +292,7 @@ private def s8FurtherWarrant : DVASection8FurtherWarrantIdentityFacts :=
     clerkCourtIdentity := 1
     clerkAttachedToProtectionOrderCourt := True
     complainantIdentity := 2
+    complainantEvidence := s8ComplainantEvidence
     affidavitComplainantIdentity := 2
     respondentIdentity := 3
     existingWarrantIdentity := 20
@@ -275,8 +304,33 @@ private def s8FurtherWarrant : DVASection8FurtherWarrantIdentityFacts :=
     furtherWarrantRespondentIdentity := 3
     furtherWarrantProtectionOrderIdentity := 10 }
 
+example : ¬ DVASection8FurtherWarrantIdentityCompliant
+    { s8FurtherWarrant with complainantIdentity := 9 } := by
+  simp [DVASection8FurtherWarrantIdentityCompliant,
+    DVASection8FurtherWarrantTrigger,
+    DVASection8FurtherWarrantDutySatisfied,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s8FurtherWarrant,s8ClerkFacts,s8ComplainantEvidence]
+
 example : DVASection8FurtherWarrantIdentityCompliant s8FurtherWarrant := by
   simp [DVASection8FurtherWarrantIdentityCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s8ComplainantEvidence,
     DVASection8FurtherWarrantTrigger,
     DVASection8FurtherWarrantDutySatisfied,
     DVASection1ClerkOfCourtQualifies,
@@ -286,6 +340,15 @@ example : ¬ DVASection8FurtherWarrantIdentityCompliant
     { s8FurtherWarrant with
       furtherWarrantRespondentIdentity := 99 } := by
   simp [DVASection8FurtherWarrantIdentityCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s8ComplainantEvidence,
     DVASection8FurtherWarrantTrigger,
     DVASection8FurtherWarrantDutySatisfied,
     DVASection1ClerkOfCourtQualifies,
@@ -298,6 +361,15 @@ example : DVASection8FurtherWarrantIdentityCompliant
           complainantAffidavitFiledInPrescribedForm := False
           furtherWarrantIssued := False } } := by
   simp [DVASection8FurtherWarrantIdentityCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s8ComplainantEvidence,
     DVASection8FurtherWarrantTrigger,
     DVASection8FurtherWarrantDutySatisfied,
     DVASection1ClerkOfCourtQualifies,
@@ -321,6 +393,15 @@ example : DVASection8FurtherWarrantIdentityCompliant
           existingWarrantExecutedAndCancelled := True
           existingWarrantLostOrDestroyed := False } } := by
   simp [DVASection8FurtherWarrantIdentityCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s8ComplainantEvidence,
     DVASection8FurtherWarrantTrigger,
     DVASection8FurtherWarrantDutySatisfied,
     DVASection1ClerkOfCourtQualifies,
@@ -330,6 +411,15 @@ example : ¬ DVASection8FurtherWarrantIdentityCompliant
     { s8FurtherWarrant with
       affidavitComplainantIdentity := 99 } := by
   simp [DVASection8FurtherWarrantIdentityCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s8ComplainantEvidence,
     DVASection8FurtherWarrantTrigger,
     DVASection8FurtherWarrantDutySatisfied,
     DVASection1ClerkOfCourtQualifies,
