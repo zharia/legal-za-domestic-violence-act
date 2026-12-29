@@ -2677,3 +2677,8 @@ The attempted `DomesticViolence.Definitions` import was unavailable in the Act-o
 ### A5 service actor identity regressions
 
 Sheriff and peace-officer qualification evidence is now required to identify the actual service actor; ss 5/s 6 also require court identification of the peace officer. Negative regressions reject qualified-but-different actors and missing court identification. Test commits `24b2edb635dcdb643e1fa0a819c80e16ed5b0cc1` and `c4c8bd366147b75dd0490e0e73e1f14fe02ab42e`; exact-head CI pending.
+
+
+### A5 sheriff identity correction
+
+The first identity-mismatch regression exposed that the sheriff qualification evidence was not bound to the selected service actor (unlike the peace-officer route). Added that equality to both s 5/s 6 and s 13 predicates at `aaf5e7276662786c5dc53a69e306ff2ad3bf844b` and `ad200d973d82ed18a215e77ed519349490437759`. Exact-head CI pending.
