@@ -11692,3 +11692,8 @@ The Section 12 temporal-model migration and dependent Section 4 application/capt
 ## 29 December 2026 — section 13 commencement-source correction
 
 Corrected `source/section-13-exact-gazette-collation.md`: the substituted s 13(1) effective interval is now explicitly unresolved under the permitted Act-only source boundary. The former 14 April 2023 date, Proclamation R.117/2023 and general South African Government Act-history page are no longer listed as operative authorities. The text collation remains anchored to Act 116/1998 s 13 and Act 14/2021 s 19, GG 45824, printed folio 54. This corrects source/commencement discipline only; it does not close s 13 semantic coverage or Stage 1.
+
+
+## 29 December 2026 — section 13 source-boundary correction verified
+
+The corrected section 13 collation and nested-unit audit passed exact-head full CI [52565087248](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52565087248) at `568669ae5f1980ec7e9995f03c41930dc9c95939`. All gates passed, including the executable model inventory. This accepts the source-boundary correction only; it does not close the section 13 semantic or whole-Act audit gates.
