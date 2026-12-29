@@ -266,6 +266,7 @@ private def s13SharedPeaceOfficerService :
     complainantIdentity := 21
     respondentIdentity := 22
     complainantAndRespondentShareSameResidence := True
+    documentIdentity := 71
     documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
     recipientIdentity := 22
     serviceEffectedByHand := True
