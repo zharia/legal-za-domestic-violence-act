@@ -2406,3 +2406,10 @@ Added positive and negative s 5(2) regressions. The positive path carries the el
 Added positive and negative s 5(2) regressions. The positive route uses physical violence against another person while the common intent is directed at compelling the complainant; the lawful-right condition is retained. The negative regression rejects the route when the selected lawful-right condition is absent. The four statutory paragraphs/eight concrete routes, paragraph (d) electronic/fear requirements and received-threat distinction remain unchanged. Source: `source/dva-section1-intimidation-operative-consumer-2026-12-29.md`. Code head `6e9debe4bfab73cbf260a362334244ecfb314c80`; exact-head full CI [52413740491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413740491) running, not yet accepted.
 
 Acceptance roll-up: sexual-abuse CI [52413037723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413037723), spiritual-abuse CI [52413345269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413345269), and elder-abuse CI [52413570128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413570128) all passed full Lean build and executable inventory.
+
+
+## A5 harassment continuation — 29 December 2026
+
+Added a positive s 5(2) regression using the non-consensual monitoring/tracking paragraph. The complainant-target identity, monitoring event and lack of consent are preserved through the section 1 umbrella and respondent link. Existing paragraph (a) syntactic scope remains represented under both readings; no legal resolution is fabricated. Source: `source/dva-section1-harassment-operative-consumer-2026-12-29.md`. Code head `99f69b69e052daeaefe17af40bda1b4127d9c225`; exact-head full CI pending.
+
+Intimidation consumer increment is accepted: full CI [52413740491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413740491) passed at `6e9debe4bfab73cbf260a362334244ecfb314c80`.
