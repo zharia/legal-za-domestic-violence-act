@@ -47,3 +47,8 @@ No reading is selected by this document. U-108 remains open. This issue is disti
 ## Regression tranche accepted
 
 The complementary peace-officer-only positive case and neither-term negative case passed exact-head full CI [52615651022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52615651022) at code head `7e6f52be4df28080c6ca31b21f5f173a52bc6444`. This accepts the bounded regression tranche only. The interpretation remains open under U-108 pending independent legal construction review; the model continues to expose both readings.
+
+
+## Paragraph (a)/(b) evidence-branch activation correction — 29 December 2026
+
+A further semantic-vacuity review found that selecting `.orderUnderParagraphA` or `.recommendationUnderParagraphB` could previously pass when the corresponding nested `orderImposed` or `recommendationMade` proposition was false, because the nested compliance predicates were implication-shaped. `DVASection7_2ConditionEvidenceQualifies` now explicitly requires the selected branch's order/recommendation to have been made before evaluating its detailed compliance. Added negative regressions for a paragraph (a) evidence record with no order and a paragraph (b) evidence record with no recommendation. Code commit `5b3031728018492179b2e285cd5cd1d8b5f5cbb7`; exact-head full CI [52616487008](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52616487008) is queued. This is a bounded activation-gate correction; the conjunction interpretation remains unresolved under U-108.
