@@ -17,11 +17,13 @@ rules.
 structure DVASection13FeeBeneficiaryDefinitionLinkFacts where
   scheme : DVASection13FinancialAssistanceSchemeFacts
   feeFacts : DVASection13ServiceFeeFacts
+  actualServiceDocumentIdentity : Nat
   respondentLinkFacts : Option DVASection1RespondentComplainantDefinitionLinkFacts
 
 def DVASection13FeeBeneficiaryDefinitionLinkedCompliant
     (f : DVASection13FeeBeneficiaryDefinitionLinkFacts) : Prop :=
   DVASection13ServiceFeeAssistanceCompliant f.scheme f.feeFacts ∧
+  f.feeFacts.serviceDocumentIdentity = f.actualServiceDocumentIdentity ∧
   (f.feeFacts.beneficiaryRole = .complainant ∨
     ∃ respondentLink,
       f.respondentLinkFacts = some respondentLink ∧
@@ -44,6 +46,7 @@ theorem dva_s13_2_respondent_fee_beneficiary_requires_DVA_respondent_link
         f.feeFacts.complainantIdentity := by
   change
     DVASection13ServiceFeeAssistanceCompliant f.scheme f.feeFacts ∧
+      f.feeFacts.serviceDocumentIdentity = f.actualServiceDocumentIdentity ∧
       (f.feeFacts.beneficiaryRole = .complainant ∨
         ∃ respondentLink,
           f.respondentLinkFacts = some respondentLink ∧
@@ -52,7 +55,7 @@ theorem dva_s13_2_respondent_fee_beneficiary_requires_DVA_respondent_link
             f.feeFacts.respondentIdentity ∧
           respondentLink.respondentFacts.complainantIdentity =
             f.feeFacts.complainantIdentity) at h
-  rcases h.2 with hComplainant | hRespondentLink
+  rcases h.2.2 with hComplainant | hRespondentLink
   · exact False.elim (by rw [hRespondent] at hComplainant; contradiction)
   · exact hRespondentLink
 
@@ -139,6 +142,7 @@ private def s13RespondentFeeLink :
     DVASection13FeeBeneficiaryDefinitionLinkFacts :=
   { scheme := s13FeeScheme
     feeFacts := s13RespondentFeeFacts
+    actualServiceDocumentIdentity := 31
     respondentLinkFacts := some (s13FeeRespondentLink 10 20) }
 
 example : DVASection13FeeBeneficiaryDefinitionLinkedCompliant
@@ -191,6 +195,30 @@ example : ¬ DVASection13FeeBeneficiaryDefinitionLinkedCompliant
 example : ¬ DVASection13FeeBeneficiaryDefinitionLinkedCompliant
     { s13RespondentFeeLink with
       respondentLinkFacts := none } := by
+  simp [DVASection13FeeBeneficiaryDefinitionLinkedCompliant,
+    DVASection13ServiceFeeAssistanceCompliant,
+    DVASection13FinancialAssistanceSchemeCompliant,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    s13RespondentFeeLink,s13RespondentFeeFacts,s13FeeScheme,
+    s13FeeRespondentLink,s13FeeRespondentFacts,
+    s13FeeComplainantEvidence,s13FeeRelationship,s13FeeDomesticViolence]
+
+
+example : ¬ DVASection13FeeBeneficiaryDefinitionLinkedCompliant
+    { s13RespondentFeeLink with actualServiceDocumentIdentity := 32 } := by
   simp [DVASection13FeeBeneficiaryDefinitionLinkedCompliant,
     DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant,
