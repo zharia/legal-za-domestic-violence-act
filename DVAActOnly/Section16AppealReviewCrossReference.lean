@@ -41,6 +41,8 @@ def DVASection16ApplicableAppealReviewSources
 
 structure DVASection16AppealReviewFacts where
   proceedingsUnderThisAct : Prop
+  proceedingIdentity : Nat
+  appealReviewProceedingIdentity : Nat
   textVersion : DVASection16TextVersion
   externalAppealReviewSourcesApplied :
     List DVASection16AppealReviewSource
@@ -51,9 +53,10 @@ referenced Acts are represented. -/
 def DVASection16AppealReviewCrossReferenceCompliant
     (f : DVASection16AppealReviewFacts) : Prop :=
   f.proceedingsUnderThisAct →
-    ∀ source,
-      source ∈ DVASection16ApplicableAppealReviewSources f.textVersion →
-      source ∈ f.externalAppealReviewSourcesApplied
+    (f.appealReviewProceedingIdentity = f.proceedingIdentity ∧
+      ∀ source,
+        source ∈ DVASection16ApplicableAppealReviewSources f.textVersion →
+        source ∈ f.externalAppealReviewSourcesApplied)
 
 theorem dva_s16_original_cross_references_are_two :
     dvaSection16OriginalAppealReviewSources.length = 2 := by decide
@@ -65,13 +68,16 @@ theorem dva_s16_cross_references_apply_to_DVA_proceedings
     (f : DVASection16AppealReviewFacts)
     (h : DVASection16AppealReviewCrossReferenceCompliant f)
     (hProceedings : f.proceedingsUnderThisAct) :
-    ∀ source,
-      source ∈ DVASection16ApplicableAppealReviewSources f.textVersion →
-      source ∈ f.externalAppealReviewSourcesApplied :=
+    f.appealReviewProceedingIdentity = f.proceedingIdentity ∧
+      ∀ source,
+        source ∈ DVASection16ApplicableAppealReviewSources f.textVersion →
+        source ∈ f.externalAppealReviewSourcesApplied :=
   h hProceedings
 
 example : DVASection16AppealReviewCrossReferenceCompliant
     { proceedingsUnderThisAct := True
+      proceedingIdentity := 160
+      appealReviewProceedingIdentity := 160
       textVersion := .originalAct116
       externalAppealReviewSourcesApplied :=
         dvaSection16OriginalAppealReviewSources } := by
@@ -100,9 +106,23 @@ example : ¬ DVASection16AppealReviewCrossReferenceCompliant
 
 example : DVASection16AppealReviewCrossReferenceCompliant
     { proceedingsUnderThisAct := False
+      proceedingIdentity := 160
+      appealReviewProceedingIdentity := 161
       textVersion := .substitutedByAct14Of2021
       externalAppealReviewSourcesApplied := [] } := by
   intro hProceedings
   exact False.elim hProceedings
+
+
+example : ¬ DVASection16AppealReviewCrossReferenceCompliant
+    { proceedingsUnderThisAct := True
+      proceedingIdentity := 160
+      appealReviewProceedingIdentity := 161
+      textVersion := .substitutedByAct14Of2021
+      externalAppealReviewSourcesApplied :=
+        dvaSection16CurrentAppealReviewSources } := by
+  simp [DVASection16AppealReviewCrossReferenceCompliant,
+    DVASection16ApplicableAppealReviewSources,
+    dvaSection16CurrentAppealReviewSources]
 
 end DomesticViolenceAct
