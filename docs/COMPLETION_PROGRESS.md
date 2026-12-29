@@ -11551,3 +11551,12 @@ The 355 locator rows previously marked `Unassessed` have been synchronized from 
 The B1–B2 join remains separate: 676 B1 rows processed, 458 distinct nested-register IDs attached to 93 ActRule rows, and two additional legacy IDs for s 14/s 16. The 676 count is now reproduced at category level (35 component headings + 589 labelled candidates + 52 definition-parent candidates); it is a defined processing subset, not a statutory denominator. The published join still lacks a row-level generator/input manifest to verify exact membership and exclusions.
 
 **Stage 1 remains open.** Next: verify all 720 candidate mappings and proposed IDs against the permitted enacted/Gazette text; accept/freeze the canonical ID scheme with migration rules; reproduce the 676-row join processing count; and complete the remaining Stage 1 acceptance checks. No Lean semantics were changed and no statutory unit was marked formally complete by this crosswalk.
+
+
+### B1–B2 row-level output attachment manifest — 29 December 2026
+
+Created `source/b1-b2-row-level-attachment-manifest-2026-12-29.md` from the current 693-row nested register, the 93-row candidate join, and the 29 December crosswalk. The manifest lists each nested-register ID once, carries its proposed canonical ID where mapped, inverts every AR-to-B1 candidate attachment, and preserves unattached rows. It reproduces 458 attached B1 IDs across 93 AR rows and identifies 19 B1 IDs attached to multiple AR rows.
+
+This closes the output attachment visibility gap. It does **not** reconstruct the 676-row generator input set; that remains open because the historical input snapshot and exact inclusion/exclusion rules are absent. The manifest is explicitly not a statutory completion denominator or semantic acceptance record. Linked from `source/whole-act-nested-unit-audit-2026-12-29.md` and the controlling checklist.
+
+Commit: `d1f93b5cf155ee1986624bc5bf7f9dc3c2a71aa2` (manifest); `ce4fba384a51a961b3a8c1f79b8b139c6ba05df0` (count clarification); `4a759a535a63d13a58890e4b56d7b163c9707e9d` (audit link); `253868a2158905fe055eaf83a10e0d5d2a7ba549` (checklist sync). Exact-head CI pending.
