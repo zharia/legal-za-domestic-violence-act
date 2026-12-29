@@ -25,18 +25,24 @@ def DVASection13FeeBeneficiaryDefinitionLinkedCompliant
   DVASection13ServiceFeeAssistanceCompliant f.scheme f.feeFacts ∧
   (f.feeFacts.serviceDocumentIdentity = f.actualServiceDocumentIdentity ∧
     (f.feeFacts.beneficiaryRole = .complainant ∨
-      ∃ respondentLink,
-        f.respondentLinkFacts = some respondentLink ∧
-        DVASection1RespondentComplainantDefinitionLinkQualifies respondentLink ∧
-        respondentLink.respondentFacts.respondentIdentity =
-          f.feeFacts.respondentIdentity ∧
-        respondentLink.respondentFacts.complainantIdentity =
-          f.feeFacts.complainantIdentity))
+      (f.feeFacts.serviceIsUnderThisAct ∧
+        f.feeFacts.feeForServiceIsPayable ∧
+        f.feeFacts.beneficiaryLacksMeansToPayFee →
+        ∃ respondentLink,
+          f.respondentLinkFacts = some respondentLink ∧
+          DVASection1RespondentComplainantDefinitionLinkQualifies respondentLink ∧
+          respondentLink.respondentFacts.respondentIdentity =
+            f.feeFacts.respondentIdentity ∧
+          respondentLink.respondentFacts.complainantIdentity =
+            f.feeFacts.complainantIdentity)))
 
 theorem dva_s13_2_respondent_fee_beneficiary_requires_DVA_respondent_link
     (f : DVASection13FeeBeneficiaryDefinitionLinkFacts)
     (h : DVASection13FeeBeneficiaryDefinitionLinkedCompliant f)
-    (hRespondent : f.feeFacts.beneficiaryRole = .respondent) :
+    (hRespondent : f.feeFacts.beneficiaryRole = .respondent)
+    (hService : f.feeFacts.serviceIsUnderThisAct)
+    (hFee : f.feeFacts.feeForServiceIsPayable)
+    (hNoMeans : f.feeFacts.beneficiaryLacksMeansToPayFee) :
     ∃ respondentLink,
       f.respondentLinkFacts = some respondentLink ∧
       DVASection1RespondentComplainantDefinitionLinkQualifies respondentLink ∧
@@ -44,21 +50,10 @@ theorem dva_s13_2_respondent_fee_beneficiary_requires_DVA_respondent_link
         f.feeFacts.respondentIdentity ∧
       respondentLink.respondentFacts.complainantIdentity =
         f.feeFacts.complainantIdentity := by
-  change
-    DVASection13ServiceFeeAssistanceCompliant f.scheme f.feeFacts ∧
-      f.feeFacts.serviceDocumentIdentity = f.actualServiceDocumentIdentity ∧
-      (f.feeFacts.beneficiaryRole = .complainant ∨
-        ∃ respondentLink,
-          f.respondentLinkFacts = some respondentLink ∧
-          DVASection1RespondentComplainantDefinitionLinkQualifies respondentLink ∧
-          respondentLink.respondentFacts.respondentIdentity =
-            f.feeFacts.respondentIdentity ∧
-          respondentLink.respondentFacts.complainantIdentity =
-            f.feeFacts.complainantIdentity) at h
-  rcases h with ⟨_hService, ⟨_hDocument, hRoleOrLink⟩⟩
-  rcases hRoleOrLink with hComplainant | hRespondentLink
+  rcases h with ⟨_hServiceFee, ⟨_hDocument, hRoleOrConditionalLink⟩⟩
+  rcases hRoleOrConditionalLink with hComplainant | hRespondentLink
   · exact False.elim (by rw [hRespondent] at hComplainant; contradiction)
-  · exact hRespondentLink
+  · exact hRespondentLink ⟨hService,hFee,hNoMeans⟩
 
 theorem dva_s13_2_complainant_fee_beneficiary_uses_existing_DVA_complainant_link
     (f : DVASection13FeeBeneficiaryDefinitionLinkFacts)
