@@ -3823,4 +3823,7 @@ Source-first audit confirms four alternative effects: abuse, humiliation, degrad
 **Elder abuse:** s 1(1) elder-abuse route linked through the umbrella to s 5(2). Older Persons Act s 30(2) remains opaque; DVA domestic relationship and identity conditions remain explicit. Exact-head full CI [52413570128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413570128) passed at 6a330fa6c938d22f8aa9764a8012b4418f36ed38. Source: source/dva-section1-elder-abuse-operative-consumer-2026-12-29.md.
 
 
-**Intimidation:** s 1(1) four-paragraph/eight-route audit and s 5(2) consumer regression. Exact-head full CI [52413740491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413740491) running at 6e9debe4bfab73cbf260a362334244ecfb314c80. Source: source/dva-section1-intimidation-operative-consumer-2026-12-29.md.
+**Intimidation:** s 1(1) four-paragraph/eight-route audit and s 5(2) consumer regression. Exact-head full CI [52413740491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413740491) passed at 6e9debe4bfab73cbf260a362334244ecfb314c80. Source: source/dva-section1-intimidation-operative-consumer-2026-12-29.md.
+
+
+**Harassment:** s 1(1) nine-paragraph/ten-mechanism model, paragraph-specific source boundaries and s 5(2) consumer regression for non-consensual tracking. Exact-head full CI pending at code head 99f69b69e052daeaefe17af40bda1b4127d9c225. Source: source/dva-section1-harassment-operative-consumer-2026-12-29.md.
