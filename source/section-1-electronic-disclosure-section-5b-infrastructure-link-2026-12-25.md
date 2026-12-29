@@ -99,3 +99,8 @@ The first network-identity implementation run [52419599484](https://github.com/z
 ## Section 5B(12) nested source-node attachment — 29 December 2026
 
 The source node `DVA:s-5b:L1247:12` for the DVA's definition of “host” is attached to AR-033, the s 5B(6)(a) removal-order target consumer. This is a bounded source-to-consumer attachment only. The s 5B(1)(b)(v) particulars route and s 5B(3)(b)(ii)(cc) cancellation-ground route remain separate typed host/disclosure consumers and are not treated as closed by the AR-033 attachment. Exact-head full CI [52575243148](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52575243148) passed at `7c2cc4cbe9742a38c56dff4b1bf397141623edaf`, including the active host/provider/service identity regressions.
+
+
+## Typed s 5B(1)(b)(v) and s 5B(3)(b)(ii)(cc) consumer closure — 29 December 2026
+
+The DVA-only active module `DVAActOnly.Section5BHostDisclosureConsumers` now binds the s 5B(1)(b)(v) host/disclosure candidate clues to the same communication and typed provider/service evidence, using the s 5B(12) host definition where the clue is a host route. It also binds the s 5B(3)(b)(ii)(cc) cancellation assertion to the served provider's own service and same communication, preserving the statutory no-host OR no-disclosure disjunction. The host provider remains distinct from the directed provider where the Act does not require identity. Non-use is represented as an applicant affidavit assertion, not as a judicial finding. Exact-head full CI [52580603178](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52580603178) passed at `e58bbae130a2c878d98d61b06efde30a9238b8fb`. Details and limitations: `source/dva-section5b-host-disclosure-consumer-links-2026-12-29.md`.

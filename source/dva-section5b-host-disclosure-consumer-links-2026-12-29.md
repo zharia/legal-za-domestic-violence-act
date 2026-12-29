@@ -1,0 +1,49 @@
+# DVA section 5B host/disclosure consumer links
+
+**Date:** 29 December 2026  
+**Primary DVA units:** s 5B(1)(b)(v), s 5B(3)(b)(ii)(cc), read with s 5B(12).  
+**Source text:** `source/domestic-violence-act-116-of-1998.md`, s 5B; targeted Gazette collation `source/section-5a-5c-gazette-page-image-collation.md`.  
+**Version/effective interval:** ss 5B and 5C were inserted by Act 14 of 2021 s 10. Act 14/2021 s 28(1) makes commencement proclamation-dependent; under the binding permitted-source mandate the proclamation is excluded. The effective interval remains unresolved.
+
+## 1. Statutory distinctions
+
+- **s 5B(1)(b)(v):** the provider direction may request any information available to the directed provider that may assist the court to identify the electronic communications service provider whose service was used to host, or was/is used to disclose, the communication in question. This is an identification clue about a candidate host/disclosure provider. The candidate is not necessarily the provider served with the direction.
+- **s 5B(3)(b)(ii)(cc):** the provider served with the direction may apply to cancel it on the ground that *its own service* was not used to host **or** was/is not used to disclose the communication in question. The statutory ground is disjunctive. The provider's assertion in its application affidavit is not itself a judicial finding.
+- **s 5B(12):** “host” means storing an electronic communication on an electronic communications network used to provide an electronic communications service, where it can be viewed, copied or downloaded. This is the DVA's own definition; no external network definition is imported.
+
+## 2. s 5B(1)(b)(v) typed particulars
+
+Added `DVAActOnly.Section5BHostDisclosureConsumers` and integrated it into `DomesticViolenceActCore`.
+
+`DVASection5BTypedHostingOrDisclosureProviderClue` carries:
+- the statutory use class (host, currently disclose, previously disclose);
+- the information item;
+- the same communication identity;
+- the candidate provider's DVA provider/service facts; and
+- optional typed host facts for the host route.
+
+`DVASection5BHostDisclosureParticularsLinked` requires the typed clue list to correspond in order and content to the original s 5B(1)(b)(v) information items. Every clue is bound to the communication in the direction gateway. A host clue must satisfy the DVA s 5B(12) definition against the candidate provider/service, including qualifying DVA network and at least one view/copy/download capability. A disclosure clue must identify the service recorded for the same communication. The candidate provider is deliberately not equated with the provider served with the direction.
+
+## 3. s 5B(3)(b)(ii)(cc) typed cancellation ground
+
+`DVASection5BProviderServiceUseStatusFacts` and `DVASection5BProviderServiceUseStatusLinked` compose the existing cancellation-application predicate with:
+- the same DVA-qualified direction gateway and communication;
+- the same provider served with the direction and making the application;
+- a positive affidavit identity, provider identity and communication identity;
+- typed host facts for positive host use, evaluated under s 5B(12);
+- typed disclosure facts for positive disclosure use, bound to the same communication and the applicant provider's own service; and
+- explicit affidavit assertions where the provider says its service was not used to host or disclose.
+
+The typed host/disclosure statuses must agree with the pre-existing application fields. The other two cancellation grounds (not providing a service to complainant/respondent, and requested information unavailable in records) are held false in this bounded (cc) wrapper so that it does not silently accept a cancellation under a different paragraph. The wrapper preserves the statutory disjunction: no-host **or** no-disclosure is sufficient; both use routes being established is rejected. A non-use assertion is modelled as the applicant provider's ground, not as a court finding or independently authenticated truth.
+
+## 4. Regression coverage
+
+- s 5B(1)(b)(v): positive typed host clue; positive current-disclosure clue; negative mismatched communication identity.
+- s 5B(3)(b)(ii)(cc): positive no-host / disclosure-used branch; positive host-used / no-disclosure branch; positive both-non-use branch; negative where both host and disclosure use are established.
+- The shared s 5B(12) host predicate already has separate provider/service identity and accessibility regressions in `DVAActOnly.Section5BRemovalOrderLink`.
+
+**Acceptance:** exact-head full CI [52580603178](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52580603178) passed at code head `e58bbae130a2c878d98d61b06efde30a9238b8fb`, including the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+## 5. Remaining boundary
+
+This accepts the two bounded typed consumer links only. It does not close the full 63-unit s 5B source/version and semantic audit, the remaining s 5B nested units, the complete AR-031/AR-032 row review, reverse traceability, A1 currency, Stage 1 or independent legal review.
