@@ -1,3 +1,5 @@
+> **OUT OF SCOPE / QUARANTINED — historical legacy record:** The version-selector references in this note concern the legacy `DomesticViolence/ProceedingsAndCosts.lean` model and proclamation-derived effective dates. That module is not imported into the active DVA-only core. The active representation is `DVAActOnly/Section10Variation.lean`; no commencement interval is assigned from an excluded proclamation.
+
 # Section 10(1)(b) — opposition notice destinations
 
 **Date:** 23 December 2026  
