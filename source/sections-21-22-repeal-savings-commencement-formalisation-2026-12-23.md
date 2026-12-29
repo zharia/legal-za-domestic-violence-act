@@ -67,3 +67,13 @@ The first CI run after adding the pending-at-commencement condition exposed one 
 ### Corrected section 21 condition — exact-head CI passed (23 December 2026)
 
 The transition model now requires both (i) origin under the repealed Prevention of Family Violence Act and (ii) the application, proceedings or interdict being pending at commencement of the DVA. The positive regressions cover applications, instituted proceedings and granted interdicts; negative coverage rejects non-originating and non-pending matters. Section 21's five repeal targets and three savings classes are also proven distinct. Section 22 regressions cover the short title and all three commencement gateway limbs. The descriptive `WholeAct.lean` s 21 row was aligned with the pending-at-commencement trigger. Corrected exact-head CI [51394740990](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51394740990) passed for code head `453ef51d753d3fab57f4875a773ac75e8c5f2542`, including full Lean build and executable model inventory. This closes the narrow s 21/22 code-verification increment only; source review and whole-Act completeness remain open.
+
+## Active DVA-only implementation correction — 29 December 2026
+
+The active Lake target is now `DVAActOnly.ClosingProvisions`, imported by `DomesticViolenceActCore`. This supersedes the legacy `DomesticViolence/TransitionAndCommencement.lean` references for active-build purposes.
+
+The active s 21 model enumerates exactly the five repealed predecessor-Act provisions (ss 1, 2, 3, 6 and 7). Its s 21(2) savings predicate covers an application made, proceedings instituted or an interdict granted under the predecessor Act. **It does not require the matter to have been pending at commencement**: the enacted s 21(2) text contains no such condition. The earlier 23 December “pending-at-commencement” model was an over-narrow legacy interpretation and is not active-build evidence. This aligns the active model with the source-only U-081 disposition in `source/b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md`.
+
+The active s 22 model records the exact short title and requires both a date fixed by the President by proclamation and publication in the Gazette. The date remains an input; its historical evidence is separately recorded in `DVAActOnly.AmendmentChronology`.
+
+Exact-head full CI [52488202835](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52488202835) passed at code head `9f435adbd915e12d35c129a820ccbc71760aeac0`, including the full Lean build and executable model inventory. The active s 21–22 code increment is verified; independent legal review and global source/version acceptance remain open.
