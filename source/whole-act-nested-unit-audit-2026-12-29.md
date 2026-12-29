@@ -208,3 +208,29 @@ A specific Stage 1 gap has been corrected for current s 20: `DVAActOnly.Schedule
 The s 11(1)(a) proviso now has a positive exclusion regression in addition to the existing negative boundaries; exact-head CI [52542111094](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52542111094) passed at `f7dcc567296c1d2e6d61eec7c1940a7f23dd1740`. The s 17(1) unnumbered offence-consequence connector now has an explicit offence-plus-conviction predicate, same-paragraph/version/history penalty projection and positive/negative regressions; exact-head full CI [52542162486](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52542162486) passed at `48838849a93b5fba138386b217a1f5ff8ed732ec`.
 
 These are bounded unit-level advances only. Stage 1 remains **IN PROGRESS — NOT ACCEPTED** until every one of the 693 nested-register units and 27 Preamble/Schedule units has an accepted semantic/version disposition, active model or reasoned non-formalisation, positive/negative/boundary evidence, bidirectional traceability and source review. Stages 2–11 remain outstanding.
+
+
+## 20. Binding DVA-only source boundary and quarantine audit (29 December 2026)
+
+The binding scope mandate in `docs/DVA_SCOPE_MANDATE.md` limits substantive authority to Act 116 of 1998 and the provisions of Acts 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023 that amend it. The DVA's references to external Acts/instruments remain opaque; no external statutory content, delegated instrument, prescribed form, directive, National Instruction or proclamation is formalised.
+
+Verified active boundary:
+
+- `lakefile.lean` declares the DVA-only library/core and does not declare the legacy `DomesticViolence` tree as a library.
+- `DomesticViolenceActCore.lean` imports DVA-only modules and does not import the legacy tree.
+- `DomesticViolence/`, root `DomesticViolence.lean`, `assistant/` and `ontology/` are explicitly quarantined and excluded from the DVA completion denominator.
+- DVA-only cross-reference modules preserve external Older Persons Act, health-care, peace-officer, weapon, court and clerk qualifications as opaque inputs.
+- The DVA's own s 18A/s 18B, s 19 and s 4A(12) statutory requirements remain in scope; actual directive/regulation/National Instruction content is not modelled.
+- The DVA Schedule is represented only as the four DVA Schedule groupings and five exact third-column amendment operations; external target Acts are not formalised.
+
+Commencement corrections:
+
+- Proclamation-derived commencement dates are excluded. Act 116 s 22, Act 55/2003 s 34, Act 31/2008 s 11(1), Act 1/2011 s 37, Act 14/2021 s 28(1) and the Act 15/2023 s 19 amendment have unresolved effective intervals where the permitted text does not state a date.
+- Act 14/2021 s 28(2) alone expressly commences DVA s 19A on publication (28 January 2022).
+- The active DVA-only chronology records text versions without assigning excluded dates. Four active module comments were corrected, and the CI boundary script now rejects proclamation-derived dates/named commencement proclamations in `DVAActOnly`.
+
+The A1 page-image register and master collation ledger now use proportionate source verification: exact collation of amended/inserted DVA text, focused retained-text checks at partial amendment/version boundaries, targeted image checks for material/OCR-sensitive passages and explicit disposition of identified discrepancies. No blanket character-by-character redline or fresh page-by-page inspection is required. U-053 is closed from enacted DVA text; U-052 and U-054 are quarantined as external statute/proclamation metadata issues.
+
+The source notes that contained proclamation-derived dates now carry scope-correction banners; the legacy external-source reviews are labelled historical/out of scope. See `docs/OUT_OF_SCOPE_QUARANTINE_REGISTER_2026-12-29.md`.
+
+**CI status:** the new import/date-boundary check passed in the workflow for code head `6bf8afa90ef76ff550feeb6106fa7703207ae90c`; full Lean build passed and executable model inventory was still running at the time of this audit update. Whole-Act completion remains open.
