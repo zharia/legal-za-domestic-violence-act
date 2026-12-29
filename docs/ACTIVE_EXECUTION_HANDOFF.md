@@ -1,5 +1,10 @@
 # ACTIVE EXECUTION HANDOFF — 28 December 2026
 
+## Continuation update — 29 December 2026 (A5 host identity proof repair)
+
+Run [52419599484](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52419599484) passed the full Lean build but the executable inventory found one projection theorem that simplified the whole target predicate instead of extracting its host-route branch. The proof now explicitly decomposes the conjunction and projects the host provider/service identities from that branch. Corrected code head `b3399a12daf463154a80aa522550f023877aa292`; exact-head full CI pending.
+
+
 ## Continuation update — 29 December 2026 (A5 electronic communications network)
 
 Completed the Act-only symbol audit for the plural electronic communications network definition. Consumers: section 1 storage/link disclosure; harassment electronic communication evidence; and s 5B(6)(a)/s 5B(12) host. The first two already retained network qualification and same-communication continuity. Corrected the s 5B host route to bind the host provider and hosting service identities to the provider/service targeted by the removal-order record; positive and negative regressions preserve a distinct host versus disclosure provider and reject identity substitution. The singular service-network phrase is not conflated with the plural network definition. Code commits: `af1a4af5c1182dd5448d7da3df8ca738bd07d437`, `dec9bab10cc20f97faca9414009ca02b7c750e2a`. Source: `source/section-1-electronic-disclosure-section-5b-infrastructure-link-2026-12-25.md`. Exact-head full CI pending; do not accept before model inventory passes.
