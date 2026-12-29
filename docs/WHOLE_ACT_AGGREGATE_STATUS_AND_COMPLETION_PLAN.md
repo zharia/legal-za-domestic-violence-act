@@ -187,7 +187,9 @@ At `c6e1c92eb45542515993f9f47e08aa7a65560f4a`, exact-head full CI run [524344400
 
 ## 7. Stage 1 execution update — 29 December 2026
 
-The three-register candidate crosswalk is now structurally complete. The B1 locator ledger contains **720 rows**; the corrected nested register contains **693 distinct nodes**, including seven separately registered unnumbered operative units; the separate Preamble/Schedule register contains **27 rows**. The crosswalk maps all 720 locator rows one-to-one across the three registers, with **zero unmatched rows and zero destination collisions**. The 38 nested units previously absent from the locator ledger (37 s 1 definition parents and s 2(c)) have been integrated.
+The three-register candidate crosswalk is structurally complete. The B1 locator ledger contains **720 rows**; the corrected nested register contains **693 distinct nodes**, including seven separately registered unnumbered operative units; the separate Preamble/Schedule register contains **27 rows**. The crosswalk maps all 720 locator rows one-to-one across the three registers, with **zero unmatched rows and zero destination collisions**. The 38 nested units previously absent from the locator ledger (37 s 1 definition parents and s 2(c)) have been integrated.
+
+The 355 locator rows previously marked `Unassessed` have had their B1 source/hierarchy disposition synchronized from the mapped nested-register row. The locator ledger now has zero `Unassessed` rows. This is B1 source-register status synchronization only; it does not establish B2 semantic acceptance, Lean proof/test coverage or independent legal review.
 
 The seven unnumbered operative nodes now explicitly represented in the nested register are the s 2 opening clause; s 11(1)(a) interests-of-justice proviso; s 12(1) concluding words; s 16 incorporation sentence; s 17(1) offence-consequence connector; s 17(3) actor/penalty-consequence connector; and s 20 operative sentence.
 
