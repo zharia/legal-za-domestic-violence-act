@@ -6,7 +6,7 @@
 
 - Principal Act: Domestic Violence Act 116 of 1998, section 16.
 - Amendment: Domestic Violence Amendment Act 14 of 2021, GG 45824, section 21, printed folio 54.
-- Commencement: 14 April 2023 under Proclamation R.117 of 2023, GG 48419.
+- Commencement: not established by the permitted Act text. Act 14/2021 s 28(1) makes commencement proclamation-dependent; proclamations are excluded by the binding source mandate and no date is used in the Act-only model.
 - Operation: section 21 substitutes section 16 of the principal Act in full.
 
 ## Enacted replacement text
@@ -38,10 +38,9 @@ A source discrepancy remains noteworthy: the Department of Justice consolidated 
 
 The A1 page-image coverage register already records printed folio 54 as visually inspected in the relevant Act 14/2021 sequence. This collation relies on that existing register entry and the accessible official Gazette text; it does not claim a new screenshot or fresh image inspection.
 
-This is a bounded collation of the whole substituted section, not a complete token-level redline of every retained provision in the principal Act. The provision itself states the applicable statutory appeal and review framework; this collation makes no claim about the availability, time limits or merits of an appeal or review in a particular case.
+This is a bounded collation of the whole substituted section, not a complete token-level redline of every retained provision in the principal Act. The amendment operation is established by Act 14/2021 s 21; its effective interval remains unassigned under the permitted source boundary. The provision itself states the applicable statutory appeal and review framework; this collation makes no claim about the availability, time limits or merits of an appeal or review in a particular case.
 
 ## Authorities
 
 - Act 14 of 2021, GG 45824, s 21, printed p. 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=27
 - Department of Justice consolidated Domestic Violence Act 116 of 1998, updated to GG 48419, s 16: https://justice.gov.za/legislation/acts/1998-116.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
