@@ -2,21 +2,21 @@
 
 **Status:** candidate reconciliation; **not Stage 1 acceptance**.  
 **Branch:** `main` only.  
-**Inputs:** the 720-row locator ledger, 686-row nested register and separate Preamble/Schedule register, all read from `main`.
+**Inputs:** the 720-row locator ledger, 693-row nested register and separate 27-row Preamble/Schedule register, all read from `main`.
 
 ## Method and safeguards
 
-The nested register contains two different table schemas. The crosswalk reads line numbers from embedded `:L<number>:` snapshot IDs where available and preserves the statutory-path field according to each table's schema. The Preamble/Schedule register is treated as a separate source-unit register, not as part of the nested-register table.
+The nested register contains different table schemas. The crosswalk reads line numbers from embedded `:L<number>:` snapshot IDs where available and preserves the statutory-path field according to each table's schema. The Preamble/Schedule register is treated as a separate source-unit register.
 
 Mapping order:
 1. Exact snapshot-ID match to the nested register.
 2. Whole-provision row to matching component-heading identity.
 3. Exact source-unit ID match to the separate Preamble/Schedule register.
-4. Two s 11 hierarchy mappings explicitly reconciled to the existing s 11 hierarchy source note and the nested register's distinct statutory paths.
+4. Explicit hierarchy/source-note mapping for the separately recorded s 11, s 12, s 16, s 17 and s 20 unnumbered units.
 5. Unique same-section, same-ID-label candidate within three source lines.
 6. Unique same-section text candidate within three source lines, with token-Jaccard similarity at least 0.75 and a margin of at least 0.10.
 
-A one-to-one destination constraint is enforced separately within each register. This remains a navigation/source-inventory crosswalk, not proof that every unit is correctly transcribed, source-verified, versioned, legally classified, or formally represented. Candidate paths are not promoted to canonical IDs until checked against permitted enacted text and Gazette folio/page/paragraph evidence. Unmatched units remain explicit; none is silently discarded. No source outside the permitted corpus was consulted or added.
+A one-to-one destination constraint is enforced separately within each register. This remains a navigation/source-inventory crosswalk, not proof that every unit is correctly transcribed, source-verified, versioned, legally classified, or formally represented. Candidate paths are not promoted to canonical IDs until checked against permitted enacted text and Gazette folio/page/paragraph evidence. No source outside the permitted corpus was consulted or added.
 
 ## Locator-ledger reconciliation
 
@@ -24,15 +24,15 @@ A one-to-one destination constraint is enforced separately within each register.
 |---|---:|
 | Locator-ledger rows processed | 720 |
 | Unique locator IDs | 720 |
-| Rows mapped to nested register | 686 |
+| Rows mapped to nested register | 693 |
 | Rows mapped to Preamble/Schedule register | 27 |
-| Total candidate mappings | 713 |
-| Unmatched locator rows | 7 |
-| Distinct destination IDs | 713 |
+| Total candidate mappings | 720 |
+| Unmatched locator rows | 0 |
+| Distinct destination IDs | 720 |
 | Destination collisions | 0 |
 | Mapping acceptance | None; all remain subject to source verification |
 
-**Mapping methods:** exact snapshot ID: 60; component identity: 35; exact source-unit ID: 27; section + ID label + source-line: 587; section + text + source-line: 2; manual hierarchy/source-note mapping: 2.
+**Mapping methods:** exact snapshot ID: 62; component identity: 35; exact source-unit ID: 27; section + ID label + source-line: 587; section + text + source-line: 2; manual hierarchy/source-note mapping: 7.
 
 ## Candidate crosswalk
 
@@ -194,7 +194,7 @@ A one-to-one destination constraint is enforced separately within each register.
 | `DVA:1-definitions:L595:(b)` | 595 | A complainant may simultaneously with an application for a protection order in terms of | nested | `DVA:s-1:L594:b` | s 1(2)(b) | s 1(2) | unique label and source-line correspondence |
 | `DVA:1-definitions:L598:(c)` | 598 | A respondent who uses a third party actor to commit an act of domestic violence against | nested | `DVA:s-1:L597:c` | s 1(2)(c) | s 1(2) | unique label and source-line correspondence |
 | `DVA:2-duty-to-assist-and-inform-complainant-of-rights:whole` | 603 | ## 2. Duty to assist and inform complainant of rights | nested | `DVA:component:s-2` | s 2 | Act | component-heading correspondence |
-| `DVA:s-2:trigger` | 605 | Any SAPS member must act at the scene, as soon thereafter as reasonably possible, or when the incident is reported | — | — | s 2 unnumbered opening clause | — | no one-to-one destination in current registers; preserve as explicit source-unit addition/review |
+| `DVA:s-2:trigger` | 605 | Any SAPS member must act at the scene, as soon thereafter as reasonably possible, or when the incident is reported | nested | `DVA:s-2:trigger` | s 2 unnumbered opening clause | 'DVA:component:s-2' | exact ID equality only; not legal acceptance |
 | `DVA:2-duty-to-assist-and-inform-complainant-of-rights:L608:(a)` | 608 | render such assistance to the complainant as may be required in the circumstances, | nested | `DVA:s-2:L607:a` | s 2(a) | s 2 | unique label and source-line correspondence |
 | `DVA:2-duty-to-assist-and-inform-complainant-of-rights:L612:(b)` | 612 | if it is reasonably possible to do so, hand a notice containing information as prescribed to | nested | `DVA:s-2:L611:b` | s 2(b) | s 2 | unique label and source-line correspondence |
 | `DVA:2a-obligations-of-functionaries-relating-to-domestic-violence:whole` | 620 | ## 2A. Obligations of functionaries relating to domestic violence | nested | `DVA:component:s-2a` | s 2A | Act | component-heading correspondence |
@@ -574,7 +574,7 @@ A one-to-one destination constraint is enforced separately within each register.
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1779:(f)` | 1779 | not more than three persons for the purpose of providing support to the complainant; | nested | `DVA:s-11:L1778:f` | s 11(1)(a), nested list item (f) | — | unique label and source-line correspondence |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1781:(g)` | 1781 | not more than three persons for the purpose of providing support to the respondent; | nested | `DVA:s-11:L1780:g` | s 11(1)(a), nested list item (g) | — | unique label and source-line correspondence |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1784:(h)` | 1784 | any other person whom the court permits to be present: | nested | `DVA:s-11:L1783:h` | s 11(1)(a), nested list item (h) | — | unique label and source-line correspondence |
-| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1785:proviso` | 1785 | Provided that the court may, if it is satisfied that it is in the interests of justice, exclude any person from attending any part of the proceedings. | — | — | s 11(1)(a) unnumbered interests-of-justice proviso | — | no one-to-one destination in current registers; preserve as explicit source-unit addition/review |
+| `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1785:proviso` | 1785 | Provided that the court may, if it is satisfied that it is in the interests of justice, exclude any person from attending any part of the proceedings. | nested | `DVA:s-11:L1785:proviso` | s 11(1)(a) unnumbered interests-of-justice exclusion proviso | DVA:s-11:L1765:a | section 11 hierarchy source note; unnumbered interests-of-justice proviso attached to s 11(1)(a) |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1789:(b)` | 1789 | Nothing in this subsection limits any other power of the court to hear proceedings in camera | nested | `DVA:s-11:L1788:b` | s 11(1)(b) | — | unique label and source-line correspondence |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1792:(2)` | 1792 |  | nested | `DVA:s-11:L1791:2` | s 11(2) | — | unique label and source-line correspondence |
 | `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1793:(a)` | 1793 | No person may publish in any manner any information which might, directly or indirectly, | nested | `DVA:s-11:L1792:a` | s 11(2)(a) | — | unique label and source-line correspondence |
@@ -584,7 +584,7 @@ A one-to-one destination constraint is enforced separately within each register.
 | `DVA:12-jurisdiction:L1807:(a)` | 1807 | the complainant permanently or temporarily resides, studies, carries on business or is | nested | `DVA:s-12:L1806:a` | s 12(1)(a) | — | unique label and source-line correspondence |
 | `DVA:12-jurisdiction:L1810:(b)` | 1810 | the respondent permanently or temporarily resides, studies, carries on business or is | nested | `DVA:s-12:L1809:b` | s 12(1)(b) | — | unique label and source-line correspondence |
 | `DVA:12-jurisdiction:L1813:(c)` | 1813 | the cause of action arose, | nested | `DVA:s-12:L1812:c` | s 12(1)(c) | — | unique label and source-line correspondence |
-| `DVA:12-jurisdiction:L1814:conclusion` | 1814 | has jurisdiction to grant a protection order as contemplated in this Act. | — | — | s 12(1) unnumbered concluding words | — | no one-to-one destination in current registers; preserve as explicit source-unit addition/review |
+| `DVA:12-jurisdiction:L1814:conclusion` | 1814 | has jurisdiction to grant a protection order as contemplated in this Act. | nested | `DVA:s-12:L1814:conclusion` | s 12(1) unnumbered jurisdictional conclusion | DVA:s-12:L1804:1 | section 12 hierarchy source note; conclusion completing s 12(1), not a fourth territorial connection |
 | `DVA:12-jurisdiction:L1818:(2)` | 1818 | No specific minimum period is required in relation to subsection (1)(a) or (b). | nested | `DVA:s-12:L1817:2` | s 12(2) | — | unique label and source-line correspondence |
 | `DVA:12-jurisdiction:L1821:(3)` | 1821 | A protection order is enforceable throughout the Republic. | nested | `DVA:s-12:L1820:3` | s 12(3) | — | unique label and source-line correspondence |
 | `DVA:13-service-of-documents:whole` | 1823 | ## 13. Service of documents | nested | `DVA:component:s-13` | s 13 | Act | component-heading correspondence |
@@ -605,14 +605,14 @@ A one-to-one destination constraint is enforced separately within each register.
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1865:(c)` | 1865 | providing of the information referred to in section 5B(6); or | nested | `DVA:s-15:L1864:c` | s 15(2)(c) | — | unique label and source-line correspondence |
 | `DVA:15-orders-as-to-costs-of-service-and-directions:L1867:(d)` | 1867 | removal of, or disabling of access to, electronic communication contemplated in section | nested | `DVA:s-15:L1866:d` | s 15(2)(d) | — | unique label and source-line correspondence |
 | `DVA:16-appeal-and-review:whole` | 1871 | ## 16. Appeal and review | nested | `DVA:component:s-16` | s 16 | Act | component-heading correspondence |
-| `DVA:16-appeal-and-review:L1872:incorporation` | 1872 | The provisions in respect of appeal and review contemplated in the Magistrates' Courts Act, 1944 (Act 32 of 1944), and the Superior Courts Act, 2013 (Act No. 10 of 2013), apply to any proceedings in terms of this Act. | — | — | s 16 unnumbered incorporation sentence | — | no one-to-one destination in current registers; preserve as explicit source-unit addition/review |
+| `DVA:16-appeal-and-review:L1872:incorporation` | 1872 | The provisions in respect of appeal and review contemplated in the Magistrates' Courts Act, 1944 (Act 32 of 1944), and the Superior Courts Act, 2013 (Act No. 10 of 2013), apply to any proceedings in terms of this Act. | nested | `DVA:s-16:L1872:incorporation` | s 16 sole unnumbered operative sentence | DVA:component:s-16 | section 16 primary-source reconciliation; sole unnumbered operative sentence |
 | `DVA:17-offences:whole` | 1877 | ## 17. Offences | nested | `DVA:component:s-17` | s 17 | Act | component-heading correspondence |
 | `DVA:17-offences:L1879:(1)` | 1879 | Notwithstanding the provisions of any other law, any person who— | nested | `DVA:s-17:L1878:1` | s 17(1) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1881:(a)` | 1881 | contravenes any prohibition, condition, obligation or order imposed in terms of section 7; | nested | `DVA:s-17:L1880:a` | s 17(1)(a) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1883:(b)` | 1883 | contravenes the provisions of section 11(2)(a); | nested | `DVA:s-17:L1882:b` | s 17(1)(b) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1885:(c)` | 1885 | fails to comply with any direction in terms of the provisions of section 11(2)(b); or | nested | `DVA:s-17:L1884:c` | s 17(1)(c) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1887:(d)` | 1887 | in an affidavit referred to in section 8(4)(a), or in a declaration relating to any application | nested | `DVA:s-17:L1886:d` | s 17(1)(d) | — | unique label and source-line correspondence |
-| `DVA:17-offences:L1890:offence-consequence` | 1890 | is guilty of an offence and liable on conviction— | — | — | s 17(1) unnumbered offence-consequence clause | — | no one-to-one destination in current registers; preserve as explicit source-unit addition/review |
+| `DVA:17-offences:L1890:offence-consequence` | 1890 | is guilty of an offence and liable on conviction— | nested | `DVA:s-17:L1890:offence-consequence` | s 17(1) unnumbered offence-consequence connector | DVA:s-17:L1878:1 | section 17 hierarchy validation; connector introducing s 17(1)(i) and (ii) penalty branches |
 | `DVA:17-offences:L1893:(i)` | 1893 | in the case of an offence referred to in paragraph (a)— | nested | `DVA:s-17:L1892:i` | s 17(1)(i) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1895:(aa)` | 1895 | if it is a first conviction, to a fine or imprisonment for a period not exceeding five | nested | `DVA:s-17:L1894:aa` | s 17(1)(i)(aa) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1898:(bb)` | 1898 | if it is a second or subsequent conviction, to a fine or imprisonment for a period not | nested | `DVA:s-17:L1897:bb` | s 17(1)(i)(bb) | — | unique label and source-line correspondence |
@@ -621,7 +621,7 @@ A one-to-one destination constraint is enforced separately within each register.
 | `DVA:17-offences:L1906:(bb)` | 1906 | if it is a second or subsequent conviction, to a fine or imprisonment for a period not | nested | `DVA:s-17:L1905:bb` | s 17(1)(ii)(bb) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1909:(2)` | 1909 | Any person who is convicted of an offence referred to in section 5A(3), is liable on conviction to | nested | `DVA:s-17:L1908:2` | s 17(2) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1913:(3)` | 1913 | Any electronic communications service provider or employee of an electronic communications | nested | `DVA:s-17:L1912:3` | s 17(3) | — | unique label and source-line correspondence |
-| `DVA:17-offences:L1914:actor-penalty-consequence` | 1914 | liable on conviction, in the case of— | — | — | s 17(3) unnumbered actor/penalty consequence clause | — | no one-to-one destination in current registers; preserve as explicit source-unit addition/review |
+| `DVA:17-offences:L1914:actor-penalty-consequence` | 1914 | liable on conviction, in the case of— | nested | `DVA:s-17:L1914:actor-penalty-consequence` | s 17(3) unnumbered actor/penalty connector | DVA:s-17:L1912:3 | section 17 hierarchy validation; connector introducing s 17(3)(a) and (b) actor-specific penalty branches |
 | `DVA:17-offences:L1917:(a)` | 1917 | an electronic communications service provider, to a fine not exceeding R10 000; or | nested | `DVA:s-17:L1916:a` | s 17(3)(a) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1919:(b)` | 1919 | an employee of an electronic communications service provider, to a fine or imprisonment | nested | `DVA:s-17:L1918:b` | s 17(3)(b) | — | unique label and source-line correspondence |
 | `DVA:17-offences:L1922:(4)` | 1922 | A person who is convicted of an offence referred to in section 2B(4), is liable on conviction to a | nested | `DVA:s-17:L1921:4` | s 17(4) | — | unique label and source-line correspondence |
@@ -694,7 +694,7 @@ A one-to-one destination constraint is enforced separately within each register.
 | `DVA:s-22:short-title:L2147` | 2147 | This Act shall be called the Domestic Violence Act, 1998 | nested | `DVA:s-22:short-title:L2147` | s 22 short title | s 22 | exact ID equality only; not legal acceptance |
 | `DVA:s-22:commencement-clause:L2147` | 2147 | comes into operation on a date fixed by the President by proclamation in the Gazette | nested | `DVA:s-22:commencement-clause:L2147` | s 22 commencement mechanism | s 22 | exact ID equality only; not legal acceptance |
 | `DVA:schedule:whole` | 2151 | ## Schedule | nested | `DVA:component:schedule` | Schedule | Act | component-heading correspondence |
-| `DVA:s-20:operative-sentence:L2133` | 2133 | The laws mentioned in the Schedule are amended to the extent indicated in the third column of the Schedule. | — | — | s 20 unnumbered operative sentence | — | no one-to-one destination in current registers; preserve as explicit source-unit addition/review |
+| `DVA:s-20:operative-sentence:L2133` | 2133 | The laws mentioned in the Schedule are amended to the extent indicated in the third column of the Schedule. | nested | `DVA:s-20:operative-sentence:L2133` | s 20 sole unnumbered operative sentence | 'DVA:component:s-20' | exact ID equality only; not legal acceptance |
 | `DVA:schedule:group:CPA:L2159` | 2159 | Criminal Procedure Act 51 of 1977 | preamble-schedule | `DVA:schedule:group:CPA:L2159` | Schedule row 1 | — | exact ID in separate primary-source Preamble/Schedule register |
 | `DVA:schedule:CPA:s40(1)(q):L2159` | 2159 | Substitutes CPA s 40(1)(q) | preamble-schedule | `DVA:schedule:CPA:s40(1)(q):L2159` | Schedule / CPA s 40(1)(q) | — | exact ID in separate primary-source Preamble/Schedule register |
 | `DVA:schedule:group:FCA:L2170` | 2170 | Firearms Control Act 60 of 2000 | preamble-schedule | `DVA:schedule:group:FCA:L2170` | Schedule row 2 | — | exact ID in separate primary-source Preamble/Schedule register |
@@ -761,19 +761,13 @@ A one-to-one destination constraint is enforced separately within each register.
 
 ## Unmatched locator rows requiring explicit disposition
 
-- `DVA:s-2:trigger` — candidate path: **s 2 unnumbered opening clause**. Any SAPS member must act at the scene, as soon thereafter as reasonably possible, or when the incident is reported
-- `DVA:11-attendance-of-proceedings-and-prohibition-of-publication-of-certain-information:L1785:proviso` — candidate path: **s 11(1)(a) unnumbered interests-of-justice proviso**. Provided that the court may, if it is satisfied that it is in the interests of justice, exclude any person from attending any part of the proceedings.
-- `DVA:12-jurisdiction:L1814:conclusion` — candidate path: **s 12(1) unnumbered concluding words**. has jurisdiction to grant a protection order as contemplated in this Act.
-- `DVA:16-appeal-and-review:L1872:incorporation` — candidate path: **s 16 unnumbered incorporation sentence**. The provisions in respect of appeal and review contemplated in the Magistrates' Courts Act, 1944 (Act 32 of 1944), and the Superior Courts Act, 2013 (Act No. 10 of 2013), apply to any proceedings in terms of this Act.
-- `DVA:17-offences:L1890:offence-consequence` — candidate path: **s 17(1) unnumbered offence-consequence clause**. is guilty of an offence and liable on conviction—
-- `DVA:17-offences:L1914:actor-penalty-consequence` — candidate path: **s 17(3) unnumbered actor/penalty consequence clause**. liable on conviction, in the case of—
-- `DVA:s-20:operative-sentence:L2133` — candidate path: **s 20 unnumbered operative sentence**. The laws mentioned in the Schedule are amended to the extent indicated in the third column of the Schedule.
+No unmatched locator rows.
 
 ## Nested-register rows not reached from the locator ledger
 
-The nested register contains 686 rows; 686 are now reached by this crosswalk. The 0 remaining rows are listed below. These require explicit disposition; they are not assumed redundant.
+The nested register contains 693 rows; 693 are reached by this crosswalk. All nested-register rows are reached.
 
-All nested-register rows are reached.
+
 
 ## Preamble/Schedule register reconciliation
 
@@ -787,8 +781,7 @@ The B1–B2 join reports 676 B1 rows processed, 458 distinct nested-register IDs
 
 ## Mandatory follow-up
 
-1. Resolve the seven unmatched locator rows: s 2 opening clause; s 11(1)(a) proviso; s 12(1) concluding words; s 16 incorporation sentence; two s 17 consequence clauses; and s 20 operative sentence.
-2. Verify all 713 candidate mappings against the permitted enacted text and primary Gazette/amendment instrument, with exact printed folio/page/paragraph and version operation.
+1. Verify all 720 candidate mappings against the permitted enacted text and primary Gazette/amendment instrument, with exact printed folio/page/paragraph and version operation.
+2. Assign stable canonical identifiers from normalized statutory locators and preserve exact parent/child hierarchy.
 3. Reconcile the 676-row B1–B2 processing counter from its generator/input snapshot.
-4. Assign stable canonical identifiers from normalized statutory locators and preserve exact parent/child hierarchy.
-5. Only then submit Stage 1 for acceptance.
+4. Only then submit Stage 1 for acceptance.
