@@ -33,3 +33,7 @@ The change is included in the Act-only build target. **Accepted at code head:** 
 ## Remaining work
 
 This closes only the text-inventory representation of the four Schedule entries. It does not close the full DVA Schedule audit, the Act-wide source reconciliation, the amendment chronology, or the complete Act-only import audit.
+
+## Supersession — active DVA-only interfaces (29 December 2026)
+
+The text-only state described above was an interim scope correction and is superseded by the active five-interface implementation in `DVAActOnly/Schedule.lean`. The four amendment-group inventory is retained, but the five DVA contributions are now typed and regression-tested. The active core exposes the five-target theorem. Exact-head full CI [52486463029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52486463029) passed, including executable model inventory. The target Acts are still not formalised generally; FCA conviction/enquiry conditions remain external inputs. See `source/section-20-schedule-formalisation-audit-2026-12-23.md` and B2 row AR-091.
