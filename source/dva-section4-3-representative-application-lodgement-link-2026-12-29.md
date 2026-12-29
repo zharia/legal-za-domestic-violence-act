@@ -32,3 +32,10 @@ Implementation commit: `eff11e5fc09a0925834e57cdfbd315dd9ee89f79`. Exact-head fu
 ## Verification correction
 
 Exact-head run [52429985344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52429985344) passed whitespace and proof-hole checks and Lake resolution, but failed the full Lean build. The new examples referenced private s 4 fixture definitions before their declaration, and the same build also exposed the s 4(2) projection defect recorded in the companion source note. The s 4(2) projection was corrected at `34baef52d9224702835749b8dc4194416a7bfd07`; the representative-lodgement block was moved after the shared fixture declarations at `6ad6b8abb85a3cd0bda1077d3d2f045bb2c0cae2`. Exact-head CI for the relocated block remains pending. No acceptance claim is made.
+
+
+## Representative route carried through s 4(7)(a)–(b)
+
+Added `DVASection4RepresentativeCaptureLifecycleCompliant` and `DVASection4RepresentativeClerkSubmissionApplicationLinked` in `DVAActOnly/Section4CaptureLifecycle.lean`. The representative route now carries the same application identity through integrated-repository capture, supporting-affidavit capture and the clerk's immediate submission to the same destination court. Capture requires the same qualified clerk and repository across the application, affidavits and prescribed-information records; the submission wrapper binds the same clerk, application and court. Positive end-to-end and negative application-identity regressions are included.
+
+Implementation commit: `571673c4ccc5fe50a9ed4d99b69483aff3da5a85`. Exact-head full CI is pending; the section 4 representative route is not yet accepted. This completes the model-level connection for s 4(3) through s 4(7)(a)–(b), subject to successful CI and further audit of s 4(2), s 4(4) and s 4(5) joins.
