@@ -1,7 +1,7 @@
 > **CONTROLLING WHOLE-ACT COMPLETION PLAN — 29 DECEMBER 2026**  
 > The aggregate report, per-section status, ordered completion sequence and acceptance criteria are consolidated in [WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md). Traceability is incomplete until every nested statutory unit maps to a Lean representation/test or explicit unresolved disposition, and every operative Lean proposition maps back to a permitted DVA source unit.  
 >  
-> **Baseline:** `main` `c6e1c92eb45542515993f9f47e08aa7a65560f4a`; exact-head full CI [52434440096](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52434440096) passed. Build success is not legal completeness. Preserve the Act-only source lock and execute the controlling plan in order.  
+> **Last exact-head CI-verified baseline:** `main` `682885a833447a392d5f9a673ef033c90920a046`; exact-head full CI [52436213766](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52436213766) passed. Subsequent stage-1 audit commits are pending exact-head verification. Build success is not legal completeness. Preserve the Act-only source lock and execute the controlling plan in order.  
 >  
 > ---
 > 
@@ -12,6 +12,10 @@
 **Binding authority:** [DVA Scope Mandate](docs/DVA_SCOPE_MANDATE.md) and repository [AGENTS.md](AGENTS.md).
 
 The sole legal subject is the South African Domestic Violence Act 116 of 1998, including its Schedule and every provision of an amending Act that changes Act 116. Nothing else is included. Regulations, forms, directives, Legal Aid rules, other statutes, National Instructions, case law, manuals, policies and inferred obligations are excluded. A statutory cross-reference to an external source remains an uninterpreted reference; it does not import that source.
+
+## Stage 1 — B1 canonical inventory reconciliation (29 December 2026)
+
+The 682-row locator ledger, 686-row corrected nested register and 676-row B1–B2 candidate join are distinct artefacts with substantially different ID namespaces. Only 22 IDs are shared by the two B1 registers. The nested register contains contextual hierarchy dispositions and is retained as the hierarchy work product; the locator ledger remains a secondary comparison-transcription locator set; the B1–B2 join is a provisional catalogue crosswalk. No single register is yet accepted as the exhaustive canonical source-unit denominator. Reconcile every unmatched ID and map each canonical unit to its permitted source, amendment/version operation, Lean anchor/test/proof or explicit unresolved/non-mechanisable disposition. Detailed audit: `source/whole-act-nested-unit-audit-2026-12-29.md`.
 
 ## Section 18B(2) minimum topics and section 1 child link
 
