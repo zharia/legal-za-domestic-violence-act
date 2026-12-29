@@ -5,15 +5,15 @@
 ## Active build boundary
 
 - `lakefile.lean` defines the active `DVAActOnly` library and `DomesticViolenceActCore` target.
-- `DomesticViolenceActCore.lean` imports **120** `DVAActOnly.*` modules.
+- `DomesticViolenceActCore.lean` imports **122** `DVAActOnly.*` modules.
 - The legacy `DomesticViolence` aggregate and its `DomesticViolence/Verification.lean` references are not the active DVA-only build target.
 - The 93-row B2 crosswalk was originally written against legacy `DomesticViolence` modules. Those legacy names cannot, by themselves, establish that the corresponding predicate or proof is compiled in the current active core.
 
 ## Current alignment result
 
 - ActRule rows reviewed for routing: **93/93**.
-- Rows with active module remapping already recorded in the B2 crosswalk: **11** — AR-008–AR-010, AR-029–AR-030, AR-039–AR-041 and AR-091–AR-093.
-- Remaining rows requiring exact symbol-to-active-module mapping: **82**.
+- Rows with active module remapping already recorded in the B2 crosswalk: **18** — AR-001–AR-010, AR-029–AR-030, AR-039–AR-041 and AR-091–AR-093.
+- Remaining rows requiring exact symbol-to-active-module mapping: **75**.
 - The candidate module lists below are drawn only from direct imports in `DomesticViolenceActCore.lean`. They are routing candidates, not proof of exact predicate equivalence or semantic acceptance.
 - The active s 3 module passed exact-head full CI [52487354538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52487354538). The active Schedule module passed exact-head full CI [52486463029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52486463029).
 
@@ -21,13 +21,13 @@
 
 | ActRule ID | Statutory anchor | Candidate active DVA-only modules | Alignment status |
 |---|---|---|---|
-| AR-001 | s 2 opening clause, (a)–(c) | `DVAActOnly.Capture`, `DVAActOnly.ClerkOfCourt`, `DVAActOnly.ClerkConsumers`, `DVAActOnly.CaptureConsumers` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-002 | s 2A(1) | `DVAActOnly.Section2AMinisterDesignationLink`, `DVAActOnly.MinisterConsumers`, `DVAActOnly.ReportingProtection` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-003 | s 2A(2) | `DVAActOnly.Section2AMinisterDesignationLink`, `DVAActOnly.MinisterConsumers`, `DVAActOnly.ReportingProtection` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-004 | s 2A(3) | `DVAActOnly.Section2AMinisterDesignationLink`, `DVAActOnly.MinisterConsumers`, `DVAActOnly.ReportingProtection` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-005 | s 2B(1)-(2) | `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-006 | s 2B(3) | `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-007 | s 2B(4); s 17(4) | `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Candidate module routing only; exact declaration and semantic link not yet audited. |
+| AR-001 | s 2 opening clause, (a)–(c) | `DVAActOnly.Section2Assistance` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-002 | s 2A(1) | `DVAActOnly.Section2AMinisterDesignationLink`, `DVAActOnly.Section2AFunctionaryReporting`, `DVAActOnly.ReportingProtection` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-003 | s 2A(2) | `DVAActOnly.Section2AMinisterDesignationLink`, `DVAActOnly.Section2AFunctionaryReporting`, `DVAActOnly.ReportingProtection` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-004 | s 2A(3) | `DVAActOnly.Section2AMinisterDesignationLink`, `DVAActOnly.Section2AFunctionaryReporting`, `DVAActOnly.ReportingProtection` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-005 | s 2B(1)-(2) | `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-006 | s 2B(3) | `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-007 | s 2B(4); s 17(4) | `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-008 | s 3(1) | `DVAActOnly.Section3ArrestAssistance` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-009 | s 3(2) | `DVAActOnly.Section3ArrestAssistance` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-010 | s 3(3)(a)–(c) | `DVAActOnly.Section3ArrestAssistance` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
@@ -117,7 +117,7 @@
 
 ## Known routing questions requiring resolution
 
-1. **Sections 2A–2B:** confirm which declarations in `ReportingProtection` and its imported `Reporting` dependency cover each functionary, reporting, confidentiality and offence limb; do not infer complete coverage from a module name.
+1. **Sections 2A–2B:** active module references are now mapped to `Section2AMinisterDesignationLink`, `Section2AFunctionaryReporting`, `Reporting`, `ReportingProtection` and `Offences`. Complete the per-element source/version and proof audit; do not infer legal acceptance from the module mapping alone.
 2. **Sections 5A and 5C:** the active core now imports `DVAActOnly.Section5AWitness` and `DVAActOnly.Section5CExistingAndReciprocalOrders`. Verify the remaining element-level traceability and ensure the s 5C urgent override and reciprocal-application routes remain aligned with the source.
 3. **Section 3(3)(c):** the active s 3 model currently requires an opaque `furtherSection18BAssistanceProvided` proposition. It still needs an event-level link to the active s 18B assistance model.
 4. **Sections 21–22:** the active core now imports `DVAActOnly.ClosingProvisions` for s 21 repeal/savings and s 22 short-title/commencement; `DVAActOnly.AmendmentChronology` separately carries dated commencement evidence. The active s 21 savings predicate has no pending-at-commencement gate because the enacted s 21(2) text does not state one.
