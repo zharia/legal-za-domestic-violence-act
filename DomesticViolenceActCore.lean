@@ -527,6 +527,13 @@ theorem act_only_core_s6_2_c_dispute_requires_interim_order_extension
     f.interimProtectionOrderExtended :=
   dva_s6_2_c_dispute_of_fact_requires_extension f hDuty hCompliant
 
+theorem act_only_core_s6_1A_absent_respondent_route_requires_hearing
+    (f : DVASection6FinalProtectionOrderFacts)
+    (h : DVASection6FinalProtectionOrderDutyApplies f)
+    (hRoute : f.route = .respondentAbsentAfterSection5_4) :
+    f.hearingCompleted :=
+  dva_s6_1A_absent_respondent_route_requires_hearing f h hRoute
+
 theorem act_only_core_s6_final_order_requires_prescribed_form
     (f : DVASection6FinalProtectionOrderFacts)
     (hDuty : DVASection6FinalProtectionOrderDutyApplies f)
