@@ -99,6 +99,12 @@ private def s5CaptureOrderFacts :
         respondentCommittedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
         respondentUsedOrAllegedlyUsedThirdPartyActor := False
         thirdPartyActorEvidence := none }
+      complainantEvidence := .direct {
+        personIdentity := 90
+        respondentIdentity := 20
+        isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+        domesticRelationshipEvidence := s5CaptureRelationship 90 20
+        domesticViolenceFacts := s5CapturePhysicalAbuse 90 }
       domesticViolenceFacts := s5CapturePhysicalAbuse 90 }
     courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
     complainantSufferingOrMaySufferHarmAsResult := True
@@ -145,6 +151,11 @@ example : DVASection5InterimOrderCaptureNotificationLinked
     DVASection5InterimProtectionOrderCompliant,
     DVASection5ClerkInterimOrderNotificationSatisfied,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
@@ -169,6 +180,11 @@ example : ¬ DVASection5InterimOrderCaptureNotificationLinked
     DVASection5InterimProtectionOrderCompliant,
     DVASection5ClerkInterimOrderNotificationSatisfied,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
@@ -195,6 +211,11 @@ example : ¬ DVASection5InterimOrderCaptureNotificationLinked
     DVASection5InterimProtectionOrderCompliant,
     DVASection5ClerkInterimOrderNotificationSatisfied,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
