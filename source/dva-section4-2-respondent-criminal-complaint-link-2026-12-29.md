@@ -1,7 +1,9 @@
+> **Permitted-source commencement correction — 29 December 2026:** The relevant DVA text version is established by its enacted amendment operation. Act 14 of 2021 s 28(1) makes commencement dependent on a presidential proclamation; the binding DVA scope mandate excludes proclamations and other non-amending instruments. The effective date/interval is therefore **unresolved**. Any historical date or proclamation reference retained below is provenance only, not admitted commencement evidence. See `source/dva-provision-version-interval-register.md`.
+
 # DVA section 4(2)(b) — clerk information and defined respondent link
 
 **Date:** 29 December 2026  
-**DVA anchors:** s 1(1), definition of “respondent”; s 4(2)(b), as substituted by Act 14 of 2021, s 7, GG 45824, effective 14 April 2023. Enacted wording is recorded in `source/domestic-violence-act-116-of-1998.md` and the section 4 collation.
+**DVA anchors:** s 1(1), definition of “respondent”; s 4(2)(b), as substituted by Act 14 of 2021, s 7, GG 45824; effective interval unresolved under the permitted-source boundary. Enacted wording is recorded in `source/domestic-violence-act-116-of-1998.md` and the section 4 collation.
 
 ## Source-first finding
 
@@ -54,3 +56,8 @@ The first identity-refined CI run [52422532397](https://github.com/zharia/legal-
 ### Final child-in-care regression unfolding — 29 December 2026
 
 Run [52423017228](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52423017228) passed the full Lean build and failed one model-inventory example because the applicant-branch regression had not unfolded the child-in-care fixture and its primary complainant facts. The regression now unfolds `section4ChildInCareEvidence` and `section4PrimaryComplainant`, in addition to the primary-person identity function. Corrected code head: `3195948586de3fd176dab0113abdca00ea2a08a2`; exact-head full CI [52423205294](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52423205294) is queued.
+
+
+## Commencement-source correction — 29 December 2026
+
+Act 14/2021 s 28(1) requires a proclamation to establish the effective date of the relevant amendment. The proclamation is excluded by the binding DVA scope mandate. The text-version sequence remains established by the amending Act, but its effective interval is unresolved. No commencement date is asserted by this source note.
