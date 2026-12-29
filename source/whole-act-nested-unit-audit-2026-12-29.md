@@ -24,11 +24,11 @@ A further inspection of the B1–B2 join output establishes the following:
 - **228** nested-register IDs do not occur in the join output. This is not, by itself, a defect: the join explicitly excludes or does not target definition-parent units, component headings, Preamble/Schedule units and other material outside the 93 ActRule anchor granularity. Each still requires a separate disposition in the whole-Act register.
 - The join's 676 processing counter cannot presently be reproduced from its published output. The ten-row difference between that counter and the 686-row nested register is therefore **unexplained**, not evidence of ten missing legal units. The generator/input snapshot or a row-level processing manifest is required to reconcile it.
 
-A three-register candidate crosswalk has now been added at [`b1-locator-to-nested-register-candidate-crosswalk-2026-12-29.md`](b1-locator-to-nested-register-candidate-crosswalk-2026-12-29.md). It processes all 682 locator rows and proposes **675 one-to-one mappings with zero destination collisions**: **648** to the nested register and **27** to the separate Preamble/Schedule register. The nested-register mappings comprise 22 exact snapshot-ID matches, 35 component-heading mappings, 587 unique section/label/source-line mappings, two text/source-line mappings and two s 11 hierarchy mappings tied to the existing section 11 source note. **Seven locator rows remain unmatched**: the s 2 opening clause; s 11(1)(a) proviso; s 12(1) concluding words; s 16 incorporation sentence; two s 17 consequence clauses; and the s 20 operative sentence. These are candidates only; none is accepted as a legal or Gazette-verified mapping.
+The three-register candidate crosswalk at [`b1-locator-to-nested-register-candidate-crosswalk-2026-12-29.md`](b1-locator-to-nested-register-candidate-crosswalk-2026-12-29.md) now processes all **720 locator rows**. It proposes **713 one-to-one mappings with zero destination collisions**: all **686** nested-register rows and all **27** Preamble/Schedule rows. The nested-register mappings comprise 60 exact snapshot-ID matches, 35 component-heading mappings, 587 unique section/label/source-line mappings, two text/source-line mappings and two s 11 hierarchy mappings tied to the existing section 11 source note. **Seven locator rows remain unmatched**: the s 2 opening clause; s 11(1)(a) interests-of-justice proviso; s 12(1) concluding words; s 16 incorporation sentence; two s 17 consequence clauses; and the s 20 operative sentence. These are candidate mappings only; none is accepted as a legal or Gazette-verified mapping.
 
-The crosswalk also identifies **38 nested-register rows not reached by the locator ledger**: **37 s 1 definition-parent rows** and the distinct s 2(c) paragraph. This is an actual inventory-reconciliation gap, not a finding that the statutory text is absent. The locator ledger therefore cannot stand as the complete source-unit inventory until those 38 rows are reconciled and the seven unmatched locator rows receive explicit dispositions. The Preamble/Schedule register's 27 rows are all reached by exact source-unit ID.
+The 38 nested-register rows previously absent from the locator ledger (37 s 1 definition parents and s 2(c)) have now been integrated as distinct locator rows. All 686 nested-register rows and all 27 Preamble/Schedule rows are reached by the current candidate crosswalk. The seven unmatched locator rows remain explicit source-unit additions/review items; their proper parent/child treatment must be verified against the permitted enacted text.
 
-The locator ledger itself states that its IDs are deterministic line-based snapshot locators, not durable statutory identifiers. The nested register also uses line-based IDs. A true canonical register must assign stable normalized statutory locators (for example, `DVA:s4(2)(a)(i)`) and link each to exact permitted Gazette/amendment instrument and page/paragraph evidence. The candidate crosswalk's ID/label/line correspondence is a navigation aid, not a substitute for that source verification.
+The locator ledger's IDs remain deterministic line-based snapshot locators, not durable statutory identifiers. The nested register also uses line-based IDs. A true canonical register must assign stable normalized statutory locators (for example, `DVA:s4(2)(a)(i)`) and link each to exact permitted Gazette/amendment instrument and page/paragraph evidence; the candidate crosswalk's ID/label/line correspondence is a navigation aid, not a substitute for source verification.
 
 ## 2. Component count reconciliation
 
@@ -37,8 +37,8 @@ The 720 current rows reconcile as follows (including component-heading rows and 
 | Component | Current locator rows |
 |---|---:|
 | Front matter / Preamble / Arrangement | 19 |
-| s 1 | 148 |
-| s 2 | 4 |
+| s 1 | 185 |
+| s 2 | 5 |
 | s 2A | 15 |
 | s 2B | 10 |
 | s 3 | 10 |
@@ -79,15 +79,15 @@ The 682 count is a locator-ledger count, not a count of independently proved ope
 
 The locator ledger says it was initially extracted from `source/domestic-violence-act-116-of-1998.md`, a transcription of the SAFLII consolidation updated to 3 April 2024. That file expressly identifies itself as a secondary comparison transcription, not the authoritative promulgated text. It is useful for navigation and candidate discovery only; it cannot establish legal wording or close a statutory unit.
 
-The ledger's own method statement confirms that:
+The locator ledger's original 589-candidate extraction was line-based and did not itself reconstruct nested parent-child hierarchy. The separate corrected nested register supplies that hierarchy and its 38 previously absent rows have now been imported into the locator ledger. The remaining limitations are:
 
-- labels were collected from source lines beginning with parenthesised alphanumeric labels;
-- nested parent-child hierarchy was not reconstructed;
-- unnumbered prose, table cells, Preamble recital clauses and labels not at line start require separate treatment;
-- excerpts are abbreviated and can span multiple lines;
-- the 93-row ActRule crosswalk is provisional and does not establish legal hierarchy or semantics.
+- the original extraction still relies on a secondary comparison transcription for navigation and candidate discovery;
+- unnumbered operative prose, provisos and connectors are represented in the locator ledger but seven remain without a distinct nested-register destination;
+- the Preamble and Schedule hierarchy is maintained in its separate 27-row register;
+- abbreviated excerpts and line-based IDs do not establish exact enacted wording or durable statutory identity;
+- the 93-row ActRule join remains provisional and does not establish per-unit semantic coverage.
 
-Accordingly, **no exhaustive nested-unit claim is made**. A full hierarchy must be reconstructed from the permitted enacted text and amendment instructions, not inferred from the secondary transcription's line layout.
+Accordingly, **no exhaustive legal-unit acceptance is claimed**. Every candidate path must still be verified against the permitted enacted text and amendment instructions, with the exact primary Gazette locator recorded.
 
 ## 4. Disposition rules applied
 
