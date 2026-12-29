@@ -1,0 +1,44 @@
+# Section 7(2)(a)(i)–(ii) conjunction interpretation — 29 December 2026
+
+**Status:** Explicitly parameterised; legal construction remains unresolved.  
+**Scope:** DVA Act 116 of 1998 and its own amendment text only. No external law, case law, regulations or commentary is used to select a reading.
+
+## Source and structural position
+
+The B1 reconciliation records subparagraphs (i) and (ii) as sibling terms beneath the single paragraph (a) order: weapon surrender under the opaque DVA section 9 interface, and peace-officer accompaniment to a specified place to assist with personal-property collection. The printed conjunction “and” is preserved. The source locator hierarchy alone does not decide whether both terms must be imposed together whenever paragraph (a) is selected, or whether either may be selected independently. See `source/b1-primary-source-reconciliation-section-7-2026-12-24.md`, especially its s 7(2) source-unit note.
+
+## Active model
+
+`DVAActOnly.Section7AdditionalConditions` represents the two readings explicitly:
+
+- `DVASection7_2OrderConjunctionReading.bothTermsRequired`
+- `DVASection7_2OrderConjunctionReading.eitherTermMayBeSelected`
+
+`DVASection7_2OrderTermsCompliant` preserves the selected reading as an input; it does not silently select one interpretation. The `bothTermsRequired` branch requires both subparagraph terms. The `eitherTermMayBeSelected` branch requires at least one and allows both. The separate paragraph (b) police-station recommendation remains a sibling route, not an exception to paragraph (a). The general s 7(2) condition remains discretionary and each imposed condition must be reasonably necessary to protect and provide for the complainant's safety, health or wellbeing.
+
+## Regression coverage
+
+Existing proofs cover:
+- positive paragraph (a) order with both terms under `bothTermsRequired`;
+- positive order with weapon surrender only under `eitherTermMayBeSelected`;
+- negative `bothTermsRequired` case when the peace-officer term is absent;
+- weapon identity and peace-officer identity mismatches;
+- positive paragraph (b) recommendation;
+- recommendation missing the criminal-investigation purpose;
+- discretionary non-imposition and reasonable-necessity boundary.
+
+Additional regressions now cover:
+- positive order with peace-officer accompaniment only under `eitherTermMayBeSelected`;
+- negative `eitherTermMayBeSelected` case when neither subparagraph term is imposed.
+
+The two additional tests were added in code commit `7e6f52be4df28080c6ca31b21f5f173a52bc6444`. Exact-head full CI [52615651022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52615651022) is running; acceptance awaits all gates, including executable model inventory.
+
+## Closure
+
+This is an interpretation issue, not a source-transcription defect. The active model faithfully preserves both possible readings pending a qualified independent South African legal construction review. Closure requires:
+1. record the chosen reading and its textual reasoning, or expressly retain a dual/parameterised interpretation if the permitted statutory text cannot resolve it;
+2. make the accepted interpretation the canonical default only if justified;
+3. preserve regressions for the rejected reading or the dual boundary;
+4. update the B2 crosswalk, unresolved-issues register and aggregate completion plan.
+
+No reading is selected by this document. U-108 remains open. This issue is distinct from AR-050/AR-051 source/version/semantic and reverse-traceability closure.
