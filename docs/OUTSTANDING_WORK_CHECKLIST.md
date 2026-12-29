@@ -5180,3 +5180,15 @@ Sources: `source/dva-section1-emergency-monetary-relief-2026-12-28.md`; `source/
 - [x] Exact-head full CI passed (run 52420449603).
 
 Source: `source/dva-section1-related-person-act-only-consumer-audit-2026-12-29.md`. U-083 and A5 source/version/effective-interval reconciliation remain open.
+
+
+## A5 — respondent definition / section 4(2)(b) consumer (29 December 2026)
+
+- [x] Bind the respondent in the s 4(2)(b) conditional criminal-complaint information duty to the DVA section 1 respondent predicate.
+- [x] Bind respondent and complainant identities to the same s 4(2) record.
+- [x] Preserve complainant versus s 4(3) applicant as distinct information recipients.
+- [x] Cover criminal-offence trigger true and false branches.
+- [x] Reject respondent identity substitution.
+- [ ] Confirm exact-head full CI for `5dc1dfbfeb700e452549e9ebe31a360f0fce8b3f`.
+
+Source: `source/dva-section4-2-respondent-criminal-complaint-link-2026-12-29.md`.
