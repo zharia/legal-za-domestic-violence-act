@@ -234,3 +234,20 @@ The A1 page-image register and master collation ledger now use proportionate sou
 The source notes that contained proclamation-derived dates now carry scope-correction banners; the legacy external-source reviews are labelled historical/out of scope. See `docs/OUT_OF_SCOPE_QUARANTINE_REGISTER_2026-12-29.md`.
 
 **CI status:** exact-head full CI [52545723283](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52545723283) passed at code head `6bf8afa90ef76ff550feeb6106fa7703207ae90c`, including the import/date-boundary check, whitespace validation, proof-hole rejection, Lake resolution, full Lean build and executable model inventory. Whole-Act completion remains open.
+
+
+## 19. Stage 1 continuation — s 12(1)(a) complainant-definition consumer (29 December 2026)
+
+The canonical source unit `DVA:s12(1)(a)` is the complainant's permanent/temporary residence, study, business or employment connection. It has been advanced from section-level routing to a dedicated active DVA-only identity-bound bridge:
+
+- source unit: `DVA:s12(1)(a)`;
+- permitted source: Act 14/2021 s 18, GG 45824, printed p. 54, as the amendment to DVA s 12(1)(a);
+- active model: `DVAActOnly/Section12ComplainantLink.lean`, imported by `DomesticViolenceActCore.lean`;
+- operative predicate: `DVASection12ComplainantConnectionQualifies`;
+- proof anchors: `dva_s12_complainant_connection_requires_DVA_defined_complainant`, `dva_s12_complainant_connection_binds_same_person`, and `dva_s12_complainant_connection_requires_matching_court_area`;
+- regressions: valid direct complainant route; valid child-in-care route; rejection at age 18; complainant identity mismatch; and court-area mismatch;
+- source record: `source/dva-section12-complainant-territorial-connection-2026-12-29.md`.
+
+The bridge deliberately applies only when the selected s 12 connection is one of the five complainant connections. It does not impose complainant qualification on the separate respondent connections or cause-of-action route. The text-version parameter is retained; no commencement date is inferred from excluded proclamation material.
+
+**Acceptance status:** pending exact-head CI for the implementation and its regressions. This is one nested-unit semantic increment, not closure of all s 12 units or Stage 1. Reverse traceability and independent review remain open.
