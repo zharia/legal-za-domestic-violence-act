@@ -36,7 +36,7 @@ The active core projection now exposes the court qualification and same-court id
 
 ## Verification
 
-Code commits: `589a38dea6ea4189c57a18750293814c868b2f8b` (module) and `564cd76e72696a33601a421aa52b5a0152d5ff6f` (active core projection). Exact-head full CI is required before acceptance. Do not mark this correction accepted until the exact final code head passes whitespace validation, proof-hole rejection, Lake resolution, full Lean build and executable model inventory.
+Code commits: `589a38dea6ea4189c57a18750293814c868b2f8b` (initial module), `564cd76e72696a33601a421aa52b5a0152d5ff6f` (active core projection), `0c95248609f46f05b1db81d6035180100c5cf5c1` and `a1db98ba37f41a369bf3143b6698b87d8b6290be` (route-proof and fixture corrections), and `1a79ac844a7fb1ee2dea2b1fd041202956bb0bc9` (s 2 fixture correction in the same exact-head run). Earlier runs exposed executable-inventory fixture/projection errors; these were corrected rather than weakening the model. Latest exact code head: `1a79ac844a7fb1ee2dea2b1fd041202956bb0bc9`. Exact-head full CI has been triggered and remains pending; acceptance is withheld until all steps, including executable model inventory, pass. Do not mark this correction accepted until the exact final code head passes whitespace validation, proof-hole rejection, Lake resolution, full Lean build and executable model inventory.
 
 ## Remaining section 4 closure
 
