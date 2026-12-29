@@ -5084,3 +5084,15 @@ Source: `source/dva-section1-disability-act-only-consumer-2026-12-29.md`.
 - [ ] Verify later authoritative current consolidation under A1/B1; the 3 April 2024 comparison snapshot is not certified as a complete current consolidation.
 
 Source: `source/section-1-court-definition-consumer-closure-2026-12-25.md`.
+
+
+## A5 — protection-order definition and consumers (29 December 2026)
+
+- [x] Distinguish s 5 interim from s 6 final order sources.
+- [x] Include s 5 interim orders in general context.
+- [x] Exclude s 5 interim orders when the term is used in s 6.
+- [x] Bind s 8(1) warrant authorisation to the same issued order identity.
+- [x] Bind s 6(5) final-order service to the same final s 6 order identity.
+- [ ] Confirm exact-head full CI executable inventory for `57ff1569e67686396c5308ec471d36a40b525157` (run 52417886500; Lean build passed, inventory running).
+
+Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`.
