@@ -1567,11 +1567,14 @@ theorem act_only_core_s7_1_c_shared_residence_prohibition_requires_best_interest
     (h : DVASection7_1_CSharedResidenceProhibitionPermitted f)
     (hImposed : f.prohibitionImposed) :
     DVASection1CourtQualifies f.courtFacts ∧
+      DVASection1ComplainantQualifies f.complainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.complainantEvidence =
+        f.complainantIdentity ∧
       f.sharedByComplainantAndRespondent ∧
       f.courtSatisfiedBestInterestsOfComplainant := by
   rcases dva_s7_1_c_shared_residence_prohibition_requires_DVA_court_and_best_interests
-    f h hImposed with ⟨_, hCourt, hShared, hBestInterests⟩
-  exact ⟨hCourt,hShared,hBestInterests⟩
+    f h hImposed with ⟨_, hCourt, hComplainant, hIdentity, hShared, hBestInterests⟩
+  exact ⟨hCourt,hComplainant,hIdentity,hShared,hBestInterests⟩
 
 theorem act_only_core_s7_3_housing_payment_requires_linked_shared_residence_order
     (f : DVASection7_3HousingPaymentFacts)
@@ -1958,12 +1961,20 @@ theorem act_only_core_s10_1_a_application_requires_s6_order_and_written_notice
     (h : DVASection10VariationApplicationCompliant f)
     (hApplication : f.applicationMade) :
     f.protectionOrderIssuedUnderSection6 ∧
+      DVASection1CourtQualifies f.courtFacts ∧
+      DVASection1ComplainantQualifies f.complainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.complainantEvidence =
+        f.complainantIdentity ∧
+      DVASection10ApplicantIdentityMatches f ∧
+      f.otherPartyIdentity = DVASection10ExpectedOtherPartyIdentity f ∧
       f.writtenNoticeGivenToOtherParty ∧
       f.writtenNoticeGivenToCourt ∧
       f.applicationInPrescribedManner := by
   rcases h hApplication with
-    ⟨hOrder, _, _, _, _, hOther, hCourt, hManner⟩
-  exact ⟨hOrder,hOther,hCourt,hManner⟩
+    ⟨hOrder, _, hCourt, hComplainant, hComplainantIdentity,
+      hApplicant, hOtherParty, hOther, hCourtNotice, hManner⟩
+  exact ⟨hOrder,hCourt,hComplainant,hComplainantIdentity,
+    hApplicant,hOtherParty,hOther,hCourtNotice,hManner⟩
 
 theorem act_only_core_s10_1_b_opposition_deadline_is_ten_days
     (application : DVASection10VariationApplicationFacts)
@@ -2150,7 +2161,10 @@ theorem act_only_core_s13_2_requires_scheme_coverage_when_fee_triggered
     (hNoMeans : f.beneficiaryLacksMeansToPayFee) :
     (match f.beneficiaryRole with
      | .complainant =>
-         f.beneficiaryIdentity = f.complainantIdentity ∧
+         DVASection1ComplainantQualifies f.complainantEvidence ∧
+           DVASection1ComplainantPersonIdentity f.complainantEvidence =
+             f.complainantIdentity ∧
+           f.beneficiaryIdentity = f.complainantIdentity ∧
            scheme.complainantWithoutMeansCovered
      | .respondent =>
          f.beneficiaryIdentity = f.respondentIdentity ∧
