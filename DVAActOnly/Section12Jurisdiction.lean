@@ -246,4 +246,17 @@ example : ¬ DVASection12CourtHasJurisdiction
     s12CauseOfActionConnection,s12Court,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
+
+example : DVASection12NoMinimumPeriodRuleApplies
+    .substitutedByAct14Of2021 .complainant := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
+example : ¬ DVASection12NoMinimumPeriodRuleApplies
+    .originalAct116 .respondent := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
+example : DVASection12NoMinimumPeriodRuleApplies
+    .substitutedByAct14Of2021 .respondent := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
 end DomesticViolenceAct
