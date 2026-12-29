@@ -11322,3 +11322,8 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`. 
 ### Section 4(4) same-child identity strengthening — 29 December 2026
 
 The initial representative-action proposition was strengthened from a Boolean to an identity-bearing field. `applicationMadeOnBehalfOfChildIdentity` must equal the `childIdentity` on the same application. A negative regression now rejects a representative application recorded against a different child; the core theorem exposes the exact identity equality. This prevents a true “acting on behalf” flag from being reused for the wrong child. Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`. Code heads: `a97825ebf7517526e3ad0257f5e4fbdeb1757e86`, `5f19d35f61d7464f01b9fe6bc825e1d3ca2590e4`. Exact-head full CI pending.
+
+
+### Section 4(4) fixture completeness repair — 29 December 2026
+
+The first identity-refinement run exposed one under-18 negative fixture that still lacked the newly required optional child-reference field. Added the explicit `none` value to that personal-applicant fixture. The model itself and representative same-child identity condition are unchanged. Corrected code head: `8e1dd01b36cc850a2aaa75b251a1a27ab8a8eef6`; exact-head full CI pending.
