@@ -18,14 +18,14 @@ The definition requires a moderate-to-severe limitation of the person's ability 
 
 ## 3. Lean formalisation
 
-DomesticViolence/Definitions.lean represents the cumulative conditions in DisabilityStatus / IsDvaDisability. DomesticViolence/Verification.lean tests all six positive domains and rejects insufficient severity, absence of functional limitation and absence of impairment causation.
+The legacy mixed-scope model in DomesticViolence/Definitions.lean represents the cumulative conditions in DisabilityStatus / IsDvaDisability. The DVA-only model is DVAActOnly/Definitions.lean: DVASection1DisabilityFacts now records limitationSeverity, functional/daily-activity limitation and the impairment-to-limitation causal link. DVASection1DisabilityQualifies requires moderate OR severe limitation, actual functional/daily-activity limitation and causation from one of the six listed impairment domains. Negative regressions reject mild limitation, missing functional limitation and missing causation.
 
 ## 4. A5 consumer links
 
-The s 2A/s 2B protected-person qualification now consumes IsDvaDisability. The same typed status is required when the section 7(4) emergency-maintenance beneficiary is a person with a disability. The child and older-person routes remain separate. The s 18B(1)–(2) aggregate duty to specify services remains a distinct obligation, not an individual clinical assessment.
+The DVA-only consumers are the section 1 care-giver protected-person class, the s 2A protected-person reporting trigger, and the s 7(4) emergency-maintenance beneficiary. The DVA-only s 19(1)(c) legal-aid class includes a person with a disability and now has an identity-bound candidate-recipient link to the corrected DVA predicate. No separate s 2B disability-evidence link is counted. The child and older-person routes remain separate; the older-person qualification remains opaque. The s 18B(1)–(2) aggregate duty to specify services remains a distinct obligation, not an individual clinical assessment.
 
 ## 5. Verification boundary
 
-Positive and negative regressions cover the definition and identified consumers. Exact-head CI pending. Identity and disability evidence are model inputs, not authenticated medical findings or diagnoses.
+The DVA-only predicate and updated caregiver, s 2A and s 7(4) fixtures passed exact-head full CI [52415929348](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52415929348). The s 19(1)(c) candidate-recipient link and child-recipient identity strengthening are at code head 48f270e1821e705d39431d40041e3401987d9be0; exact-head full CI [52416381138](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52416381138) is running. Identity and disability evidence are model inputs, not authenticated medical findings or diagnoses.
 
-**This closes only the identified disability predicate and bounded s 2A/s 2B/s 7(4) consumer links. It does not close A5, E2 or the Act.**
+**This closes only the identified disability predicate and bounded care-giver/s 2A/s 7(4)/s 19(1)(c) links. It does not close A5, E2 or the Act.**
