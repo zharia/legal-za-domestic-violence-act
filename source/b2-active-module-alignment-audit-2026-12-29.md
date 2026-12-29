@@ -5,7 +5,7 @@
 ## Active build boundary
 
 - `lakefile.lean` defines the active `DVAActOnly` library and `DomesticViolenceActCore` target.
-- `DomesticViolenceActCore.lean` imports **122** `DVAActOnly.*` modules.
+- `DomesticViolenceActCore.lean` directly imports **122** `DVAActOnly.*` modules. The table also includes the known transitive dependency `DVAActOnly.Reporting`, imported by `DVAActOnly.ReportingProtection`.
 - The legacy `DomesticViolence` aggregate and its `DomesticViolence/Verification.lean` references are not the active DVA-only build target.
 - The 93-row B2 crosswalk was originally written against legacy `DomesticViolence` modules. Those legacy names cannot, by themselves, establish that the corresponding predicate or proof is compiled in the current active core.
 
@@ -14,7 +14,7 @@
 - ActRule rows reviewed for routing: **93/93**.
 - Rows with active module remapping already recorded in the B2 crosswalk: **18** — AR-001–AR-010, AR-029–AR-030, AR-039–AR-041 and AR-091–AR-093.
 - Remaining rows requiring exact symbol-to-active-module mapping: **75**.
-- The candidate module lists below are drawn only from direct imports in `DomesticViolenceActCore.lean`. They are routing candidates, not proof of exact predicate equivalence or semantic acceptance.
+- The candidate module lists below are drawn from direct imports in `DomesticViolenceActCore.lean` plus the explicitly identified transitive `DVAActOnly.Reporting` dependency. They are routing candidates, not proof of exact predicate equivalence or semantic acceptance.
 - The active s 3 module passed exact-head full CI [52487354538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52487354538). The active Schedule module passed exact-head full CI [52486463029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52486463029).
 
 ## AR-by-AR active module routing
