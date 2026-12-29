@@ -112,7 +112,7 @@ theorem dva_s5b_gateway_requires_DVA_service_provider
     DVASection1ElectronicCommunicationsServiceProviderQualifies
       f.directedProviderFacts := by
   unfold DVASection5BDirectionGatewayQualifies at h
-  exact h.2.2.2.2.2.2.2.2.1
+  exact h.2.2.2.2.2.2.1
 
 theorem dva_s5b_gateway_requires_provider_believed_able
     (f : DVASection5BDirectionGatewayFacts)
