@@ -15,7 +15,7 @@ The controlling enacted instruments for this tranche are:
   - s 4 inserts ss 2A and 2B after s 2;
   - s 5 substitutes s 3; and
   - s 6 inserts s 3A after s 3.
-- Proclamation R.117 of 2023 fixes 14 April 2023 as the general commencement date for Act 14/2021 provisions other than s 6A.
+- Act 14/2021 s 28(1) makes commencement proclamation-dependent. Because proclamations are excluded by the binding source mandate, no commencement date is assigned to these provisions; s 6A is not treated as a special exception.
 
 Primary Gazette copies:
 - [Act 116 of 1998, GG 19537](https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf)
