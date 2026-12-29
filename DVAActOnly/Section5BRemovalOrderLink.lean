@@ -93,6 +93,22 @@ theorem dva_s5b6_order_target_requires_DVA_provider
     DVASection1ElectronicCommunicationsServiceProviderQualifies f.providerFacts :=
   h.2.2.2.2.2.2.1
 
+theorem dva_s5b6_host_route_binds_same_provider_and_service
+    (f : DVASection5BRemovalOrderTargetFacts)
+    (h : DVASection5BRemovalOrderTargetQualifies f)
+    (hostFacts : DVASection5BHostFacts)
+    (hRoute : f.providerUse = .usedToHost hostFacts) :
+    hostFacts.hostingProviderIdentity = f.providerFacts.providerIdentity ∧
+      hostFacts.hostingServiceIdentity =
+        f.providerFacts.serviceFacts.serviceIdentity := by
+  have hHost : DVASection5BHostQualifies
+      f.communicationFacts.communicationIdentity
+      f.providerFacts.providerIdentity
+      f.providerFacts.serviceFacts.serviceIdentity
+      hostFacts := by
+    simpa [DVASection5BRemovalOrderTargetQualifies,hRoute] using h
+  exact ⟨hHost.2.1,hHost.2.2.1⟩
+
 private def s5b6CommunicationFixture :
     DVASection1ElectronicCommunicationFacts :=
   { communicationIdentity := 600
