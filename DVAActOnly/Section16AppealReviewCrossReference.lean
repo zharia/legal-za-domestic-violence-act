@@ -66,7 +66,7 @@ theorem dva_s16_cross_references_apply_to_DVA_proceedings
     (h : DVASection16AppealReviewCrossReferenceCompliant f)
     (hProceedings : f.proceedingsUnderThisAct) :
     ∀ source,
-      source ∈ DVASection16ApplicableAppealReviewSources f.dateYYYYMMDD →
+      source ∈ DVASection16ApplicableAppealReviewSources f.textVersion →
       source ∈ f.externalAppealReviewSourcesApplied :=
   h hProceedings
 
@@ -90,7 +90,7 @@ example : DVASection16AppealReviewCrossReferenceCompliant
 
 example : ¬ DVASection16AppealReviewCrossReferenceCompliant
     { proceedingsUnderThisAct := True
-      dateYYYYMMDD := 20230414
+      textVersion := .substitutedByAct14Of2021
       externalAppealReviewSourcesApplied :=
         dvaSection16OriginalAppealReviewSources } := by
   simp [DVASection16AppealReviewCrossReferenceCompliant,
@@ -100,7 +100,7 @@ example : ¬ DVASection16AppealReviewCrossReferenceCompliant
 
 example : DVASection16AppealReviewCrossReferenceCompliant
     { proceedingsUnderThisAct := False
-      dateYYYYMMDD := 20230414
+      textVersion := .substitutedByAct14Of2021
       externalAppealReviewSourcesApplied := [] } := by
   intro hProceedings
   exact False.elim hProceedings
