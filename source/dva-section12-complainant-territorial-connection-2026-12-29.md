@@ -1,4 +1,4 @@
-# A5 / Stage 1 — section 12 complainant territorial-connection link
+# A5 / Stage 1 — section 12 party-definition and territorial-connection links
 
 **Date:** 29 December 2026  
 **Scope:** DVA Act 116/1998 s 1(1) definition of “complainant”; s 12(1)(a) as substituted by Act 14/2021 s 18; permitted DVA source corpus only.  
