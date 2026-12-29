@@ -8,7 +8,7 @@
 
 - Principal Act: Domestic Violence Act 116 of 1998, GG 19537, section 12.
 - Amendment: Domestic Violence Amendment Act 14 of 2021, GG 45824, section 18, printed folio 54.
-- Commencement: 14 April 2023, under Proclamation R.117 of 2023, GG 48419.
+- Commencement: unresolved under the permitted-source boundary; Act 14 s 28(1) requires a proclamation, and no proclamation-derived date is used.
 - Operation: substitution of subsections 12(1) and 12(2) only. Subsection 12(3), providing that a protection order is enforceable throughout the Republic, is retained.
 
 ## Enacted replacement text
@@ -36,7 +36,7 @@
 
 ## Working-text reconciliation
 
-The current transcription in `source/domestic-violence-act-116-of-1998.md` reproduces the replacement wording of subsections 12(1) and (2), including all four connection types for each party, the separate cause-of-action limb, and the precise scope of the no-minimum-period rule. It separately retains subsection 12(3) and annotates the two substituted subsections as effective from 14 April 2023.
+The current transcription in `source/domestic-violence-act-116-of-1998.md` reproduces the replacement wording of subsections 12(1) and (2), including all four connection types for each party, the separate cause-of-action limb, and the precise scope of the no-minimum-period rule. It separately retains subsection 12(3). The effective interval for the substituted subsections is not assigned.
 
 The enacted replacement and current working text agree in this bounded comparison. No transcription correction was required.
 
@@ -49,5 +49,4 @@ This is a provision-level collation of the two substituted subsections. It is no
 ## Authorities
 
 - Act 14 of 2021, GG 45824, s 18, printed p. 54: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=27
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 - South African Government Act record: https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022
