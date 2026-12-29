@@ -582,6 +582,19 @@ private def s6EvidenceRecordFixture :
     furtherEvidenceConsidered := True
     furtherEvidenceFormsPartOfProceedingsRecord := True }
 
+private def s6NoFurtherEvidenceRecordFixture :
+    DVASection6HearingEvidenceRecordLinkFacts :=
+  { s6EvidenceRecordFixture with
+    orderFacts := {
+      s6EvidenceRecordFixture.orderFacts with
+      furtherAffidavitsOrOralEvidenceAsDirectedConsidered := False
+      furtherEvidenceDirected := False
+      furtherEvidenceAdduced := False }
+    furtherEvidenceDirected := False
+    furtherEvidenceAdduced := False
+    furtherEvidenceConsidered := False
+    furtherEvidenceFormsPartOfProceedingsRecord := False }
+
 example : DVASection6HearingEvidenceRecordLinked
     s6EvidenceRecordFixture := by
   simp [DVASection6HearingEvidenceRecordLinked,
@@ -604,6 +617,30 @@ example : DVASection6HearingEvidenceRecordLinked
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
     DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,s6EvidenceDomesticViolenceQualifies]
+
+example : DVASection6HearingEvidenceRecordLinked
+    s6NoFurtherEvidenceRecordFixture := by
+  simp [DVASection6HearingEvidenceRecordLinked,
+    DVASection6HearingEvidenceRouteMatchesOrder,
+    DVASection6FinalProtectionOrderDutyApplies,
+    s6NoFurtherEvidenceRecordFixture,s6EvidenceRecordFixture,
+    s6EvidenceRecordOrderFacts,s6EvidenceRespondentLink,
+    s6EvidenceRespondentFacts,s6EvidenceComplainantEvidence,
+    s6EvidenceRelationshipEvidence,s6EvidenceDomesticViolenceFacts,
+    DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
