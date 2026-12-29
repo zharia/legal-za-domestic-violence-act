@@ -133,3 +133,21 @@ The section 5 and section 6 capture lifecycle modules both compiled successfully
 - s 13(2): the source theorem now returns complainant qualification and identity continuity for the complainant beneficiary branch; the core wrapper still declared the older, weaker match type.
 
 Commit `81a4fa6c78ec4d727cd6657dbd5499485013fe11` updates the three core theorem projections to preserve the expanded legal obligations, rather than discarding them or weakening the source predicates. Exact-head CI for this commit is queued as [run 52541025228](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52541025228). Acceptance remains withheld pending the full workflow and model inventory.
+
+
+## Technical repair gate — closed at verified code head
+
+[Exact-head full CI run 52541025228](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52541025228) completed successfully at code commit `81a4fa6c78ec4d727cd6657dbd5499485013fe11`.
+
+All required steps passed:
+
+1. Pinned Lean toolchain installation.
+2. Patch-whitespace validation.
+3. Rejection of admitted proofs and proof-hole shortcuts.
+4. Lake workspace resolution.
+5. Full Lean build.
+6. Executable model inventory.
+
+The final inventory run confirms the section 5 capture evidence fixture, section 6 capture evidence regressions, and the downstream section 7, 10 and 13 core theorem projections all compile and execute. The s 5C and s 5–6 protection-order fixes also remain included in this verified code head.
+
+**Disposition:** the immediate technical repair gate is closed at `81a4fa6`. This is not Stage 1 acceptance and is not whole-Act completion. Stage 1 semantic disposition, source/version proofing, per-unit Lean coverage and reverse traceability remain open; Stages 2–11 remain open and must proceed in the controlling order.
