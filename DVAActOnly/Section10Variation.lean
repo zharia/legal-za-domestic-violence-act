@@ -1,4 +1,5 @@
 import DVAActOnly.Court
+import DVAActOnly.Complainant
 import DVAActOnly.ClerkOfCourt
 import DVAActOnly.ClerkConsumersSections7To13
 
@@ -28,6 +29,7 @@ structure DVASection10VariationApplicationFacts where
   courtIdentity : Nat
   courtFacts : DVASection1CourtFacts
   complainantIdentity : Nat
+  complainantEvidence : DVASection1ComplainantEvidence
   respondentIdentity : Nat
   applicantIdentity : Nat
   applicantRole : DVASection10ApplicantRole
@@ -59,6 +61,9 @@ def DVASection10VariationApplicationCompliant
     (f.protectionOrderIssuedUnderSection6 ∧
       f.courtFacts.courtIdentity = f.courtIdentity ∧
       DVASection1CourtQualifies f.courtFacts ∧
+      DVASection1ComplainantQualifies f.complainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.complainantEvidence =
+        f.complainantIdentity ∧
       DVASection10ApplicantIdentityMatches f ∧
       f.otherPartyIdentity = DVASection10ExpectedOtherPartyIdentity f ∧
       f.writtenNoticeGivenToOtherParty ∧
@@ -220,12 +225,39 @@ private def s10CourtFacts : DVASection1CourtFacts :=
     familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
+private def s10ComplainantEvidence : DVASection1ComplainantEvidence :=
+  .direct {
+    personIdentity := 2
+    respondentIdentity := 3
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence := {
+      complainantIdentity := 2
+      respondentIdentity := 3
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := True
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False }
+    domesticViolenceFacts := {
+      complainantIdentity := 2
+      form := .physicalAbuse
+      evidence := .physicalAbuse {
+        complainantIdentity := 2
+        mechanism := .physicalViolence
+        directedAtComplainant := True
+        substanceClass := none
+        substanceAdministrationWithoutConsent := False } } }
+
 private def s10Application : DVASection10VariationApplicationFacts :=
   { protectionOrderIdentity := 10
     protectionOrderIssuedUnderSection6 := True
     courtIdentity := 1
     courtFacts := s10CourtFacts
     complainantIdentity := 2
+    complainantEvidence := s10ComplainantEvidence
     respondentIdentity := 3
     applicantIdentity := 2
     applicantRole := .complainant
@@ -271,7 +303,31 @@ example : DVASection10VariationApplicationCompliant s10Application := by
     DVASection10ApplicantIdentityMatches,
     DVASection10ExpectedOtherPartyIdentity,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s10ComplainantEvidence,
     s10Application,s10CourtFacts]
+
+example : ¬ DVASection10VariationApplicationCompliant
+    { s10Application with complainantIdentity := 9 } := by
+  simp [DVASection10VariationApplicationCompliant,
+    DVASection10ApplicantIdentityMatches,
+    DVASection10ExpectedOtherPartyIdentity,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    s10Application,s10CourtFacts,s10ComplainantEvidence]
 
 example : DVASection10OppositionCompliant s10Application s10Opposition := by
   simp [DVASection10OppositionCompliant,s10Application,s10Opposition]
@@ -283,6 +339,14 @@ example : DVASection10VariationProceedingsCompliant s10Proceedings := by
     DVASection10ExpectedOtherPartyIdentity,
     DVASection10OppositionCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s10ComplainantEvidence,
     s10Proceedings,s10Application,s10Opposition,s10CourtFacts]
 
 example : DVASection10CourtDecisionCompliant s10Decision := by
@@ -293,6 +357,14 @@ example : DVASection10CourtDecisionCompliant s10Decision := by
     DVASection10ExpectedOtherPartyIdentity,
     DVASection10OppositionCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s10ComplainantEvidence,
     s10Decision,s10Proceedings,s10Application,s10Opposition,s10CourtFacts]
 
 example : ¬ DVASection10CourtDecisionCompliant
@@ -305,6 +377,14 @@ example : ¬ DVASection10CourtDecisionCompliant
     DVASection10ExpectedOtherPartyIdentity,
     DVASection10OppositionCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s10ComplainantEvidence,
     s10Decision,s10Proceedings,s10Application,s10Opposition,s10CourtFacts]
 
 example : ¬ DVASection10OppositionCompliant s10Application
@@ -341,6 +421,14 @@ example : DVASection10ClerkNoticeIdentityCompliant s10ClerkNotice := by
     DVASection10OppositionCompliant,
     DVASection10ClerkNoticeForwardingSatisfied,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s10ComplainantEvidence,
     DVASection1ClerkOfCourtQualifies,
     s10ClerkNotice,s10Decision,s10Proceedings,s10Application,
     s10Opposition,s10CourtFacts,s10ClerkFacts]
@@ -356,6 +444,14 @@ example : ¬ DVASection10ClerkNoticeIdentityCompliant
     DVASection10OppositionCompliant,
     DVASection10ClerkNoticeForwardingSatisfied,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s10ComplainantEvidence,
     DVASection1ClerkOfCourtQualifies,
     s10ClerkNotice,s10Decision,s10Proceedings,s10Application,
     s10Opposition,s10CourtFacts,s10ClerkFacts]
@@ -384,6 +480,14 @@ example : DVASection10CourtDecisionCompliant
     DVASection10ExpectedOtherPartyIdentity,
     DVASection10OppositionCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s10ComplainantEvidence,
     s10Decision,s10Proceedings,s10Application,s10Opposition,s10CourtFacts]
 
 end DomesticViolenceAct
