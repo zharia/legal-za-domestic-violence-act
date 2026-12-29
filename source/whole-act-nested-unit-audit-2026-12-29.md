@@ -265,3 +265,12 @@ The s 12(1)(b) respondent territorial-connection unit now has a dedicated DVA-on
 - source record: `source/dva-section12-complainant-territorial-connection-2026-12-29.md`.
 
 **Acceptance status:** accepted for the s 12(1)(b) respondent bridge at exact code head `674b78c0e3917c4ea907de3f6851354c82341da4`; full CI [52548726304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548726304) passed all gates. Together with the accepted s 12(1)(a) complainant bridge, both party-based jurisdiction limbs now have identity-bound DVA definition links. The s 12(1)(c) cause-of-action positive/negative regressions are accepted at exact code head `58637d15cfaeb74e920c7293ccb60ce7de64a7c6`; full CI [52548666676](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548666676) passed. The unnumbered jurisdictional conclusion and s 12(3) enforceability have explicit proof/test anchors in `DVAActOnly/Section12Jurisdiction.lean`. The four-way s 12(2) original/substituted × complainant/respondent no-minimum-period regression matrix is accepted at code head `8fc055746f295330ec5af814e4bca7779f5a53f4`; full CI [52548895220](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548895220) passed. Stage 1 remains open.
+
+
+## 21. Stage 1 continuation — s 13(1)(a)–(b) cumulative shared-residence service
+
+A further semantic composition gap was identified in the existing s 13 models: paragraph (a)'s immediate service on the person affected and paragraph (b)'s special hand/personal-service rule were separately modelled, but the active core did not yet require both predicates to concern the same service actor and affected/served person.
+
+The new `DVAActOnly/Section13SharedResidenceEndToEnd.lean` composes the ordinary affected-recipient service predicate with the shared-residence personal-service predicate. It binds the same actor identity and route, the actual served person, and the paragraph (b) document-group-selected recipient. Positive regressions cover both the respondent and complainant document groups; negative regressions reject a served-person mismatch and an actor mismatch. Source note: `source/dva-section13-shared-residence-end-to-end-2026-12-29.md`.
+
+**Acceptance status:** pending exact-head CI. This closes no s 13 unit until the new composition passes all CI gates; source/version and reverse traceability remain open.
