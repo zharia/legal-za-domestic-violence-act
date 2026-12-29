@@ -30,7 +30,7 @@
 | AR-007 | s 2B(4); s 17(4) | `DVAActOnly.Reporting`, `DVAActOnly.ReportingProtection`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-008 | s 3(1) | `DVAActOnly.Section3ArrestAssistance` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-009 | s 3(2) | `DVAActOnly.Section3ArrestAssistance` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
-| AR-010 | s 3(3)(a)–(c) | `DVAActOnly.Section3ArrestAssistance` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-010 | s 3(3)(a)–(c) | `DVAActOnly.Section3ArrestAssistance`, `DVAActOnly.Section3Section18BAssistanceLink` | Active modules mapped in the B2 crosswalk. The new link composes s 3(3) further assistance with the s 18B(2)(d) topic and binds same incident, complainant and peace-officer/SAPS actor; exact-head CI [52500967554](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52500967554) passed. Remaining per-unit semantic/source review remains open. |
 | AR-011 | s 3A(1) | `DVAActOnly.Section3APrivateResidenceEntry` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-012 | s 3A(2) | `DVAActOnly.Section3APrivateResidenceEntry` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-013 | s 4(1) | `DVAActOnly.Section4Applications`, `DVAActOnly.Section4CaptureLifecycle`, `DVAActOnly.CaptureConsumers` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
