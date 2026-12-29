@@ -4079,3 +4079,8 @@ Exact-head full CI [52435092410](https://github.com/zharia/legal-za-domestic-vio
 ### A5 s 7(4) complainant/respondent identity — accepted
 
 The s 7(4) emergency relief consumer binds beneficiary evidence identity and both parties' financial-needs identities; exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed. The A5 complainant/respondent consumer inventory is updated; other complainant uses remain open.
+
+
+### A5 s 8(3) complainant affidavit identity — pending verification
+
+The further-warrant lifecycle now requires the s 8(3) prescribed affidavit's filer to be the same complainant who receives the further warrant; a mismatched-filer regression is included. Source: `source/dva-section8-warrant-lifecycle-2026-12-28.md`. Exact-head CI pending.
