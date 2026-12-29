@@ -280,12 +280,12 @@ example : DVASection5BProviderRegisterQualifies s5bRegisterFactsFixture := by
         s5bRegisterEntryFixture,s5bRegisterProviderFixture,
         DVASection1ElectronicCommunicationsServiceProviderQualifies,
         DVASection1ElectronicCommunicationsServiceQualifies]
-    · rfl
+    · simp [s5bRegisterFactsFixture,s5bRegisterEntryFixture,s5bRegisterProviderFixture]
   · intro providerFacts hProvider hAble
     have hIdentity : providerFacts.providerIdentity = 30 := hAble
     refine ⟨s5bRegisterEntryFixture, ?_, ?_⟩
     · simp [s5bRegisterFactsFixture,s5bRegisterEntryFixture]
-    · simp [s5bRegisterEntryFixture,hIdentity]
+    · simp [s5bRegisterEntryFixture,s5bRegisterProviderFixture,hIdentity]
 
 example : ¬ DVASection5BProviderRegisterQualifies
     { directorGeneralIdentity := 1
