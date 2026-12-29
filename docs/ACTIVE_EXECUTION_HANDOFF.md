@@ -2394,3 +2394,8 @@ Added positive and negative s 5(2) regressions for the section 1 sexual-abuse fo
 ## A5 spiritual-abuse continuation — 29 December 2026
 
 Added positive and negative s 5(2) regressions in `DVAActOnly/Section5And6ProtectionOrders.lean`. The positive route carries the constitutional-freedom prevention form (including the conscience interest) through the section 1 umbrella and respondent link into the interim-order prima-facie evidence gateway. The negative route rejects actor/respondent identity substitution. All three statutory routes and their route-specific conditions remain intact. Source: `source/dva-section1-spiritual-abuse-operative-consumer-2026-12-29.md`. Code head `73ccb963c2a05ca074384a27d3604e303f4ff181`; exact-head full CI [52413345269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413345269) running, not yet accepted.
+
+
+## A5 elder-abuse continuation — 29 December 2026
+
+Added positive and negative s 5(2) regressions. The positive path carries the elder-abuse form through the section 1 umbrella and respondent link, requiring the Older Persons Act s 30(2) qualification as an opaque fact, the DVA domestic relationship for the same parties, and the same complainant as older person. The negative path rejects an older-person identity mismatch. Source: `source/dva-section1-elder-abuse-operative-consumer-2026-12-29.md`. Code head `6a330fa6c938d22f8aa9764a8012b4418f36ed38`; exact-head full CI [52413570128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413570128) running, not yet accepted.
