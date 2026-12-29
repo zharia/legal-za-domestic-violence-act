@@ -263,6 +263,8 @@ private def s17ProviderOffenceFacts (actor : Section17ECSPActor) :
         removalOrDisablingOrderCompliedWith := True }
     notificationFacts :=
       { informationFurnishedToCourt := False
+        informationFurnishedIdentity := 0
+        informationProvidedIdentity := 0
         informationFurnishedToCourtAtHour := 0
         respondentNotifiedAtHour := none
         respondentIdentity := 0
@@ -298,6 +300,8 @@ private def s17NotificationOffenceFacts
     notificationFacts :=
       { base.notificationFacts with
         informationFurnishedToCourt := True
+        informationFurnishedIdentity := 1
+        informationProvidedIdentity := 1
         informationFurnishedToCourtAtHour := 100
         respondentNotifiedAtHour := none
         respondentIdentity := 20
