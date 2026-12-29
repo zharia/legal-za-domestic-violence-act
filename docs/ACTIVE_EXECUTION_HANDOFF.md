@@ -2839,3 +2839,8 @@ s 5C(2) now binds both direct complainant evidence records to the respondent ide
 ## Continuation — 29 December 2026: s 6 final-order conditions ACCEPTED
 
 s 6 final-order compliance now requires the prescribed form. The s 6(1A) absent-respondent route requires a hearing. Further evidence under ss 6(1A)(b) and 6(2)(b) is conditional on actual adduction; if adduced it must be directed, considered and entered in the proceedings record. A no-further-evidence positive regression confirms that the model does not impose an unnecessary evidence requirement. The s 6(1) route remains outside the further-evidence lifecycle. Exact-head full CI [52608806774](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52608806774) passed at e551e7f4f569110e3cb8513748c83eee430c7d90. Details: source/dva-section6-final-order-form-hearing-and-evidence-conditionality-2026-12-29.md. Continue remaining Stage 1 source/version/semantic audit; no branches or PRs.
+
+
+## Continuation — 29 December 2026: s 7(1) prohibition context respondent link ACCEPTED
+
+The shared s 7(1) context now binds direct complainant evidence to the respondent named in the protection-order context. A negative mismatch regression and child-in-care preservation regression are included. The s 7 residence-definition consumer regressions and Act-only core expose the strengthened context. Exact-head full CI [52610063947](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52610063947) passed at f2affc46900c2067354cc24828952aa4ed65068d. Details: source/dva-section7-prohibition-context-respondent-identity-link-2026-12-29.md. Continue the ordered Stage 1 review; s 7 route-by-route source/version/semantic review remains open. No branches or PRs.
