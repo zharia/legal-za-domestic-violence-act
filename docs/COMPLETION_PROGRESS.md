@@ -11228,3 +11228,6 @@ Integrated code head fdf1a52613d7ee5555e1d38602f8877c1903bf34 passed exact-head 
 
 
 **Court:** reconciled the amendment-aware s 1 definition (original Act 116/1998; Act 31/2008; Act 14/2021) with the bounded 3 April 2024 comparison snapshot. The identified operative uses in ss 4, 4A, 5, 5A, 5B, 5C, 6–13 and 15 are linked to DVA court qualification; helper modules are grouped under their operative section, and s 17 is inherited through s 11 publication-direction facts. Bounded closure passed full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800). Later authoritative-current-consolidation verification remains open under A1/B1. Source: source/section-1-court-definition-consumer-closure-2026-12-25.md.
+
+
+**Protection order:** added DVA-only context-sensitive s 1 definition, distinguishing s 5 interim and s 6 final orders and excluding interim orders in s 6 context. Integrated into s 8(1) warrant authorisation and s 6(5) final-order service with same-order identity continuity. The prior mixed-scope implementation is not counted. Exact-head full CI [52417886500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52417886500) has passed Lean build; executable inventory is running. Source: source/dva-section1-protection-order-act-only-consumer-2026-12-29.md.
