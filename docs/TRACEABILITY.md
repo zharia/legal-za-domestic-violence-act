@@ -81,3 +81,8 @@ The s 15(1) predicate now binds the party whose conduct is assessed to the same 
 ## Stage 1 increment — s 16 appeal/review proceeding identity
 
 `DVA:s16` now binds the DVA proceeding to the proceeding identity receiving the version-appropriate appeal/review cross-reference in `DVAActOnly/Section16AppealReviewCrossReference.lean`, with the constraint exposed through the active core. Original/substituted references remain version-distinct; all external enactment content remains opaque. Positive version tests and a negative wrong-proceeding identity regression are included. Source: `source/section-16-exact-gazette-collation.md`. **Status:** pending exact-head full CI.
+
+
+## Stage 1 increment — s 22 commencement date gating
+
+`DVA:s22` now represents the fixed commencement date as an optional value and requires its presence alongside the DVA's presidential-fixing and Gazette-publication gateway conditions. The active date projection returns `none` when either gateway condition is absent. No actual proclamation date is imported. The s 22 date remains unresolved under the permitted-source boundary. The B2 AR-093 mapping and source record have been corrected accordingly. Source: `source/sections-21-22-repeal-savings-commencement-formalisation-2026-12-23.md`. **Status:** pending exact-head full CI.
