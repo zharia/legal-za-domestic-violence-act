@@ -234,4 +234,131 @@ theorem dva_s5c_combined_binds_existing_order_inquiry_to_same_court
     f.inquiryCourtIdentity = f.courtFacts.courtIdentity :=
   h.2.2.2.2.1 hBefore
 
+private def s5cCourtFixture : DVASection1CourtFacts :=
+  { courtIdentity := 7
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := True
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+private def s5cReversedPendingApplicationsFixture :
+    DVASection5CPendingApplications :=
+  { currentComplainantIdentity := 10
+    currentRespondentIdentity := 20
+    otherComplainantIdentity := 20
+    otherRespondentIdentity := 10
+    otherSection5_1ApplicationPending := True
+    bothApplicationsOrderedToBeDealtWithTogether := True
+    currentMatterAdjournedForSection6Hearing := True
+    directionsForPartyNotificationAndDocumentServiceGiven := True }
+
+private def s5cNonUrgentExistingOrdersFixture :
+    DVASection5CExistingOrdersFacts :=
+  { relevantExistingOrdersInPlace := True
+    relevantExistingOrderSetIdentity := 31
+    existingOrdersRecordedOnCourtFile := True
+    newProtectionOrderOrSection7OrderIssued := True
+    newOrderContradictsExistingOrders := False
+    newOrderIssuedNotwithstandingExistingOrders := False
+    urgentReliefNecessary := False
+    limitedPeriodDeterminedByCourt := False
+    complainantOpportunityToApplyForAmendmentVariationOrSettingAside := False }
+
+private def s5cUrgentExistingOrdersFixture :
+    DVASection5CExistingOrdersFacts :=
+  { relevantExistingOrdersInPlace := True
+    relevantExistingOrderSetIdentity := 31
+    existingOrdersRecordedOnCourtFile := True
+    newProtectionOrderOrSection7OrderIssued := True
+    newOrderContradictsExistingOrders := True
+    newOrderIssuedNotwithstandingExistingOrders := True
+    urgentReliefNecessary := True
+    limitedPeriodDeterminedByCourt := True
+    complainantOpportunityToApplyForAmendmentVariationOrSettingAside := True }
+
+private def s5cCombinedFixture : DVASection5CCombinedFacts :=
+  { courtFacts := s5cCourtFixture
+    existingOrderInquiry := {
+      beforeInterimOrFinalProtectionOrder := True
+      courtEstablishedWhetherOtherRelevantOrderExists := True
+      relevantExistingOrderSetIdentity := 31 }
+    pendingApplications := s5cReversedPendingApplicationsFixture
+    existingOrders := s5cUrgentExistingOrdersFixture
+    inquiryCourtIdentity := 7
+    pendingApplicationsCourtIdentity := 7
+    existingOrdersCourtIdentity := 7 }
+
+example : DVASection5CExistingOrderInquiryDuty
+    { beforeInterimOrFinalProtectionOrder := True
+      courtEstablishedWhetherOtherRelevantOrderExists := True
+      relevantExistingOrderSetIdentity := 1 } := by
+  simp [DVASection5CExistingOrderInquiryDuty]
+
+example : ¬ DVASection5CExistingOrderInquiryDuty
+    { beforeInterimOrFinalProtectionOrder := True
+      courtEstablishedWhetherOtherRelevantOrderExists := False
+      relevantExistingOrderSetIdentity := 1 } := by
+  simp [DVASection5CExistingOrderInquiryDuty]
+
+example : DVASection5CPendingApplicationsSameParties
+    s5cReversedPendingApplicationsFixture := by
+  simp [DVASection5CPendingApplicationsSameParties,
+    s5cReversedPendingApplicationsFixture]
+
+example : DVASection5CPendingApplicationsDuty
+    s5cReversedPendingApplicationsFixture := by
+  simp [DVASection5CPendingApplicationsDuty,
+    DVASection5CPendingApplicationsSameParties,
+    s5cReversedPendingApplicationsFixture]
+
+example : DVASection5CExistingOrdersCompliant
+    s5cNonUrgentExistingOrdersFixture := by
+  simp [DVASection5CExistingOrdersCompliant,
+    s5cNonUrgentExistingOrdersFixture]
+
+example : ¬ DVASection5CExistingOrdersCompliant
+    { s5cNonUrgentExistingOrdersFixture with
+      newOrderContradictsExistingOrders := True } := by
+  simp [DVASection5CExistingOrdersCompliant,
+    s5cNonUrgentExistingOrdersFixture]
+
+example : DVASection5CExistingOrdersCompliant
+    s5cUrgentExistingOrdersFixture := by
+  simp [DVASection5CExistingOrdersCompliant,
+    s5cUrgentExistingOrdersFixture]
+
+example : ¬ DVASection5CExistingOrdersCompliant
+    { s5cUrgentExistingOrdersFixture with
+      complainantOpportunityToApplyForAmendmentVariationOrSettingAside := False } := by
+  simp [DVASection5CExistingOrdersCompliant,
+    s5cUrgentExistingOrdersFixture]
+
+example : ¬ DVASection5CExistingOrdersCompliant
+    { s5cUrgentExistingOrdersFixture with
+      limitedPeriodDeterminedByCourt := False } := by
+  simp [DVASection5CExistingOrdersCompliant,
+    s5cUrgentExistingOrdersFixture]
+
+example : DVASection5CCombinedCompliant s5cCombinedFixture := by
+  simp [DVASection5CCombinedCompliant,
+    DVASection1CourtQualifies,
+    DVASection5CExistingOrderInquiryDuty,
+    DVASection5CPendingApplicationsDuty,
+    DVASection5CPendingApplicationsSameParties,
+    DVASection5CExistingOrdersCompliant,
+    s5cCombinedFixture, s5cCourtFixture,
+    s5cReversedPendingApplicationsFixture,
+    s5cUrgentExistingOrdersFixture]
+
+example : ¬ DVASection5CCombinedCompliant
+    { s5cCombinedFixture with pendingApplicationsCourtIdentity := 8 } := by
+  simp [DVASection5CCombinedCompliant,
+    DVASection1CourtQualifies,
+    DVASection5CExistingOrderInquiryDuty,
+    DVASection5CPendingApplicationsDuty,
+    DVASection5CPendingApplicationsSameParties,
+    DVASection5CExistingOrdersCompliant,
+    s5cCombinedFixture, s5cCourtFixture,
+    s5cReversedPendingApplicationsFixture,
+    s5cUrgentExistingOrdersFixture]
+
 end DomesticViolenceAct
