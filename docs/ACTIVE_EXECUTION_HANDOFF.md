@@ -2592,3 +2592,8 @@ Exact-head CI is pending. The remaining substantive connection is s 4(7)(a) capt
 ### Verification correction — section 4(2)
 
 Run [52429853214](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52429853214) exposed an over-deep conjunction projection in the representative-recipient theorem during executable model inventory. The theorem now projects the applicant and complainant identity equalities at the correct conjunction depth. Correction commit: `34baef52d9224702835749b8dc4194416a7bfd07`. Exact-head CI pending. Do not mark this increment accepted until the corrected exact head passes all stages.
+
+
+### Representative lodgement verification repair
+
+Run [52429985344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52429985344) failed full Lean build because the new representative-lodgement examples referenced private fixtures before declaration; it also contained the s 4(2) projection issue already corrected at `34baef52d9224702835749b8dc4194416a7bfd07`. The representative-lodgement block has been moved after the fixture declarations at `6ad6b8abb85a3cd0bda1077d3d2f045bb2c0cae2`. Exact-head verification remains pending.
