@@ -39,3 +39,8 @@ Added `DVASection4OutsideHoursApplicationLinked` to join the s 4(5) consideratio
 ## Verification corrections
 
 Run [52431083203](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431083203) exposed the same s 4 lodgement theorem projection correction and a fixture unfolding issue for the qualified court. The direct and representative theorem projections were corrected at `b9e08332deddec04b4f64b0f2872cc2ee62bdf65`; the s 4(5) fixtures now unfold the shared jurisdiction court facts at `72de5ab304b55220711b04c1ba59ce0adbcad7cd`. The representative capture fixture was then updated to carry the new jurisdiction party identity at `35fd6b55c394822b5f322bf9e8d156eacb108aed`. Exact-head CI remains pending.
+
+
+## Exact-head acceptance
+
+Full CI [52431880757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52431880757) passed at code head `8c27c702148b9fceb49741a0110a3f56c62a6424`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The direct and representative s 4(1)(b) routes now carry identity-bound s 12 jurisdiction into s 4(7)(a) capture and s 4(7)(b) clerk submission. Both require the same application, court and clerk and exact captured/submitted supporting-affidavit inventory equality. The s 4(5) consideration route is joined to the same direct s 4(1)(b) application, court and DVA complainant. **Accepted at this exact head.**
