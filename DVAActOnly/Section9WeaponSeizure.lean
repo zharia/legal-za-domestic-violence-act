@@ -853,4 +853,49 @@ example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
     s9ParagraphAWeaponEvidence,s9ParagraphAClerkFacts,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
+
+example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
+    { s9ParagraphAHandling with recordIdentity := 91 } := by
+  simp [DVASection9ParagraphAWeaponHandlingCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ClerkRecordReferralSatisfied,DVASection1ClerkOfCourtQualifies,
+    s9ParagraphAHandling,s9ParagraphASeizureOrder,
+    s9ParagraphAWeaponEvidence,s9ParagraphAClerkFacts,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
+    { s9ParagraphAHandling with
+      clerkReferralFacts :=
+        { s9ParagraphAHandling.clerkReferralFacts with recordIdentity := 91 } } := by
+  simp [DVASection9ParagraphAWeaponHandlingCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ClerkRecordReferralSatisfied,DVASection1ClerkOfCourtQualifies,
+    s9ParagraphAHandling,s9ParagraphASeizureOrder,
+    s9ParagraphAWeaponEvidence,s9ParagraphAClerkFacts,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
+    { s9ParagraphAHandling with
+      clerkReferralFacts :=
+        { s9ParagraphAHandling.clerkReferralFacts with
+          recordCopyRecipientStationCommanderIdentity := 99 } } := by
+  simp [DVASection9ParagraphAWeaponHandlingCompliant,
+    DVASection9WeaponSeizureOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ClerkRecordReferralSatisfied,DVASection1ClerkOfCourtQualifies,
+    s9ParagraphAHandling,s9ParagraphASeizureOrder,
+    s9ParagraphAWeaponEvidence,s9ParagraphAClerkFacts,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
 end DomesticViolenceAct
