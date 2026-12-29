@@ -158,6 +158,7 @@ theorem dva_s5b10_a_complainant_is_liable_for_enumerated_costs
 structure DVASection5BCostAbilityInquiryFacts where
   courtHoldsInquiry : Prop
   heldAtAnyTime : Prop
+  inquiryDeterminesAbilityToPayCosts : Prop
   meansOfComplainantConsidered : Prop
   courtIdentifiedOtherRelevantCircumstances : Prop
   otherRelevantCircumstancesConsidered : Prop
@@ -166,9 +167,17 @@ def DVASection5BCostAbilityInquiryQualifies
     (f : DVASection5BCostAbilityInquiryFacts) : Prop :=
   f.courtHoldsInquiry →
     (f.heldAtAnyTime ∧
+      f.inquiryDeterminesAbilityToPayCosts ∧
       f.meansOfComplainantConsidered ∧
       (f.courtIdentifiedOtherRelevantCircumstances →
         f.otherRelevantCircumstancesConsidered))
+
+theorem dva_s5b10_b_inquiry_purpose_is_ability_to_pay_costs
+    (f : DVASection5BCostAbilityInquiryFacts)
+    (h : DVASection5BCostAbilityInquiryQualifies f)
+    (hHeld : f.courtHoldsInquiry) :
+    f.inquiryDeterminesAbilityToPayCosts :=
+  (h hHeld).2.1
 
 structure DVASection5BCostPaymentOrderFacts where
   inquiryFacts : DVASection5BCostAbilityInquiryFacts
@@ -349,6 +358,8 @@ example : ¬ DVASection5BCostLiabilityQualifies
 example : DVASection5BCostAbilityInquiryQualifies
     { courtHoldsInquiry := True
       heldAtAnyTime := True
+
+      inquiryDeterminesAbilityToPayCosts := True
       meansOfComplainantConsidered := True
       courtIdentifiedOtherRelevantCircumstances := True
       otherRelevantCircumstancesConsidered := True } := by
@@ -358,6 +369,8 @@ example : DVASection5BCostPaymentOrderQualifies
     { inquiryFacts :=
         { courtHoldsInquiry := True
           heldAtAnyTime := True
+
+          inquiryDeterminesAbilityToPayCosts := True
           meansOfComplainantConsidered := True
           courtIdentifiedOtherRelevantCircumstances := True
           otherRelevantCircumstancesConsidered := True }
@@ -374,6 +387,8 @@ example : DVASection5BCostPaymentOrderQualifies
     { inquiryFacts :=
         { courtHoldsInquiry := True
           heldAtAnyTime := True
+
+          inquiryDeterminesAbilityToPayCosts := True
           meansOfComplainantConsidered := True
           courtIdentifiedOtherRelevantCircumstances := False
           otherRelevantCircumstancesConsidered := False }
@@ -390,6 +405,8 @@ example : ¬ DVASection5BCostPaymentOrderQualifies
     { inquiryFacts :=
         { courtHoldsInquiry := True
           heldAtAnyTime := True
+
+          inquiryDeterminesAbilityToPayCosts := True
           meansOfComplainantConsidered := True
           courtIdentifiedOtherRelevantCircumstances := False
           otherRelevantCircumstancesConsidered := False }
@@ -406,6 +423,8 @@ example : ¬ DVASection5BCostPaymentOrderQualifies
     { inquiryFacts :=
         { courtHoldsInquiry := True
           heldAtAnyTime := True
+
+          inquiryDeterminesAbilityToPayCosts := True
           meansOfComplainantConsidered := True
           courtIdentifiedOtherRelevantCircumstances := False
           otherRelevantCircumstancesConsidered := False }
@@ -421,7 +440,18 @@ example : ¬ DVASection5BCostPaymentOrderQualifies
 example : ¬ DVASection5BCostAbilityInquiryQualifies
     { courtHoldsInquiry := True
       heldAtAnyTime := True
+
+      inquiryDeterminesAbilityToPayCosts := True
       meansOfComplainantConsidered := False
+      courtIdentifiedOtherRelevantCircumstances := False
+      otherRelevantCircumstancesConsidered := False } := by
+  simp [DVASection5BCostAbilityInquiryQualifies]
+
+example : ¬ DVASection5BCostAbilityInquiryQualifies
+    { courtHoldsInquiry := True
+      heldAtAnyTime := True
+      inquiryDeterminesAbilityToPayCosts := False
+      meansOfComplainantConsidered := True
       courtIdentifiedOtherRelevantCircumstances := False
       otherRelevantCircumstancesConsidered := False } := by
   simp [DVASection5BCostAbilityInquiryQualifies]
