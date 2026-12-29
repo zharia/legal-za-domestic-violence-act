@@ -40,23 +40,33 @@ def dvaSection12JurisdictionBases : List DVASection12JurisdictionBasis :=
   , .respondentEmployment
   , .causeOfAction ]
 
+inductive DVASection12TextVersion
+  | originalAct116
+  | substitutedByAct14Of2021
+  deriving DecidableEq, Repr
+
 structure DVASection12JurisdictionFacts where
-  jurisdictionDateYYYYMMDD : Nat
+  textVersion : DVASection12TextVersion
   courtFacts : DVASection1CourtFacts
   connectingBasisMatchesCourtArea :
     DVASection12JurisdictionBasis → Prop
 
-/-- Study is admitted as a territorial connection only under the substituted
-s 12(1), operative from 14 April 2023. The other listed connections and the
-cause-of-action alternative are preserved in both text versions. -/
+/-- Study and the permanent/temporary respondent-residence alternatives are
+part of the substituted s 12(1) text. The original text instead has the
+single respondent-residence connection. Version is explicit because the
+permitted source corpus does not establish the proclamation-dependent
+commencement interval. -/
 def DVASection12BasisAllowed
-    (dateYYYYMMDD : Nat) (basis : DVASection12JurisdictionBasis) : Prop :=
-  match basis with
-  | .complainantStudy | .respondentStudy => dateYYYYMMDD ≥ 20230414
-  | .respondentResidence => dateYYYYMMDD < 20230414
-  | .respondentPermanentResidence | .respondentTemporaryResidence =>
-      dateYYYYMMDD ≥ 20230414
-  | _ => True
+    (version : DVASection12TextVersion)
+    (basis : DVASection12JurisdictionBasis) : Prop :=
+  match version, basis with
+  | .originalAct116, .respondentResidence => True
+  | .originalAct116, .respondentPermanentResidence => False
+  | .originalAct116, .respondentTemporaryResidence => False
+  | .originalAct116, .complainantStudy => False
+  | .originalAct116, .respondentStudy => False
+  | .substitutedByAct14Of2021, .respondentResidence => False
+  | .substitutedByAct14Of2021, _ => True
 
 inductive DVASection12ConnectedParty
   | complainant
@@ -67,10 +77,12 @@ inductive DVASection12ConnectedParty
 complainant connection in s 12(1)(a) only; substituted s 12(2) extends it
 to both complainant and respondent connections in paragraphs (a) and (b). -/
 def DVASection12NoMinimumPeriodRuleApplies
-    (dateYYYYMMDD : Nat) (party : DVASection12ConnectedParty) : Prop :=
-  (dateYYYYMMDD < 20230414 ∧ party = .complainant) ∨
-    (dateYYYYMMDD ≥ 20230414 ∧
-      (party = .complainant ∨ party = .respondent))
+    (version : DVASection12TextVersion)
+    (party : DVASection12ConnectedParty) : Prop :=
+  match version, party with
+  | .originalAct116, .complainant => True
+  | .originalAct116, .respondent => False
+  | .substitutedByAct14Of2021, _ => True
 
 /-- A DVA-defined court has section 12 jurisdiction where its area matches
 at least one connection allowed by the applicable text version. Residence
@@ -79,7 +91,7 @@ def DVASection12CourtHasJurisdiction
     (f : DVASection12JurisdictionFacts) : Prop :=
   DVASection1CourtQualifies f.courtFacts ∧
     ∃ basis, f.connectingBasisMatchesCourtArea basis ∧
-      DVASection12BasisAllowed f.jurisdictionDateYYYYMMDD basis
+      DVASection12BasisAllowed f.textVersion basis
 
 theorem dva_s12_has_eleven_current_jurisdiction_bases :
     dvaSection12JurisdictionBases.length = 11 := by decide
@@ -130,31 +142,31 @@ private def s12Court : DVASection1CourtFacts :=
 
 private def s12ComplainantTemporaryResidence :
     DVASection12JurisdictionFacts :=
-  { jurisdictionDateYYYYMMDD := 20230414
+  { textVersion := .substitutedByAct14Of2021
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis =>
       basis = .complainantTemporaryResidence
  }
 
-private def s12StudyConnection (date : Nat) : DVASection12JurisdictionFacts :=
-  { jurisdictionDateYYYYMMDD := date
+private def s12StudyConnection (version : DVASection12TextVersion) : DVASection12JurisdictionFacts :=
+  { textVersion := version
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis => basis = .complainantStudy
  }
 
-example : ¬ DVASection12CourtHasJurisdiction (s12StudyConnection 20230413) := by
+example : ¬ DVASection12CourtHasJurisdiction (s12StudyConnection .originalAct116) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12StudyConnection,s12Court,DVASection1CourtQualifies,
     DVASection1CourtQualifiesForVersion]
 
-example : DVASection12CourtHasJurisdiction (s12StudyConnection 20230414) := by
+example : DVASection12CourtHasJurisdiction (s12StudyConnection .substitutedByAct14Of2021) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12StudyConnection,s12Court,DVASection1CourtQualifies,
     DVASection1CourtQualifiesForVersion]
 
 private def s12HistoricalRespondentResidence :
     DVASection12JurisdictionFacts :=
-  { jurisdictionDateYYYYMMDD := 20230413
+  { textVersion := .originalAct116
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis =>
       basis = .respondentResidence }
@@ -167,21 +179,21 @@ example : DVASection12CourtHasJurisdiction
 
 example : ¬ DVASection12CourtHasJurisdiction
     { s12HistoricalRespondentResidence with
-      jurisdictionDateYYYYMMDD := 20230414 } := by
+      textVersion := .substitutedByAct14Of2021 } := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12HistoricalRespondentResidence,s12Court,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : DVASection12NoMinimumPeriodRuleApplies
-    20230413 .complainant := by
+    .originalAct116 .complainant := by
   simp [DVASection12NoMinimumPeriodRuleApplies]
 
 example : ¬ DVASection12NoMinimumPeriodRuleApplies
-    20230413 .respondent := by
+    .originalAct116 .respondent := by
   simp [DVASection12NoMinimumPeriodRuleApplies]
 
 example : DVASection12NoMinimumPeriodRuleApplies
-    20230414 .respondent := by
+    .substitutedByAct14Of2021 .respondent := by
   simp [DVASection12NoMinimumPeriodRuleApplies]
 
 example : DVASection12CourtHasJurisdiction
