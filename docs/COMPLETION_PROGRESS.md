@@ -11186,10 +11186,10 @@ Source: source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md.
 **Sexual harassment:** four statutory routes and paragraph (b) electronic disclosure are joined to the typed DVA predicates. Direct operative consumer includes s 7(1)(a), with same complainant and actor/respondent binding; existing positive/negative regressions cover this route. Electronic-disclosure integration passed full CI [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723). Source: source/dva-section1-sexual-harassment-operative-consumer-2026-12-29.md.
 
 
-**Coercive behaviour:** both lawful-choice alternatives are now exercised through s 5(2). The typed facts do not contain an actor identity; respondent attribution remains in the DVA respondent evidence-link layer. Corrected an earlier source-note overstatement to match the typed model. Exact-head full CI [52414736266](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414736266) running. Source: source/dva-section1-coercive-behaviour-operative-consumer-2026-12-29.md.
+**Coercive behaviour:** both lawful-choice alternatives are now exercised through s 5(2). The typed facts do not contain an actor identity; respondent attribution remains in the DVA respondent evidence-link layer. Corrected an earlier source-note overstatement to match the typed model. Exact-head full CI [52414736266](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414736266) passed. Accepted. Source: source/dva-section1-coercive-behaviour-operative-consumer-2026-12-29.md.
 
 
-**Controlling behaviour:** both dependence and subservience effects now reach s 5(2) without requiring one of the four non-exhaustive illustrations. Exact-head full CI [52414736266](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414736266) running. Source: source/dva-section1-controlling-behaviour-operative-consumer-2026-12-29.md.
+**Controlling behaviour:** both dependence and subservience effects now reach s 5(2) without requiring one of the four non-exhaustive illustrations. Exact-head full CI [52414736266](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414736266) passed. Accepted. Source: source/dva-section1-controlling-behaviour-operative-consumer-2026-12-29.md.
 
 
 ## A5 consumer-verification roll-up — 29 December 2026
@@ -11205,3 +11205,6 @@ The A5 source audit and per-definition notes record the exact statutory boundari
 **Acceptance-status correction:** the previously described queued/running runs for sexual abuse (52413037723), spiritual abuse (52413345269), elder abuse (52413570128), intimidation (52413740491), harassment (52413972369), residual conduct (52414163268), unauthorised entry (52414340253), and coercive/controlling behaviour (52414736266) have all completed successfully, including executable model inventory. These increments are accepted.
 
 Sources: `source/dva-section1-damage-to-property-operative-consumer-2026-12-29.md`; `source/dva-section1-related-person-abuse-operative-consumer-2026-12-29.md`; `source/dva-section1-child-exposure-operative-consumer-2026-12-29.md`; `source/dva-section1-emotional-abuse-operative-consumer-2026-12-29.md`.
+
+
+**Coercive and controlling behaviour:** both coercive lawful-choice alternatives now reach s 5(2); controlling behaviour's dependence and subservience effects both reach s 5(2), including subservience without any listed illustration. The coercive typed facts have no actor-identity field; respondent attribution remains at the DVA evidence-link layer. Exact-head full CI [52414736266](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414736266) passed at code head ae9c53b15a129201b86556bed7e7acec13916bcb. Accepted. Sources: source/dva-section1-coercive-behaviour-operative-consumer-2026-12-29.md; source/dva-section1-controlling-behaviour-operative-consumer-2026-12-29.md.
