@@ -214,6 +214,7 @@ structure DVASection13SharedResidencePersonalServiceFacts where
   complainantIdentity : Nat
   respondentIdentity : Nat
   complainantAndRespondentShareSameResidence : Prop
+  documentIdentity : Nat
   documentGroup : DVASection13SharedResidenceDocumentGroup
   recipientIdentity : Nat
   serviceEffectedByHand : Prop
