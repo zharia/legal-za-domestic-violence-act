@@ -86,6 +86,10 @@ The in-scope DVA provisions that refer to those subjects remain in the formalisa
 6. Independent South African legal review of the DVA-only formalisation.
 7. Final exact-head CI and completion accounting.
 
-## 7. Acceptance rule
+## 7. Automated boundary enforcement
+
+`scripts/check-dva-only-import-boundary.sh` checks the active core imports, rejects legacy `DomesticViolence` imports and rejects a legacy Lake library declaration. The Lean workflow now watches only active DVA-only Lean paths, the core entry points, source/docs, Lake configuration and the boundary script; changes in quarantined `DomesticViolence/`, `assistant/` and `ontology/` trees do not trigger DVA formalisation CI. `make check-scope` exposes the same check locally. The exact-head workflow for this enforcement is pending.
+
+## 8. Acceptance rule
 
 A legacy item is quarantined only when it is absent from the active core imports, absent from the DVA completion denominator and clearly labelled as historical/out-of-scope. A DVA statutory reference to an excluded source is accepted only as an opaque symbol, not as a model of the external source. No excluded item can be used to close a DVA legal proposition or commencement interval.
