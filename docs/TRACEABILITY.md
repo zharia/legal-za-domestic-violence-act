@@ -4074,3 +4074,8 @@ All six s 1 relationship routes remain distinct. Added positive/negative tests f
 ### A5 domestic-relationship route tests — accepted; U-083 open
 
 Exact-head full CI [52435092410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435092410) passed. All six statutory routes now have route-specific positive/negative coverage; the close-relationship “with regard to” interpretation remains reserved under U-083.
+
+
+### A5 s 7(4) complainant/respondent identity — accepted
+
+The s 7(4) emergency relief consumer binds beneficiary evidence identity and both parties' financial-needs identities; exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed. The A5 complainant/respondent consumer inventory is updated; other complainant uses remain open.
