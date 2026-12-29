@@ -5132,3 +5132,14 @@ Source: `source/dva-section1-protection-order-act-only-consumer-2026-12-29.md`.
 
 - [x] Correct host-route projection theorem to decompose the provider-use branch explicitly.
 - [ ] Confirm exact-head full CI for `b3399a12daf463154a80aa522550f023877aa292`.
+
+
+## A5 — electronic communications network consumer identity audit — ACCEPTED (29 December 2026)
+
+- [x] Audit all direct Act-only consumers: disclosure storage/link, harassment communication evidence, s 5B(6)(a)/s 5B(12) host.
+- [x] Bind host provider identity and hosting service identity to the removal-order target provider/service.
+- [x] Preserve host/disclosure provider distinction and singular/plural network wording distinction.
+- [x] Positive and negative host identity regressions passed.
+- [x] Exact-head full CI passed (run 52419802794).
+
+Source: `source/section-1-electronic-disclosure-section-5b-infrastructure-link-2026-12-25.md`.
