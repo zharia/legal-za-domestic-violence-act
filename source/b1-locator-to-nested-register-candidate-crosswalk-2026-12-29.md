@@ -1,6 +1,6 @@
 # B1 source-register reconciliation crosswalk — 29 December 2026
 
-**Status:** structural reconciliation complete; 27/720 mappings have bounded primary-source path acceptance; remaining 693 mappings are candidates; **not Stage 1 legal/source acceptance**.  
+**Status:** structural reconciliation complete; 45/720 mappings have bounded primary-source path acceptance; remaining 675 mappings are candidates; **not Stage 1 legal/source acceptance**.  
 **Branch:** `main` only.  
 **Inputs:** the 720-row locator ledger, 693-row nested register and separate 27-row Preamble/Schedule register, all read from `main`.
 
@@ -30,13 +30,13 @@ A one-to-one destination constraint is enforced separately within each register.
 | Unmatched locator rows | 0 |
 | Destination collisions | 0 |
 | Proposed canonical statutory IDs | 720 |
-| Primary-source path accepted | 27 |
-| Awaiting primary-source path verification | 693 |
+| Primary-source path accepted | 45 |
+| Awaiting primary-source path verification | 675 |
 | Canonical-ID collisions | 0 |
 
 ## Proposed canonical statutory identifier scheme
 
-Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings listed in the bounded acceptance section below have been accepted as source-path-verified canonical units. The remaining 693 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
+Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings and 18 section 17 mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 675 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
 
 ## Candidate crosswalk
 
@@ -783,6 +783,35 @@ The source-unit identities, exact printed locators and legal-effect classificati
 **Temporal status is deliberately separate and unresolved.** Act 116/1998 s 22 and Act 14/2021 s 28(1) make commencement proclamation-dependent. Proclamations are excluded by the binding source mandate. No effective date or interval is assigned to these 27 units on the basis of an excluded instrument.
 
 The 27 source-path acceptances do not accept the Preamble/Schedule component-heading rows, the four nested PHA label rows in the locator register, the current s 20 operative sentence, or any other nested-register row by implication. The remaining 693 nested-register mappings and their semantic/proof/test dispositions remain subject to the Stage 1 acceptance criteria. Stage 1 remains open.
+
+## Additional primary-source path acceptance — section 17 (18 units)
+
+**Accepted source-path tranche: 18 / 720 crosswalk mappings.** Together with the 27 front-matter/Arrangement/Schedule mappings above, **45 of 720** mappings now have bounded primary-source path acceptance.
+
+All 18 current s 17 source units listed below have an exact statutory path and canonical ID matching the B1 hierarchy reconciliation in `source/b1-primary-source-reconciliation-section-17-2026-12-29.md`. The whole-section replacement is Act 14/2021 s 22, GG 45824, printed folio 56. The paragraph-only s 17(1)(d) overlay is Act 15/2023 s 19, GG 50430, printed page 22. The existing exact Gazette collations record the printed-page image inspections; no fresh image inspection is claimed.
+
+| Source snapshot ID | Accepted statutory path | Accepted canonical ID | Primary locator |
+|---|---|---|---|
+| `DVA:s-17:L1878:1` | s 17(1) | `DVA:s17(1)` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1880:a` | s 17(1)(a) | `DVA:s17(1)(a)` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1882:b` | s 17(1)(b) | `DVA:s17(1)(b)` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1884:c` | s 17(1)(c) | `DVA:s17(1)(c)` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1886:d` | s 17(1)(d) | `DVA:s17(1)(d)` | Act 14/2021 s 22, printed folio 56; later overlay Act 15/2023 s 19, printed page 22 |
+| `DVA:s-17:L1890:offence-consequence` | s 17(1), unnumbered offence-consequence connector | `DVA:s17(1):unnumbered-offence-consequence-connector` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1892:i` | s 17(1)(i) | `DVA:s17(1)(i)` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1894:aa` | s 17(1)(i)(aa) | `DVA:s17(1)(i)(aa)` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1897:bb` | s 17(1)(i)(bb) | `DVA:s17(1)(i)(bb)` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1900:ii` | s 17(1)(ii) | `DVA:s17(1)(ii)` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1902:aa` | s 17(1)(ii)(aa) | `DVA:s17(1)(ii)(aa)` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1905:bb` | s 17(1)(ii)(bb) | `DVA:s17(1)(ii)(bb)` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1908:2` | s 17(2) | `DVA:s17(2)` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1912:3` | s 17(3) | `DVA:s17(3)` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1914:actor-penalty-consequence` | s 17(3), unnumbered actor/penalty connector | `DVA:s17(3):unnumbered-actor-penalty-connector` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1916:a` | s 17(3)(a) | `DVA:s17(3)(a)` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1918:b` | s 17(3)(b) | `DVA:s17(3)(b)` | Act 14/2021 s 22, printed folio 56 |
+| `DVA:s-17:L1921:4` | s 17(4) | `DVA:s17(4)` | Act 14/2021 s 22, printed folio 56 |
+
+The s 17 whole-section and paragraph-only amendment operations are source-path accepted; this does not certify s 17 B2 semantics, Lean proof/test coverage or independent legal review. Commencement/effective intervals remain unresolved under Act 14/2021 s 28(1) and Act 15/2023 s 35(2). Stage 1 remains open.
 
 ## Nested-register parent-reference integrity
 
