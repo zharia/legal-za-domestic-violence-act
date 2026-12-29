@@ -4009,3 +4009,8 @@ A further affidavit-inventory equality refinement at `7f0d9cf04220413c68688e93ed
 ## Section 4 / s 12 party-identity join — 29 December 2026
 
 The s 4 lodgement jurisdiction connection now identifies the party whose territorial connection is relied upon. Complainant-based s 12 bases bind to the DVA complainant identity; respondent-based bases bind to the primary respondent identity. Cause-of-action location remains independent. Direct and representative route composites and wrong-party regressions are recorded in `DVAActOnly/Section4Applications.lean`; representative capture carries the same selected basis into the s 4(7) lifecycle. Source: `source/dva-section4-s12-jurisdiction-party-identity-link-2026-12-29.md`. Exact-head CI pending.
+
+
+### Section 4(7)(a)–(b) affidavit inventory continuity — accepted
+
+Exact-head CI [52430573080](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430573080) passed at `7f0d9cf04220413c68688e93ed6625182771618f`. The representative submission inventory is bound to the same application's captured supporting-affidavit inventory; omission is rejected. Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`.
