@@ -3836,3 +3836,9 @@ Source-first audit confirms four alternative effects: abuse, humiliation, degrad
 
 
 **Sexual harassment:** s 1(1) four-route model, paragraph (b) typed electronic-disclosure join and s 7(1)(a) prohibition consumer with same-party/actor binding. Existing integrated regressions and electronic-disclosure CI [52277988723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52277988723). Source: source/dva-section1-sexual-harassment-operative-consumer-2026-12-29.md.
+
+
+**Coercive behaviour:** s 1(1) two lawful-choice alternatives, s 5(2) consumer coverage for both, and s 6 capture consumer. No actor field is invented. Source: source/dva-section1-coercive-behaviour-operative-consumer-2026-12-29.md.
+
+
+**Controlling behaviour:** s 1(1) dependence/subservience gateway and non-exhaustive illustrations; s 5(2) consumer regressions for both effects without illustrations. Source: source/dva-section1-controlling-behaviour-operative-consumer-2026-12-29.md.
