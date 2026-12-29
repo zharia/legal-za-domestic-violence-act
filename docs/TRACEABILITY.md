@@ -3880,3 +3880,6 @@ Integrated code head fdf1a52613d7ee5555e1d38602f8877c1903bf34 passed exact-head 
 
 
 **Court:** s 1(1) three-version amendment history, current Act 14/2021 district-court definition, and bounded operative consumer closure across ss 4, 4A, 5–13 and 15. Full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800) passed. Current authoritative consolidation remains an A1/B1 task. Source: source/section-1-court-definition-consumer-closure-2026-12-25.md.
+
+
+**Protection order:** s 1(1) context-sensitive definition linked to s 8(1) warrant authorisation and s 6(5) final-order service; same order identity and interim s 5 exclusion in s 6 context. Exact-head full CI [52417886500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52417886500) build passed, executable inventory running. Source: source/dva-section1-protection-order-act-only-consumer-2026-12-29.md.
