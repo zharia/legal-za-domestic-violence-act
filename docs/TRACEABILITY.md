@@ -3787,3 +3787,12 @@ Found and corrected a second Act-only inclusive-definition gap: s 1 “physical 
 Direct-symbol search found no separate physical-abuse-specific statutory consumer beyond the typed predicate and umbrella; generic consumers are s 1 complainant/respondent qualification, s 4 application qualification and ss 5–6 order evidence. Source: `source/dva-section1-physical-abuse-open-includes-act-only-link-2026-12-29.md`.
 
 The first inventory attempt found a stale theorem that treated all physical-abuse routes as complainant-directed. It was narrowed to the nine enumerated mechanisms, leaving the open residual route governed by its own external characterisation. Exact-head full CI [52412128373](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412128373) passed all stages at code head `cadafc02d9bb01cc303dafb0dc8591bf861fb412`. Accepted. A5 remains partial.
+
+
+## Continuation audit — sexual abuse operative consumer (29 December 2026)
+
+The s 1 sexual-abuse definition has four alternative effects: conduct that abuses, humiliates, degrades or otherwise violates the complainant's sexual integrity. Its express independence from whether the conduct constitutes an offence under the externally referenced Sexual Offences Act is preserved: that classification is not a qualification gate in `DVASection1SexualAbuseQualifies`.
+
+The Act-only consumer search identifies the section 1 domestic-violence umbrella as the typed predicate's direct consumer. The umbrella binds the sexual-abuse form and same complainant identity. Generic operative pathways are DVA complainant/respondent qualification, s 4 application qualification and ss 5–6 protection-order evidence. No separate sexual-abuse-specific statutory predicate was identified; no additional consumer is invented.
+
+Added a positive s 5(2) interim-order gateway regression using the abuse effect route, plus a negative complainant-identity mismatch regression. Source: `source/dva-section1-sexual-abuse-operative-consumer-2026-12-29.md`. Code head `7a87b41c451bd46ed56dafbe9c879ed34a9b77f6`; exact-head full CI [52413037723](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413037723) is queued. Not yet accepted.
