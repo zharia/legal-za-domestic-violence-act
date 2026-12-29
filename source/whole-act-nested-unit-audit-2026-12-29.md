@@ -313,4 +313,4 @@ The alternative-service execution predicate now requires a court order whenever 
 
 ## 27. Stage 1 continuation — s 14 representation/proceeding identity
 
-The s 14 permissive representation predicate now binds the party and the representative's act to the same proceeding identity, as well as binding the representative to the same party. Positive and negative regressions cover valid representation, a non-party, wrong party and wrong proceeding. Source: `source/dva-section14-legal-representation-2026-12-28.md`. **Acceptance status:** pending exact-head full CI.
+The s 14 permissive representation predicate now binds the party and the representative's act to the same proceeding identity, as well as binding the representative to the same party. Positive and negative regressions cover valid representation, a non-party, wrong party and wrong proceeding. Source: `source/dva-section14-legal-representation-2026-12-28.md`. **Accepted:** exact-head full CI [52553664054](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52553664054) passed at code head `ae9859bb2f21719d52799216bc2cd2b4a07feaa7`.
