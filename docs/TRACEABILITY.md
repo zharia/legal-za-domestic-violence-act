@@ -62,3 +62,12 @@ The 355 locator rows previously marked `Unassessed` now carry mapped nested-regi
 `DVA:s15(1)` now binds the costs-order target to the same party whose conduct is assessed. A wrong-party identity regression rejects mismatched targets. The source record has been corrected to leave the substituted text's effective interval unresolved under the permitted-source boundary; no proclamation-derived date is used as a formalisation premise. Source: `source/dva-section15-costs-2026-12-28.md`.
 
 **Status:** pending exact-head full CI.
+
+
+## Stage 1 refinement — s 13(1)(c) order necessity and s 13(2) trigger boundary
+
+The s 13(1)(c) execution link now requires a court order whenever alternative service is effected and binds the actual document/recipient to the order specification. The s 13(2) respondent definition link is conditional on the fee-assistance trigger, rather than imposing a definition-evidence prerequisite where no fee assistance is triggered. Both are documented in the provision-specific source records; exact-head CI is pending.
+
+## Stage 1 refinement — s 15(1) discretionary costs party identity
+
+The s 15(1) predicate now binds the party whose conduct is assessed to the same party against whom the costs order is made. The wrong-party regression is recorded in `DVAActOnly/Section15Costs.lean`. The substituted text's effective interval remains unresolved under the permitted-source boundary. Exact-head CI is pending.
