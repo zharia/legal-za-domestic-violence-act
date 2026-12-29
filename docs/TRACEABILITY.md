@@ -47,14 +47,14 @@ The 355 locator rows previously marked `Unassessed` now carry mapped nested-regi
 
 `DVA:s13(1)(c)` now has an execution binding in `DVAActOnly/Section13AlternativeServiceExecution.lean`, imported by `DomesticViolenceActCore.lean`. The court-order gateway is joined to the actual execution record; document and affected-person identities are bound, actual recipient identity is checked, and the executed alternative must match the court's specified form or manner. Positive and negative regressions cover the valid route and document, recipient and specification mismatches. Source: `source/dva-section13-alternative-service-execution-2026-12-29.md`.
 
-**Status:** pending exact-head full CI. The order's alternative remains opaque; no external procedural content is imported.
+**Status:** accepted at code head `bb43a7c367c6f57d82e4eea149b21830424fa61c`; exact-head full CI [52552899600](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52552899600) passed. The order's alternative remains opaque; no external procedural content is imported.
 
 
 ## Stage 1 increment — s 13(2) fee beneficiary/document join
 
 `DVA:s13(2)`'s fee-beneficiary bridge in `DVAActOnly/Section13FeeBeneficiaryDefinitionLink.lean` now requires the fee record's service-document identity to equal the actual service-document identity. The respondent branch consumes the DVA s 1 respondent/complainant link; the complainant branch retains the base DVA complainant definition check. A mismatch regression rejects a fee record attached to another service document. Source: `source/dva-section13-service-and-fees-2026-12-28.md`.
 
-**Status:** pending exact-head full CI. The invalid respondent-branch proof projection exposed by earlier model-inventory CI has been repaired; the current exact-head run is the acceptance gate.
+**Status:** accepted at code head `bb43a7c367c6f57d82e4eea149b21830424fa61c`; exact-head full CI [52552899600](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52552899600) passed. The respondent-definition link is required only when the fee-assistance trigger applies.
 
 
 ## Stage 1 increment — s 15(1) discretionary costs identity and source interval
