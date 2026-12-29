@@ -1713,11 +1713,14 @@ theorem act_only_core_s7_1_c_shared_residence_prohibition_requires_best_interest
       DVASection1ComplainantQualifies f.complainantEvidence ∧
       DVASection1ComplainantPersonIdentity f.complainantEvidence =
         f.complainantIdentity ∧
+      DVASection7_1_CComplainantRespondentIdentityLinked
+        f.complainantEvidence f.respondentIdentity ∧
       f.sharedByComplainantAndRespondent ∧
       f.courtSatisfiedBestInterestsOfComplainant := by
   rcases dva_s7_1_c_shared_residence_prohibition_requires_DVA_court_and_best_interests
-    f h hImposed with ⟨_, hCourt, hComplainant, hIdentity, hShared, hBestInterests⟩
-  exact ⟨hCourt,hComplainant,hIdentity,hShared,hBestInterests⟩
+    f h hImposed with
+      ⟨_, hCourt, hComplainant, hIdentity, hRespondent, hShared, hBestInterests⟩
+  exact ⟨hCourt,hComplainant,hIdentity,hRespondent,hShared,hBestInterests⟩
 
 theorem act_only_core_s7_3_housing_payment_requires_linked_shared_residence_order
     (f : DVASection7_3HousingPaymentFacts)
