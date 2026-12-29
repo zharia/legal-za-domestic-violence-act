@@ -5312,3 +5312,7 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 
 - [ ] Confirm exact-head CI after the jurisdiction identity fixture and s 4(5) court/projection corrections: `35fd6b55c394822b5f322bf9e8d156eacb108aed`.
+
+
+- [x] Add direct-route capture/submission parity with same clerk/application/court and exact captured/submitted affidavit inventory equality.
+- [ ] Verify exact-head CI for direct-route parity and the preceding jurisdiction identity/s 4(5) consumer corrections.
