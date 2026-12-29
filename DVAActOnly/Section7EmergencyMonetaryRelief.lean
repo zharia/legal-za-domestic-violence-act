@@ -397,6 +397,25 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
       courtIdentity := 901
       courtFacts := { courtIdentity := 900
         anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+        familyCourtEstablishedInTermsOfAnActOfParliament := False
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      relief := some (s7CompensationFixture 71)
+      financialNeedsAndResourcesOfBothPartiesRegarded := True
+      financialNeedsComplainantIdentity := 71
+      financialNeedsRespondentIdentity := 72
+      courtOrdersRespondentToPay := True } := by
+  simp [DVASection7EmergencyMonetaryReliefOrderMayBeMade,
+    s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyCompensationQualifies,
+    DVASection1EmergencyMonetaryReliefComplainantIdentity,
+    DVASection1EmergencyMonetaryReliefRespondentMatches]
+
+example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
+    { complainantIdentity := 71
+      respondentIdentity := 72
+      courtIdentity := 900
+      courtFacts := { courtIdentity := 900
+        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
         familyCourtEstablishedInTermsOfAnActOfParliament := True
         magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
       relief := some (s7CompensationFixture 71)
