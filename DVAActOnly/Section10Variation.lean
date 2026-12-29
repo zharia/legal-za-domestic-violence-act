@@ -517,84 +517,6 @@ example : ¬ DVASection10CourtDecisionCompliant
     s10Decision,s10Proceedings,s10Application,s10Opposition,s10CourtFacts]
 
 
-example : ¬ DVASection10ClerkNoticeIdentityCompliant
-    { s10ClerkNotice with
-      baseFacts :=
-        { s10ClerkNotice.baseFacts with
-          noticeForwardedToComplainant := False } } := by
-  simp [DVASection10ClerkNoticeIdentityCompliant,
-    DVASection10CourtDecisionCompliant,
-    DVASection10VariationProceedingsCompliant,
-    DVASection10VariationApplicationCompliant,
-    DVASection10ApplicantIdentityMatches,
-    DVASection10ExpectedOtherPartyIdentity,
-    DVASection10OppositionCompliant,
-    DVASection10ClerkNoticeForwardingSatisfied,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
-    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
-    DVASection1ComplainantPersonIdentity,
-    DVASection1DomesticRelationshipEstablished,
-    DVASection1DomesticViolenceQualifies,
-    DVASection1DomesticViolenceEvidenceForm,
-    DVASection1DomesticViolenceEvidenceComplainantIdentity,
-    DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies,s10ComplainantEvidence,
-    DVASection1ClerkOfCourtQualifies,
-    s10ClerkNotice,s10Decision,s10Proceedings,s10Application,
-    s10Opposition,s10CourtFacts,s10ClerkFacts]
-
-example : ¬ DVASection10ClerkNoticeIdentityCompliant
-    { s10ClerkNotice with
-      baseFacts :=
-        { s10ClerkNotice.baseFacts with
-          noticeForwardedToRespondent := False } } := by
-  simp [DVASection10ClerkNoticeIdentityCompliant,
-    DVASection10CourtDecisionCompliant,
-    DVASection10VariationProceedingsCompliant,
-    DVASection10VariationApplicationCompliant,
-    DVASection10ApplicantIdentityMatches,
-    DVASection10ExpectedOtherPartyIdentity,
-    DVASection10OppositionCompliant,
-    DVASection10ClerkNoticeForwardingSatisfied,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
-    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
-    DVASection1ComplainantPersonIdentity,
-    DVASection1DomesticRelationshipEstablished,
-    DVASection1DomesticViolenceQualifies,
-    DVASection1DomesticViolenceEvidenceForm,
-    DVASection1DomesticViolenceEvidenceComplainantIdentity,
-    DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies,s10ComplainantEvidence,
-    DVASection1ClerkOfCourtQualifies,
-    s10ClerkNotice,s10Decision,s10Proceedings,s10Application,
-    s10Opposition,s10CourtFacts,s10ClerkFacts]
-
-example : ¬ DVASection10ClerkNoticeIdentityCompliant
-    { s10ClerkNotice with
-      baseFacts :=
-        { s10ClerkNotice.baseFacts with
-          forwardingInPrescribedManner := False } } := by
-  simp [DVASection10ClerkNoticeIdentityCompliant,
-    DVASection10CourtDecisionCompliant,
-    DVASection10VariationProceedingsCompliant,
-    DVASection10VariationApplicationCompliant,
-    DVASection10ApplicantIdentityMatches,
-    DVASection10ExpectedOtherPartyIdentity,
-    DVASection10OppositionCompliant,
-    DVASection10ClerkNoticeForwardingSatisfied,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
-    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
-    DVASection1ComplainantPersonIdentity,
-    DVASection1DomesticRelationshipEstablished,
-    DVASection1DomesticViolenceQualifies,
-    DVASection1DomesticViolenceEvidenceForm,
-    DVASection1DomesticViolenceEvidenceComplainantIdentity,
-    DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies,s10ComplainantEvidence,
-    DVASection1ClerkOfCourtQualifies,
-    s10ClerkNotice,s10Decision,s10Proceedings,s10Application,
-    s10Opposition,s10CourtFacts,s10ClerkFacts]
-
 example : DVASection10CourtDecisionCompliant
     { s10Decision with
       courtOrderIssued := False
@@ -779,6 +701,84 @@ private def s10ClerkNotice : DVASection10ClerkNoticeIdentityFacts :=
     noticeProtectionOrderIdentity := 10
     noticeComplainantIdentity := 2
     noticeRespondentIdentity := 3 }
+
+example : ¬ DVASection10ClerkNoticeIdentityCompliant
+    { s10ClerkNotice with
+      baseFacts :=
+        { s10ClerkNotice.baseFacts with
+          noticeForwardedToComplainant := False } } := by
+  simp [DVASection10ClerkNoticeIdentityCompliant,
+    DVASection10CourtDecisionCompliant,
+    DVASection10VariationProceedingsCompliant,
+    DVASection10VariationApplicationCompliant,
+    DVASection10ApplicantIdentityMatches,
+    DVASection10ExpectedOtherPartyIdentity,
+    DVASection10OppositionCompliant,
+    DVASection10ClerkNoticeForwardingSatisfied,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s10ComplainantEvidence,
+    DVASection1ClerkOfCourtQualifies,
+    s10ClerkNotice,s10Decision,s10Proceedings,s10Application,
+    s10Opposition,s10CourtFacts,s10ClerkFacts]
+
+example : ¬ DVASection10ClerkNoticeIdentityCompliant
+    { s10ClerkNotice with
+      baseFacts :=
+        { s10ClerkNotice.baseFacts with
+          noticeForwardedToRespondent := False } } := by
+  simp [DVASection10ClerkNoticeIdentityCompliant,
+    DVASection10CourtDecisionCompliant,
+    DVASection10VariationProceedingsCompliant,
+    DVASection10VariationApplicationCompliant,
+    DVASection10ApplicantIdentityMatches,
+    DVASection10ExpectedOtherPartyIdentity,
+    DVASection10OppositionCompliant,
+    DVASection10ClerkNoticeForwardingSatisfied,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s10ComplainantEvidence,
+    DVASection1ClerkOfCourtQualifies,
+    s10ClerkNotice,s10Decision,s10Proceedings,s10Application,
+    s10Opposition,s10CourtFacts,s10ClerkFacts]
+
+example : ¬ DVASection10ClerkNoticeIdentityCompliant
+    { s10ClerkNotice with
+      baseFacts :=
+        { s10ClerkNotice.baseFacts with
+          forwardingInPrescribedManner := False } } := by
+  simp [DVASection10ClerkNoticeIdentityCompliant,
+    DVASection10CourtDecisionCompliant,
+    DVASection10VariationProceedingsCompliant,
+    DVASection10VariationApplicationCompliant,
+    DVASection10ApplicantIdentityMatches,
+    DVASection10ExpectedOtherPartyIdentity,
+    DVASection10OppositionCompliant,
+    DVASection10ClerkNoticeForwardingSatisfied,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s10ComplainantEvidence,
+    DVASection1ClerkOfCourtQualifies,
+    s10ClerkNotice,s10Decision,s10Proceedings,s10Application,
+    s10Opposition,s10CourtFacts,s10ClerkFacts]
 
 example : DVASection10ClerkNoticeIdentityCompliant s10ClerkNotice := by
   simp [DVASection10ClerkNoticeIdentityCompliant,
