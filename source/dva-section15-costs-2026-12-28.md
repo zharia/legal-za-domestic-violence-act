@@ -34,3 +34,6 @@ The module and core integration are committed on `main`. Exact-head full CI [523
 ## Discretionary costs identity join — 29 December 2026
 
 The s 15(1) model now binds the identity of the party against whom the costs order is made to the party whose conduct is assessed. A positive route and a negative wrong-party identity regression are included. The substituted text's effective interval remains unresolved under the permitted source boundary; the model distinguishes original and substituted text without assigning a proclamation-derived date. Exact-head CI is pending.
+
+
+The identity constraint is exposed by `dva_s15_1_costs_order_targets_same_assessed_party` and the active-core projection `act_only_core_s15_1_costs_order_targets_same_assessed_party`. The exact-head CI gate for this refinement remains pending.
