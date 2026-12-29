@@ -350,6 +350,14 @@ theorem act_only_core_s15_current_discretionary_costs_requires_regard_to_relevan
     f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant :=
   dva_s15_1_current_version_requires_regard_to_relevant_party_conduct f h hCurrent
 
+
+theorem act_only_core_s15_1_costs_order_targets_same_assessed_party
+    (f : DVASection15DiscretionaryCostsFacts)
+    (h : DVASection15DiscretionaryCostsOrderQualifies f) :
+    f.costOrderAgainstPartyIdentity = f.partyIdentity :=
+  dva_s15_1_costs_order_targets_same_assessed_party f h
+
+
 theorem act_only_core_s15_mandatory_cost_order_requires_all_enumerated_categories
     (f : DVASection15MandatoryCostsFacts)
     (h : DVASection15MandatoryCostsOrderQualifies f)
