@@ -356,6 +356,8 @@ private def s4CaptureRepresentativeLodgementLink :
     lodgementApplicationIdentity := 100
     applicationDateYYYYMMDD := 20230414
     destinationCourtIdentity := 70
+    jurisdictionConnectingBasis := .complainantTemporaryResidence
+    jurisdictionConnectingPersonIdentity := 90
     clerkCourtIdentity := 70
     electronicAddressCourtIdentity := 70
     directSubmissionCourtIdentity := 70 }
