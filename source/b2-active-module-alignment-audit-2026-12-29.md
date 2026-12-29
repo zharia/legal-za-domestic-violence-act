@@ -5,15 +5,15 @@
 ## Active build boundary
 
 - `lakefile.lean` defines the active `DVAActOnly` library and `DomesticViolenceActCore` target.
-- `DomesticViolenceActCore.lean` imports **118** `DVAActOnly.*` modules.
+- `DomesticViolenceActCore.lean` imports **120** `DVAActOnly.*` modules.
 - The legacy `DomesticViolence` aggregate and its `DomesticViolence/Verification.lean` references are not the active DVA-only build target.
 - The 93-row B2 crosswalk was originally written against legacy `DomesticViolence` modules. Those legacy names cannot, by themselves, establish that the corresponding predicate or proof is compiled in the current active core.
 
 ## Current alignment result
 
 - ActRule rows reviewed for routing: **93/93**.
-- Rows with active module remapping already recorded in the B2 crosswalk: **6** — AR-008, AR-009, AR-010 and AR-091–AR-093.
-- Remaining rows requiring exact symbol-to-active-module mapping: **87**.
+- Rows with active module remapping already recorded in the B2 crosswalk: **11** — AR-008–AR-010, AR-029–AR-030, AR-039–AR-041 and AR-091–AR-093.
+- Remaining rows requiring exact symbol-to-active-module mapping: **82**.
 - The candidate module lists below are drawn only from direct imports in `DomesticViolenceActCore.lean`. They are routing candidates, not proof of exact predicate equivalence or semantic acceptance.
 - The active s 3 module passed exact-head full CI [52487354538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52487354538). The active Schedule module passed exact-head full CI [52486463029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52486463029).
 
@@ -49,8 +49,8 @@
 | AR-026 | s 5(3),(4),(7)-(8) | `DVAActOnly.Section5CaptureLifecycle`, `DVAActOnly.Section5ChildInvestigation`, `DVAActOnly.Section5And6ProtectionOrders`, `DVAActOnly.ClerkConsumersSections5And6` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-027 | s 5(5) | `DVAActOnly.Section5CaptureLifecycle`, `DVAActOnly.Section5ChildInvestigation`, `DVAActOnly.Section5And6ProtectionOrders`, `DVAActOnly.ClerkConsumersSections5And6` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-028 | s 5(6),(9) | `DVAActOnly.Section5CaptureLifecycle`, `DVAActOnly.Section5ChildInvestigation`, `DVAActOnly.Section5And6ProtectionOrders`, `DVAActOnly.ClerkConsumersSections5And6` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-029 | s 5A(1) | `DVAActOnly.Section5ChildInvestigation`, `DVAActOnly.Section5CaptureLifecycle`, `DVAActOnly.ClerkConsumersSections5And6` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-030 | s 5A(2)-(3); s 17(2) | `DVAActOnly.Section5ChildInvestigation`, `DVAActOnly.Section5CaptureLifecycle`, `DVAActOnly.ClerkConsumersSections5And6`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Candidate module routing only; exact declaration and semantic link not yet audited. |
+| AR-029 | s 5A(1) | `DVAActOnly.Section5AWitness`, `DVAActOnly.Section5ChildInvestigation`, `DVAActOnly.Section5CaptureLifecycle` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-030 | s 5A(2)-(3); s 17(2) | `DVAActOnly.Section5AWitness`, `DVAActOnly.Section5ChildInvestigation`, `DVAActOnly.Section5CaptureLifecycle`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-031 | s 5B(1) | `DVAActOnly.Section5BProviderDuties`, `DVAActOnly.Section5BProviderRegisterAndCosts`, `DVAActOnly.Section5BRemovalOrderLink`, `DVAActOnly.ElectronicServiceProvider`, `DVAActOnly.ElectronicCommunication`, `DVAActOnly.ElectronicIdentityNumber`, `DVAActOnly.ElectronicNetwork`, `DVAActOnly.DiscloseByMeansOfElectronicCommunicationsService` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-032 | s 5B(2)-(4) | `DVAActOnly.Section5BProviderDuties`, `DVAActOnly.Section5BProviderRegisterAndCosts`, `DVAActOnly.Section5BRemovalOrderLink`, `DVAActOnly.ElectronicServiceProvider`, `DVAActOnly.ElectronicCommunication`, `DVAActOnly.ElectronicIdentityNumber`, `DVAActOnly.ElectronicNetwork`, `DVAActOnly.DiscloseByMeansOfElectronicCommunicationsService` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-033 | s 5B(6) | `DVAActOnly.Section5BProviderDuties`, `DVAActOnly.Section5BProviderRegisterAndCosts`, `DVAActOnly.Section5BRemovalOrderLink`, `DVAActOnly.ElectronicServiceProvider`, `DVAActOnly.ElectronicCommunication`, `DVAActOnly.ElectronicIdentityNumber`, `DVAActOnly.ElectronicNetwork`, `DVAActOnly.DiscloseByMeansOfElectronicCommunicationsService` | Candidate module routing only; exact declaration and semantic link not yet audited. |
@@ -59,9 +59,9 @@
 | AR-036 | s 5B(9) | `DVAActOnly.Section5BProviderDuties`, `DVAActOnly.Section5BProviderRegisterAndCosts`, `DVAActOnly.Section5BRemovalOrderLink`, `DVAActOnly.ElectronicServiceProvider`, `DVAActOnly.ElectronicCommunication`, `DVAActOnly.ElectronicIdentityNumber`, `DVAActOnly.ElectronicNetwork`, `DVAActOnly.DiscloseByMeansOfElectronicCommunicationsService` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-037 | s 5B(10) | `DVAActOnly.Section5BProviderDuties`, `DVAActOnly.Section5BProviderRegisterAndCosts`, `DVAActOnly.Section5BRemovalOrderLink`, `DVAActOnly.ElectronicServiceProvider`, `DVAActOnly.ElectronicCommunication`, `DVAActOnly.ElectronicIdentityNumber`, `DVAActOnly.ElectronicNetwork`, `DVAActOnly.DiscloseByMeansOfElectronicCommunicationsService` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-038 | s 5B(11); s 17(3) | `DVAActOnly.Section5BProviderDuties`, `DVAActOnly.Section5BProviderRegisterAndCosts`, `DVAActOnly.Section5BRemovalOrderLink`, `DVAActOnly.ElectronicServiceProvider`, `DVAActOnly.ElectronicCommunication`, `DVAActOnly.ElectronicIdentityNumber`, `DVAActOnly.ElectronicNetwork`, `DVAActOnly.DiscloseByMeansOfElectronicCommunicationsService`, `DVAActOnly.Offences`, `DVAActOnly.Section17ECSP` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-039 | s 5C(1) | `DVAActOnly.Section5BProviderDuties`, `DVAActOnly.Section5BProviderRegisterAndCosts`, `DVAActOnly.ElectronicServiceProvider` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-040 | s 5C(2) | `DVAActOnly.Section5BProviderDuties`, `DVAActOnly.Section5BProviderRegisterAndCosts`, `DVAActOnly.ElectronicServiceProvider` | Candidate module routing only; exact declaration and semantic link not yet audited. |
-| AR-041 | s 5C(3) | `DVAActOnly.Section5BProviderDuties`, `DVAActOnly.Section5BProviderRegisterAndCosts`, `DVAActOnly.ElectronicServiceProvider` | Candidate module routing only; exact declaration and semantic link not yet audited. |
+| AR-039 | s 5C(1) | `DVAActOnly.Section5CExistingAndReciprocalOrders`, `DVAActOnly.Section5BProviderDuties`, `DVAActOnly.Section5BProviderRegisterAndCosts` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-040 | s 5C(2) | `DVAActOnly.Section5CExistingAndReciprocalOrders`, `DVAActOnly.Section5BProviderDuties`, `DVAActOnly.Section5BProviderRegisterAndCosts` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-041 | s 5C(3) | `DVAActOnly.Section5CExistingAndReciprocalOrders`, `DVAActOnly.Section5BProviderDuties`, `DVAActOnly.Section5BProviderRegisterAndCosts` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-042 | s 6(1) | `DVAActOnly.Section5And6ProtectionOrders`, `DVAActOnly.Section6CaptureLifecycle`, `DVAActOnly.ClerkConsumersSections5And6` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-043 | s 6(1A) | `DVAActOnly.Section5And6ProtectionOrders`, `DVAActOnly.Section6CaptureLifecycle`, `DVAActOnly.ClerkConsumersSections5And6` | Candidate module routing only; exact declaration and semantic link not yet audited. |
 | AR-044 | s 6(2)-(4) | `DVAActOnly.Section5And6ProtectionOrders`, `DVAActOnly.Section6CaptureLifecycle`, `DVAActOnly.ClerkConsumersSections5And6` | Candidate module routing only; exact declaration and semantic link not yet audited. |
@@ -118,7 +118,7 @@
 ## Known routing questions requiring resolution
 
 1. **Sections 2A–2B:** confirm which declarations in `ReportingProtection` and its imported `Reporting` dependency cover each functionary, reporting, confidentiality and offence limb; do not infer complete coverage from a module name.
-2. **Section 5A and 5C:** the active core imports `Section5ChildInvestigation` and the Section 5B provider modules, but has no directly imported module named `Section5AWitness` or `Section5C`. Verify that the relevant statutory duties are actually represented in those active modules.
+2. **Sections 5A and 5C:** the active core now imports `DVAActOnly.Section5AWitness` and `DVAActOnly.Section5CExistingAndReciprocalOrders`. Verify the remaining element-level traceability and ensure the s 5C urgent override and reciprocal-application routes remain aligned with the source.
 3. **Section 3(3)(c):** the active s 3 model currently requires an opaque `furtherSection18BAssistanceProvided` proposition. It still needs an event-level link to the active s 18B assistance model.
 4. **Sections 21–22:** the active core now imports `DVAActOnly.ClosingProvisions` for s 21 repeal/savings and s 22 short-title/commencement; `DVAActOnly.AmendmentChronology` separately carries dated commencement evidence. The active s 21 savings predicate has no pending-at-commencement gate because the enacted s 21(2) text does not state one.
 5. **All other rows:** map each AR anchor to the exact active declaration(s), prove that the declaration is imported by the core, and record positive/negative/boundary regressions. Legacy `DomesticViolence` declarations must not be used as substitutes.
