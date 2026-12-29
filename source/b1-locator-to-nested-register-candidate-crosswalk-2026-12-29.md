@@ -1,6 +1,6 @@
 # B1 source-register reconciliation crosswalk — 29 December 2026
 
-**Status:** structural reconciliation complete; 92/720 mappings have bounded primary-source path acceptance; remaining 628 mappings are candidates; **not Stage 1 legal/source acceptance**.  
+**Status:** structural reconciliation complete; 143/720 mappings have bounded primary-source path acceptance; remaining 577 mappings are candidates; **not Stage 1 legal/source acceptance**.  
 **Branch:** `main` only.  
 **Inputs:** the 720-row locator ledger, 693-row nested register and separate 27-row Preamble/Schedule register, all read from `main`.
 
@@ -30,13 +30,13 @@ A one-to-one destination constraint is enforced separately within each register.
 | Unmatched locator rows | 0 |
 | Destination collisions | 0 |
 | Proposed canonical statutory IDs | 720 |
-| Primary-source path accepted | 92 |
-| Awaiting primary-source path verification | 628 |
+| Primary-source path accepted | 143 |
+| Awaiting primary-source path verification | 577 |
 | Canonical-ID collisions | 0 |
 
 ## Proposed canonical statutory identifier scheme
 
-Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings, 18 section 17 mappings and 47 section 2–3A mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 628 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
+Each proposed identifier is derived from the normalized statutory path, not from a source line number. Section references retain their alphanumeric/parenthesised structure; named definition/list/recital units receive a normalized descriptive suffix; Preamble, enacting formula, Arrangement and Schedule units receive their own namespace. The deterministic normalizer currently produces **720 unique identifiers for 720 rows**. The 27 front-matter/Arrangement/Schedule mappings, 18 section 17 mappings, 47 section 2–3A mappings and 51 sections 4/4A mappings listed in the bounded acceptance sections below have been accepted as source-path-verified canonical units. The remaining 577 identifiers remain candidates for traceability, not final legal identifiers. A source correction that changes the statutory path may require a controlled ID migration; no source line number is embedded in the proposed ID. Parent/child relations remain separately recorded in the path and parent columns.
 
 ## Candidate crosswalk
 
@@ -877,6 +877,68 @@ The unnumbered s 2 opening clause is separately reconciled in the addendum to `s
 | `DVA:s-2:L614:c` | s 2(c) | `DVA:s2(c)` | Act 14/2021 s 3, GG 45824, printed folio 18 |
 
 This accepts source-path identity and text-version operations only. It does not certify B2 semantics, Lean proof/test coverage, reverse traceability or independent legal review. Commencement remains unresolved where Act 116 s 22 or Act 14 s 28(1) requires an excluded proclamation. Stage 1 remains open.
+
+## Additional primary-source path acceptance — sections 4 and 4A (51 units)
+
+**Accepted source-path tranche: 51 / 720 crosswalk mappings.** Together with the previously accepted 92 mappings, **143 of 720** mappings now have bounded primary-source path acceptance.
+
+The B1 source reconciliation records 21 labelled units in s 4 and 28 labelled units in s 4A, plus the two section-component headings. The statutory paths and canonical IDs below match that hierarchy. The controlling amendment operations and exact locators are Act 14/2021 s 7, GG 45824, printed folios 22–24 (whole-section substitution of s 4), and Act 14/2021 s 8, GG 45824, printed folios 24–28 (insertion of s 4A). Existing source collation and page evidence are reused; no fresh page-image inspection is claimed.
+
+| Source snapshot ID | Accepted statutory path | Accepted canonical ID | Exact permitted source locator |
+|---|---|---|---|
+| `DVA:4-application-for-protection-order:whole` | s 4 | `DVA:s4` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L746:(1)` | s 4(1) | `DVA:s4(1)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L747:(a)` | s 4(1)(a) | `DVA:s4(1)(a)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L750:(b)` | s 4(1)(b) | `DVA:s4(1)(b)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L751:(i)` | s 4(1)(b)(i) | `DVA:s4(1)(b)(i)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L754:(aa)` | s 4(1)(b)(i)(aa) | `DVA:s4(1)(b)(i)(aa)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L756:(bb)` | s 4(1)(b)(i)(bb) | `DVA:s4(1)(b)(i)(bb)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L760:(ii)` | s 4(1)(b)(ii) | `DVA:s4(1)(b)(ii)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L764:(2)` | s 4(2) | `DVA:s4(2)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L768:(a)` | s 4(2)(a) | `DVA:s4(2)(a)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L770:(b)` | s 4(2)(b) | `DVA:s4(2)(b)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L773:(3)` | s 4(3) | `DVA:s4(3)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L774:(a)` | s 4(3)(a) | `DVA:s4(3)(a)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L778:(b)` | s 4(3)(b) | `DVA:s4(3)(b)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L781:(i)` | s 4(3)(b)(i) | `DVA:s4(3)(b)(i)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L784:(ii)` | s 4(3)(b)(ii) | `DVA:s4(3)(b)(ii)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L786:(4)` | s 4(4) | `DVA:s4(4)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L790:(5)` | s 4(5) | `DVA:s4(5)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L795:(6)` | s 4(6) | `DVA:s4(6)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L798:(7)` | s 4(7) | `DVA:s4(7)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L799:(a)` | s 4(7)(a) | `DVA:s4(7)(a)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4-application-for-protection-order:L803:(b)` | s 4(7)(b) | `DVA:s4(7)(b)` | Act 14/2021 s 7, GG 45824, printed folios 22–24 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:whole` | s 4A | `DVA:s4a` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L809:(1)` | s 4A(1) | `DVA:s4a(1)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L811:(a)` | s 4A(1)(a) | `DVA:s4a(1)(a)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L815:(b)` | s 4A(1)(b) | `DVA:s4a(1)(b)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L819:(2)` | s 4A(2) | `DVA:s4a(2)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L821:(a)` | s 4A(2)(a) | `DVA:s4a(2)(a)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L823:(b)` | s 4A(2)(b) | `DVA:s4a(2)(b)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L826:(3)` | s 4A(3) | `DVA:s4a(3)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L829:(4)` | s 4A(4) | `DVA:s4a(4)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L832:(5)` | s 4A(5) | `DVA:s4a(5)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L837:(6)` | s 4A(6) | `DVA:s4a(6)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L840:(a)` | s 4A(6)(a) | `DVA:s4a(6)(a)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L843:(b)` | s 4A(6)(b) | `DVA:s4a(6)(b)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L847:(7)` | s 4A(7) | `DVA:s4a(7)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L852:(a)` | s 4A(7)(a) | `DVA:s4a(7)(a)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L856:(b)` | s 4A(7)(b) | `DVA:s4a(7)(b)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L859:(c)` | s 4A(7)(c) | `DVA:s4a(7)(c)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L861:(i)` | s 4A(7)(c)(i) | `DVA:s4a(7)(c)(i)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L864:(ii)` | s 4A(7)(c)(ii) | `DVA:s4a(7)(c)(ii)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L868:(8)` | s 4A(8) | `DVA:s4a(8)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L872:(9)` | s 4A(9) | `DVA:s4a(9)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L874:(a)` | s 4A(9)(a) | `DVA:s4a(9)(a)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L876:(i)` | s 4A(9)(a)(i) | `DVA:s4a(9)(a)(i)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L878:(ii)` | s 4A(9)(a)(ii) | `DVA:s4a(9)(a)(ii)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L882:(iii)` | s 4A(9)(a)(iii) | `DVA:s4a(9)(a)(iii)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L884:(b)` | s 4A(9)(b) | `DVA:s4a(9)(b)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L890:(10)` | s 4A(10) | `DVA:s4a(10)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L893:(11)` | s 4A(11) | `DVA:s4a(11)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+| `DVA:4a-domestic-violence-safety-monitoring-notice:L897:(12)` | s 4A(12) | `DVA:s4a(12)` | Act 14/2021 s 8, GG 45824, printed folios 24–28 |
+
+This accepts source-path identity and enacted version operations only. It does not accept the section 4/4A B2 semantic model, Lean proof/test coverage, reverse traceability or independent legal review. The s 4(7)(a) and s 4A(9)(b) repository-capture duties are enacted text, but their effective commencement is not assigned; Act 14/2021 s 28(1) requires an excluded proclamation. Stage 1 remains open.
 
 ## Nested-register parent-reference integrity
 
