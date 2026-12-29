@@ -6,12 +6,15 @@ namespace DomesticViolenceAct
 /-!
 # DVA section 7(4): order for emergency monetary relief
 
-This model composes the DVA's section 1 definition with section 7(4). It
-preserves the court's discretion to make an order, the requirement to have
-regard to the financial needs and resources of both parties, and the stated
-civil-judgment effect if the order is made. The maintenance-proceedings
-qualification remains the opaque cross-reference already carried by the
-section 1 definition; no external Act content is imported.
+This model composes the DVA's section 1 definitions with section 7(4). It
+requires the order's court identity to match a court qualifying under the
+section 1 definition, preserves the court's discretion to make an order,
+requires regard to the financial needs and resources of both parties, and
+records the stated civil-judgment effect only if the order is made. The
+maintenance-proceedings qualification remains the opaque cross-reference
+already carried by the section 1 definition; no external Act content is
+imported. The effective interval of the amended section 1 court definition
+remains unresolved under the permitted source boundary.
 -/
 
 /-- The complainant identity carried by either defined relief category. -/
