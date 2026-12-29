@@ -5348,3 +5348,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 
 - [x] Add same-actor identity mismatch regressions for sheriff and peace-officer routes in ss 5/6 and s 13; add the s 5/s 6 peace-officer court-identification negative.
 - [ ] Confirm exact-head CI for the DVA-only sheriff/peace-officer service consumer increment.
+
+
+- [x] A5 third-party actor: source-first operative consumer inventory, same respondent/complainant attribution, s 1(2)(a) remedy and s 1(2)(b) concurrent s 4 application composition; exact-head CI [52158046272](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52158046272) passed. PHA merits remain external; A5 remains open.
