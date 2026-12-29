@@ -36,7 +36,9 @@ def DVASection5And6ServiceActorQualifies
         DVASection1ClerkOfCourtQualifies clerkFacts
   | .sheriff =>
       ∃ sheriffFacts,
-        f.sheriffFacts = some sheriffFacts ∧ DVASection1SheriffQualifies sheriffFacts
+        f.sheriffFacts = some sheriffFacts ∧
+        sheriffFacts.personIdentity = f.actorIdentity ∧
+        DVASection1SheriffQualifies sheriffFacts
   | .peaceOfficerIdentifiedByCourt =>
       f.peaceOfficerIdentifiedByCourt ∧
       ∃ peaceOfficerFacts,
