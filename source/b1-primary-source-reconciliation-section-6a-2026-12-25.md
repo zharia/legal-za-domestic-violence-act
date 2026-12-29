@@ -3,8 +3,8 @@
 **Review date:** 25 December 2026  
 **Principal Act provision:** DVA s 6A, inserted by Domestic Violence Amendment Act 14 of 2021, s 12  
 **Primary source:** GG 45824, 28 January 2022, printed folios 42–44  
-**Commencement:** Proclamation R.117 of 2023, GG 48419, 14 April 2023, expressly excepts s 6A  
-**Status:** Bounded source hierarchy and semantic mapping reconciled; commencement remains unverified and s 6A duties remain dormant.
+**Commencement:** Act 14/2021 s 28(1) requires a date fixed by Presidential proclamation. The permitted Act text does not state the date or establish whether s 6A has commenced.  
+**Status:** Bounded source hierarchy and semantic mapping reconciled; commencement date and present commencement status remain unresolved under the permitted-source boundary.
 
 ## 1. Source hierarchy and legal effect
 
@@ -44,7 +44,7 @@ The existing implementation in DomesticViolence/Repository.lean maps the source 
 | s 6A(3) lead-in | Section6ADirectiveIssuanceFacts; Section6ADirectivesCompliant | Consultation with administrator AND Information Regulator AND issue of directives |
 | s 6A(3)(a)–(j) | Section6ADirectiveSubject; section6ARequiredDirectiveSubjects; Section6ADirectiveCoverageComplete | All ten directive subjects covered; capture and secure retention remain separate |
 
-The complete implementation predicate composes the repository duty, actual administrator appointment, administrator duties and directive compliance. All implementation duties are conditional on commencement; no s 6A duty is activated while the status remains awaitingPresidentialProclamation.
+The complete implementation predicate composes the repository duty, actual administrator appointment, administrator duties and directive compliance. These implementation predicates are conditional on commencement under Act 14/2021 s 28(1); this project does not assert whether the required proclamation has occurred.
 
 ## 3. Semantic defect found and corrected
 
@@ -56,14 +56,13 @@ This correction does not claim that s 6A has commenced or that an administrator 
 
 ## 4. Commencement boundary
 
-Act 14 of 2021 s 12 inserts s 6A, but the Act's commencement is separately governed by s 28. Proclamation R.117 of 2023 fixes 14 April 2023 for the Act except s 6A. The existing official-source audit records the subsequent Justice Gazette-index checks and the 2025 Ministerial confirmation; no later express commencement proclamation has been verified. A bounded negative search is not universal absence proof.
+Act 14 of 2021 s 12 inserts s 6A, but commencement is separately governed by s 28. Section 28(1) requires a date fixed by Presidential proclamation; the permitted Act text does not supply that date. Proclamations and executive/administrative statements are excluded from the permitted source corpus and cannot be used here to determine whether s 6A has commenced.
 
-The model retains awaitingPresidentialProclamation. Its five-field proclamation-evidence record and completeness gate are an evidence-structure control, not authentication of a genuine Presidential proclamation. Actual commencement remains a separate A3/source-evidence gate.
+The model retains a proclamation-required commencement state pending permitted evidence. Its evidence-record completeness gate is structural only; it cannot authenticate an excluded instrument or establish an actual commencement date. The current legal commencement status remains unresolved in this project.
 
 ## 5. Source and verification references
 
 - Act 14 of 2021, s 12, GG 45824, printed folios 42–44: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
 - Existing commencement audit: source/section-6a-commencement-audit-2026-12-19.md
 - Existing proclamation-evidence refinement: source/section-6a-proclamation-evidence-completeness-formalisation-2026-12-24.md
 
