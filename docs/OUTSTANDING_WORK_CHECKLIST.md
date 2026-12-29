@@ -5338,3 +5338,6 @@ Source: `source/dva-section4-4-representative-child-application-2026-12-29.md`.
 - [x] Bind sheriff routes to DVA sheriff qualification; bind peace-officer routes to DVA peace-officer qualification, retaining court identification only where s 5/s 6 expressly require it.
 - [x] Add positive and negative actor qualification regressions in both service modules.
 - [ ] Confirm exact-head full CI for `eaa79b96c9b7dc448a18aaa9cff3b2f9791b6109` and `301e42a6ff1b24094f989a901666933ec8ad4994`.
+
+
+- [ ] Confirm exact-head full CI for the DVA-only sheriff/peace-officer qualification implementation at `dc8d221fa5d14fa05537e2425b3fb6acb621b87a`; the prior external module import was rejected and has been replaced by DVA-only facts/predicates.
