@@ -231,6 +231,7 @@ private def s17ProviderOffenceFacts (actor : Section17ECSPActor) :
     failure := .failureToProvideRequiredInformationInTime
     responseFacts :=
       { directionServedOnProvider := True
+      directionCancelled := False
         informationFurnishedToCourt := False
         ordinaryCourtDaysFromService := 6
         extensionGranted := False
