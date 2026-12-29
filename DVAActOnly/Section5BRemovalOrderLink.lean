@@ -244,6 +244,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
     { protectionOrderIssued := True
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := False
+      removalOrderIdentity := 901
       orderedProviderIdentity := 800
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
