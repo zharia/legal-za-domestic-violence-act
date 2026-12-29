@@ -305,3 +305,8 @@ Source: source/dva-section1-disability-operative-consumer-2026-12-29.md. Integra
 ## Continuation audit — sheriff and peace-officer service consumers (29 December 2026)
 
 The sheriff row's former residual status is now corrected: the DVA's own sheriff definition is consumed by s 5(3)(a), s 6(5)(a) and s 13(1)(a)–(b). The peace-officer definition is likewise consumed by those service routes. s 5/s 6 require both DVA peace-officer qualification and court identification; s 13 requires the DVA peace-officer qualification without importing the separate court-identification condition. Sheriff routes require DVA sheriff qualification (appointed sheriff or acting sheriff). External Sheriffs Act/Criminal Procedure Act rules remain opaque. Positive and negative tests added in the two DVAActOnly service modules. Source: `source/dva-section1-sheriff-peace-officer-service-consumers-2026-12-29.md`. Exact-head CI pending.
+
+
+## Section 2A/2B recipient-definition DVA-only migration — 29 December 2026
+
+The prior A5 recipient-definition link was implemented in the legacy `DomesticViolence/Reporting.lean` and is not counted as active DVA-only evidence. The new active module `DVAActOnly/Section2BRecipientDefinitionLink.lean`, imported by `DomesticViolenceActCore.lean`, binds the s 2A individual recipient to the DVA social-worker/SAPS-member qualifications, distinguishes the s 2B(1) social-worker/SAPS-institution initial recipient from the s 2B(2)(c) social-worker/SAPS-member submission recipient, and preserves distinct recipient identities across the two stages. Positive and negative regression cases are included. Exact-head CI pending. Source: `source/dva-section2a-2b-recipient-definition-links-2026-12-29.md`.
