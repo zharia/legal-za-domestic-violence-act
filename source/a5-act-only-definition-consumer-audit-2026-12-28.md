@@ -276,3 +276,11 @@ The principal definition requires one of six conduct descriptors towards the com
 The section 1 umbrella preserves the same complainant identity. Generic operative pathways are complainant/respondent qualification, s 4 application qualification and ss 5–6 protection-order evidence. Added a positive s 5(2) regression using degrading conduct and mental/psychological harm with no listed illustration, proving the principal definition reaches the interim-order gateway without an example. The typed facts contain no actor-identity field; the generic DVA respondent direct-act/alleged-act qualification remains separate rather than inventing an actor.
 
 Source: source/dva-section1-emotional-abuse-operative-consumer-2026-12-29.md. Exact-head full CI [52414710271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414710271) passed at code head fdf1a52613d7ee5555e1d38602f8877c1903bf34. Accepted.
+
+
+**Coercive and controlling behaviour:** both coercive lawful-choice alternatives now reach s 5(2); controlling behaviour's dependence and subservience effects both reach s 5(2), including subservience without any listed illustration. The coercive typed facts have no actor-identity field; respondent attribution remains at the DVA evidence-link layer. Exact-head full CI [52414736266](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414736266) passed at code head ae9c53b15a129201b86556bed7e7acec13916bcb. Accepted. Sources: source/dva-section1-coercive-behaviour-operative-consumer-2026-12-29.md; source/dva-section1-controlling-behaviour-operative-consumer-2026-12-29.md.
+
+
+### Damage-to-property s 5(2) regression follow-up
+
+The s 5(2) consumer regression is now recorded in `source/dva-section1-damage-to-property-operative-consumer-2026-12-29.md`: it uses the threat-to-damage route and the complainant's vested-interest property nexus, with the same complainant/property and actor/respondent identities. Exact-head full CI [52414033278](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414033278) passed. This is a generic s 5(2) operative consumer, not a separate bespoke damage-to-property statutory gateway.
