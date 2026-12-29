@@ -555,6 +555,185 @@ example : DVASection9WeaponSeizureOrderCompliant
     DVASection9BestInterestsSubjectQualifies,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence]
 
+
+example : DVASection9WeaponSeizureOrderCompliant
+    { s9SeizureOrder with
+      groundFacts := .threat
+        { respondentIdentity := 3
+          targetFacts :=
+            { respondentIdentity := 3
+              complainantIdentity := 2
+              targetIdentity := 8
+              kind := .personInDomesticRelationship
+              targetIsPersonInDomesticRelationship := True
+              relatedPersonEvidence := none }
+          respondentThreatenedOrExpressedIntentionToKillOrInjure := True
+          threatMadeByMeansOfThisWeapon := False } } := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection9BestInterestsSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+example : DVASection9WeaponSeizureOrderCompliant
+    { s9SeizureOrder with
+      groundFacts := .threat
+        { respondentIdentity := 3
+          targetFacts :=
+            { respondentIdentity := 3
+              complainantIdentity := 2
+              targetIdentity := 9
+              kind := .otherPerson
+              targetIsPersonInDomesticRelationship := False
+              relatedPersonEvidence := none }
+          respondentThreatenedOrExpressedIntentionToKillOrInjure := True
+          threatMadeByMeansOfThisWeapon := False } } := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection9BestInterestsSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9WeaponSeizureOrderCompliant
+    { s9SeizureOrder with
+      groundFacts := .threat
+        { respondentIdentity := 3
+          targetFacts :=
+            { respondentIdentity := 3
+              complainantIdentity := 2
+              targetIdentity := 8
+              kind := .personInDomesticRelationship
+              targetIsPersonInDomesticRelationship := False
+              relatedPersonEvidence := none }
+          respondentThreatenedOrExpressedIntentionToKillOrInjure := True
+          threatMadeByMeansOfThisWeapon := False } } := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection9BestInterestsSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+example : DVASection9WeaponSeizureOrderCompliant
+    { s9SeizureOrder with
+      groundFacts := .notInBestInterests
+        { respondentIdentity := 3
+          subjectFacts :=
+            { respondentIdentity := 3
+              complainantIdentity := 2
+              subjectIdentity := 8
+              kind := .personInDomesticRelationship
+              subjectIsPersonInDomesticRelationship := True
+              relatedPersonEvidence := none }
+          possessionNotInBestInterestsOfSubject := True
+          ground := .inclinationToViolence
+          groundIsAttributableToRespondent := True } } := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection9BestInterestsSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+example : DVASection9WeaponSeizureOrderCompliant
+    { s9SeizureOrder with
+      groundFacts := .notInBestInterests
+        { respondentIdentity := 3
+          subjectFacts :=
+            { respondentIdentity := 3
+              complainantIdentity := 2
+              subjectIdentity := 8
+              kind := .relatedPerson
+              subjectIsPersonInDomesticRelationship := False
+              relatedPersonEvidence := some
+                { complainantIdentity := 2
+                  relatedPersonIdentity := 8
+                  familyMemberOfComplainant := True
+                  memberOfComplainantHousehold := False
+                  closeRelationshipAssessment := none } }
+          possessionNotInBestInterestsOfSubject := True
+          ground := .stateOfMindOrMentalCondition
+          groundIsAttributableToRespondent := True } } := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection9BestInterestsSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9WeaponSeizureOrderCompliant
+    { s9SeizureOrder with
+      groundFacts := .notInBestInterests
+        { respondentIdentity := 3
+          subjectFacts :=
+            { respondentIdentity := 3
+              complainantIdentity := 2
+              subjectIdentity := 8
+              kind := .relatedPerson
+              subjectIsPersonInDomesticRelationship := False
+              relatedPersonEvidence := some
+                { complainantIdentity := 2
+                  relatedPersonIdentity := 8
+                  familyMemberOfComplainant := True
+                  memberOfComplainantHousehold := False
+                  closeRelationshipAssessment := none } }
+          possessionNotInBestInterestsOfSubject := True
+          ground := .stateOfMindOrMentalCondition
+          groundIsAttributableToRespondent := False } } := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection9BestInterestsSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9WeaponSeizureOrderCompliant
+    { s9SeizureOrder with
+      seizureOrderNotLimitedByEmploymentRequirements := False } := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection9BestInterestsSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9WeaponSeizureOrderCompliant
+    { s9SeizureOrder with
+      section4_1AffidavitFiled := True
+      section4_1AffidavitEvidenceIncluded := False } := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection9BestInterestsSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
 private def s9ParagraphBWeaponCustody : DVASection9ParagraphBWeaponCustodyFacts :=
   { seizureOrderFacts := s9SeizureOrder
     weaponSeized := True
