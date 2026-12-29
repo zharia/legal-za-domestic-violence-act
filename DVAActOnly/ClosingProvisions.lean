@@ -1,0 +1,159 @@
+namespace DomesticViolenceAct
+
+/-!
+# DVA ss 21–22 — repeal/savings and short title/commencement
+
+These predicates formalise the DVA's own repeal, savings and commencement
+provisions. They do not formalise the repealed Prevention of Family Violence
+Act or the general law governing commencement proclamations.
+-/
+
+/-! ## Section 21(1) — specified repeal -/
+
+/-- Section 21(1) repeals these five specified provisions of the Prevention of
+Family Violence Act, 1993. The list is exhaustive for the DVA repeal clause. -/
+def DVASection21RepealedPFVASections : List Nat := [1, 2, 3, 6, 7]
+
+def DVASection21RepealsPFVASection (sectionNumber : Nat) : Prop :=
+  sectionNumber ∈ DVASection21RepealedPFVASections
+
+theorem dva_s21_repeal_list_is_exact :
+    DVASection21RepealedPFVASections = [1, 2, 3, 6, 7] := rfl
+
+theorem dva_s21_repeals_five_specified_sections :
+    DVASection21RepealedPFVASections.length = 5 := by decide
+
+theorem dva_s21_repeals_section_1 : DVASection21RepealsPFVASection 1 := by decide
+theorem dva_s21_repeals_section_2 : DVASection21RepealsPFVASection 2 := by decide
+theorem dva_s21_repeals_section_3 : DVASection21RepealsPFVASection 3 := by decide
+theorem dva_s21_repeals_section_6 : DVASection21RepealsPFVASection 6 := by decide
+theorem dva_s21_repeals_section_7 : DVASection21RepealsPFVASection 7 := by decide
+
+theorem dva_s21_does_not_list_section_4_for_repeal :
+    ¬ DVASection21RepealsPFVASection 4 := by decide
+
+theorem dva_s21_does_not_list_section_5_for_repeal :
+    ¬ DVASection21RepealsPFVASection 5 := by decide
+
+/-! ## Section 21(2) — deeming of legacy applications, proceedings and interdicts -/
+
+inductive DVASection21LegacyMatterKind
+  | application
+  | proceeding
+  | interdict
+  | other
+  deriving DecidableEq, Repr
+
+/-- Inputs for the savings/deeming rule. Whether the matter was made,
+instituted or granted under the repealed Act is an evidence input; the DVA
+rule itself supplies the deeming effect. -/
+structure DVASection21SavingsFacts where
+  sourceMatterIdentity : Nat
+  sourceMatterKind : DVASection21LegacyMatterKind
+  sourceActIsPreventionOfFamilyViolenceAct : Prop
+  matterMadeInstitutedOrGrantedUnderThatAct : Prop
+
+/-- Only an application, proceeding or interdict under the repealed Act falls
+within the express s 21(2) deeming classes. -/
+def DVASection21SavingsApplies
+    (f : DVASection21SavingsFacts) : Prop :=
+  f.sourceActIsPreventionOfFamilyViolenceAct ∧
+  f.matterMadeInstitutedOrGrantedUnderThatAct ∧
+  f.sourceMatterKind ≠ .other
+
+/-- The kind is preserved by the deeming rule; the DVA does not silently
+convert an application or proceeding into an interdict/protection order. -/
+def DVASection21DeemedMatterKind
+    (kind : DVASection21LegacyMatterKind) :
+    Option DVASection21LegacyMatterKind :=
+  match kind with
+  | .application => some .application
+  | .proceeding => some .proceeding
+  | .interdict => some .interdict
+  | .other => none
+
+/-- The original matter identity is retained through the statutory deeming. -/
+def DVASection21DeemedMatterIdentity
+    (f : DVASection21SavingsFacts) : Nat :=
+  f.sourceMatterIdentity
+
+theorem dva_s21_savings_requires_repealed_act_and_qualifying_matter
+    (f : DVASection21SavingsFacts)
+    (h : DVASection21SavingsApplies f) :
+    f.sourceActIsPreventionOfFamilyViolenceAct ∧
+      f.matterMadeInstitutedOrGrantedUnderThatAct ∧
+      f.sourceMatterKind ≠ .other := h
+
+theorem dva_s21_savings_preserves_matter_identity
+    (f : DVASection21SavingsFacts) :
+    DVASection21DeemedMatterIdentity f = f.sourceMatterIdentity := rfl
+
+theorem dva_s21_application_is_deemed_as_application :
+    DVASection21DeemedMatterKind .application = some .application := rfl
+
+theorem dva_s21_proceeding_is_deemed_as_proceeding :
+    DVASection21DeemedMatterKind .proceeding = some .proceeding := rfl
+
+theorem dva_s21_interdict_is_deemed_as_interdict :
+    DVASection21DeemedMatterKind .interdict = some .interdict := rfl
+
+theorem dva_s21_other_matter_is_not_in_deeming_classes :
+    DVASection21DeemedMatterKind .other = none := rfl
+
+theorem dva_s21_savings_excludes_other_matter
+    (f : DVASection21SavingsFacts)
+    (hOther : f.sourceMatterKind = .other) :
+    ¬ DVASection21SavingsApplies f := by
+  intro h
+  exact h.2.2 hOther
+
+/-! ## Section 22 — short title and commencement -/
+
+/-- The enacted short title in s 22. -/
+def DVASection22ShortTitle : String := "Domestic Violence Act, 1998"
+
+structure DVASection22CommencementFacts where
+  dateFixedByPresidentByProclamation : Prop
+  proclamationPublishedInGazette : Prop
+  fixedCommencementDate : Nat
+
+/-- Section 22 requires a date fixed by the President by proclamation in the
+Gazette. The date itself is not invented here; the commencement chronology
+supplies dated proclamation evidence separately. -/
+def DVASection22CommencementSatisfied
+    (f : DVASection22CommencementFacts) : Prop :=
+  f.dateFixedByPresidentByProclamation ∧
+    f.proclamationPublishedInGazette
+
+def DVASection22CommencementDate
+    (f : DVASection22CommencementFacts) : Nat :=
+  f.fixedCommencementDate
+
+theorem dva_s22_short_title_is_exact :
+    DVASection22ShortTitle = "Domestic Violence Act, 1998" := rfl
+
+theorem dva_s22_commencement_requires_presidential_proclamation
+    (f : DVASection22CommencementFacts)
+    (h : DVASection22CommencementSatisfied f) :
+    f.dateFixedByPresidentByProclamation := h.1
+
+theorem dva_s22_commencement_requires_gazette_publication
+    (f : DVASection22CommencementFacts)
+    (h : DVASection22CommencementSatisfied f) :
+    f.proclamationPublishedInGazette := h.2
+
+theorem dva_s22_no_presidential_proclamation_no_commencement
+    (f : DVASection22CommencementFacts)
+    (hNoProclamation : ¬ f.dateFixedByPresidentByProclamation) :
+    ¬ DVASection22CommencementSatisfied f := by
+  intro h
+  exact hNoProclamation h.1
+
+theorem dva_s22_no_gazette_publication_no_commencement
+    (f : DVASection22CommencementFacts)
+    (hNoGazette : ¬ f.proclamationPublishedInGazette) :
+    ¬ DVASection22CommencementSatisfied f := by
+  intro h
+  exact hNoGazette h.2
+
+end DomesticViolenceAct
