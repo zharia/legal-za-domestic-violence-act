@@ -3930,3 +3930,8 @@ The plural network definition's Act-only consumers are section 1 storage/link di
 ## A5 — emergency monetary relief identity hardening (29 December 2026)
 
 The s 1 maintenance beneficiary evidence now has same-beneficiary identity continuity. The s 7(4) financial-needs consideration is separately bound to the same complainant and respondent as the order. External Maintenance Act and older-person tests remain opaque. Source notes: `source/dva-section1-emergency-monetary-relief-2026-12-28.md`; `source/dva-section7-4-emergency-monetary-relief-2026-12-28.md`. Exact-head full CI pending for latest code head `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`.
+
+
+## A5 — emergency monetary relief — ACCEPTED (29 December 2026)
+
+Maintenance beneficiary identity now matches the identity of the protected-person evidence. Section 7(4) financial-needs consideration is bound to the same complainant and respondent in the order. Exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed. Sources: `source/dva-section1-emergency-monetary-relief-2026-12-28.md`; `source/dva-section7-4-emergency-monetary-relief-2026-12-28.md`.
