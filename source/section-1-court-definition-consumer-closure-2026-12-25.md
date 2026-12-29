@@ -47,3 +47,23 @@ Exact-head full CI [51825814800](https://github.com/zharia/legal-za-domestic-vio
 ## 5. Disposition and limits
 
 **A5 disposition — RESOLVED for the identified operative DVA “court” consumers in the 3 April 2024 comparison snapshot.** The s 16, s 18A and Schedule hits are classified as described above, not left as unexplained gaps. This does not certify that the 3 April 2024 comparison text is a complete authoritative current consolidation, close A1/B1 source verification, resolve incorporated-law versioning, or complete A5 for the other 51 defined terms. Later amendments, additional primary-source discoveries and independent South African legal review remain outside this bounded closure.
+
+
+## 2A. Expanded Act-only symbol-search reconciliation — 29 December 2026
+
+A fresh search for `DVASection1CourtQualifies` confirms the current direct code-use map includes the following module families, all within the already classified DVA provisions:
+
+- **s 4 / s 4A:** `Section4Applications`, `Section4CaptureLifecycle`, `Section4AResidenceDefinitionLink`, `Section4AIssuanceLifecycle`.
+- **s 7(1)–(2):** `Section7ProhibitionRoutes`, `Section7OtherRemedies`, `Section7AddressProtection`, `Section7AdditionalConditions`, `Section7ResidenceDefinitionLink`, `Section7SharedResidenceHousingPayments`, `Section7SubstanceAbuseEnquiry`.
+- **s 8:** `Section8WarrantLifecycle`, `Section8BreachResponse`.
+- **s 9:** `Section9WeaponSeizure`.
+- **s 10:** `Section10Variation`.
+- **s 11:** `Section11AttendancePublication`.
+- **s 12:** `Section12Jurisdiction`.
+- **s 13:** `Section13AlternativeService`.
+
+The s 17 offence model in `DVAActOnly/Offences.lean` composes the s 11 court-publication-direction facts; this is an inherited s 11 court use, not a new literal s 17 court hit. `Section4CaptureLifecycle` and `Section4AIssuanceLifecycle` likewise compose the already listed s 4/s 4A links rather than introducing a new statutory court category. The search confirms the prior table's provision-level grouping; it does not expand the 3 April 2024 textual snapshot or turn helper-module references into extra statutory uses.
+
+## 2B. Bounded disposition reaffirmed
+
+The current Act-only symbol search confirms the provision grouping in section 2. The bounded closure remains: all identified operative court uses in the 3 April 2024 comparison snapshot are linked and passed the combined full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800). It does not certify a later authoritative consolidation or close A1/B1 current-source verification.
