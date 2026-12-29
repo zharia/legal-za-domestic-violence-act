@@ -54,3 +54,8 @@ The first implementation imported `DomesticViolence.Definitions`, which is not a
 ## Identity and court-identification boundary regressions
 
 The service actor evidence is person-bound: sheriff qualification evidence must identify the same actor as the selected sheriff route, and the existing DVA peace-officer facts must identify the same actor as the selected peace-officer route. Added negative identity-substitution regressions in both service modules. The s 5/s 6 peace-officer route also has a negative case rejecting a qualified peace officer who was not identified by the court. These prevent a qualified but unrelated person's status from authorising service. Latest test commits: `24b2edb635dcdb643e1fa0a819c80e16ed5b0cc1`, `c4c8bd366147b75dd0490e0e73e1f14fe02ab42e`. Exact-head CI pending.
+
+
+## Sheriff actor-identity correction
+
+Run [52433387878](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52433387878) passed the Lean build but failed the negative sheriff identity-substitution regression. The sheriff evidence predicate had not yet required its `personIdentity` to equal the selected service actor identity (the peace-officer route already did). Added that equality in both s 5/s 6 and s 13 actor predicates at `aaf5e7276662786c5dc53a69e306ff2ad3bf844b` and `ad200d973d82ed18a215e77ed519349490437759`. Exact-head full CI pending.
