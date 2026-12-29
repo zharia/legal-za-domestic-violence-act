@@ -30,8 +30,8 @@ A one-to-one destination constraint is enforced separately within each register.
 | Unmatched locator rows | 0 |
 | Destination collisions | 0 |
 | Proposed canonical statutory IDs | 720 |
-| Primary-source path accepted | 713 |
-| Awaiting primary-source path verification | 7 |
+| Primary-source path accepted | 720 |
+| Awaiting primary-source path verification | 0 |
 | Canonical-ID collisions | 0 |
 
 ## Proposed canonical statutory identifier scheme
