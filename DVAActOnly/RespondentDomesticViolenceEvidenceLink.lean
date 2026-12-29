@@ -235,6 +235,8 @@ example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
       complainantEvidence := .direct (respondentLinkDirectComplainantFacts 20 10)
       domesticViolenceFacts := respondentLinkCoerciveBehaviour 20 } := by
   simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    respondentLinkDirectComplainantFacts,
+    respondentLinkPhysicalAbuse,
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
@@ -260,6 +262,8 @@ example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
       complainantEvidence := .direct (respondentLinkDirectComplainantFacts 20 10)
       domesticViolenceFacts := respondentLinkPhysicalAbuse 20 } := by
   simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    respondentLinkDirectComplainantFacts,
+    respondentLinkPhysicalAbuse,
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
@@ -285,6 +289,8 @@ example : DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
         respondentLinkChildExposure 10 20 30
           (respondentLinkThirdParty 10 20 30) } := by
   simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    respondentLinkDirectComplainantFacts,
+    respondentLinkPhysicalAbuse,
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
@@ -316,6 +322,8 @@ example : ¬ DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
         respondentLinkChildExposure 10 20 31
           (respondentLinkThirdParty 10 20 31) } := by
   simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    respondentLinkDirectComplainantFacts,
+    respondentLinkPhysicalAbuse,
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
@@ -345,6 +353,8 @@ example : ¬ DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
       complainantEvidence := .direct (respondentLinkDirectComplainantFacts 20 10)
       domesticViolenceFacts := respondentLinkPhysicalAbuse 21 } := by
   simp [DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    respondentLinkDirectComplainantFacts,
+    respondentLinkPhysicalAbuse,
     DVASection1RespondentComplainantDefinitionLinkQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
