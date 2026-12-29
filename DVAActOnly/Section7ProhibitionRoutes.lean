@@ -253,7 +253,7 @@ private def s7_1ProhibitionContext : DVASection7_1ProhibitionContextFacts :=
 example : ¬ DVASection7_1ProhibitionContextQualifies
     { s7_1ProhibitionContext with complainantIdentity := 9 } := by
   simp [DVASection7_1ProhibitionContextQualifies,
-    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,
     DVASection1DomesticRelationshipEstablished,
     DVASection1DomesticViolenceQualifies,
     DVASection1DomesticViolenceEvidenceForm,
