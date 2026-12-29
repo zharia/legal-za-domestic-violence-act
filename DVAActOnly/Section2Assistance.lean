@@ -183,4 +183,56 @@ theorem dva_s2_rejects_no_scene_or_prompt_response_and_no_report
   · exact hNoSceneOrPrompt hSceneOrPrompt
   · exact hNoReport hReport
 
+private def s2ReportOnlyFixture : DVASection2AssistanceFacts :=
+  { memberOfSAPSFact := {
+      personIdentity := 1
+      qualifiesAsMemberUnderReferencedDefinition := True }
+    incidentIdentity := 10
+    complainantIdentity := 20
+    sceneOrPromptResponseTimingApplies := False
+    sceneOrPromptResponseIncidentIdentity := 0
+    incidentReportedToMember := True
+    reportedIncidentIdentity := 10
+    assistanceRequiredByCircumstances := True
+    assistanceRendered := True
+    assistanceOfficerIdentity := 1
+    assistanceRecipientIdentity := 20
+    shelterAssistanceRequired := False
+    suitableShelterAssistanceRendered := False
+    medicalTreatmentRequired := False
+    medicalTreatmentArranged := False
+    noticeReasonablyPossible := False
+    noticeHandedToComplainant := False
+    noticeContainsPrescribedInformation := False
+    noticeOfficerIdentity := 0
+    noticeRecipientIdentity := 0
+    complainantChosenOfficialLanguage := 1
+    noticeLanguage := 0
+    noticeLanguageIsOfficial := False
+    explanationReasonablyPossible := False
+    noticeContentExplained := False
+    remediesExplained := False
+    criminalComplaintRightApplicable := False
+    criminalComplaintRightExplained := False
+    explanationInPrescribedManner := False
+    explanationOfficerIdentity := 0
+    explanationRecipientIdentity := 0 }
+
+example : DVASection2AssistanceCompliant s2ReportOnlyFixture := by
+  simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
+    DVASection1MemberOfSAPSQualifies, s2ReportOnlyFixture]
+
+example : DVASection2AssistanceCompliant
+    { s2ReportOnlyFixture with
+      sceneOrPromptResponseTimingApplies := True
+      sceneOrPromptResponseIncidentIdentity := 10
+      incidentReportedToMember := False } := by
+  simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
+    DVASection1MemberOfSAPSQualifies, s2ReportOnlyFixture]
+
+example : ¬ DVASection2AssistanceCompliant
+    { s2ReportOnlyFixture with reportedIncidentIdentity := 11 } := by
+  simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
+    DVASection1MemberOfSAPSQualifies, s2ReportOnlyFixture]
+
 end DomesticViolenceAct
