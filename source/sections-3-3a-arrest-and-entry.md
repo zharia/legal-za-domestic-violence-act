@@ -70,10 +70,10 @@ The active s 3(3) model binds the assistance record to the same incident and pea
 
 Added `DVAActOnly/Section3Section18BAssistanceLink.lean` and imported it into `DomesticViolenceActCore`. The link composes the s 3(3) further-assistance condition with the s 18B(2)(d) required scene-assistance topic, binds the same incident and complainant, and constrains the actor to the same peace officer or assisting SAPS member. Negative theorems reject a different incident and a different complainant. Directive content remains opaque.
 
-Exact-head full CI [52500967554](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52500967554) passed at code head `90c5f7aaf30cea4cccce7c7123a2fb56e449d932`, including the full Lean build and executable model inventory.
+Exact-head full CI [52503444730](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52503444730) passed at code head `a101fb9734a664b882f759fcc48335264831e80a`, including the full Lean build and executable model inventory.
 
 ## Section 3(3) assisting SAPS member distinction — 29 December 2026
 
 The earlier active structure used a single `memberOfSAPSFact` to establish that the responding peace officer was not a SAPS member, but did not separately represent the SAPS member whose assistance the provision requires. Added `assistingMemberOfSAPSFact`, requiring DVA section 1 qualification and an identity distinct from the peace officer. The s 18B(2)(d) further-assistance link now allows the same peace officer or this distinct assisting SAPS member as the actor.
 
-Exact-head full CI [52502209978](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52502209978) passed at code head `fc8ee13530ab174c76d494fbbc96be4cfe1eee97`.
+Exact-head full CI [52503444730](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52503444730) passed at code head `a101fb9734a664b882f759fcc48335264831e80a`.
