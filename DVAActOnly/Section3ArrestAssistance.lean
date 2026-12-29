@@ -136,7 +136,10 @@ theorem dva_s3_2_rejects_absent_violence_element
 
 structure DVASection3AssistanceFacts where
   arrestFacts : DVASection3ArrestFacts
+  /-- Evidence that the responding peace officer is not a SAPS member. -/
   memberOfSAPSFact : DVASection1MemberOfSAPSFact
+  /-- The distinct SAPS member whose assistance the non-SAPS peace officer uses. -/
+  assistingMemberOfSAPSFact : DVASection1MemberOfSAPSFact
   assistanceIncidentIdentity : Nat
   respondsToIncident : Prop
   medicalAttentionNecessary : Prop
@@ -177,6 +180,9 @@ def DVASection3AssistanceCompliant
   f.memberOfSAPSFact.personIdentity =
     f.arrestFacts.peaceOfficerFacts.personIdentity ∧
   ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact ∧
+  DVASection1MemberOfSAPSQualifies f.assistingMemberOfSAPSFact ∧
+  f.assistingMemberOfSAPSFact.personIdentity ≠
+    f.arrestFacts.peaceOfficerFacts.personIdentity ∧
   (f.medicalAttentionNecessary → f.medicalArrangementsMade) ∧
   (DVASection3NoOrderOrNoPendingApplication f →
     f.prescribedListIncludesNamesAndContactParticulars ∧
@@ -197,6 +203,14 @@ theorem dva_s3_3_requires_non_saps_peace_officer
     ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact := by
   rcases h with ⟨_, _, _, _, hNotSAPS, _, _, _⟩
   exact hNotSAPS
+
+theorem dva_s3_3_requires_distinct_qualifying_assisting_saps_member
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f) :
+    DVASection1MemberOfSAPSQualifies f.assistingMemberOfSAPSFact ∧
+      f.assistingMemberOfSAPSFact.personIdentity ≠
+        f.arrestFacts.peaceOfficerFacts.personIdentity :=
+  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
 
 theorem dva_s3_3_binds_assistance_to_same_incident_and_non_saps_actor
     (f : DVASection3AssistanceFacts)
