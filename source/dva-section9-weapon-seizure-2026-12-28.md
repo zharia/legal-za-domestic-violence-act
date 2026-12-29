@@ -64,3 +64,8 @@ The active s 9(3) regression suite now positively exercises all three forfeiture
 ## Section 9(4)(a) clerk notification duty regressions — 30 December 2026
 
 The active model now has separate negative regressions for omission of notice to the relevant station commander, notice to the National Commissioner, the as-soon-as-reasonably-possible timing requirement, and the prescribed-manner requirement. It rejects a purported final-order notice not bound to a section 6 order and positively confirms that no notice duty is triggered before a final section 6 order exists. Prescribed manner remains an opaque DVA cross-reference; no regulation or prescribed form content is imported. Exact-head full CI [52628831323](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52628831323) is queued; do not accept until all gates pass.
+
+
+## Section 9(3) court authority and same-court identity correction — 30 December 2026
+
+The s 9(3) model now binds the court-determined retention period, return order, return conditions and forfeiture order to the same court identity that issued the s 9(1) seizure order. A forfeiture order must be made by that court and must forfeit the same weapon to the State on one of the statutory grounds. Negative regressions reject wrong-court retention/return/conditions/forfeiture identities and a purported forfeiture not ordered by a court. Exact-head full CI [52629149514](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52629149514) is queued; do not accept until all gates pass.
