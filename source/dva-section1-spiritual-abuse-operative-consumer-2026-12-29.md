@@ -25,4 +25,4 @@ The constitutional-right wording is retained as the DVA's own category. No exter
 
 ## Verification
 
-Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`, commit `73ccb963c2a05ca074384a27d3604e303f4ff181`. Exact-head full CI has not yet been returned; this increment is not yet accepted.
+Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`, commit `73ccb963c2a05ca074384a27d3604e303f4ff181`. Exact-head full CI [52413345269](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413345269) passed at code head `73ccb963c2a05ca074384a27d3604e303f4ff181`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
