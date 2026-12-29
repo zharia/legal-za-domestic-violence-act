@@ -25,4 +25,4 @@ The Older Persons Act s 30(2) qualification remains uninterpreted. The DVA's own
 
 ## Verification
 
-Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`, commit `6a330fa6c938d22f8aa9764a8012b4418f36ed38`. Exact-head full CI pending; this increment is not yet accepted.
+Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`, commit `6a330fa6c938d22f8aa9764a8012b4418f36ed38`. Exact-head full CI [52413570128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413570128) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at code head `6a330fa6c938d22f8aa9764a8012b4418f36ed38`. Accepted.
