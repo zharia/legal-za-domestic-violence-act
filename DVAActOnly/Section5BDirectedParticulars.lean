@@ -155,6 +155,12 @@ structure DVASection5BDirectedParticularsFacts where
   hostingOrDisclosureProviderClues : List DVASection5BHostingOrDisclosureProviderClue
   capabilityAssessment : Option DVASection5BCapabilityAssessment
 
+/-- A non-empty list containing only empty strings is not available identifying
+information. This accepts a useful entry even if the source record also
+contains empty placeholders. -/
+def DVASection5BHasNonEmptyInformation (information : List String) : Prop :=
+  ∃ item, item ∈ information ∧ item ≠ ""
+
 def DVASection5BDirectedParticularsQualify
     (f : DVASection5BDirectedParticularsFacts) : Prop :=
   DVASection5BDirectionGatewayQualifies f.directionGateway ∧
@@ -175,9 +181,10 @@ def DVASection5BDirectedParticularsQualify
   f.complainantIdentityNumber.technicalIdentityNumber.technicalIdentificationLabel ≠ "" ∧
   (f.transmissionInformationUnavailableInRecords ↔ f.transmissionIndication.isNone) ∧
   (f.discloserIdentificationInformationAvailable →
-    f.informationToIdentifyDiscloser ≠ []) ∧
+    DVASection5BHasNonEmptyInformation f.informationToIdentifyDiscloser) ∧
   (f.discloserServiceProviderIdentificationInformationAvailable →
-    f.informationToIdentifyDiscloserServiceProvider ≠ []) ∧
+    DVASection5BHasNonEmptyInformation
+      f.informationToIdentifyDiscloserServiceProvider) ∧
   (f.hostingOrDisclosureProviderInformationAvailable →
     f.hostingOrDisclosureProviderClues ≠ []) ∧
   f.capabilityAssessment.isSome
@@ -539,5 +546,40 @@ example : ¬ DVASection5BDirectedParticularsQualify
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationsServiceProviderQualifies]
+
+
+example : ¬ DVASection5BDirectedParticularsQualify
+    { s5bParticularsFixture with
+      discloserIdentificationInformationAvailable := True
+      informationToIdentifyDiscloser := [""] } := by
+  simp [DVASection5BDirectedParticularsQualify,
+    DVASection5BHasNonEmptyInformation,
+    DVASection5BDirectionGatewayQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
+    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
+
+example : ¬ DVASection5BDirectedParticularsQualify
+    { s5bParticularsFixture with
+      discloserServiceProviderIdentificationInformationAvailable := True
+      informationToIdentifyDiscloserServiceProvider := [""] } := by
+  simp [DVASection5BDirectedParticularsQualify,
+    DVASection5BHasNonEmptyInformation,
+    DVASection5BDirectionGatewayQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
+    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
 
 end DomesticViolenceAct
