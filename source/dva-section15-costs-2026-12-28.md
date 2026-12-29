@@ -29,3 +29,8 @@ Original/current discretionary version boundary; missing relevant-conduct consid
 ## Verification
 
 The module and core integration are committed on `main`. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed at code head `9656bfd1ff7d0a81781c7c676070dffac26eea74`, including the full DVA-only Lean build and executable model inventory. **Accepted.**
+
+
+## Discretionary costs identity join — 29 December 2026
+
+The s 15(1) model now binds the identity of the party against whom the costs order is made to the party whose conduct is assessed. A positive route and a negative wrong-party identity regression are included. The substituted text's effective interval remains unresolved under the permitted source boundary; the model distinguishes original and substituted text without assigning a proclamation-derived date. Exact-head CI is pending.
