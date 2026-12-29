@@ -4069,3 +4069,8 @@ No operative textual use outside s 1 was found. Paragraph (b) electronic disclos
 ### A5 domestic-relationship six-route consumer audit — pending verification
 
 All six s 1 relationship routes remain distinct. Added positive/negative tests for the previously under-tested cohabitation, family and engagement/dating/customary/intimate routes. Parent-child identity and close-relationship/shared-residence links remain separate. U-083 close-relationship interpretive question remains open. Source: `source/dva-section1-domestic-relationship-route-consumer-audit-2026-12-29.md`.
+
+
+### A5 domestic-relationship route tests — accepted; U-083 open
+
+Exact-head full CI [52435092410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52435092410) passed. All six statutory routes now have route-specific positive/negative coverage; the close-relationship “with regard to” interpretation remains reserved under U-083.
