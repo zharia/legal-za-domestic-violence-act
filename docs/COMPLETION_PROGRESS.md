@@ -11397,3 +11397,8 @@ Exact-head full CI [52430573080](https://github.com/zharia/legal-za-domestic-vio
 Strengthened `DVASection4OutsideHoursConsiderationAvailable` to bind the court's out-of-hours/non-ordinary-day consideration to the same application identity, qualified court identity and DVA-defined complainant identity. Added positive and negative regressions for application substitution, wrong assessing court and wrong complainant identity. The discretionary power remains distinct from an obligation to hear every application; this route remains limited to the s 4(1) application reference and is not extended to the independent s 4(4) route.
 
 Source: `source/dva-section4-5-outside-hours-consideration-identity-link-2026-12-29.md`. Code commit: `639c2e1164c9b152b09499938627bad198c13f05`. Exact-head CI pending.
+
+
+### Section 4(5) same-lodgement join — 29 December 2026 (verification pending)
+
+Added `DVASection4OutsideHoursApplicationLinked` to join the s 4(5) court-consideration record to the same identity-bound direct s 4(1)(b) lodgement, application identity, destination court and DVA complainant. Positive urgent-direct-to-court and negative application/party-substitution regressions are included. Code commit `45c531d42b6963ec06d7f21ea4046b17ade14e6e`; exact-head CI pending. Source: `source/dva-section4-5-outside-hours-consideration-identity-link-2026-12-29.md`.
