@@ -3997,3 +3997,10 @@ Added `DVASection4RepresentativeApplicationLodgementLinked` to join the s 4(3) r
 ## Section 4(3) representative application — repository capture and clerk submission — 29 December 2026
 
 The s 4(3) representative route is now joined through s 4(7)(a) capture and s 4(7)(b) immediate submission in `DVASection4RepresentativeCaptureLifecycleCompliant` and `DVASection4RepresentativeClerkSubmissionApplicationLinked`. The composite binds the same application, qualified clerk, repository, supporting affidavits, prescribed-information inventory and destination court. Source: `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`. Exact-head CI pending.
+
+
+## Section 4(2) and representative application lifecycle — accepted 29 December 2026
+
+Exact-head full CI [52430415731](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430415731) passed at `9224f32942f6d909c8437867589558ce32a0e764`. The s 4(2) subsection 3 recipient is joined to the actual s 4(3) applicant and same complainant. The representative application is joined through s 4(1)(b) lodgement/s 12 jurisdiction and s 4(7)(a)–(b) capture/submission. Sources: `source/dva-section4-2-representative-recipient-identity-link-2026-12-29.md` and `source/dva-section4-3-representative-application-lodgement-link-2026-12-29.md`.
+
+A further affidavit-inventory equality refinement at `7f0d9cf04220413c68688e93ed6625182771618f` remains pending exact-head CI.
