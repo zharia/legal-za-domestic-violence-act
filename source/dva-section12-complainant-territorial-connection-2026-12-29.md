@@ -1,14 +1,14 @@
 # A5 / Stage 1 — section 12 party-definition and territorial-connection links
 
 **Date:** 29 December 2026  
-**Scope:** DVA Act 116/1998 s 1(1) definition of “complainant”; s 12(1)(a) as substituted by Act 14/2021 s 18; permitted DVA source corpus only.  
-**Status:** accepted — exact-head full CI [52548170329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548170329) passed at code head `7fb8e186975aff7360906b8a77387008627a131d`, including DVA-only import boundary, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+**Scope:** DVA Act 116/1998 s 1(1) definitions of “complainant” and “respondent”; s 12(1)–(3), including the s 12(1)(a)–(b) substitutions in Act 14/2021 s 18; permitted DVA source corpus only.  
+**Status:** bounded s 12 semantic/model increments accepted. Exact-head full CI passed for s 12(1)(a) [52548170329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548170329), s 12(1)(b) [52548726304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548726304), s 12(1)(c) [52548666676](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548666676), and s 12(2) [52548895220](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52548895220). The s 12(3) implication and positive/negative tests are also included in the passing s 12(2) exact-head build. The substituted s 12 text's effective interval remains unresolved under the permitted source boundary.
 
 ## Source proposition
 
 Section 12(1)(a) identifies the complainant's permanent or temporary residence, place of study, place of business or place of employment within the court area as alternative territorial connections. The defined term “complainant” is the DVA s 1(1) class. The selected geographic connection must belong to the same person who qualifies as the complainant; a free-standing label or a location attributed to another person is insufficient.
 
-The s 12(1)(b) respondent connections and s 12(1)(c) cause-of-action connection are separate statutory alternatives. This bridge does not impose complainant qualification on those other routes. It formalises only the five complainant-based connections.
+The s 12(1)(b) respondent connections and s 12(1)(c) cause-of-action connection are separate statutory alternatives. The complainant bridge does not impose complainant qualification on those other routes; the respondent bridge independently binds the DVA-defined respondent and its underlying complainant/relationship link, while the cause-of-action route is a separate location alternative.
 
 ## Active Lean implementation
 
@@ -31,9 +31,9 @@ The proof surface includes projections for the DVA complainant qualification, sa
 
 This bridge does not formalise external court-area boundaries, external residence/employment/study evidence law, or the respondent/cause-of-action alternatives. It does not determine whether the substituted s 12 text was in force on a particular date; the effective interval remains unresolved under the permitted source boundary.
 
-## Acceptance
+## Acceptance and remaining limits
 
-The code is not accepted until exact-head full CI passes, including Lake build and executable model inventory. This increment closes only the s 12(1)(a) complainant-definition link; the remaining s 12 nested-unit and respondent consumer review remains open.
+The s 12(1)(a)–(c) territorial alternatives, s 12(1) jurisdictional conclusion, s 12(2) version-specific no-minimum-period rule and s 12(3) Republic-wide enforceability have DVA-only semantic predicates and proof/regression anchors. The two party-based connections are identity-bound to the DVA s 1 definitions. Exact-head CI has passed for the recorded increments above. The text-version/effective interval for substituted s 12 remains unresolved because Act 14/2021 s 28(1) requires an excluded proclamation; no commencement date is assigned. Independent legal review remains part of Stage 10. This record does not close Stage 1 as a whole.
 
 
 ## s 12(1)(b) respondent connection — paired continuation
