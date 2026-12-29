@@ -23,9 +23,9 @@
 | Measure | Result |
 |---|---:|
 | Current nested-register rows | 693 |
-| Nested-register IDs with one or more AR attachments | 458 |
-| Distinct B1 IDs attached | 458 |
-| Nested-register IDs with no AR attachment | 235 |
+| Nested-register IDs with one or more AR attachments | 460 |
+| Distinct B1 IDs attached | 460 |
+| Nested-register IDs with no AR attachment | 233 |
 | AR rows processed | 93 |
 | AR rows with at least one candidate B1 ID | 93 |
 | Distinct AR IDs represented | 93 |
@@ -594,7 +594,7 @@ The join uses `DVA:component:s-14` for AR-071 and `DVA:component:s-16` for AR-07
 | `DVA:component:s-12` | `DVA:s12` | AR-068 |
 | `DVA:component:s-13` | `DVA:s13` | — |
 | `DVA:component:s-14` | `DVA:s14` | AR-071 |
-| `DVA:s-14:L1849:entitlement` | `DVA:s14:sole-operative-sentence` | — |
+| `DVA:s-14:L1849:entitlement` | `DVA:s14:sole-operative-sentence` | AR-071 |
 | `DVA:component:s-15` | `DVA:s15` | — |
 | `DVA:component:s-16` | `DVA:s16` | AR-074 |
 | `DVA:component:s-17` | `DVA:s17` | — |
@@ -731,7 +731,7 @@ The join uses `DVA:component:s-14` for AR-071 and `DVA:component:s-16` for AR-07
 | `DVA:s-2:trigger` | `DVA:s2:unnumbered-opening-clause` | — |
 | `DVA:s-11:L1785:proviso` | `DVA:s11(1)(a):unnumbered-interests-of-justice-exclusion-proviso` | — |
 | `DVA:s-12:L1814:conclusion` | `DVA:s12(1):unnumbered-jurisdictional-conclusion` | — |
-| `DVA:s-16:L1872:incorporation` | `DVA:s16:sole-unnumbered-operative-sentence` | — |
+| `DVA:s-16:L1872:incorporation` | `DVA:s16:sole-unnumbered-operative-sentence` | AR-074 |
 | `DVA:s-17:L1890:offence-consequence` | `DVA:s17(1):unnumbered-offence-consequence-connector` | — |
 | `DVA:s-17:L1914:actor-penalty-consequence` | `DVA:s17(3):unnumbered-actor-penalty-connector` | — |
 | `DVA:s-20:operative-sentence:L2133` | `DVA:s20:sole-unnumbered-operative-sentence` | — |
