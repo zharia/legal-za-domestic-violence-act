@@ -89,6 +89,7 @@ import DVAActOnly.Section11AttendancePublication
 import DVAActOnly.Section12Jurisdiction
 import DVAActOnly.Section13AlternativeService
 import DVAActOnly.Section13ServiceAndFees
+import DVAActOnly.Section13SharedResidenceEndToEnd
 import DVAActOnly.Section13ResidenceDefinitionLink
 import DVAActOnly.Section14LegalRepresentation
 import DVAActOnly.Section7AdditionalConditions
