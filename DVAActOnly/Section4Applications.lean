@@ -1491,7 +1491,7 @@ def DVASection4RepresentativeApplicationLodgementLinked
     f.applicationDateYYYYMMDD ∧
   f.jurisdictionFacts.courtFacts.courtIdentity =
     f.destinationCourtIdentity ∧
-  DVASection12BasisAllowed f.applicationDateYYYYMMDD
+  DVASection12BasisAllowed f.jurisdictionFacts.textVersion
     f.jurisdictionConnectingBasis ∧
   f.jurisdictionFacts.connectingBasisMatchesCourtArea
     f.jurisdictionConnectingBasis ∧
