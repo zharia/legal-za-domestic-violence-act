@@ -1,5 +1,6 @@
 import DVAActOnly.Functionary
 import DVAActOnly.Complainant
+import DVAActOnly.RespondentAttribution
 import DVAActOnly.ClerkConsumers
 import DVAActOnly.Court
 import DVAActOnly.Section12Jurisdiction
@@ -965,6 +966,30 @@ example : ¬ DVASection4ClerkSubmissionApplicationLinked
     section4ComplainantRelationship,section4ComplainantDV]
 
 
+private def section4ClerkInformationRelationship
+    (complainant respondent : Nat) :
+    DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := complainant
+    respondentIdentity := respondent
+    route := .familyConsanguinityAffinityOrAdoption
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := True
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+private def section4ClerkInformationRespondentFacts
+    (complainant : Nat) : DVASection1RespondentFacts :=
+  { respondentIdentity := 70
+    complainantIdentity := complainant
+    domesticRelationshipEvidence :=
+      section4ClerkInformationRelationship complainant 70
+    respondentCommittedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+    respondentUsedOrAllegedlyUsedThirdPartyActor := False
+    thirdPartyActorEvidence := none }
+
 private def section4ClerkInformationFixture
     (recipientIdentity complainantIdentity : Nat) :
     DVASection4ClerkInformationFacts :=
@@ -976,6 +1001,8 @@ private def section4ClerkInformationFixture
     recipientRole := .complainant
     recipientIdentity := recipientIdentity
     complainantIdentity := complainantIdentity
+    respondentIdentity := 70
+    respondentFacts := section4ClerkInformationRespondentFacts complainantIdentity
     subsection3ApplicantIdentity := 60
     recipientNotRepresentedByLegalRepresentative := True
     respondentCommittedCriminalOffence := True
@@ -988,6 +1015,11 @@ example : DVASection4ClerkInformationComplainantLinked
       recipientEvidence := .complainant section4ChildInCareEvidence } := by
   simp [DVASection4ClerkInformationComplainantLinked,
     DVASection4ClerkInformationDutySatisfied,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    section4ClerkInformationRespondentFacts,
+    section4ClerkInformationRelationship,
     DVASection1ClerkOfCourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
@@ -1007,6 +1039,11 @@ example : ¬ DVASection4ClerkInformationComplainantLinked
       recipientEvidence := .complainant section4ChildInCareEvidence } := by
   simp [DVASection4ClerkInformationComplainantLinked,
     DVASection4ClerkInformationDutySatisfied,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    section4ClerkInformationRespondentFacts,
+    section4ClerkInformationRelationship,
     DVASection1ClerkOfCourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
@@ -1029,6 +1066,11 @@ example : DVASection4ClerkInformationComplainantLinked
       recipientEvidence := .subsection3Applicant } := by
   simp [DVASection4ClerkInformationComplainantLinked,
     DVASection4ClerkInformationDutySatisfied,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    section4ClerkInformationRespondentFacts,
+    section4ClerkInformationRelationship,
     DVASection1ClerkOfCourtQualifies,
     section4ClerkInformationFixture]
 
