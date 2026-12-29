@@ -4,7 +4,7 @@
 **Provision:** DVA s 20, as substituted by Act 14 of 2021 s 27  
 **Permitted source boundary:** Act 116 of 1998 and Act 14 of 2021 only insofar as s 27 substitutes DVA s 20 and inserts its Schedule. No external target-Act text is imported.  
 **Source collation:** `source/section-20-schedule-exact-gazette-collation.md`; `source/act14-2021-s20-schedule-audit.md`; `source/b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`.  
-**Status:** DVA-side incorporation predicate implemented; exact-head CI verification pending at the time of this note. Not whole-Stage 1 acceptance.
+**Status:** DVA-side incorporation predicate implemented and exact-head full CI passed at `78941de9b3067cd609891f77740602bec4adf654` in [run 52541958671](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52541958671). Not whole-Stage 1 acceptance.
 
 ## 1. Source proposition
 
@@ -36,6 +36,6 @@ The new `DVASection20ScheduleEntryIncorporated` predicate binds a Schedule entry
 
 ## 4. Verification and remaining acceptance
 
-The new Schedule module and core integration compile in the exact-head CI build. The executable model inventory must complete successfully before this increment is accepted. The B2 AR-091 semantic row and this Stage 1 unit disposition must then be synchronised to the successful exact-head commit/run.
+The new Schedule module and core integration passed the exact-head full workflow, including executable model inventory, at `78941de9b3067cd609891f77740602bec4adf654` in run [52541958671](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52541958671). The B2 AR-091 semantic row and active-module alignment audit have been synchronised to that result.
 
 Even after this bounded increment is accepted, the full AR-091 row and all nested s 20/Schedule source units remain subject to element-by-element B2 review, per-unit proof/test coverage, bidirectional traceability and independent legal review. This note closes none of those aggregate gates.
