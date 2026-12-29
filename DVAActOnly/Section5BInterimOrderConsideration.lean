@@ -24,6 +24,8 @@ structure DVASection5BInterimOrderConsiderationFacts where
   complainantIdentity : Nat
   respondentIdentity : Nat
   proceedingsApplicationIdentity : Nat
+  affidavitIdentity : Nat
+  receivedAffidavitIdentity : Nat
   affidavitProviderIdentity : Nat
   affidavitReceivedByCourt : Prop
   affidavitContainsSection5B1bInformation : Prop
@@ -52,6 +54,7 @@ def DVASection5BInterimOrderConsiderationCompliant
   f.informationFacts.originatingSection4ApplicationIdentity = f.applicationIdentity ∧
   f.informationFacts.section5_1ApplicationIdentity = f.applicationIdentity ∧
   f.affidavitReceivedByCourt ∧
+  f.affidavitIdentity = f.receivedAffidavitIdentity ∧
   f.affidavitContainsSection5B1bInformation ∧
   f.affidavitProviderIdentity = f.providerFacts.providerIdentity ∧
   f.courtReceivingAffidavitIdentity = f.courtFacts.courtIdentity ∧
@@ -115,6 +118,7 @@ private def s5b5FixtureFor
     (consideredIssuingInterimOrderUnderSection5_2 : Prop)
     (affidavitReceivedByCourt : Prop)
     (affidavitContainsSection5B1bInformation : Prop)
+    (receivedAffidavitIdentity : Nat)
     (consideredRespondentIdentity : Nat)
     (section5_1ApplicationIdentity : Nat) :
     DVASection5BInterimOrderConsiderationFacts :=
@@ -125,6 +129,8 @@ private def s5b5FixtureFor
     complainantIdentity := 400
     respondentIdentity := 300
     proceedingsApplicationIdentity := 600
+    affidavitIdentity := 550
+    receivedAffidavitIdentity := receivedAffidavitIdentity
     affidavitProviderIdentity := 200
     affidavitReceivedByCourt := affidavitReceivedByCourt
     affidavitContainsSection5B1bInformation := affidavitContainsSection5B1bInformation
@@ -140,7 +146,7 @@ private def s5b5FixtureFor
     courtConsideringIdentity := 100 }
 
 private def s5b5Fixture : DVASection5BInterimOrderConsiderationFacts :=
-  s5b5FixtureFor True 800 True True True 300 600
+  s5b5FixtureFor True 800 True True True 550 300 600
 
 private theorem s5b5Fixture_simplification :
     DVASection5BInterimOrderConsiderationCompliant s5b5Fixture := by
@@ -159,7 +165,7 @@ example : DVASection5BInterimOrderConsiderationCompliant s5b5Fixture :=
 
 /-- The permissive power does not compel the court to consider issuance. -/
 example : DVASection5BInterimOrderConsiderationCompliant
-    (s5b5FixtureFor False 0 False True True 300 600) := by
+    (s5b5FixtureFor False 0 False True True 550 300 600) := by
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5FixtureFor,s5b5InformationFixtureFor,
     s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
@@ -171,7 +177,7 @@ example : DVASection5BInterimOrderConsiderationCompliant
 
 /-- Consideration outside the adjourned date is rejected. -/
 example : ¬ DVASection5BInterimOrderConsiderationCompliant
-    (s5b5FixtureFor True 801 True True True 300 600) := by
+    (s5b5FixtureFor True 801 True True True 550 300 600) := by
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5FixtureFor,s5b5InformationFixtureFor,
     s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
@@ -183,7 +189,7 @@ example : ¬ DVASection5BInterimOrderConsiderationCompliant
 
 /-- No affidavit receipt, no s 5B(5)(a) gateway. -/
 example : ¬ DVASection5BInterimOrderConsiderationCompliant
-    (s5b5FixtureFor True 800 True False True 300 600) := by
+    (s5b5FixtureFor True 800 True False True 550 300 600) := by
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5FixtureFor,s5b5InformationFixtureFor,
     s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
@@ -195,7 +201,7 @@ example : ¬ DVASection5BInterimOrderConsiderationCompliant
 
 /-- An affidavit lacking s 5B(1)(b) information cannot open the gateway. -/
 example : ¬ DVASection5BInterimOrderConsiderationCompliant
-    (s5b5FixtureFor True 800 True True False 300 600) := by
+    (s5b5FixtureFor True 800 True True False 550 300 600) := by
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5FixtureFor,s5b5InformationFixtureFor,
     s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
@@ -207,7 +213,7 @@ example : ¬ DVASection5BInterimOrderConsiderationCompliant
 
 /-- The affidavit cannot support consideration against a different respondent. -/
 example : ¬ DVASection5BInterimOrderConsiderationCompliant
-    (s5b5FixtureFor True 800 True True True 999 600) := by
+    (s5b5FixtureFor True 800 True True True 550 999 600) := by
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5FixtureFor,s5b5InformationFixtureFor,
     s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
@@ -219,7 +225,19 @@ example : ¬ DVASection5BInterimOrderConsiderationCompliant
 
 /-- A different s 5(1) application cannot be substituted into the adjourned proceedings. -/
 example : ¬ DVASection5BInterimOrderConsiderationCompliant
-    (s5b5FixtureFor True 800 True True True 300 999) := by
+    (s5b5FixtureFor True 800 True True True 550 300 999) := by
+  simp [DVASection5BInterimOrderConsiderationCompliant,
+    s5b5FixtureFor,s5b5InformationFixtureFor,
+    s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies]
+
+/-- An affidavit receipt event cannot be substituted with a different affidavit identity. -/
+example : ¬ DVASection5BInterimOrderConsiderationCompliant
+    (s5b5FixtureFor True 800 True True True 551 300 600) := by
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5FixtureFor,s5b5InformationFixtureFor,
     s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
