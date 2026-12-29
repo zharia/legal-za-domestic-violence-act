@@ -79,4 +79,4 @@ The same comparison found wording differences in “educator”, “electronic c
 
 **New statutory text:** s 1(2)(a)–(c) was added by the whole-section substitution. It is not included in the 52-definition count and must be tracked as operative text, including its Protection from Harassment Act interface and respondent/third-party attribution rule.
 
-A new unresolved issue U-053 records the consolidation discrepancy and the need for official clarification/erratum evidence. A1/A2/A5 remain open.
+U-053 is closed for DVA formalisation: Act 14 of 2021 s 2 controls as the permitted enacted source; the Justice consolidation discrepancy is a secondary-publication variance and does not create an unresolved DVA proposition. A1's other source coverage and A5 definition-use gates remain separately open.
