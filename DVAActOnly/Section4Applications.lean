@@ -168,6 +168,10 @@ structure DVASection4OutsideHoursConsiderationFacts where
   courtFacts : DVASection1CourtFacts
   courtIdentity : Nat
   applicationCourtIdentity : Nat
+  applicationIdentity : Nat
+  considerationApplicationIdentity : Nat
+  assessmentCourtIdentity : Nat
+  assessmentComplainantIdentity : Nat
   informationInApplicationSupportsReasonableBeliefOfHarm : Prop
   courtSatisfiedReasonableBeliefOfHarm : Prop
   complainantSufferingOrMaySufferHarm : Prop
@@ -181,6 +185,10 @@ def DVASection4OutsideHoursConsiderationAvailable
   DVASection1CourtQualifies f.courtFacts ∧
   f.courtFacts.courtIdentity = f.courtIdentity ∧
   f.applicationCourtIdentity = f.courtIdentity ∧
+  f.applicationIdentity = f.considerationApplicationIdentity ∧
+  f.assessmentCourtIdentity = f.courtIdentity ∧
+  f.assessmentComplainantIdentity =
+    DVASection1ComplainantPersonIdentity f.applicationFacts.complainantEvidence ∧
   f.informationInApplicationSupportsReasonableBeliefOfHarm ∧
   f.courtSatisfiedReasonableBeliefOfHarm ∧
   f.complainantSufferingOrMaySufferHarm ∧
@@ -196,7 +204,7 @@ theorem dva_s4_5_outside_hours_power_requires_qualified_court_and_same_applicati
       f.applicationCourtIdentity = f.courtIdentity :=
   by
     rcases h with ⟨_,hCourt,hCourtIdentity,hApplicationCourtIdentity,
-      _,_,_,_,_⟩
+      hSameApplication,hAssessmentCourt,_,_,_,_,_,_⟩
     exact ⟨hCourt,hCourtIdentity,hApplicationCourtIdentity⟩
 
 theorem dva_s4_5_requires_application_information_and_immediate_harm_basis
@@ -207,9 +215,20 @@ theorem dva_s4_5_requires_application_information_and_immediate_harm_basis
       f.complainantSufferingOrMaySufferHarm ∧
       f.harmIfApplicationNotDealtWithImmediately :=
   by
-    rcases h with ⟨_,_,_,_,hInformation,hCourtSatisfied,
+    rcases h with ⟨_,_,_,_,_,_,_,hInformation,hCourtSatisfied,
       hComplainantHarm,hImmediateHarm,_⟩
     exact ⟨hInformation,hCourtSatisfied,hComplainantHarm,hImmediateHarm⟩
+
+
+theorem dva_s4_5_consideration_binds_same_application_court_and_complainant
+    (f : DVASection4OutsideHoursConsiderationFacts)
+    (h : DVASection4OutsideHoursConsiderationAvailable f) :
+    f.applicationIdentity = f.considerationApplicationIdentity ∧
+    f.assessmentCourtIdentity = f.courtIdentity ∧
+    f.assessmentComplainantIdentity =
+      DVASection1ComplainantPersonIdentity f.applicationFacts.complainantEvidence := by
+  rcases h with ⟨_,_,_,_,hApplication,hCourt,hComplainant,_,_,_,_,_⟩
+  exact ⟨hApplication,hCourt,hComplainant⟩
 
 /-!
 # DVA section 4(6): supporting affidavits
@@ -1760,6 +1779,104 @@ example : DVASection4DirectApplicationJurisdictionIdentityLinked
     section4LodgementLinkBase,section4JurisdictionFacts,
     section4ChildInCareEvidence,section4PrimaryComplainant,
     section4ComplainantRelationship,section4ComplainantDV]
+
+
+private def section4OutsideHoursConsiderationFixture :
+    DVASection4OutsideHoursConsiderationFacts :=
+  { applicationFacts := {
+      applicantIdentity := 90
+      complainantEvidence := section4ChildInCareEvidence
+      applicationMade := True
+      applicationMadeExParte := True
+      prescribedFormAndMannerRequirementSatisfied := True }
+    courtFacts := section4JurisdictionFacts.courtFacts
+    courtIdentity := 70
+    applicationCourtIdentity := 70
+    applicationIdentity := 100
+    considerationApplicationIdentity := 100
+    assessmentCourtIdentity := 70
+    assessmentComplainantIdentity := 90
+    informationInApplicationSupportsReasonableBeliefOfHarm := True
+    courtSatisfiedReasonableBeliefOfHarm := True
+    complainantSufferingOrMaySufferHarm := True
+    harmIfApplicationNotDealtWithImmediately := True
+    considerationOutsideOrdinaryCourtHours := True
+    considerationOnNonOrdinaryCourtDay := False }
+
+example : DVASection4OutsideHoursConsiderationAvailable
+    section4OutsideHoursConsiderationFixture := by
+  simp [DVASection4OutsideHoursConsiderationAvailable,
+    DVASection4DirectApplicationPermitted,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4OutsideHoursConsiderationFixture,section4ChildInCareEvidence,
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
+
+example : ¬ DVASection4OutsideHoursConsiderationAvailable
+    { section4OutsideHoursConsiderationFixture with
+      considerationApplicationIdentity := 999 } := by
+  simp [DVASection4OutsideHoursConsiderationAvailable,
+    DVASection4DirectApplicationPermitted,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4OutsideHoursConsiderationFixture,section4ChildInCareEvidence,
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
+
+example : ¬ DVASection4OutsideHoursConsiderationAvailable
+    { section4OutsideHoursConsiderationFixture with
+      assessmentCourtIdentity := 71 } := by
+  simp [DVASection4OutsideHoursConsiderationAvailable,
+    DVASection4DirectApplicationPermitted,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4OutsideHoursConsiderationFixture,section4ChildInCareEvidence,
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
+
+example : ¬ DVASection4OutsideHoursConsiderationAvailable
+    { section4OutsideHoursConsiderationFixture with
+      assessmentComplainantIdentity := 10 } := by
+  simp [DVASection4OutsideHoursConsiderationAvailable,
+    DVASection4DirectApplicationPermitted,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1Child,DVASection1ComplainantPersonIdentity,
+    section4OutsideHoursConsiderationFixture,section4ChildInCareEvidence,
+    section4PrimaryComplainant,section4ComplainantRelationship,
+    section4ComplainantDV]
 
 
 end DomesticViolenceAct
