@@ -1,6 +1,6 @@
 # B1 source-register reconciliation crosswalk — 29 December 2026
 
-**Status:** structural reconciliation complete; 713/720 mappings have bounded primary-source path acceptance; remaining 7 mappings are candidates; **not Stage 1 legal/source acceptance**.  
+**Status:** structural reconciliation complete; 720/720 mappings have bounded primary-source path acceptance and unique proposed canonical statutory IDs; zero candidate mappings remain; **not Stage 1 semantic/proof acceptance**.  
 **Branch:** `main` only.  
 **Inputs:** the 720-row locator ledger, 693-row nested register and separate 27-row Preamble/Schedule register, all read from `main`.
 
