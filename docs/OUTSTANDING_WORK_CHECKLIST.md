@@ -1,7 +1,7 @@
 > **CONTROLLING WHOLE-ACT PLAN — 29 DECEMBER 2026**  
 > The consolidated report, complete section-by-section status, binding execution contract, ordered 11-stage completion plan and acceptance criteria are maintained in [WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md). That document is mandatory navigation for this checklist; it does not replace the itemised status register below.  
 >  
-> **Last exact-head CI-verified code baseline:** active s 3 module commit `8edc4e7d6e6abba6d9ef6a71fee5dcf379f06ffc`; exact-head full CI [52487354538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52487354538) passed, including active core import and executable model inventory. Later commits are documentation-only. Continue the ordered plan at stage 1 (whole-Act nested-unit audit), then stages 2–11 without deviation.  
+> **Last exact-head CI-verified code baseline:** active closing-provisions commit `9f435adbd915e12d35c129a820ccbc71760aeac0`; exact-head full CI [52488202835](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52488202835) passed, including full Lean build and executable model inventory. Later commits are documentation-only. Continue the ordered plan at stage 1 (whole-Act nested-unit audit), then stages 2–11 without deviation.  
 >  
 > **Execution lock:** `main` only; no branches/PRs; only Act 116 and amendment provisions that amend Act 116; no excluded instruments as substantive sources or commencement proof; no task substitution. Module existence or green CI alone never closes a provision.  
 >  
