@@ -44,3 +44,8 @@ Implementation commit: `571673c4ccc5fe50a9ed4d99b69483aff3da5a85`. Exact-head fu
 ## Acceptance of lodgement and capture/submission composites
 
 Exact-head full CI [52430415731](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430415731) passed at code head `9224f32942f6d909c8437867589558ce32a0e764`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The s 4(3) → s 4(1)(b) → s 4(7)(a)–(b) model path is **accepted at this code head**. A subsequent refinement to bind the s 4(7)(b) submission affidavit inventory to the captured affidavit inventory is separately pending verification at `7f0d9cf04220413c68688e93ed6625182771618f`.
+
+
+## Affidavit inventory equality — accepted
+
+Added an explicit equality between the s 4(7)(b) submission's supporting-affidavit inventory and the supporting affidavits attached to the same representative application in the s 4(7)(a) capture lifecycle. The clerk's existing duty still requires every listed supporting affidavit to be submitted. A negative regression rejects omission of an affidavit from the submission list. Exact-head full CI [52430573080](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52430573080) passed at code head `7f0d9cf04220413c68688e93ed6625182771618f`: whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
