@@ -68,6 +68,12 @@ private theorem s7GAContextQualifies (order respondent : Nat)
     DVASection1PhysicalAbuseQualifies,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
+private theorem s7GAContextProjectionIdentities (order respondent : Nat)
+    (source : DVASection7ProtectionOrderSource := .section6) :
+    (s7GAContext order respondent source).protectionOrderIdentity = order ∧
+      (s7GAContext order respondent source).respondentIdentity = respondent := by
+  rfl
+
 inductive DVASection7GAProhibitedCommunication
   | discloseElectronicCommunication
       (facts : DVASection1ElectronicCommunicationFacts)
@@ -153,7 +159,7 @@ example : DVASection7GAProtectionOrderTermQualifies
                   overElectronicCommunicationNetwork := True
                   isBroadcastingServiceUnderReferencedDefinition := False }
               route := .sentToPerson 20 .intendedRecipient } } } := by
-  simp [DVASection7GAProtectionOrderTermQualifies, s7GAContextQualifies, s7GAContext,
+  simp [DVASection7GAProtectionOrderTermQualifies, s7GAContextQualifies, s7GAContextProjectionIdentities,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
