@@ -78,11 +78,13 @@ theorem dva_s7_1_d_specified_part_uses_DVA_residence_without_c_best_interests
     f.residenceFacts.residenceIdentity =
       f.prohibitionFacts.sharedResidenceIdentity ∧
     f.relationFacts.sharedByComplainantAndRespondent ∧
+    f.prohibitionFacts.specifiedPartParentResidenceIdentity =
+      f.residenceFacts.residenceIdentity ∧
     f.prohibitionFacts.specifiedPartBelongsToSharedResidence := by
   rcases h.2 hImposed with
     ⟨hResidence,hResidenceIdentity,_,_,_,hShared,_⟩
   have hPart := h.1 hImposed
-  exact ⟨hResidence,hResidenceIdentity,hShared,hPart.2.2⟩
+  exact ⟨hResidence,hResidenceIdentity,hShared,hPart.2.2.1,hPart.2.2.2⟩
 
 structure DVASection7_1_EResidenceDefinitionLinkFacts where
   prohibitionFacts : DVASection7_1EComplainantResidenceProhibitionFacts
@@ -193,6 +195,7 @@ private def s7SpecifiedPartResidenceLink : DVASection7_1_DResidenceDefinitionLin
       sharedResidenceIdentity := 40
       sharedByComplainantAndRespondent := True
       specifiedPartIdentity := 41
+      specifiedPartParentResidenceIdentity := 40
       specifiedPartBelongsToSharedResidence := True
       prohibitionImposed := True }
     residenceFacts := s7ResidenceEvidence
