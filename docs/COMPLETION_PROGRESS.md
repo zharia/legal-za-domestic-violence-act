@@ -12157,3 +12157,8 @@ The nested AR-068 review identified a substantive cross-version gap: the section
 ## Section 7(1)(d) verification repair — 30 December 2026
 
 Exact-head CI [52683511953](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52683511953) exposed a downstream consumer defect after the new parent-residence identity was added: `DVAActOnly/Section7ResidenceDefinitionLink.lean` still projected the old tuple shape and its positive fixture lacked the new identity field. The consumer theorem now exposes the parent-residence identity against the DVA-defined residence identity, and the fixture binds it to the same residence. Corrective head `97c1beeaddecacd4da3b369b9525ad6e0d7231e5`; exact-head CI pending. The original failed run remains recorded as a failed intermediate, not accepted.
+
+
+## Section 7(1)(g) current-Act identity correction — 30 December 2026
+
+The same referent audit found that the specified-part branch of s 7(1)(g) also carried a free-standing “belongs to shared residence” proposition without binding the part to the order's exact shared residence. The model now requires `specifiedPartParentResidenceIdentity = some sharedResidenceIdentity` for the specified-part route and requires both part identity fields to be absent for the whole-residence route. A projection theorem and positive/mismatched-parent negative regressions were added. Source: `source/dva-section7-1g-shared-residence-identity-2026-12-30.md`. Code head `f46841bc147428b66f8d198a29982ab6a6dd43fe`; exact-head CI pending.
