@@ -1,3 +1,5 @@
+> **Binding source-boundary correction — 30 December 2026:** The enacted amendment operations establish text versions; commencement dates dependent on non-amending instruments are excluded and remain unresolved. This record must not use proclamation-derived dates as commencement proof.
+
 > **OUT OF SCOPE — HISTORICAL ONLY (29 December 2026):** This document contains delegated-instrument, prescribed-form, directive, National Instruction, proclamation or external operational-source material excluded by `docs/DVA_SCOPE_MANDATE.md`. It is retained solely for historical provenance. It is not a source of DVA law, a DVA formalisation deliverable, an active-core dependency or a completion blocker. Do not use its external content or proclamation-derived dates to ground active DVA predicates. The controlling permitted-text version record is `source/dva-provision-version-interval-register.md`.
 
 # Section 6A commencement — official-source audit
@@ -8,7 +10,7 @@
 ## Controlling primary instruments
 
 1. Domestic Violence Amendment Act 14 of 2021, s 12, inserts s 6A into Act 116 of 1998. The Act was assented to on 25 January 2022 and published in GG 45824 on 28 January 2022. The insertion does not itself bring s 6A into operation.
-2. Proclamation Notice 117 of 2023, GG 48419, 14 April 2023, fixes 14 April 2023 as commencement of Act 14 of 2021 **with the exception of section 6A**. It is an express exclusion, not an implied commencement.
+2. Act 14/2021 s 28(1) makes commencement proclamation-dependent. The excluded proclamation is not used to infer commencement or non-commencement of s 6A; the permitted Act text leaves its effective interval unresolved.
 3. The Minister of Justice and Constitutional Development's National Assembly replies of 3 December 2025 expressly describe the Domestic Violence Amendment Act as still excepting s 6A, which concerns appointment of an administrator and the repository. This is later executive confirmation of the excluded status, although it is not itself the commencement instrument.
 
 Official sources:
@@ -31,7 +33,7 @@ A 30 May 2023 Deputy Minister's budget speech stated that the repository was to 
 ## Legal and modelling consequence
 
 - The repository duties in s 6A(1), administrator appointment/designation in s 6A(2), and directives under s 6A(3) are not treated as operative until an express commencement proclamation is produced.
-- The model does not infer commencement from the 14 April 2023 general commencement date.
+- The model does not infer commencement or non-commencement from any excluded proclamation.
 - The model requires a specific proclamation evidence object containing notice number, Gazette number, publication date, express commencement date and official Gazette source before the status changes.
 - Once such evidence is found, the model's evidence-derived status function changes from awaiting proclamation to commenced. The current-state constant remains an evidence snapshot as at this audit date.
 - The commencement status must be re-audited whenever a new Gazette or official commencement notice is published.
@@ -49,14 +51,14 @@ The source audit and evidence gate do not certify the technical or privacy compl
 
 ## Further Gazette-index currency check — 19 December 2026
 
-The Department of Justice and Constitutional Development's live Government Gazette notices index identifies its 2026 listing as current **as at 7 December 2026**. The visible 2026 entries extend through 4 December 2026 (GG 55824); the listed entries contain no Domestic Violence Amendment Act s 6A commencement proclamation. This is a further official-index check after the 2025 Ministerial reply. It is still a bounded negative result: the index is not a certified statement that no proclamation exists, and the Gazette remains the controlling instrument. The only located commencement instrument remains Proclamation R.117 of 2023, which expressly excepts s 6A.
+The Department of Justice and Constitutional Development's live Government Gazette notices index identifies its 2026 listing as current **as at 7 December 2026**. External notice-index and Ministerial-reply observations are outside the permitted source corpus and cannot establish whether s 6A has commenced. They are retained only as historical discovery notes, not as evidence for a current commenced/uncommenced classification.
 
 Source: https://www.justice.gov.za/legislation/notices/notice_list.html (archive heading: “2026 [As on 07 Dec 2026]”; visible latest entry dated 4 December 2026). The model remains `awaitingPresidentialProclamation`; no commencement date is inferred.
 
 
 ## Commencement evidence and official-index refresh — 24 December 2026
 
-The official Justice Government Gazette notices index was opened again on 24 December 2026. Its 2026 archive is labelled “As on 07 Dec 2026”; displayed entries extend through 4 December 2026 (GG 55824). The displayed index entries contain no Domestic Violence Amendment Act section 6A commencement proclamation. The South African Government's current DVA Act page continues to list the five identified amending Acts, and the Justice consolidation continues to identify its update boundary as GG 48419 dated 14 April 2023. Proclamation R.117/2023 remains the located controlling instrument and expressly excludes section 6A.
+The official Justice Government Gazette notices index was opened again on 24 December 2026. Its 2026 archive is labelled “As on 07 Dec 2026”; displayed entries extend through 4 December 2026 (GG 55824). External index, landing-page and consolidation observations are not used to establish s 6A's commencement status. Under the permitted Act text, the effective interval remains unresolved.
 
 This is a bounded official-index check, not universal absence proof. No commencement date is inferred. Sources: https://www.justice.gov.za/legislation/notices/notice_list.html ; https://www.gov.za/documents/domestic-violence-act ; https://www.justice.gov.za/legislation/acts/1998-116.pdf ; https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf .
 
