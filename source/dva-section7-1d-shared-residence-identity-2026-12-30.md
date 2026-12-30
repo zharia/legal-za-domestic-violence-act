@@ -1,0 +1,26 @@
+# Section 7(1)(d) — specified-part/shared-residence identity binding
+
+**Date:** 30 December 2026  
+**Checklist:** AR-050; current-Act nested unit `DVA:s-7:L1482:d`  
+**Source:** Act 116 of 1998, s 7(1)(d), as substituted by Act 14 of 2021 s 13(a). See `source/section-7-exact-gazette-collation.md`, subsection 2.1.  
+**Status:** code increment committed; exact-head CI pending.
+
+## Statutory proposition
+
+Section 7(1)(d) permits a protection-order term prohibiting entry into a specified part of **such a shared residence**. The demonstrative phrase links paragraph (d) to the shared residence described in paragraph (c), namely a residence shared by the complainant and respondent. It is not enough to assert independently that some specified part belongs to some shared residence; the specified part must belong to the very shared residence identified for the order.
+
+## Model correction
+
+In `DVAActOnly/Section7ProhibitionRoutes.lean`, `DVASection7_1DSpecifiedPartProhibitionFacts` already carried `sharedResidenceIdentity`, but the compliance predicate did not consume that identity. The predicate previously relied on a free-standing `specifiedPartBelongsToSharedResidence` proposition, which could be true of a different residence.
+
+The model now carries `specifiedPartParentResidenceIdentity` and requires it to equal `sharedResidenceIdentity`, in addition to requiring that the residence is shared by the complainant and respondent and that the specified part belongs to it. The projection theorem exposes the same-residence equality.
+
+## Regression coverage
+
+- Existing positive case: specified part belongs to the identified shared residence (identity 20).
+- Existing negative case: the specified part does not belong to the shared residence.
+- New negative case: the part is asserted to belong to a different shared residence (parent identity 22 rather than the order's shared residence identity 20).
+
+This is a bounded correction to the same-residence referent in s 7(1)(d). It does not import the paragraph (c) best-interests proviso into paragraph (d), and it does not close the remaining AR-050 route-by-route semantic/source/traceability review.
+
+**Code head:** `96c86fa5f7f7ef16034fd86f17f337bb35b0b6a8`. Exact-head full CI is pending.
