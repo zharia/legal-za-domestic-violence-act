@@ -176,6 +176,22 @@ def DVASection7_2AdditionalConditionPermitted
       DVASection7_2ConditionEvidenceQualifies f.conditionEvidence
         f.protectionOrderIdentity f.complainantIdentity f.respondentIdentity)
 
+theorem dva_s7_2_imposed_additional_condition_requires_base_context
+    (f : DVASection7_2AdditionalConditionFacts)
+    (h : DVASection7_2AdditionalConditionPermitted f)
+    (hImposed : f.courtImposesAdditionalCondition) :
+    DVASection7_1ProhibitionContextQualifies f.baseProhibitionContext :=
+  (h hImposed).1
+
+theorem dva_s7_2_imposed_additional_condition_requires_condition_evidence
+    (f : DVASection7_2AdditionalConditionFacts)
+    (h : DVASection7_2AdditionalConditionPermitted f)
+    (hImposed : f.courtImposesAdditionalCondition) :
+    DVASection7_2ConditionEvidenceQualifies f.conditionEvidence
+      f.protectionOrderIdentity f.complainantIdentity f.respondentIdentity := by
+  rcases h hImposed with ⟨_,_,_,_,_,_,_,_,_,_,hEvidence⟩
+  exact hEvidence
+
 theorem dva_s7_2_imposed_additional_condition_requires_reasonable_necessity
     (f : DVASection7_2AdditionalConditionFacts)
     (h : DVASection7_2AdditionalConditionPermitted f)
