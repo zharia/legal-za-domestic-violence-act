@@ -1711,6 +1711,7 @@ example :
         jurisdictionFacts :=
           { section4RepresentativeLodgementFixture.jurisdictionFacts with
             textVersion := .originalAct116
+            courtTextVersion := .act31Of2008Schedule1Item1
             connectingBasisMatchesCourtArea := fun basis =>
               basis = .complainantStudy }
         jurisdictionConnectingBasis := .complainantStudy } := by
