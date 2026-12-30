@@ -478,7 +478,7 @@ private def s7_4aRecordAddressProtection :
             role := .complainant
             relatedPersonEvidence := none }
         detailsIncluded := []
-        natureOfOrderTermsNecessitatesInclusion := False }
+        detailsNecessitatedByOrderTerms := [] }
     safetyDirectionFacts :=
       { protectionOrderIdentity := 10
         complainantIdentity := 1
