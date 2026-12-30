@@ -30,4 +30,4 @@ Positive examples cover both communication alternatives. Negative examples rejec
 
 No external communications legislation, provider instrument, regulation, prescribed form or harassment-only communication test is imported. This formalises the identity and typed-definition joins in the order term; it does not decide the factual merits of issuing the protection order or prove an actual future breach.
 
-**Verification:** the pre-context module had passed earlier CI, but the current context refinement is not yet accepted. Exact-head CI is pending; see the progress ledger. The earlier run does not verify the new context model.
+**Verification:** exact-head full CI [52686106639](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52686106639) passed all gates at code head `c0754c9ed0c03df5f7b2488411167d8654a4a5a5`, including executable model inventory. The section 5 and section 6 protection-order alternatives are both covered by positive examples. The term now requires the qualifying section 7 preamble context and matching order/respondent identities.
