@@ -1,3 +1,5 @@
+> **Binding source-boundary correction — 30 December 2026:** The amendment operation is established by the enacted Act text. Proclamation-dependent effective intervals remain unresolved because commencement proclamations are excluded by the project mandate. Do not use proclamation-derived dates as commencement proof.
+
 # Section 5B(10)(b) — Gazette transcription correction
 
 **Review date:** 20 December 2026  
@@ -21,7 +23,7 @@ https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Classification: transcription/OCR line-wrap defect in the secondary comparison text.
 - Legal effect: none; the correction restores the enacted phrase and does not alter the rule.
 - Model effect: no Lean or ontology change is warranted.
-- Temporal boundary: s 5B was inserted by Act 14 of 2021 and commenced on 14 April 2023 under Proclamation R.117/2023.
+- Temporal boundary: s 5B was inserted by Act 14 of 2021; its effective interval remains unresolved under s 28(1), because the commencement proclamation is excluded.
 - Scope: this closes one pinpoint textual defect only. It does not certify the complete s 5B transcription, all retained Act text, or A1/A2.
 
 ## Verification limits
