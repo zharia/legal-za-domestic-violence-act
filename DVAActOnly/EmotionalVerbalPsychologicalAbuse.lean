@@ -11,6 +11,124 @@ psychological harm. The statutory examples are inclusive, not exhaustive:
 they may evidence the conduct, but no listed example is a mandatory gateway.
 -/
 
+/-- Historical s 1(1) wording before the whole-section substitution
+made by Act 14 of 2021 s 2. The original definition requires a pattern
+of degrading or humiliating conduct towards the complainant. It does not
+contain the later express mental/psychological-harm gateway. -/
+inductive DVASection1OriginalEmotionalAbuseConductKind
+  | degrading
+  | humiliating
+  deriving DecidableEq, Repr
+
+inductive DVASection1OriginalEmotionalAbuseIllustration
+  | repeatedInsultsRidiculeOrNameCalling (subject : Nat) (repeated : Prop)
+  | repeatedThreatsToCauseEmotionalPain (subject : Nat) (repeated : Prop)
+  | repeatedObsessivePossessivenessOrJealousy
+      (subject : Nat) (repeated : Prop)
+      (constitutesSeriousInvasionOfPrivacyLibertyIntegrityOrSecurity : Prop)
+
+def DVASection1OriginalEmotionalAbuseIllustrationQualifies
+    (complainant : Nat)
+    (illustration : DVASection1OriginalEmotionalAbuseIllustration) : Prop :=
+  match illustration with
+  | .repeatedInsultsRidiculeOrNameCalling subject repeated =>
+      subject = complainant ∧ repeated
+  | .repeatedThreatsToCauseEmotionalPain subject repeated =>
+      subject = complainant ∧ repeated
+  | .repeatedObsessivePossessivenessOrJealousy subject repeated seriousInvasion =>
+      subject = complainant ∧ repeated ∧ seriousInvasion
+
+structure DVASection1OriginalEmotionalAbuseFacts where
+  complainantIdentity : Nat
+  conductKind : DVASection1OriginalEmotionalAbuseConductKind
+  patternOfConduct : Prop
+  conductTowardsComplainant : Prop
+  illustrativeEvidence : Option DVASection1OriginalEmotionalAbuseIllustration := none
+
+def DVASection1OriginalEmotionalAbuseQualifies
+    (f : DVASection1OriginalEmotionalAbuseFacts) : Prop :=
+  f.patternOfConduct ∧ f.conductTowardsComplainant
+
+def DVASection1OriginalEmotionalAbuseIllustrationConsistent
+    (f : DVASection1OriginalEmotionalAbuseFacts) : Prop :=
+  match f.illustrativeEvidence with
+  | none => True
+  | some illustration =>
+      DVASection1OriginalEmotionalAbuseIllustrationQualifies
+        f.complainantIdentity illustration
+
+theorem dva_s1_original_emotional_abuse_requires_pattern_and_direction
+    (f : DVASection1OriginalEmotionalAbuseFacts)
+    (h : DVASection1OriginalEmotionalAbuseQualifies f) :
+    f.patternOfConduct ∧ f.conductTowardsComplainant :=
+  h
+
+theorem dva_s1_original_emotional_abuse_does_not_require_later_harm_gateway
+    (f : DVASection1OriginalEmotionalAbuseFacts)
+    (h : DVASection1OriginalEmotionalAbuseQualifies f) :
+    DVASection1OriginalEmotionalAbuseQualifies
+      { f with illustrativeEvidence := none } := by
+  simp [DVASection1OriginalEmotionalAbuseQualifies,h]
+
+example : DVASection1OriginalEmotionalAbuseQualifies
+    { complainantIdentity := 1
+      conductKind := .degrading
+      patternOfConduct := True
+      conductTowardsComplainant := True
+      illustrativeEvidence := none } := by
+  simp [DVASection1OriginalEmotionalAbuseQualifies]
+
+example : ¬ DVASection1OriginalEmotionalAbuseQualifies
+    { complainantIdentity := 1
+      conductKind := .degrading
+      patternOfConduct := False
+      conductTowardsComplainant := True
+      illustrativeEvidence := none } := by
+  simp [DVASection1OriginalEmotionalAbuseQualifies]
+
+example : ¬ DVASection1OriginalEmotionalAbuseQualifies
+    { complainantIdentity := 1
+      conductKind := .humiliating
+      patternOfConduct := True
+      conductTowardsComplainant := False
+      illustrativeEvidence := none } := by
+  simp [DVASection1OriginalEmotionalAbuseQualifies]
+
+example : DVASection1OriginalEmotionalAbuseIllustrationQualifies 1
+    (.repeatedInsultsRidiculeOrNameCalling 1 True) := by
+  unfold DVASection1OriginalEmotionalAbuseIllustrationQualifies
+  decide
+
+example : ¬ DVASection1OriginalEmotionalAbuseIllustrationQualifies 1
+    (.repeatedInsultsRidiculeOrNameCalling 1 False) := by
+  unfold DVASection1OriginalEmotionalAbuseIllustrationQualifies
+  decide
+
+example : DVASection1OriginalEmotionalAbuseIllustrationQualifies 1
+    (.repeatedThreatsToCauseEmotionalPain 1 True) := by
+  unfold DVASection1OriginalEmotionalAbuseIllustrationQualifies
+  decide
+
+example : ¬ DVASection1OriginalEmotionalAbuseIllustrationQualifies 1
+    (.repeatedThreatsToCauseEmotionalPain 1 False) := by
+  unfold DVASection1OriginalEmotionalAbuseIllustrationQualifies
+  decide
+
+example : DVASection1OriginalEmotionalAbuseIllustrationQualifies 1
+    (.repeatedObsessivePossessivenessOrJealousy 1 True True) := by
+  unfold DVASection1OriginalEmotionalAbuseIllustrationQualifies
+  decide
+
+example : ¬ DVASection1OriginalEmotionalAbuseIllustrationQualifies 1
+    (.repeatedObsessivePossessivenessOrJealousy 1 True False) := by
+  unfold DVASection1OriginalEmotionalAbuseIllustrationQualifies
+  decide
+
+example : ¬ DVASection1OriginalEmotionalAbuseIllustrationQualifies 1
+    (.repeatedObsessivePossessivenessOrJealousy 2 True True) := by
+  unfold DVASection1OriginalEmotionalAbuseIllustrationQualifies
+  decide
+
 inductive DVASection1EmotionalAbuseConductKind
   | degrading
   | manipulating
