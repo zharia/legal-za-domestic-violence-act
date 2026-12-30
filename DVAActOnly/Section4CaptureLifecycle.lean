@@ -301,6 +301,7 @@ private def s4CaptureLodgementLink :
       submissionConsistentWithAnyCourtDirection := True }
     jurisdictionFacts := {
       textVersion := .substitutedByAct14Of2021
+      courtTextVersion := .act14Of2021Section2
       courtFacts := {
         courtIdentity := 70
         anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
@@ -380,6 +381,7 @@ private def s4CaptureRepresentativeLodgementLink :
       submissionConsistentWithAnyCourtDirection := True }
     jurisdictionFacts := {
       textVersion := .substitutedByAct14Of2021
+      courtTextVersion := .act14Of2021Section2
       courtFacts := {
         courtIdentity := 70
         anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
