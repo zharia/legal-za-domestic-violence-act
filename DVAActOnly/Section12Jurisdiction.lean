@@ -105,6 +105,20 @@ def dvaSection12OriginalJurisdictionBases :
 theorem dva_s12_has_eight_original_jurisdiction_bases :
     dvaSection12OriginalJurisdictionBases.length = 8 := by decide
 
+theorem dva_s12_original_basis_list_has_no_duplicates :
+    dvaSection12OriginalJurisdictionBases.Nodup := by
+  decide
+
+/-- The original catalogue is extensionally exact: every original s 12(1)
+connection is represented and no substituted-only connection is admitted. -/
+theorem dva_s12_original_basis_list_exact :
+    ∀ basis,
+      basis ∈ dvaSection12OriginalJurisdictionBases ↔
+        DVASection12BasisAllowed .originalAct116 basis := by
+  intro basis
+  cases basis <;> simp [dvaSection12OriginalJurisdictionBases,
+    DVASection12BasisAllowed]
+
 def dvaSection12OriginalOnlyJurisdictionBases :
     List DVASection12JurisdictionBasis :=
   [.respondentResidence]
