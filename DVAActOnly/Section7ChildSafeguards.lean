@@ -1,5 +1,6 @@
 import DVAActOnly.Definitions
 import DVAActOnly.Relationships
+import DVAActOnly.Court
 
 namespace DomesticViolenceAct
 
@@ -85,6 +86,8 @@ theorem dva_s7_6_has_two_child_contact_decisions :
     dvaSection7ChildContactDecisions.length = 2 := by decide
 
 structure DVASection7ChildContactPowerFacts where
+  courtIdentity : Nat
+  courtFacts : DVASection1CourtFacts
   childIdentity : Nat
   childIdentityInBestInterestsFinding : Nat
   childAgeInYears : Nat
@@ -93,26 +96,47 @@ structure DVASection7ChildContactPowerFacts where
   courtSatisfiedBestInterestsOfChild : Prop
   decision : DVASection7ChildContactDecision
   contactConditionsReference : Option Nat
+  contactConditionsSpecifiedByCourt : Prop
 
 def DVASection7ChildContactPowerQualifies
     (f : DVASection7ChildContactPowerFacts) : Prop :=
+  f.courtFacts.courtIdentity = f.courtIdentity ∧
+  DVASection1CourtQualifies f.courtFacts ∧
   DVASection1Child f.childAgeInYears ∧
   f.childIdentity = f.childIdentityInBestInterestsFinding ∧
   f.respondentIdentity = f.respondentIdentityInContactDecision ∧
-  f.courtSatisfiedBestInterestsOfChild
+  f.courtSatisfiedBestInterestsOfChild ∧
+  (f.contactConditionsReference.isSome → f.contactConditionsSpecifiedByCourt)
 
 theorem dva_s7_6_contact_power_requires_DVA_child_and_same_child
     (f : DVASection7ChildContactPowerFacts)
     (h : DVASection7ChildContactPowerQualifies f) :
     DVASection1Child f.childAgeInYears ∧
-    f.childIdentity = f.childIdentityInBestInterestsFinding :=
+    f.childIdentity = f.childIdentityInBestInterestsFinding := by
+  rcases h with ⟨_,_,hChild,hSame,_,_,_⟩
+  exact ⟨hChild,hSame⟩
+
+theorem dva_s7_6_contact_power_requires_DVA_qualified_court
+    (f : DVASection7ChildContactPowerFacts)
+    (h : DVASection7ChildContactPowerQualifies f) :
+    f.courtFacts.courtIdentity = f.courtIdentity ∧
+      DVASection1CourtQualifies f.courtFacts :=
   ⟨h.1,h.2.1⟩
+
+theorem dva_s7_6_contact_power_requires_contact_conditions_to_be_court_specified
+    (f : DVASection7ChildContactPowerFacts)
+    (h : DVASection7ChildContactPowerQualifies f)
+    (hConditions : f.contactConditionsReference.isSome) :
+    f.contactConditionsSpecifiedByCourt := by
+  rcases h with ⟨_,_,_,_,_,_,hBest,hSpecified⟩
+  exact hSpecified hConditions
 
 theorem dva_s7_6_contact_power_requires_court_best_interests_finding
     (f : DVASection7ChildContactPowerFacts)
     (h : DVASection7ChildContactPowerQualifies f) :
-    f.courtSatisfiedBestInterestsOfChild :=
-  h.2.2.2
+    f.courtSatisfiedBestInterestsOfChild := by
+  rcases h with ⟨_,_,_,_,_,hBest,_⟩
+  exact hBest
 
 private def section7RelatedPersonFixture :
     DVASection1RelatedPersonEvidence :=
@@ -191,27 +215,43 @@ example : ¬ DVASection7ChildAddressNonDisclosureCompliant
     DVASection1Child,section7RelatedPersonFixture,
     DVASection1RelatedPersonEstablished]
 
+
+private def s7ChildCourtFacts : DVASection1CourtFacts :=
+  { courtIdentity := 1
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+
 example : DVASection7ChildContactPowerQualifies
-    { childIdentity := 20
+    { courtIdentity := 1
+      courtFacts := s7ChildCourtFacts
+      childIdentity := 20
       childIdentityInBestInterestsFinding := 20
       childAgeInYears := 17
       respondentIdentity := 30
       respondentIdentityInContactDecision := 30
       courtSatisfiedBestInterestsOfChild := True
       decision := .refuseRespondentContact
-      contactConditionsReference := none } := by
-  simp [DVASection7ChildContactPowerQualifies,DVASection1Child]
+      contactConditionsReference := none
+      contactConditionsSpecifiedByCourt := False } := by
+  simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
 
 example : DVASection7ChildContactPowerQualifies
-    { childIdentity := 21
+    { courtIdentity := 1
+      courtFacts := s7ChildCourtFacts
+      childIdentity := 21
       childIdentityInBestInterestsFinding := 21
       childAgeInYears := 10
       respondentIdentity := 31
       respondentIdentityInContactDecision := 31
       courtSatisfiedBestInterestsOfChild := True
       decision := .orderRespondentContact
-      contactConditionsReference := some 700 } := by
-  simp [DVASection7ChildContactPowerQualifies,DVASection1Child]
+      contactConditionsReference := some 700
+      contactConditionsSpecifiedByCourt := True } := by
+  simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
 
 example : ¬ DVASection7ChildContactPowerQualifies
     { childIdentity := 20
@@ -221,11 +261,15 @@ example : ¬ DVASection7ChildContactPowerQualifies
       respondentIdentityInContactDecision := 30
       courtSatisfiedBestInterestsOfChild := True
       decision := .refuseRespondentContact
-      contactConditionsReference := none } := by
-  simp [DVASection7ChildContactPowerQualifies,DVASection1Child]
+      contactConditionsReference := none
+      contactConditionsSpecifiedByCourt := False } := by
+  simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
 
 example : ¬ DVASection7ChildContactPowerQualifies
-    { childIdentity := 20
+    { courtIdentity := 1
+      courtFacts := s7ChildCourtFacts
+      childIdentity := 20
       childIdentityInBestInterestsFinding := 20
       childAgeInYears := 18
       respondentIdentity := 30
@@ -236,7 +280,9 @@ example : ¬ DVASection7ChildContactPowerQualifies
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child]
 
 example : ¬ DVASection7ChildContactPowerQualifies
-    { childIdentity := 20
+    { courtIdentity := 1
+      courtFacts := s7ChildCourtFacts
+      childIdentity := 20
       childIdentityInBestInterestsFinding := 20
       childAgeInYears := 17
       respondentIdentity := 30
