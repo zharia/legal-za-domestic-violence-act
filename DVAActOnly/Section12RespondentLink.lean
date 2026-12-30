@@ -327,7 +327,7 @@ private theorem s12RespondentConnectionQualifiesOfAllowed
     DVASection12RespondentConnectionQualifies
       (s12RespondentConnectionFor version courtVersion basis) := by
   refine ⟨s12RespondentLinkQualifies, ?_, hAllowed, ?_, hCourt⟩
-  · simp [DVASection1ComplainantPersonIdentity,s12RespondentConnectionFor,s12LinkedComplainant]
+  · rfl
   · rfl
 
 example : DVASection12RespondentConnectionQualifies
