@@ -13,6 +13,10 @@ The following scope-control documents were committed directly to `main`:
 
 The comparison transcription's header now expressly disclaims authoritative/current-consolidation status and identifies it as a convenience text only. This is a scope and source-status correction, not acceptance of the full Act text or Lean model. The first active-path cleanup removed `DVAActOnly/AmendmentChronology.lean` and its import, amendment-map/link/chronology inventory theorems, and historical-version inventory output from `Main.lean`. The core no longer references the deleted chronology module. The legacy chronology note is explicitly quarantined as provenance only. Exact-head CI for the cleanup is pending; the next priority is the broader audit of versioned predicates and then current-text semantic closure, beginning with the earliest still-open current-Act acceptance item. Section 6A remains a commencement-sensitive provision whose current operative status is unresolved under the permitted statutory-source restriction. Exact-head CI for the final documentation head is pending; do not treat these documentation changes as CI-accepted until verified.
 
+## Current-Act increment — section 7(1)(d) same shared-residence identity — 30 December 2026
+
+The AR-050 review found a concrete identity gap in `DVASection7_1DSpecifiedPartProhibitionFacts`: the model stored `sharedResidenceIdentity` but did not consume it, allowing a specified part to be treated as belonging to a different residence from the one identified in the order. The predicate now binds `specifiedPartParentResidenceIdentity = sharedResidenceIdentity`; the projection theorem exposes that equality. Existing positive and negative cases were updated, and a new negative regression rejects a part attached to a different residence. Source record: `source/dva-section7-1d-shared-residence-identity-2026-12-30.md`. Code head `96c86fa5f7f7ef16034fd86f17f337bb35b0b6a8`; exact-head CI pending. This closes only the s 7(1)(d) same-residence identity gap, not AR-050 or the whole Act.
+
 ---
 
 # Whole-Act aggregate report and controlling execution baseline — 29 December 2026
