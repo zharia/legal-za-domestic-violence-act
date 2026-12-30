@@ -245,6 +245,10 @@ private def s12Connection
     (basis : DVASection12JurisdictionBasis) :
     DVASection12JurisdictionFacts :=
   { textVersion := version
+    courtTextVersion :=
+      match version with
+      | .originalAct116 => .act31Of2008Schedule1Item1
+      | .substitutedByAct14Of2021 => .act14Of2021Section2
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun candidate => candidate = basis }
 
@@ -324,6 +328,7 @@ example : DVASection12CourtHasJurisdiction (s12StudyConnection .substitutedByAct
 private def s12HistoricalRespondentResidence :
     DVASection12JurisdictionFacts :=
   { textVersion := .originalAct116
+    courtTextVersion := .act31Of2008Schedule1Item1
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis =>
       basis = .respondentResidence }
@@ -457,6 +462,7 @@ example : ¬ DVASection12EnforceabilityCompliant
 private def s12CauseOfActionConnection :
     DVASection12JurisdictionFacts :=
   { textVersion := .substitutedByAct14Of2021
+    courtTextVersion := .act14Of2021Section2
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis =>
       basis = .causeOfAction }
