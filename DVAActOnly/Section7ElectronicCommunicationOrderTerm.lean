@@ -153,7 +153,7 @@ example : DVASection7GAProtectionOrderTermQualifies
                   overElectronicCommunicationNetwork := True
                   isBroadcastingServiceUnderReferencedDefinition := False }
               route := .sentToPerson 20 .intendedRecipient } } } := by
-  simp [DVASection7GAProtectionOrderTermQualifies, s7GAContextQualifies,
+  simp [DVASection7GAProtectionOrderTermQualifies, s7GAContextQualifies, s7GAContext,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
@@ -167,7 +167,7 @@ example : DVASection7GAProtectionOrderTermQualifies
       specifiedCommunicationIdentity := 800
       termSpecifiedInProtectionOrder := True
       prohibitedCommunication := .makeAvailableCommunication 800 } := by
-  simp [DVASection7GAProtectionOrderTermQualifies, s7GAContextQualifies]
+  simp [DVASection7GAProtectionOrderTermQualifies, s7GAContextQualifies, s7GAContext]
 
 example : DVASection7GAProtectionOrderTermQualifies
     { context := s7GAContext 3 12 .section5
