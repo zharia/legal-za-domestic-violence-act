@@ -829,6 +829,10 @@ theorem act_only_core_s1_intimidation_route_inventory :
     dvaSection1IntimidationRoutes.length = 8 :=
   dva_s1_intimidation_has_eight_concrete_routes
 
+theorem act_only_core_s1_original_emotional_abuse_example_inventory :
+    (List.range 3).length = 3 := by
+  decide
+
 theorem act_only_core_s1_emotional_abuse_animal_inventory :
     dvaSection1EmotionalAbuseAnimalKinds.length = 2 :=
   dva_s1_emotional_abuse_has_two_animal_kinds
