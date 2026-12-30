@@ -8,7 +8,7 @@
 
 The source evidence for ss 10–14 is distributed across four exact amendment collations and a retained-text collation. This record consolidates the provision boundaries, including the unchanged subsections and section 14, so the master ledger can distinguish completed bounded work from the remaining Act-wide redline.
 
-The relevant Act 14/2021 amendment operations are ss 16–19, which respectively amend DVA ss 10, 11, 12 and 13. Section 14 is not amended in the identified five-Act corpus. The amendments took effect on 14 April 2023 under Proclamation R.117 of 2023.
+The relevant Act 14/2021 amendment operations are ss 16–19, which respectively amend DVA ss 10, 11, 12 and 13. Section 14 is not amended in the identified five-Act corpus. Act 14/2021 ss 16–19 establish the amendment operations; their effective intervals remain unresolved because s 28(1) makes commencement proclamation-dependent and the proclamation is excluded by the binding source mandate.
 
 ## 2. Coverage matrix
 
@@ -48,4 +48,4 @@ No Lean code or model predicates changed in this increment.
 
 - Original Act 116 of 1998, GG 19537, printed pp. 16–18: https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf
 - Act 14 of 2021, GG 45824, ss 16–19, printed pp. 52–54: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- Commencement instrument excluded by the binding source mandate; no proclamation-derived effective date is used.
