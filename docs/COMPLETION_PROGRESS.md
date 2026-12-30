@@ -1,3 +1,20 @@
+# Whole-Act aggregate report and controlling execution baseline — 30 December 2026
+
+## Current-law scope correction — 30 December 2026
+
+The user's instruction is now explicit: deliver the **current amended Domestic Violence Act 116 of 1998**, not historical versions. The current operative text is the sole completion target. Historical version reconstruction, historical chronology, and pre-amendment semantic coverage are not deliverables and must not be counted as progress. Amendment provisions may be consulted only to establish the present wording, repeal/substitution/insertion effect, or a current commencement qualification. Existing version-aware models must be audited and retained only where a distinction is necessary to represent the present operative rule or an unresolved commencement boundary.
+
+The following scope-control documents were committed directly to `main`:
+- `docs/CURRENT_ACT_BASELINE.md` — commit `521a915641ae0f087317dba198419aab1a958f4b`.
+- `docs/DVA_SCOPE_MANDATE.md` — commit `cca148a23e629752dea46a1c77eb16f642e0dd31`.
+- `docs/OUTSTANDING_WORK_CHECKLIST.md` — commit `fcbbcc74e933965b018cdda5f4436512d3d2001b`.
+- `README.md` — commit `d5f92f5e6e17b6c7e138c1dbacb9c7eb0f9a89c1`.
+- `docs/WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md` — commit `da91f57644891d7583ace5b54782040c20cd4304`.
+
+The comparison transcription's header now expressly disclaims authoritative/current-consolidation status and identifies it as a convenience text only. This is a scope and source-status correction, not acceptance of the full Act text or Lean model. The next execution priority is to audit the active Lean path for historical-version constructs and then continue current-text semantic closure, beginning with the earliest still-open current-Act acceptance item. Section 6A remains a commencement-sensitive provision whose current operative status is unresolved under the permitted statutory-source restriction. Exact-head CI for the final documentation head is pending; do not treat these documentation changes as CI-accepted until verified.
+
+---
+
 # Whole-Act aggregate report and controlling execution baseline — 29 December 2026
 
 ## Current checkpoint — 30 December 2026, 03:xx SAST
