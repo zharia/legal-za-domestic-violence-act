@@ -3,7 +3,7 @@
 **Date:** 30 December 2026  
 **Current statutory unit:** Act 116 of 1998, s 7(6)  
 **Source:** current amended Act text in `source/domestic-violence-act-116-of-1998.md`.  
-**Status:** code increment committed; exact-head CI pending.
+**Status:** accepted current-Act semantic correction.
 
 ## Statutory requirements
 
@@ -26,4 +26,4 @@ The facts now carry `courtIdentity` and `courtFacts`; the predicate requires ide
 
 The change does not import external child-law criteria or prescribe the content of contact conditions.
 
-**Code head:** `b65768c8c7468ac654c8d4a2b184b7d84f655b70`. Exact-head full CI pending.
+**Accepted code head:** `743ecae5b7457ebc73b938ded9ce6eff30889370`. Exact-head full CI [52687384460](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52687384460) passed all gates, including full Lean build and executable model inventory. The core projection theorem exposes the DVA-qualified court, child identity/age, best-interests finding and court-specified-condition requirement.
