@@ -310,3 +310,10 @@ The sheriff row's former residual status is now corrected: the DVA's own sheriff
 ## Section 2A/2B recipient-definition DVA-only migration — 29 December 2026
 
 The prior A5 recipient-definition link was implemented in the legacy `DomesticViolence/Reporting.lean` and is not counted as active DVA-only evidence. The new active module `DVAActOnly/Section2BRecipientDefinitionLink.lean`, imported by `DomesticViolenceActCore.lean`, binds the s 2A individual recipient to the DVA social-worker/SAPS-member qualifications, distinguishes the s 2B(1) social-worker/SAPS-institution initial recipient from the s 2B(2)(c) social-worker/SAPS-member submission recipient, and preserves distinct recipient identities across the two stages. Positive and negative regression cases are included. Exact-head CI pending. Source: `source/dva-section2a-2b-recipient-definition-links-2026-12-29.md`.
+
+
+## Section 12 complainant/respondent definition consumers — full territorial basis coverage (30 December 2026)
+
+The s 12(1)(a) complainant bridge is now tested separately for all five substituted connections and all four original-text connections (permanent/temporary residence, business and employment); an original-version study attempt is rejected. The s 12(1)(b) respondent bridge is tested for all three original connections (residence, business and employment) and all five substituted connections (permanent/temporary residence, study, business and employment); an original-version study attempt is rejected. The selected connection is bound to the DVA-defined party identity, version permission and matching court-area predicate. The cause-of-action route remains a separate location alternative and is not forced through either party definition.
+
+Exact-head full CI [52650612999](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52650612999) passed all gates at documentation head `7ea71734eaec3c7065422526274740280d22f65f`, including full Lean build and executable model inventory. This accepts the bounded party-connection test coverage only; AR-068 and the full A5/Stage 1 source/version/semantic/reverse-traceability review remain open.
