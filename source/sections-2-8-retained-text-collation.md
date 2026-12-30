@@ -1,3 +1,5 @@
+> **Binding source-boundary correction — 30 December 2026:** The amendment operation is established by the enacted Act text. Proclamation-dependent effective intervals remain unresolved because commencement proclamations are excluded by the project mandate. Do not use proclamation-derived dates as commencement proof.
+
 > **Binding scope correction — 29 December 2026:** This is a DVA text/source collation record. Any commencement date or interval below that depends on a proclamation or other non-amending instrument is superseded and must be treated as unresolved under `docs/DVA_SCOPE_MANDATE.md`. The permitted Act/amending-Act text operation remains in scope; external instruments and dates are not used. See `source/dva-provision-version-interval-register.md` for the controlling text-version treatment.
 
 # DVA retained-text collation — sections 2, 7 and 8
@@ -5,7 +7,7 @@
 **Review date:** 20 December 2026  
 **Checklist:** A1  
 **Primary source:** Act 116 of 1998, GG 19537, 2 December 1998, printed folios 6, 12 and 14.  
-**Amendment boundary:** Act 14 of 2021, GG 45824, ss 3, 13 and 14; Proclamation R.117 of 2023.  
+**Amendment boundary:** Act 14 of 2021, GG 45824, ss 3, 13 and 14. The proclamation-dependent effective intervals remain unresolved under s 28(1).  
 **Status:** bounded retained-unit collation completed for the provisions listed below; no discrepancy identified.
 
 ## 1. Method
@@ -29,7 +31,7 @@ The original Gazette text was checked against the current working transcription 
 1. **Section 2:** only paragraph (c) was substituted. Paragraphs (a) and (b) remain the original text; the new pronoun in paragraph (c) must not be propagated into them as an editorial rewrite.
 2. **Section 7:** the 2021 amendment is partial. Subsections (3), (4) and (6) remain original text; subsection (4A) is inserted; subsections (1), (2), (5) and (7) are substituted. The retained subsections must be read with the new s 7(1)–(2) and new definitions, but that contextual effect does not change their textual lineage.
 3. **Section 8:** subsections (2) and (3) remain original text. The warrant-creation rule in subsection (1), breach/arrest route in subsection (4), risk factors in subsection (5) and information duty in subsection (6) have separate 2023 versions. Do not import the new wording of subsection (6) into the retained subsection (3).
-4. The version boundary for the Act 14 changes in ss 7–8 is 14 April 2023. No separate savings provision was identified that preserves the replaced wording for pending matters; the source register reserves case-specific temporal application rather than assuming a universal rule.
+4. The text-version boundary for the Act 14 changes in ss 7–8 is established by the amendment operations; their effective intervals remain unresolved. No separate savings provision was identified that preserves the replaced wording for pending matters; the source register reserves case-specific temporal application rather than assuming a universal rule.
 
 ## 4. Verification limits
 
@@ -42,6 +44,6 @@ The original Gazette text was checked against the current working transcription 
 
 - Original Act 116 of 1998, GG 19537, printed folios 6, 12 and 14: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Act 14 of 2021, ss 3, 13 and 14, GG 45824: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- Act 14/2021 s 28(1) makes commencement proclamation-dependent; the excluded proclamation is not used to establish an effective date.
 
 **Disposition:** the listed retained text matches the original Gazette within the checked scope. A1 remains open for all other retained text and the full word-for-word redline.
