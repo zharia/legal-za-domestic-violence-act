@@ -38,6 +38,15 @@ def DVASection1OriginalEmotionalAbuseIllustrationQualifies
   | .repeatedObsessivePossessivenessOrJealousy subject repeated seriousInvasion =>
       subject = complainant ∧ repeated ∧ seriousInvasion
 
+def dvaSection1OriginalEmotionalAbuseIllustrations : List String :=
+  [ "repeated insults, ridicule or name calling"
+  , "repeated threats to cause emotional pain"
+  , "repeated obsessive possessiveness or jealousy constituting a serious invasion" ]
+
+theorem dva_s1_original_emotional_abuse_has_three_listed_examples :
+    dvaSection1OriginalEmotionalAbuseIllustrations.length = 3 := by
+  decide
+
 structure DVASection1OriginalEmotionalAbuseFacts where
   complainantIdentity : Nat
   conductKind : DVASection1OriginalEmotionalAbuseConductKind
