@@ -56,3 +56,6 @@ The versioned s 12(1)(a) complainant bridge now has separate positive regression
 
 
 The original s 12(1)(b) wording is not limited to residence: it includes the respondent's residence, place of business and place of employment. The amended text substitutes permanent/temporary residence, study, business and employment. The active versioned basis predicate and respondent bridge preserve all three original alternatives; the previous shorthand description of an original “single respondent-residence connection” is withdrawn as incomplete.
+
+
+**Regression acceptance:** the complete complainant/respondent territorial-connection tranche passed exact-head full CI [52650612999](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52650612999) at documentation head `7ea71734eaec3c7065422526274740280d22f65f`. Full Lean build and executable model inventory passed. The initial generic complainant identity proof needed to unfold its connection fixture; this was corrected and the exact corrective head passed. The tranche does not close AR-068, A5 or Stage 1.
