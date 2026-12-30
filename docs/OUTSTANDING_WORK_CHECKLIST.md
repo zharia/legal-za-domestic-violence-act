@@ -5703,3 +5703,8 @@ For current statutory units `DVA:s-7:L1482:d` and `DVA:s-7:L1492:g`, the specifi
 - `DVA:s-7:L1515:2`: additional condition requires a qualifying s 7(1) context and an affirmative base-order fact, with same order/source/court/parties. Source: `source/dva-section7-2-base-order-link-2026-12-30.md`. Exact-head full CI [52686699011](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52686699011) passed.
 
 These bounded units are accepted; AR-050 remains open for the rest of section 7 and whole-Act completion.
+
+
+## Current-Act s 7(6) child-contact court/conditions closure — accepted
+
+`DVASection7ChildContactPowerQualifies` now requires a DVA-qualified court and matching court identity. A present `contactConditionsReference` requires `contactConditionsSpecifiedByCourt`; absent conditions remain permissible. Positive and negative regressions cover both contact outcomes, age/child identity, best-interests finding and an unapproved condition reference. Core projection: `act_only_core_s7_6_child_contact_power_requires_same_child_and_best_interests`. Source: `source/dva-section7-6-child-contact-court-conditions-2026-12-30.md`. Exact-head full CI [52687384460](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52687384460) passed at `743ecae5b7457ebc73b938ded9ce6eff30889370`.
