@@ -1,3 +1,5 @@
+> **Binding source-boundary correction — 30 December 2026:** This map establishes amendment operations from Act 14/2021 only. Proclamations and other non-amending instruments are excluded as commencement proof. Except for s 19A's express publication rule in s 28(2), effective intervals remain unresolved where s 28(1) applies. No commenced/uncommenced status is inferred from excluded instruments.
+
 # Domestic Violence Amendment Act 14 of 2021 — provision-level amendment map
 
 **Primary source:** Domestic Violence Amendment Act 14 of 2021, Government Gazette 45824, 28 January 2022. Official PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf
@@ -38,7 +40,7 @@ The machine-readable mapping is `dva2021AmendmentMap` in `DomesticViolence/Amend
 ## Commencement overlay
 
 - Amendment Act s 26 (inserting DVA s 19A) commenced **on publication** under Act s 28(2): 28 January 2022. This is distinct from assent on 25 January 2022, which is the trigger for the separate 12-month submission period in s 19A.
-- Amendment Act s 12 (inserting DVA s 6A) remains subject to a separate proclamation and is represented as uncommenced pending that instrument.
-- Amendment Act s 27 (DVA s 20 and the Schedule) and the other operative amendments commenced on 14 April 2023 under Proclamation R117, GG 48419.
+- Amendment Act s 12 (inserting DVA s 6A) is subject to the proclamation-dependent rule in s 28(1); its effective interval is unresolved and no uncommenced status is inferred.
+- Amendment Act s 27 (DVA s 20 and the Schedule) and the other s 28(1) amendments have unresolved effective intervals; the excluded commencement proclamation is not used.
 
 This map is not a complete redline. The amendment Act's bracketed deletions/insertions still need to be reconciled against the repository's consolidated Act text paragraph by paragraph, with transitional/savings consequences and interactions with the 2003, 2008, 2011 and 2023 amending Acts. In particular, DVA s 14 is not a target in Act 14 of 2021; absence from this map is deliberate. Section 27's Schedule is included as part of the principal Act's amended text, not treated as a freestanding amendment to the four external enactments.
