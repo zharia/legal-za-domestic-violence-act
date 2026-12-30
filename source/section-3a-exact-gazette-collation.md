@@ -1,3 +1,5 @@
+> **Binding source-boundary correction — 30 December 2026:** The amendment operation is established by the enacted Act text. Proclamation-dependent effective intervals remain unresolved because commencement proclamations are excluded by the project mandate. Do not use proclamation-derived dates as commencement proof.
+
 > **Binding scope correction — 29 December 2026:** This is a DVA text/source collation record. Any commencement date or interval below that depends on a proclamation or other non-amending instrument is superseded and must be treated as unresolved under `docs/DVA_SCOPE_MANDATE.md`. The permitted Act/amending-Act text operation remains in scope; external instruments and dates are not used. See `source/dva-provision-version-interval-register.md` for the controlling text-version treatment.
 
 # Section 3A — exact Gazette collation
@@ -7,7 +9,7 @@
 **DVA provision:** section 3A  
 **Amending instrument:** Domestic Violence Amendment Act 14 of 2021, section 6  
 **Primary source:** Government Gazette 45824, 28 January 2022, printed page 22 (Act page 22), official Justice Department facsimile: https://www.justice.gov.za/legislation/acts/2021-014.pdf  
-**Commencement:** 14 April 2023, under Proclamation R.117 of 2023, Government Gazette 48419.
+**Effective interval:** unresolved under Act 14/2021 s 28(1); the commencement proclamation is excluded by the binding source mandate.
 
 ## 1. Operation and prior-version status
 
@@ -57,7 +59,7 @@ Section 3A(1) expressly operates “notwithstanding the proviso to section 26 of
 - The official Gazette text layer was checked at the insertion clause (Act 14 s 6) and operative section 3A.
 - The printed Gazette page image for page 22 was visually inspected. The section heading, subsection (1), both gateway paragraphs, the Criminal Procedure Act reference, subsection (2), and its force limitation are legible on that page.
 - The current working transcription in `source/domestic-violence-act-116-of-1998.md` was compared with the enacted wording and paragraph structure. No discrepancy was identified in the operative text.
-- The working transcription's commencement note correctly records insertion by Act 14 s 6 with effect from 14 April 2023.
+- The working transcription records insertion by Act 14 s 6; the effective interval remains unresolved under s 28(1).
 
 ## 6. Disposition
 
