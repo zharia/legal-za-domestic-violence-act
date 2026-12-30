@@ -13,6 +13,18 @@ The permitted legal corpus is limited to:
 
 An amending Act's collateral amendments to other statutes are not part of this project.
 
+
+
+## 1A. Current-law-only delivery clarification — 30 December 2026
+
+The deliverable is the **single current operative text of Act 116 of 1998, as amended and updated**, not a historical statute-version library. Do not build, extend or present parallel formal models of repealed, superseded or pre-amendment wording as a project objective. Do not undertake a historical version reconstruction, historical chronology, or provision-by-provision history project.
+
+Amending-Act text may be consulted only to establish the wording and legal effect of the amendment that produces the current Act. Keep only the minimum amendment provenance needed to demonstrate why the current wording is the wording being formalised. Where a commencement or transitional question affects whether a provision belongs to the current operative text and cannot be resolved from the permitted statutory texts, mark that specific provision or interval unresolved; do not fill it from excluded instruments.
+
+Existing version-aware code is not automatically accepted as current-law semantics. Audit each such construct against the current Act: retain only distinctions that are necessary to represent a present operative rule or an unresolved commencement boundary; remove historical alternatives from the active completion target when they have no bearing on the current law. Preserve repository history, but do not count historical-version modelling as completion progress.
+
+The completion denominator is the current Act's operative units: Preamble, definitions and interpretation, sections 2–22, and the Schedule, subject to express repeal, commencement and unresolved-status qualifications established by the permitted statutory text. The objective is complete current-text coverage, semantic fidelity, source traceability and exact-head verification.
+
 ## 2. Excluded material
 
 Nothing outside that permitted corpus may be treated as a source of DVA law or formalised as DVA content. This expressly excludes:
@@ -68,3 +80,6 @@ This mandate was added after the repository was found to contain extensive Legal
 
 
 **Source-ledger reconciliation — 29 December 2026:** the A1 master ledger and Gazette page-image register now state the proportionate collation standard and no longer require a blanket character-by-character redline. The original-Act and primary-amendment chronology records explicitly treat proclamation-derived commencement dates as unresolved. The dedicated permitted-text interval register remains controlling. The exact-gazette, amendment-audit, retained-text and historical-lineage source notes have been given scope-correction banners so their historical proclamation references cannot be used as active legal authority. U-053 is closed from the enacted DVA text; U-052 (external FCA/CPA rules) and U-054 (proclamation metadata) are quarantined. Actual directives, reports, forms, National Instructions and delegated-instrument evidence have been reclassified out of the DVA completion denominator.
+
+
+**Clarification recorded 30 December 2026:** the user's current instruction narrows the delivery target to the current amended Act. Historical versions are not a deliverable. Amendment provenance is retained only to substantiate the current wording; historical versions and historical chronology are excluded from the completion denominator.
