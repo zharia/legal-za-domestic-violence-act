@@ -190,3 +190,6 @@ Current statutory unit `DVA:s-7:L1515:2` maps to `DVASection7_2AdditionalConditi
 ## Current-Act traceability — s 7(6)
 
 Current statutory unit Act 116/1998 s 7(6) maps to `DVASection7ChildContactPowerQualifies` in `DVAActOnly/Section7ChildSafeguards.lean`. The predicate requires a DVA-qualified court with matching identity, a DVA child, same child identity in the best-interests finding, same respondent identity, court satisfaction of best interests, and—if a contact-condition reference is present—proof that the conditions were specified by the court. Source: `source/dva-section7-6-child-contact-court-conditions-2026-12-30.md`. Exact-head full CI [52687384460](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52687384460) passed.
+
+
+**s 7(6) final regression update:** positive contact-without-conditions and negative non-DVA-court regressions are present at code head `6c162eb00bd837460711105ca7a94d60fb452240`; exact-head full CI [52687796761](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52687796761) passed.
