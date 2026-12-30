@@ -121,6 +121,7 @@ theorem dva_s12_current_basis_list_exact :
     ∀ basis,
       basis ∈ dvaSection12JurisdictionBases ↔
         DVASection12BasisAllowed .substitutedByAct14Of2021 basis := by
+  classical
   decide
 
 /-- The original-only catalogue contains exactly the undifferentiated
@@ -129,6 +130,7 @@ theorem dva_s12_original_only_basis_list_exact :
     ∀ basis,
       basis ∈ dvaSection12OriginalOnlyJurisdictionBases ↔
         basis = .respondentResidence := by
+  classical
   decide
 
 theorem dva_s12_respondent_residence_is_original_only :
