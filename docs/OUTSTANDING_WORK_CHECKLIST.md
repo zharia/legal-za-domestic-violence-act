@@ -5651,3 +5651,8 @@ Exact-head CI [52634418343](https://github.com/zharia/legal-za-domestic-violence
 ### Section 12 decidability repair — exact-head verification running
 
 The follow-up run [52656347472](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656347472) confirmed the catalogue theorem now reduces to constructor cases but showed that the proof still needed a local `classical` scope to supply decidability for the proposition-valued membership equivalence. Restored `classical` before `cases basis <;> decide` in code commit `5cb12338ad54d12c056dd73b78830bc173d38d9c`. Exact-head full CI [52656665808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656665808) has passed the formalisation build and is executing model inventory. Do not accept until that inventory and the complete workflow pass.
+
+
+### Section 12 exactness proof — constructive simplification follow-up
+
+Run [52656665808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656665808) confirmed the explicit `classical` scope made the proof compile but made `decide` non-computable (`Classical.choice`), so it failed the model build. Replaced the proof with constructor cases and `simp` without a classical scope in code commit `cfd2178b1a88cce3bf11350ec2ed6ceefde50658`. Exact-head full CI [52656999760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656999760) is running. Section 12 remains unaccepted until full CI and model inventory pass.
