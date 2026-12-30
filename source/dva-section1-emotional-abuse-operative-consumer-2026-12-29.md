@@ -1,7 +1,7 @@
 # A5 Act-only consumer audit — emotional/verbal/psychological abuse operative link
 
 **Date:** 29 December 2026  
-**DVA anchor:** s 1(1), definition of “emotional, verbal or psychological abuse”, as substituted by Domestic Violence Amendment Act 14 of 2021 s 2, GG 45824, printed pp. 8–10. Effective 14 April 2023 under Proclamation R.117 of 2023. Exact wording is collated in `source/section-1-emergency-monetary-relief-emotional-abuse-exact-collation.md`.
+**DVA anchor:** s 1(1), definition of “emotional, verbal and psychological abuse” in original Act 116/1998 and “emotional, verbal or psychological abuse” substituted by Act 14 of 2021 s 2, GG 45824, printed pp. 8–10. The substituted text's effective interval is unresolved under the binding permitted-source boundary. Exact wording and amendment operation are collated in `source/section-1-emergency-monetary-relief-emotional-abuse-exact-collation.md`.
 
 ## Source-first semantic check
 
