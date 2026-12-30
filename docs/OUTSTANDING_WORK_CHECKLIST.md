@@ -5661,3 +5661,8 @@ Run [52656665808](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Section 12 respondent original-residence bridge regression — pending CI
 
 Nested-unit review found that the respondent bridge had positive tests for original business/employment and amended residence/study/business/employment, but lacked an explicit positive test for the original undifferentiated respondent-residence connection and a negative test proving that constructor is rejected under the substituted text. Added both regressions in `DVAActOnly/Section12RespondentLink.lean`, commit `e675fedb05efb8da4d2acc41c1efc0036357cf16`. Exact-head full CI [52658039014](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52658039014) is running. This is a bounded AR-068 semantic correction; do not accept until full build and executable inventory pass.
+
+
+### Section 13 shared-residence bridge fixture repair — pending exact-head CI
+
+The latest exact-head full CI [52660343539](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52660343539) built the main formalisation but failed the model inventory build for `Section13SharedResidenceEndToEnd`: a shared-residence fixture had not been updated after the source model gained the respondent-side residence identity and use fields. Updated the fixture to bind the respondent to the same residence (identity 80) and assert use of that same residence. Corrective code commit `2606bc87447ad0026eb4b08ff69fb1f1385227c4`; await exact-head full CI and inventory before acceptance.
