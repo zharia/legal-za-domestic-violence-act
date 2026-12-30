@@ -17,7 +17,7 @@ This record consolidates the existing exact-operation and retained-text records 
 | s 18(4)(a) | Act 1/2011 whole-subsection replacement, later paragraph-only replacement by Act 14/2021 s 23(b); effective interval unresolved under s 28(1). | `section-18-act1-2011-exact-gazette-collation.md` and `section-18-exact-gazette-collation.md`; exact paragraph history and page-image locator correction (printed pp. 34 and 36, not 36–38) recorded. Current text includes Secretariat statutory reference and “immediately”. |
 | s 18(4)(b) | Act 1/2011 replacement remains operative from 1 April 2012; not displaced by the 2021 paragraph-(a)-only change. | `section-18-4b-version-collation.md`; exact current paragraph and annotation scope reconciled. |
 | s 18(5)(a)–(b) | Original text retained. | `section-18-retained-text-collation.md`; parliamentary-submission duties compared with original Gazette. |
-| s 18(5)(c)–(d) | Act 1/2011 paragraph substitutions remain operative from 1 April 2012; 2021 s 23 does not amend them. | `section-18-act1-2011-exact-gazette-collation.md`; current text matches. Paragraph (d) replacement contains subparagraph (iii) only; the over-inclusive alternate display is not imported. |
+| s 18(5)(c)–(d) | Act 1/2011 paragraph substitutions remain a distinct text version; their effective interval is unresolved because the commencement proclamation is excluded. Act 14/2021 s 23 does not amend them. | `section-18-act1-2011-exact-gazette-collation.md`; current text matches. Paragraph (d) replacement contains subparagraph (iii) only; the over-inclusive alternate display is not imported. |
 | ss 18A–18B | Inserted by Act 14/2021 s 24; effective intervals unresolved under s 28(1). | `sections-18a-18b-exact-gazette-collation.md`; all operative subsections, consultation/subject-matter requirements, discipline and parliamentary submission requirements reconciled. Corrected “Police Services” to enacted “Police Service” in s 18B(2)(e). |
 | s 19 | Whole-section substitution by Act 14/2021 s 25; effective interval unresolved under s 28(1). | `sections-19-19a-exact-gazette-collation.md`; `b1-primary-source-reconciliation-sections-19-and-19a-2026-12-24.md`; State-funded service assistance/legal aid, conditional finance consultation, pre-Gazette Parliamentary submission, delegated offence wording and maximum penalty reconciled. B1 hierarchy complete; B2 remains open. |
 | s 19A | Inserted by Act 14/2021 s 26; commenced on publication, 28 January 2022. | Same collation and B1 note; separate 12-month-from-assent deadline (25 January 2022), failure/reasons reporting and late-submission savings recorded. This is not the commencement date of s 19 or ss 18A–18B; prior-effect controls remain distinct. B2 and actual reporting evidence remain open. |
@@ -27,7 +27,7 @@ This record consolidates the existing exact-operation and retained-text records 
 
 ## Commencement and version controls
 
-- Act 1/2011 DVA s 18 amendments: effective 1 April 2012 under Proclamation R.3.
+- Act 1/2011 DVA s 18 amendment operations are established; the effective interval remains unresolved because Proclamation R.3 is excluded.
 - Act 14/2021 s 19A: effective on publication, 28 January 2022, under Act 14 s 28(2).
 - Act 14/2021 ss 18A, 18B, 18, 19, 20 and Schedule: amendment operations are established by the Act; effective intervals remain unresolved under s 28(1).
 - The 12-month s 19A submission periods run from assent on 25 January 2022, not from publication or the later commencement of s 19.
