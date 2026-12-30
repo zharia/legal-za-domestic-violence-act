@@ -48,3 +48,8 @@ The original Act 116/1998 s 12(1) is broader than a single respondent-residence 
 ## Verification follow-up — 30 December 2026
 
 The section 12 catalogue exactness theorem initially used a simplifier proof that failed to synthesize the required decidability for the membership/predicate equivalence. The proof is now by constructor cases and `decide`; code commit `eabee14c4745801e3457fe3f7f9493d1be09bcbf`. Exact-head full CI [52656347472](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656347472) is running. The jurisdiction correction remains pending until that exact-head run, including executable model inventory, passes.
+
+
+## Decidability proof follow-up — 30 December 2026
+
+The constructor-case `decide` proof needed an explicit local `classical` scope for the proposition-valued list-membership equivalence. Restored that scope in `5cb12338ad54d12c056dd73b78830bc173d38d9c`. Exact-head full CI [52656665808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656665808) passed the Lean formalisation build and is executing model inventory; acceptance is pending completion of the workflow.
