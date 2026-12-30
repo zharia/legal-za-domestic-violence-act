@@ -1057,6 +1057,7 @@ theorem dva_s4_2_subsection3_applicant_branch_does_not_impose_complainant_status
 private def section4JurisdictionFacts :
     DVASection12JurisdictionFacts :=
   { textVersion := .substitutedByAct14Of2021
+    courtTextVersion := .act14Of2021Section2
     courtFacts := {
       courtIdentity := 70
       anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
