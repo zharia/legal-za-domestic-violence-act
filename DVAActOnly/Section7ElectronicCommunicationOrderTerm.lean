@@ -1,4 +1,5 @@
 import DVAActOnly.ElectronicCommunication
+import DVAActOnly.Section7ProhibitionRoutes
 
 namespace DomesticViolenceAct
 
@@ -13,12 +14,51 @@ this module does not import the harassment-specific section 1 definition of
 "communication" into section 7.
 -/
 
+
+private def s7GAContext (order respondent : Nat) :
+    DVASection7_1ProhibitionContextFacts :=
+  { protectionOrderIdentity := order
+    protectionOrderSource := .section6
+    courtIdentity := 1
+    courtFacts := {
+      courtIdentity := 1
+      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+      familyCourtEstablishedInTermsOfAnActOfParliament := False
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+    complainantIdentity := 20
+    complainantEvidence := .direct {
+      personIdentity := 20
+      respondentIdentity := respondent
+      isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+      domesticRelationshipEvidence := {
+        complainantIdentity := 20
+        respondentIdentity := respondent
+        route := .familyConsanguinityAffinityOrAdoption
+        marriedUnderLawCustomOrReligion := False
+        cohabitedInNatureOfMarriage := False
+        parentOrHadParentalResponsibility := False
+        familyRelatedByConsanguinityAffinityOrAdoption := True
+        engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+        closeRelationshipAssessment := none
+        sharedOrFormerlySharedResidence := False }
+      domesticViolenceFacts := {
+        complainantIdentity := 20
+        form := .physicalAbuse
+        evidence := .physicalAbuse {
+          complainantIdentity := 20
+          mechanism := .physicalViolence
+          directedAtComplainant := True
+          substanceClass := none
+          substanceAdministrationWithoutConsent := False } } }
+    respondentIdentity := respondent }
+
 inductive DVASection7GAProhibitedCommunication
   | discloseElectronicCommunication
       (facts : DVASection1ElectronicCommunicationFacts)
   | makeAvailableCommunication (communicationIdentity : Nat)
 
 structure DVASection7GAProtectionOrderTermFacts where
+  context : DVASection7_1ProhibitionContextFacts
   protectionOrderIdentity : Nat
   termProtectionOrderIdentity : Nat
   respondentIdentity : Nat
@@ -45,27 +85,37 @@ structure DVASection7GAProtectionOrderTermFacts where
 
 def DVASection7GAProtectionOrderTermQualifies
     (f : DVASection7GAProtectionOrderTermFacts) : Prop :=
+  DVASection7_1ProhibitionContextQualifies f.context ∧
+  f.context.protectionOrderIdentity = f.protectionOrderIdentity ∧
+  f.context.respondentIdentity = f.respondentIdentity ∧
   f.protectionOrderIdentity = f.termProtectionOrderIdentity ∧
   f.respondentIdentity = f.termRespondentIdentity ∧
   f.termSpecifiedInProtectionOrder ∧
   DVASection7GACommunicationIdentityQualifies f ∧
   DVASection7GAElectronicEvidenceQualifies f
 
+theorem dva_s7_1_ga_term_requires_s7_prohibition_context
+    (f : DVASection7GAProtectionOrderTermFacts)
+    (h : DVASection7GAProtectionOrderTermQualifies f) :
+    DVASection7_1ProhibitionContextQualifies f.context := h.1
+
 theorem dva_s7_1_ga_term_requires_same_protection_order_and_respondent
     (f : DVASection7GAProtectionOrderTermFacts)
     (h : DVASection7GAProtectionOrderTermQualifies f) :
     f.protectionOrderIdentity = f.termProtectionOrderIdentity ∧
-    f.respondentIdentity = f.termRespondentIdentity :=
-  ⟨h.1,h.2.1⟩
+    f.respondentIdentity = f.termRespondentIdentity := by
+  rcases h with ⟨_, _, _, hOrder, hRespondent, _, _, _⟩
+  exact ⟨hOrder, hRespondent⟩
 
 theorem dva_s7_1_ga_electronic_disclosure_requires_typed_communication
     (f : DVASection7GAProtectionOrderTermFacts)
     (h : DVASection7GAProtectionOrderTermQualifies f) :
     DVASection7GAElectronicEvidenceQualifies f :=
-  h.2.2.2.2
+  h.2.2.2.2.2.2.2
 
 example : DVASection7GAProtectionOrderTermQualifies
-    { protectionOrderIdentity := 1
+    { context := s7GAContext 1 10
+      protectionOrderIdentity := 1
       termProtectionOrderIdentity := 1
       respondentIdentity := 10
       termRespondentIdentity := 10
@@ -93,7 +143,8 @@ example : DVASection7GAProtectionOrderTermQualifies
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : DVASection7GAProtectionOrderTermQualifies
-    { protectionOrderIdentity := 2
+    { context := s7GAContext 2 11
+      protectionOrderIdentity := 2
       termProtectionOrderIdentity := 2
       respondentIdentity := 11
       termRespondentIdentity := 11
@@ -103,7 +154,8 @@ example : DVASection7GAProtectionOrderTermQualifies
   simp [DVASection7GAProtectionOrderTermQualifies]
 
 example : ¬ DVASection7GAProtectionOrderTermQualifies
-    { protectionOrderIdentity := 1
+    { context := s7GAContext 1 10
+      protectionOrderIdentity := 1
       termProtectionOrderIdentity := 2
       respondentIdentity := 10
       termRespondentIdentity := 10
@@ -113,7 +165,8 @@ example : ¬ DVASection7GAProtectionOrderTermQualifies
   simp [DVASection7GAProtectionOrderTermQualifies]
 
 example : ¬ DVASection7GAProtectionOrderTermQualifies
-    { protectionOrderIdentity := 1
+    { context := s7GAContext 1 10
+      protectionOrderIdentity := 1
       termProtectionOrderIdentity := 1
       respondentIdentity := 10
       termRespondentIdentity := 10
@@ -141,7 +194,8 @@ example : ¬ DVASection7GAProtectionOrderTermQualifies
     DVASection1ElectronicCommunicationsServiceQualifies]
 
 example : ¬ DVASection7GAProtectionOrderTermQualifies
-    { protectionOrderIdentity := 1
+    { context := s7GAContext 1 10
+      protectionOrderIdentity := 1
       termProtectionOrderIdentity := 1
       respondentIdentity := 10
       termRespondentIdentity := 10
@@ -170,7 +224,8 @@ example : ¬ DVASection7GAProtectionOrderTermQualifies
 
 
 example : ¬ DVASection7GAProtectionOrderTermQualifies
-    { protectionOrderIdentity := 1
+    { context := s7GAContext 1 10
+      protectionOrderIdentity := 1
       termProtectionOrderIdentity := 1
       respondentIdentity := 10
       termRespondentIdentity := 11
