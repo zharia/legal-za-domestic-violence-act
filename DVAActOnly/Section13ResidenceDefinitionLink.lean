@@ -81,7 +81,9 @@ theorem dva_s13_1_b_shared_residence_service_uses_DVA_definition_and_same_partie
       f.relationFacts.respondentIdentity = f.serviceFacts.respondentIdentity ∧
       f.relationFacts.sharedByComplainantAndRespondent := by
   rcases h.2 hShared with
-    ⟨residence,hEvidence,hIdentity,hQualifies,_,hComplainant,hRespondent,hSharedRelation⟩
+    ⟨residence,hEvidence,hIdentity,hQualifies,_,hComplainant,hRespondent,
+      _hComplainantUses,hRespondentResidenceIdentity,_hRespondentUses,
+      hSharedRelation⟩
   exact ⟨residence,hEvidence,hIdentity,hQualifies,
     hComplainant,hRespondent,hSharedRelation⟩
 
