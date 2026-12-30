@@ -123,9 +123,8 @@ theorem dva_s12_current_basis_list_exact :
     ∀ basis,
       basis ∈ dvaSection12JurisdictionBases ↔
         DVASection12BasisAllowed .substitutedByAct14Of2021 basis := by
-  classical
   intro basis
-  cases basis <;> decide
+  cases basis <;> simp [dvaSection12JurisdictionBases, DVASection12BasisAllowed]
 
 /-- The original-only catalogue contains exactly the undifferentiated
 respondent-residence constructor. -/
