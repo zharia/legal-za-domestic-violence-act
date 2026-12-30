@@ -5,10 +5,11 @@ namespace DomesticViolenceAct
 /-!
 # DVA section 12: jurisdiction and nationwide enforceability
 
-Subsections (1) and (2) are modelled in the text substituted by Act 14 of
-2021 section 18. Subsection (3) is retained from Act 116 of 1998. The
-institutional qualification of a court is consumed only through the DVA's
-section 1 definition; the referenced external Act remains opaque.
+Subsections (1) and (2) are modelled separately for the original Act
+116 of 1998 text and the substitution made by Act 14 of 2021 section 18.
+Subsection (3) is retained from Act 116 of 1998. The institutional
+qualification of a court is consumed only through the DVA's section 1
+definition; the referenced external Act remains opaque.
 -/
 
 /-- The eleven geographic connecting factors stated in section 12(1). -/
@@ -52,10 +53,11 @@ structure DVASection12JurisdictionFacts where
     DVASection12JurisdictionBasis → Prop
 
 /-- Study and the permanent/temporary respondent-residence alternatives are
-part of the substituted s 12(1) text. The original text instead has the
-single respondent-residence connection. Version is explicit because the
-permitted source corpus does not establish the proclamation-dependent
-commencement interval. -/
+part of the substituted s 12(1) text. The original text has one respondent
+residence connection alongside its complainant residence/business/employment,
+respondent business/employment and cause-of-action connections. Version is
+explicit because the permitted source corpus does not establish the
+proclamation-dependent commencement interval. -/
 def DVASection12BasisAllowed
     (version : DVASection12TextVersion)
     (basis : DVASection12JurisdictionBasis) : Prop :=
