@@ -5,9 +5,9 @@
 >  
 > ---
 > 
-# DVA-only formalisation — controlling scope and current execution
+# Current amended Act — controlling scope and current execution
 
-**Scope: Act 116 of 1998 + amendments only.**
+**Scope: current operative Act 116 of 1998, as amended and updated. Historical versions are not deliverables.**
 
 **Binding authority:** [DVA Scope Mandate](docs/DVA_SCOPE_MANDATE.md) and repository [AGENTS.md](AGENTS.md).
 
@@ -166,3 +166,8 @@ The final-order compliance relation now requires prescribed form for all represe
 ## Stage 1 — s 7(1) prohibition-context respondent trace
 
 DVASection7_1ProhibitionContextQualifies now requires the respondent embedded in direct complainant evidence to match the respondent named by the protection-order context. A negative mismatch regression rejects the context; child-in-care evidence remains available without an invented respondent identity requirement. The s 7 residence-definition consumers and Act-only core use the strengthened context. Code head f2affc46900c2067354cc24828952aa4ed65068d; exact-head CI [52610063947](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52610063947) passed including executable model inventory. This is a bounded context link, not complete s 7 traceability.
+
+
+## Current-Act traceability increment — DVA:s-7:L1482:d
+
+The current statutory unit `DVA:s-7:L1482:d` (s 7(1)(d)) maps to `DVASection7_1DSpecifiedPartProhibitionPermitted` in `DVAActOnly/Section7ProhibitionRoutes.lean`. The predicate now binds the specified part's parent residence identity to the same `sharedResidenceIdentity` identified in the order. The projection theorem exposes the equality, and a negative regression rejects a different parent residence. Source: `source/dva-section7-1d-shared-residence-identity-2026-12-30.md`. Exact-head CI [52683511953](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52683511953) is pending executable model inventory. AR-050 remains open for the remaining nested-unit semantics, source traceability and reverse mapping.
