@@ -20,6 +20,10 @@
 
 Only current operative DVA text is formalised. Amendment provenance is retained only to establish the present wording and current legal effect. Historical versions and historical chronology are excluded from the completion denominator. Regulations, prescribed forms, actual directives, National Instructions, Legal Aid rules/manuals, other statutes, case law, policies, administrative instruments and inferred obligations are excluded. A DVA cross-reference to an external source remains only an uninterpreted qualification where necessary.
 
+## Current-Act semantic increment — section 7(1)(d) same-residence identity — 30 December 2026
+
+`DVAActOnly.Section7ProhibitionRoutes` now requires `specifiedPartParentResidenceIdentity = sharedResidenceIdentity` for a s 7(1)(d) term. The field `sharedResidenceIdentity` was previously stored but not consumed, allowing a specified part to be linked to a different residence. The projection theorem exposes the same-residence identity; positive, existing negative, and new mismatched-parent negative regressions are present. Source: `source/dva-section7-1d-shared-residence-identity-2026-12-30.md`. Code head `96c86fa5f7f7ef16034fd86f17f337bb35b0b6a8`; exact-head CI [52683511953](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52683511953) is pending executable model inventory. This is a bounded AR-050 correction, not AR-050 closure.
+
 ## Latest accepted code increment — 28 December 2026
 
 **Latest accepted substantive code head:** `9656bfd1ff7d0a81781c7c676070dffac26eea74`. Exact-head full CI [52318205760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52318205760) passed the complete DVA-only gate. Sections 11–16 are accepted at this head; subsequent section 17 composition remains under verification.
