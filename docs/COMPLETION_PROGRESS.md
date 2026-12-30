@@ -1,5 +1,10 @@
 # Whole-Act aggregate report and controlling execution baseline — 29 December 2026
 
+## Current checkpoint — 30 December 2026, 03:xx SAST
+
+Latest accepted substantive code head `faecba2d4cf72628e22d8dbd45dd1e7c90ecd2c1` passed exact-head full CI [52658319219](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52658319219), including import boundary, whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Section 12 now has exact, duplicate-free catalogues for both the original eight and substituted eleven territorial bases; its respondent bridge explicitly accepts original undifferentiated respondent residence and rejects that constructor under the substituted text. The no-minimum-period rule remains keyed to version, party and basis, excluding cause-of-action paragraph (c). Section 12 is accepted only as a bounded semantic increment; AR-068 full nested-unit/source/version/reverse-traceability review and Stage 1 remain open. Whole-Act work continues under the controlling 11-stage plan.
+
+
 ## Current checkpoint — 30 December 2026
 
 Latest accepted substantive code head `cb055fd1616d553eede1ca988bde13dc0c6700d1` passed exact-head full CI [52636451477](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52636451477). The section 12 jurisdiction catalogue now proves the exact eleven substituted connections and eight original connections, distinguishes the original-only respondent-residence basis, and ties the no-minimum-period rule to statutory version, party and actual paragraph (a)/(b) basis. The section 4 negative study-connection regression now uses the same study basis in the outer selection and nested area-match evidence. This is a bounded AR-068 increment; complete nested-unit semantic/source/version review, court-area evidence, temporal interval qualification, reverse traceability and independent legal review remain open. Stage 1 and the whole Act remain incomplete.
