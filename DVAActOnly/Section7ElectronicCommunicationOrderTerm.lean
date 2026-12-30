@@ -52,6 +52,20 @@ private def s7GAContext (order respondent : Nat) :
           substanceAdministrationWithoutConsent := False } } }
     respondentIdentity := respondent }
 
+private theorem s7GAContextQualifies (order respondent : Nat) :
+    DVASection7_1ProhibitionContextQualifies (s7GAContext order respondent) := by
+  simp [s7GAContext, DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
 inductive DVASection7GAProhibitedCommunication
   | discloseElectronicCommunication
       (facts : DVASection1ElectronicCommunicationFacts)
@@ -137,7 +151,7 @@ example : DVASection7GAProtectionOrderTermQualifies
                   overElectronicCommunicationNetwork := True
                   isBroadcastingServiceUnderReferencedDefinition := False }
               route := .sentToPerson 20 .intendedRecipient } } } := by
-  simp [DVASection7GAProtectionOrderTermQualifies,
+  simp [DVASection7GAProtectionOrderTermQualifies, s7GAContextQualifies,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
@@ -151,7 +165,7 @@ example : DVASection7GAProtectionOrderTermQualifies
       specifiedCommunicationIdentity := 800
       termSpecifiedInProtectionOrder := True
       prohibitedCommunication := .makeAvailableCommunication 800 } := by
-  simp [DVASection7GAProtectionOrderTermQualifies]
+  simp [DVASection7GAProtectionOrderTermQualifies, s7GAContextQualifies]
 
 example : ¬ DVASection7GAProtectionOrderTermQualifies
     { context := s7GAContext 1 10
@@ -235,7 +249,8 @@ example : ¬ DVASection7GAProtectionOrderTermQualifies
   simp [DVASection7GAProtectionOrderTermQualifies]
 
 example : ¬ DVASection7GAProtectionOrderTermQualifies
-    { protectionOrderIdentity := 1
+    { context := s7GAContext 1 10
+      protectionOrderIdentity := 1
       termProtectionOrderIdentity := 1
       respondentIdentity := 10
       termRespondentIdentity := 10
