@@ -48,6 +48,9 @@ inductive DVASection12TextVersion
 
 structure DVASection12JurisdictionFacts where
   textVersion : DVASection12TextVersion
+  /-- The court definition has its own amendment history; it is not inferred
+  from the section 12 territorial-text version. -/
+  courtTextVersion : DVASection1CourtTextVersion
   courtFacts : DVASection1CourtFacts
   connectingBasisMatchesCourtArea :
     DVASection12JurisdictionBasis → Prop
@@ -84,7 +87,7 @@ at least one connection allowed by the applicable text version. Residence
 duration is not a threshold for the connections to which s 12(2) applies. -/
 def DVASection12CourtHasJurisdiction
     (f : DVASection12JurisdictionFacts) : Prop :=
-  DVASection1CourtQualifies f.courtFacts ∧
+  DVASection1CourtQualifiesForVersion f.courtTextVersion f.courtFacts ∧
     ∃ basis, f.connectingBasisMatchesCourtArea basis ∧
       DVASection12BasisAllowed f.textVersion basis
 
@@ -224,6 +227,7 @@ private def s12Court : DVASection1CourtFacts :=
 private def s12ComplainantTemporaryResidence :
     DVASection12JurisdictionFacts :=
   { textVersion := .substitutedByAct14Of2021
+    courtTextVersion := .act14Of2021Section2
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis =>
       basis = .complainantTemporaryResidence
@@ -231,6 +235,7 @@ private def s12ComplainantTemporaryResidence :
 
 private def s12StudyConnection (version : DVASection12TextVersion) : DVASection12JurisdictionFacts :=
   { textVersion := version
+    courtTextVersion := .act14Of2021Section2
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis => basis = .complainantStudy
  }
