@@ -5646,3 +5646,8 @@ The historical source audit found that `DVASection12BasisAllowed` admitted only 
 ### Section 12 exactness proof repair — 30 December 2026
 
 Exact-head CI [52634418343](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52634418343) built the main library targets but failed during the section 12 finite-catalogue exactness proof: the `simp` proof did not discharge the `List.mem`/version-predicate equivalence. Replaced that proof with constructor-case reduction via `decide` in code commit `eabee14c4745801e3457fe3f7f9493d1be09bcbf`. Exact-head full CI [52656347472](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656347472) is running. Next: confirm all gates including executable inventory, then update accepted code head and continue AR-068 review. Do not treat the section 12 tranche as accepted until that run succeeds.
+
+
+### Section 12 decidability repair — exact-head verification running
+
+The follow-up run [52656347472](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656347472) confirmed the catalogue theorem now reduces to constructor cases but showed that the proof still needed a local `classical` scope to supply decidability for the proposition-valued membership equivalence. Restored `classical` before `cases basis <;> decide` in code commit `5cb12338ad54d12c056dd73b78830bc173d38d9c`. Exact-head full CI [52656665808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656665808) has passed the formalisation build and is executing model inventory. Do not accept until that inventory and the complete workflow pass.
