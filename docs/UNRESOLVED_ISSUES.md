@@ -2214,3 +2214,12 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 **Verification:** exact-head full CI [52686699011](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52686699011) passed all gates at code head `20ab570fd7a96e9b5b9630fd3b223a33d270563c`, including full Lean build and executable model inventory. Core projection theorems expose the base context and base-order requirements.
 
 **Disposition — RESOLVED:** the active predicate now requires a qualifying s 7(1) context, matching order/source/court/complainant/respondent identities, and an affirmative base s 7(1) order-made fact. Negative regressions reject an absent base order and a mismatched base-order identity. Exact-head full CI [52686699011](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52686699011) passed. U-108's separate printed-conjunction interpretation remains open.
+
+
+## U-110 — Section 7(6) child-contact court and conditions gate — RESOLVED
+
+**Defect:** the previous contact-power model accepted a best-interests decision without proving that the decision-maker was a DVA-qualified court, and it carried a contact-condition reference without requiring that any referenced conditions were specified by the court.
+
+**Correction:** `DVASection7ChildContactPowerFacts` now carries court identity and qualification facts; the predicate binds the identity and requires `DVASection1CourtQualifies`. A present condition reference requires `contactConditionsSpecifiedByCourt`; no conditions are forced when none are specified. Positive and negative regressions cover the condition gate and existing child/identity/best-interests boundaries. See `source/dva-section7-6-child-contact-court-conditions-2026-12-30.md`.
+
+**Verification:** exact-head full CI [52687384460](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52687384460) passed at `743ecae5b7457ebc73b938ded9ce6eff30889370`, including the full Lean build and executable model inventory. U-110 is resolved as a bounded s 7(6) correction; AR-050 remains open for the remaining section 7 nested units and whole-Act traceability.
