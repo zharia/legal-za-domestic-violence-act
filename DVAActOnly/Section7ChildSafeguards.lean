@@ -248,6 +248,21 @@ example : DVASection7ChildContactPowerQualifies
       respondentIdentityInContactDecision := 31
       courtSatisfiedBestInterestsOfChild := True
       decision := .orderRespondentContact
+      contactConditionsReference := none
+      contactConditionsSpecifiedByCourt := False } := by
+  simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+
+example : DVASection7ChildContactPowerQualifies
+    { courtIdentity := 1
+      courtFacts := s7ChildCourtFacts
+      childIdentity := 21
+      childIdentityInBestInterestsFinding := 21
+      childAgeInYears := 10
+      respondentIdentity := 31
+      respondentIdentityInContactDecision := 31
+      courtSatisfiedBestInterestsOfChild := True
+      decision := .orderRespondentContact
       contactConditionsReference := some 700
       contactConditionsSpecifiedByCourt := True } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
