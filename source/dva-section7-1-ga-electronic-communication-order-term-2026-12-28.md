@@ -1,9 +1,12 @@
 # Section 7(1)(gA) — specified electronic communication order term
 
-**Date:** 28 December 2026  
-**Scope:** Domestic Violence Act 116 of 1998, section 7(1)(gA), read with the DVA section 1 definition of “electronic communication”. Section 7(1) paragraph (gA) was substituted by Act 14 of 2021, section 13(a), with effect from 14 April 2023.
+**Review date:** 30 December 2026  
+**Current statutory unit:** `DVA:s-7:L1492:gA` (AR-050)  
+**Scope:** current amended Domestic Violence Act 116 of 1998, section 7(1)(gA), read with the DVA section 1 definition of “electronic communication”. Amendment provenance is retained only to establish the present wording; historical versions are not modelled.
 
 ## Statutory alternatives
+
+The term is available only within the section 7(1) protection-order framework: a court must act by means of a protection order under section 5 or 6. The DVA-defined court and the same respondent/order identities must be carried into the term model.
 
 Paragraph (gA) distinguishes:
 1. disclosing any electronic communication; and
@@ -15,16 +18,16 @@ The first branch uses the DVA-defined “electronic communication”, including 
 
 ## Lean integration
 
-`DVAActOnly/Section7ElectronicCommunicationOrderTerm.lean` models the two alternatives separately. The term record binds the protection-order identity, respondent identity, specified communication identity and the fact that the term is specified in that protection order.
+`DVAActOnly/Section7ElectronicCommunicationOrderTerm.lean` models the two alternatives separately. The term record now carries a qualifying `DVASection7_1ProhibitionContextFacts`, binding the DVA-defined court, complainant, respondent and a section 5 or section 6 protection order. It also binds the protection-order identity, respondent identity, specified communication identity and the fact that the term is specified in that protection order. This closes the preamble/context gap in the former term-only record.
 
 For the electronic branch, the record must carry a typed `DVASection1ElectronicCommunicationFacts`, with identity equality to the communication specified in the order and the full section 1 electronic-communication/disclosure predicate. For the “make available any communication” branch, only the opaque communication identity is bound; no electronic-service condition is imposed.
 
 ## Regression coverage
 
-Positive examples cover both alternatives. Negative examples reject a term associated with a different protection order, an electronic communication whose identity differs from the communication specified in the order, and an electronic representation whose service facts fail the DVA section 1 service definition. The electronic branch's typed service/disclosure qualification is evaluated through the section 1 model.
+Positive examples cover both communication alternatives. Negative examples reject a term associated with a different protection order, a different respondent, a communication whose identity differs from the term, an electronic representation whose service facts fail the DVA section 1 service definition, and a term not specified in the protection order. The new context helper supplies a qualifying section 6 order and direct complainant evidence. The electronic branch's typed service/disclosure qualification is evaluated through the section 1 model.
 
 ## Boundary
 
 No external communications legislation, provider instrument, regulation, prescribed form or harassment-only communication test is imported. This formalises the identity and typed-definition joins in the order term; it does not decide the factual merits of issuing the protection order or prove an actual future breach.
 
-**Verification:** the module and core integration, including the negative regression for a non-qualifying electronic communications service, passed exact-head full CI [run 52279084204](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52279084204) at code head `5ee7b82f7ac7c283703b9ffe54314ec523719017`, including the executable model inventory.
+**Verification:** the pre-context module had passed earlier CI, but the current context refinement is not yet accepted. Exact-head CI is pending; see the progress ledger. The earlier run does not verify the new context model.
