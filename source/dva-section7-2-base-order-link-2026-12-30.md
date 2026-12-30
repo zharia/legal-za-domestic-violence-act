@@ -3,7 +3,7 @@
 **Date:** 30 December 2026  
 **Current statutory unit:** s 7(2); AR-050  
 **Source:** Act 116 of 1998, s 7(2), current amended text in `source/domestic-violence-act-116-of-1998.md`.  
-**Status:** implementation committed; exact-head CI pending.
+**Status:** accepted current-Act semantic correction.
 
 ## Statutory dependency
 
@@ -31,4 +31,4 @@ The permission predicate requires the base context to qualify and binds its prot
 
 The printed conjunction interpretation under U-108 remains separately parameterised. This note does not select either reading of s 7(2)(a)(i)–(ii).
 
-**Code head:** `427bf9d2b12d7cd371aef7cc2e376eff680e8c79`. Exact-head full CI pending.
+**Accepted code head:** `20ab570fd7a96e9b5b9630fd3b223a33d270563c`. Exact-head full CI [52686699011](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52686699011) passed all gates, including executable model inventory. Core projection theorems expose the base-context, base-order, court, reasonable-necessity and condition-evidence requirements. U-109 is resolved.
