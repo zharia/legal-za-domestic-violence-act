@@ -23,6 +23,10 @@ Added a positive s 5(2) regression using degrading conduct towards the complaina
 
 **Attribution boundary:** the emotional-abuse typed facts do not supply a separate actor-identity field. No actor identity is invented; the DVA respondent direct-act/alleged-act qualification remains separately represented in the generic respondent link.
 
+## Historical-version formalisation — 30 December 2026
+
+The active module now separately represents the original Act 116/1998 definition: a pattern of degrading or humiliating conduct towards the complainant, with the original three repeated-conduct illustrations and the serious-invasion qualifier for obsessive possessiveness/jealousy. The original predicate does not import the later express mental/psychological-harm gateway. The substituted definition remains separately represented with six conduct descriptors, the express harm condition and eight inclusive illustrations. The original version is not silently treated as the current gateway; no commencement interval is inferred.
+
 ## Verification
 
 Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`, commit `fdf1a52613d7ee5555e1d38602f8877c1903bf34`. Exact-head full CI [52414710271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52414710271) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Accepted.
