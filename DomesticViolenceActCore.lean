@@ -1771,12 +1771,14 @@ theorem act_only_core_s7_2_imposed_condition_requires_DVA_court_and_necessity
     dva_s7_2_imposed_additional_condition_requires_condition_evidence f h hImposed⟩
 
 
-theorem act_only_core_s7_5_a_included_address_details_require_order_terms_necessity
+theorem act_only_core_s7_5_a_each_included_detail_requires_order_term_necessity
     (f : DVASection7_5AddressProtectionFacts)
     (h : DVASection7_5AddressProtectionCompliant f)
-    (hIncluded : f.omissionFacts.detailsIncluded ≠ []) :
-    f.omissionFacts.natureOfOrderTermsNecessitatesInclusion :=
-  h.1.2 hIncluded
+    (detail : DVASection7_5ProtectedDetailKind)
+    (hIncluded : detail ∈ f.omissionFacts.detailsIncluded) :
+    detail ∈ f.omissionFacts.detailsNecessitatedByOrderTerms :=
+  dva_s7_5_a_each_included_detail_requires_order_term_necessity
+    f.omissionFacts h.1 detail hIncluded
 
 theorem act_only_core_s7_5_b_direction_requires_same_person_and_DVA_court
     (f : DVASection7_5AddressProtectionFacts)
