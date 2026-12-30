@@ -29,10 +29,10 @@ The model reuses the existing Section12TerritorialBasis and Section12Territorial
 
 DomesticViolence/Verification.lean now tests:
 - exclusion of study-only connection under the original version;
-- acceptance of study as a connection from 14 April 2023;
+- acceptance of study in the substituted text version; effective interval unresolved;
 - original no-minimum-period rule for complainant only;
 - no extension of that original rule to respondent connections;
-- substituted no-minimum-period rule for respondent connections from 14 April 2023.
+- substituted no-minimum-period rule for respondent connections in the substituted text version; effective interval unresolved.
 
 ## 4. B1/B2 disposition
 
