@@ -12098,3 +12098,8 @@ CI [52656347472](https://github.com/zharia/legal-za-domestic-violence-act/action
 ### Section 12 constructive proof follow-up — 30 December 2026
 
 Run [52656665808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656665808) showed that `classical` solved typeclass synthesis but caused `decide` to reduce through `Classical.choice`, so the theorem still failed. Replaced it with constructor cases and constructive `simp` (no local classical scope) in code commit `cfd2178b1a88cce3bf11350ec2ed6ceefde50658`. Exact-head full CI [52656999760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656999760) is running; section 12 remains pending.
+
+
+### Section 12 respondent-bridge gap found in nested review — 30 December 2026
+
+Review of the versioned respondent bridge found a missing explicit regression for original s 12(1)(b)'s undifferentiated respondent residence constructor and its exclusion under the substituted wording. Added a positive original-version test and a negative substituted-version test, retaining the respondent/complainant relationship identity join. Code commit `e675fedb05efb8da4d2acc41c1efc0036357cf16`; exact-head full CI [52658039014](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52658039014) is running. AR-068 remains open for full nested-unit and reverse-traceability review.
