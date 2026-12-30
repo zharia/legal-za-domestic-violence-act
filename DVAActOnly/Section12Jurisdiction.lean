@@ -295,6 +295,55 @@ example : ¬ DVASection12NoMinimumPeriodRuleApplies
     .substitutedByAct14Of2021 .respondent .respondentResidence := by
   simp [DVASection12NoMinimumPeriodRuleApplies]
 
+
+example : DVASection12NoMinimumPeriodRuleApplies
+    .originalAct116 .complainant .complainantTemporaryResidence := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
+example : DVASection12NoMinimumPeriodRuleApplies
+    .originalAct116 .complainant .complainantEmployment := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
+example : DVASection12NoMinimumPeriodRuleApplies
+    .substitutedByAct14Of2021 .complainant .complainantTemporaryResidence := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
+example : DVASection12NoMinimumPeriodRuleApplies
+    .substitutedByAct14Of2021 .complainant .complainantBusiness := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
+example : DVASection12NoMinimumPeriodRuleApplies
+    .substitutedByAct14Of2021 .complainant .complainantEmployment := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
+example : DVASection12NoMinimumPeriodRuleApplies
+    .substitutedByAct14Of2021 .respondent .respondentPermanentResidence := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
+example : DVASection12NoMinimumPeriodRuleApplies
+    .substitutedByAct14Of2021 .respondent .respondentTemporaryResidence := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
+example : DVASection12NoMinimumPeriodRuleApplies
+    .substitutedByAct14Of2021 .respondent .respondentBusiness := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
+example : DVASection12NoMinimumPeriodRuleApplies
+    .substitutedByAct14Of2021 .respondent .respondentEmployment := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
+example : ¬ DVASection12NoMinimumPeriodRuleApplies
+    .originalAct116 .respondent .respondentBusiness := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
+example : ¬ DVASection12NoMinimumPeriodRuleApplies
+    .originalAct116 .respondent .respondentEmployment := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
+example : ¬ DVASection12NoMinimumPeriodRuleApplies
+    .substitutedByAct14Of2021 .respondent .causeOfAction := by
+  simp [DVASection12NoMinimumPeriodRuleApplies]
+
 example : DVASection12CourtHasJurisdiction
     s12ComplainantTemporaryResidence := by
   constructor
