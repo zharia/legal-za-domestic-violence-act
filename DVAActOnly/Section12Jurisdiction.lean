@@ -124,7 +124,8 @@ theorem dva_s12_current_basis_list_exact :
       basis ∈ dvaSection12JurisdictionBases ↔
         DVASection12BasisAllowed .substitutedByAct14Of2021 basis := by
   classical
-  decide
+  intro basis
+  cases basis <;> simp [dvaSection12JurisdictionBases, DVASection12BasisAllowed]
 
 /-- The original-only catalogue contains exactly the undifferentiated
 respondent-residence constructor. -/
@@ -133,7 +134,8 @@ theorem dva_s12_original_only_basis_list_exact :
       basis ∈ dvaSection12OriginalOnlyJurisdictionBases ↔
         basis = .respondentResidence := by
   classical
-  decide
+  intro basis
+  cases basis <;> simp [dvaSection12OriginalOnlyJurisdictionBases]
 
 theorem dva_s12_respondent_residence_is_original_only :
     DVASection12BasisAllowed .originalAct116 .respondentResidence ∧
