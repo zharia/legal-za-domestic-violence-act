@@ -261,8 +261,8 @@ private theorem s12LinkedComplainantEvidenceQualifies :
     s12LinkedComplainant,s12LinkedRelationship,s12LinkedDomesticViolence]
 
 private theorem s12LinkedCourtQualifies :
-    DVASection1CourtQualifies s12LinkedCourt := by
-  simp [DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifiesForVersion .act14Of2021Section2 s12LinkedCourt := by
+  simp [DVASection1CourtQualifiesForVersion,
     s12LinkedCourt]
 
 private theorem s12LinkedComplainantConnectionQualifiesOfAllowed
