@@ -53,3 +53,8 @@ The section 12 catalogue exactness theorem initially used a simplifier proof tha
 ## Decidability proof follow-up — 30 December 2026
 
 The constructor-case `decide` proof needed an explicit local `classical` scope for the proposition-valued list-membership equivalence. Restored that scope in `5cb12338ad54d12c056dd73b78830bc173d38d9c`. Exact-head full CI [52656665808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656665808) passed the Lean formalisation build and is executing model inventory; acceptance is pending completion of the workflow.
+
+
+## Exact-head proof verification — 30 December 2026
+
+The subsequent exact-head build exposed a missing local `classical` scope in the substituted jurisdiction catalogue's extensionality theorem. The theorem now explicitly enters classical decidability before constructor-case simplification; the statutory catalogue and `DVASection12BasisAllowed` predicate are unchanged by this proof repair. Corrected head `c5a6b3d252458d320cd2210b9e93691fbfb29a64` passed exact-head full CI [52673462058](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52673462058), including the executable model inventory. The original and substituted catalogues remain bounded, exact model claims; AR-068 nested-unit semantic/source/version/reverse-traceability acceptance remains open.
