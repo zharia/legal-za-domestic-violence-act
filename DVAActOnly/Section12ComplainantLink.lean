@@ -52,7 +52,8 @@ def DVASection12ComplainantConnectionQualifies
   f.jurisdictionFacts.connectingBasisMatchesCourtArea
     (DVASection12ComplainantConnectionMapsToJurisdictionBasis
       f.connectionBasis) ∧
-  DVASection1CourtQualifies f.jurisdictionFacts.courtFacts
+  DVASection1CourtQualifiesForVersion f.jurisdictionFacts.courtTextVersion
+    f.jurisdictionFacts.courtFacts
 
 theorem dva_s12_complainant_connection_requires_DVA_defined_complainant
     (f : DVASection12ComplainantConnectionFacts)
@@ -118,6 +119,7 @@ private def s12LinkedComplainantConnection :
     DVASection12ComplainantConnectionFacts :=
   { jurisdictionFacts :=
       { textVersion := .substitutedByAct14Of2021
+        courtTextVersion := .act14Of2021Section2
         courtFacts := s12LinkedCourt
         connectingBasisMatchesCourtArea := fun basis =>
           basis = .complainantTemporaryResidence }
@@ -238,6 +240,7 @@ private def s12LinkedComplainantConnectionFor
     DVASection12ComplainantConnectionFacts :=
   { jurisdictionFacts :=
       { textVersion := version
+        courtTextVersion := .act14Of2021Section2
         courtFacts := s12LinkedCourt
         connectingBasisMatchesCourtArea := fun candidate =>
           candidate = DVASection12ComplainantConnectionMapsToJurisdictionBasis basis }
