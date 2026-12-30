@@ -143,7 +143,9 @@ private def s13EndToEndSharedFacts :
       respondentIdentity := 22
       sharedByComplainantAndRespondent := True
       complainantUsesResidence := True
-      complainantOrdinarilyLivesOrLivedInResidence := True } }
+      complainantOrdinarilyLivesOrLivedInResidence := True }
+    respondentResidenceIdentity := 80
+    respondentUsesSameResidence := True }
 
 private def s13EndToEndFixture : DVASection13SharedResidenceEndToEndFacts :=
   { affectedRecipientFacts := s13EndToEndOrdinaryFacts
