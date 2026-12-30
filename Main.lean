@@ -3,7 +3,7 @@ import DomesticViolenceActCore
 open DomesticViolenceAct
 
 def main : IO Unit := do
-  IO.println "South African Domestic Violence Act 116 of 1998 — Act-only core"
+  IO.println "South African Domestic Violence Act 116 of 1998 — current amended Act core"
   IO.println s!"Act components indexed: {allActComponents.length}"
   IO.println s!"Subsection coverage entries: {subsectionCoverage.length}"
   IO.println s!"DVA Schedule amendment entries: {dvaScheduleEntries.length}"
@@ -34,7 +34,6 @@ def main : IO Unit := do
   IO.println "Section 1 Minister: Cabinet member responsible for administration of justice"
   IO.println "Section 1 member of SAPS: membership under the referenced Act"
   IO.println "Section 1 peace officer: qualification under the referenced Criminal Procedure Act definition (opaque)"
-  IO.println s!"Section 1 court definition text states: {dvaSection1CourtTextVersions.length} (1998, 2008, 2021)"
   IO.println "Section 1 current court: magistrates court for a district under referenced Act (opaque)"
   IO.println "Section 1 clerk of the court: clerk OR assistant clerk appointed under referenced section 13 (opaque)"
   IO.println "Section 1 care giver: age over 18; DVA protected recipient; daily-needs responsibility OR substantial contact"
@@ -93,4 +92,4 @@ def main : IO Unit := do
   IO.println s!"Section 17(2) imprisonment ceiling (months): {DVASection17Subsection2Penalty.maximumImprisonmentMonths}"
   IO.println s!"Section 17(4) imprisonment ceiling (months): {DVASection17Subsection4Penalty.maximumImprisonmentMonths}"
   IO.println "Build boundary: DomesticViolenceActCore"
-  IO.println "Status: partial core; provision-version reconciliation remains open"
+  IO.println "Status: current amended Act core; whole-Act semantic and source-traceability closure remains open"
