@@ -316,8 +316,8 @@ private theorem s12RespondentLinkQualifies :
     s12RespondentRelationship,s12RespondentDomesticViolence]
 
 private theorem s12RespondentCourtQualifies :
-    DVASection1CourtQualifies s12RespondentCourt := by
-  simp [DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifiesForVersion .act14Of2021Section2 s12RespondentCourt := by
+  simp [DVASection1CourtQualifiesForVersion,
     s12RespondentCourt]
 
 private theorem s12RespondentConnectionQualifiesOfAllowed
