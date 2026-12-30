@@ -12108,3 +12108,8 @@ Run [52656665808](https://github.com/zharia/legal-za-domestic-violence-act/actio
 ### Section 12 respondent-bridge gap found in nested review — 30 December 2026
 
 Review of the versioned respondent bridge found a missing explicit regression for original s 12(1)(b)'s undifferentiated respondent residence constructor and its exclusion under the substituted wording. Added a positive original-version test and a negative substituted-version test, retaining the respondent/complainant relationship identity join. Code commit `e675fedb05efb8da4d2acc41c1efc0036357cf16`; exact-head full CI [52658039014](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52658039014) is running. AR-068 remains open for full nested-unit and reverse-traceability review.
+
+
+### Section 13 shared-residence fixture repair — 30 December 2026
+
+Exact-head full CI [52660343539](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52660343539) passed the primary Lean build but the executable inventory's secondary module build caught a stale `Section13SharedResidenceEndToEnd` fixture: the shared-residence relation model had acquired respondent residence identity/use fields, but the original respondent-service fixture did not populate them. Added the missing identity binding and respondent-use fact, matching the same residence used by the complainant and ordinary service. Corrective code commit `2606bc87447ad0026eb4b08ff69fb1f1385227c4`; exact-head CI pending. This is a fixture repair, not a claim of substantive section 13 completion.
