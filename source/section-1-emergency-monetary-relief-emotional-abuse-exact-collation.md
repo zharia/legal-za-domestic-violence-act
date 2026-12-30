@@ -3,7 +3,7 @@
 **Instruments:** Domestic Violence Act 116 of 1998, section 1(1); Domestic Violence Amendment Act 14 of 2021, section 2.  
 **Original source:** GG 19537, 2 December 1998, printed folio 5.  
 **Amending source:** GG 45824, 28 January 2022, printed folios 10–11 (Act 14/2021 section 2).  
-**Effective interval:** original wording from 15 December 1999 until 14 April 2023; substituted wording effective 14 April 2023 under Proclamation R.117/2023.  
+**Text-version treatment:** the original Act 116/1998 wording and the Act 14/2021 s 2 substituted wording are collated separately. The effective interval for the substitution is unresolved because the amending Act makes commencement proclamation-dependent and the proclamation is outside the permitted source corpus.  
 **Status:** bounded exact-text collation completed for these two original defined-term identities.
 
 ## Method and source hierarchy
