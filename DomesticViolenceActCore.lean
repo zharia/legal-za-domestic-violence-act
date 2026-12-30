@@ -1395,12 +1395,21 @@ theorem act_only_core_s7_5_c_child_address_rule_requires_DVA_child_and_protected
 theorem act_only_core_s7_6_child_contact_power_requires_same_child_and_best_interests
     (f : DVASection7ChildContactPowerFacts)
     (h : DVASection7ChildContactPowerQualifies f) :
-    DVASection1Child f.childAgeInYears ∧
-    f.childIdentity = f.childIdentityInBestInterestsFinding ∧
-    f.courtSatisfiedBestInterestsOfChild :=
-  ⟨(dva_s7_6_contact_power_requires_DVA_child_and_same_child f h).1,
+    DVASection1CourtQualifies f.courtFacts ∧
+      f.courtFacts.courtIdentity = f.courtIdentity ∧
+      DVASection1Child f.childAgeInYears ∧
+      f.childIdentity = f.childIdentityInBestInterestsFinding ∧
+      f.courtSatisfiedBestInterestsOfChild ∧
+      (f.contactConditionsReference.isSome →
+        f.contactConditionsSpecifiedByCourt) :=
+  ⟨(dva_s7_6_contact_power_requires_DVA_qualified_court f h).2,
+   (dva_s7_6_contact_power_requires_DVA_qualified_court f h).1,
+   (dva_s7_6_contact_power_requires_DVA_child_and_same_child f h).1,
    (dva_s7_6_contact_power_requires_DVA_child_and_same_child f h).2,
-   dva_s7_6_contact_power_requires_court_best_interests_finding f h⟩
+   dva_s7_6_contact_power_requires_court_best_interests_finding f h,
+   fun hConditions =>
+     dva_s7_6_contact_power_requires_contact_conditions_to_be_court_specified
+       f h hConditions⟩
 
 
 theorem act_only_core_s5_1a_has_two_child_investigation_routes :
