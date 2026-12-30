@@ -1754,9 +1754,12 @@ theorem act_only_core_s7_2_imposed_condition_requires_DVA_court_and_necessity
       f.reasonablyNecessaryToProtectAndProvideForSafetyHealthOrWellbeing ∧
       DVASection7_2ConditionEvidenceQualifies f.conditionEvidence
         f.protectionOrderIdentity f.complainantIdentity f.respondentIdentity := by
-  rcases h hImposed with
-    ⟨hContext,_,_,_,_,_,hBaseOrder,_,hCourt,hNecessary,hEvidence⟩
-  exact ⟨hContext,hBaseOrder,hCourt,hNecessary,hEvidence⟩
+  exact ⟨
+    dva_s7_2_imposed_additional_condition_requires_base_context f h hImposed,
+    dva_s7_2_additional_condition_requires_base_section7_1_order f h hImposed,
+    dva_s7_2_imposed_additional_condition_requires_DVA_court f h hImposed,
+    dva_s7_2_imposed_additional_condition_requires_reasonable_necessity f h hImposed,
+    dva_s7_2_imposed_additional_condition_requires_condition_evidence f h hImposed⟩
 
 
 theorem act_only_core_s7_5_a_included_address_details_require_order_terms_necessity
