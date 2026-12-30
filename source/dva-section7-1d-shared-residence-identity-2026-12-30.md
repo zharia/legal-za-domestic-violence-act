@@ -29,3 +29,8 @@ This is a bounded correction to the same-residence referent in s 7(1)(d). It doe
 ## Consumer-link correction — 30 December 2026
 
 The first exact-head workflow [52683511953](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52683511953) compiled the changed prohibition module but failed during the full module inventory because `DVAActOnly/Section7ResidenceDefinitionLink.lean` still destructured the former two-part specified-part predicate and its fixture omitted the new parent-residence identity field. The consumer link has now been updated to expose the parent-residence equality against the DVA-defined residence identity, and the fixture supplies the same residence identity. Corrective code head: `97c1beeaddecacd4da3b369b9525ad6e0d7231e5`. Exact-head CI is pending. The initial failure is retained as a verification finding; no failure has been concealed or waived.
+
+
+## Exact-head acceptance — 30 December 2026
+
+Corrective changes to the dependent DVA residence consumer and core projection were verified by exact-head full CI [52684144367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52684144367) at `8a51071aa7ae6616059a92678fe59506638ee9b8`. All gates passed: DVA-only import boundary, pinned toolchain, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The consumer theorem now projects the part-parent identity against the DVA-defined residence identity. This accepts the s 7(1)(d) identity correction only; AR-050 remains open.
