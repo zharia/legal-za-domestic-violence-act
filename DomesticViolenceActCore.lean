@@ -142,9 +142,7 @@ Instructions, delegated-instrument registers and external-statute models.
 
 The imported whole-Act core represents DVA provisions. References which the
 Act itself makes to external enactments remain opaque inputs; this target
-does not import or formalise those enactments. The DVA Schedule is included
-only as its literal four-entry amendment-instruction inventory; no target
-Act is formalised. The amendment chronology is included with proclamation dates left unresolved unless the amending Act itself states a date.
+does not import or formalise those enactments. The DVA Schedule is included only as its literal statutory content. Historical amendment chronology is not part of the active current-law model.
 -/ 
 
 namespace DomesticViolenceAct
@@ -164,15 +162,6 @@ theorem act_only_core_schedule_inventory :
 theorem act_only_core_schedule_has_five_provision_level_targets :
     dvaScheduleProvisionTargets.length = 5 :=
   dva_schedule_has_five_provision_level_targets
-
-theorem act_only_core_amendment_map_inventory :
-    dva2021AmendmentMap.length = 26 := dva2021_amendment_map_has_26_amending_sections
-
-theorem act_only_core_amendment_link_inventory :
-    dvaPrimaryAmendmentLinks.length = 17 := dva_primary_amendment_link_count
-
-theorem act_only_core_commencement_record_inventory :
-    dvaEnactmentChronology.length = 7 := dva_amendment_chronology_has_seven_events
 
 theorem act_only_core_s17_3_actor_inventory :
     dvaSection17ECSPActors.length = 2 := dva_s17_3_has_two_actor_classes
