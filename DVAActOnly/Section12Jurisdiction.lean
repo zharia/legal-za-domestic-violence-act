@@ -190,7 +190,7 @@ def DVASection12NoMinimumPeriodRuleApplies
 theorem dva_s12_jurisdiction_requires_DVA_defined_court
     (f : DVASection12JurisdictionFacts)
     (h : DVASection12CourtHasJurisdiction f) :
-    DVASection1CourtQualifies f.courtFacts :=
+    DVASection1CourtQualifiesForVersion f.courtTextVersion f.courtFacts :=
   h.1
 
 theorem dva_s12_jurisdiction_requires_at_least_one_geographic_basis
@@ -247,6 +247,69 @@ private def s12Connection
   { textVersion := version
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun candidate => candidate = basis }
+
+
+private def s12ConnectionWithCourtVersion
+    (version : DVASection12TextVersion)
+    (courtVersion : DVASection1CourtTextVersion)
+    (court : DVASection1CourtFacts)
+    (basis : DVASection12JurisdictionBasis) :
+    DVASection12JurisdictionFacts :=
+  { textVersion := version
+    courtTextVersion := courtVersion
+    courtFacts := court
+    connectingBasisMatchesCourtArea := fun candidate => candidate = basis }
+
+private def s12OriginalFamilyCourtOnly : DVASection1CourtFacts :=
+  { courtIdentity := 120
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := True
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
+
+private def s12DistrictMagistratesCourt : DVASection1CourtFacts :=
+  { courtIdentity := 121
+    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
+    familyCourtEstablishedInTermsOfAnActOfParliament := False
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+example : DVASection12CourtHasJurisdiction
+    (s12ConnectionWithCourtVersion .originalAct116 .originalAct116
+      s12OriginalFamilyCourtOnly .complainantPermanentResidence) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12ConnectionWithCourtVersion,s12OriginalFamilyCourtOnly,
+    DVASection1CourtQualifiesForVersion]
+
+example : ¬ DVASection12CourtHasJurisdiction
+    (s12ConnectionWithCourtVersion .originalAct116
+      .act31Of2008Schedule1Item1 s12OriginalFamilyCourtOnly
+      .complainantPermanentResidence) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12ConnectionWithCourtVersion,s12OriginalFamilyCourtOnly,
+    DVASection1CourtQualifiesForVersion]
+
+example : ¬ DVASection12CourtHasJurisdiction
+    (s12ConnectionWithCourtVersion .originalAct116
+      .act14Of2021Section2 s12OriginalFamilyCourtOnly
+      .complainantPermanentResidence) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12ConnectionWithCourtVersion,s12OriginalFamilyCourtOnly,
+    DVASection1CourtQualifiesForVersion]
+
+example : DVASection12CourtHasJurisdiction
+    (s12ConnectionWithCourtVersion .originalAct116
+      .act31Of2008Schedule1Item1 s12DistrictMagistratesCourt
+      .complainantPermanentResidence) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12ConnectionWithCourtVersion,s12DistrictMagistratesCourt,
+    DVASection1CourtQualifiesForVersion]
+
+example : DVASection12CourtHasJurisdiction
+    (s12ConnectionWithCourtVersion .substitutedByAct14Of2021
+      .act14Of2021Section2 s12DistrictMagistratesCourt
+      .complainantPermanentResidence) := by
+  simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
+    s12ConnectionWithCourtVersion,s12DistrictMagistratesCourt,
+    DVASection1CourtQualifiesForVersion]
 
 example : ¬ DVASection12CourtHasJurisdiction (s12StudyConnection .originalAct116) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
