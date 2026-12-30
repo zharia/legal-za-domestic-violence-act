@@ -2201,3 +2201,16 @@ The shared s 7(1) context now joins direct complainant evidence's respondent ide
 ## Current-Act AR-050 bounded acceptance — section 7(1)(d) and (g)
 
 The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part to the same shared residence identified by the order. Both are linked to the DVA s 1 residence definition; s 7(1)(g) additionally binds the complainant's ordinary residence use. Exact-head full CI [52684144367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52684144367) passed at `8a51071aa7ae6616059a92678fe59506638ee9b8`. This resolves only these identity gaps; AR-050 remains open for the other statutory units, source comparison, proof/test completeness and reverse traceability.
+
+
+## U-109 — Section 7(2) additional condition must be attached to a subsection (1) order — IN VERIFICATION
+
+**Current-law scope:** Act 116 of 1998, s 7(2). Historical versions are excluded.
+
+**Defect:** The prior `DVASection7_2AdditionalConditionFacts` model carried a protection-order identity and source but did not require a qualifying subsection (1) prohibition context or an actual subsection (1) order. It could therefore accept an additional condition without establishing the statutory “in addition to any order referred to in subsection (1)” dependency.
+
+**Correction committed:** The facts record now carries a qualifying `DVASection7_1ProhibitionContextFacts` and an affirmative `baseSection7_1OrderMade` proposition. The permission predicate binds the base order's identity, source, court, complainant and respondent to the additional-condition record. Negative regressions reject an absent subsection (1) order and a mismatched base-order identity. See `source/dva-section7-2-base-order-link-2026-12-30.md`.
+
+**Verification:** code head `427bf9d2b12d7cd371aef7cc2e376eff680e8c79`; exact-head full CI pending. Do not mark resolved until full executable model inventory passes.
+
+**Closure criteria:** exact-head full CI; bidirectional source-to-model and model-to-source traceability; retain U-108's separate printed-conjunction reservation unless independently resolved from the current statutory text.
