@@ -17,15 +17,15 @@
 | Full replacement | Domestic Violence Amendment Act 14 of 2021, s 2 | Act 14 substituted text version; effective interval not established by permitted Act text | Expressly substitutes the whole of DVA s 1 “as amended by section 10 of Act 31 of 2008”. This is not a series of isolated insertions: it establishes a new complete s 1 text and carries forward selected prior wording while revising, adding and deleting definitions and subparagraphs. |
 | Later amendment to s 1 | No later DVA s 1 amendment identified in the bounded five-amending-Act corpus (Acts 55/2003, 31/2008, 1/2011, 14/2021 and 15/2023) | Not asserted beyond the checked source horizon | A1/A2 closure still requires final source-corpus reconciliation and reverse traceability; no secondary consolidation is used to establish the text. The effective interval is not inferred from s 6A or any other excluded instrument. |
 
-**Commencement:** Act 14 of 2021 was assented to on 25 January 2022 and published in GG 45824 on 28 January 2022. Proclamation R.117 of 2023 brought the relevant general provisions into operation on 14 April 2023, except DVA s 6A. The substituted s 1 is not s 6A and is treated as operative from 14 April 2023.
+**Commencement:** Act 14 of 2021 was assented to on 25 January 2022 and published in GG 45824 on 28 January 2022. Section 28(1) makes the general commencement proclamation-dependent; the commencement proclamation is excluded by the binding source mandate. The substituted s 1 text version is therefore represented without assigning an effective date.
 
 ## What the 2021 substitution proves
 
 Act 14 of 2021 s 2 is the controlling amendment instruction. Its heading expressly identifies the preceding state of s 1 as amended by Act 31 of 2008; subsection 2 then says the new section is substituted for s 1 of the principal Act. The correct historical model is therefore:
 
-1. original s 1 wording until the 2008 court-definition substitution;
-2. the 2008 version of s 1 until 14 April 2023; and
-3. the complete replacement enacted by Act 14 of 2021 from 14 April 2023.
+1. original s 1 wording until the Act 31/2008 court-definition substitution (effective interval unresolved);
+2. the Act 31/2008 s 1 text version until the Act 14/2021 replacement (both effective boundaries unresolved); and
+3. the complete replacement enacted by Act 14 of 2021, with effective interval unresolved under s 28(1).
 
 The amending Act's square-bracket and underline conventions are substantive editorial evidence: bracketed bold text denotes omissions and underlining denotes insertions. The 2021 text shows, among other changes:
 
@@ -62,7 +62,7 @@ This list is an orientation to visible legislative changes, not an exhaustive re
 - Original DVA, GG 19537 (2 December 1998), official PDF: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Jurisdiction of Regional Courts Amendment Act 31 of 2008, official Justice PDF: https://www.justice.gov.za/legislation/acts/2008-031.pdf
 - Domestic Violence Amendment Act 14 of 2021, GG 45824 (28 January 2022), especially s 2 and printed pp. 4–18: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419 (14 April 2023): https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- Act 14/2021 s 28(1) commencement is proclamation-dependent; the excluded proclamation is not used to assign an effective date.
 - SAFLII consolidated comparison text, updated 3 April 2024: https://www.saflii.org/za/legis/consol_act/dva1998178/
 
 ## Definition identity crosswalk increment — 20 December 2026
