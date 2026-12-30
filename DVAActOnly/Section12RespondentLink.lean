@@ -224,6 +224,7 @@ example : DVASection12RespondentConnectionQualifies
       jurisdictionFacts :=
         { s12RespondentConnection.jurisdictionFacts with
           textVersion := .originalAct116
+          courtTextVersion := .act31Of2008Schedule1Item1
           connectingBasisMatchesCourtArea := fun basis =>
             basis = .respondentResidence }
       connectionBasis := .originalResidence } := by
