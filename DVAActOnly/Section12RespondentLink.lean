@@ -331,6 +331,18 @@ private theorem s12RespondentConnectionQualifiesOfAllowed
   · rfl
 
 example : DVASection12RespondentConnectionQualifies
+    (s12RespondentConnectionFor .originalAct116 .originalResidence) := by
+  apply s12RespondentConnectionQualifiesOfAllowed
+  simp [DVASection12BasisAllowed,DVASection12RespondentConnectionMapsToJurisdictionBasis]
+
+example : ¬ DVASection12RespondentConnectionQualifies
+    (s12RespondentConnectionFor .substitutedByAct14Of2021 .originalResidence) := by
+  intro h
+  have hAllowed := h.2.2.1
+  simp [DVASection12BasisAllowed,DVASection12RespondentConnectionMapsToJurisdictionBasis,
+    s12RespondentConnectionFor] at hAllowed
+
+example : DVASection12RespondentConnectionQualifies
     (s12RespondentConnectionFor .originalAct116 .business) := by
   apply s12RespondentConnectionQualifiesOfAllowed
   simp [DVASection12BasisAllowed,DVASection12RespondentConnectionMapsToJurisdictionBasis]
