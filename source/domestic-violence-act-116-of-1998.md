@@ -3,7 +3,7 @@
 > **Purpose:** convenience transcription of the current amended Act text for source comparison and navigation. This file is not an authoritative promulgated instrument or a certified consolidation, and it is not the project's legal source of truth.
 > **Current-law target:** the single current operative text of Act 116 of 1998, as amended and updated. Historical versions are not a deliverable.
 > **Primary statutory authority:** the enacted Domestic Violence Act 116 of 1998 and only those provisions of amending Acts that amend Act 116. The amending provisions are used to establish the present wording and legal effect, not to create a historical version library.
-> **Source limitation:** this transcription originated from a secondary consolidation updated to 3 April 2024. Its text must be checked against the permitted enacted source records for any current-law claim. It must not be described as independently current or authoritative merely because it is retained here.
+> **Source limitation:** this transcription originated from the secondary consolidation updated to 3 April 2024, which the official South African Government Act page still identifies as the complete amended Act as at 30 December 2026. It remains a comparison/convenience text, not authoritative law. See `source/current-act-currency-check-2026-12-30.md`.
 > **Repository source review:** 30 December 2026. See [the current operative Act baseline](../docs/CURRENT_ACT_BASELINE.md) for the governing scope and unresolved commencement qualifications.
 
 ---Domestic Violence Act 116 of 1998 (South Africa)
