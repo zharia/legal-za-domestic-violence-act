@@ -5695,3 +5695,11 @@ The nested AR-068 audit found that `DVASection12CourtHasJurisdiction` and both p
 ## Current-Act section 7 same-residence identity tranche — exact-head accepted
 
 For current statutory units `DVA:s-7:L1482:d` and `DVA:s-7:L1492:g`, the specified part is now explicitly bound to the same shared residence identified in the protection order. The s 7(1)(d) and (g) predicates enforce parent-residence identity; the s 7(1)(d) and (g) DVA residence consumer links bind the residence, parties and applicable complainant residence use. Negative regressions reject a different parent residence; s 7(1)(g) also rejects missing ordinary residence use. Exact-head full CI [52684144367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52684144367) passed at `8a51071aa7ae6616059a92678fe59506638ee9b8`. This is a bounded correction only; AR-050 remains open.
+
+
+## Current-Act section 7(1)(gA) and 7(2) context closure — accepted
+
+- `DVA:s-7:L1492:gA`: term model requires qualifying s 7(1) protection-order context, DVA court, complainant/respondent, matching order/respondent identities; positive s 5 and s 6 routes. Source: `source/dva-section7-1-ga-electronic-communication-order-term-2026-12-28.md`. Exact-head full CI [52686106639](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52686106639) passed.
+- `DVA:s-7:L1515:2`: additional condition requires a qualifying s 7(1) context and an affirmative base-order fact, with same order/source/court/parties. Source: `source/dva-section7-2-base-order-link-2026-12-30.md`. Exact-head full CI [52686699011](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52686699011) passed.
+
+These bounded units are accepted; AR-050 remains open for the rest of section 7 and whole-Act completion.
