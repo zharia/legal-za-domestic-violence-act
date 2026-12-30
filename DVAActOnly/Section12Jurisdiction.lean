@@ -235,7 +235,10 @@ private def s12ComplainantTemporaryResidence :
 
 private def s12StudyConnection (version : DVASection12TextVersion) : DVASection12JurisdictionFacts :=
   { textVersion := version
-    courtTextVersion := .act14Of2021Section2
+    courtTextVersion :=
+      match version with
+      | .originalAct116 => .act31Of2008Schedule1Item1
+      | .substitutedByAct14Of2021 => .act14Of2021Section2
     courtFacts := s12Court
     connectingBasisMatchesCourtArea := fun basis => basis = .complainantStudy
  }
