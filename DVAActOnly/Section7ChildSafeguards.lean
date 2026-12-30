@@ -315,4 +315,22 @@ example : ¬ DVASection7ChildContactPowerQualifies
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
 
+
+
+example : ¬ DVASection7ChildContactPowerQualifies
+    { courtIdentity := 1
+      courtFacts := { s7ChildCourtFacts with
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
+      childIdentity := 20
+      childIdentityInBestInterestsFinding := 20
+      childAgeInYears := 10
+      respondentIdentity := 30
+      respondentIdentityInContactDecision := 30
+      courtSatisfiedBestInterestsOfChild := True
+      decision := .refuseRespondentContact
+      contactConditionsReference := none
+      contactConditionsSpecifiedByCourt := False } := by
+  simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+
 end DomesticViolenceAct
