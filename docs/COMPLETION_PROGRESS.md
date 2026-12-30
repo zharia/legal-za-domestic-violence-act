@@ -12203,3 +12203,8 @@ The s 7(6) model previously checked child identity, age, respondent identity and
 ## Section 7(6) child-contact court and conditions — accepted 30 December 2026
 
 The s 7(6) predicate now requires the decision to be made by a DVA-qualified court whose identity matches the decision record. If the order includes a contact-condition reference, the model requires that those conditions were specified by the court; the model does not force conditions where none are selected. The core theorem exposes court qualification, child age/identity, best-interests satisfaction and the conditional court-specified-conditions requirement. Source: `source/dva-section7-6-child-contact-court-conditions-2026-12-30.md`. Exact-head full CI [52687384460](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52687384460) passed at code head `743ecae5b7457ebc73b938ded9ce6eff30889370`, including executable model inventory. Intermediate fixture failure is retained in run history; the final exact head is accepted.
+
+
+## Section 7(6) regression completion — 30 December 2026
+
+The s 7(6) correction was extended with two final boundary cases: a positive contact order with no conditions selected (the statute does not force conditions), and a negative case rejecting a non-DVA-qualified court. Exact-head full CI [52687796761](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52687796761) passed at code head `6c162eb00bd837460711105ca7a94d60fb452240`, including executable model inventory. This supersedes the earlier accepted s 7(6) head `743ecae5b7457ebc73b938ded9ce6eff30889370` for the final regression set.
