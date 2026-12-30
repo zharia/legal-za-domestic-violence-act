@@ -106,6 +106,11 @@ def DVASection1OriginalHarassmentIllustrationConsistent
       DVASection1OriginalHarassmentIllustrationQualifies
         f.complainantIdentity illustration
 
+def DVASection1OriginalHarassmentEvidenceWellFormed
+    (f : DVASection1OriginalHarassmentFacts) : Prop :=
+  DVASection1OriginalHarassmentQualifies f ∧
+    DVASection1OriginalHarassmentIllustrationConsistent f
+
 theorem dva_s1_original_harassment_requires_pattern_and_fear
     (f : DVASection1OriginalHarassmentFacts)
     (h : DVASection1OriginalHarassmentQualifies f) :
