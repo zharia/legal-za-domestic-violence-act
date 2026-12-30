@@ -5708,3 +5708,6 @@ These bounded units are accepted; AR-050 remains open for the rest of section 7 
 ## Current-Act s 7(6) child-contact court/conditions closure — accepted
 
 `DVASection7ChildContactPowerQualifies` now requires a DVA-qualified court and matching court identity. A present `contactConditionsReference` requires `contactConditionsSpecifiedByCourt`; absent conditions remain permissible. Positive and negative regressions cover both contact outcomes, age/child identity, best-interests finding and an unapproved condition reference. Core projection: `act_only_core_s7_6_child_contact_power_requires_same_child_and_best_interests`. Source: `source/dva-section7-6-child-contact-court-conditions-2026-12-30.md`. Exact-head full CI [52687384460](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52687384460) passed at `743ecae5b7457ebc73b938ded9ce6eff30889370`.
+
+
+**s 7(6) final regression head:** `6c162eb00bd837460711105ca7a94d60fb452240`, exact-head full CI [52687796761](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52687796761) passed. Added a positive no-conditions contact route and a negative non-DVA-court route; no discretionary conditions are forced when the court selects none.
