@@ -360,13 +360,13 @@ private def s7_2RecommendationCondition : DVASection7_2AdditionalConditionFacts 
 
 example : ¬ DVASection7_2AdditionalConditionPermitted
     { s7_2OrderCondition with baseSection7_1OrderMade := False } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     s7_2BaseContextSatisfies,s7_2OrderCondition]
 
 example : ¬ DVASection7_2AdditionalConditionPermitted
     { s7_2OrderCondition with
       baseProhibitionContext := s7_2BaseContext 11 3 .section6 } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     s7_2BaseContextSatisfies,s7_2OrderCondition]
 
 example : DVASection7_2AdditionalConditionPermitted s7_2OrderCondition := by
@@ -381,7 +381,7 @@ example : DVASection7_2AdditionalConditionPermitted s7_2OrderCondition := by
     s7_2PeaceOfficerTerm,s7_2CourtFacts]
 
 example : DVASection7_2AdditionalConditionPermitted s7_2RecommendationCondition := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2PoliceStationRecommendationCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
@@ -392,7 +392,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     { s7_2OrderCondition with
       conditionEvidence := .orderUnderParagraphA
         { s7_2BothTermsOrder with orderImposed := False } } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
@@ -406,7 +406,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     { s7_2RecommendationCondition with
       conditionEvidence := .recommendationUnderParagraphB
         { s7_2Recommendation with recommendationMade := False } } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2PoliceStationRecommendationCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
@@ -426,7 +426,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
       conditionEvidence := .recommendationUnderParagraphB
         { s7_2Recommendation with
           investigationWithViewToCriminalProsecutionAgainstRespondent := False } } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2PoliceStationRecommendationCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
@@ -439,7 +439,7 @@ example : DVASection7_2AdditionalConditionPermitted
           interpretation := .eitherTermMayBeSelected
           peaceOfficerAccompanimentTerm :=
             { s7_2PeaceOfficerTerm with termImposed := False } } } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
@@ -456,7 +456,7 @@ example : DVASection7_2AdditionalConditionPermitted
         { s7_2BothTermsOrder with
           interpretation := .eitherTermMayBeSelected
           weaponSeizureTerm := { s7_2WeaponTerm with termImposed := False } } } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
@@ -474,7 +474,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
           weaponSeizureTerm := { s7_2WeaponTerm with termImposed := False }
           peaceOfficerAccompanimentTerm :=
             { s7_2PeaceOfficerTerm with termImposed := False } } } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
@@ -491,7 +491,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
           interpretation := .bothTermsRequired
           peaceOfficerAccompanimentTerm :=
             { s7_2PeaceOfficerTerm with termImposed := False } } } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
@@ -507,7 +507,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
         { s7_2BothTermsOrder with
           weaponSeizureTerm :=
             { s7_2WeaponTerm with section9WeaponIdentity := 99 } } } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
@@ -524,7 +524,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
           peaceOfficerAccompanimentTerm :=
             { s7_2PeaceOfficerTerm with
               accompanyingPeaceOfficerIdentity := 99 } } } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
@@ -541,7 +541,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
         { s7_2BothTermsOrder with
           weaponSeizureTerm :=
             { s7_2WeaponTerm with respondentIdentity := 99 } } } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
@@ -557,7 +557,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
         { s7_2BothTermsOrder with
           peaceOfficerAccompanimentTerm :=
             { s7_2PeaceOfficerTerm with accompaniedComplainantIdentity := 99 } } } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
@@ -571,7 +571,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     { s7_2OrderCondition with
       conditionEvidence := .orderUnderParagraphA
         { s7_2BothTermsOrder with protectionOrderIdentity := 99 } } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
@@ -585,7 +585,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     { s7_2RecommendationCondition with
       conditionEvidence := .recommendationUnderParagraphB
         { s7_2Recommendation with complainantIdentity := 99 } } := by
-  simp [DVASection7_2AdditionalConditionPermitted,
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2PoliceStationRecommendationCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
