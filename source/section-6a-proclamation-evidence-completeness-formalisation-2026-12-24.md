@@ -1,14 +1,16 @@
+> **Binding source-boundary correction — 30 December 2026:** This historical evidence note does not establish commencement. Proclamation R.117 and external notice-index searches are excluded by the DVA source mandate. Under Act 14/2021 s 28(1), s 6A's effective interval is unresolved; do not classify it as commenced or uncommenced from excluded material. Section 19A's publication commencement is the express s 28(2) exception.
+
 > **OUT OF SCOPE — HISTORICAL ONLY (29 December 2026):** This document contains delegated-instrument, prescribed-form, directive, National Instruction, proclamation or external operational-source material excluded by `docs/DVA_SCOPE_MANDATE.md`. It is retained solely for historical provenance. It is not a source of DVA law, a DVA formalisation deliverable, an active-core dependency or a completion blocker. Do not use its external content or proclamation-derived dates to ground active DVA predicates. The controlling permitted-text version record is `source/dva-provision-version-interval-register.md`.
 
 # Section 6A proclamation-evidence completeness formalisation — 24 December 2026
 
 **Checklist anchor:** A3 — commencement audit  
-**DVA provision:** section 6A, inserted by Act 14 of 2021 section 12; Act 14 section 28; Proclamation R.117 of 2023.  
+**DVA provision:** section 6A, inserted by Act 14 of 2021 section 12; Act 14 section 28; the excluded commencement proclamation.  
 **Status:** exact-head full CI passed on 24 December 2026.
 
 ## Source and legal boundary
 
-Act 14 of 2021 section 28(2) separately commenced DVA section 19A on publication, 28 January 2022. Proclamation R.117 of 2023, GG 48419, fixes 14 April 2023 for the Act except section 6A. The proclamation does not supply a commencement date for section 6A. The official Justice Gazette notices index, whose 2026 archive is labelled current as at 7 December 2026, lists notices through 4 December 2026 and contains no section 6A commencement proclamation in the displayed entries. The current South African Government DVA Act page continues to list the same five identified amending Acts; the Justice consolidated Act still states its update boundary as GG 48419 of 14 April 2023.
+Act 14 of 2021 section 28(2) separately commenced DVA section 19A on publication, 28 January 2022. The permitted Act text makes general commencement proclamation-dependent under s 28(1) and does not itself state the effective date of s 6A. The excluded proclamation is not used to infer either commencement or non-commencement. External notice-index and government landing-page observations are retained only as historical discovery notes and are not used to establish the s 6A commencement status. The Justice consolidation's update boundary is a comparison-text property, not a commencement authority.
 
 This is a bounded official-source review. The absence of an entry in the reviewed index is not proof that no later proclamation exists outside that index or its displayed date range. No commencement date is inferred.
 
