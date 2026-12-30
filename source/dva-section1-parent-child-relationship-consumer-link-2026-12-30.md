@@ -2,7 +2,7 @@
 
 **Date:** 30 December 2026  
 **Scope:** Act 116/1998 s 1(1), definitions of “child”, “complainant” and “domestic relationship”; DVA-only evidence and active Lean model.  
-**Status:** implementation added; exact-head full CI pending.
+**Status:** accepted bounded consumer link; exact-head full CI [52651897426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52651897426) passed at code head `b4d7af62c233348d1cc2b619ae6d742c3cb3a3aa`, including DVA-only import boundary, whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Statutory proposition
 
@@ -34,4 +34,4 @@ Projection theorems expose the same relationship record, the under-18/common-chi
 
 ## Acceptance boundary
 
-Exact-head full CI is pending. Do not accept this increment until the DVA-only import boundary, whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory all pass. This closes only the identified s 1 parent-child relationship consumer link; it does not close the child definition's remaining consumer audit, A5 or Stage 1.
+Exact-head full CI [52651897426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52651897426) passed. This bounded increment is accepted. This closes only the identified s 1 parent-child relationship consumer link; it does not close the child definition's remaining consumer audit, A5 or Stage 1.
