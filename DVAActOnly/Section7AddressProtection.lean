@@ -68,13 +68,13 @@ the statutory default omission. -/
 structure DVASection7_5AddressOmissionFacts where
   protectedPerson : DVASection7_5ProtectedPersonFacts
   detailsIncluded : List DVASection7_5ProtectedDetailKind
-  natureOfOrderTermsNecessitatesInclusion : Prop
+  detailsNecessitatedByOrderTerms : List DVASection7_5ProtectedDetailKind
 
 def DVASection7_5AddressOmissionCompliant
     (f : DVASection7_5AddressOmissionFacts) : Prop :=
   DVASection7_5ProtectedPersonQualifies f.protectedPerson ∧
-  (f.detailsIncluded ≠ [] →
-    f.natureOfOrderTermsNecessitatesInclusion)
+  ∀ detail, detail ∈ f.detailsIncluded →
+    detail ∈ f.detailsNecessitatedByOrderTerms
 
 /-- Section 7(5)(b): directions are discretionary. When issued, the
 direction must concern the same protection order and protected person,
@@ -115,12 +115,13 @@ def DVASection7_5AddressProtectionCompliant
   DVASection7_5SafetyDirectionCompliant
     f.safetyDirectionFacts f.omissionFacts.protectedPerson
 
-theorem dva_s7_5_a_inclusion_requires_nature_of_order_necessity
+theorem dva_s7_5_a_each_included_detail_requires_order_term_necessity
     (f : DVASection7_5AddressOmissionFacts)
     (h : DVASection7_5AddressOmissionCompliant f)
-    (hIncluded : f.detailsIncluded ≠ []) :
-    f.natureOfOrderTermsNecessitatesInclusion :=
-  h.2 hIncluded
+    (detail : DVASection7_5ProtectedDetailKind)
+    (hIncluded : detail ∈ f.detailsIncluded) :
+    detail ∈ f.detailsNecessitatedByOrderTerms :=
+  h.2 detail hIncluded
 
 theorem dva_s7_5_b_direction_requires_same_protected_person_and_DVA_court
     (f : DVASection7_5SafetyDirectionFacts)
@@ -175,11 +176,20 @@ private def s7_5Direction : DVASection7_5SafetyDirectionFacts :=
     endangermentTypes := [.safety,.health]
     directionPreventsDisclosureInEndangeringManner := True }
 
+
+
+example : ¬ DVASection7_5AddressOmissionCompliant
+    { protectedPerson := s7_5Complainant
+      detailsIncluded := [.physicalAddress]
+      detailsNecessitatedByOrderTerms := [.workAddress] } := by
+  simp [DVASection7_5AddressOmissionCompliant,
+    DVASection7_5ProtectedPersonQualifies,s7_5Complainant]
+
 example : DVASection7_5AddressProtectionCompliant
     { omissionFacts :=
         { protectedPerson := s7_5Complainant
           detailsIncluded := []
-          natureOfOrderTermsNecessitatesInclusion := False }
+          detailsNecessitatedByOrderTerms := [] }
       safetyDirectionFacts :=
         { s7_5Direction with directionIssued := False } } := by
   simp [DVASection7_5AddressProtectionCompliant,
@@ -192,7 +202,7 @@ example : DVASection7_5AddressProtectionCompliant
     { omissionFacts :=
         { protectedPerson := s7_5Complainant
           detailsIncluded := [.workAddress,.contactDetails]
-          natureOfOrderTermsNecessitatesInclusion := True }
+          detailsNecessitatedByOrderTerms := [.workAddress,.contactDetails] }
       safetyDirectionFacts := s7_5Direction } := by
   simp [DVASection7_5AddressProtectionCompliant,
     DVASection7_5AddressOmissionCompliant,
@@ -228,7 +238,7 @@ example : ¬ DVASection7_5AddressProtectionCompliant
     { omissionFacts :=
         { protectedPerson := s7_5Complainant
           detailsIncluded := [.physicalAddress]
-          natureOfOrderTermsNecessitatesInclusion := False }
+          detailsNecessitatedByOrderTerms := [] }
       safetyDirectionFacts :=
         { s7_5Direction with directionIssued := False } } := by
   simp [DVASection7_5AddressProtectionCompliant,
