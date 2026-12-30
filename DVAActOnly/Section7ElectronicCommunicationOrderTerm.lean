@@ -72,7 +72,7 @@ private theorem s7GAContextProjectionIdentities (order respondent : Nat)
     (source : DVASection7ProtectionOrderSource := .section6) :
     (s7GAContext order respondent source).protectionOrderIdentity = order ∧
       (s7GAContext order respondent source).respondentIdentity = respondent := by
-  rfl
+  constructor <;> rfl
 
 inductive DVASection7GAProhibitedCommunication
   | discloseElectronicCommunication
@@ -173,7 +173,7 @@ example : DVASection7GAProtectionOrderTermQualifies
       specifiedCommunicationIdentity := 800
       termSpecifiedInProtectionOrder := True
       prohibitedCommunication := .makeAvailableCommunication 800 } := by
-  simp [DVASection7GAProtectionOrderTermQualifies, s7GAContextQualifies, s7GAContext]
+  simp [DVASection7GAProtectionOrderTermQualifies, s7GAContextQualifies, s7GAContextProjectionIdentities]
 
 example : DVASection7GAProtectionOrderTermQualifies
     { context := s7GAContext 3 12 .section5
