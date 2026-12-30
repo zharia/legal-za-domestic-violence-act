@@ -20,7 +20,7 @@ Added `DVAActOnly/Complainant.lean`.
 4. the typed domestic-violence evidence names the same person; and
 5. the typed domestic-violence evidence qualifies under its selected DVA form.
 
-`DVASection1ComplainantEvidence` has a separate `childInCare` route. It requires a child under 18, the child to be in the care of a primary complainant, and that primary complainant to qualify under the direct route. It deliberately does not require separate domestic-relationship or domestic-violence evidence for the child. No separate complainant-identity projection is invented for the child-in-care extension.
+`DVASection1ComplainantEvidence` has a separate `childInCare` route. It requires a child under 18, the child to be in the care of a primary complainant, and that primary complainant to qualify under the direct route. It deliberately does not require separate domestic-relationship or domestic-violence evidence for the child. `DVASection1ComplainantPersonIdentity` returns the child identity for the child-in-care extension; the qualifying primary complainant remains separately represented by the nested primary facts and the respondent-link projections.
 
 ### Parent/parental-responsibility domestic-relationship route
 
@@ -41,7 +41,7 @@ Added `DVAActOnly/RespondentComplainantLink.lean`. It composes the DVA responden
 
 For the child-in-care route, the respondent's domestic-relationship evidence remains tied to the primary complainant who satisfies the first limb; the child remains the additional child included by the complainant definition. The model does not invent a separate respondent-child domestic relationship or assert that the child personally experienced the underlying act. No event-level act identity is invented where the DVA evidence structures do not provide one.
 
-The separate `DVASection1RespondentParentChildRelationshipLinkQualifies` binds the respondent definition's parent/parental-responsibility route to the same child identity, same domestic-relationship evidence and both parties' parental links.
+The separate `DVASection1RespondentParentChildRelationshipLinkQualifies` binds the respondent definition's parent/parental-responsibility route to the same child identity, same domestic-relationship evidence and both parties' parental links. `DVASection1ParentChildComplainantRelationshipLinked` additionally binds that exact same relationship record to the direct complainant evidence, and exposes the common under-18 child and both party links. It is implemented in `DVAActOnly/ParentChildRelationshipComplainantLink.lean` and integrated into the active core.
 
 ## Regressions
 
@@ -59,4 +59,4 @@ Respondent/complainant composition and mismatch regressions code head `389c5f9ee
 
 ## A5 result
 
-The child definition's complainant-in-care and parental domestic-relationship uses now have explicit DVA-only models and same-person/child identity links. The complainant definition is composed with the respondent definition. The child A5 audit remains partial for s 18B child-topic class references and any other consumers found in the remaining source-first audit.
+The child definition's complainant-in-care, parental domestic-relationship, s 18B child-topic, and identified s 2A/2B/4/5/7/12/19 consumers have explicit DVA-only models. The child-in-care identity projection distinguishes the child from the qualifying primary complainant. The parent/parental-responsibility route is now bound to the same direct-complainant relationship record and the same under-18 child across both parties. Exact-head full CI [52651897426](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52651897426) passed the new parent-child complainant link. The child A5 audit remains partial pending complete source/version/effective-interval reconciliation, residual consumer discovery and Stage 1 reverse traceability.
