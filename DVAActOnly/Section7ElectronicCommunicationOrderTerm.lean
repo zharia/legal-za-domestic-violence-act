@@ -15,10 +15,11 @@ this module does not import the harassment-specific section 1 definition of
 -/
 
 
-private def s7GAContext (order respondent : Nat) :
+private def s7GAContext (order respondent : Nat)
+    (source : DVASection7ProtectionOrderSource := .section6) :
     DVASection7_1ProhibitionContextFacts :=
   { protectionOrderIdentity := order
-    protectionOrderSource := .section6
+    protectionOrderSource := source
     courtIdentity := 1
     courtFacts := {
       courtIdentity := 1
@@ -52,8 +53,9 @@ private def s7GAContext (order respondent : Nat) :
           substanceAdministrationWithoutConsent := False } } }
     respondentIdentity := respondent }
 
-private theorem s7GAContextQualifies (order respondent : Nat) :
-    DVASection7_1ProhibitionContextQualifies (s7GAContext order respondent) := by
+private theorem s7GAContextQualifies (order respondent : Nat)
+    (source : DVASection7ProtectionOrderSource := .section6) :
+    DVASection7_1ProhibitionContextQualifies (s7GAContext order respondent source) := by
   simp [s7GAContext, DVASection7_1ProhibitionContextQualifies,
     DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
@@ -165,6 +167,17 @@ example : DVASection7GAProtectionOrderTermQualifies
       specifiedCommunicationIdentity := 800
       termSpecifiedInProtectionOrder := True
       prohibitedCommunication := .makeAvailableCommunication 800 } := by
+  simp [DVASection7GAProtectionOrderTermQualifies, s7GAContextQualifies]
+
+example : DVASection7GAProtectionOrderTermQualifies
+    { context := s7GAContext 3 12 .section5
+      protectionOrderIdentity := 3
+      termProtectionOrderIdentity := 3
+      respondentIdentity := 12
+      termRespondentIdentity := 12
+      specifiedCommunicationIdentity := 900
+      termSpecifiedInProtectionOrder := True
+      prohibitedCommunication := .makeAvailableCommunication 900 } := by
   simp [DVASection7GAProtectionOrderTermQualifies, s7GAContextQualifies]
 
 example : ¬ DVASection7GAProtectionOrderTermQualifies
