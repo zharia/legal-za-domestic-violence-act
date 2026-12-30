@@ -178,7 +178,7 @@ example : DVASection7GAProtectionOrderTermQualifies
       specifiedCommunicationIdentity := 900
       termSpecifiedInProtectionOrder := True
       prohibitedCommunication := .makeAvailableCommunication 900 } := by
-  simp [DVASection7GAProtectionOrderTermQualifies, s7GAContextQualifies]
+  simp [DVASection7GAProtectionOrderTermQualifies, s7GAContextQualifies, s7GAContext]
 
 example : ¬ DVASection7GAProtectionOrderTermQualifies
     { context := s7GAContext 1 10
