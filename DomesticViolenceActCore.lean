@@ -129,7 +129,6 @@ import DVAActOnly.Section12ComplainantLink
 import DVAActOnly.Section12RespondentLink
 import DVAActOnly.RespondentDomesticViolenceEvidenceLink
 import DVAActOnly.Weapon
-import DVAActOnly.AmendmentChronology
 import DVAActOnly.ClosingProvisions
 import DVAActOnly.Schedule
 import DVAActOnly.Coverage
@@ -175,15 +174,8 @@ theorem act_only_core_amendment_link_inventory :
 theorem act_only_core_commencement_record_inventory :
     dvaEnactmentChronology.length = 7 := dva_amendment_chronology_has_seven_events
 
-theorem act_only_core_s17_1d_text_inventory :
-    dvaSection17ParagraphDTextVersions.length = 3 :=
-  dva_s17_paragraph_d_has_three_text_versions
-
 theorem act_only_core_s17_3_actor_inventory :
     dvaSection17ECSPActors.length = 2 := dva_s17_3_has_two_actor_classes
-
-theorem act_only_core_s17_text_version_inventory :
-    dvaSection17TextVersions.length = 3 := dva_s17_has_three_text_versions
 
 theorem act_only_core_s17_1_paragraph_inventory :
     dvaSection17Subsection1Paragraphs.length = 4 :=
