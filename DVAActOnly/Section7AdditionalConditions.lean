@@ -2,6 +2,7 @@ import DVAActOnly.Court
 import DVAActOnly.PeaceOfficer
 import DVAActOnly.Weapon
 import DVAActOnly.Section7SharedResidenceHousingPayments
+import DVAActOnly.Section7ProhibitionRoutes
 
 namespace DomesticViolenceAct
 
@@ -130,6 +131,8 @@ inductive DVASection7_2ConditionEvidence
   | otherConditionSpecified (conditionSpecified : Prop)
 
 structure DVASection7_2AdditionalConditionFacts where
+  baseProhibitionContext : DVASection7_1ProhibitionContextFacts
+  baseSection7_1OrderMade : Prop
   protectionOrderIdentity : Nat
   protectionOrderSource : DVASection7ProtectionOrderSource
   courtIdentity : Nat
@@ -160,7 +163,14 @@ def DVASection7_2ConditionEvidenceQualifies
 def DVASection7_2AdditionalConditionPermitted
     (f : DVASection7_2AdditionalConditionFacts) : Prop :=
   f.courtImposesAdditionalCondition →
-    (f.courtFacts.courtIdentity = f.courtIdentity ∧
+    (DVASection7_1ProhibitionContextQualifies f.baseProhibitionContext ∧
+      f.baseProhibitionContext.protectionOrderIdentity = f.protectionOrderIdentity ∧
+      f.baseProhibitionContext.protectionOrderSource = f.protectionOrderSource ∧
+      f.baseProhibitionContext.courtIdentity = f.courtIdentity ∧
+      f.baseProhibitionContext.complainantIdentity = f.complainantIdentity ∧
+      f.baseProhibitionContext.respondentIdentity = f.respondentIdentity ∧
+      f.baseSection7_1OrderMade ∧
+      f.courtFacts.courtIdentity = f.courtIdentity ∧
       DVASection1CourtQualifies f.courtFacts ∧
       f.reasonablyNecessaryToProtectAndProvideForSafetyHealthOrWellbeing ∧
       DVASection7_2ConditionEvidenceQualifies f.conditionEvidence
@@ -170,15 +180,25 @@ theorem dva_s7_2_imposed_additional_condition_requires_reasonable_necessity
     (f : DVASection7_2AdditionalConditionFacts)
     (h : DVASection7_2AdditionalConditionPermitted f)
     (hImposed : f.courtImposesAdditionalCondition) :
-    f.reasonablyNecessaryToProtectAndProvideForSafetyHealthOrWellbeing :=
-  (h hImposed).2.2.1
+    f.reasonablyNecessaryToProtectAndProvideForSafetyHealthOrWellbeing := by
+  rcases h hImposed with ⟨_,_,_,_,_,_,_,_,_,hNecessary,_⟩
+  exact hNecessary
 
 theorem dva_s7_2_imposed_additional_condition_requires_DVA_court
     (f : DVASection7_2AdditionalConditionFacts)
     (h : DVASection7_2AdditionalConditionPermitted f)
     (hImposed : f.courtImposesAdditionalCondition) :
-    DVASection1CourtQualifies f.courtFacts :=
-  (h hImposed).2.1
+    DVASection1CourtQualifies f.courtFacts := by
+  rcases h hImposed with ⟨_,_,_,_,_,_,_,_,hCourt,_,_⟩
+  exact hCourt
+
+theorem dva_s7_2_additional_condition_requires_base_section7_1_order
+    (f : DVASection7_2AdditionalConditionFacts)
+    (h : DVASection7_2AdditionalConditionPermitted f)
+    (hImposed : f.courtImposesAdditionalCondition) :
+    f.baseSection7_1OrderMade := by
+  rcases h hImposed with ⟨_,_,_,_,_,_,hBaseOrder,_,_,_,_⟩
+  exact hBaseOrder
 
 theorem dva_s7_2_order_preserves_both_subparagraph_terms
     (f : DVASection7_2OrderTermsFacts)
@@ -207,6 +227,64 @@ private def s7_2CourtFacts : DVASection1CourtFacts :=
     anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
     familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+
+private def s7_2BaseContext (order respondent : Nat)
+    (source : DVASection7ProtectionOrderSource := .section6) :
+    DVASection7_1ProhibitionContextFacts :=
+  { protectionOrderIdentity := order
+    protectionOrderSource := source
+    courtIdentity := 1
+    courtFacts := s7_2CourtFacts
+    complainantIdentity := 2
+    complainantEvidence := .direct {
+      personIdentity := 2
+      respondentIdentity := respondent
+      isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+      domesticRelationshipEvidence := {
+        complainantIdentity := 2
+        respondentIdentity := respondent
+        route := .familyConsanguinityAffinityOrAdoption
+        marriedUnderLawCustomOrReligion := False
+        cohabitedInNatureOfMarriage := False
+        parentOrHadParentalResponsibility := False
+        familyRelatedByConsanguinityAffinityOrAdoption := True
+        engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+        closeRelationshipAssessment := none
+        sharedOrFormerlySharedResidence := False }
+      domesticViolenceFacts := {
+        complainantIdentity := 2
+        form := .physicalAbuse
+        evidence := .physicalAbuse {
+          complainantIdentity := 2
+          mechanism := .physicalViolence
+          directedAtComplainant := True
+          substanceClass := none
+          substanceAdministrationWithoutConsent := False } } }
+    respondentIdentity := respondent }
+
+private theorem s7_2BaseContextSatisfies (order respondent : Nat)
+    (source : DVASection7ProtectionOrderSource := .section6) :
+    DVASection7_1ProhibitionContextQualifies
+        (s7_2BaseContext order respondent source) ∧
+      (s7_2BaseContext order respondent source).protectionOrderIdentity = order ∧
+      (s7_2BaseContext order respondent source).protectionOrderSource = source ∧
+      (s7_2BaseContext order respondent source).courtIdentity = 1 ∧
+      (s7_2BaseContext order respondent source).complainantIdentity = 2 ∧
+      (s7_2BaseContext order respondent source).respondentIdentity = respondent := by
+  simp [s7_2BaseContext,s7_2CourtFacts,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+
 
 private def s7_2WeaponTerm : DVASection7_2WeaponSeizureTermFacts :=
   { protectionOrderIdentity := 10
@@ -253,7 +331,9 @@ private def s7_2Recommendation : DVASection7_2PoliceStationRecommendationFacts :
     investigationWithViewToCriminalProsecutionAgainstRespondent := True }
 
 private def s7_2OrderCondition : DVASection7_2AdditionalConditionFacts :=
-  { protectionOrderIdentity := 10
+  { baseProhibitionContext := s7_2BaseContext 10 3 .section6
+    baseSection7_1OrderMade := True
+    protectionOrderIdentity := 10
     protectionOrderSource := .section6
     courtIdentity := 1
     courtFacts := s7_2CourtFacts
@@ -264,7 +344,9 @@ private def s7_2OrderCondition : DVASection7_2AdditionalConditionFacts :=
     conditionEvidence := .orderUnderParagraphA s7_2BothTermsOrder }
 
 private def s7_2RecommendationCondition : DVASection7_2AdditionalConditionFacts :=
-  { protectionOrderIdentity := 10
+  { baseProhibitionContext := s7_2BaseContext 10 3 .section5
+    baseSection7_1OrderMade := True
+    protectionOrderIdentity := 10
     protectionOrderSource := .section5
     courtIdentity := 1
     courtFacts := s7_2CourtFacts
@@ -274,8 +356,21 @@ private def s7_2RecommendationCondition : DVASection7_2AdditionalConditionFacts 
     reasonablyNecessaryToProtectAndProvideForSafetyHealthOrWellbeing := True
     conditionEvidence := .recommendationUnderParagraphB s7_2Recommendation }
 
-example : DVASection7_2AdditionalConditionPermitted s7_2OrderCondition := by
+
+
+example : ¬ DVASection7_2AdditionalConditionPermitted
+    { s7_2OrderCondition with baseSection7_1OrderMade := False } := by
   simp [DVASection7_2AdditionalConditionPermitted,
+    s7_2BaseContextSatisfies,s7_2OrderCondition]
+
+example : ¬ DVASection7_2AdditionalConditionPermitted
+    { s7_2OrderCondition with
+      baseProhibitionContext := s7_2BaseContext 11 3 .section6 } := by
+  simp [DVASection7_2AdditionalConditionPermitted,
+    s7_2BaseContextSatisfies,s7_2OrderCondition]
+
+example : DVASection7_2AdditionalConditionPermitted s7_2OrderCondition := by
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
