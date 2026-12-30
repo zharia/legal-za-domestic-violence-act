@@ -1893,6 +1893,7 @@ theorem act_only_core_s7_1_d_requires_part_of_shared_residence
     (h : DVASection7_1DSpecifiedPartProhibitionPermitted f)
     (hImposed : f.prohibitionImposed) :
     f.sharedByComplainantAndRespondent ∧
+      f.specifiedPartParentResidenceIdentity = f.sharedResidenceIdentity ∧
       f.specifiedPartBelongsToSharedResidence :=
   dva_s7_1_d_specified_part_requires_shared_residence_but_not_c_proviso
     f h hImposed
@@ -1918,9 +1919,13 @@ theorem act_only_core_s7_1_g_requires_ordinary_shared_residence_and_prevention
     f.sharedByComplainantAndRespondent ∧
       f.complainantOrdinarilyLivesOrLivedInSharedResidence ∧
       (match f.locationKind with
-       | .sharedResidence => f.specifiedPartIdentity = none
+       | .sharedResidence =>
+           f.specifiedPartIdentity = none ∧
+             f.specifiedPartParentResidenceIdentity = none
        | .specifiedPart =>
            f.specifiedPartIdentity.isSome ∧
+             f.specifiedPartParentResidenceIdentity =
+               some f.sharedResidenceIdentity ∧
              f.specifiedPartBelongsToSharedResidence) ∧
       f.respondentPreventionOfEntryOrRemainingSpecifiedAsProhibited := by
   rcases h hImposed with ⟨_,hShared,hLives,hLocation,hPrevention⟩
