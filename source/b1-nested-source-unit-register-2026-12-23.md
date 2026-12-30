@@ -797,7 +797,7 @@ B1 candidate `DVA:component:s-16` is confirmed as an unnumbered section body. Or
 
 ## Bounded primary-authority validation — section 17 (23 December 2026)
 
-The current s 17 hierarchy is established by Act 14/2021 s 22, GG 45824, printed p. 56, which substitutes s 17 in full; commencement is proclamation-dependent under Act 14/2021 s 28(1), and the effective interval remains unresolved. The original s 17 in Act 116/1998, GG 19537, printed p. 18, was not numbered as subsection (1) and had no subsections (2)–(4). Act 15/2023 s 19, GG 50430, printed p. 22, later substituted only current s 17(1)(d), effective on publication 3 April 2024.
+The current s 17 hierarchy is established by Act 14/2021 s 22, GG 45824, printed p. 56, which substitutes s 17 in full; commencement is proclamation-dependent under Act 14/2021 s 28(1), and the effective interval remains unresolved. The original s 17 in Act 116/1998, GG 19537, printed p. 18, was not numbered as subsection (1) and had no subsections (2)–(4). Act 15/2023 s 19, GG 50430, printed p. 22, later substituted only current s 17(1)(d); the effective interval remains unresolved because the permitted Act 15 commencement text does not establish a commencement date for s 19.
 
 | B1 candidate ID | Confirmed statutory unit | Primary source locator | Effective interval / legal-effect class |
 |---|---|---|---|
