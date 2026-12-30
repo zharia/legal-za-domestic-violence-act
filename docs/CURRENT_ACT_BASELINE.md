@@ -37,6 +37,10 @@ Other commencement or transitional questions must be treated in the same discipl
 
 A successful build, a source inventory count, or an extensive historical model does not establish completion. Completion requires faithful current-text coverage and bidirectional traceability.
 
-## 5. Supersession
+## 5. Current model cleanup
+
+The active Lean core no longer imports the historical amendment chronology module. The chronology module was deleted from `DVAActOnly/`; its inventory theorems were removed from `DomesticViolenceActCore.lean`, and `Main.lean` no longer reports historical amendment/version counts. The historical Markdown chronology remains only as a clearly labelled provenance record. This cleanup does not yet remove all version-aware predicates from the section models; those require provision-by-provision current-law review and are still outstanding.
+
+## 6. Supersession
 
 This document implements the user's instruction of 30 December 2026. It supersedes any contrary instruction in older progress plans or checklists that makes historical version reconstruction, historical chronology or pre-amendment formalisation a delivery gate. The binding exclusions in `DVA_SCOPE_MANDATE.md` remain in force.
