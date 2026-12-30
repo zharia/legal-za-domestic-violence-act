@@ -263,7 +263,9 @@ private def s13EndToEndComplainantService :
         respondentIdentity := 22
         sharedByComplainantAndRespondent := True
         complainantUsesResidence := True
-        complainantOrdinarilyLivesOrLivedInResidence := True } } }
+        complainantOrdinarilyLivesOrLivedInResidence := True }
+      respondentResidenceIdentity := 80
+      respondentUsesSameResidence := True } }
 
 example : DVASection13SharedResidenceEndToEndCompliant
     s13EndToEndComplainantService := by
