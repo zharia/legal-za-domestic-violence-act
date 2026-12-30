@@ -12193,3 +12193,8 @@ The current s 7(1)(gA) term model now carries a qualifying s 7(1) prohibition co
 ## Section 7(2) subsection (1) base-order dependency — accepted 30 December 2026
 
 The additional-condition model now requires a qualifying s 7(1) context and affirmative evidence that the base s 7(1) order was made, with same-order/source/court/complainant/respondent identity continuity. Core projection theorems expose the base context, base order, DVA court, reasonable necessity and condition evidence. Negative regressions reject absent base orders and mismatched order identities. Source: `source/dva-section7-2-base-order-link-2026-12-30.md`. Exact-head full CI [52686699011](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52686699011) passed at code head `20ab570fd7a96e9b5b9630fd3b223a33d270563c`, including executable model inventory. U-109 is resolved; U-108's conjunction interpretation remains separate and open.
+
+
+## Section 7(6) child-contact court and conditions — 30 December 2026
+
+The s 7(6) model previously checked child identity, age, respondent identity and the best-interests finding but did not require a DVA-qualified court. It also carried `contactConditionsReference` without constraining the provenance of referenced conditions. The predicate now binds court identity and requires `DVASection1CourtQualifies`; if a condition reference is present, the model requires that the conditions were specified by the court. Positive/negative regressions cover the valid routes, a mismatched child, age boundary, missing best-interests finding and an unapproved condition reference. Source: `source/dva-section7-6-child-contact-court-conditions-2026-12-30.md`. Code head `b65768c8c7468ac654c8d4a2b184b7d84f655b70`; exact-head CI pending.
