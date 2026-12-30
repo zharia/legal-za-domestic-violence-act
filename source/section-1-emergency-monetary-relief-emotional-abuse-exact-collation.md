@@ -73,9 +73,9 @@ The revised definition is not simply the original pattern-based test with extra 
 
 The current section 1 transcription uses “emotional, verbal or psychological abuse”, reproduces the revised opening test and all eight listed examples, and does not retain the deleted repetition qualifiers. The working text matches the enacted wording; no correction was required.
 
-## Version and commencement disposition
+## Text-version and commencement disposition
 
-The original definitions formed part of Act 116 of 1998 from 15 December 1999. Act 14/2021 section 2 substituted section 1 as a whole, effective 14 April 2023 under Proclamation R.117/2023. Assent (25 January 2022) and publication (28 January 2022) are distinct from the operative commencement date.
+The original definitions are enacted in Act 116/1998. Act 14/2021 s 2 substitutes section 1 in full. The two texts are therefore modelled as distinct statutory versions. The effective interval for the substituted wording is unresolved under the binding source boundary: the amending Act makes commencement proclamation-dependent, and a non-amending commencement proclamation is excluded from the permitted corpus. Assent and publication are not treated as commencement.
 
 ## Discrepancy and limitation register
 
