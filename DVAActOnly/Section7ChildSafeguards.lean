@@ -293,8 +293,10 @@ example : ¬ DVASection7ChildContactPowerQualifies
       respondentIdentityInContactDecision := 30
       courtSatisfiedBestInterestsOfChild := False
       decision := .orderRespondentContact
-      contactConditionsReference := none } := by
-  simp [DVASection7ChildContactPowerQualifies,DVASection1Child]
+      contactConditionsReference := none
+      contactConditionsSpecifiedByCourt := False } := by
+  simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
 
 
 
