@@ -12093,3 +12093,8 @@ The first section 12 correction run [52633336646](https://github.com/zharia/lega
 ### Section 12 decidability repair — 30 December 2026
 
 CI [52656347472](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656347472) showed the constructor-case `decide` proof still lacked a local classical decidability scope. Restored `classical` before the finite constructor split; code commit `5cb12338ad54d12c056dd73b78830bc173d38d9c`. Exact-head full CI [52656665808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656665808) has passed the formalisation build and is executing model inventory. Section 12 remains pending until inventory and all workflow gates pass.
+
+
+### Section 12 constructive proof follow-up — 30 December 2026
+
+Run [52656665808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656665808) showed that `classical` solved typeclass synthesis but caused `decide` to reduce through `Classical.choice`, so the theorem still failed. Replaced it with constructor cases and constructive `simp` (no local classical scope) in code commit `cfd2178b1a88cce3bf11350ec2ed6ceefde50658`. Exact-head full CI [52656999760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656999760) is running; section 12 remains pending.
