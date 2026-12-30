@@ -77,7 +77,7 @@ theorem dva_s1_original_emotional_abuse_does_not_require_later_harm_gateway
     (h : DVASection1OriginalEmotionalAbuseQualifies f) :
     DVASection1OriginalEmotionalAbuseQualifies
       { f with illustrativeEvidence := none } := by
-  simp [DVASection1OriginalEmotionalAbuseQualifies,h]
+  exact h
 
 example : DVASection1OriginalEmotionalAbuseQualifies
     { complainantIdentity := 1
