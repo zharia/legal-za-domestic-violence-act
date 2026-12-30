@@ -24,3 +24,8 @@ The model now carries `specifiedPartParentResidenceIdentity` and requires it to 
 This is a bounded correction to the same-residence referent in s 7(1)(d). It does not import the paragraph (c) best-interests proviso into paragraph (d), and it does not close the remaining AR-050 route-by-route semantic/source/traceability review.
 
 **Code head:** `96c86fa5f7f7ef16034fd86f17f337bb35b0b6a8`. Exact-head full CI is pending.
+
+
+## Consumer-link correction — 30 December 2026
+
+The first exact-head workflow [52683511953](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52683511953) compiled the changed prohibition module but failed during the full module inventory because `DVAActOnly/Section7ResidenceDefinitionLink.lean` still destructured the former two-part specified-part predicate and its fixture omitted the new parent-residence identity field. The consumer link has now been updated to expose the parent-residence equality against the DVA-defined residence identity, and the fixture supplies the same residence identity. Corrective code head: `97c1beeaddecacd4da3b369b9525ad6e0d7231e5`. Exact-head CI is pending. The initial failure is retained as a verification finding; no failure has been concealed or waived.
