@@ -1,4 +1,12 @@
-# Domestic Violence Act 116 of 1998 (South Africa)
+# Domestic Violence Act 116 of 1998 — current-text comparison transcription
+
+> **Purpose:** convenience transcription of the current amended Act text for source comparison and navigation. This file is not an authoritative promulgated instrument or a certified consolidation, and it is not the project's legal source of truth.
+> **Current-law target:** the single current operative text of Act 116 of 1998, as amended and updated. Historical versions are not a deliverable.
+> **Primary statutory authority:** the enacted Domestic Violence Act 116 of 1998 and only those provisions of amending Acts that amend Act 116. The amending provisions are used to establish the present wording and legal effect, not to create a historical version library.
+> **Source limitation:** this transcription originated from a secondary consolidation updated to 3 April 2024. Its text must be checked against the permitted enacted source records for any current-law claim. It must not be described as independently current or authoritative merely because it is retained here.
+> **Repository source review:** 30 December 2026. See [the current operative Act baseline](../docs/CURRENT_ACT_BASELINE.md) for the governing scope and unresolved commencement qualifications.
+
+---Domestic Violence Act 116 of 1998 (South Africa)
 
 > **Comparison text:** SAFLII consolidated Act, `dva1998178.pdf` (58 pages), updated to 3 April 2024: https://www.saflii.org/za/legis/consol_act/dva1998178/ . This is a secondary consolidation, not the original promulgated Act.
 > **Primary enactment:** Domestic Violence Act 116 of 1998, Government Gazette 19537, 2 December 1998; official South African Government PDF: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf . Parliament also hosts a copy of the Gazette: https://www.parliament.gov.za/storage/app/media/Acts/1998/Act_116_of_1998_Domestic_Violence_Act.pdf .
