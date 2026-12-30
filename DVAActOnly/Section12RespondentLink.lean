@@ -280,11 +280,12 @@ example : ¬ DVASection12RespondentConnectionQualifies
 
 private def s12RespondentConnectionFor
     (version : DVASection12TextVersion)
+    (courtVersion : DVASection1CourtTextVersion)
     (basis : DVASection12RespondentConnectionBasis) :
     DVASection12RespondentConnectionFacts :=
   { jurisdictionFacts :=
       { textVersion := version
-        courtTextVersion := .act14Of2021Section2
+        courtTextVersion := courtVersion
         courtFacts := s12RespondentCourt
         connectingBasisMatchesCourtArea := fun candidate =>
           candidate = DVASection12RespondentConnectionMapsToJurisdictionBasis basis }
@@ -334,49 +335,49 @@ private theorem s12RespondentConnectionQualifiesOfAllowed
   · rfl
 
 example : DVASection12RespondentConnectionQualifies
-    (s12RespondentConnectionFor .originalAct116 .originalResidence) := by
+    (s12RespondentConnectionFor .originalAct116 .act31Of2008Schedule1Item1 .originalResidence) := by
   apply s12RespondentConnectionQualifiesOfAllowed
   simp [DVASection12BasisAllowed,DVASection12RespondentConnectionMapsToJurisdictionBasis]
 
 example : ¬ DVASection12RespondentConnectionQualifies
-    (s12RespondentConnectionFor .substitutedByAct14Of2021 .originalResidence) := by
+    (s12RespondentConnectionFor .substitutedByAct14Of2021 .act14Of2021Section2 .originalResidence) := by
   intro h
   have hAllowed := h.2.2.1
   simp [DVASection12BasisAllowed,DVASection12RespondentConnectionMapsToJurisdictionBasis,
     s12RespondentConnectionFor] at hAllowed
 
 example : DVASection12RespondentConnectionQualifies
-    (s12RespondentConnectionFor .originalAct116 .business) := by
+    (s12RespondentConnectionFor .originalAct116 .act31Of2008Schedule1Item1 .business) := by
   apply s12RespondentConnectionQualifiesOfAllowed
   simp [DVASection12BasisAllowed,DVASection12RespondentConnectionMapsToJurisdictionBasis]
 
 example : DVASection12RespondentConnectionQualifies
-    (s12RespondentConnectionFor .originalAct116 .employment) := by
+    (s12RespondentConnectionFor .originalAct116 .act31Of2008Schedule1Item1 .employment) := by
   apply s12RespondentConnectionQualifiesOfAllowed
   simp [DVASection12BasisAllowed,DVASection12RespondentConnectionMapsToJurisdictionBasis]
 
 example : DVASection12RespondentConnectionQualifies
-    (s12RespondentConnectionFor .substitutedByAct14Of2021 .permanentResidence) := by
+    (s12RespondentConnectionFor .substitutedByAct14Of2021 .act14Of2021Section2 .permanentResidence) := by
   apply s12RespondentConnectionQualifiesOfAllowed
   simp [DVASection12BasisAllowed,DVASection12RespondentConnectionMapsToJurisdictionBasis]
 
 example : DVASection12RespondentConnectionQualifies
-    (s12RespondentConnectionFor .substitutedByAct14Of2021 .study) := by
+    (s12RespondentConnectionFor .substitutedByAct14Of2021 .act14Of2021Section2 .study) := by
   apply s12RespondentConnectionQualifiesOfAllowed
   simp [DVASection12BasisAllowed,DVASection12RespondentConnectionMapsToJurisdictionBasis]
 
 example : DVASection12RespondentConnectionQualifies
-    (s12RespondentConnectionFor .substitutedByAct14Of2021 .business) := by
+    (s12RespondentConnectionFor .substitutedByAct14Of2021 .act14Of2021Section2 .business) := by
   apply s12RespondentConnectionQualifiesOfAllowed
   simp [DVASection12BasisAllowed,DVASection12RespondentConnectionMapsToJurisdictionBasis]
 
 example : DVASection12RespondentConnectionQualifies
-    (s12RespondentConnectionFor .substitutedByAct14Of2021 .employment) := by
+    (s12RespondentConnectionFor .substitutedByAct14Of2021 .act14Of2021Section2 .employment) := by
   apply s12RespondentConnectionQualifiesOfAllowed
   simp [DVASection12BasisAllowed,DVASection12RespondentConnectionMapsToJurisdictionBasis]
 
 example : ¬ DVASection12RespondentConnectionQualifies
-    (s12RespondentConnectionFor .originalAct116 .study) := by
+    (s12RespondentConnectionFor .originalAct116 .act31Of2008Schedule1Item1 .study) := by
   intro h
   have hAllowed := h.2.2.1
   simp [DVASection12BasisAllowed,DVASection12RespondentConnectionMapsToJurisdictionBasis,
