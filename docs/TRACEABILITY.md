@@ -185,3 +185,8 @@ Current statutory unit `DVA:s-7:L1492:gA` maps to `DVASection7GAProtectionOrderT
 ## Current-Act traceability — s 7(2)
 
 Current statutory unit `DVA:s-7:L1515:2` maps to `DVASection7_2AdditionalConditionPermitted` in `DVAActOnly/Section7AdditionalConditions.lean`. It requires a qualifying s 7(1) base context, same order/source/court/complainant/respondent identities, an affirmative base s 7(1) order-made fact, a DVA-qualified court, reasonable necessity and compliant condition evidence. Source: `source/dva-section7-2-base-order-link-2026-12-30.md`. Core projections expose the context, base order and other requirements. Exact-head full CI [52686699011](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52686699011) passed. U-108's printed-conjunction issue remains open.
+
+
+## Current-Act traceability — s 7(6)
+
+Current statutory unit Act 116/1998 s 7(6) maps to `DVASection7ChildContactPowerQualifies` in `DVAActOnly/Section7ChildSafeguards.lean`. The predicate requires a DVA-qualified court with matching identity, a DVA child, same child identity in the best-interests finding, same respondent identity, court satisfaction of best interests, and—if a contact-condition reference is present—proof that the conditions were specified by the court. Source: `source/dva-section7-6-child-contact-court-conditions-2026-12-30.md`. Exact-head full CI [52687384460](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52687384460) passed.
