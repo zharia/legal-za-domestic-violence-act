@@ -261,68 +261,73 @@ private theorem s12LinkedComplainantEvidenceQualifies :
     DVASection1PhysicalAbuseQualifies,
     s12LinkedComplainant,s12LinkedRelationship,s12LinkedDomesticViolence]
 
-private theorem s12LinkedCourtQualifies :
-    DVASection1CourtQualifiesForVersion .act14Of2021Section2 s12LinkedCourt := by
-  simp [DVASection1CourtQualifiesForVersion,
-    s12LinkedCourt]
-
 private theorem s12LinkedComplainantConnectionQualifiesOfAllowed
     (version : DVASection12TextVersion)
+    (courtVersion : DVASection1CourtTextVersion)
     (basis : DVASection12ComplainantConnectionBasis)
     (hAllowed :
       DVASection12BasisAllowed version
-        (DVASection12ComplainantConnectionMapsToJurisdictionBasis basis)) :
+        (DVASection12ComplainantConnectionMapsToJurisdictionBasis basis))
+    (hCourt : DVASection1CourtQualifiesForVersion courtVersion s12LinkedCourt) :
     DVASection12ComplainantConnectionQualifies
-      (s12LinkedComplainantConnectionFor version basis) := by
-  refine ⟨s12LinkedComplainantEvidenceQualifies, ?_, hAllowed, ?_,
-    s12LinkedCourtQualifies⟩
+      (s12LinkedComplainantConnectionFor version courtVersion basis) := by
+  refine ⟨s12LinkedComplainantEvidenceQualifies, ?_, hAllowed, ?_, hCourt⟩
   · simp [DVASection1ComplainantPersonIdentity,s12LinkedComplainantConnectionFor,s12LinkedComplainant]
   · rfl
 
 example : DVASection12ComplainantConnectionQualifies
     (s12LinkedComplainantConnectionFor .originalAct116 .act31Of2008Schedule1Item1 .permanentResidence) := by
   apply s12LinkedComplainantConnectionQualifiesOfAllowed
-  simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection1CourtQualifiesForVersion,s12LinkedCourt]
 
 example : DVASection12ComplainantConnectionQualifies
     (s12LinkedComplainantConnectionFor .originalAct116 .act31Of2008Schedule1Item1 .temporaryResidence) := by
   apply s12LinkedComplainantConnectionQualifiesOfAllowed
-  simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection1CourtQualifiesForVersion,s12LinkedCourt]
 
 example : DVASection12ComplainantConnectionQualifies
     (s12LinkedComplainantConnectionFor .originalAct116 .act31Of2008Schedule1Item1 .business) := by
   apply s12LinkedComplainantConnectionQualifiesOfAllowed
-  simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection1CourtQualifiesForVersion,s12LinkedCourt]
 
 example : DVASection12ComplainantConnectionQualifies
     (s12LinkedComplainantConnectionFor .originalAct116 .act31Of2008Schedule1Item1 .employment) := by
   apply s12LinkedComplainantConnectionQualifiesOfAllowed
-  simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection1CourtQualifiesForVersion,s12LinkedCourt]
 
 example : DVASection12ComplainantConnectionQualifies
     (s12LinkedComplainantConnectionFor .substitutedByAct14Of2021 .act14Of2021Section2 .permanentResidence) := by
   apply s12LinkedComplainantConnectionQualifiesOfAllowed
-  simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection1CourtQualifiesForVersion,s12LinkedCourt]
 
 example : DVASection12ComplainantConnectionQualifies
     (s12LinkedComplainantConnectionFor .substitutedByAct14Of2021 .act14Of2021Section2 .temporaryResidence) := by
   apply s12LinkedComplainantConnectionQualifiesOfAllowed
-  simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection1CourtQualifiesForVersion,s12LinkedCourt]
 
 example : DVASection12ComplainantConnectionQualifies
     (s12LinkedComplainantConnectionFor .substitutedByAct14Of2021 .act14Of2021Section2 .study) := by
   apply s12LinkedComplainantConnectionQualifiesOfAllowed
-  simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection1CourtQualifiesForVersion,s12LinkedCourt]
 
 example : DVASection12ComplainantConnectionQualifies
     (s12LinkedComplainantConnectionFor .substitutedByAct14Of2021 .act14Of2021Section2 .business) := by
   apply s12LinkedComplainantConnectionQualifiesOfAllowed
-  simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection1CourtQualifiesForVersion,s12LinkedCourt]
 
 example : DVASection12ComplainantConnectionQualifies
     (s12LinkedComplainantConnectionFor .substitutedByAct14Of2021 .act14Of2021Section2 .employment) := by
   apply s12LinkedComplainantConnectionQualifiesOfAllowed
-  simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection12BasisAllowed,DVASection12ComplainantConnectionMapsToJurisdictionBasis]
+  · simp [DVASection1CourtQualifiesForVersion,s12LinkedCourt]
 
 example : ¬ DVASection12ComplainantConnectionQualifies
     (s12LinkedComplainantConnectionFor .originalAct116 .act31Of2008Schedule1Item1 .study) := by
