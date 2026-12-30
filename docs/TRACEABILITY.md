@@ -171,3 +171,8 @@ DVASection7_1ProhibitionContextQualifies now requires the respondent embedded in
 ## Current-Act traceability increment — DVA:s-7:L1482:d
 
 The current statutory unit `DVA:s-7:L1482:d` (s 7(1)(d)) maps to `DVASection7_1DSpecifiedPartProhibitionPermitted` in `DVAActOnly/Section7ProhibitionRoutes.lean`. The predicate now binds the specified part's parent residence identity to the same `sharedResidenceIdentity` identified in the order. The projection theorem exposes the equality, and a negative regression rejects a different parent residence. Source: `source/dva-section7-1d-shared-residence-identity-2026-12-30.md`. Exact-head CI [52683511953](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52683511953) is pending executable model inventory. AR-050 remains open for the remaining nested-unit semantics, source traceability and reverse mapping.
+
+
+## Current-Act traceability — s 7(1)(g)
+
+Current statutory unit `DVA:s-7:L1492:g` maps to `DVASection7_1GPreventionProhibitionPermitted` in `DVAActOnly/Section7ProhibitionRoutes.lean` and `DVASection7_1_GResidenceDefinitionLinked` in `DVAActOnly/Section7ResidenceDefinitionLink.lean`. The specified-part branch requires the parent residence identity to equal the order's shared residence; the whole-residence branch excludes specified-part identities. The DVA residence consumer link binds the same residence, complainant and respondent, and complainant ordinary residence use. Source: `source/dva-section7-1g-shared-residence-identity-2026-12-30.md`. Exact-head full CI [52684144367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52684144367) passed at `8a51071aa7ae6616059a92678fe59506638ee9b8`. AR-050 remains open for other nested units.
