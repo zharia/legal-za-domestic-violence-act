@@ -1,3 +1,5 @@
+> **Binding source-boundary correction — 30 December 2026:** The amendment operation is established by the enacted Act text. Proclamation-dependent effective intervals remain unresolved because commencement proclamations are excluded by the project mandate. Do not use proclamation-derived dates as commencement proof.
+
 > **Binding scope correction — 29 December 2026:** This is a DVA text/source collation record. Any commencement date or interval below that depends on a proclamation or other non-amending instrument is superseded and must be treated as unresolved under `docs/DVA_SCOPE_MANDATE.md`. The permitted Act/amending-Act text operation remains in scope; external instruments and dates are not used. See `source/dva-provision-version-interval-register.md` for the controlling text-version treatment.
 
 # DVA section 8 — exact Gazette amendment collation
@@ -6,7 +8,7 @@
 **Checklist:** A1  
 **Principal Act:** Domestic Violence Act 116 of 1998, GG 19537  
 **Amending instrument:** Domestic Violence Amendment Act 14 of 2021, Act s 14, GG 45824, printed pp. 48–50  
-**Commencement:** 14 April 2023, Proclamation R.117 of 2023, GG 48419  
+**Effective interval:** unresolved; Act 14/2021 s 28(1) makes commencement proclamation-dependent, and the proclamation is excluded by the binding source mandate.  
 **Working text:** `source/domestic-violence-act-116-of-1998.md`  
 **Status:** bounded amendment-operation collation completed; two transcription discrepancies corrected; A1 remains open.
 
@@ -18,7 +20,7 @@ Act 14/2021 s 14 makes three amendment operations to DVA s 8:
 2. subsections (4) and (5) are substituted together; and
 3. subsection (6) is substituted.
 
-Subsections (2) and (3) are not amended by s 14 and are retained from the prior text. They are not represented here as independently redlined against every historical source. The amendment commenced on 14 April 2023.
+Subsections (2) and (3) are not amended by s 14 and are retained from the prior text. They are not represented here as independently redlined against every historical source. The amendment's effective interval remains unresolved under s 28(1).
 
 ## 2. Enacted operative wording
 
@@ -99,7 +101,7 @@ No further discrepancy was identified in the amended subsections during this bou
 ## Sources
 
 - Domestic Violence Amendment Act 14 of 2021, GG 45824, s 14, printed pp. 48–50: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- Act 14/2021 s 28(1) makes commencement proclamation-dependent; the excluded proclamation is not used to establish an effective date.
 - Official Gazette text for Act 14 s 14, reproduced by the Office of the Chief Justice: https://www.ocj.gov.za/legislation/acts/2021-014.pdf
 
 
