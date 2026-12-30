@@ -50,6 +50,8 @@ structure DVASection13SharedResidenceDefinitionLinkFacts where
   residenceIdentity : Nat
   residenceEvidence : Option DVASection1ResidenceFacts
   relationFacts : DVASection1ResidenceRelationFacts
+  respondentResidenceIdentity : Nat
+  respondentUsesSameResidence : Prop
 
 def DVASection13SharedResidenceDefinitionLinked
     (f : DVASection13SharedResidenceDefinitionLinkFacts) : Prop :=
@@ -62,6 +64,9 @@ def DVASection13SharedResidenceDefinitionLinked
       f.relationFacts.residenceIdentity = f.residenceIdentity ∧
       f.relationFacts.complainantIdentity = f.serviceFacts.complainantIdentity ∧
       f.relationFacts.respondentIdentity = f.serviceFacts.respondentIdentity ∧
+      f.relationFacts.complainantUsesResidence ∧
+      f.respondentResidenceIdentity = f.residenceIdentity ∧
+      f.respondentUsesSameResidence ∧
       f.relationFacts.sharedByComplainantAndRespondent)
 
 theorem dva_s13_1_b_shared_residence_service_uses_DVA_definition_and_same_parties
@@ -163,7 +168,9 @@ private def s13SharedResidenceDefinitionLink : DVASection13SharedResidenceDefini
       respondentIdentity := 22
       sharedByComplainantAndRespondent := True
       complainantUsesResidence := True
-      complainantOrdinarilyLivesOrLivedInResidence := True } }
+      complainantOrdinarilyLivesOrLivedInResidence := True }
+    respondentResidenceIdentity := 80
+    respondentUsesSameResidence := True }
 
 example : DVASection13SharedResidenceDefinitionLinked
     s13SharedResidenceDefinitionLink := by
@@ -178,6 +185,36 @@ example : ¬ DVASection13SharedResidenceDefinitionLinked
       relationFacts := {
         s13SharedResidenceDefinitionLink.relationFacts with
         respondentIdentity := 99 } } := by
+  simp [DVASection13SharedResidenceDefinitionLinked,
+    DVASection13SharedResidencePersonalServiceCompliant,
+    DVASection13ServiceActorQualifies,DVASection1ClerkOfCourtQualifies,
+    DVASection1ResidenceQualifies,s13SharedResidenceDefinitionLink,
+    s13SharedResidenceService,s13ResidenceClerk]
+
+
+example : ¬ DVASection13SharedResidenceDefinitionLinked
+    { s13SharedResidenceDefinitionLink with
+      respondentResidenceIdentity := 99 } := by
+  simp [DVASection13SharedResidenceDefinitionLinked,
+    DVASection13SharedResidencePersonalServiceCompliant,
+    DVASection13ServiceActorQualifies,DVASection1ClerkOfCourtQualifies,
+    DVASection1ResidenceQualifies,s13SharedResidenceDefinitionLink,
+    s13SharedResidenceService,s13ResidenceClerk]
+
+example : ¬ DVASection13SharedResidenceDefinitionLinked
+    { s13SharedResidenceDefinitionLink with
+      respondentUsesSameResidence := False } := by
+  simp [DVASection13SharedResidenceDefinitionLinked,
+    DVASection13SharedResidencePersonalServiceCompliant,
+    DVASection13ServiceActorQualifies,DVASection1ClerkOfCourtQualifies,
+    DVASection1ResidenceQualifies,s13SharedResidenceDefinitionLink,
+    s13SharedResidenceService,s13ResidenceClerk]
+
+example : ¬ DVASection13SharedResidenceDefinitionLinked
+    { s13SharedResidenceDefinitionLink with
+      relationFacts := {
+        s13SharedResidenceDefinitionLink.relationFacts with
+        complainantUsesResidence := False } } := by
   simp [DVASection13SharedResidenceDefinitionLinked,
     DVASection13SharedResidencePersonalServiceCompliant,
     DVASection13ServiceActorQualifies,DVASection1ClerkOfCourtQualifies,
