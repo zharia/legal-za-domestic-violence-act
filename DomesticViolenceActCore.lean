@@ -363,6 +363,12 @@ theorem act_only_core_s7_prohibition_context_binds_direct_complainant_respondent
       f.complainantEvidence f.respondentIdentity :=
   dva_s7_1_context_binds_direct_complainant_respondent f h
 
+theorem act_only_core_s7_1_ga_requires_protection_order_context
+    (f : DVASection7GAProtectionOrderTermFacts)
+    (h : DVASection7GAProtectionOrderTermQualifies f) :
+    DVASection7_1ProhibitionContextQualifies f.context :=
+  dva_s7_1_ga_term_requires_s7_prohibition_context f h
+
 theorem act_only_core_s7_1_ga_electronic_disclosure_requires_typed_communication
     (f : DVASection7GAProtectionOrderTermFacts)
     (h : DVASection7GAProtectionOrderTermQualifies f) :
@@ -1742,12 +1748,15 @@ theorem act_only_core_s7_2_imposed_condition_requires_DVA_court_and_necessity
     (f : DVASection7_2AdditionalConditionFacts)
     (h : DVASection7_2AdditionalConditionPermitted f)
     (hImposed : f.courtImposesAdditionalCondition) :
-    DVASection1CourtQualifies f.courtFacts ∧
+    DVASection7_1ProhibitionContextQualifies f.baseProhibitionContext ∧
+      f.baseSection7_1OrderMade ∧
+      DVASection1CourtQualifies f.courtFacts ∧
       f.reasonablyNecessaryToProtectAndProvideForSafetyHealthOrWellbeing ∧
       DVASection7_2ConditionEvidenceQualifies f.conditionEvidence
         f.protectionOrderIdentity f.complainantIdentity f.respondentIdentity := by
-  rcases h hImposed with ⟨_, hCourt, hNecessary, hEvidence⟩
-  exact ⟨hCourt,hNecessary,hEvidence⟩
+  rcases h hImposed with
+    ⟨hContext,_,_,_,_,_,hBaseOrder,_,hCourt,hNecessary,hEvidence⟩
+  exact ⟨hContext,hBaseOrder,hCourt,hNecessary,hEvidence⟩
 
 
 theorem act_only_core_s7_5_a_included_address_details_require_order_terms_necessity
