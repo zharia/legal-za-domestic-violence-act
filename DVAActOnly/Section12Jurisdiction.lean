@@ -132,6 +132,7 @@ theorem dva_s12_original_only_basis_list_exact :
     ∀ basis,
       basis ∈ dvaSection12OriginalOnlyJurisdictionBases ↔
         basis = .respondentResidence := by
+  classical
   intro basis
   cases basis <;>
     simp [dvaSection12OriginalOnlyJurisdictionBases]
