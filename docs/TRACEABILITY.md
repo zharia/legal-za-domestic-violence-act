@@ -176,3 +176,12 @@ The current statutory unit `DVA:s-7:L1482:d` (s 7(1)(d)) maps to `DVASection7_1D
 ## Current-Act traceability — s 7(1)(g)
 
 Current statutory unit `DVA:s-7:L1492:g` maps to `DVASection7_1GPreventionProhibitionPermitted` in `DVAActOnly/Section7ProhibitionRoutes.lean` and `DVASection7_1_GResidenceDefinitionLinked` in `DVAActOnly/Section7ResidenceDefinitionLink.lean`. The specified-part branch requires the parent residence identity to equal the order's shared residence; the whole-residence branch excludes specified-part identities. The DVA residence consumer link binds the same residence, complainant and respondent, and complainant ordinary residence use. Source: `source/dva-section7-1g-shared-residence-identity-2026-12-30.md`. Exact-head full CI [52684144367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52684144367) passed at `8a51071aa7ae6616059a92678fe59506638ee9b8`. AR-050 remains open for other nested units.
+
+
+## Current-Act traceability — s 7(1)(gA)
+
+Current statutory unit `DVA:s-7:L1492:gA` maps to `DVASection7GAProtectionOrderTermQualifies` in `DVAActOnly/Section7ElectronicCommunicationOrderTerm.lean`. It requires `DVASection7_1ProhibitionContextQualifies`, binds the context's protection-order and respondent identities to the term, and retains the specified communication identity and DVA electronic-communication definition. Positive regressions cover both s 5 and s 6 order sources. Source: `source/dva-section7-1-ga-electronic-communication-order-term-2026-12-28.md`. Exact-head full CI [52686106639](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52686106639) passed.
+
+## Current-Act traceability — s 7(2)
+
+Current statutory unit `DVA:s-7:L1515:2` maps to `DVASection7_2AdditionalConditionPermitted` in `DVAActOnly/Section7AdditionalConditions.lean`. It requires a qualifying s 7(1) base context, same order/source/court/complainant/respondent identities, an affirmative base s 7(1) order-made fact, a DVA-qualified court, reasonable necessity and compliant condition evidence. Source: `source/dva-section7-2-base-order-link-2026-12-30.md`. Core projections expose the context, base order and other requirements. Exact-head full CI [52686699011](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52686699011) passed. U-108's printed-conjunction issue remains open.
