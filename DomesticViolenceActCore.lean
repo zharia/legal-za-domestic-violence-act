@@ -124,6 +124,7 @@ import DVAActOnly.Section3Section18BAssistanceLink
 import DVAActOnly.ResidualConduct
 import DVAActOnly.DomesticViolenceUmbrella
 import DVAActOnly.Complainant
+import DVAActOnly.ParentChildRelationshipComplainantLink
 import DVAActOnly.Section12ComplainantLink
 import DVAActOnly.Section12RespondentLink
 import DVAActOnly.RespondentDomesticViolenceEvidenceLink
