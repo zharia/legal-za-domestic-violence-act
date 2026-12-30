@@ -50,6 +50,14 @@ The permitted legal text consists exclusively of:
 
 The DVA Schedule is part of the permitted Act text. An amending Act's amendment instructions and its own commencement provisions may be used only to establish what change it makes to Act 116 and when that change takes effect. Do not formalise collateral provisions of an amending Act that amend another statute.
 
+### CURRENT OPERATIVE ACT ONLY — 30 DECEMBER 2026
+
+The user has expressly narrowed the deliverable to the **current amended Domestic Violence Act 116 of 1998**. Historical versions are not a deliverable. Do not build or extend parallel models of repealed, superseded or pre-amendment wording, amendment-by-amendment histories, or historical chronology. Use an amending provision only to establish the present wording, deletion, substitution, insertion, repeal, saving, transition or commencement status that affects the current Act. Keep only the minimum provenance needed to support the current wording.
+
+The completion denominator is the single current Act: Preamble, definitions and interpretation, sections 2–22 and Schedule, subject to express repeal, commencement and unresolved-status qualifications established by the permitted statutory text. Existing version-aware code must be audited; retain a version distinction only where it is necessary to represent the current operative rule or an unresolved commencement boundary. Historical alternatives do not count as progress.
+
+The official South African Government Act page currently identifies the complete amended Act as updated to 3 April 2024 and lists Act 15 of 2023 as the latest amendment to Act 116. See [current Act baseline](docs/CURRENT_ACT_BASELINE.md) and [currency check](source/current-act-currency-check-2026-12-30.md). Later regulation amendments remain excluded under the absolute DVA-only source lock.
+
 ### Absolute exclusions
 
 The following are outside the DVA project and must not be researched, formalised, modelled, tested as DVA law, presented as DVA content, or counted as DVA progress:
