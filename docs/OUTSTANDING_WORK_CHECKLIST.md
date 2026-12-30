@@ -5656,3 +5656,8 @@ The follow-up run [52656347472](https://github.com/zharia/legal-za-domestic-viol
 ### Section 12 exactness proof — constructive simplification follow-up
 
 Run [52656665808](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656665808) confirmed the explicit `classical` scope made the proof compile but made `decide` non-computable (`Classical.choice`), so it failed the model build. Replaced the proof with constructor cases and `simp` without a classical scope in code commit `cfd2178b1a88cce3bf11350ec2ed6ceefde50658`. Exact-head full CI [52656999760](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52656999760) is running. Section 12 remains unaccepted until full CI and model inventory pass.
+
+
+### Section 12 respondent original-residence bridge regression — pending CI
+
+Nested-unit review found that the respondent bridge had positive tests for original business/employment and amended residence/study/business/employment, but lacked an explicit positive test for the original undifferentiated respondent-residence connection and a negative test proving that constructor is rejected under the substituted text. Added both regressions in `DVAActOnly/Section12RespondentLink.lean`, commit `e675fedb05efb8da4d2acc41c1efc0036357cf16`. Exact-head full CI [52658039014](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52658039014) is running. This is a bounded AR-068 semantic correction; do not accept until full build and executable inventory pass.
