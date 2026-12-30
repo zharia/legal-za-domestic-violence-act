@@ -89,6 +89,5 @@ The original definitions are enacted in Act 116/1998. Act 14/2021 s 2 substitute
 
 - Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, section 1: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Domestic Violence Amendment Act 14 of 2021, GG 45824, 28 January 2022, section 2: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117/2023, commencement of Act 14/2021: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
 
 **Disposition:** exact Gazette collation completed for “emergency monetary relief” and “emotional, verbal and psychological abuse”. A1 remains **OPEN**.
