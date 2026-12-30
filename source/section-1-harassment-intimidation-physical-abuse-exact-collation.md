@@ -3,7 +3,7 @@
 **Review date:** 20 December 2026  
 **Provision:** Domestic Violence Act 116 of 1998, s 1(1), original definitions (xii), (xiii) and (xvi)  
 **Amendment:** Domestic Violence Amendment Act 14 of 2021, s 2 (whole-section substitution)  
-**Effective interval:** Original wording from 15 December 1999 to 13 April 2023; substituted wording from 14 April 2023.
+**Text-version treatment:** original Act 116/1998 wording and Act 14/2021 s 2 substituted wording are collated separately. The substituted effective interval is unresolved under the binding permitted-source boundary; no proclamation-derived date is used.
 
 ## Scope and source method
 
@@ -14,7 +14,6 @@ The original Gazette page images were inspected in this tranche: printed p. 4 (o
 Primary sources:
 - Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, printed pp. 4 and 6: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf
 - Domestic Violence Amendment Act 14 of 2021, GG 45824, 28 January 2022, s 2, printed pp. 10, 12 and 14: https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Commencement: Proclamation R.117, GG 48419, 14 April 2023: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf
 
 ## 1. Harassment
 
@@ -172,3 +171,8 @@ The current transcription reproduces the heading, all four limbs, all three subp
 All three current definitions match the enacted Act 14 s 2 wording in the working transcription. This tranche required no transcription correction. The original definition identities “harassment”, “intimidation” and “physical abuse” are now supported by explicit original-to-amendment exact-text collation records. Together with the prior records listed in the historical definition identity ledger, exact-text collation coverage is now **24 of 24 original defined-term identities**.
 
 This closes the historical original-definition identity collation subtask only. It does not close the complete Act-wide retained-text redline, all discrepancy dispositions, broader A1 source reconciliation, or independent South African legal review. No Lean source, ontology, executable code or tests were changed.
+
+
+## Binding temporal correction — 30 December 2026
+
+Historical commencement dates previously attributed to Proclamation R.117/2023 are not operative source evidence for this project. The original and substituted wordings remain distinct formalisation versions; the effective interval for Act 14/2021 s 2 is unresolved because the commencement proclamation is outside the permitted source corpus. No external commencement instrument is relied upon.
