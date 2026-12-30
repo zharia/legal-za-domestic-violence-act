@@ -2238,7 +2238,7 @@ theorem act_only_core_s11_2_b_direction_requires_qualified_court_and_interests
 theorem act_only_core_s12_jurisdiction_requires_DVA_court_and_version_allowed_basis
     (f : DVASection12JurisdictionFacts)
     (h : DVASection12CourtHasJurisdiction f) :
-    DVASection1CourtQualifies f.courtFacts ∧
+    DVASection1CourtQualifiesForVersion f.courtTextVersion f.courtFacts ∧
       ∃ basis, f.connectingBasisMatchesCourtArea basis ∧
         DVASection12BasisAllowed f.textVersion basis :=
   h
