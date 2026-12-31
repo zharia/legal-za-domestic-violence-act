@@ -8,9 +8,10 @@ namespace DomesticViolenceAct
 
 The DVA-only model joins the further assistance required by s 3(3) to the
 minimum scene-assistance topic required in s 18B(2)(d). It preserves the same
-incident and complainant and permits the assistance actor to be the same
-peace officer or assisting SAPS member already represented by s 3(3). No
-directive text or external operational procedure is imported.
+incident and complainant and binds the s 18B assistance to the non-SAPS peace
+officer on whom s 3(3) places the duty. No separate assisting SAPS member is
+made a condition of compliance. No directive text or external operational
+procedure is imported.
 -/
 
 structure DVASection3Section18BAssistanceLinkFacts where
@@ -28,10 +29,8 @@ def DVASection3Section18BAssistanceLinked
     f.section3AssistanceFacts.arrestFacts.incidentIdentity ∧
   f.furtherAssistanceComplainantIdentity =
     f.section3AssistanceFacts.arrestFacts.complainantIdentity ∧
-  (f.furtherAssistanceActorIdentity =
-      f.section3AssistanceFacts.arrestFacts.peaceOfficerFacts.personIdentity ∨
-    f.furtherAssistanceActorIdentity =
-      f.section3AssistanceFacts.assistingMemberOfSAPSFact.personIdentity) ∧
+  f.furtherAssistanceActorIdentity =
+    f.section3AssistanceFacts.arrestFacts.peaceOfficerFacts.personIdentity ∧
   f.section3AssistanceFacts.furtherSection18BAssistanceProvided
 
 theorem dva_s3_3_further_assistance_requires_s18b_scene_topic
@@ -50,13 +49,11 @@ theorem dva_s3_3_further_assistance_binds_same_incident_and_complainant
         f.section3AssistanceFacts.arrestFacts.complainantIdentity :=
   ⟨h.2.2.1, h.2.2.2.1⟩
 
-theorem dva_s3_3_further_assistance_actor_is_same_peace_officer_or_saps_member
+theorem dva_s3_3_further_assistance_actor_is_same_non_saps_peace_officer
     (f : DVASection3Section18BAssistanceLinkFacts)
     (h : DVASection3Section18BAssistanceLinked f) :
     f.furtherAssistanceActorIdentity =
-        f.section3AssistanceFacts.arrestFacts.peaceOfficerFacts.personIdentity ∨
-      f.furtherAssistanceActorIdentity =
-        f.section3AssistanceFacts.assistingMemberOfSAPSFact.personIdentity :=
+      f.section3AssistanceFacts.arrestFacts.peaceOfficerFacts.personIdentity :=
   h.2.2.2.2.1
 
 theorem dva_s3_3_rejects_further_assistance_for_different_incident
