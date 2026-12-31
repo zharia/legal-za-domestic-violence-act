@@ -163,14 +163,14 @@ theorem dva_s7_6_contact_power_requires_contact_conditions_to_be_court_specified
   cases hDecision : f.decision with
   | refuseRespondentContact =>
       have hNone : f.contactConditionsReference = none := by
-        simpa [hDecision] using h.2.2.2.2.2.2
+        simpa [hDecision] using h.2.2.2.2.2.2.1
       rw [hNone] at hConditions
       simp at hConditions
   | orderRespondentContact =>
       have hSpecified :
           f.contactConditionsReference.isSome →
             f.contactConditionsSpecifiedByCourt := by
-        simpa [hDecision] using h.2.2.2.2.2.2
+        simpa [hDecision] using h.2.2.2.2.2.2.1
       exact hSpecified hConditions
 
 theorem dva_s7_6_contact_power_requires_court_best_interests_finding
@@ -438,6 +438,12 @@ example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
       courtFacts := { s7ChildCourtFacts with
         magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 30
       childIdentity := 20
       childIdentityInBestInterestsFinding := 20
       childAgeInYears := 10
@@ -591,6 +597,12 @@ example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
       courtFacts := { s7ChildCourtFacts with
         magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 30
       childIdentity := 23
       childIdentityInBestInterestsFinding := 23
       childAgeInYears := 12
