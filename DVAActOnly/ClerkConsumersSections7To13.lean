@@ -141,6 +141,8 @@ structure DVASection10ClerkNoticeForwardingFacts where
   noticeForwardedToComplainant : Prop
   noticeForwardedToRespondent : Prop
   forwardingInPrescribedManner : Prop
+  /-- Identity of the s 10(3) prescribed notice. -/
+  noticeIdentity : Nat := 0
 
 /-- Section 10(3): if the protection order is varied or set aside, the
 clerk forwards the prescribed notice to both complainant and respondent. -/
