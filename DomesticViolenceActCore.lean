@@ -50,6 +50,7 @@ import DVAActOnly.IntegratedElectronicRepository
 import DVAActOnly.MedicalPractitioner
 import DVAActOnly.MemberOfSAPS
 import DVAActOnly.Section2Assistance
+import DVAActOnly.Section2PrescribedLink
 import DVAActOnly.Section2AFunctionaryReporting
 import DVAActOnly.Section2BRecipientDefinitionLink
 import DVAActOnly.Section2A2BPrescribedLink
