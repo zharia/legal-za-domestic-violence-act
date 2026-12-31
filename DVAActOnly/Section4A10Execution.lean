@@ -17,6 +17,8 @@ structure DVASection4A10ExecutionFacts where
   executingMemberIdentity : Nat
   executedAction : DVASection4A7MonitoringActionFacts
   executionOccurs : Prop
+  /-- Identity of the s 4A(10) execution event. -/
+  executionEventIdentity : Nat := 0
   executionInPrescribedManner : Prop
 
 def DVASection4A10ExecutionCompliant
