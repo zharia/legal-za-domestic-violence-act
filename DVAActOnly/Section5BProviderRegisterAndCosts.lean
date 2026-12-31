@@ -95,6 +95,8 @@ structure DVASection5BProviderRegisterChangeFacts where
   directorGeneralOffice : DVASection5BRegisterDirectorGeneralOffice
   providerFacts : DVASection1ElectronicCommunicationsServiceProviderFacts
   changedParticular : DVASection5BProviderRegisterParticular
+  /-- Identity of the provider's change-notification event. -/
+  changeNotificationIdentity : Nat
   broughtToDirectorGeneralAttention : Prop
   inPrescribedManner : Prop
   withoutUndueDelay : Prop
@@ -110,6 +112,8 @@ def DVASection5BProviderRegisterChangeDutySatisfied
 structure DVASection5BProviderRegisterAvailabilityFacts where
   directorGeneralIdentity : Nat
   directorGeneralOffice : DVASection5BRegisterDirectorGeneralOffice
+  /-- Identity of the list/amendments provision event to all courts. -/
+  listProvisionIdentity : Nat
   listAndSubsequentAmendmentsAvailableToAllCourts : Prop
   inPrescribedManner : Prop
   withoutUndueDelay : Prop
