@@ -164,14 +164,14 @@ theorem dva_s1_third_party_actor_requires_respondent_nexus
     (f : DVASection1ThirdPartyActorFacts)
     (h : DVASection1ThirdPartyActorQualifies f) :
     f.conspiredWithRespondent ∨ f.procuredByRespondent ∨ f.usedByRespondent :=
-  h.2.2.2.1
+  h.2.1
 
 theorem dva_s1_third_party_actor_requires_participation_or_aiding
     (f : DVASection1ThirdPartyActorFacts)
     (h : DVASection1ThirdPartyActorQualifies f) :
     f.committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant ∨
       f.aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant :=
-  h.2.2.2.2
+  h.2.2
 
 theorem dva_s1_respondent_requires_domestic_relationship
     (f : DVASection1RespondentFacts)
