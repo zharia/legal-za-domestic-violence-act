@@ -95,3 +95,12 @@ Do not add, extend or count work on DVA regulations, prescribed court forms, act
 6. Obtain independent review and make the release decision.
 
 This checklist supersedes the former broad-scope checklist. It is the controlling current-Act status register; the old file is retained only as repository history and is not a completion denominator.
+
+
+## 31 December 2026 — accepted s 7(6)/(7) refinements
+
+- [x] **s 7(6):** refusal and contact-order outcomes are mutually consistent; conditions belong only to the contact-order branch and must be court-specified when present. U-114 resolved.
+- [x] **s 7(7)(a):** separate negative regressions cover refusal of a protection order, condition and other section 7 order merely because other remedies exist. U-115 resolved.
+- [x] **s 7(7)(b):** no unsupported requirement that the order expressly cite the other relevant law; the afforded opportunity is bound to the same opaque law identity. U-113 resolved.
+
+Source notes: `source/dva-section7-6-contact-decision-branch-2026-12-31.md`, `source/dva-section7-7a-refusal-target-coverage-2026-12-31.md`, `source/dva-section7-7b-opportunity-law-identity-2026-12-31.md`. Exact-head full CI [52948996505](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52948996505) passed at code head `7368b31bb5156412b99ae7bddc6419f3530d6f4d`, including full Lean build and executable model inventory. AR-050 remains open; U-108 remains a separate unresolved construction issue.
