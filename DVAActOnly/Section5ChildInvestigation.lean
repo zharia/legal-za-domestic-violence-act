@@ -188,19 +188,19 @@ example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
     { section5FamilyAdvocateFixture with
       childIdentityInProceedings := 22 } := by
   simp [DVASection5FamilyAdvocateInvestigationQualifies,
-    section5FamilyAdvocateFixture,DVASection1Child]
+    section5FamilyAdvocateFixture,DVASection1Child,DVASection1CourtQualifies]
 
 example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
     { section5FamilyAdvocateFixture with
       applicationCourtIdentity := 3 } := by
   simp [DVASection5FamilyAdvocateInvestigationQualifies,
-    section5FamilyAdvocateFixture,DVASection1Child]
+    section5FamilyAdvocateFixture,DVASection1Child,DVASection1CourtQualifies]
 
 example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
     { section5FamilyAdvocateFixture with
       childAgeInYears := 18 } := by
   simp [DVASection5FamilyAdvocateInvestigationQualifies,
-    section5FamilyAdvocateFixture,DVASection1Child]
+    section5FamilyAdvocateFixture,DVASection1Child,DVASection1CourtQualifies]
 
 example : DVASection5DesignatedSocialWorkerInvestigationQualifies
     section5DesignatedSocialWorkerFixture := by
@@ -211,19 +211,19 @@ example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
     { section5DesignatedSocialWorkerFixture with
       courtAppearsChildInNeedOfCareAndProtection := False } := by
   simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
-    section5DesignatedSocialWorkerFixture,DVASection1Child]
+    section5DesignatedSocialWorkerFixture,DVASection1Child,DVASection1CourtQualifies]
 
 example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
     { section5DesignatedSocialWorkerFixture with
       designatedSocialWorkerQualificationUnderReferencedActSection47 := False } := by
   simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
-    section5DesignatedSocialWorkerFixture,DVASection1Child]
+    section5DesignatedSocialWorkerFixture,DVASection1Child,DVASection1CourtQualifies]
 
 example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
     { section5DesignatedSocialWorkerFixture with
       childIdentityInProceedings := 99 } := by
   simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
-    section5DesignatedSocialWorkerFixture,DVASection1Child]
+    section5DesignatedSocialWorkerFixture,DVASection1Child,DVASection1CourtQualifies]
 
 
 example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
