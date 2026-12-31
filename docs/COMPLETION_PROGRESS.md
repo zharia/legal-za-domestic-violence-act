@@ -12361,3 +12361,10 @@ Exact-head full CI [52997035662](https://github.com/zharia/legal-za-domestic-vio
 
 The B2 crosswalk had incorrectly assigned the s 18(1) authorisation predicates to AR-083. The row now correctly maps s 18(2) to `DVAActOnly/MinisterConsumers.lean`: `DVASection18MinisterConsultationQualifies`, `DVASection18DPPConsultationCoverageComplete` and `DVASection18CompleteConsultationQualifies`. The corrected model captures the DVA-defined Minister, opaque NDPP qualification, same-Minister consultation, consultation with every member of the complete externally evidenced DPP set, policy determination and issue of policy directives, without inventing external office qualifications or a fixed DPP count. The s 18(1) authorisation predicates remain under AR-082. Correction record: `source/b2-ar-083-section18-2-crosswalk-correction-2026-12-31.md`.
 This is a bounded routing correction, not acceptance of all s 18 units or the whole Act.
+
+
+## U-086 final integration verification — 31 December 2026
+
+The route-evidence constructor is now public to the current DVA-only consumers, and all consumer fixtures unfold the six-route contract. Family-route negative fixtures populate the family evidence slot explicitly. The close-relationship route regression uses a valid same-party court assessment and shared-residence evidence; a missing or mismatched assessment cannot establish that route. The canonical source note is `source/dva-section1-third-party-actor-six-route-outsider-evidence-2026-12-31.md`.
+
+Exact-head full CI [52997096618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997096618) passed at code head `417ad33e273aca4a220610984aa3198ea2624116`, including the DVA-only boundary, whitespace and proof-hole checks, Lake resolution, full Lean build and executable model inventory. This supersedes the earlier c9d06 verification note. U-086 is resolved as a bounded current-Act defect; AR-068 and the whole-Act completion gates remain open.
