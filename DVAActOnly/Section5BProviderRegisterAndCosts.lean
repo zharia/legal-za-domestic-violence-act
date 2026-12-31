@@ -605,10 +605,14 @@ private def s5bCostLiabilityFixture : DVASection5BCostLiabilityFacts :=
   exact ⟨s5bCostLiabilityFixture_gateway_qualifies, by decide, by decide, by decide⟩
 
 @[simp] private theorem s5bCostLiabilityFixture_information_costs :
-    s5bCostLiabilityFixture.informationProvisionCostsActuallyIncurred := by decide
+    s5bCostLiabilityFixture.informationProvisionCostsActuallyIncurred := by
+  change True
+  trivial
 
 @[simp] private theorem s5bCostLiabilityFixture_notification_costs :
-    ¬ s5bCostLiabilityFixture.notificationCostsActuallyIncurred := by decide
+    ¬ s5bCostLiabilityFixture.notificationCostsActuallyIncurred := by
+  change ¬ False
+  trivial
 
 example : DVASection5BCostLiabilityQualifies s5bCostLiabilityFixture := by
   simp [DVASection5BCostLiabilityQualifies,
@@ -992,8 +996,8 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
 
 @[simp] private theorem s5bCostNotificationOnlyFixture_direction_context_qualifies :
     DVASection5BCostDirectionContextQualifies s5bCostNotificationOnlyFixture := by
-  simpa [DVASection5BCostDirectionContextQualifies,s5bCostNotificationOnlyFixture] using
-    s5bCostLiabilityFixture_direction_context_qualifies
+  change DVASection5BCostDirectionContextQualifies s5bCostLiabilityFixture
+  exact s5bCostLiabilityFixture_direction_context_qualifies
 
 @[simp] private theorem s5bCostNotificationOnlyFixture_information_costs :
     ¬ s5bCostNotificationOnlyFixture.informationProvisionCostsActuallyIncurred := by decide
@@ -1049,8 +1053,8 @@ private def s5bCostInformationAndNotificationFixture :
 
 @[simp] private theorem s5bCostInformationAndNotificationFixture_direction_context_qualifies :
     DVASection5BCostDirectionContextQualifies s5bCostInformationAndNotificationFixture := by
-  simpa [DVASection5BCostDirectionContextQualifies,s5bCostInformationAndNotificationFixture] using
-    s5bCostNotificationOnlyFixture_direction_context_qualifies
+  change DVASection5BCostDirectionContextQualifies s5bCostNotificationOnlyFixture
+  exact s5bCostNotificationOnlyFixture_direction_context_qualifies
 
 @[simp] private theorem s5bCostInformationAndNotificationFixture_information_costs :
     s5bCostInformationAndNotificationFixture.informationProvisionCostsActuallyIncurred := by decide
