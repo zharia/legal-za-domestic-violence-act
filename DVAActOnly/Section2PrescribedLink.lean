@@ -21,12 +21,12 @@ def DVASection2PrescribedLinked
   DVASection2AssistanceCompliant f.assistanceFacts ∧
   (f.assistanceFacts.noticeReasonablyPossible →
     DVASection1PrescribedUseEvidenceQualifies
-      f.noticeInformationEvidence
+      f.noticeInformationEvidence .section2NoticeInformation
       f.assistanceFacts.noticeIdentity
       f.assistanceFacts.noticeIdentity) ∧
   (f.assistanceFacts.explanationReasonablyPossible →
     DVASection1PrescribedUseEvidenceQualifies
-      f.explanationMannerEvidence
+      f.explanationMannerEvidence .section2ExplanationManner
       f.assistanceFacts.explanationIdentity
       f.assistanceFacts.explanationIdentity)
 
@@ -37,7 +37,7 @@ theorem dva_s2_notice_information_requires_section1_prescribed_evidence
     DVASection1PrescribedQualifies
       f.noticeInformationEvidence.prescribedMatter := by
   rcases h with ⟨_, hNotice, _⟩
-  exact (hNotice hPossible).2.2.2
+  exact (hNotice hPossible).2.2.2.2
 
 theorem dva_s2_explanation_manner_requires_section1_prescribed_evidence
     (f : DVASection2PrescribedLinkFacts)
@@ -46,7 +46,7 @@ theorem dva_s2_explanation_manner_requires_section1_prescribed_evidence
     DVASection1PrescribedQualifies
       f.explanationMannerEvidence.prescribedMatter := by
   rcases h with ⟨_, _, hExplanation⟩
-  exact (hExplanation hPossible).2.2.2
+  exact (hExplanation hPossible).2.2.2.2
 
 theorem dva_s2_notice_information_rejects_wrong_notice_event
     (f : DVASection2PrescribedLinkFacts)
@@ -57,7 +57,7 @@ theorem dva_s2_notice_information_rejects_wrong_notice_event
     ¬ DVASection2PrescribedLinked f := by
   intro h
   rcases h with ⟨_, hNotice, _⟩
-  exact hWrong (hNotice hPossible).1
+  exact hWrong (hNotice hPossible).2.2.1
 
 theorem dva_s2_notice_information_rejects_wrong_notice_matter
     (f : DVASection2PrescribedLinkFacts)
@@ -68,7 +68,7 @@ theorem dva_s2_notice_information_rejects_wrong_notice_matter
     ¬ DVASection2PrescribedLinked f := by
   intro h
   rcases h with ⟨_, hNotice, _⟩
-  exact hWrong (hNotice hPossible).2.1
+  exact hWrong (hNotice hPossible).2.2.1
 
 theorem dva_s2_explanation_rejects_wrong_explanation_event
     (f : DVASection2PrescribedLinkFacts)
@@ -79,7 +79,7 @@ theorem dva_s2_explanation_rejects_wrong_explanation_event
     ¬ DVASection2PrescribedLinked f := by
   intro h
   rcases h with ⟨_, _, hExplanation⟩
-  exact hWrong (hExplanation hPossible).1
+  exact hWrong (hExplanation hPossible).2.2.1
 
 theorem dva_s2_explanation_rejects_wrong_explanation_matter
     (f : DVASection2PrescribedLinkFacts)
@@ -90,7 +90,7 @@ theorem dva_s2_explanation_rejects_wrong_explanation_matter
     ¬ DVASection2PrescribedLinked f := by
   intro h
   rcases h with ⟨_, _, hExplanation⟩
-  exact hWrong (hExplanation hPossible).2.1
+  exact hWrong (hExplanation hPossible).2.2.1
 
 theorem dva_s2_impossible_notice_and_explanation_do_not_require_prescribed_evidence
     (f : DVASection2PrescribedLinkFacts)
