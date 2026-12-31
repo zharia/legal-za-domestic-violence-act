@@ -101,10 +101,7 @@ theorem dva_s5b4_application_additional_evidence_request_requires_prescribed_man
     (hRequested : f.decisionFacts.additionalEvidenceRequested) :
     DVASection1PrescribedQualifies
       f.additionalEvidenceManner.prescribedMatter := by
-  rcases h with ⟨_, hConditional, _, _⟩
-  rcases hConditional hRequested with hManner
-  rcases hManner with ⟨_, _, _, _, hMannerPrescribed⟩
-  exact hMannerPrescribed
+  exact (h.2.1 hRequested).2.2.2.2
 
 /-- The affidavit requirement in s 5B(4)(b) is an affidavit requirement,
 not a prescribed-form requirement. The operational decision predicate
