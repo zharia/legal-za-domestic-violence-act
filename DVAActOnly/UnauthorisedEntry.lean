@@ -196,6 +196,8 @@ example : DVASection1UnauthorisedEntryQualifies
     DVASection1ThirdPartyActorRelationshipRouteAbsent,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,
+    DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties,
     DVASection1DomesticRelationshipEstablished,entryNoRelationshipEvidence,
     entryFamilyRelationshipEvidence]
 
@@ -287,7 +289,10 @@ example : ¬ DVASection1UnauthorisedEntryQualifies
     DVASection1RespondentAttributionQualifies, DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
     DVASection1ThirdPartyActorRelationshipRouteAbsent,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,entryNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,
+    DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties,
+    entryNoRelationshipEvidence,
     entryFamilyRelationshipEvidence,DVASection1DomesticRelationshipEstablished]
 
 end DomesticViolenceAct
