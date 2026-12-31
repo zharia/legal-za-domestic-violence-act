@@ -2367,6 +2367,10 @@ private def s5InterimOrderEffectFixture :
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 70
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 70
       interimProtectionOrderIssued := True
       interimOrderIdentity := 500
       interimProtectionOrderInPrescribedForm := True }
