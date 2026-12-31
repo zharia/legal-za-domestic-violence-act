@@ -16,7 +16,7 @@ The completion denominator is the current Act's operative units: Preamble, long 
 | Current Act unit | Existing model/evidence | Remaining acceptance work |
 |---|---|---|
 | Preamble / long title | Structural/source inventory exists | Final source-unit and semantic traceability reconciliation |
-| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried; current s 1 “prescribed” definition now has a 19-use s 5B consumer bridge | A5 definition-consumer closure for all remaining terms; current-source/effective-status reconciliation. U-083 remains a reasoned provisional interpretation; U-084 typed harassment communication evidence is resolved; s 1(1) third-party actor outsider evidence now has six identity-bound route records and DVA-only consumer integration. Independent legal review remains Stage 10 |
+| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried; current s 1 “prescribed” definition and 19-use s 5B abstract inventory exist; operational joins remain open | A5 definition-consumer closure for all remaining terms; current-source/effective-status reconciliation. U-083 remains a reasoned provisional interpretation; U-084 typed harassment communication evidence is resolved; s 1(1) third-party actor outsider evidence now has six identity-bound route records and DVA-only consumer integration. Independent legal review remains Stage 10 |
 | s 2 — duties of SAPS and clerks | Assistance and rights models exist | Paragraph-level source-to-model disposition and independent review |
 | s 3 — arrest | Current arrest framework modelled | Source-to-predicate and boundary review |
 | s 3A — entry into private residence | Private-residence entry gateway modelled; CPA reference opaque | Current-source and commencement-status closure; no CPA test imported |
@@ -24,7 +24,7 @@ The completion denominator is the current Act's operative units: Preamble, long 
 | s 4A — electronic applications | All twelve subsections represented; exact-head CI previously passed | Final source-unit and operative-boundary reconciliation |
 | s 5 — interim protection orders | Extensive interim-order model | Subsection source/semantic reconciliation and consumer audit |
 | s 5A — child investigation | Act-only child-investigation model exists | Complete provision-by-provision closure record |
-| s 5B — electronic service providers | Provider duties, removal orders, register, costs, response and offence interfaces substantially modelled; s 5B(11) routes composed with s 17(3) | Subsection-level source proof and operative branch completeness |
+| s 5B — electronic service providers | Provider duties, removal orders, register, costs, response and offence interfaces substantially modelled; s 5B(11) routes composed with s 17(3); the 19-use prescribed inventory is present but not yet joined to all operational records | Subsection-level source proof and operative branch completeness |
 | s 5C — reciprocal orders | Reciprocal protection-order model and court links exist | Final current-source and semantic reconciliation |
 | s 6 — final protection orders | Merits, hearing, service, forwarding, capture and effects extensively modelled | Source/traceability reconciliation |
 | s 6A — repository administrator | Appointment, qualifications, administrative duties, consultation and repository identity modelled | Commencement remains unestablished within the permitted source corpus; do not assign an effective date |
@@ -262,4 +262,9 @@ The unresolved register contained a substantial block of historical tasks for re
 - [x] The inventory has exact length 19, is duplicate-free, and covers every constructor in the finite use-site type. Positive and negative regressions cover qualification, wrong event, wrong matter and unprovided matter.
 - [x] Exact-head full CI [53004233383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53004233383) passed at code head `9e49801e368d1bf6c5d2d56b54ee23ba42c30002`.
 
-Source: `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`. This closes only the current s 5B use-site set. The wider A5 audit of other “prescribed” occurrences and all other definition consumers remains open.
+Source: `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`. This closes only the finite source-use inventory and abstract evidence interface. Operational composition to each s 5B predicate and the wider A5 audit of other “prescribed” occurrences and all other definition consumers remain open.
+
+
+## 31 December 2026 — prescribed-use operational integration correction
+
+The 19-use s 5B prescribed inventory is accepted as a finite source-use catalogue and abstract evidence contract only. It is **not** accepted as operational consumer closure: the abstract `eventOccurs`, `eventIdentity` and `matterIdentity` functions are not yet derived from the live s 5B operation records. Existing predicates still contain standalone propositions such as `prescribedServiceMethodUsed`, `applicationInPrescribedManner` and `providerInformedOfOutcomeInPrescribedFormAndManner`. The next batch must bind each relevant prescribed use to the actual direction, service, provider application, court decision, removal order/challenge, additional-evidence request and provider-register event. See `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`. Do not count this abstract bridge as A5 closure.
