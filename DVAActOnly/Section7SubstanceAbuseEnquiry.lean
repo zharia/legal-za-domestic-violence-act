@@ -690,4 +690,212 @@ example : ¬ DVASection7_4ARecordProductionCompliant
     s7_4aRecordAddressProtection,s7_4aRecordCourtFacts,
     s7_4aRecordChildAddressFacts]
 
+
+/-! Additional AR-052 boundary regressions: every paragraph's operative
+trigger, actor, identity, and consequence is exercised independently. -/
+
+example : ¬ DVASection7_4AAppearanceOrderCompliant
+    { s7_4aAppearanceOrder with
+      courtSatisfiedRespondentProbablyContemplatedByExternalSection33_1 := False } := by
+  simp [DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AAppearanceOrderCompliant
+    { s7_4aAppearanceOrder with specifiedCourtHasJurisdiction := False } := by
+  simp [DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AAppearanceOrderCompliant
+    { s7_4aAppearanceOrder with specifiedPlaceIdentity := none } := by
+  simp [DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AAppearanceOrderCompliant
+    { s7_4aAppearanceOrder with specifiedDateIdentity := none } := by
+  simp [DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AAppearanceOrderCompliant
+    { s7_4aAppearanceOrder with specifiedTimeIdentity := none } := by
+  simp [DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AAppearanceOrderCompliant
+    { s7_4aAppearanceOrder with
+      enquiryIsInConnectionWithExternalSection35 := False } := by
+  simp [DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AAppearanceOrderCompliant
+    { s7_4aAppearanceOrder with directionIdentity := none } := by
+  simp [DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AAppearanceOrderCompliant
+    { s7_4aAppearanceOrder with
+      specifiedMagistratesCourtFacts :=
+        { s7_4aDistrictCourtFacts 2 with
+          magistratesCourtForDistrictContemplatedUnderReferencedAct := False } } := by
+  simp [DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AWarrantCompliant
+    { s7_4aWarrant with respondentFailedToAppear := False } := by
+  simp [DVASection7_4AWarrantCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aWarrant,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AWarrantCompliant
+    { s7_4aWarrant with failureDateIdentity := 99 } := by
+  simp [DVASection7_4AWarrantCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aWarrant,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AWarrantCompliant
+    { s7_4aWarrant with prosecutorAttachedToRelevantCourt := False } := by
+  simp [DVASection7_4AWarrantCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aWarrant,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AWarrantCompliant
+    { s7_4aWarrant with requestingProsecutorIdentity := 99 } := by
+  simp [DVASection7_4AWarrantCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aWarrant,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AWarrantCompliant
+    { s7_4aWarrant with
+      warrantDirectsApprehensionAndProductionBeforeMagistrate := False } := by
+  simp [DVASection7_4AWarrantCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aWarrant,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AReportDutySatisfied
+    { s7_4aReport with prosecutorCourtIdentity := 99 } := by
+  simp [DVASection7_4AReportDutySatisfied,
+    s7_4aReport,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AReportDutySatisfied
+    { s7_4aReport with
+      reportReferenceUnderExternalSection33_4Satisfied := False } := by
+  simp [DVASection7_4AReportDutySatisfied,
+    s7_4aReport,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AContextualApplicationSatisfied
+    { s7_4aContextualApplication with respondentIdentity := 99 } := by
+  simp [DVASection7_4AContextualApplicationSatisfied,
+    DVASection7_4AReportDutySatisfied,
+    s7_4aContextualApplication,s7_4aReport,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AContextualApplicationSatisfied
+    { s7_4aContextualApplication with
+      section35AppliesWithNecessaryContextualChanges := False } := by
+  simp [DVASection7_4AContextualApplicationSatisfied,
+    DVASection7_4AReportDutySatisfied,
+    s7_4aContextualApplication,s7_4aReport,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
+private def s7_4aRecordClerkFacts : DVASection1ClerkOfCourtFacts :=
+  { personIdentity := 9
+    role := .clerk
+    appointedUnderReferencedMagistratesCourtsActSection13 := True }
+
+private def s7_4aRecordCertificationByClerk :
+    DVASection7_4ARecordCertificationFacts :=
+  { s7_4aRecordCertification with
+    route := .clerk
+    clerkIdentity := 9
+    clerkFacts := some s7_4aRecordClerkFacts
+    recordRecordedElectronically := False
+    transcriberIdentity := 0
+    personWhoTranscribedIdentity := 0
+    certifiedAsTrueCopy := True
+    purportsToBeCertifiedAsTrueCopy := False }
+
+example : DVASection7_4ARecordCertificationQualifies
+    s7_4aRecordCertificationByClerk := by
+  simp [DVASection7_4ARecordCertificationQualifies,
+    DVASection1ClerkOfCourtQualifies,s7_4aRecordCertificationByClerk,
+    s7_4aRecordClerkFacts,s7_4aRecordCertification]
+
+example : ¬ DVASection7_4ARecordCertificationQualifies
+    { s7_4aRecordCertificationByClerk with clerkIdentity := 99 } := by
+  simp [DVASection7_4ARecordCertificationQualifies,
+    DVASection1ClerkOfCourtQualifies,s7_4aRecordCertificationByClerk,
+    s7_4aRecordClerkFacts,s7_4aRecordCertification]
+
+example : ¬ DVASection7_4ARecordCertificationQualifies
+    { s7_4aRecordCertificationByClerk with
+      clerkFacts := some
+        { s7_4aRecordClerkFacts with
+          appointedUnderReferencedMagistratesCourtsActSection13 := False } } := by
+  simp [DVASection7_4ARecordCertificationQualifies,
+    DVASection1ClerkOfCourtQualifies,s7_4aRecordCertificationByClerk,
+    s7_4aRecordClerkFacts,s7_4aRecordCertification]
+
+example : ¬ DVASection7_4ARecordCertificationQualifies
+    { s7_4aRecordCertification with
+      recordRecordedElectronically := True
+      transcriberIdentity := 8
+      personWhoTranscribedIdentity := 9
+      certifiedAsTrueCopy := False
+      purportsToBeCertifiedAsTrueCopy := False } := by
+  simp [DVASection7_4ARecordCertificationQualifies,s7_4aRecordCertification]
+
+example : DVASection7_4ARecordProductionCompliant
+    { s7_4aRecordProductionFixture with
+      certificationFacts := s7_4aRecordCertificationByClerk } := by
+  simp [DVASection7_4ARecordProductionCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection7_4ARecordCertificationQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection7_5AddressProtectionCompliant,
+    DVASection7_5AddressOmissionCompliant,
+    DVASection7_5ProtectedPersonQualifies,
+    DVASection7_5SafetyDirectionCompliant,
+    DVASection1CourtQualifies,
+    DVASection1Child,s7_4aRecordProductionFixture,
+    s7_4aRecordAppearanceOrder,s7_4aRecordCertificationByClerk,
+    s7_4aRecordClerkFacts,s7_4aRecordAddressProtection,
+    s7_4aRecordCourtFacts]
+
+example : ¬ DVASection7_4ARecordProductionCompliant
+    { s7_4aRecordProductionFixture with
+      certificationFacts :=
+        { s7_4aRecordCertification with recordIdentity := 999 } } := by
+  simp [DVASection7_4ARecordProductionCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection7_4ARecordCertificationQualifies,
+    DVASection7_5AddressProtectionCompliant,
+    DVASection7_5AddressOmissionCompliant,
+    DVASection7_5ProtectedPersonQualifies,
+    DVASection7_5SafetyDirectionCompliant,
+    DVASection1CourtQualifies,
+    DVASection1Child,s7_4aRecordProductionFixture,
+    s7_4aRecordAppearanceOrder,s7_4aRecordCertification,
+    s7_4aRecordAddressProtection,s7_4aRecordCourtFacts]
+
+example : ¬ DVASection7_4ARecordProductionCompliant
+    { s7_4aRecordProductionFixture with
+      protectedPersonAgeInYears := 12
+      childAddressProtectionRequired := True
+      childAddressFacts := none } := by
+  simp [DVASection7_4ARecordProductionCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection7_4ARecordCertificationQualifies,
+    DVASection7_5AddressProtectionCompliant,
+    DVASection7_5AddressOmissionCompliant,
+    DVASection7_5ProtectedPersonQualifies,
+    DVASection7_5SafetyDirectionCompliant,
+    DVASection1CourtQualifies,
+    DVASection1Child,s7_4aRecordProductionFixture,
+    s7_4aRecordAppearanceOrder,s7_4aRecordCertification,
+    s7_4aRecordAddressProtection,s7_4aRecordCourtFacts]
+
 end DomesticViolenceAct
