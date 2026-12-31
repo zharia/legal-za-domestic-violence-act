@@ -79,39 +79,53 @@ theorem dva_s4a_1_other_application_routes_do_not_require_prescribed_form_or_man
 
 structure DVASection4AIssuedNoticePrescribedLinkFacts where
   issuanceFacts : DVASection4AIssuanceLifecycleFacts
+  directionFacts : DVASection4A7DirectionFacts
   noticeFormEvidence : DVASection1PrescribedUseEvidence
 
 def DVASection4AIssuedNoticePrescribedLinked
     (f : DVASection4AIssuedNoticePrescribedLinkFacts) : Prop :=
   DVASection4AIssuanceLifecycleLinked f.issuanceFacts ∧
-  (f.issuanceFacts.noticeThresholdFacts.noticeIssued →
-    DVASection1PrescribedUseEvidenceQualifies
-      f.noticeFormEvidence .section4ANoticeForm
-      f.issuanceFacts.noticeThresholdFacts.noticeIdentity
-      f.issuanceFacts.noticeThresholdFacts.noticeIdentity)
+  DVASection4A7DirectionCompliant f.directionFacts ∧
+  f.directionFacts.residenceApplication =
+    f.issuanceFacts.noticeThresholdFacts.applicationLink ∧
+  f.directionFacts.noticeIdentity =
+    f.issuanceFacts.noticeThresholdFacts.noticeIdentity ∧
+  (f.directionFacts.noticeIssued ↔
+    f.issuanceFacts.noticeThresholdFacts.noticeIssued) ∧
+  DVASection1PrescribedUseEvidenceQualifies
+    f.noticeFormEvidence .section4ANoticeForm
+    f.directionFacts.noticeIdentity f.directionFacts.noticeIdentity
 
 theorem dva_s4a_6_issued_notice_requires_section1_prescribed_form
     (f : DVASection4AIssuedNoticePrescribedLinkFacts)
-    (h : DVASection4AIssuedNoticePrescribedLinked f)
-    (hIssued : f.issuanceFacts.noticeThresholdFacts.noticeIssued) :
+    (h : DVASection4AIssuedNoticePrescribedLinked f) :
     DVASection1PrescribedQualifies f.noticeFormEvidence.prescribedMatter := by
-  exact (h.2 hIssued).2.2.2.2
+  rcases h with ⟨_, _, _, _, _, hEvidence⟩
+  exact hEvidence.2.2.2.2
 
 theorem dva_s4a_6_notice_form_rejects_wrong_event
     (f : DVASection4AIssuedNoticePrescribedLinkFacts)
-    (hIssued : f.issuanceFacts.noticeThresholdFacts.noticeIssued)
-    (hWrong : f.noticeFormEvidence.eventIdentity ≠
-      f.issuanceFacts.noticeThresholdFacts.noticeIdentity) :
+    (hWrong : f.noticeFormEvidence.eventIdentity ≠ f.directionFacts.noticeIdentity) :
     ¬ DVASection4AIssuedNoticePrescribedLinked f := by
   intro h
-  exact hWrong (h.2 hIssued).2.1
+  rcases h with ⟨_, _, _, _, _, hEvidence⟩
+  exact hWrong hEvidence.2.1
 
-theorem dva_s4a_6_no_notice_issued_does_not_require_notice_form_evidence
+theorem dva_s4a_6_notice_form_rejects_wrong_matter
     (f : DVASection4AIssuedNoticePrescribedLinkFacts)
-    (hBase : DVASection4AIssuanceLifecycleLinked f.issuanceFacts)
-    (hNotIssued : ¬ f.issuanceFacts.noticeThresholdFacts.noticeIssued) :
-    DVASection4AIssuedNoticePrescribedLinked f := by
-  exact ⟨hBase, fun hIssued => False.elim (hNotIssued hIssued)⟩
+    (hWrong : f.noticeFormEvidence.matterIdentity ≠ f.directionFacts.noticeIdentity) :
+    ¬ DVASection4AIssuedNoticePrescribedLinked f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, hEvidence⟩
+  exact hWrong hEvidence.2.2.1
+
+theorem dva_s4a_6_notice_form_rejects_wrong_use_site
+    (f : DVASection4AIssuedNoticePrescribedLinkFacts)
+    (hWrong : f.noticeFormEvidence.useSite ≠ .section4ANoticeForm) :
+    ¬ DVASection4AIssuedNoticePrescribedLinked f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, hEvidence⟩
+  exact hWrong hEvidence.1
 
 /-! ## s 4A(8) — service on both recipients in prescribed manner -/
 
