@@ -14,4 +14,6 @@ All DVA-only consumers now use DVASection1CourtQualifies. Section 12 uses it dir
 
 ## Verification
 
-Current-only rewrite committed on main. Exact-head full CI pending; the current court predicate must pass the full Lean build and executable model inventory before acceptance.
+Current-only rewrite accepted on `main`. The active predicate is the sole current DVA definition; no superseded court-definition state or selector remains in the active module. Section 4, section 4 capture/lodgement and section 12 consumers use the same current court predicate. The obsolete respondent-residence jurisdiction constructor and impossible out-of-catalogue test were removed; the replacement regression rejects a selected statutory connection that does not match the court-area evidence.
+
+Exact-head full CI [52992231847](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52992231847) passed at code head `ee955c74886ebf6c15461c79c285b21095eb9e9a`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
