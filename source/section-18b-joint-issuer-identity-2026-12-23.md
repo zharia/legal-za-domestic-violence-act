@@ -1,7 +1,7 @@
 # Section 18B — joint departmental issuer identity and directive-set continuity
 
 **Date:** 23 December 2026  
-**Provision:** DVA s 18B(1)–(2), inserted by Act 14 of 2021 s 24, effective 14 April 2023.
+**Provision:** DVA s 18B(1)–(2), inserted by Act 14 of 2021 s 24; effective interval unresolved under the permitted source boundary because Act 14 s 28(1) requires a proclamation, which is excluded.
 
 ## Statutory structure
 
