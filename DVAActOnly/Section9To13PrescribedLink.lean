@@ -202,4 +202,81 @@ theorem dva_s13_1_c_rejects_wrong_alternative_service_document
   have he := h.2 ht
   exact hw he.2.2.1
 
+
+/-! Cross-use-site and event-substitution regressions for all five
+prescribed consumers. Each proof is conditional on the statutory trigger,
+so evidence is not demanded for an event that did not occur. -/
+
+theorem dva_s9_4_a_rejects_wrong_notification_use_site
+    (f : DVASection9FinalOrderNotificationPrescribedLinkFacts)
+    (h : DVASection9FinalOrderNotificationPrescribedLinked f)
+    (ht : f.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent)
+    (hw : f.prescribedMannerEvidence.useSite ≠
+      .section9FinalOrderNotificationManner) : False := by
+  have he := h.2 ht
+  exact hw he.1
+
+theorem dva_s10_1_a_rejects_wrong_application_use_site
+    (f : DVASection10ApplicationPrescribedLinkFacts)
+    (h : DVASection10ApplicationPrescribedLinked f)
+    (ht : f.applicationFacts.applicationMade)
+    (hw : f.prescribedMannerEvidence.useSite ≠
+      .section10VariationApplicationManner) : False := by
+  have he := h.2 ht
+  exact hw he.1
+
+theorem dva_s10_1_a_rejects_wrong_application_event
+    (f : DVASection10ApplicationPrescribedLinkFacts)
+    (h : DVASection10ApplicationPrescribedLinked f)
+    (ht : f.applicationFacts.applicationMade)
+    (hw : f.prescribedMannerEvidence.eventIdentity ≠
+      f.applicationFacts.applicationNoticeIdentity) : False := by
+  have he := h.2 ht
+  exact hw he.2.1
+
+theorem dva_s10_3_rejects_wrong_outcome_notice_use_site
+    (f : DVASection10OutcomeNoticePrescribedLinkFacts)
+    (h : DVASection10OutcomeNoticePrescribedLinked f)
+    (ht : f.noticeFacts.baseFacts.protectionOrderVariedOrSetAside)
+    (hw : f.prescribedNoticeEvidence.useSite ≠
+      .section10VariationOutcomeNotice) : False := by
+  have he := h.2 ht
+  exact hw he.1
+
+theorem dva_s13_1_a_rejects_wrong_ordinary_service_use_site
+    (f : DVASection13OrdinaryServicePrescribedLinkFacts)
+    (h : DVASection13OrdinaryServicePrescribedLinked f)
+    (ht : f.serviceFacts.serviceFacts.serviceEffectedImmediately)
+    (hw : f.prescribedMannerEvidence.useSite ≠
+      .section13OrdinaryServiceManner) : False := by
+  have he := h.2 ht
+  exact hw he.1
+
+theorem dva_s13_1_a_rejects_wrong_ordinary_service_event
+    (f : DVASection13OrdinaryServicePrescribedLinkFacts)
+    (h : DVASection13OrdinaryServicePrescribedLinked f)
+    (ht : f.serviceFacts.serviceFacts.serviceEffectedImmediately)
+    (hw : f.prescribedMannerEvidence.eventIdentity ≠
+      f.serviceFacts.serviceFacts.serviceEventIdentity) : False := by
+  have he := h.2 ht
+  exact hw he.2.1
+
+theorem dva_s13_1_c_rejects_wrong_alternative_service_use_site
+    (f : DVASection13AlternativeServicePrescribedLinkFacts)
+    (h : DVASection13AlternativeServicePrescribedLinked f)
+    (ht : f.executionFacts.orderFacts.courtMadeAlternativeServiceOrder)
+    (hw : f.prescribedMannerEvidence.useSite ≠
+      .section13AlternativeServiceManner) : False := by
+  have he := h.2 ht
+  exact hw he.1
+
+theorem dva_s13_1_c_rejects_wrong_alternative_service_event
+    (f : DVASection13AlternativeServicePrescribedLinkFacts)
+    (h : DVASection13AlternativeServicePrescribedLinked f)
+    (ht : f.executionFacts.orderFacts.courtMadeAlternativeServiceOrder)
+    (hw : f.prescribedMannerEvidence.eventIdentity ≠
+      f.executionFacts.serviceAttemptEventIdentity) : False := by
+  have he := h.2 ht
+  exact hw he.2.1
+
 end DomesticViolenceAct
