@@ -691,3 +691,8 @@ The global closure gates remain: section 1 definition-consumer closure beyond th
 ## 31 December 2026 — AR-020 additional s 4A(8) confidentiality correction
 
 A further vacuity review found that Annexure non-disclosure was conditional on an Annexure identity being present. This allowed a record with no Annexure identity to claim disclosure to the respondent without failing compliance. U-127 is implemented: an identified Annexure must be attached, and non-disclosure is now unconditional. A negative theorem rejects disclosure even when the identity is absent. Exact-head CI remains pending. AR-011–020 is still in progress; do not accept the batch until all s 4A and s 5 nested conditions, service/capture links and negative/boundary regressions are source-reviewed and the complete CI gate passes.
+
+
+## 31 December 2026 — AR-020 s 4A(7) command-identity binding
+
+U-128: the s 4A(7) direction previously represented the command relationship as an unindexed Boolean. The model now records the commanding officer identity and requires it to equal the station commander identified in the direction. A negative theorem rejects substitution of another commander. Exact-head CI remains pending.
