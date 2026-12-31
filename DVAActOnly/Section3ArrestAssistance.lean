@@ -417,5 +417,111 @@ theorem dva_s3_3_rejects_saps_member
   intro h
   exact (dva_s3_3_requires_non_saps_peace_officer f h) hMember
 
+
+theorem dva_s3_3_rejects_list_for_different_complainant
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f)
+    (hGateway : DVASection3NoOrderOrNoPendingApplication f)
+    (hWrong : f.prescribedListRecipientIdentity ≠
+      f.arrestFacts.complainantIdentity) : False := by
+  have hObligations :=
+    dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice f h hGateway
+  exact hWrong hObligations.2.2.2.1
+
+theorem dva_s3_3_rejects_notice_for_different_complainant
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f)
+    (hGateway : DVASection3NoOrderOrNoPendingApplication f)
+    (hPossible : f.reasonablyPossibleToHandNotice)
+    (hWrong : f.noticeRecipientIdentity ≠
+      f.arrestFacts.complainantIdentity) : False := by
+  have hObligations :=
+    dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice f h hGateway
+  exact hWrong (hObligations.2.2.2.2.1 hPossible).2.2.1
+
+theorem dva_s3_3_rejects_explanation_of_different_notice
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f)
+    (hGateway : DVASection3NoOrderOrNoPendingApplication f)
+    (hPossible : f.reasonablyPossibleToExplainNotice)
+    (hWrong : f.explainedNoticeIdentity ≠ f.noticeIdentity) : False := by
+  have hObligations :=
+    dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice f h hGateway
+  exact hWrong (hObligations.2.2.2.2.2 hPossible).2.2.1
+
+theorem dva_s3_3_rejects_explanation_for_different_complainant
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f)
+    (hGateway : DVASection3NoOrderOrNoPendingApplication f)
+    (hPossible : f.reasonablyPossibleToExplainNotice)
+    (hWrong : f.explanationRecipientIdentity ≠
+      f.arrestFacts.complainantIdentity) : False := by
+  have hObligations :=
+    dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice f h hGateway
+  exact hWrong (hObligations.2.2.2.2.2 hPossible).2.2.2.1
+
+example (complainant : DVASection1ComplainantEvidence) :
+    ¬ DVASection3AssistanceCompliant
+      { s3AssistanceWithoutArrestThresholdFacts complainant with
+        prescribedListRecipientIdentity := 99 } := by
+  intro h
+  have hGateway : DVASection3NoOrderOrNoPendingApplication
+      { s3AssistanceWithoutArrestThresholdFacts complainant with
+        prescribedListRecipientIdentity := 99 } := by
+    simp [DVASection3NoOrderOrNoPendingApplication,
+      s3AssistanceWithoutArrestThresholdFacts]
+  exact dva_s3_3_rejects_list_for_different_complainant _ h hGateway (by decide)
+
+example (complainant : DVASection1ComplainantEvidence) :
+    ¬ DVASection3AssistanceCompliant
+      { s3AssistanceWithoutArrestThresholdFacts complainant with
+        reasonablyPossibleToHandNotice := True
+        noticeHanded := True
+        noticeContainsPrescribedInformation := True
+        noticeRecipientIdentity := 99 } := by
+  intro h
+  have hGateway : DVASection3NoOrderOrNoPendingApplication
+      { s3AssistanceWithoutArrestThresholdFacts complainant with
+        reasonablyPossibleToHandNotice := True
+        noticeRecipientIdentity := 99 } := by
+    simp [DVASection3NoOrderOrNoPendingApplication,
+      s3AssistanceWithoutArrestThresholdFacts]
+  exact dva_s3_3_rejects_notice_for_different_complainant _ h hGateway
+    (by simp [s3AssistanceWithoutArrestThresholdFacts]) (by decide)
+
+example (complainant : DVASection1ComplainantEvidence) :
+    ¬ DVASection3AssistanceCompliant
+      { s3AssistanceWithoutArrestThresholdFacts complainant with
+        reasonablyPossibleToExplainNotice := True
+        noticeExplainedDVARemedies := True
+        noticeExplainedCriminalComplaintRightIfApplicable := True
+        explainedNoticeIdentity := 99 } := by
+  intro h
+  have hGateway : DVASection3NoOrderOrNoPendingApplication
+      { s3AssistanceWithoutArrestThresholdFacts complainant with
+        reasonablyPossibleToExplainNotice := True
+        explainedNoticeIdentity := 99 } := by
+    simp [DVASection3NoOrderOrNoPendingApplication,
+      s3AssistanceWithoutArrestThresholdFacts]
+  exact dva_s3_3_rejects_explanation_of_different_notice _ h hGateway
+    (by simp [s3AssistanceWithoutArrestThresholdFacts]) (by decide)
+
+example (complainant : DVASection1ComplainantEvidence) :
+    ¬ DVASection3AssistanceCompliant
+      { s3AssistanceWithoutArrestThresholdFacts complainant with
+        reasonablyPossibleToExplainNotice := True
+        noticeExplainedDVARemedies := True
+        noticeExplainedCriminalComplaintRightIfApplicable := True
+        explanationRecipientIdentity := 99 } := by
+  intro h
+  have hGateway : DVASection3NoOrderOrNoPendingApplication
+      { s3AssistanceWithoutArrestThresholdFacts complainant with
+        reasonablyPossibleToExplainNotice := True
+        explanationRecipientIdentity := 99 } := by
+    simp [DVASection3NoOrderOrNoPendingApplication,
+      s3AssistanceWithoutArrestThresholdFacts]
+  exact dva_s3_3_rejects_explanation_for_different_complainant _ h hGateway
+    (by simp [s3AssistanceWithoutArrestThresholdFacts]) (by decide)
+
 end DomesticViolenceAct
 
