@@ -1,9 +1,9 @@
 # Section 1 “prescribed” — section 5 consumer closure
 
 **Date:** 31 December 2026  
-**Status:** IMPLEMENTED — awaiting exact-head full CI for the integrated twelve-site batch.  
+**Status:** ACCEPTED — all twelve s 5 use-sites are operationally joined.  
 **Candidate code head:** `06b8f737c3e09a1a2452d2fa0291c655a568761c`.  
-**CI:** [53027340678](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53027340678) — full Lean build passed; executable model inventory was still running when this note was prepared.
+**Exact-head full CI:** [53027340678](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53027340678) — passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Source-derived use-sites and operational joins
 
