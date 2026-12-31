@@ -1,3 +1,4 @@
+import DVAActOnly.Court
 import DVAActOnly.ProtectionOrder
 import DVAActOnly.ClerkOfCourt
 import DVAActOnly.RespondentDomesticViolenceEvidenceLink
@@ -15,20 +16,32 @@ the Act, nor prescribed forms or procedural instruments.
 
 structure DVASection5ApplicationConsiderationFacts where
   applicationReceived : Prop
+  courtFacts : DVASection1CourtFacts
+  consideringCourtIdentity : Nat
   courtConsideredAsSoonAsReasonablyPossible : Prop
 
 def DVASection5ApplicationConsiderationDutySatisfied
     (f : DVASection5ApplicationConsiderationFacts) : Prop :=
-  f.applicationReceived →
-    f.courtConsideredAsSoonAsReasonablyPossible
+  DVASection1CourtQualifies f.courtFacts ∧
+  f.consideringCourtIdentity = f.courtFacts.courtIdentity ∧
+  (f.applicationReceived →
+    f.courtConsideredAsSoonAsReasonablyPossible)
 
 example : DVASection5ApplicationConsiderationDutySatisfied
     { applicationReceived := True
+      courtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      consideringCourtIdentity := 1
       courtConsideredAsSoonAsReasonablyPossible := True } := by
   simp [DVASection5ApplicationConsiderationDutySatisfied]
 
 example : ¬ DVASection5ApplicationConsiderationDutySatisfied
     { applicationReceived := True
+      courtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      consideringCourtIdentity := 1
       courtConsideredAsSoonAsReasonablyPossible := False } := by
   simp [DVASection5ApplicationConsiderationDutySatisfied]
 
@@ -42,6 +55,8 @@ structure DVASection5InterimProtectionOrderFacts where
   courtSatisfiedPrimaFacieEvidenceOfDomesticViolence : Prop
   complainantSufferingOrMaySufferHarmAsResult : Prop
   issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm : Prop
+  applicationCourtFacts : DVASection1CourtFacts
+  applicationCourtIdentity : Nat
   interimProtectionOrderIssued : Prop
   /-- Identity of the s 5(2) interim protection order. -/
   interimOrderIdentity : Nat := 0
@@ -59,7 +74,9 @@ def DVASection5InterimProtectionOrderDutyApplies
     f.respondentDomesticViolenceEvidenceLink ∧
   f.courtSatisfiedPrimaFacieEvidenceOfDomesticViolence ∧
   f.complainantSufferingOrMaySufferHarmAsResult ∧
-  f.issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm
+  f.issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm ∧
+  DVASection1CourtQualifies f.applicationCourtFacts ∧
+  f.applicationCourtIdentity = f.applicationCourtFacts.courtIdentity
 
 def DVASection5InterimProtectionOrderCompliant
     (f : DVASection5InterimProtectionOrderFacts) : Prop :=
