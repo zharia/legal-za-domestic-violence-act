@@ -604,6 +604,17 @@ theorem act_only_core_s5b9_tariff_prescription_requires_all_categories
       category ∈ f.prescribedCategories :=
   h.2.2.2
 
+
+theorem act_only_core_s5b10_d_refund_uses_same_qualifying_payment_order_and_DVA_court
+    (f : DVASection5BStateCostRefundFacts)
+    (h : DVASection5BStateCostRefundDecisionCompliant f) :
+    f.paymentOrderFacts.paymentOrderIdentity = f.paymentOrderIdentity ∧
+      f.refundPaymentOrderIdentity = f.paymentOrderIdentity ∧
+      DVASection1CourtQualifies f.paymentOrderFacts.inquiryFacts.courtFacts ∧
+      f.paymentOrderFacts.inquiryFacts.inquiryCourtIdentity =
+        f.statePaymentOrderCourtIdentity :=
+  dva_s5b10_d_refund_binds_same_qualifying_payment_order_and_court f h
+
 theorem act_only_core_s5b10_payment_order_requires_concluded_inquiry
     (f : DVASection5BCostPaymentOrderFacts)
     (h : DVASection5BCostPaymentOrderQualifies f) :
