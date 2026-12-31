@@ -84,13 +84,13 @@ The actor's outsider condition is represented by six separate, identity-bound re
 
 ## Latest accepted current-Act increment — section 1 “prescribed” and section 5B
 
-The active DVA-only section 1 definition requires a matter to be provided for by a regulation made under DVA s 19. All 19 distinct s 5B prescribed-use sites are joined to operational records, with event/matter identity checks and conditional triggers. Source review excluded the unsupported proposed s 5B(4)(b) prescribed-form affidavit use; s 5B(6)(c)'s prescribed-form affidavit is the court's request instrument. Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at `03ff4a33dac5378552c4d80f66e44beea1ac2047`. The Act-wide scan still records 65 literal occurrences outside the definition, which must be grouped into distinct use-sites and linked or dispositioned. Regulations and forms remain opaque. See [the complete s 5B consumer audit](source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md).
+The active DVA-only section 1 definition requires a matter to be provided for by a regulation made under DVA s 19. The master finite inventory contains 27 use-sites across ss 2, 2A, 2B, 3 and 5B; all 27 are operationally joined to event/matter identities and the s 1/s 19 qualification. The s 5B subset is 19/19. Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at `03ff4a33dac5378552c4d80f66e44beea1ac2047`. The Act-wide scan still records 65 literal occurrences outside the definition; sections 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19 must be source-grouped into distinct use-sites and linked or dispositioned. Regulations and forms remain opaque. See [the master consumer inventory and cross-section audit](source/dva-section1-prescribed-cross-section-ss2-3-join-2026-12-31.md).
 
 
 **A5 status clarification:** the current ss 2, 2A, 2B, 3 and 5B inventory is closed at 27/27 operational joins. The wider cross-section “prescribed” audit and the remaining section 1 definition-consumer checks remain open. See [the Act-wide occurrence inventory](source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md).
 
 
-**Remaining A5 prescribed-use work:** the s 5B sub-inventory is closed at 19/19 operational joins. The cross-section prescribed-use audit across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19 remains open. See [the Act-wide occurrence inventory](source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md).
+**Remaining A5 prescribed-use work:** 27/27 currently inventoried sites are operationally joined across ss 2, 2A, 2B, 3 and 5B. The remaining cross-section audit is ss 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19. The 65 literal occurrences outside the definition must still be grouped into distinct statutory use-sites; do not equate occurrence count with use-site count. See [the Act-wide occurrence inventory](source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md).
 
 
 ## Latest A5 increment — s 5B provider application/decision prescribed joins
