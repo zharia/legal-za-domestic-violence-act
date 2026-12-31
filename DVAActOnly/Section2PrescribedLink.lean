@@ -37,7 +37,7 @@ theorem dva_s2_notice_information_requires_section1_prescribed_evidence
     DVASection1PrescribedQualifies
       f.noticeInformationEvidence.prescribedMatter := by
   rcases h with ⟨_, hNotice, _⟩
-  exact (hNotice hPossible).2.2.2.2
+  exact (hNotice hPossible).2.2.2.2.2
 
 theorem dva_s2_explanation_manner_requires_section1_prescribed_evidence
     (f : DVASection2PrescribedLinkFacts)
@@ -46,7 +46,7 @@ theorem dva_s2_explanation_manner_requires_section1_prescribed_evidence
     DVASection1PrescribedQualifies
       f.explanationMannerEvidence.prescribedMatter := by
   rcases h with ⟨_, _, hExplanation⟩
-  exact (hExplanation hPossible).2.2.2.2
+  exact (hExplanation hPossible).2.2.2.2.2
 
 theorem dva_s2_notice_information_rejects_wrong_notice_event
     (f : DVASection2PrescribedLinkFacts)
