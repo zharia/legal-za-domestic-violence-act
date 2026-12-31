@@ -1107,7 +1107,9 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
 @[simp] private theorem s5bCostNotificationFactsFixture_service_qualifies :
     DVASection1ElectronicCommunicationsServiceQualifies
       s5bCostNotificationFactsFixture.notificationProviderFacts.serviceFacts := by
-  exact s5bCostNotificationFactsFixture_provider_qualifies.2
+  change DVASection1ElectronicCommunicationsServiceQualifies
+    dvaSection5BParticularsTestFixture.directionGateway.directedProviderFacts.serviceFacts
+  exact s5bCostNotificationFixture_provider_qualifies.2
 
 @[simp] private theorem s5bCostNotificationFactsFixture_duty_satisfied :
     DVASection5BRespondentNotificationDutySatisfied
@@ -1134,7 +1136,9 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
         s5bCostNotificationFixture_provider_qualifies.2
       change DVASection1ElectronicCommunicationsServiceQualifies
         s5bCostNotificationCommunicationFixture.disclosureFacts.serviceFacts
-      exact ⟨hService, by trivial⟩
+      change DVASection1ElectronicCommunicationsServiceQualifies
+        s5bCostNotificationFactsFixture.notificationProviderFacts.serviceFacts
+      exact ⟨s5bCostNotificationFactsFixture_service_qualifies, by trivial⟩
     · change True
       trivial
   · exact s5bCostNotificationFixture_provider_qualifies
@@ -1155,7 +1159,8 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
     change 10 = 10
     rfl
   change 999 = 10 at hProvider
-  norm_num at hProvider
+  have hNe : (999 : Nat) ≠ 10 := by decide
+  exact hNe hProvider
 
 @[simp] private theorem s5bCostNotificationFactsFixture_direction_identity :
     s5bCostNotificationFactsFixture.directionIdentity = 80 := rfl
