@@ -467,8 +467,7 @@ example : ¬ DVASection5BCostLiabilityQualifies
 
 example : DVASection5BCostAbilityInquiryQualifies
     { courtHoldsInquiry := True
-      courtFacts := { courtIdentity := 10
-          magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := { courtIdentity := 10, magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       inquiryCourtIdentity := 10
       heldAtAnyTime := True
 
@@ -482,8 +481,7 @@ example : DVASection5BCostPaymentOrderQualifies
     { paymentOrderIdentity := 100
       inquiryFacts :=
         { courtHoldsInquiry := True
-          courtFacts := { courtIdentity := 10
-          magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+          courtFacts := { courtIdentity := 10, magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
           inquiryCourtIdentity := 10
           heldAtAnyTime := True
 
@@ -504,8 +502,7 @@ example : DVASection5BCostPaymentOrderQualifies
     { paymentOrderIdentity := 100
       inquiryFacts :=
         { courtHoldsInquiry := True
-          courtFacts := { courtIdentity := 10
-          magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+          courtFacts := { courtIdentity := 10, magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
           inquiryCourtIdentity := 10
           heldAtAnyTime := True
 
@@ -526,8 +523,7 @@ example : ¬ DVASection5BCostPaymentOrderQualifies
     { paymentOrderIdentity := 100
       inquiryFacts :=
         { courtHoldsInquiry := True
-          courtFacts := { courtIdentity := 10
-          magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+          courtFacts := { courtIdentity := 10, magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
           inquiryCourtIdentity := 10
           heldAtAnyTime := True
 
@@ -548,8 +544,7 @@ example : ¬ DVASection5BCostPaymentOrderQualifies
     { paymentOrderIdentity := 100
       inquiryFacts :=
         { courtHoldsInquiry := True
-          courtFacts := { courtIdentity := 10
-          magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+          courtFacts := { courtIdentity := 10, magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
           inquiryCourtIdentity := 10
           heldAtAnyTime := True
 
@@ -568,8 +563,7 @@ example : ¬ DVASection5BCostPaymentOrderQualifies
 
 example : ¬ DVASection5BCostAbilityInquiryQualifies
     { courtHoldsInquiry := True
-      courtFacts := { courtIdentity := 10
-          magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := { courtIdentity := 10, magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       inquiryCourtIdentity := 10
       heldAtAnyTime := True
 
@@ -581,8 +575,7 @@ example : ¬ DVASection5BCostAbilityInquiryQualifies
 
 example : ¬ DVASection5BCostAbilityInquiryQualifies
     { courtHoldsInquiry := True
-      courtFacts := { courtIdentity := 10
-          magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      courtFacts := { courtIdentity := 10, magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       inquiryCourtIdentity := 10
       heldAtAnyTime := True
       inquiryDeterminesAbilityToPayCosts := False
@@ -702,23 +695,17 @@ theorem dva_s5b10_d_refund_direction_binds_paid_costs_same_court_and_party
 
 example : DVASection5BStateCostRefundDecisionCompliant
     { stateWasOrderedToPayCosts := True
-      paymentOrderFacts := { paymentOrderIdentity := 100
-        inquiryFacts := {
-          courtHoldsInquiry := True
-          courtFacts := { courtIdentity := 10
-            magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-          inquiryCourtIdentity := 10
-          heldAtAnyTime := True
-          inquiryDeterminesAbilityToPayCosts := True
-          meansOfComplainantConsidered := True
-          courtIdentifiedOtherRelevantCircumstances := False
-          otherRelevantCircumstancesConsidered := False }
-        inquiryConcluded := True
-        courtMakesPaymentOrder := True
-        orderAsCourtDeemsFit := True
-        stateDirectedToPayCosts := True
-        subjectToSection15 := True
-        withinAvailableResources := True }
+      paymentOrderFacts := { paymentOrderIdentity := 100,
+        inquiryFacts := { courtHoldsInquiry := True,
+          courtFacts := { courtIdentity := 10, magistratesCourtForDistrictContemplatedUnderReferencedAct := True },
+          inquiryCourtIdentity := 10, heldAtAnyTime := True,
+          inquiryDeterminesAbilityToPayCosts := True,
+          meansOfComplainantConsidered := True,
+          courtIdentifiedOtherRelevantCircumstances := False,
+          otherRelevantCircumstancesConsidered := False },
+        inquiryConcluded := True, courtMakesPaymentOrder := True,
+        orderAsCourtDeemsFit := True, stateDirectedToPayCosts := True,
+        subjectToSection15 := True, withinAvailableResources := True }
       paymentOrderIdentity := 100
       refundPaymentOrderIdentity := 100
       statePaymentOrderCourtIdentity := 10
@@ -730,23 +717,17 @@ example : DVASection5BStateCostRefundDecisionCompliant
 
 example : DVASection5BStateCostRefundDecisionCompliant
     { stateWasOrderedToPayCosts := True
-      paymentOrderFacts := { paymentOrderIdentity := 100
-        inquiryFacts := {
-          courtHoldsInquiry := True
-          courtFacts := { courtIdentity := 10
-            magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-          inquiryCourtIdentity := 10
-          heldAtAnyTime := True
-          inquiryDeterminesAbilityToPayCosts := True
-          meansOfComplainantConsidered := True
-          courtIdentifiedOtherRelevantCircumstances := False
-          otherRelevantCircumstancesConsidered := False }
-        inquiryConcluded := True
-        courtMakesPaymentOrder := True
-        orderAsCourtDeemsFit := True
-        stateDirectedToPayCosts := True
-        subjectToSection15 := True
-        withinAvailableResources := True }
+      paymentOrderFacts := { paymentOrderIdentity := 100,
+        inquiryFacts := { courtHoldsInquiry := True,
+          courtFacts := { courtIdentity := 10, magistratesCourtForDistrictContemplatedUnderReferencedAct := True },
+          inquiryCourtIdentity := 10, heldAtAnyTime := True,
+          inquiryDeterminesAbilityToPayCosts := True,
+          meansOfComplainantConsidered := True,
+          courtIdentifiedOtherRelevantCircumstances := False,
+          otherRelevantCircumstancesConsidered := False },
+        inquiryConcluded := True, courtMakesPaymentOrder := True,
+        orderAsCourtDeemsFit := True, stateDirectedToPayCosts := True,
+        subjectToSection15 := True, withinAvailableResources := True }
       paymentOrderIdentity := 100
       refundPaymentOrderIdentity := 100
       statePaymentOrderCourtIdentity := 10
@@ -758,23 +739,17 @@ example : DVASection5BStateCostRefundDecisionCompliant
 
 example : ¬ DVASection5BStateCostRefundDecisionCompliant
     { stateWasOrderedToPayCosts := True
-      paymentOrderFacts := { paymentOrderIdentity := 100
-        inquiryFacts := {
-          courtHoldsInquiry := True
-          courtFacts := { courtIdentity := 10
-            magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-          inquiryCourtIdentity := 10
-          heldAtAnyTime := True
-          inquiryDeterminesAbilityToPayCosts := True
-          meansOfComplainantConsidered := True
-          courtIdentifiedOtherRelevantCircumstances := False
-          otherRelevantCircumstancesConsidered := False }
-        inquiryConcluded := True
-        courtMakesPaymentOrder := True
-        orderAsCourtDeemsFit := True
-        stateDirectedToPayCosts := True
-        subjectToSection15 := True
-        withinAvailableResources := True }
+      paymentOrderFacts := { paymentOrderIdentity := 100,
+        inquiryFacts := { courtHoldsInquiry := True,
+          courtFacts := { courtIdentity := 10, magistratesCourtForDistrictContemplatedUnderReferencedAct := True },
+          inquiryCourtIdentity := 10, heldAtAnyTime := True,
+          inquiryDeterminesAbilityToPayCosts := True,
+          meansOfComplainantConsidered := True,
+          courtIdentifiedOtherRelevantCircumstances := False,
+          otherRelevantCircumstancesConsidered := False },
+        inquiryConcluded := True, courtMakesPaymentOrder := True,
+        orderAsCourtDeemsFit := True, stateDirectedToPayCosts := True,
+        subjectToSection15 := True, withinAvailableResources := True }
       paymentOrderIdentity := 100
       refundPaymentOrderIdentity := 100
       statePaymentOrderCourtIdentity := 10
@@ -786,23 +761,17 @@ example : ¬ DVASection5BStateCostRefundDecisionCompliant
 
 example : ¬ DVASection5BStateCostRefundDecisionCompliant
     { stateWasOrderedToPayCosts := True
-      paymentOrderFacts := { paymentOrderIdentity := 100
-        inquiryFacts := {
-          courtHoldsInquiry := True
-          courtFacts := { courtIdentity := 10
-            magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-          inquiryCourtIdentity := 10
-          heldAtAnyTime := True
-          inquiryDeterminesAbilityToPayCosts := True
-          meansOfComplainantConsidered := True
-          courtIdentifiedOtherRelevantCircumstances := False
-          otherRelevantCircumstancesConsidered := False }
-        inquiryConcluded := True
-        courtMakesPaymentOrder := True
-        orderAsCourtDeemsFit := True
-        stateDirectedToPayCosts := True
-        subjectToSection15 := True
-        withinAvailableResources := True }
+      paymentOrderFacts := { paymentOrderIdentity := 100,
+        inquiryFacts := { courtHoldsInquiry := True,
+          courtFacts := { courtIdentity := 10, magistratesCourtForDistrictContemplatedUnderReferencedAct := True },
+          inquiryCourtIdentity := 10, heldAtAnyTime := True,
+          inquiryDeterminesAbilityToPayCosts := True,
+          meansOfComplainantConsidered := True,
+          courtIdentifiedOtherRelevantCircumstances := False,
+          otherRelevantCircumstancesConsidered := False },
+        inquiryConcluded := True, courtMakesPaymentOrder := True,
+        orderAsCourtDeemsFit := True, stateDirectedToPayCosts := True,
+        subjectToSection15 := True, withinAvailableResources := True }
       paymentOrderIdentity := 100
       refundPaymentOrderIdentity := 100
       statePaymentOrderCourtIdentity := 10
@@ -814,23 +783,17 @@ example : ¬ DVASection5BStateCostRefundDecisionCompliant
 
 example : ¬ DVASection5BStateCostRefundDecisionCompliant
     { stateWasOrderedToPayCosts := True
-      paymentOrderFacts := { paymentOrderIdentity := 100
-        inquiryFacts := {
-          courtHoldsInquiry := True
-          courtFacts := { courtIdentity := 10
-            magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-          inquiryCourtIdentity := 10
-          heldAtAnyTime := True
-          inquiryDeterminesAbilityToPayCosts := True
-          meansOfComplainantConsidered := True
-          courtIdentifiedOtherRelevantCircumstances := False
-          otherRelevantCircumstancesConsidered := False }
-        inquiryConcluded := True
-        courtMakesPaymentOrder := True
-        orderAsCourtDeemsFit := True
-        stateDirectedToPayCosts := True
-        subjectToSection15 := True
-        withinAvailableResources := True }
+      paymentOrderFacts := { paymentOrderIdentity := 100,
+        inquiryFacts := { courtHoldsInquiry := True,
+          courtFacts := { courtIdentity := 10, magistratesCourtForDistrictContemplatedUnderReferencedAct := True },
+          inquiryCourtIdentity := 10, heldAtAnyTime := True,
+          inquiryDeterminesAbilityToPayCosts := True,
+          meansOfComplainantConsidered := True,
+          courtIdentifiedOtherRelevantCircumstances := False,
+          otherRelevantCircumstancesConsidered := False },
+        inquiryConcluded := True, courtMakesPaymentOrder := True,
+        orderAsCourtDeemsFit := True, stateDirectedToPayCosts := True,
+        subjectToSection15 := True, withinAvailableResources := True }
       paymentOrderIdentity := 100
       refundPaymentOrderIdentity := 100
       statePaymentOrderCourtIdentity := 10
