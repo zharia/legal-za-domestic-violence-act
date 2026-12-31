@@ -337,6 +337,19 @@ example : ¬ DVASection7_4AAppearanceOrderCompliant
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
 
+
+example : ¬ DVASection7_4AAppearanceOrderCompliant
+    { s7_4aAppearanceOrder with evidenceHearingIdentity := 99 } := by
+  simp [DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AAppearanceOrderCompliant
+    { s7_4aAppearanceOrder with evidenceProtectionOrderIdentity := 99 } := by
+  simp [DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
 example : DVASection7_4AWarrantCompliant s7_4aWarrant := by
   simp [DVASection7_4AWarrantCompliant,
     DVASection7_4AAppearanceOrderCompliant,
