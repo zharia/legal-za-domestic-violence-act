@@ -35,6 +35,8 @@ theorem dva_s4a_7_has_three_distinct_monitoring_action_classes :
 
 structure DVASection4A7MonitoringActionFacts where
   kind : DVASection4A7MonitoringActionKind
+  /-- Identity of this monitoring action/execution event. -/
+  actionIdentity : Nat := 0
   noticeIdentity : Nat
   memberIdentity : Nat
   complainantIdentity : Nat
