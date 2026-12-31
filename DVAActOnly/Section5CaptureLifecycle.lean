@@ -53,6 +53,14 @@ theorem dva_s5_3_c_interim_order_notification_and_capture_bind_same_order
       hTrigger,hKind,hIdentity⟩
 
 
+
+theorem dva_s5_3_capture_rejects_different_s5_2_order_identity
+    (f : DVASection5InterimOrderCaptureNotificationFacts)
+    (hMismatch : f.orderFacts.interimOrderIdentity ≠ f.orderIdentity) :
+    ¬ DVASection5InterimOrderCaptureNotificationLinked f := by
+  intro h
+  exact hMismatch h.2.1
+
 theorem dva_s5_3_capture_uses_same_compliant_s5_2_order_identity
     (f : DVASection5InterimOrderCaptureNotificationFacts)
     (h : DVASection5InterimOrderCaptureNotificationLinked f) :
