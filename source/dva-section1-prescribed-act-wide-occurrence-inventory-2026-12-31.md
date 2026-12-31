@@ -44,11 +44,10 @@ The 20 distinct s 5B use-sites are catalogued in `source/dva-section1-prescribed
 Do not close the A5 “prescribed” row until all 65 textual occurrences outside the definition have been grouped into a source-verified use-site inventory and each distinct use-site has a disposition, all in-scope occurrences are joined to their actual current operational facts or justified as opaque/non-mechanisable, and positive/negative/boundary tests cover conditional triggers and identity continuity.
 
 
-## 31 December 2026 — corrected s 5B use-site count
-
-The finer-grained s 5B inventory now has 20 distinct constructors. The provider-application affidavit under s 5B(3)(b) and the affidavit form for additional evidence requested under s 5B(4) are separate statutory uses; they must not share one constructor. Seven s 5B uses are operationally joined and 13 remain. This is separate from the 65 literal occurrences outside the definition sentence across the whole Act; the 65 are not 65 independent use-sites.
 
 
-## 31 December 2026 — removal-order use-site join
+## 31 December 2026 — s 5B prescribed-use closure and Act-wide remainder
 
-The s 5B(6)(a) removal-order form and manner are now joined to the active removal-order identity. The total accepted operational s 5B joins is nine of 20, leaving 11. The whole-Act 65-occurrence reconciliation remains open. See `source/dva-section1-prescribed-s5b-removal-order-join-2026-12-31.md`.
+The finite s 5B inventory contains **19** distinct use-site constructors, all 19 now operationally joined. The earlier proposed twentieth use-site (a prescribed-form affidavit for s 5B(4)(b) additional evidence) was unsupported: that provision requires the provider's additional evidence by affidavit but does not prescribe the form of that affidavit. Under s 5B(6)(c), the court's request is made by affidavit in the prescribed form, while the provider's additional evidence is by affidavit. The current 19-constructor inventory preserves this distinction.
+
+Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at code head `1d67fd793cf7b6fc9372309270701ec3ba77e43c`. The remaining Act-wide task is to group and disposition the 65 literal occurrences outside the s 1 definition sentence across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19. These 65 textual occurrences are not presumed to be 65 distinct statutory use-sites.
