@@ -44,7 +44,7 @@ theorem dva_s9_4_a_rejects_wrong_notification_event
     (h : DVASection9FinalOrderNotificationPrescribedLinked f)
     (hWrong : f.prescribedMannerEvidence.eventIdentity ≠
       f.notificationEventIdentity) : False :=
-  hWrong h.2.2.2.1
+  hWrong h.2.2.1
 
 /-- Section 10(1)(a): prescribed manner for a variation/set-aside
 application is bound to the application notice and existing s 6 order. -/
