@@ -854,3 +854,8 @@ The active-core projection correction after U-142 was verified at `1633c86cad84d
 ## Batch 6 denominator correction — s 7(4A) included
 
 The earlier 50-row count omitted s 7(4A) and its five nested source units. AR-052 explicitly covers s 7(4A), so the correct Batch 6 denominator is **56 rows**: s 7(3)–(7) including s 7(4A), 20; s 8 component plus (1)–(6), 22; s 9 component plus (1)–(3), 14. The source-to-model matrix has been rebuilt for all 56 rows.
+
+
+## Batch 7 AR-061–AR-070 released; U-145 open
+
+Batch 7 covers s 9(4), s 10(1)–(3), s 11(1)–(2), s 12(1)–(3) and s 13(1)–(2). Its candidate path scope is 47 rows: six s 9(4) paths plus 41 paths in the crosswalk for s 10–13. The B1 locator crosswalk and nested-source register appear inconsistent for s 10–13: the locator crosswalk enumerates the detailed paths, while the 693-row nested register contains only component roots and selected unnumbered units. The crosswalk's "42 additional units" heading for s 10–14 also differs from its 43 table rows. U-145 tracks this reconciliation; see `docs/PROGRAM_INCREMENT_BATCH_7_AR061_AR070.md`.

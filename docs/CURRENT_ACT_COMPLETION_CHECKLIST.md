@@ -498,3 +498,11 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Corrected denominator to 56 source rows after including s 7(4A) and its five nested units.
 - [x] Row distribution: s 7(3)–(7) including s 7(4A): 20; s 8 component plus (1)–(6): 22; s 9 component plus (1)–(3): 14.
 - [x] Rebuilt unit matrix with all 56 source IDs and s 7(4A) evidence.
+
+
+## Batch 7 — active
+
+- [ ] AR-061–AR-070: s 9(4), ss 10–13; 47 candidate statutory paths.
+- [ ] U-145: reconcile detailed locator paths with the nested-source register and B1–B2 join; resolve 42/43 crosswalk table count.
+- [ ] Per-unit source/version, semantic, active-core proof/test and reverse-traceability matrix.
+- [ ] Exact-head full CI after corrections.

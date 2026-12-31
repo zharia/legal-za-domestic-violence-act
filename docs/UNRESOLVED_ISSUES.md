@@ -2586,3 +2586,12 @@ The opaque relationship-category booleans have been removed. Both the s 9(1)(a) 
 ## U-144 closure — s 9(3) return/forfeiture lifecycle (1 January 2027)
 
 The forfeiture branch now requires `¬ weaponReturned`. The three positive forfeiture fixtures explicitly use a not-yet-returned weapon, and a negative regression rejects a returned weapon with an otherwise valid forfeiture order and ground. Exact-head full CI passed at code head `e6029f08987ee5509ae728d74ef838c542167b9f` ([53057417927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057417927)). **U-144 CLOSED** for implementation and executable verification. AR-060 remains open only for Batch 6's wider source/semantic/reverse-traceability acceptance.
+
+
+## U-145 — nested-source register / locator crosswalk reconciliation for AR-061–AR-070 (1 January 2027)
+
+**Finding:** The 693-row nested-source register currently has section component roots for s 10, s 13 and most of s 11/s 12, while the 720-row locator ledger and the 29 December candidate crosswalk enumerate the detailed statutory paths. The crosswalk's accepted-path table contains 9 s 10 rows, 16 s 11 rows, 8 s 12 rows and 8 s 13 rows (41 paths); the nested register has only the component roots plus the separately recorded s 11(1)(a) proviso and s 12(1) conclusion. The crosswalk section heading says "42 additional units" for sections 10–14, but its table contains 43 rows (s 10: 9; s 11: 16; s 12: 8; s 13: 8; s 14: 2). This is an apparent register/schema/count discrepancy, not evidence that the Gazette source paths are unaccepted.
+
+**Required resolution:** Reconcile source snapshot IDs, canonical statutory IDs, nested-register IDs, locator-ledger rows and B1–B2 ActRule attachments. Determine which units should be added to the nested register, which are represented through an intentional grouped/parent unit, and whether the "42" heading should be corrected. Do not claim one-to-one nested-register coverage until the per-unit join is demonstrated. Batch 7 AR-061–AR-070 includes 47 candidate statutory paths: six s 9(4) rows plus the 41 s 10–13 paths.
+
+**Disposition:** Open; Batch 7 work package. No existing source-path acceptance is withdrawn pending reconciliation.

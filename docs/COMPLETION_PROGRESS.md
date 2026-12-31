@@ -375,3 +375,8 @@ The s 9(3) return/forfeiture state conflict is closed. Forfeiture requires the w
 ## Batch 6 scope correction
 
 A further source-register reconciliation found that the earlier 50-row denominator omitted s 7(4A) and its five nested units, which are explicitly included in AR-052. Corrected Batch 6 denominator: **56 rows** (20 s 7, 22 s 8, 14 s 9). The detailed matrix now includes all 56 source-unit IDs and maps s 7(4A) to `Section7SubstanceAbuseEnquiry`.
+
+
+## Batch 7 scope and U-145
+
+Released Batch 7 AR-061–AR-070 with 47 candidate statutory paths (s 9(4): 6; s 10–13: 41). U-145 records the apparent mismatch between detailed locator-crosswalk paths and the 693-row nested-source register for s 10–13, plus the 42-versus-43 count in the crosswalk's s 10–14 section. The batch must reconcile source snapshot, canonical ID, nested register, locator ledger and ActRule attachments before acceptance.
