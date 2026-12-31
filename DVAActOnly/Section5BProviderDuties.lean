@@ -386,6 +386,7 @@ example :
 example :
     DVASection5BRespondentNotificationFailure
       { informationFurnishedToCourt := True
+        directionIdentity := 100
         informationFurnishedIdentity := 500
         informationProvidedIdentity := 500
         informationFurnishedToCourtAtHour := 100
@@ -449,6 +450,7 @@ example :
 example :
     DVASection5BRespondentNotificationDutySatisfied
       { informationFurnishedToCourt := True
+        directionIdentity := 100
         informationFurnishedIdentity := 500
         informationProvidedIdentity := 500
         informationFurnishedToCourtAtHour := 100
@@ -477,6 +479,7 @@ example :
 example :
     ¬ DVASection5BRespondentNotificationDutySatisfied
       { informationFurnishedToCourt := True
+        directionIdentity := 100
         informationFurnishedIdentity := 500
         informationProvidedIdentity := 500
         informationFurnishedToCourtAtHour := 100
@@ -498,6 +501,7 @@ example :
 example :
     ¬ DVASection5BRespondentNotificationDutySatisfied
       { informationFurnishedToCourt := True
+        directionIdentity := 100
         informationFurnishedIdentity := 500
         informationProvidedIdentity := 500
         informationFurnishedToCourtAtHour := 100
@@ -525,6 +529,7 @@ example :
 example :
     ¬ DVASection5BRespondentNotificationDutySatisfied
       { informationFurnishedToCourt := True
+        directionIdentity := 100
         informationFurnishedIdentity := 500
         informationProvidedIdentity := 500
         informationFurnishedToCourtAtHour := 100
