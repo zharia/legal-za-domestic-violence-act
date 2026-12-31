@@ -128,8 +128,6 @@ theorem dva_s12_3_DVA_protection_order_enforceable_throughout_republic
 
 private def s12Court : DVASection1CourtFacts :=
   { courtIdentity := 12
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 private def s12Connection
@@ -140,89 +138,87 @@ private def s12Connection
 
 private def s12FamilyCourtOnly : DVASection1CourtFacts :=
   { courtIdentity := 120
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := True
     magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
 
 example : DVASection12CourtHasJurisdiction
     (s12Connection .complainantPermanentResidence) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12Connection,s12Court,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : DVASection12CourtHasJurisdiction
     (s12Connection .complainantTemporaryResidence) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12Connection,s12Court,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : DVASection12CourtHasJurisdiction
     (s12Connection .complainantStudy) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12Connection,s12Court,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : DVASection12CourtHasJurisdiction
     (s12Connection .complainantBusiness) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12Connection,s12Court,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : DVASection12CourtHasJurisdiction
     (s12Connection .complainantEmployment) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12Connection,s12Court,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : DVASection12CourtHasJurisdiction
     (s12Connection .respondentPermanentResidence) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12Connection,s12Court,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : DVASection12CourtHasJurisdiction
     (s12Connection .respondentTemporaryResidence) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12Connection,s12Court,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : DVASection12CourtHasJurisdiction
     (s12Connection .respondentStudy) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12Connection,s12Court,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : DVASection12CourtHasJurisdiction
     (s12Connection .respondentBusiness) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12Connection,s12Court,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : DVASection12CourtHasJurisdiction
     (s12Connection .respondentEmployment) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12Connection,s12Court,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : DVASection12CourtHasJurisdiction
     (s12Connection .causeOfAction) := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12Connection,s12Court,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : ¬ DVASection12CourtHasJurisdiction
     { (s12Connection .causeOfAction) with
       connectingBasisMatchesCourtArea := fun _ => False } := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12Connection,s12Court,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : ¬ DVASection12CourtHasJurisdiction
     { courtFacts := s12FamilyCourtOnly
       connectingBasisMatchesCourtArea := fun _ => True } := by
   simp [DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     s12FamilyCourtOnly,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : DVASection12NoMinimumPeriodRuleApplies
     .complainant .complainantStudy := by
