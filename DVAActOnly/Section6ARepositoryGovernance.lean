@@ -328,6 +328,35 @@ example : DVASection6ADirectiveCoverageComplete
   simp [DVASection6ADirectiveCoverageComplete,
     DVASection6ARequiredDirectiveSubjects]
 
+theorem dva_s6a3_required_directive_subject_count_is_ten :
+    DVASection6ARequiredDirectiveSubjects.length = 10 := rfl
+
+example : ¬ DVASection6ADirectiveCoverageComplete
+    [ .functionalRequirements
+    , .technicalSpecifications
+    , .authorisedInterfaceSpecifications
+    , .informationSecurityStandards
+    , .repositoryOperation
+    , .informationProcessing
+    , .secureRetentionAndSubsequentProduction
+    , .documentCapture
+    , .otherNecessaryOrExpedient ] := by
+  simp [DVASection6ADirectiveCoverageComplete,
+    DVASection6ARequiredDirectiveSubjects]
+
+example : ¬ DVASection6ADirectiveCoverageComplete
+    [ .functionalRequirements
+    , .technicalSpecifications
+    , .authorisedInterfaceSpecifications
+    , .authorisedAccessPersonsCategoriesOrClasses
+    , .informationSecurityStandards
+    , .repositoryOperation
+    , .informationProcessing
+    , .secureRetentionAndSubsequentProduction
+    , .documentCapture ] := by
+  simp [DVASection6ADirectiveCoverageComplete,
+    DVASection6ARequiredDirectiveSubjects]
+
 example : ¬ DVASection6ADirectiveCoverageComplete
     [ .functionalRequirements
     , .technicalSpecifications
