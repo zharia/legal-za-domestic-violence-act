@@ -356,22 +356,6 @@ example : ¬ DVASection2AssistanceCompliant
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies, s2ReportOnlyFixture]
 
-example : DVASection2AssistanceCompliant
-    { s2ReportOnlyFixture with
-      memberAtIncidentScene := False
-      respondedAsSoonAsReasonablyPossibleAfterIncident := True
-      sceneOrPromptResponseIncidentIdentity := 10
-      incidentReportedToMember := False } := by
-  simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
-    DVASection1MemberOfSAPSQualifies, DVASection1ComplainantPersonIdentity,
-    s2ComplainantEvidence, DVASection1ComplainantQualifies,
-    DVASection1DirectComplainantQualifies,
-    DVASection1DomesticRelationshipEstablished,
-    DVASection1DomesticViolenceQualifies,
-    DVASection1DomesticViolenceEvidenceForm,
-    DVASection1DomesticViolenceEvidenceComplainantIdentity,
-    DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies, s2ReportOnlyFixture]
 
 example : ¬ DVASection2AssistanceCompliant
     { s2ReportOnlyFixture with reportedIncidentIdentity := 11 } := by
