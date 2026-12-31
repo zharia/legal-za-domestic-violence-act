@@ -952,13 +952,13 @@ The following remain unresolved and must not be inferred from that pass:
 
 The model binds record identities and supplied qualification evidence; it does not authenticate real-world persons, appointments, registration, age, actual delivery/receipt or the truth of a report. See `source/section-2a-2b-occupational-and-identity-safeguards-2026-12-25.md`.
 
-## U-089 — Section 3(3) actor-to-arrest-route assessment continuity
+## U-089 — Section 3(3) actor-to-arrest-route assessment continuity — RESOLVED (bounded DVA model)
 
 **Status:** incident-continuity and supported-assessment implementation passed exact-head full CI at code head `5de82047ea8e3a49839bee660bc175081b8dde2c` in run [51775102401](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51775102401). A further test-only increment adds explicit rejection of missing incident tokens on either record; exact-head full CI passed at code head `322588f1fc90410ee4b5b4ac26e3242e0946ddbf` in [run 51775213373](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51775213373). External/source and interpretive questions remain open. The section 3(3) assistance route is joined to the qualifying officer circumstances in either subsection (1) or (2) and requires the same peace-officer identity; the link does not assert that an arrest was actually effected. The follow-on audit identified that officer identity alone could pair records from different incidents. Both arrest and assistance facts now carry optional incident-correlation tokens; the composite link requires both tokens to be present and equal. Missing tokens do not match by default; separate regressions reject an absent token on either side even when the other side has a value. The s 3(3)(b) trigger now preserves the statutory disjunction between no issued order and no pending application; regressions cover each single-absence case and the both-present boundary. The s 3(1) and (2) arrest predicates also require a supported evidential basis (source identified, facts available at decision, relevant factors considered); positive but unsupported suspicion/belief is rejected. Positive projection and negative mismatch/basis regressions are recorded in `DomesticViolence/Verification.lean`.
 
 Source/implementation record: `source/section-3-assistance-arrest-actor-continuity-2026-12-25.md`.
 
-**Remaining:** exact-head full CI; source-version/commencement assurance; Criminal Procedure Act qualification/version evidence; operational section 18B requirements; evidence that any real records identify the same incident; independent legal review. The model's correlation token is not statutory proof of event identity and does not establish that real-world records are accurate.
+**Disposition — RESOLVED for the DVA model:** the section 3(3) assistance route is joined to the qualifying arrest route, same peace-officer identity and same present incident token; missing/mismatched incident tokens and the statutory no-order/no-pending-application disjunction have regression coverage. Exact-head full CI [51775213373](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51775213373) passed. The Criminal Procedure Act qualification and section 18B operational requirements are external/instrument content and are not imported under the DVA-only mandate. This model does not authenticate real-world records or prove incident identity; factual accuracy and independent legal review remain external assurance boundaries.
 ## U-090 — Section 3A evidential support and assessment sufficiency — RESOLVED (bounded model)
 
 **Status — accepted for the bounded DVA model:** Section 3A rejects a bare reasonable-suspicion assertion unsupported by an identified source, facts available at decision time and consideration of relevant factors. Force, if used, additionally requires a supported necessity basis after refusal and resistance. The evidence-support predicate does not establish truth, completeness, admissibility or correct weighing. The DVA predicate remains distinct from SAPS National Instruction 7/1999 topic 10(2).
@@ -972,11 +972,11 @@ Source/implementation record: `source/section-3-assistance-arrest-actor-continui
 **U-090 verification expansion:** a positive force-use case now demonstrates that supported, member-attributed necessity following refusal and resistance is accepted; no-force remains free of an artificial necessity requirement. The negative unsupported-basis cases remain. Exact-head CI [51682001245](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51682001245) is queued; do not close U-090 until the executable inventory passes.
 
 
-## U-091 — Section 17(1)(a) contravention-to-issued-order integration
+## U-091 — Section 17(1)(a) contravention-to-issued-order integration — RESOLVED (bounded DVA linkage)
 
 **Status:** bounded linkage implemented; exact-head CI pending. `Section17Section7OrderBreachLink` now requires an issued s 7 protection order, an order term included in that order, same protection-order and term identities across order/breach records, the same respondent, and the selected s 17(1)(a) offence constructor. Negative regressions reject unissued orders, wrong order, wrong term, wrong respondent and wrong offence class. Source: `source/section-17-1-a-issued-order-term-breach-link-2026-12-25.md`.
 
-**Remaining:** exact-head full CI; formalisation of the full s 7 order-term content and event evidence; the applicable criminal fault and proof standards; evidential admissibility and reliability; independent legal review. This linkage does not itself prove that a real breach occurred and does not modify the elements of s 17(1)(b)–(d).
+**Disposition — RESOLVED for the bounded current-Act linkage:** the s 17(1)(a) offence is tied to an issued s 7 order, included term, same order/term/respondent and a term satisfying the existing s 7 validity predicate. Exact-head full CI [51687213879](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687213879) passed, and subsequent whole-project exact-head CI continues to compile and execute the model inventory. AR-050 remains the authority for full s 7 semantics. Criminal fault/proof, admissibility, real-world evidence and independent legal review are not additional statutory elements supplied by this linkage.
 
 
 **U-091 CI correction:** initial run [51686519382](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51686519382) passed the full Lean build but failed executable inventory because two theorem projections in `Offences.lean` selected the wrong conjunction components. The projections have been corrected in commit `e23a443d2b5bcb258b6576c8de75b6a305b07568`; no offence predicate or statutory condition was weakened. Corrected-head exact CI remains pending.
@@ -994,21 +994,21 @@ Source/implementation record: `source/section-3-assistance-arrest-actor-continui
 **U-091 acceptance:** exact-head full CI [51687213879](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687213879) passed for code head `046e69a6b1ffe06f2b80e4a6b2f92bbb541e97ac`, including executable model inventory. The bounded s 17(1)(a) issued-order, term, respondent and s 7 validity linkage is accepted. The remaining criminal-proof, full s 7 semantics and legal-review boundaries remain open.
 
 
-## U-092 — Section 17(1)(b)–(c) section 11 event/direction integration
+## U-092 — Section 17(1)(b)–(c) section 11 event/direction integration — RESOLVED (bounded DVA linkage)
 
 **Status:** bounded implementation added; exact-head CI pending. Paragraph (b) is linked to the same section 11 identity-revealing publication event and affected-party identity. Paragraph (c) is linked to the same issued section 11(2)(b) direction and qualified court, with the original pre-14-April-2023 “further information” restriction and substituted broader scope preserved. Source: `source/section-17-1-b-c-section-11-publication-direction-links-2026-12-25.md`.
 
-**Remaining:** exact-head CI; full section 11 publication/direction semantics; criminal fault and proof standards; evidence admissibility/reliability; source-version reconciliation and independent legal review. The model does not authenticate a real publication, direction, affected person or breach.
+**Disposition — RESOLVED for the bounded current-Act linkage:** the s 17(1)(b) offence is joined to the same s 11 publication event and affected party; s 17(1)(c) is joined to the same issued s 11(2)(b) direction and court, preserving the text-sensitive scope distinction. Exact-head full CI [51687464001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687464001) passed. Full s 11 source/semantic review remains within its own audit. Criminal proof, authenticity, evidential reliability and independent legal review remain external assurance boundaries, not missing DVA linkage predicates.
 
 
 **U-092 acceptance:** exact-head full CI [51687464001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51687464001) passed for code head `dae4359c62dbbdf4de920ed420eaade3045c6ebb`, including executable model inventory. The bounded publication-event and direction-event integration is accepted; criminal proof, source reconciliation and independent legal review remain open.
 
 
-## U-093 — Section 17(1)(d) affidavit/declaration document integration
+## U-093 — Section 17(1)(d) affidavit/declaration document integration — RESOLVED (bounded DVA linkage)
 
 **Status:** bounded s 8(4)(a) affidavit link implemented; exact-head CI queued. `Section17Section8AffidavitFalseStatementLink` joins the offence to the same breach affidavit presented with the warrant and to the complainant who made it. Material falsity and wilfulness remain cumulative. Source: `source/section-17-1-d-section-8-affidavit-identity-link-2026-12-25.md`.
 
-**Remaining:** exact-head CI; document/application identity for the alternative declaration relating to any application under the Act; full temporal source-unit reconciliation; criminal fault/proof standards, admissibility and reliability; independent legal review. The model does not infer falsity from affidavit presentation.
+**Disposition — RESOLVED for the bounded current-Act linkage:** the affidavit route is tied to the same s 8(4)(a) breach affidavit and complainant; the alternative declaration route is tied to the same DVA application and declarant and its current commencement boundary. Exact-head full CI [51688352232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51688352232) passed. The model does not infer falsity from presentation; criminal proof, authenticity, evidential reliability and independent legal review remain separate assurance boundaries.
 
 
 **U-093 declaration companion:** `Section17ApplicationDeclarationFalseStatementLink` now joins the declaration to the same DVA application and declarant and requires conduct on or after 3 April 2024. Negative regressions cover declaration/application/declarant mismatch, non-DVA application and pre-commencement conduct. Combined code head `19eb7bb8a33a1ce57a6f5c084d6a3408ed080c17`; exact-head CI pending. This remains a typed evidence interface, not authentication or proof of falsity.
@@ -1025,7 +1025,7 @@ Source/implementation record: `source/section-3-assistance-arrest-actor-continui
 
 **A5 consumer increment — s 5 capture branches (25 December 2026):** The three section 5 capture events are now separately linked to the defined term: s 5(3)(c) interim-order capture, s 5(4)(c) no-interim return-of-service capture, and s 5(5)(b) anticipated-return notice capture. Exact-head full CI passed in runs 51689552942, 51690043788 and 51689929455 respectively, each including the executable model inventory. The identified statutory consumer links across ss 4, 4A, 5 and 6 are now implemented; U-082 remains open for complete real-world document inventory, omission/duplication resistance, provenance and s 6A commencement/operability evidence.
 
-## U-094 — Disability definition remaining consumer reconciliation
+## U-094 — Disability definition remaining consumer reconciliation — RESOLVED (identified current consumers)
 
 **Severity:** Medium  
 **Category:** A5 definition-use traceability  
@@ -1476,7 +1476,7 @@ The historical `applicationDate` correction and its prior CI result are retained
 **Disposition — RESOLVED (bounded s 8(1) consumer):** the section 1 context-sensitive protection-order definition is now consumed by the s 8(1) warrant route. Other occurrences of “protection order” require their own contextual analysis. The model does not prove real-world issuance, service, authenticity or legal effect.
 
 
-## U-107 — Section 5B prescribed form and service manner lack s 19 definition links
+## U-107 — Section 5B prescribed form and service manner lack s 19 definition links — RESOLVED (bounded current consumer)
 
 **Severity:** Medium  
 **Category:** A5 definition-to-operative-use / regulation identity  
@@ -1487,9 +1487,9 @@ The historical `applicationDate` correction and its prior CI result are retained
 
 **Implementation in progress:** `Section5BPrescribedDirectionDefinitionLink` / `Section5BPrescribedDirectionDefinitionLinkedCompliant` in `ElectronicCommunications.lean` require the direction form to be provided for by a s 19 regulation when a direction issues, and the prescribed service manner when ordinary provider service is possible. Form/direction and service/manner event identities and regulation identities are joined separately. Court-ordered alternative service remains a distinct route and does not inherit the ordinary service-manner gate. Source: `source/section-1-prescribed-definition-section-5b-link-2026-12-25.md`.
 
-**Regressions added:** valid prescribed form/manner; unprescribed form; unprescribed service manner; form identity mismatch; service event mismatch; no-direction boundary; alternative-service boundary. Exact-head full CI pending; do not close U-107 until the executable inventory passes.
+**Regressions added:** valid prescribed form/manner; unprescribed form; unprescribed service manner; form identity mismatch; service event mismatch; no-direction boundary; alternative-service boundary. Exact-head full CI [51832027718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51832027718) passed, including executable inventory.
 
-**Boundary:** bounded to s 5B(1)(b)/s 5B(2). Other “prescribed” uses across ss 2–19 require separate reconciliation; no blanket A5 closure is claimed.
+**Disposition — RESOLVED for s 5B(1)(b)/s 5B(2):** the prescribed form and ordinary service manner are linked to the DVA s 1 definition and s 19 regulation-making route; alternative court-ordered service remains distinct. This does not close the separate A5 audit of other “prescribed” consumers across ss 2–19. Actual forms, regulations and service procedures remain outside the DVA-only formalisation scope.
 
 
 **Section 5B(3)–(4) identity-continuity increment (25 December 2026):** `Section5BProviderApplicationDecisionIdentityLink` now joins the service-linked response, prescribed provider application and subsection (4) decision to the same direction, provider and application identity. `Section5BProviderApplicationKind` and `Section5BProviderApplicationOutcome` distinguish extension from cancellation and prevent an outcome constructor for one kind being used for the other. Granted extension/cancellation outcomes consume the existing service-linked substantive gates; refusals remain expressible. Initial regressions cover positive extension, direction mismatch, application/decision mismatch, served-provider mismatch and kind/outcome mismatch. Source note: `source/section-5b-provider-application-decision-identity-link-2026-12-25.md`. Exact-head full CI pending; do not close U-028. Remaining ordinary-court-day arithmetic, further cancellation/refusal regressions, provenance and full s 5B scenario audit remain open.
