@@ -620,6 +620,23 @@ private def s5bCostLiabilityFixture : DVASection5BCostLiabilityFacts :=
   change ¬ False
   trivial
 
+@[simp] private theorem s5bCostLiabilityFixture_information_event_identity :
+    s5bCostLiabilityFixture.informationProvisionCostEventIdentity = 801 := rfl
+
+@[simp] private theorem s5bCostLiabilityFixture_cost_provider :
+    s5bCostLiabilityFixture.costProviderIdentity = 10 := rfl
+
+@[simp] private theorem s5bCostLiabilityFixture_cost_communication :
+    s5bCostLiabilityFixture.costCommunicationIdentity = 20 := rfl
+
+@[simp] private theorem s5bCostLiabilityFixture_removal_costs :
+    ¬ s5bCostLiabilityFixture.removalCostsActuallyIncurred := by
+  change ¬ False
+  trivial
+
+@[simp] private theorem s5bCostLiabilityFixture_categories :
+    s5bCostLiabilityFixture.costCategories = [.informationUnderSection5B1b] := rfl
+
 @[simp] private theorem s5bCostLiabilityFixture_provider_mismatch_context :
     DVASection5BCostDirectionContextQualifies
       { s5bCostLiabilityFixture with costProviderIdentity := 999 } := by
@@ -1032,6 +1049,21 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
   change True
   trivial
 
+@[simp] private theorem s5bCostNotificationOnlyFixture_notification_event_identity :
+    s5bCostNotificationOnlyFixture.notificationCostEventIdentity = 802 := rfl
+
+@[simp] private theorem s5bCostNotificationOnlyFixture_notification_facts :
+    s5bCostNotificationOnlyFixture.notificationFacts =
+      some s5bCostNotificationFactsFixture := rfl
+
+@[simp] private theorem s5bCostNotificationOnlyFixture_removal_costs :
+    ¬ s5bCostNotificationOnlyFixture.removalCostsActuallyIncurred := by
+  change ¬ False
+  trivial
+
+@[simp] private theorem s5bCostNotificationOnlyFixture_categories :
+    s5bCostNotificationOnlyFixture.costCategories = [.informationUnderSection5B7] := rfl
+
 @[simp] private theorem s5bCostNotificationOnlyFixture_wrong_provider_context :
     DVASection5BCostDirectionContextQualifies
       { s5bCostNotificationOnlyFixture with
@@ -1129,6 +1161,13 @@ private def s5bCostInformationAndNotificationFixture :
 @[simp] private theorem s5bCostInformationAndNotificationFixture_categories :
     s5bCostInformationAndNotificationFixture.costCategories =
       [.informationUnderSection5B1b, .informationUnderSection5B7] := rfl
+
+@[simp] private theorem s5bCostInformationAndNotificationFixture_notification_facts :
+    s5bCostInformationAndNotificationFixture.notificationFacts =
+      some s5bCostNotificationFactsFixture := rfl
+
+@[simp] private theorem s5bCostInformationAndNotificationFixture_direction_identity :
+    s5bCostInformationAndNotificationFixture.directionIdentity = 80 := rfl
 
 example : DVASection5BCostLiabilityQualifies
     s5bCostInformationAndNotificationFixture := by
