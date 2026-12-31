@@ -280,6 +280,18 @@ inductive DVASection1PrescribedConsumerUse
   | section4AExpiryReportInformation
   | section4AExpiryReportManner
   | section5ASubpoenaManner
+  | section5InterimOrderForm
+  | section5RespondentServiceManner
+  | section5InterimOrderNotificationForm
+  | section5InterimOrderNotificationManner
+  | section5NoOrderServiceManner
+  | section5NoOrderShowCauseNotice
+  | section5NoOrderNotificationForm
+  | section5NoOrderNotificationManner
+  | section5PostRespondentNotificationForm
+  | section5PostRespondentNotificationManner
+  | section5ComplainantServiceManner
+  | section5PoliceStationForwardingManner
   | section5BDirectionForm
   | section5BInformationFurnishingManner
   | section5BInformationAffidavitForm
@@ -326,6 +338,18 @@ def dvaSection1PrescribedConsumerUses :
   , .section4AExpiryReportInformation
   , .section4AExpiryReportManner
   , .section5ASubpoenaManner
+  , .section5InterimOrderForm
+  , .section5RespondentServiceManner
+  , .section5InterimOrderNotificationForm
+  , .section5InterimOrderNotificationManner
+  , .section5NoOrderServiceManner
+  , .section5NoOrderShowCauseNotice
+  , .section5NoOrderNotificationForm
+  , .section5NoOrderNotificationManner
+  , .section5PostRespondentNotificationForm
+  , .section5PostRespondentNotificationManner
+  , .section5ComplainantServiceManner
+  , .section5PoliceStationForwardingManner
   , .section5BDirectionForm
   , .section5BInformationFurnishingManner
   , .section5BInformationAffidavitForm
@@ -348,7 +372,7 @@ def dvaSection1PrescribedConsumerUses :
   ]
 
 theorem dva_s1_prescribed_consumer_inventory_exact_length :
-    dvaSection1PrescribedConsumerUses.length = 42 := by decide
+    dvaSection1PrescribedConsumerUses.length = 54 := by decide
 
 theorem dva_s1_prescribed_consumer_inventory_nodup :
     dvaSection1PrescribedConsumerUses.Nodup := by decide
