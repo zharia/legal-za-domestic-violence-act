@@ -182,7 +182,7 @@ private def section5DesignatedSocialWorkerFixture :
 example : DVASection5FamilyAdvocateInvestigationQualifies
     section5FamilyAdvocateFixture := by
   simp [DVASection5FamilyAdvocateInvestigationQualifies,
-    section5FamilyAdvocateFixture,DVASection1Child]
+    section5FamilyAdvocateFixture,DVASection1Child,DVASection1CourtQualifies]
 
 example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
     { section5FamilyAdvocateFixture with
@@ -205,7 +205,7 @@ example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
 example : DVASection5DesignatedSocialWorkerInvestigationQualifies
     section5DesignatedSocialWorkerFixture := by
   simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
-    section5DesignatedSocialWorkerFixture,DVASection1Child]
+    section5DesignatedSocialWorkerFixture,DVASection1Child,DVASection1CourtQualifies]
 
 example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
     { section5DesignatedSocialWorkerFixture with
