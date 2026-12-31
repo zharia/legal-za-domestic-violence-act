@@ -2388,15 +2388,15 @@ theorem act_only_core_s13_2_requires_scheme_coverage_when_fee_triggered
     scheme f h hService hFee hNoMeans
 
 
-theorem act_only_core_s16_appeal_review_cross_references_apply_by_version
+theorem act_only_core_s16_current_appeal_review_cross_references_apply
     (f : DVASection16AppealReviewFacts)
     (h : DVASection16AppealReviewCrossReferenceCompliant f)
     (hProceedings : f.proceedingsUnderThisAct) :
     f.appealReviewProceedingIdentity = f.proceedingIdentity ∧
       ∀ source,
-        source ∈ DVASection16ApplicableAppealReviewSources f.textVersion →
+        source ∈ dvaSection16CurrentAppealReviewSources →
         source ∈ f.externalAppealReviewSourcesApplied :=
-  dva_s16_cross_references_apply_to_DVA_proceedings f h hProceedings
+  dva_s16_current_cross_references_apply_to_DVA_proceedings f h hProceedings
 
 
 theorem act_only_core_s17_1_b_offence_is_section11_2_a_publication_breach
