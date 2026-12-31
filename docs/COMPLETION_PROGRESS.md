@@ -154,3 +154,14 @@ The continuation review corrected several semantic and proof-level defects:
 At head `7f2a37b228bd5d385c6fb1bca7bb3d321b1d1775`, exact-head CI [53033567064](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033567064) had passed the import-boundary, whitespace, proof-hole, Lake-resolution and full Lean-build steps. The executable model-inventory step remained in progress at the time of recording. Do not mark this run fully green until its final conclusion is successful.
 
 The accepted 72/72 prescribed-use operational joins and 720/720 source-path/canonical-ID mappings remain accepted. They do not close the broader section 1 definition-consumer audit, 93-rule semantic review, per-unit 720-row proof/test and reverse-traceability acceptance, commencement/interpretation dispositions, or independent legal review. See the updated whole-Act aggregate completion plan for the dependency-ordered remaining work.
+
+
+## 31 December 2026 — AR-001–010 accepted; AR-011–020 corrections underway
+
+Exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564) passed at `f16444dfcf8a8bac001ea86560e98d95026770ac`, including executable model inventory. This accepts the integrated s 2A, s 2B proof, s 3(3) and s 3A identity correction batch (AR-001–010 source review).
+
+The next source review found two additional s 4A defects:
+- U-124: s 4A(7) allowed an empty selected-action list. The predicate now requires at least one monitoring action while retaining the statutory freedom to select any subset of the three classes.
+- U-125: s 4A(8) required distinct service-event identities. That unsupported condition has been removed; both recipients must still be served in the prescribed manner, and a same-event case is explicitly not excluded.
+
+The U-124/U-125 code commits are under exact-head full CI, including model inventory. Acceptance is withheld until all stages pass. AR-011–020 remains in progress; see the aggregate plan and unresolved-issues register for the remaining source-review scope.
