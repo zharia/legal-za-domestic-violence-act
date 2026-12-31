@@ -47,7 +47,7 @@ This matrix maps only the single current amended s 7 text. Act 14 of 2021, s 13,
 
 All listed modules are imported by `DomesticViolenceActCore.lean` under the DVA-only core. The section 7 source collation is `source/section-7-exact-gazette-collation.md`; the current-text source and permitted Act/amending-Act sources are controlled by `docs/CURRENT_ACT_BASELINE.md`, `docs/DVA_SCOPE_MANDATE.md` and `source/dva-provision-version-interval-register.md`.
 
-Latest integrated current-Act code head: `a4b48c88dc4e0cff021383d32664625bd3e2eb83`; exact-head full CI [52977533378](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977533378) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Individual bounded refinements and their negative regressions are separately recorded in `source/dva-section7-*.md` and the current checklist.
+Latest integrated current-Act code head: `9d7e0c6724bfa543efb0ddab6a02f98344cd0c8f`; exact-head full CI [52981098391](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52981098391) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Individual bounded refinements and their negative regressions are separately recorded in `source/dva-section7-*.md` and the current checklist.
 
 ## Closure boundary
 
