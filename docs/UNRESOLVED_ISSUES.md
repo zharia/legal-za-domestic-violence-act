@@ -1496,10 +1496,13 @@ The historical `applicationDate` correction and its prior CI result are retained
 - s 2B: report form and submission manner (conditional on a report being made).
 - s 3: prescribed shelter/public-health list and notice information (conditional on the statutory gateway and reasonable possibility).
 - s 5B: all 19 form/manner use-sites, including conditional additional-evidence and outcome-notice requirements.
+- s 4: application form/manner, unrepresented-recipient clerk-information manner and other-prescribed-information capture.
+- s 4A: ten use-sites covering route-conditional application, issued notice, dual service, clerk notifications/forwarding, repository capture, execution and expiry report.
+- s 5A: subpoena issuance in prescribed manner, bound to the subpoena identity.
 
 **Source-semantic correction:** s 5B(4)(b) requires the court's additional-evidence request to be in the prescribed manner and the provider's additional evidence to be by affidavit; it does not prescribe the form of that provider affidavit. Under s 5B(6)(c), the court's request is made in the prescribed manner by an affidavit in the prescribed form, while the provider's additional evidence is by affidavit. Section 3(3)(b)(iii) requires explanation of the notice but does not say “in the prescribed manner”; that phrase belongs to s 2(1)(c). The model preserves both distinctions.
 
-Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at code head `03ff4a33dac5378552c4d80f66e44beea1ac2047`. Details: `source/dva-section1-prescribed-ss2-3-consumer-closure-2026-12-31.md` and `source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md`.
+Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at code head `74a753c9516ed52c60f145fd9c8753e0cc7cd681`. Details: the dated source closure notes for ss 2–5B.
 
 **Remaining Act-wide work:** the current text scan finds 67 literal “prescribed” occurrences on 64 lines, 65 outside the s 1 definition sentence. The 42-site master inventory closes ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B. Occurrences in ss 5, 6, 8, 9, 10, 13 and 19 must still be grouped into distinct statutory use-sites, source-verified and linked to actual DVA operational facts or expressly dispositioned as opaque/non-mechanisable. The 65 textual occurrences are not necessarily 65 distinct use-sites.
 
