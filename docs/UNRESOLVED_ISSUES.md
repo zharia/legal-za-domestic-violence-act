@@ -1295,7 +1295,7 @@ The historical `applicationDate` correction and its prior CI result are retained
 
 **Severity:** High  
 **Category:** B1 source hierarchy / B2 statutory interpretation  
-**Anchors:** DVA s 18(1), especially the final words of s 18(1)(b)(ii); Act 14 of 2021 s 23(a), GG 45824, printed pp. 56–58; commencement 14 April 2023 under Proclamation R.117.
+**Anchors:** current DVA s 18(1), especially the final words of s 18(1)(b)(ii); Act 14 of 2021 s 23(a), GG 45824, printed pp. 56–58. The amendment's effective interval is unresolved under the permitted source boundary; no proclamation-derived date is used.
 
 **Source fact:** the enacted words “unless authorised thereto, whether in general or in any specific case…” appear at the end of the weapon-threat subparagraph (ii). The preceding shared scope clause covers a contravention of s 17(1)(a), or an offence against a person in a domestic relationship involving either the grievous-harm/dangerous-wound branch (i) or weapon-threat branch (ii).
 
