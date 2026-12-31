@@ -269,6 +269,16 @@ inductive DVASection1PrescribedConsumerUse
   | section4ApplicationManner
   | section4ClerkInformationManner
   | section4OtherPrescribedInformation
+  | section4AApplicationForm
+  | section4AApplicationManner
+  | section4ANoticeForm
+  | section4ANoticeServiceManner
+  | section4AClerkNotificationForm
+  | section4AClerkNotificationManner
+  | section4AOtherPrescribedInformation
+  | section4AExecutionManner
+  | section4AExpiryReportInformation
+  | section4AExpiryReportManner
   | section5BDirectionForm
   | section5BInformationFurnishingManner
   | section5BInformationAffidavitForm
@@ -304,6 +314,16 @@ def dvaSection1PrescribedConsumerUses :
   , .section4ApplicationManner
   , .section4ClerkInformationManner
   , .section4OtherPrescribedInformation
+  , .section4AApplicationForm
+  , .section4AApplicationManner
+  , .section4ANoticeForm
+  , .section4ANoticeServiceManner
+  , .section4AClerkNotificationForm
+  , .section4AClerkNotificationManner
+  , .section4AOtherPrescribedInformation
+  , .section4AExecutionManner
+  , .section4AExpiryReportInformation
+  , .section4AExpiryReportManner
   , .section5BDirectionForm
   , .section5BInformationFurnishingManner
   , .section5BInformationAffidavitForm
@@ -326,7 +346,7 @@ def dvaSection1PrescribedConsumerUses :
   ]
 
 theorem dva_s1_prescribed_consumer_inventory_exact_length :
-    dvaSection1PrescribedConsumerUses.length = 31 := by decide
+    dvaSection1PrescribedConsumerUses.length = 41 := by decide
 
 theorem dva_s1_prescribed_consumer_inventory_nodup :
     dvaSection1PrescribedConsumerUses.Nodup := by decide
