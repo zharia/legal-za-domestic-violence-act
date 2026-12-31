@@ -1,3 +1,15 @@
+# Current-law execution record — 31 December 2026
+
+## Current Act s 1(1) — third-party actor outsider evidence — accepted
+
+The current DVA-only actor contract now requires six separate identity-bound relationship-route records for the same complainant/actor pair. Each route is explicitly checked for non-establishment: marriage, cohabitation, parent/parental responsibility, family relationship, intimate relationship, and close relationship with shared/formerly-shared residence. The actor's respondent nexus and commission/aiding conduct remain separate disjunctive statutory limbs. Consumer fixtures were migrated in `ChildExposure.lean`, `UnauthorisedEntry.lean`, `ResidualConduct.lean`, `ThirdPartyHarassmentRelief.lean`, `ThirdPartyDeeming.lean` and `RespondentDomesticViolenceEvidenceLink.lean`; `RespondentAttribution.lean` holds the canonical predicate and route regressions. The family-route cases explicitly populate the family evidence slot. The model does not infer outsider status from omitted evidence.
+
+**Accepted code head:** `417ad33e273aca4a220610984aa3198ea2624116`. **Exact-head full CI:** [52997096618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997096618) passed, including DVA-only boundary, whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Source: `source/dva-section1-third-party-actor-six-route-outsider-evidence-2026-12-31.md`.
+
+**Next execution target:** continue the current-Act definition-consumer audit (A5) and bidirectional source-to-model reconciliation in the controlling order. This bounded increment and green CI do not establish whole-Act completion. Commencement-sensitive status remains unresolved where the permitted Act text does not establish it; external enactments remain opaque; independent South African legal review remains outstanding.
+
+---
+
 # Whole-Act aggregate report and controlling execution baseline — 31 December 2026
 
 ## Current-law scope correction — 31 December 2026
