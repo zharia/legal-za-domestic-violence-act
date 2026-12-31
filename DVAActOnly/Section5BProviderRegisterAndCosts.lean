@@ -199,10 +199,12 @@ structure DVASection5BCostLiabilityFacts where
 
 def DVASection5BCostLiabilityQualifies
     (f : DVASection5BCostLiabilityFacts) : Prop :=
-  DVASection5BDirectionGatewayQualifies f.directionFacts ∧
-  0 < f.directionIdentity ∧
-  f.costDirectionIdentity = f.directionIdentity ∧
-  f.complainantIdentity = f.directionFacts.complainantIdentity ∧
+  ((f.informationProvisionCostsActuallyIncurred ∨
+      f.notificationCostsActuallyIncurred) →
+    (DVASection5BDirectionGatewayQualifies f.directionFacts ∧
+      0 < f.directionIdentity ∧
+      f.costDirectionIdentity = f.directionIdentity ∧
+      f.complainantIdentity = f.directionFacts.complainantIdentity)) ∧
   (f.informationProvisionCostsActuallyIncurred →
     (0 < f.informationProvisionCostEventIdentity ∧
       f.costProviderIdentity =
@@ -222,6 +224,7 @@ def DVASection5BCostLiabilityQualifies
       ∃ removalFacts,
         f.removalOrderFacts = some removalFacts ∧
         DVASection5BRemovalOrderTargetQualifies removalFacts ∧
+        f.complainantIdentity = removalFacts.protectionOrderComplainantIdentity ∧
         f.removalCostOrderIdentity = removalFacts.removalOrderIdentity ∧
         f.removalCostProviderIdentity = removalFacts.orderedProviderIdentity ∧
         f.removalCostCommunicationIdentity =
@@ -269,7 +272,7 @@ theorem dva_s5b10_a_costs_bind_each_category_to_its_statutory_event
         f.removalCostProviderIdentity = removalFacts.orderedProviderIdentity ∧
         f.removalCostCommunicationIdentity =
           removalFacts.orderedCommunicationIdentity) := by
-  rcases h with ⟨_,_,_,_,hProvision,hNotification,hRemoval,_,_,_,_,_,_⟩
+  rcases h with ⟨_,hProvision,hNotification,hRemoval,_,_,_,_,_,_⟩
   refine ⟨?_,?_,?_⟩
   · intro hIncurred
     exact ⟨(hProvision hIncurred).2.1,(hProvision hIncurred).2.2⟩
@@ -291,7 +294,7 @@ theorem dva_s5b10_a_cost_categories_exactly_track_incurred_events
         | .informationUnderSection5B1b => f.informationProvisionCostsActuallyIncurred
         | .informationUnderSection5B7 => f.notificationCostsActuallyIncurred
         | .removalOrDisablingAccessUnderSection5B6a => f.removalCostsActuallyIncurred) :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2
+  h.2.2.2.2.2.2.2.2.2
 
 structure DVASection5BCostAbilityInquiryFacts where
   courtHoldsInquiry : Prop

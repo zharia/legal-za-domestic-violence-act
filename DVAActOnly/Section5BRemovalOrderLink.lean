@@ -45,6 +45,8 @@ structure DVASection5BRemovalOrderTargetFacts where
   removalOrderIssuedAtSameTimeAsProtectionOrder : Prop
   removalOrderIdentity : Nat
   protectionOrderIdentity : Nat
+  /-- Complainant identity attached to the protection order for cost-category linkage. -/
+  protectionOrderComplainantIdentity : Nat
   protectionOrderCourtFacts : DVASection1CourtFacts
   removalOrderCourtIdentity : Nat
   removalOrderProtectionOrderIdentity : Nat
@@ -244,6 +246,7 @@ example : DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderComplainantIdentity := 40
       protectionOrderCourtFacts := {
         courtIdentity := 900
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
@@ -268,6 +271,7 @@ example : DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderComplainantIdentity := 40
       protectionOrderCourtFacts := {
         courtIdentity := 900
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
@@ -294,6 +298,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderComplainantIdentity := 40
       protectionOrderCourtFacts := {
         courtIdentity := 900
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
@@ -318,6 +323,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := False
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderComplainantIdentity := 40
       protectionOrderCourtFacts := {
         courtIdentity := 900
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
@@ -342,6 +348,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := False
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderComplainantIdentity := 40
       protectionOrderCourtFacts := {
         courtIdentity := 900
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
@@ -366,6 +373,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderComplainantIdentity := 40
       protectionOrderCourtFacts := {
         courtIdentity := 900
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
@@ -393,6 +401,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderComplainantIdentity := 40
       protectionOrderCourtFacts := {
         courtIdentity := 900
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
@@ -420,6 +429,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderComplainantIdentity := 40
       protectionOrderCourtFacts := {
         courtIdentity := 900
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
@@ -447,6 +457,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderComplainantIdentity := 40
       protectionOrderCourtFacts := {
         courtIdentity := 900
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
