@@ -782,14 +782,6 @@ theorem act_only_core_s1_sexual_harassment_content_nature_inventory :
     dvaSection1SexualHarassmentContentNatures.length = 3 :=
   dva_s1_sexual_harassment_has_three_content_natures
 
-theorem act_only_core_s1_original_harassment_place_inventory :
-    dvaSection1OriginalHarassmentRelevantPlaces.length = 5 :=
-  dva_s1_original_harassment_has_five_relevant_places
-
-theorem act_only_core_s1_original_harassment_object_inventory :
-    dvaSection1OriginalHarassmentObjects.length = 6 :=
-  dva_s1_original_harassment_has_six_object_classes
-
 theorem act_only_core_s1_harassment_paragraph_inventory :
     dvaSection1HarassmentParagraphs.length = 9 :=
   dva_s1_harassment_has_nine_statutory_paragraphs
