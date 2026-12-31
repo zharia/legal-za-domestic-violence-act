@@ -1,3 +1,11 @@
+## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
+
+**Latest code commit:** cfa7d75ece5c60392197ee381a9a1831d0e14e14 on main. The 72-constructor inventory and five section 9/10/13 joins are present. The latest hardening adds 13 negative Lean theorems covering wrong use-site, event and matter identities across those five links. Exact-head CI for this hardening commit is pending; do not describe it as passed until GitHub Actions reports success.
+
+**Prescribed-use status:** 72 distinct operative use-sites are represented in DVAActOnly/Definitions.lean. The five latest sites are s 9(4)(a), s 10(1)(a), s 10(3), s 13(1)(a) and s 13(1)(c), linked in DVAActOnly/Section9To13PrescribedLink.lean. Section 19(1)(a) and (d) are regulation-making subject descriptions, not downstream definition-consumer sites; s 19(1)(e) uses the verb “prescribe”. Their source disposition is recorded in source/dva-section1-prescribed-s19-nonconsumer-disposition-2026-12-31.md. The prescribed-use slice of U-107 is therefore closed, subject to exact-head CI for the latest regression hardening.
+
+**Still open:** the remaining section 1 definition-consumer audit beyond “prescribed”; the 93-rule semantic review; per-unit source-to-predicate/proof/test acceptance and reverse traceability across the 720-unit source register; semantic-vacuity and cross-section identity review; bounded interpretation and commencement issues; and independent South African legal review. A successful Lean build is not legal completeness.
+
 # Unresolved issues register
 
 **Last reviewed:** 31 December 2026  
@@ -1482,34 +1490,19 @@ The historical `applicationDate` correction and its prior CI result are retained
 **Disposition — RESOLVED (bounded s 8(1) consumer):** the section 1 context-sensitive protection-order definition is now consumed by the s 8(1) warrant route. Other occurrences of “protection order” require their own contextual analysis. The model does not prove real-world issuance, service, authenticity or legal effect.
 
 
-## U-107 — Section 1 “prescribed” definition-to-use closure — PARTIALLY RESOLVED
+## U-107 — Section 1 “prescribed” definition-to-use closure — RESOLVED
 
 **Severity:** Medium  
 **Category:** A5 definition-to-operative-use  
 **Current-Act anchors:** DVA s 1(1) definition of “prescribed”; ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10, 13 and 19.
 
-**Current model:** `DVAActOnly/Definitions.lean` defines a prescribed matter as one provided for by a regulation made under DVA s 19. The bounded `DVASection1PrescribedConsumerUse` inventory now contains 67 distinct use-sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6 and 8. Lean proves exact length, duplicate-freedom and completeness. Each generic evidence record is tagged with its canonical use-site and bound to event identity, matter identity and the s 1/s 19 condition. The 19 s 5B-specific sites map into the master inventory.
+**Accepted model:** the finite DVASection1PrescribedConsumerUse inventory contains 72 distinct operative use-sites. Lean proves exact length, duplicate-freedom and constructor completeness. Each consumer link requires the canonical use-site and binds prescribed evidence to the relevant event and matter identities, including the s 1 definition's s 19 regulation condition. The five s 9/10/13 sites are linked by DVAActOnly/Section9To13PrescribedLink.lean.
 
-**Closed sub-audits — 67/67:**
-- s 2: prescribed notice information and explanation manner (conditional on reasonable possibility).
-- s 2A: report form and submission manner (conditional on the reporting trigger).
-- s 2B: report form and submission manner (conditional on a report being made).
-- s 3: prescribed shelter/public-health list and notice information (conditional on the statutory gateway and reasonable possibility).
-- s 5B: all 19 form/manner use-sites, including conditional additional-evidence and outcome-notice requirements.
-- s 5: twelve use-sites covering interim-order form, respondent service, interim/no-order/post-service clerk notifications, show-cause notice, complainant service and police-station forwarding.
-- s 5A: subpoena issuance in prescribed manner, bound to the subpoena identity.
-- s 6: three final-order form routes, extended/new return-date notification form/manner, final-order service and police forwarding.
-- s 8: warrant authorisation form, further-warrant affidavit form, breach affidavit form and respondent written-notice form.
-- s 4: application form/manner, unrepresented-recipient clerk-information manner and other-prescribed-information capture.
-- s 4A: ten use-sites covering route-conditional application, issued notice, dual service, clerk notifications/forwarding, repository capture, execution and expiry report.
+**Section 19 disposition:** s 19(1)(a) and (d) describe subjects of the regulation-making power, not downstream operative uses of a prescribed form/manner/information requirement; s 19(1)(e) uses the verb “prescribe”. None is a further definition-consumer site. Source analysis: source/dva-section1-prescribed-s19-nonconsumer-disposition-2026-12-31.md.
 
-**Source-semantic correction:** s 5B(4)(b) requires the court's additional-evidence request to be in the prescribed manner and the provider's additional evidence to be by affidavit; it does not prescribe the form of that provider affidavit. Under s 5B(6)(c), the court's request is made in the prescribed manner by an affidavit in the prescribed form, while the provider's additional evidence is by affidavit. Section 3(3)(b)(iii) requires explanation of the notice but does not say “in the prescribed manner”; that phrase belongs to s 2(1)(c). The model preserves both distinctions.
+**Verification:** the 72-entry inventory at code head e9ff9ceadeb03582faf00a4cba6765665577e4f0 passed exact-head full CI [53029102698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53029102698). The additional 13 identity-boundary theorems committed at cfa7d75ece5c60392197ee381a9a1831d0e14e14 are awaiting exact-head CI.
 
-Exact-head full CI [53028706335](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028706335) passed at code head `84638419042d7693bd114178b37f8e67da83cde6` and full verification head `5c0fa0ed3e6eece01dbb3481331be1b52f13ab9b`. Details: `source/dva-section1-prescribed-s4a-consumer-closure-2026-12-31.md`, `source/dva-section1-prescribed-s5-consumer-closure-2026-12-31.md`, `source/dva-section1-prescribed-s5a-consumer-closure-2026-12-31.md`, `source/dva-section1-prescribed-s6-consumer-closure-2026-12-31.md`, `source/dva-section1-prescribed-s8-consumer-closure-2026-12-31.md` and the earlier ss 2, 2A, 2B, 3 and 5B closure records.
-
-**Remaining Act-wide work:** the current text scan finds 67 literal “prescribed” occurrences on 64 lines, 65 outside the s 1 definition sentence. The 67-site master inventory closes ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6 and 8. Occurrences in ss 9, 10, 13 and 19 must still be grouped into distinct statutory use-sites, source-verified and linked to actual DVA operational facts or expressly dispositioned as opaque/non-mechanisable. The 65 textual occurrences are not necessarily 65 distinct use-sites.
-
-**Disposition:** U-107 remains open because the cross-section A5 definition-consumer audit is incomplete. This does not close A5, U-001 or U-002. Delegated regulation contents, prescribed-form schemas and external service procedures remain outside the current DVA-only source boundary.
+**Disposition — RESOLVED:** the current “prescribed” definition-to-operative-use inventory is source-classified and every identified operative use-site has an identity-bound consumer link. This closes U-107 only. The broader A5 audit of other section 1 definitions, U-001 whole-Act semantics and U-002 bidirectional traceability remain open. Regulations, delegated instruments, prescribed-form schemas and external service procedures remain outside the DVA-only source boundary.
 
 ## U-028 follow-up — s 5B(11)(c) source-instrument provenance (25 December 2026)
 
