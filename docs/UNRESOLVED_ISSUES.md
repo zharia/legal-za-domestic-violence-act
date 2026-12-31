@@ -2305,7 +2305,7 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 **Verification:** exact-head full CI [52955273333](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52955273333) passed at code head `c9d06582f0ae6d0449ecff15b3cd24b5e3364c71`, including full Lean build and executable model inventory.
 
 
-## U-118 — Section 7(1)(f)/(h) target identity fields were unused — IN VERIFICATION
+## U-118 — Section 7(1)(f)/(h) target identity fields were unused — RESOLVED
 
 **Current-Act scope:** Act 116 of 1998, s 7(1)(f) and (h).
 
@@ -2313,6 +2313,6 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 
 **Correction:** paragraph (f) now requires `placeIdentity = orderPlaceIdentity`; paragraph (h) requires `otherActIdentity = orderSpecifiedActIdentity`. Core projections expose both equalities and negative regressions reject each mismatch. See `source/dva-section7-1-f-h-order-target-identity-2026-12-31.md`.
 
-**Verification:** code head `2448182d75ef2110d23f70f90389ee359e92c55f`; exact-head full CI pending. Keep open until full Lean build and executable model inventory pass.
+**Verification:** exact-head full CI [52974413882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52974413882) passed at code head `0cfe4ff6e866bdce50665ce4fdaac14a487427cf`, including full Lean build and executable model inventory.
 
-**Closure boundary:** this resolves only the identified unused-identity defect; AR-050 still requires full nested-unit semantic/source/reverse-traceability review.
+**Disposition — RESOLVED:** the unused target identities are now enforced by the active predicates and covered by exact-head CI. AR-050 still requires full nested-unit semantic/source/reverse-traceability review.
