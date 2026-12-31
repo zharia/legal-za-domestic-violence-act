@@ -50,7 +50,7 @@ example : DVASection5ApplicationConsiderationDutySatisfied
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       consideringCourtIdentity := 1
       courtConsideredAsSoonAsReasonablyPossible := True } := by
-  simp [DVASection5ApplicationConsiderationDutySatisfied]
+  simp [DVASection5ApplicationConsiderationDutySatisfied,DVASection1CourtQualifies]
 
 example : ¬ DVASection5ApplicationConsiderationDutySatisfied
     { applicationReceived := True
@@ -59,7 +59,7 @@ example : ¬ DVASection5ApplicationConsiderationDutySatisfied
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       consideringCourtIdentity := 1
       courtConsideredAsSoonAsReasonablyPossible := False } := by
-  simp [DVASection5ApplicationConsiderationDutySatisfied]
+  simp [DVASection5ApplicationConsiderationDutySatisfied,DVASection1CourtQualifies]
 
 structure DVASection5InterimProtectionOrderFacts where
   applicationSubmittedUnderSection4_1_b : Prop
@@ -125,7 +125,7 @@ theorem dva_s5_2_interim_order_duty_requires_harm_and_immediate_necessity
     (h : DVASection5InterimProtectionOrderDutyApplies f) :
     f.complainantSufferingOrMaySufferHarmAsResult ∧
     f.issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm :=
-  ⟨h.2.2.2.2.2.1,h.2.2.2.2.2.2⟩
+  ⟨h.2.2.2.2.2.1,h.2.2.2.2.2.2.1⟩
 
 theorem dva_s5_2_interim_order_requires_same_qualified_DVA_court
     (f : DVASection5InterimProtectionOrderFacts)
@@ -1285,7 +1285,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     s5s6ComplainantEvidence,s5s6ChildInCareComplainantEvidence,
     DVASection1RespondentComplainantDefinitionLinkQualifies,
@@ -1327,7 +1327,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     s5s6ComplainantEvidence,s5s6ChildInCareComplainantEvidence,
     DVASection1RespondentComplainantDefinitionLinkQualifies,
@@ -1455,7 +1455,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6EconomicOpenRouteRespondentDomesticViolenceLink,
     s5s6EconomicOpenRouteDomesticViolenceFacts,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -1516,7 +1516,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6PhysicalAbuseOpenRouteRespondentDomesticViolenceLink,
     s5s6PhysicalAbuseOpenRouteDomesticViolenceFacts,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -1585,7 +1585,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6RelatedPersonAbuseRespondentDomesticViolenceLink,
     s5s6RelatedPersonAbuseDomesticViolenceFacts,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -1663,7 +1663,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6ChildExposureRespondentDomesticViolenceLink,
     s5s6ChildExposureDomesticViolenceFacts,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -1733,7 +1733,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6DamageToPropertyRespondentDomesticViolenceLink,
     s5s6DamageToPropertyDomesticViolenceFacts,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -1796,7 +1796,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6EmotionalAbuseRespondentDomesticViolenceLink,
     s5s6EmotionalAbuseDomesticViolenceFacts,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -1856,7 +1856,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6ControllingRespondentDomesticViolenceLink,s5s6RespondentFacts,
     s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
     s5s6ControllingDomesticViolenceFacts,
@@ -1895,7 +1895,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
     s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
@@ -1932,7 +1932,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
     s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
@@ -1970,7 +1970,7 @@ example : ¬ DVASection5InterimProtectionOrderCompliant
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderCompliant,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
     s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
@@ -2462,7 +2462,7 @@ private def s5InterimOrderEffectFixture :
 example : DVASection5InterimProtectionOrderCompliant
     s5InterimOrderEffectFixture.orderFacts := by
   simp [DVASection5InterimProtectionOrderCompliant,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
     s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
@@ -2488,7 +2488,7 @@ example : ¬ DVASection5InterimProtectionOrderCompliant
   have hDuty : DVASection5InterimProtectionOrderDutyApplies
       { s5InterimOrderEffectFixture.orderFacts with
         interimProtectionOrderInPrescribedForm := False } := by
-    simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+    simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
       s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
       s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
       s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
@@ -2512,7 +2512,7 @@ example : ¬ DVASection5InterimProtectionOrderCompliant
 example : DVASection5InterimOrderEffectQualifies
     s5InterimOrderEffectFixture := by
   simp [DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
     s5s6DomesticViolenceFacts,
@@ -2542,7 +2542,7 @@ example : ¬ DVASection5InterimOrderEffectQualifies
     { s5InterimOrderEffectFixture with
       servedOrderIdentity := 501 } := by
   simp [DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
     s5s6DomesticViolenceFacts,
@@ -2572,7 +2572,7 @@ example : ¬ DVASection5InterimOrderEffectQualifies
     { s5InterimOrderEffectFixture with
       noticeOfExistenceAndContentServedOnRespondent := False } := by
   simp [DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
     s5s6DomesticViolenceFacts,
@@ -2603,7 +2603,7 @@ example : DVASection5InterimOrderEffectQualifies
       noticeOfExistenceAndContentServedOnRespondent := False
       orderEffective := False } := by
   simp [DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
     s5s6DomesticViolenceFacts,
@@ -2687,7 +2687,7 @@ example : DVASection5InterimOrderDurationQualifies
     s5InterimOrderDurationFixture := by
   simp [DVASection5InterimOrderDurationQualifies,
     DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderDurationFixture,s5InterimOrderEffectFixture,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
     s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
@@ -2716,7 +2716,7 @@ example : ¬ DVASection5InterimOrderDurationQualifies
       setAsideOrderIdentity := 501 } := by
   simp [DVASection5InterimOrderDurationQualifies,
     DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderDurationFixture,s5InterimOrderEffectFixture,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
     s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
@@ -2745,7 +2745,7 @@ example : ¬ DVASection5InterimOrderDurationQualifies
       setAsideByCompetentCourt := True } := by
   simp [DVASection5InterimOrderDurationQualifies,
     DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderDurationFixture,s5InterimOrderEffectFixture,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
     s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
@@ -2775,7 +2775,7 @@ example : DVASection5InterimOrderDurationQualifies
       orderInForce := False } := by
   simp [DVASection5InterimOrderDurationQualifies,
     DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderDurationFixture,s5InterimOrderEffectFixture,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
     s5s6DomesticRelationshipEvidence,s5s6DomesticViolenceFacts,
@@ -2874,7 +2874,7 @@ example : DVASection6Section5_3NoShowLifecycleCompliant
   simp [DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
     DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
@@ -2908,7 +2908,7 @@ example : ¬ DVASection6Section5_3NoShowLifecycleCompliant
   simp [DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
     DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
@@ -2942,7 +2942,7 @@ example : ¬ DVASection6Section5_3NoShowLifecycleCompliant
   simp [DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
     DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
@@ -3240,7 +3240,7 @@ example : DVASection6ExtendedDateDischargeLifecycleCompliant
     DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
     DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     DVASection6ExtendedDateDischargePermitted,
     s6ExtendedDateDischargeLifecycleFixture,
@@ -3277,7 +3277,7 @@ example : ¬ DVASection6ExtendedDateDischargeLifecycleCompliant
     DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
     DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     DVASection6ExtendedDateDischargePermitted,
     s6ExtendedDateDischargeLifecycleFixture,
@@ -3314,7 +3314,7 @@ example : ¬ DVASection6ExtendedDateDischargeLifecycleCompliant
     DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
     DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     DVASection6ExtendedDateDischargePermitted,
     s6ExtendedDateDischargeLifecycleFixture,
@@ -3413,7 +3413,7 @@ example : DVASection6Section5_3NoShowClerkLinked
     DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
     DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     DVASection1ClerkOfCourtQualifies,
     s6Section5_3NoShowClerkLinkFixture,
@@ -3450,7 +3450,7 @@ example : ¬ DVASection6Section5_3NoShowClerkLinked
     DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
     DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     DVASection1ClerkOfCourtQualifies,
     s6Section5_3NoShowClerkLinkFixture,
@@ -3677,7 +3677,7 @@ example : ¬ DVASection6Section5_3NoShowClerkLinked
     DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
     DVASection5InterimOrderEffectQualifies,
-    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     DVASection1ClerkOfCourtQualifies,
     s6Section5_3NoShowClerkLinkFixture,
@@ -3778,7 +3778,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6SexualAbuseRespondentDomesticViolenceLink,
     s5s6SexualAbuseDomesticViolenceFacts,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -3828,7 +3828,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
     s5s6DomesticViolenceFacts,
     s5s6SexualAbuseDomesticViolenceFacts,
@@ -3889,7 +3889,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6SpiritualAbuseRespondentDomesticViolenceLink,
     s5s6SpiritualAbuseDomesticViolenceFacts,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -3940,7 +3940,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
     s5s6DomesticViolenceFacts,
     s5s6SpiritualAbuseDomesticViolenceFacts,
@@ -4003,7 +4003,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6ElderAbuseRespondentDomesticViolenceLink,
     s5s6ElderAbuseDomesticViolenceFacts,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -4054,7 +4054,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
     s5s6DomesticViolenceFacts,
     s5s6ElderAbuseDomesticViolenceFacts,
@@ -4116,7 +4116,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6IntimidationRespondentDomesticViolenceLink,
     s5s6IntimidationDomesticViolenceFacts,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -4167,7 +4167,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
     s5s6DomesticViolenceFacts,
     s5s6IntimidationDomesticViolenceFacts,
@@ -4230,7 +4230,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6HarassmentRespondentDomesticViolenceLink,
     s5s6HarassmentDomesticViolenceFacts,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -4298,7 +4298,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6ResidualRespondentDomesticViolenceLink,
     s5s6ResidualDomesticViolenceFacts,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -4352,7 +4352,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
     s5s6DomesticViolenceFacts,
     s5s6ResidualDomesticViolenceFacts,
@@ -4417,7 +4417,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6UnauthorisedEntryRespondentDomesticViolenceLink,
     s5s6UnauthorisedEntryDomesticViolenceFacts,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -4471,7 +4471,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
     s5s6DomesticViolenceFacts,
     s5s6UnauthorisedEntryDomesticViolenceFacts,
@@ -4531,7 +4531,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6CoerciveActionRespondentDomesticViolenceLink,
     s5s6CoerciveActionDomesticViolenceFacts,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -4594,7 +4594,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
-  simp [DVASection5InterimProtectionOrderDutyApplies, DVASection1CourtQualifies,
+  simp [DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies, DVASection1CourtQualifies,
     s5s6ControllingSubservienceRespondentDomesticViolenceLink,
     s5s6ControllingSubservienceDomesticViolenceFacts,
     s5s6ControllingSubservienceFacts,
