@@ -1480,13 +1480,24 @@ theorem act_only_core_s7_6_child_contact_power_requires_same_child_and_best_inte
        | .refuseRespondentContact => f.contactConditionsReference = none
        | .orderRespondentContact =>
            f.contactConditionsReference.isSome →
-             f.contactConditionsSpecifiedByCourt) :=
-  ⟨(dva_s7_6_contact_power_requires_DVA_qualified_court f h).2,
-   (dva_s7_6_contact_power_requires_DVA_qualified_court f h).1,
-   (dva_s7_6_contact_power_requires_DVA_child_and_same_child f h).1,
-   (dva_s7_6_contact_power_requires_DVA_child_and_same_child f h).2,
-   dva_s7_6_contact_power_requires_court_best_interests_finding f h,
-   h.2.2.2.2.2.2⟩
+             f.contactConditionsSpecifiedByCourt) ∧
+      f.protectionOrderDefinitionFacts.orderIdentity = f.protectionOrderIdentity ∧
+      DVASection1ProtectionOrderQualifies f.protectionOrderDefinitionFacts ∧
+      ¬ f.protectionOrderDefinitionFacts.termUsedInSection6 ∧
+      f.respondentIdentity = f.protectionOrderRespondentIdentity := by
+  have hOrderLink :=
+    dva_s7_6_contact_power_binds_same_protection_order_and_respondent f h
+  exact
+    ⟨(dva_s7_6_contact_power_requires_DVA_qualified_court f h).2,
+     (dva_s7_6_contact_power_requires_DVA_qualified_court f h).1,
+     (dva_s7_6_contact_power_requires_DVA_child_and_same_child f h).1,
+     (dva_s7_6_contact_power_requires_DVA_child_and_same_child f h).2,
+     dva_s7_6_contact_power_requires_court_best_interests_finding f h,
+     h.2.2.2.2.2.2.1,
+     hOrderLink.1,
+     hOrderLink.2.1,
+     hOrderLink.2.2.1,
+     hOrderLink.2.2.2⟩
 
 
 theorem act_only_core_s5_1a_has_two_child_investigation_routes :
