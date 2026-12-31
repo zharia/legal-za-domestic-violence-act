@@ -270,3 +270,8 @@ Current statutory units: Act 116 of 1998, s 7(1)(d) and s 7(1)(g). The active pr
 ## Current-Act traceability — s 7(2)(b) police-station recommendation
 
 Current statutory unit: Act 116 of 1998, s 7(2)(b). `DVASection7_2PoliceStationRecommendationCompliant` in `DVAActOnly/Section7AdditionalConditions.lean` now binds the relevant station identity to the recommended station, requires the complainant be recommended to approach that station, and preserves the investigation-with-a-view-to-criminal-prosecution purpose. A core theorem exposes the station and approach requirements. Negative regressions reject station mismatch and omission of the approach recommendation. Source: `source/dva-section7-2-b-police-station-recommendation-2026-12-31.md`. Exact-head full CI [52977027017](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977027017) passed at `ef296e14e1fcfd072b3584437765e0301c7c85bf`; U-120 resolved.
+
+
+## Current-Act traceability — s 7(2)(a)(ii) accompaniment destination
+
+Current statutory unit: Act 116 of 1998, s 7(2)(a)(ii). `DVASection7_2PeaceOfficerAccompanimentTermCompliant` in `DVAActOnly/Section7AdditionalConditions.lean` now requires `accompanimentDestinationIdentity = specifiedPlaceIdentity`, in addition to the DVA-qualified peace-officer identity, complainant identity, accompaniment and personal-property collection assistance. The core theorem exposes the destination equality; a negative regression rejects a mismatched destination. Source: `source/dva-section7-2-a-ii-accompaniment-destination-2026-12-31.md`. Exact-head full CI [52977533378](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977533378) passed at `a4b48c88dc4e0cff021383d32664625bd3e2eb83`; U-121 resolved.
