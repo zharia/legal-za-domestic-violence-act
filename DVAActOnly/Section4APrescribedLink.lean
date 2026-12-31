@@ -325,6 +325,8 @@ structure DVASection4AExecutionPrescribedLinkFacts where
 def DVASection4AExecutionPrescribedLinked
     (f : DVASection4AExecutionPrescribedLinkFacts) : Prop :=
   DVASection4A10ExecutionCompliant f.executionFacts ∧
+  f.executionFacts.executionEventIdentity =
+    f.executionFacts.executedAction.actionIdentity ∧
   (f.executionFacts.executionOccurs →
     DVASection1PrescribedUseEvidenceQualifies
       f.mannerEvidence .section4AExecutionManner
@@ -336,7 +338,7 @@ theorem dva_s4a_10_execution_requires_section1_prescribed_manner
     (h : DVASection4AExecutionPrescribedLinked f)
     (hExecuted : f.executionFacts.executionOccurs) :
     DVASection1PrescribedQualifies f.mannerEvidence.prescribedMatter := by
-  exact (h.2 hExecuted).2.2.2.2
+  exact (h.2.2 hExecuted).2.2.2.2
 
 theorem dva_s4a_10_execution_rejects_wrong_event
     (f : DVASection4AExecutionPrescribedLinkFacts)
@@ -345,14 +347,18 @@ theorem dva_s4a_10_execution_rejects_wrong_event
       f.executionFacts.executionEventIdentity) :
     ¬ DVASection4AExecutionPrescribedLinked f := by
   intro h
-  exact hWrong (h.2 hExecuted).2.1
+  exact hWrong (h.2.2 hExecuted).2.1
 
 theorem dva_s4a_10_no_execution_does_not_require_prescribed_manner_evidence
     (f : DVASection4AExecutionPrescribedLinkFacts)
     (hBase : DVASection4A10ExecutionCompliant f.executionFacts)
+    (hIdentity :
+      f.executionFacts.executionEventIdentity =
+        f.executionFacts.executedAction.actionIdentity)
     (hNoExecution : ¬ f.executionFacts.executionOccurs) :
     DVASection4AExecutionPrescribedLinked f := by
-  exact ⟨hBase, fun hExecuted => False.elim (hNoExecution hExecuted)⟩
+  exact ⟨hBase, hIdentity,
+    fun hExecuted => False.elim (hNoExecution hExecuted)⟩
 
 /-! ## s 4A(11) — prescribed expiry-report information and filing manner -/
 
