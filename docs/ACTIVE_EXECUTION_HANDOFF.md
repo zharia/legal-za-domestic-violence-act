@@ -2844,3 +2844,15 @@ s 6 final-order compliance now requires the prescribed form. The s 6(1A) absent-
 ## Continuation — 29 December 2026: s 7(1) prohibition context respondent link ACCEPTED
 
 The shared s 7(1) context now binds direct complainant evidence to the respondent named in the protection-order context. A negative mismatch regression and child-in-care preservation regression are included. The s 7 residence-definition consumer regressions and Act-only core expose the strengthened context. Exact-head full CI [52610063947](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52610063947) passed at f2affc46900c2067354cc24828952aa4ed65068d. Details: source/dva-section7-prohibition-context-respondent-identity-link-2026-12-29.md. Continue the ordered Stage 1 review; s 7 route-by-route source/version/semantic review remains open. No branches or PRs.
+
+
+## 31 December 2026 — s 5B prescribed-use closure and remaining work order
+
+**Accepted:** all 19 s 5B prescribed-use constructors have operational joins. Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at `1d67fd793cf7b6fc9372309270701ec3ba77e43c`. The s 5B sub-audit is closed; A5 remains open for the other section occurrences. Full mapping: `source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md`.
+
+**Next batches, in dependency order:**
+1. **A5 cross-section consumer closure:** group the 65 literal “prescribed” occurrences outside the s 1 definition sentence into distinct use-sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19; source-verify each; bind it to operational facts or record an explicit opaque/non-mechanisable disposition. The 65 occurrences are not presumed to be 65 distinct use-sites.
+2. **93-rule semantic acceptance:** the 93/93 active-module routing audit is complete, but routing is not semantic review. Compare every ActRule row against source elements, conditions, actors, exceptions, timing and remedies; add positive, negative and boundary proof/test evidence.
+3. **720-unit Lean traceability closure:** the 720/720 source-path/canonical-ID mappings are accepted. The remaining task is per-unit semantic/proof/test acceptance and reverse traceability from operative Lean predicates back to source, not redoing the accepted path mapping.
+4. **Bounded interpretation and commencement:** resolve or explicitly disposition each remaining interval/commencement question using permitted Act/amending-Act sources. Preserve proclamation-dependent effective intervals and s 6A commencement as unresolved where the project source boundary does not establish a date; do not infer dates from excluded proclamations or external implementation material.
+5. **Final assurance:** complete source/version reconciliation, cross-scenario regressions, proof-hole and CI review, and independent South African legal review. No whole-Act completion claim before these gates close.
