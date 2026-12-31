@@ -216,3 +216,9 @@ Source: `source/dva-section7-2-a-ii-accompaniment-destination-2026-12-31.md`. U-
 - [x] Exact-head full CI [52997096618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997096618) passed at `417ad33e273aca4a220610984aa3198ea2624116`, including executable model inventory.
 
 Source: `source/dva-section1-third-party-actor-six-route-outsider-evidence-2026-12-31.md`. This is a bounded s 1(1) increment; the full A5 definition-consumer audit and whole-Act closure remain open.
+
+
+## 31 December 2026 — Stage 1 B2 routing correction: s 18(2) (AR-083)
+
+The B2 crosswalk had incorrectly assigned the s 18(1) authorisation predicates to AR-083. The row now correctly maps s 18(2) to `DVAActOnly/MinisterConsumers.lean`: `DVASection18MinisterConsultationQualifies`, `DVASection18DPPConsultationCoverageComplete` and `DVASection18CompleteConsultationQualifies`. The corrected model captures the DVA-defined Minister, opaque NDPP qualification, same-Minister consultation, consultation with every member of the complete externally evidenced DPP set, policy determination and issue of policy directives, without inventing external office qualifications or a fixed DPP count. The s 18(1) authorisation predicates remain under AR-082. Correction record: `source/b2-ar-083-section18-2-crosswalk-correction-2026-12-31.md`.
+**Disposition:** B2 routing correction accepted; full s 18(2) nested-unit semantic/source/proof/test and reverse-traceability acceptance remains open. U-096 continues to concern only the s 18(1) trailing authorisation proviso.
