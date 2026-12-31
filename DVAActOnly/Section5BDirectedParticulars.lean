@@ -356,6 +356,21 @@ example : DVASection5BDirectedParticularsQualify s5bParticularsFixture := by
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies]
 
+theorem dva_s5b_particulars_fixture_gateway_qualifies :
+    DVASection5BDirectionGatewayQualifies
+      dvaSection5BParticularsTestFixture.directionGateway := by
+  simp [DVASection5BDirectionGatewayQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
+    s5bComplainantEvidence,s5bProviderFixture,s5bCommunicationFixture,
+    dvaSection5BParticularsTestFixture,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
+
 example : ¬ DVASection5BDirectionGatewayQualifies
     { s5bParticularsFixture.directionGateway with
       section4ProtectionOrderApplicationMade := False } := by
