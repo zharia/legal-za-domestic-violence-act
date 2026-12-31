@@ -189,6 +189,8 @@ structure DVASection3AssistanceFacts where
   prescribedListIncludesNamesAndContactParticulars : Prop
   prescribedListIncludesAccessibleShelters : Prop
   prescribedListIncludesPublicHealthEstablishments : Prop
+  /-- Identity of the prescribed shelter/public-health list provided. -/
+  prescribedListIdentity : Nat := 0
   reasonablyPossibleToHandNotice : Prop
   noticeHanded : Prop
   complainantChosenOfficialLanguage : Nat
