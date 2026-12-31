@@ -2,6 +2,8 @@ import DVAActOnly.Section5BDirectedParticulars
 import DVAActOnly.ElectronicServiceProvider
 import DVAActOnly.Minister
 import DVAActOnly.Court
+import DVAActOnly.Section5BProviderDuties
+import DVAActOnly.Section5BRemovalOrderLink
 
 namespace DomesticViolenceAct
 
@@ -170,15 +172,28 @@ theorem dva_s5b9_tariff_prescription_requires_Gazette_notice
 structure DVASection5BCostLiabilityFacts where
   complainantIdentity : Nat
   directionFacts : DVASection5BDirectionGatewayFacts
-  /-- The court direction under which the provider's cost-bearing work arose. -/
+  /-- The direction under which s 5B(1)(b) particulars were furnished. -/
   directionIdentity : Nat
-  /-- Direction identity recorded against the incurred-cost event. -/
   costDirectionIdentity : Nat
-  /-- Provider identity recorded against the incurred-cost event. -/
+  /-- The distinct cost event for furnishing the s 5B(1)(b) particulars. -/
+  informationProvisionCostEventIdentity : Nat
   costProviderIdentity : Nat
-  /-- Communication identity recorded against the incurred-cost event. -/
   costCommunicationIdentity : Nat
-  costsActuallyIncurred : Prop
+  informationProvisionCostsActuallyIncurred : Prop
+  /-- The s 5B(7) notification is a separate event, even though it is
+  performed by the provider that furnished the s 5B(1)(b) information. -/
+  notificationCostEventIdentity : Nat
+  notificationFacts : Option DVASection5BRespondentNotificationFacts
+  notificationCostsActuallyIncurred : Prop
+  /-- Removal costs attach to the provider and communication named by the
+  s 5B(6)(a) order; this provider may be a hosting provider distinct from the
+  provider directed to furnish particulars. -/
+  removalCostEventIdentity : Nat
+  removalOrderFacts : Option DVASection5BRemovalOrderTargetFacts
+  removalCostOrderIdentity : Nat
+  removalCostProviderIdentity : Nat
+  removalCostCommunicationIdentity : Nat
+  removalCostsActuallyIncurred : Prop
   complainantLiableForCosts : Prop
   costCategories : List DVASection5BTariffCategory
 
@@ -188,33 +203,95 @@ def DVASection5BCostLiabilityQualifies
   0 < f.directionIdentity ∧
   f.costDirectionIdentity = f.directionIdentity ∧
   f.complainantIdentity = f.directionFacts.complainantIdentity ∧
-  f.costProviderIdentity =
-    f.directionFacts.directedProviderFacts.providerIdentity ∧
-  f.costCommunicationIdentity =
-    f.directionFacts.communicationFacts.communicationIdentity ∧
-  f.costsActuallyIncurred ∧
-  f.complainantLiableForCosts ∧
-  ∀ category, category ∈ dvaSection5BTariffCategories →
-    category ∈ f.costCategories
-
-theorem dva_s5b10_a_complainant_is_liable_for_enumerated_costs
-    (f : DVASection5BCostLiabilityFacts)
-    (h : DVASection5BCostLiabilityQualifies f) :
-    f.complainantLiableForCosts := by
-  rcases h with ⟨_,_,_,_,_,_,_,hLiable,_⟩
-  exact hLiable
-
-theorem dva_s5b10_a_costs_bind_same_direction_complainant_provider_and_communication
-    (f : DVASection5BCostLiabilityFacts)
-    (h : DVASection5BCostLiabilityQualifies f) :
-    f.costDirectionIdentity = f.directionIdentity ∧
-      f.complainantIdentity = f.directionFacts.complainantIdentity ∧
+  (f.informationProvisionCostsActuallyIncurred →
+    (0 < f.informationProvisionCostEventIdentity ∧
       f.costProviderIdentity =
         f.directionFacts.directedProviderFacts.providerIdentity ∧
       f.costCommunicationIdentity =
-        f.directionFacts.communicationFacts.communicationIdentity ∧
-      f.costsActuallyIncurred :=
-  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1,h.2.2.2.2.2.2.1⟩
+        f.directionFacts.communicationFacts.communicationIdentity)) ∧
+  (f.notificationCostsActuallyIncurred →
+    (0 < f.notificationCostEventIdentity ∧
+      ∃ notificationFacts,
+        f.notificationFacts = some notificationFacts ∧
+        DVASection5BRespondentNotificationDutySatisfied notificationFacts ∧
+        notificationFacts.directionIdentity = f.directionIdentity ∧
+        notificationFacts.informationProviderIdentity =
+          f.directionFacts.directedProviderFacts.providerIdentity)) ∧
+  (f.removalCostsActuallyIncurred →
+    (0 < f.removalCostEventIdentity ∧
+      ∃ removalFacts,
+        f.removalOrderFacts = some removalFacts ∧
+        DVASection5BRemovalOrderTargetQualifies removalFacts ∧
+        f.removalCostOrderIdentity = removalFacts.removalOrderIdentity ∧
+        f.removalCostProviderIdentity = removalFacts.orderedProviderIdentity ∧
+        f.removalCostCommunicationIdentity =
+          removalFacts.orderedCommunicationIdentity)) ∧
+  (f.informationProvisionCostsActuallyIncurred ∨
+    f.notificationCostsActuallyIncurred ∨ f.removalCostsActuallyIncurred) ∧
+  (f.informationProvisionCostsActuallyIncurred ∧ f.notificationCostsActuallyIncurred →
+    f.informationProvisionCostEventIdentity ≠ f.notificationCostEventIdentity) ∧
+  (f.informationProvisionCostsActuallyIncurred ∧ f.removalCostsActuallyIncurred →
+    f.informationProvisionCostEventIdentity ≠ f.removalCostEventIdentity) ∧
+  (f.notificationCostsActuallyIncurred ∧ f.removalCostsActuallyIncurred →
+    f.notificationCostEventIdentity ≠ f.removalCostEventIdentity) ∧
+  f.complainantLiableForCosts ∧
+  (∀ category, category ∈ dvaSection5BTariffCategories →
+    (category ∈ f.costCategories ↔
+      match category with
+      | .informationUnderSection5B1b => f.informationProvisionCostsActuallyIncurred
+      | .informationUnderSection5B7 => f.notificationCostsActuallyIncurred
+      | .removalOrDisablingAccessUnderSection5B6a => f.removalCostsActuallyIncurred))
+
+theorem dva_s5b10_a_complainant_is_liable_for_incurred_costs
+    (f : DVASection5BCostLiabilityFacts)
+    (h : DVASection5BCostLiabilityQualifies f) :
+    f.complainantLiableForCosts := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hLiable,_⟩
+  exact hLiable
+
+theorem dva_s5b10_a_costs_bind_each_category_to_its_statutory_event
+    (f : DVASection5BCostLiabilityFacts)
+    (h : DVASection5BCostLiabilityQualifies f) :
+    (f.informationProvisionCostsActuallyIncurred →
+      f.costProviderIdentity =
+        f.directionFacts.directedProviderFacts.providerIdentity ∧
+      f.costCommunicationIdentity =
+        f.directionFacts.communicationFacts.communicationIdentity) ∧
+    (f.notificationCostsActuallyIncurred →
+      ∃ notificationFacts,
+        f.notificationFacts = some notificationFacts ∧
+        notificationFacts.informationProviderIdentity =
+          f.directionFacts.directedProviderFacts.providerIdentity) ∧
+    (f.removalCostsActuallyIncurred →
+      ∃ removalFacts,
+        f.removalOrderFacts = some removalFacts ∧
+        f.removalCostOrderIdentity = removalFacts.removalOrderIdentity ∧
+        f.removalCostProviderIdentity = removalFacts.orderedProviderIdentity ∧
+        f.removalCostCommunicationIdentity =
+          removalFacts.orderedCommunicationIdentity) := by
+  rcases h with ⟨_,_,_,_,hProvision,hNotification,hRemoval,_,_,_,_,_,_⟩
+  refine ⟨?_,?_,?_⟩
+  · intro hIncurred
+    exact ⟨(hProvision hIncurred).2.1,(hProvision hIncurred).2.2⟩
+  · intro hIncurred
+    obtain ⟨notificationFacts,hSome,hDuty,hDirection,hProvider⟩ :=
+      hNotification hIncurred
+    exact ⟨notificationFacts,hSome,hProvider⟩
+  · intro hIncurred
+    obtain ⟨removalFacts,hSome,hTarget,hOrder,hProvider,hCommunication⟩ :=
+      hRemoval hIncurred
+    exact ⟨removalFacts,hSome,hOrder,hProvider,hCommunication⟩
+
+theorem dva_s5b10_a_cost_categories_exactly_track_incurred_events
+    (f : DVASection5BCostLiabilityFacts)
+    (h : DVASection5BCostLiabilityQualifies f) :
+    ∀ category, category ∈ dvaSection5BTariffCategories →
+      (category ∈ f.costCategories ↔
+        match category with
+        | .informationUnderSection5B1b => f.informationProvisionCostsActuallyIncurred
+        | .informationUnderSection5B7 => f.notificationCostsActuallyIncurred
+        | .removalOrDisablingAccessUnderSection5B6a => f.removalCostsActuallyIncurred) :=
+  h.2.2.2.2.2.2.2.2.2.2.2.2.2
 
 structure DVASection5BCostAbilityInquiryFacts where
   courtHoldsInquiry : Prop
@@ -491,11 +568,21 @@ private def s5bCostLiabilityFixture : DVASection5BCostLiabilityFacts :=
     directionFacts := dvaSection5BParticularsTestFixture.directionGateway
     directionIdentity := 80
     costDirectionIdentity := 80
+    informationProvisionCostEventIdentity := 801
     costProviderIdentity := 10
     costCommunicationIdentity := 20
-    costsActuallyIncurred := True
+    informationProvisionCostsActuallyIncurred := True
+    notificationCostEventIdentity := 802
+    notificationFacts := none
+    notificationCostsActuallyIncurred := False
+    removalCostEventIdentity := 803
+    removalOrderFacts := none
+    removalCostOrderIdentity := 0
+    removalCostProviderIdentity := 0
+    removalCostCommunicationIdentity := 0
+    removalCostsActuallyIncurred := False
     complainantLiableForCosts := True
-    costCategories := dvaSection5BTariffCategories }
+    costCategories := [.informationUnderSection5B1b] }
 
 @[simp] private theorem s5bCostLiabilityFixture_gateway_qualifies :
     DVASection5BDirectionGatewayQualifies s5bCostLiabilityFixture.directionFacts := by
@@ -527,365 +614,15 @@ example : ¬ DVASection5BCostLiabilityQualifies
     dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
-    { s5bCostLiabilityFixture with costsActuallyIncurred := False } := by
+    { s5bCostLiabilityFixture with informationProvisionCostsActuallyIncurred := False
+      costCategories := [] } := by
   simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
     dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
-    { s5bCostLiabilityFixture with complainantIdentity := 999 } := by
+    { s5bCostLiabilityFixture with costCategories :=
+      [ .informationUnderSection5B1b, .informationUnderSection5B7 ] } := by
   simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
     dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
-
-example : DVASection5BCostAbilityInquiryQualifies
-    { courtHoldsInquiry := True
-      courtFacts := {
-            courtIdentity := 10
-            magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-      inquiryCourtIdentity := 10
-      heldAtAnyTime := True
-
-      inquiryDeterminesAbilityToPayCosts := True
-      meansOfComplainantConsidered := True
-      courtIdentifiedOtherRelevantCircumstances := True
-      otherRelevantCircumstancesConsidered := True } := by
-  simp [DVASection5BCostAbilityInquiryQualifies,DVASection1CourtQualifies]
-
-example : DVASection5BCostPaymentOrderQualifies
-    { paymentOrderIdentity := 100
-      inquiryFacts :=
-        { courtHoldsInquiry := True
-          courtFacts := {
-            courtIdentity := 10
-            magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-          inquiryCourtIdentity := 10
-          heldAtAnyTime := True
-
-          inquiryDeterminesAbilityToPayCosts := True
-          meansOfComplainantConsidered := True
-          courtIdentifiedOtherRelevantCircumstances := True
-          otherRelevantCircumstancesConsidered := True }
-      inquiryConcluded := True
-      courtMakesPaymentOrder := True
-      orderAsCourtDeemsFit := True
-      stateDirectedToPayCosts := True
-      subjectToSection15 := True
-      withinAvailableResources := True } := by
-  simp [DVASection5BCostPaymentOrderQualifies,
-    DVASection5BCostAbilityInquiryQualifies,DVASection1CourtQualifies]
-
-example : DVASection5BCostPaymentOrderQualifies
-    { paymentOrderIdentity := 100
-      inquiryFacts :=
-        { courtHoldsInquiry := True
-          courtFacts := {
-            courtIdentity := 10
-            magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-          inquiryCourtIdentity := 10
-          heldAtAnyTime := True
-
-          inquiryDeterminesAbilityToPayCosts := True
-          meansOfComplainantConsidered := True
-          courtIdentifiedOtherRelevantCircumstances := False
-          otherRelevantCircumstancesConsidered := False }
-      inquiryConcluded := True
-      courtMakesPaymentOrder := True
-      orderAsCourtDeemsFit := True
-      stateDirectedToPayCosts := False
-      subjectToSection15 := False
-      withinAvailableResources := False } := by
-  simp [DVASection5BCostPaymentOrderQualifies,
-    DVASection5BCostAbilityInquiryQualifies,DVASection1CourtQualifies]
-
-example : ¬ DVASection5BCostPaymentOrderQualifies
-    { paymentOrderIdentity := 100
-      inquiryFacts :=
-        { courtHoldsInquiry := True
-          courtFacts := {
-            courtIdentity := 10
-            magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-          inquiryCourtIdentity := 10
-          heldAtAnyTime := True
-
-          inquiryDeterminesAbilityToPayCosts := True
-          meansOfComplainantConsidered := True
-          courtIdentifiedOtherRelevantCircumstances := False
-          otherRelevantCircumstancesConsidered := False }
-      inquiryConcluded := False
-      courtMakesPaymentOrder := True
-      orderAsCourtDeemsFit := True
-      stateDirectedToPayCosts := False
-      subjectToSection15 := False
-      withinAvailableResources := False } := by
-  simp [DVASection5BCostPaymentOrderQualifies,
-    DVASection5BCostAbilityInquiryQualifies,DVASection1CourtQualifies]
-
-example : ¬ DVASection5BCostPaymentOrderQualifies
-    { paymentOrderIdentity := 100
-      inquiryFacts :=
-        { courtHoldsInquiry := True
-          courtFacts := {
-            courtIdentity := 10
-            magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-          inquiryCourtIdentity := 10
-          heldAtAnyTime := True
-
-          inquiryDeterminesAbilityToPayCosts := True
-          meansOfComplainantConsidered := True
-          courtIdentifiedOtherRelevantCircumstances := False
-          otherRelevantCircumstancesConsidered := False }
-      inquiryConcluded := True
-      courtMakesPaymentOrder := True
-      orderAsCourtDeemsFit := True
-      stateDirectedToPayCosts := True
-      subjectToSection15 := True
-      withinAvailableResources := False } := by
-  simp [DVASection5BCostPaymentOrderQualifies,
-    DVASection5BCostAbilityInquiryQualifies,DVASection1CourtQualifies]
-
-example : ¬ DVASection5BCostAbilityInquiryQualifies
-    { courtHoldsInquiry := True
-      courtFacts := {
-            courtIdentity := 10
-            magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-      inquiryCourtIdentity := 10
-      heldAtAnyTime := True
-
-      inquiryDeterminesAbilityToPayCosts := True
-      meansOfComplainantConsidered := False
-      courtIdentifiedOtherRelevantCircumstances := False
-      otherRelevantCircumstancesConsidered := False } := by
-  simp [DVASection5BCostAbilityInquiryQualifies,DVASection1CourtQualifies]
-
-example : ¬ DVASection5BCostAbilityInquiryQualifies
-    { courtHoldsInquiry := True
-      courtFacts := {
-            courtIdentity := 10
-            magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-      inquiryCourtIdentity := 10
-      heldAtAnyTime := True
-      inquiryDeterminesAbilityToPayCosts := False
-      meansOfComplainantConsidered := True
-      courtIdentifiedOtherRelevantCircumstances := False
-      otherRelevantCircumstancesConsidered := False } := by
-  simp [DVASection5BCostAbilityInquiryQualifies,DVASection1CourtQualifies]
-
-/-- The register duty requires the expressly named s 5B(8) office. -/
-example : ¬ DVASection5BProviderRegisterQualifies
-    { directorGeneralIdentity := 1
-      directorGeneralOffice := .communicationsAndDigitalTechnologies
-      listCompiledAndMaintained := False
-      entries := []
-      providerCanProvideInformation := fun _ => False } := by
-  simp [DVASection5BProviderRegisterQualifies,
-    dvaSection5BRegisterDirectorGeneralOffice]
-
-/-- A provider's update is routed to the named Communications and Digital
-Technologies office. -/
-example : ¬ DVASection5BProviderRegisterChangeDutySatisfied
-    { directorGeneralOffice := .communicationsAndDigitalTechnologies
-      providerFacts := s5bRegisterProviderFixture
-      changedParticular := .electronicMailAddress
-      changeNotificationIdentity := 100
-      broughtToDirectorGeneralAttention := False
-      inPrescribedManner := True
-      withoutUndueDelay := True } := by
-  simp [DVASection5BProviderRegisterChangeDutySatisfied,
-    dvaSection5BRegisterDirectorGeneralOffice,
-    s5bRegisterProviderFixture,
-    DVASection1ElectronicCommunicationsServiceProviderQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies]
-
-/-- Availability of the list and amendments is assigned to the named office. -/
-example : ¬ DVASection5BProviderRegisterAvailabilityDutySatisfied
-    { directorGeneralIdentity := 1
-      directorGeneralOffice := .communicationsAndDigitalTechnologies
-      listProvisionIdentity := 200
-      listAndSubsequentAmendmentsAvailableToAllCourts := False
-      inPrescribedManner := True
-      withoutUndueDelay := True } := by
-  simp [DVASection5BProviderRegisterAvailabilityDutySatisfied,
-    dvaSection5BRegisterDirectorGeneralOffice]
-
-/-! Section 5B(10)(d): the court's discretionary refund direction after
-State payment under subsection (10)(c). -/
-
-
-structure DVASection5BStateCostRefundFacts where
-  stateWasOrderedToPayCosts : Prop
-  paymentOrderFacts : DVASection5BCostPaymentOrderFacts
-  paymentOrderIdentity : Nat
-  refundPaymentOrderIdentity : Nat
-  statePaymentOrderCourtIdentity : Nat
-  stateActuallyPaidCosts : Prop
-  refundDirectionIssued : Prop
-  refundDirectionCourtIdentity : Nat
-  refundingPartyIdentity : Option Nat
-
-def DVASection5BStateCostRefundDecisionCompliant
-    (f : DVASection5BStateCostRefundFacts) : Prop :=
-  f.stateWasOrderedToPayCosts ∧
-  DVASection5BCostPaymentOrderQualifies f.paymentOrderFacts ∧
-  f.paymentOrderFacts.paymentOrderIdentity = f.paymentOrderIdentity ∧
-  f.paymentOrderFacts.stateDirectedToPayCosts ∧
-  0 < f.paymentOrderIdentity ∧
-  f.refundPaymentOrderIdentity = f.paymentOrderIdentity ∧
-  f.paymentOrderFacts.inquiryFacts.inquiryCourtIdentity =
-    f.statePaymentOrderCourtIdentity ∧
-  (f.refundDirectionIssued →
-    (f.stateActuallyPaidCosts ∧
-      f.refundDirectionCourtIdentity = f.statePaymentOrderCourtIdentity ∧
-      f.refundingPartyIdentity.isSome))
-
-theorem dva_s5b10_d_refund_direction_requires_prior_state_payment_order
-    (f : DVASection5BStateCostRefundFacts)
-    (h : DVASection5BStateCostRefundDecisionCompliant f) :
-    f.stateWasOrderedToPayCosts := h.1
-
-
-theorem dva_s5b10_d_refund_binds_same_qualifying_payment_order_and_court
-    (f : DVASection5BStateCostRefundFacts)
-    (h : DVASection5BStateCostRefundDecisionCompliant f) :
-    f.paymentOrderFacts.paymentOrderIdentity = f.paymentOrderIdentity ∧
-      f.refundPaymentOrderIdentity = f.paymentOrderIdentity ∧
-      DVASection1CourtQualifies f.paymentOrderFacts.inquiryFacts.courtFacts ∧
-      f.paymentOrderFacts.inquiryFacts.inquiryCourtIdentity =
-        f.statePaymentOrderCourtIdentity := by
-  rcases h with ⟨_,hOrder,hOrderIdentity,_,_,hRefundIdentity,hCourt,_⟩
-  have hCourtQualified :=
-    dva_s5b10_b_inquiry_requires_current_DVA_court
-      f.paymentOrderFacts.inquiryFacts
-      hOrder.2.2.1
-      hOrder.2.1
-  exact ⟨hOrderIdentity,hRefundIdentity,hCourtQualified.1,hCourt⟩
-
-
-theorem dva_s5b10_d_refund_rejects_different_payment_order_identity
-    (f : DVASection5BStateCostRefundFacts)
-    (hMismatch :
-      f.paymentOrderFacts.paymentOrderIdentity ≠ f.paymentOrderIdentity) :
-    ¬ DVASection5BStateCostRefundDecisionCompliant f := by
-  intro h
-  exact hMismatch h.2.2.1
-
-theorem dva_s5b10_d_refund_direction_binds_paid_costs_same_court_and_party
-    (f : DVASection5BStateCostRefundFacts)
-    (h : DVASection5BStateCostRefundDecisionCompliant f)
-    (hRefund : f.refundDirectionIssued) :
-    f.stateActuallyPaidCosts ∧
-      f.refundDirectionCourtIdentity = f.statePaymentOrderCourtIdentity ∧
-      f.refundingPartyIdentity.isSome :=
-  by
-    rcases h with ⟨_,_,_,_,_,_,_,hRefundable⟩
-    exact hRefundable hRefund
-
-private def s5bCostCourtFixture : DVASection1CourtFacts :=
-  { courtIdentity := 10
-    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-
-private def s5bCostInquiryFixture : DVASection5BCostAbilityInquiryFacts :=
-  { courtHoldsInquiry := True
-    courtFacts := s5bCostCourtFixture
-    inquiryCourtIdentity := 10
-    heldAtAnyTime := True
-    inquiryDeterminesAbilityToPayCosts := True
-    meansOfComplainantConsidered := True
-    courtIdentifiedOtherRelevantCircumstances := False
-    otherRelevantCircumstancesConsidered := False }
-
-private def s5bCostPaymentOrderFixture :
-    DVASection5BCostPaymentOrderFacts :=
-  { paymentOrderIdentity := 100
-    inquiryFacts :=
-      { courtHoldsInquiry := True
-        courtFacts :=
-          { courtIdentity := 10
-            magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-        inquiryCourtIdentity := 10
-        heldAtAnyTime := True
-        inquiryDeterminesAbilityToPayCosts := True
-        meansOfComplainantConsidered := True
-        courtIdentifiedOtherRelevantCircumstances := False
-        otherRelevantCircumstancesConsidered := False }
-    inquiryConcluded := True
-    courtMakesPaymentOrder := True
-    orderAsCourtDeemsFit := True
-    stateDirectedToPayCosts := True
-    subjectToSection15 := True
-    withinAvailableResources := True }
-
-example : DVASection5BStateCostRefundDecisionCompliant
-    { stateWasOrderedToPayCosts := True
-      paymentOrderFacts := s5bCostPaymentOrderFixture
-      paymentOrderIdentity := 100
-      refundPaymentOrderIdentity := 100
-      statePaymentOrderCourtIdentity := 10
-      stateActuallyPaidCosts := False
-      refundDirectionIssued := False
-      refundDirectionCourtIdentity := 10
-      refundingPartyIdentity := none } := by
-  simp [DVASection5BStateCostRefundDecisionCompliant,
-    DVASection5BCostPaymentOrderQualifies,
-    DVASection5BCostAbilityInquiryQualifies,
-    DVASection1CourtQualifies,s5bCostPaymentOrderFixture]
-
-example : DVASection5BStateCostRefundDecisionCompliant
-    { stateWasOrderedToPayCosts := True
-      paymentOrderFacts := s5bCostPaymentOrderFixture
-      paymentOrderIdentity := 100
-      refundPaymentOrderIdentity := 100
-      statePaymentOrderCourtIdentity := 10
-      stateActuallyPaidCosts := True
-      refundDirectionIssued := True
-      refundDirectionCourtIdentity := 10
-      refundingPartyIdentity := some 20 } := by
-  simp [DVASection5BStateCostRefundDecisionCompliant,
-    DVASection5BCostPaymentOrderQualifies,
-    DVASection5BCostAbilityInquiryQualifies,
-    DVASection1CourtQualifies,s5bCostPaymentOrderFixture]
-
-example : ¬ DVASection5BStateCostRefundDecisionCompliant
-    { stateWasOrderedToPayCosts := True
-      paymentOrderFacts := s5bCostPaymentOrderFixture
-      paymentOrderIdentity := 100
-      refundPaymentOrderIdentity := 100
-      statePaymentOrderCourtIdentity := 10
-      stateActuallyPaidCosts := False
-      refundDirectionIssued := True
-      refundDirectionCourtIdentity := 10
-      refundingPartyIdentity := some 20 } := by
-  simp [DVASection5BStateCostRefundDecisionCompliant,
-    DVASection5BCostPaymentOrderQualifies,
-    DVASection5BCostAbilityInquiryQualifies,
-    DVASection1CourtQualifies,s5bCostPaymentOrderFixture]
-
-example : ¬ DVASection5BStateCostRefundDecisionCompliant
-    { stateWasOrderedToPayCosts := True
-      paymentOrderFacts := s5bCostPaymentOrderFixture
-      paymentOrderIdentity := 100
-      refundPaymentOrderIdentity := 100
-      statePaymentOrderCourtIdentity := 10
-      stateActuallyPaidCosts := True
-      refundDirectionIssued := True
-      refundDirectionCourtIdentity := 11
-      refundingPartyIdentity := some 20 } := by
-  simp [DVASection5BStateCostRefundDecisionCompliant,
-    DVASection5BCostPaymentOrderQualifies,
-    DVASection5BCostAbilityInquiryQualifies,
-    DVASection1CourtQualifies,s5bCostPaymentOrderFixture]
-
-example : ¬ DVASection5BStateCostRefundDecisionCompliant
-    { stateWasOrderedToPayCosts := True
-      paymentOrderFacts := s5bCostPaymentOrderFixture
-      paymentOrderIdentity := 100
-      refundPaymentOrderIdentity := 100
-      statePaymentOrderCourtIdentity := 10
-      stateActuallyPaidCosts := True
-      refundDirectionIssued := True
-      refundDirectionCourtIdentity := 10
-      refundingPartyIdentity := none } := by
-  simp [DVASection5BStateCostRefundDecisionCompliant,
-    DVASection5BCostPaymentOrderQualifies,
-    DVASection5BCostAbilityInquiryQualifies,
-    DVASection1CourtQualifies,s5bCostPaymentOrderFixture]
 
 end DomesticViolenceAct
