@@ -2289,12 +2289,12 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 
 **Correction:** added `reportObtainedByProsecutorIdentity`; the active duty now requires equality with `prosecutorIdentity` whenever the paragraph (a) appearance order exists. The core projection exposes the equality. Added a negative regression rejecting a report attributed to a different prosecutor. Removed the unused `magistrateIdentity` field from the paragraph (b) warrant facts while retaining the statutory magistrate-of-relevant-court qualification proposition. Source: `source/dva-section7-4a-c-prosecutor-report-identity-2026-12-31.md`.
 
-**Verification:** exact-head full CI [52954752370](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954752370) passed at code head `7329e7808d3922be76fdc8a10f6adf5c35f49073`, including full Lean build and executable model inventory.
+**Verification:** exact-head full CI [52954752370](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954752370) passed at code head `7329e7808d3922be76fdc8a10f6adf5c35f49073`, including full Lean build and executable model inventory. The later combined exact-head run [52955273333](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52955273333) also passed at `c9d06582f0ae6d0449ecff15b3cd24b5e3364c71`.
 
 **Disposition — RESOLVED:** report acquisition is bound to the attached prosecutor identity, the core projection exposes the equality, and the negative mismatch regression is included in the executable inventory.
 
 
-## U-117 — Section 7(4A)(a) hearing evidence was not bound to the same hearing, order and respondent — IN VERIFICATION
+## U-117 — Section 7(4A)(a) hearing evidence was not bound to the same hearing, order and respondent — RESOLVED
 
 **Current-Act scope:** Act 116 of 1998, s 7(4A)(a). External substance-abuse statutory criteria remain opaque.
 
@@ -2302,4 +2302,4 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 
 **Correction:** added `evidenceHearingIdentity`, `evidenceProtectionOrderIdentity` and `evidenceSubjectRespondentIdentity`; the appearance-order predicate requires equality with the corresponding hearing/order/respondent identities. The core projection exposes all three equalities. Negative regressions separately reject a different respondent, hearing or protection order. Source: `source/dva-section7-4a-a-evidence-identity-2026-12-31.md`.
 
-**Verification:** exact-head full CI [52954999569](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954999569) is pending for the latest regression head; do not resolve until full Lean build and executable model inventory pass.
+**Verification:** exact-head full CI [52955273333](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52955273333) passed at code head `c9d06582f0ae6d0449ecff15b3cd24b5e3364c71`, including full Lean build and executable model inventory.
