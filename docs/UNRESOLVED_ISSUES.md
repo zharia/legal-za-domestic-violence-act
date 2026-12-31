@@ -2328,3 +2328,16 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Verification:** code commits `99810ca9e8e42d485a6b893e633b6d59d8be0e10` and `70a846ff8e83587220ad0f23b9d33162b232630b` require exact-head full CI, including executable model inventory.
 
 **Disposition:** implementation complete; verification pending. See `source/dva-only-section5a-active-court-process-identity-2026-12-31.md`.
+
+
+## U-131 — Section 4A(9)(a) imposed distinct notification events without statutory basis — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** Act 116 of 1998, s 4A(9)(a)(i)–(iii).
+
+**Defect:** the prescribed-use composition required the application-outcome notification, service/return notification and certified-copy forwarding to have different event identities whenever their triggers coexisted. The Act requires the three duties but does not state that they must be performed in separate events. A clerk could perform more than one duty together.
+
+**Correction:** removed the three event-identity inequalities from `DVASection4AClerkNotificationPrescribedLinked`. Each triggered duty retains its own prescribed-form/manner evidence and corresponding event/matter bindings; a common event identity is not excluded. Replaced the negative alias theorem with an explicit same-event-identity non-exclusion theorem.
+
+**Verification:** exact-head full CI for this correction is pending.
+
+**Disposition:** implementation complete; verification and AR-022 semantic/source review remain open.
