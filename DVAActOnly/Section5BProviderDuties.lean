@@ -553,6 +553,8 @@ structure DVASection5BProviderApplicationFacts where
   directionServedOnProvider : Prop
   directionIdentity : Nat
   servedDirectionIdentity : Nat
+  /-- Identity of this particular provider application, distinct from the direction it concerns. -/
+  applicationIdentity : Nat
   providerFacts : DVASection1ElectronicCommunicationsServiceProviderFacts
   applicationProviderIdentity : Nat
   applicationInPrescribedManner : Prop
