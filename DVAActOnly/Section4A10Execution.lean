@@ -55,7 +55,7 @@ theorem dva_s4a_10_executed_notice_must_follow_prescribed_manner
     (h : DVASection4A10ExecutionCompliant f)
     (hExecuted : f.executionOccurs) :
     f.executionInPrescribedManner :=
-  h.2.2.2.2.2.2.2.2 hExecuted
+  (h.2.2.2.2.2.2.2.2 hExecuted).2
 
 
 theorem dva_s4a_10_actual_execution_requires_positive_event_identity
