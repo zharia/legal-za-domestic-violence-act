@@ -32,7 +32,7 @@ theorem dva_s9_4_a_notification_requires_prescribed_manner_evidence
     (h : DVASection9FinalOrderNotificationPrescribedLinked f)
     (hTriggered : f.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent) :
     f.prescribedMannerEvidence.useSite = .section9FinalOrderNotificationManner ∧
-    f.prescribedMannerEvidence.eventIdentity = f.notificationEventIdentity ∧
+    f.prescribedMannerEvidence.eventIdentity = f.notificationFacts.baseFacts.notificationEventIdentity ∧
     f.prescribedMannerEvidence.matterIdentity =
       f.notificationFacts.protectionOrderIdentity := by
   have he := h.2 hTriggered
@@ -42,7 +42,7 @@ theorem dva_s9_4_a_rejects_wrong_notification_event
     (f : DVASection9FinalOrderNotificationPrescribedLinkFacts)
     (h : DVASection9FinalOrderNotificationPrescribedLinked f)
     (ht : f.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent)
-    (hw : f.prescribedMannerEvidence.eventIdentity ≠ f.notificationEventIdentity) :
+    (hw : f.prescribedMannerEvidence.eventIdentity ≠ f.notificationFacts.baseFacts.notificationEventIdentity) :
     False := by
   have he := h.2 ht
   exact hw he.2.1
@@ -110,7 +110,7 @@ theorem dva_s10_3_notice_requires_prescribed_notice_evidence
     (h : DVASection10OutcomeNoticePrescribedLinked f)
     (ht : f.noticeFacts.baseFacts.protectionOrderVariedOrSetAside) :
     f.prescribedNoticeEvidence.useSite = .section10VariationOutcomeNotice ∧
-    f.prescribedNoticeEvidence.eventIdentity = f.noticeEventIdentity ∧
+    f.prescribedNoticeEvidence.eventIdentity = f.noticeFacts.baseFacts.noticeIdentity ∧
     f.prescribedNoticeEvidence.matterIdentity =
       f.noticeFacts.noticeProtectionOrderIdentity := by
   have he := h.2 ht
@@ -120,7 +120,7 @@ theorem dva_s10_3_rejects_wrong_outcome_notice_event
     (f : DVASection10OutcomeNoticePrescribedLinkFacts)
     (h : DVASection10OutcomeNoticePrescribedLinked f)
     (ht : f.noticeFacts.baseFacts.protectionOrderVariedOrSetAside)
-    (hw : f.prescribedNoticeEvidence.eventIdentity ≠ f.noticeEventIdentity) :
+    (hw : f.prescribedNoticeEvidence.eventIdentity ≠ f.noticeFacts.baseFacts.noticeIdentity) :
     False := by
   have he := h.2 ht
   exact hw he.2.1
@@ -153,7 +153,7 @@ theorem dva_s13_1_a_service_requires_prescribed_manner_evidence
     (h : DVASection13OrdinaryServicePrescribedLinked f)
     (ht : f.serviceFacts.serviceFacts.serviceEffectedImmediately) :
     f.prescribedMannerEvidence.useSite = .section13OrdinaryServiceManner ∧
-    f.prescribedMannerEvidence.eventIdentity = f.serviceEventIdentity ∧
+    f.prescribedMannerEvidence.eventIdentity = f.serviceFacts.serviceFacts.serviceEventIdentity ∧
     f.prescribedMannerEvidence.matterIdentity =
       f.serviceFacts.serviceFacts.documentIdentity := by
   have he := h.2 ht
@@ -187,7 +187,7 @@ theorem dva_s13_1_c_alternative_service_requires_prescribed_manner_evidence
     (h : DVASection13AlternativeServicePrescribedLinked f)
     (ht : f.executionFacts.orderFacts.courtMadeAlternativeServiceOrder) :
     f.prescribedMannerEvidence.useSite = .section13AlternativeServiceManner ∧
-    f.prescribedMannerEvidence.eventIdentity = f.serviceAttemptEventIdentity ∧
+    f.prescribedMannerEvidence.eventIdentity = f.executionFacts.serviceAttemptEventIdentity ∧
     f.prescribedMannerEvidence.matterIdentity =
       f.executionFacts.documentIdentity := by
   have he := h.2 ht
