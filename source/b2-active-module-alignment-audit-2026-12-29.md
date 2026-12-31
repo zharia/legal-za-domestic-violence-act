@@ -112,7 +112,7 @@
 | AR-089 | s 19(1)-(2) | `DVAActOnly.Section19Regulations` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
 | AR-090 | s 19A | `DVAActOnly.Section19AParliamentaryDeadlines`, `DVAActOnly.Section19ADirectorGeneralConsumer` | Active declaration-level module mapping now recorded in the B2 crosswalk; complete nested source-unit, version, semantic and proof/test acceptance remains open. |
 | AR-091 | s 20 operative sentence; Schedule | `DVAActOnly.Schedule`, `DomesticViolenceActCore.lean` | The s 20 incorporation sentence and all four Schedule nested units are attached; the model binds each entry to the exact third-column instruction. |
-| AR-092 | s 21 | `DVAActOnly.ClosingProvisions`, `DVAActOnly.AmendmentChronology` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
+| AR-092 | s 21 | `DVAActOnly.ClosingProvisions` | Active module mapped in the B2 crosswalk; semantic/source review remains open. |
 | AR-093 | s 22 short title and commencement mechanism | `DVAActOnly.ClosingProvisions`, `DVAActOnly.AmendmentChronology` | Both the short-title and commencement-mechanism nodes are attached; actual commencement date remains unresolved under the permitted source boundary. |
 
 ## Known routing questions requiring resolution
