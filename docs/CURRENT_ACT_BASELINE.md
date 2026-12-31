@@ -1,7 +1,7 @@
 # Current operative Act baseline
 
 **Repository:** `zharia/legal-za-domestic-violence-act`  
-**Baseline date:** 30 December 2026  
+**Baseline date:** 31 December 2026  
 **Controlling scope:** current operative text of the South African Domestic Violence Act 116 of 1998, as amended and updated.  
 **Status:** current-law baseline and execution rule; whole-Act formalisation remains incomplete.
 
@@ -13,7 +13,7 @@ The completion denominator is the current Act's operative statutory units: Pream
 
 Historical wording is not a separate target. Do not add or extend historical-version models, historical chronology, amendment-by-amendment narrative, or pre-amendment semantic coverage merely to increase the apparent scope of the project. Existing historical/version-aware code must be reviewed: retain a distinction only where it is necessary to represent the current operative rule or a genuine unresolved commencement boundary. Otherwise it is not current-law completion work.
 
-## 1A. Currency verification — 30 December 2026
+## 1A. Currency verification — 31 December 2026
 
 The official South African Government Act page identifies the complete amended Act as updated to 3 April 2024 and lists Act 15 of 2023 as the latest amendment to Act 116. The repository comparison transcription records the same consolidation date. The 2025 and 2026 official notices located in the currency check amend the Domestic Violence Regulations, 2022, not Act 116, and are outside this Act-only deliverable. See [current Act currency check](../source/current-act-currency-check-2026-12-30.md). Recheck the official Act page before future releases. This check does not override the source-lock restriction on commencement proof.
 
@@ -47,4 +47,4 @@ The active Lean core no longer imports the historical amendment chronology modul
 
 ## 6. Supersession
 
-This document implements the user's instruction of 30 December 2026. It supersedes any contrary instruction in older progress plans or checklists that makes historical version reconstruction, historical chronology or pre-amendment formalisation a delivery gate. The binding exclusions in `DVA_SCOPE_MANDATE.md` remain in force.
+This document implements the user's instruction of 31 December 2026. It supersedes any contrary instruction in older progress plans or checklists that makes historical version reconstruction, historical chronology or pre-amendment formalisation a delivery gate. The binding exclusions in `DVA_SCOPE_MANDATE.md` remain in force.
