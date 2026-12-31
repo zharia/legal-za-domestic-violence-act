@@ -46,7 +46,7 @@ theorem dva_s5_3_c_interim_order_notification_and_capture_bind_same_order
     f.orderCapture.documentIdentity = f.orderIdentity :=
   by
     rcases h with ⟨hDuty,hOrder,hNotification,hTrigger,_,_,hKind,hIdentity,_⟩
-    exact ⟨hOrder hDuty,hTrigger,hKind,hIdentity⟩
+    exact ⟨(hOrder hDuty).1,hTrigger,hKind,hIdentity⟩
 
 theorem dva_s5_3_c_notification_uses_same_complainant_and_clerk_as_capture
     (f : DVASection5InterimOrderCaptureNotificationFacts)
@@ -113,7 +113,9 @@ private def s5CaptureOrderFacts :
       courtIdentity := 70
       magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
     applicationCourtIdentity := 70
-    interimProtectionOrderIssued := True }
+    interimProtectionOrderIssued := True
+    interimOrderIdentity := 600
+    interimProtectionOrderInPrescribedForm := True }
 
 private def s5CaptureOrderConsumer :
     DVASection1CaptureConsumerFacts :=
