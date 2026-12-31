@@ -12297,3 +12297,12 @@ Revised `source/section-7-exact-gazette-collation.md` so that it records only th
 ## Section 7 current-Act source-to-model matrix — 31 December 2026
 
 Created `source/dva-section7-current-act-source-to-model-matrix-2026-12-31.md`, mapping the complete current s 7 hierarchy (opening chapeau; (1)(a)–(h), including (gA); (2)(a)(i)–(ii)/(b); (3); (4); (4A)(a)–(e); (5)(a)–(c); (6)(a)–(b); and (7)(a)–(b)) to the active DVA-only predicates, integration modules and source locators. It records the exact closure boundary: source-to-model routing is mapped, but AR-050 remains open for per-unit legal-semantic, source and reverse-traceability review. The effective interval remains unresolved where the permitted Act text requires excluded proclamation evidence. No historical version model is included.
+
+
+## Section 7(7)(b) named Maintenance Act reference — accepted 31 December 2026
+
+The current text expressly names the Maintenance Act, 1998, as an example of another relevant law. The model now has a typed `DVASection7_7OtherRelevantLaw` with a named Maintenance Act constructor and an opaque constructor for other relevant laws; the opportunity must concern the same law reference. A named-law positive and mismatched-law negative regression were added. External statute content remains unmodelled. Source: `source/dva-section7-7b-opportunity-law-identity-2026-12-31.md`. U-122 resolved; exact-head CI [52980219319](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52980219319) passed.
+
+## Section 7(7)(a) refusal facts — remove non-statutory order metadata — accepted 31 December 2026
+
+Removed the unused protection-order identity/source from `DVASection7_7RefusalFacts`. A refusal to issue an order can occur before an order exists, and the statutory refusal bar does not depend on an order identity. The model remains tied to a DVA-qualified court, refusal target and the statutory prohibition on refusal merely because other remedies are available. U-123 resolved; exact-head CI [52980519095](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52980519095) passed.
