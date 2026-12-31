@@ -329,32 +329,32 @@ theorem act_only_core_s5b_origin_number_binds_same_communication
       f.directionGateway.communicationFacts.communicationIdentity :=
   dva_s5b_particulars_bind_origin_number_to_disclosed_communication f h
 
-theorem act_only_core_s15_current_discretionary_costs_requires_regard_to_relevant_conduct
+theorem act_only_core_s15_discretionary_costs_requires_regard_to_relevant_conduct
     (f : DVASection15DiscretionaryCostsFacts)
     (h : DVASection15DiscretionaryCostsOrderQualifies f)
-    (hCurrent : f.textVersion = .substitutedByAct14Of2021) :
+    (hOrder : f.courtOrdersCostsAgainstParty) :
     f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant :=
-  dva_s15_1_current_version_requires_regard_to_relevant_party_conduct f h hCurrent
+  dva_s15_1_current_order_requires_regard_to_relevant_party_conduct f h hOrder
 
 
 theorem act_only_core_s15_1_costs_order_targets_same_assessed_party
     (f : DVASection15DiscretionaryCostsFacts)
-    (h : DVASection15DiscretionaryCostsOrderQualifies f) :
+    (h : DVASection15DiscretionaryCostsOrderQualifies f)
+    (hOrder : f.courtOrdersCostsAgainstParty) :
     f.costOrderAgainstPartyIdentity = f.partyIdentity :=
-  dva_s15_1_costs_order_targets_same_assessed_party f h
+  dva_s15_1_costs_order_targets_same_assessed_party f h hOrder
 
 
 theorem act_only_core_s15_mandatory_cost_order_requires_all_enumerated_categories
     (f : DVASection15MandatoryCostsFacts)
     (h : DVASection15MandatoryCostsOrderQualifies f)
-    (hCurrent : f.textVersion = .substitutedByAct14Of2021)
     (hFinal : f.finalProtectionOrderIssuedUnderSection6) :
     f.costOrderMade ∧
       f.costOrderAgainstRespondentIdentity = f.respondentIdentity ∧
       ∀ category, category ∈ dvaSection15MandatoryCostCategories →
         category ∈ f.costCategories :=
   dva_s15_2_mandatory_costs_requires_final_protection_order_trigger
-    f h hCurrent hFinal
+    f h hFinal
 
 theorem act_only_core_s7_prohibition_context_binds_direct_complainant_respondent
     (f : DVASection7_1ProhibitionContextFacts)
