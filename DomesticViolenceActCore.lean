@@ -1779,6 +1779,14 @@ theorem act_only_core_s7_2_imposed_condition_requires_DVA_court_and_necessity
     dva_s7_2_imposed_additional_condition_requires_condition_evidence f h hImposed⟩
 
 
+theorem act_only_core_s7_2_a_ii_peace_officer_accompanies_to_same_specified_place
+    (f : DVASection7_2PeaceOfficerAccompanimentTermFacts)
+    (h : DVASection7_2PeaceOfficerAccompanimentTermCompliant f
+      f.protectionOrderIdentity f.complainantIdentity)
+    (hImposed : f.termImposed) :
+    f.accompanimentDestinationIdentity = f.specifiedPlaceIdentity :=
+  dva_s7_2_peace_officer_destination_matches_specified_place f h hImposed
+
 theorem act_only_core_s7_2_b_recommendation_targets_relevant_police_station
     (f : DVASection7_2PoliceStationRecommendationFacts)
     (h : DVASection7_2PoliceStationRecommendationCompliant f
