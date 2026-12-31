@@ -2254,9 +2254,9 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 
 **Defect:** the prior predicate required `appropriateReliefUnderOtherRelevantLawIsReferenced`, although s 7(7)(b) requires an opportunity to seek appropriate relief in terms of the other relevant law and does not require the order to cite that law expressly.
 
-**Correction:** removed the express-reference condition. The model now binds `opportunityOtherRelevantLawIdentity` to `otherRelevantLawIdentity`, retaining the same-law opportunity without importing external law content. A negative regression rejects a different law identity. Source: `source/dva-section7-7b-opportunity-law-identity-2026-12-31.md`.
+**Correction:** removed the express-reference condition. The model now uses a typed `DVASection7_7OtherRelevantLaw` reference: the named Maintenance Act, 1998, is represented explicitly, while other relevant laws remain opaque. The opportunity must bind to the same typed law reference; positive coverage includes the Maintenance Act and a negative regression rejects a mismatch. Source: `source/dva-section7-7b-opportunity-law-identity-2026-12-31.md`.
 
-**Verification:** Exact-head full CI [52948996505](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52948996505) passed at code head `7368b31bb5156412b99ae7bddc6419f3530d6f4d`, including full Lean build and executable model inventory.
+**Verification:** exact-head full CI [52980219319](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52980219319) passed at code head `e60cadd4aa4f92fb926bd4f9da719aff7c375fc9`, including full Lean build and executable model inventory.
 
 **Disposition — RESOLVED:** no unsupported express-reference requirement remains. AR-050 and whole-Act semantic/source/reverse-traceability work remain open.
 
@@ -2355,3 +2355,16 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 **Verification:** exact-head full CI [52977533378](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977533378) passed at code head `a4b48c88dc4e0cff021383d32664625bd3e2eb83`, including full Lean build and executable model inventory.
 
 **Disposition — RESOLVED:** bounded destination-identity gap closed. AR-050 remains open for full section 7 nested-unit review.
+
+
+## U-123 — Section 7(7)(a) refusal facts carried non-statutory order metadata — RESOLVED
+
+**Current-Act scope:** Act 116 of 1998, s 7(7)(a).
+
+**Defect:** `DVASection7_7RefusalFacts` carried a protection-order identity and source even though a refusal to issue an order may occur before an order exists and the statutory refusal bar does not depend on an order identity/source. Those fields were not consumed by the active predicate.
+
+**Correction:** removed the unused order identity/source fields and the now-unneeded Section 7 protection-order-source import. The refusal predicate remains tied to a DVA-qualified court, the actual refusal target class, and the prohibition on refusing merely because other legal remedies are available.
+
+**Verification:** exact-head full CI [52980519095](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52980519095) passed at code head `6d7a8105e67433486ab1647ca6b28b8bf94fb1ce`, including full Lean build and executable model inventory.
+
+**Disposition — RESOLVED:** the refusal model no longer carries a fictional protection-order identity. AR-050 remains open for complete section 7 review.
