@@ -99,12 +99,10 @@ theorem dva_s17_3_employee_fine_ceiling_unspecified :
     (DVASection17_3PenaltyForActor .employee).maximumFineRand = none := rfl
 
 
-/-! ## Section 17(1)(a)–(d): offence classes and penalty text
+/-! ## Section 17(1)(a)–(d): current offence classes and penalty text
 
-This model separates the offence paragraph from its penalty band. The
-original Act and Act 14 replacement are text versions, not dated operative
-periods: the permitted commencement clauses do not supply the dates needed
-to select a version by calendar date.
+This model separates each current offence paragraph from its penalty band.
+No superseded text selector is retained.
 -/
 
 inductive DVASection17Subsection1Paragraph
@@ -147,19 +145,19 @@ def DVASection17CurrentPenaltyFor
   | .paragraphC, .subsequentConviction
   | .paragraphD, .subsequentConviction => ⟨48,true,true,true⟩
 
-theorem dva_s17_amended_a_first_conviction_sixty_months :
+theorem dva_s17_current_a_first_conviction_five_years :
     (DVASection17CurrentPenaltyFor .paragraphA .firstConviction).maximumImprisonmentMonths = 5 := rfl
 
-theorem dva_s17_amended_a_subsequent_conviction_one_hundred_twenty_months :
+theorem dva_s17_current_a_subsequent_conviction_ten_years :
     (DVASection17CurrentPenaltyFor .paragraphA .subsequentConviction).maximumImprisonmentMonths = 120 := rfl
 
-theorem dva_s17_amended_b_to_d_first_conviction_twenty_four_months :
+theorem dva_s17_current_b_to_d_first_conviction_two_years :
     (DVASection17CurrentPenaltyFor .paragraphC .firstConviction).maximumImprisonmentMonths = 2 := rfl
 
-theorem dva_s17_amended_b_to_d_subsequent_conviction_forty_eight_months :
+theorem dva_s17_current_b_to_d_subsequent_conviction_four_years :
     (DVASection17CurrentPenaltyFor .paragraphC .subsequentConviction).maximumImprisonmentMonths = 48 := rfl
 
-theorem dva_s17_amended_a_subsequent_does_not_allow_both :
+theorem dva_s17_current_a_subsequent_does_not_allow_both :
     (DVASection17CurrentPenaltyFor .paragraphA .subsequentConviction).bothMayBeImposed = false := rfl
 
 /-! ## Section 17(2)–(4): statutory cross-references and penalty text
@@ -337,8 +335,7 @@ private def s17ConnectorIdentityFacts : DVASection11IdentityPublicationFacts :=
 
 private def s17ConnectorDirectionFacts :
     DVASection11CourtPublicationDirectionFacts :=
-  { textVersion := .substitutedByAct14Of2021
-    informationRelatesToDVAProceedings := False
+  {     informationRelatesToDVAProceedings := False
     informationIsFurtherToIdentityProhibition := False
     courtFacts := s17ConnectorCourtFacts
     courtDirectedNoPublication := False
@@ -409,8 +406,7 @@ private def s17IdentityRisk : DVASection11IdentityPublicationFacts :=
 
 private def s17ValidPublicationDirection :
     DVASection11CourtPublicationDirectionFacts :=
-  { textVersion := .substitutedByAct14Of2021
-    informationRelatesToDVAProceedings := True
+  {     informationRelatesToDVAProceedings := True
     informationIsFurtherToIdentityProhibition := False
     courtFacts := s17CourtFacts
     courtDirectedNoPublication := True
@@ -420,6 +416,29 @@ private def s17ValidPublicationDirection :
     lawReportMentionsPartyNames := False
     lawReportRevealsPartyIdentities := False
     lawReportRevealsWitnessIdentities := False }
+
+private def s17CurrentParagraphDFacts : DVASection17ParagraphDFacts :=
+  { affidavitReferredToInSection8_4_a := False
+    declarationRelatingToApplicationContemplatedInAct := True
+    statementFalseInMaterialRespect := True
+    statementMadeWilfully := True }
+
+example : DVASection17ParagraphDCurrentTextSatisfied s17CurrentParagraphDFacts := by
+  simp [DVASection17ParagraphDCurrentTextSatisfied,s17CurrentParagraphDFacts]
+
+example : ¬ DVASection17ParagraphDCurrentTextSatisfied
+    { s17CurrentParagraphDFacts with
+      declarationRelatingToApplicationContemplatedInAct := False
+      affidavitReferredToInSection8_4_a := False } := by
+  simp [DVASection17ParagraphDCurrentTextSatisfied,s17CurrentParagraphDFacts]
+
+example : ¬ DVASection17ParagraphDCurrentTextSatisfied
+    { s17CurrentParagraphDFacts with statementFalseInMaterialRespect := False } := by
+  simp [DVASection17ParagraphDCurrentTextSatisfied,s17CurrentParagraphDFacts]
+
+example : ¬ DVASection17ParagraphDCurrentTextSatisfied
+    { s17CurrentParagraphDFacts with statementMadeWilfully := False } := by
+  simp [DVASection17ParagraphDCurrentTextSatisfied,s17CurrentParagraphDFacts]
 
 private def s17NoParagraphDFacts : DVASection17ParagraphDFacts :=
   { affidavitReferredToInSection8_4_a := False
