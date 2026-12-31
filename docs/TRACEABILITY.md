@@ -280,3 +280,12 @@ Current statutory unit: Act 116 of 1998, s 7(2)(a)(ii). `DVASection7_2PeaceOffic
 ## Current-Act s 7 complete nested-unit routing matrix
 
 The current statutory hierarchy for s 7 is mapped to active DVA-only predicates, integration modules and exact working-text source locators in `source/dva-section7-current-act-source-to-model-matrix-2026-12-31.md`. The matrix covers the opening chapeau, every paragraph/subparagraph from s 7(1)(a)–(h) including (gA), all of s 7(2)–(7), and identifies the opaque external references without importing their content. It is a routing and review worklist, not a declaration of legal closure. AR-050 remains open until the bidirectional source/predicate review and all nested-unit semantic checks are accepted.
+
+
+## Current-Act traceability — s 7(7)(b) named other-law reference
+
+The current s 7(7)(b) text expressly names the Maintenance Act, 1998. `DVASection7_7OtherRelevantLaw` in `DVAActOnly/Section7OtherRemedies.lean` now represents that named reference and an opaque generic other-law reference; the party's opportunity must concern the same typed reference. No external statute content is imported. U-122 resolved; exact-head CI [52980219319](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52980219319) passed.
+
+## Current-Act traceability — s 7(7)(a) refusal facts
+
+`DVASection7_7RefusalFacts` no longer contains unused protection-order identity/source fields: the refusal bar can apply to refusal to issue an order, so a protection-order identity would be inappropriate and is not a statutory condition. The predicate retains the DVA-qualified court, refusal target and sole-ground prohibition. U-123 resolved; exact-head CI [52980519095](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52980519095) passed.
