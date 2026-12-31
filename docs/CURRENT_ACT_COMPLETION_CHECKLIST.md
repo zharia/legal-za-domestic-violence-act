@@ -506,3 +506,15 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [ ] U-145: reconcile detailed locator paths with the nested-source register and B1–B2 join; resolve 42/43 crosswalk table count.
 - [ ] Per-unit source/version, semantic, active-core proof/test and reverse-traceability matrix.
 - [ ] Exact-head full CI after corrections.
+
+
+## Batch 6 accepted; Batch 7 active
+
+- [x] AR-051–AR-060: 56/56 nested source rows mapped and reviewed.
+- [x] U-142: s 7(6) same protection-order/respondent link.
+- [x] U-143: s 9(1) domestic-relationship target/subject identity.
+- [x] U-144: s 9(3) returned/forfeited lifecycle conflict.
+- [x] Exact-head full CI passed at `65ea40cbb9c324a7a7bb36af7b6fe43a0b62a1f5` ([53058619786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53058619786)).
+- [ ] AR-061–AR-070 Batch 7: s 9(4), ss 10–13; 47 candidate statutory paths.
+- [ ] U-145: reconcile nested register, locator crosswalk and B1–B2 ActRule join; resolve 42/43 count discrepancy.
+- [ ] AR-071–AR-093 and whole-Act semantic/reverse-traceability gates.

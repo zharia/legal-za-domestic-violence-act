@@ -121,7 +121,7 @@ All modules listed above are directly imported by `DomesticViolenceActCore.lean`
 **Source-unit mapping: 56/56 rows assigned to active modules and evidence.**  
 **Active-core composition: imports verified.**  
 **Source/version review: linked to the dedicated Gazette and primary-source reconciliations.**  
-**Batch 6 AR-051–AR-060: IN PROGRESS — complete row-by-row source/semantic review, regression audit and exact-head full CI remain pending.**
+**Batch 6 AR-051–AR-060: ACCEPTED** for source-unit mapping, semantic model coverage, reverse traceability and executable verification.
 
 Acceptance requires every row's source/version and semantic assertions to be checked, all identified gaps corrected or explicitly held, positive/negative/boundary tests, reverse traceability and exact-head full CI. The 720/720 whole-Act source-path mapping is not whole-Act semantic acceptance.
 
@@ -154,3 +154,17 @@ The model now requires `¬ weaponReturned` for forfeiture. Positive examples wer
 ## Batch 6 verified corrections status
 
 U-142 (s 7(6)), U-143 (s 9(1)(a)/(b)) and U-144 (s 9(3)) are closed for implementation and executable verification. U-142/U-143 passed exact-head full CI at `1633c86cad84dbbffa017595d3802bd20d130703`; U-144 passed at `e6029f08987ee5509ae728d74ef838c542167b9f`. Batch 6 remains IN PROGRESS: the 56 source-unit slice still requires complete row-by-row source/semantic review, explicit proof/regression acceptance, reverse-traceability audit and one final exact-head full CI for the completed batch.
+
+
+## Batch 6 acceptance — 1 January 2027
+
+**Disposition: ACCEPTED for AR-051–AR-060.**
+
+- [x] 56/56 canonical source-register rows mapped, including s 7(4A) and its five child units.
+- [x] Source/version boundaries reconciled against the primary-source/Gazette records named above; Act 14/2021 s 28(1) commencement holds retained.
+- [x] All mapped model modules are reachable from `DomesticViolenceActCore.lean`.
+- [x] Per-unit proof/test evidence and semantic boundaries recorded; U-142 (s 7(6)), U-143 (s 9(1)) and U-144 (s 9(3)) are closed.
+- [x] s 7(4A) appearance, warrant, report, contextual-deeming, certification and child-address branches have positive, negative and boundary regressions.
+- [x] Exact-head full CI passed at code head `65ea40cbb9c324a7a7bb36af7b6fe43a0b62a1f5` ([53058619786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53058619786)), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory.
+
+This acceptance does not close U-145's separate B1 locator/nested-register/B1–B2 alignment issue, the remaining AR-061–AR-093 programme, 720-row source-path provenance, whole-Act definition-consumer audit, commencement holds or independent legal review.

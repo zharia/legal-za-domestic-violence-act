@@ -489,3 +489,8 @@ Forfeiture now requires the weapon not to have been returned. Updated the three 
 
 
 The final active-core projection correction for AR-050 was verified at `1633c86cad84dbbffa017595d3802bd20d130703` ([53057306628](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057306628)); U-142/AR-050 remains accepted.
+
+
+## Batch 6 AR-051–AR-060 acceptance
+
+The 56-unit source-to-model/test matrix and reverse module-to-source map are recorded in `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`. U-142, U-143 and U-144 are closed. Exact-head full CI passed at `65ea40cbb9c324a7a7bb36af7b6fe43a0b62a1f5` ([53058619786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53058619786)). Batch 6 is accepted for source-unit mapping, semantic model coverage, reverse traceability and executable verification. Batch 7 AR-061–AR-070 is active; U-145 remains open for the B1 register/locator/ActRule reconciliation.

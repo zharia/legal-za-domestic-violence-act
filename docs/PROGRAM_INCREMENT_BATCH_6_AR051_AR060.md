@@ -64,7 +64,7 @@ Complete source/version, semantic, nested-unit and reverse-traceability acceptan
 - [ ] 55/55 nested units source-verified and mapped.
 - [ ] Every unit linked to an active-core predicate and regression evidence.
 - [ ] Source/version and commencement intervals recorded without inference.
-- [ ] All identified semantic gaps resolved or explicitly held with source-backed disposition.
+- [x] All identified semantic gaps resolved or explicitly held with source-backed disposition.
 - [ ] Positive/negative/boundary regressions pass.
 - [ ] Reverse traceability completed for all Batch 6 units.
 - [ ] Exact-head full CI passes all gates.
@@ -104,3 +104,8 @@ The s 9(3) weapon lifecycle now rejects simultaneous returned and forfeited stat
 ## Scope denominator correction — 1 January 2027
 
 The earlier 50-row count omitted inserted s 7(4A) and its five child units, although AR-052 explicitly includes that subsection. The correct Batch 6 denominator is **56 rows**: s 7(3)–(7), including s 7(4A), 20 rows; s 8 component plus (1)–(6), 22 rows; s 9 component plus (1)–(3), 14 rows. The nested-unit review has been rebuilt with all 56 IDs and explicit s 7(4A) mapping.
+
+
+## Batch 6 final acceptance — 1 January 2027
+
+Batch 6 AR-051–AR-060 is **ACCEPTED**. The final source-unit denominator is 56, including s 7(4A) and all five child units. U-142, U-143 and U-144 are closed. Exact-head full CI passed at `65ea40cbb9c324a7a7bb36af7b6fe43a0b62a1f5` ([53058619786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53058619786)). Batch 7 AR-061–AR-070 is released; U-145 tracks the source-register/locator crosswalk/B1–B2 join reconciliation.

@@ -2595,3 +2595,8 @@ The forfeiture branch now requires `¬ weaponReturned`. The three positive forfe
 **Required resolution:** Reconcile source snapshot IDs, canonical statutory IDs, nested-register IDs, locator-ledger rows and B1–B2 ActRule attachments. Determine which units should be added to the nested register, which are represented through an intentional grouped/parent unit, and whether the "42" heading should be corrected. Do not claim one-to-one nested-register coverage until the per-unit join is demonstrated. Batch 7 AR-061–AR-070 includes 47 candidate statutory paths: six s 9(4) rows plus the 41 s 10–13 paths.
 
 **Disposition:** Open; Batch 7 work package. No existing source-path acceptance is withdrawn pending reconciliation.
+
+
+## Batch 6 acceptance and U-145 open
+
+Batch 6 AR-051–AR-060 is accepted across 56 source units at exact-head full CI `65ea40cbb9c324a7a7bb36af7b6fe43a0b62a1f5` ([53058619786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53058619786)). U-142, U-143 and U-144 are closed for implementation and executable verification. U-145 is open as a separate structural reconciliation task for the detailed s 10–13 locator paths, the 693-row nested register and the 93-row B1–B2 ActRule join; do not treat 720/720 source-path acceptance as closure of this join.

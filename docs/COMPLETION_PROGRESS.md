@@ -380,3 +380,10 @@ A further source-register reconciliation found that the earlier 50-row denominat
 ## Batch 7 scope and U-145
 
 Released Batch 7 AR-061–AR-070 with 47 candidate statutory paths (s 9(4): 6; s 10–13: 41). U-145 records the apparent mismatch between detailed locator-crosswalk paths and the 693-row nested-source register for s 10–13, plus the 42-versus-43 count in the crosswalk's s 10–14 section. The batch must reconcile source snapshot, canonical ID, nested register, locator ledger and ActRule attachments before acceptance.
+
+
+## 1 January 2027 — Batch 6 accepted
+
+Accepted Batch 6 AR-051–AR-060 across 56 nested source units (s 7(3)–(7), including s 7(4A), s 8(1)–(6), s 9(1)–(3)). The source-to-model/test matrix and reverse map are in `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`. U-142, U-143 and U-144 are closed. Exact-head full CI passed at `65ea40cbb9c324a7a7bb36af7b6fe43a0b62a1f5` ([53058619786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53058619786)).
+
+Batch 7 AR-061–AR-070 is active. U-145 tracks the per-unit reconciliation between locator paths, nested-register rows and B1–B2 ActRule attachments for s 10–13; the 42/43 crosswalk count is also open.
