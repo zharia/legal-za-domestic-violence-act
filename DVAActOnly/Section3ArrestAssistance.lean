@@ -321,7 +321,7 @@ theorem dva_s3_3_requires_non_saps_peace_officer
     (f : DVASection3AssistanceFacts)
     (h : DVASection3AssistanceCompliant f) :
     ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact := by
-  rcases h with ⟨hRoute, hResponds, hIncident, hActor, hNotSAPS,
+  rcases h with ⟨hOfficer, hDomesticViolence, hResponds, hIncident, hActor, hNotSAPS,
     hAssisting, hDistinct, hMedical, hGateway, hFurther⟩
   exact hNotSAPS
 
@@ -332,7 +332,7 @@ theorem dva_s3_3_requires_distinct_qualifying_assisting_saps_member
       f.assistingMemberOfSAPSFact.personIdentity ≠
         f.arrestFacts.peaceOfficerFacts.personIdentity :=
   by
-    rcases h with ⟨hRoute, hResponds, hIncident, hActor, hNotSAPS,
+    rcases h with ⟨hOfficer, hDomesticViolence, hResponds, hIncident, hActor, hNotSAPS,
       hAssisting, hDistinct, hMedical, hGateway, hFurther⟩
     exact ⟨hAssisting, hDistinct⟩
 
@@ -343,7 +343,7 @@ theorem dva_s3_3_binds_assistance_to_same_incident_and_non_saps_actor
       f.memberOfSAPSFact.personIdentity =
         f.arrestFacts.peaceOfficerFacts.personIdentity ∧
       ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact := by
-  rcases h with ⟨hRoute, hResponds, hIncident, hActor, hNotSAPS,
+  rcases h with ⟨hOfficer, hDomesticViolence, hResponds, hIncident, hActor, hNotSAPS,
     hAssisting, hDistinct, hMedical, hGateway, hFurther⟩
   exact ⟨hIncident, hActor, hNotSAPS⟩
 
@@ -352,7 +352,7 @@ theorem dva_s3_3_medical_arrangements_when_necessary
     (h : DVASection3AssistanceCompliant f)
     (hNecessary : f.medicalAttentionNecessary) :
     f.medicalArrangementsMade := by
-  rcases h with ⟨hRoute, hResponds, hIncident, hActor, hNotSAPS,
+  rcases h with ⟨hOfficer, hDomesticViolence, hResponds, hIncident, hActor, hNotSAPS,
     hAssisting, hDistinct, hMedical, hGateway, hFurther⟩
   exact hMedical hNecessary
 
@@ -371,7 +371,7 @@ theorem dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice
       (f.reasonablyPossibleToExplainNotice →
         f.noticeExplainedDVARemedies ∧
           f.noticeExplainedCriminalComplaintRightIfApplicable) := by
-  rcases h with ⟨hRoute, hResponds, hIncident, hActor, hNotSAPS,
+  rcases h with ⟨hOfficer, hDomesticViolence, hResponds, hIncident, hActor, hNotSAPS,
     hAssisting, hDistinct, hMedical, hGatewayObligations, hFurther⟩
   exact hGatewayObligations hGateway
 
@@ -389,7 +389,7 @@ theorem dva_s3_3_requires_further_section18b_assistance
     (f : DVASection3AssistanceFacts)
     (h : DVASection3AssistanceCompliant f) :
     f.furtherSection18BAssistanceProvided := by
-  rcases h with ⟨hRoute, hResponds, hIncident, hActor, hNotSAPS,
+  rcases h with ⟨hOfficer, hDomesticViolence, hResponds, hIncident, hActor, hNotSAPS,
     hAssisting, hDistinct, hMedical, hGateway, hFurther⟩
   exact hFurther
 
