@@ -1,3 +1,5 @@
+> **OUT OF SCOPE — LEGACY VERSIONED IMPLEMENTATION (31 December 2026):** This note documents the superseded `DomesticViolence/Offences.lean` model, not the active current-Act formalisation. Its proclamation/date gate and declaration/application/declarant identity-link requirements are not part of the active DVA-only predicate. The current target is `DVAActOnly/Offences.lean`: `DVASection17ParagraphDCurrentTextSatisfied` requires either the s 8(4)(a) affidavit route or a declaration relating to an application contemplated in the Act, together with material falsity and wilfulness. It does not add an identity-continuity element absent from the current statutory wording. See `source/section-17-act-only-text-model-2026-12-27.md`. This note is retained solely as historical development provenance and is not completion evidence.
+
 # Section 17(1)(d) — declaration relating to an application under the Act
 
 **Date:** 25 December 2026  
