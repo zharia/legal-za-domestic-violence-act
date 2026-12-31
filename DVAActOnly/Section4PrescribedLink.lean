@@ -196,11 +196,9 @@ theorem dva_s4_7_a_no_other_prescribed_information_requires_no_evidence
     (f : DVASection4OtherPrescribedInformationLinkFacts)
     (hBase : DVASection4CaptureLifecycleCompliant f.captureLifecycle)
     (hNone : f.captureLifecycle.otherPrescribedInformationIdentities = [])
-    (hNoCaptures :
-      f.captureLifecycle.otherPrescribedInformationCaptures = [])
     (hNoEvidence : f.prescribedInformationEvidence = []) :
     DVASection4OtherPrescribedInformationLinked f := by
   simp [DVASection4OtherPrescribedInformationLinked, hBase,
-    hNone, hNoCaptures, hNoEvidence]
+    hNone, hNoEvidence]
 
 end DomesticViolenceAct
