@@ -8,9 +8,9 @@ This repository formalises the **current operative text** of South Africa's Dome
 
 The active DVA-only Lean formalisation has substantial coverage across the Preamble, section 1 definitions, sections 2–22 and the Schedule. The model includes typed statutory facts, operative predicates, cross-section identity links, positive and negative regressions, and an executable model inventory.
 
-Latest accepted substantive code head: `ee955c74886ebf6c15461c79c285b21095eb9e9a`.
+Latest accepted substantive code head: `417ad33e273aca4a220610984aa3198ea2624116`.
 
-Exact-head full CI [52992231847](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52992231847) passed, including:
+Exact-head full CI [52997096618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997096618) passed, including:
 
 - DVA-only import/scope boundary;
 - whitespace validation and proof-hole scan;
@@ -18,7 +18,7 @@ Exact-head full CI [52992231847](https://github.com/zharia/legal-za-domestic-vio
 - full Lean build; and
 - executable model inventory.
 
-The current-only consolidation removed superseded harassment and emotional-abuse models, removed historical selectors from the current section 12 core projections, and made the current section 1 court definition the sole active court qualification. The s 1 harassment model now consumes typed, identity-bound communication evidence for paragraphs (c), (d), (h) and (i). These are bounded accepted increments, not a declaration of whole-Act completion.
+The current-only consolidation removed superseded harassment and emotional-abuse models, removed historical selectors from the current section 12 core projections, and made the current section 1 court definition the sole active court qualification. The s 1 harassment model now consumes typed, identity-bound communication evidence for paragraphs (c), (d), (h) and (i). The s 1(1) third-party actor model now requires six separate, identity-bound outsider-route records, with consumer fixtures migrated across the current DVA-only actor modules. These are bounded accepted increments, not a declaration of whole-Act completion.
 
 ## Controlling project documents
 
@@ -75,3 +75,8 @@ The checklist and unresolved-issue register are the authorities for what remains
 ## Working policy
 
 Work directly on `main`. Do not create branches or pull requests without express authorisation. Keep changes current-Act-only, batch related work, add regressions for material boundaries, and update the progress and traceability records as work is accepted.
+
+
+## Latest accepted current-Act increment — s 1(1) third-party actor outsider evidence
+
+The actor's outsider condition is represented by six separate, identity-bound relationship-route records. All six must be route-correct and must fail to establish a domestic relationship for the same complainant/actor pair. Respondent nexus and actor conduct remain separate statutory OR limbs. Consumer fixtures were migrated across child exposure, unauthorised entry, residual conduct, harassment relief, third-party deeming and respondent evidence linkage. Exact-head full CI [52997096618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997096618) passed at `417ad33e273aca4a220610984aa3198ea2624116`. Details: [s 1 third-party actor six-route evidence](source/dva-section1-third-party-actor-six-route-outsider-evidence-2026-12-31.md).
