@@ -28,11 +28,11 @@ theorem dva_s1_current_court_definition_requires_district_magistrates_court
 example : DVASection1CourtQualifies
     { courtIdentity := 1
       magistratesCourtForDistrictContemplatedUnderReferencedAct := True } := by
-  rfl
+  simp [DVASection1CourtQualifies]
 
 example : ¬ DVASection1CourtQualifies
     { courtIdentity := 2
       magistratesCourtForDistrictContemplatedUnderReferencedAct := False } := by
-  rfl
+  simp [DVASection1CourtQualifies]
 
 end DomesticViolenceAct
