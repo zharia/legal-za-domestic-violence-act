@@ -2366,3 +2366,16 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Verification:** exact-head full CI pending.
 
 **Disposition:** implementation complete; verify the theorem projections and full executable model inventory.
+
+
+## U-133 — Active s 5(1), s 5(1A) and s 5(2) predicates omitted the current DVA court qualification — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** s 1 definition of “court”, consumed by ss 5(1), 5(1A) and 5(2).
+
+**Defect:** earlier source notes described a court-definition link in the legacy `DomesticViolence/InterimOrders.lean` tree. That did not establish active DVA-only coverage. The active s 5(1) consideration and s 5(1A) Family Advocate/designated-social-worker investigation predicates carried court identity continuity but did not require the current DVA-defined court. The active s 5(2) interim-order predicate likewise lacked a court qualification/identity link.
+
+**Correction:** added `DVAActOnly/Section5CourtDefinitionLink.lean` and imported it into `DomesticViolenceActCore.lean`. The wrappers require the current s 1 magistrates' court class, bind application and decision/investigation to the same court identity, and compose with the existing consideration, child-investigation and interim-order predicates without altering their statutory thresholds. Positive and negative examples cover qualified/non-qualifying courts and identity mismatch.
+
+**Verification:** initial CI exposed a projection error in the s 5(2) wrapper. The projection was corrected; exact-head full CI for the corrected module remains pending.
+
+**Disposition:** implementation complete; acceptance requires full Lean build and executable model inventory. The model does not establish territorial jurisdiction or authenticate a real court.
