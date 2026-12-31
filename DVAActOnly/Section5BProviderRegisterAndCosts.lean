@@ -1,3 +1,4 @@
+import DVAActOnly.Section5BDirectedParticulars
 import DVAActOnly.ElectronicServiceProvider
 import DVAActOnly.Minister
 import DVAActOnly.Court
@@ -168,11 +169,30 @@ theorem dva_s5b9_tariff_prescription_requires_Gazette_notice
 
 structure DVASection5BCostLiabilityFacts where
   complainantIdentity : Nat
+  directionFacts : DVASection5BDirectionGatewayFacts
+  /-- The court direction under which the provider's cost-bearing work arose. -/
+  directionIdentity : Nat
+  /-- Direction identity recorded against the incurred-cost event. -/
+  costDirectionIdentity : Nat
+  /-- Provider identity recorded against the incurred-cost event. -/
+  costProviderIdentity : Nat
+  /-- Communication identity recorded against the incurred-cost event. -/
+  costCommunicationIdentity : Nat
+  costsActuallyIncurred : Prop
   complainantLiableForCosts : Prop
   costCategories : List DVASection5BTariffCategory
 
 def DVASection5BCostLiabilityQualifies
     (f : DVASection5BCostLiabilityFacts) : Prop :=
+  DVASection5BDirectionGatewayQualifies f.directionFacts ∧
+  0 < f.directionIdentity ∧
+  f.costDirectionIdentity = f.directionIdentity ∧
+  f.complainantIdentity = f.directionFacts.complainantIdentity ∧
+  f.costProviderIdentity =
+    f.directionFacts.directedProviderFacts.providerIdentity ∧
+  f.costCommunicationIdentity =
+    f.directionFacts.communicationFacts.communicationIdentity ∧
+  f.costsActuallyIncurred ∧
   f.complainantLiableForCosts ∧
   ∀ category, category ∈ dvaSection5BTariffCategories →
     category ∈ f.costCategories
@@ -180,8 +200,21 @@ def DVASection5BCostLiabilityQualifies
 theorem dva_s5b10_a_complainant_is_liable_for_enumerated_costs
     (f : DVASection5BCostLiabilityFacts)
     (h : DVASection5BCostLiabilityQualifies f) :
-    f.complainantLiableForCosts :=
-  h.1
+    f.complainantLiableForCosts := by
+  rcases h with ⟨_,_,_,_,_,_,_,hLiable,_⟩
+  exact hLiable
+
+theorem dva_s5b10_a_costs_bind_same_direction_complainant_provider_and_communication
+    (f : DVASection5BCostLiabilityFacts)
+    (h : DVASection5BCostLiabilityQualifies f) :
+    f.costDirectionIdentity = f.directionIdentity ∧
+      f.complainantIdentity = f.directionFacts.complainantIdentity ∧
+      f.costProviderIdentity =
+        f.directionFacts.directedProviderFacts.providerIdentity ∧
+      f.costCommunicationIdentity =
+        f.directionFacts.communicationFacts.communicationIdentity ∧
+      f.costsActuallyIncurred :=
+  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1,h.2.2.2.2.2.2.1⟩
 
 structure DVASection5BCostAbilityInquiryFacts where
   courtHoldsInquiry : Prop
@@ -453,17 +486,50 @@ example : ¬ DVASection5BTariffPrescriptionQualifies
   simp [DVASection5BTariffPrescriptionQualifies,
     DVASection1MinisterQualifies,dvaSection5BTariffCategories]
 
-example : DVASection5BCostLiabilityQualifies
-    { complainantIdentity := 20
-      complainantLiableForCosts := True
-      costCategories := dvaSection5BTariffCategories } := by
-  simp [DVASection5BCostLiabilityQualifies,dvaSection5BTariffCategories]
+private def s5bCostLiabilityFixture : DVASection5BCostLiabilityFacts :=
+  { complainantIdentity := 40
+    directionFacts := dvaSection5BParticularsTestFixture.directionGateway
+    directionIdentity := 80
+    costDirectionIdentity := 80
+    costProviderIdentity := 10
+    costCommunicationIdentity := 20
+    costsActuallyIncurred := True
+    complainantLiableForCosts := True
+    costCategories := dvaSection5BTariffCategories }
+
+example : DVASection5BCostLiabilityQualifies s5bCostLiabilityFixture := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
+    dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
-    { complainantIdentity := 20
-      complainantLiableForCosts := False
-      costCategories := dvaSection5BTariffCategories } := by
-  simp [DVASection5BCostLiabilityQualifies,dvaSection5BTariffCategories]
+    { s5bCostLiabilityFixture with complainantLiableForCosts := False } := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
+    dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
+
+example : ¬ DVASection5BCostLiabilityQualifies
+    { s5bCostLiabilityFixture with costProviderIdentity := 999 } := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
+    dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
+
+example : ¬ DVASection5BCostLiabilityQualifies
+    { s5bCostLiabilityFixture with costDirectionIdentity := 999 } := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
+    dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
+
+example : ¬ DVASection5BCostLiabilityQualifies
+    { s5bCostLiabilityFixture with costCommunicationIdentity := 999 } := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
+    dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
+
+example : ¬ DVASection5BCostLiabilityQualifies
+    { s5bCostLiabilityFixture with costsActuallyIncurred := False } := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
+    dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
+
+example : ¬ DVASection5BCostLiabilityQualifies
+    { s5bCostLiabilityFixture with complainantIdentity := 999 } := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
+    dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : DVASection5BCostAbilityInquiryQualifies
     { courtHoldsInquiry := True
