@@ -83,7 +83,7 @@ theorem dva_s5b_end_to_end_binds_response_to_ordered_communication
     f.responseFacts.communicationIdentity =
       f.removalOrderFacts.orderedCommunicationIdentity := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hCommunication⟩
-  exact hCommunication.2
+  exact hCommunication
 
 theorem dva_s5b_end_to_end_rejects_removal_order_for_different_provider
     (f : DVASection5BEndToEndFacts)
