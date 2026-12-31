@@ -1079,6 +1079,14 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
 @[simp] private theorem s5bCostNotificationOnlyFixture_categories :
     s5bCostNotificationOnlyFixture.costCategories = [.informationUnderSection5B7] := rfl
 
+@[simp] private theorem s5bCostNotificationOnlyFixture_direction_identity :
+    s5bCostNotificationOnlyFixture.directionIdentity = 80 := rfl
+
+@[simp] private theorem s5bCostNotificationOnlyFixture_direction_provider_identity :
+    s5bCostNotificationOnlyFixture.directionFacts.directedProviderFacts.providerIdentity = 10 := by
+  change 10 = 10
+  rfl
+
 @[simp] private theorem s5bCostNotificationOnlyFixture_complainant_liability :
     s5bCostNotificationOnlyFixture.complainantLiableForCosts := by
   change True
@@ -1099,8 +1107,7 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
 @[simp] private theorem s5bCostNotificationFactsFixture_service_qualifies :
     DVASection1ElectronicCommunicationsServiceQualifies
       s5bCostNotificationFactsFixture.notificationProviderFacts.serviceFacts := by
-  simp [s5bCostNotificationFactsFixture,dvaSection5BParticularsTestFixture,
-    DVASection1ElectronicCommunicationsServiceQualifies]
+  exact s5bCostNotificationFactsFixture_provider_qualifies.2
 
 @[simp] private theorem s5bCostNotificationFactsFixture_duty_satisfied :
     DVASection5BRespondentNotificationDutySatisfied
@@ -1121,7 +1128,13 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
     trivial
   · refine ⟨s5bCostNotificationCommunicationFixture, rfl, ?_, rfl, ?_⟩
     · refine ⟨by change True; trivial, ?_, rfl⟩
-      exact ⟨s5bCostNotificationFixture_provider_qualifies.2, by trivial⟩
+      have hService :
+          DVASection1ElectronicCommunicationsServiceQualifies
+            dvaSection5BParticularsTestFixture.directionGateway.directedProviderFacts.serviceFacts :=
+        s5bCostNotificationFixture_provider_qualifies.2
+      change DVASection1ElectronicCommunicationsServiceQualifies
+        s5bCostNotificationCommunicationFixture.disclosureFacts.serviceFacts
+      exact ⟨hService, by trivial⟩
     · change True
       trivial
   · exact s5bCostNotificationFixture_provider_qualifies
@@ -1141,11 +1154,14 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
         DVASection5BRespondentNotificationFacts).notificationProviderFacts.providerIdentity = 10 := by
     change 10 = 10
     rfl
-  rw [hIdentity] at hProvider
+  change 999 = 10 at hProvider
   norm_num at hProvider
 
 @[simp] private theorem s5bCostNotificationFactsFixture_direction_identity :
     s5bCostNotificationFactsFixture.directionIdentity = 80 := rfl
+
+@[simp] private theorem s5bCostNotificationFactsFixture_information_provider_identity :
+    s5bCostNotificationFactsFixture.informationProviderIdentity = 10 := rfl
 
 @[simp] private theorem s5bCostNotificationOnlyFixture_wrong_provider_context :
     DVASection5BCostDirectionContextQualifies
@@ -1256,6 +1272,10 @@ private def s5bCostInformationAndNotificationFixture :
 
 @[simp] private theorem s5bCostInformationAndNotificationFixture_direction_identity :
     s5bCostInformationAndNotificationFixture.directionIdentity = 80 := rfl
+
+@[simp] private theorem s5bCostInformationAndNotificationFixture_notification_information_provider_identity :
+    s5bCostInformationAndNotificationFixture.notificationFacts.get!.informationProviderIdentity = 10 := by
+  rfl
 
 @[simp] private theorem s5bCostInformationAndNotificationFixture_direction_provider_identity :
     s5bCostInformationAndNotificationFixture.directionFacts.directedProviderFacts.providerIdentity = 10 := by
