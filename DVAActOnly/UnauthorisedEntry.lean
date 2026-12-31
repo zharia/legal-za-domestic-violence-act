@@ -287,7 +287,7 @@ example : ¬ DVASection1UnauthorisedEntryQualifies
     DVASection1RespondentAttributionQualifies, DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
     DVASection1ThirdPartyActorRelationshipRouteAbsent,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,
-    DVASection1DomesticRelationshipEstablished]
+    thirdPartyActorRelationshipEvidenceForRoute,entryNoRelationshipEvidence,
+    entryFamilyRelationshipEvidence,DVASection1DomesticRelationshipEstablished]
 
 end DomesticViolenceAct
