@@ -43,6 +43,10 @@ structure DVASection5InterimProtectionOrderFacts where
   complainantSufferingOrMaySufferHarmAsResult : Prop
   issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm : Prop
   interimProtectionOrderIssued : Prop
+  /-- Identity of the s 5(2) interim protection order. -/
+  interimOrderIdentity : Nat := 0
+  /-- Whether the issued interim order uses the prescribed form. -/
+  interimProtectionOrderInPrescribedForm : Prop := True
 
 def DVASection5InterimProtectionOrderDutyApplies
     (f : DVASection5InterimProtectionOrderFacts) : Prop :=
