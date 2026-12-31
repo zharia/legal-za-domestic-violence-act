@@ -2,7 +2,7 @@
 
 **Date:** 31 December 2026  
 **Batch:** 1 of the 93-rule semantic review.  
-**Status:** IMPLEMENTED — awaiting exact-head full CI for the integrated s 2A/s 3/s 3A corrections.  
+**Status:** ACCEPTED for AR-001–010. The adjacent AR-011/s 3A identity hardening is a separate next-batch change and is awaiting its own exact-head full CI.  
 **Source:** current consolidated transcription, source/domestic-violence-act-116-of-1998.md, ss 2, 2A, 2B and 3.
 
 ## Review method
@@ -26,7 +26,7 @@ For each crosswalk row, compare the current statutory text with (1) the active L
 
 ## Additional adjacent boundary correction — AR-011 / s 3A
 
-The s 3A entry model was also hardened during this batch because its gateway had treated actual presence of the information-holder at the residence as a precondition. Section 3A(1)(b) requires reasonable suspicion that the information-holder is in a private residence; it does not require the suspicion to prove actual presence. The actual-presence predicate was removed from the gateway and execution conditions. The model now binds the reported incident and alleged offence to one incident identity, and binds the reasonable suspicion to the SAPS member's identity. A false actual-presence observation does not defeat the gateway; wrong incident/member identities do.
+The s 3A entry model was also hardened during this batch because its gateway had treated actual presence of the information-holder at the residence as a precondition. Section 3A(1)(b) requires reasonable suspicion that the information-holder is in a private residence; it does not require the suspicion to prove actual presence. The actual-presence predicate was removed from the gateway and execution conditions. The model now binds the reported incident and alleged offence to one incident identity, and binds the reasonable suspicion to the SAPS member's identity. A false actual-presence observation does not defeat the gateway; wrong incident/member identities do. The further refinement binding the suspicion to the exact information-holder and residence identities is being verified separately.
 
 This adjacent correction is recorded here for transparency; AR-011's full subsection semantic review remains in the next batch.
 
@@ -36,7 +36,7 @@ The semantic models describe the current consolidated statutory text. They do no
 
 ## Verification and acceptance
 
-The integrated code batch is subject to exact-head full CI. Acceptance requires the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory to pass. This note must be updated with the exact accepted code head and run before AR-001–010 are marked accepted.
+**AR-001–010 exact-head full CI:** [53033761093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033761093) passed at code head `89a211c764`. It passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The s 2A discretionary-service and s 3(3) independent-assistance regressions are therefore accepted. The adjacent s 3A person/residence suspicion identity strengthening is not included in this acceptance and remains subject to the next batch's CI.
 
 ## Remaining batches
 
