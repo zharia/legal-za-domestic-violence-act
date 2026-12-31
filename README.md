@@ -10,7 +10,7 @@ The active DVA-only Lean formalisation has substantial coverage across the Pream
 
 Latest accepted substantive code head: `417ad33e273aca4a220610984aa3198ea2624116`.
 
-Exact-head full CI [53000143729](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53000143729) passed at repository head `fac90f4843b3ad8613bc24f33410a0a99ff63694`, including:
+Exact-head full CI [53000658349](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53000658349) passed at repository head `2d5c32315b84b6fecd1a5d8bfe8da8310f188622`, including:
 
 - DVA-only import/scope boundary;
 - whitespace validation and proof-hole scan;
