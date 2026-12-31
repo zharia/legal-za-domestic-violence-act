@@ -62,16 +62,16 @@ def DVASection5BRemovalOrderTargetQualifies
   f.orderedCommunicationIdentity = f.communicationFacts.communicationIdentity ∧
   DVASection1ElectronicCommunicationQualifies f.communicationFacts ∧
   DVASection1ElectronicCommunicationsServiceProviderQualifies f.providerFacts ∧
-  match f.providerUse with
-  | .usedToDisclose =>
-      f.providerFacts.serviceFacts.serviceIdentity =
-        f.communicationFacts.disclosureFacts.serviceFacts.serviceIdentity
-  | .usedToHost hostFacts =>
-      DVASection5BHostQualifies
-        f.communicationFacts.communicationIdentity
-        f.providerFacts.providerIdentity
-        f.providerFacts.serviceFacts.serviceIdentity
-        hostFacts ∧
+  (match f.providerUse with
+    | .usedToDisclose =>
+        f.providerFacts.serviceFacts.serviceIdentity =
+          f.communicationFacts.disclosureFacts.serviceFacts.serviceIdentity
+    | .usedToHost hostFacts =>
+        DVASection5BHostQualifies
+          f.communicationFacts.communicationIdentity
+          f.providerFacts.providerIdentity
+          f.providerFacts.serviceFacts.serviceIdentity
+          hostFacts) ∧
   0 < f.removalOrderIdentity ∧
   0 < f.protectionOrderIdentity ∧
   f.removalOrderProtectionOrderIdentity = f.protectionOrderIdentity ∧
@@ -122,14 +122,16 @@ theorem dva_s5b6_host_route_binds_same_provider_and_service
 theorem dva_s5b6_order_target_requires_same_protection_order_identity
     (f : DVASection5BRemovalOrderTargetFacts)
     (h : DVASection5BRemovalOrderTargetQualifies f) :
-    f.removalOrderProtectionOrderIdentity = f.protectionOrderIdentity :=
-  h.2.2.2.2.2.2.2.2.2.2.2
+    f.removalOrderProtectionOrderIdentity = f.protectionOrderIdentity := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hSame,_⟩
+  exact hSame
 
 theorem dva_s5b6_order_target_requires_immediate_removal_or_disablement
     (f : DVASection5BRemovalOrderTargetFacts)
     (h : DVASection5BRemovalOrderTargetQualifies f) :
-    f.orderRequiresImmediateRemovalOrDisablement :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2
+    f.orderRequiresImmediateRemovalOrDisablement := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hImmediate⟩
+  exact hImmediate
 
 theorem dva_s5b6_order_target_rejects_different_protection_order
     (f : DVASection5BRemovalOrderTargetFacts)
