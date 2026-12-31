@@ -59,14 +59,6 @@ theorem dva_s15_1_costs_order_targets_same_assessed_party
   (h hOrder).2.2
 
 
-theorem dva_s15_1_costs_order_targets_same_assessed_party
-    (f : DVASection15DiscretionaryCostsFacts)
-    (h : DVASection15DiscretionaryCostsOrderQualifies f) :
-    f.costOrderAgainstPartyIdentity = f.partyIdentity := by
-  rcases h with ⟨_hConduct, ⟨_hOrder, ⟨hIdentity, _hVersion⟩⟩⟩
-  exact hIdentity
-
-
 example : ¬ DVASection15DiscretionaryCostsOrderQualifies
     {      partyIdentity := 10
       costOrderAgainstPartyIdentity := 11
@@ -103,7 +95,7 @@ structure DVASection15MandatoryCostsFacts where
   costOrderMade : Prop
   costCategories : List DVASection15MandatoryCostCategory
 
-/-- Substituted s 15(2) requires a costs order
+/-- Current s 15(2) requires a costs order
 against the respondent whenever a final protection order is issued under
 s 6, covering each of the four enumerated statutory cost categories. This
 duty is independent of the discretionary s 15(1) conduct finding. -/
@@ -142,10 +134,10 @@ theorem dva_s15_2_mandatory_costs_include_all_four_enumerated_categories
 
 example : DVASection15DiscretionaryCostsOrderQualifies
     {      partyIdentity := 10
-      costOrderAgainstPartyIdentity := 10
+      costOrderAgainstPartyIdentity := 11
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := False
-      courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := True
-      courtOrdersCostsAgainstParty := True } := by
+      courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := False
+      courtOrdersCostsAgainstParty := False } := by
   simp [DVASection15DiscretionaryCostsOrderQualifies]
 
 example : DVASection15DiscretionaryCostsOrderQualifies
@@ -153,6 +145,14 @@ example : DVASection15DiscretionaryCostsOrderQualifies
       costOrderAgainstPartyIdentity := 10
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := True
       courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := True
+      courtOrdersCostsAgainstParty := True } := by
+  simp [DVASection15DiscretionaryCostsOrderQualifies]
+
+example : ¬ DVASection15DiscretionaryCostsOrderQualifies
+    {      partyIdentity := 10
+      costOrderAgainstPartyIdentity := 10
+      courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := True
+      courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := False
       courtOrdersCostsAgainstParty := True } := by
   simp [DVASection15DiscretionaryCostsOrderQualifies]
 
@@ -203,7 +203,7 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
     dvaSection15MandatoryCostCategories]
 
 example : DVASection15MandatoryCostsOrderQualifies
-    {      finalProtectionOrderIssuedUnderSection6 := True
+    {      finalProtectionOrderIssuedUnderSection6 := False
       respondentIdentity := 20
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := False
