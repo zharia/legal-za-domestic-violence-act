@@ -223,6 +223,12 @@ structure DVASection4AClerkNotificationFacts where
   complainantNotifiedOfNoticeService : Prop
   certifiedCopyOfNoticeForwardedToComplainant : Prop
   notificationsAndForwardingInPrescribedFormAndManner : Prop
+  /-- Identity of the s 4A(9)(a)(i) application-outcome notification event. -/
+  applicationOutcomeNotificationIdentity : Nat := 0
+  /-- Identity of the s 4A(9)(a)(ii) service/return notification event. -/
+  serviceNotificationIdentity : Nat := 0
+  /-- Identity of the s 4A(9)(a)(iii) certified-copy forwarding event. -/
+  certifiedCopyForwardIdentity : Nat := 0
 
 /-- Section 4A(9)(a): outcome notification; if a monitoring notice is
 issued, service/return notification and forwarding of its certified copy.
