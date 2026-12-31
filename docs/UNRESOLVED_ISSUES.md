@@ -2316,3 +2316,16 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 **Verification:** exact-head full CI [52974413882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52974413882) passed at code head `0cfe4ff6e866bdce50665ce4fdaac14a487427cf`, including full Lean build and executable model inventory.
 
 **Disposition — RESOLVED:** the unused target identities are now enforced by the active predicates and covered by exact-head CI. AR-050 still requires full nested-unit semantic/source/reverse-traceability review.
+
+
+## U-119 — Section 7(1)(d)/(g) specified-part identity was not bound to order target — RESOLVED
+
+**Current-Act scope:** Act 116 of 1998, s 7(1)(d) and s 7(1)(g).
+
+**Defect:** specified-part identities were recorded but not required to match the part identified by the protection order. The existing same-parent-residence tests did not by themselves establish target continuity.
+
+**Correction:** paragraph (d) now requires `specifiedPartIdentity = orderSpecifiedPartIdentity`. Paragraph (g) now carries an optional order target: the whole-residence route requires both specified-part identities absent; the specified-part route requires the order target and specified part to match and retains the shared-residence parent link. Core projections and residence-definition composition were updated. Separate negative regressions reject mismatched order targets in both routes. See `source/dva-section7-1-d-g-order-target-identity-2026-12-31.md`.
+
+**Verification:** exact-head full CI [52976408661](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52976408661) passed at code head `57c8943c4efcfcbff7c8d3da6f6d122086fcf9b9`, including full Lean build and executable model inventory.
+
+**Disposition — RESOLVED:** bounded target-identity defect closed. AR-050 remains open for full section 7 nested-unit semantic/source/reverse-traceability review.
