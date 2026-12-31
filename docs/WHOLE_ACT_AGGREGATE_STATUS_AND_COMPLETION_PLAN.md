@@ -508,3 +508,8 @@ The active s 21(2) model was reconciled to the current enacted sentence. The rul
 ## 31 December 2026 — s 7(2)(a) current-text conjunction acceptance
 
 The paragraph (a) order now requires both numbered components joined by the enacted “and”; the alternative-term interpretation selector has been removed. Separate negative regressions reject omission of either component. U-108 is resolved on the current text. Exact-head full CI [52953197705](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52953197705) passed at `0d35d4a31e7baf27d9cbbfc66f854b367d6d1a20`, including full Lean build and executable model inventory. This does not close AR-050's broader source/semantic/reverse-traceability work.
+
+
+## 31 December 2026 — section 16 current amended cross-reference model accepted
+
+The active section 16 formalisation now contains only the current amended cross-references to the Magistrates' Courts Act 1944 and Superior Courts Act 2013. It binds their application to proceedings under the DVA and to the same proceeding identity. Both external Acts remain opaque; no external procedural or jurisdictional semantics are imported. Exact-head full CI [52955870508](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52955870508) passed at code head `c655531afc079fcb2caa280b2e8e8e914d06163f`, including full Lean build and executable model inventory. This accepts the bounded current-law model, not the final source/reverse-traceability audit for section 16 or whole-Act completion.
