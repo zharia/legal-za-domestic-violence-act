@@ -36,7 +36,7 @@ The semantic models describe the current consolidated statutory text. They do no
 
 ## Verification and acceptance
 
-**AR-001–010 exact-head full CI:** [53033761093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033761093) passed at code head `89a211c764`. It passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The s 2A discretionary-service and s 3(3) independent-assistance regressions are therefore accepted. The adjacent s 3A person/residence suspicion identity strengthening is not included in this acceptance and remains subject to the next batch's CI.
+**AR-001–010 exact-head full CI:** [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564) passed at code head `f16444dfcf8a8bac001ea86560e98d95026770ac`. It passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The s 2A discretionary-service and s 3(3) independent-assistance corrections, s 2B recipient proof repairs, and s 3A same-information-holder/residence/SAPS-member suspicion identity joins are accepted at this exact head. The s 3A actual-presence observation remains non-gating.
 
 ## Remaining batches
 
