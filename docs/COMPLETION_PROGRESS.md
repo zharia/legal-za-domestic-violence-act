@@ -330,3 +330,8 @@ Batch 6 AR-051–AR-060 is active: s 7(3)–(7), s 8(1)–(6), s 9(1)–(3), 49 
 Batch 5 AR-041–AR-050 is accepted for its 82 nested source units, semantic model coverage and reverse traceability. The tranche covers s 5C(3), s 6, s 6A and s 7(1)–(2). U-141 closed the s 6A(3) directive coverage gap: all ten statutory subjects are explicit and required, duplicate-free; capture (i) is separate from secure retention/subsequent production (h). Full exact-head CI passed at `ffe3859e213b823b08725728320383af0891ca01` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)).
 
 Batch 6 AR-051–AR-060 is now active: s 7(1)(c), s 7(3)–(7), s 8(1)–(6), s 9(1)–(3), with 55 nested source units. Whole-Act semantic/reverse-traceability, 52-term definition-consumer, semantic-vacuity/cross-section integrity, commencement/interpretation and independent South African legal-review gates remain open.
+
+
+## 1 January 2027 — Batch 6 mapping established
+
+Created the 55-unit source-to-model/reverse-traceability matrix for AR-051–AR-060: s 7(1)(c), s 7(3)–(7), s 8(1)–(6), s 9(1)–(3). Audit: `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`. All 55 IDs are assigned to active modules and semantic evidence; detailed source/version/semantic review, any needed regressions and exact-head full CI remain in progress.

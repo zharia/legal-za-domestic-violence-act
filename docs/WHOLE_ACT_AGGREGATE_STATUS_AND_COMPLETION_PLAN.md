@@ -824,3 +824,8 @@ Batch 5 AR-041–AR-050 is accepted: 82 nested units across s 5C(3), s 6, s 6A a
 **Batch 6 AR-051–AR-060 is now active:** s 7(1)(c), s 7(3)–(7), s 8(1)–(6), and s 9(1)–(3). The nested-source denominator is 55 units. Program increment: `docs/PROGRAM_INCREMENT_BATCH_6_AR051_AR060.md`.
 
 Whole-Act semantic/reverse-traceability acceptance for all 720 source rows and remaining nested units, the 52-term section 1 definition-consumer audit, semantic-vacuity/cross-section integrity, commencement/interpretation holds, independent South African legal review and AR-061–AR-093 remain open.
+
+
+## Batch 6 — nested-unit mapping checkpoint
+
+The 55 source-unit mapping for AR-051–AR-060 is recorded in `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`. Scope: s 7(1)(c), s 7(3)–(7), s 8(1)–(6), s 9(1)–(3). Mapping is assigned 55/55; source/semantic/reverse-traceability review and exact-head full CI remain pending. Batch 6 is active, not accepted.

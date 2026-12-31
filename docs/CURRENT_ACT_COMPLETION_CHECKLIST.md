@@ -433,3 +433,11 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] **U-141 closed:** typed ten-subject s 6A(3) directive inventory, complete/no-duplicate requirement, separate capture/retention, positive/negative regressions.
 - [ ] **Batch 6 AR-051–AR-060:** s 7(1)(c), s 7(3)–(7), s 8(1)–(6), s 9(1)–(3); 55 nested units.
 - [ ] Whole-Act 720-row semantic/reverse-traceability acceptance; 52-term definition-consumer audit; semantic-vacuity/cross-section integrity; commencement/interpretation holds; independent South African legal review; AR-061–AR-093.
+
+
+## Batch 6 mapping checkpoint
+
+- [x] 55/55 source-unit IDs assigned to active modules and semantic evidence in `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`.
+- [ ] Complete source/version/semantic review and reverse traceability for all 55 units.
+- [ ] Resolve or explicitly hold any gaps found; run positive/negative/boundary regressions.
+- [ ] Exact-head full CI and executable model inventory.
