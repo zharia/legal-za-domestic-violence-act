@@ -578,3 +578,8 @@ The active s 17, s 18(1), s 18B and ss 18A–18B source/consumer records were co
 ## 31 December 2026 — s 17(1)(d) legacy identity model quarantined
 
 The two source notes describing the former `DomesticViolence/Offences.lean` declaration/application/declarant identity interface are now explicitly out of scope. The active current-only predicate in `DVAActOnly/Offences.lean` requires either the s 8(4)(a) affidavit route or a declaration relating to an application contemplated in the Act, plus material falsity and wilfulness. It does not impose an extra identity-continuity condition or a proclamation-derived commencement gate. The legacy notes are excluded from completion evidence and listed in `docs/OUT_OF_SCOPE_QUARANTINE_REGISTER_2026-12-29.md`. Current model: `source/section-17-act-only-text-model-2026-12-27.md`.
+
+
+## 31 December 2026 — Act 15/2023 s 19 commencement correction for s 17(1)(d)
+
+The s 17 exact-Gazette collation and publication-offence source note now distinguish the Gazette publication date from the commencement date. Act 15/2023 s 19 supplies the current s 17(1)(d) wording, but Act 15 s 35(2) does not state a commencement date for s 19; the effective interval is therefore unresolved under the permitted source boundary. The former 3 April 2024 commencement assertion and historical date-gated paragraph selector are not part of the active current-only model. The active DVA-only predicate formalises the current document alternatives without a historical date selector. The exact amendment text remains in scope. See `source/section-17-1d-act15-exact-gazette-collation.md`, `source/section-17-exact-gazette-collation.md` and `source/section-17-act-only-text-model-2026-12-27.md`.
