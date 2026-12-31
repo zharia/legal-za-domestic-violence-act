@@ -2407,7 +2407,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Disposition:** implementation and CI verified; complete the AR-031 nested-unit/source and reverse-traceability review.
 
 
-## U-137 — Section 5B(6)(a) removal order was not fully joined to the same protection order or immediate-removal instruction — IMPLEMENTED, VERIFICATION PENDING
+## U-137 — Section 5B(6)(a) removal order was not fully joined to the same protection order or immediate-removal instruction — IMPLEMENTED, EXACT-HEAD CI VERIFIED
 
 **Current-Act scope:** s 5B(6)(a).
 
@@ -2415,12 +2415,12 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Correction:** the target now requires positive removal/protection order identities, equality between the protection-order identity carried by the removal order and the protection order being issued, a qualifying DVA court and same-court identity, and an explicit immediate-removal/disablement instruction. The end-to-end composition now consumes `DVASection5BRemovalOrderPrescribedLinked`, binds its target to the same protection order, and exposes prescribed form, prescribed manner and immediate action through the core theorem.
 
-**Verification:** exact-head full CI pending.
+**Verification:** exact-head full CI [53043008108](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53043008108) passed at code head `9dd67b7f4809280dd1221c6c94066c91f6fd9031`, including DVA-only import boundary, whitespace, proof-hole scan, pinned Lake resolution, full Lean build and executable model inventory.
 
-**Disposition:** implementation complete; verify target, prescribed-order, challenge and end-to-end consumers and complete the AR-033 nested-unit/source review.
+**Disposition:** bounded implementation verified; complete the AR-033 nested-unit/source and reverse-traceability review.
 
 
-## U-138 — Section 5B(10)(b)–(d) cost inquiry and State-refund route lacked current DVA court and payment-order continuity — IMPLEMENTED, VERIFICATION PENDING
+## U-138 — Section 5B(10)(b)–(d) cost inquiry and State-refund route lacked current DVA court and payment-order continuity — IMPLEMENTED, EXACT-HEAD CI VERIFIED
 
 **Current-Act scope:** s 5B(10)(b)–(d).
 
@@ -2428,9 +2428,9 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Correction:** a held cost inquiry now requires a qualifying DVA court and matching inquiry-court identity; the no-inquiry branch remains vacuous, preserving the statutory discretion. Payment orders carry positive identities. A refund decision now consumes the qualifying payment-order record, requires the State-payment branch, binds the payment-order identity to the refund's referenced order identity, and binds the court identity to the qualifying inquiry court. Added projections and a negative regression for payment-order substitution; the core exposes the joined result.
 
-**Verification:** exact-head full CI pending.
+**Verification:** exact-head full CI [53043008108](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53043008108) passed at code head `9dd67b7f4809280dd1221c6c94066c91f6fd9031`, including DVA-only import boundary, whitespace, proof-hole scan, pinned Lake resolution, full Lean build and executable model inventory.
 
-**Disposition:** implementation complete; verify all cost inquiry, State-payment and refund consumers and complete the AR-037 nested-unit/source review.
+**Disposition:** bounded inquiry/payment/refund implementation verified; U-139 remains open for s 5B(10)(a) cost nexus and AR-037 nested-unit/source review.
 
 
 ## U-139 — Section 5B(10)(a) cost liability lacks typed direction/provider/communication nexus — OPEN
