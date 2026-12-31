@@ -2387,7 +2387,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Defect:** the active facts contained `interimProtectionOrderInPrescribedForm`, but `DVASection5InterimProtectionOrderCompliant` ignored it and required only that an order be issued when the statutory threshold applied. The field also defaulted to `True`, so an omitted form assertion was silently treated as compliant.
 
-**Correction:** the form field now defaults to `False` and the compliance consequence requires (i) issuance, (ii) prescribed form and (iii) a positive interim-order identity when the duty applies. Added positive and negative compliance regressions. The s 5 court-definition wrapper now projects the issuance result from the strengthened compliance tuple.
+**Correction:** the form field now defaults to `False` and the compliance consequence requires (i) issuance, (ii) prescribed form and (iii) a positive interim-order identity when the duty applies. Added positive and negative compliance regressions. The s 5 court-definition wrapper now projects the issuance result from the strengthened compliance tuple. The s 5(6) effect predicate and s 5(3) capture/notification lifecycle now consume the same compliant issuance condition and bind the order-facts identity to the order identity used for service and capture; the requirement therefore cannot be bypassed by downstream consumers.
 
 **Verification:** exact-head full CI pending.
 
