@@ -45,7 +45,9 @@ structure DVASection4AJointResidenceNoticeThresholdFacts where
   /-- Identity of the s 4A(6)(b) monitoring notice. -/
   noticeIdentity : Nat := 0
 
- /- The s 4A(5) power to consider additional evidence is discretionary. Any evidence actually considered must be included in the record under the s 4A(5) model, but s 4A(6) does not require the court to take additional evidence where the sworn application itself establishes the statutory grounds. -/\n\ndef DVASection4AJointResidenceNoticeThresholdLinked
+ /- The s 4A(5) power to consider additional evidence is discretionary. Any evidence actually considered must be included in the record under the s 4A(5) model, but s 4A(6) does not require the court to take additional evidence where the sworn application itself establishes the statutory grounds. -/
+
+def DVASection4AJointResidenceNoticeThresholdLinked
     (f : DVASection4AJointResidenceNoticeThresholdFacts) : Prop :=
   DVASection4AJointResidenceApplicationLinked f.applicationLink ∧
   (f.noticeIssued →
