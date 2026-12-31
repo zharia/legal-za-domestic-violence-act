@@ -44,7 +44,6 @@ def DVASection2AReportRecipientDefinitionLinked
   link.reportingFacts.reporterIdentity = link.procedureFacts.reporterIdentity ∧
   (DVASection2AReportingTrigger link.reportingFacts →
     (link.recipientFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
-      link.recipientFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
       DVASection2AFullCompliance {
         reportingFacts := link.reportingFacts
         procedureFacts := link.procedureFacts } ∧
@@ -55,7 +54,8 @@ theorem dva_s2a_report_recipient_is_DVA_defined_and_identity_bound
     (link : DVASection2AReportRecipientDefinitionLink)
     (h : DVASection2AReportRecipientDefinitionLinked link)
     (hTrigger : DVASection2AReportingTrigger link.reportingFacts) :
-    DVASection2AFullCompliance {
+    link.recipientFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
+      DVASection2AFullCompliance {
         reportingFacts := link.reportingFacts
         procedureFacts := link.procedureFacts } ∧
       link.recipientFacts.recipient = link.procedureFacts.recipient ∧
@@ -144,6 +144,7 @@ theorem dva_s2b_initial_recipient_uses_DVA_social_worker_or_SAPS_institution
     (h : DVASection2BRecipientDefinitionLinked link)
     (hInitialReport : link.reportFacts.reportMadeToPermittedSection2B1Recipient) :
     link.initialRecipientFacts.reportIdentity = link.reportFacts.reportIdentity ∧
+      link.initialRecipientFacts.reportIdentity = link.reportFacts.reportIdentity ∧
       link.procedureFacts.reportMade ∧
       DVASection2BReportProcedureCompliant link.procedureFacts ∧
       DVASection2BInitialRecipientQualifies link.initialRecipientFacts :=
@@ -154,6 +155,7 @@ theorem dva_s2b_submission_recipient_uses_DVA_social_worker_or_SAPS_member
     (h : DVASection2BRecipientDefinitionLinked link)
     (hSubmission : link.procedureFacts.reportMade) :
     link.submissionRecipientFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
+      link.submissionRecipientFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
       DVASection2BSubmissionRecipientQualifies link.submissionRecipientFacts :=
   h.2.2.2 hSubmission
 
@@ -304,6 +306,7 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         socialWorkerIdentity := some 51
         socialWorkerEvidence := some (s2RecipientSocialWorker 51) }
       submissionRecipientFacts := {
+        reportIdentity := 250
         recipient := .memberOfSAPS
         recipientIdentity := 52
         socialWorkerEvidence := s2RecipientSocialWorker 52
@@ -338,6 +341,7 @@ example : DVASection2BRecipientDefinitionLinked
         madeInPrescribedManner := True
         reasonsForReportSetOut := True }
       initialRecipientFacts := {
+        reportIdentity := 250
         recipient := .southAfricanPoliceService
         socialWorkerIdentity := none
         socialWorkerEvidence := none }
@@ -367,6 +371,7 @@ example : DVASection2AReportRecipientDefinitionLinked
         submittedInPrescribedManner := True
         submittedWithoutDelay := True }
       recipientFacts := {
+        reportIdentity := 240
         recipient := .memberOfSAPS
         recipientIdentity := 41
         socialWorkerEvidence := s2RecipientSocialWorker 41
@@ -399,10 +404,12 @@ example : DVASection2BRecipientDefinitionLinked
         madeInPrescribedManner := True
         reasonsForReportSetOut := True }
       initialRecipientFacts := {
+        reportIdentity := 250
         recipient := .socialWorker
         socialWorkerIdentity := some 51
         socialWorkerEvidence := some (s2RecipientSocialWorker 51) }
       submissionRecipientFacts := {
+        reportIdentity := 250
         recipient := .memberOfSAPS
         recipientIdentity := 52
         socialWorkerEvidence := s2RecipientSocialWorker 52
@@ -428,6 +435,7 @@ example : ¬ DVASection2AReportRecipientDefinitionLinked
         submittedInPrescribedManner := True
         submittedWithoutDelay := True }
       recipientFacts := {
+        reportIdentity := 240
         recipient := .socialWorker
         recipientIdentity := 42
         socialWorkerEvidence := s2RecipientSocialWorker 41
@@ -460,10 +468,12 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         madeInPrescribedManner := True
         reasonsForReportSetOut := True }
       initialRecipientFacts := {
+        reportIdentity := 250
         recipient := .southAfricanPoliceService
         socialWorkerIdentity := none
         socialWorkerEvidence := none }
       submissionRecipientFacts := {
+        reportIdentity := 250
         recipient := .memberOfSAPS
         recipientIdentity := 51
         socialWorkerEvidence := s2RecipientSocialWorker 51
@@ -496,10 +506,12 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         madeInPrescribedManner := True
         reasonsForReportSetOut := True }
       initialRecipientFacts := {
+        reportIdentity := 250
         recipient := .southAfricanPoliceService
         socialWorkerIdentity := none
         socialWorkerEvidence := none }
       submissionRecipientFacts := {
+        reportIdentity := 250
         recipient := .memberOfSAPS
         recipientIdentity := 51
         socialWorkerEvidence := s2RecipientSocialWorker 51
@@ -542,7 +554,7 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         recipient := .memberOfSAPS
         recipientIdentity := 51
         socialWorkerEvidence := s2RecipientSocialWorker 51
-        sapsMemberEvidence := s2RecipientMember 51 } } } := by
+        sapsMemberEvidence := s2RecipientMember 51 } } := by
   simp [DVASection2BRecipientDefinitionLinked,
     DVASection2BReportProcedureCompliant,
     DVASection2BInitialRecipientQualifies,
@@ -580,7 +592,7 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         recipient := .memberOfSAPS
         recipientIdentity := 51
         socialWorkerEvidence := s2RecipientSocialWorker 51
-        sapsMemberEvidence := s2RecipientMember 51 } } } := by
+        sapsMemberEvidence := s2RecipientMember 51 } } := by
   simp [DVASection2BRecipientDefinitionLinked,
     DVASection2BReportProcedureCompliant,
     DVASection2BInitialRecipientQualifies,
