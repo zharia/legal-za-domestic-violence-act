@@ -350,8 +350,6 @@ example : DVASection5CComplainantRespondentIdentityLinked
 
 private def s5cCourtFixture : DVASection1CourtFacts :=
   { courtIdentity := 7
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := True
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 private def s5cReversedPendingApplicationsFixture :
@@ -694,7 +692,7 @@ example : DVASection5CCombinedCompliant s5cCombinedFixture := by
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion,
+    ,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection5CComplainantRespondentIdentityLinked,
@@ -726,7 +724,7 @@ example : ¬ DVASection5CCombinedCompliant
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion,
+    ,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection5CComplainantRespondentIdentityLinked,
