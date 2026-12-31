@@ -2558,7 +2558,7 @@ example : DVASection5InterimOrderEffectQualifies
 example : ¬ DVASection5InterimOrderEffectQualifies
     { s5InterimOrderEffectFixture with
       servedOrderIdentity := 501 } := by
-  simp [DVASection5InterimOrderEffectQualifies,
+  simp [DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -2588,7 +2588,7 @@ example : ¬ DVASection5InterimOrderEffectQualifies
 example : ¬ DVASection5InterimOrderEffectQualifies
     { s5InterimOrderEffectFixture with
       noticeOfExistenceAndContentServedOnRespondent := False } := by
-  simp [DVASection5InterimOrderEffectQualifies,
+  simp [DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -2619,7 +2619,7 @@ example : DVASection5InterimOrderEffectQualifies
     { s5InterimOrderEffectFixture with
       noticeOfExistenceAndContentServedOnRespondent := False
       orderEffective := False } := by
-  simp [DVASection5InterimOrderEffectQualifies,
+  simp [DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -2703,7 +2703,7 @@ private def s5InterimOrderDurationFixture :
 example : DVASection5InterimOrderDurationQualifies
     s5InterimOrderDurationFixture := by
   simp [DVASection5InterimOrderDurationQualifies,
-    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderDurationFixture,s5InterimOrderEffectFixture,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
@@ -2732,7 +2732,7 @@ example : ¬ DVASection5InterimOrderDurationQualifies
     { s5InterimOrderDurationFixture with
       setAsideOrderIdentity := 501 } := by
   simp [DVASection5InterimOrderDurationQualifies,
-    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderDurationFixture,s5InterimOrderEffectFixture,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
@@ -2761,7 +2761,7 @@ example : ¬ DVASection5InterimOrderDurationQualifies
     { s5InterimOrderDurationFixture with
       setAsideByCompetentCourt := True } := by
   simp [DVASection5InterimOrderDurationQualifies,
-    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderDurationFixture,s5InterimOrderEffectFixture,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
@@ -2791,7 +2791,7 @@ example : DVASection5InterimOrderDurationQualifies
       setAsideByCompetentCourt := True
       orderInForce := False } := by
   simp [DVASection5InterimOrderDurationQualifies,
-    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderDurationFixture,s5InterimOrderEffectFixture,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
@@ -2890,7 +2890,7 @@ example : DVASection6Section5_3NoShowLifecycleCompliant
     s6Section5_3NoShowLifecycleFixture := by
   simp [DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
-    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
@@ -2924,7 +2924,7 @@ example : ¬ DVASection6Section5_3NoShowLifecycleCompliant
       extendedInterimOrderIdentity := 501 } := by
   simp [DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
-    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
@@ -2958,7 +2958,7 @@ example : ¬ DVASection6Section5_3NoShowLifecycleCompliant
       complainantIdentity := 21 } := by
   simp [DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
-    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     s6Section5_3NoShowLifecycleFixture,s5InterimOrderDurationFixture,
@@ -3256,7 +3256,7 @@ example : DVASection6ExtendedDateDischargeLifecycleCompliant
   simp [DVASection6ExtendedDateDischargeLifecycleCompliant,
     DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
-    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     DVASection6ExtendedDateDischargePermitted,
@@ -3293,7 +3293,7 @@ example : ¬ DVASection6ExtendedDateDischargeLifecycleCompliant
   simp [DVASection6ExtendedDateDischargeLifecycleCompliant,
     DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
-    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     DVASection6ExtendedDateDischargePermitted,
@@ -3330,7 +3330,7 @@ example : ¬ DVASection6ExtendedDateDischargeLifecycleCompliant
   simp [DVASection6ExtendedDateDischargeLifecycleCompliant,
     DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
-    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     DVASection6ExtendedDateDischargePermitted,
@@ -3429,7 +3429,7 @@ example : DVASection6Section5_3NoShowClerkLinked
   simp [DVASection6Section5_3NoShowClerkLinked,
     DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
-    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     DVASection1ClerkOfCourtQualifies,
@@ -3466,7 +3466,7 @@ example : ¬ DVASection6Section5_3NoShowClerkLinked
   simp [DVASection6Section5_3NoShowClerkLinked,
     DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
-    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     DVASection1ClerkOfCourtQualifies,
@@ -3693,7 +3693,7 @@ example : ¬ DVASection6Section5_3NoShowClerkLinked
   simp [DVASection6Section5_3NoShowClerkLinked,
     DVASection6Section5_3NoShowLifecycleCompliant,
     DVASection5InterimOrderDurationQualifies,
-    DVASection5InterimOrderEffectQualifies,
+    DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     DVASection6Section5_3NoShowDutySatisfied,
     DVASection1ClerkOfCourtQualifies,
