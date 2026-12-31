@@ -254,18 +254,93 @@ def DVASection1PrescribedQualifies
     (evidence : DVASection1PrescribedEvidence) : Prop :=
   evidence.providedForBySection19Regulation
 
-/-- Typed evidence for an individual statutory use of a s 1 prescribed
-matter. The event and matter identities are supplied by the operational
-record, not by the evidence record itself. -/
+/-- The currently formalised section 1 prescribed-use sites. This is a
+bounded inventory, not a claim that the whole-Act A5 audit is complete. -/
+inductive DVASection1PrescribedConsumerUse
+  | section2NoticeInformation
+  | section2ExplanationManner
+  | section2AReportForm
+  | section2AReportManner
+  | section2BReportForm
+  | section2BReportManner
+  | section3ShelterHealthList
+  | section3NoticeInformation
+  | section5BDirectionForm
+  | section5BInformationFurnishingManner
+  | section5BInformationAffidavitForm
+  | section5BDirectionServiceManner
+  | section5BProviderApplicationManner
+  | section5BProviderApplicationAffidavitForm
+  | section5BProviderApplicationAdditionalEvidenceManner
+  | section5BProviderApplicationOutcomeNoticeForm
+  | section5BProviderApplicationOutcomeNoticeManner
+  | section5BRemovalOrderForm
+  | section5BRemovalOrderManner
+  | section5BProviderChallengeManner
+  | section5BProviderChallengeAffidavitForm
+  | section5BChallengeAdditionalEvidenceManner
+  | section5BChallengeAdditionalEvidenceAffidavitForm
+  | section5BChallengeOutcomeNoticeForm
+  | section5BChallengeOutcomeNoticeManner
+  | section5BProviderListChangeNotificationManner
+  | section5BProviderListProvisionManner
+  deriving DecidableEq, Repr
+
+def dvaSection1PrescribedConsumerUses :
+    List DVASection1PrescribedConsumerUse :=
+  [ .section2NoticeInformation
+  , .section2ExplanationManner
+  , .section2AReportForm
+  , .section2AReportManner
+  , .section2BReportForm
+  , .section2BReportManner
+  , .section3ShelterHealthList
+  , .section3NoticeInformation
+  , .section5BDirectionForm
+  , .section5BInformationFurnishingManner
+  , .section5BInformationAffidavitForm
+  , .section5BDirectionServiceManner
+  , .section5BProviderApplicationManner
+  , .section5BProviderApplicationAffidavitForm
+  , .section5BProviderApplicationAdditionalEvidenceManner
+  , .section5BProviderApplicationOutcomeNoticeForm
+  , .section5BProviderApplicationOutcomeNoticeManner
+  , .section5BRemovalOrderForm
+  , .section5BRemovalOrderManner
+  , .section5BProviderChallengeManner
+  , .section5BProviderChallengeAffidavitForm
+  , .section5BChallengeAdditionalEvidenceManner
+  , .section5BChallengeAdditionalEvidenceAffidavitForm
+  , .section5BChallengeOutcomeNoticeForm
+  , .section5BChallengeOutcomeNoticeManner
+  , .section5BProviderListChangeNotificationManner
+  , .section5BProviderListProvisionManner
+  ]
+
+theorem dva_s1_prescribed_consumer_inventory_exact_length :
+    dvaSection1PrescribedConsumerUses.length = 27 := by decide
+
+theorem dva_s1_prescribed_consumer_inventory_nodup :
+    dvaSection1PrescribedConsumerUses.Nodup := by decide
+
+theorem dva_s1_prescribed_consumer_inventory_complete
+    (useSite : DVASection1PrescribedConsumerUse) :
+    useSite ∈ dvaSection1PrescribedConsumerUses := by
+  cases useSite <;> decide
+
+/-- Typed evidence for one specific section 1 prescribed-use site. -/
 structure DVASection1PrescribedUseEvidence where
+  useSite : DVASection1PrescribedConsumerUse
   eventIdentity : Nat
   matterIdentity : Nat
   prescribedMatter : DVASection1PrescribedEvidence
 
 def DVASection1PrescribedUseEvidenceQualifies
     (evidence : DVASection1PrescribedUseEvidence)
+    (expectedUse : DVASection1PrescribedConsumerUse)
     (expectedEventIdentity expectedMatterIdentity : Nat) : Prop :=
-  evidence.eventIdentity = expectedEventIdentity ∧
+  evidence.useSite = expectedUse ∧
+    evidence.eventIdentity = expectedEventIdentity ∧
     evidence.matterIdentity = expectedMatterIdentity ∧
     evidence.prescribedMatter.matterIdentity = expectedMatterIdentity ∧
     DVASection1PrescribedQualifies evidence.prescribedMatter
@@ -273,10 +348,10 @@ def DVASection1PrescribedUseEvidenceQualifies
 theorem dva_s1_prescribed_use_evidence_binds_event_and_matter
     (evidence : DVASection1PrescribedUseEvidence)
     (h : DVASection1PrescribedUseEvidenceQualifies evidence
-      evidence.eventIdentity evidence.matterIdentity) :
+      evidence.useSite evidence.eventIdentity evidence.matterIdentity) :
     evidence.prescribedMatter.matterIdentity = evidence.matterIdentity ∧
       DVASection1PrescribedQualifies evidence.prescribedMatter := by
-  exact ⟨h.2.2.1, h.2.2.2⟩
+  exact ⟨h.2.2.2.1, h.2.2.2.2⟩
 
 theorem dva_s1_prescribed_requires_section19_regulation
     (evidence : DVASection1PrescribedEvidence)
