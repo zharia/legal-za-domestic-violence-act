@@ -65,8 +65,6 @@ theorem dva_s13_1_c_alternative_execution_requires_court_order
 
 private def s13AltCourt : DVASection1CourtFacts :=
   { courtIdentity := 13
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 private def s13AltExecution : DVASection13AlternativeServiceExecutionFacts :=
@@ -87,7 +85,7 @@ example : DVASection13AlternativeServiceExecutionCompliant
     s13AltExecution := by
   simp [DVASection13AlternativeServiceExecutionCompliant,
     DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s13AltExecution,s13AltCourt]
 
 example : ¬ DVASection13AlternativeServiceExecutionCompliant
@@ -101,7 +99,7 @@ example : ¬ DVASection13AlternativeServiceExecutionCompliant
     { s13AltExecution with servedPersonIdentity := some 22 } := by
   simp [DVASection13AlternativeServiceExecutionCompliant,
     DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s13AltExecution,s13AltCourt]
 
 example : ¬ DVASection13AlternativeServiceExecutionCompliant
@@ -109,7 +107,7 @@ example : ¬ DVASection13AlternativeServiceExecutionCompliant
       alternativeServiceMatchesOrderSpecification := False } := by
   simp [DVASection13AlternativeServiceExecutionCompliant,
     DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s13AltExecution,s13AltCourt]
 
 
@@ -119,7 +117,7 @@ example : ¬ DVASection13AlternativeServiceExecutionCompliant
         courtMadeAlternativeServiceOrder := False } } := by
   simp [DVASection13AlternativeServiceExecutionCompliant,
     DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s13AltExecution,s13AltCourt]
 
 
