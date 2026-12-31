@@ -17,6 +17,7 @@ import DVAActOnly.Section4A10Execution
 import DVAActOnly.Section4A11ExpiryReport
 import DVAActOnly.Section4A12NationalInstructions
 import DVAActOnly.Section4CaptureLifecycle
+import DVAActOnly.Section4PrescribedLink
 import DVAActOnly.Section5CaptureLifecycle
 import DVAActOnly.Section6CaptureLifecycle
 import DVAActOnly.Section5ChildInvestigation
