@@ -522,3 +522,8 @@ The semantic-vacuity pass found unused target identities in the paragraph (f) an
 ## 31 December 2026 — section 7(1)(d)/(g) specified-part order-target identity accepted
 
 The specified-part identity in s 7(1)(d) now matches the part named by the protection order; s 7(1)(g) similarly binds its selected specified-part branch to the same order target and shared residence, while the whole-residence branch carries no part target. Core and DVA residence-definition projections were updated. Exact-head full CI [52976408661](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52976408661) passed at `57c8943c4efcfcbff7c8d3da6f6d122086fcf9b9`; U-119 resolved. AR-050 remains open for full section 7 closure.
+
+
+## 31 December 2026 — section 7(2)(b) police-station recommendation accepted
+
+The recommendation model now binds the station the complainant is recommended to approach to the identified relevant police station and explicitly represents the approach recommendation, preserving the prosecution-purpose requirement. Mismatch and omission regressions were added; core projection exposes the requirements. Exact-head full CI [52977027017](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977027017) passed at `ef296e14e1fcfd072b3584437765e0301c7c85bf`; U-120 resolved. AR-050 remains open for full section 7 closure.
