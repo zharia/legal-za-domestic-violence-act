@@ -278,7 +278,7 @@ example : ¬ DVASection2AMayProvideOrRefer
         referralMade := False } := by
     simp [DVASection2AReportingTrigger, functionarySocialWorker,
       functionaryMedical, DVASection1FunctionaryDetailedQualifies,
-      DVASection1SocialWorkerQualifies, DVASection1ProtectedPersonQualifies,
+      DVASection1ProtectedPersonQualifies,
       DVASection1Child]
   have hAction : (True ∨ False) := Or.inl True
   have hEval := h hTrigger hAction
@@ -351,8 +351,9 @@ theorem dva_s2a_services_or_referral_are_not_mandatory_compliance_elements
     (f : DVASection2AFunctionaryReportingFacts)
     (hTrigger : DVASection2AReportingTrigger f)
     (hCompliant : DVASection2ACompliant f) :
-    f.reportCompletedWithoutDelay ∧ f.riskAssessmentConducted :=
-  hCompliant hTrigger
+    f.reportCompletedWithoutDelay ∧ f.riskAssessmentConducted := by
+  rcases hCompliant hTrigger with ⟨hReport,hRisk,_hOptionalServiceTiming⟩
+  exact ⟨hReport,hRisk⟩
 
 
 example : DVASection2AReportingTrigger
