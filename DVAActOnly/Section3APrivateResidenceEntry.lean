@@ -26,6 +26,8 @@ structure DVASection3AEntryGatewayFacts where
   personWhoMayFurnishInformationIdentity : Nat
   residenceEvidence : DVASection1ResidenceFacts
   privateResidenceOnEvidence : Prop
+  /-- Observational only: actual presence is not a statutory precondition. -/
+  personActuallyPresentAtResidence : Prop := False
   /-- Identity of the member whose reasonable suspicion supports entry. -/
   suspicionOfficerIdentity : Nat
   reasonableSuspicionByMemberThatInformationHolderIsInPrivateResidence : Prop
@@ -141,6 +143,7 @@ private def s3aGateway : DVASection3AEntryGatewayFacts :=
       usedAsPlaceOfResidenceByNaturalPerson := True
       otherPersonsAlsoOccupy := True }
     privateResidenceOnEvidence := True
+    personActuallyPresentAtResidence := False
     suspicionOfficerIdentity := 31
     reasonableSuspicionByMemberThatInformationHolderIsInPrivateResidence := True }
 
@@ -196,6 +199,42 @@ example : ¬ DVASection3AEntryGatewayAvailable
 example : ¬ DVASection3AEntryGatewayAvailable
     { s3aGateway with
       allegedOffenceContainsPhysicalViolenceElement := False } := by
+  simp [DVASection3AEntryGatewayAvailable,
+    DVASection1MemberOfSAPSQualifies,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1ResidenceQualifies,s3aGateway,s3aMember,
+    s3aDomesticViolence]
+
+example : DVASection3AEntryGatewayAvailable
+    { s3aGateway with personActuallyPresentAtResidence := False } := by
+  simp [DVASection3AEntryGatewayAvailable,
+    DVASection1MemberOfSAPSQualifies,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1ResidenceQualifies,s3aGateway,s3aMember,
+    s3aDomesticViolence]
+
+example : ¬ DVASection3AEntryGatewayAvailable
+    { s3aGateway with reportIncidentIdentity := 71 } := by
+  simp [DVASection3AEntryGatewayAvailable,
+    DVASection1MemberOfSAPSQualifies,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1ResidenceQualifies,s3aGateway,s3aMember,
+    s3aDomesticViolence]
+
+example : ¬ DVASection3AEntryGatewayAvailable
+    { s3aGateway with suspicionOfficerIdentity := 99 } := by
   simp [DVASection3AEntryGatewayAvailable,
     DVASection1MemberOfSAPSQualifies,
     DVASection1DomesticViolenceQualifies,
