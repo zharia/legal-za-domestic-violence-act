@@ -1,7 +1,7 @@
 # Section 7(4A)(c) — prosecutor identity for report acquisition
 
 **Date:** 31 December 2026  
-**Status:** Implementation committed; exact-head CI pending.  
+**Status:** Accepted; exact-head full CI passed.  
 **Source:** Act 116 of 1998, s 7(4A)(c), `source/domestic-violence-act-116-of-1998.md`, within the s 7(4A) text at lines 1530–1555.
 
 ## Defect
@@ -14,5 +14,5 @@ Added `reportObtainedByProsecutorIdentity` and require it to equal `prosecutorId
 
 ## Verification
 
-The first exact-head runs after adding the field exposed an outdated theorem projection; it was corrected. Exact-head full CI [52954396965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954396965) is the acceptance gate for the prosecutor identity correction. The later field cleanup is included in the latest queued run [52954459500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954459500). Do not claim acceptance until the latest exact-head run passes the full Lean build and executable model inventory.
+The first exact-head runs exposed an outdated theorem projection and an over-broad replacement in the warrant predicate; both were corrected. Exact-head full CI [52954752370](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954752370) passed at code head `7329e7808d3922be76fdc8a10f6adf5c35f49073`, including full Lean build and executable model inventory. The unused magistrate identity field was removed; the relevant-court actor qualification remains.
 
