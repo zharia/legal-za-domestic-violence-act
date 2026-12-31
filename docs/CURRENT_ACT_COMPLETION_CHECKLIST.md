@@ -7,7 +7,7 @@
 
 ## 1. Current accepted implementation head
 
-Latest accepted substantive code head: `417ad33e273aca4a220610984aa3198ea2624116`. Exact-head full CI [53000658349](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53000658349) passed at repository head `2d5c32315b84b6fecd1a5d8bfe8da8310f188622` the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The active s 1 court definition, s 11, s 12, s 15, s 16 and s 17 models target the current operative Act only; superseded harassment/emotional-abuse models and historical selectors are excluded from the active DVA-only core. External Acts remain opaque.
+Latest accepted substantive code head: `9e49801e368d1bf6c5d2d56b54ee23ba42c30002`. Exact-head full CI [53004233383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53004233383) passed at this code head the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The active s 1 court definition, s 11, s 12, s 15, s 16 and s 17 models target the current operative Act only; superseded harassment/emotional-abuse models and historical selectors are excluded from the active DVA-only core. External Acts remain opaque.
 
 ## 2. Statutory coverage checkpoint
 
@@ -16,7 +16,7 @@ The completion denominator is the current Act's operative units: Preamble, long 
 | Current Act unit | Existing model/evidence | Remaining acceptance work |
 |---|---|---|
 | Preamble / long title | Structural/source inventory exists | Final source-unit and semantic traceability reconciliation |
-| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried | A5 definition-consumer closure for remaining terms; current-source/effective-status reconciliation. U-083 remains a reasoned provisional interpretation; U-084 typed harassment communication evidence is resolved; s 1(1) third-party actor outsider evidence now has six identity-bound route records and DVA-only consumer integration. Independent legal review remains Stage 10 |
+| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried; current s 1 “prescribed” definition now has a 19-use s 5B consumer bridge | A5 definition-consumer closure for all remaining terms; current-source/effective-status reconciliation. U-083 remains a reasoned provisional interpretation; U-084 typed harassment communication evidence is resolved; s 1(1) third-party actor outsider evidence now has six identity-bound route records and DVA-only consumer integration. Independent legal review remains Stage 10 |
 | s 2 — duties of SAPS and clerks | Assistance and rights models exist | Paragraph-level source-to-model disposition and independent review |
 | s 3 — arrest | Current arrest framework modelled | Source-to-predicate and boundary review |
 | s 3A — entry into private residence | Private-residence entry gateway modelled; CPA reference opaque | Current-source and commencement-status closure; no CPA test imported |
@@ -130,8 +130,8 @@ Source: `source/dva-section7-3-housing-payment-identity-2026-12-31.md`. AR-050 r
 
 ## 31 December 2026 — s 7(4A)(c) actor-identity correction
 
-- [ ] The report-acquiring prosecutor is now bound to the same prosecutor whose relevant-court attachment is established; a negative mismatch regression is present and the core projection exposes the equality.
-- [ ] Exact-head full CI [52954459500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954459500) pending; U-116 remains in verification.
+- [x] The report-acquiring prosecutor is bound to the same prosecutor whose relevant-court attachment is established; a negative mismatch regression is present and the core projection exposes the equality.
+- [x] Exact-head full CI [52955273333](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52955273333) passed; U-116 resolved.
 
 
 ## 31 December 2026 — s 7(4A)(a) evidence identity
@@ -151,10 +151,10 @@ This closes the bounded section 16 model correction, not the whole section 16 so
 
 ## 31 December 2026 — s 7(1)(f)/(h) target identity audit
 
-- [ ] Paragraph (f): target place identity is bound to the place identity named by the protection order.
-- [ ] Paragraph (h): other-act identity is bound to the act identity specified in the protection order.
-- [ ] Negative regressions reject each mismatch; core projections expose both equalities.
-- [ ] Exact-head full CI pending at code head `2448182d75ef2110d23f70f90389ee359e92c55f`.
+- [x] Paragraph (f): target place identity is bound to the place identity named by the protection order.
+- [x] Paragraph (h): other-act identity is bound to the act identity specified in the protection order.
+- [x] Negative regressions reject each mismatch; core projections expose both equalities.
+- [x] Exact-head full CI [52974413882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52974413882) passed at code head `0cfe4ff6e866bdce50665ce4fdaac14a487427cf`.
 
 Source: `source/dva-section7-1-f-h-order-target-identity-2026-12-31.md`. This bounded correction does not close AR-050's remaining section 7 nested-unit review.
 
@@ -253,3 +253,13 @@ The s 17 exact-Gazette collation and publication-offence source note now disting
 ## 31 December 2026 — unresolved-register scope reclassification (U-027, U-029–U-051)
 
 The unresolved register contained a substantial block of historical tasks for regulations, forms, National Instructions, actual directives, reports, parliamentary records, external statutory procedures and proclamation searches. These were inconsistent with the binding current-Act-only mandate. U-030–U-051 have now been reclassified: external instruments and operational records are quarantined; DVA statutory text remains in scope. U-030 retains only s 6A's DVA repository-governance text with unresolved commencement; U-033 and U-043 retain current-text/source reconciliation only; U-029 and U-027 are narrowed to DVA-only procedural semantics, proof/test and traceability. The quarantine register records the grouped disposition in section 14. No external instrument or proclamation is used to establish a DVA proposition or commencement date. The project remains open for whole-Act semantic acceptance, per-unit source-to-model/reverse traceability, semantic-vacuity audit and independent legal review.
+
+
+## 31 December 2026 — current s 1 “prescribed” definition and s 5B consumer closure
+
+- [x] The active current-only section 1 definition in `DVAActOnly/Definitions.lean` requires a matter to be provided for by a regulation made under DVA s 19. No regulation or form content is imported.
+- [x] `DVAActOnly/Section5BPrescribedDefinitionLink.lean` enumerates 19 s 5B form/manner use-sites and requires event/use/matter identity continuity plus the section 1 predicate whenever the corresponding event occurs.
+- [x] The inventory has exact length 19, is duplicate-free, and covers every constructor in the finite use-site type. Positive and negative regressions cover qualification, wrong event, wrong matter and unprovided matter.
+- [x] Exact-head full CI [53004233383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53004233383) passed at code head `9e49801e368d1bf6c5d2d56b54ee23ba42c30002`.
+
+Source: `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`. This closes only the current s 5B use-site set. The wider A5 audit of other “prescribed” occurrences and all other definition consumers remains open.
