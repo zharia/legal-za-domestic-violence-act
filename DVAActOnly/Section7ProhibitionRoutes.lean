@@ -198,9 +198,11 @@ def DVASection7_1GPreventionProhibitionPermitted
       (match f.locationKind with
        | .sharedResidence =>
            f.specifiedPartIdentity = none ∧
+             f.orderSpecifiedPartIdentity = none ∧
              f.specifiedPartParentResidenceIdentity = none
        | .specifiedPart =>
            f.specifiedPartIdentity.isSome ∧
+             f.orderSpecifiedPartIdentity = f.specifiedPartIdentity ∧
              f.specifiedPartParentResidenceIdentity =
                some f.sharedResidenceIdentity ∧
              f.specifiedPartBelongsToSharedResidence) ∧
@@ -215,7 +217,8 @@ theorem dva_s7_1_g_specified_part_binds_same_shared_residence
       some f.sharedResidenceIdentity := by
   rcases h hImposed with ⟨_, _, _, hLocation, _⟩
   rw [hSpecifiedPart] at hLocation
-  exact hLocation.2.2.1
+  rcases hLocation with ⟨_,_,hSameResidence,_⟩
+  exact hSameResidence
 
 /-- Section 7(1)(h): the open residual prohibition is tied to an act
 actually specified in the protection order. -/
@@ -268,7 +271,8 @@ theorem dva_s7_1_g_specified_part_matches_order_target
     f.orderSpecifiedPartIdentity = f.specifiedPartIdentity := by
   rcases h hImposed with ⟨_,_,_,hLocation,_⟩
   rw [hSpecifiedPart] at hLocation
-  exact hLocation.2.1.symm
+  rcases hLocation with ⟨_,hSameOrderTarget,_,_⟩
+  exact hSameOrderTarget.symm
 
 theorem dva_s7_1_a_prohibition_requires_qualifying_DVA_act
     (f : DVASection7_1AProhibitionFacts)
@@ -645,6 +649,7 @@ example : ¬ DVASection7_1DSpecifiedPartProhibitionPermitted
       sharedResidenceIdentity := 20
       sharedByComplainantAndRespondent := True
       specifiedPartIdentity := 21
+      orderSpecifiedPartIdentity := 21
       specifiedPartParentResidenceIdentity := 20
       specifiedPartBelongsToSharedResidence := False
       prohibitionImposed := True } := by
