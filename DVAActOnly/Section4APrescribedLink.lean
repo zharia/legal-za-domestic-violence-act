@@ -96,7 +96,7 @@ theorem dva_s4a_6_issued_notice_requires_section1_prescribed_form
     (hIssued : f.issuanceFacts.noticeThresholdFacts.noticeIssued) :
     DVASection1PrescribedQualifies f.noticeFormEvidence.prescribedMatter := by
   rcases h.2 hIssued with ⟨_, _, _, _, hPrescribed⟩
-  exact hPrescribed.2
+  exact hPrescribed
 
 theorem dva_s4a_6_notice_form_rejects_wrong_event
     (f : DVASection4AIssuedNoticePrescribedLinkFacts)
@@ -324,7 +324,7 @@ theorem dva_s4a_10_execution_requires_section1_prescribed_manner
     (hExecuted : f.executionFacts.executionOccurs) :
     DVASection1PrescribedQualifies f.mannerEvidence.prescribedMatter := by
   rcases h.2 hExecuted with ⟨_, _, _, _, hPrescribed⟩
-  exact hPrescribed
+  exact hPrescribed.2
 
 theorem dva_s4a_10_execution_rejects_wrong_event
     (f : DVASection4AExecutionPrescribedLinkFacts)
