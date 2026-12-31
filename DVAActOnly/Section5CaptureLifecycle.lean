@@ -157,6 +157,7 @@ private def s5CaptureNotificationLinkFixture :
 example : DVASection5InterimOrderCaptureNotificationLinked
     s5CaptureNotificationLinkFixture := by
   simp [DVASection5InterimOrderCaptureNotificationLinked,
+    DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,
     DVASection5InterimProtectionOrderCompliant,
     DVASection1CourtQualifies,
