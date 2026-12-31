@@ -213,6 +213,18 @@ def DVASection5InterimOrderEffectQualifies
       f.noticeOfExistenceAndContentServedOnRespondent ∧
       f.effectiveDateYYYYMMDD = f.serviceDateYYYYMMDD))
 
+
+theorem dva_s5_6_effect_uses_same_compliant_s5_2_order_identity
+    (f : DVASection5InterimOrderEffectFacts)
+    (h : DVASection5InterimOrderEffectQualifies f) :
+    f.orderFacts.interimOrderIdentity = f.orderIdentity ∧
+      f.orderFacts.interimProtectionOrderInPrescribedForm ∧
+      0 < f.orderFacts.interimOrderIdentity := by
+  have hIssuance :=
+    dva_s5_2_issuance_compliance_requires_form_and_positive_order_identity
+      f.orderFacts h.1.1
+  exact ⟨h.1.2,hIssuance.2.1,hIssuance.2.2⟩
+
 theorem dva_s5_6_effective_order_is_same_issued_order_and_respondent
     (f : DVASection5InterimOrderEffectFacts)
     (h : DVASection5InterimOrderEffectQualifies f) :
