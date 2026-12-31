@@ -193,3 +193,8 @@ Current statutory unit Act 116/1998 s 7(6) maps to `DVASection7ChildContactPower
 
 
 **s 7(6) final regression update:** positive contact-without-conditions and negative non-DVA-court regressions are present at code head `6c162eb00bd837460711105ca7a94d60fb452240`; exact-head full CI [52687796761](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52687796761) passed.
+
+
+## Current-Act traceability — s 7(5)(a)
+
+Current statutory unit Act 116/1998 s 7(5)(a) maps to `DVASection7_5AddressOmissionCompliant` in `DVAActOnly/Section7AddressProtection.lean`. The protected-detail type enumerates physical, home, study and work addresses plus contact details. The active predicate requires every detail included in the protection order to be present in the detail-specific necessity set; an empty inclusion list preserves the statutory default omission. Positive inclusion, negative mismatched-detail and default-omission regressions pass. Source: `source/dva-section7-5a-per-detail-necessity-2026-12-30.md`. Exact-head full CI [52945849785](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52945849785) passed at `a68dd6b367b4055d8be3e39bfd453d5ac55b7391`, including full Lean build and executable inventory.
