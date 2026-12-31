@@ -100,8 +100,9 @@ structure DVASection7_2PoliceStationRecommendationFacts where
   complainantIdentity : Nat
   respondentIdentity : Nat
   relevantPoliceStationIdentity : Nat
+  recommendedPoliceStationIdentity : Nat
   recommendationMade : Prop
-  recommendsInvestigationOfMatter : Prop
+  recommendsComplainantApproachRelevantPoliceStation : Prop
   investigationWithViewToCriminalProsecutionAgainstRespondent : Prop
 
 def DVASection7_2PoliceStationRecommendationCompliant
@@ -111,8 +112,20 @@ def DVASection7_2PoliceStationRecommendationCompliant
     (f.protectionOrderIdentity = expectedOrder ∧
       f.complainantIdentity = expectedComplainant ∧
       f.respondentIdentity = expectedRespondent ∧
-      f.recommendsInvestigationOfMatter ∧
+      f.relevantPoliceStationIdentity = f.recommendedPoliceStationIdentity ∧
+      f.recommendsComplainantApproachRelevantPoliceStation ∧
       f.investigationWithViewToCriminalProsecutionAgainstRespondent)
+
+
+theorem dva_s7_2_recommendation_binds_relevant_police_station
+    (f : DVASection7_2PoliceStationRecommendationFacts)
+    (h : DVASection7_2PoliceStationRecommendationCompliant f
+      f.protectionOrderIdentity f.complainantIdentity f.respondentIdentity)
+    (hMade : f.recommendationMade) :
+    f.relevantPoliceStationIdentity = f.recommendedPoliceStationIdentity ∧
+      f.recommendsComplainantApproachRelevantPoliceStation := by
+  rcases h hMade with ⟨_,_,_,hStation,hApproach,_⟩
+  exact ⟨hStation,hApproach⟩
 
 inductive DVASection7_2ConditionEvidence
   | orderUnderParagraphA (facts : DVASection7_2OrderTermsFacts)
@@ -317,8 +330,9 @@ private def s7_2Recommendation : DVASection7_2PoliceStationRecommendationFacts :
     complainantIdentity := 2
     respondentIdentity := 3
     relevantPoliceStationIdentity := 6
+    recommendedPoliceStationIdentity := 6
     recommendationMade := True
-    recommendsInvestigationOfMatter := True
+    recommendsComplainantApproachRelevantPoliceStation := True
     investigationWithViewToCriminalProsecutionAgainstRespondent := True }
 
 private def s7_2OrderCondition : DVASection7_2AdditionalConditionFacts :=
@@ -370,6 +384,28 @@ example : DVASection7_2AdditionalConditionPermitted s7_2OrderCondition := by
     DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
     s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
     s7_2PeaceOfficerTerm,s7_2CourtFacts]
+
+
+example : ¬ DVASection7_2AdditionalConditionPermitted
+    { s7_2RecommendationCondition with
+      conditionEvidence := .recommendationUnderParagraphB
+        { s7_2Recommendation with recommendedPoliceStationIdentity := 7 } } := by
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
+    DVASection7_2ConditionEvidenceQualifies,
+    DVASection7_2PoliceStationRecommendationCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_2RecommendationCondition,s7_2Recommendation,s7_2CourtFacts]
+
+example : ¬ DVASection7_2AdditionalConditionPermitted
+    { s7_2RecommendationCondition with
+      conditionEvidence := .recommendationUnderParagraphB
+        { s7_2Recommendation with
+          recommendsComplainantApproachRelevantPoliceStation := False } } := by
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
+    DVASection7_2ConditionEvidenceQualifies,
+    DVASection7_2PoliceStationRecommendationCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_2RecommendationCondition,s7_2Recommendation,s7_2CourtFacts]
 
 example : DVASection7_2AdditionalConditionPermitted s7_2RecommendationCondition := by
   simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
