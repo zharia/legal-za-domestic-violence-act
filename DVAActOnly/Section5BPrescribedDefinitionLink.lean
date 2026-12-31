@@ -60,6 +60,16 @@ def dvaSection5BPrescribedUses : List DVASection5BPrescribedUse :=
 theorem dva_s5b_prescribed_use_inventory_has_nineteen_entries :
     dvaSection5BPrescribedUses.length = 19 := by decide
 
+/-- The inventory has no duplicate use-sites. -/
+theorem dva_s5b_prescribed_use_inventory_nodup :
+    dvaSection5BPrescribedUses.Nodup := by decide
+
+/-- Every constructor in the current s 5B prescribed-use type is inventoried. -/
+theorem dva_s5b_prescribed_use_inventory_complete :
+    ∀ use : DVASection5BPrescribedUse, use ∈ dvaSection5BPrescribedUses := by
+  intro use
+  cases use <;> simp [dvaSection5BPrescribedUses]
+
 /-- Evidence that one specific section 5B event's form or manner is
 "prescribed" within the DVA section 1 definition. -/
 structure DVASection5BPrescribedUseEvidence where
