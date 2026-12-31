@@ -41,7 +41,7 @@ This matrix maps only the single current amended s 7 text. Act 14 of 2021, s 13,
 | s 7(5)(c) | lines 1572–1574 | `DVASection7ChildAddressNonDisclosureCompliant` in `Section7ChildSafeguards.lean` | DVA child definition; same order and protected person; physical, home and work addresses withheld until children’s court inquiry has been held. |
 | s 7(6)(a)–(b) | lines 1577–1581 | `DVASection7ChildContactPowerQualifies` | DVA child and same-child identity; DVA-qualified court; best-interests finding; refusal and contact-order branches; conditions belong to the contact branch and are court-specified when present. |
 | s 7(7)(a) | lines 1583–1591 | `DVASection7_7RefusalCompliant` in `Section7OtherRemedies.lean` | Court may not refuse protection order, condition or other competent s 7 order merely because other legal remedies are available. |
-| s 7(7)(b) | lines 1593–1597 | `DVASection7_7LimitedPeriodDutySatisfied` | Court opinion triggers mandatory limited-period provision to afford the party opportunity to seek relief under the same opaque other-law identity; no unsupported citation requirement is added. |
+| s 7(7)(b) | lines 1593–1597 | `DVASection7_7LimitedPeriodDutySatisfied` | Court opinion triggers mandatory limited-period provision to afford the party opportunity to seek relief under the same typed other-law reference; the named Maintenance Act, 1998, is represented as an opaque named reference, with a generic opaque constructor for other relevant laws. No external statute content or unsupported citation requirement is added. |
 
 ## Integration and verification
 
