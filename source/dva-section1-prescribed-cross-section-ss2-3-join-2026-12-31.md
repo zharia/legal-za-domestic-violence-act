@@ -2,8 +2,8 @@
 
 **Date:** 31 December 2026  
 **Status:** ACCEPTED — eight non-s 5B sites operationally joined.  
-**Code head:** `03ff4a33dac5378552c4d80f66e44beea1ac2047`.  
-**Exact-head full CI:** [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) — passed, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.  
+**Code head:** `74a753c9516ed52c60f145fd9c8753e0cc7cd681`.  
+**Exact-head full CI:** [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) — passed, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.  
 **Current statutory source:** `source/domestic-violence-act-116-of-1998.md`, ss 2, 2A, 2B and 3.
 
 ## Source-derived use-sites
