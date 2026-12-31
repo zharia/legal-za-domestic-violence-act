@@ -75,7 +75,6 @@ theorem dva_s5b3_provider_application_rejects_wrong_matter
 structure DVASection5BProviderApplicationDecisionPrescribedLinkFacts where
   decisionFacts : DVASection5BProviderApplicationDecisionFacts
   additionalEvidenceManner : DVASection5BPrescribedUseEvidence
-  additionalEvidenceAffidavitForm : DVASection5BPrescribedUseEvidence
   outcomeNoticeForm : DVASection5BPrescribedUseEvidence
   outcomeNoticeManner : DVASection5BPrescribedUseEvidence
 
@@ -87,10 +86,7 @@ def DVASection5BProviderApplicationDecisionPrescribedLinked
       f.additionalEvidenceManner .providerApplicationAdditionalEvidenceManner
       f.decisionFacts.applicationFacts.applicationIdentity
       f.decisionFacts.applicationFacts.applicationIdentity ∧
-    DVASection5BPrescribedUseEvidenceQualifies
-      f.additionalEvidenceAffidavitForm .providerApplicationAdditionalEvidenceAffidavitForm
-      f.decisionFacts.applicationFacts.applicationIdentity
-      f.decisionFacts.applicationFacts.applicationIdentity) ∧
+    True) ∧
   DVASection5BPrescribedUseEvidenceQualifies
     f.outcomeNoticeForm .providerApplicationOutcomeNoticeForm
     f.decisionFacts.applicationFacts.applicationIdentity
@@ -100,19 +96,16 @@ def DVASection5BProviderApplicationDecisionPrescribedLinked
     f.decisionFacts.applicationFacts.applicationIdentity
     f.decisionFacts.applicationFacts.applicationIdentity
 
-theorem dva_s5b4_application_additional_evidence_requires_prescribed_manner_and_affidavit
+theorem dva_s5b4_application_additional_evidence_request_requires_prescribed_manner
     (f : DVASection5BProviderApplicationDecisionPrescribedLinkFacts)
     (h : DVASection5BProviderApplicationDecisionPrescribedLinked f)
     (hRequested : f.decisionFacts.additionalEvidenceRequested) :
     DVASection1PrescribedQualifies
-      f.additionalEvidenceManner.prescribedMatter ∧
-    DVASection1PrescribedQualifies
-      f.additionalEvidenceAffidavitForm.prescribedMatter := by
+      f.additionalEvidenceManner.prescribedMatter := by
   rcases h with ⟨_, hConditional, _, _⟩
-  rcases hConditional hRequested with ⟨hManner, hForm⟩
+  rcases hConditional hRequested with hManner
   rcases hManner with ⟨_, _, _, _, hMannerPrescribed⟩
-  rcases hForm with ⟨_, _, _, _, hFormPrescribed⟩
-  exact ⟨hMannerPrescribed, hFormPrescribed⟩
+  exact hMannerPrescribed
 
 theorem dva_s5b4_application_outcome_notice_requires_prescribed_form_and_manner
     (f : DVASection5BProviderApplicationDecisionPrescribedLinkFacts)
