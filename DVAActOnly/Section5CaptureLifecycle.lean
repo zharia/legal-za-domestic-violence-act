@@ -155,6 +155,7 @@ example : DVASection5InterimOrderCaptureNotificationLinked
   simp [DVASection5InterimOrderCaptureNotificationLinked,
     DVASection5InterimProtectionOrderDutyApplies,
     DVASection5InterimProtectionOrderCompliant,
+    DVASection1CourtQualifies,
     DVASection5ClerkInterimOrderNotificationSatisfied,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentComplainantDefinitionLinkQualifies,
