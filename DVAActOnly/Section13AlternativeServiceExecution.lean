@@ -85,7 +85,7 @@ example : DVASection13AlternativeServiceExecutionCompliant
     s13AltExecution := by
   simp [DVASection13AlternativeServiceExecutionCompliant,
     DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s13AltExecution,s13AltCourt]
 
 example : ¬ DVASection13AlternativeServiceExecutionCompliant
@@ -99,7 +99,7 @@ example : ¬ DVASection13AlternativeServiceExecutionCompliant
     { s13AltExecution with servedPersonIdentity := some 22 } := by
   simp [DVASection13AlternativeServiceExecutionCompliant,
     DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s13AltExecution,s13AltCourt]
 
 example : ¬ DVASection13AlternativeServiceExecutionCompliant
@@ -107,7 +107,7 @@ example : ¬ DVASection13AlternativeServiceExecutionCompliant
       alternativeServiceMatchesOrderSpecification := False } := by
   simp [DVASection13AlternativeServiceExecutionCompliant,
     DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s13AltExecution,s13AltCourt]
 
 
@@ -117,7 +117,7 @@ example : ¬ DVASection13AlternativeServiceExecutionCompliant
         courtMadeAlternativeServiceOrder := False } } := by
   simp [DVASection13AlternativeServiceExecutionCompliant,
     DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s13AltExecution,s13AltCourt]
 
 
