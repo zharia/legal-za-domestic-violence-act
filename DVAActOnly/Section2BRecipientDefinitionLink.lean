@@ -144,7 +144,6 @@ theorem dva_s2b_initial_recipient_uses_DVA_social_worker_or_SAPS_institution
     (h : DVASection2BRecipientDefinitionLinked link)
     (hInitialReport : link.reportFacts.reportMadeToPermittedSection2B1Recipient) :
     link.initialRecipientFacts.reportIdentity = link.reportFacts.reportIdentity ∧
-      link.initialRecipientFacts.reportIdentity = link.reportFacts.reportIdentity ∧
       link.procedureFacts.reportMade ∧
       DVASection2BReportProcedureCompliant link.procedureFacts ∧
       DVASection2BInitialRecipientQualifies link.initialRecipientFacts :=
@@ -155,7 +154,6 @@ theorem dva_s2b_submission_recipient_uses_DVA_social_worker_or_SAPS_member
     (h : DVASection2BRecipientDefinitionLinked link)
     (hSubmission : link.procedureFacts.reportMade) :
     link.submissionRecipientFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
-      link.submissionRecipientFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
       DVASection2BSubmissionRecipientQualifies link.submissionRecipientFacts :=
   h.2.2.2 hSubmission
 
@@ -312,7 +310,7 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         socialWorkerEvidence := s2RecipientSocialWorker 52
         sapsMemberEvidence := {
           personIdentity := 52
-          qualifiesAsMemberUnderReferencedDefinition := False } } := by
+          qualifiesAsMemberUnderReferencedDefinition := False } } } := by
   simp [DVASection2BRecipientDefinitionLinked,
     DVASection2BReportProcedureCompliant,
     DVASection2BInitialRecipientQualifies,
