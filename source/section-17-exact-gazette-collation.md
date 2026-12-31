@@ -12,7 +12,7 @@
 
 - Principal Act: Domestic Violence Act 116 of 1998, section 17.
 - Whole-section substitution: Domestic Violence Amendment Act 14 of 2021, GG 45824, section 22, printed folio 56.
-- Commencement of the replacement: 14 April 2023 under Proclamation R.117 of 2023, GG 48419.
+- Effective interval of the replacement: unresolved under the permitted source boundary. Act 14/2021 s 28(1) makes commencement proclamation-dependent, and the proclamation is excluded; no effective date is assigned.
 - Subsequent paragraph amendment: Judicial Matters Amendment Act 15 of 2023, GG 50430, section 19, printed folio 22; effective on publication, 3 April 2024.
 - Current text must be read as Act 14 section 22's replacement section, overlaid by the later Act 15 section 19 substitution of DVA section 17(1)(d).
 
