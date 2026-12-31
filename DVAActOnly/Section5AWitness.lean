@@ -332,4 +332,66 @@ example : ¬ DVASection5AWitnessWarningPermitted
   simp [DVASection5AWitnessWarningPermitted,DVASection1CourtQualifies,
     s5aWarningFixture,s5aCourtFixture]
 
+
+example : ¬ DVASection5AWitnessOffence
+    { s5aSubpoenaOffenceFixture with
+      offenceSubjectIdentity := 99 } := by
+  simp [DVASection5AWitnessOffence,
+    DVASection5ASubpoenaOffenceIdentityLinked,
+    DVASection5AWarningOffenceIdentityLinked,
+    DVASection5ASubpoenaPermitted,DVASection5AWitnessWarningPermitted,
+    DVASection1CourtQualifies,DVASection5AWitnessFailureRoutes,
+    s5aSubpoenaOffenceFixture,s5aSubpoenaFixture,
+    s5aWarningFixture,s5aCourtFixture]
+
+example : ¬ DVASection5AWitnessOffence
+    { s5aSubpoenaOffenceFixture with
+      failureSubpoenaIdentity := some 99 } := by
+  simp [DVASection5AWitnessOffence,
+    DVASection5ASubpoenaOffenceIdentityLinked,
+    DVASection5AWarningOffenceIdentityLinked,
+    DVASection5ASubpoenaPermitted,DVASection5AWitnessWarningPermitted,
+    DVASection1CourtQualifies,DVASection5AWitnessFailureRoutes,
+    s5aSubpoenaOffenceFixture,s5aSubpoenaFixture,
+    s5aWarningFixture,s5aCourtFixture]
+
+example : ¬ DVASection5AWitnessOffence
+    { s5aSubpoenaOffenceFixture with
+      subpoenaFacts := {
+        s5aSubpoenaOffenceFixture.subpoenaFacts with
+        subpoenaCourtIdentity := 99 } } := by
+  simp [DVASection5AWitnessOffence,
+    DVASection5ASubpoenaOffenceIdentityLinked,
+    DVASection5AWarningOffenceIdentityLinked,
+    DVASection5ASubpoenaPermitted,DVASection5AWitnessWarningPermitted,
+    DVASection1CourtQualifies,DVASection5AWitnessFailureRoutes,
+    s5aSubpoenaOffenceFixture,s5aSubpoenaFixture,
+    s5aWarningFixture,s5aCourtFixture]
+
+example : ¬ DVASection5AWitnessOffence
+    { s5aSubpoenaOffenceFixture with
+      subpoenaFacts := {
+        s5aSubpoenaOffenceFixture.subpoenaFacts with
+        subpoenaedMaterialIdentity := none } } := by
+  simp [DVASection5AWitnessOffence,
+    DVASection5ASubpoenaOffenceIdentityLinked,
+    DVASection5AWarningOffenceIdentityLinked,
+    DVASection5ASubpoenaPermitted,DVASection5AWitnessWarningPermitted,
+    DVASection1CourtQualifies,DVASection5AWitnessFailureRoutes,
+    s5aSubpoenaOffenceFixture,s5aSubpoenaFixture,
+    s5aWarningFixture,s5aCourtFixture]
+
+example : ¬ DVASection5AWitnessOffence
+    { s5aWarningOffenceFixture with
+      warningFacts := {
+        s5aWarningOffenceFixture.warningFacts with
+        warningCourtIdentity := 99 } } := by
+  simp [DVASection5AWitnessOffence,
+    DVASection5ASubpoenaOffenceIdentityLinked,
+    DVASection5AWarningOffenceIdentityLinked,
+    DVASection5ASubpoenaPermitted,DVASection5AWitnessWarningPermitted,
+    DVASection1CourtQualifies,DVASection5AWitnessFailureRoutes,
+    s5aWarningOffenceFixture,s5aNoSubpoenaFixture,
+    s5aSubpoenaFixture,s5aWarningFixture,s5aCourtFixture]
+
 end DomesticViolenceAct
