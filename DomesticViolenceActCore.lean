@@ -22,6 +22,7 @@ import DVAActOnly.Section4PrescribedLink
 import DVAActOnly.Section5CaptureLifecycle
 import DVAActOnly.Section6CaptureLifecycle
 import DVAActOnly.Section5ChildInvestigation
+import DVAActOnly.Section5CourtDefinitionLink
 import DVAActOnly.Court
 import DVAActOnly.DirectorGeneral
 import DVAActOnly.CareGiver
