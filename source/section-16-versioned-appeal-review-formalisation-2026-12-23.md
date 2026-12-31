@@ -1,33 +1,9 @@
-# Section 16 — source-versioned appeal and review references
+# Current Act section 16 — appeal and review cross-reference
 
-**Date:** 23 December 2026  
-**Provision:** DVA s 16.  
-**B1 units:** `DVA:component:s-16` (component heading) and `DVA:s-16:L1872:incorporation` (sole unnumbered operative sentence). Both are attached to AR-074 in the current B1–B2 output relation.  
-**Primary enactments:**
-- Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, printed p. 18 (official PDF: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf).
-- Domestic Violence Amendment Act 14 of 2021, s 21, GG 45824, 28 January 2022, printed p. 54 (official PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf).
-- Act 14/2021 s 28(1) requires a proclamation for commencement of the s 21 substitution. Under the binding source mandate, the proclamation is excluded and the effective interval is not established by permitted text.
+**Scope:** current amended Domestic Violence Act 116 of 1998, s 16. Superseded appellate-statute references are not model targets.
 
-## 1. Amendment operation
+The current section applies the appeal and review provisions in the Magistrates' Courts Act 1944 and the Superior Courts Act 2013 to proceedings under the DVA. The active DVAActOnly/Section16AppealReviewCrossReference.lean model records those two current statutory referents only. It does not import their substantive procedures, determine whether an appeal/review has been instituted, or retain the superseded Supreme Court Act 1959 reference as a selectable alternative.
 
-The original s 16 incorporated the appeal and review provisions contemplated in the Magistrates' Courts Act, 1944 and the Supreme Court Act, 1959. Act 14/2021 s 21 substitutes the Supreme Court Act reference with the Superior Courts Act, 2013 reference, while retaining the Magistrates' Courts Act reference. The substitution is a distinct enacted text version. Its effective interval is not established by the permitted Act text; no proclamation-derived commencement date is used. The source change is a statutory cross-reference update; it does not itself restate or formalise the external appeal/review procedure.
+The effective interval of the substituted s 16 text remains unresolved under the permitted source boundary. This is source-status metadata, not a reason to retain a historical version selector.
 
-## 2. Lean model
-
-`DVAActOnly.Section16AppealReviewCrossReference` now uses `DVASection16TextVersion` as an explicit input. `DVASection16ApplicableAppealReviewSources` selects the original or substituted reference set without deriving an effective interval. The original version names the Magistrates' Courts Act 1944 and Supreme Court Act 1959; the substituted version retains the Magistrates' Courts Act 1944 and names the Superior Courts Act 2013. The model does not import external procedural rules, infer commencement, or claim that an appeal has already been instituted.
-
-## 3. Regressions
-
-`DVAActOnly.Section16AppealReviewCrossReference` tests:
-- positive original-version reference set;
-- positive substituted-version reference set;
-- negative rejection of the original reference set when the substituted version is selected;
-- the non-DVA-proceeding boundary.
-
-## 4. B1/B2 disposition
-
-The B1 component heading `DVA:component:s-16` and sole operative unit `DVA:s-16:L1872:incorporation` are both attached to AR-074. The original source is Act 116/1998, printed p. 18; the substitution is Act 14/2021 s 21, printed p. 54. The effective interval of the substitution remains unassigned under the permitted source boundary. AR-074 remains partial pending full B1/A1 source reconciliation, per-unit proof/test acceptance and legal review of the bounded external-law interface.
-
-## 5. Verification
-
-The active DVA-only model is included in exact-head full CI [run 52494207544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52494207544) at code head `599b407501fd341bd7aa9cd1fd3dec265b59041e`; the full Lean build and executable model inventory passed.
+The active model is current-only. Exact-head full CI status is recorded in the current completion ledger.
