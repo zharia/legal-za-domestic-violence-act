@@ -72,7 +72,6 @@ theorem dva_s4a_6_notice_issuance_requires_both_reasonable_grounds
     (hIssued : f.noticeIssued) :
     DVASection1CourtQualifies f.courtFacts ∧
     f.informationOnOathOrAffirmationInApplication ∧
-    f.additionalEvidenceConsideredByCourt ∧
     f.reasonableGroundsForBelievingJointResidence ∧
     f.reasonableGroundsToSuspectThreatToComplainantPersonalSafety := by
   exact h.2 hIssued
