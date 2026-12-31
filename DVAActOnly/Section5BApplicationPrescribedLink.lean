@@ -36,15 +36,19 @@ theorem dva_s5b3_provider_application_requires_section1_prescribed_manner
     (f : DVASection5BProviderApplicationPrescribedLinkFacts)
     (h : DVASection5BProviderApplicationPrescribedLinked f) :
     DVASection1PrescribedQualifies
-      f.applicationMannerEvidence.prescribedMatter :=
-  h.2.1.2.2.2.2.2
+      f.applicationMannerEvidence.prescribedMatter := by
+  rcases h with ⟨_, hManner, _⟩
+  rcases hManner with ⟨_, _, _, _, hPrescribed⟩
+  exact hPrescribed
 
 theorem dva_s5b3_provider_application_requires_section1_prescribed_affidavit_form
     (f : DVASection5BProviderApplicationPrescribedLinkFacts)
     (h : DVASection5BProviderApplicationPrescribedLinked f) :
     DVASection1PrescribedQualifies
-      f.applicationAffidavitEvidence.prescribedMatter :=
-  h.2.2.2.2.2.2
+      f.applicationAffidavitEvidence.prescribedMatter := by
+  rcases h with ⟨_, _, hAffidavit⟩
+  rcases hAffidavit with ⟨_, _, _, _, hPrescribed⟩
+  exact hPrescribed
 
 theorem dva_s5b3_provider_application_rejects_wrong_manner_event
     (f : DVASection5BProviderApplicationPrescribedLinkFacts)
@@ -53,7 +57,9 @@ theorem dva_s5b3_provider_application_rejects_wrong_manner_event
         f.applicationFacts.applicationIdentity) :
     ¬ DVASection5BProviderApplicationPrescribedLinked f := by
   intro h
-  exact hWrong h.2.1.2.1
+  rcases h with ⟨_, hManner, _⟩
+  rcases hManner with ⟨_, hEvent, _, _, _⟩
+  exact hWrong hEvent
 
 theorem dva_s5b3_provider_application_rejects_wrong_matter
     (f : DVASection5BProviderApplicationPrescribedLinkFacts)
@@ -62,7 +68,9 @@ theorem dva_s5b3_provider_application_rejects_wrong_matter
         f.applicationFacts.applicationIdentity) :
     ¬ DVASection5BProviderApplicationPrescribedLinked f := by
   intro h
-  exact hWrong h.2.1.2.2.1
+  rcases h with ⟨_, hManner, _⟩
+  rcases hManner with ⟨_, _, hMatter, _, _⟩
+  exact hWrong hMatter
 
 structure DVASection5BProviderApplicationDecisionPrescribedLinkFacts where
   decisionFacts : DVASection5BProviderApplicationDecisionFacts
@@ -100,16 +108,21 @@ theorem dva_s5b4_application_additional_evidence_requires_prescribed_manner_and_
       f.additionalEvidenceManner.prescribedMatter ∧
     DVASection1PrescribedQualifies
       f.additionalEvidenceAffidavitForm.prescribedMatter := by
-  rcases h.2.1 hRequested with ⟨hManner, hForm⟩
-  exact ⟨hManner.2.2.2.2, hForm.2.2.2.2⟩
+  rcases h with ⟨_, hConditional, _, _⟩
+  rcases hConditional hRequested with ⟨hManner, hForm⟩
+  rcases hManner with ⟨_, _, _, _, hMannerPrescribed⟩
+  rcases hForm with ⟨_, _, _, _, hFormPrescribed⟩
+  exact ⟨hMannerPrescribed, hFormPrescribed⟩
 
 theorem dva_s5b4_application_outcome_notice_requires_prescribed_form_and_manner
     (f : DVASection5BProviderApplicationDecisionPrescribedLinkFacts)
     (h : DVASection5BProviderApplicationDecisionPrescribedLinked f) :
     DVASection1PrescribedQualifies f.outcomeNoticeForm.prescribedMatter ∧
     DVASection1PrescribedQualifies f.outcomeNoticeManner.prescribedMatter := by
-  rcases h.2.2 with ⟨hForm, hManner⟩
-  exact ⟨hForm.2.2.2.2, hManner.2.2.2.2⟩
+  rcases h with ⟨_, _, hForm, hManner⟩
+  rcases hForm with ⟨_, _, _, _, hFormPrescribed⟩
+  rcases hManner with ⟨_, _, _, _, hMannerPrescribed⟩
+  exact ⟨hFormPrescribed, hMannerPrescribed⟩
 
 theorem dva_s5b4_application_decision_rejects_wrong_outcome_notice_event
     (f : DVASection5BProviderApplicationDecisionPrescribedLinkFacts)
@@ -118,7 +131,9 @@ theorem dva_s5b4_application_decision_rejects_wrong_outcome_notice_event
         f.decisionFacts.applicationFacts.applicationIdentity) :
     ¬ DVASection5BProviderApplicationDecisionPrescribedLinked f := by
   intro h
-  exact hWrong h.2.2.2.2.1
+  rcases h with ⟨_, _, _, hManner⟩
+  rcases hManner with ⟨_, hEvent, _, _, _⟩
+  exact hWrong hEvent
 
 theorem dva_s5b4_application_decision_rejects_wrong_outcome_notice_matter
     (f : DVASection5BProviderApplicationDecisionPrescribedLinkFacts)
@@ -127,6 +142,8 @@ theorem dva_s5b4_application_decision_rejects_wrong_outcome_notice_matter
         f.decisionFacts.applicationFacts.applicationIdentity) :
     ¬ DVASection5BProviderApplicationDecisionPrescribedLinked f := by
   intro h
-  exact hWrong h.2.2.2.2
+  rcases h with ⟨_, _, _, hManner⟩
+  rcases hManner with ⟨_, _, hMatter, _, _⟩
+  exact hWrong hMatter
 
 end DomesticViolenceAct
