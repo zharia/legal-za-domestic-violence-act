@@ -94,7 +94,6 @@ structure DVASection7_4AWarrantFacts where
   failureDateIdentity : Nat
   failureTimeIdentity : Nat
   respondentFailedToAppear : Prop
-  magistrateIdentity : Nat
   magistrateBelongsToRelevantCourt : Prop
   magistrateCourtFacts : DVASection1CourtFacts
   prosecutorIdentity : Nat
@@ -266,7 +265,6 @@ private def s7_4aWarrant : DVASection7_4AWarrantFacts :=
     failureDateIdentity := 31
     failureTimeIdentity := 32
     respondentFailedToAppear := True
-    magistrateIdentity := 4
     magistrateBelongsToRelevantCourt := True
     magistrateCourtFacts := s7_4aDistrictCourtFacts 2
     prosecutorIdentity := 5
