@@ -2247,3 +2247,34 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 **Verification:** Exact-head full CI [52947787719](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52947787719) passed at code head `f657c203a18fff9093e0691f215bd7fb3a471bb3`, including full Lean build and executable model inventory.
 
 **Disposition — RESOLVED:** bounded s 7(5)(c)/s 7(4A)(e) identity continuity accepted. The children's court inquiry remains an opaque statutory event; no external procedure is imported. AR-050 and whole-Act semantic/source/version/reverse-traceability work remain open.
+
+
+## U-113 — Section 7(7)(b) unsupported express-reference condition — RESOLVED
+
+**Defect:** the prior predicate required `appropriateReliefUnderOtherRelevantLawIsReferenced`, although s 7(7)(b) requires an opportunity to seek appropriate relief in terms of the other relevant law and does not require the order to cite that law expressly.
+
+**Correction:** removed the express-reference condition. The model now binds `opportunityOtherRelevantLawIdentity` to `otherRelevantLawIdentity`, retaining the same-law opportunity without importing external law content. A negative regression rejects a different law identity. Source: `source/dva-section7-7b-opportunity-law-identity-2026-12-31.md`.
+
+**Verification:** Exact-head full CI [52948996505](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52948996505) passed at code head `7368b31bb5156412b99ae7bddc6419f3530d6f4d`, including full Lean build and executable model inventory.
+
+**Disposition — RESOLVED:** no unsupported express-reference requirement remains. AR-050 and whole-Act semantic/source/reverse-traceability work remain open.
+
+## U-114 — Section 7(6) refusal branch could carry contact conditions — RESOLVED
+
+**Defect:** the prior model allowed a refusal of respondent contact to carry a contact-conditions reference, despite s 7(6)(a) and (b) being alternative outcomes.
+
+**Correction:** refusal requires no contact-conditions reference. A contact order may have no conditions, or court-specified conditions. The core theorem exposes the decision-dependent rule. A negative regression rejects a refusal with purported conditions; positive refusal and contact-order cases remain. Source: `source/dva-section7-6-contact-decision-branch-2026-12-31.md`.
+
+**Verification:** Exact-head full CI [52948996505](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52948996505) passed at code head `7368b31bb5156412b99ae7bddc6419f3530d6f4d`, including full Lean build and executable model inventory.
+
+**Disposition — RESOLVED:** section 7(6) outcomes and conditions are branch-consistent. AR-050 remains open.
+
+## U-115 — Section 7(7)(a) refusal tests omitted condition/other-order branches — RESOLVED
+
+**Defect:** the previous negative test exercised refusal to issue a protection order merely because other remedies existed, but did not separately exercise refusal to impose a condition or make another order under section 7.
+
+**Correction:** added independent negative regressions for `.conditionUnderSection7` and `.otherOrderUnderSection7` refusal targets. The active predicate and core projection remain unchanged. Source: `source/dva-section7-7a-refusal-target-coverage-2026-12-31.md`.
+
+**Verification:** Exact-head full CI [52948996505](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52948996505) passed at code head `7368b31bb5156412b99ae7bddc6419f3530d6f4d`, including full Lean build and executable model inventory.
+
+**Disposition — RESOLVED:** all three s 7(7)(a) protected decision classes have negative coverage. AR-050 remains open for full nested-unit review.
