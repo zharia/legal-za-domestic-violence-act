@@ -2446,3 +2446,16 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Verification:** not implemented; no CI claim.
 
 **Disposition:** open. Must be closed before AR-037 is accepted.
+
+
+## U-140 — Section 5C(2) required a second complainant record even when no other application was pending — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** s 5C(2).
+
+**Defect:** the pending-applications predicate required both current and “other application” complainant evidence to qualify unconditionally. It therefore imposed a phantom second-application validation requirement even when no other s 5(1) application was pending.
+
+**Correction:** validation of the other complainant, its respondent link and same-party comparison is now conditional on the other application actually being pending. The current application remains validated. If the other application is pending, the other complainant and respondent identities must qualify; joint handling, adjournment for a s 6 hearing and notification/service directions are required only when the parties are the same, including reversed roles. Added a no-pending theorem proving that invalid/absent other-application facts do not block the current application, plus a pending-application projection theorem.
+
+**Verification:** exact-head full CI pending.
+
+**Disposition:** implementation complete; verify the s 5C combined consumer and complete AR-040 nested-unit/source review.
