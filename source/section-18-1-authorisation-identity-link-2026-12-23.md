@@ -2,7 +2,7 @@
 
 **Date:** 23 December 2026  
 **Provision:** DVA s 18(1).  
-**Primary sources:** DVA 116/1998 s 18(1); Act 14 of 2021 s 23(a), GG 45824, printed pp. 57–58, effective 14 April 2023 under Proclamation R.117.
+**Primary sources:** DVA 116/1998 s 18(1); Act 14 of 2021 s 23(a), GG 45824, printed pp. 57–58; effective interval unresolved under the permitted source boundary because Act 14 s 28(1) requires a proclamation, which is excluded.
 
 ## Statutory rule
 
