@@ -194,11 +194,6 @@ example : ¬ DVASection2AReportProcedureCompliant
       submittedWithoutDelay := True } := by
   simp [DVASection2AReportProcedureCompliant]
 
-def DVASection2AMayProvideOrRefer
-    (f : DVASection2AFunctionaryReportingFacts) : Prop :=
-  DVASection2AReportingTrigger f →
-    (f.furtherServicesProvided ∨ f.referralMade)
-
 theorem dva_s2a_trigger_requires_functionary_and_course_of_duties
     (f : DVASection2AFunctionaryReportingFacts)
     (h : DVASection2AReportingTrigger f) :
