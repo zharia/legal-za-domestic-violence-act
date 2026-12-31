@@ -244,15 +244,13 @@ theorem dva_s4a_9_a_rejects_wrong_outcome_notification_event
 theorem dva_s4a_9_a_rejects_wrong_service_return_matter
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
     (hService : f.notificationLink.notificationFacts.noticeServedOnRespondentOrReturnReceived)
-    (hWrong : f.serviceFormEvidence.matterIdentity ≠
-      f.notificationLink.serviceReturnIdentity.getD) :
+    (hWrong : ∀ returnIdentity,
+      f.notificationLink.serviceReturnIdentity = some returnIdentity →
+      f.serviceFormEvidence.matterIdentity ≠ returnIdentity) :
     ¬ DVASection4AClerkNotificationPrescribedLinked f := by
   intro h
   rcases h.2.2.1 hService with ⟨returnIdentity, hReturn, hForm, _⟩
-  have hSome : f.notificationLink.serviceReturnIdentity = some returnIdentity := hReturn
-  have hGet : f.notificationLink.serviceReturnIdentity.getD 0 = returnIdentity := by
-    simp [hSome]
-  exact hWrong (hGet.symm ▸ hForm.2.2.1)
+  exact hWrong returnIdentity hReturn hForm.2.2.1
 
 theorem dva_s4a_9_a_no_notification_trigger_requires_no_prescribed_evidence
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
