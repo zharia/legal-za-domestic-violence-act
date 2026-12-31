@@ -336,7 +336,6 @@ private def s17ConnectorIdentityFacts : DVASection11IdentityPublicationFacts :=
 private def s17ConnectorDirectionFacts :
     DVASection11CourtPublicationDirectionFacts :=
   {     informationRelatesToDVAProceedings := False
-    informationIsFurtherToIdentityProhibition := False
     courtFacts := s17ConnectorCourtFacts
     courtDirectedNoPublication := False
     courtSatisfiedInterestsOfJustice := False
@@ -407,7 +406,6 @@ private def s17IdentityRisk : DVASection11IdentityPublicationFacts :=
 private def s17ValidPublicationDirection :
     DVASection11CourtPublicationDirectionFacts :=
   {     informationRelatesToDVAProceedings := True
-    informationIsFurtherToIdentityProhibition := False
     courtFacts := s17CourtFacts
     courtDirectedNoPublication := True
     courtSatisfiedInterestsOfJustice := True
