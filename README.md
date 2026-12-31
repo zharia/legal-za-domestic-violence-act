@@ -8,9 +8,9 @@ This repository formalises the **current operative text** of South Africa's Dome
 
 The active DVA-only Lean formalisation has substantial coverage across the Preamble, section 1 definitions, sections 2–22 and the Schedule. The model includes typed statutory facts, operative predicates, cross-section identity links, positive and negative regressions, and an executable model inventory.
 
-Latest accepted substantive code head: `417ad33e273aca4a220610984aa3198ea2624116`.
+Latest accepted substantive code head: `9e49801e368d1bf6c5d2d56b54ee23ba42c30002`.
 
-Exact-head full CI [53000658349](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53000658349) passed at repository head `2d5c32315b84b6fecd1a5d8bfe8da8310f188622`, including:
+Exact-head full CI [53004233383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53004233383) passed at that code head, including:
 
 - DVA-only import/scope boundary;
 - whitespace validation and proof-hole scan;
@@ -80,3 +80,8 @@ Work directly on `main`. Do not create branches or pull requests without express
 ## Latest accepted current-Act increment — s 1(1) third-party actor outsider evidence
 
 The actor's outsider condition is represented by six separate, identity-bound relationship-route records. All six must be route-correct and must fail to establish a domestic relationship for the same complainant/actor pair. Respondent nexus and actor conduct remain separate statutory OR limbs. Consumer fixtures were migrated across child exposure, unauthorised entry, residual conduct, harassment relief, third-party deeming and respondent evidence linkage. Exact-head full CI [52997096618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997096618) passed at `417ad33e273aca4a220610984aa3198ea2624116`. Details: [s 1 third-party actor six-route evidence](source/dva-section1-third-party-actor-six-route-outsider-evidence-2026-12-31.md).
+
+
+## Latest accepted current-Act increment — section 1 “prescribed” and section 5B
+
+The active DVA-only section 1 definition now requires a matter to be provided for by a regulation made under DVA s 19. The s 5B consumer bridge enumerates all 19 current form/manner use-sites, binds each to the same event and matter identities, and proves list length, no duplicates and constructor completeness. Positive and negative regressions cover qualifying and non-qualifying matters, wrong event and wrong matter. Regulations and forms remain opaque. Source: [current s 5B prescribed-use bridge](source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md). Exact-head full CI [53004233383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53004233383) passed.
