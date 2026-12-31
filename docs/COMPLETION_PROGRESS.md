@@ -169,7 +169,7 @@ The accepted 72/72 prescribed-use operational joins and 720/720 source-path/cano
 Exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564) passed at `f16444dfcf8a8bac001ea86560e98d95026770ac`, including executable model inventory. This accepts the integrated s 2A, s 2B proof, s 3(3) and s 3A identity correction batch (AR-001–010 source review).
 
 The next source review found two additional s 4A defects:
-- U-124: s 4A(7) allowed an empty selected-action list. The predicate now requires at least one monitoring action while retaining the statutory freedom to select any subset of the three classes.
-- U-125: s 4A(8) required distinct service-event identities. That unsupported condition has been removed; both recipients must still be served in the prescribed manner, and a same-event case is explicitly not excluded.
+- U-125: s 4A(7) allowed an empty selected-action list. The predicate now requires at least one monitoring action while retaining the statutory freedom to select any subset of the three classes.
+- U-126: s 4A(8) required distinct service-event identities. That unsupported condition has been removed; both recipients must still be served in the prescribed manner, and a same-event case is explicitly not excluded.
 
 The U-124/U-125 code commits are under exact-head full CI, including model inventory. Acceptance is withheld until all stages pass. AR-011–020 remains in progress; see the aggregate plan and unresolved-issues register for the remaining source-review scope.
