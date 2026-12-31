@@ -12392,3 +12392,8 @@ The active section 17 model in `DVAActOnly/Offences.lean` is now consistently cu
 The s 21–22 source/crosswalk records now point to the active `DVAActOnly/ClosingProvisions.lean` and `DomesticViolenceActCore.lean` commencement gateway. References to the deleted active amendment-chronology module were removed; no proclamation date is inferred. These are current-source and routing corrections, not closure of s 17/s 21–22 nested-unit semantic/reverse-traceability gates.
 
 Exact-head full CI [52998922156](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52998922156) passed at repository head `0a824942685dd08759e1ddc0884c627823d86bda`, including the DVA-only boundary, whitespace and proof-hole checks, Lake resolution, full Lean build and executable model inventory. Substantive section 17 code head: `e999ebbb1eae3cba4fecb0b84a72e3496bbd436a`. Whole-Act completion remains open.
+
+
+## 31 December 2026 — s 17(1)(d) legacy identity model quarantined
+
+The two source notes describing the former `DomesticViolence/Offences.lean` declaration/application/declarant identity interface are now explicitly out of scope. The active current-only predicate in `DVAActOnly/Offences.lean` requires either the s 8(4)(a) affidavit route or a declaration relating to an application contemplated in the Act, plus material falsity and wilfulness. It does not impose an extra identity-continuity condition or a proclamation-derived commencement gate. The legacy notes are excluded from completion evidence and listed in `docs/OUT_OF_SCOPE_QUARANTINE_REGISTER_2026-12-29.md`. Current model: `source/section-17-act-only-text-model-2026-12-27.md`.
