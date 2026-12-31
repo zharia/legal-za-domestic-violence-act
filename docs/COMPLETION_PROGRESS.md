@@ -173,3 +173,10 @@ The next source review found two additional s 4A defects:
 - U-126: s 4A(8) required distinct service-event identities. That unsupported condition has been removed; both recipients must still be served in the prescribed manner, and a same-event case is explicitly not excluded.
 
 The U-124/U-125 code commits are under exact-head full CI, including model inventory. Acceptance is withheld until all stages pass. AR-011–020 remains in progress; see the aggregate plan and unresolved-issues register for the remaining source-review scope.
+
+
+## 31 December 2026 — U-124 regression completion and proof repair
+
+The s 3(3)(b) recipient-identity review has now been carried through to four negative regression cases: wrong prescribed-list recipient, wrong notice recipient, wrong explained-notice identity and wrong explanation recipient. The active predicate already binds each of these to the DVA-defined complainant and same notice where the corresponding statutory possibility condition applies. The final regression proof projections were corrected in commit `f68bd7321967`.
+
+U-124 is implementation-complete but remains verification-pending until exact-head full CI passes, including the executable model inventory. The s 4A corrections U-125 (nonempty action selection) and U-126 (no unsupported distinct-service-event requirement) likewise remain subject to exact-head CI and continued AR-011–020 review.
