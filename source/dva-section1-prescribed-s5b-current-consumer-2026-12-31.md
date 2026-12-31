@@ -38,7 +38,7 @@ The executable inventory is guarded by three proofs: exact list length (19), dup
 
 ## Active predicate and evidence contract
 
-Each use-site carries a use tag, event identity, matter identity and section 1 prescribed evidence. The consumer predicate requires, whenever the corresponding statutory event occurs:
+Each abstract use-site fact carries a use tag, event identity, matter identity and section 1 prescribed evidence. The predicate requires, whenever the supplied event flag is true:
 
 - the evidence tag to match the expected use-site;
 - the event identity to match the event recorded by the consumer;
@@ -46,7 +46,9 @@ Each use-site carries a use tag, event identity, matter identity and section 1 p
 - the embedded section 1 evidence to refer to that same matter; and
 - the matter to satisfy the DVA s 1 “prescribed” definition.
 
-The event condition is conditional: the model does not require prescribed-use evidence for a form/manner event that did not occur. The module includes positive coverage and negative regressions for a mismatched event, a matter-identity mismatch and a matter not shown to be provided for by the DVA s 19 regulation-making power.
+The event condition is conditional: the model does not require prescribed-use evidence when its supplied event flag is false. The module includes positive coverage and negative regressions for a mismatched event, a matter-identity mismatch and a matter not shown to be provided for by the DVA s 19 regulation-making power.
+
+**Important integration limitation:** the abstract event flags and identity functions are currently supplied by `DVASection5BPrescribedUseFacts`; they are not yet projected from the operational s 5B structures in `Section5BDirectedParticulars`, `Section5BProviderDuties`, `Section5BRemovalOrderLink` and `Section5BProviderRegisterAndCosts`. Several existing operational predicates still carry standalone `Prop` flags such as `prescribedServiceMethodUsed`, `applicationInPrescribedManner` and `providerInformedOfOutcomeInPrescribedFormAndManner`. Importing this abstract bridge into the core does not, by itself, prove those operational facts satisfy the section 1 definition. The next implementation batch must compose each use-site with its actual operational record and bind the same event/matter identities, or replace the relevant booleans with typed evidence.
 
 ## Scope and limitations
 
@@ -60,4 +62,4 @@ The event condition is conditional: the model does not require prescribed-use ev
 
 The initial negative regressions exposed three Lean proof failures because the fixture record updates were not unfolded in the contradiction proofs. The proof scripts were corrected by unfolding the full fixture and evidence constructors. A subsequent inventory hardening added explicit no-duplicates and all-constructors-covered theorems. The exact-head full CI run is recorded in the current checklist and README once the latest run completes.
 
-**Disposition:** bounded s 5B implementation accepted only after exact-head full CI passes. Act-wide prescribed-use consumer reconciliation remains open under A5/U-001/U-002.
+**Disposition:** the current s 5B use-site inventory and abstract section 1 predicate bridge are implemented and CI-verified. The operational consumer integration is NOT closed: each use-site must still be joined to its actual current s 5B operational record. Act-wide prescribed-use reconciliation also remains open under A5/U-001/U-002.
