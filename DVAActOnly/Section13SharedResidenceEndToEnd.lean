@@ -42,6 +42,8 @@ def DVASection13SharedResidenceEndToEndCompliant
   f.ordinaryServiceResidenceIdentity = f.sharedResidenceFacts.residenceIdentity ∧
   f.affectedRecipientFacts.serviceFacts.documentIdentity =
     f.sharedResidenceFacts.serviceFacts.documentIdentity ∧
+  f.affectedRecipientFacts.serviceFacts.serviceEventIdentity =
+    f.sharedResidenceFacts.serviceFacts.serviceEventIdentity ∧
   f.affectedRecipientFacts.serviceFacts.personAffectedIdentity =
     DVASection13SharedResidenceExpectedRecipient
       f.sharedResidenceFacts.serviceFacts ∧
@@ -81,6 +83,13 @@ theorem dva_s13_shared_residence_end_to_end_requires_same_DVA_residence
     f.ordinaryServiceResidenceIdentity = f.sharedResidenceFacts.residenceIdentity :=
   h.2.2.2.2.2.2.1
 
+theorem dva_s13_shared_residence_end_to_end_binds_same_service_event
+    (f : DVASection13SharedResidenceEndToEndFacts)
+    (h : DVASection13SharedResidenceEndToEndCompliant f) :
+    f.affectedRecipientFacts.serviceFacts.serviceEventIdentity =
+      f.sharedResidenceFacts.serviceFacts.serviceEventIdentity :=
+  h.2.2.2.2.2.2.2.2.1
+
 theorem dva_s13_shared_residence_end_to_end_selects_correct_person
     (f : DVASection13SharedResidenceEndToEndFacts)
     (h : DVASection13SharedResidenceEndToEndCompliant f) :
@@ -109,6 +118,7 @@ private def s13EndToEndOrdinaryFacts :
       personAffectedIdentity := 22
       documentIdentity := 31
       serviceLocation := .residence
+      serviceEventIdentity := 31
       serviceEffectedImmediately := True
       serviceInPrescribedManner := True }
     peaceOfficerFacts := none
@@ -127,6 +137,7 @@ private def s13EndToEndSharedFacts :
       respondentIdentity := 22
       complainantAndRespondentShareSameResidence := True
       documentIdentity := 31
+      serviceEventIdentity := 31
       documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
       recipientIdentity := 22
       serviceEffectedByHand := True
@@ -303,6 +314,25 @@ example : ¬ DVASection13SharedResidenceEndToEndCompliant
 
 example : ¬ DVASection13SharedResidenceEndToEndCompliant
     { s13EndToEndFixture with ordinaryServiceResidenceIdentity := 99 } := by
+  simp [DVASection13SharedResidenceEndToEndCompliant,
+    DVASection13SharedResidenceExpectedRecipient,
+    DVASection13AffectedRecipientCompliant,
+    DVASection13ServiceActorDefinitionLinkedQualifies,
+    DVASection13ServiceActorQualifies,
+    DVASection13SharedResidenceDefinitionLinked,
+    DVASection13SharedResidencePersonalServiceCompliant,
+    DVASection1ClerkOfCourtQualifies,DVASection1ResidenceQualifies,
+    s13EndToEndFixture,s13EndToEndOrdinaryFacts,
+    s13EndToEndSharedFacts,s13EndToEndClerk]
+
+
+example : ¬ DVASection13SharedResidenceEndToEndCompliant
+    { s13EndToEndFixture with
+      sharedResidenceFacts := {
+        s13EndToEndSharedFacts with
+        serviceFacts := {
+          s13EndToEndSharedFacts.serviceFacts with
+          serviceEventIdentity := 99 } } } := by
   simp [DVASection13SharedResidenceEndToEndCompliant,
     DVASection13SharedResidenceExpectedRecipient,
     DVASection13AffectedRecipientCompliant,
