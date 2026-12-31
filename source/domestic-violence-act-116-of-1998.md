@@ -1517,7 +1517,7 @@ with arrangements regarding the collection of personal property;
 (b)   the making of a recommendation that the complainant should approach the relevant police  
 station to investigate the matter with the view to institute a criminal prosecution against the  
 respondent.  
-> [S 7(2) substituted by s 13(a) of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 7(2) substituted by s 13(a) of Act 14 of 2021; commencement interval unresolved under the permitted source boundary.]
 
 (3)    In ordering a prohibition contemplated in subsection (1)(c), the court may impose on the  
 respondent obligations as to the discharge of rent or mortgage payments having regard to the  
