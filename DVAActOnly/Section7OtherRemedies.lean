@@ -149,7 +149,7 @@ private def s7_7LimitedPeriod : DVASection7_7LimitedPeriodFacts :=
 
 example : DVASection7_7RefusalCompliant s7_7NoRefusal := by
   simp [DVASection7_7RefusalCompliant,s7_7NoRefusal,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_7CourtFacts]
 
 example : DVASection7_7RefusalCompliant
@@ -158,7 +158,7 @@ example : DVASection7_7RefusalCompliant
       refusalTargets := [.conditionUnderSection7]
       refusalSolelyBecauseOtherLegalRemediesAreAvailable := False } := by
   simp [DVASection7_7RefusalCompliant,s7_7NoRefusal,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_7CourtFacts]
 
 example : ¬ DVASection7_7RefusalCompliant
@@ -170,7 +170,7 @@ example : ¬ DVASection7_7RefusalCompliant
 
 example : DVASection7_7LimitedPeriodDutySatisfied s7_7LimitedPeriod := by
   simp [DVASection7_7LimitedPeriodDutySatisfied,s7_7LimitedPeriod,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_7CourtFacts]
 
 example : DVASection7_7LimitedPeriodDutySatisfied
