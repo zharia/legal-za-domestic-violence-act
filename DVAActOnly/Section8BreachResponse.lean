@@ -25,6 +25,8 @@ structure DVASection8BreachAffidavitFacts where
   protectionOrderIdentity : Nat
   complainantIdentity : Nat
   respondentIdentity : Nat
+  /-- Identity of the s 8(4)(a) breach affidavit. -/
+  affidavitIdentity : Nat := 0
   affidavitInPrescribedForm : Prop
   affidavitStatesRespondentContravenedProtectionOrderTerm : Prop
   contravenedTermKind : DVASection8ContravenedTermKind
