@@ -642,7 +642,19 @@ theorem act_only_core_s5b10_complainant_cost_liability_requires_all_categories
     (h : DVASection5BCostLiabilityQualifies f) :
     ∀ category, category ∈ dvaSection5BTariffCategories →
       category ∈ f.costCategories :=
-  h.2
+  h.2.2.2.2.2.2.2.2.2
+
+theorem act_only_core_s5b10_complainant_costs_bind_same_direction_provider_communication
+    (f : DVASection5BCostLiabilityFacts)
+    (h : DVASection5BCostLiabilityQualifies f) :
+    f.costDirectionIdentity = f.directionIdentity ∧
+      f.complainantIdentity = f.directionFacts.complainantIdentity ∧
+      f.costProviderIdentity =
+        f.directionFacts.directedProviderFacts.providerIdentity ∧
+      f.costCommunicationIdentity =
+        f.directionFacts.communicationFacts.communicationIdentity ∧
+      f.costsActuallyIncurred :=
+  dva_s5b10_a_costs_bind_same_direction_complainant_provider_and_communication f h
 
 theorem act_only_core_s5b7_notification_requires_typed_electronic_communication
     (f : DVASection5BRespondentNotificationFacts)
