@@ -60,7 +60,8 @@ theorem dva_s15_1_costs_order_targets_same_assessed_party
 
 
 example : ¬ DVASection15DiscretionaryCostsOrderQualifies
-    {      partyIdentity := 10
+    {
+      partyIdentity := 10
       costOrderAgainstPartyIdentity := 11
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := False
       courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := True
@@ -133,7 +134,8 @@ theorem dva_s15_2_mandatory_costs_include_all_four_enumerated_categories
   (h hFinal).2.2
 
 example : DVASection15DiscretionaryCostsOrderQualifies
-    {      partyIdentity := 10
+    {
+      partyIdentity := 10
       costOrderAgainstPartyIdentity := 11
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := False
       courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := False
@@ -141,7 +143,8 @@ example : DVASection15DiscretionaryCostsOrderQualifies
   simp [DVASection15DiscretionaryCostsOrderQualifies]
 
 example : DVASection15DiscretionaryCostsOrderQualifies
-    {      partyIdentity := 10
+    {
+      partyIdentity := 10
       costOrderAgainstPartyIdentity := 10
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := True
       courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := True
@@ -149,7 +152,8 @@ example : DVASection15DiscretionaryCostsOrderQualifies
   simp [DVASection15DiscretionaryCostsOrderQualifies]
 
 example : ¬ DVASection15DiscretionaryCostsOrderQualifies
-    {      partyIdentity := 10
+    {
+      partyIdentity := 10
       costOrderAgainstPartyIdentity := 10
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := True
       courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := False
@@ -157,7 +161,8 @@ example : ¬ DVASection15DiscretionaryCostsOrderQualifies
   simp [DVASection15DiscretionaryCostsOrderQualifies]
 
 example : ¬ DVASection15DiscretionaryCostsOrderQualifies
-    {      partyIdentity := 10
+    {
+      partyIdentity := 10
       costOrderAgainstPartyIdentity := 10
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := False
       courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably := True
@@ -165,7 +170,8 @@ example : ¬ DVASection15DiscretionaryCostsOrderQualifies
   simp [DVASection15DiscretionaryCostsOrderQualifies]
 
 example : DVASection15MandatoryCostsOrderQualifies
-    {      finalProtectionOrderIssuedUnderSection6 := True
+    {
+      finalProtectionOrderIssuedUnderSection6 := True
       respondentIdentity := 20
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := True
@@ -174,7 +180,8 @@ example : DVASection15MandatoryCostsOrderQualifies
     dvaSection15MandatoryCostCategories]
 
 example : ¬ DVASection15MandatoryCostsOrderQualifies
-    {      finalProtectionOrderIssuedUnderSection6 := True
+    {
+      finalProtectionOrderIssuedUnderSection6 := True
       respondentIdentity := 20
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := False
@@ -182,7 +189,8 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
   simp [DVASection15MandatoryCostsOrderQualifies]
 
 example : ¬ DVASection15MandatoryCostsOrderQualifies
-    {      finalProtectionOrderIssuedUnderSection6 := True
+    {
+      finalProtectionOrderIssuedUnderSection6 := True
       respondentIdentity := 20
       costOrderAgainstRespondentIdentity := 21
       costOrderMade := True
@@ -191,7 +199,8 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
     dvaSection15MandatoryCostCategories]
 
 example : ¬ DVASection15MandatoryCostsOrderQualifies
-    {      finalProtectionOrderIssuedUnderSection6 := True
+    {
+      finalProtectionOrderIssuedUnderSection6 := True
       respondentIdentity := 20
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := True
@@ -203,7 +212,8 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
     dvaSection15MandatoryCostCategories]
 
 example : DVASection15MandatoryCostsOrderQualifies
-    {      finalProtectionOrderIssuedUnderSection6 := False
+    {
+      finalProtectionOrderIssuedUnderSection6 := False
       respondentIdentity := 20
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := False
@@ -211,7 +221,8 @@ example : DVASection15MandatoryCostsOrderQualifies
   simp [DVASection15MandatoryCostsOrderQualifies]
 
 example : ¬ DVASection15MandatoryCostsOrderQualifies
-    {      finalProtectionOrderIssuedUnderSection6 := True
+    {
+      finalProtectionOrderIssuedUnderSection6 := True
       respondentIdentity := 20
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := True
@@ -223,7 +234,8 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
     dvaSection15MandatoryCostCategories]
 
 example : ¬ DVASection15MandatoryCostsOrderQualifies
-    {      finalProtectionOrderIssuedUnderSection6 := True
+    {
+      finalProtectionOrderIssuedUnderSection6 := True
       respondentIdentity := 20
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := True
@@ -235,7 +247,8 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
     dvaSection15MandatoryCostCategories]
 
 example : ¬ DVASection15MandatoryCostsOrderQualifies
-    {      finalProtectionOrderIssuedUnderSection6 := True
+    {
+      finalProtectionOrderIssuedUnderSection6 := True
       respondentIdentity := 20
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := True
