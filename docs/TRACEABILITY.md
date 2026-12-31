@@ -240,3 +240,8 @@ Current statutory locator: Act 116/1998 s 7(2)(a)(i)–(ii), `source/domestic-vi
 ## Current-Act traceability — s 7(3) housing-payment payer and residence
 
 Current statutory locator: Act 116/1998 s 7(3), `source/domestic-violence-act-116-of-1998.md`, lines 1522–1524. `DVASection7_3HousingPaymentPermitted` in `DVAActOnly/Section7SharedResidenceHousingPayments.lean` binds the payment order to the same s 7(1)(c) protection-order prohibition, complainant, respondent and shared residence; it requires the respondent as payer and regard to both parties' financial needs and resources. Added negative regressions reject a non-respondent payer and a different payment residence. Positive rent-only, mortgage-only and combined cases remain. Source: `source/dva-section7-3-housing-payment-identity-2026-12-31.md`. Exact-head full CI [52953675251](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52953675251) passed at code head `8b70a7a1186cc1c02fe31666d6c6c940d753c551`, including full Lean build and executable model inventory.
+
+
+## Current-Act traceability — s 7(4A)(c) report-acquiring prosecutor
+
+Current statutory unit: Act 116/1998 s 7(4A)(c). `DVASection7_4AReportDutySatisfied` in `DVAActOnly/Section7SubstanceAbuseEnquiry.lean` now binds `reportObtainedByProsecutorIdentity` to `prosecutorIdentity`, in addition to the relevant-court attachment, court identity, report acquisition and opaque s 33(4) report reference. A negative regression rejects an identity mismatch; the core projection exposes the equality. Source: `source/dva-section7-4a-c-prosecutor-report-identity-2026-12-31.md`. Exact-head CI [52954459500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954459500) pending; U-116 in verification.
