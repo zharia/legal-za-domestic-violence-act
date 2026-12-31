@@ -1102,6 +1102,35 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
   simp [s5bCostNotificationFactsFixture,dvaSection5BParticularsTestFixture,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
+@[simp] private theorem s5bCostNotificationFactsFixture_duty_satisfied :
+    DVASection5BRespondentNotificationDutySatisfied
+      s5bCostNotificationFactsFixture := by
+  simp [DVASection5BRespondentNotificationDutySatisfied,
+    s5bCostNotificationFactsFixture,s5bCostNotificationCommunicationFixture,
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    dvaSection5BParticularsTestFixture]
+
+@[simp] private theorem s5bCostNotificationFactsFixture_wrong_provider_not_duty :
+    ¬ DVASection5BRespondentNotificationDutySatisfied
+      { s5bCostNotificationFactsFixture with informationProviderIdentity := 999 } := by
+  intro h
+  have hProvider :=
+    dva_s5b_notification_duty_requires_same_information_and_notification_provider
+      _ h
+  have hIdentity :
+      ({ s5bCostNotificationFactsFixture with informationProviderIdentity := 999 } :
+        DVASection5BRespondentNotificationFacts).notificationProviderFacts.providerIdentity = 10 := by
+    change 10 = 10
+    rfl
+  rw [hIdentity] at hProvider
+  norm_num at hProvider
+
+@[simp] private theorem s5bCostNotificationFactsFixture_direction_identity :
+    s5bCostNotificationFactsFixture.directionIdentity = 80 := rfl
+
 @[simp] private theorem s5bCostNotificationOnlyFixture_wrong_provider_context :
     DVASection5BCostDirectionContextQualifies
       { s5bCostNotificationOnlyFixture with
@@ -1120,28 +1149,28 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
 
 example : DVASection5BCostLiabilityQualifies s5bCostNotificationOnlyFixture := by
   simp [DVASection5BCostLiabilityQualifies,
-    s5bCostNotificationOnlyFixture_wrong_provider_context,s5bCostNotificationOnlyFixture_wrong_direction_context,
-    s5bCostNotificationFactsFixture,s5bCostNotificationCommunicationFixture,
-    DVASection5BRespondentNotificationDutySatisfied,
-    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
-    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
+    s5bCostNotificationOnlyFixture_wrong_provider_context,s5bCostNotificationFactsFixture_wrong_provider_not_duty,s5bCostNotificationOnlyFixture_wrong_direction_context,
     
-    dvaSection5BTariffCategories,s5bCostNotificationOnlyFixture_direction_context_qualifies,s5bCostNotificationOnlyFixture_notification_event_identity,s5bCostNotificationOnlyFixture_notification_facts,s5bCostNotificationOnlyFixture_complainant_liability,s5bCostNotificationFactsFixture_provider_identity,s5bCostNotificationFactsFixture_provider_qualifies,s5bCostNotificationFactsFixture_service_qualifies,s5bCostNotificationFactsFixture_service_qualifies,
-    s5bCostNotificationFixture_provider_qualifies,s5bCostNotificationOnlyFixture_direction_context_qualifies,s5bCostNotificationOnlyFixture_wrong_direction_context,dva_s5b_particulars_fixture_gateway_qualifies]
+    
+    
+    
+    
+    dvaSection5BTariffCategories,s5bCostNotificationOnlyFixture_direction_context_qualifies,s5bCostNotificationFactsFixture_duty_satisfied,s5bCostNotificationFactsFixture_direction_identity,s5bCostNotificationOnlyFixture_notification_event_identity,s5bCostNotificationOnlyFixture_notification_facts,s5bCostNotificationOnlyFixture_complainant_liability,
+    s5bCostNotificationFixture_provider_qualifies,s5bCostNotificationOnlyFixture_direction_context_qualifies,s5bCostNotificationFactsFixture_duty_satisfied,s5bCostNotificationFactsFixture_direction_identity,s5bCostNotificationOnlyFixture_wrong_direction_context,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostNotificationOnlyFixture with
       notificationFacts := some
         { s5bCostNotificationFactsFixture with informationProviderIdentity := 999 } } := by
   simp [DVASection5BCostLiabilityQualifies,
-    s5bCostNotificationOnlyFixture_wrong_provider_context,s5bCostNotificationOnlyFixture_wrong_direction_context,
-    s5bCostNotificationFactsFixture,s5bCostNotificationCommunicationFixture,
-    DVASection5BRespondentNotificationDutySatisfied,
-    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
-    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
+    s5bCostNotificationOnlyFixture_wrong_provider_context,s5bCostNotificationFactsFixture_wrong_provider_not_duty,s5bCostNotificationOnlyFixture_wrong_direction_context,
     
-    dvaSection5BTariffCategories,s5bCostNotificationOnlyFixture_wrong_provider_context,s5bCostNotificationOnlyFixture_wrong_direction_context,
-    s5bCostNotificationFixture_provider_qualifies,s5bCostNotificationOnlyFixture_direction_context_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
+    
+    
+    
+    
+    dvaSection5BTariffCategories,s5bCostNotificationOnlyFixture_wrong_provider_context,s5bCostNotificationFactsFixture_wrong_provider_not_duty,s5bCostNotificationOnlyFixture_wrong_direction_context,
+    s5bCostNotificationFixture_provider_qualifies,s5bCostNotificationOnlyFixture_direction_context_qualifies,s5bCostNotificationFactsFixture_duty_satisfied,s5bCostNotificationFactsFixture_direction_identity,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostNotificationOnlyFixture with
@@ -1149,13 +1178,13 @@ example : ¬ DVASection5BCostLiabilityQualifies
         { s5bCostNotificationFactsFixture with directionIdentity := 999 } } := by
   simp [DVASection5BCostLiabilityQualifies,s5bCostNotificationOnlyFixture_wrong_direction_context,
     
-    s5bCostNotificationFactsFixture,s5bCostNotificationCommunicationFixture,
-    DVASection5BRespondentNotificationDutySatisfied,
-    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
-    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
+    
+    
+    
+    
     
     dvaSection5BTariffCategories,
-    s5bCostNotificationFixture_provider_qualifies,s5bCostNotificationOnlyFixture_direction_context_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
+    s5bCostNotificationFixture_provider_qualifies,s5bCostNotificationOnlyFixture_direction_context_qualifies,s5bCostNotificationFactsFixture_duty_satisfied,s5bCostNotificationFactsFixture_direction_identity,dva_s5b_particulars_fixture_gateway_qualifies]
 
 
 private def s5bCostInformationAndNotificationFixture :
@@ -1225,27 +1254,27 @@ private def s5bCostInformationAndNotificationFixture :
 example : DVASection5BCostLiabilityQualifies
     s5bCostInformationAndNotificationFixture := by
   simp [DVASection5BCostLiabilityQualifies,
-    s5bCostNotificationFactsFixture,
-    s5bCostNotificationCommunicationFixture,
-    DVASection5BRespondentNotificationDutySatisfied,
-    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
-    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
     
-    dvaSection5BTariffCategories,s5bCostInformationAndNotificationFixture_information_event_identity,s5bCostInformationAndNotificationFixture_notification_event_identity,s5bCostInformationAndNotificationFixture_cost_provider,s5bCostInformationAndNotificationFixture_cost_communication,s5bCostInformationAndNotificationFixture_notification_facts,s5bCostInformationAndNotificationFixture_direction_identity,s5bCostInformationAndNotificationFixture_direction_provider_identity,s5bCostInformationAndNotificationFixture_direction_communication_identity,s5bCostInformationAndNotificationFixture_categories,s5bCostInformationAndNotificationFixture_complainant_liability,s5bCostInformationAndNotificationFixture_removal_costs,s5bCostInformationAndNotificationFixture_information_costs,s5bCostInformationAndNotificationFixture_notification_costs,s5bCostInformationAndNotificationFixture_direction_context_qualifies,s5bCostInformationAndNotificationFixture_direction_context_qualifies,
-    s5bCostInformationAndNotificationFixture_direction_context_qualifies,s5bCostNotificationFixture_provider_qualifies,s5bCostNotificationFactsFixture_provider_qualifies,s5bCostNotificationFactsFixture_service_qualifies,s5bCostNotificationFactsFixture_service_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
+    
+    
+    
+    
+    
+    dvaSection5BTariffCategories,s5bCostInformationAndNotificationFixture_information_event_identity,s5bCostInformationAndNotificationFixture_notification_event_identity,s5bCostInformationAndNotificationFixture_cost_provider,s5bCostInformationAndNotificationFixture_cost_communication,s5bCostInformationAndNotificationFixture_notification_facts,s5bCostInformationAndNotificationFixture_direction_identity,s5bCostInformationAndNotificationFixture_direction_provider_identity,s5bCostInformationAndNotificationFixture_direction_communication_identity,s5bCostInformationAndNotificationFixture_categories,s5bCostInformationAndNotificationFixture_complainant_liability,s5bCostInformationAndNotificationFixture_removal_costs,s5bCostInformationAndNotificationFixture_information_costs,s5bCostInformationAndNotificationFixture_notification_costs,s5bCostInformationAndNotificationFixture_direction_context_qualifies,s5bCostNotificationFactsFixture_duty_satisfied,s5bCostNotificationFactsFixture_direction_identity,s5bCostInformationAndNotificationFixture_direction_context_qualifies,s5bCostNotificationFactsFixture_duty_satisfied,s5bCostNotificationFactsFixture_direction_identity,
+    s5bCostInformationAndNotificationFixture_direction_context_qualifies,s5bCostNotificationFactsFixture_duty_satisfied,s5bCostNotificationFactsFixture_direction_identity,s5bCostNotificationFixture_provider_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostInformationAndNotificationFixture with
       notificationCostEventIdentity := 801 } := by
   simp [DVASection5BCostLiabilityQualifies,
-    s5bCostNotificationFactsFixture,
-    s5bCostNotificationCommunicationFixture,
-    DVASection5BRespondentNotificationDutySatisfied,
-    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
-    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
+    
+    
+    
+    
+    
     
     dvaSection5BTariffCategories,
-    s5bCostNotificationFixture_provider_qualifies,s5bCostNotificationFactsFixture_provider_qualifies,s5bCostNotificationFactsFixture_service_qualifies,s5bCostNotificationFactsFixture_service_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
+    s5bCostNotificationFixture_provider_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostRemovalOnlyFixture with removalCostOrderIdentity := 999 } := by
