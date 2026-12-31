@@ -153,7 +153,8 @@ structure DVASection7_1FPlaceProhibitionFacts where
   placeIdentity : Nat
   orderPlaceIdentity : Nat
   placeKind : DVASection7_1FPlaceKind
-  placeIsComplainantWorkplaceOrPlaceOfStudies : Prop
+  placeIsComplainantWorkplace : Prop
+  placeIsComplainantPlaceOfStudies : Prop
   prohibitionImposed : Prop
 
 def DVASection7_1FPlaceProhibitionPermitted
@@ -161,7 +162,9 @@ def DVASection7_1FPlaceProhibitionPermitted
   f.prohibitionImposed →
     (DVASection7_1ProhibitionContextQualifies f.context ∧
       f.placeIdentity = f.orderPlaceIdentity ∧
-      f.placeIsComplainantWorkplaceOrPlaceOfStudies)
+      (match f.placeKind with
+       | .workplace => f.placeIsComplainantWorkplace
+       | .placeOfStudies => f.placeIsComplainantPlaceOfStudies))
 
 /-- Section 7(1)(g): the complainant must ordinarily live or have lived in
 the shared residence contemplated in paragraph (c). The prohibited
@@ -232,8 +235,11 @@ theorem dva_s7_1_f_place_is_the_same_place_named_by_order
     (f : DVASection7_1FPlaceProhibitionFacts)
     (h : DVASection7_1FPlaceProhibitionPermitted f)
     (hImposed : f.prohibitionImposed) :
-    f.placeIdentity = f.orderPlaceIdentity :=
-  (h hImposed).2.1
+    f.placeIdentity = f.orderPlaceIdentity ∧
+      (match f.placeKind with
+       | .workplace => f.placeIsComplainantWorkplace
+       | .placeOfStudies => f.placeIsComplainantPlaceOfStudies) := by
+  exact (h hImposed).2
 
 theorem dva_s7_1_h_other_act_is_the_same_act_named_by_order
     (f : DVASection7_1HOtherSpecifiedActProhibitionFacts)
@@ -491,7 +497,8 @@ example : DVASection7_1FPlaceProhibitionPermitted
       placeIdentity := 40
       orderPlaceIdentity := 40
       placeKind := .workplace
-      placeIsComplainantWorkplaceOrPlaceOfStudies := True
+      placeIsComplainantWorkplace := True
+      placeIsComplainantPlaceOfStudies := False
       prohibitionImposed := True } := by
   simp [DVASection7_1FPlaceProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
@@ -506,6 +513,29 @@ example : DVASection7_1FPlaceProhibitionPermitted
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     s7_1ComplainantEvidence,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
+
+
+example : DVASection7_1FPlaceProhibitionPermitted
+    { context := s7_1ProhibitionContext
+      placeIdentity := 42
+      orderPlaceIdentity := 42
+      placeKind := .placeOfStudies
+      placeIsComplainantWorkplace := False
+      placeIsComplainantPlaceOfStudies := True
+      prohibitionImposed := True } := by
+  simp [DVASection7_1FPlaceProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7_1ComplainantEvidence,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
@@ -621,7 +651,8 @@ example : ¬ DVASection7_1FPlaceProhibitionPermitted
       placeIdentity := 40
       orderPlaceIdentity := 40
       placeKind := .placeOfStudies
-      placeIsComplainantWorkplaceOrPlaceOfStudies := False
+      placeIsComplainantWorkplace := False
+      placeIsComplainantPlaceOfStudies := False
       prohibitionImposed := True } := by
   simp [DVASection7_1FPlaceProhibitionPermitted,
     s7_1ProhibitionContext]
@@ -868,7 +899,8 @@ example : ¬ DVASection7_1FPlaceProhibitionPermitted
       placeIdentity := 40
       orderPlaceIdentity := 41
       placeKind := .workplace
-      placeIsComplainantWorkplaceOrPlaceOfStudies := True
+      placeIsComplainantWorkplace := True
+      placeIsComplainantPlaceOfStudies := False
       prohibitionImposed := True } := by
   simp [DVASection7_1FPlaceProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
@@ -891,6 +923,29 @@ example : ¬ DVASection7_1HOtherSpecifiedActProhibitionPermitted
       otherActSpecifiedInProtectionOrder := True
       prohibitionImposed := True } := by
   simp [DVASection7_1HOtherSpecifiedActProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7_1ComplainantEvidence,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
+
+
+example : ¬ DVASection7_1FPlaceProhibitionPermitted
+    { context := s7_1ProhibitionContext
+      placeIdentity := 43
+      orderPlaceIdentity := 43
+      placeKind := .workplace
+      placeIsComplainantWorkplace := False
+      placeIsComplainantPlaceOfStudies := True
+      prohibitionImposed := True } := by
+  simp [DVASection7_1FPlaceProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
     DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
