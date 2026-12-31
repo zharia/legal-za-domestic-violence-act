@@ -24,7 +24,11 @@ structure DVASection3AEntryGatewayFacts where
   allegedOffenceContainsPhysicalViolenceElement : Prop
   domesticViolenceIncident : DVASection1DomesticViolenceFacts
   personWhoMayFurnishInformationIdentity : Nat
+  /-- The person identity to which the officer's suspicion relates. -/
+  suspicionInformationHolderIdentity : Nat
   residenceEvidence : DVASection1ResidenceFacts
+  /-- The residence identity to which the officer's suspicion relates. -/
+  suspicionResidenceIdentity : Nat
   privateResidenceOnEvidence : Prop
   /-- Observational only: actual presence is not a statutory precondition. -/
   personActuallyPresentAtResidence : Prop := False
@@ -40,6 +44,8 @@ def DVASection3AEntryGatewayAvailable
   f.allegedOffenceIncidentIdentity = f.incidentIdentity ∧
   f.allegedOffenceContainsPhysicalViolenceElement ∧
   f.suspicionOfficerIdentity = f.memberFacts.personIdentity ∧
+  f.suspicionInformationHolderIdentity = f.personWhoMayFurnishInformationIdentity ∧
+  f.suspicionResidenceIdentity = f.residenceEvidence.residenceIdentity ∧
   DVASection1DomesticViolenceQualifies f.domesticViolenceIncident ∧
   DVASection1DomesticViolenceEvidenceComplainantIdentity
     f.domesticViolenceIncident.evidence =
@@ -135,11 +141,13 @@ private def s3aGateway : DVASection3AEntryGatewayFacts :=
     allegedOffenceContainsPhysicalViolenceElement := True
     domesticViolenceIncident := s3aDomesticViolence
     personWhoMayFurnishInformationIdentity := 51
+    suspicionInformationHolderIdentity := 51
     residenceEvidence := {
       residenceIdentity := 61
       kind := .house
       usedAsPlaceOfResidenceByNaturalPerson := True
       otherPersonsAlsoOccupy := True }
+    suspicionResidenceIdentity := 61
     privateResidenceOnEvidence := True
     personActuallyPresentAtResidence := False
     suspicionOfficerIdentity := 31
