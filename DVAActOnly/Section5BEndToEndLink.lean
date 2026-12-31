@@ -7,11 +7,10 @@ namespace DomesticViolenceAct
 # DVA section 5B end-to-end provider continuity
 
 This composition joins lawful direction service, the provider response
-deadline, a qualifying removal/disabling-order target, and the respondent
-notification duty. It binds the same provider throughout. Information
-identity is not invented where the DVA-only response record does not expose
-a source-supported identity field. No provider-list content, prescribed
-forms or external procedure is imported.
+deadline, a qualifying removal/disabling-order target, and respondent
+notification. It binds the same provider, direction and furnished-information
+record throughout. No provider-list content, prescribed forms or external
+procedure is imported.
 -/
 
 structure DVASection5BEndToEndFacts where
@@ -34,7 +33,11 @@ def DVASection5BEndToEndCompliant
     f.serviceFacts.providerFacts.providerIdentity ∧
   DVASection5BRespondentNotificationDutySatisfied f.notificationFacts ∧
   f.notificationFacts.informationProviderIdentity =
-    f.serviceFacts.providerFacts.providerIdentity
+    f.serviceFacts.providerFacts.providerIdentity ∧
+  f.responseFacts.informationIdentity =
+    f.notificationFacts.informationFurnishedIdentity ∧
+  f.notificationFacts.directionIdentity =
+    f.serviceFacts.directionIdentity
 
 theorem dva_s5b_end_to_end_binds_same_provider_across_service_response_order_and_notice
     (f : DVASection5BEndToEndFacts)
@@ -45,14 +48,32 @@ theorem dva_s5b_end_to_end_binds_same_provider_across_service_response_order_and
         f.serviceFacts.providerFacts.providerIdentity ∧
       f.notificationFacts.informationProviderIdentity =
         f.serviceFacts.providerFacts.providerIdentity := by
-  exact ⟨h.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
+  rcases h with ⟨_, _, _, hResponseProvider, _, _, hRemovalProvider,
+    _, hNotificationProvider, _, _⟩
+  exact ⟨hResponseProvider, hRemovalProvider, hNotificationProvider⟩
 
 theorem dva_s5b_end_to_end_binds_same_direction_and_response_deadline
     (f : DVASection5BEndToEndFacts)
     (h : DVASection5BEndToEndCompliant f) :
     f.responseDirectionIdentity = f.serviceFacts.directionIdentity ∧
       DVASection5BResponseDeadlineSatisfied f.responseFacts := by
-  exact ⟨h.2.2.1, h.2.2.2.2.1⟩
+  rcases h with ⟨_, _, hDirection, _, hDeadline, _, _, _, _, _, _⟩
+  exact ⟨hDirection, hDeadline⟩
+
+theorem dva_s5b_end_to_end_binds_furnished_information_record_to_response_and_notice
+    (f : DVASection5BEndToEndFacts)
+    (h : DVASection5BEndToEndCompliant f) :
+    f.responseFacts.informationIdentity =
+      f.notificationFacts.informationFurnishedIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hInformation, _⟩
+  exact hInformation
+
+theorem dva_s5b_end_to_end_binds_notification_to_served_direction
+    (f : DVASection5BEndToEndFacts)
+    (h : DVASection5BEndToEndCompliant f) :
+    f.notificationFacts.directionIdentity = f.serviceFacts.directionIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hDirection⟩
+  exact hDirection
 
 theorem dva_s5b_end_to_end_rejects_removal_order_for_different_provider
     (f : DVASection5BEndToEndFacts)
@@ -61,7 +82,8 @@ theorem dva_s5b_end_to_end_rejects_removal_order_for_different_provider
         f.serviceFacts.providerFacts.providerIdentity) :
     ¬ DVASection5BEndToEndCompliant f := by
   intro h
-  exact hMismatch h.2.2.2.2.2.2.1
+  rcases h with ⟨_, _, _, _, _, _, hRemovalProvider, _, _, _, _⟩
+  exact hMismatch hRemovalProvider
 
 theorem dva_s5b_end_to_end_rejects_notification_by_different_provider
     (f : DVASection5BEndToEndFacts)
@@ -70,6 +92,27 @@ theorem dva_s5b_end_to_end_rejects_notification_by_different_provider
         f.serviceFacts.providerFacts.providerIdentity) :
     ¬ DVASection5BEndToEndCompliant f := by
   intro h
-  exact hMismatch h.2.2.2.2.2.2.2.2
+  rcases h with ⟨_, _, _, _, _, _, _, _, hNotificationProvider, _, _⟩
+  exact hMismatch hNotificationProvider
+
+theorem dva_s5b_end_to_end_rejects_information_record_mismatch
+    (f : DVASection5BEndToEndFacts)
+    (hMismatch :
+      f.responseFacts.informationIdentity ≠
+        f.notificationFacts.informationFurnishedIdentity) :
+    ¬ DVASection5BEndToEndCompliant f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hInformation, _⟩
+  exact hMismatch hInformation
+
+theorem dva_s5b_end_to_end_rejects_notification_for_different_direction
+    (f : DVASection5BEndToEndFacts)
+    (hMismatch :
+      f.notificationFacts.directionIdentity ≠
+        f.serviceFacts.directionIdentity) :
+    ¬ DVASection5BEndToEndCompliant f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hDirection⟩
+  exact hMismatch hDirection
 
 end DomesticViolenceAct
