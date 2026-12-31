@@ -7,8 +7,8 @@
 
 ## Verified implementation checkpoint
 
-- **Code head:** `1d67fd793cf7b6fc9372309270701ec3ba77e43c`.
-- **Exact-head full CI:** [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed.
+- **Code head:** `03ff4a33dac5378552c4d80f66e44beea1ac2047`.
+- **Exact-head full CI:** [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed.
 - **Gates passed:** DVA-only import/scope boundary, whitespace validation, proof-hole/admitted-proof scan, Lake resolution, full Lean build and executable model inventory.
 - **Previous CI defects:** the s 5B prescribed-consumer negative proofs failed because the updated fixture records were not unfolded in the contradiction proofs. The proofs were corrected; the exact-head run above passed. A subsequent inventory-hardening increment added explicit no-duplicates and constructor-completeness proofs and also passed.
 
@@ -81,14 +81,14 @@ The initial application/decision increment temporarily added a separate prescrib
 
 ## s 5B(6)(a) removal-order prescribed-use batch — accepted
 
-The prescribed removal-order form and manner were joined to the actual `DVASection5BRemovalOrderTargetFacts` record, with both evidence items bound to the removal-order identity. At that intermediate checkpoint, 8 of 19 use-sites had operational joins; the subsequent challenge, provider-register and direction/information batches closed the remaining uses. Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at code head `1d67fd793cf7b6fc9372309270701ec3ba77e43c`. The final 19/19 disposition is recorded in `source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md`.
+The prescribed removal-order form and manner were joined to the actual `DVASection5BRemovalOrderTargetFacts` record, with both evidence items bound to the removal-order identity. At that intermediate checkpoint, 8 of 19 use-sites had operational joins; the subsequent challenge, provider-register and direction/information batches closed the remaining uses. Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at code head `03ff4a33dac5378552c4d80f66e44beea1ac2047`. The final 19/19 disposition is recorded in `source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md`.
 
 
 ## 31 December 2026 — s 5B(6)(a) prescribed removal-order join — ACCEPTED
 
 Added `DVAActOnly/Section5BRemovalOrderPrescribedLink.lean` and imported it into `DomesticViolenceActCore.lean`. The wrapper composes the existing `DVASection5BRemovalOrderTargetQualifies` operational record with section 1 prescribed evidence for both the removal-order form and manner. Both evidence event and matter identities are bound to the actual `removalOrderIdentity`. Four negative theorems reject a substituted form event, form matter, manner event or manner matter. Regulation and form contents remain opaque.
 
-Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at `1d67fd793cf7b6fc9372309270701ec3ba77e43c`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at `03ff4a33dac5378552c4d80f66e44beea1ac2047`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 **Updated s 5B position:** all 19 of 19 prescribed-use constructors are operationally joined. The wider Act-wide prescribed-use audit, 93-rule semantic review and per-unit 720-source-unit Lean proof/test and reverse-traceability work remain open.
 
@@ -97,7 +97,7 @@ Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-vio
 
 <badge color="success">27/27 currently inventoried use-sites operationally joined</badge>
 
-All 19 distinct s 5B prescribed-use constructors are now composed with active operational facts and identity anchors in the DVA-only core. Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at `1d67fd793cf7b6fc9372309270701ec3ba77e43c`, including the executable model inventory. The ss 2, 2A, 2B, 3 and 5B sub-audits are closed; the wider Act-wide A5 consumer audit remains open. See [the complete 19-use mapping](source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md).
+All 19 distinct s 5B prescribed-use constructors are now composed with active operational facts and identity anchors in the DVA-only core. Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at `03ff4a33dac5378552c4d80f66e44beea1ac2047`, including the executable model inventory. The ss 2, 2A, 2B, 3 and 5B sub-audits are closed; the wider Act-wide A5 consumer audit remains open. See [the complete 19-use mapping](source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md).
 
 **Source correction:** s 5B(4)(b) does not prescribe the form of the provider's additional-evidence affidavit; s 5B(6)(c) prescribes the form of the court's request affidavit, while the provider's evidence is by affidavit. The model preserves that distinction.
 
