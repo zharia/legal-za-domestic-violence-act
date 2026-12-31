@@ -19,3 +19,10 @@
 - Do not infer commencement where the permitted statutory source corpus does not establish it. Section 6A and any other unresolved commencement-sensitive status remain explicitly unresolved.
 
 **Review date:** 31 December 2026. Recheck the official Act page before any future release or legal-status assertion.
+
+
+## Section 6A commencement status re-check — 31 December 2026
+
+The official Justice consolidated Act PDF continues to label s 6A as a pending amendment to be inserted by s 12 of Act 14 of 2021, with commencement on a date fixed by presidential proclamation and the date not determined: https://justice.gov.za/legislation/acts/1998-116.pdf (s 6A note, PDF page 16). The official Proclamation R.117 of 2023 fixes 14 April 2023 for Act 14 of 2021 **except s 6A**: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf. The Minister of Justice's 3 December 2025 National Assembly replies still described s 6A as the outstanding section concerning appointment of the administrator and repository, with a proclamation among the outstanding steps: https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html.
+
+A targeted official-domain search on 31 December 2026 did not locate a later proclamation commencing s 6A. This is bounded negative-search evidence, not proof that no later Gazette instrument exists. The formalisation therefore continues to represent s 6A as enacted but not verified as commenced; no effective date is assigned. Do not infer commencement from repository development or appointment milestones. U-055 remains open pending a primary Gazette instrument expressly commencing s 6A, if one has been issued.
