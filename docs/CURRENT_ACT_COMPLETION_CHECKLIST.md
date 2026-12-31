@@ -349,3 +349,10 @@ Exact-head full CI [53028706335](https://github.com/zharia/legal-za-domestic-vio
 The s 5C(2) whole-core integration correction passed exact-head full CI [53045018152](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53045018152): the second-application identity-link theorem now carries the required pending-application premise.
 
 U-139's category-specific cost model is under active implementation. Separate cost event identities and incurred flags now exist for s 5B(1)(b), s 5B(7) and s 5B(6)(a), with typed notification/removal evidence and category-list exactness. Current exact-head CI is pending at [53045931519](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53045931519). U-139 is not closed. AR-031–040 remain in progress; Batch 5 AR-041–050 is not yet started.
+
+
+## 31 December 2026 — U-139 regression expansion
+
+The model now distinguishes all three s 5B(9) cost categories, with separate incurred flags/event identities and category-exact tariff membership. The direction gateway is conditional on furnishing/notification; removal-only costs instead bind to the protection-order complainant identity and s 5B(6)(a) removal target. Positive and negative regressions now cover category-specific provider/event/order/communication links and distinct furnishing/notification event identities.
+
+Exact-head full CI is queued at [53047132390](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53047132390) for head `bf5a7136f95cc6ed08b51aacedbd93262c0122dd`. U-139 is implementation-complete but not verification-accepted. Batch 4 remains open; Batch 5 has not started.

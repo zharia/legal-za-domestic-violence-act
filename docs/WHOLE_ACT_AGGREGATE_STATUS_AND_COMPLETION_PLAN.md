@@ -745,3 +745,10 @@ The s 5C(2) core theorem now requires the explicit pending-second-application pr
 U-139 has been refactored from a single provider/communication and blanket tariff-category set to three separate incurred-cost events: furnishing s 5B(1)(b) particulars, notifying the respondent under s 5B(7), and removal/disablement under s 5B(6)(a). Each category is conditionally represented, and the category list must correspond exactly to incurred events. The typed notification and removal-order records are now consumed by the cost predicate. Exact-head CI for the current cost refactor is pending at [53045931519](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53045931519).
 
 **Acceptance remains withheld:** U-139 still needs positive and negative tests for notification and removal costs, verification that the removal category does not inherit an unnecessary s 5B(1)(b) direction precondition, and complainant/protection-order identity continuity. Batch 4 remains open; Batch 5 AR-041–050 has not started. Whole-Act nested-unit and reverse-traceability reconciliation, definition-consumer audit, commencement/interpretation holds and independent South African legal review remain outstanding.
+
+
+## 31 December 2026 — U-139 category-event regression expansion
+
+The category-specific cost model now treats furnishing, respondent notification and removal/disablement as distinct incurred-cost events. Direction facts are required only for the furnishing and notification categories; a removal-only case instead binds to the s 5B(6)(a) removal target and the complainant identity carried by the protection-order record. Added positive and negative regressions for all three categories, provider/event/order/communication identity, category exactness and separate furnishing/notification event identities.
+
+Exact-head CI is queued at [53047132390](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53047132390) for `bf5a7136f95cc6ed08b51aacedbd93262c0122dd`. U-139 remains open until the complete workflow passes and the nested-unit/source/reverse-traceability review is accepted. Batch 5 AR-041–050 remains unstarted.

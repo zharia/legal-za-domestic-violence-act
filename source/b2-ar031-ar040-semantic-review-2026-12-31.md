@@ -70,3 +70,10 @@ The current single-provider/single-communication cost fixture is therefore insuf
 The whole-core s 5C(2) theorem was corrected to carry the pending-second-application premise. This avoids deriving second-application respondent/complainant links when the statutory second application does not exist. Exact-head full CI [53045018152](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53045018152) passed.
 
 U-139 has now been structurally refactored into category-specific incurred-cost events. The notification event consumes the s 5B(7) typed notification facts and provider identity; the removal event consumes the s 5B(6)(a) typed order target and its provider/order/communication identity. Category presence is now required to match actual incurrence, rather than requiring all three tariff categories universally. The current code head's workflow [53045931519](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53045931519) remains pending at the time of this note. The model still requires category-specific positive/negative tests and resolution of the removal-only direction and complainant/protection-order identity conditions. U-139 and Batch 4 remain open.
+
+
+## U-139 verification addendum — 31 December 2026
+
+The cost model now has category-specific positive/negative regressions, including a removal-only case using a host provider distinct from the s 5B(1)(b) directed provider. Removal-only costs do not require the s 5B(1)(b) direction gateway; they bind to the complainant identity attached to the protection order, the removal order, its provider and communication. Furnishing and respondent-notification costs remain linked to the directed provider but have distinct event identities. The finite tariff category set must match the categories actually incurred.
+
+Exact-head full CI for this expanded model is queued at [53047132390](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53047132390), head `bf5a7136f95cc6ed08b51aacedbd93262c0122dd`. U-139 remains open pending full CI and source/nested-unit/reverse-traceability acceptance. No legal-completeness claim is made.
