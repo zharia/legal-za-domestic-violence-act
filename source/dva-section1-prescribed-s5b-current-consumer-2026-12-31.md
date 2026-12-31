@@ -1,7 +1,7 @@
 # Current DVA s 1 “prescribed” definition — s 5B consumer coverage
 
 **Date:** 31 December 2026  
-**Scope:** Current operative DVA s 1 definition of “prescribed” and its 20 enumerated s 5B form/manner uses.  
+**Scope:** Current operative DVA s 1 definition of “prescribed” and its 19 enumerated s 5B form/manner uses.  
 **Active implementation:** `DVAActOnly/Definitions.lean`, `DVAActOnly/Section5BPrescribedDefinitionLink.lean`, integrated through `DomesticViolenceActCore.lean`.
 
 ## Current statutory rule
@@ -10,7 +10,7 @@ The DVA definition makes a matter “prescribed” only where it is provided for
 
 ## Current s 5B use-site inventory
 
-The active finite type `DVASection5BPrescribedUse` enumerates 20 use-sites:
+The active finite type `DVASection5BPrescribedUse` enumerates 19 use-sites:
 
 | Use-site | Current DVA provision |
 |---|---|
@@ -20,7 +20,6 @@ The active finite type `DVASection5BPrescribedUse` enumerates 20 use-sites:
 | direction-service manner | s 5B(2) |
 | provider-application manner | s 5B(3)(b) |
 | provider-application affidavit form | s 5B(3)(b) |
-| provider-application additional-evidence affidavit form | s 5B(4)(b) |
 | provider-application additional-evidence manner | s 5B(4)(b) |
 | provider-application outcome-notice form | s 5B(4)(d) |
 | provider-application outcome-notice manner | s 5B(4)(d) |
@@ -35,7 +34,7 @@ The active finite type `DVASection5BPrescribedUse` enumerates 20 use-sites:
 | provider-list change-notification manner | s 5B(8)(c) |
 | provider-list provision manner | s 5B(8)(d) |
 
-The executable inventory is guarded by three proofs: exact list length (20), duplicate-freedom, and completeness for every constructor of the finite use-site type. These checks prevent a length-only test from concealing an omitted or duplicated constructor.
+The executable inventory is guarded by three proofs: exact list length (19), duplicate-freedom, and completeness for every constructor of the finite use-site type. These checks prevent a length-only test from concealing an omitted or duplicated constructor.
 
 ## Active predicate and evidence contract
 
@@ -49,7 +48,7 @@ Each abstract use-site fact carries a use tag, event identity, matter identity a
 
 The event condition is conditional: the model does not require prescribed-use evidence when its supplied event flag is false. The module includes positive coverage and negative regressions for a mismatched event, a matter-identity mismatch and a matter not shown to be provided for by the DVA s 19 regulation-making power.
 
-**Important integration limitation:** the abstract event flags and identity functions are currently supplied by `DVASection5BPrescribedUseFacts`; they are not yet projected from the operational s 5B structures in `Section5BDirectedParticulars`, `Section5BProviderDuties`, `Section5BRemovalOrderLink` and `Section5BProviderRegisterAndCosts`. Several existing operational predicates still carry standalone `Prop` flags such as `prescribedServiceMethodUsed`, `applicationInPrescribedManner` and `providerInformedOfOutcomeInPrescribedFormAndManner`. Importing this abstract bridge into the core does not, by itself, prove those operational facts satisfy the section 1 definition. The s 5B(2) prescribed-service use is now composed with the actual `DVASection5BDirectionServiceFacts` record through `DVASection5BDirectionServicePrescribedLinked`; the evidence event identity is bound to the direction identity, and the alternative-service branch does not require prescribed-service evidence. A negative theorem rejects evidence tied to another direction. The remaining eleven s 5B use-site constructors still need equivalent operational composition, and the other sections' prescribed uses remain unlinked. Existing booleans must not be treated as section 1 evidence until replaced or composed with the typed record.
+**Important integration limitation:** the abstract event flags and identity functions are currently supplied by `DVASection5BPrescribedUseFacts`; they are not yet projected from the operational s 5B structures in `Section5BDirectedParticulars`, `Section5BProviderDuties`, `Section5BRemovalOrderLink` and `Section5BProviderRegisterAndCosts`. Several existing operational predicates still carry standalone `Prop` flags such as `prescribedServiceMethodUsed`, `applicationInPrescribedManner` and `providerInformedOfOutcomeInPrescribedFormAndManner`. Importing this abstract bridge into the core does not, by itself, prove those operational facts satisfy the section 1 definition. The s 5B(2) prescribed-service use is now composed with the actual `DVASection5BDirectionServiceFacts` record through `DVASection5BDirectionServicePrescribedLinked`; the evidence event identity is bound to the direction identity, and the alternative-service branch does not require prescribed-service evidence. A negative theorem rejects evidence tied to another direction. All nineteen s 5B use-site constructors now have accepted operational composition, and the other sections' prescribed uses remain unlinked. Existing booleans must not be treated as section 1 evidence until replaced or composed with the typed record.
 
 ## Scope and limitations
 
@@ -83,3 +82,8 @@ Added `DVAActOnly/Section5BRemovalOrderPrescribedLink.lean` and imported it into
 Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53015888694) passed at `6092242010894f306a16cb28f3161b41c7f58351`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 **Updated s 5B position:** nine of twenty use-site constructors have operational joins: s 5B(2) direction-service manner; six s 5B(3)(b)–(4) application/decision uses; and s 5B(6)(a) removal-order form and manner. Eleven remain. The wider Act-wide prescribed-use audit, 93-rule semantic review and 720-unit bidirectional traceability exercise remain open.
+
+
+## Current disposition — 31 December 2026
+
+The finite inventory contains 19 distinct use-site constructors, all 19 operationally joined. The unsupported s 5B(4)(b) prescribed-form affidavit row has been removed: the provider's additional evidence is by affidavit, but its form is not prescribed. The s 5B(6)(c) prescribed-form affidavit is the court's request instrument; the provider's additional evidence is by affidavit. Full mapping: `source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md`. Exact-head CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at `1d67fd793cf7b6fc9372309270701ec3ba77e43c`.
