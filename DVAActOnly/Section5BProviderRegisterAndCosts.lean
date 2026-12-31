@@ -604,6 +604,12 @@ private def s5bCostLiabilityFixture : DVASection5BCostLiabilityFacts :=
   unfold DVASection5BCostDirectionContextQualifies
   exact ⟨s5bCostLiabilityFixture_gateway_qualifies, by decide, by decide, by decide⟩
 
+@[simp] private theorem s5bCostLiabilityFixture_information_costs :
+    s5bCostLiabilityFixture.informationProvisionCostsActuallyIncurred := by decide
+
+@[simp] private theorem s5bCostLiabilityFixture_notification_costs :
+    ¬ s5bCostLiabilityFixture.notificationCostsActuallyIncurred := by decide
+
 example : DVASection5BCostLiabilityQualifies s5bCostLiabilityFixture := by
   simp [DVASection5BCostLiabilityQualifies,
     dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,s5bCostLiabilityFixture_gateway_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
@@ -989,6 +995,12 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
   simpa [DVASection5BCostDirectionContextQualifies,s5bCostNotificationOnlyFixture] using
     s5bCostLiabilityFixture_direction_context_qualifies
 
+@[simp] private theorem s5bCostNotificationOnlyFixture_information_costs :
+    ¬ s5bCostNotificationOnlyFixture.informationProvisionCostsActuallyIncurred := by decide
+
+@[simp] private theorem s5bCostNotificationOnlyFixture_notification_costs :
+    s5bCostNotificationOnlyFixture.notificationCostsActuallyIncurred := by decide
+
 example : DVASection5BCostLiabilityQualifies s5bCostNotificationOnlyFixture := by
   simp [DVASection5BCostLiabilityQualifies,
     
@@ -1039,6 +1051,12 @@ private def s5bCostInformationAndNotificationFixture :
     DVASection5BCostDirectionContextQualifies s5bCostInformationAndNotificationFixture := by
   simpa [DVASection5BCostDirectionContextQualifies,s5bCostInformationAndNotificationFixture] using
     s5bCostNotificationOnlyFixture_direction_context_qualifies
+
+@[simp] private theorem s5bCostInformationAndNotificationFixture_information_costs :
+    s5bCostInformationAndNotificationFixture.informationProvisionCostsActuallyIncurred := by decide
+
+@[simp] private theorem s5bCostInformationAndNotificationFixture_notification_costs :
+    s5bCostInformationAndNotificationFixture.notificationCostsActuallyIncurred := by decide
 
 example : DVASection5BCostLiabilityQualifies
     s5bCostInformationAndNotificationFixture := by
