@@ -644,3 +644,26 @@ Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-vio
 The master `DVASection1PrescribedConsumerUse` inventory now contains 72 distinct sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10 and 13. Exact length, no-duplicates and completeness are proved. Generic evidence is tagged with the canonical use-site and bound to the operational event/matter identity and s 1 definition. The 19 s 5B sites map into this master inventory. The s 5 batch adds twelve operational joins; the s 5A batch adds one. Exact-head full CI [53027340678](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53027340678) passed at `06b8f737c3e09a1a2452d2fa0291c655a568761c`. Details: the source closure notes for ss 2–5B.
 
 The s 9, s 10 and s 13 prescribed-use sites are now linked, and the s 19(1)(a)/(d) scope references are dispositioned. U-107 is closed. Continue the broader section 1 definition-consumer audit separately.
+
+
+## 31 December 2026 — current continuation batch: s 2A, ss 2B–3A and s 13 identity/actor semantics
+
+The latest continuation batch has corrected and extended several bounded semantic joins. These are section-level corrections, not acceptance of the whole Act:
+
+- **s 2A:** further services and referral remain discretionary; the mandatory reporting duty and risk assessment are not made contingent on the functionary providing optional services. The theorem extracting mandatory duties now projects only the reporting and risk-assessment obligations.
+- **s 2B:** repaired the recipient-definition proof projections and nested record fixture, and exposed report-identity links in the core recipient theorems. The full s 2B nested-unit semantic review remains part of AR-050/720-unit closure.
+- **s 3(3):** removed the unsupported scene-attendance threshold and the erroneous arrest-route dependency; retained the statutory assisting SAPS member and the further-assistance condition. The actor is bound to the responsible non-SAPS peace officer where the provision so requires. Added a regression for the no-order/no-pending-application gateway and a negative SAPS-member case.
+- **s 3A:** bound the suspicion to the same information-holder, private-residence evidence and SAPS member; added wrong-person and wrong-residence regressions, and exposed the identity-continuity theorem. Actual presence at the residence remains observational, not a statutory precondition.
+- **s 13(1)(a)–(b):** added a service-event identity so the ordinary immediate-service record and shared-residence personal-service record cannot be satisfied by unrelated service events. A mismatched-event regression rejects that case.
+
+**Verification checkpoint:** at head `7f2a37b228bd5d385c6fb1bca7bb3d321b1d1775`, the exact-head GitHub Actions run [53033567064](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033567064) had passed the DVA-only import boundary, pinned Lean setup, whitespace validation, proof-hole scan, Lake resolution and full Lean build. The executable model-inventory step was still running at the time this entry was written; this checkpoint is therefore **not yet recorded as a fully green CI run**.
+
+**Remaining work is unchanged in scope and remains substantial:**
+1. Complete the section 1 definition-consumer audit beyond the accepted 72-site prescribed-use inventory; source-inventory all remaining definition terms and distinguish actual consumer sites from authority/scope references.
+2. Complete semantic acceptance of all 93 active ActRule rows: source elements, actors, conditions, exceptions, timing, remedies, positive/negative/boundary tests, and cross-section consistency. The 93/93 module-routing audit alone is not semantic acceptance.
+3. Complete per-unit semantic/proof/test acceptance and reverse traceability for the 720 source units (including 693 nested units); accepted path/canonical-ID mapping is not proof of semantic completeness.
+4. Close semantic-vacuity, identity/event continuity and cross-section integrity review across all active predicates and fixtures.
+5. Resolve or explicitly disposition bounded interpretation and commencement questions using only permitted Act/amending-Act sources; retain unresolved intervals where the permitted source set does not establish commencement.
+6. Complete source/version reconciliation, final proof-hole and CI review, scenario regressions, and independent South African legal review.
+
+No whole-Act completion or legal-opinion claim is made by these bounded changes.
