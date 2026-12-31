@@ -84,13 +84,13 @@ The actor's outsider condition is represented by six separate, identity-bound re
 
 ## Latest accepted current-Act increment — section 1 “prescribed” and section 5B
 
-The active DVA-only section 1 definition requires a matter to be provided for by a regulation made under DVA s 19. The master finite inventory contains 31 use-sites across ss 2, 2A, 2B, 3, 4 and 5B; all 31 are operationally joined to event/matter identities and the s 1/s 19 qualification. The s 5B subset is 19/19 and s 4 adds four further joins. Exact-head full CI [53023363039](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53023363039) passed at `da6af7a8dce5fe390285316838e537613e501018`. The Act-wide scan still records 65 literal occurrences outside the definition; sections 4A, 5, 5A, 6, 8, 9, 10, 13 and 19 must be source-grouped into distinct use-sites and linked or dispositioned. Regulations and forms remain opaque. See [the master consumer inventory and cross-section audit](source/dva-section1-prescribed-cross-section-ss2-3-join-2026-12-31.md).
+The active DVA-only section 1 definition requires a matter to be provided for by a regulation made under DVA s 19. The master finite inventory contains 42 use-sites across ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B; all 42 are operationally joined to event/matter identities and the s 1/s 19 qualification. The s 5B subset is 19/19, s 4 adds four joins, s 4A adds ten and s 5A adds one. Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at `74a753c9516ed52c60f145fd9c8753e0cc7cd681`. The Act-wide scan still records 65 literal occurrences outside the definition; sections 5, 6, 8, 9, 10, 13 and 19 must be source-grouped into distinct use-sites and linked or dispositioned. Regulations and forms remain opaque. See [the master consumer inventory and cross-section audit](source/dva-section1-prescribed-cross-section-ss2-3-join-2026-12-31.md).
 
 
-**A5 status clarification:** the current ss 2, 2A, 2B, 3, 4 and 5B inventory is closed at 42/42 operational joins. The wider cross-section “prescribed” audit and the remaining section 1 definition-consumer checks remain open. See [the Act-wide occurrence inventory](source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md).
+**A5 status clarification:** the current ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B inventory is closed at 42/42 operational joins. The wider cross-section “prescribed” audit and the remaining section 1 definition-consumer checks remain open. See [the Act-wide occurrence inventory](source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md).
 
 
-**Remaining A5 prescribed-use work:** 42/42 currently inventoried sites are operationally joined across ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B. The remaining cross-section audit is ss 4A, 5, 5A, 6, 8, 9, 10, 13 and 19. The 65 literal occurrences outside the definition must still be grouped into distinct statutory use-sites; do not equate occurrence count with use-site count. See [the Act-wide occurrence inventory](source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md).
+**Remaining A5 prescribed-use work:** 42/42 currently inventoried sites are operationally joined across ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B. The remaining cross-section audit is ss 5, 6, 8, 9, 10, 13 and 19. The 65 literal occurrences outside the definition must still be grouped into distinct statutory use-sites; do not equate occurrence count with use-site count. See [the Act-wide occurrence inventory](source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md).
 
 
 ## Latest A5 increment — s 5B provider application/decision prescribed joins
@@ -107,7 +107,7 @@ The prescribed removal-order form and manner are bound to the active removal-ord
 
 Added `DVAActOnly/Section5BRemovalOrderPrescribedLink.lean` and imported it into `DomesticViolenceActCore.lean`. The wrapper composes the existing `DVASection5BRemovalOrderTargetQualifies` operational record with section 1 prescribed evidence for both the removal-order form and manner. Both evidence event and matter identities are bound to the actual `removalOrderIdentity`. Four negative theorems reject a substituted form event, form matter, manner event or manner matter. Regulation and form contents remain opaque.
 
-Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at `03ff4a33dac5378552c4d80f66e44beea1ac2047`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at `74a753c9516ed52c60f145fd9c8753e0cc7cd681`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 **Updated s 5B position:** all 19 of 19 prescribed-use constructors are operationally joined. The wider Act-wide prescribed-use audit, 93-rule semantic review and per-unit 720-source-unit Lean proof/test and reverse-traceability work remain open.
 
@@ -116,7 +116,7 @@ Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-vio
 
 <badge color="success">42/42 currently inventoried use-sites operationally joined</badge>
 
-All 19 distinct s 5B prescribed-use constructors are composed with active operational facts and identity anchors; four additional s 4 use-sites are now joined. The master inventory is 42/42 across ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B. Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at `74a753c9516ed52c60f145fd9c8753e0cc7cd681`, including the executable model inventory. The wider Act-wide A5 consumer audit remains open. See the [s 5B closure](source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md) and [s 4 closure](source/dva-section1-prescribed-s4-consumer-closure-2026-12-31.md).
+All 19 distinct s 5B prescribed-use constructors are composed with active operational facts and identity anchors. The s 4, s 4A and s 5A batches add 15 further use-sites. The master inventory is 42/42 across ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B. Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at `74a753c9516ed52c60f145fd9c8753e0cc7cd681`, including the executable model inventory. The wider Act-wide A5 consumer audit remains open. See the [s 5B closure](source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md) and [s 4 closure](source/dva-section1-prescribed-s4-consumer-closure-2026-12-31.md).
 
 **Source correction:** s 5B(4)(b) does not prescribe the form of the provider's additional-evidence affidavit; s 5B(6)(c) prescribes the form of the court's request affidavit, while the provider's evidence is by affidavit. The model preserves that distinction.
 
@@ -125,6 +125,6 @@ All 19 distinct s 5B prescribed-use constructors are composed with active operat
 
 **42/42 currently inventoried use-sites are now operationally joined** across ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B. The master finite inventory in `DVAActOnly/Definitions.lean` has exact-length, duplicate-free and completeness proofs. Each generic prescribed-use evidence record is tagged with a canonical use-site and bound to the operational event/matter identity and the s 1/s 19 definition. The s 5B-specific 19-site inventory maps into this master list.
 
-Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at code head `74a753c9516ed52c60f145fd9c8753e0cc7cd681`. Details: the source closure notes for ss 2–5B.
+Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at code head `74a753c9516ed52c60f145fd9c8753e0cc7cd681`. Details: the source closure notes for ss 2–5B, including the s 4A and s 5A batches.
 
 **Still open:** prescribed-use consumer grouping and joins in ss 5, 6, 8, 9, 10, 13 and 19; the 93-rule semantic review; per-unit 720-source-unit Lean proof/test and reverse traceability; bounded interpretation/commencement; independent legal review.
