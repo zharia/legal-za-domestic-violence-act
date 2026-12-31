@@ -14,7 +14,7 @@
 | 3 | s 4(2) | Clerk informs unrepresented recipient in prescribed manner | `DVASection4ClerkInformationPrescribedLinked` |
 | 4 | s 4(7)(a) | Capture other information as may be prescribed | `DVASection4OtherPrescribedInformationLinked` |
 
-These sites are constructors in the canonical `DVASection1PrescribedConsumerUse` inventory in `DVAActOnly/Definitions.lean`. The master inventory now contains 31 sites across ss 2, 2A, 2B, 3, 4 and 5B; exact-length, no-duplicates and constructor-completeness proofs pass.
+These sites are constructors in the canonical `DVASection1PrescribedConsumerUse` inventory in `DVAActOnly/Definitions.lean`. The master inventory now contains 31 sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B and 6; exact-length, no-duplicates and constructor-completeness proofs pass.
 
 ## Identity and condition bindings
 
@@ -32,4 +32,4 @@ These sites are constructors in the canonical `DVASection1PrescribedConsumerUse`
 
 ## Remaining Act-wide work
 
-The master inventory has 42/42 operationally joined sites across ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B. The remaining source-first batches are s 5, s 6, ss 8–10, s 13 and s 19. The 65 literal occurrences outside the s 1 definition sentence still require grouping into distinct statutory use-sites; occurrence count is not use-site count.
+The master inventory has 63/63 operationally joined sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B and 6. The remaining source-first batches are ss 8–10, s 13 and s 19. The 65 literal occurrences outside the s 1 definition sentence still require grouping into distinct statutory use-sites; occurrence count is not use-site count.
