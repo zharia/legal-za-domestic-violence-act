@@ -497,6 +497,11 @@ private def s5bCostLiabilityFixture : DVASection5BCostLiabilityFacts :=
     complainantLiableForCosts := True
     costCategories := dvaSection5BTariffCategories }
 
+@[simp] private theorem s5bCostLiabilityFixture_gateway_qualifies :
+    DVASection5BDirectionGatewayQualifies s5bCostLiabilityFixture.directionFacts := by
+  simpa [s5bCostLiabilityFixture] using
+    dva_s5b_particulars_fixture_gateway_qualifies
+
 example : DVASection5BCostLiabilityQualifies s5bCostLiabilityFixture := by
   simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
     dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,dva_s5b_particulars_fixture_gateway_qualifies]
