@@ -319,6 +319,22 @@ def s3AssistanceWithoutArrestThresholdFacts
     explanationRecipientIdentity := 3
     furtherSection18BAssistanceProvided := True }
 
+example (complainant : DVASection1ComplainantEvidence)
+    (hComplainant : DVASection1ComplainantQualifies complainant)
+    (hIdentity : DVASection1ComplainantPersonIdentity complainant = 3) :
+    DVASection3AssistanceCompliant
+        (s3AssistanceWithoutArrestThresholdFacts complainant) ∧
+      ¬ DVASection3ArrestRouteAvailable
+        (s3AssistanceWithoutArrestThresholdFacts complainant).arrestFacts := by
+  constructor
+  · simp [DVASection3AssistanceCompliant, DVASection3NoOrderOrNoPendingApplication,
+      s3AssistanceWithoutArrestThresholdFacts, DVASection1PeaceOfficerQualifies,
+      DVASection1MemberOfSAPSQualifies, hComplainant, hIdentity]
+  · simp [DVASection3ArrestRouteAvailable, DVASection3MayArrestWithoutWarrant,
+      DVASection3MustArrestWithoutWarrant,
+      s3AssistanceWithoutArrestThresholdFacts,
+      DVASection1PeaceOfficerQualifies]
+
 theorem dva_s3_3_requires_DVA_defined_complainant
     (f : DVASection3AssistanceFacts)
     (h : DVASection3AssistanceCompliant f) :
