@@ -101,6 +101,22 @@ def DVASection5InterimProtectionOrderCompliant
       f.interimProtectionOrderInPrescribedForm ∧
       0 < f.interimOrderIdentity)
 
+
+def DVASection5InterimOrderIssuanceCompliant
+    (f : DVASection5InterimProtectionOrderFacts) : Prop :=
+  DVASection5InterimProtectionOrderDutyApplies f ∧
+  f.interimProtectionOrderIssued ∧
+  f.interimProtectionOrderInPrescribedForm ∧
+  0 < f.interimOrderIdentity
+
+theorem dva_s5_2_issuance_compliance_requires_form_and_positive_order_identity
+    (f : DVASection5InterimProtectionOrderFacts)
+    (h : DVASection5InterimOrderIssuanceCompliant f) :
+    f.interimProtectionOrderIssued ∧
+      f.interimProtectionOrderInPrescribedForm ∧
+      0 < f.interimOrderIdentity :=
+  ⟨h.2.1,h.2.2.1,h.2.2.2⟩
+
 theorem dva_s5_2_interim_order_binds_defined_complainant_and_application
     (f : DVASection5InterimProtectionOrderFacts)
     (h : DVASection5InterimProtectionOrderDutyApplies f) :
@@ -184,7 +200,8 @@ structure DVASection5InterimOrderEffectFacts where
 
 def DVASection5InterimOrderEffectQualifies
     (f : DVASection5InterimOrderEffectFacts) : Prop :=
-  DVASection5InterimProtectionOrderDutyApplies f.orderFacts ∧
+  (DVASection5InterimOrderIssuanceCompliant f.orderFacts ∧
+    f.orderFacts.interimOrderIdentity = f.orderIdentity) ∧
   f.orderFacts.interimProtectionOrderIssued ∧
   f.orderIssued ∧
   f.issuedOrderIdentity = f.orderIdentity ∧
@@ -2511,7 +2528,7 @@ example : ¬ DVASection5InterimProtectionOrderCompliant
 
 example : DVASection5InterimOrderEffectQualifies
     s5InterimOrderEffectFixture := by
-  simp [DVASection5InterimOrderEffectQualifies,
+  simp [DVASection5InterimOrderEffectQualifies,DVASection5InterimOrderIssuanceCompliant,
     DVASection5InterimProtectionOrderDutyApplies,DVASection1CourtQualifies,
     s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
