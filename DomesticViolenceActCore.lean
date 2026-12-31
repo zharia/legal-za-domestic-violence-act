@@ -638,24 +638,38 @@ theorem act_only_core_s5b10d_refund_direction_requires_same_court_and_identified
       f.refundingPartyIdentity.isSome :=
   dva_s5b10_d_refund_direction_binds_paid_costs_same_court_and_party f h hRefund
 
-theorem act_only_core_s5b10_complainant_cost_liability_requires_all_categories
+theorem act_only_core_s5b10_complainant_cost_categories_match_incurred_events
     (f : DVASection5BCostLiabilityFacts)
     (h : DVASection5BCostLiabilityQualifies f) :
     ∀ category, category ∈ dvaSection5BTariffCategories →
-      category ∈ f.costCategories :=
-  h.2.2.2.2.2.2.2.2
+      (category ∈ f.costCategories ↔
+        match category with
+        | .informationUnderSection5B1b => f.informationProvisionCostsActuallyIncurred
+        | .informationUnderSection5B7 => f.notificationCostsActuallyIncurred
+        | .removalOrDisablingAccessUnderSection5B6a => f.removalCostsActuallyIncurred) :=
+  dva_s5b10_a_cost_categories_exactly_track_incurred_events f h
 
-theorem act_only_core_s5b10_complainant_costs_bind_same_direction_provider_communication
+theorem act_only_core_s5b10_complainant_costs_bind_each_category_to_its_event
     (f : DVASection5BCostLiabilityFacts)
     (h : DVASection5BCostLiabilityQualifies f) :
-    f.costDirectionIdentity = f.directionIdentity ∧
-      f.complainantIdentity = f.directionFacts.complainantIdentity ∧
+    (f.informationProvisionCostsActuallyIncurred →
       f.costProviderIdentity =
         f.directionFacts.directedProviderFacts.providerIdentity ∧
       f.costCommunicationIdentity =
-        f.directionFacts.communicationFacts.communicationIdentity ∧
-      f.costsActuallyIncurred :=
-  dva_s5b10_a_costs_bind_same_direction_complainant_provider_and_communication f h
+        f.directionFacts.communicationFacts.communicationIdentity) ∧
+    (f.notificationCostsActuallyIncurred →
+      ∃ notificationFacts,
+        f.notificationFacts = some notificationFacts ∧
+        notificationFacts.informationProviderIdentity =
+          f.directionFacts.directedProviderFacts.providerIdentity) ∧
+    (f.removalCostsActuallyIncurred →
+      ∃ removalFacts,
+        f.removalOrderFacts = some removalFacts ∧
+        f.removalCostOrderIdentity = removalFacts.removalOrderIdentity ∧
+        f.removalCostProviderIdentity = removalFacts.orderedProviderIdentity ∧
+        f.removalCostCommunicationIdentity =
+          removalFacts.orderedCommunicationIdentity) :=
+  dva_s5b10_a_costs_bind_each_category_to_its_statutory_event f h
 
 theorem act_only_core_s5b7_notification_requires_typed_electronic_communication
     (f : DVASection5BRespondentNotificationFacts)
