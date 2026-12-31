@@ -58,15 +58,26 @@ structure DVASection21SavingsFacts where
   sourceMatterIdentity : Nat
   sourceMatterKind : DVASection21LegacyMatterKind
   sourceActIsPreventionOfFamilyViolenceAct : Prop
-  matterMadeInstitutedOrGrantedUnderThatAct : Prop
+  applicationMadeUnderThatAct : Prop
+  proceedingInstitutedUnderThatAct : Prop
+  interdictGrantedUnderThatAct : Prop
 
-/-- Only an application, proceeding or interdict under the repealed Act falls
-within the express s 21(2) deeming classes. -/
+/-- The verb in s 21(2) is matched to the corresponding matter class. -/
+def DVASection21MatterVerbQualifies
+    (f : DVASection21SavingsFacts) : Prop :=
+  match f.sourceMatterKind with
+  | .application => f.applicationMadeUnderThatAct
+  | .proceeding => f.proceedingInstitutedUnderThatAct
+  | .interdict => f.interdictGrantedUnderThatAct
+  | .other => False
+
+/-- Only an application made, proceeding instituted or interdict granted
+under the repealed Act falls within the express s 21(2) deeming classes. -/
 def DVASection21SavingsApplies
     (f : DVASection21SavingsFacts) : Prop :=
   f.sourceActIsPreventionOfFamilyViolenceAct ∧
-  f.matterMadeInstitutedOrGrantedUnderThatAct ∧
-  f.sourceMatterKind ≠ .other
+  f.sourceMatterKind ≠ .other ∧
+  DVASection21MatterVerbQualifies f
 
 /-- The deemed matter kind is available only after proof that the
 statutory predecessor-Act and matter-class conditions are satisfied. The
@@ -88,8 +99,8 @@ theorem dva_s21_savings_requires_repealed_act_and_qualifying_matter
     (f : DVASection21SavingsFacts)
     (h : DVASection21SavingsApplies f) :
     f.sourceActIsPreventionOfFamilyViolenceAct ∧
-      f.matterMadeInstitutedOrGrantedUnderThatAct ∧
-      f.sourceMatterKind ≠ .other := h
+      f.sourceMatterKind ≠ .other ∧
+      DVASection21MatterVerbQualifies f := h
 
 theorem dva_s21_savings_preserves_matter_identity
     (f : DVASection21SavingsFacts)
@@ -124,12 +135,12 @@ theorem dva_s21_savings_rejects_non_predecessor_act_origin
   intro h
   exact hNoOrigin h.1
 
-theorem dva_s21_savings_rejects_matter_not_made_under_predecessor_act
+theorem dva_s21_savings_rejects_matter_verb_mismatch
     (f : DVASection21SavingsFacts)
-    (hNoMatter : ¬ f.matterMadeInstitutedOrGrantedUnderThatAct) :
+    (hNoMatchingVerb : ¬ DVASection21MatterVerbQualifies f) :
     ¬ DVASection21SavingsApplies f := by
   intro h
-  exact hNoMatter h.2.1
+  exact hNoMatchingVerb h.2.2.2
 
 theorem dva_s21_savings_always_maps_to_one_of_three_deemed_classes
     (f : DVASection21SavingsFacts)
@@ -148,19 +159,25 @@ private def s21ApplicationFixture : DVASection21SavingsFacts :=
   { sourceMatterIdentity := 101
     sourceMatterKind := .application
     sourceActIsPreventionOfFamilyViolenceAct := True
-    matterMadeInstitutedOrGrantedUnderThatAct := True }
+    applicationMadeUnderThatAct := True
+    proceedingInstitutedUnderThatAct := False
+    interdictGrantedUnderThatAct := False }
 
 private def s21ProceedingFixture : DVASection21SavingsFacts :=
   { sourceMatterIdentity := 102
     sourceMatterKind := .proceeding
     sourceActIsPreventionOfFamilyViolenceAct := True
-    matterMadeInstitutedOrGrantedUnderThatAct := True }
+    applicationMadeUnderThatAct := False
+    proceedingInstitutedUnderThatAct := True
+    interdictGrantedUnderThatAct := False }
 
 private def s21InterdictFixture : DVASection21SavingsFacts :=
   { sourceMatterIdentity := 103
     sourceMatterKind := .interdict
     sourceActIsPreventionOfFamilyViolenceAct := True
-    matterMadeInstitutedOrGrantedUnderThatAct := True }
+    applicationMadeUnderThatAct := False
+    proceedingInstitutedUnderThatAct := False
+    interdictGrantedUnderThatAct := True }
 
 example : DVASection21SavingsApplies s21ApplicationFixture := by
   simp [DVASection21SavingsApplies,s21ApplicationFixture]
@@ -191,8 +208,24 @@ example : ¬ DVASection21SavingsApplies
 
 example : ¬ DVASection21SavingsApplies
     { s21ApplicationFixture with
-      matterMadeInstitutedOrGrantedUnderThatAct := False } := by
+      applicationMadeUnderThatAct := False
+      proceedingInstitutedUnderThatAct := False
+      interdictGrantedUnderThatAct := False } := by
   simp [DVASection21SavingsApplies,s21ApplicationFixture]
+
+example : ¬ DVASection21SavingsApplies
+    { s21ProceedingFixture with
+      proceedingInstitutedUnderThatAct := False
+      applicationMadeUnderThatAct := True } := by
+  simp [DVASection21SavingsApplies,DVASection21MatterVerbQualifies,
+    s21ProceedingFixture]
+
+example : ¬ DVASection21SavingsApplies
+    { s21InterdictFixture with
+      interdictGrantedUnderThatAct := False
+      applicationMadeUnderThatAct := True } := by
+  simp [DVASection21SavingsApplies,DVASection21MatterVerbQualifies,
+    s21InterdictFixture]
 
 example : DVASection21DeemedMatterIdentity s21ApplicationFixture
     (by simp [DVASection21SavingsApplies,s21ApplicationFixture]) = 101 := rfl
