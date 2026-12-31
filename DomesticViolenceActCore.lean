@@ -665,6 +665,7 @@ theorem act_only_core_s5b10_complainant_costs_bind_each_category_to_its_event
     (f.removalCostsActuallyIncurred →
       ∃ removalFacts,
         f.removalOrderFacts = some removalFacts ∧
+        f.complainantIdentity = removalFacts.protectionOrderComplainantIdentity ∧
         f.removalCostOrderIdentity = removalFacts.removalOrderIdentity ∧
         f.removalCostProviderIdentity = removalFacts.orderedProviderIdentity ∧
         f.removalCostCommunicationIdentity =

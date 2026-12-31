@@ -268,6 +268,7 @@ theorem dva_s5b10_a_costs_bind_each_category_to_its_statutory_event
     (f.removalCostsActuallyIncurred →
       ∃ removalFacts,
         f.removalOrderFacts = some removalFacts ∧
+        f.complainantIdentity = removalFacts.protectionOrderComplainantIdentity ∧
         f.removalCostOrderIdentity = removalFacts.removalOrderIdentity ∧
         f.removalCostProviderIdentity = removalFacts.orderedProviderIdentity ∧
         f.removalCostCommunicationIdentity =
@@ -281,9 +282,9 @@ theorem dva_s5b10_a_costs_bind_each_category_to_its_statutory_event
       hNotification hIncurred
     exact ⟨notificationFacts,hSome,hProvider⟩
   · intro hIncurred
-    obtain ⟨_hEvent,removalFacts,hSome,hTarget,hOrder,hProvider,hCommunication⟩ :=
+    obtain ⟨_hEvent,removalFacts,hSome,hTarget,hComplainant,hOrder,hProvider,hCommunication⟩ :=
       hRemoval hIncurred
-    exact ⟨removalFacts,hSome,hOrder,hProvider,hCommunication⟩
+    exact ⟨removalFacts,hSome,hComplainant,hOrder,hProvider,hCommunication⟩
 
 theorem dva_s5b10_a_cost_categories_exactly_track_incurred_events
     (f : DVASection5BCostLiabilityFacts)
@@ -917,5 +918,83 @@ example : ¬ DVASection5BCostLiabilityQualifies
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationsNetworkQualifies,DVASection1DisclosureCapability,
     dvaSection5BTariffCategories]
+
+
+private def s5bCostNotificationCommunicationFixture :
+    DVASection1ElectronicCommunicationFacts :=
+  { communicationIdentity := 901
+    representationKind := .text
+    representsInformation := True
+    disclosureFacts :=
+      { communicationIdentity := 901
+        serviceFacts :=
+          dvaSection5BParticularsTestFixture.directionGateway.directedProviderFacts.serviceFacts
+        route := .sentToPerson 700 .intendedRecipient } }
+
+private def s5bCostNotificationFactsFixture :
+    DVASection5BRespondentNotificationFacts :=
+  { informationFurnishedToCourt := True
+    directionIdentity := 80
+    informationFurnishedIdentity := 900
+    informationProvidedIdentity := 900
+    informationFurnishedToCourtAtHour := 100
+    respondentNotifiedAtHour := some 148
+    respondentIdentity := 700
+    notificationProviderFacts :=
+      dvaSection5BParticularsTestFixture.directionGateway.directedProviderFacts
+    informationProviderIdentity := 10
+    electronicCommunicationRecipientIdentity := 700
+    electronicCommunicationUsed := True
+    electronicCommunicationFacts := some s5bCostNotificationCommunicationFixture
+    electronicCommunicationDisclosedToRespondent := True
+    electronicCommunicationInformationIdentity := 900
+    informationProvidedToRespondent := True
+    directionReferenceNumberIncluded := True
+    issuingCourtAddressIncluded := True }
+
+private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
+  { s5bCostLiabilityFixture with
+    informationProvisionCostsActuallyIncurred := False
+    notificationCostEventIdentity := 802
+    notificationFacts := some s5bCostNotificationFactsFixture
+    notificationCostsActuallyIncurred := True
+    removalCostsActuallyIncurred := False
+    costCategories := [.informationUnderSection5B7] }
+
+example : DVASection5BCostLiabilityQualifies s5bCostNotificationOnlyFixture := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostNotificationOnlyFixture,
+    s5bCostNotificationFactsFixture,s5bCostNotificationCommunicationFixture,
+    DVASection5BRespondentNotificationDutySatisfied,
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,dvaSection5BTariffCategories,
+    dva_s5b_particulars_fixture_gateway_qualifies]
+
+example : ¬ DVASection5BCostLiabilityQualifies
+    { s5bCostNotificationOnlyFixture with
+      notificationFacts := some
+        { s5bCostNotificationFactsFixture with informationProviderIdentity := 999 } } := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostNotificationOnlyFixture,
+    s5bCostNotificationFactsFixture,s5bCostNotificationCommunicationFixture,
+    DVASection5BRespondentNotificationDutySatisfied,
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,dvaSection5BTariffCategories,
+    dva_s5b_particulars_fixture_gateway_qualifies]
+
+example : ¬ DVASection5BCostLiabilityQualifies
+    { s5bCostNotificationOnlyFixture with
+      notificationFacts := some
+        { s5bCostNotificationFactsFixture with directionIdentity := 999 } } := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostNotificationOnlyFixture,
+    s5bCostNotificationFactsFixture,s5bCostNotificationCommunicationFixture,
+    DVASection5BRespondentNotificationDutySatisfied,
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,dvaSection5BTariffCategories,
+    dva_s5b_particulars_fixture_gateway_qualifies]
 
 end DomesticViolenceAct
