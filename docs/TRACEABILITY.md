@@ -343,3 +343,8 @@ The active s 17, s 18(1), s 18B and ss 18A–18B source/consumer records were co
 ## Current Act s 21–22 — closing-provision active mapping
 
 The active source mapping points to `DVAActOnly/ClosingProvisions.lean` and the corresponding core projections. The short-title and presidential-proclamation/Gazette-publication gateways remain distinct; no proclamation date is assigned from excluded evidence. The deleted amendment-chronology module is not an active model dependency. Exact-head full CI [52998922156](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52998922156) passed at repository head `0a824942685dd08759e1ddc0884c627823d86bda`. Final nested-unit source/reverse-traceability acceptance remains open.
+
+
+## 31 December 2026 — s 17(1)(d) legacy identity model quarantined
+
+The two source notes describing the former `DomesticViolence/Offences.lean` declaration/application/declarant identity interface are now explicitly out of scope. The active current-only predicate in `DVAActOnly/Offences.lean` requires either the s 8(4)(a) affidavit route or a declaration relating to an application contemplated in the Act, plus material falsity and wilfulness. It does not impose an extra identity-continuity condition or a proclamation-derived commencement gate. The legacy notes are excluded from completion evidence and listed in `docs/OUT_OF_SCOPE_QUARANTINE_REGISTER_2026-12-29.md`. Current model: `source/section-17-act-only-text-model-2026-12-27.md`.
