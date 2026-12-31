@@ -212,15 +212,18 @@ def DVASection3NoOrderOrNoPendingApplication
   ¬ f.protectionOrderIssuedAgainstRespondent ∨
     ¬ f.pendingApplicationAgainstRespondent
 
-/-- DVA s 3(3): the officer must be contemplated in s 3(1) or (2), respond to
-the same incident, and not be a member of SAPS. Medical arrangements are
-conditional on necessity. The shelter/health list and the two notice steps
-apply only through the literal disjunctive order/application gateway; handing
-and explaining the notice are each conditional on reasonable possibility.
-Further s 18B assistance remains an explicit required input. -/
+/-- DVA s 3(3): a non-SAPS peace officer responding to a domestic-violence
+incident must provide the listed assistance. This is a separate assistance
+duty; it does not import the s 3(1) reasonable-suspicion or s 3(2)
+reasonable-grounds arrest thresholds. Medical arrangements are conditional
+on necessity. The shelter/health list and notice steps apply through the
+literal disjunctive order/application gateway; handing and explaining the
+notice are each conditional on reasonable possibility. Further s 18B
+assistance remains an explicit required input. -/
 def DVASection3AssistanceCompliant
     (f : DVASection3AssistanceFacts) : Prop :=
-  DVASection3ArrestRouteAvailable f.arrestFacts ∧
+  DVASection1PeaceOfficerQualifies f.arrestFacts.peaceOfficerFacts ∧
+  f.arrestFacts.incidentIsDomesticViolence ∧
   f.respondsToIncident ∧
   f.assistanceIncidentIdentity = f.arrestFacts.incidentIdentity ∧
   f.memberOfSAPSFact.personIdentity =
@@ -243,6 +246,76 @@ def DVASection3AssistanceCompliant
         f.noticeExplainedDVARemedies ∧
           f.noticeExplainedCriminalComplaintRightIfApplicable)) ∧
   f.furtherSection18BAssistanceProvided
+
+/-- A non-SAPS peace officer may have the s 3(3) assistance duty even
+where neither s 3(1) nor s 3(2) arrest threshold is met. -/
+def s3AssistanceWithoutArrestThresholdFacts
+    (complainant : DVASection1ComplainantEvidence) : DVASection3AssistanceFacts :=
+  { arrestFacts := {
+      peaceOfficerFacts := {
+        personIdentity := 1
+        qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
+      incidentIdentity := 10
+      respondentIdentity := 2
+      complainantIdentity := 3
+      complainantEvidence := complainant
+      attendsSceneOfIncident := True
+      incidentIsDomesticViolence := True
+      suspectedActIdentity := 20
+      suspicionAssessmentOfficerIdentity := 1
+      suspicionAssessmentSubjectIdentity := 2
+      suspicionAssessmentActIdentity := 20
+      reasonableSuspicionOfAct := False
+      actContemplatedInDVASection1 := True
+      actConstitutesOffenceUnderAnyLaw := False
+      respondentAtScene := False
+      beliefAssessmentOfficerIdentity := 1
+      beliefAssessmentSubjectIdentity := 2
+      beliefAssessmentActIdentity := 20
+      reasonableGroundsToBelieveAct := False
+      actContainsElementOfViolenceAgainstComplainant := False
+      violenceAssessmentComplainantIdentity := 3 }
+    memberOfSAPSFact := {
+      personIdentity := 1
+      qualifiesAsMemberUnderReferencedDefinition := False }
+    assistingMemberOfSAPSFact := {
+      personIdentity := 2
+      qualifiesAsMemberUnderReferencedDefinition := True }
+    assistanceIncidentIdentity := 10
+    respondsToIncident := True
+    medicalAttentionNecessary := False
+    medicalArrangementsMade := False
+    protectionOrderIssuedAgainstRespondent := False
+    pendingApplicationAgainstRespondent := False
+    prescribedListIncludesNamesAndContactParticulars := True
+    prescribedListIncludesAccessibleShelters := True
+    prescribedListIncludesPublicHealthEstablishments := True
+    prescribedListIdentity := 77
+    reasonablyPossibleToHandNotice := False
+    noticeHanded := False
+    noticeIdentity := 88
+    complainantChosenOfficialLanguage := 1
+    noticeLanguage := 1
+    noticeLanguageIsOfficial := True
+    reasonablyPossibleToExplainNotice := False
+    noticeExplainedDVARemedies := False
+    noticeExplainedCriminalComplaintRightIfApplicable := False
+    noticeContainsPrescribedInformation := False
+    furtherSection18BAssistanceProvided := True }
+
+example (complainant : DVASection1ComplainantEvidence) :
+    DVASection3AssistanceCompliant
+        (s3AssistanceWithoutArrestThresholdFacts complainant) ∧
+      ¬ DVASection3ArrestRouteAvailable
+        (s3AssistanceWithoutArrestThresholdFacts complainant).arrestFacts := by
+  constructor
+  · simp [DVASection3AssistanceCompliant, DVASection3NoOrderOrNoPendingApplication,
+      s3AssistanceWithoutArrestThresholdFacts, DVASection1PeaceOfficerQualifies,
+      DVASection1MemberOfSAPSQualifies]
+  · simp [DVASection3ArrestRouteAvailable, DVASection3MayArrestWithoutWarrant,
+      DVASection3MustArrestWithoutWarrant,
+      s3AssistanceWithoutArrestThresholdFacts,
+      DVASection1PeaceOfficerQualifies]
 
 theorem dva_s3_3_requires_non_saps_peace_officer
     (f : DVASection3AssistanceFacts)
