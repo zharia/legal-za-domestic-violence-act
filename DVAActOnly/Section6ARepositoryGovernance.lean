@@ -195,7 +195,7 @@ theorem dva_s6a3_directive_coverage_requires_all_ten_subjects
     (h : DVASection6ADirectivesCompliant f) :
     ∀ subject, subject ∈ DVASection6ARequiredDirectiveSubjects →
       subject ∈ f.directiveSubjects :=
-  h.2.2.2.2.1.1
+  h.2.2.2.2.1
 
 theorem dva_s6a3_directive_coverage_rejects_duplicate_subjects
     (f : DVASection6ADirectiveIssuanceFacts)
