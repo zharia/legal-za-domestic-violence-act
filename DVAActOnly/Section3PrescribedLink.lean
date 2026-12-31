@@ -24,12 +24,12 @@ def DVASection3PrescribedLinked
   DVASection3AssistanceCompliant f.assistanceFacts ∧
   (DVASection3NoOrderOrNoPendingApplication f.assistanceFacts →
     (DVASection1PrescribedUseEvidenceQualifies
-        f.prescribedListEvidence
+        f.prescribedListEvidence .section3ShelterHealthList
         f.assistanceFacts.prescribedListIdentity
         f.assistanceFacts.prescribedListIdentity ∧
       (f.assistanceFacts.reasonablyPossibleToHandNotice →
         DVASection1PrescribedUseEvidenceQualifies
-          f.noticeInformationEvidence
+          f.noticeInformationEvidence .section3NoticeInformation
           f.assistanceFacts.noticeIdentity
           f.assistanceFacts.noticeIdentity)))
 
@@ -41,8 +41,8 @@ theorem dva_s3_prescribed_list_and_notice_require_section1_definition
     DVASection1PrescribedQualifies f.prescribedListEvidence.prescribedMatter ∧
       DVASection1PrescribedQualifies f.noticeInformationEvidence.prescribedMatter := by
   rcases h.2 hGateway with ⟨hList, hNotice⟩
-  rcases hNotice hNoticePossible with ⟨_, _, _, hNoticePrescribed⟩
-  rcases hList with ⟨_, _, _, hListPrescribed⟩
+  rcases hNotice hNoticePossible with ⟨_, _, _, _, hNoticePrescribed⟩
+  rcases hList with ⟨_, _, _, _, hListPrescribed⟩
   exact ⟨hListPrescribed, hNoticePrescribed⟩
 
 theorem dva_s3_prescribed_list_rejects_wrong_event
@@ -53,7 +53,7 @@ theorem dva_s3_prescribed_list_rejects_wrong_event
     ¬ DVASection3PrescribedLinked f := by
   intro h
   rcases h.2 hGateway with ⟨hList, _⟩
-  exact hWrong hList.1
+  exact hWrong hList.2.1
 
 theorem dva_s3_prescribed_list_rejects_wrong_matter
     (f : DVASection3PrescribedLinkFacts)
@@ -63,7 +63,7 @@ theorem dva_s3_prescribed_list_rejects_wrong_matter
     ¬ DVASection3PrescribedLinked f := by
   intro h
   rcases h.2 hGateway with ⟨hList, _⟩
-  exact hWrong hList.2.1
+  exact hWrong hList.2.2.1
 
 theorem dva_s3_notice_rejects_wrong_event
     (f : DVASection3PrescribedLinkFacts)
@@ -74,7 +74,7 @@ theorem dva_s3_notice_rejects_wrong_event
     ¬ DVASection3PrescribedLinked f := by
   intro h
   rcases h.2 hGateway with ⟨_, hNotice⟩
-  exact hWrong (hNotice hNoticePossible).1
+  exact hWrong (hNotice hNoticePossible).2.1
 
 theorem dva_s3_notice_rejects_wrong_matter
     (f : DVASection3PrescribedLinkFacts)
@@ -85,7 +85,7 @@ theorem dva_s3_notice_rejects_wrong_matter
     ¬ DVASection3PrescribedLinked f := by
   intro h
   rcases h.2 hGateway with ⟨_, hNotice⟩
-  exact hWrong (hNotice hNoticePossible).2.1
+  exact hWrong (hNotice hNoticePossible).2.2.1
 
 theorem dva_s3_no_order_or_application_gateway_does_not_require_prescribed_evidence
     (f : DVASection3PrescribedLinkFacts)
