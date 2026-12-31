@@ -2,7 +2,7 @@
 
 **Authority:** `docs/DVA_SCOPE_MANDATE.md` (binding user instruction; effective 27 December 2026).  
 **Purpose:** isolate legacy or out-of-scope work from the Act-only completion path without deleting the historical record.  
-**Status:** active core boundary verified; legacy documentation/code quarantine and progress-denominator reconciliation in progress.
+**Status:** active core boundary verified; legacy documentation/code quarantine and progress-denominator reconciliation in progress. The current-only status authority is `docs/CURRENT_ACT_COMPLETION_CHECKLIST.md`; the former broad-scope checklist is superseded.
 
 ## 1. Permitted completion corpus
 
@@ -18,7 +18,7 @@ A source reference in the DVA to another Act, instrument, authority or concept r
 - `lakefile.lean` declares `lean_lib DVAActOnly`, `lean_lib DomesticViolenceActCore` and the `dvaFormalisation` executable. It does **not** declare the legacy `DomesticViolence` tree as a library.
 - `DomesticViolenceActCore.lean` imports the DVA-only modules and explicitly documents that it excludes the legacy `DomesticViolence` aggregate.
 - The core's external statutory references are represented as opaque qualification inputs or literal cross-references. Target statutes are not imported.
-- `DVAActOnly.AmendmentChronology` records only text-version operations and commencement dates stated by the permitted Act text. Proclamation-required intervals have no date; the only date currently established by permitted text is DVA s 19A's commencement on publication under Act 14/2021 s 28(2).
+- The former active chronology module is not imported by the current core. Minimum amendment provenance remains only where needed to establish the current wording; no historical-version model or chronology is a deliverable. Proclamation-required intervals remain unresolved; the only commencement date established by permitted text is DVA s 19A's commencement on publication under Act 14/2021 s 28(2).
 - `DVAActOnly.Schedule` represents the DVA's own four Schedule groupings and five provision-level instructions. It does not formalise the external target Acts.
 - The `DVAActOnly` modules for s 18A, s 18B, s 19 and s 4A(12) represent the DVA's own statutory requirements only; the contents of actual directives, regulations, prescribed forms and National Instructions remain opaque.
 - `DVAActOnly.DomesticViolenceForms` is the s 1 inventory of domestic-violence forms of conduct, not an inventory or schema of prescribed court forms.
@@ -59,7 +59,7 @@ The following effective dates are **unresolved** because they depend on commence
 
 Act 14 of 2021 s 28(2) expressly states that DVA s 19A comes into operation on publication; 28 January 2022 is therefore retained. Assent and publication dates may be recorded as events, but they are not substituted for commencement dates unless the permitted Act text says so.
 
-The controlling records are `source/dva-provision-version-interval-register.md` and `DVAActOnly/AmendmentChronology.lean`. Older documents that state proclamation-derived dates are historical and superseded; they must not be used to ground active DVA propositions.
+The controlling record is `source/dva-provision-version-interval-register.md`, subject to the current-law-only clarification: it may be used only to establish the present wording and unresolved commencement boundaries. `DVAActOnly.AmendmentChronology` is not an active core import. Older documents that state proclamation-derived dates are historical and superseded; they must not be used to ground active DVA propositions.
 
 ## 5. Unresolved-issues register reclassification
 
@@ -109,3 +109,8 @@ The prior quarantine status said the historical source notes had been given scop
 ## 11. Section 10 proclamation-based legacy version selector — 30 December 2026
 
 `DomesticViolence/ProceedingsAndCosts.lean` contains historical `Section10VersionedOppositionFacts` and merits predicates that choose between old/new section 10 text using a commencement date derived from Proclamation R.117. This is outside the permitted corpus and the module is not imported by `DomesticViolenceActCore.lean`. The source notes `section-10-versioned-formalisation-2026-12-23.md` and `section-10-1b-opposition-notice-destinations-2026-12-23.md` are explicitly marked historical/out-of-scope. The active DVA-only model is `DVAActOnly/Section10Variation.lean`, which formalises the amended s 10(1)–(2) and retained s 10(3) text without assigning an excluded effective date. The effective interval remains unresolved. U-095 is therefore removed from the active completion denominator and retained only as a quarantined historical record.
+
+
+## 12. Current-only checklist supersession — 31 December 2026
+
+The former `docs/OUTSTANDING_WORK_CHECKLIST.md` mixed current DVA statutory work with excluded regulations, forms, National Instructions, directives, external statutes, Legal Aid procedures and historical-version tasks. It has been replaced by a supersession notice. The controlling task register is now `docs/CURRENT_ACT_COMPLETION_CHECKLIST.md`, limited to current Act 116 operative units and the cross-cutting proof/source/traceability/verification controls required to formalise them. The former checklist contents remain in Git history and are not a completion denominator.
