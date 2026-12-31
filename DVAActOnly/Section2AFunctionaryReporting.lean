@@ -318,7 +318,8 @@ theorem dva_s2a_compliance_requires_report_and_risk_assessment
     (hTrigger : DVASection2AReportingTrigger f)
     (hCompliant : DVASection2ACompliant f) :
     f.reportCompletedWithoutDelay ∧ f.riskAssessmentConducted :=
-  hCompliant hTrigger
+  rcases hCompliant hTrigger with ⟨hReport,hRisk,_⟩
+  exact ⟨hReport,hRisk⟩
 
 /-- Section 2A(2)(b)'s risk assessment is expressly cross-referred to
 section 18B. The Act-only composition therefore keeps the functionary's
@@ -334,7 +335,7 @@ theorem dva_s2a_risk_assessment_uses_s18b_manner_topic
     reportingFacts.riskAssessmentConducted ∧
       directiveFacts.requiredTopicProvided
         .riskAssessmentMannerForFurtherServices := by
-  exact ⟨(hReporting hTrigger).2,
+  exact ⟨(hReporting hTrigger).2.1,
     hDirectives .riskAssessmentMannerForFurtherServices⟩
 
 theorem dva_s18b_2_fails_without_risk_assessment_manner_topic
@@ -521,7 +522,7 @@ example : DVASection2AFullCompliance
   · intro _
     constructor
     · intro _
-      exact ⟨True.intro,True.intro⟩
+      exact ⟨True.intro,True.intro,by simp⟩
     · exact ⟨True.intro,True.intro,True.intro,True.intro⟩
 
 example : ¬ DVASection2AFullCompliance
