@@ -123,3 +123,8 @@ Acceptance requires every row's source/version and semantic assertions to be che
 ## Inventory denominator correction
 
 The canonical source register slice for AR-051–AR-060 contains **50 rows**, not 49: 14 s 7(3)–(7), 22 s 8 (including its component heading), and 14 s 9(1)–(3) (including its component heading). The matrix above includes all 50 rows. Batch 6 remains in progress.
+
+
+## U-143 — s 9(1) domestic-relationship identity gap (1 January 2027)
+
+The source review identified an underconstrained identity category in s 9(1)(a) and (b): the model used opaque boolean fields instead of linking the "person in the domestic relationship" to the complainant identity under the section 1 definition. Removed both booleans; threat target and best-interests subject now require identity equality with the complainant. Added positive and negative regressions for each. Code commit `b69ddcca64507598df7409255f1b02159cb3a0e4`; exact-head CI pending. U-143 is open pending verification.

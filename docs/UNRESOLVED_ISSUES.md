@@ -2549,3 +2549,12 @@ U-141 is closed. The ten s 6A(3)(a)–(j) directive subjects are explicit constr
 ## U-142 verification follow-through
 
 The first exact-head CI for U-142 failed in the executable model inventory after the formalisation build passed. The failure was limited to Section7ChildSafeguards proof projections and two fixtures that used a modified court record and had not received the new protection-order fields. Corrected the projections and completed those fixtures in code commit `2e173585bc8b51dff1f2e8fd7a9d2e540a929989`. The replacement exact-head workflow is running; U-142 and AR-050 remain open until it passes.
+
+
+## U-143 — s 9(1) domestic-relationship target identity (1 January 2027)
+
+**Finding:** The s 9(1)(a) threat-target and s 9(1)(b) best-interests subject models represented a person in the domestic relationship with an unconstrained proposition. The facts already carried the complainant identity, but the model allowed a different person identity to satisfy this category without the DVA section 1 relationship link. Under the section 1 definition, the domestic relationship is between the complainant and respondent; the "person in the domestic relationship" category therefore must bind to the complainant identity, while the respondent-self and related-person categories remain distinct.
+
+**Correction:** Removed the opaque `targetIsPersonInDomesticRelationship` and `subjectIsPersonInDomesticRelationship` propositions. Both categories now require target/subject identity to equal the complainant identity. Updated the positive cases and added explicit negative mismatch and positive same-person regressions for both s 9(1)(a) and (b). The separate "other person" and related-person routes remain intact; the "whether or not by means of such weapon" rule remains unchanged.
+
+**Verification:** code commit `b69ddcca64507598df7409255f1b02159cb3a0e4`; exact-head full CI pending. U-143 and AR-059 remain open until the DVA-only boundary, Lean build and executable model inventory pass.

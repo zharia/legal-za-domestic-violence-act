@@ -79,3 +79,8 @@ The 55-unit Batch 6 source-to-model mapping is now recorded in `source/b2-ar051-
 ## Source-unit inventory correction — 1 January 2027
 
 The initial PI denominator omitted the s 9 component heading and undercounted s 7(3)–(7) by one. The canonical register slice is **50 rows**: 14 s 7 rows, 22 s 8 rows including the component heading, and 14 s 9 rows including the component heading. The nested-unit review uses this corrected denominator.
+
+
+## U-143 — s 9(1) relationship identity correction
+
+The section 1 definition makes the domestic relationship one between complainant and respondent. The s 9(1)(a) threat-target and s 9(1)(b) best-interests subject branches previously accepted an opaque boolean for "person in the domestic relationship", permitting an unrelated identity. The model now binds each to the complainant identity and includes positive/negative identity regressions. Code commit `b69ddcca64507598df7409255f1b02159cb3a0e4`; CI pending. Batch 6 remains in progress.

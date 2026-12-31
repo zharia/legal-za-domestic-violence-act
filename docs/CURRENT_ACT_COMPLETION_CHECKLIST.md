@@ -455,3 +455,11 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 
 - [x] Corrected nested-source denominator to 50 rows: s 7(3)–(7) 14; s 8 component plus (1)–(6) 22; s 9 component plus (1)–(3) 14.
 - [ ] Batch 6 source/semantic/proof-test acceptance and exact-head full CI.
+
+
+## U-143 — s 9(1) domestic-relationship target identity
+
+- [x] Replaced opaque relationship-category booleans with explicit complainant identity equality for both threat target and best-interests subject.
+- [x] Added positive same-person and negative mismatched-person regressions for both branches.
+- [ ] Exact-head full CI for code commit `b69ddcca64507598df7409255f1b02159cb3a0e4`.
+- [ ] Close U-143 and AR-059 only after executable model inventory passes.

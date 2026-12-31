@@ -471,3 +471,8 @@ The dedicated nested-unit audit records all 82 source units, active modules, the
 ## AR-050 post-acceptance correction — U-142
 
 A new s 7(6) identity gap was found after the Batch 5 review: child-contact conditions lacked a typed protection-order link and same-respondent join. Corrected in `DVAActOnly/Section7ChildSafeguards.lean` at code commit `2c059317e620668a8b2de32b67f673c117852b89`; theorem and negative regressions added. AR-050 is reopened pending exact-head full CI.
+
+
+## AR-059 — U-143 s 9(1) target/subject identity correction
+
+The "person in the domestic relationship" threat target and best-interests subject now bind to the complainant identity defined by s 1; the prior opaque boolean inputs have been removed. Positive/negative identity regressions added. Code commit `b69ddcca64507598df7409255f1b02159cb3a0e4`; exact-head CI pending.

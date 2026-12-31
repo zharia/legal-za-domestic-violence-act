@@ -345,3 +345,8 @@ The s 7(6) child-contact model did not bind the respondent to the same protectio
 ## Batch 6 inventory correction
 
 Corrected the Batch 6 nested-source denominator from 49 to 50 rows after including the s 9 component heading and reconciling the complete s 7(3)–(7) slice. Detailed matrix: `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`.
+
+
+## U-143 identified and corrected in code — verification pending
+
+The s 9(1)(a)/(b) "person in the domestic relationship" categories previously used opaque boolean facts and did not bind the person to the complainant identity in the section 1 relationship. Replaced both booleans with explicit identity equality; updated positive cases and added positive/negative target and subject regressions. Code commit `b69ddcca64507598df7409255f1b02159cb3a0e4`; exact-head full CI pending. AR-059 remains open until verification passes.
