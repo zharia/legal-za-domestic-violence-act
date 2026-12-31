@@ -12282,3 +12282,8 @@ The semantic-vacuity pass found that the specified-part identities in paragraphs
 ## Section 7(2)(b) — relevant police station recommendation — accepted 31 December 2026
 
 The paragraph (b) model previously recorded a relevant police-station identity without consuming it in the compliance predicate, and did not explicitly state that the complainant was recommended to approach that station. The facts now bind `relevantPoliceStationIdentity` to `recommendedPoliceStationIdentity` and require `recommendsComplainantApproachRelevantPoliceStation`, alongside the statutory investigation purpose. Core projection and negative regressions cover a mismatched station and omitted approach recommendation. Source: `source/dva-section7-2-b-police-station-recommendation-2026-12-31.md`. U-120 resolved; exact-head full CI [52977027017](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977027017) passed at `ef296e14e1fcfd072b3584437765e0301c7c85bf`.
+
+
+## Section 7(2)(a)(ii) — accompaniment destination identity — accepted 31 December 2026
+
+The peace-officer accompaniment term now records the destination identity and requires it to match the specified place identity in the order. The core projection exposes the equality and a negative regression rejects a different destination. Existing DVA peace-officer, complainant, accompaniment and personal-property assistance conditions remain. Source: `source/dva-section7-2-a-ii-accompaniment-destination-2026-12-31.md`. U-121 resolved; exact-head full CI [52977533378](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977533378) passed at `a4b48c88dc4e0cff021383d32664625bd3e2eb83`.
