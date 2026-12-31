@@ -304,8 +304,9 @@ example : ¬ DVASection5AWitnessOffence
     { s5aSubpoenaOffenceFixture with failedMaterialIdentity := some 99 } := by
   simp [DVASection5AWitnessOffence,
     DVASection5ASubpoenaOffenceIdentityLinked,
-    DVASection5ASubpoenaPermitted,DVASection1CourtQualifies,
-    DVASection5AWitnessFailureRoutes,
+    DVASection5AWarningOffenceIdentityLinked,
+    DVASection5ASubpoenaPermitted,DVASection5AWitnessWarningPermitted,
+    DVASection1CourtQualifies,DVASection5AWitnessFailureRoutes,
     s5aSubpoenaOffenceFixture,s5aSubpoenaFixture,
     s5aWarningFixture,s5aCourtFixture]
 
