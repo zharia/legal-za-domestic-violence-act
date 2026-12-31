@@ -135,14 +135,6 @@ theorem dva_s4a_6_notice_form_rejects_wrong_matter
   rcases h with ⟨_, _, _, _, _, hEvidence⟩
   exact hWrong hEvidence.2.2.1
 
-theorem dva_s4a_6_notice_form_rejects_wrong_use_site
-    (f : DVASection4AIssuedNoticePrescribedLinkFacts)
-    (hWrong : f.noticeFormEvidence.useSite ≠ .section4ANoticeForm) :
-    ¬ DVASection4AIssuedNoticePrescribedLinked f := by
-  intro h
-  rcases h with ⟨_, _, _, _, _, hEvidence⟩
-  exact hWrong hEvidence.1
-
 /-! ## s 4A(8) — service on both recipients in prescribed manner -/
 
 structure DVASection4ANoticeServicePrescribedLinkFacts where
@@ -449,9 +441,6 @@ theorem dva_s4a_10_execution_requires_section1_prescribed_manner
 theorem dva_s4a_10_execution_rejects_wrong_use_site
     (f : DVASection4AExecutionPrescribedLinkFacts)
     (hExecuted : f.executionFacts.executionOccurs)
-    (hIdentity :
-      f.executionFacts.executionEventIdentity =
-        f.executionFacts.executedAction.actionIdentity)
     (hWrong : f.mannerEvidence.useSite ≠ .section4AExecutionManner) :
     ¬ DVASection4AExecutionPrescribedLinked f := by
   intro h
@@ -460,9 +449,6 @@ theorem dva_s4a_10_execution_rejects_wrong_use_site
 theorem dva_s4a_10_execution_rejects_wrong_matter
     (f : DVASection4AExecutionPrescribedLinkFacts)
     (hExecuted : f.executionFacts.executionOccurs)
-    (hIdentity :
-      f.executionFacts.executionEventIdentity =
-        f.executionFacts.executedAction.actionIdentity)
     (hWrong : f.mannerEvidence.matterIdentity ≠ f.executionFacts.noticeIdentity) :
     ¬ DVASection4AExecutionPrescribedLinked f := by
   intro h
