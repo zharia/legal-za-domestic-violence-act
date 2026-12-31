@@ -41,10 +41,22 @@ inductive DVAReportingLiabilityKind
 def dvaReportingLiabilityKinds : List DVAReportingLiabilityKind :=
   [.civil,.criminal,.disciplinary]
 
+/-- Statutory immunity is limited to civil, criminal or disciplinary
+liability imposed on the basis of the qualifying report. The basis condition
+is explicit rather than inferred from the liability category. -/
 def DVAReportingLiabilityProtected
     (facts : DVAReportingProtectionFacts)
-    (_liability : DVAReportingLiabilityKind) : Prop :=
-  DVAReportingGoodFaithImmunity facts
+    (_liability : DVAReportingLiabilityKind)
+    (actionBasedOnReport : Prop) : Prop :=
+  actionBasedOnReport ∧ DVAReportingGoodFaithImmunity facts
+
+theorem dva_reporting_liability_protection_requires_action_based_on_report
+    (facts : DVAReportingProtectionFacts)
+    (liability : DVAReportingLiabilityKind)
+    (actionBasedOnReport : Prop)
+    (h : DVAReportingLiabilityProtected facts liability actionBasedOnReport) :
+    actionBasedOnReport :=
+  h.1
 
 theorem dva_reporting_immunity_covers_three_liability_kinds :
     dvaReportingLiabilityKinds.length = 3 := by decide
@@ -526,5 +538,32 @@ example : ¬ DVASection2AReportingImmunity
     DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVAReportingGoodFaithImmunity]
+
+
+example : ¬ DVAReportingLiabilityProtected
+    { reportIdentity := 501
+      reporterIdentity := 77
+      reportMade := True
+      reportMadeInTermsOfDVA := True
+      reportMadeInTermsOfSection2A2A := True
+      reportMadeInTermsOfSection2B1 := False
+      reportMadeInGoodFaith := True
+      identityDisclosureRequiredByInterestsOfJustice := False
+      identityKeptConfidential := True }
+    .civil False := by
+  simp [DVAReportingLiabilityProtected, DVAReportingGoodFaithImmunity]
+
+example : DVAReportingLiabilityProtected
+    { reportIdentity := 501
+      reporterIdentity := 77
+      reportMade := True
+      reportMadeInTermsOfDVA := True
+      reportMadeInTermsOfSection2A2A := True
+      reportMadeInTermsOfSection2B1 := False
+      reportMadeInGoodFaith := True
+      identityDisclosureRequiredByInterestsOfJustice := False
+      identityKeptConfidential := True }
+    .criminal True := by
+  simp [DVAReportingLiabilityProtected, DVAReportingGoodFaithImmunity]
 
 end DomesticViolenceAct
