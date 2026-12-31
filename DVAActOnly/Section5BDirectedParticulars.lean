@@ -311,6 +311,8 @@ private def s5bParticularsFixture :
         necessaryToDetermineWhetherDisclosedByRespondent := True
         directedProviderFacts := s5bProviderFixture
         directedProviderBelievedAbleToFurnishParticulars := True }
+    directionIdentity := 80
+    informationIdentity := 90
     originatingIdentityNumber := { technicalIdentificationLabel := "origin-77", role := .origin }
     originatingIdentityNumberCommunicationIdentity := 20
     assignedPerson :=
