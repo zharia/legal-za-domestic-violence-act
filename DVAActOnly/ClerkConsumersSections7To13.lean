@@ -204,6 +204,8 @@ structure DVASection13ServiceFacts where
   serviceActorFacts : DVASection13ServiceActorFacts
   personAffectedIdentity : Nat
   documentIdentity : Nat
+  /-- Identity of the s 13 ordinary-service event. -/
+  serviceEventIdentity : Nat := 0
   serviceLocation : DVASection13ServiceLocation
   serviceEffectedImmediately : Prop
   serviceInPrescribedManner : Prop
