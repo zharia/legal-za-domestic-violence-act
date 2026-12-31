@@ -2392,3 +2392,16 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
 **Disposition:** implementation and exact-head CI verified; full AR-021–030 nested-unit semantic acceptance and reverse traceability remain open.
+
+
+## U-136 — Section 5B(1)(b)(iv)–(v) allowed availability flags to contradict supplied identifying information — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** s 5B(1)(b)(iv)–(v).
+
+**Defect:** the directed-particulars predicate required a non-empty information list only when the corresponding availability flag was true. It nevertheless accepted a record with the availability flag false and a non-empty identifying-information list. For host/disclosure-provider clues it accepted a non-empty list containing only empty strings, which is not useful identifying information.
+
+**Correction:** each availability flag is now equivalent to the existence of at least one non-empty corresponding information item. Host/disclosure clues are checked by their actual `information` values rather than list non-emptiness alone. Added negative regressions for unreported discloser information, unreported discloser-service-provider information and blank-only host clues. The no-information boundary remains valid.
+
+**Verification:** exact-head full CI pending.
+
+**Disposition:** implementation complete; verify the active s 5B(1) typed particulars consumer and complete the AR-031 nested-unit/source review.
