@@ -255,3 +255,8 @@ Current statutory unit: Act 116/1998 s 7(4A)(a). `DVASection7_4AAppearanceOrderC
 ## Current-Act traceability — s 16 appeal and review
 
 Current statutory unit: Act 116 of 1998, s 16, in the wording substituted by s 21 of Act 14 of 2021. The active predicate `DVASection16AppealReviewCrossReferenceCompliant` in `DVAActOnly/Section16AppealReviewCrossReference.lean` represents the current references to the Magistrates' Courts Act 1944 and Superior Courts Act 2013, applies them to proceedings under the DVA and binds them to the same proceeding identity. The referenced Acts remain opaque; no external appeal/review rules or jurisdiction tests are imported. The superseded wording is not part of the active model. Exact-head full CI [52955870508](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52955870508) passed at `c655531afc079fcb2caa280b2e8e8e914d06163f`. The bounded code correction is accepted; full section 16 source-unit and reverse-traceability closure remains open.
+
+
+## Current-Act traceability — s 7(1)(f) and (h) target identities
+
+Current statutory units: Act 116 of 1998, s 7(1)(f) and s 7(1)(h). The active predicates `DVASection7_1FPlaceProhibitionPermitted` and `DVASection7_1HOtherSpecifiedActProhibitionPermitted` in `DVAActOnly/Section7ProhibitionRoutes.lean` now require equality between the paragraph (f) target place and the place identity named by the order, and between the paragraph (h) other act and the act identity specified by the order. Core projections expose both links; negative regressions reject each mismatch. Source: `source/dva-section7-1-f-h-order-target-identity-2026-12-31.md`. Code head `2448182d75ef2110d23f70f90389ee359e92c55f`; exact-head full CI pending. U-118 remains in verification.
