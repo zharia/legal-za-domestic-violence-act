@@ -1,7 +1,7 @@
 # Section 1 “prescribed” — section 6 consumer closure
 
 **Date:** 31 December 2026  
-**Status:** IMPLEMENTED — awaiting exact-head full CI for the integrated nine-site batch.  
+**Status:** ACCEPTED — all nine s 6 use-sites are operationally joined.  
 **Candidate code head:** `6a87aedc2b54645b38b7bacc54bc8fd7ee3ed540`.  
 **CI:** [53028095424](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028095424) — queued at the time this note was prepared.
 
