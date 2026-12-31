@@ -59,6 +59,8 @@ structure DVASection2AFunctionaryReportingFacts where
   reasonableGroundsAfterEvaluationToBelieveOrSuspect : Prop
   reportCompletedWithoutDelay : Prop
   riskAssessmentConducted : Prop
+  /-- Whether the risk assessment was evaluated before any further service/referral. -/
+  riskAssessmentEvaluatedBeforeFurtherServices : Prop := False
   furtherServicesProvided : Prop
   referralMade : Prop
 
@@ -79,7 +81,9 @@ def DVASection2AReportingCircumstancesApplyToReporter
 def DVASection2ACompliant
     (f : DVASection2AFunctionaryReportingFacts) : Prop :=
   DVASection2AReportingTrigger f →
-    (f.reportCompletedWithoutDelay ∧ f.riskAssessmentConducted)
+    (f.reportCompletedWithoutDelay ∧ f.riskAssessmentConducted ∧
+      ((f.furtherServicesProvided ∨ f.referralMade) →
+        f.riskAssessmentEvaluatedBeforeFurtherServices))
 
 
 /-- The two recipients expressly permitted by section 2A(2)(a)(ii). -/
@@ -203,6 +207,87 @@ theorem dva_s2a_trigger_requires_functionary_and_course_of_duties
       f.informationObtainedInCourseOfDuties := by
   rcases h with ⟨hFunctionary,hIdentity,hCourse,_,_,_⟩
   exact ⟨hFunctionary,hIdentity,hCourse⟩
+
+/-- Section 2A(2)(c) is discretionary, not a further mandatory duty.
+If a functionary does provide or refer for further services, the risk
+assessment must first have been evaluated. No service/referral is required
+merely because the reporting trigger is met. -/
+def DVASection2AMayProvideOrRefer
+    (f : DVASection2AFunctionaryReportingFacts) : Prop :=
+  DVASection2AReportingTrigger f →
+    ((f.furtherServicesProvided ∨ f.referralMade) →
+      f.riskAssessmentEvaluatedBeforeFurtherServices)
+
+theorem dva_s2a_no_further_service_or_referral_is_permitted
+    (f : DVASection2AFunctionaryReportingFacts)
+    (hTrigger : DVASection2AReportingTrigger f)
+    (hNoService : ¬ f.furtherServicesProvided)
+    (hNoReferral : ¬ f.referralMade) :
+    DVASection2AMayProvideOrRefer f := by
+  intro _
+  intro hAction
+  rcases hAction with hService | hReferral
+  · exact hNoService hService
+  · exact hNoReferral hReferral
+
+theorem dva_s2a_further_services_require_prior_risk_assessment_evaluation
+    (f : DVASection2AFunctionaryReportingFacts)
+    (h : DVASection2ACompliant f)
+    (hTrigger : DVASection2AReportingTrigger f)
+    (hAction : f.furtherServicesProvided ∨ f.referralMade) :
+    f.riskAssessmentEvaluatedBeforeFurtherServices := by
+  exact (h hTrigger).2.2 hAction
+
+example : DVASection2AMayProvideOrRefer
+    { reporterIdentity := 1
+      functionaryEvidence := functionarySocialWorker 1
+      informationObtainedInCourseOfDuties := True
+      protectedPersonEvidence := .child 10
+      protectedPersonMayBeComplainant := True
+      reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+      reportCompletedWithoutDelay := True
+      riskAssessmentConducted := True
+      riskAssessmentEvaluatedBeforeFurtherServices := False
+      furtherServicesProvided := False
+      referralMade := False } := by
+  intro _
+  intro hAction
+  rcases hAction with hService | hReferral
+  · contradiction
+  · contradiction
+
+example : ¬ DVASection2AMayProvideOrRefer
+    { reporterIdentity := 1
+      functionaryEvidence := functionarySocialWorker 1
+      informationObtainedInCourseOfDuties := True
+      protectedPersonEvidence := .child 10
+      protectedPersonMayBeComplainant := True
+      reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+      reportCompletedWithoutDelay := True
+      riskAssessmentConducted := True
+      riskAssessmentEvaluatedBeforeFurtherServices := False
+      furtherServicesProvided := True
+      referralMade := False } := by
+  intro h
+  have hTrigger : DVASection2AReportingTrigger
+      { reporterIdentity := 1
+        functionaryEvidence := functionarySocialWorker 1
+        informationObtainedInCourseOfDuties := True
+        protectedPersonEvidence := .child 10
+        protectedPersonMayBeComplainant := True
+        reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+        reportCompletedWithoutDelay := True
+        riskAssessmentConducted := True
+        riskAssessmentEvaluatedBeforeFurtherServices := False
+        furtherServicesProvided := True
+        referralMade := False } := by
+    simp [DVASection2AReportingTrigger, functionarySocialWorker,
+      functionaryMedical, DVASection1FunctionaryDetailedQualifies,
+      DVASection1SocialWorkerQualifies, DVASection1ProtectedPersonQualifies,
+      DVASection1Child]
+  have hAction : (True ∨ False) := Or.inl True
+  have hEval := h hTrigger hAction
+  exact hEval
 
 /-- A care giver qualifies as a section 2A functionary only through the
 section 1 care-giver definition, and the same person must be the reporter
