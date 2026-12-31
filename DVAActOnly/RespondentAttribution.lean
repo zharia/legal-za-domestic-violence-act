@@ -337,7 +337,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     DVASection1ThirdPartyActorRelationshipRouteAbsent,
     thirdPartyActorEvidenceWithRelationshipRoute,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
@@ -354,7 +355,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     DVASection1ThirdPartyActorRelationshipRouteAbsent,
     thirdPartyActorEvidenceWithRelationshipRoute,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
@@ -371,7 +373,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     DVASection1ThirdPartyActorRelationshipRouteAbsent,
     thirdPartyActorEvidenceWithRelationshipRoute,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
@@ -388,7 +391,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     DVASection1ThirdPartyActorRelationshipRouteAbsent,
     thirdPartyActorEvidenceWithRelationshipRoute,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
@@ -405,7 +409,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     DVASection1ThirdPartyActorRelationshipRouteAbsent,
     thirdPartyActorEvidenceWithRelationshipRoute,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
@@ -422,7 +427,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     DVASection1ThirdPartyActorRelationshipRouteAbsent,
     thirdPartyActorEvidenceWithRelationshipRoute,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
@@ -439,7 +445,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     DVASection1ThirdPartyActorRelationshipRouteAbsent,
     thirdPartyActorEvidenceWithRelationshipRoute,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
@@ -454,7 +461,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
   simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
     DVASection1ThirdPartyActorRelationshipRouteAbsent,noRelationshipEvidence,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
@@ -469,7 +477,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
   simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
     DVASection1ThirdPartyActorRelationshipRouteAbsent,noRelationshipEvidence,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : DVASection1RespondentQualifies
     { respondentIdentity := 10
@@ -506,7 +515,8 @@ example : DVASection1RespondentQualifies
     DVASection1ThirdPartyActorRelationshipRouteAbsent,
     familyRelationshipEvidence,noRelationshipEvidence,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1RespondentQualifies
     { respondentIdentity := 10
@@ -541,6 +551,7 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     DVASection1ThirdPartyActorRelationshipRouteAbsent,
     thirdPartyActorEvidenceWithWrongFamilyIdentity,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 end DomesticViolenceAct
