@@ -1,0 +1,47 @@
+# Whole-Act semantic review — AR-031 to AR-040
+
+**Date:** 31 December 2026  
+**Batch:** 4 of the 93-rule semantic review.  
+**Status:** IN PROGRESS — U-136 passed its exact-head CI; U-137 and U-138 compile in the current integration runs, with executable model inventory and final exact-head CI still pending.  
+**Primary source:** current consolidated transcription, `source/domestic-violence-act-116-of-1998.md`, ss 5B(1)–(11), 5B(12) and 5C(1)–(2).  
+**Active implementation boundary:** `DVAActOnly/` and `DomesticViolenceActCore.lean`.
+
+## Review method
+
+Review each current-Act rule for actors, triggers, mandatory/discretionary wording, timing, recipient/provider/communication/order identities, conditional availability, cross-section definitions, source/version provenance, positive/negative/boundary regressions and reverse traceability. A module or helper existing in isolation is not enough: the core composition must consume the relevant constraint.
+
+## Rule-by-rule disposition
+
+| Rule | Current Act provision | Review disposition |
+|---|---|---|
+| AR-031 | s 5B(1)(a)–(b) | The court direction gateway and six categories of particulars remain distinct. The direction and furnished information are bound to the same communication, respondent provider/service and proceeding. The host/disclosure route uses the DVA s 5B(12) host definition and allows the hosting provider to differ from the disclosure provider. U-136 makes availability flags equivalent to the existence of non-empty information and rejects blank-only host clues. U-136 exact-head CI [53040324169](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53040324169) passed; nested-unit source/version and reverse-traceability review remains open. |
+| AR-032 | s 5B(2)–(5) | Prescribed service and alternative service remain distinct; alternative service must be court-authorised and effected as specified. Provider response is within five ordinary court days after service; a further five ordinary court days is conditional on inability to comply in the initial period, an affidavit and a granted extension. Cancellation grounds remain the statutory alternatives, with the provider's own service/communication identity linked. Court decision and notice remain bound to the same application. Section 5B(5) affidavit information is linked to the same application, respondent, adjourned proceeding and court; consideration remains discretionary. Recheck every temporal boundary and the exact service-to-response event joins. |
+| AR-033 | s 5B(6)(a), s 5B(12) | U-137: the removal target now requires positive protection/removal-order identities, binds the removal order to the same protection order, and requires an explicit immediate-removal/disablement instruction. The end-to-end provider/service/communication composition now consumes the prescribed-form/manner wrapper and binds it to the same removal order. Verify that the challenge route and every core consumer use this strengthened target. |
+| AR-034 | s 5B(6)(b)–(d) | The provider's challenge window remains 14 days after service of the removal order; consideration is as soon as reasonably possible, further evidence is discretionary and affidavit-based, and variation/setting aside is conditional on good cause. Notice of a variation/set-aside decision must be served on the provider in prescribed form and manner. Review whether the challenge decision and notification are bound to the same removal order and same court, including the no-challenge and late-challenge boundaries. |
+| AR-035 | s 5B(7) | Respondent notification is due within 48 hours after the provider furnishes the directed information. The notification binds the provider, respondent, communication, direction reference number and issuing-court address to the same furnished information record. Recheck exact 48-hour boundary, identity mismatch and provider continuity in the end-to-end composition. |
+| AR-036 | s 5B(8)–(9) | The provider register is assigned to the distinct DVA s 5B(8) Director-General office, includes every provider meeting the statutory ability predicate, and binds each entry to the provider identity. Tariff prescription retains the three statutory categories and DVA Minister/Gazette requirements. Recheck register completeness and tariff effective-date/source provenance. |
+| AR-037 | s 5B(10) | U-138: a held ability-to-pay inquiry now requires a qualifying current DVA court and same-court identity. A State-refund direction now consumes the qualifying s 5B(10)(c) payment-order facts, binds positive payment-order identity to the refund reference, and binds the refund court to the inquiry court. Verify complainant liability, the full enumerated tariff-cost set, inquiry discretion, section 15/resource constraints and no-refund boundaries. |
+| AR-038 | s 5B(11); s 17(3) | The four provider/employee failure routes remain distinct and map to the four s 17(3) consequences. Verify actor identity, offence trigger, same communication/order, and penalty route independently for service provider and employee; no penalty should be inferred from a different subsection's offence. |
+| AR-039 | s 5C(1) | The court must establish whether relevant existing orders exist before interim/final order consideration. No-existing-order and existing-order branches must remain distinct; relevant orders are recorded on the court file. Same-court identity is required. |
+| AR-040 | s 5C(2) | Pending applications involving the same parties must be handled jointly; role reversal must be recognised without conflating complainant/respondent identities. The model preserves the adjournment for a s 6 hearing and service/notice directions. No-pending and different-party cases remain negative boundaries. |
+
+## Corrections registered in this batch
+
+- **U-136 — s 5B(1)(b)(iv)–(v):** availability flags now agree with the actual non-empty identifying information; blank-only host clues no longer satisfy the information requirement. Exact-head CI [53040324169](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53040324169) passed.
+- **U-137 — s 5B(6)(a):** removal order now binds to the same protection order, requires positive order identities and explicitly directs immediate removal/disablement. End-to-end flow consumes prescribed form and manner, not merely a target predicate.
+- **U-138 — s 5B(10)(b)–(d):** held cost inquiries require the current DVA court and same-court identity; State refund is bound to the same qualifying payment-order identity and inquiry court.
+
+## Verification and acceptance
+
+The U-136 correction passed exact-head full CI including executable model inventory. The U-137 and U-138 changes have passed the Lean build in their integration runs; model inventory/final exact-head CI is still pending. Do not treat a build-only result as acceptance.
+
+Batch 4 acceptance requires one exact-head workflow run with all gates successful: DVA-only import boundary, whitespace validation, prohibited-proof scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory. Then complete nested-unit source/semantic review and reverse crosswalk checks for AR-031–040.
+
+## Remaining work after this batch
+
+- Complete exact-head CI for U-137/U-138 and resolve every failure.
+- Verify s 5B(6)(a) prescribed form/manner, immediate action, same protection order, same communication/provider and all challenge/variation consumers.
+- Verify s 5B(10) complainant liability, tariff cost enumeration, ability inquiry, State payment order, section 15/resource conditions and same-order refund route.
+- Complete the source/version and nested-unit audit for all of s 5B(1)–(11) and s 5C(1)–(2).
+- Complete reverse traceability for each changed row and retain delegated-prescription/source/commencement limits.
+- **Batch 5:** AR-041–050, beginning with s 5C(3) existing-order recording/non-contradiction/urgent override, then s 6 and s 6A continuation. Continue in ten-rule groups through AR-093.
