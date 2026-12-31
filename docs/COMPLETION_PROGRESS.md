@@ -215,3 +215,10 @@ U-131 replaces the s 4A(11) delegate Boolean with identity-bound delegation to t
 ## 31 December 2026 — U-134 s 5(2) prescribed-form consequence
 
 The s 5(2) compliance predicate now requires an issued interim order to use the prescribed form and have a positive order identity. The form field defaults to false rather than silently asserting compliance when omitted. Positive and negative compliance regressions have been added, and the s 5 court wrapper projects the strengthened order result. Exact-head full CI remains pending.
+
+
+## 31 December 2026 — AR-021–030 semantic continuation
+
+Added the dedicated AR-021–030 semantic review and reconciled the crosswalk. Active s 5A subpoena/warning process identity (U-130), s 4A(9) common notification event (U-131), s 4A(11) delegate identity (U-132), s 4A(10) execution identity (U-133), current DVA court qualification for s 5(1)/(1A)/(2) (U-134), and s 5(2) prescribed form/order identity (U-135) are implemented or in final integration.
+
+The s 5(2) court and prescribed-form changes affect dependent capture/effect consumers. CI runs have identified proof and fixture issues; those are being repaired. Exact-head full CI and executable model inventory are not yet green. Batch 3 remains open pending that gate and complete nested-unit source/semantic and reverse-traceability review.
