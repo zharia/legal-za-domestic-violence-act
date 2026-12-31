@@ -2269,7 +2269,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Correction:** removed the inequality from `DVASection4A8NoticeServiceCompliant` while retaining both recipient identities, both service duties, the common notice identity and prescribed manner. Added `dva_s4a_8_same_service_event_is_not_excluded` to demonstrate that equal service-event identities do not by themselves defeat compliance. Prescribed-use evidence remains bound to the corresponding recorded event identities.
 
-**Verification:** exact-head CI is running for the correction batch. Do not mark accepted until all full CI stages, including executable model inventory, pass.
+**Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
 **Disposition:** implementation and exact-head CI verified; full AR-011–020 source/semantic acceptance and reverse traceability remain open.
 
@@ -2340,7 +2340,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
-**Disposition:** implementation complete; verification and AR-022 semantic/source review remain open.
+**Disposition:** implementation and exact-head CI verified; AR-022 source/semantic review remains open.
 
 
 ## U-132 — Section 4A(11) delegate report was not identity-bound to the named station commander — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
@@ -2376,7 +2376,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Correction:** added `DVAActOnly/Section5CourtDefinitionLink.lean` and imported it into `DomesticViolenceActCore.lean`. The wrappers require the current s 1 magistrates' court class, bind application and decision/investigation to the same court identity, and compose with the existing consideration, child-investigation and interim-order predicates without altering their statutory thresholds. Positive and negative examples cover qualified/non-qualifying courts and identity mismatch.
 
-**Verification:** initial CI exposed a projection error in the s 5(2) wrapper. The projection was corrected; exact-head full CI for the corrected module remains pending.
+**Verification:** initial CI exposed a projection error in the s 5(2) wrapper. The projection and dependent consumers were corrected; exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
 **Disposition:** implementation and exact-head CI verified; full AR-021–030 nested-unit semantic acceptance and reverse traceability remain open. The model does not establish territorial jurisdiction or authenticate a real court.
 
