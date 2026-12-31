@@ -51,7 +51,7 @@ theorem dva_s2a_report_form_rejects_wrong_report_event
   intro h
   rcases h with ⟨_, hEvidence⟩
   rcases hEvidence hTrigger with ⟨hForm, _⟩
-  exact hWrong hForm.2.2.1
+  exact hWrong hForm.2.1
 
 theorem dva_s2a_report_manner_rejects_wrong_report_matter
     (f : DVASection2AReportPrescribedLinkFacts)
@@ -137,7 +137,7 @@ theorem dva_s2b_report_form_rejects_wrong_report_event
   intro h
   rcases h with ⟨_, _, _, hEvidence⟩
   rcases hEvidence hReport with ⟨hForm, _⟩
-  exact hWrong hForm.2.2.1
+  exact hWrong hForm.2.1
 
 theorem dva_s2b_report_manner_rejects_wrong_report_matter
     (f : DVASection2BReportPrescribedLinkFacts)
