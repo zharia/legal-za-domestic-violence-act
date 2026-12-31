@@ -347,6 +347,16 @@ def dvaSection5BParticularsTestFixture :
 
 private abbrev s5bParticularsFixture := dvaSection5BParticularsTestFixture
 
+@[simp] theorem dva_s5b_particulars_fixture_complainant_identity :
+    dvaSection5BParticularsTestFixture.directionGateway.complainantIdentity = 40 := rfl
+
+@[simp] theorem dva_s5b_particulars_fixture_provider_identity :
+    dvaSection5BParticularsTestFixture.directionGateway.directedProviderFacts.providerIdentity = 10 := rfl
+
+@[simp] theorem dva_s5b_particulars_fixture_communication_identity :
+    dvaSection5BParticularsTestFixture.directionGateway.communicationFacts.communicationIdentity = 20 := rfl
+
+
 example : DVASection5BDirectedParticularsQualify s5bParticularsFixture := by
   simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,DVASection1DomesticViolenceEvidenceComplainantIdentity,DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,s5bComplainantEvidence,
     s5bParticularsFixture,dvaSection5BParticularsTestFixture,
