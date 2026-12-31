@@ -73,8 +73,6 @@ theorem dva_s12_respondent_connection_requires_matching_court_area
 
 private def s12RespondentCourt : DVASection1CourtFacts :=
   { courtIdentity := 12
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 private def s12RespondentRelationship (complainant respondent : Nat) :
@@ -162,7 +160,7 @@ private theorem s12RespondentConnectionQualifies
       DVASection12RespondentConnectionMapsToJurisdictionBasis,
       dvaSection12JurisdictionBases]
   · simp [DVASection1CourtQualifies,
-      DVASection1CourtQualifiesForVersion,s12RespondentCourt]
+      ,s12RespondentCourt]
 
 example : DVASection12RespondentConnectionQualifies
     (s12RespondentConnectionFor .permanentResidence) :=
@@ -205,7 +203,7 @@ example : ¬ DVASection12RespondentConnectionQualifies
     DVASection1ComplainantPrimaryRelationshipEvidence,
     s12RespondentComplainantEvidence,s12RespondentRelationship,
     s12RespondentDomesticViolence,s12RespondentCourt,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,]
 
 example : ¬ DVASection12RespondentConnectionQualifies
     { s12RespondentConnectionFor .temporaryResidence with
@@ -232,15 +230,13 @@ example : ¬ DVASection12RespondentConnectionQualifies
     DVASection1ComplainantPrimaryRelationshipEvidence,
     s12RespondentComplainantEvidence,s12RespondentRelationship,
     s12RespondentDomesticViolence,s12RespondentCourt,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,]
 
 example : ¬ DVASection12RespondentConnectionQualifies
     { s12RespondentConnectionFor .temporaryResidence with
       jurisdictionFacts := {
         courtFacts := {
           courtIdentity := 12
-          anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-          familyCourtEstablishedInTermsOfAnActOfParliament := True
           magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
         connectingBasisMatchesCourtArea := fun _ => True } } := by
   simp [DVASection12RespondentConnectionQualifies,
@@ -263,6 +259,6 @@ example : ¬ DVASection12RespondentConnectionQualifies
     DVASection1ComplainantPrimaryRelationshipEvidence,
     s12RespondentComplainantEvidence,s12RespondentRelationship,
     s12RespondentDomesticViolence,s12RespondentCourt,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,]
 
 end DomesticViolenceAct
