@@ -128,24 +128,33 @@ private def childExposureFixture
         intentionallyCaused := intentional } }
 
 private def childNoRelationshipEvidence (complainant actor : Nat) :
-    DVASection1DomesticRelationshipEvidence :=
-  { complainantIdentity := complainant
-    respondentIdentity := actor
-    route := .marriedUnderLawCustomOrReligion
-    marriedUnderLawCustomOrReligion := False
-    cohabitedInNatureOfMarriage := False
-    parentOrHadParentalResponsibility := False
-    familyRelatedByConsanguinityAffinityOrAdoption := False
-    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-    closeRelationshipAssessment := none
-    sharedOrFormerlySharedResidence := False }
+    DVASection1ThirdPartyActorRelationshipEvidence :=
+  DVASection1ThirdPartyActorNoRelationshipEvidence complainant actor
+
+private def childFamilyRelationshipEvidence (complainant actor : Nat) :
+    DVASection1ThirdPartyActorRelationshipEvidence :=
+  { (DVASection1ThirdPartyActorNoRelationshipEvidence complainant actor) with
+    family := {
+      complainantIdentity := complainant
+      respondentIdentity := actor
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := True
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False } }
 
 example : DVASection1ChildExposureQualifies
     (childExposureFixture 12 .seeDomesticViolence True True) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
-    DVASection1ThirdPartyActorQualifies,childNoRelationshipEvidence,
-    DVASection1DomesticRelationshipEstablished,
+    DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,childNoRelationshipEvidence,
+    childFamilyRelationshipEvidence,DVASection1DomesticRelationshipEstablished,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
@@ -210,17 +219,7 @@ example : ¬ DVASection1ChildExposureQualifies
         actorIdentity := 99
         respondentIdentity := 10
         complainantIdentity := 20
-        actorDomesticRelationshipEvidence := {
-          complainantIdentity := 20
-          respondentIdentity := 99
-          route := .familyConsanguinityAffinityOrAdoption
-          marriedUnderLawCustomOrReligion := False
-          cohabitedInNatureOfMarriage := False
-          parentOrHadParentalResponsibility := False
-          familyRelatedByConsanguinityAffinityOrAdoption := True
-          engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          closeRelationshipAssessment := none
-          sharedOrFormerlySharedResidence := False }
+        actorDomesticRelationshipEvidence := childFamilyRelationshipEvidence 20 99
         conspiredWithRespondent := False
         procuredByRespondent := False
         usedByRespondent := True
