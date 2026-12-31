@@ -66,8 +66,11 @@ private def s2a1DesignationFixture
     (ministerIdentity designatedIdentity : Nat) :
     DVASection2A1MinisterDesignationLinkFacts :=
   let designation : DVASection2A1DesignationFacts :=
-    { ministerDesignatesPersonOrCategory := True
+    { designatedPersonIdentity := designatedIdentity
+      ministerDesignatesPersonOrCategory := True
       designationRoute := .personBelongingToClassOrCategory
+      personBelongsToDesignatedClassOrCategory := True
+      personEmployedByEntityWithinDesignatedClassOrCategory := False
       designationPublishedByNoticeInGazette := True }
   { ministerFacts :=
       { personIdentity := ministerIdentity
@@ -119,8 +122,11 @@ example : ¬ DVASection2A1MinisterDesignationLinkQualifies
 example : ¬ DVASection2A1MinisterDesignationLinkQualifies
     { (s2a1DesignationFixture 1 2) with
       designationFacts := {
+        designatedPersonIdentity := 2
         ministerDesignatesPersonOrCategory := True
         designationRoute := .personEmployedByClassOrCategoryOfEntities
+        personBelongsToDesignatedClassOrCategory := False
+        personEmployedByEntityWithinDesignatedClassOrCategory := True
         designationPublishedByNoticeInGazette := False } } := by
   simp [DVASection2A1MinisterDesignationLinkQualifies,
     DVASection1MinisterQualifies,
