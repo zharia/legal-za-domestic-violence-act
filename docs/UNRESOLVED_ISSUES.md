@@ -2239,17 +2239,17 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 
 
-## U-124 — Section 3(3)(b) list, notice and explanation recipient identity — IMPLEMENTED, VERIFICATION PENDING
+## U-124 — Section 3(3)(b) list, notice and explanation recipient identity — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
 
 **Current-Act scope:** Act 116 of 1998, s 3(3)(b)(i)–(iii).
 
 **Correction:** the active predicate binds the prescribed list recipient to the DVA-defined complainant whenever the disjunctive gateway applies; binds the notice recipient to the same complainant when handing is reasonably possible; and binds the explanation to the same notice and complainant when explanation is reasonably possible. Four negative regressions reject substitution of the list recipient, notice recipient, explained notice and explanation recipient. The optional handover/explanation conditions remain conditional.
 
-**Verification:** earlier recipient-bound implementation passed [53034471035](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034471035); the final four-case regression expansion at `b1c8e04b05ff` still requires exact-head full CI.
+**Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
-**Disposition:** implementation complete; do not close until exact-head full CI and crosswalk/reverse-traceability updates are accepted. See the source note above.
+**Disposition:** implementation and exact-head CI verified; whole-batch source/semantic acceptance and reverse traceability remain open. See the source note above.
 
-## U-125 — Section 4A(7) allowed an empty monitoring-action selection — IMPLEMENTED, VERIFICATION PENDING
+## U-125 — Section 4A(7) allowed an empty monitoring-action selection — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
 
 **Current-Act scope:** Act 116 of 1998, s 4A(7).
 
@@ -2257,11 +2257,11 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Correction:** `DVASection4A7DirectionCompliant` now requires `f.actions ≠ []`. Added `dva_s4a_7_direction_requires_at_least_one_monitoring_action`. The three action classes remain independently selectable; “any or all” is not misread as requiring all three.
 
-**Verification:** exact-head CI is running for the correction batch. Do not mark accepted until the import-boundary, whitespace, proof-hole, Lake, full Lean build and executable model inventory all pass.
+**Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including import-boundary, whitespace, proof-hole, Lake, full Lean build and executable model inventory.
 
 **Disposition:** implementation complete; CI and full AR-011–020 source/semantic acceptance remain open.
 
-## U-126 — Section 4A(8) imposed distinct service-event identities without statutory basis — IMPLEMENTED, VERIFICATION PENDING
+## U-126 — Section 4A(8) imposed distinct service-event identities without statutory basis — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
 
 **Current-Act scope:** Act 116 of 1998, s 4A(8).
 
@@ -2274,7 +2274,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Disposition:** implementation complete; CI and full AR-011–020 source/semantic acceptance remain open.
 
 
-## U-127 — Section 4A(8) Annexure disclosure was only prohibited when an identity was present — IMPLEMENTED, VERIFICATION PENDING
+## U-127 — Section 4A(8) Annexure disclosure was only prohibited when an identity was present — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
 
 **Current-Act scope:** Act 116 of 1998, s 4A(8), proviso to the prescribed service rule.
 
@@ -2282,12 +2282,12 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Correction:** the predicate now separately requires that an identified Annexure be attached to the notice and unconditionally requires `¬ annexureDisclosedToRespondent`. Added a theorem rejecting disclosure even when no Annexure identity is supplied.
 
-**Verification:** exact-head full CI is pending; the model-inventory stage must pass before acceptance.
+**Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
 **Disposition:** implementation complete; verification and full AR-011–020 semantic review remain open.
 
 
-## U-128 — Section 4A(7) did not identity-bind the commanded member to the specified station commander — IMPLEMENTED, VERIFICATION PENDING
+## U-128 — Section 4A(7) did not identity-bind the commanded member to the specified station commander — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
 
 **Current-Act scope:** Act 116 of 1998, s 4A(7).
 
@@ -2297,10 +2297,10 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Verification:** exact-head full CI is pending.
 
-**Disposition:** implementation complete; verification and AR-011–020 source review remain open.
+**Disposition:** implementation and exact-head CI verified; AR-011–020 source/semantic review remains open.
 
 
-## U-129 — Section 4A(6) made discretionary additional evidence a mandatory issuance condition — IMPLEMENTED, VERIFICATION PENDING
+## U-129 — Section 4A(6) made discretionary additional evidence a mandatory issuance condition — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
 
 **Current-Act scope:** Act 116 of 1998, s 4A(5)–(6).
 
@@ -2313,7 +2313,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Disposition:** implementation complete; verification and AR-011–020 source review remain open.
 
 
-## U-130 — Active DVA-only s 5A warning, subpoena, court, person and material continuity — IMPLEMENTED, VERIFICATION PENDING
+## U-130 — Active DVA-only s 5A warning, subpoena, court, person and material continuity — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
 
 **Current-Act scope:** Act 116 of 1998, s 5A(1)–(3), with the s 17(2) offence interface.
 
@@ -2327,10 +2327,10 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Verification:** code commits `99810ca9e8e42d485a6b893e633b6d59d8be0e10` and `70a846ff8e83587220ad0f23b9d33162b232630b` require exact-head full CI, including executable model inventory.
 
-**Disposition:** implementation complete; verification pending. See `source/dva-only-section5a-active-court-process-identity-2026-12-31.md`.
+**Disposition:** implementation and exact-head CI verified. The active s 5A source/semantic and reverse-traceability review remains open. See `source/dva-only-section5a-active-court-process-identity-2026-12-31.md`.
 
 
-## U-131 — Section 4A(9)(a) imposed distinct notification events without statutory basis — IMPLEMENTED, VERIFICATION PENDING
+## U-131 — Section 4A(9)(a) imposed distinct notification events without statutory basis — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
 
 **Current-Act scope:** Act 116 of 1998, s 4A(9)(a)(i)–(iii).
 
@@ -2343,7 +2343,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Disposition:** implementation complete; verification and AR-022 semantic/source review remain open.
 
 
-## U-132 — Section 4A(11) delegate report was not identity-bound to the named station commander — IMPLEMENTED, VERIFICATION PENDING
+## U-132 — Section 4A(11) delegate report was not identity-bound to the named station commander — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
 
 **Current-Act scope:** s 4A(11).
 
@@ -2351,11 +2351,11 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Correction:** the delegate branch now binds the submitter identity to the delegate identity, the delegating identity to the direction's station commander, and requires a positive delegation identity. The station-commander direct-submission branch remains separate. No unsupported written-form or qualification requirement is added.
 
-**Verification:** exact-head full CI pending.
+**Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
 **Disposition:** implementation complete; verify the projection proof and full executable model inventory.
 
-## U-133 — Section 4A(10) actual execution lacked a positive execution-event identity — IMPLEMENTED, VERIFICATION PENDING
+## U-133 — Section 4A(10) actual execution lacked a positive execution-event identity — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
 
 **Current-Act scope:** s 4A(10).
 
@@ -2368,7 +2368,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Disposition:** implementation complete; verify the theorem projections and full executable model inventory.
 
 
-## U-134 — Active s 5(1), s 5(1A) and s 5(2) predicates omitted the current DVA court qualification — IMPLEMENTED, VERIFICATION PENDING
+## U-134 — Active s 5(1), s 5(1A) and s 5(2) predicates omitted the current DVA court qualification — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
 
 **Current-Act scope:** s 1 definition of “court”, consumed by ss 5(1), 5(1A) and 5(2).
 
@@ -2378,10 +2378,10 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Verification:** initial CI exposed a projection error in the s 5(2) wrapper. The projection was corrected; exact-head full CI for the corrected module remains pending.
 
-**Disposition:** implementation complete; acceptance requires full Lean build and executable model inventory. The model does not establish territorial jurisdiction or authenticate a real court.
+**Disposition:** implementation and exact-head CI verified; full AR-021–030 nested-unit semantic acceptance and reverse traceability remain open. The model does not establish territorial jurisdiction or authenticate a real court.
 
 
-## U-135 — Section 5(2) compliance did not require the prescribed order form — IMPLEMENTED, VERIFICATION PENDING
+## U-135 — Section 5(2) compliance did not require the prescribed order form — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
 
 **Current-Act scope:** s 5(2).
 
