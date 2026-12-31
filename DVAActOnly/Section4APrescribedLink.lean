@@ -239,19 +239,7 @@ def DVASection4AClerkNotificationPrescribedLinked
         f.notificationLink.notificationFacts.certifiedCopyForwardIdentity
         f.notificationLink.notificationNoticeIdentity)) ∧
   (f.notificationLink.notificationFacts.noticeServedOnRespondentOrReturnReceived →
-    f.notificationLink.notificationFacts.monitoringNoticeIssued) ∧
-  ((f.notificationLink.notificationFacts.applicationOutcomeKnown ∧
-    f.notificationLink.notificationFacts.noticeServedOnRespondentOrReturnReceived) →
-      f.notificationLink.notificationFacts.applicationOutcomeNotificationIdentity ≠
-        f.notificationLink.notificationFacts.serviceNotificationIdentity) ∧
-  ((f.notificationLink.notificationFacts.applicationOutcomeKnown ∧
-    f.notificationLink.notificationFacts.monitoringNoticeIssued) →
-      f.notificationLink.notificationFacts.applicationOutcomeNotificationIdentity ≠
-        f.notificationLink.notificationFacts.certifiedCopyForwardIdentity) ∧
-  ((f.notificationLink.notificationFacts.noticeServedOnRespondentOrReturnReceived ∧
-    f.notificationLink.notificationFacts.monitoringNoticeIssued) →
-      f.notificationLink.notificationFacts.serviceNotificationIdentity ≠
-        f.notificationLink.notificationFacts.certifiedCopyForwardIdentity)
+    f.notificationLink.notificationFacts.monitoringNoticeIssued)
 
 theorem dva_s4a_9_a_outcome_notification_requires_prescribed_form_and_manner
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
@@ -279,7 +267,7 @@ theorem dva_s4a_9_a_copy_forward_requires_prescribed_form_and_manner
     (hIssued : f.notificationLink.notificationFacts.monitoringNoticeIssued) :
     DVASection1PrescribedQualifies f.copyFormEvidence.prescribedMatter ∧
       DVASection1PrescribedQualifies f.copyMannerEvidence.prescribedMatter := by
-  rcases h with ⟨_, _, _, hCopyEvidence, _, _, _, _⟩
+  rcases h with ⟨_, _, _, hCopyEvidence, _⟩
   rcases hCopyEvidence hIssued with ⟨hForm, hManner⟩
   exact ⟨hForm.2.2.2.2, hManner.2.2.2.2⟩
 
@@ -317,21 +305,27 @@ theorem dva_s4a_9_a_rejects_service_notification_without_issued_notice
     (hNoNotice : ¬ f.notificationLink.notificationFacts.monitoringNoticeIssued) :
     ¬ DVASection4AClerkNotificationPrescribedLinked f := by
   intro h
-  rcases h with ⟨_, _, _, _, hServiceRequiresNotice, _, _, _⟩
+  rcases h with ⟨_, _, _, _, hServiceRequiresNotice⟩
   exact hNoNotice (hServiceRequiresNotice hService)
 
-theorem dva_s4a_9_a_rejects_aliased_outcome_and_service_events
+/-- Section 4A(9)(a) imposes three notification/forwarding duties but
+does not require them to occur in distinct events. If one event satisfies
+multiple triggered duties and each prescribed-use record is bound to it,
+event identity equality does not defeat compliance. -/
+theorem dva_s4a_9_a_same_event_identity_is_not_excluded
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
-    (hOutcome : f.notificationLink.notificationFacts.applicationOutcomeKnown)
-    (hService : f.notificationLink.notificationFacts.noticeServedOnRespondentOrReturnReceived)
-    (hAlias :
+    (h : DVASection4AClerkNotificationPrescribedLinked f)
+    (_hOutcomeServiceSame :
       f.notificationLink.notificationFacts.applicationOutcomeNotificationIdentity =
-        f.notificationLink.notificationFacts.serviceNotificationIdentity) :
-    ¬ DVASection4AClerkNotificationPrescribedLinked f := by
-  intro h
-  rcases h with ⟨_, _, _, _, _, hDistinctOutcomeService, _, _⟩
-  have hDistinct := hDistinctOutcomeService ⟨hOutcome, hService⟩
-  exact hDistinct hAlias
+        f.notificationLink.notificationFacts.serviceNotificationIdentity)
+    (_hOutcomeCopySame :
+      f.notificationLink.notificationFacts.applicationOutcomeNotificationIdentity =
+        f.notificationLink.notificationFacts.certifiedCopyForwardIdentity)
+    (_hServiceCopySame :
+      f.notificationLink.notificationFacts.serviceNotificationIdentity =
+        f.notificationLink.notificationFacts.certifiedCopyForwardIdentity) :
+    DVASection4AClerkNotificationPrescribedLinked f :=
+  h
 
 theorem dva_s4a_9_a_no_notification_trigger_requires_no_prescribed_evidence
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
@@ -345,10 +339,7 @@ theorem dva_s4a_9_a_no_notification_trigger_requires_no_prescribed_evidence
     fun hOutcome => False.elim (hNoOutcome hOutcome),
     fun hService => False.elim (hNoService hService),
     fun hNotice => False.elim (hNoNotice hNotice),
-    fun hService => False.elim (hNoService hService),
-    fun hBoth => False.elim (hNoOutcome hBoth.1),
-    fun hBoth => False.elim (hNoOutcome hBoth.1),
-    fun hBoth => False.elim (hNoService hBoth.1)⟩
+    fun hService => False.elim (hNoService hService)⟩
 
 /-! ## s 4A(9)(b) — capture other prescribed information -/
 
