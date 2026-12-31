@@ -12315,3 +12315,8 @@ The s 7(6) contact decision predicate requires a DVA-qualified court, same child
 ## Section 7 current-text commencement annotation correction — accepted source-boundary cleanup
 
 Removed proclamation-derived commencement dates from the current Act transcription's s 7 amendment annotations and the s 7 Gazette collation record. The collation now states only that Act 14/2021 s 28(1) makes commencement proclamation-dependent and that the effective interval cannot be established from the permitted source corpus. This avoids an internal contradiction between the current-only source mandate and the source record; it does not change statutory wording or formal predicates. Amendment provisions remain provenance for the current text; no historical version target is added.
+
+
+## Current Act transcription-wide commencement annotation cleanup — 31 December 2026
+
+The current-text comparison transcription had 38 remaining editorial assertions that Act 14/2021 amendments took effect on 14 April 2023 and cited the excluded Proclamation R.117. All 38 assertions and the proclamation citation have been removed. The affected commencement intervals are explicitly unresolved because Act 14 s 28(1) makes commencement proclamation-dependent and the permitted corpus excludes proclamations. Direct dates stated in permitted amending-Act text remain. The operative wording was not altered. Source: `source/current-act-transcription-current-scope-cleanup-2026-12-31.md`. Current code head `9d7e0c6724bfa543efb0ddab6a02f98344cd0c8f` passed exact-head full CI [52981098391](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52981098391).
