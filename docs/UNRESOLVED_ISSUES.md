@@ -2405,3 +2405,16 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Verification:** exact-head full CI pending.
 
 **Disposition:** implementation complete; verify the active s 5B(1) typed particulars consumer and complete the AR-031 nested-unit/source review.
+
+
+## U-137 — Section 5B(6)(a) removal order was not fully joined to the same protection order or immediate-removal instruction — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** s 5B(6)(a).
+
+**Defect:** the target predicate required a protection order, a removal/disabling order and a same-time Boolean, but did not identify the protection order to which the removal order related. The removal-order identity was not required to be positive. The target also did not require the order to direct immediate removal/disablement. Although a separate prescribed-form/manner wrapper existed, the s 5B end-to-end composition consumed only the unwrapped target predicate, so the overall service/response/removal/notification path could be accepted without prescribed form and manner.
+
+**Correction:** the target now requires positive removal/protection order identities, equality between the protection-order identity carried by the removal order and the protection order being issued, and an explicit immediate-removal/disablement instruction. The end-to-end composition now consumes `DVASection5BRemovalOrderPrescribedLinked`, binds its target to the same protection order, and exposes prescribed form, prescribed manner and immediate action through the core theorem.
+
+**Verification:** exact-head full CI pending.
+
+**Disposition:** implementation complete; verify target, prescribed-order, challenge and end-to-end consumers and complete the AR-033 nested-unit/source review.
