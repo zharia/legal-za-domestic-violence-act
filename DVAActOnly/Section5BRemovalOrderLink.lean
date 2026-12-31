@@ -345,6 +345,8 @@ structure DVASection5BRemovalOrderChallengeFacts where
   removalOrderServedOnProvider : Prop
   servedRemovalOrderIdentity : Nat
   challengeProviderIdentity : Nat
+  /-- Identity of this challenge application, distinct from the removal order. -/
+  challengeApplicationIdentity : Nat
   applicationMade : Prop
   daysAfterService : Nat
   applicationInPrescribedManner : Prop
@@ -387,11 +389,15 @@ structure DVASection5BRemovalOrderChallengeDecisionFacts where
   decisionCourtIdentity : Nat
   courtConsideredAsSoonAsReasonablyPossible : Prop
   additionalEvidenceRequested : Prop
+  /-- Identity of the additional-evidence record when the court requests it. -/
+  additionalEvidenceIdentity : Nat
   additionalEvidenceRequestInPrescribedManner : Prop
   additionalEvidenceByAffidavitInPrescribedForm : Prop
   additionalEvidenceIncludedInRecord : Prop
   courtIssuedVariationOrSetAsideOrder : Prop
   goodCauseShown : Prop
+  /-- Identity of the provider outcome notice when a variation/set-aside order issues. -/
+  outcomeNoticeIdentity : Nat
   providerInformedOfOutcomeInPrescribedFormAndManner : Prop
 
 def DVASection5BRemovalOrderChallengeDecisionCompliant
