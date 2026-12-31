@@ -8,9 +8,9 @@ This repository formalises the **current operative text** of South Africa's Dome
 
 The active DVA-only Lean formalisation has substantial coverage across the Preamble, section 1 definitions, sections 2–22 and the Schedule. The model includes typed statutory facts, operative predicates, cross-section identity links, positive and negative regressions, and an executable model inventory.
 
-Latest accepted substantive code head: `54695fd3f42dc2ad5cd9051715f53682f73d6ab5`.
+Latest accepted substantive code head: `6092242010894f306a16cb28f3161b41c7f58351`.
 
-Exact-head full CI [53006786138](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53006786138) passed at that code head, including:
+Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53015888694) passed at that code head, including:
 
 - DVA-only import/scope boundary;
 - whitespace validation and proof-hole scan;
@@ -101,3 +101,12 @@ The s 5B finite use-site inventory was corrected from 19 to 20 by separating the
 ## Latest A5 increment — s 5B(6)(a) removal-order prescribed join
 
 The prescribed removal-order form and manner are now bound to the same active removal-order identity. Positive implication proofs and wrong-event/wrong-matter negative theorems cover both form and manner. Nine of 20 s 5B prescribed uses now have operational joins; 11 remain. Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53015888694) passed. Details: [removal-order join](source/dva-section1-prescribed-s5b-removal-order-join-2026-12-31.md).
+
+
+## 31 December 2026 — s 5B(6)(a) prescribed removal-order join — ACCEPTED
+
+Added `DVAActOnly/Section5BRemovalOrderPrescribedLink.lean` and imported it into `DomesticViolenceActCore.lean`. The wrapper composes the existing `DVASection5BRemovalOrderTargetQualifies` operational record with section 1 prescribed evidence for both the removal-order form and manner. Both evidence event and matter identities are bound to the actual `removalOrderIdentity`. Four negative theorems reject a substituted form event, form matter, manner event or manner matter. Regulation and form contents remain opaque.
+
+Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53015888694) passed at `6092242010894f306a16cb28f3161b41c7f58351`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+**Updated s 5B position:** nine of twenty use-site constructors have operational joins: s 5B(2) direction-service manner; six s 5B(3)(b)–(4) application/decision uses; and s 5B(6)(a) removal-order form and manner. Eleven remain. The wider Act-wide prescribed-use audit, 93-rule semantic review and 720-unit bidirectional traceability exercise remain open.

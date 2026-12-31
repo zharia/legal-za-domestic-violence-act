@@ -2225,3 +2225,12 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 The active DVA-only model represents the outsider condition with `DVASection1ThirdPartyActorRelationshipEvidence` and `DVASection1ThirdPartyActorOutsiderEvidenceQualifies`. The contract contains six distinct route records, binds each to the same complainant and actor, and requires that no corresponding domestic relationship be established. Consumer fixtures have been migrated across the identified current actor-consuming DVA modules. Respondent nexus and actor conduct remain independent OR limbs. Exact-head full CI [52997096618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997096618) passed at `417ad33e273aca4a220610984aa3198ea2624116`.
 
 **Disposition:** the bounded current s 1(1) outsider-evidence implementation and identified consumer migrations are accepted. Residual work is the full A5 consumer-discovery/closure audit, full section 1 source and reverse traceability, whole-Act semantic closure, unresolved commencement intervals, and independent legal review. Evidence propositions are not factual authentication or judicial findings. See `source/dva-section1-third-party-actor-six-route-outsider-evidence-2026-12-31.md`.
+
+
+## 31 December 2026 — s 5B(6)(a) prescribed removal-order join — ACCEPTED
+
+Added `DVAActOnly/Section5BRemovalOrderPrescribedLink.lean` and imported it into `DomesticViolenceActCore.lean`. The wrapper composes the existing `DVASection5BRemovalOrderTargetQualifies` operational record with section 1 prescribed evidence for both the removal-order form and manner. Both evidence event and matter identities are bound to the actual `removalOrderIdentity`. Four negative theorems reject a substituted form event, form matter, manner event or manner matter. Regulation and form contents remain opaque.
+
+Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53015888694) passed at `6092242010894f306a16cb28f3161b41c7f58351`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+**Updated s 5B position:** nine of twenty use-site constructors have operational joins: s 5B(2) direction-service manner; six s 5B(3)(b)–(4) application/decision uses; and s 5B(6)(a) removal-order form and manner. Eleven remain. The wider Act-wide prescribed-use audit, 93-rule semantic review and 720-unit bidirectional traceability exercise remain open.
