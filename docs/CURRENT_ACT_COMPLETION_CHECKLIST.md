@@ -1,0 +1,97 @@
+# Current Act completion checklist
+
+**Review date:** 31 December 2026  
+**Sole target:** the current operative text of South Africa's Domestic Violence Act 116 of 1998, as amended and updated.  
+**Binding scope:** [DVA Scope Mandate](DVA_SCOPE_MANDATE.md) and [Current Act baseline](CURRENT_ACT_BASELINE.md).  
+**Status:** IN PROGRESS — NOT COMPLETE.
+
+## 1. Current accepted implementation head
+
+Latest accepted substantive code head: `7368b31bb5156412b99ae7bddc6419f3530d6f4d`. Exact-head full CI [52948996505](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52948996505) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Later documentation synchronisation commits must receive their own exact-head CI before release.
+
+## 2. Statutory coverage checkpoint
+
+The completion denominator is the current Act's operative units: Preamble, long title, definitions and interpretation, sections 2–22, and the Schedule, subject to express repeal and commencement limitations established by permitted Act text. The 693 nested-register IDs, 27 Preamble/Schedule units, 720 source-path mappings and 93 ActRule rows are audit-navigation structures, not legal-completion percentages or substitutes for semantic acceptance.
+
+| Current Act unit | Existing model/evidence | Remaining acceptance work |
+|---|---|---|
+| Preamble / long title | Structural/source inventory exists | Final source-unit and semantic traceability reconciliation |
+| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried | A5 definition-consumer closure for remaining terms; version/effective-interval reconciliation. U-083 is retained as a reasoned unresolved interpretation, satisfying the A5 disposition requirement; independent legal review remains Stage 10 |
+| s 2 — duties of SAPS and clerks | Assistance and rights models exist | Paragraph-level source-to-model disposition and independent review |
+| s 3 — arrest | Substituted arrest framework modelled | Source-to-predicate and boundary review |
+| s 3A — entry into private residence | Private-residence entry gateway modelled; CPA reference opaque | Source/version closure; no CPA test imported |
+| s 4 — applications | Direct/representative routes, jurisdiction, identities, child routes, clerk information, capture and submission substantially modelled | Close independent s 4(4) child-route boundary and all subsection source/version dispositions |
+| s 4A — electronic applications | All twelve subsections represented; exact-head CI previously passed | Final source-unit and operative-boundary reconciliation |
+| s 5 — interim protection orders | Extensive interim-order model | Subsection source/semantic reconciliation and consumer audit |
+| s 5A — child investigation | Act-only child-investigation model exists | Complete provision-by-provision closure record |
+| s 5B — electronic service providers | Provider duties, removal orders, register, costs, response and offence interfaces substantially modelled; s 5B(11) routes composed with s 17(3) | Subsection-level source proof and operative branch completeness |
+| s 5C — reciprocal orders | Reciprocal protection-order model and court links exist | Final source/version and semantic reconciliation |
+| s 6 — final protection orders | Merits, hearing, service, forwarding, capture and effects extensively modelled | Source/traceability reconciliation |
+| s 6A — repository administrator | Appointment, qualifications, administrative duties, consultation and repository identity modelled | Commencement remains unestablished within the permitted source corpus; do not assign an effective date |
+| s 7 — terms and conditions | Prohibitions, monetary relief, housing, children, address protection, substance-abuse enquiry and other remedies substantially modelled. Accepted bounded current-law refinements include same-residence identity for (1)(d)/(g), context-bound (1)(gA), a subsection (1) base order for (2), detail-specific necessity for (5)(a), same-order child-address protection for (5)(c) and its (4A)(e) consumer, court/decision/condition consistency for (6), and the refusal/limited-period rules in (7). | U-108: the printed conjunction in s 7(2)(a)(i)–(ii) remains explicitly parameterised pending a properly grounded construction; complete nested-unit semantic/source/reverse-traceability review remains open. |
+| s 8 — warrant and breach response | Warrant lifecycle and police response extensively formalised | Final source/traceability reconciliation |
+| s 9 — seizure of weapons | Weapon seizure, custody, return, forfeiture and firearm follow-up formalised | Final source/legal-effect reconciliation; external FCA content remains opaque |
+| s 10 — variation / setting aside | Notice, material change, good cause, service and outcome modelled | Final source/traceability reconciliation |
+| s 11 — proceedings and publication | Attendance/publication restrictions and identity protection modelled | Final source/version reconciliation |
+| s 12 — jurisdiction | All five complainant connections bind the DVA s 1 complainant and same identity; original/substituted respondent connections bind the DVA s 1 respondent and same identity; cause-of-action route, unnumbered conclusion, four-way s 12(2) no-minimum-period matrix and s 12(3) Republic-wide enforceability have proof/regression anchors | Substituted text effective interval remains unresolved under permitted source boundary; final reverse-traceability and independent legal review |
+| s 13 — service | Ordinary service, actor/recipient identity, DVA-defined residence, alternative-service order/execution, cumulative shared-residence immediate and personal hand-service, and fee-assistance beneficiary/document links are modelled | Shared-residence composition accepted at exact-head CI 52549656289; alternative-service execution and fee-beneficiary/document refinements accepted at exact-head CI 52552899600; substituted text effective interval unresolved; final source/version and reverse-traceability reconciliation |
+| s 14 — representation | Permissive entitlement binds representative to the party and binds party and representation to the same proceeding | Same-proceeding identity increment accepted at exact-head CI 52553541455; final source/traceability reconciliation |
+| s 15 — costs | Original/substituted text distinction and four-category mandatory respondent costs are modelled; s 15(1) discretionary order binds the assessed party to the costs-order target | Party-identity regression and permitted-source interval correction accepted at exact-head CI 52553664054; substituted effective interval unresolved; final source/traceability reconciliation |
+| s 16 — repeal and transitional references | Original/substituted cross-reference versions represented without importing external Acts | Final source/traceability reconciliation |
+| s 17 — offences and penalties | Offence/penalty paragraphs, paragraph (d) text versions, internal offence links and s 17(3) actor classes/penalty limits substantially modelled | U-096; authorisation proviso; source/version and penalty reconciliation |
+| s 18 — prosecution and reporting | Prosecution safeguards, authorisation, consultation, SAPS instructions, non-compliance and parliamentary reporting substantially modelled | U-096 and remaining interpretation/source questions; external prosecution/disciplinary law excluded |
+| s 18A — clerk directives | Director-General, issue/amend/withdraw, prior parliamentary submission, Gazette publication and compliance/discipline modelled | Final traceability/source reconciliation; actual directive content excluded |
+| s 18B — functionary directives | Minimum statutory categories, child categories and discipline modelled | Final reconciliation; actual directive content excluded |
+| s 19 — regulations | Regulation-making power, six subject categories, consultation and parliamentary constraints modelled | Final reconciliation; regulations themselves excluded |
+| s 19A — parliamentary reporting | Deadlines, reporting authority, failure reports, continuing reports and late-submission validity modelled | Source/effective-date reconciliation |
+| s 20 — amendment of other laws | Current s 20 and four literal Schedule amendment instructions have source-unit treatment | Explicit operative-effect and traceability acceptance |
+| s 21 — transitional provisions | Historical source/transitional work exists, including correction of an unsupported pending-at-commencement prerequisite | Complete current Act-only semantic disposition and source/version closure |
+| s 22 — short title and commencement | Exact short title, presidential-proclamation gateway, Gazette-publication gateway, date-presence condition and guarded optional date projection are formalised in `DVAActOnly.ClosingProvisions`; positive/negative regressions passed exact-head CI [52554837491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52554837491) | Exact source locator/reverse traceability, effective-date evidence (no date assigned), and independent legal review remain open |
+| Schedule | Four literal amendment instructions represented; external Act content not imported | Final source-unit and s 20 reconciliation |
+
+## 3. Mandatory completion gates
+
+- [ ] **Current text/source reconciliation:** every operative current Act unit is grounded in Act 116 or the amending-Act provision that produces its present wording. Keep only minimum amendment provenance. No historical semantic model, historical chronology or pre-amendment deliverable.
+- [ ] **Source hierarchy:** complete provision/subsection/paragraph/proviso/Schedule structure, including unnumbered operative text, with exact locators and a reasoned disposition for each unit.
+- [ ] **Semantic acceptance:** for every current operative unit, model its actual actor, authority, modality, trigger, conditions, exceptions, discretion, timing and consequence; explicitly justify any non-formalised wording.
+- [ ] **Positive/negative/boundary evidence:** cover every material branch and prevent unsupported conditions, missing conditions, identity substitutions and contradictory states.
+- [ ] **Cross-section integrity:** bind shared parties, courts, applications, orders, records, service events, deadlines and remedies where the Act itself requires continuity.
+- [ ] **Forward and reverse traceability:** every active declaration and test maps to exact permitted DVA text; every operative DVA unit maps to an active predicate/test or a reasoned non-formalisation. Remove orphaned and externally grounded declarations from the active path.
+- [ ] **Semantic-vacuity review:** inspect active predicates and consumers for unused fields, tautologies, vacuous implications, unsupported propositions, over-broad quantification and inconsistent identities.
+- [ ] **Current-law boundary:** retain only current operative text and unresolved commencement distinctions necessary under the permitted Act corpus. External references remain opaque; no excluded instrument supplies substantive meaning or commencement proof.
+- [ ] **Exact-head verification:** full pinned Lean build, proof-hole scan, scope/import boundary, whitespace and executable model inventory must pass on the exact final code/documentation head.
+- [ ] **Independent review and release:** obtain independent review of the DVA-only formalisation, record unresolved limitations, then publish a versioned release only when all preceding gates pass.
+
+## 4. Current known unresolved matters
+
+- **U-108:** s 7(2)(a)(i)–(ii), printed “and”. The model remains parameterised rather than silently choosing whether the two listed measures are cumulative or alternatives. No external case law or commentary may resolve it under this mandate.
+- **Commencement-sensitive text:** where an amending Act requires a proclamation but the permitted Act text does not state the date, the interval remains unresolved. Do not import the proclamation.
+- **Whole-Act review:** AR-050–AR-068 and other open ActRule units remain subject to nested-unit semantic/source/reverse-traceability acceptance as recorded in the aggregate plan and issue register. A green build is necessary but not sufficient.
+
+## 5. Accepted section 7 increments (current Act only)
+
+- s 7(1)(d)/(g): specified parts are bound to the same shared residence; DVA residence-definition links are enforced.
+- s 7(1)(gA): electronic-communication term is bound to a qualifying s 7(1) protection-order context and same order/respondent identities.
+- s 7(2): an additional condition requires a qualifying s 7(1) context and an actually made base order, with same-order/party/court identity.
+- s 7(5)(a): each included address/contact-detail class must be individually necessitated by the order's terms.
+- s 7(5)(c): child-address disclosure is bound to the same protection order, complainant and protected person; the s 7(4A)(e) nested record is joined to the same appearance order. Physical, home and work address and age-boundary regressions pass.
+- s 7(6): refusal and contact-order outcomes are mutually consistent; contact conditions are permitted only on the contact-order branch and only when court-specified.
+- s 7(7)(a): refusal protection covers protection orders, conditions and other section 7 orders.
+- s 7(7)(b): the opportunity to seek relief is linked to the same opaque other-law identity without imposing an unsupported requirement that the order expressly cite that law.
+
+Source notes and exact-head CI evidence are recorded in `source/dva-section7-*.md`, `docs/TRACEABILITY.md`, `docs/COMPLETION_PROGRESS.md` and `docs/UNRESOLVED_ISSUES.md`. AR-050 remains open.
+
+## 6. Explicit exclusions from the completion denominator
+
+Do not add, extend or count work on DVA regulations, prescribed court forms, actual directives, National Instructions, Legal Aid rules/manuals, external statutes, case law, policies, administrative procedures, delegated instruments or historical Act versions. A DVA provision that refers to one of these remains in scope only as the DVA's own literal requirement or an opaque external symbol. Existing excluded code and records remain quarantined, not active completion evidence.
+
+## 7. Execution order
+
+1. Finish the remaining current-Act source-unit and semantic audit in the order in the aggregate plan.
+2. Close each nested unit only after source grounding, active-model alignment, regression evidence and reverse traceability are complete.
+3. Reconcile the full Act's cross-section identity and state invariants.
+4. Complete the active-code semantic-vacuity audit and current-law scope check.
+5. Reconcile all documentation to the accepted code head and pass exact-head CI.
+6. Obtain independent review and make the release decision.
+
+This checklist supersedes the former broad-scope checklist. It is the controlling current-Act status register; the old file is retained only as repository history and is not a completion denominator.
