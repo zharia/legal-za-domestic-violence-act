@@ -275,3 +275,8 @@ Current statutory unit: Act 116 of 1998, s 7(2)(b). `DVASection7_2PoliceStationR
 ## Current-Act traceability — s 7(2)(a)(ii) accompaniment destination
 
 Current statutory unit: Act 116 of 1998, s 7(2)(a)(ii). `DVASection7_2PeaceOfficerAccompanimentTermCompliant` in `DVAActOnly/Section7AdditionalConditions.lean` now requires `accompanimentDestinationIdentity = specifiedPlaceIdentity`, in addition to the DVA-qualified peace-officer identity, complainant identity, accompaniment and personal-property collection assistance. The core theorem exposes the destination equality; a negative regression rejects a mismatched destination. Source: `source/dva-section7-2-a-ii-accompaniment-destination-2026-12-31.md`. Exact-head full CI [52977533378](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977533378) passed at `a4b48c88dc4e0cff021383d32664625bd3e2eb83`; U-121 resolved.
+
+
+## Current-Act s 7 complete nested-unit routing matrix
+
+The current statutory hierarchy for s 7 is mapped to active DVA-only predicates, integration modules and exact working-text source locators in `source/dva-section7-current-act-source-to-model-matrix-2026-12-31.md`. The matrix covers the opening chapeau, every paragraph/subparagraph from s 7(1)(a)–(h) including (gA), all of s 7(2)–(7), and identifies the opaque external references without importing their content. It is a routing and review worklist, not a declaration of legal closure. AR-050 remains open until the bidirectional source/predicate review and all nested-unit semantic checks are accepted.
