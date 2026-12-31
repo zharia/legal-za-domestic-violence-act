@@ -8,9 +8,9 @@ This repository formalises the **current operative text** of South Africa's Dome
 
 The active DVA-only Lean formalisation has substantial coverage across the Preamble, section 1 definitions, sections 2–22 and the Schedule. The model includes typed statutory facts, operative predicates, cross-section identity links, positive and negative regressions, and an executable model inventory.
 
-Latest accepted substantive code head: `417ad33e273aca4a220610984aa3198ea2624116`.
+Latest accepted substantive code head: `e999ebbb1eae3cba4fecb0b84a72e3496bbd436a`.
 
-Exact-head full CI [52997096618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997096618) passed, including:
+Exact-head full CI [52998922156](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52998922156) passed at repository head `0a824942685dd08759e1ddc0884c627823d86bda`, including:
 
 - DVA-only import/scope boundary;
 - whitespace validation and proof-hole scan;
@@ -18,7 +18,7 @@ Exact-head full CI [52997096618](https://github.com/zharia/legal-za-domestic-vio
 - full Lean build; and
 - executable model inventory.
 
-The current-only consolidation removed superseded harassment and emotional-abuse models, removed historical selectors from the current section 12 core projections, and made the current section 1 court definition the sole active court qualification. The s 1 harassment model now consumes typed, identity-bound communication evidence for paragraphs (c), (d), (h) and (i). The s 1(1) third-party actor model now requires six separate, identity-bound outsider-route records, with consumer fixtures migrated across the current DVA-only actor modules. These are bounded accepted increments, not a declaration of whole-Act completion.
+The current-only consolidation removed superseded harassment and emotional-abuse models, removed historical selectors from the current section 12 core projections, made the current section 1 court definition the sole active court qualification, and aligned section 17 and the closing-provisions source mappings with the current active predicates. The s 1 harassment model now consumes typed, identity-bound communication evidence for paragraphs (c), (d), (h) and (i). The s 1(1) third-party actor model now requires six separate, identity-bound outsider-route records, with consumer fixtures migrated across the current DVA-only actor modules. These are bounded accepted increments, not a declaration of whole-Act completion.
 
 ## Controlling project documents
 
