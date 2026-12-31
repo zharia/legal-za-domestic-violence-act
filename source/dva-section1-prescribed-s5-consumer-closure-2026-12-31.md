@@ -2,8 +2,8 @@
 
 **Date:** 31 December 2026  
 **Status:** ACCEPTED — all twelve s 5 use-sites are operationally joined.  
-**Candidate code head:** `06b8f737c3e09a1a2452d2fa0291c655a568761c`.  
-**Exact-head full CI:** [53027340678](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53027340678) — passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+**Candidate code head:** `61fd79b416664bee573afac45ad16b6fd142cd82`.  
+**Exact-head full CI:** [53028492667](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028492667) — passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Source-derived use-sites and operational joins
 
@@ -30,6 +30,7 @@
 - Where no interim order issues, the prescribed show-cause notice and respondent-service manner bind to the notice and service event respectively; the court-direction trigger is retained.
 - No-order complainant notification is conditional on the no-interim-order route and binds to the application matter.
 - Post-respondent-service notification and complainant service are separate events, each bound to the same interim order.
+- The s 5(7)(b) notification has its own operational `notificationInPrescribedFormAndManner` fact in addition to the event/matter-bound section 1 form and manner evidence; a negative regression rejects a triggered notification with that fact false.
 - Police-station forwarding is conditional on complainant service/return and bound to the forwarding event and interim-order/warrant matter.
 
 The prescribed notice/form contents and service/forwarding procedures remain opaque. The implementation does not import regulations, court rules, forms or external service instruments.
