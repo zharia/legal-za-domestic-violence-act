@@ -31,7 +31,7 @@ The active finite type `DVASection5BPrescribedUse` enumerates 19 use-sites:
 | challenge additional-evidence affidavit form | s 5B(6)(c) |
 | challenge outcome-notice form | s 5B(6)(d) |
 | challenge outcome-notice manner | s 5B(6)(d) |
-| provider-list compilation/change-notification manner | s 5B(8)(c) |
+| provider-list change-notification manner | s 5B(8)(c) |
 | provider-list provision manner | s 5B(8)(d) |
 
 The executable inventory is guarded by three proofs: exact list length (19), duplicate-freedom, and completeness for every constructor of the finite use-site type. These checks prevent a length-only test from concealing an omitted or duplicated constructor.
