@@ -251,6 +251,30 @@ example : ¬ DVASection3AEntryGatewayAvailable
     DVASection1ResidenceQualifies,s3aGateway,s3aMember,
     s3aDomesticViolence]
 
+example : ¬ DVASection3AEntryGatewayAvailable
+    { s3aGateway with suspicionInformationHolderIdentity := 99 } := by
+  simp [DVASection3AEntryGatewayAvailable,
+    DVASection1MemberOfSAPSQualifies,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1ResidenceQualifies,s3aGateway,s3aMember,
+    s3aDomesticViolence]
+
+example : ¬ DVASection3AEntryGatewayAvailable
+    { s3aGateway with suspicionResidenceIdentity := 99 } := by
+  simp [DVASection3AEntryGatewayAvailable,
+    DVASection1MemberOfSAPSQualifies,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1ResidenceQualifies,s3aGateway,s3aMember,
+    s3aDomesticViolence]
+
 example : ¬ DVASection3AEntryExecutionCompliant
     { s3aEntry with
       informationHolderIdentity := 99 } := by
