@@ -1993,9 +1993,11 @@ theorem act_only_core_s7_1_g_requires_ordinary_shared_residence_and_prevention
       (match f.locationKind with
        | .sharedResidence =>
            f.specifiedPartIdentity = none ∧
+             f.orderSpecifiedPartIdentity = none ∧
              f.specifiedPartParentResidenceIdentity = none
        | .specifiedPart =>
            f.specifiedPartIdentity.isSome ∧
+             f.orderSpecifiedPartIdentity = f.specifiedPartIdentity ∧
              f.specifiedPartParentResidenceIdentity =
                some f.sharedResidenceIdentity ∧
              f.specifiedPartBelongsToSharedResidence) ∧
