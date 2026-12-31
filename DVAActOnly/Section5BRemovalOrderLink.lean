@@ -255,7 +255,7 @@ example : DVASection5BRemovalOrderTargetQualifies
       communicationFacts := s5b6CommunicationFixture
       providerFacts := s5b6DisclosureProviderFixture
       providerUse := .usedToDisclose } := by
-  simp [DVASection5BRemovalOrderTargetQualifies,
+  simp [DVASection5BRemovalOrderTargetQualifies,DVASection1CourtQualifies,
     s5b6CommunicationFixture,s5b6DisclosureProviderFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
@@ -279,7 +279,7 @@ example : DVASection5BRemovalOrderTargetQualifies
       communicationFacts := s5b6CommunicationFixture
       providerFacts := s5b6HostProviderFixture
       providerUse := .usedToHost s5b6HostFixture } := by
-  simp [DVASection5BRemovalOrderTargetQualifies,DVASection5BHostQualifies,
+  simp [DVASection5BRemovalOrderTargetQualifies,DVASection1CourtQualifies,DVASection5BHostQualifies,
     s5b6CommunicationFixture,s5b6HostProviderFixture,s5b6HostFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
@@ -305,7 +305,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       communicationFacts := s5b6CommunicationFixture
       providerFacts := s5b6DisclosureProviderFixture
       providerUse := .usedToDisclose } := by
-  simp [DVASection5BRemovalOrderTargetQualifies,
+  simp [DVASection5BRemovalOrderTargetQualifies,DVASection1CourtQualifies,
     s5b6CommunicationFixture,s5b6DisclosureProviderFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
@@ -329,7 +329,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       communicationFacts := s5b6CommunicationFixture
       providerFacts := s5b6DisclosureProviderFixture
       providerUse := .usedToDisclose } := by
-  simp [DVASection5BRemovalOrderTargetQualifies,
+  simp [DVASection5BRemovalOrderTargetQualifies,DVASection1CourtQualifies,
     s5b6CommunicationFixture,s5b6DisclosureProviderFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
@@ -353,7 +353,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       communicationFacts := s5b6CommunicationFixture
       providerFacts := s5b6DisclosureProviderFixture
       providerUse := .usedToDisclose } := by
-  simp [DVASection5BRemovalOrderTargetQualifies,
+  simp [DVASection5BRemovalOrderTargetQualifies,DVASection1CourtQualifies,
     s5b6CommunicationFixture,s5b6DisclosureProviderFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
@@ -380,7 +380,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
           serviceFacts :=
             { s5b6DisclosureProviderFixture.serviceFacts with serviceIdentity := 999 } }
       providerUse := .usedToDisclose } := by
-  simp [DVASection5BRemovalOrderTargetQualifies,
+  simp [DVASection5BRemovalOrderTargetQualifies,DVASection1CourtQualifies,
     s5b6CommunicationFixture,s5b6DisclosureProviderFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
@@ -405,7 +405,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       providerFacts := s5b6HostProviderFixture
       providerUse := .usedToHost
         { s5b6HostFixture with hostingProviderIdentity := 999 } } := by
-  simp [DVASection5BRemovalOrderTargetQualifies,DVASection5BHostQualifies,
+  simp [DVASection5BRemovalOrderTargetQualifies,DVASection1CourtQualifies,DVASection5BHostQualifies,
     s5b6CommunicationFixture,s5b6HostProviderFixture,s5b6HostFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
@@ -432,7 +432,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       providerFacts := s5b6HostProviderFixture
       providerUse := .usedToHost
         { s5b6HostFixture with hostingServiceIdentity := 999 } } := by
-  simp [DVASection5BRemovalOrderTargetQualifies,DVASection5BHostQualifies,
+  simp [DVASection5BRemovalOrderTargetQualifies,DVASection1CourtQualifies,DVASection5BHostQualifies,
     s5b6CommunicationFixture,s5b6HostProviderFixture,s5b6HostFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
@@ -459,7 +459,7 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       providerFacts := s5b6HostProviderFixture
       providerUse := .usedToHost
         { s5b6HostFixture with canBeViewed := False } } := by
-  simp [DVASection5BRemovalOrderTargetQualifies,DVASection5BHostQualifies,
+  simp [DVASection5BRemovalOrderTargetQualifies,DVASection1CourtQualifies,DVASection5BHostQualifies,
     s5b6CommunicationFixture,s5b6HostProviderFixture,s5b6HostFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
