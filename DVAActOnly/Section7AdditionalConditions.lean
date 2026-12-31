@@ -240,8 +240,6 @@ theorem dva_s7_2_order_requires_both_subparagraph_terms
 
 private def s7_2CourtFacts : DVASection1CourtFacts :=
   { courtIdentity := 1
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 
@@ -299,7 +297,7 @@ private theorem s7_2BaseContextSatisfies (order respondent : Nat)
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,]
 
 
 private def s7_2WeaponTerm : DVASection7_2WeaponSeizureTermFacts :=
@@ -398,7 +396,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
     DVASection7_2PeaceOfficerAccompanimentTermCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
     s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
     s7_2PeaceOfficerTerm,s7_2CourtFacts]
@@ -409,7 +407,7 @@ example : DVASection7_2AdditionalConditionPermitted s7_2OrderCondition := by
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
     DVASection7_2PeaceOfficerAccompanimentTermCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
     s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
     s7_2PeaceOfficerTerm,s7_2CourtFacts]
@@ -422,7 +420,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
   simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2PoliceStationRecommendationCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s7_2RecommendationCondition,s7_2Recommendation,s7_2CourtFacts]
 
 example : ¬ DVASection7_2AdditionalConditionPermitted
@@ -433,14 +431,14 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
   simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2PoliceStationRecommendationCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s7_2RecommendationCondition,s7_2Recommendation,s7_2CourtFacts]
 
 example : DVASection7_2AdditionalConditionPermitted s7_2RecommendationCondition := by
   simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2PoliceStationRecommendationCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s7_2RecommendationCondition,s7_2Recommendation,s7_2CourtFacts]
 
 
@@ -453,7 +451,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
     DVASection7_2PeaceOfficerAccompanimentTermCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
     s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
     s7_2PeaceOfficerTerm,s7_2CourtFacts]
@@ -465,7 +463,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
   simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2PoliceStationRecommendationCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s7_2RecommendationCondition,s7_2Recommendation,s7_2CourtFacts]
 
 example : DVASection7_2AdditionalConditionPermitted
@@ -485,7 +483,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
   simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2PoliceStationRecommendationCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s7_2RecommendationCondition,s7_2Recommendation,s7_2CourtFacts]
 
 
@@ -500,7 +498,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
     DVASection7_2PeaceOfficerAccompanimentTermCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
     s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
     s7_2PeaceOfficerTerm,s7_2CourtFacts]
@@ -516,7 +514,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
     DVASection7_2PeaceOfficerAccompanimentTermCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
     s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
     s7_2PeaceOfficerTerm,s7_2CourtFacts]
@@ -532,7 +530,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
     DVASection7_2PeaceOfficerAccompanimentTermCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
     s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
     s7_2PeaceOfficerTerm,s7_2CourtFacts]
@@ -549,7 +547,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
     DVASection7_2PeaceOfficerAccompanimentTermCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
     s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
     s7_2PeaceOfficerTerm,s7_2CourtFacts]
@@ -566,7 +564,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
     DVASection7_2PeaceOfficerAccompanimentTermCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
     s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
     s7_2PeaceOfficerTerm,s7_2CourtFacts]
@@ -582,7 +580,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
     DVASection7_2PeaceOfficerAccompanimentTermCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
     s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
     s7_2PeaceOfficerTerm,s7_2CourtFacts]
@@ -596,7 +594,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     DVASection7_2OrderTermsCompliant,
     DVASection7_2WeaponSeizureTermCompliant,
     DVASection7_2PeaceOfficerAccompanimentTermCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
     s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
     s7_2PeaceOfficerTerm,s7_2CourtFacts]
@@ -608,7 +606,7 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
   simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     DVASection7_2ConditionEvidenceQualifies,
     DVASection7_2PoliceStationRecommendationCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s7_2RecommendationCondition,s7_2Recommendation,s7_2CourtFacts]
 
 end DomesticViolenceAct
