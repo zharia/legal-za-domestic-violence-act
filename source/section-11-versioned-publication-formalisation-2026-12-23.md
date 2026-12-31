@@ -1,49 +1,20 @@
-# Section 11(2) — source-versioned publication prohibition and directions
+# Current Act section 11 — attendance and publication
 
-**Date:** 23 December 2026  
-**Primary enactments:**
-- Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998, original s 11(2), printed p. 16 (official PDF: https://www.gov.za/sites/default/files/gcis_document/201409/a116-980.pdf).
-- Domestic Violence Amendment Act 14 of 2021, s 17, GG 45824, 28 January 2022, printed p. 52 (official PDF: https://www.justice.gov.za/legislation/acts/2021-014.pdf).
-- Proclamation R.117, GG 48419, 14 April 2023; s 17 substitution effective 14 April 2023.
+**Scope:** current amended Domestic Violence Act 116 of 1998, s 11 only. Superseded wording is not a formalisation target.
 
-## 1. Amendment operation
+## Current operative rules
 
-Act 14/2021 s 17 substitutes DVA s 11(2). The operation makes two relevant textual changes:
-- paragraph (a) changes “shall” to “may” in the prohibition on publishing information that might directly or indirectly reveal a party's identity; the publication prohibition remains absolute in effect;
-- paragraph (b) deletes “further” from “any further information relating to proceedings” and changes “shall not” to “may not”. The court's direction power therefore extends to any information relating to proceedings, subject to interests of justice and the unchanged bona fide, non-identifying law-report exception.
+- **s 11(1)(a):** attendance is restricted to the listed statutory classes. Support persons are limited separately to three for the complainant and three for the respondent. The court may permit another person. It may exclude any person from any part of the proceedings if satisfied exclusion is in the interests of justice.
+- **s 11(1)(b):** the subsection does not limit other court powers to hear proceedings in camera or exclude persons; external powers remain opaque.
+- **s 11(2)(a):** no person may publish information that might directly or indirectly reveal the identity of any party.
+- **s 11(2)(b):** the court, if satisfied that it is in the interests of justice, may direct that any information relating to proceedings under the Act may not be published. The bona fide law-report exception applies where the report does not mention names or reveal the identities of parties or witnesses.
 
-The original Act's paragraph (b) was confined by the word “further”. The replacement removes that qualifier. This is a genuine scope change and must not be lost by modelling only the current wording.
+## Active model
 
-## 2. Lean model
+DVAActOnly/Section11AttendancePublication.lean models only the current rule. DVASection11CourtPublicationDirectionFacts has no text-version selector. The direction predicate requires a DVA-qualified court, interests-of-justice satisfaction and information relating to DVA proceedings. It does not impose the superseded “further to” identity-prohibition restriction. The separate identity-publication prohibition remains distinct from the discretionary direction route.
 
-DomesticViolence/ProceedingsAndCosts.lean adds:
-- Section11EffectiveDate / Section11DateBefore;
-- Section11VersionedPublicationFacts;
-- Section11VersionedPublicationProhibited;
-- Section11VersionedCourtRestrictionPermitted;
-- Section11VersionedCourtRestrictionLink / Section11VersionedCourtRestrictionLinkedPermitted.
+The active s 17(1)(b)–(c) offence links consume these current s 11 predicates and bind publication/direction event, affected-party and court identities. The s 17 linkage is recorded in source/section-17-1-b-c-section-11-publication-direction-links-2026-12-25.md.
 
-The model keeps the absolute identity-publication prohibition separate from the discretionary direction route. Before 14 April 2023, the direction route requires the information to be “further” information; from 14 April 2023, the amended text allows the direction to cover non-further information. The interests-of-justice condition and DVA court qualification remain required. A bona fide law report that does not identify a party or witness remains exempt from a direction under s 11(2).
+## Verification boundary
 
-## 3. Regressions
-
-DomesticViolence/Verification.lean now tests:
-- the original-version direction route where the information is further;
-- rejection, under the original version, of non-identifying information that is not further;
-- acceptance under the substituted version of a direction covering non-further information;
-- preservation of the bona fide non-identifying law-report exception.
-
-The existing section 11(2)(a) identity prohibition remains independent of the court's discretionary direction power.
-
-## 4. B1/B2 mapping and limits
-
-B1 candidate units:
-- DVA:s-11:L1791:2 — s 11(2);
-- DVA:s-11:L1792:a — s 11(2)(a);
-- DVA:s-11:L1795:b — s 11(2)(b).
-
-The primary source confirms the s 17 substitution and commencement. These B1 IDs remain snapshot navigation IDs; the exact nested hierarchy and per-unit legal-effect disposition remain part of B1/B2. B2 AR-067 remains partial pending complete semantic review, exact source-unit audit and independent South African legal review.
-
-## 5. Verification
-
-**Verified code head:** `9dff84b12aa4c29073d9dd7439a949e35c9211cc`. Exact-head full CI [run 51438255005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51438255005) passed, including pinned Lean toolchain, full module build, proof-hole scan and executable model inventory. The preceding failed run `51438006504` exposed only stale Verification theorem arguments after the proof interface was narrowed; those arguments were corrected before the successful exact-head run.
+The source transcription and amendment operation provide provenance for the current text. The effective interval of the s 11(2) substitution remains unresolved under the permitted source boundary; no date-gated or historical alternative is retained in the active model. Exact-head CI for the current-only s 11/s 17 integration is pending; do not treat the earlier historical-version tests as current acceptance.
