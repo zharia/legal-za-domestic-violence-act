@@ -227,3 +227,12 @@ The s 5(2) court and prescribed-form changes affect dependent capture/effect con
 ## 31 December 2026 — Batch 4 AR-031–040 commenced; U-136–U-138
 
 Added `source/b2-ar031-ar040-semantic-review-2026-12-31.md` and updated the crosswalk. U-136 corrects s 5B(1)(b)(iv)–(v) availability/data consistency and passed exact-head full CI [53040324169](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53040324169). U-137 strengthens s 5B(6)(a) by binding the removal order to the same protection order, requiring immediate removal/disablement and composing prescribed form/manner into the end-to-end path. U-138 binds s 5B(10) cost inquiries and State-refund decisions to a qualifying DVA court and the same payment-order identity. The U-137/U-138 full Lean build passes; executable model inventory and exact-head CI remain pending.
+
+
+## 31 December 2026 — Batch 4 verification and U-139 source correction
+
+U-137 (s 5B(6)(a)) and U-138 (s 5B(10)(b)–(d)) passed exact-head full CI [53043008108](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53043008108) at code head `9dd67b7f4809280dd1221c6c94066c91f6fd9031`, including the DVA-only import boundary, whitespace validation, prohibited-proof scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory. U-137 now binds the removal order to the same positive protection-order identity and qualifying DVA court, requires immediate removal/disablement, and propagates prescribed form/manner into the end-to-end path. U-138 binds held cost inquiries and State-refund decisions to the same qualified court and payment-order identity.
+
+U-139 remains open. Its earlier description incorrectly asserted an express “unless the court orders otherwise” exception in s 5B(10)(a). The current consolidated source says the complainant is liable for the specified costs; the court's separate discretion to make a payment order appears in s 5B(10)(c). The issue register and AR-037 crosswalk now reflect that distinction. Remaining U-139 work is to bind actual incurred cost categories to the relevant complainant, direction, provider, communication and statutory lifecycle events without inventing an exception to paragraph (a).
+
+Batch 4 is not accepted as a whole: U-139 and the complete s 5B/s 5C nested-unit source/semantic and reverse-traceability review remain open. Next batch remains AR-041–050, beginning with s 5C(3), then s 6 and s 6A.
