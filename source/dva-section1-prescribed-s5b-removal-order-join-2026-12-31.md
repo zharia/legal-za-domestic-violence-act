@@ -14,8 +14,11 @@ Both evidence records bind their event and matter identities to the actual `remo
 
 ## Verification
 
-Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53015888694) passed at code head `6092242010894f306a16cb28f3161b41c7f58351`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at code head `1d67fd793cf7b6fc9372309270701ec3ba77e43c`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Disposition
 
-The s 5B(6)(a) removal-order form and manner are operationally joined to the actual removal-order identity. This closes two of the twenty finite s 5B use-site constructors. Nine of twenty are now operationally joined; eleven remain. It does not close the Act-wide A5 prescribed-use audit, U-001/U-002, or the whole-Act semantic and bidirectional traceability reviews.
+The s 5B(6)(a) removal-order form and manner are operationally joined to the actual removal-order identity. This closes two of the nineteen finite s 5B use-site constructors. Nineteen of nineteen are now operationally joined; none remain. It does not close the Act-wide A5 prescribed-use audit, U-001/U-002, or the whole-Act semantic and bidirectional traceability reviews.
+
+
+**Current whole-inventory disposition:** this removal-order join closes two of the 19 s 5B prescribed-use constructors. All 19 s 5B constructors are now operationally joined. See `source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md`.
