@@ -12232,3 +12232,8 @@ The s 7(6) contact decision now forbids a refusal branch from carrying contact c
 ## 31 December 2026 — current-only checklist authority
 
 Created `docs/CURRENT_ACT_COMPLETION_CHECKLIST.md` as the sole itemised status register for the current operative Act. The former `docs/OUTSTANDING_WORK_CHECKLIST.md` mixed current Act work with excluded regulations, forms, directives, National Instructions, external statutes, Legal Aid and historical-version tasks; it is now a supersession notice and is excluded from the completion denominator. The whole-Act plan and scope quarantine register now point to the current-only checklist. This corrects task accounting; it does not close the remaining current-Act audit.
+
+
+## Section 21(2) current-Act savings predicate — 31 December 2026
+
+Reconciled the active s 21(2) predicate to the exact enacted sentence. It requires predecessor-Act origin and one of the three statutory classes with its matching verb: application made, proceedings instituted, or interdict granted. Removed the unsupported pending-at-commencement condition from the active current-Act model; the repealed Act remains opaque and its substantive law is not formalised. Added/retained positive cases for all three classes and negative cases for other matter, non-origin and verb mismatch. Corrected the core projection to expose the actual origin/class/verb conjunction instead of a removed legacy field. U-081 is resolved semantically; exact-head full CI [52951989926](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52951989926) remains the acceptance gate for the corrected code head. Section 22's actual commencement date remains intentionally unassigned because the permitted current-Act text does not supply proclamation evidence.
