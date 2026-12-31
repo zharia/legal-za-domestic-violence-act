@@ -305,6 +305,11 @@ inductive DVASection1PrescribedConsumerUse
   | section8FurtherWarrantAffidavitForm
   | section8BreachAffidavitForm
   | section8BreachNoticeForm
+  | section9FinalOrderNotificationManner
+  | section10VariationApplicationManner
+  | section10VariationOutcomeNotice
+  | section13OrdinaryServiceManner
+  | section13AlternativeServiceManner
   | section5BDirectionForm
   | section5BInformationFurnishingManner
   | section5BInformationAffidavitForm
@@ -376,6 +381,11 @@ def dvaSection1PrescribedConsumerUses :
   , .section8FurtherWarrantAffidavitForm
   , .section8BreachAffidavitForm
   , .section8BreachNoticeForm
+  , .section9FinalOrderNotificationManner
+  , .section10VariationApplicationManner
+  , .section10VariationOutcomeNotice
+  , .section13OrdinaryServiceManner
+  , .section13AlternativeServiceManner
   , .section5BDirectionForm
   , .section5BInformationFurnishingManner
   , .section5BInformationAffidavitForm
@@ -398,7 +408,7 @@ def dvaSection1PrescribedConsumerUses :
   ]
 
 theorem dva_s1_prescribed_consumer_inventory_exact_length :
-    dvaSection1PrescribedConsumerUses.length = 67 := by decide
+    dvaSection1PrescribedConsumerUses.length = 72 := by decide
 
 theorem dva_s1_prescribed_consumer_inventory_nodup :
     dvaSection1PrescribedConsumerUses.Nodup := by decide
