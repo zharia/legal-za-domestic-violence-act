@@ -1072,10 +1072,14 @@ private def s5bCostInformationAndNotificationFixture :
   exact s5bCostNotificationOnlyFixture_direction_context_qualifies
 
 @[simp] private theorem s5bCostInformationAndNotificationFixture_information_costs :
-    s5bCostInformationAndNotificationFixture.informationProvisionCostsActuallyIncurred := by decide
+    s5bCostInformationAndNotificationFixture.informationProvisionCostsActuallyIncurred := by
+  change True
+  trivial
 
 @[simp] private theorem s5bCostInformationAndNotificationFixture_notification_costs :
-    s5bCostInformationAndNotificationFixture.notificationCostsActuallyIncurred := by decide
+    s5bCostInformationAndNotificationFixture.notificationCostsActuallyIncurred := by
+  change True
+  trivial
 
 example : DVASection5BCostLiabilityQualifies
     s5bCostInformationAndNotificationFixture := by
