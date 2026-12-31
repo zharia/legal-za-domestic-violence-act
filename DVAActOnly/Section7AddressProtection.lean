@@ -161,8 +161,6 @@ private def s7_5RelatedPerson : DVASection7_5ProtectedPersonFacts :=
 
 private def s7_5CourtFacts : DVASection1CourtFacts :=
   { courtIdentity := 3
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 private def s7_5Direction : DVASection7_5SafetyDirectionFacts :=
@@ -208,7 +206,7 @@ example : DVASection7_5AddressProtectionCompliant
     DVASection7_5AddressOmissionCompliant,
     DVASection7_5ProtectedPersonQualifies,
     DVASection7_5SafetyDirectionCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s7_5Complainant,s7_5Direction,s7_5CourtFacts]
 
 example : DVASection7_5AddressProtectionCompliant
@@ -231,7 +229,7 @@ example : DVASection7_5AddressProtectionCompliant
     DVASection7_5ProtectedPersonQualifies,
     DVASection7_5SafetyDirectionCompliant,
     DVASection1RelatedPersonEstablished,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s7_5RelatedPerson,s7_5RelatedPersonEvidence,s7_5CourtFacts]
 
 example : ¬ DVASection7_5AddressProtectionCompliant
@@ -275,7 +273,7 @@ example : ¬ DVASection7_5AddressProtectionCompliant
     DVASection7_5AddressOmissionCompliant,
     DVASection7_5ProtectedPersonQualifies,
     DVASection7_5SafetyDirectionCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s7_5Complainant,s7_5Direction,s7_5CourtFacts]
 
 
@@ -290,7 +288,7 @@ example : ¬ DVASection7_5AddressProtectionCompliant
     DVASection7_5AddressOmissionCompliant,
     DVASection7_5ProtectedPersonQualifies,
     DVASection7_5SafetyDirectionCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s7_5Complainant,s7_5Direction,s7_5CourtFacts]
 
 example : ¬ DVASection7_5AddressProtectionCompliant
@@ -304,7 +302,7 @@ example : ¬ DVASection7_5AddressProtectionCompliant
     DVASection7_5AddressOmissionCompliant,
     DVASection7_5ProtectedPersonQualifies,
     DVASection7_5SafetyDirectionCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s7_5Complainant,s7_5Direction,s7_5CourtFacts]
 
 end DomesticViolenceAct
