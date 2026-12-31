@@ -14,6 +14,8 @@ inventing its content or importing prescribed forms or regulations.
 structure DVASection13AlternativeServiceExecutionFacts where
   orderFacts : DVASection13AlternativeServiceOrderFacts
   documentIdentity : Nat
+  /-- Identity of the attempted s 13 alternative-service event. -/
+  serviceAttemptEventIdentity : Nat := 0
   personAffectedIdentity : Nat
   servedPersonIdentity : Option Nat
   orderDocumentIdentity : Nat
