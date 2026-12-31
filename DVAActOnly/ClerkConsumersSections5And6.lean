@@ -220,6 +220,10 @@ structure DVASection6ClerkReturnDateNotificationFacts where
   complainantNotifiedOfExtendedDate : Prop
   respondentNotifiedOfExtendedDate : Prop
   notificationInPrescribedFormAndManner : Prop
+  /-- Identity of the s 6(2A)(a) extended-date notification event. -/
+  notificationEventIdentity : Nat := 0
+  /-- Identity of the extended return-date matter. -/
+  extendedDateIdentity : Nat := 0
 
 /-- Section 6(2A)(a): if the respondent appears but the complainant does
 not, the clerk notifies the complainant; if neither appears, the clerk
@@ -244,6 +248,10 @@ structure DVASection6ClerkNewReturnDateNotificationFacts where
   newReturnDateSetForOralEvidence : Prop
   partiesNotifiedOfNewReturnDate : Prop
   notificationInPrescribedFormAndManner : Prop
+  /-- Identity of the s 6(2B)(b) new-date notification event. -/
+  notificationEventIdentity : Nat := 0
+  /-- Identity of the new return-date matter. -/
+  newReturnDateIdentity : Nat := 0
 
 /-- Section 6(2B)(b): where the court sets a new return date under
 subsection (2B)(a)(i), the clerk notifies the parties of that date. -/
