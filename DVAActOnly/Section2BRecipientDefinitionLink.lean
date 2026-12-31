@@ -312,7 +312,7 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         socialWorkerEvidence := s2RecipientSocialWorker 52
         sapsMemberEvidence := {
           personIdentity := 52
-          qualifiesAsMemberUnderReferencedDefinition := False } } } := by
+          qualifiesAsMemberUnderReferencedDefinition := False } } := by
   simp [DVASection2BRecipientDefinitionLinked,
     DVASection2BReportProcedureCompliant,
     DVASection2BInitialRecipientQualifies,
