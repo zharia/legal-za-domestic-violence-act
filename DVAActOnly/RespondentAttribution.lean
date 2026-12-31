@@ -62,7 +62,7 @@ def DVASection1ThirdPartyActorOutsiderEvidenceQualifies
   DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.close complainant actor
       .closeRelationshipAndSharedResidence
 
-private def thirdPartyActorRelationshipEvidenceForRoute
+def thirdPartyActorRelationshipEvidenceForRoute
     (complainant actor : Nat)
     (route : DVASection1DomesticRelationshipRoute) :
     DVASection1DomesticRelationshipEvidence :=
