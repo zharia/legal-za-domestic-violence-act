@@ -21,6 +21,8 @@ structure DVASection5BResponseFacts where
   informationFurnishedToCourt : Prop
   /-- Identity of the information record furnished in response to the direction. -/
   informationIdentity : Nat
+  /-- Identity of the electronic communication described by the furnished particulars. -/
+  communicationIdentity : Nat
   ordinaryCourtDaysFromService : Nat
   extensionGranted : Prop
   extensionAffidavitFiled : Prop
@@ -340,6 +342,7 @@ example :
         directionCancelled := False
         informationFurnishedToCourt := False
         informationIdentity := 500
+        communicationIdentity := 20
         ordinaryCourtDaysFromService := 6
         extensionGranted := False
         extensionAffidavitFiled := False
@@ -354,6 +357,7 @@ example :
         directionCancelled := False
         informationFurnishedToCourt := True
         informationIdentity := 500
+        communicationIdentity := 20
         ordinaryCourtDaysFromService := 5
         extensionGranted := False
         extensionAffidavitFiled := False
@@ -419,6 +423,7 @@ example :
         directionCancelled := False
         informationFurnishedToCourt := True
         informationIdentity := 500
+        communicationIdentity := 20
         ordinaryCourtDaysFromService := 10
         extensionGranted := True
         extensionAffidavitFiled := True
@@ -432,6 +437,7 @@ example :
         directionCancelled := False
         informationFurnishedToCourt := True
         informationIdentity := 500
+        communicationIdentity := 20
         ordinaryCourtDaysFromService := 11
         extensionGranted := True
         extensionAffidavitFiled := True
