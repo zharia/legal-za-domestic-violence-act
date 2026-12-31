@@ -706,3 +706,8 @@ U-129: the s 4A(6) issuance predicate previously required additional evidence to
 ## 31 December 2026 — AR-029–030 active s 5A process/identity migration
 
 U-130 corrects the active DVA-only s 5A model. The earlier warning predicate was vacuously true when no warning had been given; subpoena/warning processes lacked same-court, same-person, same-proceeding and same-event continuity; and non-production was not bound to the specified subpoena material. The active module now has conjunctive actual-warning conditions, DVA court qualification, identity-complete process branches and a material-specific production-failure condition. The warning branch cannot establish non-production. Earlier U-100–U-102 implementation notes refer to legacy `DomesticViolence` modules and do not close the active core. Exact-head full CI remains pending.
+
+
+## 31 December 2026 — AR-022 s 4A(9)(a) event-alias correction
+
+U-131: the prescribed-use composition formerly required outcome notification, service/return notification and certified-copy forwarding to have distinct event identities. The Act requires each duty but does not require separate events. Removed the three inequalities while preserving each duty's own prescribed-use evidence and event/matter bindings; same-event identity is no longer excluded. Exact-head full CI remains pending.
