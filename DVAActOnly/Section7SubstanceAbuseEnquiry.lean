@@ -100,7 +100,7 @@ theorem dva_s7_4a_a_requires_specified_jurisdictional_court_and_appearance_detai
       f.specifiedTimeIdentity.isSome :=
   by
     rcases h hOrder with
-      ⟨_, _, _, _, _, _, _, hJurisdiction, hPlace, hDate, hTime, _⟩
+      ⟨_, _, _, _, _, _, _, _, _, _, hJurisdiction, hPlace, hDate, hTime, _, _⟩
     exact ⟨hJurisdiction,hPlace,hDate,hTime⟩
 
 /-- Section 7(4A)(b): the warrant power is discretionary. If exercised,
