@@ -25,9 +25,9 @@ boundary are regression-tested. Paragraph (b)'s police-station
 recommendation remains a sibling route.
 -/
 
-/-- The two possible readings of the printed "and" between s 7(2)(a)(i)
-and (ii). This is an explicit interpretation parameter, not an asserted
-resolution of the statutory wording. -/
+/-- Section 7(2)(a) presents subparagraphs (i) and (ii) as cumulative
+components of the single paragraph (a) order, joined by the enacted word
+"and". When that order is imposed, both terms are required. -/
 structure DVASection7_2WeaponSeizureTermFacts where
   protectionOrderIdentity : Nat
   respondentIdentity : Nat
@@ -423,11 +423,27 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s7_2RecommendationCondition,s7_2Recommendation,s7_2CourtFacts]
 
+
 example : ¬ DVASection7_2AdditionalConditionPermitted
     { s7_2OrderCondition with
       conditionEvidence := .orderUnderParagraphA
         { s7_2BothTermsOrder with
-          interpretation := .bothTermsRequired
+          weaponSeizureTerm :=
+            { s7_2WeaponTerm with termImposed := False } } } := by
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
+    DVASection7_2ConditionEvidenceQualifies,
+    DVASection7_2OrderTermsCompliant,
+    DVASection7_2WeaponSeizureTermCompliant,
+    DVASection7_2PeaceOfficerAccompanimentTermCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
+    s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
+    s7_2PeaceOfficerTerm,s7_2CourtFacts]
+
+example : ¬ DVASection7_2AdditionalConditionPermitted
+    { s7_2OrderCondition with
+      conditionEvidence := .orderUnderParagraphA
+        { s7_2BothTermsOrder with
           peaceOfficerAccompanimentTerm :=
             { s7_2PeaceOfficerTerm with termImposed := False } } } := by
   simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
