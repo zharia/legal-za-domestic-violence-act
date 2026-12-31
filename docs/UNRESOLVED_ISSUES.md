@@ -2231,3 +2231,28 @@ Added `DVAActOnly/Section5BRemovalOrderPrescribedLink.lean` and imported it into
 Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53015888694) passed at `6092242010894f306a16cb28f3161b41c7f58351`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 **Updated prescribed-use position:** all 72/72 currently inventoried use-sites across ss 2–13 are operationally joined; s 19(1)(a)/(d) are explicitly dispositioned as regulation-authority scope references. U-107's “prescribed” slice is closed. The wider 52-term section 1 definition-consumer audit, 93-rule semantic review, 693 nested-unit proof/test acceptance, 720-row reverse traceability, bounded commencement/interpretation work and independent South African legal review remain open.
+
+
+## U-124 — Section 4A(7) allowed an empty monitoring-action selection — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** Act 116 of 1998, s 4A(7).
+
+**Defect:** the direction predicate checked every selected action but did not require any action to be selected. The universal condition was therefore vacuously true for an empty list, allowing a purported monitoring notice with no monitoring direction.
+
+**Correction:** `DVASection4A7DirectionCompliant` now requires `f.actions ≠ []`. Added `dva_s4a_7_direction_requires_at_least_one_monitoring_action`. The three action classes remain independently selectable; “any or all” is not misread as requiring all three.
+
+**Verification:** exact-head CI is running for the correction batch. Do not mark accepted until the import-boundary, whitespace, proof-hole, Lake, full Lean build and executable model inventory all pass.
+
+**Disposition:** implementation complete; CI and full AR-011–020 source/semantic acceptance remain open.
+
+## U-125 — Section 4A(8) imposed distinct service-event identities without statutory basis — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** Act 116 of 1998, s 4A(8).
+
+**Defect:** the model required the station-commander and respondent service records to have different event identities. The Act requires service on both recipients in the prescribed manner but does not expressly require separate service events. The former predicate excluded a possible same-event service without textual authority.
+
+**Correction:** removed the inequality from `DVASection4A8NoticeServiceCompliant` while retaining both recipient identities, both service duties, the common notice identity and prescribed manner. Added `dva_s4a_8_same_service_event_is_not_excluded` to demonstrate that equal service-event identities do not by themselves defeat compliance. Prescribed-use evidence remains bound to the corresponding recorded event identities.
+
+**Verification:** exact-head CI is running for the correction batch. Do not mark accepted until all full CI stages, including executable model inventory, pass.
+
+**Disposition:** implementation complete; CI and full AR-011–020 source/semantic acceptance remain open.
