@@ -71,16 +71,16 @@ def DVASection5CPendingApplicationsDuty
     f.currentComplainantIdentity ∧
   DVASection5CComplainantRespondentIdentityLinked
     f.currentComplainantEvidence f.currentRespondentIdentity ∧
-  DVASection1ComplainantQualifies f.otherComplainantEvidence ∧
-  DVASection1ComplainantPersonIdentity f.otherComplainantEvidence =
-    f.otherComplainantIdentity ∧
-  DVASection5CComplainantRespondentIdentityLinked
-    f.otherComplainantEvidence f.otherRespondentIdentity ∧
-  ((f.otherSection5_1ApplicationPending ∧
-    DVASection5CPendingApplicationsSameParties f) →
-      f.bothApplicationsOrderedToBeDealtWithTogether ∧
-      f.currentMatterAdjournedForSection6Hearing ∧
-      f.directionsForPartyNotificationAndDocumentServiceGiven)
+  (f.otherSection5_1ApplicationPending →
+    (DVASection1ComplainantQualifies f.otherComplainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.otherComplainantEvidence =
+        f.otherComplainantIdentity ∧
+      DVASection5CComplainantRespondentIdentityLinked
+        f.otherComplainantEvidence f.otherRespondentIdentity ∧
+      (DVASection5CPendingApplicationsSameParties f →
+        f.bothApplicationsOrderedToBeDealtWithTogether ∧
+        f.currentMatterAdjournedForSection6Hearing ∧
+        f.directionsForPartyNotificationAndDocumentServiceGiven)))
 
 theorem dva_s5c_2_requires_joint_handling_adjournment_and_directions
     (f : DVASection5CPendingApplications)
@@ -91,12 +91,13 @@ theorem dva_s5c_2_requires_joint_handling_adjournment_and_directions
       f.currentMatterAdjournedForSection6Hearing ∧
       f.directionsForPartyNotificationAndDocumentServiceGiven :=
   by
-    rcases h with ⟨_, _, _, _, _, _, hConditionalDuty⟩
-    exact hConditionalDuty ⟨hPending, hSameParties⟩
+    have hOther := h.2.2.2 hPending
+    exact hOther.2.2.2 hSameParties
 
 theorem dva_s5c_2_requires_two_DVA_defined_complainants
     (f : DVASection5CPendingApplications)
-    (h : DVASection5CPendingApplicationsDuty f) :
+    (h : DVASection5CPendingApplicationsDuty f)
+    (hPending : f.otherSection5_1ApplicationPending) :
     DVASection1ComplainantQualifies f.currentComplainantEvidence ∧
       DVASection1ComplainantPersonIdentity f.currentComplainantEvidence =
         f.currentComplainantIdentity ∧
@@ -107,21 +108,46 @@ theorem dva_s5c_2_requires_two_DVA_defined_complainants
         f.otherComplainantIdentity ∧
       DVASection5CComplainantRespondentIdentityLinked
         f.otherComplainantEvidence f.otherRespondentIdentity := by
-  rcases h with
-    ⟨hCurrentQualifies, hCurrentPerson, hCurrentRespondent,
-      hOtherQualifies, hOtherPerson, hOtherRespondent, _⟩
-  exact ⟨hCurrentQualifies, hCurrentPerson, hCurrentRespondent,
-    hOtherQualifies, hOtherPerson, hOtherRespondent⟩
+  have hOther := h.2.2.2 hPending
+  exact ⟨h.1,h.2.1,h.2.2.1,hOther.1,hOther.2.1,hOther.2.2.1⟩
 
 theorem dva_s5c_2_requires_both_direct_complainant_respondent_links
     (f : DVASection5CPendingApplications)
-    (h : DVASection5CPendingApplicationsDuty f) :
+    (h : DVASection5CPendingApplicationsDuty f)
+    (hPending : f.otherSection5_1ApplicationPending) :
     DVASection5CComplainantRespondentIdentityLinked
         f.currentComplainantEvidence f.currentRespondentIdentity ∧
       DVASection5CComplainantRespondentIdentityLinked
         f.otherComplainantEvidence f.otherRespondentIdentity := by
-  rcases h with ⟨_, _, hCurrent, _, _, hOther, _⟩
-  exact ⟨hCurrent, hOther⟩
+  have hOther := h.2.2.2 hPending
+  exact ⟨h.2.2.1,hOther.2.2.1⟩
+
+
+theorem dva_s5c_2_no_pending_application_does_not_require_other_complainant
+    (f : DVASection5CPendingApplications)
+    (hCurrent :
+      DVASection1ComplainantQualifies f.currentComplainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.currentComplainantEvidence =
+        f.currentComplainantIdentity ∧
+      DVASection5CComplainantRespondentIdentityLinked
+        f.currentComplainantEvidence f.currentRespondentIdentity)
+    (hNoPending : ¬ f.otherSection5_1ApplicationPending) :
+    DVASection5CPendingApplicationsDuty f := by
+  refine ⟨hCurrent.1,hCurrent.2.1,hCurrent.2.2,?_⟩
+  intro hPending
+  exact False.elim (hNoPending hPending)
+
+theorem dva_s5c_2_pending_application_requires_other_DVA_complainant
+    (f : DVASection5CPendingApplications)
+    (h : DVASection5CPendingApplicationsDuty f)
+    (hPending : f.otherSection5_1ApplicationPending) :
+    DVASection1ComplainantQualifies f.otherComplainantEvidence ∧
+      DVASection1ComplainantPersonIdentity f.otherComplainantEvidence =
+        f.otherComplainantIdentity ∧
+      DVASection5CComplainantRespondentIdentityLinked
+        f.otherComplainantEvidence f.otherRespondentIdentity := by
+  have hOther := h.2.2.2 hPending
+  exact ⟨hOther.1,hOther.2.1,hOther.2.2.1⟩
 
 theorem dva_s5c_2_same_parties_allows_role_reversal
     (f : DVASection5CPendingApplications)
