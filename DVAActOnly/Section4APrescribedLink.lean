@@ -287,7 +287,8 @@ theorem dva_s4a_9_a_copy_forward_requires_prescribed_form_and_manner
     (hIssued : f.notificationLink.notificationFacts.monitoringNoticeIssued) :
     DVASection1PrescribedQualifies f.copyFormEvidence.prescribedMatter ∧
       DVASection1PrescribedQualifies f.copyMannerEvidence.prescribedMatter := by
-  rcases h.2.2.2 hIssued with ⟨hForm, hManner⟩
+  rcases h with ⟨_, _, _, hCopyEvidence, _, _, _, _⟩
+  rcases hCopyEvidence hIssued with ⟨hForm, hManner⟩
   exact ⟨hForm.2.2.2.2, hManner.2.2.2.2⟩
 
 theorem dva_s4a_9_a_rejects_wrong_outcome_form_use_site
@@ -324,7 +325,8 @@ theorem dva_s4a_9_a_rejects_service_notification_without_issued_notice
     (hNoNotice : ¬ f.notificationLink.notificationFacts.monitoringNoticeIssued) :
     ¬ DVASection4AClerkNotificationPrescribedLinked f := by
   intro h
-  exact hNoNotice (h.2.2.2.2 hService)
+  rcases h with ⟨_, _, _, _, hServiceRequiresNotice, _, _, _⟩
+  exact hNoNotice (hServiceRequiresNotice hService)
 
 theorem dva_s4a_9_a_rejects_aliased_outcome_and_service_events
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
@@ -335,7 +337,8 @@ theorem dva_s4a_9_a_rejects_aliased_outcome_and_service_events
         f.notificationLink.notificationFacts.serviceNotificationIdentity) :
     ¬ DVASection4AClerkNotificationPrescribedLinked f := by
   intro h
-  exact (h.2.2.2.2.2.1 hOutcome hService) hAlias
+  rcases h with ⟨_, _, _, _, _, hDistinctOutcomeService, _, _⟩
+  exact hAlias (hDistinctOutcomeService hOutcome hService)
 
 theorem dva_s4a_9_a_no_notification_trigger_requires_no_prescribed_evidence
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
