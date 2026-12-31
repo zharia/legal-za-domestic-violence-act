@@ -829,3 +829,8 @@ Whole-Act semantic/reverse-traceability acceptance for all 720 source rows and r
 ## Batch 6 — nested-unit mapping checkpoint
 
 The 55 source-unit mapping for AR-051–AR-060 is recorded in `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`. Scope: s 7(1)(c), s 7(3)–(7), s 8(1)–(6), s 9(1)–(3). Mapping is assigned 55/55; source/semantic/reverse-traceability review and exact-head full CI remain pending. Batch 6 is active, not accepted.
+
+
+## U-142 — AR-050 post-acceptance identity gap (1 January 2027)
+
+A post-acceptance review found that the s 7(6) child-contact power did not bind its respondent to the same protection-order respondent or a typed protection-order identity. Code correction adds the section 1 protection-order definition link and negative regressions for mismatched order/respondent and invalid use-context. U-142 and AR-050 are reopened pending exact-head full CI. Other Batch 5 mappings and U-141 remain accepted. Code commit `2c059317e620668a8b2de32b67f673c117852b89`; workflow pending.

@@ -2533,3 +2533,14 @@ The 82-unit nested source review is complete with active-core module and theorem
 U-141 is closed. The ten s 6A(3)(a)–(j) directive subjects are explicit constructors; the required list length is proved to be ten; compliance requires every subject and no duplicates; paragraph (h) secure retention/subsequent production is distinct from paragraph (i) document capture. Regressions cover complete coverage, missing capture, missing retention, missing authorised-access persons/categories/classes, missing the paragraph (j) catch-all and duplicate subjects. The full DVA-only core build and executable model inventory passed at code head `ffe3859e213b823b08725728320383af0891ca01`: [workflow https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150].
 
 **Batch 5 AR-041–AR-050 is accepted** for its 82-unit source/model/test mapping, semantic boundaries and reverse traceability. This acceptance retains the s 28(1) commencement holds, the external s 9/51A/51C cross-reference boundaries and s 6(7)'s cross-reference inputs; it does not assert s 6A commencement, an administrator appointment or an operational repository.
+
+
+## U-142 — s 7(6) child-contact respondent/protection-order identity link (1 January 2027)
+
+**Finding:** The s 7(6) child-contact predicate required a DVA-qualified court, a child, a best-interests finding, and equality between the respondent identity and a duplicate contact-decision identity. It did not bind that respondent to the respondent named by the same protection-order context, nor bind the power to a defined protection-order identity. This allowed a structurally valid child-contact condition to be associated with a different respondent/order context.
+
+**Correction:** `DVASection7ChildContactPowerFacts` now carries a typed `DVASection1ProtectionOrderFacts`, its order identity, and the protection-order respondent identity. The predicate binds the same order, requires the general s 7 use-context (not the s 6-only context), validates the section 1 protection-order definition, and binds the contact respondent to the order respondent. Added a theorem and negative regressions for mismatched order identity, mismatched respondent identity and an invalid s 6-only definition context. Existing positive/negative child-age, best-interests and contact-condition branches remain.
+
+**Verification:** code commit `2c059317e620668a8b2de32b67f673c117852b89`; exact-head full CI is pending at the time of this entry. Do not close U-142 or re-accept AR-050 until the DVA-only boundary, full Lean build and executable model inventory pass.
+
+**Disposition:** implementation submitted; verification pending. This reopens AR-050 only. The other Batch 5 source-unit mappings and U-141 remain accepted.

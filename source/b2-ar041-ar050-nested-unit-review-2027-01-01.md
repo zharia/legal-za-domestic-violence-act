@@ -184,3 +184,8 @@ Exact-head full CI passed at `544cd69e126b3f653aa3c720dcae4b5a746c1982` ([workfl
 - [x] Exact-head full CI passed at code head `ffe3859e213b823b08725728320383af0891ca01`: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory all passed. Workflow [53055456150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150).
 
 Acceptance does not assert commencement, operational appointment or repository deployment under s 6A, nor independent legal review or whole-Act completion.
+
+
+## U-142 — s 7(6) post-acceptance correction
+
+The earlier Batch 5 matrix remains valid as a source-to-module map, but AR-050 is reopened for a newly found identity gap: the child-contact power was not bound to the respondent and identity of the same protection order. The DVA-only model now uses a typed section 1 protection-order definition, links order and respondent identities, and rejects mismatched order/respondent and invalid s 6-only context. Exact-head CI is pending; no renewed Batch 5 acceptance is claimed until it passes.

@@ -441,3 +441,11 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [ ] Complete source/version/semantic review and reverse traceability for all 55 units.
 - [ ] Resolve or explicitly hold any gaps found; run positive/negative/boundary regressions.
 - [ ] Exact-head full CI and executable model inventory.
+
+
+## U-142 — s 7(6) identity link pending
+
+- [x] Identified missing protection-order and respondent identity continuity in s 7(6).
+- [x] Added typed protection-order definition, same-order and same-respondent predicates, theorem and negative regressions.
+- [ ] Exact-head full CI for code commit `2c059317e620668a8b2de32b67f673c117852b89`.
+- [ ] Re-accept AR-050 after all executable gates pass.

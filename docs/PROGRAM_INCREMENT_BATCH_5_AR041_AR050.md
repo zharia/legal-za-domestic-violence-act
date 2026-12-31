@@ -87,3 +87,8 @@ All 82 nested units have source-to-model and reverse module-to-source mappings. 
 ## Batch 5 acceptance record
 
 Batch 5 AR-041–AR-050 is accepted for all 82 source units. The nested-unit matrix covers s 5C(3), s 6(1)–(7), s 6A(1)–(3)(a)–(j), and s 7(1)–(2). U-141 closed the missing typed coverage for all ten s 6A(3) directive subjects. Exact-head full CI passed at `ffe3859e213b823b08725728320383af0891ca01` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)). Legal status holds remain explicit: Act 14/2021 s 28(1) commencement, external s 9/51A/51C references, and no claim of a live s 6A administrator or repository.
+
+
+## U-142 — s 7(6) identity correction (1 January 2027)
+
+The s 7(6) child-contact predicate now binds the respondent and order to a typed section 1 protection-order context. Added same-order/same-respondent theorem and negative mismatched-order, mismatched-respondent and invalid-use-context regressions. Code commit `2c059317e620668a8b2de32b67f673c117852b89`. Exact-head CI pending; AR-050 remains reopened until verification passes.

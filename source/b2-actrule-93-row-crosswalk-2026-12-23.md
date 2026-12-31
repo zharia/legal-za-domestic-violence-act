@@ -466,3 +466,8 @@ AR-037/U-139 remains semantically open independently of that proof repair. The c
 ## Batch 5 acceptance — AR-041–AR-050 (1 January 2027)
 
 The dedicated nested-unit audit records all 82 source units, active modules, theorem/regression evidence, source/version boundaries and reverse traceability. U-141 closes the s 6A(3) ten-subject directive-coverage gap. Exact-head full CI passed at `ffe3859e213b823b08725728320383af0891ca01` ([workflow [53055456150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)]). Batch 5 is accepted for this repository's formalisation and source-traceability gates; commencement and independent legal review remain external/held matters. Batch 6 AR-051–AR-060 is active.
+
+
+## AR-050 post-acceptance correction — U-142
+
+A new s 7(6) identity gap was found after the Batch 5 review: child-contact conditions lacked a typed protection-order link and same-respondent join. Corrected in `DVAActOnly/Section7ChildSafeguards.lean` at code commit `2c059317e620668a8b2de32b67f673c117852b89`; theorem and negative regressions added. AR-050 is reopened pending exact-head full CI.
