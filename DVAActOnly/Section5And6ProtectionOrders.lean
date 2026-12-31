@@ -2325,37 +2325,6 @@ example : ¬ DVASection6FinalOrderEffectQualifies
 
 
 
-example : DVASection5InterimProtectionOrderCompliant
-    s5InterimOrderEffectFixture.orderFacts := by
-  simp [DVASection5InterimProtectionOrderCompliant,
-    DVASection5InterimProtectionOrderDutyApplies,
-    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
-    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
-    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
-    DVASection1ComplainantQualifies,DVASection1ComplainantPersonIdentity,
-    DVASection1RespondentQualifies,DVASection1DomesticRelationshipQualifies,
-    DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceActQualifies,
-    DVASection1PhysicalAbuseQualifies,DVASection1Child,DVASection1ThisAct,
-    DVASection1RespondentDomesticViolenceEvidenceLinkFacts]
-
-example : ¬ DVASection5InterimProtectionOrderCompliant
-    { s5InterimOrderEffectFixture.orderFacts with
-      interimProtectionOrderInPrescribedForm := False } := by
-  intro h
-  have hDuty : DVASection5InterimProtectionOrderDutyApplies
-      { s5InterimOrderEffectFixture.orderFacts with
-        interimProtectionOrderInPrescribedForm := False } := by
-    simp [DVASection5InterimProtectionOrderDutyApplies,
-      s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
-      s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
-      DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
-      DVASection1ComplainantQualifies,DVASection1ComplainantPersonIdentity,
-      DVASection1RespondentQualifies,DVASection1DomesticRelationshipQualifies,
-      DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceActQualifies,
-      DVASection1PhysicalAbuseQualifies,DVASection1Child,DVASection1ThisAct,
-      DVASection1RespondentDomesticViolenceEvidenceLinkFacts]
-  exact hDuty |> (fun hd => (h hd).2.1)
-
 private def s5InterimOrderEffectFixture :
     DVASection5InterimOrderEffectFacts :=
   { orderFacts := {
@@ -2379,6 +2348,57 @@ private def s5InterimOrderEffectFixture :
     serviceDateYYYYMMDD := 20261228
     effectiveDateYYYYMMDD := 20261228
     orderEffective := True }
+
+
+example : DVASection5InterimProtectionOrderCompliant
+    s5InterimOrderEffectFixture.orderFacts := by
+  simp [DVASection5InterimProtectionOrderCompliant,
+    DVASection5InterimProtectionOrderDutyApplies,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    s5s6ComplainantEvidence,s5s6ChildInCareComplainantEvidence,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,DVASection1PhysicalAbuseQualifies]
+
+example : ¬ DVASection5InterimProtectionOrderCompliant
+    { s5InterimOrderEffectFixture.orderFacts with
+      interimProtectionOrderInPrescribedForm := False } := by
+  intro hCompliant
+  have hDuty : DVASection5InterimProtectionOrderDutyApplies
+      { s5InterimOrderEffectFixture.orderFacts with
+        interimProtectionOrderInPrescribedForm := False } := by
+    simp [DVASection5InterimProtectionOrderDutyApplies,
+      s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+      s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+      s5s6DomesticViolenceFacts,s5s6DomesticViolenceQualifies,
+      DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+      s5s6ComplainantEvidence,s5s6ChildInCareComplainantEvidence,
+      DVASection1RespondentComplainantDefinitionLinkQualifies,
+      DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+      DVASection1ComplainantPersonIdentity,DVASection1ComplainantPrimaryPersonIdentity,
+      DVASection1ComplainantPrimaryRespondentIdentity,
+      DVASection1ComplainantPrimaryRelationshipEvidence,
+      DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
+      DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,
+      DVASection1DomesticViolenceEvidenceForm,
+      DVASection1DomesticViolenceEvidenceComplainantIdentity,
+      DVASection1DomesticViolenceEvidenceActorIdentity,
+      DVASection1DomesticViolenceEvidenceQualifies,
+      DVASection1CoerciveBehaviourQualifies,DVASection1PhysicalAbuseQualifies]
+  exact (hCompliant hDuty).2.1
+
 
 example : DVASection5InterimOrderEffectQualifies
     s5InterimOrderEffectFixture := by
