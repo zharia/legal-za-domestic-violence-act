@@ -765,7 +765,7 @@ R.7372 (17 April 2026) amended the Regulations definition of "sign". Proclamatio
 
 ## 20. Formalisation coverage and limits
 
-The ontology now links to the new Lean modules for sections 4–17, 19 and 21, section 6A governance, National Instruction operational clusters and core prescribed-form field inventories. This is not proof of full semantic coverage. The 92 ActRule catalogue rows remain partly descriptive; full 37-regulation semantics, all form schemas, the 57-page National Instruction paragraph crosswalk, actual section 18B/Part 28 instruments, reports, complete source-to-Lean hashes and independent legal review remain open.
+The ontology now links to the Lean modules for sections 4–17, 19 and 21, section 6A governance, National Instruction operational clusters and core prescribed-form field inventories. This is not proof of full semantic coverage. The 93 ActRule rows have active-module routing, but the per-rule semantic review, nested-unit dispositions, per-unit Lean proof/test acceptance and reverse source-to-Lean traceability remain open. The current DVA-only source boundary keeps delegated regulation contents, prescribed-form schemas and external service procedures opaque; they are not silently treated as completed or imported. The 57-page National Instruction paragraph crosswalk, actual section 18B/Part 28 instruments, reports and independent legal review remain separate outstanding work.
 
 
 ## Section 18A clerk-directive instrument (R.3282 of 2023)
