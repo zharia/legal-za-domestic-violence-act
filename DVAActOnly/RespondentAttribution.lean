@@ -208,6 +208,32 @@ private def noRelationshipEvidence (complainant actor : Nat) :
     DVASection1ThirdPartyActorRelationshipEvidence :=
   DVASection1ThirdPartyActorNoRelationshipEvidence complainant actor
 
+private def familyRelationshipEvidence (complainant respondent : Nat) :
+    DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := complainant
+    respondentIdentity := respondent
+    route := .familyConsanguinityAffinityOrAdoption
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := True
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+private def respondentNoRelationshipEvidence (complainant respondent : Nat) :
+    DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := complainant
+    respondentIdentity := respondent
+    route := .marriedUnderLawCustomOrReligion
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
 private def thirdPartyActorEvidenceWithRelationshipRoute
     (complainant actor : Nat)
     (route : DVASection1DomesticRelationshipRoute) :
@@ -260,7 +286,8 @@ example : DVASection1ThirdPartyActorQualifies
   simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
     DVASection1ThirdPartyActorRelationshipRouteAbsent,noRelationshipEvidence,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1DomesticRelationshipEstablished]
 
 example : DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
@@ -480,7 +507,7 @@ example : DVASection1RespondentQualifies
 example : ¬ DVASection1RespondentQualifies
     { respondentIdentity := 10
       complainantIdentity := 20
-      domesticRelationshipEvidence := noRelationshipEvidence 20 10
+      domesticRelationshipEvidence := respondentNoRelationshipEvidence 20 10
       respondentCommittedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
       respondentUsedOrAllegedlyUsedThirdPartyActor := False
       thirdPartyActorEvidence := none } := by
