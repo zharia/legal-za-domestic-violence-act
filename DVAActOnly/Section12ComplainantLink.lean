@@ -141,7 +141,7 @@ private theorem s12LinkedComplainantConnectionQualifies
       dvaSection12JurisdictionBases,s12LinkedComplainantConnectionFor]
   · rfl
   · simp [DVASection1CourtQualifies,
-      s12LinkedCourt]
+      s12LinkedCourt,s12LinkedComplainantConnectionFor]
 
 example : DVASection12ComplainantConnectionQualifies
     (s12LinkedComplainantConnectionFor .permanentResidence) :=
