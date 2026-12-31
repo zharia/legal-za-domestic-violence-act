@@ -37,7 +37,7 @@ A case-insensitive text scan finds **67 literal occurrences on 64 lines**. Two o
 
 ## Current s 5B status
 
-The 19 distinct s 5B use-sites are catalogued in `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`; all 19 have accepted operational joins in the active DVA-only core. The 65 occurrences outside the definition are not all 65 independent use-sites. The current master inventory contains 54 operationally joined use-sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A and 5B. Repeated textual mentions must be grouped only where they refer to the same statutory event/condition. The other section groups (ss 6, 8, 9, 10, 13 and 19) still require source-first grouping, consumer joins or explicit opaque/non-mechanisable dispositions.
+The 19 distinct s 5B use-sites are catalogued in `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`; all 19 have accepted operational joins in the active DVA-only core. The 65 occurrences outside the definition are not all 65 independent use-sites. The current master inventory contains 67 operationally joined use-sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6 and 8. Repeated textual mentions must be grouped only where they refer to the same statutory event/condition. The other section groups (ss 9, 10, 13 and 19) still require source-first grouping, consumer joins or explicit opaque/non-mechanisable dispositions.
 
 ## Acceptance rule
 
@@ -53,8 +53,8 @@ The finite s 5B inventory contains **19** distinct use-site constructors, all 19
 Exact-head full CI [53027340678](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53027340678) passed at code head `06b8f737c3e09a1a2452d2fa0291c655a568761c`. The full Act-wide scan contains 65 occurrences outside the s 1 definition sentence. The s 5B subset is already grouped into 19 operational use-sites; the remaining occurrences in ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19 still require grouping and disposition. The 65 textual occurrences are not presumed to be 65 distinct statutory use-sites.
 
 
-## 31 December 2026 — 54-site master consumer inventory
+## 31 December 2026 — 67-site master consumer inventory
 
-The master `DVASection1PrescribedConsumerUse` inventory now covers 54 distinct use-sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A and 5B. It has exact-length, duplicate-free and completeness proofs. Generic prescribed-use evidence is tagged by canonical use-site and bound to operational event/matter identities and the s 1/s 19 definition. The s 5B 19-site subinventory maps into the master inventory. Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at code head `74a753c9516ed52c60f145fd9c8753e0cc7cd681`.
+The master `DVASection1PrescribedConsumerUse` inventory now covers 67 distinct use-sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6 and 8. It has exact-length, duplicate-free and completeness proofs. Generic prescribed-use evidence is tagged by canonical use-site and bound to operational event/matter identities and the s 1/s 19 definition. The s 5B 19-site subinventory maps into the master inventory. Exact-head full CI [53028533593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028533593) passed at code head `84638419042d7693bd114178b37f8e67da83cde6`.
 
-The full scan still records 65 literal occurrences outside the s 1 definition sentence. The remaining section groups are ss 5, 6, 8, 9, 10, 13 and 19. These must be source-grouped into distinct use-sites and linked or expressly dispositioned; the 65 occurrences are not 65 necessarily distinct use-sites.
+The full scan still records 65 literal occurrences outside the s 1 definition sentence. The remaining section groups are ss 9, 10, 13 and 19. These must be source-grouped into distinct use-sites and linked or expressly dispositioned; the 65 occurrences are not 65 necessarily distinct use-sites.
