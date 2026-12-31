@@ -2272,3 +2272,16 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Verification:** exact-head CI is running for the correction batch. Do not mark accepted until all full CI stages, including executable model inventory, pass.
 
 **Disposition:** implementation complete; CI and full AR-011–020 source/semantic acceptance remain open.
+
+
+## U-127 — Section 4A(8) Annexure disclosure was only prohibited when an identity was present — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** Act 116 of 1998, s 4A(8), proviso to the prescribed service rule.
+
+**Defect:** the confidentiality condition was nested beneath `annexureIdentity.isSome`. A record with no Annexure identity could therefore set `annexureDisclosedToRespondent = True` and still satisfy the model. The statutory non-disclosure rule must not disappear because the model omitted the Annexure identity.
+
+**Correction:** the predicate now separately requires that an identified Annexure be attached to the notice and unconditionally requires `¬ annexureDisclosedToRespondent`. Added a theorem rejecting disclosure even when no Annexure identity is supplied.
+
+**Verification:** exact-head full CI is pending; the model-inventory stage must pass before acceptance.
+
+**Disposition:** implementation complete; verification and full AR-011–020 semantic review remain open.
