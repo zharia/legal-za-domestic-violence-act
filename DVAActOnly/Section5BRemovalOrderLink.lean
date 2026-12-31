@@ -109,7 +109,7 @@ theorem dva_s5b6_host_route_binds_same_provider_and_service
     hostFacts.hostingProviderIdentity = f.providerFacts.providerIdentity ∧
       hostFacts.hostingServiceIdentity =
         f.providerFacts.serviceFacts.serviceIdentity := by
-  rcases h with ⟨_,_,_,_,_,_,_,hUse⟩
+  rcases h with ⟨_,_,_,_,_,_,_,hUse,_,_,_,_⟩
   have hHost : DVASection5BHostQualifies
       f.communicationFacts.communicationIdentity
       f.providerFacts.providerIdentity
@@ -233,6 +233,9 @@ example : DVASection5BRemovalOrderTargetQualifies
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
+      protectionOrderIdentity := 900
+      removalOrderProtectionOrderIdentity := 900
+      orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 801
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
@@ -252,6 +255,9 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
+      protectionOrderIdentity := 900
+      removalOrderProtectionOrderIdentity := 900
+      orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 999
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
@@ -269,6 +275,9 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := False
       removalOrderIdentity := 901
+      protectionOrderIdentity := 900
+      removalOrderProtectionOrderIdentity := 900
+      orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 800
       orderedCommunicationIdentity := 999
       communicationFacts := s5b6CommunicationFixture
@@ -286,6 +295,9 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := False
       removalOrderIdentity := 901
+      protectionOrderIdentity := 900
+      removalOrderProtectionOrderIdentity := 900
+      orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 800
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
@@ -303,6 +315,9 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
+      protectionOrderIdentity := 900
+      removalOrderProtectionOrderIdentity := 900
+      orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 800
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
@@ -323,6 +338,9 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
+      protectionOrderIdentity := 900
+      removalOrderProtectionOrderIdentity := 900
+      orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 801
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
@@ -343,6 +361,9 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
+      protectionOrderIdentity := 900
+      removalOrderProtectionOrderIdentity := 900
+      orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 801
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
@@ -363,6 +384,9 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
+      protectionOrderIdentity := 900
+      removalOrderProtectionOrderIdentity := 900
+      orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 801
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
