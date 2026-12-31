@@ -2311,3 +2311,20 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Verification:** exact-head full CI is pending.
 
 **Disposition:** implementation complete; verification and AR-011–020 source review remain open.
+
+
+## U-130 — Active DVA-only s 5A warning, subpoena, court, person and material continuity — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** Act 116 of 1998, s 5A(1)–(3), with the s 17(2) offence interface.
+
+**Defect:** the active DVA-only warning predicate was an implication, making “no warning” vacuously permissible. The active subpoena/warning routes also lacked DVA court identity, same-person/same-proceeding/process-event continuity and a link between s 5A(3)(d) non-production and the material specified in the subpoena. The warning route could therefore incorrectly support a material-production failure.
+
+**Correction:** the active `DVAActOnly/Section5AWitness.lean` now requires an actual warning, a qualified DVA court, same court/proceeding/person/process identities, and a same-material link for production failure. The warning branch cannot support non-production. s 17(2) continues to consume the active s 5A(3) offence predicate.
+
+**Important scope distinction:** earlier U-100/U-101/U-102 records describe accepted legacy `DomesticViolence` implementations. They did not close the active DVA-only core. U-130 records the active-core migration.
+
+**Regressions:** positive subpoena and warning routes; no-process boundary; wrong person, court, proceeding/event and material; absent material identity; and warning-only non-production rejection.
+
+**Verification:** code commits `99810ca9e8e42d485a6b893e633b6d59d8be0e10` and `70a846ff8e83587220ad0f23b9d33162b232630b` require exact-head full CI, including executable model inventory.
+
+**Disposition:** implementation complete; verification pending. See `source/dva-only-section5a-active-court-process-identity-2026-12-31.md`.
