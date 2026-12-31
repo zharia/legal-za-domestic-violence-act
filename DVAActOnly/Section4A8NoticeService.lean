@@ -45,8 +45,6 @@ def DVASection4A8NoticeServiceCompliant
   f.noticeServedOnStationCommander ∧
   f.noticeServedOnRespondent ∧
   f.serviceInPrescribedManner ∧
-  f.stationCommanderServiceEventIdentity ≠
-    f.respondentServiceEventIdentity ∧
   (f.annexureIdentity.isSome →
     (f.annexureAttachedToNotice ∧
       ¬ f.annexureDisclosedToRespondent)) ∧
@@ -81,14 +79,15 @@ theorem dva_s4a_8_electronic_contact_requires_annexure
   rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hContactRequired⟩
   exact hContactRequired hContact
 
-/-- The two service records cannot be collapsed into one recipient/event. -/
-theorem dva_s4a_8_requires_distinct_service_events
+/-- The Act requires service on both recipients but does not require
+those services to occur in distinct service events. The same-event case
+therefore remains compliant when all substantive service conditions hold. -/
+theorem dva_s4a_8_same_service_event_is_not_excluded
     (f : DVASection4A8NoticeServiceFacts)
     (h : DVASection4A8NoticeServiceCompliant f) :
-    f.stationCommanderServiceEventIdentity ≠
-      f.respondentServiceEventIdentity :=
-  by
-    rcases h with ⟨_,_,_,_,_,_,_,_,_,hDistinct,_,_⟩
-    exact hDistinct
+    DVASection4A8NoticeServiceCompliant
+      { f with respondentServiceEventIdentity :=
+        f.stationCommanderServiceEventIdentity } := by
+  simpa [DVASection4A8NoticeServiceCompliant] using h
 
 end DomesticViolenceAct
