@@ -32,7 +32,8 @@ def DVASection4A10ExecutionCompliant
   f.executedAction.memberIdentity = f.executingMemberIdentity ∧
   (f.executedAction.kind = .jointResidenceVisit ∨
     f.executedAction.kind = .conditionalPrivateEntry) ∧
-  (f.executionOccurs → f.executionInPrescribedManner)
+  (f.executionOccurs →
+    (0 < f.executionEventIdentity ∧ f.executionInPrescribedManner))
 
 theorem dva_s4a_10_execution_uses_same_notice_and_assigned_member
     (f : DVASection4A10ExecutionFacts)
@@ -55,6 +56,21 @@ theorem dva_s4a_10_executed_notice_must_follow_prescribed_manner
     (hExecuted : f.executionOccurs) :
     f.executionInPrescribedManner :=
   h.2.2.2.2.2.2.2.2 hExecuted
+
+
+theorem dva_s4a_10_actual_execution_requires_positive_event_identity
+    (f : DVASection4A10ExecutionFacts)
+    (h : DVASection4A10ExecutionCompliant f)
+    (hExecuted : f.executionOccurs) :
+    0 < f.executionEventIdentity :=
+  (h.2.2.2.2.2.2.2.2 hExecuted).1
+
+theorem dva_s4a_10_actual_execution_requires_prescribed_manner
+    (f : DVASection4A10ExecutionFacts)
+    (h : DVASection4A10ExecutionCompliant f)
+    (hExecuted : f.executionOccurs) :
+    f.executionInPrescribedManner :=
+  (h.2.2.2.2.2.2.2.2 hExecuted).2
 
 /-- An electronic-contact-only direction is not an execution route governed
 by subsection (10). -/
