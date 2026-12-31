@@ -1,6 +1,7 @@
 import DVAActOnly.Definitions
 import DVAActOnly.Relationships
 import DVAActOnly.Court
+import DVAActOnly.ProtectionOrder
 
 namespace DomesticViolenceAct
 
@@ -109,6 +110,9 @@ theorem dva_s7_6_has_two_child_contact_decisions :
 structure DVASection7ChildContactPowerFacts where
   courtIdentity : Nat
   courtFacts : DVASection1CourtFacts
+  protectionOrderIdentity : Nat
+  protectionOrderDefinitionFacts : DVASection1ProtectionOrderFacts
+  protectionOrderRespondentIdentity : Nat
   childIdentity : Nat
   childIdentityInBestInterestsFinding : Nat
   childAgeInYears : Nat
@@ -130,14 +134,18 @@ def DVASection7ChildContactPowerQualifies
   (match f.decision with
    | .refuseRespondentContact => f.contactConditionsReference = none
    | .orderRespondentContact =>
-       f.contactConditionsReference.isSome → f.contactConditionsSpecifiedByCourt)
+       f.contactConditionsReference.isSome → f.contactConditionsSpecifiedByCourt) ∧
+  f.protectionOrderDefinitionFacts.orderIdentity = f.protectionOrderIdentity ∧
+  DVASection1ProtectionOrderQualifies f.protectionOrderDefinitionFacts ∧
+  ¬ f.protectionOrderDefinitionFacts.termUsedInSection6 ∧
+  f.respondentIdentity = f.protectionOrderRespondentIdentity
 
 theorem dva_s7_6_contact_power_requires_DVA_child_and_same_child
     (f : DVASection7ChildContactPowerFacts)
     (h : DVASection7ChildContactPowerQualifies f) :
     DVASection1Child f.childAgeInYears ∧
     f.childIdentity = f.childIdentityInBestInterestsFinding := by
-  rcases h with ⟨_,_,hChild,hSame,_,_,_⟩
+  rcases h with ⟨_,_,hChild,hSame,_,_,_,_,_,_,_⟩
   exact ⟨hChild,hSame⟩
 
 theorem dva_s7_6_contact_power_requires_DVA_qualified_court
@@ -169,7 +177,7 @@ theorem dva_s7_6_contact_power_requires_court_best_interests_finding
     (f : DVASection7ChildContactPowerFacts)
     (h : DVASection7ChildContactPowerQualifies f) :
     f.courtSatisfiedBestInterestsOfChild := by
-  rcases h with ⟨_,_,_,_,_,hBest,_⟩
+  rcases h with ⟨_,_,_,_,_,hBest,_,_,_,_,_⟩
   exact hBest
 
 private def section7RelatedPersonFixture :
@@ -278,6 +286,12 @@ private def s7ChildCourtFacts : DVASection1CourtFacts :=
 example : DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
       courtFacts := s7ChildCourtFacts
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 30
       childIdentity := 20
       childIdentityInBestInterestsFinding := 20
       childAgeInYears := 17
@@ -293,6 +307,12 @@ example : DVASection7ChildContactPowerQualifies
 example : DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
       courtFacts := s7ChildCourtFacts
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 31
       childIdentity := 21
       childIdentityInBestInterestsFinding := 21
       childAgeInYears := 10
@@ -308,6 +328,12 @@ example : DVASection7ChildContactPowerQualifies
 example : DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
       courtFacts := s7ChildCourtFacts
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 31
       childIdentity := 21
       childIdentityInBestInterestsFinding := 21
       childAgeInYears := 10
@@ -323,6 +349,12 @@ example : DVASection7ChildContactPowerQualifies
 example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
       courtFacts := s7ChildCourtFacts
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 30
       childIdentity := 20
       childIdentityInBestInterestsFinding := 21
       childAgeInYears := 17
@@ -338,6 +370,12 @@ example : ¬ DVASection7ChildContactPowerQualifies
 example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
       courtFacts := s7ChildCourtFacts
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 30
       childIdentity := 20
       childIdentityInBestInterestsFinding := 20
       childAgeInYears := 18
@@ -353,6 +391,12 @@ example : ¬ DVASection7ChildContactPowerQualifies
 example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
       courtFacts := s7ChildCourtFacts
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 30
       childIdentity := 20
       childIdentityInBestInterestsFinding := 20
       childAgeInYears := 17
@@ -370,6 +414,12 @@ example : ¬ DVASection7ChildContactPowerQualifies
 example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
       courtFacts := s7ChildCourtFacts
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 31
       childIdentity := 21
       childIdentityInBestInterestsFinding := 21
       childAgeInYears := 10
@@ -494,6 +544,12 @@ example : ¬ DVASection7ChildAddressNonDisclosureCompliant
 example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
       courtFacts := s7ChildCourtFacts
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 31
       childIdentity := 21
       childIdentityInBestInterestsFinding := 21
       childAgeInYears := 10
@@ -513,6 +569,12 @@ example : ¬ DVASection7ChildContactPowerQualifies
 example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
       courtFacts := s7ChildCourtFacts
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 32
       childIdentity := 22
       childIdentityInBestInterestsFinding := 22
       childAgeInYears := 12
@@ -544,6 +606,12 @@ example : ¬ DVASection7ChildContactPowerQualifies
 example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
       courtFacts := s7ChildCourtFacts
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 34
       childIdentity := 24
       childIdentityInBestInterestsFinding := 24
       childAgeInYears := 12
@@ -559,6 +627,12 @@ example : ¬ DVASection7ChildContactPowerQualifies
 example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
       courtFacts := s7ChildCourtFacts
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 36
       childIdentity := 25
       childIdentityInBestInterestsFinding := 25
       childAgeInYears := 18
@@ -570,5 +644,81 @@ example : ¬ DVASection7ChildContactPowerQualifies
       contactConditionsSpecifiedByCourt := False } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
     DVASection1CourtQualifies,s7ChildCourtFacts]
+
+example : ¬ DVASection7ChildContactPowerQualifies
+    { courtIdentity := 1
+      courtFacts := s7ChildCourtFacts
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 41
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 30
+      childIdentity := 20
+      childIdentityInBestInterestsFinding := 20
+      childAgeInYears := 17
+      respondentIdentity := 30
+      respondentIdentityInContactDecision := 30
+      courtSatisfiedBestInterestsOfChild := True
+      decision := .refuseRespondentContact
+      contactConditionsReference := none
+      contactConditionsSpecifiedByCourt := False } := by
+  simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1ProtectionOrderQualifies,
+    s7ChildCourtFacts]
+
+example : ¬ DVASection7ChildContactPowerQualifies
+    { courtIdentity := 1
+      courtFacts := s7ChildCourtFacts
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := False }
+      protectionOrderRespondentIdentity := 31
+      childIdentity := 20
+      childIdentityInBestInterestsFinding := 20
+      childAgeInYears := 17
+      respondentIdentity := 30
+      respondentIdentityInContactDecision := 30
+      courtSatisfiedBestInterestsOfChild := True
+      decision := .refuseRespondentContact
+      contactConditionsReference := none
+      contactConditionsSpecifiedByCourt := False } := by
+  simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1ProtectionOrderQualifies,
+    s7ChildCourtFacts]
+
+example : ¬ DVASection7ChildContactPowerQualifies
+    { courtIdentity := 1
+      courtFacts := s7ChildCourtFacts
+      protectionOrderIdentity := 40
+      protectionOrderDefinitionFacts := {
+        orderIdentity := 40
+        issueSource := .section6Final
+        termUsedInSection6 := True }
+      protectionOrderRespondentIdentity := 30
+      childIdentity := 20
+      childIdentityInBestInterestsFinding := 20
+      childAgeInYears := 17
+      respondentIdentity := 30
+      respondentIdentityInContactDecision := 30
+      courtSatisfiedBestInterestsOfChild := True
+      decision := .refuseRespondentContact
+      contactConditionsReference := none
+      contactConditionsSpecifiedByCourt := False } := by
+  simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1ProtectionOrderQualifies,
+    s7ChildCourtFacts]
+
+theorem dva_s7_6_contact_power_binds_same_protection_order_and_respondent
+    (f : DVASection7ChildContactPowerFacts)
+    (h : DVASection7ChildContactPowerQualifies f) :
+    f.protectionOrderDefinitionFacts.orderIdentity = f.protectionOrderIdentity ∧
+      DVASection1ProtectionOrderQualifies f.protectionOrderDefinitionFacts ∧
+      ¬ f.protectionOrderDefinitionFacts.termUsedInSection6 ∧
+      f.respondentIdentity = f.protectionOrderRespondentIdentity := by
+  rcases h with ⟨_,_,_,_,_,_,_,hOrder,hDefinition,hContext,hRespondent⟩
+  exact ⟨hOrder,hDefinition,hContext,hRespondent⟩
 
 end DomesticViolenceAct
