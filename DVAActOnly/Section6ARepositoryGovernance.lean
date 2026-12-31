@@ -132,7 +132,7 @@ def DVASection6AAdministratorDutiesCompliant
   f.complianceWithSection6A3DirectivesEnsured ∧
   f.accountableToDirectorGeneral
 
-/-- Section 6A(3): the Director-General must issue the statutory directives
+/- Section 6A(3): the Director-General must issue the statutory directives
 in consultation with both the appointed administrator and the Information
 Regulator. Their identities are represented without importing the external
 statute that establishes the Information Regulator. -/
