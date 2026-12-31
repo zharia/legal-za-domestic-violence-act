@@ -138,6 +138,55 @@ theorem dva_s21_savings_excludes_other_matter
   intro h
   exact h.2.2 hOther
 
+private def s21ApplicationFixture : DVASection21SavingsFacts :=
+  { sourceMatterIdentity := 101
+    sourceMatterKind := .application
+    sourceActIsPreventionOfFamilyViolenceAct := True
+    matterMadeInstitutedOrGrantedUnderThatAct := True }
+
+private def s21ProceedingFixture : DVASection21SavingsFacts :=
+  { sourceMatterIdentity := 102
+    sourceMatterKind := .proceeding
+    sourceActIsPreventionOfFamilyViolenceAct := True
+    matterMadeInstitutedOrGrantedUnderThatAct := True }
+
+private def s21InterdictFixture : DVASection21SavingsFacts :=
+  { sourceMatterIdentity := 103
+    sourceMatterKind := .interdict
+    sourceActIsPreventionOfFamilyViolenceAct := True
+    matterMadeInstitutedOrGrantedUnderThatAct := True }
+
+example : DVASection21SavingsApplies s21ApplicationFixture := by
+  simp [DVASection21SavingsApplies,s21ApplicationFixture]
+
+example : DVASection21SavingsApplies s21ProceedingFixture := by
+  simp [DVASection21SavingsApplies,s21ProceedingFixture]
+
+example : DVASection21SavingsApplies s21InterdictFixture := by
+  simp [DVASection21SavingsApplies,s21InterdictFixture]
+
+example : DVASection21DeemedMatterKind .application = some .application := rfl
+
+example : DVASection21DeemedMatterKind .proceeding = some .proceeding := rfl
+
+example : DVASection21DeemedMatterKind .interdict = some .interdict := rfl
+
+example : ¬ DVASection21SavingsApplies
+    { s21ApplicationFixture with sourceMatterKind := .other } := by
+  simp [DVASection21SavingsApplies,s21ApplicationFixture]
+
+example : ¬ DVASection21SavingsApplies
+    { s21ApplicationFixture with
+      sourceActIsPreventionOfFamilyViolenceAct := False } := by
+  simp [DVASection21SavingsApplies,s21ApplicationFixture]
+
+example : ¬ DVASection21SavingsApplies
+    { s21ApplicationFixture with
+      matterMadeInstitutedOrGrantedUnderThatAct := False } := by
+  simp [DVASection21SavingsApplies,s21ApplicationFixture]
+
+example : DVASection21DeemedMatterIdentity s21ApplicationFixture = 101 := rfl
+
 /-! ## Section 22 — short title and commencement -/
 
 /-- The enacted short title in s 22. -/
