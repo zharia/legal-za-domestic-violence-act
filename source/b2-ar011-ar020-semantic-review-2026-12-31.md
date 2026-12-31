@@ -2,7 +2,7 @@
 
 **Date:** 31 December 2026  
 **Batch:** 2 of the 93-rule semantic review.  
-**Status:** IMPLEMENTED WITH CORRECTIONS — exact-head full CI pending for the final s 4A corrections.  
+**Status:** IMPLEMENTED WITH CORRECTIONS — exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed; full AR-011–020 nested-unit semantic acceptance remains open.  
 **Source:** current consolidated transcription, `source/domestic-violence-act-116-of-1998.md`, ss 3A, 4, 4A and 5.
 
 ## Review method
@@ -38,7 +38,7 @@ The models describe the current consolidated statutory text; they do not assert 
 
 ## Verification and acceptance
 
-The earlier s 3A identity batch passed exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564). The s 4A action-selection and service-event corrections passed full CI at the earlier integrated checkpoint [53034230538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034230538). The subsequent U-124–U-129 changes, including the final recipient regressions, unconditional Annexure confidentiality, commander identity and optional-evidence threshold, require one exact-head full CI run with all stages successful, including executable model inventory. Do not mark this batch accepted until that run passes.
+The earlier s 3A identity batch passed exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564). The s 4A action-selection and service-event corrections passed full CI at the earlier integrated checkpoint [53034230538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034230538). The subsequent U-124–U-129 changes, including the final recipient regressions, unconditional Annexure confidentiality, commander identity and optional-evidence threshold, are included in exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114), which passed all stages including executable model inventory. This verifies the correction increment, not the entire AR-011–020 nested-unit semantic review or 720-row reverse-traceability obligation.
 
 ## Remaining batches
 
