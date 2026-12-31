@@ -5711,3 +5711,8 @@ These bounded units are accepted; AR-050 remains open for the rest of section 7 
 
 
 **s 7(6) final regression head:** `6c162eb00bd837460711105ca7a94d60fb452240`, exact-head full CI [52687796761](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52687796761) passed. Added a positive no-conditions contact route and a negative non-DVA-court route; no discretionary conditions are forced when the court selects none.
+
+
+### Current-Act section 7(5)(a) per-detail necessity — accepted 31 December 2026
+
+- `DVA:s-7(5)(a)`: each included physical, home, study or work address or contact detail must be individually identified as necessitated by the nature of the protection-order terms. Default omission remains compliant. Active predicate: `DVASection7_5AddressOmissionCompliant` in `DVAActOnly/Section7AddressProtection.lean`. Source: `source/dva-section7-5a-per-detail-necessity-2026-12-30.md`. Exact-head full CI [52945849785](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52945849785) passed at `a68dd6b367b4055d8be3e39bfd453d5ac55b7391`. U-111 resolved; AR-050 remains open.
