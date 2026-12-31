@@ -15,7 +15,6 @@ Regulation contents and prescribed procedures remain opaque.
 
 structure DVASection9FinalOrderNotificationPrescribedLinkFacts where
   notificationFacts : DVASection9FinalOrderNotificationIdentityFacts
-  notificationEventIdentity : Nat
   prescribedMannerEvidence : DVASection1PrescribedUseEvidence
 
 def DVASection9FinalOrderNotificationPrescribedLinked
@@ -25,7 +24,7 @@ def DVASection9FinalOrderNotificationPrescribedLinked
       DVASection1PrescribedUseEvidenceQualifies
         f.prescribedMannerEvidence
         .section9FinalOrderNotificationManner
-        f.notificationEventIdentity
+        f.notificationFacts.baseFacts.notificationEventIdentity
         f.notificationFacts.protectionOrderIdentity)
 
 theorem dva_s9_4_a_notification_requires_prescribed_manner_evidence
@@ -94,7 +93,6 @@ theorem dva_s10_1_a_rejects_wrong_application_order
 
 structure DVASection10OutcomeNoticePrescribedLinkFacts where
   noticeFacts : DVASection10ClerkNoticeIdentityFacts
-  noticeEventIdentity : Nat
   prescribedNoticeEvidence : DVASection1PrescribedUseEvidence
 
 def DVASection10OutcomeNoticePrescribedLinked
@@ -104,7 +102,7 @@ def DVASection10OutcomeNoticePrescribedLinked
       DVASection1PrescribedUseEvidenceQualifies
         f.prescribedNoticeEvidence
         .section10VariationOutcomeNotice
-        f.noticeEventIdentity
+        f.noticeFacts.baseFacts.noticeIdentity
         f.noticeFacts.noticeProtectionOrderIdentity)
 
 theorem dva_s10_3_notice_requires_prescribed_notice_evidence
@@ -138,7 +136,6 @@ theorem dva_s10_3_rejects_wrong_outcome_notice_matter
 
 structure DVASection13OrdinaryServicePrescribedLinkFacts where
   serviceFacts : DVASection13AffectedRecipientFacts
-  serviceEventIdentity : Nat
   prescribedMannerEvidence : DVASection1PrescribedUseEvidence
 
 def DVASection13OrdinaryServicePrescribedLinked
@@ -148,7 +145,7 @@ def DVASection13OrdinaryServicePrescribedLinked
       DVASection1PrescribedUseEvidenceQualifies
         f.prescribedMannerEvidence
         .section13OrdinaryServiceManner
-        f.serviceEventIdentity
+        f.serviceFacts.serviceFacts.serviceEventIdentity
         f.serviceFacts.serviceFacts.documentIdentity)
 
 theorem dva_s13_1_a_service_requires_prescribed_manner_evidence
@@ -173,7 +170,6 @@ theorem dva_s13_1_a_rejects_wrong_ordinary_service_document
 
 structure DVASection13AlternativeServicePrescribedLinkFacts where
   executionFacts : DVASection13AlternativeServiceExecutionFacts
-  serviceAttemptEventIdentity : Nat
   prescribedMannerEvidence : DVASection1PrescribedUseEvidence
 
 def DVASection13AlternativeServicePrescribedLinked
@@ -183,7 +179,7 @@ def DVASection13AlternativeServicePrescribedLinked
       DVASection1PrescribedUseEvidenceQualifies
         f.prescribedMannerEvidence
         .section13AlternativeServiceManner
-        f.serviceAttemptEventIdentity
+        f.executionFacts.serviceAttemptEventIdentity
         f.executionFacts.documentIdentity)
 
 theorem dva_s13_1_c_alternative_service_requires_prescribed_manner_evidence
