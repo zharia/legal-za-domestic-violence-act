@@ -1,9 +1,10 @@
 # Section 1 “prescribed” — ss 2, 2A, 2B and 3 consumer joins
 
 **Date:** 31 December 2026  
-**Status:** Implementation complete; exact-head CI for the inventory integration is pending.  
-**Current statutory source:** `source/domestic-violence-act-116-of-1998.md`, ss 2, 2A, 2B and 3.  
-**Act-wide occurrence register:** `source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md`.
+**Status:** ACCEPTED — eight non-s 5B sites operationally joined.  
+**Code head:** `03ff4a33dac5378552c4d80f66e44beea1ac2047`.  
+**Exact-head full CI:** [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) — passed, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.  
+**Current statutory source:** `source/domestic-violence-act-116-of-1998.md`, ss 2, 2A, 2B and 3.
 
 ## Source-derived use-sites
 
@@ -20,15 +21,15 @@ The current DVA text yields eight distinct prescribed use-sites in these section
 | 7 | s 3(3)(b)(i) | Provide prescribed accessible-shelter/public-health list | `DVASection3PrescribedLinked` |
 | 8 | s 3(3)(b)(ii) | Hand notice containing information as prescribed | `DVASection3PrescribedLinked` |
 
-The finite inventory `DVASection1PrescribedCrossSectionUse` has an exact-length proof (8), a duplicate-freedom proof and a proof that every constructor is present. It is a completeness guard; the actual consumer joins are established by the operational wrappers below.
+These eight sites are included in the canonical `DVASection1PrescribedConsumerUse` inventory in `DVAActOnly/Definitions.lean`. That single master inventory contains 27 sites: the eight above plus the 19 s 5B sites. It has exact-length, duplicate-freedom and constructor-completeness proofs. Each `DVASection1PrescribedUseEvidence` record carries the canonical use-site tag, event identity, matter identity and section 1 prescribed evidence.
 
 ## Identity, trigger and source-boundary treatment
 
 - **s 2:** notice-information evidence is bound to `noticeIdentity`; explanation-manner evidence is bound to the distinct `explanationIdentity`. Both are required only where the corresponding notice/explanation is reasonably possible. The existing assistance predicate continues to enforce chosen official language, notice delivery, explanation content and actor/recipient identity.
-- **s 2A:** prescribed form and manner evidence are bound to the report identity in the procedure record, which is already joined to the functionary/reporting facts and reporter identity. The evidence requirement is conditional on the s 2A reporting trigger.
+- **s 2A:** prescribed form and manner evidence are bound to the report identity in the procedure record, which is joined to the functionary/reporting facts and reporter identity. The evidence requirement is conditional on the s 2A reporting trigger.
 - **s 2B:** prescribed form and manner evidence are bound to the same report identity. The wrapper also preserves equality between the failure-offence facts' report/reporter identities and the report-procedure facts. Evidence is required only where the report is made.
 - **s 3:** the prescribed list and prescribed-information notice are bound to distinct list and notice identities. The list duty applies only through the enacted disjunction (no protection order **or** no pending application). Notice evidence is additionally conditional on reasonable possibility of handing the notice.
-- All evidence records must match both the operational event identity and the matter identity, and the matter must satisfy the current DVA s 1 definition: it is provided for by a regulation made under s 19.
+- Every evidence record must match the canonical use-site, operational event identity and matter identity; the matter must satisfy the current DVA s 1 definition (provided for by a regulation made under s 19).
 - Prescribed forms, notice contents, list contents, regulations and external procedures remain opaque. The implementation does not invent their contents.
 
 ## Explicit source correction: s 3(3)(b)(iii)
@@ -45,6 +46,4 @@ Paragraph (iii) requires explanation of the notice, including DVA remedies and t
 
 ## Remaining Act-wide work
 
-This batch adds eight operationally joined sites outside s 5B. It does not claim that the 65 literal occurrences outside the s 1 definition sentence represent 65 independent use-sites. The next source-first batches must classify and link the uses in ss 4 and 4A, then ss 5 and 5A, s 6, ss 8–10, s 13 and s 19, while reconciling every remaining section 1 definition consumer. The s 5B sub-audit remains closed at 19/19.
-
-**Verification:** full Lean build passed on the code increment before the final inventory integration; exact-head full CI for the final inventory integration is being checked. This note will be updated with the final run and code head before acceptance.
+This batch adds eight operationally joined sites outside s 5B. Together with the s 5B sub-audit, 27/27 currently inventoried sites are operationally joined. The remaining source-first batches must classify and link the uses in ss 4 and 4A, then ss 5 and 5A, s 6, ss 8–10, s 13 and s 19, while reconciling every remaining section 1 definition consumer. The 65 literal occurrences outside the s 1 definition sentence are not presumed to be 65 independent use-sites.
