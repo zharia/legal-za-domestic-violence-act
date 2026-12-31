@@ -1492,17 +1492,18 @@ The historical `applicationDate` correction and its prior CI result are retained
 
 **s 5B source-use inventory:** 20 distinct current form/manner use-sites are enumerated in `DVAActOnly/Section5BPrescribedDefinitionLink.lean`, with exact-length, duplicate-free and constructor-completeness proofs. The inventory was corrected to distinguish the provider-application affidavit form under s 5B(3)(b) from the separate affidavit form for additional evidence requested under s 5B(4).
 
-**Accepted operational joins — 7 of 20:**
+**Accepted operational joins — 9 of 20:**
 1. s 5B(2) prescribed direction-service manner, bound to the actual direction identity; court-authorised alternative service remains a separate route.
 2. s 5B(3)(b) prescribed provider-application manner and application affidavit form, bound to a distinct application identity.
 3. s 5B(4) conditional additional-evidence request manner and separate affidavit form.
-4. s 5B(4) provider outcome-notice form and manner, bound to the same application transaction.
+4. s 5B(4) provider outcome-notice form and manner, bound to the same application transaction;
+5. s 5B(6)(a) removal-order form and manner, bound to the same removal-order identity.
 
 The current operational wrappers are `DVASection5BDirectionServicePrescribedLinked`, `DVASection5BProviderApplicationPrescribedLinked` and `DVASection5BProviderApplicationDecisionPrescribedLinked`. The application record's identity is distinct from the direction identity. The additional-evidence requirements are conditional on the court requesting such evidence.
 
 **Verification:** exact-head full CI [53014917685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53014917685) passed at code head `1af8dc76a2ae805ed3b08b7989dd559659f374aa`, including the full Lean build and executable model inventory. Source notes: `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md` and `source/dva-section1-prescribed-s5b-application-decision-join-2026-12-31.md`.
 
-**Remaining:** 13 s 5B use-sites require operational joins or reasoned dispositions: the direction form; information-furnishing manner and affidavit; removal-order form/manner; provider-challenge manner and affidavit; challenge additional-evidence manner and affidavit; challenge outcome-notice form/manner; and provider-register change-notification/list-availability manners. The current Act also contains 65 literal “prescribed” occurrences outside the s 1 definition sentence across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10, 13 and 19. These must be grouped into distinct use-sites and linked to actual DVA operational records or expressly dispositioned as opaque/non-operative. See `source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md`.
+**Remaining:** 11 s 5B use-sites require operational joins or reasoned dispositions: the direction form; information-furnishing manner and affidavit; removal-order form/manner; provider-challenge manner and affidavit; challenge additional-evidence manner and affidavit; challenge outcome-notice form/manner; and provider-register change-notification/list-availability manners. The current Act also contains 65 literal “prescribed” occurrences outside the s 1 definition sentence across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10, 13 and 19. These must be grouped into distinct use-sites and linked to actual DVA operational records or expressly dispositioned as opaque/non-operative. See `source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md`.
 
 **Disposition:** bounded progress accepted; U-107 remains open. This does not close A5, U-001 or U-002. Actual regulations, forms and external service procedures are not project tasks.
 
