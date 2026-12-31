@@ -248,3 +248,11 @@ The s 5C(2) pending-application predicate previously required a qualifying secon
 The s 5B(10)(a) cost-liability predicate now consumes a qualifying s 5B(1) direction gateway, binds the same complainant, directed provider, direction and communication identities, and requires that costs were actually incurred. Positive and negative regressions cover wrong complainant/provider/direction/communication and no-cost cases. The active core exposes the identity continuity. The source interpretation was corrected: s 5B(10)(a) has no express court-otherwise exception; the discretionary payment order is in s 5B(10)(c).
 
 U-139 remains open pending exact-head full CI and a category-specific review of s 5B(7) notification and s 5B(6)(a) removal costs, which may involve a provider distinct from the s 5B(1) directed provider. Do not close AR-037 until that provider/event continuity is resolved.
+
+## 31 December 2026 — exact-head failure analysis and U-139 proof repair
+
+The stated head `9dca7e6d5058fe39367fab923b78af10d0e12362` was not accepted: exact-head run [53044215978](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53044215978) completed with failure at **Execute model inventory**. The full Lean formalisation build had passed; the executable inventory exposed six proof failures in `DVAActOnly/Section5BProviderRegisterAndCosts.lean` (the positive cost-liability fixture and five negative variants). The underlying cause was that the fixture's direction-gateway qualification was no longer simplified through the updated shared fixture projection.
+
+Commit `ccbdb9e2362049c279fc5c2ad9cd603753dcd702` adds an explicit simp theorem connecting the cost-liability fixture to the shared, independently proved s 5B(1) direction gateway. This is a proof/fixture repair; it does not weaken the cost-liability predicate or alter statutory semantics. Exact-head CI [53044538631](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53044538631) was queued at the time of this update and must pass every gate, including executable model inventory, before U-139/U-140 can be marked verified.
+
+U-139 remains semantically open: the category-specific event/provider identity question for s 5B(7) notification costs and s 5B(6)(a) removal costs is not resolved by the fixture repair. Batch 4 remains open.
