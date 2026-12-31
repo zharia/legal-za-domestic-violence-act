@@ -189,3 +189,8 @@ Acceptance does not assert commencement, operational appointment or repository d
 ## U-142 — s 7(6) post-acceptance correction
 
 The earlier Batch 5 matrix remains valid as a source-to-module map, but AR-050 is reopened for a newly found identity gap: the child-contact power was not bound to the respondent and identity of the same protection order. The DVA-only model now uses a typed section 1 protection-order definition, links order and respondent identities, and rejects mismatched order/respondent and invalid s 6-only context. Exact-head CI is pending; no renewed Batch 5 acceptance is claimed until it passes.
+
+
+## U-142 active-core composition correction
+
+The first U-142 module-level repair compiled, but exact-head full CI exposed a stale aggregate theorem in `DomesticViolenceActCore.lean`. The core theorem now exposes the typed order-definition identity, section 1 qualification and general s 7 context, plus the same respondent identity. Code commit `0c8fab25f2a73052eeecb82feaf00c6e41fbf165`; exact-head full CI pending.

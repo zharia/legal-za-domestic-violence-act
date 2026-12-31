@@ -2558,3 +2558,8 @@ The first exact-head CI for U-142 failed in the executable model inventory after
 **Correction:** Removed the opaque `targetIsPersonInDomesticRelationship` and `subjectIsPersonInDomesticRelationship` propositions. Both categories now require target/subject identity to equal the complainant identity. Updated the positive cases and added explicit negative mismatch and positive same-person regressions for both s 9(1)(a) and (b). The separate "other person" and related-person routes remain intact; the "whether or not by means of such weapon" rule remains unchanged.
 
 **Verification:** code commit `b69ddcca64507598df7409255f1b02159cb3a0e4`; exact-head full CI pending. U-143 and AR-059 remain open until the DVA-only boundary, Lean build and executable model inventory pass.
+
+
+## U-142 core-composition correction — 1 January 2027
+
+The module-level s 7(6) implementation and its local regressions compile, but the first full-core integration run exposed a stale projection in `DomesticViolenceActCore.lean`. Updated the core theorem to expose the new protection-order identity, section 1 qualification/use-context and same-respondent constraints rather than projecting only the pre-U-142 fields. Code commit `0c8fab25f2a73052eeecb82feaf00c6e41fbf165`; exact-head full CI pending.

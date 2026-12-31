@@ -463,3 +463,7 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Added positive same-person and negative mismatched-person regressions for both branches.
 - [ ] Exact-head full CI for code commit `b69ddcca64507598df7409255f1b02159cb3a0e4`.
 - [ ] Close U-143 and AR-059 only after executable model inventory passes.
+
+
+- [x] Updated the active-core s 7(6) theorem to compose the new same-order/respondent link rather than discard it.
+- [ ] Exact-head full CI for `0c8fab25f2a73052eeecb82feaf00c6e41fbf165`.

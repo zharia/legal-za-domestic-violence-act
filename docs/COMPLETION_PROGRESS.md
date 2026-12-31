@@ -350,3 +350,8 @@ Corrected the Batch 6 nested-source denominator from 49 to 50 rows after includi
 ## U-143 identified and corrected in code — verification pending
 
 The s 9(1)(a)/(b) "person in the domestic relationship" categories previously used opaque boolean facts and did not bind the person to the complainant identity in the section 1 relationship. Replaced both booleans with explicit identity equality; updated positive cases and added positive/negative target and subject regressions. Code commit `b69ddcca64507598df7409255f1b02159cb3a0e4`; exact-head full CI pending. AR-059 remains open until verification passes.
+
+
+## U-142 — core theorem composition corrected
+
+The local s 7(6) module and regressions built; exact-head full CI then found the existing core theorem still projected the old seven-field result. Updated `DomesticViolenceActCore.lean` to include the typed order identity, section 1 qualification/context and respondent identity. Code commit `0c8fab25f2a73052eeecb82feaf00c6e41fbf165`; replacement exact-head full CI pending.
