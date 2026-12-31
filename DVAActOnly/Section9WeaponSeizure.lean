@@ -25,7 +25,6 @@ structure DVASection9ThreatTargetFacts where
   complainantIdentity : Nat
   targetIdentity : Nat
   kind : DVASection9ThreatTargetKind
-  targetIsPersonInDomesticRelationship : Prop
   relatedPersonEvidence : Option DVASection1RelatedPersonEvidence
 
 def DVASection9ThreatTargetQualifies
@@ -34,7 +33,7 @@ def DVASection9ThreatTargetQualifies
   | .respondentSelf =>
       f.targetIdentity = f.respondentIdentity
   | .personInDomesticRelationship =>
-      f.targetIsPersonInDomesticRelationship
+      f.targetIdentity = f.complainantIdentity
   | .relatedPerson =>
       ∃ relatedFacts,
         f.relatedPersonEvidence = some relatedFacts ∧
@@ -54,7 +53,6 @@ structure DVASection9BestInterestsSubjectFacts where
   complainantIdentity : Nat
   subjectIdentity : Nat
   kind : DVASection9BestInterestsSubjectKind
-  subjectIsPersonInDomesticRelationship : Prop
   relatedPersonEvidence : Option DVASection1RelatedPersonEvidence
 
 def DVASection9BestInterestsSubjectQualifies
@@ -63,7 +61,7 @@ def DVASection9BestInterestsSubjectQualifies
   | .respondent =>
       f.subjectIdentity = f.respondentIdentity
   | .personInDomesticRelationship =>
-      f.subjectIsPersonInDomesticRelationship
+      f.subjectIdentity = f.complainantIdentity
   | .relatedPerson =>
       ∃ relatedFacts,
         f.relatedPersonEvidence = some relatedFacts ∧
@@ -441,7 +439,6 @@ private def s9ThreatTarget : DVASection9ThreatTargetFacts :=
     complainantIdentity := 2
     targetIdentity := 4
     kind := .relatedPerson
-    targetIsPersonInDomesticRelationship := False
     relatedPersonEvidence := some
       { complainantIdentity := 2
         relatedPersonIdentity := 4
@@ -529,7 +526,6 @@ example : DVASection9WeaponSeizureOrderCompliant
               complainantIdentity := 2
               targetIdentity := 3
               kind := .respondentSelf
-              targetIsPersonInDomesticRelationship := False
               relatedPersonEvidence := none }
           respondentThreatenedOrExpressedIntentionToKillOrInjure := True
           threatMadeByMeansOfThisWeapon := False } } := by
@@ -550,7 +546,6 @@ example : DVASection9WeaponSeizureOrderCompliant
               complainantIdentity := 2
               subjectIdentity := 3
               kind := .respondent
-              subjectIsPersonInDomesticRelationship := False
               relatedPersonEvidence := none }
           possessionNotInBestInterestsOfSubject := True
           ground := .useOrDependenceOnIntoxicatingLiquorOrDrugs
@@ -571,9 +566,8 @@ example : DVASection9WeaponSeizureOrderCompliant
           targetFacts :=
             { respondentIdentity := 3
               complainantIdentity := 2
-              targetIdentity := 8
+              targetIdentity := 2
               kind := .personInDomesticRelationship
-              targetIsPersonInDomesticRelationship := True
               relatedPersonEvidence := none }
           respondentThreatenedOrExpressedIntentionToKillOrInjure := True
           threatMadeByMeansOfThisWeapon := False } } := by
@@ -596,7 +590,6 @@ example : DVASection9WeaponSeizureOrderCompliant
               complainantIdentity := 2
               targetIdentity := 9
               kind := .otherPerson
-              targetIsPersonInDomesticRelationship := False
               relatedPersonEvidence := none }
           respondentThreatenedOrExpressedIntentionToKillOrInjure := True
           threatMadeByMeansOfThisWeapon := False } } := by
@@ -619,7 +612,6 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
               complainantIdentity := 2
               targetIdentity := 8
               kind := .personInDomesticRelationship
-              targetIsPersonInDomesticRelationship := False
               relatedPersonEvidence := none }
           respondentThreatenedOrExpressedIntentionToKillOrInjure := True
           threatMadeByMeansOfThisWeapon := False } } := by
@@ -640,9 +632,8 @@ example : DVASection9WeaponSeizureOrderCompliant
           subjectFacts :=
             { respondentIdentity := 3
               complainantIdentity := 2
-              subjectIdentity := 8
+              subjectIdentity := 2
               kind := .personInDomesticRelationship
-              subjectIsPersonInDomesticRelationship := True
               relatedPersonEvidence := none }
           possessionNotInBestInterestsOfSubject := True
           ground := .inclinationToViolence
@@ -666,7 +657,6 @@ example : DVASection9WeaponSeizureOrderCompliant
               complainantIdentity := 2
               subjectIdentity := 8
               kind := .relatedPerson
-              subjectIsPersonInDomesticRelationship := False
               relatedPersonEvidence := some
                 { complainantIdentity := 2
                   relatedPersonIdentity := 8
@@ -695,7 +685,6 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
               complainantIdentity := 2
               subjectIdentity := 8
               kind := .relatedPerson
-              subjectIsPersonInDomesticRelationship := False
               relatedPersonEvidence := some
                 { complainantIdentity := 2
                   relatedPersonIdentity := 8
@@ -1383,5 +1372,37 @@ example : DVASection9StationCommanderDecisionCompliant
     DVASection1ClerkOfCourtQualifies,
     s9StationCommanderDecision,s9FinalOrderNotification,
     s9FinalOrderNotificationBase,s9ClerkFacts]
+
+example : ¬ DVASection9ThreatTargetQualifies
+    { respondentIdentity := 3
+      complainantIdentity := 2
+      targetIdentity := 8
+      kind := .personInDomesticRelationship
+      relatedPersonEvidence := none } := by
+  simp [DVASection9ThreatTargetQualifies]
+
+example : ¬ DVASection9BestInterestsSubjectQualifies
+    { respondentIdentity := 3
+      complainantIdentity := 2
+      subjectIdentity := 8
+      kind := .personInDomesticRelationship
+      relatedPersonEvidence := none } := by
+  simp [DVASection9BestInterestsSubjectQualifies]
+
+example : DVASection9ThreatTargetQualifies
+    { respondentIdentity := 3
+      complainantIdentity := 2
+      targetIdentity := 2
+      kind := .personInDomesticRelationship
+      relatedPersonEvidence := none } := by
+  simp [DVASection9ThreatTargetQualifies]
+
+example : DVASection9BestInterestsSubjectQualifies
+    { respondentIdentity := 3
+      complainantIdentity := 2
+      subjectIdentity := 2
+      kind := .personInDomesticRelationship
+      relatedPersonEvidence := none } := by
+  simp [DVASection9BestInterestsSubjectQualifies]
 
 end DomesticViolenceAct
