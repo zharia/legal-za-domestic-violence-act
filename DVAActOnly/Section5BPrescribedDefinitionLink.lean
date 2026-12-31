@@ -31,7 +31,7 @@ inductive DVASection5BPrescribedUse
   | challengeAdditionalEvidenceAffidavitForm
   | challengeOutcomeNoticeForm
   | challengeOutcomeNoticeManner
-  | providerListCompilationManner
+  | providerListChangeNotificationManner
   | providerListProvisionManner
   deriving DecidableEq, Repr
 
@@ -53,7 +53,7 @@ def dvaSection5BPrescribedUses : List DVASection5BPrescribedUse :=
   , .challengeAdditionalEvidenceAffidavitForm
   , .challengeOutcomeNoticeForm
   , .challengeOutcomeNoticeManner
-  , .providerListCompilationManner
+  , .providerListChangeNotificationManner
   , .providerListProvisionManner
   ]
 
