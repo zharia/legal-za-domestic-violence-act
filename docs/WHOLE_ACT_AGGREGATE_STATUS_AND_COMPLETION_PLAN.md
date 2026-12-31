@@ -513,3 +513,8 @@ The paragraph (a) order now requires both numbered components joined by the enac
 ## 31 December 2026 — section 16 current amended cross-reference model accepted
 
 The active section 16 formalisation now contains only the current amended cross-references to the Magistrates' Courts Act 1944 and Superior Courts Act 2013. It binds their application to proceedings under the DVA and to the same proceeding identity. Both external Acts remain opaque; no external procedural or jurisdictional semantics are imported. Exact-head full CI [52955870508](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52955870508) passed at code head `c655531afc079fcb2caa280b2e8e8e914d06163f`, including full Lean build and executable model inventory. This accepts the bounded current-law model, not the final source/reverse-traceability audit for section 16 or whole-Act completion.
+
+
+## 31 December 2026 — section 7(1)(f)/(h) target identity correction in verification
+
+The semantic-vacuity pass found unused target identities in the paragraph (f) and (h) facts. The active predicates now bind the place and other act to the respective target identity in the protection order; core projections and mismatch regressions were added. Source: `source/dva-section7-1-f-h-order-target-identity-2026-12-31.md`. Code head `2448182d75ef2110d23f70f90389ee359e92c55f`; exact-head full CI pending. This is a bounded correction, not closure of AR-050 or the whole-Act audit.
