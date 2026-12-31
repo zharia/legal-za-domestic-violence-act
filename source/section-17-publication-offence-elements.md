@@ -3,7 +3,7 @@
 **Review date:** 20 December 2026  
 **Checklist:** B9  
 **DVA provisions:** ss 11(2)(a)–(b), 17(1)(b)–(c)  
-**Primary-source lineage:** Act 14 of 2021 s 22 (substitution of DVA s 17), effective 14 April 2023 under Proclamation R.117/2023.  
+**Primary-source lineage:** Act 14 of 2021 s 22 (substitution of DVA s 17), effective interval unresolved under the permitted source boundary; Act 14/2021 s 28(1) requires a proclamation, which is excluded.  
 **Current paragraph (d) overlay:** Act 15 of 2023 s 19, effective 3 April 2024; this does not amend paragraphs (b) or (c).
 
 ## Incorporated statutory elements
