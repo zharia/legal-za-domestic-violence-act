@@ -266,9 +266,10 @@ private def s5aWarningOffenceFixture : DVASection5AWitnessOffenceFacts :=
 example : DVASection5AWitnessOffence s5aSubpoenaOffenceFixture := by
   simp [DVASection5AWitnessOffence,
     DVASection5ASubpoenaOffenceIdentityLinked,
-    DVASection5ASubpoenaPermitted,DVASection1CourtQualifies,
-    DVASection5AWitnessFailureRoutes,
-    s5aSubpoenaOffenceFixture,s5aSubpoenaFixture,s5aCourtFixture]
+    DVASection5AWarningOffenceIdentityLinked,
+    DVASection5ASubpoenaPermitted,DVASection5AWitnessWarningPermitted,
+    DVASection1CourtQualifies,DVASection5AWitnessFailureRoutes,
+    s5aSubpoenaOffenceFixture,s5aSubpoenaFixture,s5aWarningFixture,s5aCourtFixture]
 
 example : DVASection5AWitnessOffence s5aWarningOffenceFixture := by
   simp [DVASection5AWitnessOffence,
