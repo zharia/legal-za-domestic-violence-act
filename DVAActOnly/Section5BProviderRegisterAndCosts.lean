@@ -254,14 +254,14 @@ theorem dva_s5b10_c_payment_order_requires_concluded_inquiry
     (f : DVASection5BCostPaymentOrderFacts)
     (h : DVASection5BCostPaymentOrderQualifies f) :
     f.inquiryFacts.courtHoldsInquiry ∧ f.inquiryConcluded :=
-  ⟨h.1,h.2.2.1⟩
+  ⟨h.2.1,h.2.2.2.1⟩
 
 theorem dva_s5b10_c_state_payment_is_subject_to_section15_and_resources
     (f : DVASection5BCostPaymentOrderFacts)
     (h : DVASection5BCostPaymentOrderQualifies f)
     (hState : f.stateDirectedToPayCosts) :
     f.subjectToSection15 ∧ f.withinAvailableResources := by
-  exact h.2.2.2.2.2 hState
+  exact h.2.2.2.2.2.2 hState
 
 private def s5bRegisterProviderFixture :
     DVASection1ElectronicCommunicationsServiceProviderFacts :=
@@ -676,6 +676,23 @@ theorem dva_s5b10_d_refund_direction_requires_prior_state_payment_order
     (h : DVASection5BStateCostRefundDecisionCompliant f) :
     f.stateWasOrderedToPayCosts := h.1
 
+
+theorem dva_s5b10_d_refund_binds_same_qualifying_payment_order_and_court
+    (f : DVASection5BStateCostRefundFacts)
+    (h : DVASection5BStateCostRefundDecisionCompliant f) :
+    f.paymentOrderFacts.paymentOrderIdentity = f.paymentOrderIdentity ∧
+      f.refundPaymentOrderIdentity = f.paymentOrderIdentity ∧
+      DVASection1CourtQualifies f.paymentOrderFacts.inquiryFacts.courtFacts ∧
+      f.paymentOrderFacts.inquiryFacts.inquiryCourtIdentity =
+        f.statePaymentOrderCourtIdentity := by
+  rcases h with ⟨_,hOrder,hOrderIdentity,_,_,hRefundIdentity,hCourt,_⟩
+  have hCourtQualified :=
+    dva_s5b10_b_inquiry_requires_current_DVA_court
+      f.paymentOrderFacts.inquiryFacts
+      hOrder.2.2.1
+      hOrder.2.1
+  exact ⟨hOrderIdentity,hRefundIdentity,hCourtQualified.1,hCourt⟩
+
 theorem dva_s5b10_d_refund_direction_binds_paid_costs_same_court_and_party
     (f : DVASection5BStateCostRefundFacts)
     (h : DVASection5BStateCostRefundDecisionCompliant f)
@@ -684,7 +701,7 @@ theorem dva_s5b10_d_refund_direction_binds_paid_costs_same_court_and_party
       f.refundDirectionCourtIdentity = f.statePaymentOrderCourtIdentity ∧
       f.refundingPartyIdentity.isSome :=
   by
-    rcases h with ⟨_,_,_,_,_,_,hRefundable⟩
+    rcases h with ⟨_,_,_,_,_,_,_,hRefundable⟩
     exact hRefundable hRefund
 
 example : DVASection5BStateCostRefundDecisionCompliant
