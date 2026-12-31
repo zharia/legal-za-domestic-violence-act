@@ -2341,3 +2341,28 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Verification:** exact-head full CI for this correction is pending.
 
 **Disposition:** implementation complete; verification and AR-022 semantic/source review remain open.
+
+
+## U-131 — Section 4A(11) delegate report was not identity-bound to the named station commander — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** s 4A(11).
+
+**Defect:** the active expiry-report predicate represented delegation only as an unindexed Boolean. It did not identify the delegate, the delegating commander or the particular delegation. A report could therefore be attributed to a delegate authorised by someone other than the station commander identified in the s 4A(7) direction.
+
+**Correction:** the delegate branch now binds the submitter identity to the delegate identity, the delegating identity to the direction's station commander, and requires a positive delegation identity. The station-commander direct-submission branch remains separate. No unsupported written-form or qualification requirement is added.
+
+**Verification:** exact-head full CI pending.
+
+**Disposition:** implementation complete; verify the projection proof and full executable model inventory.
+
+## U-132 — Section 4A(10) actual execution lacked a positive execution-event identity — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** s 4A(10).
+
+**Defect:** the execution facts carried an `executionEventIdentity` field but did not use it. An actual execution could therefore be recorded with the default zero identity, leaving the execution event unanchored.
+
+**Correction:** where execution occurs, the predicate now requires a positive execution-event identity as well as prescribed manner. Where no execution occurs, neither condition is imposed. The existing restriction to joint-residence visit or conditional private-entry directions remains.
+
+**Verification:** exact-head full CI pending.
+
+**Disposition:** implementation complete; verify the theorem projections and full executable model inventory.
