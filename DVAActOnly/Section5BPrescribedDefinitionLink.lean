@@ -57,7 +57,7 @@ def dvaSection5BPrescribedUses : List DVASection5BPrescribedUse :=
   , .providerListProvisionManner
   ]
 
-theorem dva_s5b_prescribed_use_inventory_has_seventeen_entries :
+theorem dva_s5b_prescribed_use_inventory_has_nineteen_entries :
     dvaSection5BPrescribedUses.length = 19 := by decide
 
 /-- Evidence that one specific section 5B event's form or manner is
@@ -142,7 +142,8 @@ example : ¬ DVASection5BPrescribedDefinitionLinkQualifies
   have hDirection := h .directionForm (by simp [s5bPrescribedWrongEventFixture,
     s5bPrescribedFixture])
   have hEvent := hDirection.2.1
-  simp [s5bPrescribedWrongEventEvidenceFor,s5bPrescribedEvidenceFor] at hEvent
+  simp [s5bPrescribedWrongEventFixture,s5bPrescribedFixture,
+    s5bPrescribedWrongEventEvidenceFor,s5bPrescribedEvidenceFor] at hEvent
 
 private def s5bPrescribedUnprovidedEvidenceFor
     (use : DVASection5BPrescribedUse) :
@@ -163,8 +164,9 @@ example : ¬ DVASection5BPrescribedDefinitionLinkQualifies
   have hDirection := h .directionForm (by simp [s5bPrescribedUnprovidedFixture,
     s5bPrescribedFixture])
   have hPrescribed := hDirection.2.2.2.2
-  simp [s5bPrescribedUnprovidedEvidenceFor,
-    s5bPrescribedEvidenceFor,DVASection1PrescribedQualifies] at hPrescribed
+  simp [s5bPrescribedUnprovidedFixture,s5bPrescribedFixture,
+    s5bPrescribedUnprovidedEvidenceFor,s5bPrescribedEvidenceFor,
+    DVASection1PrescribedQualifies] at hPrescribed
 
 private def s5bPrescribedWrongMatterEvidenceFor
     (use : DVASection5BPrescribedUse) :
@@ -182,7 +184,7 @@ example : ¬ DVASection5BPrescribedDefinitionLinkQualifies
   have hDirection := h .directionForm (by simp [s5bPrescribedWrongMatterFixture,
     s5bPrescribedFixture])
   have hMatter := hDirection.2.2.1
-  simp [s5bPrescribedWrongMatterEvidenceFor,
-    s5bPrescribedEvidenceFor] at hMatter
+  simp [s5bPrescribedWrongMatterFixture,s5bPrescribedFixture,
+    s5bPrescribedWrongMatterEvidenceFor,s5bPrescribedEvidenceFor] at hMatter
 
 end DomesticViolenceAct
