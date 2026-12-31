@@ -368,7 +368,7 @@ The current s 1 definition is implemented in `DVAActOnly/Definitions.lean`; the 
 **Operational-join status — ACCEPTED (31 December 2026):** the former abstract-only limitation is closed for s 5B. All 19 prescribed-use sites have operational compositions in the active DVA-only core. The finite inventory remains the constructor-completeness guard; it is no longer the sole evidence of consumer linkage. The wider Act-wide A5 audit and full source-unit/reverse traceability remain open.
 
 
-**Additional current-source inventory:** `source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md` records 67 literal occurrences on 64 lines in the current transcription (65 outside the section 1 definition sentence). The s 5B sub-inventory is closed at 19/19 operational joins. The remaining occurrences in ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19 require grouping into distinct use-sites and operational linkage or explicit disposition.
+**Additional current-source inventory:** `source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md` records 67 literal occurrences on 64 lines in the current transcription (65 outside the section 1 definition sentence). The master inventory now closes 27 distinct sites across ss 2, 2A, 2B, 3 and 5B. Remaining prescribed-use groups are ss 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19; each occurrence must be grouped into a distinct use-site and linked or expressly dispositioned.
 
 
 ## 31 December 2026 — s 5B prescribed application/decision traceability
