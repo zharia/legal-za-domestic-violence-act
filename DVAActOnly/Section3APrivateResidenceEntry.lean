@@ -17,31 +17,39 @@ input. The information-holder and residence identities are bound throughout.
 structure DVASection3AEntryGatewayFacts where
   memberFacts : DVASection1MemberOfSAPSFact
   reportReceivedByMember : Prop
+  /-- Identity of the domestic-violence incident reported to this member. -/
+  incidentIdentity : Nat
+  reportIncidentIdentity : Nat
+  allegedOffenceIncidentIdentity : Nat
   allegedOffenceContainsPhysicalViolenceElement : Prop
   domesticViolenceIncident : DVASection1DomesticViolenceFacts
   personWhoMayFurnishInformationIdentity : Nat
   residenceEvidence : DVASection1ResidenceFacts
   privateResidenceOnEvidence : Prop
-  personIsAtResidence : Prop
+  /-- Identity of the member whose reasonable suspicion supports entry. -/
+  suspicionOfficerIdentity : Nat
   reasonableSuspicionByMemberThatInformationHolderIsInPrivateResidence : Prop
 
 def DVASection3AEntryGatewayAvailable
     (f : DVASection3AEntryGatewayFacts) : Prop :=
   DVASection1MemberOfSAPSQualifies f.memberFacts ∧
   f.reportReceivedByMember ∧
+  f.reportIncidentIdentity = f.incidentIdentity ∧
+  f.allegedOffenceIncidentIdentity = f.incidentIdentity ∧
   f.allegedOffenceContainsPhysicalViolenceElement ∧
+  f.suspicionOfficerIdentity = f.memberFacts.personIdentity ∧
   DVASection1DomesticViolenceQualifies f.domesticViolenceIncident ∧
   DVASection1DomesticViolenceEvidenceComplainantIdentity
     f.domesticViolenceIncident.evidence =
       f.domesticViolenceIncident.complainantIdentity ∧
   DVASection1ResidenceQualifies f.residenceEvidence ∧
   f.privateResidenceOnEvidence ∧
-  f.personIsAtResidence ∧
   f.reasonableSuspicionByMemberThatInformationHolderIsInPrivateResidence
 
 structure DVASection3AEntryExecutionFacts where
   gatewayFacts : DVASection3AEntryGatewayFacts
-  personAtResidenceIdentity : Nat
+  /-- Identity of the information-holder whom the member intends to interrogate. -/
+  informationHolderIdentity : Nat
   entryOccurred : Prop
   entryWithoutWarrant : Prop
   entryPurposeIsInterrogationOfInformationHolder : Prop
@@ -57,7 +65,7 @@ def DVASection3AEntryExecutionCompliant
     (f : DVASection3AEntryExecutionFacts) : Prop :=
   f.entryOccurred →
     (DVASection3AEntryGatewayAvailable f.gatewayFacts ∧
-      f.personAtResidenceIdentity =
+      f.informationHolderIdentity =
         f.gatewayFacts.personWhoMayFurnishInformationIdentity ∧
       f.gatewayFacts.personIsAtResidence ∧
       f.entryWithoutWarrant ∧
@@ -79,9 +87,19 @@ theorem dva_s3a_entry_requires_member_report_physical_violence_domestic_violence
     DVASection1DomesticViolenceQualifies f.domesticViolenceIncident ∧
     DVASection1ResidenceQualifies f.residenceEvidence ∧
     f.privateResidenceOnEvidence ∧
-    f.reasonableSuspicionByMemberThatInformationHolderIsInPrivateResidence :=
-  ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.2.1,
-    h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2⟩
+    f.reasonableSuspicionByMemberThatInformationHolderIsInPrivateResidence := by
+  exact ⟨h.1,h.2.1,h.2.2.2.2.1,h.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2⟩
+
+theorem dva_s3a_binds_report_offence_and_suspicion_to_same_incident_and_member
+    (f : DVASection3AEntryGatewayFacts)
+    (h : DVASection3AEntryGatewayAvailable f) :
+    f.reportIncidentIdentity = f.incidentIdentity ∧
+    f.allegedOffenceIncidentIdentity = f.incidentIdentity ∧
+    f.suspicionOfficerIdentity = f.memberFacts.personIdentity := by
+  rcases h with ⟨_,_,hReport,hOffence,_,hOfficer,_,_,_,_,_⟩
+  exact ⟨hReport,hOffence,hOfficer⟩
 
 theorem dva_s3a_force_requires_non_admission_resistance_and_necessity
     (f : DVASection3AEntryExecutionFacts)
@@ -121,12 +139,11 @@ private def s3aGateway : DVASection3AEntryGatewayFacts :=
       usedAsPlaceOfResidenceByNaturalPerson := True
       otherPersonsAlsoOccupy := True }
     privateResidenceOnEvidence := True
-    personIsAtResidence := True
     reasonableSuspicionByMemberThatInformationHolderIsInPrivateResidence := True }
 
 private def s3aEntry : DVASection3AEntryExecutionFacts :=
   { gatewayFacts := s3aGateway
-    personAtResidenceIdentity := 51
+    informationHolderIdentity := 51
     entryOccurred := True
     entryWithoutWarrant := True
     entryPurposeIsInterrogationOfInformationHolder := True
@@ -188,7 +205,7 @@ example : ¬ DVASection3AEntryGatewayAvailable
 
 example : ¬ DVASection3AEntryExecutionCompliant
     { s3aEntry with
-      personAtResidenceIdentity := 99 } := by
+      informationHolderIdentity := 99 } := by
   simp [DVASection3AEntryExecutionCompliant,
     DVASection3AEntryGatewayAvailable,
     DVASection1MemberOfSAPSQualifies,
