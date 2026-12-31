@@ -7,7 +7,7 @@
 
 ## 1. Current accepted implementation head
 
-Latest accepted substantive code head: `03ff4a33dac5378552c4d80f66e44beea1ac2047`. Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at this code head the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The active s 1 court definition, s 11, s 12, s 15, s 16 and s 17 models target the current operative Act only; superseded harassment/emotional-abuse models and historical selectors are excluded from the active DVA-only core. External Acts remain opaque.
+Latest accepted substantive code head: `da6af7a8dce5fe390285316838e537613e501018`. Exact-head full CI [53023363039](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53023363039) passed at this code head the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The active s 1 court definition, s 11, s 12, s 15, s 16 and s 17 models target the current operative Act only; superseded harassment/emotional-abuse models and historical selectors are excluded from the active DVA-only core. External Acts remain opaque.
 
 ## 2. Statutory coverage checkpoint
 
@@ -16,11 +16,11 @@ The completion denominator is the current Act's operative units: Preamble, long 
 | Current Act unit | Existing model/evidence | Remaining acceptance work |
 |---|---|---|
 | Preamble / long title | Structural/source inventory exists | Final source-unit and semantic traceability reconciliation |
-| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried; the master prescribed-use inventory covers 27 sites across ss 2, 2A, 2B, 3 and 5B, all operationally joined. The 65 literal occurrences outside the s 1 definition still require grouping into distinct use-sites; remaining section 1 definition-consumer work remains open | A5 definition-consumer closure for all remaining terms; current-source/effective-status reconciliation. U-083 remains a reasoned provisional interpretation; U-084 typed harassment communication evidence is resolved; s 1(1) third-party actor outsider evidence now has six identity-bound route records and DVA-only consumer integration. Independent legal review remains Stage 10 |
+| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried; the master prescribed-use inventory covers 31 sites across ss 2, 2A, 2B, 3, 4 and 5B, all operationally joined. The 65 literal occurrences outside the s 1 definition still require grouping into distinct use-sites; remaining section 1 definition-consumer work remains open | A5 definition-consumer closure for all remaining terms; current-source/effective-status reconciliation. U-083 remains a reasoned provisional interpretation; U-084 typed harassment communication evidence is resolved; s 1(1) third-party actor outsider evidence now has six identity-bound route records and DVA-only consumer integration. Independent legal review remains Stage 10 |
 | s 2 — duties of SAPS and clerks | s 2 notice-information and explanation-manner consumers are bound to distinct operational identities and conditional triggers; s 2A and 2B prescribed report form/manner are report-identity bound | Paragraph-level source-to-model disposition and independent review |
 | s 3 — arrest | Current arrest framework modelled; s 3 prescribed list and prescribed-information notice are bound to separate list/notice identities and the disjunctive statutory gateway | Source-to-predicate and boundary review |
 | s 3A — entry into private residence | Private-residence entry gateway modelled; CPA reference opaque | Current-source and commencement-status closure; no CPA test imported |
-| s 4 — applications | Direct/representative routes, jurisdiction, identities, child routes, clerk information, capture and submission substantially modelled | Close independent s 4(4) child-route boundary and all current subsection source dispositions |
+| s 4 — applications | Direct/representative routes, jurisdiction, identities, child routes, clerk information, capture and submission substantially modelled; s 4(1)(a) application form/manner, s 4(2) clerk-information manner and s 4(7)(a) prescribed-information capture are now operationally joined to application, clerk-event and capture-document identities | Close independent s 4(4) child-route boundary and all current subsection source dispositions |
 | s 4A — electronic applications | All twelve subsections represented; exact-head CI previously passed | Final source-unit and operative-boundary reconciliation |
 | s 5 — interim protection orders | Extensive interim-order model | Subsection source/semantic reconciliation and consumer audit |
 | s 5A — child investigation | Act-only child-investigation model exists | Complete provision-by-provision closure record |
@@ -316,7 +316,7 @@ Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-vio
 
 ## 31 December 2026 — s 5B prescribed-use closure
 
-<badge color="success">27/27 currently inventoried use-sites operationally joined</badge>
+<badge color="success">31/31 currently inventoried use-sites operationally joined</badge>
 
 All 19 distinct s 5B prescribed-use constructors are now composed with active operational facts and identity anchors in the DVA-only core. Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at `03ff4a33dac5378552c4d80f66e44beea1ac2047`, including the executable model inventory. The ss 2, 2A, 2B, 3 and 5B sub-audits are closed; the wider Act-wide A5 consumer audit remains open. See [the complete 19-use mapping](source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md).
 
@@ -325,8 +325,8 @@ All 19 distinct s 5B prescribed-use constructors are now composed with active op
 
 ## 31 December 2026 — cross-section prescribed-use expansion
 
-**27/27 currently inventoried use-sites are now operationally joined** across ss 2, 2A, 2B, 3 and 5B. The master finite inventory in `DVAActOnly/Definitions.lean` has exact-length, duplicate-free and completeness proofs. Each generic prescribed-use evidence record is tagged with a canonical use-site and bound to the operational event/matter identity and the s 1/s 19 definition. The s 5B-specific 19-site inventory maps into this master list.
+**31/31 currently inventoried use-sites are now operationally joined** across ss 2, 2A, 2B, 3, 4 and 5B. The master finite inventory in `DVAActOnly/Definitions.lean` has exact-length, duplicate-free and completeness proofs. Each generic prescribed-use evidence record is tagged with a canonical use-site and bound to the operational event/matter identity and the s 1/s 19 definition. The s 5B-specific 19-site inventory maps into this master list.
 
 Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at code head `03ff4a33dac5378552c4d80f66e44beea1ac2047`. Details: `source/dva-section1-prescribed-ss2-3-consumer-closure-2026-12-31.md` and `source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md`.
 
-**Still open:** prescribed-use consumer grouping and joins in ss 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19; the 93-rule semantic review; per-unit 720-source-unit Lean proof/test and reverse traceability; bounded interpretation/commencement; independent legal review.
+**Still open:** prescribed-use consumer grouping and joins in ss 4A, 5, 5A, 6, 8, 9, 10, 13 and 19; the 93-rule semantic review; per-unit 720-source-unit Lean proof/test and reverse traceability; bounded interpretation/commencement; independent legal review.
