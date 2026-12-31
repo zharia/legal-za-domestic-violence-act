@@ -222,8 +222,8 @@ theorem dva_s2a_no_further_service_or_referral_is_permitted
   intro _
   intro hAction
   rcases hAction with hService | hReferral
-  · exact hNoService hService
-  · exact hNoReferral hReferral
+  · exact False.elim (hNoService hService)
+  · exact False.elim (hNoReferral hReferral)
 
 theorem dva_s2a_further_services_require_prior_risk_assessment_evaluation
     (f : DVASection2AFunctionaryReportingFacts)
@@ -317,7 +317,7 @@ theorem dva_s2a_compliance_requires_report_and_risk_assessment
     (f : DVASection2AFunctionaryReportingFacts)
     (hTrigger : DVASection2AReportingTrigger f)
     (hCompliant : DVASection2ACompliant f) :
-    f.reportCompletedWithoutDelay ∧ f.riskAssessmentConducted :=
+    f.reportCompletedWithoutDelay ∧ f.riskAssessmentConducted := by
   rcases hCompliant hTrigger with ⟨hReport,hRisk,_⟩
   exact ⟨hReport,hRisk⟩
 
