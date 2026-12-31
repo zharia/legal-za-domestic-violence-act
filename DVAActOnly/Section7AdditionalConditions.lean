@@ -212,7 +212,7 @@ theorem dva_s7_2_order_requires_both_subparagraph_terms
     f.weaponSeizureTerm.termImposed ∧
       f.peaceOfficerAccompanimentTerm.termImposed := by
   have hTerms := h hOrder
-  exact hTerms.2.2.1
+  exact ⟨hTerms.2.2.1, hTerms.2.2.2.1⟩
 
 private def s7_2CourtFacts : DVASection1CourtFacts :=
   { courtIdentity := 1
