@@ -80,7 +80,7 @@ theorem dva_s4_2_clerk_information_requires_section1_prescribed_manner
     (hUnrepresented :
       f.informationFacts.recipientNotRepresentedByLegalRepresentative) :
     DVASection1PrescribedQualifies f.mannerEvidence.prescribedMatter := by
-  rcases h.2 hUnrepresented with ⟨_, _, _, hPrescribed⟩
+  rcases h.2 hUnrepresented with ⟨_, _, _, _, hPrescribed⟩
   exact hPrescribed
 
 theorem dva_s4_2_clerk_information_rejects_wrong_event
@@ -166,9 +166,7 @@ theorem dva_s4_7_a_no_other_prescribed_information_requires_no_evidence
       f.captureLifecycle.otherPrescribedInformationCaptures = [])
     (hNoEvidence : f.prescribedInformationEvidence = []) :
     DVASection4OtherPrescribedInformationLinked f := by
-  subst hNone
-  subst hNoCaptures
-  subst hNoEvidence
-  simp [DVASection4OtherPrescribedInformationLinked, hBase]
+  simp [DVASection4OtherPrescribedInformationLinked, hBase,
+    hNone, hNoCaptures, hNoEvidence]
 
 end DomesticViolenceAct
