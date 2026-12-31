@@ -69,17 +69,8 @@ theorem dva_s1_2_c_deeming_yields_personal_attribution
   .bySection1Subsection2ParagraphC h
 
 private def s12cActorEvidence (complainant actor : Nat) :
-    DVASection1DomesticRelationshipEvidence :=
-  { complainantIdentity := complainant
-    respondentIdentity := actor
-    route := .marriedUnderLawCustomOrReligion
-    marriedUnderLawCustomOrReligion := False
-    cohabitedInNatureOfMarriage := False
-    parentOrHadParentalResponsibility := False
-    familyRelatedByConsanguinityAffinityOrAdoption := False
-    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-    closeRelationshipAssessment := none
-    sharedOrFormerlySharedResidence := False }
+    DVASection1ThirdPartyActorRelationshipEvidence :=
+  DVASection1ThirdPartyActorNoRelationshipEvidence complainant actor
 
 private def s12cRespondentRelationship (complainant respondent : Nat) :
     DVASection1DomesticRelationshipEvidence :=
@@ -125,7 +116,10 @@ example : DVASection1ThirdPartyDeemingQualifies
     DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1RespondentThirdPartyRouteQualifies,
-    DVASection1ThirdPartyActorQualifies,
+    DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,
     s12cRespondent,s12cActor,s12cActorEvidence,s12cRespondentRelationship,
     DVASection1DomesticRelationshipEstablished]
 
