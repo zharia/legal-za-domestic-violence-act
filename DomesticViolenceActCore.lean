@@ -2304,14 +2304,14 @@ theorem act_only_core_s12_jurisdiction_requires_current_DVA_court_and_current_ba
         DVASection12BasisAllowed basis :=
   h
 
-theorem act_only_core_s12_original_no_minimum_period_applies_to_complainant_residence :
+theorem act_only_core_s12_no_minimum_period_applies_to_complainant_residence :
     DVASection12NoMinimumPeriodRuleApplies
-      .originalAct116 .complainant .complainantPermanentResidence := by
+      .complainant .complainantPermanentResidence := by
   simp [DVASection12NoMinimumPeriodRuleApplies]
 
-theorem act_only_core_s12_substituted_no_minimum_period_applies_to_respondent_study :
+theorem act_only_core_s12_no_minimum_period_applies_to_respondent_study :
     DVASection12NoMinimumPeriodRuleApplies
-      .substitutedByAct14Of2021 .respondent .respondentStudy := by
+      .respondent .respondentStudy := by
   simp [DVASection12NoMinimumPeriodRuleApplies]
 
 theorem act_only_core_s12_protection_order_enforceable_nationwide
