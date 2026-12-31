@@ -160,7 +160,7 @@ private theorem s12RespondentConnectionQualifies
       DVASection12RespondentConnectionMapsToJurisdictionBasis,
       dvaSection12JurisdictionBases,s12RespondentConnectionFor]
   · simp [DVASection1CourtQualifies,
-      s12RespondentCourt]
+      s12RespondentCourt,s12RespondentConnectionFor]
 
 example : DVASection12RespondentConnectionQualifies
     (s12RespondentConnectionFor .permanentResidence) :=
