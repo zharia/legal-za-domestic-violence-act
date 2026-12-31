@@ -85,7 +85,7 @@ The whole-Act 720/720 source-path reconciliation is a locator/canonical-ID resul
 | `DVA:s-6a:L1428:ii` | s 6A(2)(b)(ii) | `DVAActOnly.Section6ARepositoryGovernance` | dva_s6a2a_requires_actual_appointment_or_designation; dva_s6a2a_requires_fit_and_proper_administrator; dva_s6a2a_requires_due_regard_to_all_four_criteria; dva_s6a_operative_binds_administrator_duties_to_appointed_person |
 | `DVA:s-6a:L1431:iii` | s 6A(2)(b)(iii) | `DVAActOnly.Section6ARepositoryGovernance` | dva_s6a2a_requires_actual_appointment_or_designation; dva_s6a2a_requires_fit_and_proper_administrator; dva_s6a2a_requires_due_regard_to_all_four_criteria; dva_s6a_operative_binds_administrator_duties_to_appointed_person |
 | `DVA:s-6a:L1433:iv` | s 6A(2)(b)(iv) | `DVAActOnly.Section6ARepositoryGovernance` | dva_s6a2a_requires_actual_appointment_or_designation; dva_s6a2a_requires_fit_and_proper_administrator; dva_s6a2a_requires_due_regard_to_all_four_criteria; dva_s6a_operative_binds_administrator_duties_to_appointed_person |
-| `DVA:s-6a:L1437:3` | s 6A(3) | `DVAActOnly.Section6ARepositoryGovernance` | dva_s6a_operative_binds_consultation_to_appointed_administrator; dva_s6a_operative_requires_consultation_and_directive_issuance; all ten directive subjects enumerated with separate capture and retention subjects |
+| `DVA:s-6a:L1437:3` | s 6A(3) | `DVAActOnly.Section6ARepositoryGovernance` | dva_s6a_operative_binds_consultation_to_appointed_administrator; dva_s6a_operative_requires_consultation_and_directive_issuance; dva_s6a3_directive_coverage_requires_all_ten_subjects; duplicate, missing-capture and missing-retention regressions |
 | `DVA:s-6a:L1442:a` | s 6A(3)(a) | `DVAActOnly.Section6ARepositoryGovernance` | dva_s6a_operative_binds_consultation_to_appointed_administrator; dva_s6a_operative_requires_consultation_and_directive_issuance; all ten directive subjects enumerated with separate capture and retention subjects |
 | `DVA:s-6a:L1444:b` | s 6A(3)(b) | `DVAActOnly.Section6ARepositoryGovernance` | dva_s6a_operative_binds_consultation_to_appointed_administrator; dva_s6a_operative_requires_consultation_and_directive_issuance; all ten directive subjects enumerated with separate capture and retention subjects |
 | `DVA:s-6a:L1446:c` | s 6A(3)(c) | `DVAActOnly.Section6ARepositoryGovernance` | dva_s6a_operative_binds_consultation_to_appointed_administrator; dva_s6a_operative_requires_consultation_and_directive_issuance; all ten directive subjects enumerated with separate capture and retention subjects |
@@ -154,3 +154,12 @@ Acceptance gates:
 - run positive, negative and boundary regressions for each unresolved finding;
 - pass exact-head full CI including executable model inventory;
 - keep s 6A commencement and any still-unresolved commencement interval out of the operational claims.
+
+
+## s 6A(3) directive-coverage gap found and corrected in code (1 January 2027)
+
+The source hierarchy correctly enumerated ten s 6A(3)(a)–(j) subjects, but the DVA-only implementation initially represented the directive content with one opaque `directivesIssuedAsRequiredBySection6A3 : Prop`. That was insufficient to demonstrate coverage of all ten subjects and could not prevent document capture (paragraph (i)) from being conflated with secure retention/subsequent production (paragraph (h)).
+
+The implementation now has an explicit `DVASection6ADirectiveSubject` inductive type with all ten statutory subjects, a required-subject list, a completeness predicate requiring every subject and a duplicate-free list, and a `DVASection6ADirectivesCompliant` requirement that composes actual issuance with complete subject coverage. Added the theorem `dva_s6a3_directive_coverage_requires_all_ten_subjects` and positive/negative regressions for complete coverage, missing paragraph (i) capture, missing paragraph (h) retention and duplicate coverage. Names preserve the full s 6A(3)(d) “persons or categories or class of persons” scope.
+
+Code commits: `e1b19eb106d51a59c019f995d532c3583c29d646`, `a2f1277ca4ad56bbb8645dc8a6ca8698a1bda240`, `3def07ce5222cbbae0a3abf828208577ed8ac97a`. Exact-head full CI for the latest code revision is pending; do not accept AR-048–049 until it passes.

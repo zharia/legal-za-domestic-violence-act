@@ -398,3 +398,11 @@ Latest code head: `6f8e389c203053b78d67155487f6f8e270f46725`. Exact-head full CI
 ## Batch 5 scope correction — 1 January 2027
 
 AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit nested-source slice and acceptance checklist are recorded in `docs/PROGRAM_INCREMENT_BATCH_5_AR041_AR050.md` and `source/b2-ar041-ar050-nested-unit-review-2027-01-01.md`. Batch 5 is active; exact-head CI and final nested-unit acceptance remain pending.
+
+
+## Batch 5 — s 6A(3) directive coverage gap
+
+- [x] Identified opaque directive-content proposition as insufficient to evidence coverage of ten statutory subjects.
+- [x] Added explicit ten-subject type, required list and complete/no-duplicate coverage predicate; kept capture (i) distinct from secure retention/subsequent production (h).
+- [x] Added positive complete-coverage and negative missing-capture, missing-retention and duplicate regressions.
+- [ ] Exact-head full CI, including executable model inventory, must pass before AR-048–049 acceptance.

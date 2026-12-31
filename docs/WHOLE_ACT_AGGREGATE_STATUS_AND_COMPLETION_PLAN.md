@@ -796,3 +796,8 @@ Remaining whole-Act gates: complete semantic/reverse-traceability acceptance for
 ## Batch 5 scope correction and active work — 1 January 2027
 
 Batch 5 AR-041–AR-050 covers **s 5C(3), s 6, s 6A and s 7(1)–(2)**. AR-050 is the s 7(1)–(2) tranche and must not be omitted from the batch denominator. The nested-source slice is 82 units: 4 s 5C(3), 43 s 6 register rows, 20 s 6A register rows and 15 s 7(1)–(2) units. Program increment: `docs/PROGRAM_INCREMENT_BATCH_5_AR041_AR050.md`. Unit mapping: `source/b2-ar041-ar050-nested-unit-review-2027-01-01.md`. Batch 5 remains in progress pending source/semantic/reverse-traceability acceptance and exact-head full CI.
+
+
+## Batch 5 finding — s 6A(3) directive coverage (1 January 2027)
+
+The nested-unit audit found that the DVA-only s 6A model represented directive issuance as an opaque proposition rather than structurally requiring all ten s 6A(3)(a)–(j) subjects. This gap is now addressed with a ten-constructor directive-subject type, required-subject inventory, complete/no-duplicate coverage predicate, and positive/negative regressions. Capture (i) and secure retention/subsequent production (h) remain separate. Latest code commits: `e1b19eb106d51a59c019f995d532c3583c29d646`, `a2f1277ca4ad56bbb8645dc8a6ca8698a1bda240`, `3def07ce5222cbbae0a3abf828208577ed8ac97a`. Verification pending; Batch 5 is not accepted.

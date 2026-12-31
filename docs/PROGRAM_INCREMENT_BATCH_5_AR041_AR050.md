@@ -63,3 +63,10 @@ Complete the current-Act semantic and nested-unit verification for the next ten 
 - [ ] Reverse traceability completed for all Batch 5 units.
 - [ ] Exact-head full CI passes all gates.
 - [ ] Documentation and remaining-work matrix updated.
+
+
+## s 6A(3) directive coverage — newly identified implementation gap
+
+The B1 source review enumerates ten directive subjects, but the DVA-only code initially carried them as one opaque proposition. This is now corrected in `Section6ARepositoryGovernance.lean`: explicit ten-subject inductive type, required list, completeness plus no-duplicates predicate, and composition with actual directive issuance. Capture (i) and secure retention/subsequent production (h) are separate constructors. Added complete, missing-capture, missing-retention and duplicate regressions, plus a theorem exposing all ten required subjects.
+
+Code commits: `e1b19eb106d51a59c019f995d532c3583c29d646`, `a2f1277ca4ad56bbb8645dc8a6ca8698a1bda240`, `3def07ce5222cbbae0a3abf828208577ed8ac97a`. Exact-head CI is pending; AR-048–049 remains open until full build and executable inventory pass.

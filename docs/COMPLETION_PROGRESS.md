@@ -306,3 +306,8 @@ Batch 5 AR-041–AR-050 is now active: s 5C(3), s 6 and s 6A continuation. Whole
 ## 1 January 2027 — Batch 5 started; scope corrected
 
 Batch 5 AR-041–AR-050 covers s 5C(3), s 6, s 6A and s 7(1)–(2), not merely s 5C(3), s 6 and s 6A. The nested-source denominator is 82 units. Program increment and nested-unit mapping are now recorded in `docs/PROGRAM_INCREMENT_BATCH_5_AR041_AR050.md` and `source/b2-ar041-ar050-nested-unit-review-2027-01-01.md`. Semantic/source review, regression completion and exact-head full CI remain in progress.
+
+
+## Batch 5 — s 6A directive coverage refinement
+
+The nested-unit audit identified a substantive model gap: s 6A(3) directive issuance had been represented by one opaque proposition, despite the statutory ten-subject list. Replaced that with a typed ten-subject inventory and completeness/no-duplicates requirement, preserving capture (i) as distinct from secure retention and subsequent production (h). Added complete, missing-capture, missing-retention and duplicate regressions. Latest code commits: `e1b19eb106d51a59c019f995d532c3583c29d646`, `a2f1277ca4ad56bbb8645dc8a6ca8698a1bda240`, `3def07ce5222cbbae0a3abf828208577ed8ac97a`. Exact-head CI pending; AR-048–049 remains open.
