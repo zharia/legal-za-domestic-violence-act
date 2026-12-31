@@ -234,12 +234,15 @@ private def s5aWarningFixture : DVASection5AWitnessWarningFacts :=
     warnedPersonIdentity := 40
     warningIdentity := 21 }
 
+private def s5aNoWarningFixture : DVASection5AWitnessWarningFacts :=
+  { s5aWarningFixture with courtWarnsPersonToRemain := False }
+
 private def s5aNoSubpoenaFixture : DVASection5ASubpoenaFacts :=
   { s5aSubpoenaFixture with courtIssuesSubpoena := False }
 
 private def s5aSubpoenaOffenceFixture : DVASection5AWitnessOffenceFacts :=
   { subpoenaFacts := s5aSubpoenaFixture
-    warningFacts := s5aWarningFixture
+    warningFacts := s5aNoWarningFixture
     offenceSubjectIdentity := 40
     failureProceedingsIdentity := 30
     failureSubpoenaIdentity := some 20
