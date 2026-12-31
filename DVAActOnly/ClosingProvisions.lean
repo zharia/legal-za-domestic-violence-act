@@ -140,20 +140,20 @@ theorem dva_s21_savings_rejects_matter_verb_mismatch
     (hNoMatchingVerb : ¬ DVASection21MatterVerbQualifies f) :
     ¬ DVASection21SavingsApplies f := by
   intro h
-  exact hNoMatchingVerb h.2.2.2
+  exact hNoMatchingVerb h.2.2
 
 theorem dva_s21_savings_always_maps_to_one_of_three_deemed_classes
     (f : DVASection21SavingsFacts)
     (h : DVASection21SavingsApplies f) :
     DVASection21DeemedMatterKind f h ≠ .other :=
-  h.2.2
+  h.2.1
 
 theorem dva_s21_savings_excludes_other_matter
     (f : DVASection21SavingsFacts)
     (hOther : f.sourceMatterKind = .other) :
     ¬ DVASection21SavingsApplies f := by
   intro h
-  exact h.2.2 hOther
+  exact h.2.1 hOther
 
 private def s21ApplicationFixture : DVASection21SavingsFacts :=
   { sourceMatterIdentity := 101
