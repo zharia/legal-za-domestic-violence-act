@@ -49,7 +49,7 @@ theorem dva_s2a1_designation_requires_Gazette_notice
     (f : DVASection2A1MinisterDesignationLinkFacts)
     (h : DVASection2A1MinisterDesignationLinkQualifies f) :
     f.designationFacts.designationPublishedByNoticeInGazette :=
-  h.2.2.1.2
+  h.2.2.1.2.1
 
 theorem dva_s2a1_designation_binds_same_designated_functionary
     (f : DVASection2A1MinisterDesignationLinkFacts)
