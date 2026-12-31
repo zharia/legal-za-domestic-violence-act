@@ -711,3 +711,12 @@ U-130 corrects the active DVA-only s 5A model. The earlier warning predicate was
 ## 31 December 2026 — AR-022 s 4A(9)(a) event-alias correction
 
 U-131: the prescribed-use composition formerly required outcome notification, service/return notification and certified-copy forwarding to have distinct event identities. The Act requires each duty but does not require separate events. Removed the three inequalities while preserving each duty's own prescribed-use evidence and event/matter bindings; same-event identity is no longer excluded. Exact-head full CI remains pending.
+
+
+## 31 December 2026 — AR-021–030 continuation and remaining gates
+
+Batch 3 now has a dedicated source/semantic review at `source/b2-ar021-ar030-semantic-review-2026-12-31.md` and an updated AR-021–030 crosswalk. Corrections recorded: U-130 active s 5A process/person/material identity; U-131 s 4A(9) common notification event; U-132 s 4A(11) delegate-to-station-commander identity and report identity; U-133 s 4A(10) execution-event identity; U-134 current DVA court qualification across s 5(1), s 5(1A) and s 5(2); U-135 s 5(2) prescribed-form and positive-order-identity consequence.
+
+The active s 5 court predicates now include the current s 1 court definition; both child-investigation routes and interim-order court identity are explicit. The s 5(2) compliance consequence has been propagated into capture consumers. Multiple CI runs exposed and prompted repairs to proof projections, fixture court facts and regression simplification. **Batch 3 is not accepted:** the exact-head full CI gate (including executable model inventory) is still pending, and the full nested-unit semantic/reverse-traceability review remains open.
+
+Next: complete exact-head CI; review all s 4A(7)–(12) and s 5(1)–(9) nested units, especially expiry/delegate identity, prescribed form, ten-day/24-hour return-date boundaries, service/capture propagation and order-effect links; then proceed to AR-031–040. Continue ten-rule batches through AR-093. The wider 693 nested-unit acceptance, 720-row reverse traceability, section 1 consumer audit, commencement/interpretation holds and independent South African legal review remain open.
