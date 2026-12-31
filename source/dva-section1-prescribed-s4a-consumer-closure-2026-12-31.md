@@ -37,4 +37,4 @@ The active module includes positive qualification projections; wrong event, matt
 
 ## Master inventory status
 
-The master `DVASection1PrescribedConsumerUse` inventory now contains 42 sites across ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B. All 42 are operationally joined at this code head. The next source-first prescribed-use batches are s 5, s 6, s 8, s 9, s 10, s 13 and s 19; the 65 literal occurrences outside the s 1 definition sentence must still be grouped into statutory use-sites or expressly dispositioned.
+The master `DVASection1PrescribedConsumerUse` inventory now contains 42 sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B and 6. All 42 are operationally joined at this code head. The next source-first prescribed-use batches are s 5, s 6, s 8, s 9, s 10, s 13 and s 19; the 65 literal occurrences outside the s 1 definition sentence must still be grouped into statutory use-sites or expressly dispositioned.
