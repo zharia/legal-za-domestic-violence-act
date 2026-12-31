@@ -356,3 +356,10 @@ U-139's category-specific cost model is under active implementation. Separate co
 The model now distinguishes all three s 5B(9) cost categories, with separate incurred flags/event identities and category-exact tariff membership. The direction gateway is conditional on furnishing/notification; removal-only costs instead bind to the protection-order complainant identity and s 5B(6)(a) removal target. Positive and negative regressions now cover category-specific provider/event/order/communication links and distinct furnishing/notification event identities.
 
 Exact-head full CI is queued at [53047132390](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53047132390) for head `bf5a7136f95cc6ed08b51aacedbd93262c0122dd`. U-139 is implementation-complete but not verification-accepted. Batch 4 remains open; Batch 5 has not started.
+
+
+## 31 December 2026 — latest U-139 proof-integration checkpoint
+
+The current implementation factors the s 5B(1)(b)/s 5B(7) direction context into a separate predicate so it is required only when those cost categories are incurred. The s 5B(6)(a) removal-only branch instead binds the complainant identity carried by the protection-order target, the removal order, provider and communication. Positive/negative regressions cover furnishing-only, notification-only, removal-only with a distinct hosting provider, combined furnishing/notification with separate event identities, duplicate event identity, category exactness, and mismatched provider/direction/complainant/order/communication.
+
+Latest code head: `64cf91cf60b0aee615b0849e524b8179b1965d6b`. Exact-head workflow [53047435029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53047435029) is still in progress at the time of this update; do not treat the model as verified until the full inventory completes successfully. The next acceptance gate is full CI, followed by the outstanding source/semantic review, nested-unit reconciliation and reverse traceability. Batch 4 AR-031–040 remains open; Batch 5 AR-041–050 remains unstarted.
