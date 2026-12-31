@@ -183,8 +183,6 @@ theorem dva_s8_3_further_warrant_affidavit_belongs_to_same_complainant
 
 private def s8CourtFacts : DVASection1CourtFacts :=
   { courtIdentity := 1
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 private def s8WarrantAuthorisation : DVASection8WarrantAuthorisationFacts :=
@@ -206,7 +204,7 @@ private def s8WarrantAuthorisation : DVASection8WarrantAuthorisationFacts :=
 
 example : DVASection8WarrantAuthorisationCompliant s8WarrantAuthorisation := by
   simp [DVASection8WarrantAuthorisationCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1ProtectionOrderQualifies,
     s8WarrantAuthorisation,s8CourtFacts]
 
@@ -214,7 +212,7 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
     { s8WarrantAuthorisation with
       warrantExecutionSuspended := False } := by
   simp [DVASection8WarrantAuthorisationCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1ProtectionOrderQualifies,
     s8WarrantAuthorisation,s8CourtFacts]
 
@@ -225,7 +223,7 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
     { s8WarrantAuthorisation with
       warrantIssueAuthorisationOrderMade := False } := by
   simp [DVASection8WarrantAuthorisationCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1ProtectionOrderQualifies,
     s8WarrantAuthorisation,s8CourtFacts]
 
@@ -233,7 +231,7 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
     { s8WarrantAuthorisation with
       warrantExecutionSuspensionOrderMade := False } := by
   simp [DVASection8WarrantAuthorisationCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1ProtectionOrderQualifies,
     s8WarrantAuthorisation,s8CourtFacts]
 
@@ -242,7 +240,7 @@ example : DVASection8WarrantAuthorisationCompliant
       section7TermsComplied := False
       warrantExecutionSuspended := False } := by
   simp [DVASection8WarrantAuthorisationCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1ProtectionOrderQualifies,
     s8WarrantAuthorisation,s8CourtFacts]
 
@@ -477,7 +475,7 @@ example : DVASection8WarrantAuthorisationCompliant
     s8InterimWarrantAuthorisation := by
   simp [DVASection8WarrantAuthorisationCompliant,
     DVASection1ProtectionOrderQualifies,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s8InterimWarrantAuthorisation,s8WarrantAuthorisation,s8CourtFacts]
 
 example : ¬ DVASection8WarrantAuthorisationCompliant
@@ -488,7 +486,7 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
         termUsedInSection6 := False } } := by
   simp [DVASection8WarrantAuthorisationCompliant,
     DVASection1ProtectionOrderQualifies,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1ProtectionOrderQualifies,
     s8WarrantAuthorisation,s8CourtFacts]
 
@@ -501,7 +499,7 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
   simp [DVASection8WarrantAuthorisationCompliant,
     DVASection1ProtectionOrderQualifies,
     DVASection1ProtectionOrderFacts,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s8WarrantAuthorisation,s8CourtFacts]
 
 end DomesticViolenceAct
