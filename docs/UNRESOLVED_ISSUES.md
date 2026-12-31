@@ -2581,3 +2581,8 @@ The opaque relationship-category booleans have been removed. Both the s 9(1)(a) 
 **Correction:** A forfeiture order now requires `¬ weaponReturned`. The three positive forfeiture fixtures explicitly represent a weapon not yet returned, and a negative regression supplies an otherwise valid court forfeiture order and statutory ground while marking the weapon as already returned.
 
 **Verification:** code commit `e6029f08987ee5509ae728d74ef838c542167b9f`; exact-head full CI pending. U-144 and AR-060 remain open until executable verification passes.
+
+
+## U-144 closure — s 9(3) return/forfeiture lifecycle (1 January 2027)
+
+The forfeiture branch now requires `¬ weaponReturned`. The three positive forfeiture fixtures explicitly use a not-yet-returned weapon, and a negative regression rejects a returned weapon with an otherwise valid forfeiture order and ground. Exact-head full CI passed at code head `e6029f08987ee5509ae728d74ef838c542167b9f` ([53057417927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057417927)). **U-144 CLOSED** for implementation and executable verification. AR-060 remains open only for Batch 6's wider source/semantic/reverse-traceability acceptance.

@@ -483,3 +483,11 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Updated three positive forfeiture fixtures to model a not-yet-returned weapon.
 - [x] Added negative regression rejecting simultaneous returned-weapon and forfeiture-order state.
 - [ ] Exact-head full CI for `e6029f08987ee5509ae728d74ef838c542167b9f`.
+
+
+## U-144 closure
+
+- [x] s 9(3) forfeiture requires weapon not already returned.
+- [x] Three positive forfeiture fixtures model not-yet-returned state.
+- [x] Negative returned/forfeited conflict regression passes.
+- [x] Exact-head full CI passed at `e6029f08987ee5509ae728d74ef838c542167b9f` ([53057417927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057417927)).

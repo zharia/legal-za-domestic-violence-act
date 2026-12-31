@@ -138,3 +138,8 @@ The section 1 domestic relationship is between complainant and respondent. The m
 ## U-144 — s 9(3) returned/forfeited state gap
 
 The prior model admitted a weapon simultaneously marked as returned and subject to forfeiture. The forfeiture branch now requires that the weapon has not already been returned; three positive forfeiture fixtures were corrected, and a negative regression rejects the conflicting state. Code commit `e6029f08987ee5509ae728d74ef838c542167b9f`; exact-head CI pending. U-144 is open until verification passes.
+
+
+## U-144 closure — s 9(3) return/forfeiture state
+
+The model now requires `¬ weaponReturned` for forfeiture. Positive examples were updated and the returned/forfeited conflict is rejected by a negative regression. Exact-head full CI passed at `e6029f08987ee5509ae728d74ef838c542167b9f` ([53057417927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057417927)). U-144 is closed for implementation and executable verification; the Batch 6 row remains open pending the full batch acceptance gate.

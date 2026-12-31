@@ -94,3 +94,8 @@ The s 9(1)(a) threat-target and s 9(1)(b) best-interests subject categories now 
 ## U-144 — s 9(3) return/forfeiture state correction
 
 A new semantic gap was found in the weapon lifecycle: the model allowed a weapon already returned to be forfeited to the State in the same state. Forfeiture now requires `¬ weaponReturned`; three positive forfeiture fixtures were corrected and a negative conflicting-state regression added. Code commit `e6029f08987ee5509ae728d74ef838c542167b9f`; exact-head full CI pending. AR-060 remains open pending verification.
+
+
+## U-144 closure — exact-head CI passed
+
+The s 9(3) weapon lifecycle now rejects simultaneous returned and forfeited state. The three positive forfeiture fixtures explicitly model a weapon not yet returned; the new negative conflict regression passes. Exact-head full CI passed at `e6029f08987ee5509ae728d74ef838c542167b9f` ([53057417927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057417927)). U-144 is closed for implementation/executable verification. Batch 6 remains in progress pending the complete 50-row semantic and reverse-traceability acceptance.

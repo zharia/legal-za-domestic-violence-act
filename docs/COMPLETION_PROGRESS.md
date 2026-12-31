@@ -365,3 +365,8 @@ U-142's s 7(6) protection-order/respondent identity link and U-143's s 9(1) comp
 ## U-144 identified and corrected in code — verification pending
 
 The s 9(3) model allowed a weapon to be both already returned and subject to a forfeiture order. Added the invariant that forfeiture requires the weapon not to have been returned; updated three positive forfeiture fixtures and added a negative regression for the conflicting state. Code commit `e6029f08987ee5509ae728d74ef838c542167b9f`; exact-head full CI pending. AR-060 remains open.
+
+
+## U-144 — exact-head verification passed
+
+The s 9(3) return/forfeiture state conflict is closed. Forfeiture requires the weapon not to have been returned; positive forfeiture fixtures were corrected and the negative conflict regression passes. Exact-head full CI passed at `e6029f08987ee5509ae728d74ef838c542167b9f` ([53057417927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057417927)). U-144 closed for implementation and executable verification; AR-060 remains within Batch 6's broader acceptance.
