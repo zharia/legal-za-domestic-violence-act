@@ -6,7 +6,7 @@
 **Checklist:** A1  
 **Principal Act:** Domestic Violence Act 116 of 1998, GG 19537, printed folio 10 (source for the retained current subsections)  
 **Amending instrument:** Domestic Violence Amendment Act 14 of 2021, Act s 13, GG 45824, printed folios 44, 46 and 48  
-**Commencement:** 14 April 2023, Proclamation R.117 of 2023, GG 48419  
+**Commencement:** unresolved from the permitted statutory source corpus; no proclamation-derived date is used  
 **Working text:** `source/domestic-violence-act-116-of-1998.md`  
 **Status:** bounded amendment-operation and current-text collation completed; full A1 remains open.
 
@@ -141,4 +141,4 @@ This closes the bounded current-text s 7 amendment collation only. A1 remains op
 
 - Domestic Violence Amendment Act 14 of 2021, GG 45824, s 13, printed pp. 44–48: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Domestic Violence Act 116 of 1998, original s 7, GG 19537, printed p. 10: https://www.justice.gov.za/legislation/acts/1998-116.pdf
-- Commencement: Act 14/2021 s 28(1) is proclamation-dependent; no proclamation is used as a substantive source or commencement proof. The effective interval remains unresolved under the scope mandate.
+- Commencement: Act 14/2021 s 28(1) is proclamation-dependent. No proclamation-derived commencement date is asserted; the effective interval remains unresolved under the scope mandate.
