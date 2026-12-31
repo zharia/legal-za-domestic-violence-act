@@ -278,7 +278,7 @@ The 19-use s 5B prescribed inventory is accepted as a finite source-use catalogu
 - [x] A negative theorem rejects evidence carrying a different direction identity.
 - [x] Exact-head full CI [53006786138](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53006786138) passed at code head `54695fd3f42dc2ad5cd9051715f53682f73d6ab5`.
 
-**Remaining:** 13 s 5B prescribed-use constructors still require joins to their actual operational records; all other current “prescribed” uses across ss 2–19 remain open. Act-wide occurrence inventory: `source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md`.
+**s 5B prescribed-use status:** all 19 of 19 use-site constructors are operationally joined. The Act-wide prescribed-use audit outside s 5B remains open across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19. See `source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md` and the Act-wide occurrence inventory.
 
 
 ## 31 December 2026 — s 5B provider application/decision prescribed joins
