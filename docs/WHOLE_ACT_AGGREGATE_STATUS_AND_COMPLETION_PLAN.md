@@ -843,6 +843,9 @@ The first Batch 6 PI draft undercounted the nested-source slice by omitting the 
 
 ## 1 January 2027 — U-142/U-143 verified; Batch 5 re-accepted
 
-The post-acceptance s 7(6) respondent/protection-order identity correction (U-142) and s 9(1) domestic-relationship target/subject identity correction (U-143) both pass exact-head full CI at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). U-142 is closed and AR-050 re-accepted. U-143 is closed for implementation/executable verification; AR-059 remains within the active Batch 6 review until all 50 source units and reverse-traceability gates pass.
+The post-acceptance s 7(6) respondent/protection-order identity correction (U-142) and s 9(1) domestic-relationship target/subject identity correction (U-143) both pass exact-head full CI at `1633c86cad84dbbffa017595d3802bd20d130703` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057306628)). U-142 is closed and AR-050 re-accepted. U-143 is closed for implementation/executable verification; AR-059 remains within the active Batch 6 review until all 50 source units and reverse-traceability gates pass.
 
 Batch 6 AR-051–AR-060 remains active: 50 source-register rows across s 7(3)–(7), s 8(1)–(6), and s 9(1)–(3). Remaining programme AR-061–AR-093 and whole-Act gates remain open.
+
+
+The active-core projection correction after U-142 was verified at `1633c86cad84dbbffa017595d3802bd20d130703` ([53057306628](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057306628)); use this as the final exact-head verification reference for U-142/U-143.

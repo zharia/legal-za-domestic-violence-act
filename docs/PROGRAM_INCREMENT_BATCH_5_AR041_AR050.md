@@ -96,4 +96,7 @@ The s 7(6) child-contact predicate now binds the respondent and order to a typed
 
 ## Final acceptance restored — U-142 verified
 
-The s 7(6) identity gap is closed, including the active-core aggregate theorem and negative mismatch/use-context regressions. Exact-head full CI passed at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). **Batch 5 AR-041–AR-050 is re-accepted.** The s 6A commencement hold remains; no operational administrator/repository status is asserted.
+The s 7(6) identity gap is closed, including the active-core aggregate theorem and negative mismatch/use-context regressions. Exact-head full CI passed at `1633c86cad84dbbffa017595d3802bd20d130703` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057306628)). **Batch 5 AR-041–AR-050 is re-accepted.** The s 6A commencement hold remains; no operational administrator/repository status is asserted.
+
+
+The final active-core projection correction was verified at code head `1633c86cad84dbbffa017595d3802bd20d130703` ([53057306628](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057306628)); this is the controlling exact-head CI reference for U-142/AR-050.
