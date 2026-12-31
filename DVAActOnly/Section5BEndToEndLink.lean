@@ -62,7 +62,7 @@ theorem dva_s5b_end_to_end_requires_prescribed_removal_order_form_and_manner
   ⟨dva_s5b6a_removal_order_requires_section1_prescribed_form
       f.removalOrderPrescribedFacts h.2.2.2.2.2.1,
    dva_s5b6a_removal_order_requires_section1_prescribed_manner
-      f.removalOrderPrescribedFacts h.2.2.2.2.2.2.1⟩
+      f.removalOrderPrescribedFacts h.2.2.2.2.2.1⟩
 
 theorem dva_s5b_end_to_end_binds_same_provider_across_service_response_order_and_notice
     (f : DVASection5BEndToEndFacts)
