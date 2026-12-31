@@ -34,4 +34,4 @@ The core projections in DomesticViolenceActCore.lean expose the same-party, rele
 
 ## Verification
 
-The current-only s 15 implementation is committed on main. Exact-head full CI for the corrected module and core projection is pending. U-076 remains an express literal-reference anomaly; this note does not resolve it.
+The current-only s 15 implementation is committed on main. Exact-head full CI [52984023589](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52984023589) passed at code head `2ddeb315bde266b31ca425f0529bea7344898091`, including the DVA-only import boundary, whitespace validation, proof-hole/admitted-proof scan, Lake resolution, full Lean build and executable model inventory. U-076 remains open as a statutory cross-reference anomaly. U-076 remains an express literal-reference anomaly; this note does not resolve it.
