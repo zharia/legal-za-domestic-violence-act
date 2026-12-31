@@ -1488,9 +1488,9 @@ The historical `applicationDate` correction and its prior CI result are retained
 **Category:** A5 definition-to-operative-use  
 **Current-Act anchors:** DVA s 1(1) definition of “prescribed”; ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10, 13 and 19.
 
-**Current model:** `DVAActOnly/Definitions.lean` defines a prescribed matter as one provided for by a regulation made under DVA s 19. The bounded `DVASection1PrescribedConsumerUse` inventory now contains 27 distinct use-sites across ss 2, 2A, 2B, 3 and 5B. Lean proves exact length, duplicate-freedom and completeness. Each generic evidence record is tagged with its canonical use-site and bound to event identity, matter identity and the s 1/s 19 condition. The 19 s 5B-specific sites map into the master inventory.
+**Current model:** `DVAActOnly/Definitions.lean` defines a prescribed matter as one provided for by a regulation made under DVA s 19. The bounded `DVASection1PrescribedConsumerUse` inventory now contains 31 distinct use-sites across ss 2, 2A, 2B, 3, 4 and 5B. Lean proves exact length, duplicate-freedom and completeness. Each generic evidence record is tagged with its canonical use-site and bound to event identity, matter identity and the s 1/s 19 condition. The 19 s 5B-specific sites map into the master inventory.
 
-**Closed sub-audits — 27/27:**
+**Closed sub-audits — 31/31:**
 - s 2: prescribed notice information and explanation manner (conditional on reasonable possibility).
 - s 2A: report form and submission manner (conditional on the reporting trigger).
 - s 2B: report form and submission manner (conditional on a report being made).
@@ -1501,7 +1501,7 @@ The historical `applicationDate` correction and its prior CI result are retained
 
 Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at code head `03ff4a33dac5378552c4d80f66e44beea1ac2047`. Details: `source/dva-section1-prescribed-ss2-3-consumer-closure-2026-12-31.md` and `source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md`.
 
-**Remaining Act-wide work:** the current text scan finds 67 literal “prescribed” occurrences on 64 lines, 65 outside the s 1 definition sentence. The 27-site master inventory closes only ss 2, 2A, 2B, 3 and 5B. Occurrences in ss 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19 must still be grouped into distinct statutory use-sites, source-verified and linked to actual DVA operational facts or expressly dispositioned as opaque/non-mechanisable. The 65 textual occurrences are not necessarily 65 distinct use-sites.
+**Remaining Act-wide work:** the current text scan finds 67 literal “prescribed” occurrences on 64 lines, 65 outside the s 1 definition sentence. The 31-site master inventory closes ss 2, 2A, 2B, 3, 4 and 5B. Occurrences in ss 4A, 5, 5A, 6, 8, 9, 10, 13 and 19 must still be grouped into distinct statutory use-sites, source-verified and linked to actual DVA operational facts or expressly dispositioned as opaque/non-mechanisable. The 65 textual occurrences are not necessarily 65 distinct use-sites.
 
 **Disposition:** U-107 remains open because the cross-section A5 definition-consumer audit is incomplete. This does not close A5, U-001 or U-002. Delegated regulation contents, prescribed-form schemas and external service procedures remain outside the current DVA-only source boundary.
 
