@@ -44,6 +44,9 @@ structure DVASection5BRemovalOrderTargetFacts where
   removalOrDisablingOrderIssued : Prop
   removalOrderIssuedAtSameTimeAsProtectionOrder : Prop
   removalOrderIdentity : Nat
+  protectionOrderIdentity : Nat
+  removalOrderProtectionOrderIdentity : Nat
+  orderRequiresImmediateRemovalOrDisablement : Prop
   orderedProviderIdentity : Nat
   orderedCommunicationIdentity : Nat
   communicationFacts : DVASection1ElectronicCommunicationFacts
@@ -68,7 +71,11 @@ def DVASection5BRemovalOrderTargetQualifies
         f.communicationFacts.communicationIdentity
         f.providerFacts.providerIdentity
         f.providerFacts.serviceFacts.serviceIdentity
-        hostFacts
+        hostFacts ∧
+  0 < f.removalOrderIdentity ∧
+  0 < f.protectionOrderIdentity ∧
+  f.removalOrderProtectionOrderIdentity = f.protectionOrderIdentity ∧
+  f.orderRequiresImmediateRemovalOrDisablement
 
 theorem dva_s5b6_order_target_requires_same_provider_identity
     (f : DVASection5BRemovalOrderTargetFacts)
@@ -110,6 +117,35 @@ theorem dva_s5b6_host_route_binds_same_provider_and_service
       hostFacts := by
     simpa [hRoute] using hUse
   exact ⟨hHost.2.1,hHost.2.2.1⟩
+
+
+theorem dva_s5b6_order_target_requires_same_protection_order_identity
+    (f : DVASection5BRemovalOrderTargetFacts)
+    (h : DVASection5BRemovalOrderTargetQualifies f) :
+    f.removalOrderProtectionOrderIdentity = f.protectionOrderIdentity :=
+  h.2.2.2.2.2.2.2.2.2.2.2
+
+theorem dva_s5b6_order_target_requires_immediate_removal_or_disablement
+    (f : DVASection5BRemovalOrderTargetFacts)
+    (h : DVASection5BRemovalOrderTargetQualifies f) :
+    f.orderRequiresImmediateRemovalOrDisablement :=
+  h.2.2.2.2.2.2.2.2.2.2.2.2
+
+theorem dva_s5b6_order_target_rejects_different_protection_order
+    (f : DVASection5BRemovalOrderTargetFacts)
+    (hWrong : f.removalOrderProtectionOrderIdentity ≠ f.protectionOrderIdentity) :
+    ¬ DVASection5BRemovalOrderTargetQualifies f := by
+  intro h
+  exact hWrong
+    (dva_s5b6_order_target_requires_same_protection_order_identity f h)
+
+theorem dva_s5b6_order_target_rejects_non_immediate_action
+    (f : DVASection5BRemovalOrderTargetFacts)
+    (hNoImmediate : ¬ f.orderRequiresImmediateRemovalOrDisablement) :
+    ¬ DVASection5BRemovalOrderTargetQualifies f := by
+  intro h
+  exact hNoImmediate
+    (dva_s5b6_order_target_requires_immediate_removal_or_disablement f h)
 
 private def s5b6CommunicationFixture :
     DVASection1ElectronicCommunicationFacts :=
@@ -175,6 +211,9 @@ example : DVASection5BRemovalOrderTargetQualifies
       removalOrDisablingOrderIssued := True
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
+      protectionOrderIdentity := 900
+      removalOrderProtectionOrderIdentity := 900
+      orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 800
       orderedCommunicationIdentity := 600
       communicationFacts := s5b6CommunicationFixture
