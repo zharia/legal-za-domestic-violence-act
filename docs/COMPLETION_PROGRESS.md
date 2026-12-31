@@ -301,3 +301,8 @@ Exact-head full CI [53053096003] passed at `b252b8082901753f5733cf41b9065a567cf2
 Completed the 69-unit nested-source semantic mapping for AR-031–AR-040 (64 s 5B rows plus s 5C(1)–(2)), including per-unit model/test evidence, reverse module-to-source mapping and active-core import reachability. Audit: `source/b2-ar031-ar040-nested-unit-review-2027-01-01.md`. U-139's three-category s 5B(10)(a) cost model and regressions are exact-head CI verified. **Batch 4 is accepted.**
 
 Batch 5 AR-041–AR-050 is now active: s 5C(3), s 6 and s 6A continuation. Whole-Act semantic/reverse-traceability acceptance for all 720 source rows and remaining nested units, the 52-term section 1 definition-consumer audit, semantic-vacuity/cross-section integrity, commencement/interpretation holds, independent South African legal review, and AR-051–AR-093 remain open.
+
+
+## 1 January 2027 — Batch 5 started; scope corrected
+
+Batch 5 AR-041–AR-050 covers s 5C(3), s 6, s 6A and s 7(1)–(2), not merely s 5C(3), s 6 and s 6A. The nested-source denominator is 82 units. Program increment and nested-unit mapping are now recorded in `docs/PROGRAM_INCREMENT_BATCH_5_AR041_AR050.md` and `source/b2-ar041-ar050-nested-unit-review-2027-01-01.md`. Semantic/source review, regression completion and exact-head full CI remain in progress.

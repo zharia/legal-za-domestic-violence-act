@@ -393,3 +393,8 @@ Latest code head: `6f8e389c203053b78d67155487f6f8e270f46725`. Exact-head full CI
 - [ ] 52-term section 1 definition-consumer audit; semantic-vacuity/cross-section integrity checks.
 - [ ] Commencement/interpretation holds and independent South African legal review.
 - [ ] Continue AR-051–AR-093 in ten-rule batches, with exact-head CI and reverse traceability for each batch.
+
+
+## Batch 5 scope correction — 1 January 2027
+
+AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit nested-source slice and acceptance checklist are recorded in `docs/PROGRAM_INCREMENT_BATCH_5_AR041_AR050.md` and `source/b2-ar041-ar050-nested-unit-review-2027-01-01.md`. Batch 5 is active; exact-head CI and final nested-unit acceptance remain pending.

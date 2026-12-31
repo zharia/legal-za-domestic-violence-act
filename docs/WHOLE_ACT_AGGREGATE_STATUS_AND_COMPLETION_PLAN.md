@@ -791,3 +791,8 @@ Batch 4 AR-031–AR-040 is accepted. Its 69 nested source units (64 s 5B rows pl
 **Next active batch: Batch 5 AR-041–AR-050.** Scope begins with s 5C(3) existing-order recording, non-contradiction and urgent override, then s 6 and s 6A continuation. Batch 5 acceptance requires nested-unit source/version reconciliation, explicit model/test links, positive/negative/boundary regressions, reverse traceability and exact-head full CI.
 
 Remaining whole-Act gates: complete semantic/reverse-traceability acceptance for all 720 source rows and all remaining nested units; finish the 52-term section 1 definition-consumer audit; run semantic-vacuity/cross-section integrity checks; retain commencement/interpretation holds until authoritative commencement evidence is resolved; obtain independent South African legal review; continue AR-051–AR-093 in ten-rule batches. The 720/720 source-path mapping count is not a claim that all 720 units have passed semantic review.
+
+
+## Batch 5 scope correction and active work — 1 January 2027
+
+Batch 5 AR-041–AR-050 covers **s 5C(3), s 6, s 6A and s 7(1)–(2)**. AR-050 is the s 7(1)–(2) tranche and must not be omitted from the batch denominator. The nested-source slice is 82 units: 4 s 5C(3), 43 s 6 register rows, 20 s 6A register rows and 15 s 7(1)–(2) units. Program increment: `docs/PROGRAM_INCREMENT_BATCH_5_AR041_AR050.md`. Unit mapping: `source/b2-ar041-ar050-nested-unit-review-2027-01-01.md`. Batch 5 remains in progress pending source/semantic/reverse-traceability acceptance and exact-head full CI.
