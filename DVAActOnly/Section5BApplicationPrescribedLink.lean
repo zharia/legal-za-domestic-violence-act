@@ -85,8 +85,7 @@ def DVASection5BProviderApplicationDecisionPrescribedLinked
     DVASection5BPrescribedUseEvidenceQualifies
       f.additionalEvidenceManner .providerApplicationAdditionalEvidenceManner
       f.decisionFacts.applicationFacts.applicationIdentity
-      f.decisionFacts.applicationFacts.applicationIdentity ∧
-    True) ∧
+      f.decisionFacts.applicationFacts.applicationIdentity) ∧
   DVASection5BPrescribedUseEvidenceQualifies
     f.outcomeNoticeForm .providerApplicationOutcomeNoticeForm
     f.decisionFacts.applicationFacts.applicationIdentity
@@ -106,6 +105,18 @@ theorem dva_s5b4_application_additional_evidence_request_requires_prescribed_man
   rcases hConditional hRequested with hManner
   rcases hManner with ⟨_, _, _, _, hMannerPrescribed⟩
   exact hMannerPrescribed
+
+/-- The affidavit requirement in s 5B(4)(b) is an affidavit requirement,
+not a prescribed-form requirement. The operational decision predicate
+retains it conditionally when additional evidence is requested. -/
+theorem dva_s5b4_additional_evidence_remains_by_affidavit
+    (f : DVASection5BProviderApplicationDecisionPrescribedLinkFacts)
+    (h : DVASection5BProviderApplicationDecisionPrescribedLinked f)
+    (hRequested : f.decisionFacts.additionalEvidenceRequested) :
+    f.decisionFacts.additionalEvidenceProvidedByAffidavit := by
+  rcases h with ⟨hDecision, _, _, _⟩
+  exact (dva_s5b_provider_application_additional_evidence_is_conditional_affidavit
+    f.decisionFacts hDecision hRequested).2
 
 theorem dva_s5b4_application_outcome_notice_requires_prescribed_form_and_manner
     (f : DVASection5BProviderApplicationDecisionPrescribedLinkFacts)
