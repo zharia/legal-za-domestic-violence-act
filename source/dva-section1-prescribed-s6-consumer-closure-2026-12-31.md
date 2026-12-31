@@ -2,8 +2,8 @@
 
 **Date:** 31 December 2026  
 **Status:** ACCEPTED — all nine s 6 use-sites are operationally joined.  
-**Candidate code head:** `6a87aedc2b54645b38b7bacc54bc8fd7ee3ed540`.  
-**CI:** [53028095424](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028095424) — queued at the time this note was prepared.
+**Accepted integrated code head:** `61fd79b416664bee573afac45ad16b6fd142cd82`.  
+**Exact-head full CI:** [53028492667](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028492667) — passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Source-derived use-sites and operational joins
 
@@ -31,7 +31,7 @@ Prescribed order contents, notification fields, service procedures and forwardin
 
 ## Master inventory
 
-The nine constructors extend the master `DVASection1PrescribedConsumerUse` inventory from 54 to 63. Exact-length, duplicate-freedom and constructor-completeness proofs remain part of the active Lean build.
+The nine constructors extend the master `DVASection1PrescribedConsumerUse` inventory from 54 to 63. Exact-length, duplicate-freedom and constructor-completeness proofs pass at the accepted integrated code head.
 
 ## Remaining Act-wide A5 work
 
