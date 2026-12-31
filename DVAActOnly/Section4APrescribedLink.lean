@@ -399,7 +399,6 @@ theorem dva_s4a_9_b_no_other_prescribed_information_requires_no_evidence
     (f : DVASection4AOtherPrescribedInformationLinkFacts)
     (hBase : DVASection4ACaptureLifecycleCompliant f.captureLifecycle)
     (hNone : f.captureLifecycle.otherPrescribedInformationIdentities = [])
-    (hNoCaptures : f.captureLifecycle.otherPrescribedInformationCaptures = [])
     (hNoEvidence : f.prescribedInformationEvidence = []) :
     DVASection4AOtherPrescribedInformationLinked f := by
   simp [DVASection4AOtherPrescribedInformationLinked, hBase,
