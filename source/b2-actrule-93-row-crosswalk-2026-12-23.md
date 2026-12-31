@@ -476,3 +476,8 @@ A new s 7(6) identity gap was found after the Batch 5 review: child-contact cond
 ## AR-059 — U-143 s 9(1) target/subject identity correction
 
 The "person in the domestic relationship" threat target and best-interests subject now bind to the complainant identity defined by s 1; the prior opaque boolean inputs have been removed. Positive/negative identity regressions added. Code commit `b69ddcca64507598df7409255f1b02159cb3a0e4`; exact-head CI pending.
+
+
+## AR-050 / AR-059 correction verification
+
+U-142 s 7(6) order/respondent identity and U-143 s 9(1) complainant-bound domestic-relationship target/subject corrections both pass exact-head full CI at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). U-142 is closed and AR-050 re-accepted; U-143 is closed for code/test verification while AR-059 remains within Batch 6's broader acceptance.

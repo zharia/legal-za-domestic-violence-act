@@ -128,3 +128,8 @@ The canonical source register slice for AR-051–AR-060 contains **50 rows**, no
 ## U-143 — s 9(1) domestic-relationship identity gap (1 January 2027)
 
 The source review identified an underconstrained identity category in s 9(1)(a) and (b): the model used opaque boolean fields instead of linking the "person in the domestic relationship" to the complainant identity under the section 1 definition. Removed both booleans; threat target and best-interests subject now require identity equality with the complainant. Added positive and negative regressions for each. Code commit `b69ddcca64507598df7409255f1b02159cb3a0e4`; exact-head CI pending. U-143 is open pending verification.
+
+
+## U-143 closure — s 9(1) domestic-relationship identity
+
+The section 1 domestic relationship is between complainant and respondent. The model no longer accepts an opaque boolean for the "person in the domestic relationship": s 9(1)(a) target and s 9(1)(b) subject now equal the complainant identity. The positive and mismatch regressions pass exact-head full CI at code head `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). U-143 is closed for implementation/executable verification. Batch 6 remains in progress pending all other 50-row source, semantic and reverse-traceability gates.

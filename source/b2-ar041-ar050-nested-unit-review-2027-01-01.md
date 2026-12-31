@@ -194,3 +194,8 @@ The earlier Batch 5 matrix remains valid as a source-to-module map, but AR-050 i
 ## U-142 active-core composition correction
 
 The first U-142 module-level repair compiled, but exact-head full CI exposed a stale aggregate theorem in `DomesticViolenceActCore.lean`. The core theorem now exposes the typed order-definition identity, section 1 qualification and general s 7 context, plus the same respondent identity. Code commit `0c8fab25f2a73052eeecb82feaf00c6e41fbf165`; exact-head full CI pending.
+
+
+## U-142 closure and Batch 5 re-acceptance
+
+The s 7(6) model now binds the child-contact power to a typed protection-order definition, the same order identity and the same respondent. Active-core composition and negative mismatch/use-context regressions pass exact-head full CI at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). U-142 is closed and AR-050 is re-accepted. All original 82 source-unit mappings remain in force.
