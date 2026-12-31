@@ -274,11 +274,11 @@ theorem dva_s5b10_a_costs_bind_each_category_to_its_statutory_event
   · intro hIncurred
     exact ⟨(hProvision hIncurred).2.1,(hProvision hIncurred).2.2⟩
   · intro hIncurred
-    obtain ⟨notificationFacts,hSome,hDuty,hDirection,hProvider⟩ :=
+    obtain ⟨_hEvent,notificationFacts,hSome,hDuty,hDirection,hProvider⟩ :=
       hNotification hIncurred
     exact ⟨notificationFacts,hSome,hProvider⟩
   · intro hIncurred
-    obtain ⟨removalFacts,hSome,hTarget,hOrder,hProvider,hCommunication⟩ :=
+    obtain ⟨_hEvent,removalFacts,hSome,hTarget,hOrder,hProvider,hCommunication⟩ :=
       hRemoval hIncurred
     exact ⟨removalFacts,hSome,hOrder,hProvider,hCommunication⟩
 
@@ -291,7 +291,7 @@ theorem dva_s5b10_a_cost_categories_exactly_track_incurred_events
         | .informationUnderSection5B1b => f.informationProvisionCostsActuallyIncurred
         | .informationUnderSection5B7 => f.notificationCostsActuallyIncurred
         | .removalOrDisablingAccessUnderSection5B6a => f.removalCostsActuallyIncurred) :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2
+  h.2.2.2.2.2.2.2.2.2.2.2.2
 
 structure DVASection5BCostAbilityInquiryFacts where
   courtHoldsInquiry : Prop
@@ -614,7 +614,7 @@ example : ¬ DVASection5BCostLiabilityQualifies
     dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
-    { s5bCostLiabilityFixture with informationProvisionCostsActuallyIncurred := False
+    { s5bCostLiabilityFixture with informationProvisionCostsActuallyIncurred := False,
       costCategories := [] } := by
   simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
     dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
