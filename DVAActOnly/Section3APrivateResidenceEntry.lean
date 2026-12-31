@@ -67,7 +67,6 @@ def DVASection3AEntryExecutionCompliant
     (DVASection3AEntryGatewayAvailable f.gatewayFacts ∧
       f.informationHolderIdentity =
         f.gatewayFacts.personWhoMayFurnishInformationIdentity ∧
-      f.gatewayFacts.personIsAtResidence ∧
       f.entryWithoutWarrant ∧
       f.entryPurposeIsInterrogationOfInformationHolder ∧
       f.entryPurposeIsObtainingStatementFromInformationHolder ∧
@@ -88,9 +87,9 @@ theorem dva_s3a_entry_requires_member_report_physical_violence_domestic_violence
     DVASection1ResidenceQualifies f.residenceEvidence ∧
     f.privateResidenceOnEvidence ∧
     f.reasonableSuspicionByMemberThatInformationHolderIsInPrivateResidence := by
-  exact ⟨h.1,h.2.1,h.2.2.2.2.1,h.2.2.2.2.2.2.1,
-    h.2.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2.2.1,
-    h.2.2.2.2.2.2.2.2.2.2.2⟩
+  rcases h with ⟨hMember,hReport,_,_,hPhysical,_,hDomestic,_,hResidence,
+    hPrivate,hSuspicion⟩
+  exact ⟨hMember,hReport,hPhysical,hDomestic,hResidence,hPrivate,hSuspicion⟩
 
 theorem dva_s3a_binds_report_offence_and_suspicion_to_same_incident_and_member
     (f : DVASection3AEntryGatewayFacts)
@@ -130,6 +129,9 @@ private def s3aDomesticViolence : DVASection1DomesticViolenceFacts :=
 private def s3aGateway : DVASection3AEntryGatewayFacts :=
   { memberFacts := s3aMember
     reportReceivedByMember := True
+    incidentIdentity := 70
+    reportIncidentIdentity := 70
+    allegedOffenceIncidentIdentity := 70
     allegedOffenceContainsPhysicalViolenceElement := True
     domesticViolenceIncident := s3aDomesticViolence
     personWhoMayFurnishInformationIdentity := 51
@@ -139,6 +141,7 @@ private def s3aGateway : DVASection3AEntryGatewayFacts :=
       usedAsPlaceOfResidenceByNaturalPerson := True
       otherPersonsAlsoOccupy := True }
     privateResidenceOnEvidence := True
+    suspicionOfficerIdentity := 31
     reasonableSuspicionByMemberThatInformationHolderIsInPrivateResidence := True }
 
 private def s3aEntry : DVASection3AEntryExecutionFacts :=
