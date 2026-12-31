@@ -172,7 +172,7 @@ example : DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : DVASection7EmergencyMonetaryReliefOrderIssued
@@ -191,7 +191,7 @@ example : DVASection7EmergencyMonetaryReliefOrderIssued
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : DVASection7EmergencyMonetaryReliefOrderIssued
@@ -213,7 +213,7 @@ example : DVASection7EmergencyMonetaryReliefOrderIssued
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
@@ -231,7 +231,7 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
@@ -252,7 +252,7 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
@@ -270,7 +270,7 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : DVASection7EmergencyMonetaryReliefNoOrderWithoutReliefEvidence
@@ -314,7 +314,7 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderIssued
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : DVASection7EmergencyMonetaryReliefOrderHasEffect
@@ -335,7 +335,7 @@ example : DVASection7EmergencyMonetaryReliefOrderHasEffect
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
@@ -365,7 +365,7 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
@@ -383,7 +383,7 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
@@ -401,7 +401,7 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
@@ -419,7 +419,7 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     DVASection1EmergencyCompensationQualifies,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7DistrictCourtFacts,s7FamilyCourtFacts]
 
 end DomesticViolenceAct
