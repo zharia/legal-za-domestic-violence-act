@@ -478,7 +478,7 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
     { s9SeizureOrder with seizureOrderMade := False } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
@@ -491,7 +491,7 @@ example : DVASection9WeaponSeizureOrderCompliant
       courtSatisfiedOnEvidence := False } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
@@ -500,7 +500,7 @@ example : DVASection9WeaponSeizureOrderCompliant
 
 example : DVASection9WeaponSeizureOrderCompliant s9SeizureOrder := by
   simp [DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
@@ -512,7 +512,7 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
     { s9SeizureOrder with
       weaponInPossessionOrControlOfRespondent := False } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
@@ -534,7 +534,7 @@ example : DVASection9WeaponSeizureOrderCompliant
           respondentThreatenedOrExpressedIntentionToKillOrInjure := True
           threatMadeByMeansOfThisWeapon := False } } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
@@ -556,7 +556,7 @@ example : DVASection9WeaponSeizureOrderCompliant
           ground := .useOrDependenceOnIntoxicatingLiquorOrDrugs
           groundIsAttributableToRespondent := True } } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
@@ -579,7 +579,7 @@ example : DVASection9WeaponSeizureOrderCompliant
           threatMadeByMeansOfThisWeapon := False } } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
@@ -602,7 +602,7 @@ example : DVASection9WeaponSeizureOrderCompliant
           threatMadeByMeansOfThisWeapon := False } } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
@@ -625,7 +625,7 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
           threatMadeByMeansOfThisWeapon := False } } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
@@ -649,7 +649,7 @@ example : DVASection9WeaponSeizureOrderCompliant
           groundIsAttributableToRespondent := True } } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
@@ -678,7 +678,7 @@ example : DVASection9WeaponSeizureOrderCompliant
           groundIsAttributableToRespondent := True } } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
@@ -707,7 +707,7 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
           groundIsAttributableToRespondent := False } } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
@@ -720,7 +720,7 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
       seizureOrderNotLimitedByEmploymentRequirements := False } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
@@ -734,7 +734,7 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
       section4_1AffidavitEvidenceIncluded := False } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,
@@ -779,7 +779,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
     s9ParagraphBWeaponCustody := by
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
@@ -793,7 +793,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
       returnOrderMadeByCourt := False } := by
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
@@ -850,7 +850,7 @@ example : DVASection9ParagraphAWeaponHandlingCompliant
     s9ParagraphAHandling := by
   simp [DVASection9ParagraphAWeaponHandlingCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
@@ -866,7 +866,7 @@ example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
     { s9ParagraphAHandling with weaponRetainedBySAPS := False } := by
   simp [DVASection9ParagraphAWeaponHandlingCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
@@ -1042,7 +1042,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1055,7 +1055,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1068,7 +1068,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1084,7 +1084,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1101,7 +1101,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1116,7 +1116,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
       returnRecipientIdentity := 3 } := by
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
@@ -1134,7 +1134,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
       courtSatisfiedWeaponValueBelowMinisterGazettedAmount := True } := by
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
@@ -1153,7 +1153,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
       courtSatisfiedForfeitureIsInSafetyInterest := False } := by
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
@@ -1167,7 +1167,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     { s9ParagraphBWeaponCustody with custodyWeaponIdentity := 99 } := by
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1180,7 +1180,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
       returnConditionsSatisfied := False } := by
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1196,7 +1196,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
       returnNotOrderedWithin12Months := True } := by
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1212,7 +1212,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
       courtSatisfiedWeaponValueBelowMinisterGazettedAmount := False } := by
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1223,7 +1223,7 @@ example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
     { s9ParagraphAHandling with retainedWeaponIdentity := 99 } := by
   simp [DVASection9ParagraphAWeaponHandlingCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1237,7 +1237,7 @@ example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
     { s9ParagraphAHandling with recordIdentity := 91 } := by
   simp [DVASection9ParagraphAWeaponHandlingCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1252,7 +1252,7 @@ example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
         { s9ParagraphAHandling.clerkReferralFacts with recordIdentity := 91 } } := by
   simp [DVASection9ParagraphAWeaponHandlingCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1268,7 +1268,7 @@ example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
           recordCopyRecipientStationCommanderIdentity := 99 } } := by
   simp [DVASection9ParagraphAWeaponHandlingCompliant,
     DVASection9WeaponSeizureOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1287,7 +1287,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1303,7 +1303,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
@@ -1319,7 +1319,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
   simp [DVASection9ParagraphBWeaponCustodyCompliant,
     DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
     DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
