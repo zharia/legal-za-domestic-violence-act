@@ -283,7 +283,7 @@ The former abstract-only limitation has been closed. All 19 s 5B prescribed-use 
 
 ## 31 December 2026 — s 5B provider application/decision prescribed joins
 
-- [x] The s 5B use-site inventory distinguishes the provider-application affidavit from the additional-evidence affidavit form; the finite inventory is now 20, not 19.
+- [x] The s 5B finite inventory contains 19 use-site constructors. The provider-application affidavit is a prescribed-form use-site; the s 5B(4)(b) provider's additional-evidence affidavit is not prescribed as to form. The s 5B(6)(c) prescribed-form affidavit is the court's request instrument.
 - [x] The provider-application record has a distinct application identity separate from the direction identity.
 - [x] s 5B(3)(b) prescribed application manner and affidavit form are linked to the actual application identity.
 - [x] s 5B(4) additional-evidence manner and affidavit form are conditionally linked when the court requests additional evidence; the affidavit form is separately inventoried.
