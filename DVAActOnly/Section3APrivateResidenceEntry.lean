@@ -95,9 +95,10 @@ theorem dva_s3a_entry_requires_member_report_physical_violence_domestic_violence
     DVASection1ResidenceQualifies f.residenceEvidence ∧
     f.privateResidenceOnEvidence ∧
     f.reasonableSuspicionByMemberThatInformationHolderIsInPrivateResidence := by
-  rcases h with ⟨hMember,hReport,_,_,hPhysical,_,_,_,hDomestic,_,hResidence,
-    hPrivate,hSuspicion⟩
-  exact ⟨hMember,hReport,hPhysical,hDomestic,hResidence,hPrivate,hSuspicion⟩
+  exact ⟨h.1,h.2.1,h.2.2.2.2.1,h.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
 theorem dva_s3a_binds_report_offence_and_suspicion_to_same_incident_and_member
     (f : DVASection3AEntryGatewayFacts)
