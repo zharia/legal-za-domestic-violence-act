@@ -110,9 +110,7 @@ theorem dva_s3a_force_requires_non_admission_resistance_and_necessity
     f.occupierDidNotProvideAdmission ∧
     f.resistanceAgainstEntry ∧
     f.forceReasonablyNecessaryToOvercomeResistance := by
-  rcases h hEntry with
-    ⟨_,_,_,_,_,_,_,hForceAllowed⟩
-  exact hForceAllowed hForce
+  exact (h hEntry).2.2.2.2.2.2.2 hForce
 
 private def s3aMember : DVASection1MemberOfSAPSFact :=
   { personIdentity := 31
