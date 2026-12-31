@@ -532,3 +532,8 @@ The recommendation model now binds the station the complainant is recommended to
 ## 31 December 2026 — section 7(2)(a)(ii) accompaniment destination accepted
 
 The accompaniment destination is now explicitly bound to the specified place in the order term; core projection and negative mismatch regression added. Exact-head full CI [52977533378](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977533378) passed at `a4b48c88dc4e0cff021383d32664625bd3e2eb83`; U-121 resolved. AR-050 remains open for full section 7 closure.
+
+
+## 31 December 2026 — AR-050 section 7 current-unit routing matrix
+
+The current section 7 hierarchy is now mapped from the source text to active DVA-only predicates and integration modules in `source/dva-section7-current-act-source-to-model-matrix-2026-12-31.md`. The matrix covers the chapeau and every nested unit of s 7(1)–(7), including s 7(2)(a)(i)–(ii), s 7(4A)(a)–(e) and s 7(7)(a)–(b). This closes the routing inventory for s 7, not AR-050 itself. Remaining acceptance is a row-by-row legal-semantic, source and reverse-traceability review, followed by exact-head CI.
