@@ -1919,13 +1919,13 @@ theorem act_only_core_s21_savings_requires_exact_legacy_matter_class
 
 theorem act_only_core_s21_savings_preserves_matter_identity
     (f : DVASection21SavingsFacts) :
-    DVASection21DeemedMatterIdentity f = f.sourceMatterIdentity :=
+    DVASection21DeemedMatterIdentity f h = f.sourceMatterIdentity :=
   dva_s21_savings_preserves_matter_identity f
 
 theorem act_only_core_s21_savings_preserves_qualifying_matter_kind
     (f : DVASection21SavingsFacts)
     (h : DVASection21SavingsApplies f) :
-    DVASection21DeemedMatterKind f.sourceMatterKind ≠ none :=
+    DVASection21DeemedMatterKind f h ≠ .other :=
   dva_s21_savings_always_maps_to_one_of_three_deemed_classes f h
 
 theorem act_only_core_s7_1_a_requires_DVA_domestic_violence_evidence
