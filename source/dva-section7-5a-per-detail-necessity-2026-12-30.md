@@ -2,7 +2,7 @@
 
 **Date:** 30 December 2026  
 **Current statutory unit:** Act 116 of 1998, s 7(5)(a)  
-**Status:** implementation committed; exact-head CI pending.
+**Status:** accepted current-Act semantic correction.
 
 ## Statutory rule
 
@@ -23,4 +23,4 @@ The model now carries `detailsNecessitatedByOrderTerms` as a detail-kind set and
 
 The change does not invent an external test for necessity; it makes the existing statutory exception detail-specific rather than a free-standing global assertion.
 
-**Code head:** `834e34c9d2657b78937f31cec22a4b2c878a85ed`. Exact-head full CI pending.
+**Accepted code head:** `a68dd6b367b4055d8be3e39bfd453d5ac55b7391`; exact-head full CI [52945849785](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52945849785) passed all gates at code head `a68dd6b367b4055d8be3e39bfd453d5ac55b7391`, including the full Lean build and executable model inventory.
