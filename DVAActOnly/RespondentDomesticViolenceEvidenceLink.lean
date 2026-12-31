@@ -114,17 +114,8 @@ theorem dva_s1_2_c_typed_link_requires_same_actor_where_form_supplies_one
   simpa [DVASection1ThirdPartyDeemingEvidenceLinkQualifies,hActor] using h.2.2.2
 
 private def respondentLinkNoRelationshipEvidence
-    (complainant actor : Nat) : DVASection1DomesticRelationshipEvidence :=
-  { complainantIdentity := complainant
-    respondentIdentity := actor
-    route := .marriedUnderLawCustomOrReligion
-    marriedUnderLawCustomOrReligion := False
-    cohabitedInNatureOfMarriage := False
-    parentOrHadParentalResponsibility := False
-    familyRelatedByConsanguinityAffinityOrAdoption := False
-    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-    closeRelationshipAssessment := none
-    sharedOrFormerlySharedResidence := False }
+    (complainant actor : Nat) : DVASection1ThirdPartyActorRelationshipEvidence :=
+  DVASection1ThirdPartyActorNoRelationshipEvidence complainant actor
 
 private def respondentLinkRelationship
     (complainant respondent : Nat) : DVASection1DomesticRelationshipEvidence :=
