@@ -330,7 +330,7 @@ theorem dva_s4a_9_a_rejects_aliased_outcome_and_service_events
     ¬ DVASection4AClerkNotificationPrescribedLinked f := by
   intro h
   rcases h with ⟨_, _, _, _, _, hDistinctOutcomeService, _, _⟩
-  exact hAlias (hDistinctOutcomeService hOutcome hService)
+  exact hDistinctOutcomeService hOutcome hService hAlias
 
 theorem dva_s4a_9_a_no_notification_trigger_requires_no_prescribed_evidence
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
