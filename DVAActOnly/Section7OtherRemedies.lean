@@ -53,6 +53,14 @@ theorem dva_s7_7_a_prohibits_refusal_merely_because_other_remedies_exist
 court must keep the same protection-order provision in force for the
 limited period it determines, so the same party can seek appropriate
 relief under the other relevant law. -/
+/-- The DVA itself names the Maintenance Act, 1998, as an example of
+another relevant law. Other relevant-law references remain opaque; no
+external statute's content or procedure is imported. -/
+inductive DVASection7_7OtherRelevantLaw
+  | maintenanceAct1998
+  | other (identity : Nat)
+  deriving DecidableEq, Repr
+
 structure DVASection7_7LimitedPeriodFacts where
   protectionOrderIdentity : Nat
   provisionIdentity : Nat
@@ -63,8 +71,8 @@ structure DVASection7_7LimitedPeriodFacts where
   courtFacts : DVASection1CourtFacts
   provisionDealsWithMatterToBeFurtherDealtWithUnderOtherRelevantLaw : Prop
   furtherDealingIsInInterestsOfJustice : Prop
-  otherRelevantLawIdentity : Nat
-  opportunityOtherRelevantLawIdentity : Nat
+  otherRelevantLaw : DVASection7_7OtherRelevantLaw
+  opportunityOtherRelevantLaw : DVASection7_7OtherRelevantLaw
   partyConcernedIdentity : Nat
   opportunityPartyIdentity : Nat
   limitedPeriodIdentity : Nat
@@ -88,7 +96,7 @@ def DVASection7_7LimitedPeriodDutySatisfied
       f.provisionRemainsInForceForCourtDeterminedLimitedPeriod ∧
       f.orderedPeriodIdentity = f.limitedPeriodIdentity ∧
       f.opportunityPartyIdentity = f.partyConcernedIdentity ∧
-      f.opportunityOtherRelevantLawIdentity = f.otherRelevantLawIdentity ∧
+      f.opportunityOtherRelevantLaw = f.otherRelevantLaw ∧
       f.opportunityToSeekAppropriateReliefAfforded)
 
 theorem dva_s7_7_b_opinion_triggers_mandatory_limited_period_order
@@ -136,8 +144,8 @@ private def s7_7LimitedPeriod : DVASection7_7LimitedPeriodFacts :=
     courtFacts := s7_7CourtFacts
     provisionDealsWithMatterToBeFurtherDealtWithUnderOtherRelevantLaw := True
     furtherDealingIsInInterestsOfJustice := True
-    otherRelevantLawIdentity := 30
-    opportunityOtherRelevantLawIdentity := 30
+    otherRelevantLaw := .other 30
+    opportunityOtherRelevantLaw := .other 30
     partyConcernedIdentity := 40
     opportunityPartyIdentity := 40
     limitedPeriodIdentity := 50
@@ -212,6 +220,23 @@ example : ¬ DVASection7_7RefusalCompliant
 
 example : ¬ DVASection7_7LimitedPeriodDutySatisfied
     { s7_7LimitedPeriod with opportunityOtherRelevantLawIdentity := 99 } := by
+  simp [DVASection7_7LimitedPeriodDutySatisfied,
+    s7_7LimitedPeriod,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion,s7_7CourtFacts]
+
+
+example : DVASection7_7LimitedPeriodDutySatisfied
+    { s7_7LimitedPeriod with
+      otherRelevantLaw := .maintenanceAct1998
+      opportunityOtherRelevantLaw := .maintenanceAct1998 } := by
+  simp [DVASection7_7LimitedPeriodDutySatisfied,
+    s7_7LimitedPeriod,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion,s7_7CourtFacts]
+
+example : ¬ DVASection7_7LimitedPeriodDutySatisfied
+    { s7_7LimitedPeriod with
+      otherRelevantLaw := .maintenanceAct1998
+      opportunityOtherRelevantLaw := .other 30 } := by
   simp [DVASection7_7LimitedPeriodDutySatisfied,
     s7_7LimitedPeriod,DVASection1CourtQualifies,
     DVASection1CourtQualifiesForVersion,s7_7CourtFacts]
