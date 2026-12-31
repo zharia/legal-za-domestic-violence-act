@@ -676,7 +676,7 @@ example : ¬ DVASection5BCostLiabilityQualifies
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with costProviderIdentity := 999 } := by
   simp [DVASection5BCostLiabilityQualifies,
-    dvaSection5BTariffCategories,s5bCostLiabilityFixture_communication_mismatch_context,s5bCostLiabilityFixture_direction_provider_identity,s5bCostLiabilityFixture_direction_communication_identity,s5bCostLiabilityFixture_complainant_liability,s5bCostLiabilityFixture_gateway_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
+    dvaSection5BTariffCategories,s5bCostLiabilityFixture_provider_mismatch_context,s5bCostLiabilityFixture_direction_provider_identity,s5bCostLiabilityFixture_direction_communication_identity,s5bCostLiabilityFixture_complainant_liability,s5bCostLiabilityFixture_gateway_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with costDirectionIdentity := 999 } := by
@@ -693,7 +693,7 @@ example : ¬ DVASection5BCostLiabilityQualifies
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with costCommunicationIdentity := 999 } := by
   simp [DVASection5BCostLiabilityQualifies,
-    dvaSection5BTariffCategories,s5bCostLiabilityFixture_gateway_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
+    dvaSection5BTariffCategories,s5bCostLiabilityFixture_communication_mismatch_context,s5bCostLiabilityFixture_direction_provider_identity,s5bCostLiabilityFixture_direction_communication_identity,s5bCostLiabilityFixture_complainant_liability,s5bCostLiabilityFixture_gateway_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with informationProvisionCostsActuallyIncurred := False } := by
