@@ -41,6 +41,22 @@ theorem dva_s4_1_a_application_requires_section1_prescribed_form_and_manner
   rcases h with ⟨_, _, hForm, hManner⟩
   exact ⟨hForm.2.2.2.2, hManner.2.2.2.2⟩
 
+theorem dva_s4_1_a_application_rejects_wrong_form_use_site
+    (f : DVASection4ApplicationPrescribedLinkFacts)
+    (hWrong : f.formEvidence.useSite ≠ .section4ApplicationForm) :
+    ¬ DVASection4ApplicationPrescribedLinked f := by
+  intro h
+  rcases h with ⟨_, _, hForm, _⟩
+  exact hWrong hForm.1
+
+theorem dva_s4_1_a_application_rejects_wrong_manner_use_site
+    (f : DVASection4ApplicationPrescribedLinkFacts)
+    (hWrong : f.mannerEvidence.useSite ≠ .section4ApplicationManner) :
+    ¬ DVASection4ApplicationPrescribedLinked f := by
+  intro h
+  rcases h with ⟨_, _, _, hManner⟩
+  exact hWrong hManner.1
+
 theorem dva_s4_1_a_application_rejects_wrong_form_event
     (f : DVASection4ApplicationPrescribedLinkFacts)
     (hWrong : f.formEvidence.eventIdentity ≠
@@ -82,6 +98,15 @@ theorem dva_s4_2_clerk_information_requires_section1_prescribed_manner
     DVASection1PrescribedQualifies f.mannerEvidence.prescribedMatter := by
   rcases h.2 hUnrepresented with ⟨_, _, _, _, hPrescribed⟩
   exact hPrescribed
+
+theorem dva_s4_2_clerk_information_rejects_wrong_use_site
+    (f : DVASection4ClerkInformationPrescribedLinkFacts)
+    (hUnrepresented :
+      f.informationFacts.recipientNotRepresentedByLegalRepresentative)
+    (hWrong : f.mannerEvidence.useSite ≠ .section4ClerkInformationManner) :
+    ¬ DVASection4ClerkInformationPrescribedLinked f := by
+  intro h
+  exact hWrong (h.2 hUnrepresented).1
 
 theorem dva_s4_2_clerk_information_rejects_wrong_event
     (f : DVASection4ClerkInformationPrescribedLinkFacts)
@@ -139,6 +164,15 @@ theorem dva_s4_7_a_other_prescribed_information_requires_section1_definition
     ∀ evidence ∈ f.prescribedInformationEvidence,
       DVASection1PrescribedQualifies evidence.prescribedMatter := by
   exact h.2.2.2.2.2
+
+theorem dva_s4_7_a_rejects_wrong_prescribed_information_use_site_list
+    (f : DVASection4OtherPrescribedInformationLinkFacts)
+    (hWrong : f.prescribedInformationEvidence.map (fun e => e.useSite) ≠
+      List.replicate f.captureLifecycle.otherPrescribedInformationIdentities.length
+        .section4OtherPrescribedInformation) :
+    ¬ DVASection4OtherPrescribedInformationLinked f := by
+  intro h
+  exact hWrong h.2.1
 
 theorem dva_s4_7_a_rejects_wrong_prescribed_information_event_list
     (f : DVASection4OtherPrescribedInformationLinkFacts)
