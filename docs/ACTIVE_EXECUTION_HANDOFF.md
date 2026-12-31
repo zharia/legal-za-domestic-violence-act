@@ -2848,7 +2848,7 @@ The shared s 7(1) context now binds direct complainant evidence to the responden
 
 ## 31 December 2026 — s 5B prescribed-use closure and remaining work order
 
-**Accepted:** all 19 s 5B prescribed-use constructors have operational joins. Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at `1d67fd793cf7b6fc9372309270701ec3ba77e43c`. The s 5B sub-audit is closed; A5 remains open for the other section occurrences. Full mapping: `source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md`.
+**Accepted:** all 27 currently inventoried prescribed-use sites across ss 2, 2A, 2B, 3 and 5B have operational joins. Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at `03ff4a33dac5378552c4d80f66e44beea1ac2047`. The s 5B sub-audit is closed; A5 remains open for the other section occurrences. Full mapping: `source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md`.
 
 **Next batches, in dependency order:**
 1. **A5 cross-section consumer closure:** complete the source-first grouping and disposition of the 65 literal “prescribed” occurrences outside the s 1 definition sentence. The current master inventory contains 27 operationally joined sites across ss 2, 2A, 2B, 3 and 5B. The remaining section groups are ss 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19. The 65 textual occurrences are not presumed to be 65 distinct use-sites. Bind each remaining use-site to operational facts or record an explicit opaque/non-mechanisable disposition.
