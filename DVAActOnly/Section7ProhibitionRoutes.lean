@@ -160,6 +160,7 @@ def DVASection7_1FPlaceProhibitionPermitted
     (f : DVASection7_1FPlaceProhibitionFacts) : Prop :=
   f.prohibitionImposed →
     (DVASection7_1ProhibitionContextQualifies f.context ∧
+      f.placeIdentity = f.orderPlaceIdentity ∧
       f.placeIsComplainantWorkplaceOrPlaceOfStudies)
 
 /-- Section 7(1)(g): the complainant must ordinarily live or have lived in
@@ -223,6 +224,7 @@ def DVASection7_1HOtherSpecifiedActProhibitionPermitted
     (f : DVASection7_1HOtherSpecifiedActProhibitionFacts) : Prop :=
   f.prohibitionImposed →
     (DVASection7_1ProhibitionContextQualifies f.context ∧
+      f.otherActIdentity = f.orderSpecifiedActIdentity ∧
       f.otherActSpecifiedInProtectionOrder)
 
 
@@ -231,7 +233,7 @@ theorem dva_s7_1_f_place_is_the_same_place_named_by_order
     (h : DVASection7_1FPlaceProhibitionPermitted f)
     (hImposed : f.prohibitionImposed) :
     f.placeIdentity = f.orderPlaceIdentity :=
-  (h hImposed).2.2.1
+  (h hImposed).2.1
 
 theorem dva_s7_1_h_other_act_is_the_same_act_named_by_order
     (f : DVASection7_1HOtherSpecifiedActProhibitionFacts)
