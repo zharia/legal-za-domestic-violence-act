@@ -74,6 +74,7 @@ import DVAActOnly.Section5BProviderRegisterAndCosts
 import DVAActOnly.Section5And6ProtectionOrders
 import DVAActOnly.Section5AWitness
 import DVAActOnly.Section5PrescribedLink
+import DVAActOnly.Section6PrescribedLink
 import DVAActOnly.Section5APrescribedLink
 import DVAActOnly.Section5CExistingAndReciprocalOrders
 import DVAActOnly.Section6ARepositoryGovernance
