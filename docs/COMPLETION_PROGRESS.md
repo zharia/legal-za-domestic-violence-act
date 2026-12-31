@@ -1,10 +1,14 @@
 ## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
 
-**Latest accepted code commit:** 6481d69111daa08489f6c879740169e65b72f68b on main. Exact-head full CI [53029936199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53029936199) passed, including the DVA-only import boundary, whitespace check, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The earlier regression-hardening attempt failed on incorrect conjunction projections; those proofs were corrected against the actual evidence structure and the exact-head run above passed.
+**Latest accepted code head:** f16444dfcf8a8bac001ea86560e98d95026770ac on main. Exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564) passed: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The later documentation/crosswalk updates also passed exact-head full CI [53034081534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034081534).
 
-**Prescribed-use status:** 72 distinct operative use-sites are represented in DVAActOnly/Definitions.lean. The five additional sites are s 9(4)(a), s 10(1)(a), s 10(3), s 13(1)(a) and s 13(1)(c), linked conditionally to the actual statutory event and bound to the relevant order/document identity in DVAActOnly/Section9To13PrescribedLink.lean. Fifteen negative theorems reject wrong use-sites, event identities and matter/document identities across all five links. Section 19(1)(a) and (d) describe subjects of the regulation-making power rather than downstream consumer uses; s 19(1)(e) uses the verb “prescribe”. Their source disposition is recorded in source/dva-section1-prescribed-s19-nonconsumer-disposition-2026-12-31.md. U-107's “prescribed” use-site audit is closed.
+**Prescribed-use status:** 72/72 distinct operative use-sites are joined across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10 and 13. The s 19(1)(a)/(d) references are regulation-authority scope descriptions, not additional consumer sites; s 19(1)(e) uses the verb “prescribe”. U-107's prescribed-use audit is closed. Fifteen negative Lean theorems protect the five latest s 9/10/13 joins.
 
-**Still open:** the remaining section 1 definition-consumer audit beyond “prescribed”; the 93-rule semantic review; per-unit source-to-predicate/proof/test acceptance and reverse traceability across the 720-unit source register; semantic-vacuity and cross-section identity review; bounded interpretation and commencement issues; and independent South African legal review. A successful Lean build is not legal completeness.
+**Semantic batch 1:** AR-001–AR-010 is accepted at the exact-head CI above. The batch corrected s 2A discretionary further-service semantics, designation identity/route evidence, s 2A/s 2B report and recipient identity links, s 2A(3) report-linked immunity, s 3 arrest/assistance separation, and s 3A suspicion identity continuity. The s 13 shared-residence end-to-end model now binds immediate service and personal hand-service to one service-event identity. The full review is recorded in source/b2-ar001-ar010-semantic-review-2026-12-31.md.
+
+**Open issue U-124:** the s 3(3)(b) prescribed list, notice and explanation facts are not yet explicitly recipient-bound to the same DVA-defined complainant; the explanation is not explicitly bound to the same notice. The current actor/assistance interpretation is documented in the AR-010 review. U-124 requires identity-bound recipient and same-notice regressions before AR-010 can be treated as fully closed at the consumer-identity level.
+
+**Remaining work:** continue AR-011–AR-020 (s 3A, s 4 and s 4A), then ten-rule batches through AR-093; complete the remaining section 1 definition-consumer audit beyond “prescribed”; reconcile all 693 nested units to predicates/proofs/tests and the 720-row reverse traceability register; finish semantic-vacuity and cross-section identity review; resolve bounded commencement/interpretation holds; obtain independent South African legal review. A successful Lean build is not legal completeness.
 
 # Current-Act completion progress
 
@@ -15,8 +19,8 @@
 
 ## Verified implementation checkpoint
 
-- **Latest accepted code head:** `84638419042d7693bd114178b37f8e67da83cde6`.
-- **Exact-head full CI:** [53028706335](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028706335) passed at `5c0fa0ed3e6eece01dbb3481331be1b52f13ab9b`.
+- **Latest accepted code head:** `f16444dfcf8a8bac001ea86560e98d95026770ac`.
+- **Exact-head full CI:** [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564) passed at `f16444dfcf8a8bac001ea86560e98d95026770ac`.
 - **Gates passed:** DVA-only import/scope boundary, whitespace validation, proof-hole/admitted-proof scan, Lake resolution, full Lean build and executable model inventory.
 - **Previous CI defects:** the s 5B prescribed-consumer negative proofs failed because the updated fixture records were not unfolded in the contradiction proofs. The proofs were corrected; the exact-head run above passed. A subsequent inventory-hardening increment added explicit no-duplicates and constructor-completeness proofs and also passed.
 
@@ -43,6 +47,10 @@ Twelve s 5 use-sites are joined to interim-order form, respondent service, immed
 ### Section 1 — “prescribed” definition: section 5A subpoena consumer
 
 Section 5A(1)'s prescribed subpoena-issuance manner is joined to the same subpoena event/matter identity through `DVASection5ASubpoenaPrescribedLinked`. Wrong-event and wrong-use-site regressions pass. Prescribed manner remains opaque. Source: `source/dva-section1-prescribed-s5a-consumer-closure-2026-12-31.md`. Exact-head full CI [53028706335](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028706335) passed at `5c0fa0ed3e6eece01dbb3481331be1b52f13ab9b`.
+
+### Whole-Act semantic review — AR-001–AR-010
+
+The first ten-rule semantic batch is accepted at code head `f16444dfcf8a8bac001ea86560e98d95026770ac`, exact-head CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564). It corrected s 2A discretionary service/referral semantics, designation/person identity, s 2A/s 2B report/recipient links, report-linked immunity, s 3 arrest/assistance separation, and s 3A information-holder/residence suspicion identity. The detailed rule-by-rule review is in `source/b2-ar001-ar010-semantic-review-2026-12-31.md`. U-124 remains open for s 3(3)(b) recipient and same-notice identity continuity.
 
 ### Section 1 — “prescribed” definition and section 5B source-use inventory
 
