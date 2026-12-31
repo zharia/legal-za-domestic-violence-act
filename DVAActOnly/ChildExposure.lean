@@ -187,7 +187,10 @@ example : DVASection1ChildExposureQualifies
       99) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
-    DVASection1ThirdPartyActorQualifies,childNoRelationshipEvidence,
+    DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,childNoRelationshipEvidence,
     DVASection1DomesticRelationshipEstablished,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
@@ -228,7 +231,10 @@ example : ¬ DVASection1ChildExposureQualifies
       99) := by
   simp [childExposureFixture,DVASection1ChildExposureQualifies,
     DVASection1RespondentAttributionQualifies,
-    DVASection1ThirdPartyActorQualifies,
+    DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,
     DVASection1DomesticRelationshipEstablished,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
