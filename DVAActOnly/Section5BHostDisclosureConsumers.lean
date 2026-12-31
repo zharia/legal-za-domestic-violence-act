@@ -352,6 +352,7 @@ private def s5bCancellationApplicationFacts
   { directionServedOnProvider := True
     directionIdentity := 700
     servedDirectionIdentity := 700
+    applicationIdentity := 701
     providerFacts := s5bCancellationProviderFixture
     applicationProviderIdentity := 10
     applicationInPrescribedManner := True
