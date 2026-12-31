@@ -605,7 +605,7 @@ section 4, also apply for the relief referred to in paragraph (a) against a thir
 (c)   A respondent who uses a third party actor to commit an act of domestic violence against  
 a complainant, is for purposes of this Act regarded as having committed such act of  
 domestic violence, personally.  
-[S 1 amended by s 10(2) of Act 31 of 2008 with effect from 9 August 2010; substituted by s 2 of Act 14 of 2021 with effect from 14 April 2023.]  
+[S 1 amended by s 10(2) of Act 31 of 2008 with effect from 9 August 2010; substituted by s 2 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]  
 
 ## 2. Duty to assist and inform complainant of rights
 
@@ -622,7 +622,7 @@ the complainant in the official language of the complainant’s choice; and
 (c)   if it is reasonably possible to do so, explain to the complainant the content of such notice  
 in the prescribed manner, including the remedies at their disposal in terms of this Act and  
 the right to lodge a criminal complaint, if applicable.  
-> [S 2(c) substituted by s 3 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 2(c) substituted by s 3 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 2A. Obligations of functionaries relating to domestic violence
 
@@ -661,7 +661,7 @@ conduct prohibiting the disclosure of personal information; and
 
 (b)   is entitled to have their identity kept confidential, unless the interests of justice require  
 otherwise.  
-> [S 2A inserted by s 4 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 2A inserted by s 4 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 2B. Obligation to report domestic violence and to provide information
 
@@ -691,7 +691,7 @@ of personal information; and
 otherwise.  
 
 (4)   A person who fails to comply with subsection (1), is guilty of an offence.  
-> [S 2B inserted by s 4 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 2B inserted by s 4 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 3. Arrest by peace officer without warrant and assistance to complainant
 
@@ -724,7 +724,7 @@ the right to lodge a criminal complaint, if applicable; and
 
 (c)   provide such further  
 assistance as contemplated in section 18B.  
-> [S 3 substituted by s 5 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 3 substituted by s 5 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 3A. Entering of private residence for purposes of obtaining evidence
 
@@ -746,7 +746,7 @@ member seeks to enter that residence; and
 (b)   may, if an occupier of the residence does not provide admission to the residence, use such  
 force as may be reasonably necessary to overcome any resistance against entry to the  
 residence, including the breaking of any door or window of that residence.  
-> [S 3A inserted by s 6 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 3A inserted by s 6 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 4. Application for protection order
 
@@ -809,7 +809,7 @@ electronic repository.
 
 (b)   The clerk of the court must immediately submit an application referred to in subsection  
 (1)(b)(i) and supporting affidavits to the court.  
-> [S 4 substituted by s 7 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 4 substituted by s 7 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 4A. Domestic violence safety monitoring notice
 
@@ -904,7 +904,7 @@ commander referred to in subsection (7) or their delegate.
 (12)   The National Commissioner of the South African Police Service in consultation with the Director-  
 General must, in terms of section 18(3), issue national instructions as may be necessary for the  
 purpose of giving effect to the provisions of this section by the South African Police Service.  
-> [S 4A inserted by s 8 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 4A inserted by s 8 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 5. Consideration of application and issuing of interim protection order
 
@@ -1017,7 +1017,7 @@ choice.
 (9)   An interim protection order issued in terms of this section remains in force until it is set aside by  
 a competent court.  
 [S 5 amended by s 19 of Act 55 of 2003 with effect from 31 March 2005; substituted by s 9 of Act 14  
-of 2021 with effect from 14 April 2023.]  
+of 2021 commencement interval unresolved under the permitted source boundary.]  
 
 ## 5A. Attendance of witnesses
 
@@ -1050,7 +1050,7 @@ may be adjourned;
 
 (d)   produce any book, document, object or thing specified in the subpoena, is guilty of an  
 offence.  
-> [S 5A inserted by s 10 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 5A inserted by s 10 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 5B. Electronic communications service provider to furnish particulars to court
 
@@ -1255,7 +1255,7 @@ in terms of subsection (6)(a) or any variation in terms of subsection (6)(d) the
 (12)   For purposes of this section “host” means to store an electronic communication on an electronic  
 communications network that is used to provide an electronic communications service, where it  
 can be viewed, copied or downloaded.  
-> [S 5B inserted by s 10 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 5B inserted by s 10 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 5C. Existing and reciprocal orders or applications
 
@@ -1287,7 +1287,7 @@ notwithstanding any other order, issue a protection order or impose any conditio
 any order which it is competent to impose or make under section 7, and order that they  
 remain in force for a limited period as determined in order to afford the complainant an  
 opportunity to apply for the amendment, variation or setting aside of such order.  
-> [S 5C inserted by s 10 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 5C inserted by s 10 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 6. Issuing of final protection order
 
@@ -1416,7 +1416,7 @@ served on the respondent; and
 
 (b)   remains in force until it is set aside, and the execution of such order is not automatically  
 suspended upon the noting of an appeal.  
-> [S 6 substituted by s 11 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 6 substituted by s 11 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 6A. Integrated electronic repository for domestic violence protection orders
 
@@ -1471,7 +1471,7 @@ by persons interacting with the integrated electronic repository;
 
 (j)   any other matter which may be necessary or expedient to prescribe in order to achieve or  
 promote the objects of the integrated electronic repository.  
-> [S 6A inserted by s 12 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 6A inserted by s 12 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 > [Date of commencement of s 6A: To be proclaimed.]
 
 ## 7. Court’s powers in respect of protection order
@@ -1607,7 +1607,7 @@ and
 
 (b)    suspending the execution of such warrant subject to compliance with any prohibition,  
 condition, obligation or order imposed in terms of section 7.  
-> [S 8(1) substituted by s 14(a) of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 8(1) substituted by s 14(a) of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 (2)   The warrant referred to in subsection (1)(a) remains in force unless the protection order is set  
 aside, or it is cancelled after execution.  
@@ -1649,7 +1649,7 @@ import thereof to the respondent.
 paragraph (c) to the clerk of the court concerned, and the mere production in the court of  
 such a duplicate original is prima facie proof that the original thereof was handed to the  
 respondent specified therein.  
-> [S 8(4) substituted by s 14(b) of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 8(4) substituted by s 14(b) of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 (5)   In considering whether or not the complainant is suffering or may suffer harm, as contemplated  
 in subsection (4)(b), the member of the South African Police Service must take into account—  
@@ -1663,13 +1663,13 @@ of their property;
 
 (d)   the nature and extent of the harm previously suffered in the domestic relationship by the  
 complainant or a related person.  
-> [S 8(5) substituted by s 14(b) of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 8(5) substituted by s 14(b) of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 (6)   Whenever a warrant of arrest is handed to a member of the South African Police Service in terms  
 of subsection (4)(a), the member must inform the complainant of their right to simultaneously lay  
 a charge against the respondent, if applicable, and explain to the complainant how to lay  
 such a charge.  
-> [S 8(6) substituted by s 14(c) of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 8(6) substituted by s 14(c) of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 9. Seizure of weapons
 
@@ -1738,7 +1738,7 @@ person is unfit to possess a firearm; and
 
 (iii)   inform the National Commissioner of the South African Police Service of their  
 decision regarding the fitness of the person to possess a firearm.  
-> [S 9 substituted by s 15 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 9 substituted by s 15 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 10. Variation or setting aside of protection order
 
@@ -1750,7 +1750,7 @@ concerned, apply for the variation or setting aside of a protection order referr
 (b)    The other party must, if they oppose the application, within 10 days of the notice referred  
 to in paragraph (a) being served, give written notice to the other party and the court setting  
 out grounds and facts on which the application is opposed.  
-> [S 10(1) substituted by s 16 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 10(1) substituted by s 16 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 (2)   If the court is satisfied that—  
 
@@ -1762,7 +1762,7 @@ out grounds and facts on which the application is opposed.
 
 it may issue an order to this effect: Provided that the court may not grant such an application to  
 the complainant unless it is satisfied that the application is made freely and voluntarily.  
-> [S 10(2) substituted by s 16 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 10(2) substituted by s 16 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 (3)   The clerk of the court must forward a notice as prescribed to the complainant and the respondent  
 if the protection order is varied or set aside as contemplated in subsection (1).  
@@ -1805,7 +1805,7 @@ relating to proceedings held in terms of this Act may not be published: Provided
 direction in terms of this subsection applies in respect of the publication of a bona fide law  
 report which does not mention the names or reveal the identities of the parties to the  
 proceedings or of any witness at such proceedings.  
-> [S 11(2) substituted by s 17 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 11(2) substituted by s 17 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 12. Jurisdiction
 
@@ -1820,10 +1820,10 @@ employed; or
 (c)   the cause of action arose,  
 
 has jurisdiction to grant a protection order as contemplated in this Act.  
-> [S 12(1) substituted by s 18 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 12(1) substituted by s 18 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 (2)   No specific minimum period is required in relation to subsection (1)(a) or (b).  
-> [S 12(2) substituted by s 18 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 12(2) substituted by s 18 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 (3)   A protection order is enforceable throughout the Republic.  
 
@@ -1846,7 +1846,7 @@ complainant personally.
 (c)    If the court is satisfied that service of any document cannot be effected in the prescribed  
 manner, the court may make an order allowing service to be effected in the form or manner  
 specified in that order.  
-> [S13(1) substituted by s 19 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S13(1) substituted by s 19 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 (2)   The regulations contemplated in section 19 must make provision for financial assistance by the  
 State to a complainant or a respondent who does not have the means to pay the fees of any  
@@ -1873,13 +1873,13 @@ of section 6, make an order as to costs against the respondent in respect of the
 
 (d)    removal of, or disabling of access to, electronic communication contemplated in section  
 5B(7).  
-> [S 15 substituted by s 20 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 15 substituted by s 20 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 16. Appeal and review
 
 The provisions in respect of appeal and review contemplated in the Magistrates' Courts Act, 1944 (Act 32 of 1944), and  
 the Superior Courts Act, 2013 (Act No. 10 of 2013), apply to any proceedings in terms of this Act.  
-> [S 16 substituted by s 21 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 16 substituted by s 21 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 17. Offences
 
@@ -1929,7 +1929,7 @@ for a period not exceeding six months or to both a fine and such imprisonment.
 (4)   A person who is convicted of an offence referred to in section 2B(4), is liable on conviction to a  
 fine or to imprisonment for a period not exceeding three months or to both a fine and such  
 imprisonment.  
-> [S 17 substituted by s 22 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 17 substituted by s 22 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 18. Application of Act by prosecuting authority and members of South African Police Service
 
@@ -1950,13 +1950,13 @@ thereto, whether in general or in any specific case, by a Director of Public Pro
 contemplated in section 13(1)(a) of the National Prosecuting Authority Act, 1998 (Act 32  
 of 1998), or a senior member of the prosecuting authority designated thereto in writing by  
 such a Director.  
-> [S 18(1) substituted by s 23(a) of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 18(1) substituted by s 23(a) of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 (2)   The National Director of Public Prosecutions referred to in section 10 of the National Prosecuting  
 Authority Act, 1998, in consultation with the Minister and after consultation with the Directors of  
 Public Prosecutions, must determine prosecution policy and issue policy directives regarding any  
 offence arising from an incident of domestic violence.  
-> [S 18(2) substituted by s 23(a) of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 18(2) substituted by s 23(a) of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 (3)   The National Commissioner of the South African Police Service must issue national instructions  
 as contemplated in section 25 of the South African Police Service Act, 1995 (Act 68 of 1995),  
@@ -1970,7 +1970,7 @@ constitutes misconduct as contemplated in the South African Police Service Act, 
 the Secretariat, established in terms of section 4(1) of the Civilian Secretariat for Police  
 Service Act, 2011 (Act 2 of 2011), must be informed immediately of any such failure  
 reported to the South African Police Service.  
-> [S 18(4)(a) substituted by s 23(b) of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 18(4)(a) substituted by s 23(b) of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 (b)    Unless the Secretariat directs otherwise in any specific case, the South African Police  
 Service must institute disciplinary proceedings against any member who allegedly failed  
@@ -2011,7 +2011,7 @@ those directives take effect.
 (3)   The directives referred to in this section must ensure that adequate disciplinary steps will be  
 taken against a clerk of the court who fails to comply with any directive.  
 (4)   Any directive issued under this section may be amended or withdrawn in like manner.  
-> [S 18A inserted by s 24 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 18A inserted by s 24 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 18B. Directives by Departments of Health, Social Development, Basic Education, Higher
 
@@ -2063,7 +2063,7 @@ against a functionary or person who fails to comply with any directive.
 
 (4)   Any directives issued in   terms of subsection (1) must be submitted to Parliament before those  
 directives take effect.  
-> [S 18B inserted by s 24 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 18B inserted by s 24 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 19. Regulations
 
@@ -2097,7 +2097,7 @@ Cabinet member responsible for finance; and
 (c)   may provide that any person who contravenes a provision thereof or fails to comply  
 therewith is guilty of an offence and on conviction is liable to a fine or to imprisonment for  
 a period not exceeding one year.  
-> [S 19 substituted by s 25 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 19 substituted by s 25 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 19A. Period within which directives and regulations must be submitted to Parliament
 
@@ -2140,7 +2140,7 @@ expiration of the said period and made thereafter.
 
 The laws mentioned in the Schedule are amended to the extent indicated in the third column of the  
 Schedule.  
-> [S 20 substituted by s 27 of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 20 substituted by s 27 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 ## 21. Repeal of laws and savings
 
@@ -2160,7 +2160,7 @@ the President by proclamation in the Gazette.
 ## Laws Amended
 
 (Section 20)  
-> [Schedule inserted by s 27 of Act 14 of 2021 with effect from 14 April 2023.]
+> [Schedule inserted by s 27 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 | No. and year of law | Short title | Extent of repeal or amendment |
 
