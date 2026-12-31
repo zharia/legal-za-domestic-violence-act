@@ -1,0 +1,142 @@
+import DVAActOnly.Section8WarrantLifecycle
+import DVAActOnly.Section8BreachResponse
+import DVAActOnly.Definitions
+
+namespace DomesticViolenceAct
+
+/-!
+# Section 1 “prescribed” → section 8 operational consumers
+
+The four current s 8 prescribed-form uses are joined to warrant authorisation,
+the further-warrant affidavit, the breach affidavit and the written notice.
+The issue/handover/trigger conditions remain conditional, and prescribed
+contents remain opaque.
+-/
+
+/-! ## s 8(1)(a) — warrant authorisation form -/
+
+structure DVASection8WarrantAuthorisationPrescribedLinkFacts where
+  authorisationFacts : DVASection8WarrantAuthorisationFacts
+  formEvidence : DVASection1PrescribedUseEvidence
+
+def DVASection8WarrantAuthorisationPrescribedLinked
+    (f : DVASection8WarrantAuthorisationPrescribedLinkFacts) : Prop :=
+  DVASection8WarrantAuthorisationCompliant f.authorisationFacts ∧
+  (f.authorisationFacts.protectionOrderIssued →
+    (f.authorisationFacts.warrantIssued →
+      DVASection1PrescribedUseEvidenceQualifies f.formEvidence
+        .section8WarrantAuthorisationForm
+        (f.authorisationFacts.warrantIdentity.getD 0)
+        f.authorisationFacts.protectionOrderIdentity))
+
+theorem dva_s8_1_a_issued_warrant_requires_section1_prescribed_form
+    (f : DVASection8WarrantAuthorisationPrescribedLinkFacts)
+    (h : DVASection8WarrantAuthorisationPrescribedLinked f)
+    (hOrder : f.authorisationFacts.protectionOrderIssued)
+    (hWarrant : f.authorisationFacts.warrantIssued) :
+    DVASection1PrescribedQualifies f.formEvidence.prescribedMatter := by
+  exact ((h.2 hOrder) hWarrant).2.2.2.2
+
+theorem dva_s8_1_a_warrant_form_rejects_wrong_warrant_event
+    (f : DVASection8WarrantAuthorisationPrescribedLinkFacts)
+    (hOrder : f.authorisationFacts.protectionOrderIssued)
+    (hWarrant : f.authorisationFacts.warrantIssued)
+    (hWrong : f.formEvidence.eventIdentity ≠
+      f.authorisationFacts.warrantIdentity.getD 0) :
+    ¬ DVASection8WarrantAuthorisationPrescribedLinked f := by
+  intro h
+  exact hWrong (((h.2 hOrder) hWarrant).2.1)
+
+/-! ## s 8(3) — further-warrant affidavit form -/
+
+structure DVASection8FurtherWarrantPrescribedLinkFacts where
+  furtherWarrantFacts : DVASection8FurtherWarrantIdentityFacts
+  affidavitEvidence : DVASection1PrescribedUseEvidence
+
+def DVASection8FurtherWarrantPrescribedLinked
+    (f : DVASection8FurtherWarrantPrescribedLinkFacts) : Prop :=
+  DVASection8FurtherWarrantIdentityCompliant f.furtherWarrantFacts ∧
+  (DVASection8FurtherWarrantTrigger f.furtherWarrantFacts →
+    DVASection1PrescribedUseEvidenceQualifies f.affidavitEvidence
+      .section8FurtherWarrantAffidavitForm
+      f.furtherWarrantFacts.affidavitIdentity
+      f.furtherWarrantFacts.protectionOrderIdentity)
+
+theorem dva_s8_3_further_warrant_requires_section1_prescribed_affidavit_form
+    (f : DVASection8FurtherWarrantPrescribedLinkFacts)
+    (h : DVASection8FurtherWarrantPrescribedLinked f)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts) :
+    DVASection1PrescribedQualifies f.affidavitEvidence.prescribedMatter := by
+  exact (h.2 hTrigger).2.2.2.2
+
+theorem dva_s8_3_affidavit_rejects_wrong_event
+    (f : DVASection8FurtherWarrantPrescribedLinkFacts)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts)
+    (hWrong : f.affidavitEvidence.eventIdentity ≠
+      f.furtherWarrantFacts.affidavitIdentity) :
+    ¬ DVASection8FurtherWarrantPrescribedLinked f := by
+  intro h
+  exact hWrong (h.2 hTrigger).2.1
+
+/-! ## s 8(4)(a) — breach affidavit form -/
+
+structure DVASection8BreachAffidavitPrescribedLinkFacts where
+  handoverFacts : DVASection8WarrantHandoverFacts
+  affidavitEvidence : DVASection1PrescribedUseEvidence
+
+def DVASection8BreachAffidavitPrescribedLinked
+    (f : DVASection8BreachAffidavitPrescribedLinkFacts) : Prop :=
+  DVASection8WarrantHandoverCompliant f.handoverFacts ∧
+  (f.handoverFacts.warrantHandedToSAPSMember →
+    DVASection1PrescribedUseEvidenceQualifies f.affidavitEvidence
+      .section8BreachAffidavitForm
+      f.handoverFacts.affidavitFacts.affidavitIdentity
+      f.handoverFacts.protectionOrderIdentity)
+
+theorem dva_s8_4_a_handover_requires_section1_prescribed_breach_affidavit
+    (f : DVASection8BreachAffidavitPrescribedLinkFacts)
+    (h : DVASection8BreachAffidavitPrescribedLinked f)
+    (hHanded : f.handoverFacts.warrantHandedToSAPSMember) :
+    DVASection1PrescribedQualifies f.affidavitEvidence.prescribedMatter := by
+  exact (h.2 hHanded).2.2.2.2
+
+theorem dva_s8_4_a_affidavit_rejects_wrong_protection_order_matter
+    (f : DVASection8BreachAffidavitPrescribedLinkFacts)
+    (hHanded : f.handoverFacts.warrantHandedToSAPSMember)
+    (hWrong : f.affidavitEvidence.matterIdentity ≠
+      f.handoverFacts.protectionOrderIdentity) :
+    ¬ DVASection8BreachAffidavitPrescribedLinked f := by
+  intro h
+  exact hWrong (h.2 hHanded).2.2.1
+
+/-! ## s 8(4)(c) — respondent written notice form -/
+
+structure DVASection8NoticePrescribedLinkFacts where
+  noticeFacts : DVASection8NoticeFacts
+  formEvidence : DVASection1PrescribedUseEvidence
+
+def DVASection8NoticePrescribedLinked
+    (f : DVASection8NoticePrescribedLinkFacts) : Prop :=
+  DVASection8NoticeCompliant f.noticeFacts ∧
+  (f.noticeFacts.noticeIssued →
+    DVASection1PrescribedUseEvidenceQualifies f.formEvidence
+      .section8BreachNoticeForm
+      f.noticeFacts.noticeIdentity
+      f.noticeFacts.noticeIdentity)
+
+theorem dva_s8_4_c_issued_written_notice_requires_section1_prescribed_form
+    (f : DVASection8NoticePrescribedLinkFacts)
+    (h : DVASection8NoticePrescribedLinked f)
+    (hIssued : f.noticeFacts.noticeIssued) :
+    DVASection1PrescribedQualifies f.formEvidence.prescribedMatter := by
+  exact (h.2 hIssued).2.2.2.2
+
+theorem dva_s8_4_c_notice_rejects_wrong_notice_event
+    (f : DVASection8NoticePrescribedLinkFacts)
+    (hIssued : f.noticeFacts.noticeIssued)
+    (hWrong : f.formEvidence.eventIdentity ≠ f.noticeFacts.noticeIdentity) :
+    ¬ DVASection8NoticePrescribedLinked f := by
+  intro h
+  exact hWrong (h.2 hIssued).2.1
+
+end DomesticViolenceAct
