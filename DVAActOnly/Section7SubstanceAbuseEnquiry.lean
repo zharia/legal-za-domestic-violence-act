@@ -907,4 +907,64 @@ example : ¬ DVASection7_4ARecordProductionCompliant
   have hChildFacts := hEvidence.2.2.2.2.1 (by decide)
   simp [f,s7_4aRecordProductionFixture] at hChildFacts
 
+
+example : ¬ DVASection7_4AWarrantCompliant
+    { s7_4aWarrant with magistrateBelongsToRelevantCourt := False } := by
+  simp [DVASection7_4AWarrantCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aWarrant,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AWarrantCompliant
+    { s7_4aWarrant with prosecutorCourtIdentity := 99 } := by
+  simp [DVASection7_4AWarrantCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aWarrant,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AWarrantCompliant
+    { s7_4aWarrant with
+      warrantReferenceUnderExternalSection33_3Satisfied := False } := by
+  simp [DVASection7_4AWarrantCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aWarrant,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AReportDutySatisfied
+    { s7_4aReport with reportObtained := False } := by
+  simp [DVASection7_4AReportDutySatisfied,
+    s7_4aReport,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AReportDutySatisfied
+    { s7_4aReport with reportObtainedByProsecutorIdentity := 99 } := by
+  simp [DVASection7_4AReportDutySatisfied,
+    s7_4aReport,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AContextualApplicationSatisfied
+    { s7_4aContextualApplication with
+      respondentTreatedAsBroughtUnderExternalSection33 := False } := by
+  simp [DVASection7_4AContextualApplicationSatisfied,
+    DVASection7_4AReportDutySatisfied,
+    s7_4aContextualApplication,s7_4aReport,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AContextualApplicationSatisfied
+    { s7_4aContextualApplication with
+      reportTreatedAsExternalSection33_4Report := False } := by
+  simp [DVASection7_4AContextualApplicationSatisfied,
+    DVASection7_4AReportDutySatisfied,
+    s7_4aContextualApplication,s7_4aReport,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
+example : ¬ DVASection7_4AContextualApplicationSatisfied
+    { s7_4aContextualApplication with
+      reportFacts :=
+        { s7_4aReport with
+          appearanceOrderFacts :=
+            { s7_4aAppearanceOrder with section6HearingIdentity := 999 } } } := by
+  simp [DVASection7_4AContextualApplicationSatisfied,
+    DVASection7_4AReportDutySatisfied,
+    s7_4aContextualApplication,s7_4aReport,s7_4aAppearanceOrder,
+    s7_4aDistrictCourtFacts]
+
 end DomesticViolenceAct
