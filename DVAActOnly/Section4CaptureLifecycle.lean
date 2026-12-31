@@ -302,8 +302,6 @@ private def s4CaptureLodgementLink :
     jurisdictionFacts := {
       courtFacts := {
         courtIdentity := 70
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       connectingBasisMatchesCourtArea := fun basis =>
         basis = .complainantTemporaryResidence }
@@ -380,8 +378,6 @@ private def s4CaptureRepresentativeLodgementLink :
     jurisdictionFacts := {
       courtFacts := {
         courtIdentity := 70
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       connectingBasisMatchesCourtArea := fun basis =>
         basis = .complainantTemporaryResidence }
