@@ -324,8 +324,6 @@ theorem dva_s17_1_unnumbered_connector_selects_penalty_for_same_paragraph
 
 private def s17ConnectorCourtFacts : DVASection1CourtFacts :=
   { courtIdentity := 17
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 private def s17ConnectorIdentityFacts : DVASection11IdentityPublicationFacts :=
@@ -391,8 +389,6 @@ example :
 
 private def s17CourtFacts : DVASection1CourtFacts :=
   { courtIdentity := 17
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 private def s17NoIdentityRisk : DVASection11IdentityPublicationFacts :=
@@ -492,7 +488,7 @@ example :
     DVASection11CourtPublicationDirectionCompliant,
     DVASection11PublicationDirectionApplies,
     DVASection11LawReportException,s17ValidPublicationDirection,
-    s17CourtFacts,DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    s17CourtFacts,DVASection1CourtQualifies,]
 
 example :
     ¬ DVASection17Subsection1OffenceCommitted
@@ -507,7 +503,7 @@ example :
     DVASection11CourtPublicationDirectionCompliant,
     DVASection11PublicationDirectionApplies,
     DVASection11LawReportException,s17ValidPublicationDirection,
-    s17CourtFacts,DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    s17CourtFacts,DVASection1CourtQualifies,]
 
 /-- The penalty actor is taken from the identity-linked actor record, not
 from an independent caller-supplied label. -/
