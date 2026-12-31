@@ -190,3 +190,8 @@ The s 4A(8) model previously prohibited disclosure only when an Annexure identit
 ## 31 December 2026 — U-128 s 4A(7) command identity
 
 The s 4A(7) monitoring direction now binds the member's commanding-officer identity to the station commander named in the direction. Added a theorem exposing the equality and a negative regression rejecting a different commander. U-128 is implemented; exact-head full CI remains pending.
+
+
+## 31 December 2026 — U-129 s 4A(5)–(6) optional additional evidence
+
+The s 4A(6) issuance predicate no longer requires additional evidence to have been considered. The sworn application and both statutory reasonable-grounds findings remain mandatory; s 4A(5) evidence remains discretionary, with any evidence actually considered required to form part of the record. Added a no-additional-evidence issuance theorem. U-129 is implemented; exact-head full CI remains pending.
