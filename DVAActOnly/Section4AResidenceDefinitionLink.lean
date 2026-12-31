@@ -168,7 +168,7 @@ example : DVASection4AJointResidenceNoticeThresholdLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,DVASection1ResidenceQualifies,
     DVASection1ComplainantPersonIdentity,DVASection1CourtQualifies,
-    ,s4aNoticeThreshold,
+    s4aNoticeThreshold,
     s4aResidenceApplication,s4aComplainantEvidence,
     s4aComplainantRelationship,s4aComplainantViolence,s4aCourt]
 
@@ -219,7 +219,7 @@ example : ¬ DVASection4AJointResidenceNoticeThresholdLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,DVASection1ResidenceQualifies,
     DVASection1ComplainantPersonIdentity,DVASection1CourtQualifies,
-    ,s4aNoticeThreshold,
+    s4aNoticeThreshold,
     s4aResidenceApplication,s4aComplainantEvidence,
     s4aComplainantRelationship,s4aComplainantViolence,s4aCourt]
 
