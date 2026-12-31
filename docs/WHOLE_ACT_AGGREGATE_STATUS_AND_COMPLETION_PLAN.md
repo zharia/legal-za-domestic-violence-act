@@ -815,3 +815,12 @@ Batch 5 AR-041–AR-050 is accepted. Its 82 nested source units have unit-level 
 **Batch 6 AR-051–AR-060 is now active:** s 7(3)–(7), s 8(1)–(6), and s 9(1)–(3). Its source-register slice is 49 rows, including the s 8 component heading. The PI is `docs/PROGRAM_INCREMENT_BATCH_6_AR051_AR060.md`. Acceptance requires source/version review, per-unit proof/test evidence, positive/negative/boundary regressions, active-core and reverse traceability, and exact-head full CI.
 
 Whole-Act gates remain: AR-061–AR-093; complete semantic/reverse-traceability acceptance of all 720 source rows; 52-term section 1 definition-consumer audit; semantic-vacuity/cross-section integrity; commencement/interpretation holds; independent South African legal review. The 720/720 path mapping is not semantic acceptance.
+
+
+## 1 January 2027 — Batch 5 accepted; Batch 6 active
+
+Batch 5 AR-041–AR-050 is accepted: 82 nested units across s 5C(3), s 6, s 6A and s 7(1)–(2) are mapped to active-core predicates and regression evidence, with reverse module-to-source mapping. U-141 corrected the s 6A(3) directive coverage gap by enumerating all ten subjects and requiring complete duplicate-free coverage. Exact-head full CI passed at `ffe3859e213b823b08725728320383af0891ca01` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)).
+
+**Batch 6 AR-051–AR-060 is now active:** s 7(1)(c), s 7(3)–(7), s 8(1)–(6), and s 9(1)–(3). The nested-source denominator is 55 units. Program increment: `docs/PROGRAM_INCREMENT_BATCH_6_AR051_AR060.md`.
+
+Whole-Act semantic/reverse-traceability acceptance for all 720 source rows and remaining nested units, the 52-term section 1 definition-consumer audit, semantic-vacuity/cross-section integrity, commencement/interpretation holds, independent South African legal review and AR-061–AR-093 remain open.

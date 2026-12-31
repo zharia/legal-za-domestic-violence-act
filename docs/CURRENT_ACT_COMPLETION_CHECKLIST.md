@@ -425,3 +425,11 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [ ] AR-061–AR-093 and all remaining nested-unit semantic/reverse-traceability acceptance.
 - [ ] 52-term section 1 definition-consumer audit and semantic-vacuity/cross-section integrity checks.
 - [ ] Resolve commencement/interpretation holds only with permitted authoritative evidence; obtain independent South African legal review.
+
+
+## 1 January 2027 — Batch 5 accepted; Batch 6 started
+
+- [x] **Batch 5 AR-041–AR-050 accepted:** 82 nested units, source/model/test matrix, reverse traceability and exact-head full CI.
+- [x] **U-141 closed:** typed ten-subject s 6A(3) directive inventory, complete/no-duplicate requirement, separate capture/retention, positive/negative regressions.
+- [ ] **Batch 6 AR-051–AR-060:** s 7(1)(c), s 7(3)–(7), s 8(1)–(6), s 9(1)–(3); 55 nested units.
+- [ ] Whole-Act 720-row semantic/reverse-traceability acceptance; 52-term definition-consumer audit; semantic-vacuity/cross-section integrity; commencement/interpretation holds; independent South African legal review; AR-061–AR-093.

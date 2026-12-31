@@ -3,68 +3,69 @@
 **Status:** Active  
 **Date:** 1 January 2027  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
-**Predecessor:** Batch 5 AR-041–AR-050 accepted at exact-head full CI `ffe3859e213b823b08725728320383af0891ca01`.
+**Predecessor:** Batch 5 AR-041–AR-050 accepted.
 
 ## Objective
 
-Complete the next ten current-Act rule rows with nested-unit source/version reconciliation, semantic proof and regression coverage, active-core composition, reverse traceability and exact-head full CI. Resolve discovered model gaps rather than merely recording them.
+Complete source/version, semantic, nested-unit and reverse-traceability acceptance for the next ten AR rows, adding or correcting typed predicates and positive/negative/boundary regressions where the source review finds gaps. Exact-head full CI is mandatory.
 
 ## Scope
 
-| AR row | Current Act scope | Principal model areas |
+| AR rows | Current Act scope | Principal model areas |
 |---|---|---|
-| AR-051 | s 7(1)(c), (3)–(4) | Shared residence, rent/mortgage relief and emergency monetary relief |
-| AR-052 | s 7(4A) | Substance-abuse enquiry, appearance/warrant/report/record routes |
-| AR-053 | s 7(5)–(6) | Protected address, safety direction and child-contact safeguards |
-| AR-054 | s 7(7) | Other remedies and limited-period order duty |
-| AR-055 | s 8(1)–(2) | Warrant authorisation, status and termination |
-| AR-056 | s 8(3) | Further warrant and affidavit identity |
-| AR-057 | s 8(4) | SAPS member breach-response, arrest/notice, forwarding and handover |
-| AR-058 | s 8(5)–(6) | Harm assessment, notice and complainant charge-right explanation |
-| AR-059 | s 9(1) | Mandatory weapon-seizure order and statutory grounds |
-| AR-060 | s 9(2)–(3) | Retention, referral, marking, custody, return and forfeiture |
+| AR-051 | s 7(1)(c), s 7(3)–(4) | Shared-residence prohibition, housing/rent/mortgage payments, emergency monetary relief |
+| AR-052 | s 7(4A) | Substance-abuse assessment, appearance order, warrant, report and hearing record |
+| AR-053 | s 7(5)–(6) | Address omission/protection, safety direction, child-address non-disclosure and child contact |
+| AR-054 | s 7(7) | Other-remedies refusal prohibition and limited-period order duty |
+| AR-055 | s 8(1)–(2) | Warrant authorisation, status and termination lifecycle |
+| AR-056 | s 8(3) | Further warrant trigger, identity and affidavit route |
+| AR-057 | s 8(4) | Breach response, arrest/notice alternatives, grounds and immediate forwarding |
+| AR-058 | s 8(5)–(6) | Harm-factor assessment, notice and charge-rights explanation |
+| AR-059 | s 9(1) | Mandatory weapon-seizure order, grounds, targets and best interests |
+| AR-060 | s 9(2)–(3) | Retention/referral, marking/custody, return, conditions and forfeiture |
 
-**Nested-source denominator:** 49 rows in the source-unit register: 13 s 7(3)–(7) units, 22 s 8 rows including the s 8 component heading, and 14 s 9(1)–(3) units. The s 7 component heading and s 9(4) are outside this batch; do not include them in the denominator.
+**Nested-unit denominator:** 55 source units (s 7(1)(c), s 7(3)–(7), s 8(1)–(6), s 9(1)–(3)).
 
 ## Work packages
 
 1. **Source/version reconciliation**
-   - Reconcile every included canonical source-unit ID to the consolidated current Act and permitted primary Gazette sources.
-   - Retain the s 7(4) original-Act text-version anchor; Act 14/2021 s 13 did not substitute it.
-   - Preserve s 7(4A) and s 8/s 9 amendment operations and effective intervals.
-   - Keep unresolved section 1 court/weapon definition intervals explicit; do not silently select an operative definition.
+   - Reconcile all 55 canonical IDs against the current consolidated Act and permitted Gazette sources.
+   - Preserve original-source anchors where later amendments did not substitute text (including s 7(4)).
+   - Preserve source/version holds for the s 1 court definition and any other provision whose effective interval remains unresolved.
 2. **Semantic review**
-   - s 7(3): both parties' financial needs must be considered; distinguish rent and mortgage relief and bind payment to the proper recipient/property.
-   - s 7(4): bind emergency monetary relief to a DVA-qualified court, the same order and court, and enacted application/evidence predicates.
-   - s 7(4A): preserve appearance order, warrant, report, contextual report use and hearing-record production as distinct branches.
-   - s 7(5)–(6): distinguish protected-person identity, address omission, safety direction, child address and child-contact safeguards; retain the best-interests boundary.
-   - s 7(7): distinguish the prohibited refusal ground from the mandatory limited-period duty when its opinion trigger is met.
-   - s 8: bind all warrant lifecycle, service, arrest/notice, harm assessment, forwarding and charge-rights events to the same warrant, protection order, member, complainant and clerk as applicable.
-   - s 9(1)–(3): distinguish weapon classes, statutory grounds, threat targets, best-interests subjects, affidavit facts, retention/referral, custody, return conditions and forfeiture; bind all actions to the same weapon, order and qualifying court.
+   - s 7(1)(c)/(3): same parties/shared residence; financial-needs consideration for both parties; distinguish rent from mortgage payments.
+   - s 7(4): DVA-qualified court and same-order/court identity; do not substitute family-court-only qualification.
+   - s 7(4A): appearance, warrant place/time, prosecutor report, contextual application and hearing-record obligations remain distinct.
+   - s 7(5)–(6): address omission default/necessity exception, safety-direction identity, child-address non-disclosure and child-contact best interests.
+   - s 7(7): other remedies do not justify refusal; limited-period order follows the statutory opinion trigger.
+   - s 8: warrant authorisation/suspension, further warrant, arrest/notice alternative, all four harm factors, notice and conditional charge-rights explanation.
+   - s 9: qualifying weapon, threat-target classes, best-interests subject classes, risk grounds, attribution/affidavit/employment override, same-order/court retention/return/forfeiture.
 3. **Model/test completion**
-   - For every semantic gap, add positive, negative and boundary regressions; reject identity substitutions, omitted mandatory steps and invalid alternative routes.
-   - Test each separately enumerated factor/ground/recipient and each termination/return route, not only one representative happy path.
-   - Keep discretionary powers distinct from mandatory duties.
+   - Add any missing positive, negative and boundary tests identified by the source review.
+   - Preserve all actor, order, court, weapon, police member, complainant/respondent, recipient and document identities.
+   - Verify every conjunctive statutory requirement and every alternative statutory route independently.
 4. **Reverse traceability and core integration**
-   - Map every source unit to active module, predicate, theorem/regression and back.
-   - Confirm every module is reachable from `DomesticViolenceActCore.lean`.
+   - Map each source unit to its active DVA-only module, predicate, theorem/regression and back.
+   - Confirm every module is reachable in `DomesticViolenceActCore.lean`.
 5. **Verification and acceptance**
-   - Run exact-head full CI: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete formalisation build and executable model inventory.
-   - Update this PI, nested-unit review, 93-row crosswalk, aggregate plan, unresolved issues, completion progress and checklist.
+   - Run full CI at the exact final code head, including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory.
+   - Update the aggregate plan, unresolved issues, checklist and source review.
 
 ## Known boundaries / no false closure
 
-- The s 7(4) text is from the original Act; do not attribute it to the 2021 substitution.
-- Section 1 definition intervals for court, weapon and related terms remain subject to source/commencement holds.
-- No legal outcome is inferred from a model predicate; the project is a formalisation, not legal advice or a substitute for judicial/legal interpretation.
-- Whole-Act 720-row semantic/reverse-traceability acceptance and independent South African legal review remain separate gates.
+- The s 7(4) source anchor is the original Act text; Act 14/2021 s 13 did not substitute it. The s 1 court-definition text-version interval remains unresolved under the permitted source boundary.
+- s 7(4A) external statute and substance-abuse assessment evidence are represented only to the DVA-defined extent; do not invent clinical or external-law requirements.
+- s 8 and s 9 external actor/statutory references remain opaque where the project scope excludes their substantive law.
+- s 9 firearm and weapon definitions remain linked through the DVA s 1 definition and dedicated weapon model; do not substitute a generic weapon category.
+- Whole-Act 720-row semantic/reverse-traceability acceptance, the 52-term definition-consumer audit, semantic-vacuity/cross-section integrity, commencement/interpretation holds and independent South African legal review remain separate gates.
 
 ## Acceptance checklist
 
-- [ ] 49/49 nested source rows reconciled and mapped.
-- [ ] Every row linked to active-core predicate and proof/regression evidence.
+- [ ] 55/55 nested units source-verified and mapped.
+- [ ] Every unit linked to an active-core predicate and regression evidence.
+- [ ] Source/version and commencement intervals recorded without inference.
 - [ ] All identified semantic gaps resolved or explicitly held with source-backed disposition.
-- [ ] Positive, negative and boundary regressions pass.
-- [ ] Reverse traceability and active-core import reachability complete.
-- [ ] Exact-head full CI passes, including executable model inventory.
-- [ ] All project status documents and remaining-work matrix updated.
+- [ ] Positive/negative/boundary regressions pass.
+- [ ] Reverse traceability completed for all Batch 6 units.
+- [ ] Exact-head full CI passes all gates.
+- [ ] Documentation and remaining-work matrix updated.

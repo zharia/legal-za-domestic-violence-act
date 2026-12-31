@@ -2526,3 +2526,10 @@ The 69-unit nested-source review is complete: 64 s 5B source-register rows (incl
 The 82-unit nested source review is complete with active-core module and theorem/regression evidence, source/version reconciliation and reverse traceability: `source/b2-ar041-ar050-nested-unit-review-2027-01-01.md`. U-141 is closed after typed ten-subject s 6A(3) directive coverage and exact-head full CI at `ffe3859e213b823b08725728320383af0891ca01` ([workflow [53055456150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)]). s 6A commencement remains an explicit hold; no administrator appointment, issued directive or operational repository is inferred.
 
 **Next active batch:** AR-051–AR-060, s 7(3)–(7), s 8(1)–(6), s 9(1)–(3); 49 nested source-register rows. PI: `docs/PROGRAM_INCREMENT_BATCH_6_AR051_AR060.md`.
+
+
+## U-141 final verification and Batch 5 acceptance — 1 January 2027
+
+U-141 is closed. The ten s 6A(3)(a)–(j) directive subjects are explicit constructors; the required list length is proved to be ten; compliance requires every subject and no duplicates; paragraph (h) secure retention/subsequent production is distinct from paragraph (i) document capture. Regressions cover complete coverage, missing capture, missing retention, missing authorised-access persons/categories/classes, missing the paragraph (j) catch-all and duplicate subjects. The full DVA-only core build and executable model inventory passed at code head `ffe3859e213b823b08725728320383af0891ca01`: [workflow https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150].
+
+**Batch 5 AR-041–AR-050 is accepted** for its 82-unit source/model/test mapping, semantic boundaries and reverse traceability. This acceptance retains the s 28(1) commencement holds, the external s 9/51A/51C cross-reference boundaries and s 6(7)'s cross-reference inputs; it does not assert s 6A commencement, an administrator appointment or an operational repository.

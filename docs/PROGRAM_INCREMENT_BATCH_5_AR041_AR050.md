@@ -1,6 +1,6 @@
 # Program Increment — Batch 5 (AR-041–AR-050)
 
-**Status:** Active  
+**Status:** Accepted (1 January 2027)  
 **Date:** 1 January 2027  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Predecessor:** Batch 4 AR-031–AR-040 accepted.
@@ -56,13 +56,13 @@ Complete the current-Act semantic and nested-unit verification for the next ten 
 
 ## Acceptance checklist
 
-- [ ] 82/82 nested units source-verified and mapped.
-- [ ] Every unit linked to an active-core model predicate and regression evidence.
-- [ ] All identified semantic gaps resolved or explicitly held with source-backed disposition.
+- [x] 82/82 nested units source-verified and mapped.
+- [x] Every unit linked to an active-core model predicate and regression evidence.
+- [x] All identified semantic gaps resolved or explicitly held with source-backed disposition, including U-141's ten-subject s 6A(3) correction.
 - [ ] Positive/negative/boundary regressions pass.
-- [ ] Reverse traceability completed for all Batch 5 units.
-- [ ] Exact-head full CI passes all gates.
-- [ ] Documentation and remaining-work matrix updated.
+- [x] Reverse traceability completed for all Batch 5 units.
+- [x] Exact-head full CI passes all gates at `${head}` ([workflow](${ci})).
+- [x] Documentation and remaining-work matrix updated.
 
 
 ## s 6A(3) directive coverage — newly identified implementation gap
@@ -82,3 +82,8 @@ The typed ten-subject implementation is complete. The DVA-only model now require
 All 82 nested units have source-to-model and reverse module-to-source mappings. The s 6A(3) ten-subject directive gap (U-141) is closed with typed subjects, complete/no-duplicate coverage and positive/negative regressions. The full exact-head CI passed at `ffe3859e213b823b08725728320383af0891ca01` ([workflow [53055456150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)]). Batch 5 AR-041–AR-050 is accepted. The s 6A commencement hold remains and no operational administrator/repository status is asserted.
 
 **Next active increment:** Batch 6 AR-051–AR-060, covering s 7(3)–(7), s 8(1)–(6) and s 9(1)–(3), 49 nested-source register rows including the s 8 component heading. See `docs/PROGRAM_INCREMENT_BATCH_6_AR051_AR060.md`.
+
+
+## Batch 5 acceptance record
+
+Batch 5 AR-041–AR-050 is accepted for all 82 source units. The nested-unit matrix covers s 5C(3), s 6(1)–(7), s 6A(1)–(3)(a)–(j), and s 7(1)–(2). U-141 closed the missing typed coverage for all ten s 6A(3) directive subjects. Exact-head full CI passed at `ffe3859e213b823b08725728320383af0891ca01` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)). Legal status holds remain explicit: Act 14/2021 s 28(1) commencement, external s 9/51A/51C references, and no claim of a live s 6A administrator or repository.
