@@ -1,4 +1,4 @@
-import DVAActOnly.Definitions
+import DVAActOnly.Section5BProviderDuties
 
 namespace DomesticViolenceAct
 
@@ -196,5 +196,53 @@ example : ¬ DVASection5BPrescribedDefinitionLinkQualifies
   have hMatter := hDirection.2.2.1
   simp [s5bPrescribedWrongMatterFixture,s5bPrescribedFixture,
     s5bPrescribedWrongMatterEvidenceFor,s5bPrescribedEvidenceFor] at hMatter
+
+
+/-! ## Operational join — section 5B(2) prescribed service -/
+
+/-- The s 5B(2) prescribed-service evidence is joined to the actual direction
+service record. The alternative court-ordered service route remains available
+without demanding prescribed-service evidence. -/
+structure DVASection5BDirectionServicePrescribedLinkFacts where
+  serviceFacts : DVASection5BDirectionServiceFacts
+  prescribedServiceEvidence : DVASection5BPrescribedUseEvidence
+  prescribedServiceMatterIdentity : Nat
+
+def DVASection5BDirectionServicePrescribedLinked
+    (facts : DVASection5BDirectionServicePrescribedLinkFacts) : Prop :=
+  DVASection5BDirectionServiceCompliant facts.serviceFacts ∧
+    (facts.serviceFacts.prescribedServiceMethodUsed →
+      DVASection5BPrescribedUseEvidenceQualifies
+        facts.prescribedServiceEvidence .directionServiceManner
+        facts.serviceFacts.directionIdentity
+        facts.prescribedServiceMatterIdentity)
+
+theorem dva_s5b_2_prescribed_service_uses_section1_definition
+    (facts : DVASection5BDirectionServicePrescribedLinkFacts)
+    (h : DVASection5BDirectionServicePrescribedLinked facts)
+    (hPrescribedService : facts.serviceFacts.prescribedServiceMethodUsed) :
+    DVASection1PrescribedQualifies
+      facts.prescribedServiceEvidence.prescribedMatter := by
+  exact (h.2 hPrescribedService).2.2.2.2
+
+theorem dva_s5b_2_prescribed_service_rejects_wrong_direction
+    (facts : DVASection5BDirectionServicePrescribedLinkFacts)
+    (hPrescribedService : facts.serviceFacts.prescribedServiceMethodUsed)
+    (hWrongDirection :
+      facts.prescribedServiceEvidence.eventIdentity ≠
+        facts.serviceFacts.directionIdentity) :
+    ¬ DVASection5BDirectionServicePrescribedLinked facts := by
+  intro h
+  exact hWrongDirection (h.2 hPrescribedService).2.1
+
+/-- The s 5B(2) alternative-service branch remains valid without an
+s 1 prescribed-manner evidence item, because the prescribed-service event
+did not occur. -/
+theorem dva_s5b_2_alternative_service_does_not_require_prescribed_evidence
+    (facts : DVASection5BDirectionServicePrescribedLinkFacts)
+    (hService : DVASection5BDirectionServiceCompliant facts.serviceFacts)
+    (hAlternative : ¬ facts.serviceFacts.prescribedServiceMethodUsed) :
+    DVASection5BDirectionServicePrescribedLinked facts := by
+  exact ⟨hService, fun hUsed => False.elim (hAlternative hUsed)⟩
 
 end DomesticViolenceAct
