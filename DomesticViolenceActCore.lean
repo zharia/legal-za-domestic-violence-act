@@ -660,10 +660,16 @@ theorem act_only_core_s5b6_end_to_end_requires_same_protection_order_and_prescri
         f.removalOrderPrescribedFacts.removalOrderFormEvidence.prescribedMatter ∧
       DVASection1PrescribedQualifies
         f.removalOrderPrescribedFacts.removalOrderMannerEvidence.prescribedMatter ∧
+      DVASection1CourtQualifies
+        f.removalOrderPrescribedFacts.targetFacts.protectionOrderCourtFacts ∧
+      f.removalOrderPrescribedFacts.targetFacts.removalOrderCourtIdentity =
+        f.removalOrderPrescribedFacts.targetFacts.protectionOrderCourtFacts.courtIdentity ∧
       f.removalOrderPrescribedFacts.targetFacts.orderRequiresImmediateRemovalOrDisablement :=
   ⟨dva_s5b_end_to_end_requires_same_protection_order_identity f h,
    (dva_s5b_end_to_end_requires_prescribed_removal_order_form_and_manner f h).1,
    (dva_s5b_end_to_end_requires_prescribed_removal_order_form_and_manner f h).2,
+   (dva_s5b_end_to_end_requires_same_qualified_removal_order_court f h).1,
+   (dva_s5b_end_to_end_requires_same_qualified_removal_order_court f h).2,
    dva_s5b6_order_target_requires_immediate_removal_or_disablement
      f.removalOrderPrescribedFacts.targetFacts
      (by
