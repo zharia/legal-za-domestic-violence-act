@@ -158,7 +158,7 @@ private theorem s12RespondentConnectionQualifies
   refine ⟨s12RespondentLinkQualifies, rfl, ?_, rfl, ?_⟩
   · cases basis <;> simp [DVASection12BasisAllowed,
       DVASection12RespondentConnectionMapsToJurisdictionBasis,
-      dvaSection12JurisdictionBases]
+      dvaSection12JurisdictionBases,s12RespondentConnectionFor]
   · simp [DVASection1CourtQualifies,
       s12RespondentCourt]
 
