@@ -1,5 +1,4 @@
 import DVAActOnly.Court
-import DVAActOnly.Section7SharedResidenceHousingPayments
 
 namespace DomesticViolenceAct
 
@@ -23,8 +22,6 @@ inductive DVASection7_7RefusalTarget
   deriving DecidableEq, Repr
 
 structure DVASection7_7RefusalFacts where
-  protectionOrderIdentity : Nat
-  protectionOrderSource : DVASection7ProtectionOrderSource
   courtIdentity : Nat
   courtFacts : DVASection1CourtFacts
   refusalOccurred : Prop
@@ -125,9 +122,7 @@ private def s7_7CourtFacts : DVASection1CourtFacts :=
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 private def s7_7NoRefusal : DVASection7_7RefusalFacts :=
-  { protectionOrderIdentity := 10
-    protectionOrderSource := .section6
-    courtIdentity := 1
+  { courtIdentity := 1
     courtFacts := s7_7CourtFacts
     refusalOccurred := False
     refusalTargets := []
