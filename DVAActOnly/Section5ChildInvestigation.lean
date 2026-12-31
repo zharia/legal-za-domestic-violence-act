@@ -68,6 +68,15 @@ theorem dva_s5_1a_a_family_advocate_route_requires_DVA_child
     DVASection1Child f.childAgeInYears :=
   h.2.2.2.2.1
 
+theorem dva_s5_1a_a_requires_qualified_DVA_court
+    (f : DVASection5FamilyAdvocateInvestigationFacts)
+    (h : DVASection5FamilyAdvocateInvestigationQualifies f) :
+    DVASection1CourtQualifies f.applicationCourtFacts ∧
+      f.applicationCourtIdentity = f.applicationCourtFacts.courtIdentity := by
+  rcases h with ⟨hApplication,hCircumstances,hSameCourt,hSameChild,
+    hChild,hAffected,hAdvocate,hArea,hCaused,hDvaCourt,hCourtIdentity⟩
+  exact ⟨hDvaCourt,hCourtIdentity⟩
+
 theorem dva_s5_1a_a_binds_same_child_and_court
     (f : DVASection5FamilyAdvocateInvestigationFacts)
     (h : DVASection5FamilyAdvocateInvestigationQualifies f) :
@@ -110,6 +119,15 @@ theorem dva_s5_1a_b_designated_social_worker_route_requires_DVA_child
     (h : DVASection5DesignatedSocialWorkerInvestigationQualifies f) :
     DVASection1Child f.childAgeInYears :=
   h.2.2.2.2.1
+
+theorem dva_s5_1a_b_requires_qualified_DVA_court
+    (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
+    (h : DVASection5DesignatedSocialWorkerInvestigationQualifies f) :
+    DVASection1CourtQualifies f.applicationCourtFacts ∧
+      f.applicationCourtIdentity = f.applicationCourtFacts.courtIdentity := by
+  rcases h with ⟨hApplication,hCircumstances,hSameCourt,hSameChild,
+    hChild,hAffected,hNeed,hWorker,hCaused,hDvaCourt,hCourtIdentity⟩
+  exact ⟨hDvaCourt,hCourtIdentity⟩
 
 theorem dva_s5_1a_b_binds_same_child_and_court
     (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
