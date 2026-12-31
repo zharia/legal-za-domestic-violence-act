@@ -122,4 +122,4 @@ All 19 distinct s 5B prescribed-use constructors are composed with active operat
 
 Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at code head `74a753c9516ed52c60f145fd9c8753e0cc7cd681`. Details: source closure notes for ss 2–5B.
 
-**Still open at this checkpoint:** prescribed-use consumer grouping and joins in ss 6, 8, 9, 10, 13 and 19; the 93-rule semantic review; per-unit 720-source-unit Lean proof/test and reverse traceability; bounded interpretation/commencement; independent legal review.
+**Still open at this checkpoint:** prescribed-use consumer grouping and joins in ss 5, 6, 8, 9, 10, 13 and 19; the 93-rule semantic review; per-unit 720-source-unit Lean proof/test and reverse traceability; bounded interpretation/commencement; independent legal review.
