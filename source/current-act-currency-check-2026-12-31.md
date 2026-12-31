@@ -1,0 +1,21 @@
+# Current Act currency check — 31 December 2026
+
+**Question:** Is the repository still formalising the latest amended text of Domestic Violence Act 116 of 1998?  
+**Conclusion:** The official South African Government Act page continues to identify Act 15 of 2023 as the latest amendment to Act 116 and links the complete amended Act updated to **3 April 2024**. No later amending Act is listed on that official Act page as at this check. The repository target remains that single current amended Act text. Historical versions are not deliverables.
+
+## Official currency evidence
+
+1. The official South African Government [Domestic Violence Act 116 of 1998 page](https://www.gov.za/documents/domestic-violence-act) lists the Act's amendments, with Act 15 of 2023 as the latest, and links the complete amended Act updated to 3 April 2024. The linked consolidation date agrees with the repository comparison transcription. This is currency evidence, not substantive authority for individual legal propositions.
+2. The official Department of Justice [Act 116 PDF](https://www.justice.gov.za/legislation/acts/1998-116.pdf) describes itself as updated to Gazette 48419 of 14 April 2023. It is therefore not, by itself, a complete current consolidation for the later Act 15 of 2023 amendment.
+3. The official Government Gazette [Judicial Matters Amendment Act 15 of 2023](https://www.gov.za/documents/acts/judicial-matters-amendment-act-15-2023-english-afrikaans-3-apr-2024) is the enacted source for the 2024 amendment operation; the repository's permitted source records govern its treatment in the current text.
+4. Notices concerning the Domestic Violence Regulations, 2022, including 2026 amendments, do not amend Act 116 and remain outside this Act-only formalisation scope.
+
+## Source treatment
+
+- Formalise the single current amended Act, not a succession of historical Act versions.
+- Use the principal Act and amending-Act provisions that produce the current wording as the legal sources. Retain only concise amendment provenance needed to establish the present text.
+- Treat the complete amended consolidation as a comparison/navigation aid, not as authoritative enacted law.
+- Do not import regulations, prescribed forms, directives, National Instructions, proclamations, external statutes, case law, commentary or administrative material as substantive DVA propositions.
+- Do not infer commencement where the permitted statutory source corpus does not establish it. Section 6A and any other unresolved commencement-sensitive status remain explicitly unresolved.
+
+**Review date:** 31 December 2026. Recheck the official Act page before any future release or legal-status assertion.
