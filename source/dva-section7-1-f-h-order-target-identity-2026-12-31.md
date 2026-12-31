@@ -2,7 +2,7 @@
 
 **Date:** 31 December 2026  
 **Current statutory units:** Act 116 of 1998, s 7(1)(f) and s 7(1)(h).  
-**Status:** implementation committed; exact-head full CI pending.
+**Status:** accepted current-Act semantic correction.
 
 ## Defect found
 
@@ -10,9 +10,9 @@ The existing facts structures carried `placeIdentity` for paragraph (f) and `oth
 
 ## Correction
 
-Paragraph (f) now records `orderPlaceIdentity` and requires equality with `placeIdentity` whenever the prohibition is imposed, in addition to the statutory workplace/place-of-studies qualification. Paragraph (h) now records `orderSpecifiedActIdentity` and requires equality with `otherActIdentity`, in addition to the requirement that the act be specified in the protection order.
+Paragraph (f) now records `orderPlaceIdentity` and requires equality with `placeIdentity` whenever the prohibition is imposed. It also matches the selected `placeKind` to its own qualification proposition: workplace requires `placeIsComplainantWorkplace`; place of studies requires `placeIsComplainantPlaceOfStudies`. Paragraph (h) now records `orderSpecifiedActIdentity` and requires equality with `otherActIdentity`, in addition to the requirement that the act be specified in the protection order.
 
-The core theorem projections expose both identity equalities. Positive fixtures identify the same target; new negative regressions reject a mismatched paragraph (f) place and a mismatched paragraph (h) act. Existing positive and negative qualification tests remain.
+The core theorem projections expose both identity equalities and the kind-specific paragraph (f) qualification. Positive fixtures cover both workplace and place-of-studies routes; negative regressions reject a mismatched paragraph (f) place, a mismatched paragraph (h) act, and a category/qualification mismatch.
 
 ## Scope
 
@@ -20,4 +20,4 @@ This is an identity-continuity correction to the current Act's own target descri
 
 ## Verification
 
-Code head `2448182d75ef2110d23f70f90389ee359e92c55f`; exact-head full CI is pending. Do not mark accepted until full Lean build and executable model inventory pass.
+Exact-head full CI [52974413882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52974413882) passed at code head `0cfe4ff6e866bdce50665ce4fdaac14a487427cf`, including full Lean build and executable model inventory.
