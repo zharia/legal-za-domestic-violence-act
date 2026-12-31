@@ -12292,3 +12292,8 @@ The peace-officer accompaniment term now records the destination identity and re
 ## Section 7 source collation — current-Act-only correction — 31 December 2026
 
 Revised `source/section-7-exact-gazette-collation.md` so that it records only the amendment operations needed to establish the single current s 7 text and the retained subsections. Removed the excluded proclamation-derived commencement date and the pre-amendment effective-interval assertion. The effective interval for the substituted/inserted units remains unresolved under the binding source mandate; no historical version model is a deliverable. The primary Act/amending-Act sources remain only as provenance for current wording and retained text. The s 7 collation is a bounded current-text source record; A1 remains open for the rest of the Act-wide source audit.
+
+
+## Section 7 current-Act source-to-model matrix — 31 December 2026
+
+Created `source/dva-section7-current-act-source-to-model-matrix-2026-12-31.md`, mapping the complete current s 7 hierarchy (opening chapeau; (1)(a)–(h), including (gA); (2)(a)(i)–(ii)/(b); (3); (4); (4A)(a)–(e); (5)(a)–(c); (6)(a)–(b); and (7)(a)–(b)) to the active DVA-only predicates, integration modules and source locators. It records the exact closure boundary: source-to-model routing is mapped, but AR-050 remains open for per-unit legal-semantic, source and reverse-traceability review. The effective interval remains unresolved where the permitted Act text requires excluded proclamation evidence. No historical version model is included.
