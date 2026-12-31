@@ -597,22 +597,17 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 **Source/model:** `source/section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md`; `DomesticViolence/InterimOrders.lean`; `DomesticViolence/Verification.lean`. Model commit `540ed5017d711f2f2449224848260cd07b313327`; final regression head `a7d277af402c1d0fd36ce38bcb2d7864cc737610`. Exact-head CI [51630188035](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51630188035) was queued at the time of this update. Earlier runs exposed a module dependency/proof issue and two regression-proof defects, all corrected; a separate regression now rejects an adjournment without the statutory electronic-communication trigger. Do not mark the CI acceptance complete until the final executable inventory passes.
 
 
-## U-081 — Section 21(2) model adds an express pending-at-commencement condition not stated in the text
+## U-081 — Section 21(2) model adds an express pending-at-commencement condition not stated in the text — RESOLVED
 
-**Severity:** High  
-**Category:** B2 semantic fidelity / transitional interpretation  
-**Anchors:** DVA s 21(2); `Section21TransitionSavingsFacts.pendingAtCommencementOfDomesticViolenceAct`; `Section21TransitionSavingsRule`; original Act 116/1998, GG 19537, printed folio 20.
+**Current-Act scope:** Act 116 of 1998, s 21(2). The repealed Act is represented only as the opaque predecessor named by the current DVA text; no historical substantive law is formalised.
 
-**Source position:** Section 21(2) states that any application made, proceedings instituted or interdict granted in terms of the PFVA provisions repealed by s 21(1) are deemed to have been made, instituted or granted under the DVA. The enacted sentence does not expressly use the word “pending” or state a separate pending-at-commencement condition.
+**Defect:** a legacy transition predicate imposed a separate pending-at-commencement condition. Section 21(2) says “Any application made, proceedings instituted or interdict granted in terms of the Act referred to in subsection (1)” is deemed to have been made, instituted or granted under the DVA. The text does not state a pending-at-commencement condition.
 
-**Current model position:** `Section21TransitionSavingsRule` requires both predecessor-Act origin and `pendingAtCommencementOfDomesticViolenceAct` before the deeming consequence follows. This is an additional condition beyond the express words of s 21(2).
+**Correction:** the active DVA-only model in `DVAActOnly.ClosingProvisions` replaces the legacy predicate. It requires predecessor-Act origin, excludes the `.other` class, and matches the statutory verb to the relevant class: application made, proceedings instituted, or interdict granted. It does not require pending status. The three positive fixtures and negative origin/class/verb mismatch regressions exercise this distinction. The active model does not import or formalise the predecessor Act's substantive law.
 
-**Interpretation reservation:** The pending condition may be implied by the transitional context and purpose, but that conclusion is not established by the source text alone. The current model must not be represented as a literal transcription of the enacted rule.
+**Verification:** section 21 module build and regression proofs passed on code head `b2d39bfe47b3a8715398f5971c5b914aa4845d8e`; the first full integration run exposed a stale core projection, corrected at `7a7babd722838e775bad76ff06a1456d88f49c2e`. Exact-head full CI for the corrected projection is pending: [52951989926](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52951989926). Do not treat this as CI-accepted until that run passes the full executable model inventory.
 
-**Required closure:** Obtain reasoned South African legal review on whether s 21(2) is limited to matters pending at commencement. If that limitation is supported, record the interpretive basis and preserve it as an explicit assumption. If it is not, revise the predicate and its regressions so the model does not exclude matters covered by the enacted words. Do not silently remove or retain the condition without recording the decision.
-
-**Source record:** `source/b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md`. The B1 source hierarchy is complete for ss 21–22; U-081 remains open for B2/legal interpretation.
-
+**Disposition:** the statutory model no longer adds the unsupported pending condition. The earlier 23 December interpretation is superseded and is not current-law completion evidence. Section 22 commencement-date evidence remains separately unresolved; it does not affect the s 21(2) predicate.
 
 ## U-082 — capture consumer links implemented; external completeness and provenance remain open
 
