@@ -1,32 +1,17 @@
-# B1 primary-source reconciliation — DVA section 1(1) "court" — 28 December 2026
+# Current Act section 1 — court definition
 
-**DVA anchor:** s 1(1), definition of "court"  
-**Source lineage:** original Act 116/1998 s 1(iv); Act 31/2008 Schedule 1 item 1; Act 14/2021 s 2  
-**Exact source records:** `source/section-1-court-definition-exact-gazette-collation.md`; `source/section-1-court-definition-exact-lineage.md`  
-**Hierarchy:** one retained, unnumbered definition parent; no labelled paragraph children.  
-**Status:** three-version source lineage reconciled; amendment-aware Act-only Lean model accepted by exact-head full CI 52198069379.
+**Scope:** current amended Domestic Violence Act 116 of 1998, s 1(1), definition of “court”. Superseded definitions are not model targets.
 
-## Enacted hierarchy and text states
+## Current rule
 
-The definition is one unnumbered parent. Its version history is material:
+The current DVA definition identifies a magistrates' court for a district as contemplated under the referenced Magistrates' Courts Act. The active predicate therefore requires the current district-magistrates-court classification. Family-court alternatives and earlier definition states are not selectable in the current model.
 
-1. Original Act 116/1998 s 1(iv): any court contemplated in the Magistrates' Courts Act OR any family court established in terms of an Act of Parliament.
-2. Act 31/2008 Schedule 1 item 1: substitutes the district magistrates' court formulation and omits the family-court alternative.
-3. Act 14/2021 s 2: retains the district magistrates' court formulation and removes the parenthetical Act citation. This is a citation-only deletion; the substantive institutional class is unchanged from the 2008 text.
+## Active model
 
-The original family-court route must not be carried into the post-9 August 2010 text. The 2008 and 2021 predicates are extensionally equal, although the text versions remain distinct.
+DVAActOnly/Court.lean defines DVASection1CourtFacts with an opaque court identity and the current district-magistrates-court classification. DVASection1CourtQualifies is exactly that current statutory qualification. No external Magistrates' Courts Act content, court map or general jurisdiction rule is imported.
 
-## Act-only formalisation
-
-`DVAActOnly/Court.lean` defines `DVASection1CourtTextVersion` with three constructors and a version-sensitive qualification predicate. All institutional classification facts remain opaque. The current `DVASection1CourtQualifies` selects the Act 14/2021 text. No Magistrates' Courts Act definition, district map or external jurisdiction rule is imported.
-
-## Consumer boundary
-
-Existing repository work maps the DVA court definition to numerous operative provisions. The new module preserves the definition and amendment lineage in the isolated core. The bounded Act-only consumer-by-consumer identity-link audit is closed for the identified operative uses in the 3 April 2024 comparison snapshot. See `source/section-1-court-definition-consumer-closure-2026-12-25.md`, including its expanded current code-search reconciliation. This does not certify that the comparison snapshot is a complete authoritative current consolidation or close A1/B1 source verification.
+All DVA-only consumers now use DVASection1CourtQualifies. Section 12 uses it directly; the previous court-text version type and version-sensitive predicate have been removed from the active model. Superseded court-classification fixture fields have also been removed from the DVA-only consumers.
 
 ## Verification
 
-A previous single-current-definition version passed CI, but it does not verify this amendment-aware replacement. The current three-state module's exact-head full CI is pending.
-
-
-Exact-head full CI [52198069379](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52198069379) passed at `4c2a445695fc59b69b3dcda35fc280c162ade22a`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory.
+Current-only rewrite committed on main. Exact-head full CI pending; the current court predicate must pass the full Lean build and executable model inventory before acceptance.
