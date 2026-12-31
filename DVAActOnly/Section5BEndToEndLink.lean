@@ -37,7 +37,9 @@ def DVASection5BEndToEndCompliant
   f.responseFacts.informationIdentity =
     f.notificationFacts.informationFurnishedIdentity ∧
   f.notificationFacts.directionIdentity =
-    f.serviceFacts.directionIdentity
+    f.serviceFacts.directionIdentity ∧
+  f.responseFacts.communicationIdentity =
+    f.removalOrderFacts.orderedCommunicationIdentity
 
 theorem dva_s5b_end_to_end_binds_same_provider_across_service_response_order_and_notice
     (f : DVASection5BEndToEndFacts)
@@ -74,6 +76,14 @@ theorem dva_s5b_end_to_end_binds_notification_to_served_direction
     f.notificationFacts.directionIdentity = f.serviceFacts.directionIdentity := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hDirection⟩
   exact hDirection
+
+theorem dva_s5b_end_to_end_binds_response_to_ordered_communication
+    (f : DVASection5BEndToEndFacts)
+    (h : DVASection5BEndToEndCompliant f) :
+    f.responseFacts.communicationIdentity =
+      f.removalOrderFacts.orderedCommunicationIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hCommunication⟩
+  exact hCommunication
 
 theorem dva_s5b_end_to_end_rejects_removal_order_for_different_provider
     (f : DVASection5BEndToEndFacts)
