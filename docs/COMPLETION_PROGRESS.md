@@ -355,3 +355,8 @@ The s 9(1)(a)/(b) "person in the domestic relationship" categories previously us
 ## U-142 — core theorem composition corrected
 
 The local s 7(6) module and regressions built; exact-head full CI then found the existing core theorem still projected the old seven-field result. Updated `DomesticViolenceActCore.lean` to include the typed order identity, section 1 qualification/context and respondent identity. Code commit `0c8fab25f2a73052eeecb82feaf00c6e41fbf165`; replacement exact-head full CI pending.
+
+
+## U-142 and U-143 — exact-head verification passed
+
+U-142's s 7(6) protection-order/respondent identity link and U-143's s 9(1) complainant-bound domestic-relationship target/subject model both pass the full DVA-only workflow at code head `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). This includes import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete formalisation build and executable model inventory. Both issues are closed for implementation and executable verification. Batch 5 AR-041–AR-050 is re-accepted; Batch 6 AR-051–AR-060 remains active.

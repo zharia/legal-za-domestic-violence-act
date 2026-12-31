@@ -467,3 +467,11 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 
 - [x] Updated the active-core s 7(6) theorem to compose the new same-order/respondent link rather than discard it.
 - [ ] Exact-head full CI for `0c8fab25f2a73052eeecb82feaf00c6e41fbf165`.
+
+
+## U-142 / U-143 closure
+
+- [x] U-142: s 7(6) contact power bound to typed same protection order and respondent; mismatch/context regressions pass.
+- [x] U-143: s 9(1)(a)/(b) domestic-relationship person bound to complainant identity; positive/negative regressions pass.
+- [x] Exact-head full CI passed at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)).
+- [x] AR-050 re-accepted; Batch 6 continues with remaining 50-row review and acceptance gates.

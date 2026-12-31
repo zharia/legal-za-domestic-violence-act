@@ -2563,3 +2563,12 @@ The first exact-head CI for U-142 failed in the executable model inventory after
 ## U-142 core-composition correction — 1 January 2027
 
 The module-level s 7(6) implementation and its local regressions compile, but the first full-core integration run exposed a stale projection in `DomesticViolenceActCore.lean`. Updated the core theorem to expose the new protection-order identity, section 1 qualification/use-context and same-respondent constraints rather than projecting only the pre-U-142 fields. Code commit `0c8fab25f2a73052eeecb82feaf00c6e41fbf165`; exact-head full CI pending.
+
+
+## U-142 closure — s 7(6) protection-order respondent identity (1 January 2027)
+
+The typed protection-order context, same-order and same-respondent constraints, and negative mismatched-order/respondent/use-context regressions are complete. The active-core aggregate theorem was updated to expose the new link. Exact-head full CI passed at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). **U-142 CLOSED** for implementation and executable verification; AR-050 is re-accepted. Commencement and independent legal-review holds are unchanged.
+
+## U-143 closure — s 9(1) domestic-relationship identity (1 January 2027)
+
+The opaque relationship-category booleans have been removed. Both the s 9(1)(a) threat-target and s 9(1)(b) best-interests subject categories now bind to the complainant identity under the section 1 domestic-relationship definition. Positive/negative same-person and mismatch regressions pass. Exact-head full CI passed at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). **U-143 CLOSED** for implementation and executable verification; AR-059 remains open only for the wider Batch 6 source/semantic/reverse-traceability acceptance.

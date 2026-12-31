@@ -92,3 +92,8 @@ Batch 5 AR-041–AR-050 is accepted for all 82 source units. The nested-unit mat
 ## U-142 — s 7(6) identity correction (1 January 2027)
 
 The s 7(6) child-contact predicate now binds the respondent and order to a typed section 1 protection-order context. Added same-order/same-respondent theorem and negative mismatched-order, mismatched-respondent and invalid-use-context regressions. Code commit `2c059317e620668a8b2de32b67f673c117852b89`. Exact-head CI pending; AR-050 remains reopened until verification passes.
+
+
+## Final acceptance restored — U-142 verified
+
+The s 7(6) identity gap is closed, including the active-core aggregate theorem and negative mismatch/use-context regressions. Exact-head full CI passed at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). **Batch 5 AR-041–AR-050 is re-accepted.** The s 6A commencement hold remains; no operational administrator/repository status is asserted.

@@ -839,3 +839,10 @@ A post-acceptance review found that the s 7(6) child-contact power did not bind 
 ## Batch 6 denominator correction — 1 January 2027
 
 The first Batch 6 PI draft undercounted the nested-source slice by omitting the s 9 component heading and one s 7 unit. Corrected denominator: **50 rows** (14 s 7(3)–(7), 22 s 8 including component heading, 14 s 9(1)–(3) including component heading). The detailed matrix is `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`.
+
+
+## 1 January 2027 — U-142/U-143 verified; Batch 5 re-accepted
+
+The post-acceptance s 7(6) respondent/protection-order identity correction (U-142) and s 9(1) domestic-relationship target/subject identity correction (U-143) both pass exact-head full CI at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). U-142 is closed and AR-050 re-accepted. U-143 is closed for implementation/executable verification; AR-059 remains within the active Batch 6 review until all 50 source units and reverse-traceability gates pass.
+
+Batch 6 AR-051–AR-060 remains active: 50 source-register rows across s 7(3)–(7), s 8(1)–(6), and s 9(1)–(3). Remaining programme AR-061–AR-093 and whole-Act gates remain open.
