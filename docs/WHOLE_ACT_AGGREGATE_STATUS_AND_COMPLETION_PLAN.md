@@ -542,3 +542,8 @@ The current section 7 hierarchy is now mapped from the source text to active DVA
 ## 31 December 2026 — section 7(7) named-law and refusal-facts corrections accepted
 
 The current s 7(7)(b) model now explicitly represents the Maintenance Act, 1998, named in the text, while keeping other relevant laws opaque and binding the opportunity to the same law reference (U-122). Section 7(7)(a) no longer carries unused order identity/source fields where the court may refuse to issue the order itself (U-123). Exact-head full CI [52980519095](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52980519095) passed at `6d7a8105e67433486ab1647ca6b28b8bf94fb1ce`. AR-050 remains open for full section 7 closure.
+
+
+## 31 December 2026 — current Act transcription-wide commencement cleanup
+
+All 38 remaining Act 14/2021 annotations asserting commencement on 14 April 2023 and the Proclamation R.117 citation were removed from the convenience transcription. Effective intervals remain unresolved under the permitted source boundary; direct dates stated in permitted amending-Act text remain. No operative DVA wording changed. Source: `source/current-act-transcription-current-scope-cleanup-2026-12-31.md`. Latest current code head `9d7e0c6724bfa543efb0ddab6a02f98344cd0c8f` passed exact-head full CI [52981098391](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52981098391).
