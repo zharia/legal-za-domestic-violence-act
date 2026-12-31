@@ -57,7 +57,7 @@ theorem dva_s2_notice_information_rejects_wrong_notice_event
     ¬ DVASection2PrescribedLinked f := by
   intro h
   rcases h with ⟨_, hNotice, _⟩
-  exact hWrong (hNotice hPossible).2.2.1
+  exact hWrong (hNotice hPossible).2.1
 
 theorem dva_s2_notice_information_rejects_wrong_notice_matter
     (f : DVASection2PrescribedLinkFacts)
@@ -79,7 +79,7 @@ theorem dva_s2_explanation_rejects_wrong_explanation_event
     ¬ DVASection2PrescribedLinked f := by
   intro h
   rcases h with ⟨_, _, hExplanation⟩
-  exact hWrong (hExplanation hPossible).2.2.1
+  exact hWrong (hExplanation hPossible).2.1
 
 theorem dva_s2_explanation_rejects_wrong_explanation_matter
     (f : DVASection2PrescribedLinkFacts)
