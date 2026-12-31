@@ -236,3 +236,8 @@ U-137 (s 5B(6)(a)) and U-138 (s 5B(10)(b)–(d)) passed exact-head full CI [5304
 U-139 remains open. Its earlier description incorrectly asserted an express “unless the court orders otherwise” exception in s 5B(10)(a). The current consolidated source says the complainant is liable for the specified costs; the court's separate discretion to make a payment order appears in s 5B(10)(c). The issue register and AR-037 crosswalk now reflect that distinction. Remaining U-139 work is to bind actual incurred cost categories to the relevant complainant, direction, provider, communication and statutory lifecycle events without inventing an exception to paragraph (a).
 
 Batch 4 is not accepted as a whole: U-139 and the complete s 5B/s 5C nested-unit source/semantic and reverse-traceability review remain open. Next batch remains AR-041–050, beginning with s 5C(3), then s 6 and s 6A.
+
+
+## 31 December 2026 — U-140 s 5C(2) conditional other-application validation
+
+The s 5C(2) pending-application predicate previously required a qualifying second complainant record even when no other s 5(1) application was pending. It now validates the current application unconditionally and validates the second complainant/respondent record and same-party comparison only when another application is pending. When the other application is pending and the parties match (including role reversal), joint handling, adjournment for a s 6 hearing and notification/service directions remain mandatory. Added a theorem proving that a no-pending case does not depend on the second-application record and a projection theorem for the pending branch. Exact-head full CI is running; AR-040 nested-unit source/semantic and reverse-traceability review remains open.
