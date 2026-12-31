@@ -693,6 +693,15 @@ theorem dva_s5b10_d_refund_binds_same_qualifying_payment_order_and_court
       hOrder.2.1
   exact ⟨hOrderIdentity,hRefundIdentity,hCourtQualified.1,hCourt⟩
 
+
+theorem dva_s5b10_d_refund_rejects_different_payment_order_identity
+    (f : DVASection5BStateCostRefundFacts)
+    (hMismatch :
+      f.paymentOrderFacts.paymentOrderIdentity ≠ f.paymentOrderIdentity) :
+    ¬ DVASection5BStateCostRefundDecisionCompliant f := by
+  intro h
+  exact hMismatch h.2.2.1
+
 theorem dva_s5b10_d_refund_direction_binds_paid_costs_same_court_and_party
     (f : DVASection5BStateCostRefundFacts)
     (h : DVASection5BStateCostRefundDecisionCompliant f)
