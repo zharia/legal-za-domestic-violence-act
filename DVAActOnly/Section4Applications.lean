@@ -176,8 +176,7 @@ structure DVASection4DirectApplicationJurisdictionIdentityLinkFacts where
 def DVASection4DirectApplicationJurisdictionIdentityLinked
     (f : DVASection4DirectApplicationJurisdictionIdentityLinkFacts) : Prop :=
   DVASection4ApplicationLodgementDefinitionLinked f.lodgementLink ∧
-  DVASection12BasisAllowed f.lodgementLink.jurisdictionFacts.textVersion
-    f.jurisdictionConnectingBasis ∧
+  DVASection12BasisAllowed f.jurisdictionConnectingBasis ∧
   f.lodgementLink.jurisdictionFacts.connectingBasisMatchesCourtArea
     f.jurisdictionConnectingBasis ∧
   DVASection4JurisdictionBasisPersonMatches
@@ -646,7 +645,7 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
       applicationMadeOnBehalfOfChildIdentity := none
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1Child]
 
 example : ¬ DVASection4ChildIndependentApplicationPermitted
@@ -663,7 +662,7 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
       applicationMadeOnBehalfOfChildIdentity := none
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1Child]
 
 
@@ -759,7 +758,7 @@ example : DVASection4ChildIndependentApplicationPermitted
       applicationMadeOnBehalfOfChildIdentity := none
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1Child]
 
 example : DVASection4ChildIndependentApplicationPermitted
@@ -776,7 +775,7 @@ example : DVASection4ChildIndependentApplicationPermitted
       applicationMadeOnBehalfOfChildIdentity := some 20
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1Child]
 
 example : ¬ DVASection4ChildIndependentApplicationPermitted
@@ -793,7 +792,7 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
       applicationMadeOnBehalfOfChildIdentity := none
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1Child]
 
 example : ¬ DVASection4ChildIndependentApplicationPermitted
@@ -810,7 +809,7 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
       applicationMadeOnBehalfOfChildIdentity := none
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1Child]
 
 example : ¬ DVASection4ChildIndependentApplicationPermitted
@@ -827,7 +826,7 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
       applicationMadeOnBehalfOfChildIdentity := some 21
       applicationMade := True } := by
   simp [DVASection4ChildIndependentApplicationPermitted,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1Child]
 
 theorem dva_s4_4_representative_route_binds_application_to_same_child
@@ -1056,9 +1055,7 @@ theorem dva_s4_2_subsection3_applicant_branch_does_not_impose_complainant_status
 
 private def section4JurisdictionFacts :
     DVASection12JurisdictionFacts :=
-  { textVersion := .substitutedByAct14Of2021
-    courtTextVersion := .act14Of2021Section2
-    courtFacts := {
+  { courtFacts := {
       courtIdentity := 70
       anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
       familyCourtEstablishedInTermsOfAnActOfParliament := False
@@ -1102,7 +1099,7 @@ example : DVASection4ApplicationLodgementDefinitionLinked
     DVASection4ApplicationLodgementQualifies,
     DVASection4LodgementDestinationMatchesCourt,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1125,7 +1122,7 @@ example : DVASection4ApplicationLodgementDefinitionLinked
     DVASection4ApplicationLodgementQualifies,
     DVASection4LodgementDestinationMatchesCourt,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1147,7 +1144,7 @@ example : DVASection4ApplicationLodgementDefinitionLinked
     DVASection4ApplicationLodgementQualifies,
     DVASection4LodgementDestinationMatchesCourt,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1172,7 +1169,7 @@ example : ¬ DVASection4ApplicationLodgementDefinitionLinked
     DVASection4ApplicationLodgementQualifies,
     DVASection4LodgementDestinationMatchesCourt,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1218,7 +1215,7 @@ example : DVASection4ClerkSubmissionApplicationLinked
     DVASection4LodgementDestinationMatchesCourt,
     DVASection4ClerkSubmissionDutySatisfied,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1245,7 +1242,7 @@ example : ¬ DVASection4ClerkSubmissionApplicationLinked
     DVASection4LodgementDestinationMatchesCourt,
     DVASection4ClerkSubmissionDutySatisfied,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1272,7 +1269,7 @@ example : ¬ DVASection4ClerkSubmissionApplicationLinked
     DVASection4LodgementDestinationMatchesCourt,
     DVASection4ClerkSubmissionDutySatisfied,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1633,8 +1630,7 @@ def DVASection4RepresentativeApplicationLodgementLinked
   DVASection12CourtHasJurisdiction f.jurisdictionFacts ∧
   f.jurisdictionFacts.courtFacts.courtIdentity =
     f.destinationCourtIdentity ∧
-  DVASection12BasisAllowed f.jurisdictionFacts.textVersion
-    f.jurisdictionConnectingBasis ∧
+  DVASection12BasisAllowed f.jurisdictionConnectingBasis ∧
   f.jurisdictionFacts.connectingBasisMatchesCourtArea
     f.jurisdictionConnectingBasis ∧
   DVASection4JurisdictionBasisPersonMatches
@@ -1663,11 +1659,10 @@ theorem dva_s4_1_b_representative_lodgement_keeps_same_application_and_destinati
   rcases h with ⟨_,_,_,_,_,_,_,hSameApplication,hDestination⟩
   exact ⟨hSameApplication,hDestination⟩
 
-theorem dva_s4_1_b_representative_rejects_basis_not_allowed_by_text_version
+theorem dva_s4_1_b_representative_rejects_basis_outside_current_catalogue
     (f : DVASection4RepresentativeApplicationLodgementLinkFacts)
     (hNotAllowed :
-      ¬ DVASection12BasisAllowed f.jurisdictionFacts.textVersion
-        f.jurisdictionConnectingBasis) :
+      ¬ DVASection12BasisAllowed f.jurisdictionConnectingBasis) :
     ¬ DVASection4RepresentativeApplicationLodgementLinked f := by
   intro h
   rcases h with ⟨_, _, _, _, hAllowed, _, _, _, _⟩
@@ -1710,12 +1705,10 @@ example :
       { section4RepresentativeLodgementFixture with
         jurisdictionFacts :=
           { section4RepresentativeLodgementFixture.jurisdictionFacts with
-            textVersion := .originalAct116
-            courtTextVersion := .act31Of2008Schedule1Item1
             connectingBasisMatchesCourtArea := fun basis =>
               basis = .complainantStudy }
         jurisdictionConnectingBasis := .complainantStudy } := by
-  apply dva_s4_1_b_representative_rejects_basis_not_allowed_by_text_version
+  apply dva_s4_1_b_representative_rejects_basis_outside_current_catalogue
   simp [DVASection12BasisAllowed, section4RepresentativeLodgementFixture,
     section4JurisdictionFacts]
 
@@ -1731,7 +1724,7 @@ example : DVASection4RepresentativeApplicationLodgementLinked
     DVASection4OnBehalfConsentRequirementSatisfied,
     DVASection4ApplicationLodgementQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1758,7 +1751,7 @@ example : ¬ DVASection4RepresentativeApplicationLodgementLinked
     DVASection4OnBehalfConsentRequirementSatisfied,
     DVASection4ApplicationLodgementQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1785,7 +1778,7 @@ example : ¬ DVASection4RepresentativeApplicationLodgementLinked
     DVASection4OnBehalfConsentRequirementSatisfied,
     DVASection4ApplicationLodgementQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1815,7 +1808,7 @@ example : DVASection4DirectApplicationJurisdictionIdentityLinked
     DVASection4ApplicationLodgementQualifies,
     DVASection4LodgementDestinationMatchesCourt,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1841,7 +1834,7 @@ example : ¬ DVASection4DirectApplicationJurisdictionIdentityLinked
     DVASection4ApplicationLodgementQualifies,
     DVASection4LodgementDestinationMatchesCourt,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1870,7 +1863,7 @@ example : ¬ DVASection4RepresentativeApplicationLodgementLinked
     DVASection4OnBehalfConsentRequirementSatisfied,
     DVASection4ApplicationLodgementQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1905,7 +1898,7 @@ example : DVASection4DirectApplicationJurisdictionIdentityLinked
     DVASection4ApplicationLodgementQualifies,
     DVASection4LodgementDestinationMatchesCourt,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1931,7 +1924,7 @@ example : ¬ DVASection4DirectApplicationJurisdictionIdentityLinked
     DVASection4ApplicationLodgementQualifies,
     DVASection4LodgementDestinationMatchesCourt,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -1967,7 +1960,7 @@ example : DVASection4DirectApplicationJurisdictionIdentityLinked
     DVASection4ApplicationLodgementQualifies,
     DVASection4LodgementDestinationMatchesCourt,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -2010,7 +2003,7 @@ example : DVASection4OutsideHoursConsiderationAvailable
     section4OutsideHoursConsiderationFixture := by
   simp [DVASection4OutsideHoursConsiderationAvailable,
     DVASection4DirectApplicationPermitted,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -2030,7 +2023,7 @@ example : ¬ DVASection4OutsideHoursConsiderationAvailable
       considerationApplicationIdentity := 999 } := by
   simp [DVASection4OutsideHoursConsiderationAvailable,
     DVASection4DirectApplicationPermitted,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -2050,7 +2043,7 @@ example : ¬ DVASection4OutsideHoursConsiderationAvailable
       assessmentCourtIdentity := 71 } := by
   simp [DVASection4OutsideHoursConsiderationAvailable,
     DVASection4DirectApplicationPermitted,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -2070,7 +2063,7 @@ example : ¬ DVASection4OutsideHoursConsiderationAvailable
       assessmentComplainantIdentity := 10 } := by
   simp [DVASection4OutsideHoursConsiderationAvailable,
     DVASection4DirectApplicationPermitted,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -2104,7 +2097,7 @@ example : DVASection4OutsideHoursApplicationLinked
     DVASection4DirectApplicationPermitted,
     DVASection4ApplicationLodgementQualifies,
     DVASection4LodgementDestinationMatchesCourt,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
@@ -2135,7 +2128,7 @@ example : ¬ DVASection4OutsideHoursApplicationLinked
     DVASection4DirectApplicationPermitted,
     DVASection4ApplicationLodgementQualifies,
     DVASection4LodgementDestinationMatchesCourt,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
@@ -2166,7 +2159,7 @@ example : ¬ DVASection4OutsideHoursApplicationLinked
     DVASection4DirectApplicationPermitted,
     DVASection4ApplicationLodgementQualifies,
     DVASection4LodgementDestinationMatchesCourt,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
