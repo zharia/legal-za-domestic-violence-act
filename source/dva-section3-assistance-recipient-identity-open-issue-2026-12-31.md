@@ -1,19 +1,24 @@
-# Section 3(3)(b) recipient and same-notice identity — open review
+# Section 3(3)(b) recipient and same-notice identity — implementation complete, verification pending
 
 **Date:** 31 December 2026  
-**Status:** Open — U-124.  
+**Issue:** U-124.  
 **Source:** current consolidated Act transcription, section 3(3)(b)(i)–(iii).
 
-The active model in DVAActOnly/Section3ArrestAssistance.lean represents the prescribed list's required contents, the notice's prescribed information and language, and the conditional explanation duties. The surrounding facts also carry the complainant identity. However, the list is not explicitly bound to a recipient identity; the notice has no explicit recipient identity; and the explanation is not explicitly bound to both the same notice and the complainant.
+## Defect and correction
 
-This is a model/traceability gap, not a claim that the Act's text is unclear. The recipient is expressly the complainant, and the explanation concerns the content of the notice. The model should preserve those identities rather than relying on the surrounding complainant field as an implicit association.
+The initial review correctly identified the need to make the recipient of the prescribed list, the recipient of the notice, and the recipient of the explanation explicit rather than relying on the surrounding complainant field. The active model now carries and enforces those identities:
 
-## Required batch
+- `prescribedListRecipientIdentity` equals the DVA-defined complainant identity whenever the s 3(3)(b) disjunctive gateway applies.
+- Where handing the notice is reasonably possible, `noticeRecipientIdentity` equals that same complainant identity.
+- Where explaining the notice is reasonably possible, `explainedNoticeIdentity` equals `noticeIdentity`, and `explanationRecipientIdentity` equals the same complainant identity.
+- The list duty and the two reasonable-possibility conditions remain distinct; no notice-handling or explanation duty is imposed when its statutory possibility condition is false.
 
-1. Add a recipient identity for the prescribed list and require equality with the DVA-defined complainant when the s 3(3)(b) gateway applies.
-2. Add a recipient identity for the notice and bind it to the same complainant when handing the notice is reasonably possible.
-3. Add an explained-notice identity and explanation-recipient identity; require the same notice and complainant when explanation is reasonably possible.
-4. Keep the list duty and the two reasonable-possibility conditions distinct and conditional.
-5. Add positive, negative and no-duty boundary regressions, update AR-010 and the 720-unit reverse traceability.
+The implementation is in `DVAActOnly/Section3ArrestAssistance.lean`, in `DVASection3AssistanceFacts` and `DVASection3AssistanceCompliant`. The latest regression increment adds negative theorems/examples for a wrong list recipient, wrong notice recipient, wrong explained notice and wrong explanation recipient. These are explicit counterexamples to identity substitution, not merely theorem projections.
 
-The accepted s 3(3) actor interpretation (non-SAPS peace officer responding to the same incident, separate SAPS assistance, no imported s 3(1)/(2) arrest threshold or scene-attendance condition) remains as documented in the AR-010 semantic review. This note does not reopen that decision; it records the separate recipient-identity gap.
+## Verification
+
+The earlier exact-head full CI [53034471035](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034471035) passed for the recipient-bound implementation before the final four-case regression expansion. The final regression expansion is recorded at commit `b1c8e04b05ff`; exact-head full CI for that commit is still required before U-124 is accepted.
+
+## Disposition
+
+**Implementation complete; verification pending.** The substantive identity gap is corrected in the active predicate. Close U-124 only after exact-head full CI passes and the AR-010 crosswalk/reverse-traceability record is updated. The accepted s 3(3) actor interpretation remains unchanged: a non-SAPS peace officer responding to the same domestic-violence incident, with distinct SAPS assistance; no imported s 3(1)/(2) arrest threshold or scene-attendance condition.
