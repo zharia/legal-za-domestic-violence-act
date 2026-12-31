@@ -1643,14 +1643,15 @@ theorem dva_s4_1_b_representative_lodgement_keeps_same_application_and_destinati
   rcases h with ⟨_,_,_,_,_,_,_,hSameApplication,hDestination⟩
   exact ⟨hSameApplication,hDestination⟩
 
-theorem dva_s4_1_b_representative_rejects_basis_outside_current_catalogue
+theorem dva_s4_1_b_representative_rejects_selected_basis_not_matching_court_area
     (f : DVASection4RepresentativeApplicationLodgementLinkFacts)
-    (hNotAllowed :
-      ¬ DVASection12BasisAllowed f.jurisdictionConnectingBasis) :
+    (hMismatch :
+      ¬ f.jurisdictionFacts.connectingBasisMatchesCourtArea
+        f.jurisdictionConnectingBasis) :
     ¬ DVASection4RepresentativeApplicationLodgementLinked f := by
   intro h
-  rcases h with ⟨_, _, _, _, hAllowed, _, _, _, _⟩
-  exact hNotAllowed hAllowed
+  rcases h with ⟨_, _, _, _, _, hMatches, _, _, _⟩
+  exact hMismatch hMatches
 
 private def section4RepresentativeLodgementFixture :
     DVASection4RepresentativeApplicationLodgementLinkFacts :=
@@ -1690,11 +1691,10 @@ example :
         jurisdictionFacts :=
           { section4RepresentativeLodgementFixture.jurisdictionFacts with
             connectingBasisMatchesCourtArea := fun basis =>
-              basis = .complainantStudy }
+              basis = .complainantTemporaryResidence }
         jurisdictionConnectingBasis := .complainantStudy } := by
-  apply dva_s4_1_b_representative_rejects_basis_outside_current_catalogue
-  simp [DVASection12BasisAllowed,dvaSection12JurisdictionBases, section4RepresentativeLodgementFixture,
-    section4JurisdictionFacts]
+  apply dva_s4_1_b_representative_rejects_selected_basis_not_matching_court_area
+  simp [section4RepresentativeLodgementFixture,section4JurisdictionFacts]
 
 example : DVASection4RepresentativeApplicationLodgementLinked
     section4RepresentativeLodgementFixture := by
