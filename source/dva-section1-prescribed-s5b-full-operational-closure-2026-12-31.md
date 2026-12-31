@@ -46,6 +46,6 @@ Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-vio
 
 ## Remaining Act-wide work
 
-This closes only the s 5B prescribed-use sub-inventory. The wider A5 definition-consumer audit remains open. The current text scan records 67 literal “prescribed” occurrences on 64 lines, 65 outside the s 1 definition sentence, across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19. These must still be grouped into distinct use-sites, source-verified, and linked to operational consumers or expressly dispositioned as opaque/non-mechanisable. The 65 textual occurrences are not assumed to be 65 distinct statutory use-sites.
+This closes only the s 5B prescribed-use sub-inventory. The wider A5 definition-consumer audit remains open. The current text scan records 67 literal “prescribed” occurrences on 64 lines, 65 outside the s 1 definition sentence, across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19. The s 5B subset is already grouped into 19 operational use-sites. The other section occurrences still need to be grouped into distinct use-sites, source-verified, and linked to operational consumers or expressly dispositioned as opaque/non-mechanisable. The 65 textual occurrences are not assumed to be 65 distinct statutory use-sites.
 
 This does not close A5, U-001/U-002, the 93-rule whole-Act semantic review, per-unit Lean proof/test and reverse traceability, commencement issues, or independent legal review.
