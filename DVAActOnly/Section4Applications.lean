@@ -161,8 +161,8 @@ def DVASection4JurisdictionBasisPersonMatches
   | .complainantPermanentResidence | .complainantTemporaryResidence
   | .complainantStudy | .complainantBusiness | .complainantEmployment =>
       connectingPersonIdentity = complainantIdentity
-  | .respondentResidence | .respondentPermanentResidence
-  | .respondentTemporaryResidence | .respondentStudy
+  | .respondentPermanentResidence | .respondentTemporaryResidence
+  | .respondentStudy
   | .respondentBusiness | .respondentEmployment =>
       connectingPersonIdentity = respondentIdentity
   | .causeOfAction => True
