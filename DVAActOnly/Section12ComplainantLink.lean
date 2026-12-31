@@ -138,7 +138,7 @@ private theorem s12LinkedComplainantConnectionQualifies
       s12LinkedComplainantConnectionFor,s12LinkedComplainant]
   · cases basis <;> simp [DVASection12BasisAllowed,
       DVASection12ComplainantConnectionMapsToJurisdictionBasis,
-      dvaSection12JurisdictionBases]
+      dvaSection12JurisdictionBases,s12LinkedComplainantConnectionFor]
   · rfl
   · simp [DVASection1CourtQualifies,
       s12LinkedCourt]
