@@ -18,6 +18,8 @@ opaque statutory conditions; their contents are not modelled.
 
 structure DVASection4DirectApplicationFacts where
   applicantIdentity : Nat
+  /-- Identity of the s 4(1)(a) application record. -/
+  applicationIdentity : Nat := 0
   complainantEvidence : DVASection1ComplainantEvidence
   applicationMade : Prop
   applicationMadeExParte : Prop
