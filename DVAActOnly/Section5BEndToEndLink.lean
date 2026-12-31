@@ -83,7 +83,7 @@ theorem dva_s5b_end_to_end_binds_response_to_ordered_communication
     f.responseFacts.communicationIdentity =
       f.removalOrderFacts.orderedCommunicationIdentity := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hCommunication⟩
-  exact hCommunication
+  exact hCommunication.2
 
 theorem dva_s5b_end_to_end_rejects_removal_order_for_different_provider
     (f : DVASection5BEndToEndFacts)
@@ -123,6 +123,6 @@ theorem dva_s5b_end_to_end_rejects_notification_for_different_direction
     ¬ DVASection5BEndToEndCompliant f := by
   intro h
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hDirection⟩
-  exact hMismatch hDirection
+  exact hMismatch hDirection.1
 
 end DomesticViolenceAct
