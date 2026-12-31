@@ -1835,6 +1835,16 @@ theorem act_only_core_s7_4a_a_appearance_order_requires_section6_evidence
   dva_s7_4a_a_appearance_order_requires_section6_evidence_and_probability_gateway
     f h hOrder
 
+theorem act_only_core_s7_4a_a_evidence_binds_same_hearing_order_and_respondent
+    (f : DVASection7_4AAppearanceOrderFacts)
+    (h : DVASection7_4AAppearanceOrderCompliant f)
+    (hOrder : f.appearanceOrderIssued) :
+    f.evidenceHearingIdentity = f.section6HearingIdentity ∧
+      f.evidenceProtectionOrderIdentity = f.protectionOrderIdentity ∧
+      f.evidenceSubjectRespondentIdentity = f.respondentIdentity :=
+  dva_s7_4a_a_evidence_binds_same_hearing_order_and_respondent
+    f h hOrder
+
 theorem act_only_core_s7_4a_b_warrant_requires_failure_and_prosecutor_request
     (f : DVASection7_4AWarrantFacts)
     (h : DVASection7_4AWarrantCompliant f)
