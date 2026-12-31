@@ -1820,7 +1820,7 @@ theorem act_only_core_s7_7_b_opinion_requires_limited_period_and_opportunity
       f.provisionRemainsInForceForCourtDeterminedLimitedPeriod ∧
       f.orderedPeriodIdentity = f.limitedPeriodIdentity ∧
       f.opportunityPartyIdentity = f.partyConcernedIdentity ∧
-      f.appropriateReliefUnderOtherRelevantLawIsReferenced ∧
+      f.opportunityOtherRelevantLawIdentity = f.otherRelevantLawIdentity ∧
       f.opportunityToSeekAppropriateReliefAfforded :=
   dva_s7_7_b_opinion_triggers_mandatory_limited_period_order f h hOpinion
 
