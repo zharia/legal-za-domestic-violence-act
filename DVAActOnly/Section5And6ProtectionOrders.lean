@@ -125,6 +125,14 @@ theorem dva_s5_2_interim_order_requires_same_qualified_DVA_court
       f.applicationCourtIdentity = f.applicationCourtFacts.courtIdentity :=
   ⟨h.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2⟩
 
+
+theorem dva_s5_2_rejects_nonqualifying_DVA_court
+    (f : DVASection5InterimProtectionOrderFacts)
+    (hNotCourt : ¬ DVASection1CourtQualifies f.applicationCourtFacts) :
+    ¬ DVASection5InterimProtectionOrderDutyApplies f := by
+  intro h
+  exact hNotCourt (dva_s5_2_interim_order_requires_same_qualified_DVA_court f h).1
+
 theorem dva_s5_2_compliance_issues_order_when_duty_applies
     (f : DVASection5InterimProtectionOrderFacts)
     (hDuty : DVASection5InterimProtectionOrderDutyApplies f)
@@ -1254,6 +1262,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
@@ -1292,6 +1304,10 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
@@ -1416,6 +1432,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6EconomicOpenRouteRespondentDomesticViolenceLink,
@@ -1473,6 +1493,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6PhysicalAbuseOpenRouteRespondentDomesticViolenceLink,
@@ -1538,6 +1562,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6RelatedPersonAbuseRespondentDomesticViolenceLink,
@@ -1612,6 +1640,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6ChildExposureRespondentDomesticViolenceLink,
@@ -1678,6 +1710,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6DamageToPropertyRespondentDomesticViolenceLink,
@@ -1737,6 +1773,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6EmotionalAbuseRespondentDomesticViolenceLink,
@@ -1793,6 +1833,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6ControllingRespondentDomesticViolenceLink,s5s6RespondentFacts,
@@ -1828,6 +1872,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
@@ -1861,6 +1909,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6RespondentDomesticViolenceLink,s5s6RespondentFacts,
@@ -1894,6 +1946,10 @@ example : ¬ DVASection5InterimProtectionOrderCompliant
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderCompliant,
     DVASection5InterimProtectionOrderDutyApplies,
@@ -3699,6 +3755,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6SexualAbuseRespondentDomesticViolenceLink,
@@ -3745,6 +3805,10 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -3802,6 +3866,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6SpiritualAbuseRespondentDomesticViolenceLink,
@@ -3849,6 +3917,10 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -3908,6 +3980,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6ElderAbuseRespondentDomesticViolenceLink,
@@ -3955,6 +4031,10 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -4013,6 +4093,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6IntimidationRespondentDomesticViolenceLink,
@@ -4060,6 +4144,10 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -4119,6 +4207,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6HarassmentRespondentDomesticViolenceLink,
@@ -4183,6 +4275,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6ResidualRespondentDomesticViolenceLink,
@@ -4233,6 +4329,10 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -4294,6 +4394,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6UnauthorisedEntryRespondentDomesticViolenceLink,
@@ -4344,6 +4448,10 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -4400,6 +4508,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6CoerciveActionRespondentDomesticViolenceLink,
@@ -4459,6 +4571,10 @@ example : DVASection5InterimProtectionOrderDutyApplies
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      applicationCourtIdentity := 1
       interimProtectionOrderIssued := False } := by
   simp [DVASection5InterimProtectionOrderDutyApplies,
     s5s6ControllingSubservienceRespondentDomesticViolenceLink,
