@@ -1,7 +1,7 @@
 > **CONTROLLING WHOLE-ACT COMPLETION PLAN — 29 DECEMBER 2026**  
 > The aggregate report, per-section status, ordered completion sequence and acceptance criteria are consolidated in [WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md). Traceability is incomplete until every nested statutory unit maps to a Lean representation/test or explicit unresolved disposition, and every operative Lean proposition maps back to a permitted DVA source unit. Stage 1 has identified an s 4(4) destination-court omission; the active model now carries the DVA-defined court and same destination identity. See `source/dva-section4-4-court-definition-and-child-route-closure-2026-12-29.md`; exact-head full CI [52507473410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52507473410) passed at `b54bea35ab0d757fdc0c357d15c3d42d77324847`; the correction is accepted, while full s 4 closure remains open.  
 >  
-> **Last exact-head CI-verified code baseline:** current DVA-only s 1 “prescribed” definition, 27-use master prescribed inventory across ss 2, 2A, 2B, 3 and 5B, code head `03ff4a33dac5378552c4d80f66e44beea1ac2047`; exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Subsequent commits update the current-Act source collation and documentation; each is subject to the same exact-head verification. Build success is not legal completeness. Preserve the Act-only source lock and execute the controlling plan in order.  
+> **Last exact-head CI-verified code baseline:** current DVA-only s 1 “prescribed” definition, 31-use master prescribed inventory across ss 2, 2A, 2B, 3, 4 and 5B, code head `da6af7a8dce5fe390285316838e537613e501018`; exact-head full CI [53023363039](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53023363039) passed, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Subsequent commits update the current-Act source collation and documentation; each is subject to the same exact-head verification. Build success is not legal completeness. Preserve the Act-only source lock and execute the controlling plan in order.  
 >  
 > ---
 > 
@@ -368,7 +368,7 @@ The current s 1 definition is implemented in `DVAActOnly/Definitions.lean`; the 
 **Operational-join status — ACCEPTED (31 December 2026):** the former abstract-only limitation is closed for s 5B. All 19 prescribed-use sites have operational compositions in the active DVA-only core. The finite inventory remains the constructor-completeness guard; it is no longer the sole evidence of consumer linkage. The wider Act-wide A5 audit and full source-unit/reverse traceability remain open.
 
 
-**Additional current-source inventory:** `source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md` records 67 literal occurrences on 64 lines in the current transcription (65 outside the section 1 definition sentence). The master inventory now closes 27 distinct sites across ss 2, 2A, 2B, 3 and 5B. Remaining prescribed-use groups are ss 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19; each occurrence must be grouped into a distinct use-site and linked or expressly dispositioned.
+**Additional current-source inventory:** `source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md` records 67 literal occurrences on 64 lines in the current transcription (65 outside the section 1 definition sentence). The master inventory now closes 31 distinct sites across ss 2, 2A, 2B, 3, 4 and 5B. Remaining prescribed-use groups are ss 4A, 5, 5A, 6, 8, 9, 10, 13 and 19; each occurrence must be grouped into a distinct use-site and linked or expressly dispositioned.
 
 
 ## 31 December 2026 — s 5B prescribed application/decision traceability
@@ -392,7 +392,7 @@ Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-vio
 
 ## 31 December 2026 — s 5B prescribed-use closure
 
-<badge color="success">27/27 currently inventoried use-sites operationally joined</badge>
+<badge color="success">31/31 currently inventoried use-sites operationally joined</badge>
 
 All 19 distinct s 5B prescribed-use constructors are now composed with active operational facts and identity anchors in the DVA-only core. Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at `03ff4a33dac5378552c4d80f66e44beea1ac2047`, including the executable model inventory. The ss 2, 2A, 2B, 3 and 5B sub-audits are closed; the wider Act-wide A5 consumer audit remains open. See [the complete 19-use mapping](source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md).
 
@@ -401,8 +401,8 @@ All 19 distinct s 5B prescribed-use constructors are now composed with active op
 
 ## 31 December 2026 — cross-section prescribed-use expansion
 
-**27/27 currently inventoried use-sites are now operationally joined** across ss 2, 2A, 2B, 3 and 5B. The master finite inventory in `DVAActOnly/Definitions.lean` has exact-length, duplicate-free and completeness proofs. Each generic prescribed-use evidence record is tagged with a canonical use-site and bound to the operational event/matter identity and the s 1/s 19 definition. The s 5B-specific 19-site inventory maps into this master list.
+**31/31 currently inventoried use-sites are now operationally joined** across ss 2, 2A, 2B, 3, 4 and 5B. The master finite inventory in `DVAActOnly/Definitions.lean` has exact-length, duplicate-free and completeness proofs. Each generic prescribed-use evidence record is tagged with a canonical use-site and bound to the operational event/matter identity and the s 1/s 19 definition. The s 5B-specific 19-site inventory maps into this master list.
 
 Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at code head `03ff4a33dac5378552c4d80f66e44beea1ac2047`. Details: `source/dva-section1-prescribed-ss2-3-consumer-closure-2026-12-31.md` and `source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md`.
 
-**Still open:** prescribed-use consumer grouping and joins in ss 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19; the 93-rule semantic review; per-unit 720-source-unit Lean proof/test and reverse traceability; bounded interpretation/commencement; independent legal review.
+**Still open:** prescribed-use consumer grouping and joins in ss 4A, 5, 5A, 6, 8, 9, 10, 13 and 19; the 93-rule semantic review; per-unit 720-source-unit Lean proof/test and reverse traceability; bounded interpretation/commencement; independent legal review.
