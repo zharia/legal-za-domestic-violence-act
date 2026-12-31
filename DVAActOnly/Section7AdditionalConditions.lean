@@ -57,6 +57,7 @@ structure DVASection7_2PeaceOfficerAccompanimentTermFacts where
   accompanyingPeaceOfficerIdentity : Nat
   accompaniedComplainantIdentity : Nat
   specifiedPlaceIdentity : Nat
+  accompanimentDestinationIdentity : Nat
   peaceOfficerAccompaniesComplainantToSpecifiedPlace : Prop
   assistsWithPersonalPropertyCollectionArrangements : Prop
   termImposed : Prop
@@ -70,8 +71,18 @@ def DVASection7_2PeaceOfficerAccompanimentTermCompliant
       DVASection1PeaceOfficerQualifies f.peaceOfficerFacts ∧
       f.peaceOfficerFacts.personIdentity = f.accompanyingPeaceOfficerIdentity ∧
       f.accompaniedComplainantIdentity = expectedComplainant ∧
+      f.accompanimentDestinationIdentity = f.specifiedPlaceIdentity ∧
       f.peaceOfficerAccompaniesComplainantToSpecifiedPlace ∧
       f.assistsWithPersonalPropertyCollectionArrangements)
+
+theorem dva_s7_2_peace_officer_destination_matches_specified_place
+    (f : DVASection7_2PeaceOfficerAccompanimentTermFacts)
+    (h : DVASection7_2PeaceOfficerAccompanimentTermCompliant f
+      f.protectionOrderIdentity f.complainantIdentity)
+    (hImposed : f.termImposed) :
+    f.accompanimentDestinationIdentity = f.specifiedPlaceIdentity := by
+  rcases h hImposed with ⟨_,_,_,_,_,hDestination,_,_⟩
+  exact hDestination
 
 structure DVASection7_2OrderTermsFacts where
   protectionOrderIdentity : Nat
@@ -313,6 +324,7 @@ private def s7_2PeaceOfficerTerm : DVASection7_2PeaceOfficerAccompanimentTermFac
     accompanyingPeaceOfficerIdentity := 4
     accompaniedComplainantIdentity := 2
     specifiedPlaceIdentity := 5
+    accompanimentDestinationIdentity := 5
     peaceOfficerAccompaniesComplainantToSpecifiedPlace := True
     assistsWithPersonalPropertyCollectionArrangements := True
     termImposed := True }
@@ -373,6 +385,23 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
       baseProhibitionContext := s7_2BaseContext 11 3 .section6 } := by
   simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
     s7_2BaseContextSatisfies,s7_2OrderCondition]
+
+
+example : ¬ DVASection7_2AdditionalConditionPermitted
+    { s7_2OrderCondition with
+      conditionEvidence := .orderUnderParagraphA
+        { s7_2BothTermsOrder with
+          peaceOfficerAccompanimentTerm :=
+            { s7_2PeaceOfficerTerm with accompanimentDestinationIdentity := 99 } } } := by
+  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
+    DVASection7_2ConditionEvidenceQualifies,
+    DVASection7_2OrderTermsCompliant,
+    DVASection7_2WeaponSeizureTermCompliant,
+    DVASection7_2PeaceOfficerAccompanimentTermCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
+    s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
+    s7_2PeaceOfficerTerm,s7_2CourtFacts]
 
 example : DVASection7_2AdditionalConditionPermitted s7_2OrderCondition := by
   simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
