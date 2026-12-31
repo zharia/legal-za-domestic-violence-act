@@ -16,7 +16,7 @@ The completion denominator is the current Act's operative units: Preamble, long 
 | Current Act unit | Existing model/evidence | Remaining acceptance work |
 |---|---|---|
 | Preamble / long title | Structural/source inventory exists | Final source-unit and semantic traceability reconciliation |
-| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried; current s 1 “prescribed” definition and 19-use s 5B abstract inventory exist; s 5B(2) prescribed service is operationally joined, while remaining joins are open | A5 definition-consumer closure for all remaining terms; current-source/effective-status reconciliation. U-083 remains a reasoned provisional interpretation; U-084 typed harassment communication evidence is resolved; s 1(1) third-party actor outsider evidence now has six identity-bound route records and DVA-only consumer integration. Independent legal review remains Stage 10 |
+| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried; current s 1 “prescribed” definition and 20-use s 5B inventory exist; s 5B(2) service plus six s 5B(3)(b)–(4) application/decision uses are operationally joined, while 13 s 5B uses and the Act-wide consumer audit remain open | A5 definition-consumer closure for all remaining terms; current-source/effective-status reconciliation. U-083 remains a reasoned provisional interpretation; U-084 typed harassment communication evidence is resolved; s 1(1) third-party actor outsider evidence now has six identity-bound route records and DVA-only consumer integration. Independent legal review remains Stage 10 |
 | s 2 — duties of SAPS and clerks | Assistance and rights models exist | Paragraph-level source-to-model disposition and independent review |
 | s 3 — arrest | Current arrest framework modelled | Source-to-predicate and boundary review |
 | s 3A — entry into private residence | Private-residence entry gateway modelled; CPA reference opaque | Current-source and commencement-status closure; no CPA test imported |
@@ -24,7 +24,7 @@ The completion denominator is the current Act's operative units: Preamble, long 
 | s 4A — electronic applications | All twelve subsections represented; exact-head CI previously passed | Final source-unit and operative-boundary reconciliation |
 | s 5 — interim protection orders | Extensive interim-order model | Subsection source/semantic reconciliation and consumer audit |
 | s 5A — child investigation | Act-only child-investigation model exists | Complete provision-by-provision closure record |
-| s 5B — electronic service providers | Provider duties, removal orders, register, costs, response and offence interfaces substantially modelled; s 5B(11) routes composed with s 17(3); the 19-use prescribed inventory is present; s 5B(2) is joined to its operational direction-service record, while the other s 5B uses remain open | Subsection-level source proof and operative branch completeness |
+| s 5B — electronic service providers | Provider duties, removal orders, register, costs, response and offence interfaces substantially modelled; s 5B(11) routes composed with s 17(3); the 20-use prescribed inventory is present; s 5B(2) and six s 5B(3)(b)–(4) uses are joined to operational records, while 13 s 5B uses remain open | Subsection-level source proof and operative branch completeness |
 | s 5C — reciprocal orders | Reciprocal protection-order model and court links exist | Final current-source and semantic reconciliation |
 | s 6 — final protection orders | Merits, hearing, service, forwarding, capture and effects extensively modelled | Source/traceability reconciliation |
 | s 6A — repository administrator | Appointment, qualifications, administrative duties, consultation and repository identity modelled | Commencement remains unestablished within the permitted source corpus; do not assign an effective date |
@@ -258,7 +258,7 @@ The unresolved register contained a substantial block of historical tasks for re
 ## 31 December 2026 — current s 1 “prescribed” definition and s 5B consumer closure
 
 - [x] The active current-only section 1 definition in `DVAActOnly/Definitions.lean` requires a matter to be provided for by a regulation made under DVA s 19. No regulation or form content is imported.
-- [x] `DVAActOnly/Section5BPrescribedDefinitionLink.lean` enumerates 19 s 5B form/manner use-sites and requires event/use/matter identity continuity plus the section 1 predicate whenever the corresponding event occurs.
+- [x] `DVAActOnly/Section5BPrescribedDefinitionLink.lean` enumerates 20 distinct s 5B form/manner use-sites and requires event/use/matter identity continuity plus the section 1 predicate whenever the corresponding event occurs.
 - [x] The inventory has exact length 19, is duplicate-free, and covers every constructor in the finite use-site type. Positive and negative regressions cover qualification, wrong event, wrong matter and unprovided matter.
 - [x] Exact-head full CI [53004233383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53004233383) passed at code head `9e49801e368d1bf6c5d2d56b54ee23ba42c30002`.
 
@@ -278,4 +278,17 @@ The 19-use s 5B prescribed inventory is accepted as a finite source-use catalogu
 - [x] A negative theorem rejects evidence carrying a different direction identity.
 - [x] Exact-head full CI [53006786138](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53006786138) passed at code head `54695fd3f42dc2ad5cd9051715f53682f73d6ab5`.
 
-**Remaining:** 18 s 5B prescribed-use constructors still require joins to their actual operational records; all other current “prescribed” uses across ss 2–19 remain open. Act-wide occurrence inventory: `source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md`.
+**Remaining:** 13 s 5B prescribed-use constructors still require joins to their actual operational records; all other current “prescribed” uses across ss 2–19 remain open. Act-wide occurrence inventory: `source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md`.
+
+
+## 31 December 2026 — s 5B provider application/decision prescribed joins
+
+- [x] The s 5B use-site inventory distinguishes the provider-application affidavit from the additional-evidence affidavit form; the finite inventory is now 20, not 19.
+- [x] The provider-application record has a distinct application identity separate from the direction identity.
+- [x] s 5B(3)(b) prescribed application manner and affidavit form are linked to the actual application identity.
+- [x] s 5B(4) additional-evidence manner and affidavit form are conditionally linked when the court requests additional evidence; the affidavit form is separately inventoried.
+- [x] s 5B(4) provider outcome-notice form and manner are linked to the same application transaction.
+- [x] Wrong application-event, wrong matter and wrong outcome-notice event/matter regressions are present.
+- [x] Exact-head full CI [53014917685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53014917685) passed at `1af8dc76a2ae805ed3b08b7989dd559659f374aa`.
+
+**Remaining:** 13 of 20 s 5B use-sites and all other current “prescribed” occurrences outside s 5B remain subject to operational joins or reasoned dispositions. This does not close A5/U-001/U-002. See `source/dva-section1-prescribed-s5b-application-decision-join-2026-12-31.md`.
