@@ -1486,26 +1486,17 @@ The historical `applicationDate` correction and its prior CI result are retained
 
 **Severity:** Medium  
 **Category:** A5 definition-to-operative-use  
-**Current-Act anchors:** DVA s 1(1) definition of “prescribed”; s 5B(1)(b), s 5B(2), s 5B(3)(b), s 5B(4), s 5B(6), s 5B(9); s 19 regulation-making power.
+**Current-Act anchors:** DVA s 1(1) definition of “prescribed”; ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10, 13 and 19.
 
-**Current model:** `DVAActOnly/Definitions.lean` defines a prescribed matter as one provided for by a regulation made under DVA s 19. Regulation and form contents remain opaque; no delegated instrument is imported.
+**Current model:** `DVAActOnly/Definitions.lean` defines a prescribed matter as one provided for by a regulation made under DVA s 19. Regulation and prescribed-form contents remain opaque; no delegated instrument is imported.
 
-**s 5B source-use inventory:** 20 distinct current form/manner use-sites are enumerated in `DVAActOnly/Section5BPrescribedDefinitionLink.lean`, with exact-length, duplicate-free and constructor-completeness proofs. The inventory was corrected to distinguish the provider-application affidavit form under s 5B(3)(b) from the separate affidavit form for additional evidence requested under s 5B(4).
+**s 5B sub-audit: CLOSED — 19/19.** The finite `DVASection5BPrescribedUse` inventory contains 19 distinct use-site constructors. All 19 now have operational joins in the active DVA-only core. The complete identity anchors, conditional triggers and source-semantic distinctions are recorded in `source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md`. Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at code head `1d67fd793cf7b6fc9372309270701ec3ba77e43c`.
 
-**Accepted operational joins — 9 of 20:**
-1. s 5B(2) prescribed direction-service manner, bound to the actual direction identity; court-authorised alternative service remains a separate route.
-2. s 5B(3)(b) prescribed provider-application manner and application affidavit form, bound to a distinct application identity.
-3. s 5B(4) conditional additional-evidence request manner and separate affidavit form.
-4. s 5B(4) provider outcome-notice form and manner, bound to the same application transaction;
-5. s 5B(6)(a) removal-order form and manner, bound to the same removal-order identity.
+**Source-semantic correction:** s 5B(4)(b) requires the court's additional-evidence request to be in the prescribed manner and the provider's additional evidence to be by affidavit; it does not prescribe the form of that provider affidavit. Under s 5B(6)(c), the court's request is made in the prescribed manner by an affidavit in the prescribed form, while the provider's additional evidence is by affidavit. The model distinguishes these structures and does not add an unsupported s 5B(4) prescribed-form use-site.
 
-The current operational wrappers are `DVASection5BDirectionServicePrescribedLinked`, `DVASection5BProviderApplicationPrescribedLinked` and `DVASection5BProviderApplicationDecisionPrescribedLinked`. The application record's identity is distinct from the direction identity. The additional-evidence requirements are conditional on the court requesting such evidence.
+**Remaining Act-wide work:** the current text scan finds 67 literal “prescribed” occurrences on 64 lines, 65 outside the s 1 definition sentence. The s 5B 19-site inventory is closed; the remaining occurrences in ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19 must still be grouped into distinct statutory use-sites, source-verified and linked to actual DVA operational facts or expressly dispositioned as opaque/non-mechanisable. The 65 textual occurrences are not necessarily 65 distinct use-sites.
 
-**Verification:** exact-head full CI [53014917685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53014917685) passed at code head `1af8dc76a2ae805ed3b08b7989dd559659f374aa`, including the full Lean build and executable model inventory. Source notes: `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md` and `source/dva-section1-prescribed-s5b-application-decision-join-2026-12-31.md`.
-
-**Remaining:** 11 s 5B use-sites require operational joins or reasoned dispositions: the direction form; information-furnishing manner and affidavit; removal-order form/manner; provider-challenge manner and affidavit; challenge additional-evidence manner and affidavit; challenge outcome-notice form/manner; and provider-register change-notification/list-availability manners. The current Act also contains 65 literal “prescribed” occurrences outside the s 1 definition sentence across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10, 13 and 19. These must be grouped into distinct use-sites and linked to actual DVA operational records or expressly dispositioned as opaque/non-operative. See `source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md`.
-
-**Disposition:** bounded progress accepted; U-107 remains open. This does not close A5, U-001 or U-002. Actual regulations, forms and external service procedures are not project tasks.
+**Disposition:** U-107 remains open because the cross-section A5 definition-consumer audit is incomplete. This does not close A5, U-001 or U-002. Actual regulations, forms and external service procedures are not project tasks.
 
 ## U-028 follow-up — s 5B(11)(c) source-instrument provenance (25 December 2026)
 
