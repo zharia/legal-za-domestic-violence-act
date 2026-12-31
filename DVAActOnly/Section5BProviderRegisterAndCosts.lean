@@ -477,7 +477,6 @@ example : DVASection5BCostAbilityInquiryQualifies
       meansOfComplainantConsidered := True
       courtIdentifiedOtherRelevantCircumstances := True
       otherRelevantCircumstancesConsidered := True } := by
-  unfold s5bCostCourtFixture
   simp [DVASection5BCostAbilityInquiryQualifies,DVASection1CourtQualifies]
 
 example : DVASection5BCostPaymentOrderQualifies
@@ -500,7 +499,6 @@ example : DVASection5BCostPaymentOrderQualifies
       stateDirectedToPayCosts := True
       subjectToSection15 := True
       withinAvailableResources := True } := by
-  unfold s5bCostCourtFixture
   simp [DVASection5BCostPaymentOrderQualifies,
     DVASection5BCostAbilityInquiryQualifies,DVASection1CourtQualifies]
 
@@ -524,7 +522,6 @@ example : DVASection5BCostPaymentOrderQualifies
       stateDirectedToPayCosts := False
       subjectToSection15 := False
       withinAvailableResources := False } := by
-  unfold s5bCostCourtFixture
   simp [DVASection5BCostPaymentOrderQualifies,
     DVASection5BCostAbilityInquiryQualifies,DVASection1CourtQualifies]
 
@@ -548,7 +545,6 @@ example : ¬ DVASection5BCostPaymentOrderQualifies
       stateDirectedToPayCosts := False
       subjectToSection15 := False
       withinAvailableResources := False } := by
-  unfold s5bCostCourtFixture
   simp [DVASection5BCostPaymentOrderQualifies,
     DVASection5BCostAbilityInquiryQualifies,DVASection1CourtQualifies]
 
@@ -572,7 +568,6 @@ example : ¬ DVASection5BCostPaymentOrderQualifies
       stateDirectedToPayCosts := True
       subjectToSection15 := True
       withinAvailableResources := False } := by
-  unfold s5bCostCourtFixture
   simp [DVASection5BCostPaymentOrderQualifies,
     DVASection5BCostAbilityInquiryQualifies,DVASection1CourtQualifies]
 
@@ -588,7 +583,6 @@ example : ¬ DVASection5BCostAbilityInquiryQualifies
       meansOfComplainantConsidered := False
       courtIdentifiedOtherRelevantCircumstances := False
       otherRelevantCircumstancesConsidered := False } := by
-  unfold s5bCostCourtFixture
   simp [DVASection5BCostAbilityInquiryQualifies,DVASection1CourtQualifies]
 
 example : ¬ DVASection5BCostAbilityInquiryQualifies
@@ -602,7 +596,6 @@ example : ¬ DVASection5BCostAbilityInquiryQualifies
       meansOfComplainantConsidered := True
       courtIdentifiedOtherRelevantCircumstances := False
       otherRelevantCircumstancesConsidered := False } := by
-  unfold s5bCostCourtFixture
   simp [DVASection5BCostAbilityInquiryQualifies,DVASection1CourtQualifies]
 
 /-- The register duty requires the expressly named s 5B(8) office. -/
