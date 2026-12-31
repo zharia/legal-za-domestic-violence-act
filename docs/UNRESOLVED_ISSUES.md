@@ -2185,13 +2185,19 @@ The final-order model now requires prescribed form for s 6(1), s 6(1A) and s 6(4
 The shared s 7(1) context now joins direct complainant evidence's respondent identity to the protection-order context respondent. The child-in-care route is preserved without adding a condition not carried by that evidence type. Exact-head CI [52610063947](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52610063947) passed at f2affc46900c2067354cc24828952aa4ed65068d including executable inventory. Full AR-050 source/version/semantic review and remaining Stage 1 work remain open.
 
 
-## U-108 — Section 7(2)(a)(i)–(ii) printed conjunction interpretation
+## U-108 — Section 7(2)(a)(i)–(ii) printed conjunction interpretation — RESOLVED
 
-**Priority:** High — in-scope statutory construction.  
-**Status:** Open; both readings remain explicitly parameterised.  
-**Evidence:** The B1 source reconciliation records subparagraphs (i) and (ii) as sibling terms under the single paragraph (a) order and preserves the printed conjunction “and”. The active `DVAActOnly.Section7AdditionalConditions` model exposes `DVASection7_2OrderConjunctionReading.bothTermsRequired` and `.eitherTermMayBeSelected`; `DVASection7_2OrderTermsCompliant` does not silently choose one. Existing proofs cover both terms together, weapon-only under the permissive reading, and failure of the both-required reading when the peace-officer term is absent. Added complementary peace-officer-only positive and neither-term negative regressions in code commit `7e6f52be4df28080c6ca31b21f5f173a52bc6444`; exact-head full CI [52615651022](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52615651022) passed at code head `7e6f52be4df28080c6ca31b21f5f173a52bc6444`. Focused source/model note: `source/b2-s7-2-conjunction-interpretation-2026-12-29.md`.  
-**Required closure:** Qualified independent South African legal construction review using the permitted DVA text; record whether both terms are required when paragraph (a) is selected or whether either may be selected. If the permitted text cannot resolve the question, explicitly retain the dual parameterised model and record the limitation rather than asserting a single reading. Update B2, the aggregate plan and tests after disposition. No external law or case law is admitted by this issue. This is separate from AR-050/AR-051 source/version/semantic and reverse-traceability work.
+**Current-Act scope:** Act 116 of 1998, s 7(2)(a)(i)–(ii). Historical versions and external legal materials are not used.
 
+**Textual disposition:** paragraph (a) describes a single order with two numbered components, joined by the enacted coordinating conjunction “and”: (i) weapon seizure as contemplated in s 9; and (ii) peace-officer accompaniment of the complainant to a specified place to assist with personal-property collection. On the ordinary grammatical reading of the current statutory sentence, both components are required when the paragraph (a) order is imposed. This does not remove the court's discretion whether to impose an additional condition, nor does it collapse the separate paragraph (b) recommendation route into paragraph (a).
+
+**Correction:** removed `DVASection7_2OrderConjunctionReading` and the permissive either-term branch. `DVASection7_2OrderTermsCompliant` now requires both `weaponSeizureTerm.termImposed` and `peaceOfficerAccompanimentTerm.termImposed` whenever the paragraph (a) order is imposed. The core theorem `dva_s7_2_order_requires_both_subparagraph_terms` exposes both terms. Independent negative regressions reject a paragraph (a) order omitting either component. Existing identity, section 9 weapon linkage, DVA weapon definition, peace-officer qualification, complainant and specified-place constraints remain.
+
+**Source note:** `source/dva-section7-2-conjunction-current-text-disposition-2026-12-31.md`. The older parameterised interpretation note is superseded for current-Act modelling.
+
+**Verification:** initial builds exposed a stale projection and a remaining removed structure field; these were corrected. Exact-head full CI [52953197705](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52953197705) is the acceptance gate for the corrected code head. Do not mark CI accepted until the full Lean build and executable model inventory pass.
+
+**Disposition:** RESOLVED as a current-text semantic construction. Broader AR-050 nested-unit source/reverse-traceability review remains open.
 
 ## Current-Act AR-050 bounded acceptance — section 7(1)(d) and (g)
 
