@@ -2379,3 +2379,16 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Verification:** initial CI exposed a projection error in the s 5(2) wrapper. The projection was corrected; exact-head full CI for the corrected module remains pending.
 
 **Disposition:** implementation complete; acceptance requires full Lean build and executable model inventory. The model does not establish territorial jurisdiction or authenticate a real court.
+
+
+## U-134 — Section 5(2) compliance did not require the prescribed order form — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** s 5(2).
+
+**Defect:** the active facts contained `interimProtectionOrderInPrescribedForm`, but `DVASection5InterimProtectionOrderCompliant` ignored it and required only that an order be issued when the statutory threshold applied. The field also defaulted to `True`, so an omitted form assertion was silently treated as compliant.
+
+**Correction:** the form field now defaults to `False` and the compliance consequence requires (i) issuance, (ii) prescribed form and (iii) a positive interim-order identity when the duty applies. Added positive and negative compliance regressions. The s 5 court-definition wrapper now projects the issuance result from the strengthened compliance tuple.
+
+**Verification:** exact-head full CI pending.
+
+**Disposition:** implementation complete; acceptance requires full Lean build and executable model inventory.
