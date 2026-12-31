@@ -2431,3 +2431,16 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Verification:** exact-head full CI pending.
 
 **Disposition:** implementation complete; verify all cost inquiry, State-payment and refund consumers and complete the AR-037 nested-unit/source review.
+
+
+## U-139 — Section 5B(10)(a) cost liability omits the court-otherwise exception and direction/provider cost nexus — OPEN
+
+**Current-Act scope:** s 5B(10)(a).
+
+**Defect:** the current cost-liability predicate requires the complainant to be liable for the enumerated tariff categories unconditionally. It does not model the express “unless the court orders otherwise” exception, nor does it bind the costs to costs actually incurred by the service provider in complying with the same s 5B(1) direction. The current facts carry a complainant identity but no typed direction/provider/communication link.
+
+**Required correction:** link the cost liability to a valid s 5B(1) direction, the same DVA complainant, directed provider and communication; represent the costs as incurred by that provider in complying with that direction; and model the court-otherwise order as a conditional, same-DVA-court override without assuming the court must always absolve the complainant. Add positive, no-override, override, wrong-provider, wrong-direction and no-costs regressions.
+
+**Verification:** not implemented; no CI claim.
+
+**Disposition:** open. Must be closed before AR-037 is accepted.
