@@ -8,9 +8,9 @@ This repository formalises the **current operative text** of South Africa's Dome
 
 The active DVA-only Lean formalisation has substantial coverage across the Preamble, section 1 definitions, sections 2–22 and the Schedule. The model includes typed statutory facts, operative predicates, cross-section identity links, positive and negative regressions, and an executable model inventory.
 
-Latest accepted substantive code head: `74a753c9516ed52c60f145fd9c8753e0cc7cd681`.
+Latest accepted substantive code head: `06b8f737c3e09a1a2452d2fa0291c655a568761c`.
 
-Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at that code head, including:
+Exact-head full CI [53027340678](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53027340678) passed at that code head, including:
 
 - DVA-only import/scope boundary;
 - whitespace validation and proof-hole scan;
@@ -18,7 +18,7 @@ Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-vio
 - full Lean build; and
 - executable model inventory.
 
-The section 1 “prescribed” master inventory now has 42/42 operational joins across ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B. The section 4A ten-site batch is documented in `source/dva-section1-prescribed-s4a-consumer-closure-2026-12-31.md`; the s 5A subpoena join is in `source/dva-section1-prescribed-s5a-consumer-closure-2026-12-31.md`. The next batches are s 5, s 6, s 8, s 9, s 10, s 13 and s 19. The current-only consolidation removed superseded harassment and emotional-abuse models, removed historical selectors from the current section 12 core projections, made the current section 1 court definition the sole active court qualification, and aligned section 17 and the closing-provisions source mappings with the current active predicates. The s 1 harassment model now consumes typed, identity-bound communication evidence for paragraphs (c), (d), (h) and (i). The s 1(1) third-party actor model now requires six separate, identity-bound outsider-route records, with consumer fixtures migrated across the current DVA-only actor modules. These are bounded accepted increments, not a declaration of whole-Act completion.
+The section 1 “prescribed” master inventory now has 54/54 operational joins across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A and 5B. The section 4A ten-site batch is documented in `source/dva-section1-prescribed-s4a-consumer-closure-2026-12-31.md`; the s 5A subpoena join is in `source/dva-section1-prescribed-s5a-consumer-closure-2026-12-31.md`. The next batches are s 6, s 8, s 9, s 10, s 13 and s 19. The current-only consolidation removed superseded harassment and emotional-abuse models, removed historical selectors from the current section 12 core projections, made the current section 1 court definition the sole active court qualification, and aligned section 17 and the closing-provisions source mappings with the current active predicates. The s 1 harassment model now consumes typed, identity-bound communication evidence for paragraphs (c), (d), (h) and (i). The s 1(1) third-party actor model now requires six separate, identity-bound outsider-route records, with consumer fixtures migrated across the current DVA-only actor modules. These are bounded accepted increments, not a declaration of whole-Act completion.
 
 ## Controlling project documents
 
