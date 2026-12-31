@@ -381,3 +381,15 @@ Latest code head: `6f8e389c203053b78d67155487f6f8e270f46725`. Exact-head full CI
 **Batch 5 AR-041–050 — NOT STARTED / GATED.** Begins at s 5C(3), then s 6 and s 6A. It starts only after Batch 4 acceptance.
 
 **Whole-Act gates still open:** 693 nested-unit reconciliation; 720-row reverse traceability; 52-term section 1 definition-consumer audit; semantic-vacuity/cross-section integrity; commencement and interpretation holds; independent South African legal review; then remaining AR-051–093 in ten-rule batches.
+
+
+## 1 January 2027 — Batch 4 acceptance
+
+- [x] **AR-031–AR-040 accepted:** 69 nested units mapped to active modules and theorem/regression evidence; reverse module-to-source mapping recorded in `source/b2-ar031-ar040-nested-unit-review-2027-01-01.md`.
+- [x] **U-139 closed:** category-specific s 5B(9)–(10)(a) event model and positive/negative regression suite pass exact-head full CI.
+- [x] **Active-core composition verified:** all Batch 4 modules are reachable in the core import graph.
+- [ ] **Batch 5 AR-041–AR-050:** next active batch; s 5C(3), s 6 and s 6A continuation.
+- [ ] Whole-Act semantic/reverse-traceability acceptance for all 720 source rows and remaining nested units.
+- [ ] 52-term section 1 definition-consumer audit; semantic-vacuity/cross-section integrity checks.
+- [ ] Commencement/interpretation holds and independent South African legal review.
+- [ ] Continue AR-051–AR-093 in ten-rule batches, with exact-head CI and reverse traceability for each batch.

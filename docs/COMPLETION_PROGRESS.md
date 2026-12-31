@@ -294,3 +294,10 @@ The s 5B(10)(a) cost model now distinguishes the three statutory cost categories
 Exact-head full CI [53053096003] passed at `b252b8082901753f5733cf41b9065a567cf21f23`, including DVA-only import boundary, whitespace validation, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. U-139 is closed for implementation and executable verification. AR-037 source/nested-unit and reverse-traceability review remains part of Batch 4 acceptance.
 
 **Current programme state:** Batch 4 AR-031–040 remains in progress pending the full ss 5B–5C(2) nested-unit source/semantic/reverse-traceability audit. Batch 5 AR-041–050 (s 5C(3), s 6 and s 6A) remains gated and unstarted. Beyond those batches: complete the 93-rule review through AR-093; reconcile 693 nested units and 720 source rows; complete the 52-term section 1 definition-consumer audit, semantic-vacuity/cross-section integrity, commencement/interpretation holds and independent South African legal review.
+
+
+## 1 January 2027 — Batch 4 accepted
+
+Completed the 69-unit nested-source semantic mapping for AR-031–AR-040 (64 s 5B rows plus s 5C(1)–(2)), including per-unit model/test evidence, reverse module-to-source mapping and active-core import reachability. Audit: `source/b2-ar031-ar040-nested-unit-review-2027-01-01.md`. U-139's three-category s 5B(10)(a) cost model and regressions are exact-head CI verified. **Batch 4 is accepted.**
+
+Batch 5 AR-041–AR-050 is now active: s 5C(3), s 6 and s 6A continuation. Whole-Act semantic/reverse-traceability acceptance for all 720 source rows and remaining nested units, the 52-term section 1 definition-consumer audit, semantic-vacuity/cross-section integrity, commencement/interpretation holds, independent South African legal review, and AR-051–AR-093 remain open.

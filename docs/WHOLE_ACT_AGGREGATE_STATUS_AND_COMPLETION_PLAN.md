@@ -782,3 +782,12 @@ U-139 is closed for implementation and executable verification. AR-037 still req
 4. Complete the whole-Act reconciliation of **693 nested units** and **720 source rows**, including source/version provenance, executable proof/test coverage, and reverse traceability.
 5. Complete the section 1 definition-consumer audit (52-term inventory), semantic-vacuity and cross-section integrity checks, commencement/interpretation holds, and independent South African legal review.
 6. Each batch remains provisional until its code-head full CI and source/semantic/reverse-traceability acceptance gates pass. Do not describe the whole Act as complete before all gates close.
+
+
+## 1 January 2027 — Batch 4 accepted; Batch 5 released
+
+Batch 4 AR-031–AR-040 is accepted. Its 69 nested source units (64 s 5B rows plus s 5C(1)–(2)) now have a unit-level source-to-model/test matrix and reverse module-to-source mapping in `source/b2-ar031-ar040-nested-unit-review-2027-01-01.md`. Active-core import reachability and exact-head executable verification are recorded there. U-139 is closed for implementation and executable verification.
+
+**Next active batch: Batch 5 AR-041–AR-050.** Scope begins with s 5C(3) existing-order recording, non-contradiction and urgent override, then s 6 and s 6A continuation. Batch 5 acceptance requires nested-unit source/version reconciliation, explicit model/test links, positive/negative/boundary regressions, reverse traceability and exact-head full CI.
+
+Remaining whole-Act gates: complete semantic/reverse-traceability acceptance for all 720 source rows and all remaining nested units; finish the 52-term section 1 definition-consumer audit; run semantic-vacuity/cross-section integrity checks; retain commencement/interpretation holds until authoritative commencement evidence is resolved; obtain independent South African legal review; continue AR-051–AR-093 in ten-rule batches. The 720/720 source-path mapping count is not a claim that all 720 units have passed semantic review.

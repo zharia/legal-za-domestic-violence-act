@@ -2,7 +2,7 @@
 
 **Date:** 31 December 2026  
 **Batch:** 4 of the 93-rule semantic review.  
-**Status:** IMPLEMENTATION + EXACT-HEAD CI COMPLETE for U-136–U-140; Batch 4 remains IN PROGRESS pending the nested-unit source/semantic/reverse-traceability audit.  
+**Status:** Batch 4 AR-031–AR-040 ACCEPTED; U-136–U-140 implementation and exact-head executable verification complete. Batch 5 AR-041–AR-050 is active.  
 **Primary source:** current consolidated transcription, `source/domestic-violence-act-116-of-1998.md`, ss 5B(1)–(11), 5B(12) and 5C(1)–(2).  
 **Active implementation boundary:** `DVAActOnly/` and `DomesticViolenceActCore.lean`.
 
@@ -105,3 +105,10 @@ Positive/negative regressions cover each category, the combined furnishing/notif
 - Complete reverse traceability from each source row to model, theorem and regression, and back; Batch 4 is not accepted until the review is complete.
 - Batch 5 AR-041–050 starts at s 5C(3) (existing-order recording, non-contradiction and urgent override), then s 6 and s 6A. Continue in ten-rule batches through AR-093.
 - Whole-Act gates remain: 693 nested-unit reconciliation; 720-row source reverse traceability; 52-term section 1 definition-consumer audit; semantic-vacuity and cross-section integrity; commencement/interpretation holds; independent South African legal review.
+
+
+## Batch 4 nested-unit acceptance (1 January 2027)
+
+The complete 69-unit source-to-model/test matrix and reverse module-to-source map is recorded in `source/b2-ar031-ar040-nested-unit-review-2027-01-01.md`. It covers 64 s 5B register rows and s 5C(1)–(2), with s 5C(3) explicitly reserved for Batch 5. The core import graph was checked; the only transitive model module in the list is `Section5BDirectedParticulars`, reached through `Section5BProviderDuties`. Exact-head full CI passed on code head `b252b8082901753f5733cf41b9065a567cf21f23` and documentation head `c036bb6d11e954c744ece65f844a246ff81abf78`.
+
+**Batch 4 is accepted.** Batch 5 AR-041–AR-050 is active and begins with s 5C(3), then s 6 and s 6A continuation. Whole-Act semantic/reverse-traceability acceptance for all 720 source rows and remaining nested units, the 52-term definition-consumer audit, semantic-vacuity/cross-section integrity, commencement/interpretation holds, independent South African legal review and AR-051–AR-093 remain open.
