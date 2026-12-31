@@ -2,7 +2,7 @@
 
 **Date:** 31 December 2026  
 **Batch:** 4 of the 93-rule semantic review.  
-**Status:** IN PROGRESS — U-136 passed its exact-head CI; U-137 and U-138 compile in the current integration runs, with executable model inventory and final exact-head CI still pending.  
+**Status:** IN PROGRESS — U-136, U-137 and U-138 passed exact-head full CI; U-139 remains open for s 5B(10)(a) cost-event/provider/direction/communication continuity.  
 **Primary source:** current consolidated transcription, `source/domestic-violence-act-116-of-1998.md`, ss 5B(1)–(11), 5B(12) and 5C(1)–(2).  
 **Active implementation boundary:** `DVAActOnly/` and `DomesticViolenceActCore.lean`.
 
@@ -34,13 +34,13 @@ Review each current-Act rule for actors, triggers, mandatory/discretionary wordi
 
 ## Verification and acceptance
 
-The U-136 correction passed exact-head full CI including executable model inventory. The U-137 and U-138 changes have passed the Lean build in their integration runs; model inventory/final exact-head CI is still pending. Do not treat a build-only result as acceptance.
+U-136 passed exact-head full CI [53040324169](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53040324169). U-137 and U-138 passed exact-head full CI [53043008108](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53043008108) at `9dd67b7f4809280dd1221c6c94066c91f6fd9031`, including executable model inventory. U-139 remains open; do not treat AR-037 as accepted until its cost nexus is resolved and the complete nested-unit review is done.
 
 Batch 4 acceptance requires one exact-head workflow run with all gates successful: DVA-only import boundary, whitespace validation, prohibited-proof scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory. Then complete nested-unit source/semantic review and reverse crosswalk checks for AR-031–040.
 
 ## Remaining work after this batch
 
-- Complete exact-head CI for U-137/U-138 and resolve every failure.
+- Complete U-139 and any dependent AR-037 consumer corrections; then run exact-head full CI.
 - Resolve U-139 by modelling incurred costs against the same complainant, direction, provider and communication lifecycle, without inventing a paragraph (a) exception.
 - Verify s 5B(6)(a) prescribed form/manner, immediate action, same protection order, same communication/provider and all challenge/variation consumers.
 - Verify s 5B(10) complainant liability, tariff cost enumeration, ability inquiry, State payment order, section 15/resource conditions and same-order refund route.
