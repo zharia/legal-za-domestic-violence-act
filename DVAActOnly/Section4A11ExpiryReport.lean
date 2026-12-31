@@ -32,13 +32,16 @@ structure DVASection4A11ExpiryReportFacts where
   filingInPrescribedManner : Prop
   submitterRoute : DVASection4A11ReportSubmitterRoute
   submitterIdentity : Nat
-  submitterIsDelegateOfStationCommander : Prop
+  delegateIdentity : Nat
+  delegationGrantedByIdentity : Nat
+  delegationIdentity : Nat
 
 def DVASection4A11ExpiryReportCompliant
     (f : DVASection4A11ExpiryReportFacts) : Prop :=
   DVASection4A7DirectionCompliant f.directionFacts ∧
   f.noticeIdentity = f.directionFacts.noticeIdentity ∧
   f.noticePeriodExpired ∧
+  0 < f.reportIdentity ∧
   f.reportContainsPrescribedInformation ∧
   f.reportFiledWithClerk ∧
   DVASection1ClerkOfCourtQualifies f.filingClerkFacts ∧
@@ -49,7 +52,9 @@ def DVASection4A11ExpiryReportCompliant
   | .stationCommander =>
       f.submitterIdentity = f.directionFacts.stationCommanderIdentity
   | .delegate =>
-      f.submitterIsDelegateOfStationCommander
+      f.submitterIdentity = f.delegateIdentity ∧
+      f.delegationGrantedByIdentity = f.directionFacts.stationCommanderIdentity ∧
+      0 < f.delegationIdentity
 
 theorem dva_s4a_11_expiry_report_requires_same_notice_and_expired_period
     (f : DVASection4A11ExpiryReportFacts)
@@ -83,8 +88,31 @@ theorem dva_s4a_11_delegate_route_requires_delegation_by_same_commander
     (f : DVASection4A11ExpiryReportFacts)
     (h : DVASection4A11ExpiryReportCompliant f)
     (hRoute : f.submitterRoute = .delegate) :
-    f.submitterIsDelegateOfStationCommander := by
-  rcases h with ⟨_,_,_,_,_,_,_,_,_,hSubmitter⟩
-  simpa [DVASection4A11ExpiryReportCompliant,hRoute] using hSubmitter
+    f.submitterIdentity = f.delegateIdentity ∧
+      f.delegationGrantedByIdentity = f.directionFacts.stationCommanderIdentity ∧
+      0 < f.delegationIdentity := by
+  simp [DVASection4A11ExpiryReportCompliant,hRoute] at h
+  exact h.2.2.2.2.2.2.2.2.2.2
+
+
+theorem dva_s4a_11_report_requires_positive_report_identity
+    (f : DVASection4A11ExpiryReportFacts)
+    (h : DVASection4A11ExpiryReportCompliant f) :
+    0 < f.reportIdentity := by
+  simp [DVASection4A11ExpiryReportCompliant] at h
+  exact h.2.2.2.1
+
+theorem dva_s4a_11_rejects_delegate_authorised_by_different_commander
+    (f : DVASection4A11ExpiryReportFacts)
+    (hRoute : f.submitterRoute = .delegate)
+    (hWrong : f.delegationGrantedByIdentity ≠
+      f.directionFacts.stationCommanderIdentity) :
+    ¬ DVASection4A11ExpiryReportCompliant f := by
+  intro h
+  have hDelegation :=
+    dva_s4a_11_delegate_route_requires_delegation_by_same_commander
+      f h hRoute
+  exact hWrong hDelegation.2.1
+
 
 end DomesticViolenceAct
