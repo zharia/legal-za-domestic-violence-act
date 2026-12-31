@@ -323,7 +323,7 @@ theorem dva_s4a_10_execution_requires_section1_prescribed_manner
     (h : DVASection4AExecutionPrescribedLinked f)
     (hExecuted : f.executionFacts.executionOccurs) :
     DVASection1PrescribedQualifies f.mannerEvidence.prescribedMatter := by
-  rcases h.2 hExecuted with ⟨_, _, _, hPrescribed⟩
+  rcases h.2 hExecuted with ⟨_, _, _, _, hPrescribed⟩
   exact hPrescribed
 
 theorem dva_s4a_10_execution_rejects_wrong_event
