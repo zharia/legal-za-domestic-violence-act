@@ -30,11 +30,12 @@ Review each current-Act rule for actors, triggers, mandatory/discretionary wordi
 - **U-136 — s 5B(1)(b)(iv)–(v):** availability flags now agree with the actual non-empty identifying information; blank-only host clues no longer satisfy the information requirement. Exact-head CI [53040324169](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53040324169) passed.
 - **U-137 — s 5B(6)(a):** removal order now binds to the same protection order, requires positive order identities and explicitly directs immediate removal/disablement. End-to-end flow consumes prescribed form and manner, not merely a target predicate.
 - **U-138 — s 5B(10)(b)–(d):** held cost inquiries require the current DVA court and same-court identity; State refund is bound to the same qualifying payment-order identity and inquiry court.
+- **U-140 — s 5C(2):** second-application complainant/respondent qualification is conditional on an actual pending other application; the current application remains validated even when the other-application record is absent or invalid.
 - **U-139 — s 5B(10)(a):** remains open for typed cost/provider/direction/communication continuity. Corrected the issue register's earlier unsupported claim that paragraph (a) contains a court-otherwise exception; paragraph (c)'s discretionary payment order is a separate mechanism.
 
 ## Verification and acceptance
 
-U-136 passed exact-head full CI [53040324169](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53040324169). U-137 and U-138 passed exact-head full CI [53043008108](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53043008108) at `9dd67b7f4809280dd1221c6c94066c91f6fd9031`, including executable model inventory. U-139 remains open; do not treat AR-037 as accepted until its cost nexus is resolved and the complete nested-unit review is done.
+U-136 passed exact-head full CI [53040324169](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53040324169). U-137 and U-138 passed exact-head full CI [53043008108](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53043008108) at `9dd67b7f4809280dd1221c6c94066c91f6fd9031`, including executable model inventory. U-139 remains open; do not treat AR-037 as accepted until its cost nexus is resolved. U-140 is implemented and awaits exact-head full CI. The complete nested-unit review remains open.
 
 Batch 4 acceptance requires one exact-head workflow run with all gates successful: DVA-only import boundary, whitespace validation, prohibited-proof scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory. Then complete nested-unit source/semantic review and reverse crosswalk checks for AR-031–040.
 
@@ -42,6 +43,7 @@ Batch 4 acceptance requires one exact-head workflow run with all gates successfu
 
 - Complete U-139 and any dependent AR-037 consumer corrections; then run exact-head full CI.
 - Resolve U-139 by modelling incurred costs against the same complainant, direction, provider and communication lifecycle, without inventing a paragraph (a) exception.
+- Verify U-140's conditional no-pending path and the s 5C combined consumer.
 - Verify s 5B(6)(a) prescribed form/manner, immediate action, same protection order, same communication/provider and all challenge/variation consumers.
 - Verify s 5B(10) complainant liability, tariff cost enumeration, ability inquiry, State payment order, section 15/resource conditions and same-order refund route.
 - Complete the source/version and nested-unit audit for all of s 5B(1)–(11) and s 5C(1)–(2).
