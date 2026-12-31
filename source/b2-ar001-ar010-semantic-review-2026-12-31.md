@@ -1,0 +1,45 @@
+# Whole-Act semantic review — AR-001 to AR-010
+
+**Date:** 31 December 2026  
+**Batch:** 1 of the 93-rule semantic review.  
+**Status:** IMPLEMENTED — awaiting exact-head full CI for the integrated s 2A/s 3/s 3A corrections.  
+**Source:** current consolidated transcription, source/domestic-violence-act-116-of-1998.md, ss 2, 2A, 2B and 3.
+
+## Review method
+
+For each crosswalk row, compare the current statutory text with (1) the active Lean predicate and its conditions, (2) the event/person/matter identities used by the predicate, (3) conditional versus mandatory language, (4) positive, negative and boundary theorems, and (5) the current source/commencement boundary. A module existing or compiling is not itself semantic acceptance.
+
+## Rule-by-rule disposition
+
+| Rule | Current Act provision | Semantic result |
+|---|---|---|
+| AR-001 | s 2 | The SAPS assistance duty is triggered by scene attendance, response as soon thereafter as reasonably possible, or report to the member. Assistance, shelter and medical treatment remain conditional on circumstances/need. Notice and explanation are conditional on reasonable possibility; same complainant, officer, incident, notice and explanation identities are retained. No semantic defect found in this batch. |
+| AR-002 | s 2A(1) | Ministerial designation is restricted to a qualifying Cabinet member responsible for administration of justice, requires Gazette publication, preserves the two statutory designation routes (person belonging to a designated class/category or employed by an entity within it), and binds the designated functionary to the designated-person identity. The route-specific class/employment evidence is explicit. |
+| AR-003 | s 2A(2) | Functionary status, course-of-duty information, protected-person class, reasonable grounds after evaluation, report without delay, recipient and risk assessment are modelled. **Defect found and corrected:** the former DVASection2AMayProvideOrRefer predicate required a service or referral whenever the reporting trigger applied, turning the statutory “may” into a “must”; it also failed to require prior evaluation of the risk assessment when the discretionary power was exercised. The corrected facts include riskAssessmentEvaluatedBeforeFurtherServices; compliance requires this only if further services are provided or a referral is made. No service/referral is required merely because the reporting trigger applies. Positive, negative and no-action boundary examples were added. |
+| AR-004 | s 2A(3) | Good-faith protection and identity confidentiality are linked to the same s 2A report, reporter and statutory route. Disclosure is permitted where the interests of justice require it; the model does not convert confidentiality into an absolute bar. |
+| AR-005 | s 2B(1)–(2) | The adult-reporting route retains the knowledge/belief/reasonable-suspicion trigger, protected-person categories, permitted social-worker/SAPS recipients, “as soon as possible” timing and prescribed form/reasons/manner requirements. The s 2A(2) functionary route is excluded by the statutory circumstances test, not by whether the functionary happened to comply. |
+| AR-006 | s 2B(3) | Good-faith immunity and identity confidentiality are attached to the same s 2B report and reporter; the interests-of-justice exception remains explicit. |
+| AR-007 | s 2B(4), read with s 17(4) | The offence is failure to comply with s 2B(1), not a failure to comply with the form/reasons/manner provisions in s 2B(2). The offence gateway is excluded where the circumstances are those contemplated in s 2A(2); the penalty link remains separate and exact. |
+| AR-008 | s 3(1) | The permissive arrest route requires a SAPS member, scene attendance, reasonable suspicion that the respondent committed an act of domestic violence that also constitutes an offence. The respondent need not be present at the scene. The model preserves “may arrest” as permission, not a duty. |
+| AR-009 | s 3(2) | The mandatory arrest route requires the respondent to be present at the scene, reasonable grounds to believe the respondent committed an act of domestic violence, and an offence containing an element of violence against the complainant. The model preserves the mandatory “must arrest” consequence and does not collapse it into the s 3(1) discretion. |
+| AR-010 | s 3(3)(a)–(c) | **Defect found and corrected:** the former assistance predicate required DVASection3ArrestRouteAvailable, importing the separate s 3(1)/(2) arrest thresholds into s 3(3). The current text instead imposes a separate assistance duty on a non-SAPS peace officer responding to a domestic-violence incident. The predicate now requires a qualifying peace officer, the same domestic-violence incident and the non-SAPS/SAPS actor distinctions, but not either arrest threshold. A counterexample demonstrates s 3(3) compliance while neither arrest route is available. Medical arrangements, the exact “no order issued OR no application pending” gateway, prescribed list, conditional notice/explanation and further s 18B assistance remain intact. |
+
+## Additional adjacent boundary correction — AR-011 / s 3A
+
+The s 3A entry model was also hardened during this batch because its gateway had treated actual presence of the information-holder at the residence as a precondition. Section 3A(1)(b) requires reasonable suspicion that the information-holder is in a private residence; it does not require the suspicion to prove actual presence. The actual-presence predicate was removed from the gateway and execution conditions. The model now binds the reported incident and alleged offence to one incident identity, and binds the reasonable suspicion to the SAPS member's identity. A false actual-presence observation does not defeat the gateway; wrong incident/member identities do.
+
+This adjacent correction is recorded here for transparency; AR-011's full subsection semantic review remains in the next batch.
+
+## Commencement and interpretation boundary
+
+The semantic models describe the current consolidated statutory text. They do not assert that provisions with unresolved commencement are presently operative. The commencement status of inserted provisions under Act 14 of 2021, including the s 2A/s 2B/s 3A framework, remains a separate legal verification task. Likewise, the model does not decide the interpretation of “reasonable grounds”, “as soon as possible”, “reasonably possible” or the delegated instruments supplying prescribed form/manner/content.
+
+## Verification and acceptance
+
+The integrated code batch is subject to exact-head full CI. Acceptance requires the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory to pass. This note must be updated with the exact accepted code head and run before AR-001–010 are marked accepted.
+
+## Remaining batches
+
+- **Batch 2:** AR-011–020 — s 3A, s 4 and s 4A, including commencement separation and the private-residence reasonable-suspicion boundary.
+- **Batch 3:** AR-021–030 — remaining s 4A and s 5 provisions, including conditionality and event identity.
+- **Batch 4 onward:** continue in ten-rule groups through AR-093; each batch must include source reconciliation, semantic review, identity/trigger review, negative/boundary tests, reverse traceability and exact-head CI.
