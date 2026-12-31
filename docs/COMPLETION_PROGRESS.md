@@ -12267,3 +12267,8 @@ Bound the evidence supporting a paragraph (a) appearance order to the same secti
 ## Section 16 — current amended appeal/review cross-references — accepted 31 December 2026
 
 Replaced the active section 16 model with the current amended text only. The active module `DVAActOnly/Section16AppealReviewCrossReference.lean` enumerates the two current statutory cross-reference sources (Magistrates' Courts Act 1944 and Superior Courts Act 2013), binds the cross-reference application to proceedings under the DVA and the same proceeding identity, and keeps both external Acts opaque. Superseded section 16 wording is not modelled. Exact-head full CI [52955870508](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52955870508) passed at code head `c655531afc079fcb2caa280b2e8e8e914d06163f`, including full Lean build and executable model inventory. The bounded model correction is accepted; final source/reverse traceability and independent review remain whole-Act gates.
+
+
+## Section 7(1)(f) and (h) — unused target identities bound to order — 31 December 2026
+
+The semantic-vacuity audit found that `placeIdentity` in the s 7(1)(f) facts and `otherActIdentity` in the s 7(1)(h) facts were not consumed by the active predicates. The predicates now bind each target identity to the corresponding place/act identity specified by the protection order. Core projections expose both equalities, and negative regressions reject mismatched targets. Source: `source/dva-section7-1-f-h-order-target-identity-2026-12-31.md`. Code head `2448182d75ef2110d23f70f90389ee359e92c55f`; exact-head full CI pending. U-118 remains in verification; do not count this increment as accepted until all CI gates pass.
