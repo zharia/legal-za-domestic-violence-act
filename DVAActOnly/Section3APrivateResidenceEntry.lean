@@ -108,6 +108,15 @@ theorem dva_s3a_binds_report_offence_and_suspicion_to_same_incident_and_member
   rcases h with ⟨_,_,hReport,hOffence,_,hOfficer,_,_,_,_,_⟩
   exact ⟨hReport,hOffence,hOfficer⟩
 
+theorem dva_s3a_binds_suspicion_to_information_holder_residence_and_member
+    (f : DVASection3AEntryGatewayFacts)
+    (h : DVASection3AEntryGatewayAvailable f) :
+    f.suspicionInformationHolderIdentity =
+      f.personWhoMayFurnishInformationIdentity ∧
+    f.suspicionResidenceIdentity = f.residenceEvidence.residenceIdentity ∧
+    f.suspicionOfficerIdentity = f.memberFacts.personIdentity :=
+  ⟨h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.1,h.2.2.2.2.2.1⟩
+
 theorem dva_s3a_force_requires_non_admission_resistance_and_necessity
     (f : DVASection3AEntryExecutionFacts)
     (h : DVASection3AEntryExecutionCompliant f)
