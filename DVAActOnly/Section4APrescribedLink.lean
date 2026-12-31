@@ -96,7 +96,7 @@ theorem dva_s4a_6_issued_notice_requires_section1_prescribed_form
     (hIssued : f.issuanceFacts.noticeThresholdFacts.noticeIssued) :
     DVASection1PrescribedQualifies f.noticeFormEvidence.prescribedMatter := by
   rcases h.2 hIssued with ⟨_, _, _, _, hPrescribed⟩
-  exact hPrescribed
+  exact hPrescribed.2
 
 theorem dva_s4a_6_notice_form_rejects_wrong_event
     (f : DVASection4AIssuedNoticePrescribedLinkFacts)
@@ -157,7 +157,7 @@ theorem dva_s4a_8_rejects_wrong_respondent_service_matter
       f.serviceFacts.noticeDocumentIdentity) :
     ¬ DVASection4ANoticeServicePrescribedLinked f := by
   intro h
-  exact hWrong h.2.2.2.1
+  exact hWrong h.2.2.2.2.1
 
 /-! ## s 4A(9)(a) — clerk notification/forwarding form and manner -/
 
@@ -379,6 +379,6 @@ theorem dva_s4a_11_expiry_report_rejects_wrong_report_manner_matter
     (hWrong : f.mannerEvidence.matterIdentity ≠ f.reportFacts.reportIdentity) :
     ¬ DVASection4AExpiryReportPrescribedLinked f := by
   intro h
-  exact hWrong h.2.2.2.1
+  exact hWrong h.2.2.2.2.1
 
 end DomesticViolenceAct
