@@ -89,6 +89,8 @@ structure DVASection4A7DirectionFacts where
   memberFacts : DVASection1MemberOfSAPSFact
   memberIdentity : Nat
   memberUnderCommandOfStationCommander : Prop
+  /-- Identity of the station commander who commands the selected member. -/
+  memberCommandingOfficerIdentity : Nat
   specifiedPeriodInNotice : Prop
   specifiedConditionsInNotice : Prop
   actions : List DVASection4A7MonitoringActionFacts
@@ -116,7 +118,8 @@ def DVASection4A7DirectionCompliant
       f.residenceApplication.relationFacts.residenceIdentity ∧
     DVASection4A7MonitoringActionQualifies action) ∧
   (f.actions.map (fun action => action.kind)).Nodup ∧
-  f.actions ≠ []
+  f.actions ≠ [] ∧
+  f.memberCommandingOfficerIdentity = f.stationCommanderIdentity
 
 theorem dva_s4a_7_direction_requires_station_area_and_same_commanded_member
     (f : DVASection4A7DirectionFacts)
@@ -130,6 +133,24 @@ theorem dva_s4a_7_direction_requires_station_area_and_same_commanded_member
   rcases h with ⟨_,_,_,_,hCommander,hAssignment,hArea,hMember,
     hMemberIdentity,hCommand,hPeriod,hConditions,_,_⟩
   exact ⟨hCommander,hAssignment,hArea,hMember,hMemberIdentity,hCommand⟩
+
+
+theorem dva_s4a_7_member_commanding_officer_is_same_station_commander
+    (f : DVASection4A7DirectionFacts)
+    (h : DVASection4A7DirectionCompliant f) :
+    f.memberCommandingOfficerIdentity = f.stationCommanderIdentity := by
+  rcases h with ⟨hNotice,hApplication,hComplainant,hRespondent,
+    hCommander,hAssignment,hArea,hMember,hMemberIdentity,hCommand,
+    hPeriod,hConditions,hActions,hKinds,hNonempty,hCommanderIdentity⟩
+  exact hCommanderIdentity
+
+theorem dva_s4a_7_rejects_member_under_different_commander
+    (f : DVASection4A7DirectionFacts)
+    (hWrong : f.memberCommandingOfficerIdentity ≠ f.stationCommanderIdentity) :
+    ¬ DVASection4A7DirectionCompliant f := by
+  intro h
+  exact hWrong
+    (dva_s4a_7_member_commanding_officer_is_same_station_commander f h)
 
 theorem dva_s4a_7_every_action_is_bound_to_notice_member_parties_and_residence
     (f : DVASection4A7DirectionFacts)
