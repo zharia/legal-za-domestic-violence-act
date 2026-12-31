@@ -19,6 +19,8 @@ structure DVASection5BResponseFacts where
   directionServedOnProvider : Prop
   directionCancelled : Prop
   informationFurnishedToCourt : Prop
+  /-- Identity of the information record furnished in response to the direction. -/
+  informationIdentity : Nat
   ordinaryCourtDaysFromService : Nat
   extensionGranted : Prop
   extensionAffidavitFiled : Prop
@@ -148,6 +150,8 @@ after the provider furnishes information to the court, with the information,
 direction reference number and issuing court address. -/
 structure DVASection5BRespondentNotificationFacts where
   informationFurnishedToCourt : Prop
+  /-- Identity of the direction under which the information was furnished. -/
+  directionIdentity : Nat
   /-- Identity of the information furnished to the court. -/
   informationFurnishedIdentity : Nat
   /-- Identity of the information actually supplied to the respondent. -/
