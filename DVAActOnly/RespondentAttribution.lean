@@ -302,7 +302,8 @@ example : DVASection1ThirdPartyActorQualifies
   simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
     DVASection1ThirdPartyActorRelationshipRouteAbsent,noRelationshipEvidence,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
@@ -513,7 +514,7 @@ example : ¬ DVASection1RespondentQualifies
       thirdPartyActorEvidence := none } := by
   simp [DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
-    noRelationshipEvidence,
+    respondentNoRelationshipEvidence,
     DVASection1DomesticRelationshipEstablished]
 
 private def thirdPartyActorEvidenceWithWrongFamilyIdentity
