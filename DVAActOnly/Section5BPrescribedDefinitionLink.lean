@@ -21,6 +21,7 @@ inductive DVASection5BPrescribedUse
   | providerApplicationManner
   | providerApplicationAffidavitForm
   | providerApplicationAdditionalEvidenceManner
+  | providerApplicationAdditionalEvidenceAffidavitForm
   | providerApplicationOutcomeNoticeForm
   | providerApplicationOutcomeNoticeManner
   | removalOrderForm
@@ -43,6 +44,7 @@ def dvaSection5BPrescribedUses : List DVASection5BPrescribedUse :=
   , .providerApplicationManner
   , .providerApplicationAffidavitForm
   , .providerApplicationAdditionalEvidenceManner
+  , .providerApplicationAdditionalEvidenceAffidavitForm
   , .providerApplicationOutcomeNoticeForm
   , .providerApplicationOutcomeNoticeManner
   , .removalOrderForm
@@ -57,8 +59,8 @@ def dvaSection5BPrescribedUses : List DVASection5BPrescribedUse :=
   , .providerListProvisionManner
   ]
 
-theorem dva_s5b_prescribed_use_inventory_has_nineteen_entries :
-    dvaSection5BPrescribedUses.length = 19 := by decide
+theorem dva_s5b_prescribed_use_inventory_has_twenty_entries :
+    dvaSection5BPrescribedUses.length = 20 := by decide
 
 /-- The inventory has no duplicate use-sites. -/
 theorem dva_s5b_prescribed_use_inventory_nodup :
