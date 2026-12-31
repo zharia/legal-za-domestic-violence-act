@@ -128,7 +128,7 @@ Acceptance requires every row's source/version and semantic assertions to be che
 
 ## Inventory denominator correction
 
-The canonical source register slice for AR-051–AR-060 contains **50 rows**, not 49: 14 s 7(3)–(7), 22 s 8 (including its component heading), and 14 s 9(1)–(3) (including its component heading). The matrix above includes all 50 rows. Batch 6 remains in progress.
+The first source-register reconciliation produced an intermediate count of 50 rows. This was superseded when s 7(4A) and its five child units were included; the final denominator is 56, and the matrix above includes all 56.
 
 
 ## U-143 — s 9(1) domestic-relationship identity gap (1 January 2027)
@@ -138,7 +138,7 @@ The source review identified an underconstrained identity category in s 9(1)(a) 
 
 ## U-143 closure — s 9(1) domestic-relationship identity
 
-The section 1 domestic relationship is between complainant and respondent. The model no longer accepts an opaque boolean for the "person in the domestic relationship": s 9(1)(a) target and s 9(1)(b) subject now equal the complainant identity. The positive and mismatch regressions pass exact-head full CI at code head `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). U-143 is closed for implementation/executable verification. Batch 6 remains in progress pending all other 50-row source, semantic and reverse-traceability gates.
+The section 1 domestic relationship is between complainant and respondent. The model no longer accepts an opaque boolean for the "person in the domestic relationship": s 9(1)(a) target and s 9(1)(b) subject now equal the complainant identity. The positive and mismatch regressions pass exact-head full CI at code head `1633c86cad84dbbffa017595d3802bd20d130703` ([53057306628](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057306628)). U-143 is closed for implementation/executable verification. Batch 6 remains in progress pending all other 56-row source, semantic and reverse-traceability gates.
 
 
 ## U-144 — s 9(3) returned/forfeited state gap
@@ -153,4 +153,4 @@ The model now requires `¬ weaponReturned` for forfeiture. Positive examples wer
 
 ## Batch 6 verified corrections status
 
-U-142 (s 7(6)), U-143 (s 9(1)(a)/(b)) and U-144 (s 9(3)) are closed for implementation and executable verification. U-142/U-143 passed exact-head full CI at `1633c86cad84dbbffa017595d3802bd20d130703`; U-144 passed at `e6029f08987ee5509ae728d74ef838c542167b9f`. Batch 6 remains IN PROGRESS: the 50 source-unit slice still requires complete row-by-row source/semantic review, explicit proof/regression acceptance, reverse-traceability audit and one final exact-head full CI for the completed batch.
+U-142 (s 7(6)), U-143 (s 9(1)(a)/(b)) and U-144 (s 9(3)) are closed for implementation and executable verification. U-142/U-143 passed exact-head full CI at `1633c86cad84dbbffa017595d3802bd20d130703`; U-144 passed at `e6029f08987ee5509ae728d74ef838c542167b9f`. Batch 6 remains IN PROGRESS: the 56 source-unit slice still requires complete row-by-row source/semantic review, explicit proof/regression acceptance, reverse-traceability audit and one final exact-head full CI for the completed batch.

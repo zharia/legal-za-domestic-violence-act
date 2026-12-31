@@ -78,7 +78,7 @@ The 55-unit Batch 6 source-to-model mapping is now recorded in `source/b2-ar051-
 
 ## Source-unit inventory correction — 1 January 2027
 
-The initial PI denominator omitted the s 9 component heading and undercounted s 7(3)–(7) by one. The canonical register slice is **50 rows**: 14 s 7 rows, 22 s 8 rows including the component heading, and 14 s 9 rows including the component heading. The nested-unit review uses this corrected denominator.
+The first denominator correction added the s 9 component heading but still omitted inserted s 7(4A) and its five child units. That intermediate count of 50 is superseded; the final reconciled denominator is 56, as detailed below.
 
 
 ## U-143 — s 9(1) relationship identity correction
@@ -88,7 +88,7 @@ The section 1 definition makes the domestic relationship one between complainant
 
 ## U-143 verification — closed
 
-The s 9(1)(a) threat-target and s 9(1)(b) best-interests subject categories now bind the "person in the domestic relationship" to the complainant identity. Positive and negative identity regressions pass exact-head full CI at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). U-143 is closed for implementation and executable verification. Batch 6 remains active for full source/semantic/reverse-traceability acceptance of all 50 rows.
+The s 9(1)(a) threat-target and s 9(1)(b) best-interests subject categories now bind the "person in the domestic relationship" to the complainant identity. Positive and negative identity regressions pass exact-head full CI at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). U-143 is closed for implementation and executable verification. Batch 6 remains active for full source/semantic/reverse-traceability acceptance of all 56 rows.
 
 
 ## U-144 — s 9(3) return/forfeiture state correction
@@ -98,7 +98,7 @@ A new semantic gap was found in the weapon lifecycle: the model allowed a weapon
 
 ## U-144 closure — exact-head CI passed
 
-The s 9(3) weapon lifecycle now rejects simultaneous returned and forfeited state. The three positive forfeiture fixtures explicitly model a weapon not yet returned; the new negative conflict regression passes. Exact-head full CI passed at `e6029f08987ee5509ae728d74ef838c542167b9f` ([53057417927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057417927)). U-144 is closed for implementation/executable verification. Batch 6 remains in progress pending the complete 50-row semantic and reverse-traceability acceptance.
+The s 9(3) weapon lifecycle now rejects simultaneous returned and forfeited state. The three positive forfeiture fixtures explicitly model a weapon not yet returned; the new negative conflict regression passes. Exact-head full CI passed at `e6029f08987ee5509ae728d74ef838c542167b9f` ([53057417927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057417927)). U-144 is closed for implementation/executable verification. Batch 6 remains in progress pending the complete 56-row semantic and reverse-traceability acceptance.
 
 
 ## Scope denominator correction — 1 January 2027

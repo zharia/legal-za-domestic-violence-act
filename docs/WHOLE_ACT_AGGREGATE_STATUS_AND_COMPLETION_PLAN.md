@@ -812,7 +812,7 @@ U-141 is closed for implementation and executable verification. The DVA-only s 6
 
 Batch 5 AR-041–AR-050 is accepted. Its 82 nested source units have unit-level active-module and theorem/regression mappings, source/version boundaries and reverse module-to-source traceability in `source/b2-ar041-ar050-nested-unit-review-2027-01-01.md`. U-141 closes the s 6A(3) opaque-directive gap through typed ten-subject coverage and positive/negative regressions. Exact-head full CI passed at `ffe3859e213b823b08725728320383af0891ca01` ([workflow [53055456150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)]).
 
-**Batch 6 AR-051–AR-060 is now active:** s 7(3)–(7), s 8(1)–(6), and s 9(1)–(3). Its source-register slice is 49 rows, including the s 8 component heading. The PI is `docs/PROGRAM_INCREMENT_BATCH_6_AR051_AR060.md`. Acceptance requires source/version review, per-unit proof/test evidence, positive/negative/boundary regressions, active-core and reverse traceability, and exact-head full CI.
+**Batch 6 AR-051–AR-060 is now active:** s 7(3)–(7), s 8(1)–(6), and s 9(1)–(3). Its source-register slice was initially counted as 49 rows; subsequent reconciliation identified the missing s 9 component, one s 7 unit, and inserted s 7(4A) with five nested units. The final denominator is 56 rows. The PI is `docs/PROGRAM_INCREMENT_BATCH_6_AR051_AR060.md`. Acceptance requires source/version review, per-unit proof/test evidence, positive/negative/boundary regressions, active-core and reverse traceability, and exact-head full CI.
 
 Whole-Act gates remain: AR-061–AR-093; complete semantic/reverse-traceability acceptance of all 720 source rows; 52-term section 1 definition-consumer audit; semantic-vacuity/cross-section integrity; commencement/interpretation holds; independent South African legal review. The 720/720 path mapping is not semantic acceptance.
 
@@ -838,14 +838,14 @@ A post-acceptance review found that the s 7(6) child-contact power did not bind 
 
 ## Batch 6 denominator correction — 1 January 2027
 
-The first Batch 6 PI draft undercounted the nested-source slice by omitting the s 9 component heading and one s 7 unit. Corrected denominator: **50 rows** (14 s 7(3)–(7), 22 s 8 including component heading, 14 s 9(1)–(3) including component heading). The detailed matrix is `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`.
+The first Batch 6 PI draft undercounted the nested-source slice by omitting the s 9 component heading and one s 7 unit. An intermediate count of 50 rows was then superseded when s 7(4A) and its five nested units were added. The detailed matrix is `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`.
 
 
 ## 1 January 2027 — U-142/U-143 verified; Batch 5 re-accepted
 
-The post-acceptance s 7(6) respondent/protection-order identity correction (U-142) and s 9(1) domestic-relationship target/subject identity correction (U-143) both pass exact-head full CI at `1633c86cad84dbbffa017595d3802bd20d130703` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057306628)). U-142 is closed and AR-050 re-accepted. U-143 is closed for implementation/executable verification; AR-059 remains within the active Batch 6 review until all 50 source units and reverse-traceability gates pass.
+The post-acceptance s 7(6) respondent/protection-order identity correction (U-142) and s 9(1) domestic-relationship target/subject identity correction (U-143) both pass exact-head full CI at `1633c86cad84dbbffa017595d3802bd20d130703` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057306628)). U-142 is closed and AR-050 re-accepted. U-143 is closed for implementation/executable verification; AR-059 remains within the active Batch 6 review until all 56 source units and reverse-traceability gates pass.
 
-Batch 6 AR-051–AR-060 remains active: 50 source-register rows across s 7(3)–(7), s 8(1)–(6), and s 9(1)–(3). Remaining programme AR-061–AR-093 and whole-Act gates remain open.
+Batch 6 AR-051–AR-060 remains active: 56 source-register rows across s 7(3)–(7), s 8(1)–(6), and s 9(1)–(3). Remaining programme AR-061–AR-093 and whole-Act gates remain open.
 
 
 The active-core projection correction after U-142 was verified at `1633c86cad84dbbffa017595d3802bd20d130703` ([53057306628](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057306628)); use this as the final exact-head verification reference for U-142/U-143.

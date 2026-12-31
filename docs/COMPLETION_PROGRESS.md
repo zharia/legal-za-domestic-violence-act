@@ -322,7 +322,7 @@ The former opaque directive-issuance proposition is now accompanied by an explic
 
 Accepted AR-041–AR-050 across 82 nested source units. The per-unit matrix, source/version review, semantic findings and reverse module-to-source map are in `source/b2-ar041-ar050-nested-unit-review-2027-01-01.md`. U-141's ten-subject s 6A(3) directive coverage correction passed exact-head full CI at `ffe3859e213b823b08725728320383af0891ca01` ([workflow [53055456150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)]).
 
-Batch 6 AR-051–AR-060 is active: s 7(3)–(7), s 8(1)–(6), s 9(1)–(3), 49 nested-source register rows. The remaining programme includes AR-061–AR-093, 720-row semantic/reverse-traceability acceptance, 52-term section 1 consumer audit, semantic-vacuity/cross-section integrity, commencement/interpretation holds and independent South African legal review.
+Batch 6 AR-051–AR-060 is active: s 7(3)–(7), s 8(1)–(6), s 9(1)–(3), initially counted as 49 nested-source rows; final reconciled denominator is 56. The remaining programme includes AR-061–AR-093, 720-row semantic/reverse-traceability acceptance, 52-term section 1 consumer audit, semantic-vacuity/cross-section integrity, commencement/interpretation holds and independent South African legal review.
 
 
 ## 1 January 2027 — Batch 5 accepted
@@ -344,7 +344,7 @@ The s 7(6) child-contact model did not bind the respondent to the same protectio
 
 ## Batch 6 inventory correction
 
-Corrected the Batch 6 nested-source denominator from 49 to 50 rows after including the s 9 component heading and reconciling the complete s 7(3)–(7) slice. Detailed matrix: `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`.
+Intermediate correction: the first reconciliation moved the denominator from 49 to 50 by including the s 9 component heading and one s 7 unit; this was later superseded by the inclusion of s 7(4A) and its five nested units. Detailed matrix: `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`.
 
 
 ## U-143 identified and corrected in code — verification pending
