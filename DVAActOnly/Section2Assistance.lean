@@ -30,6 +30,10 @@ structure DVASection2AssistanceFacts where
   medicalTreatmentRequired : Prop
   medicalTreatmentArranged : Prop
   noticeReasonablyPossible : Prop
+  /-- Identity of the s 2(b) notice carrying prescribed information. -/
+  noticeIdentity : Nat := 0
+  /-- Identity of the s 2(c) explanation event using the prescribed manner. -/
+  explanationIdentity : Nat := 0
   noticeHandedToComplainant : Prop
   noticeContainsPrescribedInformation : Prop
   noticeOfficerIdentity : Nat
