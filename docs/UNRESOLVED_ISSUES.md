@@ -2418,3 +2418,16 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Verification:** exact-head full CI pending.
 
 **Disposition:** implementation complete; verify target, prescribed-order, challenge and end-to-end consumers and complete the AR-033 nested-unit/source review.
+
+
+## U-138 — Section 5B(10)(b)–(d) cost inquiry and State-refund route lacked current DVA court and payment-order continuity — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** s 5B(10)(b)–(d).
+
+**Defect:** the discretionary ability-to-pay inquiry was represented without the current s 1 DVA court qualification or a same-court identity. The State-refund route carried a Boolean that the State had been ordered to pay and matching court identity tokens, but did not consume the qualifying s 5B(10)(c) payment-order facts or bind the refund direction to that payment-order identity.
+
+**Correction:** a held cost inquiry now requires a qualifying DVA court and matching inquiry-court identity; the no-inquiry branch remains vacuous, preserving the statutory discretion. Payment orders carry positive identities. A refund decision now consumes the qualifying payment-order record, requires the State-payment branch, binds the payment-order identity to the refund's referenced order identity, and binds the court identity to the qualifying inquiry court. Added projections and a negative regression for payment-order substitution; the core exposes the joined result.
+
+**Verification:** exact-head full CI pending.
+
+**Disposition:** implementation complete; verify all cost inquiry, State-payment and refund consumers and complete the AR-037 nested-unit/source review.
