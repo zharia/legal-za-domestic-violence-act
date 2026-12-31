@@ -211,7 +211,7 @@ theorem dva_s4a_7_direction_requires_at_least_one_monitoring_action
     f.actions ≠ [] := by
   rcases h with ⟨hNotice,hApplication,hComplainant,hRespondent,
     hCommander,hAssignment,hArea,hMember,hMemberIdentity,hCommand,
-    hPeriod,hConditions,hActions,hKinds,hNonempty⟩
+    hPeriod,hConditions,hActions,hKinds,hNonempty,hCommanderIdentity⟩
   exact hNonempty
 
 end DomesticViolenceAct
