@@ -1779,6 +1779,15 @@ theorem act_only_core_s7_2_imposed_condition_requires_DVA_court_and_necessity
     dva_s7_2_imposed_additional_condition_requires_condition_evidence f h hImposed⟩
 
 
+theorem act_only_core_s7_2_b_recommendation_targets_relevant_police_station
+    (f : DVASection7_2PoliceStationRecommendationFacts)
+    (h : DVASection7_2PoliceStationRecommendationCompliant f
+      f.protectionOrderIdentity f.complainantIdentity f.respondentIdentity)
+    (hMade : f.recommendationMade) :
+    f.relevantPoliceStationIdentity = f.recommendedPoliceStationIdentity ∧
+      f.recommendsComplainantApproachRelevantPoliceStation :=
+  dva_s7_2_recommendation_binds_relevant_police_station f h hMade
+
 theorem act_only_core_s7_5_a_each_included_detail_requires_order_term_necessity
     (f : DVASection7_5AddressProtectionFacts)
     (h : DVASection7_5AddressProtectionCompliant f)
