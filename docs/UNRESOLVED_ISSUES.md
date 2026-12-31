@@ -326,7 +326,7 @@ Boundary: this resolves the s 4(4) capacity link only, not the full application 
 **Disposition:** resolved narrowly at model/traceability level. Exact-head Lean CI passed in [run 51367606350](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51367606350) for regression commit `05792992103152b655c55ac837314307dd71b885`. Pinned Lean 4.19.0 installation, whitespace validation, proof-hole scan, Lake resolution, full formalisation build and executable model inventory all passed. The technical-verification subtask is closed; the substantive gap is resolved narrowly. This does not close A5, A1/A2/A3 or the ECA interface. This does not close A5, A1/A2/A3 or the ECA interface.
 
 
-## U-065 — Medical-practitioner functionary route must consume HPA registration — 23 December 2026
+## U-065 — Medical-practitioner functionary route must consume HPA registration — RESOLVED NARROWLY
 
 **Severity:** Medium  
 **Category:** A5 definition-to-use traceability  
@@ -339,7 +339,7 @@ Boundary: this resolves the s 4(4) capacity link only, not the full application 
 **Disposition:** resolved narrowly at model/traceability level. The initial run 51370672968 identified a namespace-placement error in the appended Verification examples; this was corrected. Corrected code head `4149c0e8eea8491f93d6d745e4d88a77c5005f8d` passed exact-head CI in [run 51371084253](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51371084253), including the full executable model inventory. The technical-verification subtask is closed. Registration and identity remain evidence inputs; the Health Professions Act is not formalised generally. This issue does not close A5 or E2.
 
 
-## U-066 — Social-worker functionary route must consume registration — 23 December 2026
+## U-066 — Social-worker functionary route must consume registration — RESOLVED NARROWLY
 
 **Severity:** Medium  
 **Category:** A5 definition-to-use traceability  
@@ -352,7 +352,7 @@ Boundary: this resolves the s 4(4) capacity link only, not the full application 
 **Disposition:** resolved narrowly at model/traceability level. Exact-head CI passed in [run 51371759766](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51371759766) for regression commit `ec2764228e05c3aea83db557c8242898647a89d1`, including the full executable model inventory. The technical-verification subtask is closed. Registration and identity remain evidence inputs; the external Act is not formalised generally. This issue does not close A5 or E2.
 
 
-## U-067 — Educator functionary route must consume the DVA educator qualification — 23 December 2026
+## U-067 — Educator functionary route must consume the DVA educator qualification — RESOLVED NARROWLY
 
 **Severity:** Medium  
 **Category:** A5 definition-to-use traceability  
@@ -365,7 +365,7 @@ Boundary: this resolves the s 4(4) capacity link only, not the full application 
 **Disposition:** resolved narrowly at model/traceability level. Exact-head CI passed in [run 51372258609](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51372258609) for regression commit `d1fad4796ff381c25c55c4a8ea4fc7699c0166c4`, including the full executable model inventory. The technical-verification subtask is closed. Institution and activity facts remain evidence inputs; the external education statutes are not formalised generally. This issue does not close A5 or E2.
 
 
-## U-068 — Care-giver functionary route must consume the defined age and care/contact test — 23 December 2026
+## U-068 — Care-giver functionary route must consume the defined age and care/contact test — RESOLVED NARROWLY
 
 **Severity:** Medium  
 **Category:** A5 definition-to-use traceability  
@@ -378,7 +378,7 @@ Boundary: this resolves the s 4(4) capacity link only, not the full application 
 **Disposition:** resolved narrowly at model/traceability level. Exact-head CI passed in [run 51372834955](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51372834955) for regression commit `8b6c17f351b38eacceb480e3088dd51f77a3ca70`, including the full executable model inventory. The technical-verification subtask is closed. Factual age, care and contact evidence remain external inputs. This issue does not close A5 or E2.
 
 
-## U-069 — Generic functionary consumers could bypass typed direct-route evidence — 23 December 2026
+## U-069 — Generic functionary consumers could bypass typed direct-route evidence — RESOLVED NARROWLY
 
 **Severity:** Medium  
 **Category:** A5 definition-to-use model integrity  
