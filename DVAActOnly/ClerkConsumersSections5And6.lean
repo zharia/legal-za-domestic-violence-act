@@ -53,6 +53,10 @@ structure DVASection5And6DirectedServiceFacts where
   courtDirectedService : Prop
   statutoryDocumentsServed : Prop
   serviceEffectedInPrescribedManner : Prop
+  /-- Identity of the directed service event. -/
+  serviceEventIdentity : Nat := 0
+  /-- Identity of the served statutory document/matter. -/
+  servedMatterIdentity : Nat := 0
 
 def DVASection5And6DirectedServiceCompliant
     (f : DVASection5And6DirectedServiceFacts) : Prop :=
@@ -89,6 +93,10 @@ structure DVASection5ClerkInterimOrderNotificationFacts where
   interimOrderIssued : Prop
   complainantNotifiedImmediately : Prop
   notificationInPrescribedFormAndManner : Prop
+  /-- Identity of the s 5(3)(c) notification event. -/
+  notificationEventIdentity : Nat := 0
+  /-- Identity of the interim order notified. -/
+  interimOrderIdentity : Nat := 0
 
 /-- Section 5(3)(c): on issue of an interim protection order, the clerk
 immediately notifies the complainant; capture is separately covered by
@@ -115,6 +123,10 @@ structure DVASection5ClerkNoInterimOrderNotificationFacts where
   complainantNotifiedOfNonIssue : Prop
   returnDateNotified : Prop
   notificationInPrescribedFormAndManner : Prop
+  /-- Identity of the s 5(4)(b) notification event. -/
+  notificationEventIdentity : Nat := 0
+  /-- Identity of the application/no-order matter notified. -/
+  applicationIdentity : Nat := 0
 
 /-- Section 5(4)(b): where no interim order is issued, the clerk notifies
 the complainant of non-issue and the return date. -/
@@ -134,6 +146,10 @@ structure DVASection5ClerkCauseServiceFacts where
   certifiedApplicationAndSupportingAffidavitsServed : Prop
   prescribedShowCauseNoticeServed : Prop
   serviceEffectedInPrescribedManner : Prop
+  /-- Identity of the s 5(4)(a) respondent-service event. -/
+  serviceEventIdentity : Nat := 0
+  /-- Identity of the prescribed show-cause notice. -/
+  showCauseNoticeIdentity : Nat := 0
 
 /-- Section 5(4)(a): the clerk causes the application, supporting affidavits
 and prescribed show-cause notice to be served on the respondent when
@@ -154,6 +170,12 @@ structure DVASection5ClerkPostRespondentServiceFacts where
   complainantNotifiedOfRespondentService : Prop
   certifiedInterimOrderAndOriginalWarrantServedOnComplainant : Prop
   serviceEffectedInPrescribedManner : Prop
+  /-- Identity of the s 5(7)(b) notification event. -/
+  notificationEventIdentity : Nat := 0
+  /-- Identity of the s 5(7)(c) complainant service event. -/
+  serviceEventIdentity : Nat := 0
+  /-- Identity of the interim order served. -/
+  interimOrderIdentity : Nat := 0
 
 /-- Section 5(7)(b)–(c): after respondent service or receipt of its return,
 the clerk notifies the complainant and causes service of the certified
@@ -173,6 +195,10 @@ structure DVASection5ClerkForwardCopiesFacts where
   complainantServedOrReturnReceived : Prop
   certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation : Prop
   forwardingInPrescribedManner : Prop
+  /-- Identity of the s 5(8)(b) forwarding event. -/
+  forwardingEventIdentity : Nat := 0
+  /-- Identity of the interim order/warrant forwarding matter. -/
+  interimOrderIdentity : Nat := 0
 
 /-- Section 5(8)(b): after service on the complainant or receipt of its
 return, the clerk forwards certified copies to the police station chosen
