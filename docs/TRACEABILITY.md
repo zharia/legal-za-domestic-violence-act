@@ -289,3 +289,8 @@ The current s 7(7)(b) text expressly names the Maintenance Act, 1998. `DVASectio
 ## Current-Act traceability — s 7(7)(a) refusal facts
 
 `DVASection7_7RefusalFacts` no longer contains unused protection-order identity/source fields: the refusal bar can apply to refusal to issue an order, so a protection-order identity would be inappropriate and is not a statutory condition. The predicate retains the DVA-qualified court, refusal target and sole-ground prohibition. U-123 resolved; exact-head CI [52980519095](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52980519095) passed.
+
+
+## Current Act source boundary — transcription-wide commencement annotations
+
+The convenience transcription now removes all 38 remaining editorial assertions of 14 April 2023 commencement for Act 14/2021 amendments and the excluded Proclamation R.117 citation. Affected effective intervals remain unresolved under the permitted source corpus. Direct dates stated by permitted amending-Act text remain. No operative DVA wording was altered. See `source/current-act-transcription-current-scope-cleanup-2026-12-31.md`.
