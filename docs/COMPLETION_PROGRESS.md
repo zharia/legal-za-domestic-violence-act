@@ -200,3 +200,8 @@ The s 4A(6) issuance predicate no longer requires additional evidence to have be
 ## 31 December 2026 — U-130 active DVA-only s 5A identity correction
 
 The active s 5A warning route no longer treats absence of a warning as permission; it requires an actual court warning. Subpoena and warning routes now require a qualified DVA court and bind the same person, proceeding and process event to the s 5A(3) failure. The material-production limb is bound to the specified subpoena material and cannot be established on a warning-only route. Earlier U-100–U-102 records are legacy-only and do not close the active DVA-only core. Added positive/negative/boundary regressions; exact-head full CI remains pending.
+
+
+## 31 December 2026 — U-131 s 4A(9)(a) common-event notification correction
+
+Removed the unsupported requirement that the three clerk duties (outcome notification, service/return notification and certified-copy forwarding) occur in distinct events. Each duty retains its own prescribed-use evidence; a common event identity is permitted. U-131 is implemented; exact-head full CI remains pending.
