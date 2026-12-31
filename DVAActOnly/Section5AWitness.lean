@@ -13,6 +13,8 @@ no external procedural enactment is imported.
 structure DVASection5ASubpoenaFacts where
   proceedingsUnderThisAct : Prop
   subpoenaIssuedInPrescribedManner : Prop
+  /-- Identity of the s 5A(1) subpoena issuance event. -/
+  subpoenaIdentity : Nat := 0
   personOrMaterialEvidence : Prop
   appearsEssentialToJustDecision : Prop
   courtIssuesSubpoena : Prop
