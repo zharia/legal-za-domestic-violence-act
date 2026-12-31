@@ -701,3 +701,8 @@ U-128: the s 4A(7) direction previously represented the command relationship as 
 ## 31 December 2026 — AR-020 s 4A(5)–(6) optional-evidence correction
 
 U-129: the s 4A(6) issuance predicate previously required additional evidence to have been considered, although s 4A(5) makes the taking of such evidence discretionary. The s 4A(6) threshold now rests on the sworn application and both statutory reasonable-grounds findings; the s 4A(5) model still requires any additional evidence actually considered to be included in the record. A no-additional-evidence issuance theorem records the boundary. Exact-head CI remains pending.
+
+
+## 31 December 2026 — AR-029–030 active s 5A process/identity migration
+
+U-130 corrects the active DVA-only s 5A model. The earlier warning predicate was vacuously true when no warning had been given; subpoena/warning processes lacked same-court, same-person, same-proceeding and same-event continuity; and non-production was not bound to the specified subpoena material. The active module now has conjunctive actual-warning conditions, DVA court qualification, identity-complete process branches and a material-specific production-failure condition. The warning branch cannot establish non-production. Earlier U-100–U-102 implementation notes refer to legacy `DomesticViolence` modules and do not close the active core. Exact-head full CI remains pending.
