@@ -389,10 +389,13 @@ structure DVASection5BRemovalOrderChallengeDecisionFacts where
   decisionCourtIdentity : Nat
   courtConsideredAsSoonAsReasonablyPossible : Prop
   additionalEvidenceRequested : Prop
-  /-- Identity of the additional-evidence record when the court requests it. -/
-  additionalEvidenceIdentity : Nat
+  /-- Identity of the court's additional-evidence request event. -/
+  additionalEvidenceRequestIdentity : Nat
   additionalEvidenceRequestInPrescribedManner : Prop
-  additionalEvidenceByAffidavitInPrescribedForm : Prop
+  /-- The court's request is made by affidavit in the prescribed form. -/
+  additionalEvidenceRequestByAffidavitInPrescribedForm : Prop
+  /-- The additional evidence supplied by the provider is by affidavit. -/
+  additionalEvidenceProvidedByAffidavit : Prop
   additionalEvidenceIncludedInRecord : Prop
   courtIssuedVariationOrSetAsideOrder : Prop
   goodCauseShown : Prop
@@ -408,7 +411,8 @@ def DVASection5BRemovalOrderChallengeDecisionCompliant
   f.courtConsideredAsSoonAsReasonablyPossible ∧
   (f.additionalEvidenceRequested →
     f.additionalEvidenceRequestInPrescribedManner ∧
-      f.additionalEvidenceByAffidavitInPrescribedForm ∧
+      f.additionalEvidenceRequestByAffidavitInPrescribedForm ∧
+      f.additionalEvidenceProvidedByAffidavit ∧
       f.additionalEvidenceIncludedInRecord) ∧
   (f.courtIssuedVariationOrSetAsideOrder →
     f.goodCauseShown ∧
@@ -422,12 +426,13 @@ theorem dva_s5b6_challenge_requires_prompt_consideration_by_qualified_court
       f.courtConsideredAsSoonAsReasonablyPossible :=
   ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
 
-theorem dva_s5b6_challenge_additional_evidence_is_affidavit_and_recorded
+theorem dva_s5b6_challenge_additional_evidence_request_and_provider_affidavit_are_recorded
     (f : DVASection5BRemovalOrderChallengeDecisionFacts)
     (h : DVASection5BRemovalOrderChallengeDecisionCompliant f)
     (hRequested : f.additionalEvidenceRequested) :
     f.additionalEvidenceRequestInPrescribedManner ∧
-      f.additionalEvidenceByAffidavitInPrescribedForm ∧
+      f.additionalEvidenceRequestByAffidavitInPrescribedForm ∧
+      f.additionalEvidenceProvidedByAffidavit ∧
       f.additionalEvidenceIncludedInRecord := by
   rcases h with ⟨_, _, _, _, hEvidence, _⟩
   exact hEvidence hRequested
