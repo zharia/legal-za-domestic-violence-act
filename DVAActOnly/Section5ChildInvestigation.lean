@@ -90,6 +90,7 @@ structure DVASection5DesignatedSocialWorkerInvestigationFacts where
   applicationMadeUnderDVASection4_1b : Prop
   circumstancesPermit : Prop
   applicationCourtIdentity : Nat
+  applicationCourtFacts : DVASection1CourtFacts
   investigationCourtIdentity : Nat
   childIdentity : Nat
   childIdentityInProceedings : Nat
@@ -147,6 +148,9 @@ private def section5FamilyAdvocateFixture :
   { applicationMadeUnderDVASection4_1b := True
     circumstancesPermit := True
     applicationCourtIdentity := 1
+    applicationCourtFacts := {
+      courtIdentity := 1
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
     investigationCourtIdentity := 1
     childIdentity := 20
     childIdentityInProceedings := 20
@@ -162,6 +166,9 @@ private def section5DesignatedSocialWorkerFixture :
   { applicationMadeUnderDVASection4_1b := True
     circumstancesPermit := True
     applicationCourtIdentity := 2
+    applicationCourtFacts := {
+      courtIdentity := 2
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
     investigationCourtIdentity := 2
     childIdentity := 21
     childIdentityInProceedings := 21
@@ -217,5 +224,22 @@ example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
       childIdentityInProceedings := 99 } := by
   simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
     section5DesignatedSocialWorkerFixture,DVASection1Child]
+
+
+example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
+    { section5FamilyAdvocateFixture with
+      applicationCourtFacts := {
+        courtIdentity := 1
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := False } } := by
+  simp [DVASection5FamilyAdvocateInvestigationQualifies,
+    section5FamilyAdvocateFixture,DVASection1Child,DVASection1CourtQualifies]
+
+example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
+    { section5DesignatedSocialWorkerFixture with
+      applicationCourtFacts := {
+        courtIdentity := 2
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := False } } := by
+  simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
+    section5DesignatedSocialWorkerFixture,DVASection1Child,DVASection1CourtQualifies]
 
 end DomesticViolenceAct
