@@ -1501,7 +1501,7 @@ specified part of the shared residence;
 be specified in the protection order; or  
 
 (h)   committing any other act as specified in the protection order.  
-> [S 7(1) substituted by s 13(a) of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 7(1) substituted by s 13(a) of Act 14 of 2021; commencement interval unresolved under the permitted source boundary.]
 
 (2)    The court may impose any additional conditions which it deems reasonably necessary to protect  
 and provide for the safety, health or wellbeing of the complainant, including—  
@@ -1557,7 +1557,7 @@ certified by the clerk of the court or, in the case where the proceedings were r
 electronic means, by the person who transcribed the proceedings, as a true copy of such  
 record may, subject to subsection (5) and any direction of the court referred to in paragraph  
 (a), be produced at the said enquiry as evidence.  
-> [S 7(4A) inserted by s 13(b) of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 7(4A) inserted by s 13(b) of Act 14 of 2021; commencement interval unresolved under the permitted source boundary.]
 (5)  
 (a)   The physical, home, study and work address and contact details of the complainant or  
 related person to whom the protection order relates must be omitted from the protection  
@@ -1572,7 +1572,7 @@ person.
 (c)   Where the complainant or related person is a child, the physical, home and work addresses  
 of the complainant or related person shall not be disclosed until a children’s court inquiry  
 into the matter has been held.  
-> [S 7(5) substituted by s 13(c) of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 7(5) substituted by s 13(c) of Act 14 of 2021; commencement interval unresolved under the permitted source boundary.]
 
 (6)   If the court is satisfied that it is in the best interests of any child it may—  
 
@@ -1595,7 +1595,7 @@ should, in the interests of justice, be dealt with further in terms of any other
 including the Maintenance Act, 1998, the court must order that such a provision must be  
 in force for such limited period as the court determines, in order to afford the party  
 concerned the opportunity to seek appropriate relief in terms of such law.  
-> [S 7(7) substituted by s 13(d) of Act 14 of 2021 with effect from 14 April 2023.]
+> [S 7(7) substituted by s 13(d) of Act 14 of 2021; commencement interval unresolved under the permitted source boundary.]
 
 ## 8. Warrant of arrest upon issuing of protection order
 
