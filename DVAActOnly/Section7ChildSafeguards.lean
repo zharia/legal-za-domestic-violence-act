@@ -154,9 +154,16 @@ theorem dva_s7_6_contact_power_requires_contact_conditions_to_be_court_specified
     f.contactConditionsSpecifiedByCourt := by
   cases hDecision : f.decision with
   | refuseRespondentContact =>
-      simp [DVASection7ChildContactPowerQualifies,hDecision] at h
+      have hNone : f.contactConditionsReference = none := by
+        simpa [hDecision] using h.2.2.2.2.2.2
+      rw [hNone] at hConditions
+      simp at hConditions
   | orderRespondentContact =>
-      exact (h.2.2.2.2.2.2) hConditions
+      have hSpecified :
+          f.contactConditionsReference.isSome →
+            f.contactConditionsSpecifiedByCourt := by
+        simpa [hDecision] using h.2.2.2.2.2.2
+      exact hSpecified hConditions
 
 theorem dva_s7_6_contact_power_requires_court_best_interests_finding
     (f : DVASection7ChildContactPowerFacts)
