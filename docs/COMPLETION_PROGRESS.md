@@ -195,3 +195,8 @@ The s 4A(7) monitoring direction now binds the member's commanding-officer ident
 ## 31 December 2026 — U-129 s 4A(5)–(6) optional additional evidence
 
 The s 4A(6) issuance predicate no longer requires additional evidence to have been considered. The sworn application and both statutory reasonable-grounds findings remain mandatory; s 4A(5) evidence remains discretionary, with any evidence actually considered required to form part of the record. Added a no-additional-evidence issuance theorem. U-129 is implemented; exact-head full CI remains pending.
+
+
+## 31 December 2026 — U-130 active DVA-only s 5A identity correction
+
+The active s 5A warning route no longer treats absence of a warning as permission; it requires an actual court warning. Subpoena and warning routes now require a qualified DVA court and bind the same person, proceeding and process event to the s 5A(3) failure. The material-production limb is bound to the specified subpoena material and cannot be established on a warning-only route. Earlier U-100–U-102 records are legacy-only and do not close the active DVA-only core. Added positive/negative/boundary regressions; exact-head full CI remains pending.
