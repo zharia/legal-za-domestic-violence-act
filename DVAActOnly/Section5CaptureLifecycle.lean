@@ -23,8 +23,8 @@ structure DVASection5InterimOrderCaptureNotificationFacts where
 
 def DVASection5InterimOrderCaptureNotificationLinked
     (f : DVASection5InterimOrderCaptureNotificationFacts) : Prop :=
-  DVASection5InterimProtectionOrderDutyApplies f.orderFacts ∧
-  DVASection5InterimProtectionOrderCompliant f.orderFacts ∧
+  DVASection5InterimOrderIssuanceCompliant f.orderFacts ∧
+  f.orderFacts.interimOrderIdentity = f.orderIdentity ∧
   DVASection5ClerkInterimOrderNotificationSatisfied f.notificationFacts ∧
   f.notificationFacts.interimOrderIssued =
     f.orderFacts.interimProtectionOrderIssued ∧
@@ -45,8 +45,9 @@ theorem dva_s5_3_c_interim_order_notification_and_capture_bind_same_order
     f.orderCapture.consumerKind = .section5InterimProtectionOrder ∧
     f.orderCapture.documentIdentity = f.orderIdentity :=
   by
-    rcases h with ⟨hDuty,hOrder,hNotification,hTrigger,_,_,hKind,hIdentity,_⟩
-    exact ⟨(hOrder hDuty).1,hTrigger,hKind,hIdentity⟩
+    rcases h with ⟨hIssuance,hOrderIdentity,hNotification,hTrigger,_,_,hKind,hIdentity,_⟩
+    exact ⟨(dva_s5_2_issuance_compliance_requires_form_and_positive_order_identity
+      f.orderFacts hIssuance).1,hTrigger,hKind,hIdentity⟩
 
 theorem dva_s5_3_c_notification_uses_same_complainant_and_clerk_as_capture
     (f : DVASection5InterimOrderCaptureNotificationFacts)
