@@ -1,3 +1,4 @@
+import DVAActOnly.Court
 import DVAActOnly.Definitions
 
 namespace DomesticViolenceAct
@@ -36,6 +37,7 @@ structure DVASection5FamilyAdvocateInvestigationFacts where
   applicationMadeUnderDVASection4_1b : Prop
   circumstancesPermit : Prop
   applicationCourtIdentity : Nat
+  applicationCourtFacts : DVASection1CourtFacts
   investigationCourtIdentity : Nat
   childIdentity : Nat
   childIdentityInProceedings : Nat
@@ -56,7 +58,9 @@ def DVASection5FamilyAdvocateInvestigationQualifies
   f.childAffectedByProceedings ∧
   f.familyAdvocateQualificationUnderReferencedAct ∧
   f.familyAdvocateAreaContainsApplicationCourt ∧
-  f.courtCausedInvestigation
+  f.courtCausedInvestigation ∧
+  DVASection1CourtQualifies f.applicationCourtFacts ∧
+  f.applicationCourtIdentity = f.applicationCourtFacts.courtIdentity
 
 theorem dva_s5_1a_a_family_advocate_route_requires_DVA_child
     (f : DVASection5FamilyAdvocateInvestigationFacts)
@@ -97,7 +101,9 @@ def DVASection5DesignatedSocialWorkerInvestigationQualifies
   f.childInvolvedOrAffectedByProceedings ∧
   f.courtAppearsChildInNeedOfCareAndProtection ∧
   f.designatedSocialWorkerQualificationUnderReferencedActSection47 ∧
-  f.courtCausedInvestigation
+  f.courtCausedInvestigation ∧
+  DVASection1CourtQualifies f.applicationCourtFacts ∧
+  f.applicationCourtIdentity = f.applicationCourtFacts.courtIdentity
 
 theorem dva_s5_1a_b_designated_social_worker_route_requires_DVA_child
     (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
