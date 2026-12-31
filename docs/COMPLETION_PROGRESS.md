@@ -7,8 +7,8 @@
 
 ## Verified implementation checkpoint
 
-- **Latest accepted code head:** `3652271da16da47b36098918b730f1eff241340e`.
-- **Exact-head full CI:** [53025572777](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53025572777) passed.
+- **Latest accepted code head:** `74a753c9516ed52c60f145fd9c8753e0cc7cd681`.
+- **Exact-head full CI:** [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed.
 - **Gates passed:** DVA-only import/scope boundary, whitespace validation, proof-hole/admitted-proof scan, Lake resolution, full Lean build and executable model inventory.
 - **Previous CI defects:** the s 5B prescribed-consumer negative proofs failed because the updated fixture records were not unfolded in the contradiction proofs. The proofs were corrected; the exact-head run above passed. A subsequent inventory-hardening increment added explicit no-duplicates and constructor-completeness proofs and also passed.
 
