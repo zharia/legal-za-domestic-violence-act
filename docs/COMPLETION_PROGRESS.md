@@ -241,3 +241,10 @@ Batch 4 is not accepted as a whole: U-139 and the complete s 5B/s 5C nested-unit
 ## 31 December 2026 — U-140 s 5C(2) conditional other-application validation
 
 The s 5C(2) pending-application predicate previously required a qualifying second complainant record even when no other s 5(1) application was pending. It now validates the current application unconditionally and validates the second complainant/respondent record and same-party comparison only when another application is pending. When the other application is pending and the parties match (including role reversal), joint handling, adjournment for a s 6 hearing and notification/service directions remain mandatory. Added a theorem proving that a no-pending case does not depend on the second-application record and a projection theorem for the pending branch. Exact-head full CI is running; AR-040 nested-unit source/semantic and reverse-traceability review remains open.
+
+
+## 31 December 2026 — U-139 partial cost-event identity implementation
+
+The s 5B(10)(a) cost-liability predicate now consumes a qualifying s 5B(1) direction gateway, binds the same complainant, directed provider, direction and communication identities, and requires that costs were actually incurred. Positive and negative regressions cover wrong complainant/provider/direction/communication and no-cost cases. The active core exposes the identity continuity. The source interpretation was corrected: s 5B(10)(a) has no express court-otherwise exception; the discretionary payment order is in s 5B(10)(c).
+
+U-139 remains open pending exact-head full CI and a category-specific review of s 5B(7) notification and s 5B(6)(a) removal costs, which may involve a provider distinct from the s 5B(1) directed provider. Do not close AR-037 until that provider/event continuity is resolved.
