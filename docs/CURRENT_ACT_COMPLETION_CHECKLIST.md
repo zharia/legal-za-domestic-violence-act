@@ -413,3 +413,15 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] U-141: explicit ten-subject s 6A(3) directive inventory, complete/no-duplicate coverage predicate and positive/negative regressions.
 - [x] Exact-head full CI passed at `544cd69e126b3f653aa3c720dcae4b5a746c1982` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055025068)).
 - [ ] Complete Batch 5 source/semantic/reverse-traceability acceptance for all 82 units; preserve s 6A commencement hold.
+
+
+## Batch 5 — accepted; Batch 6 active
+
+- [x] AR-041–AR-050: 82/82 nested source units mapped to active model modules and theorem/regression evidence.
+- [x] Source/version boundaries and commencement holds recorded; reverse module-to-source map complete.
+- [x] U-141: typed, complete and duplicate-free ten-subject s 6A(3) directive coverage; separate (h) retention and (i) capture regressions.
+- [x] Exact-head full CI passed at `ffe3859e213b823b08725728320383af0891ca01` ([workflow [53055456150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)]).
+- [ ] AR-051–AR-060 Batch 6: 49 nested source-register rows; s 7(3)–(7), s 8(1)–(6), s 9(1)–(3).
+- [ ] AR-061–AR-093 and all remaining nested-unit semantic/reverse-traceability acceptance.
+- [ ] 52-term section 1 definition-consumer audit and semantic-vacuity/cross-section integrity checks.
+- [ ] Resolve commencement/interpretation holds only with permitted authoritative evidence; obtain independent South African legal review.

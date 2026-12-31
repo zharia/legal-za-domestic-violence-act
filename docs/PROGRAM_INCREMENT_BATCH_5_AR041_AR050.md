@@ -75,3 +75,10 @@ Code commits: `e1b19eb106d51a59c019f995d532c3583c29d646`, `a2f1277ca4ad56bbb8645
 ## s 6A(3) directive-coverage correction — verified
 
 The typed ten-subject implementation is complete. The DVA-only model now requires all ten s 6A(3)(a)–(j) subjects, with no duplicates, and separately retains the actual issuance, administrator consultation and Information Regulator consultation facts. Paragraph (h) secure retention/subsequent production and paragraph (i) document capture are separate constructors. Positive/negative regressions cover complete, missing-capture, missing-retention and duplicate lists. Exact-head full CI passed at `544cd69e126b3f653aa3c720dcae4b5a746c1982` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055025068)). The s 6A commencement hold remains; no actual administrator appointment or production repository is asserted.
+
+
+## Batch 5 acceptance — 1 January 2027
+
+All 82 nested units have source-to-model and reverse module-to-source mappings. The s 6A(3) ten-subject directive gap (U-141) is closed with typed subjects, complete/no-duplicate coverage and positive/negative regressions. The full exact-head CI passed at `ffe3859e213b823b08725728320383af0891ca01` ([workflow [53055456150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)]). Batch 5 AR-041–AR-050 is accepted. The s 6A commencement hold remains and no operational administrator/repository status is asserted.
+
+**Next active increment:** Batch 6 AR-051–AR-060, covering s 7(3)–(7), s 8(1)–(6) and s 9(1)–(3), 49 nested-source register rows including the s 8 component heading. See `docs/PROGRAM_INCREMENT_BATCH_6_AR051_AR060.md`.

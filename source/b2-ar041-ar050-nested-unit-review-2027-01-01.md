@@ -170,3 +170,17 @@ Code commits: `e1b19eb106d51a59c019f995d532c3583c29d646`, `a2f1277ca4ad56bbb8645
 The source review's ten directive subjects are now structurally represented in the DVA-only model. The required list includes all ten paragraphs (a)–(j); the coverage predicate requires every subject and a duplicate-free list; the compliance predicate also requires actual issuance and consultation with both the appointed administrator and Information Regulator. Capture (i) is distinct from secure retention/subsequent production (h). Positive/negative regressions cover full coverage, missing capture, missing retention and duplicate subjects.
 
 Exact-head full CI passed at `544cd69e126b3f653aa3c720dcae4b5a746c1982` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055025068)). U-141 is closed for implementation and executable verification. The s 6A commencement hold remains and no operational administrator/repository status is inferred.
+
+
+## Batch 5 acceptance — 1 January 2027
+
+**Disposition: ACCEPTED for AR-041–AR-050 source-unit semantic coverage, active-core composition and reverse traceability.**
+
+- [x] 82/82 nested units mapped to active DVA-only modules and named theorem/regression evidence.
+- [x] Source/version hierarchy reconciled to the current-Act and exact Gazette collation records listed above; the Act 14/2021 s 28(1) commencement holds remain explicit.
+- [x] All Batch 5 modules checked as reachable through `DomesticViolenceActCore.lean`; the reverse map above links each active module back to its source-unit group.
+- [x] The semantic boundaries in this review are retained: separate s 6 return-date/evidential tracks; s 6(2A)/(2B) absence routes; duplicated s 6(3)(b) numbering; four s 6(6) capture objects; commencement-conditional s 6A; and the resolved both-terms construction for s 7(2)(a).
+- [x] U-141 closed: all ten s 6A(3)(a)–(j) directive subjects are typed, required, duplicate-free and regression-tested; paragraph (h) retention is distinct from paragraph (i) capture.
+- [x] Exact-head full CI passed at code head `ffe3859e213b823b08725728320383af0891ca01`: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory all passed. Workflow [53055456150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150).
+
+Acceptance does not assert commencement, operational appointment or repository deployment under s 6A, nor independent legal review or whole-Act completion.

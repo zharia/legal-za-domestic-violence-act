@@ -2519,3 +2519,10 @@ The 69-unit nested-source review is complete: 64 s 5B source-register rows (incl
 **Correction:** `DVASection6ADirectiveSubject` now enumerates all ten s 6A(3)(a)–(j) subjects, including the full “persons or categories or class of persons” access subject. `DVASection6ARequiredDirectiveSubjects` fixes the statutory inventory. `DVASection6ADirectiveCoverageComplete` requires every subject and a duplicate-free list. `DVASection6ADirectivesCompliant` composes that coverage with actual issuance and both consultation requirements. Added a theorem exposing all ten required subjects and positive/negative regressions for complete coverage, missing capture, missing retention and duplicate subjects.
 
 **Verification:** exact-head full CI passed at `544cd69e126b3f653aa3c720dcae4b5a746c1982`: [workflow https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055025068]. The complete Lean build and executable model inventory passed. **Disposition: CLOSED** for implementation and executable verification. s 6A commencement remains unresolved under Act 14/2021 s 28(1); this closure does not assert appointment, issued operational directives or a deployed repository.
+
+
+## Batch 5 — AR-041–AR-050 ACCEPTED (1 January 2027)
+
+The 82-unit nested source review is complete with active-core module and theorem/regression evidence, source/version reconciliation and reverse traceability: `source/b2-ar041-ar050-nested-unit-review-2027-01-01.md`. U-141 is closed after typed ten-subject s 6A(3) directive coverage and exact-head full CI at `ffe3859e213b823b08725728320383af0891ca01` ([workflow [53055456150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)]). s 6A commencement remains an explicit hold; no administrator appointment, issued directive or operational repository is inferred.
+
+**Next active batch:** AR-051–AR-060, s 7(3)–(7), s 8(1)–(6), s 9(1)–(3); 49 nested source-register rows. PI: `docs/PROGRAM_INCREMENT_BATCH_6_AR051_AR060.md`.

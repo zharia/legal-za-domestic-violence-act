@@ -316,3 +316,10 @@ The nested-unit audit identified a substantive model gap: s 6A(3) directive issu
 ## U-141 — s 6A(3) directive coverage verified
 
 The former opaque directive-issuance proposition is now accompanied by an explicit ten-subject statutory inventory and complete/no-duplicate coverage requirement. The model separately represents secure retention/subsequent production (h) and document capture (i), and keeps actual issuance plus both consultation requirements. Complete, missing-capture, missing-retention and duplicate regressions pass. Exact-head full CI succeeded at `544cd69e126b3f653aa3c720dcae4b5a746c1982` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055025068)). U-141 is closed for implementation and executable verification; s 6A commencement remains unresolved.
+
+
+## 1 January 2027 — Batch 5 accepted; Batch 6 started
+
+Accepted AR-041–AR-050 across 82 nested source units. The per-unit matrix, source/version review, semantic findings and reverse module-to-source map are in `source/b2-ar041-ar050-nested-unit-review-2027-01-01.md`. U-141's ten-subject s 6A(3) directive coverage correction passed exact-head full CI at `ffe3859e213b823b08725728320383af0891ca01` ([workflow [53055456150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)]).
+
+Batch 6 AR-051–AR-060 is active: s 7(3)–(7), s 8(1)–(6), s 9(1)–(3), 49 nested-source register rows. The remaining programme includes AR-061–AR-093, 720-row semantic/reverse-traceability acceptance, 52-term section 1 consumer audit, semantic-vacuity/cross-section integrity, commencement/interpretation holds and independent South African legal review.

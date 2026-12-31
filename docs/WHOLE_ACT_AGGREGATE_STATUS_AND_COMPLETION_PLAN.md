@@ -806,3 +806,12 @@ The nested-unit audit found that the DVA-only s 6A model represented directive i
 ## 1 January 2027 — s 6A directive-coverage correction verified
 
 U-141 is closed for implementation and executable verification. The DVA-only s 6A model now enumerates all ten s 6A(3)(a)–(j) directive subjects, requires complete duplicate-free coverage, and keeps capture (i) separate from secure retention/subsequent production (h). Added positive/negative regressions. Exact-head full CI passed at `544cd69e126b3f653aa3c720dcae4b5a746c1982` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055025068)). s 6A commencement remains unresolved; Batch 5 is still in progress for the remaining AR-041–AR-050 review.
+
+
+## 1 January 2027 — Batch 5 accepted; Batch 6 released
+
+Batch 5 AR-041–AR-050 is accepted. Its 82 nested source units have unit-level active-module and theorem/regression mappings, source/version boundaries and reverse module-to-source traceability in `source/b2-ar041-ar050-nested-unit-review-2027-01-01.md`. U-141 closes the s 6A(3) opaque-directive gap through typed ten-subject coverage and positive/negative regressions. Exact-head full CI passed at `ffe3859e213b823b08725728320383af0891ca01` ([workflow [53055456150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)]).
+
+**Batch 6 AR-051–AR-060 is now active:** s 7(3)–(7), s 8(1)–(6), and s 9(1)–(3). Its source-register slice is 49 rows, including the s 8 component heading. The PI is `docs/PROGRAM_INCREMENT_BATCH_6_AR051_AR060.md`. Acceptance requires source/version review, per-unit proof/test evidence, positive/negative/boundary regressions, active-core and reverse traceability, and exact-head full CI.
+
+Whole-Act gates remain: AR-061–AR-093; complete semantic/reverse-traceability acceptance of all 720 source rows; 52-term section 1 definition-consumer audit; semantic-vacuity/cross-section integrity; commencement/interpretation holds; independent South African legal review. The 720/720 path mapping is not semantic acceptance.
