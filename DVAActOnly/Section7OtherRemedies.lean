@@ -52,9 +52,8 @@ theorem dva_s7_7_a_prohibits_refusal_merely_because_other_remedies_exist
 /-- Section 7(7)(b): when both statutory opinion elements are formed, the
 court must keep the same protection-order provision in force for the
 limited period it determines, so the same party can seek appropriate
-relief under the other relevant law. -/
-/-- The DVA itself names the Maintenance Act, 1998, as an example of
-another relevant law. Other relevant-law references remain opaque; no
+relief under the other relevant law. The DVA names the Maintenance Act,
+1998, as an example; other relevant-law references remain opaque. No
 external statute's content or procedure is imported. -/
 inductive DVASection7_7OtherRelevantLaw
   | maintenanceAct1998
@@ -110,7 +109,7 @@ theorem dva_s7_7_b_opinion_triggers_mandatory_limited_period_order
       f.provisionRemainsInForceForCourtDeterminedLimitedPeriod ∧
       f.orderedPeriodIdentity = f.limitedPeriodIdentity ∧
       f.opportunityPartyIdentity = f.partyConcernedIdentity ∧
-      f.opportunityOtherRelevantLawIdentity = f.otherRelevantLawIdentity ∧
+      f.opportunityOtherRelevantLaw = f.otherRelevantLaw ∧
       f.opportunityToSeekAppropriateReliefAfforded :=
   by
     rcases h hOpinion with
@@ -219,7 +218,7 @@ example : ¬ DVASection7_7RefusalCompliant
   simp [DVASection7_7RefusalCompliant,s7_7NoRefusal]
 
 example : ¬ DVASection7_7LimitedPeriodDutySatisfied
-    { s7_7LimitedPeriod with opportunityOtherRelevantLawIdentity := 99 } := by
+    { s7_7LimitedPeriod with opportunityOtherRelevantLaw := .other 99 } := by
   simp [DVASection7_7LimitedPeriodDutySatisfied,
     s7_7LimitedPeriod,DVASection1CourtQualifies,
     DVASection1CourtQualifiesForVersion,s7_7CourtFacts]
