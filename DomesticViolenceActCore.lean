@@ -1905,6 +1905,29 @@ theorem act_only_core_s7_4a_e_record_production_requires_same_hearing_record_and
     f h hProduced
 
 
+theorem act_only_core_s21_repeals_exact_five_predecessor_sections :
+    DVASection21RepealedPFVASections = [1, 2, 3, 6, 7] :=
+  dva_s21_repeal_list_is_exact
+
+theorem act_only_core_s21_savings_requires_exact_legacy_matter_class
+    (f : DVASection21SavingsFacts)
+    (h : DVASection21SavingsApplies f) :
+    f.sourceActIsPreventionOfFamilyViolenceAct ∧
+      f.matterMadeInstitutedOrGrantedUnderThatAct ∧
+      f.sourceMatterKind ≠ .other :=
+  dva_s21_savings_requires_repealed_act_and_qualifying_matter f h
+
+theorem act_only_core_s21_savings_preserves_matter_identity
+    (f : DVASection21SavingsFacts) :
+    DVASection21DeemedMatterIdentity f = f.sourceMatterIdentity :=
+  dva_s21_savings_preserves_matter_identity f
+
+theorem act_only_core_s21_savings_preserves_qualifying_matter_kind
+    (f : DVASection21SavingsFacts)
+    (h : DVASection21SavingsApplies f) :
+    DVASection21DeemedMatterKind f.sourceMatterKind ≠ none :=
+  dva_s21_savings_always_maps_to_one_of_three_deemed_classes f h
+
 theorem act_only_core_s7_1_a_requires_DVA_domestic_violence_evidence
     (f : DVASection7_1AProhibitionFacts)
     (h : DVASection7_1AProhibitionPermitted f)
