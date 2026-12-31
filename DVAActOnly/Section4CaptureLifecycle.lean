@@ -300,8 +300,6 @@ private def s4CaptureLodgementLink :
       notAnOrdinaryCourtDay := False
       submissionConsistentWithAnyCourtDirection := True }
     jurisdictionFacts := {
-      textVersion := .substitutedByAct14Of2021
-      courtTextVersion := .act14Of2021Section2
       courtFacts := {
         courtIdentity := 70
         anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
@@ -380,8 +378,6 @@ private def s4CaptureRepresentativeLodgementLink :
       notAnOrdinaryCourtDay := False
       submissionConsistentWithAnyCourtDirection := True }
     jurisdictionFacts := {
-      textVersion := .substitutedByAct14Of2021
-      courtTextVersion := .act14Of2021Section2
       courtFacts := {
         courtIdentity := 70
         anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
@@ -450,7 +446,7 @@ example : DVASection4RepresentativeCaptureLifecycleCompliant
     DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -486,7 +482,7 @@ example : DVASection4RepresentativeClerkSubmissionApplicationLinked
     DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -523,7 +519,7 @@ example : ¬ DVASection4RepresentativeClerkSubmissionApplicationLinked
     DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -578,7 +574,7 @@ example : DVASection4DirectClerkSubmissionCaptureLinked
     DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -618,7 +614,7 @@ example : ¬ DVASection4DirectClerkSubmissionCaptureLinked
     DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -649,7 +645,7 @@ example : DVASection4CaptureLifecycleCompliant
     DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -680,7 +676,7 @@ example : ¬ DVASection4CaptureLifecycleCompliant
     DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -710,7 +706,7 @@ example : ¬ DVASection4CaptureLifecycleCompliant
     DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
@@ -749,7 +745,7 @@ example : ¬ DVASection4RepresentativeClerkSubmissionApplicationLinked
     DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies,
     DVASection12CourtHasJurisdiction,DVASection12BasisAllowed,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1DomesticRelationshipEstablished,
