@@ -2303,3 +2303,16 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 **Correction:** added `evidenceHearingIdentity`, `evidenceProtectionOrderIdentity` and `evidenceSubjectRespondentIdentity`; the appearance-order predicate requires equality with the corresponding hearing/order/respondent identities. The core projection exposes all three equalities. Negative regressions separately reject a different respondent, hearing or protection order. Source: `source/dva-section7-4a-a-evidence-identity-2026-12-31.md`.
 
 **Verification:** exact-head full CI [52955273333](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52955273333) passed at code head `c9d06582f0ae6d0449ecff15b3cd24b5e3364c71`, including full Lean build and executable model inventory.
+
+
+## U-118 — Section 7(1)(f)/(h) target identity fields were unused — IN VERIFICATION
+
+**Current-Act scope:** Act 116 of 1998, s 7(1)(f) and (h).
+
+**Defect:** the active paragraph (f) and (h) facts carried `placeIdentity` and `otherActIdentity`, but the permission predicates did not consume those identities. The statutory qualification propositions could therefore be accepted without proving that the target was the same place/act identified in the protection order.
+
+**Correction:** paragraph (f) now requires `placeIdentity = orderPlaceIdentity`; paragraph (h) requires `otherActIdentity = orderSpecifiedActIdentity`. Core projections expose both equalities and negative regressions reject each mismatch. See `source/dva-section7-1-f-h-order-target-identity-2026-12-31.md`.
+
+**Verification:** code head `2448182d75ef2110d23f70f90389ee359e92c55f`; exact-head full CI pending. Keep open until full Lean build and executable model inventory pass.
+
+**Closure boundary:** this resolves only the identified unused-identity defect; AR-050 still requires full nested-unit semantic/source/reverse-traceability review.
