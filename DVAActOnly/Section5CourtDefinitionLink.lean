@@ -74,7 +74,7 @@ theorem dva_s5_2_linked_compliance_issues_interim_order
     (f : DVASection5InterimOrderCourtLinkFacts)
     (h : DVASection5InterimOrderCourtLinked f) :
     f.orderFacts.interimProtectionOrderIssued :=
-  (h.2.2.2.2.2) h.2.2.2.2.1
+  (h.2.2.2.2) h.2.2.2.1
 
 /-- Section 5(1A)(a): Family Advocate investigation, with the application
 and investigation tied to the same current DVA-defined court. -/
