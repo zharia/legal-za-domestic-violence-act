@@ -46,4 +46,4 @@ Paragraph (iii) requires explanation of the notice, including DVA remedies and t
 
 ## Remaining Act-wide work
 
-This batch adds eight operationally joined sites outside s 5B. Together with the s 5B, s 4, s 4A and s 5A sub-audits, 42/42 currently inventoried sites are operationally joined. The remaining source-first batches must classify and link the uses in s 5, s 6, ss 8–10, s 13 and s 19, while reconciling every remaining section 1 definition consumer. The 65 literal occurrences outside the s 1 definition sentence are not presumed to be 65 independent use-sites.
+This batch adds eight operationally joined sites outside s 5B. Together with the s 5B, s 4, s 4A and s 5A sub-audits, 63/63 currently inventoried sites are operationally joined. The remaining source-first batches must classify and link the uses in s 5, s 6, ss 8–10, s 13 and s 19, while reconciling every remaining section 1 definition consumer. The 65 literal occurrences outside the s 1 definition sentence are not presumed to be 65 independent use-sites.
