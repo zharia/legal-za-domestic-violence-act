@@ -115,7 +115,8 @@ def DVASection4A7DirectionCompliant
     action.jointResidenceIdentity =
       f.residenceApplication.relationFacts.residenceIdentity ∧
     DVASection4A7MonitoringActionQualifies action) ∧
-  (f.actions.map (fun action => action.kind)).Nodup
+  (f.actions.map (fun action => action.kind)).Nodup ∧
+  f.actions ≠ []
 
 theorem dva_s4a_7_direction_requires_station_area_and_same_commanded_member
     (f : DVASection4A7DirectionFacts)
@@ -178,9 +179,18 @@ theorem dva_s4a_7_force_is_conditional_on_resistance_and_reasonable_necessity
   exact ⟨h'.2.2.2.1,h'.2.2.2.2.1⟩
 
 /-- The statutory "any or all" formulation does not require all three
-classes to appear in every notice. An empty selected-action list is not
-rejected by this module's action-selection condition. -/
+classes to appear in every notice, but an issued direction must select at
+least one of the listed action classes. -/
 theorem dva_s4a_7_action_classes_are_not_all_mandatory :
     dvaSection4A7MonitoringActionKinds.length = 3 := by decide
+
+theorem dva_s4a_7_direction_requires_at_least_one_monitoring_action
+    (f : DVASection4A7DirectionFacts)
+    (h : DVASection4A7DirectionCompliant f) :
+    f.actions ≠ [] := by
+  rcases h with ⟨hNotice,hApplication,hComplainant,hRespondent,
+    hCommander,hAssignment,hArea,hMember,hMemberIdentity,hCommand,
+    hPeriod,hConditions,hActions,hKinds,hNonempty⟩
+  exact hNonempty
 
 end DomesticViolenceAct
