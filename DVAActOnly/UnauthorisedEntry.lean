@@ -101,17 +101,23 @@ theorem dva_s1_unauthorised_entry_study_requires_nonsharing
   exact h.2.2.2
 
 private def entryNoRelationshipEvidence (complainant actor : Nat) :
-    DVASection1DomesticRelationshipEvidence :=
-  { complainantIdentity := complainant
-    respondentIdentity := actor
-    route := .marriedUnderLawCustomOrReligion
-    marriedUnderLawCustomOrReligion := False
-    cohabitedInNatureOfMarriage := False
-    parentOrHadParentalResponsibility := False
-    familyRelatedByConsanguinityAffinityOrAdoption := False
-    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-    closeRelationshipAssessment := none
-    sharedOrFormerlySharedResidence := False }
+    DVASection1ThirdPartyActorRelationshipEvidence :=
+  DVASection1ThirdPartyActorNoRelationshipEvidence complainant actor
+
+private def entryFamilyRelationshipEvidence (complainant actor : Nat) :
+    DVASection1ThirdPartyActorRelationshipEvidence :=
+  { (DVASection1ThirdPartyActorNoRelationshipEvidence complainant actor) with
+    family := {
+      complainantIdentity := complainant
+      respondentIdentity := actor
+      route := .familyConsanguinityAffinityOrAdoption
+      marriedUnderLawCustomOrReligion := False
+      cohabitedInNatureOfMarriage := False
+      parentOrHadParentalResponsibility := False
+      familyRelatedByConsanguinityAffinityOrAdoption := True
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+      closeRelationshipAssessment := none
+      sharedOrFormerlySharedResidence := False } }
 
 example : DVASection1UnauthorisedEntryQualifies
     { respondentIdentity := 10
@@ -186,7 +192,12 @@ example : DVASection1UnauthorisedEntryQualifies
       partiesShareSameResidence := False } := by
   simp [DVASection1UnauthorisedEntryQualifies,
     DVASection1RespondentAttributionQualifies, DVASection1ThirdPartyActorQualifies,
-    DVASection1DomesticRelationshipEstablished,entryNoRelationshipEvidence]
+    DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,
+    DVASection1DomesticRelationshipEstablished,entryNoRelationshipEvidence,
+    entryFamilyRelationshipEvidence]
 
 example : ¬ DVASection1UnauthorisedEntryQualifies
     { respondentIdentity := 10
@@ -260,17 +271,7 @@ example : ¬ DVASection1UnauthorisedEntryQualifies
         actorIdentity := 99
         respondentIdentity := 10
         complainantIdentity := 20
-        actorDomesticRelationshipEvidence := {
-          complainantIdentity := 20
-          respondentIdentity := 99
-          route := .familyConsanguinityAffinityOrAdoption
-          marriedUnderLawCustomOrReligion := False
-          cohabitedInNatureOfMarriage := False
-          parentOrHadParentalResponsibility := False
-          familyRelatedByConsanguinityAffinityOrAdoption := True
-          engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-          closeRelationshipAssessment := none
-          sharedOrFormerlySharedResidence := False }
+        actorDomesticRelationshipEvidence := entryFamilyRelationshipEvidence 20 99
         conspiredWithRespondent := False
         procuredByRespondent := False
         usedByRespondent := True
