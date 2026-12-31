@@ -155,4 +155,101 @@ theorem dva_s13_1_c_alternative_service_requires_prescribed_manner_evidence
       f.executionFacts.documentIdentity :=
   ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
 
+
+/-! The following boundary theorems make the use-site, event and matter
+identity contract explicit for each of the five newly inventoried
+section 9/10/13 uses. They prevent a valid prescribed record for a
+different statutory use or document from satisfying these links. -/
+
+theorem dva_s9_4_a_rejects_wrong_notification_use_site
+    (f : DVASection9FinalOrderNotificationPrescribedLinkFacts)
+    (h : DVASection9FinalOrderNotificationPrescribedLinked f)
+    (hWrong : f.prescribedMannerEvidence.useSite ≠
+      .section9FinalOrderNotificationManner) : False :=
+  hWrong h.2.2.1
+
+theorem dva_s9_4_a_rejects_wrong_notification_matter
+    (f : DVASection9FinalOrderNotificationPrescribedLinkFacts)
+    (h : DVASection9FinalOrderNotificationPrescribedLinked f)
+    (hWrong : f.prescribedMannerEvidence.matterIdentity ≠
+      f.notificationFacts.protectionOrderIdentity) : False :=
+  hWrong h.2.2.2.2.1
+
+theorem dva_s10_1_a_rejects_wrong_application_use_site
+    (f : DVASection10ApplicationPrescribedLinkFacts)
+    (h : DVASection10ApplicationPrescribedLinked f)
+    (hWrong : f.prescribedMannerEvidence.useSite ≠
+      .section10VariationApplicationManner) : False :=
+  hWrong h.2.2.1
+
+theorem dva_s10_1_a_rejects_wrong_application_event
+    (f : DVASection10ApplicationPrescribedLinkFacts)
+    (h : DVASection10ApplicationPrescribedLinked f)
+    (hWrong : f.prescribedMannerEvidence.eventIdentity ≠
+      f.applicationFacts.applicationNoticeIdentity) : False :=
+  hWrong h.2.2.2.1
+
+theorem dva_s10_3_rejects_wrong_outcome_notice_use_site
+    (f : DVASection10OutcomeNoticePrescribedLinkFacts)
+    (h : DVASection10OutcomeNoticePrescribedLinked f)
+    (hWrong : f.prescribedNoticeEvidence.useSite ≠
+      .section10VariationOutcomeNotice) : False :=
+  hWrong h.2.2.1
+
+theorem dva_s10_3_rejects_wrong_outcome_notice_event
+    (f : DVASection10OutcomeNoticePrescribedLinkFacts)
+    (h : DVASection10OutcomeNoticePrescribedLinked f)
+    (hWrong : f.prescribedNoticeEvidence.eventIdentity ≠
+      f.noticeEventIdentity) : False :=
+  hWrong h.2.2.2.1
+
+theorem dva_s10_3_rejects_wrong_outcome_notice_matter
+    (f : DVASection10OutcomeNoticePrescribedLinkFacts)
+    (h : DVASection10OutcomeNoticePrescribedLinked f)
+    (hWrong : f.prescribedNoticeEvidence.matterIdentity ≠
+      f.noticeFacts.noticeProtectionOrderIdentity) : False :=
+  hWrong h.2.2.2.2.1
+
+theorem dva_s13_1_a_rejects_wrong_ordinary_service_use_site
+    (f : DVASection13OrdinaryServicePrescribedLinkFacts)
+    (h : DVASection13OrdinaryServicePrescribedLinked f)
+    (hWrong : f.prescribedMannerEvidence.useSite ≠
+      .section13OrdinaryServiceManner) : False :=
+  hWrong h.2.2.1
+
+theorem dva_s13_1_a_rejects_wrong_ordinary_service_event
+    (f : DVASection13OrdinaryServicePrescribedLinkFacts)
+    (h : DVASection13OrdinaryServicePrescribedLinked f)
+    (hWrong : f.prescribedMannerEvidence.eventIdentity ≠
+      f.serviceEventIdentity) : False :=
+  hWrong h.2.2.2.1
+
+theorem dva_s13_1_a_rejects_wrong_ordinary_service_document
+    (f : DVASection13OrdinaryServicePrescribedLinkFacts)
+    (h : DVASection13OrdinaryServicePrescribedLinked f)
+    (hWrong : f.prescribedMannerEvidence.matterIdentity ≠
+      f.serviceFacts.serviceFacts.documentIdentity) : False :=
+  hWrong h.2.2.2.2.1
+
+theorem dva_s13_1_c_rejects_wrong_alternative_service_use_site
+    (f : DVASection13AlternativeServicePrescribedLinkFacts)
+    (h : DVASection13AlternativeServicePrescribedLinked f)
+    (hWrong : f.prescribedMannerEvidence.useSite ≠
+      .section13AlternativeServiceManner) : False :=
+  hWrong h.2.2.1
+
+theorem dva_s13_1_c_rejects_wrong_alternative_service_event
+    (f : DVASection13AlternativeServicePrescribedLinkFacts)
+    (h : DVASection13AlternativeServicePrescribedLinked f)
+    (hWrong : f.prescribedMannerEvidence.eventIdentity ≠
+      f.serviceAttemptEventIdentity) : False :=
+  hWrong h.2.2.2.1
+
+theorem dva_s13_1_c_rejects_wrong_alternative_service_document
+    (f : DVASection13AlternativeServicePrescribedLinkFacts)
+    (h : DVASection13AlternativeServicePrescribedLinked f)
+    (hWrong : f.prescribedMannerEvidence.matterIdentity ≠
+      f.executionFacts.documentIdentity) : False :=
+  hWrong h.2.2.2.2.1
+
 end DomesticViolenceAct
