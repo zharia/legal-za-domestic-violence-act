@@ -3,7 +3,7 @@
 **Date:** 31 December 2026  
 **Status:** ACCEPTED — all four s 8 use-sites are operationally joined.  
 **Candidate code head:** `84638419042d7693bd114178b37f8e67da83cde6`.  
-**CI:** [53028533593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028533593) — full Lean build passed; executable model inventory was running when this note was prepared.
+**Exact-head full CI:** [53028706335](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028706335) passed at `5c0fa0ed3e6eece01dbb3481331be1b52f13ab9b`, including the full Lean build and executable model inventory.
 
 ## Source-derived use-sites and operational joins
 
