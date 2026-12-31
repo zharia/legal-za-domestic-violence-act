@@ -7,7 +7,7 @@
 
 ## 1. Current accepted implementation head
 
-Latest accepted substantive code head: `7368b31bb5156412b99ae7bddc6419f3530d6f4d`. Exact-head full CI [52948996505](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52948996505) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Later documentation synchronisation commits must receive their own exact-head CI before release.
+Latest accepted substantive code head: `c655531afc079fcb2caa280b2e8e8e914d06163f`. Exact-head full CI [52955870508](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52955870508) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The latest accepted section 16 model contains only the current amended appeal/review cross-references; the external Acts remain opaque.
 
 ## 2. Statutory coverage checkpoint
 
@@ -64,7 +64,7 @@ The completion denominator is the current Act's operative units: Preamble, long 
 
 ## 4. Current known unresolved matters
 
-- **U-108:** s 7(2)(a)(i)–(ii), printed “and”. The model remains parameterised rather than silently choosing whether the two listed measures are cumulative or alternatives. No external case law or commentary may resolve it under this mandate.
+- **U-108:** RESOLVED on the current enacted text. When paragraph 7(2)(a) is selected, the single order requires both subparagraph (i) and (ii) components joined by “and”. Independent negative regressions reject omission of either component; paragraph (b) remains a separate route. Exact-head full CI [52953197705](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52953197705) passed. See `source/dva-section7-2-conjunction-current-text-disposition-2026-12-31.md`.
 - **Commencement-sensitive text:** where an amending Act requires a proclamation but the permitted Act text does not state the date, the interval remains unresolved. Do not import the proclamation.
 - **Whole-Act review:** AR-050–AR-068 and other open ActRule units remain subject to nested-unit semantic/source/reverse-traceability acceptance as recorded in the aggregate plan and issue register. A green build is necessary but not sufficient.
 
@@ -138,3 +138,12 @@ Source: `source/dva-section7-3-housing-payment-identity-2026-12-31.md`. AR-050 r
 
 - [x] Evidence is bound to the same section 6 hearing, protection order and respondent as the appearance order. Three separate negative regressions reject each mismatch; the core projection exposes all three equalities.
 - [x] Exact-head full CI [52955273333](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52955273333) passed at code head `c9d06582f0ae6d0449ecff15b3cd24b5e3364c71`, including full Lean build and executable model inventory.
+
+
+## 31 December 2026 — current section 16 appeal/review cross-reference
+
+- [x] The active section 16 module now represents only the current amended statutory references to the Magistrates' Courts Act 1944 and Superior Courts Act 2013. It binds application of those DVA-named cross-references to proceedings under the DVA and the same proceeding identity.
+- [x] The external Acts remain opaque; no external jurisdiction, appeal, review or procedural test is imported. Superseded wording is not an active model target.
+- [x] Exact-head full CI [52955870508](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52955870508) passed at code head `c655531afc079fcb2caa280b2e8e8e914d06163f`, including full Lean build and executable model inventory.
+
+This closes the bounded section 16 model correction, not the whole section 16 source/reverse-traceability gate or whole-Act completion.
