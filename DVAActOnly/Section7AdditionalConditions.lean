@@ -17,12 +17,12 @@ an internal DVA cross-reference input pending the dedicated section 9
 formalisation.
 
 Paragraph (a)'s subparagraphs (i) and (ii) are preserved as sibling terms
-inside one order record. The printed conjunction is not silently rewritten:
-the model exposes the unresolved B2 reading as an explicit parameter
-(both terms required, or either term selected) rather than choosing one.
-Both single-term branches under the permissive reading and the no-term
-boundary are regression-tested. Paragraph (b)'s police-station
-recommendation remains a sibling route.
+inside one order record. U-108 resolved the enacted conjunction: when the
+paragraph (a) order is imposed, both the weapon-seizure and peace-officer
+accompaniment terms are required. The model and negative regressions reject
+omission of either term. The court retains discretion whether to impose the
+paragraph (a) condition at all. Paragraph (b)'s police-station
+recommendation remains a separate sibling route.
 -/
 
 /-- Section 7(2)(a) presents subparagraphs (i) and (ii) as cumulative
