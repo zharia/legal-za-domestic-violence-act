@@ -806,4 +806,116 @@ example : ¬ DVASection5BStateCostRefundDecisionCompliant
     DVASection1CourtQualifies,s5bCostPaymentOrderFixture]
 
 
+
+private def s5bCostRemovalCommunicationFixture :
+    DVASection1ElectronicCommunicationFacts :=
+  { communicationIdentity := 600
+    representationKind := .text
+    representsInformation := True
+    disclosureFacts :=
+      { communicationIdentity := 600
+        serviceFacts :=
+          { serviceIdentity := 601
+            whollyConsistsOfConveyance := True
+            mainlyConsistsOfConveyance := False
+            conveyanceByAnyMeans := True
+            conveysElectronicCommunication := True
+            overElectronicCommunicationNetwork := True
+            isBroadcastingServiceUnderReferencedDefinition := False }
+        route := .sentToPerson 700 .intendedRecipient } }
+
+private def s5bCostRemovalProviderFixture :
+    DVASection1ElectronicCommunicationsServiceProviderFacts :=
+  { providerIdentity := 801
+    providerKind := .person
+    authorisationRoute := .exempted
+    licensedUnderChapter3ToProvideService := False
+    exemptedFromChapter3LicensingToProvideService := True
+    serviceFacts :=
+      { serviceIdentity := 602
+        whollyConsistsOfConveyance := True
+        mainlyConsistsOfConveyance := False
+        conveyanceByAnyMeans := True
+        conveysElectronicCommunication := True
+        overElectronicCommunicationNetwork := True
+        isBroadcastingServiceUnderReferencedDefinition := False } }
+
+private def s5bCostRemovalHostFixture : DVASection5BHostFacts :=
+  { communicationIdentity := 600
+    hostingProviderIdentity := 801
+    hostingServiceIdentity := 602
+    networkFacts := { networkIdentity := 603, route := .computerSystem }
+    canBeViewed := True
+    canBeCopied := False
+    canBeDownloaded := False
+    networkUsedToProvideProviderService := True }
+
+private def s5bCostRemovalTargetFixture :
+    DVASection5BRemovalOrderTargetFacts :=
+  { protectionOrderIssued := True
+    removalOrDisablingOrderIssued := True
+    removalOrderIssuedAtSameTimeAsProtectionOrder := True
+    removalOrderIdentity := 901
+    protectionOrderIdentity := 900
+    protectionOrderComplainantIdentity := 40
+    protectionOrderCourtFacts :=
+      { courtIdentity := 900
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+    removalOrderCourtIdentity := 900
+    removalOrderProtectionOrderIdentity := 900
+    orderRequiresImmediateRemovalOrDisablement := True
+    orderedProviderIdentity := 801
+    orderedCommunicationIdentity := 600
+    communicationFacts := s5bCostRemovalCommunicationFixture
+    providerFacts := s5bCostRemovalProviderFixture
+    providerUse := .usedToHost s5bCostRemovalHostFixture }
+
+private def s5bCostRemovalOnlyFixture : DVASection5BCostLiabilityFacts :=
+  { s5bCostLiabilityFixture with
+    directionIdentity := 0
+    costDirectionIdentity := 0
+    informationProvisionCostsActuallyIncurred := False
+    notificationCostsActuallyIncurred := False
+    removalOrderFacts := some s5bCostRemovalTargetFixture
+    removalCostOrderIdentity := 901
+    removalCostProviderIdentity := 801
+    removalCostCommunicationIdentity := 600
+    removalCostsActuallyIncurred := True
+    costCategories := [.removalOrDisablingAccessUnderSection5B6a] }
+
+example : DVASection5BCostLiabilityQualifies s5bCostRemovalOnlyFixture := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostRemovalOnlyFixture,
+    s5bCostRemovalTargetFixture,s5bCostRemovalCommunicationFixture,
+    s5bCostRemovalProviderFixture,s5bCostRemovalHostFixture,
+    DVASection5BRemovalOrderTargetQualifies,DVASection5BHostQualifies,
+    DVASection1CourtQualifies,DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies,DVASection1DisclosureCapability,
+    dvaSection5BTariffCategories]
+
+example : ¬ DVASection5BCostLiabilityQualifies
+    { s5bCostRemovalOnlyFixture with complainantIdentity := 99 } := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostRemovalOnlyFixture,
+    s5bCostRemovalTargetFixture,s5bCostRemovalCommunicationFixture,
+    s5bCostRemovalProviderFixture,s5bCostRemovalHostFixture,
+    DVASection5BRemovalOrderTargetQualifies,DVASection5BHostQualifies,
+    DVASection1CourtQualifies,DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies,DVASection1DisclosureCapability,
+    dvaSection5BTariffCategories]
+
+example : ¬ DVASection5BCostLiabilityQualifies
+    { s5bCostRemovalOnlyFixture with removalCostProviderIdentity := 999 } := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostRemovalOnlyFixture,
+    s5bCostRemovalTargetFixture,s5bCostRemovalCommunicationFixture,
+    s5bCostRemovalProviderFixture,s5bCostRemovalHostFixture,
+    DVASection5BRemovalOrderTargetQualifies,DVASection5BHostQualifies,
+    DVASection1CourtQualifies,DVASection1ElectronicCommunicationQualifies,
+    DVASection1DisclosureQualifies,DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies,DVASection1DisclosureCapability,
+    dvaSection5BTariffCategories]
+
 end DomesticViolenceAct
