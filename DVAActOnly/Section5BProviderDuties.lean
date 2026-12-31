@@ -339,6 +339,7 @@ example :
       { directionServedOnProvider := True
         directionCancelled := False
         informationFurnishedToCourt := False
+        informationIdentity := 500
         ordinaryCourtDaysFromService := 6
         extensionGranted := False
         extensionAffidavitFiled := False
@@ -352,6 +353,7 @@ example :
       { directionServedOnProvider := True
         directionCancelled := False
         informationFurnishedToCourt := True
+        informationIdentity := 500
         ordinaryCourtDaysFromService := 5
         extensionGranted := False
         extensionAffidavitFiled := False
@@ -415,6 +417,7 @@ example :
       { directionServedOnProvider := True
         directionCancelled := False
         informationFurnishedToCourt := True
+        informationIdentity := 500
         ordinaryCourtDaysFromService := 10
         extensionGranted := True
         extensionAffidavitFiled := True
@@ -427,6 +430,7 @@ example :
       { directionServedOnProvider := True
         directionCancelled := False
         informationFurnishedToCourt := True
+        informationIdentity := 500
         ordinaryCourtDaysFromService := 11
         extensionGranted := True
         extensionAffidavitFiled := True
