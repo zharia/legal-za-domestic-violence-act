@@ -230,6 +230,7 @@ theorem dva_s5b10_b_inquiry_rejects_nonqualifying_court
     f h hHeld).1)
 
 structure DVASection5BCostPaymentOrderFacts where
+  paymentOrderIdentity : Nat
   inquiryFacts : DVASection5BCostAbilityInquiryFacts
   inquiryConcluded : Prop
   courtMakesPaymentOrder : Prop
@@ -240,6 +241,7 @@ structure DVASection5BCostPaymentOrderFacts where
 
 def DVASection5BCostPaymentOrderQualifies
     (f : DVASection5BCostPaymentOrderFacts) : Prop :=
+  0 < f.paymentOrderIdentity ∧
   f.inquiryFacts.courtHoldsInquiry ∧
   DVASection5BCostAbilityInquiryQualifies f.inquiryFacts ∧
   f.inquiryConcluded ∧
@@ -634,7 +636,8 @@ private def s5bCostInquiryFixture : DVASection5BCostAbilityInquiryFacts :=
     otherRelevantCircumstancesConsidered := False }
 
 private def s5bCostPaymentOrderFixture : DVASection5BCostPaymentOrderFacts :=
-  { inquiryFacts := s5bCostInquiryFixture
+  { paymentOrderIdentity := 100
+    inquiryFacts := s5bCostInquiryFixture
     inquiryConcluded := True
     courtMakesPaymentOrder := True
     orderAsCourtDeemsFit := True
@@ -657,6 +660,7 @@ def DVASection5BStateCostRefundDecisionCompliant
     (f : DVASection5BStateCostRefundFacts) : Prop :=
   f.stateWasOrderedToPayCosts ∧
   DVASection5BCostPaymentOrderQualifies f.paymentOrderFacts ∧
+  f.paymentOrderFacts.paymentOrderIdentity = f.paymentOrderIdentity ∧
   f.paymentOrderFacts.stateDirectedToPayCosts ∧
   0 < f.paymentOrderIdentity ∧
   f.refundPaymentOrderIdentity = f.paymentOrderIdentity ∧
