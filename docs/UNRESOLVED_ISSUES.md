@@ -2342,3 +2342,16 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 **Verification:** exact-head full CI [52977027017](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977027017) passed at code head `ef296e14e1fcfd072b3584437765e0301c7c85bf`, including full Lean build and executable model inventory.
 
 **Disposition — RESOLVED:** bounded paragraph (b) semantic/identity gap closed. AR-050 remains open for full section 7 nested-unit review.
+
+
+## U-121 — Section 7(2)(a)(ii) accompaniment destination was not bound to specified place — RESOLVED
+
+**Current-Act scope:** Act 116 of 1998, s 7(2)(a)(ii).
+
+**Defect:** the accompaniment term carried a specified-place identity but did not require the accompaniment destination to be the same place.
+
+**Correction:** the term now carries `accompanimentDestinationIdentity` and requires equality with `specifiedPlaceIdentity`. The core theorem exposes the equality; a negative regression rejects a different destination. Existing peace-officer qualification, complainant identity, accompaniment and personal-property collection assistance requirements remain. See `source/dva-section7-2-a-ii-accompaniment-destination-2026-12-31.md`.
+
+**Verification:** exact-head full CI [52977533378](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977533378) passed at code head `a4b48c88dc4e0cff021383d32664625bd3e2eb83`, including full Lean build and executable model inventory.
+
+**Disposition — RESOLVED:** bounded destination-identity gap closed. AR-050 remains open for full section 7 nested-unit review.
