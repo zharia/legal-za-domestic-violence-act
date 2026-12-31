@@ -1918,9 +1918,10 @@ theorem act_only_core_s21_savings_requires_exact_legacy_matter_class
   dva_s21_savings_requires_repealed_act_and_qualifying_matter f h
 
 theorem act_only_core_s21_savings_preserves_matter_identity
-    (f : DVASection21SavingsFacts) :
+    (f : DVASection21SavingsFacts)
+    (h : DVASection21SavingsApplies f) :
     DVASection21DeemedMatterIdentity f h = f.sourceMatterIdentity :=
-  dva_s21_savings_preserves_matter_identity f
+  dva_s21_savings_preserves_matter_identity f h
 
 theorem act_only_core_s21_savings_preserves_qualifying_matter_kind
     (f : DVASection21SavingsFacts)
