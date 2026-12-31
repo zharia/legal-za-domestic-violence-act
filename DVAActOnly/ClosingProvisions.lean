@@ -180,38 +180,38 @@ private def s21InterdictFixture : DVASection21SavingsFacts :=
     interdictGrantedUnderThatAct := True }
 
 example : DVASection21SavingsApplies s21ApplicationFixture := by
-  simp [DVASection21SavingsApplies,s21ApplicationFixture]
+  simp [DVASection21SavingsApplies,DVASection21MatterVerbQualifies,s21ApplicationFixture]
 
 example : DVASection21SavingsApplies s21ProceedingFixture := by
-  simp [DVASection21SavingsApplies,s21ProceedingFixture]
+  simp [DVASection21SavingsApplies,DVASection21MatterVerbQualifies,s21ProceedingFixture]
 
 example : DVASection21SavingsApplies s21InterdictFixture := by
-  simp [DVASection21SavingsApplies,s21InterdictFixture]
+  simp [DVASection21SavingsApplies,DVASection21MatterVerbQualifies,s21InterdictFixture]
 
 example : DVASection21DeemedMatterKind s21ApplicationFixture
-    (by simp [DVASection21SavingsApplies,s21ApplicationFixture]) = .application := rfl
+    (by simp [DVASection21SavingsApplies,DVASection21MatterVerbQualifies,s21ApplicationFixture]) = .application := rfl
 
 example : DVASection21DeemedMatterKind s21ProceedingFixture
-    (by simp [DVASection21SavingsApplies,s21ProceedingFixture]) = .proceeding := rfl
+    (by simp [DVASection21SavingsApplies,DVASection21MatterVerbQualifies,s21ProceedingFixture]) = .proceeding := rfl
 
 example : DVASection21DeemedMatterKind s21InterdictFixture
-    (by simp [DVASection21SavingsApplies,s21InterdictFixture]) = .interdict := rfl
+    (by simp [DVASection21SavingsApplies,DVASection21MatterVerbQualifies,s21InterdictFixture]) = .interdict := rfl
 
 example : ¬ DVASection21SavingsApplies
     { s21ApplicationFixture with sourceMatterKind := .other } := by
-  simp [DVASection21SavingsApplies,s21ApplicationFixture]
+  simp [DVASection21SavingsApplies,DVASection21MatterVerbQualifies,s21ApplicationFixture]
 
 example : ¬ DVASection21SavingsApplies
     { s21ApplicationFixture with
       sourceActIsPreventionOfFamilyViolenceAct := False } := by
-  simp [DVASection21SavingsApplies,s21ApplicationFixture]
+  simp [DVASection21SavingsApplies,DVASection21MatterVerbQualifies,s21ApplicationFixture]
 
 example : ¬ DVASection21SavingsApplies
     { s21ApplicationFixture with
       applicationMadeUnderThatAct := False
       proceedingInstitutedUnderThatAct := False
       interdictGrantedUnderThatAct := False } := by
-  simp [DVASection21SavingsApplies,s21ApplicationFixture]
+  simp [DVASection21SavingsApplies,DVASection21MatterVerbQualifies,s21ApplicationFixture]
 
 example : ¬ DVASection21SavingsApplies
     { s21ProceedingFixture with
@@ -228,7 +228,7 @@ example : ¬ DVASection21SavingsApplies
     s21InterdictFixture]
 
 example : DVASection21DeemedMatterIdentity s21ApplicationFixture
-    (by simp [DVASection21SavingsApplies,s21ApplicationFixture]) = 101 := rfl
+    (by simp [DVASection21SavingsApplies,DVASection21MatterVerbQualifies,s21ApplicationFixture]) = 101 := rfl
 
 /-! ## Section 22 — short title and commencement -/
 
