@@ -49,3 +49,11 @@ Batch 4 acceptance requires one exact-head workflow run with all gates successfu
 - Complete the source/version and nested-unit audit for all of s 5B(1)–(11) and s 5C(1)–(2).
 - Complete reverse traceability for each changed row and retain delegated-prescription/source/commencement limits.
 - **Batch 5:** AR-041–050, beginning with s 5C(3) existing-order recording/non-contradiction/urgent override, then s 6 and s 6A continuation. Continue in ten-rule groups through AR-093.
+
+## Verification addendum — 31 December 2026
+
+The exact-head run at the supplied starting head, [53044215978](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53044215978), failed at executable model inventory. The full Lean build passed; the inventory failure was six unsolved fixture proofs in `Section5BProviderRegisterAndCosts.lean`, all arising from failure to simplify the cost fixture's shared direction-gateway projection. Commit `ccbdb9e2362049c279fc5c2ad9cd603753dcd702` adds a dedicated simp theorem for that fixture projection. Verification run [53044538631](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53044538631) is the exact-head run for the repair; its final conclusion must be successful before recording U-139/U-140 as verified.
+
+This proof repair does not close U-139's substantive question. The s 5B(10)(a) cost categories must be traced separately to the triggering statutory event and actual incurring provider. In particular, do not assume that s 5B(7) respondent-notification costs or s 5B(6)(a) removal costs are necessarily incurred by the s 5B(1) directed provider or on the same communication event. If the source supports separate providers/events, represent them as separate typed identities and retain complainant/direction linkage where the Act supports it. No paragraph (a) court-otherwise exception is to be introduced.
+
+**Batch 4 status remains IN PROGRESS.** U-136, U-137 and U-138 retain their previously recorded exact-head CI acceptance. U-139 remains partially implemented and semantically open; U-140 remains implemented but verification-pending. Nested-unit source/version, semantic and reverse-traceability review for AR-031–040 remains incomplete.
