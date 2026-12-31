@@ -53,7 +53,7 @@ theorem dva_s3_prescribed_list_rejects_wrong_event
     ¬ DVASection3PrescribedLinked f := by
   intro h
   rcases h.2 hGateway with ⟨hList, _⟩
-  exact hWrong hList.2.1
+  exact hWrong hList.2.2.1
 
 theorem dva_s3_prescribed_list_rejects_wrong_matter
     (f : DVASection3PrescribedLinkFacts)
@@ -74,7 +74,7 @@ theorem dva_s3_notice_rejects_wrong_event
     ¬ DVASection3PrescribedLinked f := by
   intro h
   rcases h.2 hGateway with ⟨_, hNotice⟩
-  exact hWrong (hNotice hNoticePossible).2.1
+  exact hWrong (hNotice hNoticePossible).2.2.1
 
 theorem dva_s3_notice_rejects_wrong_matter
     (f : DVASection3PrescribedLinkFacts)
