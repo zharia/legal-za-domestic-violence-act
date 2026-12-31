@@ -7,7 +7,7 @@
 
 ## 1. Current accepted implementation head
 
-Latest accepted substantive code head: `a4b48c88dc4e0cff021383d32664625bd3e2eb83`. Exact-head full CI [52977533378](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977533378) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The latest accepted section 16 model contains only the current amended appeal/review cross-references; the external Acts remain opaque.
+Latest accepted substantive code head: `6d7a8105e67433486ab1647ca6b28b8bf94fb1ce`. Exact-head full CI [52980519095](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52980519095) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The latest accepted section 16 model contains only the current amended appeal/review cross-references; the external Acts remain opaque.
 
 ## 2. Statutory coverage checkpoint
 
@@ -28,7 +28,7 @@ The completion denominator is the current Act's operative units: Preamble, long 
 | s 5C — reciprocal orders | Reciprocal protection-order model and court links exist | Final source/version and semantic reconciliation |
 | s 6 — final protection orders | Merits, hearing, service, forwarding, capture and effects extensively modelled | Source/traceability reconciliation |
 | s 6A — repository administrator | Appointment, qualifications, administrative duties, consultation and repository identity modelled | Commencement remains unestablished within the permitted source corpus; do not assign an effective date |
-| s 7 — terms and conditions | Prohibitions, monetary relief, housing, children, address protection, substance-abuse enquiry and other remedies substantially modelled. Accepted current-Act refinements include s 7(1)(d)/(g) specified-part target identity; (f)/(h) order-target identity and kind-specific workplace/study qualification; (gA) communication/order context; s 7(2) base-order dependency, cumulative paragraph (a) terms, (a)(ii) destination identity and (b) relevant-station identity/approach requirement; s 7(3) payer/residence identity; s 7(4A) evidence/prosecutor/report chain; s 7(5) address protections; s 7(6) contact branches; and s 7(7) refusal/limited-period rules. U-108, U-109 and U-113–U-121 are resolved by exact-head CI. | Complete nested-unit source, semantic and reverse-traceability review remains open under AR-050; verify every current subsection, proviso, branch, actor and identity join before closure. |
+| s 7 — terms and conditions | Prohibitions, monetary relief, housing, children, address protection, substance-abuse enquiry and other remedies substantially modelled. Accepted current-Act refinements include s 7(1)(d)/(g) specified-part target identity; (f)/(h) order-target identity and kind-specific workplace/study qualification; (gA) communication/order context; s 7(2) base-order dependency, cumulative paragraph (a) terms, (a)(ii) destination identity and (b) relevant-station identity/approach requirement; s 7(3) payer/residence identity; s 7(4A) evidence/prosecutor/report chain; s 7(5) address protections; s 7(6) contact branches; and s 7(7) refusal/limited-period rules. U-108, U-109 and U-113–U-123 are resolved by exact-head CI. | Complete nested-unit source, semantic and reverse-traceability review remains open under AR-050; verify every current subsection, proviso, branch, actor and identity join before closure. |
 | s 8 — warrant and breach response | Warrant lifecycle and police response extensively formalised | Final source/traceability reconciliation |
 | s 9 — seizure of weapons | Weapon seizure, custody, return, forfeiture and firearm follow-up formalised | Final source/legal-effect reconciliation; external FCA content remains opaque |
 | s 10 — variation / setting aside | Notice, material change, good cause, service and outcome modelled | Final source/traceability reconciliation |
@@ -188,3 +188,10 @@ Source: `source/dva-section7-2-b-police-station-recommendation-2026-12-31.md`. U
 - [x] Exact-head full CI [52977533378](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977533378) passed at code head `a4b48c88dc4e0cff021383d32664625bd3e2eb83`.
 
 Source: `source/dva-section7-2-a-ii-accompaniment-destination-2026-12-31.md`. U-121 is resolved; AR-050 remains open for full section 7 closure.
+
+
+## 31 December 2026 — s 7(7)(b) named Maintenance Act reference and s 7(7)(a) refusal facts cleanup
+
+- [x] s 7(7)(b) explicitly represents the Maintenance Act, 1998, named in the current DVA text, while retaining an opaque constructor for other relevant laws. The opportunity is bound to the same law reference; a named-law positive and mismatched-law negative regression are present. U-122 resolved.
+- [x] s 7(7)(a) refusal facts no longer carry a protection-order identity/source that the statutory refusal rule does not require and that could be fictional where the court refuses to issue an order. U-123 resolved.
+- [x] Exact-head full CI [52980519095](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52980519095) passed at code head `6d7a8105e67433486ab1647ca6b28b8bf94fb1ce`.
