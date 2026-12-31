@@ -967,4 +967,34 @@ example : ¬ DVASection7_4AContextualApplicationSatisfied
     s7_4aContextualApplication,s7_4aReport,s7_4aAppearanceOrder,
     s7_4aDistrictCourtFacts]
 
+
+/- Conditional statutory routes remain dormant when their triggering event
+has not occurred. These boundary examples prevent the model from turning
+discretionary follow-on duties into unconditional duties. -/
+
+example : DVASection7_4AAppearanceOrderCompliant
+    { s7_4aAppearanceOrder with
+      directionIssuedUnderParagraphA := False
+      directionIdentity := none } := by
+  simp [DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : DVASection7_4AWarrantCompliant
+    { s7_4aWarrant with warrantIssued := False } := by
+  simp [DVASection7_4AWarrantCompliant,s7_4aWarrant]
+
+example : DVASection7_4AReportDutySatisfied
+    { s7_4aReport with
+      appearanceOrderFacts :=
+        { s7_4aAppearanceOrder with appearanceOrderIssued := False }
+      reportObtained := False } := by
+  simp [DVASection7_4AReportDutySatisfied,
+    s7_4aReport,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+example : DVASection7_4AContextualApplicationSatisfied
+    { s7_4aContextualApplication with
+      respondentAppearsPursuantToParagraphAOrder := False } := by
+  simp [DVASection7_4AContextualApplicationSatisfied,
+    s7_4aContextualApplication]
+
 end DomesticViolenceAct
