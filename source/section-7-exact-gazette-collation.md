@@ -141,4 +141,4 @@ This closes the bounded current-text s 7 amendment collation only. A1 remains op
 
 - Domestic Violence Amendment Act 14 of 2021, GG 45824, s 13, printed pp. 44–48: https://www.justice.gov.za/legislation/acts/2021-014.pdf
 - Domestic Violence Act 116 of 1998, original s 7, GG 19537, printed p. 10: https://www.justice.gov.za/legislation/acts/1998-116.pdf
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- Commencement: Act 14/2021 s 28(1) is proclamation-dependent; no proclamation is used as a substantive source or commencement proof. The effective interval remains unresolved under the scope mandate.
