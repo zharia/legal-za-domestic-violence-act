@@ -64,7 +64,7 @@ structure DVASection7_7LimitedPeriodFacts where
   provisionDealsWithMatterToBeFurtherDealtWithUnderOtherRelevantLaw : Prop
   furtherDealingIsInInterestsOfJustice : Prop
   otherRelevantLawIdentity : Nat
-  appropriateReliefUnderOtherRelevantLawIsReferenced : Prop
+  opportunityOtherRelevantLawIdentity : Nat
   partyConcernedIdentity : Nat
   opportunityPartyIdentity : Nat
   limitedPeriodIdentity : Nat
@@ -88,7 +88,7 @@ def DVASection7_7LimitedPeriodDutySatisfied
       f.provisionRemainsInForceForCourtDeterminedLimitedPeriod ∧
       f.orderedPeriodIdentity = f.limitedPeriodIdentity ∧
       f.opportunityPartyIdentity = f.partyConcernedIdentity ∧
-      f.appropriateReliefUnderOtherRelevantLawIsReferenced ∧
+      f.opportunityOtherRelevantLawIdentity = f.otherRelevantLawIdentity ∧
       f.opportunityToSeekAppropriateReliefAfforded)
 
 theorem dva_s7_7_b_opinion_triggers_mandatory_limited_period_order
@@ -137,7 +137,7 @@ private def s7_7LimitedPeriod : DVASection7_7LimitedPeriodFacts :=
     provisionDealsWithMatterToBeFurtherDealtWithUnderOtherRelevantLaw := True
     furtherDealingIsInInterestsOfJustice := True
     otherRelevantLawIdentity := 30
-    appropriateReliefUnderOtherRelevantLawIsReferenced := True
+    opportunityOtherRelevantLawIdentity := 30
     partyConcernedIdentity := 40
     opportunityPartyIdentity := 40
     limitedPeriodIdentity := 50
@@ -191,6 +191,27 @@ example : ¬ DVASection7_7LimitedPeriodDutySatisfied
 
 example : ¬ DVASection7_7LimitedPeriodDutySatisfied
     { s7_7LimitedPeriod with opportunityPartyIdentity := 99 } := by
+  simp [DVASection7_7LimitedPeriodDutySatisfied,
+    s7_7LimitedPeriod,DVASection1CourtQualifies,
+    DVASection1CourtQualifiesForVersion,s7_7CourtFacts]
+
+
+example : ¬ DVASection7_7RefusalCompliant
+    { s7_7NoRefusal with
+      refusalOccurred := True
+      refusalTargets := [.conditionUnderSection7]
+      refusalSolelyBecauseOtherLegalRemediesAreAvailable := True } := by
+  simp [DVASection7_7RefusalCompliant,s7_7NoRefusal]
+
+example : ¬ DVASection7_7RefusalCompliant
+    { s7_7NoRefusal with
+      refusalOccurred := True
+      refusalTargets := [.otherOrderUnderSection7]
+      refusalSolelyBecauseOtherLegalRemediesAreAvailable := True } := by
+  simp [DVASection7_7RefusalCompliant,s7_7NoRefusal]
+
+example : ¬ DVASection7_7LimitedPeriodDutySatisfied
+    { s7_7LimitedPeriod with opportunityOtherRelevantLawIdentity := 99 } := by
   simp [DVASection7_7LimitedPeriodDutySatisfied,
     s7_7LimitedPeriod,DVASection1CourtQualifies,
     DVASection1CourtQualifiesForVersion,s7_7CourtFacts]
