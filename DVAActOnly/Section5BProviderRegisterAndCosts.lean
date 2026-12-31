@@ -1105,13 +1105,29 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
 @[simp] private theorem s5bCostNotificationFactsFixture_duty_satisfied :
     DVASection5BRespondentNotificationDutySatisfied
       s5bCostNotificationFactsFixture := by
-  simp [DVASection5BRespondentNotificationDutySatisfied,
-    s5bCostNotificationFactsFixture,s5bCostNotificationCommunicationFixture,
-    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
-    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
-    DVASection1ElectronicCommunicationsServiceProviderQualifies,
-    DVASection1ElectronicCommunicationsServiceQualifies,
-    dvaSection5BParticularsTestFixture]
+  unfold DVASection5BRespondentNotificationDutySatisfied
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · change True
+    trivial
+  · exact ⟨148, rfl, by decide, by decide⟩
+  · change True
+    trivial
+  · change True
+    trivial
+  · rfl
+  · change True
+    trivial
+  · change True
+    trivial
+  · refine ⟨s5bCostNotificationCommunicationFixture, rfl, ?_, rfl, ?_⟩
+    · refine ⟨by change True; trivial, ?_, rfl⟩
+      exact ⟨s5bCostNotificationFixture_provider_qualifies.2, by trivial⟩
+    · change True
+      trivial
+  · exact s5bCostNotificationFixture_provider_qualifies
+  · change 10 = 10
+    rfl
+  · rfl
 
 @[simp] private theorem s5bCostNotificationFactsFixture_wrong_provider_not_duty :
     ¬ DVASection5BRespondentNotificationDutySatisfied
