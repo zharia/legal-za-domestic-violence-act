@@ -7,7 +7,7 @@
 
 ## 1. Current accepted implementation head
 
-Latest accepted substantive code head: `e999ebbb1eae3cba4fecb0b84a72e3496bbd436a`. Exact-head full CI [52998922156](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52998922156) passed at repository head `0a824942685dd08759e1ddc0884c627823d86bda` the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The active s 1 court definition, s 11, s 12, s 15, s 16 and s 17 models target the current operative Act only; superseded harassment/emotional-abuse models and historical selectors are excluded from the active DVA-only core. External Acts remain opaque.
+Latest accepted substantive code head: `417ad33e273aca4a220610984aa3198ea2624116`. Exact-head full CI [53000143729](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53000143729) passed at repository head `fac90f4843b3ad8613bc24f33410a0a99ff63694` the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The active s 1 court definition, s 11, s 12, s 15, s 16 and s 17 models target the current operative Act only; superseded harassment/emotional-abuse models and historical selectors are excluded from the active DVA-only core. External Acts remain opaque.
 
 ## 2. Statutory coverage checkpoint
 
