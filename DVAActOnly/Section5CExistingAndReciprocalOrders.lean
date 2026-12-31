@@ -692,7 +692,7 @@ example : DVASection5CCombinedCompliant s5cCombinedFixture := by
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     DVASection1CourtQualifies,
-    ,
+    
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection5CComplainantRespondentIdentityLinked,
@@ -724,7 +724,7 @@ example : ¬ DVASection5CCombinedCompliant
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s5cComplainantEvidence,
     DVASection1CourtQualifies,
-    ,
+    
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection5CComplainantRespondentIdentityLinked,
