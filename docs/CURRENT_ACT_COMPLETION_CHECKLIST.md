@@ -449,3 +449,9 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Added typed protection-order definition, same-order and same-respondent predicates, theorem and negative regressions.
 - [ ] Exact-head full CI for code commit `2c059317e620668a8b2de32b67f673c117852b89`.
 - [ ] Re-accept AR-050 after all executable gates pass.
+
+
+## Batch 6 inventory correction
+
+- [x] Corrected nested-source denominator to 50 rows: s 7(3)–(7) 14; s 8 component plus (1)–(6) 22; s 9 component plus (1)–(3) 14.
+- [ ] Batch 6 source/semantic/proof-test acceptance and exact-head full CI.

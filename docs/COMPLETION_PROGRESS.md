@@ -340,3 +340,8 @@ Created the 55-unit source-to-model/reverse-traceability matrix for AR-051–AR-
 ## U-142 identified and corrected in code — verification pending
 
 The s 7(6) child-contact model did not bind the respondent to the same protection-order respondent or link the condition to a typed protection-order identity. Added section 1 protection-order definition facts, same-order and same-respondent constraints, a theorem, and negative regressions for order mismatch, respondent mismatch and invalid s 6-only context. Code commit `2c059317e620668a8b2de32b67f673c117852b89`; exact-head full CI pending. AR-050 is reopened pending successful verification; do not treat the previous Batch 5 acceptance as final until this correction passes.
+
+
+## Batch 6 inventory correction
+
+Corrected the Batch 6 nested-source denominator from 49 to 50 rows after including the s 9 component heading and reconciling the complete s 7(3)–(7) slice. Detailed matrix: `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`.

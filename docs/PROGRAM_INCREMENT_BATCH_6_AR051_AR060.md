@@ -74,3 +74,8 @@ Complete source/version, semantic, nested-unit and reverse-traceability acceptan
 ## Nested-unit mapping checkpoint — 1 January 2027
 
 The 55-unit Batch 6 source-to-model mapping is now recorded in `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`. It covers s 7(1)(c), s 7(3)–(7), s 8(1)–(6) and s 9(1)–(3). The mapping is assigned 55/55 units; source/version verification, predicate/test audit, reverse traceability and exact-head full CI remain open. This is a progress checkpoint, not batch acceptance.
+
+
+## Source-unit inventory correction — 1 January 2027
+
+The initial PI denominator omitted the s 9 component heading and undercounted s 7(3)–(7) by one. The canonical register slice is **50 rows**: 14 s 7 rows, 22 s 8 rows including the component heading, and 14 s 9 rows including the component heading. The nested-unit review uses this corrected denominator.

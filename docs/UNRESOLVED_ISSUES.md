@@ -2544,3 +2544,8 @@ U-141 is closed. The ten s 6A(3)(a)–(j) directive subjects are explicit constr
 **Verification:** code commit `2c059317e620668a8b2de32b67f673c117852b89`; exact-head full CI is pending at the time of this entry. Do not close U-142 or re-accept AR-050 until the DVA-only boundary, full Lean build and executable model inventory pass.
 
 **Disposition:** implementation submitted; verification pending. This reopens AR-050 only. The other Batch 5 source-unit mappings and U-141 remain accepted.
+
+
+## U-142 verification follow-through
+
+The first exact-head CI for U-142 failed in the executable model inventory after the formalisation build passed. The failure was limited to Section7ChildSafeguards proof projections and two fixtures that used a modified court record and had not received the new protection-order fields. Corrected the projections and completed those fixtures in code commit `2e173585bc8b51dff1f2e8fd7a9d2e540a929989`. The replacement exact-head workflow is running; U-142 and AR-050 remain open until it passes.

@@ -118,3 +118,8 @@ All modules listed above are directly imported by `DomesticViolenceActCore.lean`
 **Batch 6 AR-051–AR-060: IN PROGRESS — complete row-by-row source/semantic review, regression audit and exact-head full CI remain pending.**
 
 Acceptance requires every row's source/version and semantic assertions to be checked, all identified gaps corrected or explicitly held, positive/negative/boundary tests, reverse traceability and exact-head full CI. The 720/720 whole-Act source-path mapping is not whole-Act semantic acceptance.
+
+
+## Inventory denominator correction
+
+The canonical source register slice for AR-051–AR-060 contains **50 rows**, not 49: 14 s 7(3)–(7), 22 s 8 (including its component heading), and 14 s 9(1)–(3) (including its component heading). The matrix above includes all 50 rows. Batch 6 remains in progress.

@@ -834,3 +834,8 @@ The 55 source-unit mapping for AR-051–AR-060 is recorded in `source/b2-ar051-a
 ## U-142 — AR-050 post-acceptance identity gap (1 January 2027)
 
 A post-acceptance review found that the s 7(6) child-contact power did not bind its respondent to the same protection-order respondent or a typed protection-order identity. Code correction adds the section 1 protection-order definition link and negative regressions for mismatched order/respondent and invalid use-context. U-142 and AR-050 are reopened pending exact-head full CI. Other Batch 5 mappings and U-141 remain accepted. Code commit `2c059317e620668a8b2de32b67f673c117852b89`; workflow pending.
+
+
+## Batch 6 denominator correction — 1 January 2027
+
+The first Batch 6 PI draft undercounted the nested-source slice by omitting the s 9 component heading and one s 7 unit. Corrected denominator: **50 rows** (14 s 7(3)–(7), 22 s 8 including component heading, 14 s 9(1)–(3) including component heading). The detailed matrix is `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`.
