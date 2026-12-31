@@ -258,7 +258,7 @@ The unresolved register contained a substantial block of historical tasks for re
 ## 31 December 2026 — current s 1 “prescribed” definition and s 5B consumer closure
 
 - [x] The active current-only section 1 definition in `DVAActOnly/Definitions.lean` requires a matter to be provided for by a regulation made under DVA s 19. No regulation or form content is imported.
-- [x] `DVAActOnly/Section5BPrescribedDefinitionLink.lean` enumerates 20 distinct s 5B form/manner use-sites and requires event/use/matter identity continuity plus the section 1 predicate whenever the corresponding event occurs.
+- [x] `DVAActOnly/Section5BPrescribedDefinitionLink.lean` enumerates 19 distinct s 5B form/manner use-sites; all 19 are operationally joined with event/use/matter identity continuity and the section 1 predicate.
 - [x] The inventory has exact length 19, is duplicate-free, and covers every constructor in the finite use-site type. Positive and negative regressions cover qualification, wrong event, wrong matter and unprovided matter.
 - [x] Exact-head full CI [53004233383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53004233383) passed at code head `9e49801e368d1bf6c5d2d56b54ee23ba42c30002`.
 
