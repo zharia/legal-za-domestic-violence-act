@@ -621,7 +621,7 @@ Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-vio
 
 ## 31 December 2026 — s 5B prescribed-use closure and remaining work order
 
-**Accepted:** all 42 currently inventoried prescribed-use sites across ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B have operational joins. Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at `74a753c9516ed52c60f145fd9c8753e0cc7cd681`. The s 5B sub-audit is closed; A5 remains open for the remaining section occurrences. Full mappings are in the dated section-specific source closure notes.
+**Accepted:** all 54 currently inventoried prescribed-use sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A and 5B have operational joins. Exact-head full CI [53027340678](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53027340678) passed at `06b8f737c3e09a1a2452d2fa0291c655a568761c`. The s 5, s 5A and s 5B sub-audits are closed; A5 remains open for ss 6, 8, 9, 10, 13 and 19. Full mappings are in the dated section-specific source closure notes.
 
 **Next batches, in dependency order:**
 1. **A5 cross-section consumer closure:** 54 currently inventoried sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A and 5B are accepted with operational joins. Continue source-first grouping of the remaining literal occurrences in ss 5, 6, 8, 9, 10, 13 and 19 into distinct use-sites; source-verify each; bind it to operational facts or record an explicit opaque/non-mechanisable disposition. The 65 occurrences outside s 1 are not presumed to be 65 distinct use-sites.
@@ -633,6 +633,6 @@ Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-vio
 
 ## 31 December 2026 — current A5 prescribed-use position
 
-The master `DVASection1PrescribedConsumerUse` inventory now contains 54 distinct sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A and 5B. Exact length, no-duplicates and completeness are proved. Generic evidence is tagged with the canonical use-site and bound to the operational event/matter identity and s 1 definition. The 19 s 5B sites map into this master inventory. Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at `74a753c9516ed52c60f145fd9c8753e0cc7cd681`. Details: the source closure notes for ss 2–5B.
+The master `DVASection1PrescribedConsumerUse` inventory now contains 54 distinct sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A and 5B. Exact length, no-duplicates and completeness are proved. Generic evidence is tagged with the canonical use-site and bound to the operational event/matter identity and s 1 definition. The 19 s 5B sites map into this master inventory. The s 5 batch adds twelve operational joins; the s 5A batch adds one. Exact-head full CI [53027340678](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53027340678) passed at `06b8f737c3e09a1a2452d2fa0291c655a568761c`. Details: the source closure notes for ss 2–5B.
 
 The next A5 batch is ss 6, 8, 9, 10, 13 and 19. A5 remains open until those occurrences are grouped and linked or expressly dispositioned.
