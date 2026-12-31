@@ -2,7 +2,7 @@
 
 **Date:** 31 December 2026  
 **Batch:** 3 of the 93-rule semantic review.  
-**Status:** IMPLEMENTATION CORRECTIONS IN PROGRESS — exact-head full CI and batch semantic acceptance pending.  
+**Status:** IMPLEMENTATION CORRECTIONS VERIFIED — exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed; full batch semantic acceptance remains open.  
 **Primary source:** current consolidated transcription, `source/domestic-violence-act-116-of-1998.md`, ss 4A(7)–(12), 5(1)–(9), 5A(1)–(3), and 17(2).  
 **Active implementation boundary:** `DVAActOnly/` and `DomesticViolenceActCore.lean`. Legacy `DomesticViolence/` modules are not evidence that an active DVA-only predicate is complete.
 
@@ -41,9 +41,9 @@ Each rule is reviewed against the current Act for actor/recipient, trigger, mand
 
 ## Verification state and acceptance gate
 
-The earlier s 4A action-selection/service-event code had successful integrated checkpoints, but the subsequent U-127–U-135 corrections and current s 5 court/order changes are being integrated. Several intervening CI runs exposed proof projection errors, missing fixture fields and unexpanded court qualification goals. Those are being repaired; no failed or partial run is treated as acceptance.
+The earlier s 4A action-selection/service-event code had successful integrated checkpoints. The subsequent U-127–U-135 corrections and current s 5 court/order changes are now included in exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114), which passed every stage including executable model inventory. Intervening failures exposed proof projection errors, missing fixture fields and unexpanded court qualification goals; these were corrected before the passing run.
 
-The batch may be accepted only when one exact-head workflow run passes all stages:
+Implementation/CI verification is complete. The batch may be accepted only after the full nested-unit source/semantic review and reverse traceability are complete; the exact-head workflow gate has passed all stages:
 1. DVA-only import boundary;
 2. whitespace/patch validation;
 3. prohibited proof and proof-hole scan;
