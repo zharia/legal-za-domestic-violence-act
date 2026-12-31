@@ -335,7 +335,8 @@ private def s17ConnectorIdentityFacts : DVASection11IdentityPublicationFacts :=
 
 private def s17ConnectorDirectionFacts :
     DVASection11CourtPublicationDirectionFacts :=
-  {     informationRelatesToDVAProceedings := False
+  {
+    informationRelatesToDVAProceedings := False
     courtFacts := s17ConnectorCourtFacts
     courtDirectedNoPublication := False
     courtSatisfiedInterestsOfJustice := False
@@ -343,7 +344,8 @@ private def s17ConnectorDirectionFacts :
     bonaFideLawReport := False
     lawReportMentionsPartyNames := False
     lawReportRevealsPartyIdentities := False
-    lawReportRevealsWitnessIdentities := False }
+    lawReportRevealsWitnessIdentities := False
+  }
 
 private def s17ConnectorFacts
     (section7Contravention : Prop) : DVASection17Subsection1Facts :=
@@ -405,7 +407,8 @@ private def s17IdentityRisk : DVASection11IdentityPublicationFacts :=
 
 private def s17ValidPublicationDirection :
     DVASection11CourtPublicationDirectionFacts :=
-  {     informationRelatesToDVAProceedings := True
+  {
+    informationRelatesToDVAProceedings := True
     courtFacts := s17CourtFacts
     courtDirectedNoPublication := True
     courtSatisfiedInterestsOfJustice := True
@@ -413,7 +416,8 @@ private def s17ValidPublicationDirection :
     bonaFideLawReport := False
     lawReportMentionsPartyNames := False
     lawReportRevealsPartyIdentities := False
-    lawReportRevealsWitnessIdentities := False }
+    lawReportRevealsWitnessIdentities := False
+  }
 
 private def s17CurrentParagraphDFacts : DVASection17ParagraphDFacts :=
   { affidavitReferredToInSection8_4_a := False
