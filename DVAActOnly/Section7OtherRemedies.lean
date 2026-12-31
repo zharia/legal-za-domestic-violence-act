@@ -102,7 +102,7 @@ theorem dva_s7_7_b_opinion_triggers_mandatory_limited_period_order
       f.provisionRemainsInForceForCourtDeterminedLimitedPeriod ∧
       f.orderedPeriodIdentity = f.limitedPeriodIdentity ∧
       f.opportunityPartyIdentity = f.partyConcernedIdentity ∧
-      f.appropriateReliefUnderOtherRelevantLawIsReferenced ∧
+      f.opportunityOtherRelevantLawIdentity = f.otherRelevantLawIdentity ∧
       f.opportunityToSeekAppropriateReliefAfforded :=
   by
     rcases h hOpinion with
