@@ -145,6 +145,17 @@ theorem dva_s2_explanation_rejects_wrong_matter
   rcases h.2.2 hPossible with ⟨_, _, hMatter, _, _⟩
   exact hWrong hMatter
 
+theorem dva_s2_notice_and_explanation_skip_prescribed_evidence_when_impossible
+    (facts : DVASection2PrescribedLinkFacts)
+    (hBase : DVASection2AssistanceCompliant facts.assistanceFacts)
+    (hNoticeImpossible : ¬ facts.assistanceFacts.noticeReasonablyPossible)
+    (hExplanationImpossible :
+      ¬ facts.assistanceFacts.explanationReasonablyPossible) :
+    DVASection2PrescribedLinked facts := by
+  exact ⟨hBase,
+    fun hPossible => False.elim (hNoticeImpossible hPossible),
+    fun hPossible => False.elim (hExplanationImpossible hPossible)⟩
+
 /-! ## Section 2A — report form and submission manner -/
 
 structure DVASection2APrescribedLinkFacts where
@@ -225,6 +236,14 @@ theorem dva_s2a_report_rejects_wrong_manner_matter
   rcases hManner with ⟨_, _, hMatter, _, _⟩
   exact hWrong hMatter
 
+theorem dva_s2a_no_report_trigger_does_not_require_prescribed_evidence
+    (facts : DVASection2APrescribedLinkFacts)
+    (hBase : DVASection2AFullCompliance facts.reportingLink)
+    (hNoTrigger :
+      ¬ DVASection2AReportingTrigger facts.reportingLink.reportingFacts) :
+    DVASection2APrescribedLinked facts := by
+  exact ⟨hBase, fun hTrigger => False.elim (hNoTrigger hTrigger)⟩
+
 /-! ## Section 2B — report form and submission manner -/
 
 structure DVASection2BPrescribedLinkFacts where
@@ -297,6 +316,13 @@ theorem dva_s2b_report_rejects_wrong_manner_matter
   rcases h.2 hReport with ⟨_, hManner⟩
   rcases hManner with ⟨_, _, hMatter, _, _⟩
   exact hWrong hMatter
+
+theorem dva_s2b_no_report_made_does_not_require_prescribed_evidence
+    (facts : DVASection2BPrescribedLinkFacts)
+    (hBase : DVASection2BReportProcedureCompliant facts.reportFacts)
+    (hNotMade : ¬ facts.reportFacts.reportMade) :
+    DVASection2BPrescribedLinked facts := by
+  exact ⟨hBase, fun hReport => False.elim (hNotMade hReport)⟩
 
 /-! ## Section 3 — prescribed shelter/health list and notice information -/
 
@@ -381,5 +407,13 @@ theorem dva_s3_notice_rejects_wrong_matter
   rcases h.2 hGateway with ⟨_, hNotice⟩
   rcases hNotice hNoticePossible with ⟨_, _, hMatter, _, _⟩
   exact hWrong hMatter
+
+theorem dva_s3_no_order_and_no_pending_application_does_not_require_prescribed_evidence
+    (facts : DVASection3PrescribedLinkFacts)
+    (hBase : DVASection3AssistanceCompliant facts.assistanceFacts)
+    (hNoGateway :
+      ¬ DVASection3NoOrderOrNoPendingApplication facts.assistanceFacts) :
+    DVASection3PrescribedLinked facts := by
+  exact ⟨hBase, fun hGateway => False.elim (hNoGateway hGateway)⟩
 
 end DomesticViolenceAct
