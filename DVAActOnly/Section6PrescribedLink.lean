@@ -169,7 +169,7 @@ theorem dva_s6_5_final_order_service_requires_section1_prescribed_manner
     (h : DVASection6FinalOrderServicePrescribedLinked f)
     (hIssued : f.serviceFacts.finalProtectionOrderIssued) :
     DVASection1PrescribedQualifies f.mannerEvidence.prescribedMatter := by
-  rcases h.2 hIssued with ⟨_, _, _, _, _, _, _, _, hPrescribed⟩
+  rcases h.2 hIssued with ⟨_, _, _, _, hPrescribed⟩
   exact hPrescribed
 
 /-! ## s 6(6)(a) — immediate forwarding to chosen police station -/
@@ -192,7 +192,7 @@ theorem dva_s6_6_a_forwarding_requires_section1_prescribed_manner
     (h : DVASection6PoliceForwardingPrescribedLinked f)
     (hIssued : f.forwardingFacts.finalProtectionOrderIssued) :
     DVASection1PrescribedQualifies f.mannerEvidence.prescribedMatter := by
-  rcases h.2 hIssued with ⟨_, _, _, hPrescribed⟩
+  rcases h.2 hIssued with ⟨_, _, _, _, hPrescribed⟩
   exact hPrescribed
 
 end DomesticViolenceAct
