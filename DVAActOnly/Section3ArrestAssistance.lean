@@ -193,6 +193,8 @@ structure DVASection3AssistanceFacts where
   prescribedListIdentity : Nat := 0
   reasonablyPossibleToHandNotice : Prop
   noticeHanded : Prop
+  /-- Identity of the s 3(3)(b)(ii) notice carrying prescribed information. -/
+  noticeIdentity : Nat := 0
   complainantChosenOfficialLanguage : Nat
   noticeLanguage : Nat
   noticeLanguageIsOfficial : Prop
