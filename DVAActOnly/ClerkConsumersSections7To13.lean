@@ -113,6 +113,8 @@ structure DVASection9ClerkFinalOrderNotificationFacts where
   protectionOrderIdentity : Nat
   respondentIdentity : Nat
   courtIdentity : Nat
+  /-- Identity of the s 9(4)(a) notification event. -/
+  notificationEventIdentity : Nat := 0
   finalProtectionOrderIssuedAgainstRespondent : Prop
   stationCommanderNotified : Prop
   nationalCommissionerNotified : Prop
