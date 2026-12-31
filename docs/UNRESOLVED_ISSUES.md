@@ -2329,3 +2329,16 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 **Verification:** exact-head full CI [52976408661](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52976408661) passed at code head `57c8943c4efcfcbff7c8d3da6f6d122086fcf9b9`, including full Lean build and executable model inventory.
 
 **Disposition — RESOLVED:** bounded target-identity defect closed. AR-050 remains open for full section 7 nested-unit semantic/source/reverse-traceability review.
+
+
+## U-120 — Section 7(2)(b) relevant police station recommendation was under-specified — RESOLVED
+
+**Current-Act scope:** Act 116 of 1998, s 7(2)(b).
+
+**Defect:** the recommendation facts carried a relevant police station identity that was not consumed by the predicate, and the recommendation predicate did not expressly require that the complainant be advised to approach the relevant station.
+
+**Correction:** the model now binds `relevantPoliceStationIdentity` to `recommendedPoliceStationIdentity` and requires `recommendsComplainantApproachRelevantPoliceStation`, in addition to the investigation purpose being prosecution of the respondent. Core projection and negative regressions cover mismatched station identity and omitted approach recommendation. See `source/dva-section7-2-b-police-station-recommendation-2026-12-31.md`.
+
+**Verification:** exact-head full CI [52977027017](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977027017) passed at code head `ef296e14e1fcfd072b3584437765e0301c7c85bf`, including full Lean build and executable model inventory.
+
+**Disposition — RESOLVED:** bounded paragraph (b) semantic/identity gap closed. AR-050 remains open for full section 7 nested-unit review.
