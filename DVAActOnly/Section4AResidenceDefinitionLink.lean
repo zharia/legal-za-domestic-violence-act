@@ -39,20 +39,18 @@ structure DVASection4AJointResidenceNoticeThresholdFacts where
   applicationLink : DVASection4AJointResidenceApplicationLinkFacts
   courtFacts : DVASection1CourtFacts
   informationOnOathOrAffirmationInApplication : Prop
-  additionalEvidenceConsideredByCourt : Prop
   reasonableGroundsForBelievingJointResidence : Prop
   reasonableGroundsToSuspectThreatToComplainantPersonalSafety : Prop
   noticeIssued : Prop
   /-- Identity of the s 4A(6)(b) monitoring notice. -/
   noticeIdentity : Nat := 0
 
-def DVASection4AJointResidenceNoticeThresholdLinked
+ /- The s 4A(5) power to consider additional evidence is discretionary. Any evidence actually considered must be included in the record under the s 4A(5) model, but s 4A(6) does not require the court to take additional evidence where the sworn application itself establishes the statutory grounds. -/\n\ndef DVASection4AJointResidenceNoticeThresholdLinked
     (f : DVASection4AJointResidenceNoticeThresholdFacts) : Prop :=
   DVASection4AJointResidenceApplicationLinked f.applicationLink ∧
   (f.noticeIssued →
     (DVASection1CourtQualifies f.courtFacts ∧
       f.informationOnOathOrAffirmationInApplication ∧
-      f.additionalEvidenceConsideredByCourt ∧
       f.reasonableGroundsForBelievingJointResidence ∧
       f.reasonableGroundsToSuspectThreatToComplainantPersonalSafety))
 
@@ -139,7 +137,6 @@ private def s4aNoticeThreshold :
   { applicationLink := s4aResidenceApplication
     courtFacts := s4aCourt
     informationOnOathOrAffirmationInApplication := True
-    additionalEvidenceConsideredByCourt := True
     reasonableGroundsForBelievingJointResidence := True
     reasonableGroundsToSuspectThreatToComplainantPersonalSafety := True
     noticeIssued := True }
