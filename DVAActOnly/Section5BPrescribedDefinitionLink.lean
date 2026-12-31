@@ -35,6 +35,36 @@ inductive DVASection5BPrescribedUse
   | providerListProvisionManner
   deriving DecidableEq, Repr
 
+/-- Map each s 5B-specific use-site into the bounded section 1 consumer
+inventory. -/
+def DVASection5BPrescribedUse.toSection1ConsumerUse :
+    DVASection5BPrescribedUse → DVASection1PrescribedConsumerUse
+  | .directionForm => .section5BDirectionForm
+  | .informationFurnishingManner => .section5BInformationFurnishingManner
+  | .informationAffidavitForm => .section5BInformationAffidavitForm
+  | .directionServiceManner => .section5BDirectionServiceManner
+  | .providerApplicationManner => .section5BProviderApplicationManner
+  | .providerApplicationAffidavitForm => .section5BProviderApplicationAffidavitForm
+  | .providerApplicationAdditionalEvidenceManner =>
+      .section5BProviderApplicationAdditionalEvidenceManner
+  | .providerApplicationOutcomeNoticeForm => .section5BProviderApplicationOutcomeNoticeForm
+  | .providerApplicationOutcomeNoticeManner => .section5BProviderApplicationOutcomeNoticeManner
+  | .removalOrderForm => .section5BRemovalOrderForm
+  | .removalOrderManner => .section5BRemovalOrderManner
+  | .providerChallengeManner => .section5BProviderChallengeManner
+  | .providerChallengeAffidavitForm => .section5BProviderChallengeAffidavitForm
+  | .challengeAdditionalEvidenceManner => .section5BChallengeAdditionalEvidenceManner
+  | .challengeAdditionalEvidenceAffidavitForm => .section5BChallengeAdditionalEvidenceAffidavitForm
+  | .challengeOutcomeNoticeForm => .section5BChallengeOutcomeNoticeForm
+  | .challengeOutcomeNoticeManner => .section5BChallengeOutcomeNoticeManner
+  | .providerListChangeNotificationManner => .section5BProviderListChangeNotificationManner
+  | .providerListProvisionManner => .section5BProviderListProvisionManner
+
+theorem dva_s5b_prescribed_consumer_use_maps_into_section1_inventory
+    (useSite : DVASection5BPrescribedUse) :
+    useSite.toSection1ConsumerUse ∈ dvaSection1PrescribedConsumerUses := by
+  cases useSite <;> decide
+
 def dvaSection5BPrescribedUses : List DVASection5BPrescribedUse :=
   [ .directionForm
   , .informationFurnishingManner
