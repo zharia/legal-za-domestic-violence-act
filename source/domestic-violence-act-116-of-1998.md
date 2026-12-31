@@ -3,8 +3,8 @@
 > **Purpose:** convenience transcription of the current amended Act text for source comparison and navigation. This file is not an authoritative promulgated instrument or a certified consolidation, and it is not the project's legal source of truth.
 > **Current-law target:** the single current operative text of Act 116 of 1998, as amended and updated. Historical versions are not a deliverable.
 > **Primary statutory authority:** the enacted Domestic Violence Act 116 of 1998 and only those provisions of amending Acts that amend Act 116. The amending provisions are used to establish the present wording and legal effect, not to create a historical version library.
-> **Source limitation:** this transcription originated from the secondary consolidation updated to 3 April 2024, which the official South African Government Act page still identifies as the complete amended Act as at 30 December 2026. It remains a comparison/convenience text, not authoritative law. See `source/current-act-currency-check-2026-12-30.md`.
-> **Repository source review:** 30 December 2026. See [the current operative Act baseline](../docs/CURRENT_ACT_BASELINE.md) for the governing scope and unresolved commencement qualifications.
+> **Source limitation:** this transcription originated from the secondary consolidation updated to 3 April 2024, which the official South African Government Act page still identifies as the complete amended Act as at 31 December 2026. It remains a comparison/convenience text, not authoritative law. See `source/current-act-currency-check-2026-12-31.md`.
+> **Repository source review:** 31 December 2026. See [the current operative Act baseline](../docs/CURRENT_ACT_BASELINE.md) for the governing scope and unresolved commencement qualifications.
 
 ---Domestic Violence Act 116 of 1998 (South Africa)
 
@@ -33,7 +33,7 @@ August 2010 [ProcR 41, G. 33448]),
 Independent Police Investigative Directorate Act 1 of 2011 (GN 425, G. 34298, with effect from 1 April  
 2012 [ProcR 3, G. 35018]),  
 Domestic Violence Amendment Act 14 of 2021  
-(G. 45824 of 28 January 2022, with effect from 14 April 2023 [ProcR 117, G. 48419 of 14 April 2023];  
+(G. 45824 of 28 January 2022; commencement interval unresolved under the permitted source boundary;  
 [s 19A] s 26: 28 January 2022; [s 6A] s 12: To be proclaimed),  
 Judicial Matters Amendment Act 15 of 2023 (G. 50430 with effect from 3 April 2024).  
 
@@ -65,7 +65,7 @@ BE IT THEREFORE ENACTED by the Parliament of the Republic of South Africa, as fo
 
 ## Arrangement of Sections
 
-> [Arrangement of Sections inserted by s 1 of Act 14 of 2021 with effect from 14 April 2023.]
+> [Arrangement of Sections inserted by s 1 of Act 14 of 2021 commencement interval unresolved under the permitted source boundary.]
 
 - 1.    Definitions and interpretation  
 - 2.    Duty to assist and inform complainant of rights  
