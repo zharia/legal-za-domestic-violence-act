@@ -105,7 +105,6 @@ def DVASection11IdentityPublicationCompliant
 
 structure DVASection11CourtPublicationDirectionFacts where
   informationRelatesToDVAProceedings : Prop
-  informationIsFurtherToIdentityProhibition : Prop
   courtFacts : DVASection1CourtFacts
   courtDirectedNoPublication : Prop
   courtSatisfiedInterestsOfJustice : Prop
@@ -243,7 +242,6 @@ example : ¬ DVASection11AttendanceCompliant
 private def s11AnonymousBonaFideReport :
     DVASection11CourtPublicationDirectionFacts :=
   { informationRelatesToDVAProceedings := True
-    informationIsFurtherToIdentityProhibition := False
     courtFacts := s11CourtFacts
     courtDirectedNoPublication := True
     courtSatisfiedInterestsOfJustice := True
@@ -272,13 +270,6 @@ example : ¬ DVASection11IdentityPublicationCompliant
       informationMightDirectlyRevealPartyIdentity := False
       informationMightIndirectlyRevealPartyIdentity := True } := by
   simp [DVASection11IdentityPublicationCompliant]
-
-example : DVASection11CourtPublicationDirectionCompliant
-    { s11AnonymousBonaFideReport with
-      informationIsFurtherToIdentityProhibition := False } := by
-  simp [DVASection11CourtPublicationDirectionCompliant,
-    s11AnonymousBonaFideReport,s11CourtFacts,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 private def s11DirectedNonReportPublication : DVASection11CourtPublicationDirectionFacts :=
   { s11AnonymousBonaFideReport with bonaFideLawReport := False }
