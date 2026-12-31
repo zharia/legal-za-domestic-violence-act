@@ -249,6 +249,7 @@ private def s17ProviderOffenceFacts (actor : Section17ECSPActor) :
       { directionServedOnProvider := True
         directionCancelled := False
         informationFurnishedToCourt := False
+        informationIdentity := 0
         ordinaryCourtDaysFromService := 6
         extensionGranted := False
         extensionAffidavitFiled := False
@@ -263,6 +264,7 @@ private def s17ProviderOffenceFacts (actor : Section17ECSPActor) :
         removalOrDisablingOrderCompliedWith := True }
     notificationFacts :=
       { informationFurnishedToCourt := False
+        directionIdentity := 0
         informationFurnishedIdentity := 0
         informationProvidedIdentity := 0
         informationFurnishedToCourtAtHour := 0
