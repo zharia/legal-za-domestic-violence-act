@@ -23,11 +23,11 @@ def DVASection2AReportPrescribedLinked
   DVASection2AFullCompliance f.reportingLink ∧
   (DVASection2AReportingTrigger f.reportingLink.reportingFacts →
     DVASection1PrescribedUseEvidenceQualifies
-      f.reportFormEvidence
+      f.reportFormEvidence .section2AReportForm
       f.reportingLink.procedureFacts.reportIdentity
       f.reportingLink.procedureFacts.reportIdentity ∧
     DVASection1PrescribedUseEvidenceQualifies
-      f.reportMannerEvidence
+      f.reportMannerEvidence .section2AReportManner
       f.reportingLink.procedureFacts.reportIdentity
       f.reportingLink.procedureFacts.reportIdentity)
 
@@ -39,7 +39,7 @@ theorem dva_s2a_report_form_and_manner_require_section1_prescribed_evidence
       DVASection1PrescribedQualifies f.reportMannerEvidence.prescribedMatter := by
   rcases h with ⟨_, hEvidence⟩
   rcases hEvidence hTrigger with ⟨hForm, hManner⟩
-  exact ⟨hForm.2.2.2, hManner.2.2.2⟩
+  exact ⟨hForm.2.2.2.2, hManner.2.2.2.2⟩
 
 theorem dva_s2a_report_form_rejects_wrong_report_event
     (f : DVASection2AReportPrescribedLinkFacts)
@@ -51,7 +51,7 @@ theorem dva_s2a_report_form_rejects_wrong_report_event
   intro h
   rcases h with ⟨_, hEvidence⟩
   rcases hEvidence hTrigger with ⟨hForm, _⟩
-  exact hWrong hForm.1
+  exact hWrong hForm.2.2.1
 
 theorem dva_s2a_report_manner_rejects_wrong_report_matter
     (f : DVASection2AReportPrescribedLinkFacts)
@@ -63,7 +63,7 @@ theorem dva_s2a_report_manner_rejects_wrong_report_matter
   intro h
   rcases h with ⟨_, hEvidence⟩
   rcases hEvidence hTrigger with ⟨_, hManner⟩
-  exact hWrong hManner.2.1
+  exact hWrong hManner.2.2.1
 
 theorem dva_s2a_report_form_rejects_wrong_report_matter
     (f : DVASection2AReportPrescribedLinkFacts)
@@ -75,7 +75,7 @@ theorem dva_s2a_report_form_rejects_wrong_report_matter
   intro h
   rcases h with ⟨_, hEvidence⟩
   rcases hEvidence hTrigger with ⟨hForm, _⟩
-  exact hWrong hForm.2.1
+  exact hWrong hForm.2.2.1
 
 theorem dva_s2a_report_manner_rejects_wrong_report_event
     (f : DVASection2AReportPrescribedLinkFacts)
@@ -87,7 +87,7 @@ theorem dva_s2a_report_manner_rejects_wrong_report_event
   intro h
   rcases h with ⟨_, hEvidence⟩
   rcases hEvidence hTrigger with ⟨_, hManner⟩
-  exact hWrong hManner.1
+  exact hWrong hManner.2.1
 
 theorem dva_s2a_no_reporting_trigger_does_not_require_prescribed_evidence
     (f : DVASection2AReportPrescribedLinkFacts)
@@ -110,11 +110,11 @@ def DVASection2BReportPrescribedLinked
   DVASection2BReportProcedureCompliant f.procedureFacts ∧
   (f.procedureFacts.reportMade →
     DVASection1PrescribedUseEvidenceQualifies
-      f.reportFormEvidence
+      f.reportFormEvidence .section2BReportForm
       f.procedureFacts.reportIdentity
       f.procedureFacts.reportIdentity ∧
     DVASection1PrescribedUseEvidenceQualifies
-      f.reportMannerEvidence
+      f.reportMannerEvidence .section2BReportManner
       f.procedureFacts.reportIdentity
       f.procedureFacts.reportIdentity)
 
@@ -126,7 +126,7 @@ theorem dva_s2b_report_form_and_manner_require_section1_prescribed_evidence
       DVASection1PrescribedQualifies f.reportMannerEvidence.prescribedMatter := by
   rcases h with ⟨_, _, _, hEvidence⟩
   rcases hEvidence hReport with ⟨hForm, hManner⟩
-  exact ⟨hForm.2.2.2, hManner.2.2.2⟩
+  exact ⟨hForm.2.2.2.2, hManner.2.2.2.2⟩
 
 theorem dva_s2b_report_form_rejects_wrong_report_event
     (f : DVASection2BReportPrescribedLinkFacts)
@@ -137,7 +137,7 @@ theorem dva_s2b_report_form_rejects_wrong_report_event
   intro h
   rcases h with ⟨_, _, _, hEvidence⟩
   rcases hEvidence hReport with ⟨hForm, _⟩
-  exact hWrong hForm.1
+  exact hWrong hForm.2.2.1
 
 theorem dva_s2b_report_manner_rejects_wrong_report_matter
     (f : DVASection2BReportPrescribedLinkFacts)
@@ -148,7 +148,7 @@ theorem dva_s2b_report_manner_rejects_wrong_report_matter
   intro h
   rcases h with ⟨_, _, _, hEvidence⟩
   rcases hEvidence hReport with ⟨_, hManner⟩
-  exact hWrong hManner.2.1
+  exact hWrong hManner.2.2.1
 
 theorem dva_s2b_report_form_rejects_wrong_report_matter
     (f : DVASection2BReportPrescribedLinkFacts)
@@ -159,7 +159,7 @@ theorem dva_s2b_report_form_rejects_wrong_report_matter
   intro h
   rcases h with ⟨_, _, _, hEvidence⟩
   rcases hEvidence hReport with ⟨hForm, _⟩
-  exact hWrong hForm.2.1
+  exact hWrong hForm.2.2.1
 
 theorem dva_s2b_report_manner_rejects_wrong_report_event
     (f : DVASection2BReportPrescribedLinkFacts)
@@ -170,7 +170,7 @@ theorem dva_s2b_report_manner_rejects_wrong_report_event
   intro h
   rcases h with ⟨_, _, _, hEvidence⟩
   rcases hEvidence hReport with ⟨_, hManner⟩
-  exact hWrong hManner.1
+  exact hWrong hManner.2.1
 
 theorem dva_s2b_no_report_made_does_not_require_prescribed_evidence
     (f : DVASection2BReportPrescribedLinkFacts)
