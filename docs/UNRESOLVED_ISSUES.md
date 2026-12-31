@@ -2394,7 +2394,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Disposition:** implementation and exact-head CI verified; full AR-021–030 nested-unit semantic acceptance and reverse traceability remain open.
 
 
-## U-136 — Section 5B(1)(b)(iv)–(v) allowed availability flags to contradict supplied identifying information — IMPLEMENTED, VERIFICATION PENDING
+## U-136 — Section 5B(1)(b)(iv)–(v) allowed availability flags to contradict supplied identifying information — IMPLEMENTED, EXACT-HEAD CI VERIFIED
 
 **Current-Act scope:** s 5B(1)(b)(iv)–(v).
 
@@ -2402,9 +2402,9 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Correction:** each availability flag is now equivalent to the existence of at least one non-empty corresponding information item. Host/disclosure clues are checked by their actual `information` values rather than list non-emptiness alone. Added negative regressions for unreported discloser information, unreported discloser-service-provider information and blank-only host clues. The no-information boundary remains valid.
 
-**Verification:** exact-head full CI pending.
+**Verification:** exact-head full CI [53040324169](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53040324169) passed, including executable model inventory.
 
-**Disposition:** implementation complete; verify the active s 5B(1) typed particulars consumer and complete the AR-031 nested-unit/source review.
+**Disposition:** implementation and CI verified; complete the AR-031 nested-unit/source and reverse-traceability review.
 
 
 ## U-137 — Section 5B(6)(a) removal order was not fully joined to the same protection order or immediate-removal instruction — IMPLEMENTED, VERIFICATION PENDING
