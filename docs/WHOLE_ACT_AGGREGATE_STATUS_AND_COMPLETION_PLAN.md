@@ -547,3 +547,8 @@ The current s 7(7)(b) model now explicitly represents the Maintenance Act, 1998,
 ## 31 December 2026 — current Act transcription-wide commencement cleanup
 
 All 38 remaining Act 14/2021 annotations asserting commencement on 14 April 2023 and the Proclamation R.117 citation were removed from the convenience transcription. Effective intervals remain unresolved under the permitted source boundary; direct dates stated in permitted amending-Act text remain. No operative DVA wording changed. Source: `source/current-act-transcription-current-scope-cleanup-2026-12-31.md`. Latest current code head `9d7e0c6724bfa543efb0ddab6a02f98344cd0c8f` passed exact-head full CI [52981098391](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52981098391).
+
+
+## 31 December 2026 — s 1(1) third-party actor six-route outsider evidence accepted
+
+The active DVA-only actor model now requires six separate, party-bound relationship-route records to establish outsider status. Every route is checked against the same complainant/actor pair; the close-relationship route retains its assessment and shared/formerly-shared residence conditions. Respondent nexus and actor conduct remain independent statutory alternatives. Consumer fixtures were migrated across the identified current actor modules. Exact-head full CI [52997096618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997096618) passed at `417ad33e273aca4a220610984aa3198ea2624116`. This is a bounded s 1 increment only; the ordered A5 and whole-Act source/semantic/reverse-traceability stages remain open.
