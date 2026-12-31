@@ -487,7 +487,7 @@ example (complainant : DVASection1ComplainantEvidence) :
     simp [DVASection3NoOrderOrNoPendingApplication,
       s3AssistanceWithoutArrestThresholdFacts]
   exact dva_s3_3_rejects_notice_for_different_complainant _ h hGateway
-    (by trivial) (by decide)
+    (by rfl) (by decide)
 
 example (complainant : DVASection1ComplainantEvidence) :
     ¬ DVASection3AssistanceCompliant
