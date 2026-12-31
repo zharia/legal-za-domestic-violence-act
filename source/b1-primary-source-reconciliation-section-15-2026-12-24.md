@@ -28,7 +28,7 @@ Paragraphs (a)–(d) are sibling heads under s 15(2). The opening “Notwithstan
 - dvaSection15MandatoryCostCategories: duplicate-free four-head catalogue.
 - DomesticViolenceActCore.lean exposes the relevant current-only projections.
 
-No text-version selector, superseded discretionary-cost rule, or historical non-trigger branch remains in the active model.
+No text-version selector, superseded discretionary-cost rule, or historical non-trigger branch remains in the active model. Exact-head full CI [52984023589](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52984023589) passed at code head `2ddeb315bde266b31ca425f0529bea7344898091`, including the DVA-only import boundary, whitespace validation, proof-hole/admitted-proof scan, Lake resolution, full Lean build and executable model inventory.
 
 ## 3. Source and interpretation boundary
 
