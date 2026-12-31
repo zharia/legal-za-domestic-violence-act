@@ -184,13 +184,15 @@ def DVASection5BDirectedParticularsQualify
   f.assignedPerson.address ≠ "" ∧
   f.complainantIdentityNumber.technicalIdentityNumber.technicalIdentificationLabel ≠ "" ∧
   (f.transmissionInformationUnavailableInRecords ↔ f.transmissionIndication.isNone) ∧
-  (f.discloserIdentificationInformationAvailable →
+  (f.discloserIdentificationInformationAvailable ↔
     DVASection5BHasNonEmptyInformation f.informationToIdentifyDiscloser) ∧
-  (f.discloserServiceProviderIdentificationInformationAvailable →
+  (f.discloserServiceProviderIdentificationInformationAvailable ↔
     DVASection5BHasNonEmptyInformation
       f.informationToIdentifyDiscloserServiceProvider) ∧
-  (f.hostingOrDisclosureProviderInformationAvailable →
-    f.hostingOrDisclosureProviderClues ≠ []) ∧
+  (f.hostingOrDisclosureProviderInformationAvailable ↔
+    DVASection5BHasNonEmptyInformation
+      (f.hostingOrDisclosureProviderClues.map
+        (fun clue => clue.information))) ∧
   f.capabilityAssessment.isSome
 
 theorem dva_s5b_particulars_require_DVA_service_provider
@@ -578,6 +580,56 @@ example : ¬ DVASection5BDirectedParticularsQualify
   simp [DVASection5BDirectedParticularsQualify,
     DVASection5BHasNonEmptyInformation,
     DVASection5BDirectionGatewayQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
+    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
+
+
+example : ¬ DVASection5BDirectedParticularsQualify
+    { s5bParticularsFixture with
+      discloserIdentificationInformationAvailable := False
+      informationToIdentifyDiscloser := ["unreported available information"] } := by
+  simp [DVASection5BDirectedParticularsQualify,
+    DVASection5BHasNonEmptyInformation,DVASection5BDirectionGatewayQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
+    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
+
+example : ¬ DVASection5BDirectedParticularsQualify
+    { s5bParticularsFixture with
+      discloserServiceProviderIdentificationInformationAvailable := False
+      informationToIdentifyDiscloserServiceProvider := ["unreported provider information"] } := by
+  simp [DVASection5BDirectedParticularsQualify,
+    DVASection5BHasNonEmptyInformation,DVASection5BDirectionGatewayQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
+    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
+
+example : ¬ DVASection5BDirectedParticularsQualify
+    { s5bParticularsFixture with
+      hostingOrDisclosureProviderInformationAvailable := True
+      hostingOrDisclosureProviderClues :=
+        [{ use := .usedToHostCommunication, information := "" }] } := by
+  simp [DVASection5BDirectedParticularsQualify,
+    DVASection5BHasNonEmptyInformation,DVASection5BDirectionGatewayQualifies,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,
     DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
