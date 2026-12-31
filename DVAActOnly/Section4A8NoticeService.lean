@@ -57,8 +57,9 @@ theorem dva_s4a_8_notice_must_be_served_on_both_recipients
     f.noticeServedOnStationCommander ∧
       f.noticeServedOnRespondent ∧
       f.serviceInPrescribedManner := by
-  rcases h with ⟨_,_,_,_,_,_,hStation,hRespondent,hManner,_,_⟩
-  exact ⟨hStation,hRespondent,hManner⟩
+  exact ⟨h.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.1⟩
 
 theorem dva_s4a_8_annexure_is_not_disclosed_to_respondent
     (f : DVASection4A8NoticeServiceFacts)
@@ -68,16 +69,14 @@ theorem dva_s4a_8_annexure_is_not_disclosed_to_respondent
     ¬ f.annexureDisclosedToRespondent := by
   have hPresent : f.annexureIdentity.isSome := by
     simp [hAnnexure]
-  rcases h with ⟨_,_,_,_,_,_,_,_,_,hAnnexureNotDisclosed,_⟩
-  exact (hAnnexureNotDisclosed hPresent).2
+  exact (h.2.2.2.2.2.2.2.2.2.1 hPresent).2
 
 theorem dva_s4a_8_electronic_contact_requires_annexure
     (f : DVASection4A8NoticeServiceFacts)
     (h : DVASection4A8NoticeServiceCompliant f)
     (hContact : DVASection4A7ElectronicContactSelected f.directionFacts) :
     f.annexureIdentity.isSome := by
-  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hContactRequired⟩
-  exact hContactRequired hContact
+  exact h.2.2.2.2.2.2.2.2.2.2 hContact
 
 /-- The Act requires service on both recipients but does not require
 those services to occur in distinct service events. The same-event case
