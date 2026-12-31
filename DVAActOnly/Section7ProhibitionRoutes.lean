@@ -272,7 +272,7 @@ theorem dva_s7_1_g_specified_part_matches_order_target
   rcases h hImposed with ⟨_,_,_,hLocation,_⟩
   rw [hSpecifiedPart] at hLocation
   rcases hLocation with ⟨_,hSameOrderTarget,_,_⟩
-  exact hSameOrderTarget.symm
+  exact hSameOrderTarget
 
 theorem dva_s7_1_a_prohibition_requires_qualifying_DVA_act
     (f : DVASection7_1AProhibitionFacts)
