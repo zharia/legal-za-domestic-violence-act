@@ -2259,7 +2259,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including import-boundary, whitespace, proof-hole, Lake, full Lean build and executable model inventory.
 
-**Disposition:** implementation complete; CI and full AR-011–020 source/semantic acceptance remain open.
+**Disposition:** implementation and exact-head CI verified; full AR-011–020 source/semantic acceptance and reverse traceability remain open.
 
 ## U-126 — Section 4A(8) imposed distinct service-event identities without statutory basis — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
 
@@ -2271,7 +2271,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Verification:** exact-head CI is running for the correction batch. Do not mark accepted until all full CI stages, including executable model inventory, pass.
 
-**Disposition:** implementation complete; CI and full AR-011–020 source/semantic acceptance remain open.
+**Disposition:** implementation and exact-head CI verified; full AR-011–020 source/semantic acceptance and reverse traceability remain open.
 
 
 ## U-127 — Section 4A(8) Annexure disclosure was only prohibited when an identity was present — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
@@ -2284,7 +2284,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
-**Disposition:** implementation complete; verification and full AR-011–020 semantic review remain open.
+**Disposition:** implementation and exact-head CI verified; full AR-011–020 semantic review remains open.
 
 
 ## U-128 — Section 4A(7) did not identity-bind the commanded member to the specified station commander — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
@@ -2295,7 +2295,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Correction:** added `memberCommandingOfficerIdentity` and require equality with `stationCommanderIdentity`. Added a projection theorem and a negative theorem rejecting a member whose command identity differs from the station commander named in the notice.
 
-**Verification:** exact-head full CI is pending.
+**Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
 **Disposition:** implementation and exact-head CI verified; AR-011–020 source/semantic review remains open.
 
@@ -2308,9 +2308,9 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Correction:** removed the additional-evidence Boolean from the s 4A(6) threshold. Issuance now requires a qualifying court, information on oath or affirmation in the application, reasonable grounds to believe the parties share a joint residence, and reasonable grounds to suspect a threat to the complainant's personal safety. The s 4A(5) consideration model continues to require any additional evidence actually considered to form part of the proceedings record. Added an issuance theorem for the no-additional-evidence boundary.
 
-**Verification:** exact-head full CI is pending.
+**Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
-**Disposition:** implementation complete; verification and AR-011–020 source review remain open.
+**Disposition:** implementation and exact-head CI verified; AR-011–020 source/semantic review remains open.
 
 
 ## U-130 — Active DVA-only s 5A warning, subpoena, court, person and material continuity — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
@@ -2325,7 +2325,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Regressions:** positive subpoena and warning routes; no-process boundary; wrong person, court, proceeding/event and material; absent material identity; and warning-only non-production rejection.
 
-**Verification:** code commits `99810ca9e8e42d485a6b893e633b6d59d8be0e10` and `70a846ff8e83587220ad0f23b9d33162b232630b` require exact-head full CI, including executable model inventory.
+**Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
 **Disposition:** implementation and exact-head CI verified. The active s 5A source/semantic and reverse-traceability review remains open. See `source/dva-only-section5a-active-court-process-identity-2026-12-31.md`.
 
@@ -2338,7 +2338,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Correction:** removed the three event-identity inequalities from `DVASection4AClerkNotificationPrescribedLinked`. Each triggered duty retains its own prescribed-form/manner evidence and corresponding event/matter bindings; a common event identity is not excluded. Replaced the negative alias theorem with an explicit same-event-identity non-exclusion theorem.
 
-**Verification:** exact-head full CI for this correction is pending.
+**Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
 **Disposition:** implementation complete; verification and AR-022 semantic/source review remain open.
 
@@ -2353,7 +2353,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
-**Disposition:** implementation complete; verify the projection proof and full executable model inventory.
+**Disposition:** implementation, projection proof and exact-head CI verified; AR-022 source/semantic review remains open.
 
 ## U-133 — Section 4A(10) actual execution lacked a positive execution-event identity — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
 
@@ -2363,9 +2363,9 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Correction:** where execution occurs, the predicate now requires a positive execution-event identity as well as prescribed manner. Where no execution occurs, neither condition is imposed. The existing restriction to joint-residence visit or conditional private-entry directions remains.
 
-**Verification:** exact-head full CI pending.
+**Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
-**Disposition:** implementation complete; verify the theorem projections and full executable model inventory.
+**Disposition:** implementation, theorem projections and exact-head CI verified; AR-021 source/semantic review remains open.
 
 
 ## U-134 — Active s 5(1), s 5(1A) and s 5(2) predicates omitted the current DVA court qualification — IMPLEMENTED, EXACT-HEAD CI VERIFIED; SEMANTIC REVIEW OPEN
@@ -2389,6 +2389,6 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Correction:** the form field now defaults to `False` and the compliance consequence requires (i) issuance, (ii) prescribed form and (iii) a positive interim-order identity when the duty applies. Added positive and negative compliance regressions. The s 5 court-definition wrapper now projects the issuance result from the strengthened compliance tuple. The s 5(6) effect predicate and s 5(3) capture/notification lifecycle now consume the same compliant issuance condition and bind the order-facts identity to the order identity used for service and capture; the requirement therefore cannot be bypassed by downstream consumers.
 
-**Verification:** exact-head full CI pending.
+**Verification:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory.
 
-**Disposition:** implementation complete; acceptance requires full Lean build and executable model inventory.
+**Disposition:** implementation and exact-head CI verified; full AR-021–030 nested-unit semantic acceptance and reverse traceability remain open.
