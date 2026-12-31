@@ -43,6 +43,8 @@ structure DVASection4AJointResidenceNoticeThresholdFacts where
   reasonableGroundsForBelievingJointResidence : Prop
   reasonableGroundsToSuspectThreatToComplainantPersonalSafety : Prop
   noticeIssued : Prop
+  /-- Identity of the s 4A(6)(b) monitoring notice. -/
+  noticeIdentity : Nat := 0
 
 def DVASection4AJointResidenceNoticeThresholdLinked
     (f : DVASection4AJointResidenceNoticeThresholdFacts) : Prop :=
