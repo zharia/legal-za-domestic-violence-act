@@ -1493,7 +1493,7 @@ theorem act_only_core_s7_6_child_contact_power_requires_same_child_and_best_inte
      (dva_s7_6_contact_power_requires_DVA_child_and_same_child f h).1,
      (dva_s7_6_contact_power_requires_DVA_child_and_same_child f h).2,
      dva_s7_6_contact_power_requires_court_best_interests_finding f h,
-     h.2.2.2.2.2.2.1,
+     h.2.2.2.2.2.2.1.1,
      hOrderLink.1,
      hOrderLink.2.1,
      hOrderLink.2.2.1,
