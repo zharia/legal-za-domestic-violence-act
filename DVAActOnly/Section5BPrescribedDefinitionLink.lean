@@ -31,6 +31,8 @@ inductive DVASection5BPrescribedUse
   | challengeAdditionalEvidenceAffidavitForm
   | challengeOutcomeNoticeForm
   | challengeOutcomeNoticeManner
+  | providerListCompilationManner
+  | providerListProvisionManner
   deriving DecidableEq, Repr
 
 def dvaSection5BPrescribedUses : List DVASection5BPrescribedUse :=
@@ -51,10 +53,12 @@ def dvaSection5BPrescribedUses : List DVASection5BPrescribedUse :=
   , .challengeAdditionalEvidenceAffidavitForm
   , .challengeOutcomeNoticeForm
   , .challengeOutcomeNoticeManner
+  , .providerListCompilationManner
+  , .providerListProvisionManner
   ]
 
 theorem dva_s5b_prescribed_use_inventory_has_seventeen_entries :
-    dvaSection5BPrescribedUses.length = 17 := by decide
+    dvaSection5BPrescribedUses.length = 19 := by decide
 
 /-- Evidence that one specific section 5B event's form or manner is
 "prescribed" within the DVA section 1 definition. -/
