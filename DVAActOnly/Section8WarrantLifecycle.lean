@@ -123,6 +123,8 @@ structure DVASection8FurtherWarrantIdentityFacts where
   complainantIdentity : Nat
   complainantEvidence : DVASection1ComplainantEvidence
   affidavitComplainantIdentity : Nat
+  /-- Identity of the s 8(3) further-warrant affidavit. -/
+  affidavitIdentity : Nat := 0
   respondentIdentity : Nat
   existingWarrantIdentity : Nat
   existingWarrantProtectionOrderIdentity : Nat
