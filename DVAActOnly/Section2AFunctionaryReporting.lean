@@ -221,9 +221,9 @@ theorem dva_s2a_no_further_service_or_referral_is_permitted
     DVASection2AMayProvideOrRefer f := by
   intro _
   intro hAction
-  rcases hAction with hService | hReferral
-  · exact False.elim (hNoService hService)
-  · exact False.elim (hNoReferral hReferral)
+  cases hAction with
+  | inl hService => contradiction
+  | inr hReferral => contradiction
 
 theorem dva_s2a_further_services_require_prior_risk_assessment_evaluation
     (f : DVASection2AFunctionaryReportingFacts)
@@ -280,7 +280,7 @@ example : ¬ DVASection2AMayProvideOrRefer
       functionaryMedical, DVASection1FunctionaryDetailedQualifies,
       DVASection1ProtectedPersonQualifies,
       DVASection1Child]
-  have hAction : (True ∨ False) := Or.inl True
+  have hAction : (True ∨ False) := Or.inl True.intro
   have hEval := h hTrigger hAction
   exact hEval
 
@@ -318,8 +318,8 @@ theorem dva_s2a_compliance_requires_report_and_risk_assessment
     (hTrigger : DVASection2AReportingTrigger f)
     (hCompliant : DVASection2ACompliant f) :
     f.reportCompletedWithoutDelay ∧ f.riskAssessmentConducted := by
-  rcases hCompliant hTrigger with ⟨hReport,hRisk,_⟩
-  exact ⟨hReport,hRisk⟩
+  have hParts := hCompliant hTrigger
+  exact ⟨hParts.1,hParts.2.1⟩
 
 /-- Section 2A(2)(b)'s risk assessment is expressly cross-referred to
 section 18B. The Act-only composition therefore keeps the functionary's
@@ -352,8 +352,8 @@ theorem dva_s2a_services_or_referral_are_not_mandatory_compliance_elements
     (hTrigger : DVASection2AReportingTrigger f)
     (hCompliant : DVASection2ACompliant f) :
     f.reportCompletedWithoutDelay ∧ f.riskAssessmentConducted := by
-  rcases hCompliant hTrigger with ⟨hReport,hRisk,_hOptionalServiceTiming⟩
-  exact ⟨hReport,hRisk⟩
+  have hParts := hCompliant hTrigger
+  exact ⟨hParts.1,hParts.2.1⟩
 
 
 example : DVASection2AReportingTrigger
