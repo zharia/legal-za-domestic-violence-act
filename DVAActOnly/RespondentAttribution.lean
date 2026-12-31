@@ -276,7 +276,7 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
       respondentIdentity := 10
       complainantIdentity := 20
-      actorDomesticRelationshipEvidence := familyRelationshipEvidence 20 30
+      actorDomesticRelationshipEvidence := thirdPartyActorEvidenceWithRelationshipRoute 20 30 .familyConsanguinityAffinityOrAdoption
       conspiredWithRespondent := True
       procuredByRespondent := False
       usedByRespondent := False
