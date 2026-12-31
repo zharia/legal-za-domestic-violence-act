@@ -180,3 +180,8 @@ The U-124/U-125 code commits are under exact-head full CI, including model inven
 The s 3(3)(b) recipient-identity review has now been carried through to four negative regression cases: wrong prescribed-list recipient, wrong notice recipient, wrong explained-notice identity and wrong explanation recipient. The active predicate already binds each of these to the DVA-defined complainant and same notice where the corresponding statutory possibility condition applies. The final regression proof projections were corrected in commit `f68bd7321967`.
 
 U-124 is implementation-complete but remains verification-pending until exact-head full CI passes, including the executable model inventory. The s 4A corrections U-125 (nonempty action selection) and U-126 (no unsupported distinct-service-event requirement) likewise remain subject to exact-head CI and continued AR-011–020 review.
+
+
+## 31 December 2026 — U-127 s 4A(8) Annexure confidentiality
+
+The s 4A(8) model previously prohibited disclosure only when an Annexure identity was present. That left a vacuous path where an absent identity allowed the disclosure flag to be true. The predicate now makes non-disclosure unconditional, while separately requiring an identified Annexure to be attached. Added a negative theorem for disclosure even when no Annexure identity is supplied. U-127 is implemented; exact-head full CI is pending.
