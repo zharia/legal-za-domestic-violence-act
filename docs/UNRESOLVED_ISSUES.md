@@ -2285,3 +2285,16 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Verification:** exact-head full CI is pending; the model-inventory stage must pass before acceptance.
 
 **Disposition:** implementation complete; verification and full AR-011–020 semantic review remain open.
+
+
+## U-128 — Section 4A(7) did not identity-bind the commanded member to the specified station commander — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** Act 116 of 1998, s 4A(7).
+
+**Defect:** the direction facts recorded a station commander and a member, but represented the command relationship only as an unindexed Boolean proposition. The model did not expose which commander was responsible for the selected member.
+
+**Correction:** added `memberCommandingOfficerIdentity` and require equality with `stationCommanderIdentity`. Added a projection theorem and a negative theorem rejecting a member whose command identity differs from the station commander named in the notice.
+
+**Verification:** exact-head full CI is pending.
+
+**Disposition:** implementation complete; verification and AR-011–020 source review remain open.
