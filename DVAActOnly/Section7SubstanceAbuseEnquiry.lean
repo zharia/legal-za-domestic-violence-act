@@ -384,6 +384,8 @@ def DVASection7_4ARecordProductionCompliant
           f.childAddressFacts = some childFacts ∧
           childFacts.protectionOrderIdentity =
             f.appearanceOrderFacts.protectionOrderIdentity ∧
+          childFacts.facts.protectionOrderIdentity =
+            childFacts.protectionOrderIdentity ∧
           childFacts.facts.childAgeInYears = f.protectedPersonAgeInYears ∧
           childFacts.facts.complainantIdentity =
             f.appearanceOrderFacts.complainantIdentity ∧
@@ -553,7 +555,11 @@ example : DVASection7_4ARecordProductionCompliant
 private def s7_4aRecordChildAddressFacts : DVASection7_4AChildAddressSafeguardFacts :=
   { protectionOrderIdentity := 10
     facts :=
-      { complainantIdentity := 1
+      { protectionOrderIdentity := 10
+        disclosureProtectionOrderIdentity := 10
+        orderComplainantIdentity := 1
+        orderProtectedPersonIdentity := 1
+        complainantIdentity := 1
         protectedPersonIdentity := 1
         protectedPersonRole := .complainant
         relatedPersonEvidence := none
@@ -562,6 +568,31 @@ private def s7_4aRecordChildAddressFacts : DVASection7_4AChildAddressSafeguardFa
         homeAddressDisclosed := False
         workAddressDisclosed := False
         childrenCourtInquiryHeld := False } }
+
+example : ¬ DVASection7_4ARecordProductionCompliant
+    { s7_4aRecordProductionFixture with
+      protectedPersonAgeInYears := 12
+      childAddressProtectionRequired := True
+      childAddressFacts := some
+        { s7_4aRecordChildAddressFacts with
+          facts :=
+            { s7_4aRecordChildAddressFacts.facts with
+              protectionOrderIdentity := 99
+              disclosureProtectionOrderIdentity := 99 } } } := by
+  simp [DVASection7_4ARecordProductionCompliant,
+    DVASection7_4AAppearanceOrderCompliant,
+    DVASection7_4ARecordCertificationQualifies,
+    DVASection7_5AddressProtectionCompliant,
+    DVASection7_5AddressOmissionCompliant,
+    DVASection7_5ProtectedPersonQualifies,
+    DVASection7_5SafetyDirectionCompliant,
+    DVASection7ChildAddressNonDisclosureCompliant,
+    DVASection7ChildAddressProtectedPersonQualifies,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1Child,s7_4aRecordProductionFixture,
+    s7_4aRecordAppearanceOrder,s7_4aRecordCertification,
+    s7_4aRecordAddressProtection,s7_4aRecordCourtFacts,
+    s7_4aRecordChildAddressFacts]
 
 example : DVASection7_4ARecordProductionCompliant
     { s7_4aRecordProductionFixture with
