@@ -2,8 +2,8 @@
 
 **Date:** 31 December 2026  
 **Status:** ACCEPTED — one s 5A prescribed-manner use-site operationally joined.  
-**Code head:** `3652271da16da47b36098918b730f1eff241340e`.  
-**Exact-head full CI:** [53025572777](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53025572777) — passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+**Code head:** `b9edf42a4b48d97dd1fe76aa625687113218e212`.  
+**Exact-head full CI:** [53026722003](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026722003) — passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Source and operational consumer
 
