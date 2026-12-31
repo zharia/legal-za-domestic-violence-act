@@ -215,7 +215,7 @@ example : DVASection7_5AddressProtectionCompliant
     { omissionFacts :=
         { protectedPerson := s7_5RelatedPerson
           detailsIncluded := []
-          natureOfOrderTermsNecessitatesInclusion := False }
+          detailsNecessitatedByOrderTerms := [] }
       safetyDirectionFacts :=
         { protectionOrderIdentity := 11
           complainantIdentity := 1
@@ -252,7 +252,7 @@ example : ¬ DVASection7_5AddressProtectionCompliant
         { protectedPerson :=
             { s7_5RelatedPerson with protectedPersonIdentity := 99 }
           detailsIncluded := []
-          natureOfOrderTermsNecessitatesInclusion := False }
+          detailsNecessitatedByOrderTerms := [] }
       safetyDirectionFacts :=
         { s7_5Direction with directionIssued := False } } := by
   simp [DVASection7_5AddressProtectionCompliant,
@@ -266,7 +266,7 @@ example : ¬ DVASection7_5AddressProtectionCompliant
     { omissionFacts :=
         { protectedPerson := s7_5Complainant
           detailsIncluded := []
-          natureOfOrderTermsNecessitatesInclusion := False }
+          detailsNecessitatedByOrderTerms := [] }
       safetyDirectionFacts :=
         { s7_5Direction with
           directionIssued := True
@@ -283,7 +283,7 @@ example : ¬ DVASection7_5AddressProtectionCompliant
     { omissionFacts :=
         { protectedPerson := s7_5Complainant
           detailsIncluded := []
-          natureOfOrderTermsNecessitatesInclusion := False }
+          detailsNecessitatedByOrderTerms := [] }
       safetyDirectionFacts :=
         { s7_5Direction with protectionOrderIdentity := 99 } } := by
   simp [DVASection7_5AddressProtectionCompliant,
@@ -297,7 +297,7 @@ example : ¬ DVASection7_5AddressProtectionCompliant
     { omissionFacts :=
         { protectedPerson := s7_5Complainant
           detailsIncluded := []
-          natureOfOrderTermsNecessitatesInclusion := False }
+          detailsNecessitatedByOrderTerms := [] }
       safetyDirectionFacts :=
         { s7_5Direction with protectedPersonIdentity := 99 } } := by
   simp [DVASection7_5AddressProtectionCompliant,
