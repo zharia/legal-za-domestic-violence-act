@@ -7,7 +7,7 @@
 
 ## 1. Current accepted implementation head
 
-Latest accepted substantive code head: `ee955c74886ebf6c15461c79c285b21095eb9e9a`. Exact-head full CI [52992231847](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52992231847) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The active s 1 court definition, s 11, s 12, s 15, s 16 and s 17 models target the current operative Act only; superseded harassment/emotional-abuse models and historical selectors are excluded from the active DVA-only core. External Acts remain opaque.
+Latest accepted substantive code head: `417ad33e273aca4a220610984aa3198ea2624116`. Exact-head full CI [52997096618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997096618) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The active s 1 court definition, s 11, s 12, s 15, s 16 and s 17 models target the current operative Act only; superseded harassment/emotional-abuse models and historical selectors are excluded from the active DVA-only core. External Acts remain opaque.
 
 ## 2. Statutory coverage checkpoint
 
@@ -16,7 +16,7 @@ The completion denominator is the current Act's operative units: Preamble, long 
 | Current Act unit | Existing model/evidence | Remaining acceptance work |
 |---|---|---|
 | Preamble / long title | Structural/source inventory exists | Final source-unit and semantic traceability reconciliation |
-| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried | A5 definition-consumer closure for remaining terms; current-source/effective-status reconciliation. U-083 remains a reasoned provisional interpretation; U-084 typed harassment communication evidence is resolved. Independent legal review remains Stage 10 |
+| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried | A5 definition-consumer closure for remaining terms; current-source/effective-status reconciliation. U-083 remains a reasoned provisional interpretation; U-084 typed harassment communication evidence is resolved; s 1(1) third-party actor outsider evidence now has six identity-bound route records and DVA-only consumer integration. Independent legal review remains Stage 10 |
 | s 2 — duties of SAPS and clerks | Assistance and rights models exist | Paragraph-level source-to-model disposition and independent review |
 | s 3 — arrest | Current arrest framework modelled | Source-to-predicate and boundary review |
 | s 3A — entry into private residence | Private-residence entry gateway modelled; CPA reference opaque | Current-source and commencement-status closure; no CPA test imported |
@@ -204,3 +204,15 @@ Source: `source/dva-section7-2-a-ii-accompaniment-destination-2026-12-31.md`. U-
 - [x] Direct commencement dates stated in permitted amending-Act text remain recorded; the operative wording was not altered.
 - [x] Source record: `source/current-act-transcription-current-scope-cleanup-2026-12-31.md`.
 - [x] Exact-head current code CI [52981098391](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52981098391) passed at `9d7e0c6724bfa543efb0ddab6a02f98344cd0c8f`.
+
+
+## 31 December 2026 — s 1(1) third-party actor six-route outsider evidence
+
+- [x] Replaced the actor's single relationship evidence slot with six route-specific records: marriage, cohabitation, parental responsibility, family, intimate relationship, and close relationship with shared/formerly-shared residence.
+- [x] Bound every route record to the same complainant and actor identities and required the corresponding domestic relationship not to be established.
+- [x] Preserved the independent respondent-nexus alternatives (conspired, procured, used) and actor-conduct alternatives (committed, aided).
+- [x] Migrated current DVA-only consumer fixtures in child exposure, unauthorised entry, residual conduct, harassment relief, third-party deeming and respondent evidence linkage.
+- [x] Added/retained positive, negative, wrong-identity and six-route boundary regressions.
+- [x] Exact-head full CI [52997096618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997096618) passed at `417ad33e273aca4a220610984aa3198ea2624116`, including executable model inventory.
+
+Source: `source/dva-section1-third-party-actor-six-route-outsider-evidence-2026-12-31.md`. This is a bounded s 1(1) increment; the full A5 definition-consumer audit and whole-Act closure remain open.
