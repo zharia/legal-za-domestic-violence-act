@@ -2343,7 +2343,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Disposition:** implementation complete; verification and AR-022 semantic/source review remain open.
 
 
-## U-131 — Section 4A(11) delegate report was not identity-bound to the named station commander — IMPLEMENTED, VERIFICATION PENDING
+## U-132 — Section 4A(11) delegate report was not identity-bound to the named station commander — IMPLEMENTED, VERIFICATION PENDING
 
 **Current-Act scope:** s 4A(11).
 
@@ -2355,7 +2355,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Disposition:** implementation complete; verify the projection proof and full executable model inventory.
 
-## U-132 — Section 4A(10) actual execution lacked a positive execution-event identity — IMPLEMENTED, VERIFICATION PENDING
+## U-133 — Section 4A(10) actual execution lacked a positive execution-event identity — IMPLEMENTED, VERIFICATION PENDING
 
 **Current-Act scope:** s 4A(10).
 
@@ -2368,7 +2368,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Disposition:** implementation complete; verify the theorem projections and full executable model inventory.
 
 
-## U-133 — Active s 5(1), s 5(1A) and s 5(2) predicates omitted the current DVA court qualification — IMPLEMENTED, VERIFICATION PENDING
+## U-134 — Active s 5(1), s 5(1A) and s 5(2) predicates omitted the current DVA court qualification — IMPLEMENTED, VERIFICATION PENDING
 
 **Current-Act scope:** s 1 definition of “court”, consumed by ss 5(1), 5(1A) and 5(2).
 
@@ -2381,7 +2381,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Disposition:** implementation complete; acceptance requires full Lean build and executable model inventory. The model does not establish territorial jurisdiction or authenticate a real court.
 
 
-## U-134 — Section 5(2) compliance did not require the prescribed order form — IMPLEMENTED, VERIFICATION PENDING
+## U-135 — Section 5(2) compliance did not require the prescribed order form — IMPLEMENTED, VERIFICATION PENDING
 
 **Current-Act scope:** s 5(2).
 
