@@ -234,8 +234,8 @@ example : ¬ DVASection1ChildExposureQualifies
     DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
     DVASection1ThirdPartyActorRelationshipRouteAbsent,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
-    thirdPartyActorRelationshipEvidenceForRoute,
-    DVASection1DomesticRelationshipEstablished,
+    thirdPartyActorRelationshipEvidenceForRoute,childNoRelationshipEvidence,
+    childFamilyRelationshipEvidence,DVASection1DomesticRelationshipEstablished,
     DVASection1ChildExposureUnderlyingEventLinked,
     DVASection1Child]
 
