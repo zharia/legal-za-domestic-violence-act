@@ -39,7 +39,7 @@ theorem dva_s2a_report_form_and_manner_require_section1_prescribed_evidence
       DVASection1PrescribedQualifies f.reportMannerEvidence.prescribedMatter := by
   rcases h with ⟨_, hEvidence⟩
   rcases hEvidence hTrigger with ⟨hForm, hManner⟩
-  exact ⟨hForm.2.2.2.2.2, hManner.2.2.2.2.2⟩
+  exact ⟨hForm.2.2.2.2, hManner.2.2.2.2⟩
 
 theorem dva_s2a_report_form_rejects_wrong_report_event
     (f : DVASection2AReportPrescribedLinkFacts)
@@ -126,7 +126,7 @@ theorem dva_s2b_report_form_and_manner_require_section1_prescribed_evidence
       DVASection1PrescribedQualifies f.reportMannerEvidence.prescribedMatter := by
   rcases h with ⟨_, _, _, hEvidence⟩
   rcases hEvidence hReport with ⟨hForm, hManner⟩
-  exact ⟨hForm.2.2.2.2.2, hManner.2.2.2.2.2⟩
+  exact ⟨hForm.2.2.2.2, hManner.2.2.2.2⟩
 
 theorem dva_s2b_report_form_rejects_wrong_report_event
     (f : DVASection2BReportPrescribedLinkFacts)
