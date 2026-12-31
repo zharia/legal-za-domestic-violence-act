@@ -2298,3 +2298,16 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Verification:** exact-head full CI is pending.
 
 **Disposition:** implementation complete; verification and AR-011–020 source review remain open.
+
+
+## U-129 — Section 4A(6) made discretionary additional evidence a mandatory issuance condition — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** Act 116 of 1998, s 4A(5)–(6).
+
+**Defect:** s 4A(5) permits the court to consider additional evidence as it deems fit, but the s 4A(6) threshold model required `additionalEvidenceConsideredByCourt` to be true whenever a notice was issued. That converted the discretionary evidence power into a mandatory evidential precondition, even where the sworn application itself established the statutory grounds.
+
+**Correction:** removed the additional-evidence Boolean from the s 4A(6) threshold. Issuance now requires a qualifying court, information on oath or affirmation in the application, reasonable grounds to believe the parties share a joint residence, and reasonable grounds to suspect a threat to the complainant's personal safety. The s 4A(5) consideration model continues to require any additional evidence actually considered to form part of the proceedings record. Added an issuance theorem for the no-additional-evidence boundary.
+
+**Verification:** exact-head full CI is pending.
+
+**Disposition:** implementation complete; verification and AR-011–020 source review remain open.
