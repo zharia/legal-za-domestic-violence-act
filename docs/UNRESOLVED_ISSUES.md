@@ -2281,7 +2281,7 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 **Disposition — RESOLVED:** all three s 7(7)(a) protected decision classes have negative coverage. AR-050 remains open for full nested-unit review.
 
 
-## U-116 — Section 7(4A)(c) report acquisition was not bound to the attached prosecutor identity — IN VERIFICATION
+## U-116 — Section 7(4A)(c) report acquisition was not bound to the attached prosecutor identity — RESOLVED
 
 **Current-Act scope:** Act 116 of 1998, s 7(4A)(c). The external report regime remains opaque.
 
@@ -2289,6 +2289,17 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 
 **Correction:** added `reportObtainedByProsecutorIdentity`; the active duty now requires equality with `prosecutorIdentity` whenever the paragraph (a) appearance order exists. The core projection exposes the equality. Added a negative regression rejecting a report attributed to a different prosecutor. Removed the unused `magistrateIdentity` field from the paragraph (b) warrant facts while retaining the statutory magistrate-of-relevant-court qualification proposition. Source: `source/dva-section7-4a-c-prosecutor-report-identity-2026-12-31.md`.
 
-**Verification:** exact-head full CI [52954396965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954396965) is the initial code verification; latest field-cleanup head is queued in [52954459500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954459500). Do not resolve until the latest exact-head run passes the full Lean build and executable model inventory.
+**Verification:** exact-head full CI [52954752370](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954752370) passed at code head `7329e7808d3922be76fdc8a10f6adf5c35f49073`, including full Lean build and executable model inventory.
 
-**Closure criteria:** full exact-head CI; confirm the report actor equality is exposed in the core projection and the negative mismatch regression is in the executable inventory.
+**Disposition — RESOLVED:** report acquisition is bound to the attached prosecutor identity, the core projection exposes the equality, and the negative mismatch regression is included in the executable inventory.
+
+
+## U-117 — Section 7(4A)(a) hearing evidence was not bound to the same hearing, order and respondent — IN VERIFICATION
+
+**Current-Act scope:** Act 116 of 1998, s 7(4A)(a). External substance-abuse statutory criteria remain opaque.
+
+**Defect:** the appearance-order model required evidence at a section 6 hearing and a court satisfaction proposition, but did not bind the evidence to the same section 6 hearing, protection order and respondent identified by the appearance-order facts.
+
+**Correction:** added `evidenceHearingIdentity`, `evidenceProtectionOrderIdentity` and `evidenceSubjectRespondentIdentity`; the appearance-order predicate requires equality with the corresponding hearing/order/respondent identities. The core projection exposes all three equalities. Negative regressions separately reject a different respondent, hearing or protection order. Source: `source/dva-section7-4a-a-evidence-identity-2026-12-31.md`.
+
+**Verification:** exact-head full CI [52954999569](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954999569) is pending for the latest regression head; do not resolve until full Lean build and executable model inventory pass.
