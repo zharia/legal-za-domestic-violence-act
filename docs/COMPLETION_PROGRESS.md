@@ -139,3 +139,18 @@ All 19 distinct s 5B prescribed-use constructors are composed with active operat
 Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at code head `74a753c9516ed52c60f145fd9c8753e0cc7cd681`. Details: source closure notes for ss 2–5B.
 
 **Still open at this checkpoint:** the broader 52-term section 1 definition-consumer audit beyond “prescribed”; the 93-rule semantic review; per-unit 720-source-unit / 693 nested-unit semantic, proof/test and reverse-traceability closure; semantic-vacuity and cross-section integrity; bounded interpretation/commencement; independent South African legal review.
+
+
+## 31 December 2026 — continuation batch: s 2A, ss 2B–3A and s 13
+
+The continuation review corrected several semantic and proof-level defects:
+
+- s 2A: preserved the optional character of further services/referral and corrected theorem projections to expose only mandatory reporting and risk-assessment duties.
+- s 2B: repaired recipient-definition projections and a nested record fixture; exposed report-identity links in the core recipient theorems.
+- s 3(3): removed an unsupported scene-attendance threshold and an erroneous arrest-route dependency; restored the assisting SAPS-member condition, bound further assistance to the responsible non-SAPS peace officer, and added negative regressions.
+- s 3A: linked suspicion to the same information-holder, private residence and SAPS member; added wrong-person/wrong-residence regressions and an identity-continuity theorem. Actual presence remains observational rather than a statutory gateway condition.
+- s 13(1)(a)–(b): linked ordinary immediate service and shared-residence personal service to one service-event identity; added a mismatched-event negative regression.
+
+At head `7f2a37b228bd5d385c6fb1bca7bb3d321b1d1775`, exact-head CI [53033567064](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033567064) had passed the import-boundary, whitespace, proof-hole, Lake-resolution and full Lean-build steps. The executable model-inventory step remained in progress at the time of recording. Do not mark this run fully green until its final conclusion is successful.
+
+The accepted 72/72 prescribed-use operational joins and 720/720 source-path/canonical-ID mappings remain accepted. They do not close the broader section 1 definition-consumer audit, 93-rule semantic review, per-unit 720-row proof/test and reverse-traceability acceptance, commencement/interpretation dispositions, or independent legal review. See the updated whole-Act aggregate completion plan for the dependency-ordered remaining work.
