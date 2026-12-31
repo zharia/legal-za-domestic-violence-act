@@ -23,28 +23,33 @@ structure DVASection9FinalOrderNotificationPrescribedLinkFacts where
 def DVASection9FinalOrderNotificationPrescribedLinked
     (f : DVASection9FinalOrderNotificationPrescribedLinkFacts) : Prop :=
   DVASection9FinalOrderNotificationIdentityCompliant f.notificationFacts ∧
-    DVASection1PrescribedUseEvidenceQualifies
-      f.prescribedMannerEvidence
-      .section9FinalOrderNotificationManner
-      f.notificationEventIdentity
-      f.notificationFacts.protectionOrderIdentity
+    (f.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent →
+      DVASection1PrescribedUseEvidenceQualifies
+        f.prescribedMannerEvidence
+        .section9FinalOrderNotificationManner
+        f.notificationEventIdentity
+        f.notificationFacts.protectionOrderIdentity)
 
 theorem dva_s9_4_a_notification_requires_prescribed_manner_evidence
     (f : DVASection9FinalOrderNotificationPrescribedLinkFacts)
-    (h : DVASection9FinalOrderNotificationPrescribedLinked f) :
+    (h : DVASection9FinalOrderNotificationPrescribedLinked f)
+    (hTriggered : f.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent) :
     f.prescribedMannerEvidence.useSite =
       .section9FinalOrderNotificationManner ∧
     f.prescribedMannerEvidence.eventIdentity = f.notificationEventIdentity ∧
     f.prescribedMannerEvidence.matterIdentity =
       f.notificationFacts.protectionOrderIdentity :=
-  ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+  have hEvidence := h.2 hTriggered
+  exact ⟨hEvidence.1, hEvidence.2.1, hEvidence.2.2.1⟩
 
 theorem dva_s9_4_a_rejects_wrong_notification_event
     (f : DVASection9FinalOrderNotificationPrescribedLinkFacts)
     (h : DVASection9FinalOrderNotificationPrescribedLinked f)
+    (hTriggered : f.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent)
     (hWrong : f.prescribedMannerEvidence.eventIdentity ≠
-      f.notificationEventIdentity) : False :=
-  hWrong h.2.2.1
+      f.notificationEventIdentity) : False := by
+  have hEvidence := h.2 hTriggered
+  exact hWrong hEvidence.2.1
 
 /-- Section 10(1)(a): prescribed manner for a variation/set-aside
 application is bound to the application notice and existing s 6 order. -/
@@ -55,22 +60,25 @@ structure DVASection10ApplicationPrescribedLinkFacts where
 def DVASection10ApplicationPrescribedLinked
     (f : DVASection10ApplicationPrescribedLinkFacts) : Prop :=
   DVASection10VariationApplicationCompliant f.applicationFacts ∧
-    DVASection1PrescribedUseEvidenceQualifies
-      f.prescribedMannerEvidence
-      .section10VariationApplicationManner
-      f.applicationFacts.applicationNoticeIdentity
-      f.applicationFacts.protectionOrderIdentity
+    (f.applicationFacts.applicationMade →
+      DVASection1PrescribedUseEvidenceQualifies
+        f.prescribedMannerEvidence
+        .section10VariationApplicationManner
+        f.applicationFacts.applicationNoticeIdentity
+        f.applicationFacts.protectionOrderIdentity)
 
 theorem dva_s10_1_a_application_requires_prescribed_manner_evidence
     (f : DVASection10ApplicationPrescribedLinkFacts)
-    (h : DVASection10ApplicationPrescribedLinked f) :
+    (h : DVASection10ApplicationPrescribedLinked f)
+    (hApplied : f.applicationFacts.applicationMade) :
     f.prescribedMannerEvidence.useSite =
       .section10VariationApplicationManner ∧
     f.prescribedMannerEvidence.eventIdentity =
       f.applicationFacts.applicationNoticeIdentity ∧
     f.prescribedMannerEvidence.matterIdentity =
       f.applicationFacts.protectionOrderIdentity :=
-  ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+  have hEvidence := h.2 hApplied
+  exact ⟨hEvidence.1, hEvidence.2.1, hEvidence.2.2.1⟩
 
 theorem dva_s10_1_a_rejects_wrong_application_order
     (f : DVASection10ApplicationPrescribedLinkFacts)
@@ -89,15 +97,17 @@ structure DVASection10OutcomeNoticePrescribedLinkFacts where
 def DVASection10OutcomeNoticePrescribedLinked
     (f : DVASection10OutcomeNoticePrescribedLinkFacts) : Prop :=
   DVASection10ClerkNoticeIdentityCompliant f.noticeFacts ∧
-    DVASection1PrescribedUseEvidenceQualifies
-      f.prescribedNoticeEvidence
-      .section10VariationOutcomeNotice
-      f.noticeEventIdentity
-      f.noticeFacts.noticeProtectionOrderIdentity
+    (f.noticeFacts.baseFacts.protectionOrderVariedOrSetAside →
+      DVASection1PrescribedUseEvidenceQualifies
+        f.prescribedNoticeEvidence
+        .section10VariationOutcomeNotice
+        f.noticeEventIdentity
+        f.noticeFacts.noticeProtectionOrderIdentity)
 
 theorem dva_s10_3_notice_requires_prescribed_notice_evidence
     (f : DVASection10OutcomeNoticePrescribedLinkFacts)
-    (h : DVASection10OutcomeNoticePrescribedLinked f) :
+    (h : DVASection10OutcomeNoticePrescribedLinked f)
+    (hVariedOrSetAside : f.noticeFacts.baseFacts.protectionOrderVariedOrSetAside) :
     f.prescribedNoticeEvidence.useSite = .section10VariationOutcomeNotice ∧
     f.prescribedNoticeEvidence.eventIdentity = f.noticeEventIdentity ∧
     f.prescribedNoticeEvidence.matterIdentity =
@@ -114,15 +124,17 @@ structure DVASection13OrdinaryServicePrescribedLinkFacts where
 def DVASection13OrdinaryServicePrescribedLinked
     (f : DVASection13OrdinaryServicePrescribedLinkFacts) : Prop :=
   DVASection13AffectedRecipientCompliant f.serviceFacts ∧
-    DVASection1PrescribedUseEvidenceQualifies
-      f.prescribedMannerEvidence
-      .section13OrdinaryServiceManner
-      f.serviceEventIdentity
-      f.serviceFacts.serviceFacts.documentIdentity
+    (f.serviceFacts.serviceFacts.serviceEffectedImmediately →
+      DVASection1PrescribedUseEvidenceQualifies
+        f.prescribedMannerEvidence
+        .section13OrdinaryServiceManner
+        f.serviceEventIdentity
+        f.serviceFacts.serviceFacts.documentIdentity)
 
 theorem dva_s13_1_a_service_requires_prescribed_manner_evidence
     (f : DVASection13OrdinaryServicePrescribedLinkFacts)
-    (h : DVASection13OrdinaryServicePrescribedLinked f) :
+    (h : DVASection13OrdinaryServicePrescribedLinked f)
+    (hServed : f.serviceFacts.serviceFacts.serviceEffectedImmediately) :
     f.prescribedMannerEvidence.useSite = .section13OrdinaryServiceManner ∧
     f.prescribedMannerEvidence.eventIdentity = f.serviceEventIdentity ∧
     f.prescribedMannerEvidence.matterIdentity =
@@ -139,15 +151,17 @@ structure DVASection13AlternativeServicePrescribedLinkFacts where
 def DVASection13AlternativeServicePrescribedLinked
     (f : DVASection13AlternativeServicePrescribedLinkFacts) : Prop :=
   DVASection13AlternativeServiceExecutionCompliant f.executionFacts ∧
-    DVASection1PrescribedUseEvidenceQualifies
-      f.prescribedMannerEvidence
-      .section13AlternativeServiceManner
-      f.serviceAttemptEventIdentity
-      f.executionFacts.documentIdentity
+    (f.executionFacts.orderFacts.courtMadeAlternativeServiceOrder →
+      DVASection1PrescribedUseEvidenceQualifies
+        f.prescribedMannerEvidence
+        .section13AlternativeServiceManner
+        f.serviceAttemptEventIdentity
+        f.executionFacts.documentIdentity)
 
 theorem dva_s13_1_c_alternative_service_requires_prescribed_manner_evidence
     (f : DVASection13AlternativeServicePrescribedLinkFacts)
-    (h : DVASection13AlternativeServicePrescribedLinked f) :
+    (h : DVASection13AlternativeServicePrescribedLinked f)
+    (hOrder : f.executionFacts.orderFacts.courtMadeAlternativeServiceOrder) :
     f.prescribedMannerEvidence.useSite = .section13AlternativeServiceManner ∧
     f.prescribedMannerEvidence.eventIdentity =
       f.serviceAttemptEventIdentity ∧
