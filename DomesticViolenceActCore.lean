@@ -1888,6 +1888,8 @@ theorem act_only_core_s7_4a_e_record_production_requires_same_hearing_record_and
           f.childAddressFacts = some childFacts ∧
           childFacts.protectionOrderIdentity =
             f.appearanceOrderFacts.protectionOrderIdentity ∧
+          childFacts.facts.protectionOrderIdentity =
+            childFacts.protectionOrderIdentity ∧
           childFacts.facts.childAgeInYears = f.protectedPersonAgeInYears ∧
           childFacts.facts.complainantIdentity =
             f.appearanceOrderFacts.complainantIdentity ∧
