@@ -129,6 +129,7 @@ import DVAActOnly.UnauthorisedEntry
 import DVAActOnly.Section3APrivateResidenceEntry
 import DVAActOnly.Section3ArrestAssistance
 import DVAActOnly.Section3PrescribedLink
+import DVAActOnly.Section1PrescribedCrossSectionInventory
 import DVAActOnly.Section3Section18BAssistanceLink
 import DVAActOnly.ResidualConduct
 import DVAActOnly.DomesticViolenceUmbrella
