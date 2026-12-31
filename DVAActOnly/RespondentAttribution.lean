@@ -50,15 +50,15 @@ def DVASection1ThirdPartyActorOutsiderEvidenceQualifies
     (evidence : DVASection1ThirdPartyActorRelationshipEvidence)
     (complainant actor : Nat) : Prop :=
   DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.married complainant actor
-      .marriedUnderLawCustomOrReligion ∧
+      DVASection1DomesticRelationshipRoute.marriedUnderLawCustomOrReligion ∧
   DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.cohabiting complainant actor
-      .cohabitingInNatureOfMarriage ∧
+      DVASection1DomesticRelationshipRoute.cohabitingInNatureOfMarriage ∧
   DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.parental complainant actor
-      .parentOrParentalResponsibility ∧
+      DVASection1DomesticRelationshipRoute.parentOrParentalResponsibility ∧
   DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.family complainant actor
-      .familyConsanguinityAffinityOrAdoption ∧
+      DVASection1DomesticRelationshipRoute.familyConsanguinityAffinityOrAdoption ∧
   DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.intimate complainant actor
-      .engagedDatingCustomaryOrActualOrPerceivedIntimate ∧
+      DVASection1DomesticRelationshipRoute.engagedDatingCustomaryOrActualOrPerceivedIntimate ∧
   DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.close complainant actor
       .closeRelationshipAndSharedResidence
 
@@ -165,17 +165,17 @@ theorem dva_s1_third_party_actor_outsider_evidence_requires_all_six_identity_bou
     (complainant actor : Nat)
     (h : DVASection1ThirdPartyActorOutsiderEvidenceQualifies evidence complainant actor) :
     DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.married complainant actor
-        .marriedUnderLawCustomOrReligion ∧
+        DVASection1DomesticRelationshipRoute.marriedUnderLawCustomOrReligion ∧
       DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.cohabiting complainant actor
-        .cohabitingInNatureOfMarriage ∧
+        DVASection1DomesticRelationshipRoute.cohabitingInNatureOfMarriage ∧
       DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.parental complainant actor
-        .parentOrParentalResponsibility ∧
+        DVASection1DomesticRelationshipRoute.parentOrParentalResponsibility ∧
       DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.family complainant actor
-        .familyConsanguinityAffinityOrAdoption ∧
+        DVASection1DomesticRelationshipRoute.familyConsanguinityAffinityOrAdoption ∧
       DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.intimate complainant actor
-        .engagedDatingCustomaryOrActualOrPerceivedIntimate ∧
+        DVASection1DomesticRelationshipRoute.engagedDatingCustomaryOrActualOrPerceivedIntimate ∧
       DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.close complainant actor
-        .closeRelationshipAndSharedResidence :=
+        DVASection1DomesticRelationshipRoute.closeRelationshipAndSharedResidence :=
   h
 
 theorem dva_s1_third_party_actor_requires_respondent_nexus
@@ -287,8 +287,10 @@ example : DVASection1ThirdPartyActorQualifies
       usedByRespondent := True
       committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
       aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False } := by
-  simp [DVASection1ThirdPartyActorQualifies,noRelationshipEvidence,
-    DVASection1DomesticRelationshipEstablished]
+  simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,noRelationshipEvidence,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
@@ -418,8 +420,10 @@ example : ¬ DVASection1ThirdPartyActorQualifies
       usedByRespondent := False
       committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
       aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False } := by
-  simp [DVASection1ThirdPartyActorQualifies,noRelationshipEvidence,
-    DVASection1DomesticRelationshipEstablished]
+  simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,noRelationshipEvidence,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
@@ -431,8 +435,10 @@ example : ¬ DVASection1ThirdPartyActorQualifies
       usedByRespondent := False
       committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := False
       aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False } := by
-  simp [DVASection1ThirdPartyActorQualifies,noRelationshipEvidence,
-    DVASection1DomesticRelationshipEstablished]
+  simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,noRelationshipEvidence,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
 
 example : DVASection1RespondentQualifies
     { respondentIdentity := 10
@@ -465,9 +471,11 @@ example : DVASection1RespondentQualifies
   simp [DVASection1RespondentQualifies,
     DVASection1RespondentDomesticRelationshipLinked,
     DVASection1RespondentThirdPartyRouteQualifies,
-    DVASection1ThirdPartyActorQualifies,
+    DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
     familyRelationshipEvidence,noRelationshipEvidence,
-    DVASection1DomesticRelationshipEstablished]
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1RespondentQualifies
     { respondentIdentity := 10
