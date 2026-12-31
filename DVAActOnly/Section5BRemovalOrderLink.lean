@@ -45,6 +45,8 @@ structure DVASection5BRemovalOrderTargetFacts where
   removalOrderIssuedAtSameTimeAsProtectionOrder : Prop
   removalOrderIdentity : Nat
   protectionOrderIdentity : Nat
+  protectionOrderCourtFacts : DVASection1CourtFacts
+  removalOrderCourtIdentity : Nat
   removalOrderProtectionOrderIdentity : Nat
   orderRequiresImmediateRemovalOrDisablement : Prop
   orderedProviderIdentity : Nat
@@ -75,7 +77,9 @@ def DVASection5BRemovalOrderTargetQualifies
   0 < f.removalOrderIdentity ∧
   0 < f.protectionOrderIdentity ∧
   f.removalOrderProtectionOrderIdentity = f.protectionOrderIdentity ∧
-  f.orderRequiresImmediateRemovalOrDisablement
+  f.orderRequiresImmediateRemovalOrDisablement ∧
+  DVASection1CourtQualifies f.protectionOrderCourtFacts ∧
+  f.removalOrderCourtIdentity = f.protectionOrderCourtFacts.courtIdentity
 
 theorem dva_s5b6_order_target_requires_same_provider_identity
     (f : DVASection5BRemovalOrderTargetFacts)
@@ -109,7 +113,7 @@ theorem dva_s5b6_host_route_binds_same_provider_and_service
     hostFacts.hostingProviderIdentity = f.providerFacts.providerIdentity ∧
       hostFacts.hostingServiceIdentity =
         f.providerFacts.serviceFacts.serviceIdentity := by
-  rcases h with ⟨_,_,_,_,_,_,_,hUse,_,_,_,_⟩
+  rcases h with ⟨_,_,_,_,_,_,_,hUse,_,_,_,_,_,_⟩
   have hHost : DVASection5BHostQualifies
       f.communicationFacts.communicationIdentity
       f.providerFacts.providerIdentity
@@ -123,14 +127,14 @@ theorem dva_s5b6_order_target_requires_same_protection_order_identity
     (f : DVASection5BRemovalOrderTargetFacts)
     (h : DVASection5BRemovalOrderTargetQualifies f) :
     f.removalOrderProtectionOrderIdentity = f.protectionOrderIdentity := by
-  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hSame,_⟩
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hSame,_,_,_⟩
   exact hSame
 
 theorem dva_s5b6_order_target_requires_immediate_removal_or_disablement
     (f : DVASection5BRemovalOrderTargetFacts)
     (h : DVASection5BRemovalOrderTargetQualifies f) :
     f.orderRequiresImmediateRemovalOrDisablement := by
-  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hImmediate⟩
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hImmediate,_,_⟩
   exact hImmediate
 
 theorem dva_s5b6_order_target_rejects_different_protection_order
@@ -148,6 +152,32 @@ theorem dva_s5b6_order_target_rejects_non_immediate_action
   intro h
   exact hNoImmediate
     (dva_s5b6_order_target_requires_immediate_removal_or_disablement f h)
+
+
+theorem dva_s5b6_order_target_requires_qualified_protection_order_court
+    (f : DVASection5BRemovalOrderTargetFacts)
+    (h : DVASection5BRemovalOrderTargetQualifies f) :
+    DVASection1CourtQualifies f.protectionOrderCourtFacts ∧
+      f.removalOrderCourtIdentity = f.protectionOrderCourtFacts.courtIdentity := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,_,hCourt,hSameCourt⟩
+  exact ⟨hCourt,hSameCourt⟩
+
+theorem dva_s5b6_order_target_rejects_different_issuing_court
+    (f : DVASection5BRemovalOrderTargetFacts)
+    (hMismatch :
+      f.removalOrderCourtIdentity ≠ f.protectionOrderCourtFacts.courtIdentity) :
+    ¬ DVASection5BRemovalOrderTargetQualifies f := by
+  intro h
+  exact hMismatch
+    (dva_s5b6_order_target_requires_qualified_protection_order_court f h).2
+
+theorem dva_s5b6_order_target_rejects_nonqualifying_protection_order_court
+    (f : DVASection5BRemovalOrderTargetFacts)
+    (hNotCourt : ¬ DVASection1CourtQualifies f.protectionOrderCourtFacts) :
+    ¬ DVASection5BRemovalOrderTargetQualifies f := by
+  intro h
+  exact hNotCourt
+    (dva_s5b6_order_target_requires_qualified_protection_order_court f h).1
 
 private def s5b6CommunicationFixture :
     DVASection1ElectronicCommunicationFacts :=
@@ -214,6 +244,10 @@ example : DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderCourtFacts := {
+        courtIdentity := 900
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      removalOrderCourtIdentity := 900
       removalOrderProtectionOrderIdentity := 900
       orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 800
@@ -234,6 +268,10 @@ example : DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderCourtFacts := {
+        courtIdentity := 900
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      removalOrderCourtIdentity := 900
       removalOrderProtectionOrderIdentity := 900
       orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 801
@@ -256,6 +294,10 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderCourtFacts := {
+        courtIdentity := 900
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      removalOrderCourtIdentity := 900
       removalOrderProtectionOrderIdentity := 900
       orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 999
@@ -276,6 +318,10 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := False
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderCourtFacts := {
+        courtIdentity := 900
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      removalOrderCourtIdentity := 900
       removalOrderProtectionOrderIdentity := 900
       orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 800
@@ -296,6 +342,10 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := False
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderCourtFacts := {
+        courtIdentity := 900
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      removalOrderCourtIdentity := 900
       removalOrderProtectionOrderIdentity := 900
       orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 800
@@ -316,6 +366,10 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderCourtFacts := {
+        courtIdentity := 900
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      removalOrderCourtIdentity := 900
       removalOrderProtectionOrderIdentity := 900
       orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 800
@@ -339,6 +393,10 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderCourtFacts := {
+        courtIdentity := 900
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      removalOrderCourtIdentity := 900
       removalOrderProtectionOrderIdentity := 900
       orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 801
@@ -362,6 +420,10 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderCourtFacts := {
+        courtIdentity := 900
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      removalOrderCourtIdentity := 900
       removalOrderProtectionOrderIdentity := 900
       orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 801
@@ -385,6 +447,10 @@ example : ¬ DVASection5BRemovalOrderTargetQualifies
       removalOrderIssuedAtSameTimeAsProtectionOrder := True
       removalOrderIdentity := 901
       protectionOrderIdentity := 900
+      protectionOrderCourtFacts := {
+        courtIdentity := 900
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+      removalOrderCourtIdentity := 900
       removalOrderProtectionOrderIdentity := 900
       orderRequiresImmediateRemovalOrDisablement := True
       orderedProviderIdentity := 801
