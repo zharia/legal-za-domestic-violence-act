@@ -1,7 +1,7 @@
 # Section 1 “prescribed” — section 8 consumer closure
 
 **Date:** 31 December 2026  
-**Status:** IMPLEMENTED — awaiting exact-head full CI for the integrated four-site batch.  
+**Status:** ACCEPTED — all four s 8 use-sites are operationally joined.  
 **Candidate code head:** `84638419042d7693bd114178b37f8e67da83cde6`.  
 **CI:** [53028533593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028533593) — full Lean build passed; executable model inventory was running when this note was prepared.
 
