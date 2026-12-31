@@ -2433,29 +2433,18 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Disposition:** bounded inquiry/payment/refund implementation verified; U-139 remains open for s 5B(10)(a) cost nexus and AR-037 nested-unit/source review.
 
 
-## U-139 — Section 5B(10)(a) cost liability lacks typed direction/provider/communication nexus — OPEN
+## U-139 — Section 5B(10)(a) cost liability lacks typed direction/provider/communication nexus — IMPLEMENTATION IN PROGRESS, VERIFICATION PENDING
 
 **Current-Act scope:** s 5B(10)(a), read with ss 5B(1)(b), 5B(6)(a), 5B(7) and 5B(9).
 
 **Source correction:** the current consolidated Act text does **not** state an express “unless the court orders otherwise” exception in s 5B(10)(a). Paragraph (a) states that the complainant is liable for the specified costs. Paragraphs (b) and (c) separately give the court discretion to hold an ability-to-pay inquiry and make an order relating to payment, including a State-payment order. That payment discretion must not be misrepresented as an express exception to paragraph (a)'s liability rule. The earlier issue wording asserting such an exception was inaccurate and is superseded by this correction.
 
-**Defect:** the current cost-liability predicate requires complainant liability for the enumerated tariff categories, but it does not bind the claimed costs to costs actually incurred by the relevant provider in carrying out the same DVA direction/communication lifecycle. The facts carry a complainant identity but no typed direction/provider/communication continuity.
+**Defect:** the original cost-liability predicate required complainant liability for enumerated tariff categories, but did not bind the claimed costs to a positively identified direction, provider and communication, or require that costs were actually incurred.
 
-**Required correction:** retain the statutory liability rule without inventing a court-otherwise exception; model the categories of costs actually incurred under s 5B(10)(a), and bind the complainant, directed provider, direction, communication and relevant service/removal/notification events to the same source facts. Keep the discretionary payment inquiry and payment-order route in s 5B(10)(b)–(c) separate from liability. Add positive, no-cost, wrong-provider, wrong-direction and wrong-communication regressions.
+**Correction in progress:** the active predicate now consumes a qualifying s 5B(1) direction gateway, binds the complainant, directed provider and communication identities, binds the cost event to the same direction identity, requires actual incurred costs and retains the statutory tariff-category coverage. Positive and negative regressions cover wrong complainant, provider, direction, communication and no-cost cases. The s 5B(10)(b)–(d) discretionary inquiry/payment/refund path remains separate; no paragraph (a) court-otherwise exception has been introduced.
 
-**Verification:** not implemented; no CI claim.
-
-**Disposition:** open. Must be closed before AR-037 is accepted.
-
-
-## U-140 — Section 5C(2) required a second complainant record even when no other application was pending — IMPLEMENTED, VERIFICATION PENDING
-
-**Current-Act scope:** s 5C(2).
-
-**Defect:** the pending-applications predicate required both current and “other application” complainant evidence to qualify unconditionally. It therefore imposed a phantom second-application validation requirement even when no other s 5(1) application was pending.
-
-**Correction:** validation of the other complainant, its respondent link and same-party comparison is now conditional on the other application actually being pending. The current application remains validated. If the other application is pending, the other complainant and respondent identities must qualify; joint handling, adjournment for a s 6 hearing and notification/service directions are required only when the parties are the same, including reversed roles. Added a no-pending theorem proving that invalid/absent other-application facts do not block the current application, plus a pending-application projection theorem.
+**Remaining semantic check:** verify that cost categories for s 5B(7) notification and s 5B(6)(a) removal are not incorrectly forced onto the s 5B(1) directed provider where the statutory event/provider may differ. If necessary, split the cost-event provider links by statutory category and bind each to its own typed event.
 
 **Verification:** exact-head full CI pending.
 
-**Disposition:** implementation complete; verify the s 5C combined consumer and complete AR-040 nested-unit/source review.
+**Disposition:** partial implementation. Do not close U-139 or AR-037 until exact-head CI passes and the category-specific provider/event nexus is resolved.
