@@ -33,6 +33,6 @@ The outsider condition is not established by testing one selected relationship r
 
 Positive outsider evidence is constructed across all six relationship records. Negative regressions reject each of the six relationship routes independently and reject mismatched complainant identity evidence. Existing positive/negative regressions retain the three respondent-nexus alternatives, the two actor-participation alternatives, respondent attribution, child exposure, unauthorised entry, residual conduct, harassment relief and s 1(2)(c) deeming.
 
-Exact-head full CI [52997035662](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997035662) passed at code head `c9d06fe3f7105355913b8c97dc3ca94908efd2ef`, including the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Final integration exact-head full CI [52997096618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997096618) passed at code head `417ad33e273aca4a220610984aa3198ea2624116`, including the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The full implementation and regression inventory is recorded in `source/dva-section1-third-party-actor-six-route-outsider-evidence-2026-12-31.md`.
 
 The model does not determine whether an alleged act occurred or whether the relationship facts are established. Those remain evidence questions for the competent court. No external enactment is imported.
