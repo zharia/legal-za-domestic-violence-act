@@ -352,7 +352,7 @@ example : ¬ DVASection7_1ProhibitionContextQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,s7_1ComplainantEvidence]
 
 
@@ -383,7 +383,7 @@ example : ¬ DVASection7_1ProhibitionContextQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,s7_1ComplainantEvidence]
 
 private def s7_1PhysicalViolenceEvidence : DVASection1DomesticViolenceEvidence :=
@@ -415,7 +415,7 @@ example : DVASection7_1AProhibitionPermitted
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1DomesticViolenceEvidenceActorIdentity,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1PhysicalAbuseQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,
     s7_1PhysicalViolenceEvidence]
@@ -443,7 +443,7 @@ example : DVASection7_1BProhibitionPermitted
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1DomesticViolenceEvidenceActorIdentity,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1PhysicalAbuseQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,
     s7_1PhysicalViolenceEvidence]
@@ -470,7 +470,7 @@ example : DVASection7_1DSpecifiedPartProhibitionPermitted
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     s7_1ComplainantEvidence,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
 example : ¬ DVASection7_1DSpecifiedPartProhibitionPermitted
@@ -515,7 +515,7 @@ example : DVASection7_1EComplainantResidenceProhibitionPermitted
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     s7_1ComplainantEvidence,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
 example : DVASection7_1FPlaceProhibitionPermitted
@@ -539,7 +539,7 @@ example : DVASection7_1FPlaceProhibitionPermitted
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     s7_1ComplainantEvidence,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
 
@@ -562,7 +562,7 @@ example : DVASection7_1FPlaceProhibitionPermitted
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7_1ComplainantEvidence,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
 example : DVASection7_1GPreventionProhibitionPermitted
@@ -590,7 +590,7 @@ example : DVASection7_1GPreventionProhibitionPermitted
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     s7_1ComplainantEvidence,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
 example : DVASection7_1HOtherSpecifiedActProhibitionPermitted
@@ -612,7 +612,7 @@ example : DVASection7_1HOtherSpecifiedActProhibitionPermitted
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
     s7_1ComplainantEvidence,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
 example : ¬ DVASection7_1BProhibitionPermitted
@@ -766,7 +766,7 @@ example : DVASection7_1AProhibitionPermitted
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1SexualHarassmentQualifies,
     DVASection1SexualHarassmentActorTargetLinked,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,
     s7_1SexualHarassmentEvidence]
 
@@ -846,7 +846,7 @@ example : DVASection7_1AProhibitionPermitted
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1SexualHarassmentQualifies,
     DVASection1SexualHarassmentActorTargetLinked,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,
     s7_1SexualHarassmentEvidence]
 
@@ -871,7 +871,7 @@ example : ¬ DVASection7_1AProhibitionPermitted
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1SexualHarassmentQualifies,
     DVASection1SexualHarassmentActorTargetLinked,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts,
     s7_1SexualHarassmentEvidence]
 
@@ -896,7 +896,7 @@ example : ¬ DVASection7_1BProhibitionPermitted
     DVASection1PhysicalAbuseQualifies,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     s7_1ComplainantEvidence,s7_1PhysicalViolenceEvidence,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
 example : ¬ DVASection7_1BProhibitionPermitted
@@ -920,7 +920,7 @@ example : ¬ DVASection7_1BProhibitionPermitted
     DVASection1PhysicalAbuseQualifies,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     s7_1ComplainantEvidence,s7_1PhysicalViolenceEvidence,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
 
@@ -943,7 +943,7 @@ example : ¬ DVASection7_1FPlaceProhibitionPermitted
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7_1ComplainantEvidence,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
 example : ¬ DVASection7_1HOtherSpecifiedActProhibitionPermitted
@@ -963,7 +963,7 @@ example : ¬ DVASection7_1HOtherSpecifiedActProhibitionPermitted
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7_1ComplainantEvidence,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
 
@@ -986,7 +986,7 @@ example : ¬ DVASection7_1FPlaceProhibitionPermitted
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7_1ComplainantEvidence,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
 
@@ -1010,7 +1010,7 @@ example : ¬ DVASection7_1DSpecifiedPartProhibitionPermitted
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7_1ComplainantEvidence,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
 example : ¬ DVASection7_1GPreventionProhibitionPermitted
@@ -1036,7 +1036,7 @@ example : ¬ DVASection7_1GPreventionProhibitionPermitted
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7_1ComplainantEvidence,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
 end DomesticViolenceAct
