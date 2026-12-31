@@ -12287,3 +12287,8 @@ The paragraph (b) model previously recorded a relevant police-station identity w
 ## Section 7(2)(a)(ii) — accompaniment destination identity — accepted 31 December 2026
 
 The peace-officer accompaniment term now records the destination identity and requires it to match the specified place identity in the order. The core projection exposes the equality and a negative regression rejects a different destination. Existing DVA peace-officer, complainant, accompaniment and personal-property assistance conditions remain. Source: `source/dva-section7-2-a-ii-accompaniment-destination-2026-12-31.md`. U-121 resolved; exact-head full CI [52977533378](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977533378) passed at `a4b48c88dc4e0cff021383d32664625bd3e2eb83`.
+
+
+## Section 7 source collation — current-Act-only correction — 31 December 2026
+
+Revised `source/section-7-exact-gazette-collation.md` so that it records only the amendment operations needed to establish the single current s 7 text and the retained subsections. Removed the excluded proclamation-derived commencement date and the pre-amendment effective-interval assertion. The effective interval for the substituted/inserted units remains unresolved under the binding source mandate; no historical version model is a deliverable. The primary Act/amending-Act sources remain only as provenance for current wording and retained text. The s 7 collation is a bounded current-text source record; A1 remains open for the rest of the Act-wide source audit.
