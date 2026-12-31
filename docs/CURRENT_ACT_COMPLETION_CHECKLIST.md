@@ -79,7 +79,7 @@ The completion denominator is the current Act's operative units: Preamble, long 
 - s 7(7)(a): refusal protection covers protection orders, conditions and other section 7 orders.
 - s 7(7)(b): the opportunity to seek relief is linked to the same opaque other-law identity without imposing an unsupported requirement that the order expressly cite that law.
 
-Source notes and exact-head CI evidence are recorded in `source/dva-section7-*.md`, `docs/TRACEABILITY.md`, `docs/COMPLETION_PROGRESS.md` and `docs/UNRESOLVED_ISSUES.md`. AR-050 remains open.
+Current-unit source-to-model matrix: `source/dva-section7-current-act-source-to-model-matrix-2026-12-31.md`. Source notes and exact-head CI evidence are recorded in `source/dva-section7-*.md`, `docs/TRACEABILITY.md`, `docs/COMPLETION_PROGRESS.md` and `docs/UNRESOLVED_ISSUES.md`. AR-050 remains open.
 
 ## 6. Explicit exclusions from the completion denominator
 
