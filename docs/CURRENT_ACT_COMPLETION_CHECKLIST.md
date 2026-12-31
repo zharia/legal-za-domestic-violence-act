@@ -7,7 +7,7 @@
 
 ## 1. Current accepted implementation head
 
-Latest accepted substantive code head: `0cfe4ff6e866bdce50665ce4fdaac14a487427cf`. Exact-head full CI [52974413882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52974413882) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The latest accepted section 16 model contains only the current amended appeal/review cross-references; the external Acts remain opaque.
+Latest accepted substantive code head: `57c8943c4efcfcbff7c8d3da6f6d122086fcf9b9`. Exact-head full CI [52976408661](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52976408661) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The latest accepted section 16 model contains only the current amended appeal/review cross-references; the external Acts remain opaque.
 
 ## 2. Statutory coverage checkpoint
 
@@ -157,3 +157,13 @@ This closes the bounded section 16 model correction, not the whole section 16 so
 - [ ] Exact-head full CI pending at code head `2448182d75ef2110d23f70f90389ee359e92c55f`.
 
 Source: `source/dva-section7-1-f-h-order-target-identity-2026-12-31.md`. This bounded correction does not close AR-050's remaining section 7 nested-unit review.
+
+
+## 31 December 2026 — s 7(1)(d)/(g) specified-part target identity
+
+- [x] Paragraph (d): the specified part is bound to the same part identity named by the protection order, as well as to the same shared residence.
+- [x] Paragraph (g): the specified-part branch binds the part to the order target and shared residence; the whole-residence branch excludes a specified-part target.
+- [x] Negative regressions reject mismatched order-target identities in both routes; existing residence-parent identity regressions remain.
+- [x] Exact-head full CI [52976408661](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52976408661) passed at code head `57c8943c4efcfcbff7c8d3da6f6d122086fcf9b9`.
+
+Source: `source/dva-section7-1-d-g-order-target-identity-2026-12-31.md`. U-119 is resolved. AR-050 remains open for the wider section 7 nested-unit review.
