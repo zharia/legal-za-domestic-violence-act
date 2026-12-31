@@ -189,7 +189,8 @@ def DVASection5PostRespondentServicePrescribedLinked
     (f : DVASection5PostRespondentServicePrescribedLinkFacts) : Prop :=
   DVASection5ClerkPostRespondentServiceSatisfied f.serviceFacts ∧
   (f.serviceFacts.respondentServedOrReturnReceived →
-    (DVASection1PrescribedUseEvidenceQualifies f.notificationFormEvidence
+    (f.serviceFacts.notificationInPrescribedFormAndManner ∧
+    DVASection1PrescribedUseEvidenceQualifies f.notificationFormEvidence
       .section5PostRespondentNotificationForm
       f.serviceFacts.notificationEventIdentity
       f.serviceFacts.interimOrderIdentity ∧
@@ -209,8 +210,16 @@ theorem dva_s5_7_b_c_post_service_requires_prescribed_notification_and_service
     DVASection1PrescribedQualifies f.notificationFormEvidence.prescribedMatter ∧
       DVASection1PrescribedQualifies f.notificationMannerEvidence.prescribedMatter ∧
       DVASection1PrescribedQualifies f.complainantServiceMannerEvidence.prescribedMatter := by
-  rcases h.2 hTriggered with ⟨hForm,hManner,hService⟩
+  rcases h.2 hTriggered with ⟨_,hForm,hManner,hService⟩
   exact ⟨hForm.2.2.2.2,hManner.2.2.2.2,hService.2.2.2.2⟩
+
+theorem dva_s5_7_b_post_service_rejects_unprescribed_notification
+    (f : DVASection5PostRespondentServicePrescribedLinkFacts)
+    (hTriggered : f.serviceFacts.respondentServedOrReturnReceived)
+    (hNotPrescribed : ¬ f.serviceFacts.notificationInPrescribedFormAndManner) :
+    ¬ DVASection5PostRespondentServicePrescribedLinked f := by
+  intro h
+  exact hNotPrescribed (h.2 hTriggered).1
 
 theorem dva_s5_7_b_c_post_service_rejects_wrong_notification_event
     (f : DVASection5PostRespondentServicePrescribedLinkFacts)
@@ -219,7 +228,8 @@ theorem dva_s5_7_b_c_post_service_rejects_wrong_notification_event
       f.serviceFacts.notificationEventIdentity) :
     ¬ DVASection5PostRespondentServicePrescribedLinked f := by
   intro h
-  exact hWrong ((h.2 hTriggered).1).2.1
+  rcases h.2 hTriggered with ⟨_, hForm, _, _⟩
+  exact hWrong hForm.2.1
 
 /-! ## s 5(8)(b) — forwarding to the complainant's chosen police station -/
 
