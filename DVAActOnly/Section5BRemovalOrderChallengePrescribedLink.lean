@@ -66,7 +66,7 @@ structure DVASection5BRemovalOrderChallengeDecisionPrescribedLinkFacts where
   challengeMannerEvidence : DVASection5BPrescribedUseEvidence
   challengeAffidavitEvidence : DVASection5BPrescribedUseEvidence
   additionalEvidenceManner : DVASection5BPrescribedUseEvidence
-  additionalEvidenceAffidavitForm : DVASection5BPrescribedUseEvidence
+  additionalEvidenceRequestAffidavitForm : DVASection5BPrescribedUseEvidence
   outcomeNoticeForm : DVASection5BPrescribedUseEvidence
   outcomeNoticeManner : DVASection5BPrescribedUseEvidence
 
@@ -80,12 +80,12 @@ def DVASection5BRemovalOrderChallengeDecisionPrescribedLinked
   (f.decisionFacts.additionalEvidenceRequested →
     DVASection5BPrescribedUseEvidenceQualifies
       f.additionalEvidenceManner .challengeAdditionalEvidenceManner
-      f.decisionFacts.additionalEvidenceIdentity
-      f.decisionFacts.additionalEvidenceIdentity ∧
+      f.decisionFacts.additionalEvidenceRequestIdentity
+      f.decisionFacts.additionalEvidenceRequestIdentity ∧
     DVASection5BPrescribedUseEvidenceQualifies
-      f.additionalEvidenceAffidavitForm .challengeAdditionalEvidenceAffidavitForm
-      f.decisionFacts.additionalEvidenceIdentity
-      f.decisionFacts.additionalEvidenceIdentity) ∧
+      f.additionalEvidenceRequestAffidavitForm .challengeAdditionalEvidenceAffidavitForm
+      f.decisionFacts.additionalEvidenceRequestIdentity
+      f.decisionFacts.additionalEvidenceRequestIdentity) ∧
   (f.decisionFacts.courtIssuedVariationOrSetAsideOrder →
     DVASection5BPrescribedUseEvidenceQualifies
       f.outcomeNoticeForm .challengeOutcomeNoticeForm
@@ -101,7 +101,7 @@ theorem dva_s5b6c_challenge_additional_evidence_requires_prescribed_manner_and_a
     (h : DVASection5BRemovalOrderChallengeDecisionPrescribedLinked f)
     (hRequested : f.decisionFacts.additionalEvidenceRequested) :
     DVASection1PrescribedQualifies f.additionalEvidenceManner.prescribedMatter ∧
-    DVASection1PrescribedQualifies f.additionalEvidenceAffidavitForm.prescribedMatter := by
+    DVASection1PrescribedQualifies f.additionalEvidenceRequestAffidavitForm.prescribedMatter := by
   rcases h with ⟨_, _, hAdditional, _⟩
   rcases hAdditional hRequested with ⟨hManner, hAffidavit⟩
   rcases hManner with ⟨_, _, _, _, hMannerPrescribed⟩
@@ -125,7 +125,7 @@ theorem dva_s5b6c_challenge_rejects_wrong_additional_evidence_event
     (hRequested : f.decisionFacts.additionalEvidenceRequested)
     (hWrong :
       f.additionalEvidenceManner.eventIdentity ≠
-        f.decisionFacts.additionalEvidenceIdentity) :
+        f.decisionFacts.additionalEvidenceRequestIdentity) :
     ¬ DVASection5BRemovalOrderChallengeDecisionPrescribedLinked f := by
   intro h
   rcases h with ⟨_, _, hAdditional, _⟩
@@ -138,7 +138,7 @@ theorem dva_s5b6c_challenge_rejects_wrong_additional_evidence_matter
     (hRequested : f.decisionFacts.additionalEvidenceRequested)
     (hWrong :
       f.additionalEvidenceManner.matterIdentity ≠
-        f.decisionFacts.additionalEvidenceIdentity) :
+        f.decisionFacts.additionalEvidenceRequestIdentity) :
     ¬ DVASection5BRemovalOrderChallengeDecisionPrescribedLinked f := by
   intro h
   rcases h with ⟨_, _, hAdditional, _⟩
