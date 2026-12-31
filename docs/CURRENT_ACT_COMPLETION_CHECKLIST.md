@@ -28,7 +28,7 @@ The completion denominator is the current Act's operative units: Preamble, long 
 | s 5C — reciprocal orders | Reciprocal protection-order model and court links exist | Final source/version and semantic reconciliation |
 | s 6 — final protection orders | Merits, hearing, service, forwarding, capture and effects extensively modelled | Source/traceability reconciliation |
 | s 6A — repository administrator | Appointment, qualifications, administrative duties, consultation and repository identity modelled | Commencement remains unestablished within the permitted source corpus; do not assign an effective date |
-| s 7 — terms and conditions | Prohibitions, monetary relief, housing, children, address protection, substance-abuse enquiry and other remedies substantially modelled. Accepted bounded current-law refinements include same-residence identity for (1)(d)/(g), context-bound (1)(gA), a subsection (1) base order for (2), detail-specific necessity for (5)(a), same-order child-address protection for (5)(c) and its (4A)(e) consumer, court/decision/condition consistency for (6), and the refusal/limited-period rules in (7). | U-108: the printed conjunction in s 7(2)(a)(i)–(ii) remains explicitly parameterised pending a properly grounded construction; complete nested-unit semantic/source/reverse-traceability review remains open. |
+| s 7 — terms and conditions | Prohibitions, monetary relief, housing, children, address protection, substance-abuse enquiry and other remedies substantially modelled. Accepted bounded current-law refinements include same-residence identity for (1)(d)/(g), context-bound (1)(gA), a subsection (1) base order for (2), detail-specific necessity for (5)(a), same-order child-address protection for (5)(c) and its (4A)(e) consumer, court/decision/condition consistency for (6), and the refusal/limited-period rules in (7). | U-108 is resolved from the current text: when paragraph (a) is selected, its single order requires both (i) weapon seizure and (ii) peace-officer accompaniment, joined by the printed “and”. Complete nested-unit semantic/source/reverse-traceability review remains open. |
 | s 8 — warrant and breach response | Warrant lifecycle and police response extensively formalised | Final source/traceability reconciliation |
 | s 9 — seizure of weapons | Weapon seizure, custody, return, forfeiture and firearm follow-up formalised | Final source/legal-effect reconciliation; external FCA content remains opaque |
 | s 10 — variation / setting aside | Notice, material change, good cause, service and outcome modelled | Final source/traceability reconciliation |
@@ -112,3 +112,9 @@ Source notes: `source/dva-section7-6-contact-decision-branch-2026-12-31.md`, `so
 - [x] **Verification:** exact-head full CI [52951989926](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52951989926) passed the full Lean build and executable model inventory on the corrected core projection.
 
 The predecessor enactment is not formalised; it is treated only as the opaque Act identified by current DVA s 21.
+
+
+## 31 December 2026 — s 7(2)(a) cumulative terms
+
+- [x] **U-108:** the current text's paragraph (a) single order contains subparagraphs (i) and (ii) joined by “and”; both terms are required when that paragraph (a) order is imposed. The model no longer offers an either-term interpretation. Independent negative regressions reject omission of either component. Source: `source/dva-section7-2-conjunction-current-text-disposition-2026-12-31.md`.
+- [ ] **Verification:** exact-head full CI [52953197705](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52953197705) must pass the full executable model inventory before this correction is CI-accepted.
