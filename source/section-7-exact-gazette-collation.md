@@ -1,16 +1,16 @@
-> **Binding scope correction — 29 December 2026:** This is a DVA text/source collation record. Any commencement date or interval below that depends on a proclamation or other non-amending instrument is superseded and must be treated as unresolved under `docs/DVA_SCOPE_MANDATE.md`. The permitted Act/amending-Act text operation remains in scope; external instruments and dates are not used. See `source/dva-provision-version-interval-register.md` for the controlling text-version treatment.
+> **Current-Act-only scope — 31 December 2026:** This collation supports the single current amended text of DVA s 7. It records only the amendment operations necessary to establish that text and the retained subsections that remain part of it. Superseded wording is not a formalisation target. Act 14/2021 s 28(1) makes commencement proclamation-dependent; because non-amending proclamations are excluded by the binding mandate, the effective interval remains unresolved. No commencement date is asserted. See `docs/CURRENT_ACT_BASELINE.md` and `source/dva-provision-version-interval-register.md`.
 
 # DVA section 7 — exact Gazette amendment collation
 
 **Review date:** 20 December 2026  
 **Checklist:** A1  
-**Principal Act:** Domestic Violence Act 116 of 1998, GG 19537, printed folio 10 (original s 7)  
+**Principal Act:** Domestic Violence Act 116 of 1998, GG 19537, printed folio 10 (source for the retained current subsections)  
 **Amending instrument:** Domestic Violence Amendment Act 14 of 2021, Act s 13, GG 45824, printed folios 44, 46 and 48  
 **Commencement:** 14 April 2023, Proclamation R.117 of 2023, GG 48419  
 **Working text:** `source/domestic-violence-act-116-of-1998.md`  
 **Status:** bounded amendment-operation and current-text collation completed; full A1 remains open.
 
-## 1. Operation and version boundary
+## 1. Current text and amendment operation
 
 Act 14/2021 s 13 does not substitute DVA s 7 as a whole. It makes four operations:
 
@@ -19,9 +19,9 @@ Act 14/2021 s 13 does not substitute DVA s 7 as a whole. It makes four operation
 3. substitutes subsection (5); and
 4. substitutes subsection (7).
 
-Subsections (3), (4) and (6) are not amended by this Act provision. Their retention is a boundary in this collation, not a certification that every retained word has independently received a full historical token-level comparison.
+Subsections (3), (4) and (6) are not amended by Act 14/2021 s 13. Their wording is retained in the current Act and is included in the current-text model. The original Act is used only as the enacted source for those retained words; no separate pre-amendment model is a deliverable.
 
-The amendment commenced on 14 April 2023. The relevant version interval is therefore the original s 7 text up to 13 April 2023 and the amended subsections from 14 April 2023. No later amendment to these s 7 units is identified in the bounded instrument register.
+Act 14/2021 s 28(1) makes commencement dependent on a proclamation. The proclamation is outside the permitted source corpus and cannot establish an effective date for this project. The enacted amendment operations and resulting current text are recorded here; the effective interval of the substituted/inserted subsections remains **unresolved**. No pre-amendment interval or parallel historical model is part of the delivery target. No later amending Act operation affecting these s 7 units is identified in the bounded Act corpus.
 
 ## 2. Enacted amendment operations and operative wording
 
@@ -29,7 +29,7 @@ The Gazette's general explanatory note provides that bold square-bracketed words
 
 ### 2.1 Subsections (1) and (2) — Act 14 s 13(a)
 
-**Subsection (1):** replaces the former list of prohibitions with the following:
+**Subsection (1):** substitutes the current list of prohibitions with the following operative wording:
 
 > (1) The court may, by means of a protection order referred to in section 5 or 6, prohibit the respondent from—
 >
@@ -135,7 +135,7 @@ The current working transcription's corresponding amended units were compared wi
 - No transcription correction was required.
 - No Lean code, ontology or tests changed.
 
-This closes the bounded DVA s 7 amendment tranche only. A1 remains open for the remaining amendment operations and retained text, the unresolved historical s 1 identities, complete discrepancy disposition and independent South African legal review. The original A1 collation did not change Lean code or tests; a separate A5 consumer-link increment was added on 23 December 2026 for the s 7(2)(a)(ii) peace-officer condition. See the section 1 defined-term inventory and traceability record.
+This closes the bounded current-text s 7 amendment collation only. A1 remains open for remaining current Act source units, retained-text checks, complete discrepancy disposition and independent South African legal review. The s 7(2)(a)(ii) peace-officer condition has a separate current-law consumer model and identity regression; see the current traceability record. No historical version reconstruction is required.
 
 ## Sources
 
