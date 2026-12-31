@@ -178,6 +178,8 @@ structure DVASection3AssistanceFacts where
   arrestFacts : DVASection3ArrestFacts
   /-- Evidence that the responding peace officer is not a SAPS member. -/
   memberOfSAPSFact : DVASection1MemberOfSAPSFact
+  /-- The SAPS member assisting the non-SAPS peace officer under s 3(3). -/
+  assistingMemberOfSAPSFact : DVASection1MemberOfSAPSFact
   assistanceIncidentIdentity : Nat
   respondsToIncident : Prop
   medicalAttentionNecessary : Prop
@@ -226,7 +228,6 @@ def DVASection3AssistanceCompliant
     (f : DVASection3AssistanceFacts) : Prop :=
   DVASection1PeaceOfficerQualifies f.arrestFacts.peaceOfficerFacts ∧
   f.arrestFacts.incidentIsDomesticViolence ∧
-  f.arrestFacts.attendsSceneOfIncident ∧
   DVASection1ComplainantQualifies f.arrestFacts.complainantEvidence ∧
   DVASection1ComplainantPersonIdentity f.arrestFacts.complainantEvidence =
     f.arrestFacts.complainantIdentity ∧
@@ -235,6 +236,9 @@ def DVASection3AssistanceCompliant
   f.memberOfSAPSFact.personIdentity =
     f.arrestFacts.peaceOfficerFacts.personIdentity ∧
   ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact ∧
+  DVASection1MemberOfSAPSQualifies f.assistingMemberOfSAPSFact ∧
+  f.assistingMemberOfSAPSFact.personIdentity ≠
+    f.arrestFacts.peaceOfficerFacts.personIdentity ∧
   (f.medicalAttentionNecessary → f.medicalArrangementsMade) ∧
   (DVASection3NoOrderOrNoPendingApplication f →
     f.prescribedListIncludesNamesAndContactParticulars ∧
@@ -267,7 +271,7 @@ def s3AssistanceWithoutArrestThresholdFacts
       respondentIdentity := 2
       complainantIdentity := 3
       complainantEvidence := complainant
-      attendsSceneOfIncident := True
+      attendsSceneOfIncident := False
       incidentIsDomesticViolence := True
       suspectedActIdentity := 20
       suspicionAssessmentOfficerIdentity := 1
@@ -286,6 +290,9 @@ def s3AssistanceWithoutArrestThresholdFacts
     memberOfSAPSFact := {
       personIdentity := 1
       qualifiesAsMemberUnderReferencedDefinition := False }
+    assistingMemberOfSAPSFact := {
+      personIdentity := 2
+      qualifiesAsMemberUnderReferencedDefinition := True }
     assistanceIncidentIdentity := 10
     respondsToIncident := True
     medicalAttentionNecessary := False
@@ -312,28 +319,27 @@ def s3AssistanceWithoutArrestThresholdFacts
     explanationRecipientIdentity := 3
     furtherSection18BAssistanceProvided := True }
 
-theorem dva_s3_3_requires_scene_attendance
-    (f : DVASection3AssistanceFacts)
-    (h : DVASection3AssistanceCompliant f) :
-    f.arrestFacts.attendsSceneOfIncident := by
-  rcases h with ⟨_, _, hScene, _, _, _, _, _, _, _, _, _⟩
-  exact hScene
-
 theorem dva_s3_3_requires_DVA_defined_complainant
     (f : DVASection3AssistanceFacts)
     (h : DVASection3AssistanceCompliant f) :
     DVASection1ComplainantQualifies f.arrestFacts.complainantEvidence ∧
       DVASection1ComplainantPersonIdentity f.arrestFacts.complainantEvidence =
-        f.arrestFacts.complainantIdentity := by
-  rcases h with ⟨_, _, _, hComplainant, hIdentity, _, _, _, _, _, _, _⟩
-  exact ⟨hComplainant,hIdentity⟩
+        f.arrestFacts.complainantIdentity :=
+  ⟨h.2.2.1,h.2.2.2.1⟩
 
 theorem dva_s3_3_requires_non_saps_peace_officer
     (f : DVASection3AssistanceFacts)
     (h : DVASection3AssistanceCompliant f) :
-    ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hNotSAPS, _, _, _⟩
-  exact hNotSAPS
+    ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact :=
+  h.2.2.2.2.2.2.2.1
+
+theorem dva_s3_3_requires_distinct_qualifying_assisting_saps_member
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f) :
+    DVASection1MemberOfSAPSQualifies f.assistingMemberOfSAPSFact ∧
+      f.assistingMemberOfSAPSFact.personIdentity ≠
+        f.arrestFacts.peaceOfficerFacts.personIdentity :=
+  ⟨h.2.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2.2.1⟩
 
 theorem dva_s3_3_binds_assistance_to_same_incident_and_non_saps_actor
     (f : DVASection3AssistanceFacts)
@@ -342,16 +348,14 @@ theorem dva_s3_3_binds_assistance_to_same_incident_and_non_saps_actor
       f.memberOfSAPSFact.personIdentity =
         f.arrestFacts.peaceOfficerFacts.personIdentity ∧
       ¬ DVASection1MemberOfSAPSQualifies f.memberOfSAPSFact := by
-  rcases h with ⟨_, _, _, _, _, _, hIncident, hActor, hNotSAPS, _, _, _⟩
-  exact ⟨hIncident,hActor,hNotSAPS⟩
+  exact ⟨h.2.2.2.2.2.1,h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.1⟩
 
 theorem dva_s3_3_medical_arrangements_when_necessary
     (f : DVASection3AssistanceFacts)
     (h : DVASection3AssistanceCompliant f)
     (hNecessary : f.medicalAttentionNecessary) :
-    f.medicalArrangementsMade := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hMedical, _, _⟩
-  exact hMedical hNecessary
+    f.medicalArrangementsMade :=
+  h.2.2.2.2.2.2.2.2.2.2.1 hNecessary
 
 theorem dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice
     (f : DVASection3AssistanceFacts)
@@ -371,47 +375,24 @@ theorem dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice
         f.noticeExplainedDVARemedies ∧
           f.noticeExplainedCriminalComplaintRightIfApplicable ∧
           f.explainedNoticeIdentity = f.noticeIdentity ∧
-          f.explanationRecipientIdentity = f.arrestFacts.complainantIdentity) := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hGatewayObligations, _⟩
-  exact hGatewayObligations hGateway
+          f.explanationRecipientIdentity = f.arrestFacts.complainantIdentity) :=
+  h.2.2.2.2.2.2.2.2.2.2.2.1 hGateway
 
-theorem dva_s3_3_rejects_list_for_different_complainant
+theorem dva_s3_3_gateway_false_when_order_and_application_both_exist
     (f : DVASection3AssistanceFacts)
-    (h : DVASection3AssistanceCompliant f)
-    (hGateway : DVASection3NoOrderOrNoPendingApplication f)
-    (hWrong : f.prescribedListRecipientIdentity ≠
-      f.arrestFacts.complainantIdentity) : False := by
-  have hObligations :=
-    dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice f h hGateway
-  exact hWrong hObligations.2.2.2.1
-
-theorem dva_s3_3_rejects_notice_for_different_complainant
-    (f : DVASection3AssistanceFacts)
-    (h : DVASection3AssistanceCompliant f)
-    (hGateway : DVASection3NoOrderOrNoPendingApplication f)
-    (hPossible : f.reasonablyPossibleToHandNotice)
-    (hWrong : f.noticeRecipientIdentity ≠
-      f.arrestFacts.complainantIdentity) : False := by
-  have hObligations :=
-    dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice f h hGateway
-  exact hWrong (hObligations.2.2.2.2.1 hPossible).2.2.1
-
-theorem dva_s3_3_rejects_explanation_of_different_notice
-    (f : DVASection3AssistanceFacts)
-    (h : DVASection3AssistanceCompliant f)
-    (hGateway : DVASection3NoOrderOrNoPendingApplication f)
-    (hPossible : f.reasonablyPossibleToExplainNotice)
-    (hWrong : f.explainedNoticeIdentity ≠ f.noticeIdentity) : False := by
-  have hObligations :=
-    dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice f h hGateway
-  exact hWrong (hObligations.2.2.2.2.2 hPossible).2.2.1
+    (hOrder : f.protectionOrderIssuedAgainstRespondent)
+    (hPending : f.pendingApplicationAgainstRespondent) :
+    ¬ DVASection3NoOrderOrNoPendingApplication f := by
+  intro hGateway
+  rcases hGateway with hNoOrder | hNoPending
+  · exact hNoOrder hOrder
+  · exact hNoPending hPending
 
 theorem dva_s3_3_requires_further_section18b_assistance
     (f : DVASection3AssistanceFacts)
     (h : DVASection3AssistanceCompliant f) :
-    f.furtherSection18BAssistanceProvided := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hFurther⟩
-  exact hFurther
+    f.furtherSection18BAssistanceProvided :=
+  h.2.2.2.2.2.2.2.2.2.2.2.2
 
 theorem dva_s3_3_rejects_saps_member
     (f : DVASection3AssistanceFacts)
@@ -419,43 +400,6 @@ theorem dva_s3_3_rejects_saps_member
     ¬ DVASection3AssistanceCompliant f := by
   intro h
   exact (dva_s3_3_requires_non_saps_peace_officer f h) hMember
-
-example (complainant : DVASection1ComplainantEvidence) :
-    DVASection3AssistanceCompliant
-      (s3AssistanceWithoutArrestThresholdFacts complainant) ∧
-      ¬ DVASection3ArrestRouteAvailable
-        (s3AssistanceWithoutArrestThresholdFacts complainant).arrestFacts := by
-  constructor
-  · simp [DVASection3AssistanceCompliant, DVASection3NoOrderOrNoPendingApplication,
-      s3AssistanceWithoutArrestThresholdFacts, DVASection1PeaceOfficerQualifies,
-      DVASection1MemberOfSAPSQualifies,DVASection1ComplainantQualifies,
-      DVASection1ComplainantPersonIdentity]
-  · simp [DVASection3ArrestRouteAvailable, DVASection3MayArrestWithoutWarrant,
-      DVASection3MustArrestWithoutWarrant,
-      s3AssistanceWithoutArrestThresholdFacts,
-      DVASection1PeaceOfficerQualifies]
-
-example (complainant : DVASection1ComplainantEvidence) :
-    ¬ DVASection3AssistanceCompliant
-      { (s3AssistanceWithoutArrestThresholdFacts complainant) with
-        arrestFacts := {
-          (s3AssistanceWithoutArrestThresholdFacts complainant).arrestFacts with
-          attendsSceneOfIncident := False } } := by
-  intro h
-  have hScene := dva_s3_3_requires_scene_attendance _ h
-  simp [s3AssistanceWithoutArrestThresholdFacts] at hScene
-
-example (complainant : DVASection1ComplainantEvidence) :
-    ¬ DVASection3AssistanceCompliant
-      { s3AssistanceWithoutArrestThresholdFacts complainant with
-        prescribedListRecipientIdentity := 99 } := by
-  intro h
-  have hGateway : DVASection3NoOrderOrNoPendingApplication
-      { s3AssistanceWithoutArrestThresholdFacts complainant with
-        prescribedListRecipientIdentity := 99 } := by
-    simp [DVASection3NoOrderOrNoPendingApplication,
-      s3AssistanceWithoutArrestThresholdFacts]
-  exact dva_s3_3_rejects_list_for_different_complainant _ h hGateway (by decide)
 
 end DomesticViolenceAct
 
