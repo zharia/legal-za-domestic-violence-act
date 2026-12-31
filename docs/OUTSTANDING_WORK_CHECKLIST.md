@@ -5716,3 +5716,11 @@ These bounded units are accepted; AR-050 remains open for the rest of section 7 
 ### Current-Act section 7(5)(a) per-detail necessity — accepted 31 December 2026
 
 - `DVA:s-7(5)(a)`: each included physical, home, study or work address or contact detail must be individually identified as necessitated by the nature of the protection-order terms. Default omission remains compliant. Active predicate: `DVASection7_5AddressOmissionCompliant` in `DVAActOnly/Section7AddressProtection.lean`. Source: `source/dva-section7-5a-per-detail-necessity-2026-12-30.md`. Exact-head full CI [52945849785](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52945849785) passed at `a68dd6b367b4055d8be3e39bfd453d5ac55b7391`. U-111 resolved; AR-050 remains open.
+
+
+### Current-Act section 7(5)(c) and 7(4A)(e) child-address continuity — accepted 31 December 2026
+
+- `DVA:s-7:L1564:c`: the physical, home and work addresses of a complainant or related person who is a DVA child must not be disclosed until a children's court inquiry has been held. The child-address facts now bind disclosure and protection-order identities and the order's complainant/protected-person identities. `DVASection7ChildAddressNonDisclosureCompliant` is the active predicate.
+- Dependent `DVA:s-7:L1547:e`: the nested child-address record used when producing the s 6 hearing record at the s 7(4A) enquiry is bound to the same protection order as the paragraph (a) appearance order. `DVASection7_4ARecordProductionCompliant` and the core projection expose this continuity.
+
+Source: `source/dva-section7-5c-child-address-order-identity-2026-12-31.md`. Exact-head full CI [52947787719](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52947787719) passed at code head `f657c203a18fff9093e0691f215bd7fb3a471bb3`, including full Lean build and executable model inventory. U-112 resolved; AR-050 remains open.
