@@ -47,6 +47,14 @@ theorem dva_s4a_1_in_force_application_requires_prescribed_form_and_manner
   rcases h.2 hRoute with ⟨hForm, hManner⟩
   exact ⟨hForm.2.2.2.2, hManner.2.2.2.2⟩
 
+theorem dva_s4a_1_application_rejects_wrong_form_use_site
+    (f : DVASection4AApplicationPrescribedLinkFacts)
+    (hRoute : f.applicationFacts.route = .whileInterimOrFinalOrderInForce)
+    (hWrong : f.formEvidence.useSite ≠ .section4AApplicationForm) :
+    ¬ DVASection4AApplicationPrescribedLinked f := by
+  intro h
+  exact hWrong (h.2 hRoute).1.1
+
 theorem dva_s4a_1_application_rejects_wrong_form_event
     (f : DVASection4AApplicationPrescribedLinkFacts)
     (hRoute : f.applicationFacts.route = .whileInterimOrFinalOrderInForce)
@@ -103,6 +111,14 @@ theorem dva_s4a_6_issued_notice_requires_section1_prescribed_form
   rcases h with ⟨_, _, _, _, _, hEvidence⟩
   exact hEvidence.2.2.2.2
 
+theorem dva_s4a_6_notice_form_rejects_wrong_use_site
+    (f : DVASection4AIssuedNoticePrescribedLinkFacts)
+    (hWrong : f.noticeFormEvidence.useSite ≠ .section4ANoticeForm) :
+    ¬ DVASection4AIssuedNoticePrescribedLinked f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, hEvidence⟩
+  exact hWrong hEvidence.1
+
 theorem dva_s4a_6_notice_form_rejects_wrong_event
     (f : DVASection4AIssuedNoticePrescribedLinkFacts)
     (hWrong : f.noticeFormEvidence.eventIdentity ≠ f.directionFacts.noticeIdentity) :
@@ -155,6 +171,21 @@ theorem dva_s4a_8_both_service_events_require_section1_prescribed_manner
         f.respondentMannerEvidence.prescribedMatter := by
   rcases h with ⟨_, hStation, hRespondent⟩
   exact ⟨hStation.2.2.2.2, hRespondent.2.2.2.2⟩
+
+theorem dva_s4a_8_rejects_wrong_station_service_use_site
+    (f : DVASection4ANoticeServicePrescribedLinkFacts)
+    (hWrong : f.stationCommanderMannerEvidence.useSite ≠ .section4ANoticeServiceManner) :
+    ¬ DVASection4ANoticeServicePrescribedLinked f := by
+  intro h
+  exact hWrong h.2.1.1
+
+theorem dva_s4a_8_rejects_wrong_respondent_service_event
+    (f : DVASection4ANoticeServicePrescribedLinkFacts)
+    (hWrong : f.respondentMannerEvidence.eventIdentity ≠
+      f.serviceFacts.respondentServiceEventIdentity) :
+    ¬ DVASection4ANoticeServicePrescribedLinked f := by
+  intro h
+  exact hWrong h.2.2.2.1
 
 theorem dva_s4a_8_rejects_wrong_station_service_event
     (f : DVASection4ANoticeServicePrescribedLinkFacts)
@@ -259,6 +290,14 @@ theorem dva_s4a_9_a_copy_forward_requires_prescribed_form_and_manner
   rcases h.2.2.2 hIssued with ⟨hForm, hManner⟩
   exact ⟨hForm.2.2.2.2, hManner.2.2.2.2⟩
 
+theorem dva_s4a_9_a_rejects_wrong_outcome_form_use_site
+    (f : DVASection4AClerkNotificationPrescribedLinkFacts)
+    (hOutcome : f.notificationLink.notificationFacts.applicationOutcomeKnown)
+    (hWrong : f.outcomeFormEvidence.useSite ≠ .section4AClerkNotificationForm) :
+    ¬ DVASection4AClerkNotificationPrescribedLinked f := by
+  intro h
+  exact hWrong ((h.2.1 hOutcome).1).1
+
 theorem dva_s4a_9_a_rejects_wrong_outcome_notification_event
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
     (hOutcome : f.notificationLink.notificationFacts.applicationOutcomeKnown)
@@ -344,6 +383,33 @@ theorem dva_s4a_9_b_other_prescribed_information_requires_section1_definition
       DVASection1PrescribedQualifies evidence.prescribedMatter :=
   h.2.2.2.2.2
 
+theorem dva_s4a_9_b_rejects_wrong_other_information_use_site_list
+    (f : DVASection4AOtherPrescribedInformationLinkFacts)
+    (hWrong : f.prescribedInformationEvidence.map (fun e => e.useSite) ≠
+      List.replicate f.captureLifecycle.otherPrescribedInformationIdentities.length
+        .section4AOtherPrescribedInformation) :
+    ¬ DVASection4AOtherPrescribedInformationLinked f := by
+  intro h
+  exact hWrong h.2.1
+
+theorem dva_s4a_9_b_rejects_wrong_other_information_matter_list
+    (f : DVASection4AOtherPrescribedInformationLinkFacts)
+    (hWrong : f.prescribedInformationEvidence.map (fun e => e.matterIdentity) ≠
+      f.captureLifecycle.otherPrescribedInformationIdentities) :
+    ¬ DVASection4AOtherPrescribedInformationLinked f := by
+  intro h
+  exact hWrong h.2.2.2.1
+
+theorem dva_s4a_9_b_no_other_prescribed_information_requires_no_evidence
+    (f : DVASection4AOtherPrescribedInformationLinkFacts)
+    (hBase : DVASection4ACaptureLifecycleCompliant f.captureLifecycle)
+    (hNone : f.captureLifecycle.otherPrescribedInformationIdentities = [])
+    (hNoCaptures : f.captureLifecycle.otherPrescribedInformationCaptures = [])
+    (hNoEvidence : f.prescribedInformationEvidence = []) :
+    DVASection4AOtherPrescribedInformationLinked f := by
+  simp [DVASection4AOtherPrescribedInformationLinked, hBase,
+    hNone, hNoCaptures, hNoEvidence]
+
 theorem dva_s4a_9_b_rejects_wrong_other_information_event_list
     (f : DVASection4AOtherPrescribedInformationLinkFacts)
     (hWrong : f.prescribedInformationEvidence.map
@@ -376,6 +442,28 @@ theorem dva_s4a_10_execution_requires_section1_prescribed_manner
     (hExecuted : f.executionFacts.executionOccurs) :
     DVASection1PrescribedQualifies f.mannerEvidence.prescribedMatter := by
   exact (h.2.2 hExecuted).2.2.2.2
+
+theorem dva_s4a_10_execution_rejects_wrong_use_site
+    (f : DVASection4AExecutionPrescribedLinkFacts)
+    (hExecuted : f.executionFacts.executionOccurs)
+    (hIdentity :
+      f.executionFacts.executionEventIdentity =
+        f.executionFacts.executedAction.actionIdentity)
+    (hWrong : f.mannerEvidence.useSite ≠ .section4AExecutionManner) :
+    ¬ DVASection4AExecutionPrescribedLinked f := by
+  intro h
+  exact hWrong (h.2.2 hExecuted).1
+
+theorem dva_s4a_10_execution_rejects_wrong_matter
+    (f : DVASection4AExecutionPrescribedLinkFacts)
+    (hExecuted : f.executionFacts.executionOccurs)
+    (hIdentity :
+      f.executionFacts.executionEventIdentity =
+        f.executionFacts.executedAction.actionIdentity)
+    (hWrong : f.mannerEvidence.matterIdentity ≠ f.executionFacts.noticeIdentity) :
+    ¬ DVASection4AExecutionPrescribedLinked f := by
+  intro h
+  exact hWrong (h.2.2 hExecuted).2.2.1
 
 theorem dva_s4a_10_execution_rejects_wrong_event
     (f : DVASection4AExecutionPrescribedLinkFacts)
@@ -421,6 +509,20 @@ theorem dva_s4a_11_expiry_report_requires_section1_prescribed_information_and_ma
       DVASection1PrescribedQualifies f.mannerEvidence.prescribedMatter := by
   rcases h with ⟨_, hInformation, hManner⟩
   exact ⟨hInformation.2.2.2.2, hManner.2.2.2.2⟩
+
+theorem dva_s4a_11_expiry_report_rejects_wrong_information_use_site
+    (f : DVASection4AExpiryReportPrescribedLinkFacts)
+    (hWrong : f.informationEvidence.useSite ≠ .section4AExpiryReportInformation) :
+    ¬ DVASection4AExpiryReportPrescribedLinked f := by
+  intro h
+  exact hWrong h.2.1.1
+
+theorem dva_s4a_11_expiry_report_rejects_wrong_manner_event
+    (f : DVASection4AExpiryReportPrescribedLinkFacts)
+    (hWrong : f.mannerEvidence.eventIdentity ≠ f.reportFacts.reportIdentity) :
+    ¬ DVASection4AExpiryReportPrescribedLinked f := by
+  intro h
+  exact hWrong h.2.2.2.1
 
 theorem dva_s4a_11_expiry_report_rejects_wrong_report_information_event
     (f : DVASection4AExpiryReportPrescribedLinkFacts)
