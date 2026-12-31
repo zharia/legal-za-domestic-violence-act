@@ -246,7 +246,7 @@ theorem dva_s7_1_h_other_act_is_the_same_act_named_by_order
     (h : DVASection7_1HOtherSpecifiedActProhibitionPermitted f)
     (hImposed : f.prohibitionImposed) :
     f.otherActIdentity = f.orderSpecifiedActIdentity :=
-  (h hImposed).2.2.1
+  (h hImposed).2.1
 
 theorem dva_s7_1_a_prohibition_requires_qualifying_DVA_act
     (f : DVASection7_1AProhibitionFacts)
