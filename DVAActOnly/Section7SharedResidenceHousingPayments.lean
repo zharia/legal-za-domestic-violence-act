@@ -196,7 +196,7 @@ private def s7_3Fixture : DVASection7_3HousingPaymentFacts :=
 
 example : DVASection7_1_CSharedResidenceProhibitionPermitted s7_1_cFixture := by
   simp [DVASection7_1_CSharedResidenceProhibitionPermitted,s7_1_cFixture,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection1DomesticRelationshipEstablished,
@@ -211,7 +211,7 @@ example : DVASection7_1_CSharedResidenceProhibitionPermitted
     { s7_1_cFixture with protectionOrderSource := .section5 } := by
   simp [DVASection7_1_CSharedResidenceProhibitionPermitted,
     DVASection7_1_CComplainantRespondentIdentityLinked,s7_1_cFixture,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection1DomesticRelationshipEstablished,
@@ -224,7 +224,7 @@ example : DVASection7_1_CSharedResidenceProhibitionPermitted
 example : ¬ DVASection7_1_CSharedResidenceProhibitionPermitted
     { s7_1_cFixture with complainantIdentity := 9 } := by
   simp [DVASection7_1_CSharedResidenceProhibitionPermitted,s7_1_cFixture,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection1DomesticRelationshipEstablished,
@@ -240,7 +240,7 @@ example : ¬ DVASection7_1_CSharedResidenceProhibitionPermitted
       complainantEvidence := s7_1_cComplainantEvidence 99 } := by
   simp [DVASection7_1_CSharedResidenceProhibitionPermitted,
     DVASection7_1_CComplainantRespondentIdentityLinked,s7_1_cFixture,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection1DomesticRelationshipEstablished,
@@ -263,7 +263,7 @@ example : DVASection7_1_CSharedResidenceProhibitionPermitted
 example : DVASection7_3HousingPaymentPermitted s7_3Fixture := by
   simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture,
     DVASection7_1_CSharedResidenceProhibitionPermitted,s7_1_cFixture,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection1DomesticRelationshipEstablished,
@@ -280,7 +280,7 @@ example : DVASection7_3HousingPaymentPermitted
   simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture,
     DVASection7_1_CSharedResidenceProhibitionPermitted,
     DVASection7_1_CComplainantRespondentIdentityLinked,s7_1_cFixture,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection1DomesticRelationshipEstablished,
@@ -295,7 +295,7 @@ example : DVASection7_3HousingPaymentPermitted
   simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture,
     DVASection7_1_CSharedResidenceProhibitionPermitted,
     DVASection7_1_CComplainantRespondentIdentityLinked,s7_1_cFixture,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
     DVASection1DomesticRelationshipEstablished,
