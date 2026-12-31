@@ -99,7 +99,6 @@ theorem dva_s4a_11_report_requires_positive_report_identity
     (f : DVASection4A11ExpiryReportFacts)
     (h : DVASection4A11ExpiryReportCompliant f) :
     0 < f.reportIdentity := by
-  simp [DVASection4A11ExpiryReportCompliant] at h
   exact h.2.2.2.1
 
 theorem dva_s4a_11_rejects_delegate_authorised_by_different_commander
