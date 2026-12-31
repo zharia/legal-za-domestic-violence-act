@@ -1973,12 +1973,13 @@ theorem act_only_core_s7_1_e_requires_complainant_residence
     f.identifiedAsComplainantResidence :=
   (h hImposed).2
 
-theorem act_only_core_s7_1_f_requires_complainant_work_or_study_place
+theorem act_only_core_s7_1_f_requires_same_order_place_and_complainant_work_or_study_place
     (f : DVASection7_1FPlaceProhibitionFacts)
     (h : DVASection7_1FPlaceProhibitionPermitted f)
     (hImposed : f.prohibitionImposed) :
-    f.placeIsComplainantWorkplaceOrPlaceOfStudies :=
-  (h hImposed).2
+    f.placeIdentity = f.orderPlaceIdentity ∧
+      f.placeIsComplainantWorkplaceOrPlaceOfStudies :=
+  dva_s7_1_f_place_is_the_same_place_named_by_order f h hImposed
 
 theorem act_only_core_s7_1_g_requires_ordinary_shared_residence_and_prevention
     (f : DVASection7_1GPreventionProhibitionFacts)
@@ -1999,12 +2000,14 @@ theorem act_only_core_s7_1_g_requires_ordinary_shared_residence_and_prevention
   rcases h hImposed with ⟨_,hShared,hLives,hLocation,hPrevention⟩
   exact ⟨hShared,hLives,hLocation,hPrevention⟩
 
-theorem act_only_core_s7_1_h_requires_other_act_specified_in_order
+theorem act_only_core_s7_1_h_requires_same_act_as_protection_order_and_specification
     (f : DVASection7_1HOtherSpecifiedActProhibitionFacts)
     (h : DVASection7_1HOtherSpecifiedActProhibitionPermitted f)
     (hImposed : f.prohibitionImposed) :
-    f.otherActSpecifiedInProtectionOrder :=
-  (h hImposed).2
+    f.otherActIdentity = f.orderSpecifiedActIdentity ∧
+      f.otherActSpecifiedInProtectionOrder := by
+  rcases h hImposed with ⟨_,hSame,hSpecified⟩
+  exact ⟨hSame,hSpecified⟩
 
 
 theorem act_only_core_s8_1_protection_order_requires_warrant_orders
