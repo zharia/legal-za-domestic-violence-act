@@ -176,6 +176,7 @@ theorem dva_s7_4a_c_report_duty_requires_relevant_court_prosecutor_and_report
     (h : DVASection7_4AReportDutySatisfied f)
     (hOrder : f.appearanceOrderFacts.appearanceOrderIssued) :
     f.prosecutorAttachedToRelevantCourt ∧
+      f.reportObtainedByProsecutorIdentity = f.prosecutorIdentity ∧
       f.prosecutorCourtIdentity =
         f.appearanceOrderFacts.specifiedMagistratesCourtIdentity ∧
       f.reportObtained ∧
