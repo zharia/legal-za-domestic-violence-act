@@ -146,7 +146,10 @@ example : DVASection1ThirdPartyHarassmentReliefQualifies
     (phaReliefFixture True True True) := by
   simp [DVASection1ThirdPartyHarassmentReliefQualifies,
     phaReliefFixture,phaActor,phaActorRelationship,
-    DVASection1ThirdPartyActorQualifies,
+    DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,
     DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyHarassmentReliefQualifies
@@ -176,7 +179,10 @@ example : DVASection1ConcurrentThirdPartyApplicationQualifies
   simp [DVASection1ConcurrentThirdPartyApplicationQualifies,
     concurrentApplicationFixture, DVASection1ThirdPartyHarassmentReliefQualifies,
     phaReliefFixture,phaActor,phaActorRelationship,
-    DVASection1ThirdPartyActorQualifies,
+    DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,
     DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ConcurrentThirdPartyApplicationQualifies
