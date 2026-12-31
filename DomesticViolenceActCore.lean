@@ -639,6 +639,26 @@ theorem act_only_core_s5b7_notification_requires_typed_electronic_communication
     DVASection5BRespondentNotificationElectronicCommunicationQualifies f :=
   dva_s5b_notification_compliance_requires_typed_electronic_communication f h
 
+
+theorem act_only_core_s5b6_end_to_end_requires_same_protection_order_and_prescribed_immediate_removal
+    (f : DVASection5BEndToEndFacts)
+    (h : DVASection5BEndToEndCompliant f) :
+    f.removalOrderPrescribedFacts.targetFacts.protectionOrderIdentity =
+        f.protectionOrderIdentity ∧
+      DVASection1PrescribedQualifies
+        f.removalOrderPrescribedFacts.removalOrderFormEvidence.prescribedMatter ∧
+      DVASection1PrescribedQualifies
+        f.removalOrderPrescribedFacts.removalOrderMannerEvidence.prescribedMatter ∧
+      f.removalOrderPrescribedFacts.targetFacts.orderRequiresImmediateRemovalOrDisablement :=
+  ⟨dva_s5b_end_to_end_requires_same_protection_order_identity f h,
+   (dva_s5b_end_to_end_requires_prescribed_removal_order_form_and_manner f h).1,
+   (dva_s5b_end_to_end_requires_prescribed_removal_order_form_and_manner f h).2,
+   dva_s5b6_order_target_requires_immediate_removal_or_disablement
+     f.removalOrderPrescribedFacts.targetFacts
+     (by
+       rcases h with ⟨_,_,_,_,_,hRemoval,_,_,_,_,_,_,_⟩
+       exact hRemoval.1)⟩
+
 theorem act_only_core_s5b6_order_target_requires_typed_communication_and_provider
     (f : DVASection5BRemovalOrderTargetFacts)
     (h : DVASection5BRemovalOrderTargetQualifies f) :
