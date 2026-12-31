@@ -37,7 +37,7 @@ A case-insensitive text scan finds **67 literal occurrences on 64 lines**. Two o
 
 ## Current s 5B status
 
-The 20 distinct s 5B use-sites are catalogued in `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`. The abstract bridge compiles and has complete/no-duplicates inventory proofs. Seven s 5B use-sites now have operational joins: s 5B(2) direction service and six s 5B(3)(b)–(4) application/decision uses. The remaining 13 s 5B use-sites still require operational composition or a reasoned statutory-use disposition. The 65 occurrences outside the definition are not all 65 independent use-sites; group repeated mentions only where they refer to the same statutory event/condition. The other sections listed above remain to be audited and linked.
+The 20 distinct s 5B use-sites are catalogued in `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`. The abstract bridge compiles and has complete/no-duplicates inventory proofs. Nine s 5B use-sites now have operational joins: s 5B(2) direction service and six s 5B(3)(b)–(4) application/decision uses. The remaining 11 s 5B use-sites still require operational composition or a reasoned statutory-use disposition. The 65 occurrences outside the definition are not all 65 independent use-sites; group repeated mentions only where they refer to the same statutory event/condition. The other sections listed above remain to be audited and linked.
 
 ## Acceptance rule
 
@@ -47,3 +47,8 @@ Do not close the A5 “prescribed” row until all 65 textual occurrences outsid
 ## 31 December 2026 — corrected s 5B use-site count
 
 The finer-grained s 5B inventory now has 20 distinct constructors. The provider-application affidavit under s 5B(3)(b) and the affidavit form for additional evidence requested under s 5B(4) are separate statutory uses; they must not share one constructor. Seven s 5B uses are operationally joined and 13 remain. This is separate from the 65 literal occurrences outside the definition sentence across the whole Act; the 65 are not 65 independent use-sites.
+
+
+## 31 December 2026 — removal-order use-site join
+
+The s 5B(6)(a) removal-order form and manner are now joined to the active removal-order identity. The total accepted operational s 5B joins is nine of 20, leaving 11. The whole-Act 65-occurrence reconciliation remains open. See `source/dva-section1-prescribed-s5b-removal-order-join-2026-12-31.md`.
