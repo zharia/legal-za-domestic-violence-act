@@ -504,37 +504,37 @@ private def s5bCostLiabilityFixture : DVASection5BCostLiabilityFacts :=
 
 example : DVASection5BCostLiabilityQualifies s5bCostLiabilityFixture := by
   simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
-    dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,dva_s5b_particulars_fixture_gateway_qualifies]
+    dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with complainantLiableForCosts := False } := by
   simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
-    dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,dva_s5b_particulars_fixture_gateway_qualifies]
+    dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with costProviderIdentity := 999 } := by
   simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
-    dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,dva_s5b_particulars_fixture_gateway_qualifies]
+    dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with costDirectionIdentity := 999 } := by
   simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
-    dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,dva_s5b_particulars_fixture_gateway_qualifies]
+    dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with costCommunicationIdentity := 999 } := by
   simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
-    dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,dva_s5b_particulars_fixture_gateway_qualifies]
+    dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with costsActuallyIncurred := False } := by
   simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
-    dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,dva_s5b_particulars_fixture_gateway_qualifies]
+    dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with complainantIdentity := 999 } := by
   simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
-    dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,dva_s5b_particulars_fixture_gateway_qualifies]
+    dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : DVASection5BCostAbilityInquiryQualifies
     { courtHoldsInquiry := True
