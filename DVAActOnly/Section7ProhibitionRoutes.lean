@@ -151,6 +151,7 @@ inductive DVASection7_1FPlaceKind
 structure DVASection7_1FPlaceProhibitionFacts where
   context : DVASection7_1ProhibitionContextFacts
   placeIdentity : Nat
+  orderPlaceIdentity : Nat
   placeKind : DVASection7_1FPlaceKind
   placeIsComplainantWorkplaceOrPlaceOfStudies : Prop
   prohibitionImposed : Prop
@@ -214,6 +215,7 @@ actually specified in the protection order. -/
 structure DVASection7_1HOtherSpecifiedActProhibitionFacts where
   context : DVASection7_1ProhibitionContextFacts
   otherActIdentity : Nat
+  orderSpecifiedActIdentity : Nat
   otherActSpecifiedInProtectionOrder : Prop
   prohibitionImposed : Prop
 
@@ -222,6 +224,21 @@ def DVASection7_1HOtherSpecifiedActProhibitionPermitted
   f.prohibitionImposed →
     (DVASection7_1ProhibitionContextQualifies f.context ∧
       f.otherActSpecifiedInProtectionOrder)
+
+
+theorem dva_s7_1_f_place_is_the_same_place_named_by_order
+    (f : DVASection7_1FPlaceProhibitionFacts)
+    (h : DVASection7_1FPlaceProhibitionPermitted f)
+    (hImposed : f.prohibitionImposed) :
+    f.placeIdentity = f.orderPlaceIdentity :=
+  (h hImposed).2.2.1
+
+theorem dva_s7_1_h_other_act_is_the_same_act_named_by_order
+    (f : DVASection7_1HOtherSpecifiedActProhibitionFacts)
+    (h : DVASection7_1HOtherSpecifiedActProhibitionPermitted f)
+    (hImposed : f.prohibitionImposed) :
+    f.otherActIdentity = f.orderSpecifiedActIdentity :=
+  (h hImposed).2.2.1
 
 theorem dva_s7_1_a_prohibition_requires_qualifying_DVA_act
     (f : DVASection7_1AProhibitionFacts)
@@ -470,6 +487,7 @@ example : DVASection7_1EComplainantResidenceProhibitionPermitted
 example : DVASection7_1FPlaceProhibitionPermitted
     { context := s7_1ProhibitionContext
       placeIdentity := 40
+      orderPlaceIdentity := 40
       placeKind := .workplace
       placeIsComplainantWorkplaceOrPlaceOfStudies := True
       prohibitionImposed := True } := by
@@ -519,6 +537,7 @@ example : DVASection7_1GPreventionProhibitionPermitted
 example : DVASection7_1HOtherSpecifiedActProhibitionPermitted
     { context := s7_1ProhibitionContext
       otherActIdentity := 50
+      orderSpecifiedActIdentity := 50
       otherActSpecifiedInProtectionOrder := True
       prohibitionImposed := True } := by
   simp [DVASection7_1HOtherSpecifiedActProhibitionPermitted,
@@ -598,6 +617,7 @@ example : ¬ DVASection7_1EComplainantResidenceProhibitionPermitted
 example : ¬ DVASection7_1FPlaceProhibitionPermitted
     { context := s7_1ProhibitionContext
       placeIdentity := 40
+      orderPlaceIdentity := 40
       placeKind := .placeOfStudies
       placeIsComplainantWorkplaceOrPlaceOfStudies := False
       prohibitionImposed := True } := by
@@ -635,6 +655,7 @@ example : ¬ DVASection7_1GPreventionProhibitionPermitted
 example : ¬ DVASection7_1HOtherSpecifiedActProhibitionPermitted
     { context := s7_1ProhibitionContext
       otherActIdentity := 50
+      orderSpecifiedActIdentity := 50
       otherActSpecifiedInProtectionOrder := False
       prohibitionImposed := True } := by
   simp [DVASection7_1HOtherSpecifiedActProhibitionPermitted,
@@ -836,6 +857,48 @@ example : ¬ DVASection7_1BProhibitionPermitted
     DVASection1PhysicalAbuseQualifies,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     s7_1ComplainantEvidence,s7_1PhysicalViolenceEvidence,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
+
+
+example : ¬ DVASection7_1FPlaceProhibitionPermitted
+    { context := s7_1ProhibitionContext
+      placeIdentity := 40
+      orderPlaceIdentity := 41
+      placeKind := .workplace
+      placeIsComplainantWorkplaceOrPlaceOfStudies := True
+      prohibitionImposed := True } := by
+  simp [DVASection7_1FPlaceProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7_1ComplainantEvidence,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
+
+example : ¬ DVASection7_1HOtherSpecifiedActProhibitionPermitted
+    { context := s7_1ProhibitionContext
+      otherActIdentity := 50
+      orderSpecifiedActIdentity := 51
+      otherActSpecifiedInProtectionOrder := True
+      prohibitionImposed := True } := by
+  simp [DVASection7_1HOtherSpecifiedActProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7_1ComplainantEvidence,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
 
