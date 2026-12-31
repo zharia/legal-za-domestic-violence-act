@@ -13,7 +13,7 @@
 - Principal Act: Domestic Violence Act 116 of 1998, section 17.
 - Whole-section substitution: Domestic Violence Amendment Act 14 of 2021, GG 45824, section 22, printed folio 56.
 - Effective interval of the replacement: unresolved under the permitted source boundary. Act 14/2021 s 28(1) makes commencement proclamation-dependent, and the proclamation is excluded; no effective date is assigned.
-- Subsequent paragraph amendment: Judicial Matters Amendment Act 15 of 2023, GG 50430, section 19, printed folio 22; effective on publication, 3 April 2024.
+- Subsequent paragraph amendment: Judicial Matters Amendment Act 15 of 2023, GG 50430, section 19, printed folio 22; effective interval unresolved because Act 15 s 35(2) does not state a commencement date for s 19.
 - Current text must be read as Act 14 section 22's replacement section, overlaid by the later Act 15 section 19 substitution of DVA section 17(1)(d).
 
 ## Act 14 of 2021 section 22 — enacted replacement
@@ -76,11 +76,11 @@ The defendant class and penalty in subsection (3) must not be collapsed: the ser
 
 ## Subsequent overlay — Act 15 of 2023 section 19
 
-Act 15 of 2023 section 19 substitutes only DVA section 17(1)(d), effective 3 April 2024. The paragraph now reads:
+Act 15 of 2023 section 19 substitutes only DVA section 17(1)(d). Its effective interval is unresolved under the permitted source boundary; the paragraph now reads:
 
 > (d) in an affidavit referred to in section 8(4)(a), or in a declaration relating to any application contemplated in this Act, wilfully makes a false statement in a material respect,
 
-This adds a declaration relating to any application under the Act as an alternative document route; it does not remove the affidavit route. The elements of wilfulness and a false statement in a material respect remain cumulative. This later substitution must not be backdated into the 14 April 2023 to 2 April 2024 version.
+This adds a declaration relating to any application under the Act as an alternative document route; it does not remove the affidavit route. The elements of wilfulness and a false statement in a material respect remain cumulative. No date-gated or historical paragraph selector is part of the active current-only model.
 
 The current consolidated transcription includes both document routes and carries a separate amendment annotation for Act 15 section 19. The rest of section 17 remains as substituted by Act 14 section 22.
 
@@ -98,12 +98,12 @@ This is a bounded whole-section collation and temporal overlay, not a complete t
 
 - Domestic Violence Amendment Act 14 of 2021, GG 45824, s 22, printed p. 56: https://www.justice.gov.za/legislation/acts/2021-014.pdf#page=28
 - Judicial Matters Amendment Act 15 of 2023, GG 50430, s 19, printed p. 22: https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf#page=22
-- Proclamation R.117 of 2023, GG 48419, 14 April 2023: https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
+- Proclamation R.117 of 2023 is excluded from the permitted source corpus and is not used to establish the effective interval.
 
 
 ## Act 15/2023 paragraph (1)(d) image-level verification — 23 December 2026
 
-The exact s 19 amendment clause and the printed p. 22 Gazette image were freshly inspected. The dedicated comparison is `source/section-17-1d-act15-exact-gazette-collation.md`. It confirms the paragraph-only substitution, underlined declaration insertion, retained affidavit route, cumulative wilfulness/material-respect language, terminal comma and 3 April 2024 effective boundary. The current transcription matches. This upgrades the evidence from reliance on the previous page-image coverage note to a fresh image-level check; no Lean code changed.
+The exact s 19 amendment clause and the printed p. 22 Gazette image were freshly inspected. The dedicated comparison is `source/section-17-1d-act15-exact-gazette-collation.md`. It confirms the paragraph-only substitution, underlined declaration insertion, retained affidavit route, cumulative wilfulness/material-respect language and terminal comma. The effective interval remains unresolved. The current transcription matches. This upgrades the evidence from reliance on the previous page-image coverage note to a fresh image-level check; no Lean code changed.
 
 
 ## Correction of the U-077 source-note error — 24 December 2026
