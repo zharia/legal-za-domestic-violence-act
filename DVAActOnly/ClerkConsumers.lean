@@ -68,6 +68,8 @@ structure DVASection4ClerkInformationFacts where
   informedOfReliefAvailableUnderThisAct : Prop
   informedOfRightToLayCriminalComplaint : Prop
   informationProvidedInPrescribedManner : Prop
+  /-- Identity of the s 4(2) clerk-information event. -/
+  informationEventIdentity : Nat := 0
 
 /-- Section 4(2): if the complainant or s 4(3) applicant is unrepresented,
 the qualified clerk must inform that person of the relief available and,
