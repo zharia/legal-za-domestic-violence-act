@@ -92,4 +92,15 @@ theorem dva_s2_explanation_rejects_wrong_explanation_matter
   rcases h with ⟨_, _, hExplanation⟩
   exact hWrong (hExplanation hPossible).2.1
 
+theorem dva_s2_impossible_notice_and_explanation_do_not_require_prescribed_evidence
+    (f : DVASection2PrescribedLinkFacts)
+    (hBase : DVASection2AssistanceCompliant f.assistanceFacts)
+    (hNoticeImpossible : ¬ f.assistanceFacts.noticeReasonablyPossible)
+    (hExplanationImpossible :
+      ¬ f.assistanceFacts.explanationReasonablyPossible) :
+    DVASection2PrescribedLinked f := by
+  exact ⟨hBase,
+    fun hPossible => False.elim (hNoticeImpossible hPossible),
+    fun hPossible => False.elim (hExplanationImpossible hPossible)⟩
+
 end DomesticViolenceAct
