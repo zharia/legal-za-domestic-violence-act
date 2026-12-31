@@ -1913,8 +1913,8 @@ theorem act_only_core_s21_savings_requires_exact_legacy_matter_class
     (f : DVASection21SavingsFacts)
     (h : DVASection21SavingsApplies f) :
     f.sourceActIsPreventionOfFamilyViolenceAct ∧
-      f.matterMadeInstitutedOrGrantedUnderThatAct ∧
-      f.sourceMatterKind ≠ .other :=
+      f.sourceMatterKind ≠ .other ∧
+      DVASection21MatterVerbQualifies f :=
   dva_s21_savings_requires_repealed_act_and_qualifying_matter f h
 
 theorem act_only_core_s21_savings_preserves_matter_identity
