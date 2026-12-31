@@ -12306,3 +12306,12 @@ The current text expressly names the Maintenance Act, 1998, as an example of ano
 ## Section 7(7)(a) refusal facts — remove non-statutory order metadata — accepted 31 December 2026
 
 Removed the unused protection-order identity/source from `DVASection7_7RefusalFacts`. A refusal to issue an order can occur before an order exists, and the statutory refusal bar does not depend on an order identity. The model remains tied to a DVA-qualified court, refusal target and the statutory prohibition on refusal merely because other remedies are available. U-123 resolved; exact-head CI [52980519095](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52980519095) passed.
+
+
+## Section 7(6) current-text boundary regression expansion — accepted 31 December 2026
+
+The s 7(6) contact decision predicate requires a DVA-qualified court, same child and respondent identities, DVA child status, court satisfaction of the child's best interests, and branch-correct contact conditions. Expanded the executable boundary suite with separate negative cases for absent best-interests satisfaction, non-qualifying court, respondent mismatch and adult-age subject. Exact-head full CI [52981098391](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52981098391) passed at code head `9d7e0c6724bfa543efb0ddab6a02f98344cd0c8f`, including full Lean build and executable model inventory. Source: `source/dva-section7-6-child-contact-court-conditions-2026-12-30.md`. U-110 remains resolved as a bounded model correction; AR-050 remains open for complete section 7 source/semantic/reverse-traceability acceptance.
+
+## Section 7 current-text commencement annotation correction — accepted source-boundary cleanup
+
+Removed proclamation-derived commencement dates from the current Act transcription's s 7 amendment annotations and the s 7 Gazette collation record. The collation now states only that Act 14/2021 s 28(1) makes commencement proclamation-dependent and that the effective interval cannot be established from the permitted source corpus. This avoids an internal contradiction between the current-only source mandate and the source record; it does not change statutory wording or formal predicates. Amendment provisions remain provenance for the current text; no historical version target is added.
