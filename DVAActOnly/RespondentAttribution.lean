@@ -29,11 +29,74 @@ def dvaSection1RespondentRoutes : List String :=
 theorem dva_s1_respondent_has_two_routes :
     dvaSection1RespondentRoutes.length = 2 := by decide
 
+structure DVASection1ThirdPartyActorRelationshipEvidence where
+  married : DVASection1DomesticRelationshipEvidence
+  cohabiting : DVASection1DomesticRelationshipEvidence
+  parental : DVASection1DomesticRelationshipEvidence
+  family : DVASection1DomesticRelationshipEvidence
+  intimate : DVASection1DomesticRelationshipEvidence
+  close : DVASection1DomesticRelationshipEvidence
+
+def DVASection1ThirdPartyActorRelationshipRouteAbsent
+    (evidence : DVASection1DomesticRelationshipEvidence)
+    (complainant actor : Nat)
+    (expectedRoute : DVASection1DomesticRelationshipRoute) : Prop :=
+  evidence.complainantIdentity = complainant ∧
+  evidence.respondentIdentity = actor ∧
+  evidence.route = expectedRoute ∧
+  ¬ DVASection1DomesticRelationshipEstablished evidence
+
+def DVASection1ThirdPartyActorOutsiderEvidenceQualifies
+    (evidence : DVASection1ThirdPartyActorRelationshipEvidence)
+    (complainant actor : Nat) : Prop :=
+  DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.married complainant actor
+      .marriedUnderLawCustomOrReligion ∧
+  DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.cohabiting complainant actor
+      .cohabitingInNatureOfMarriage ∧
+  DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.parental complainant actor
+      .parentOrParentalResponsibility ∧
+  DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.family complainant actor
+      .familyConsanguinityAffinityOrAdoption ∧
+  DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.intimate complainant actor
+      .engagedDatingCustomaryOrActualOrPerceivedIntimate ∧
+  DVASection1ThirdPartyActorRelationshipRouteAbsent evidence.close complainant actor
+      .closeRelationshipAndSharedResidence
+
+private def thirdPartyActorRelationshipEvidenceForRoute
+    (complainant actor : Nat)
+    (route : DVASection1DomesticRelationshipRoute) :
+    DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := complainant
+    respondentIdentity := actor
+    route := route
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := False
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+def DVASection1ThirdPartyActorNoRelationshipEvidence
+    (complainant actor : Nat) : DVASection1ThirdPartyActorRelationshipEvidence :=
+  { married := thirdPartyActorRelationshipEvidenceForRoute complainant actor
+      .marriedUnderLawCustomOrReligion
+    cohabiting := thirdPartyActorRelationshipEvidenceForRoute complainant actor
+      .cohabitingInNatureOfMarriage
+    parental := thirdPartyActorRelationshipEvidenceForRoute complainant actor
+      .parentOrParentalResponsibility
+    family := thirdPartyActorRelationshipEvidenceForRoute complainant actor
+      .familyConsanguinityAffinityOrAdoption
+    intimate := thirdPartyActorRelationshipEvidenceForRoute complainant actor
+      .engagedDatingCustomaryOrActualOrPerceivedIntimate
+    close := thirdPartyActorRelationshipEvidenceForRoute complainant actor
+      .closeRelationshipAndSharedResidence }
+
 structure DVASection1ThirdPartyActorFacts where
   actorIdentity : Nat
   respondentIdentity : Nat
   complainantIdentity : Nat
-  actorDomesticRelationshipEvidence : DVASection1DomesticRelationshipEvidence
+  actorDomesticRelationshipEvidence : DVASection1ThirdPartyActorRelationshipEvidence
   conspiredWithRespondent : Prop
   procuredByRespondent : Prop
   usedByRespondent : Prop
@@ -42,11 +105,8 @@ structure DVASection1ThirdPartyActorFacts where
 
 def DVASection1ThirdPartyActorQualifies
     (f : DVASection1ThirdPartyActorFacts) : Prop :=
-  f.actorDomesticRelationshipEvidence.complainantIdentity =
-      f.complainantIdentity ∧
-    f.actorDomesticRelationshipEvidence.respondentIdentity = f.actorIdentity ∧
-    ¬ DVASection1DomesticRelationshipEstablished
-      f.actorDomesticRelationshipEvidence ∧
+  DVASection1ThirdPartyActorOutsiderEvidenceQualifies
+    f.actorDomesticRelationshipEvidence f.complainantIdentity f.actorIdentity ∧
     (f.conspiredWithRespondent ∨ f.procuredByRespondent ∨ f.usedByRespondent) ∧
     (f.committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant ∨
       f.aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant)
@@ -93,12 +153,12 @@ def DVASection1RespondentAttributionQualifies
         facts.complainantIdentity = complainantIdentity ∧
         DVASection1ThirdPartyActorQualifies facts
 
-theorem dva_s1_third_party_actor_requires_no_domestic_relationship
+theorem dva_s1_third_party_actor_requires_absence_of_all_six_relationship_routes
     (f : DVASection1ThirdPartyActorFacts)
     (h : DVASection1ThirdPartyActorQualifies f) :
-    ¬ DVASection1DomesticRelationshipEstablished
-      f.actorDomesticRelationshipEvidence :=
-  h.2.2.1
+    DVASection1ThirdPartyActorOutsiderEvidenceQualifies
+      f.actorDomesticRelationshipEvidence f.complainantIdentity f.actorIdentity :=
+  h.1
 
 theorem dva_s1_third_party_actor_requires_respondent_nexus
     (f : DVASection1ThirdPartyActorFacts)
@@ -127,17 +187,8 @@ theorem dva_s1_respondent_requires_direct_act_or_third_party_use
   h.2
 
 private def noRelationshipEvidence (complainant actor : Nat) :
-    DVASection1DomesticRelationshipEvidence :=
-  { complainantIdentity := complainant
-    respondentIdentity := actor
-    route := .marriedUnderLawCustomOrReligion
-    marriedUnderLawCustomOrReligion := False
-    cohabitedInNatureOfMarriage := False
-    parentOrHadParentalResponsibility := False
-    familyRelatedByConsanguinityAffinityOrAdoption := False
-    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-    closeRelationshipAssessment := none
-    sharedOrFormerlySharedResidence := False }
+    DVASection1ThirdPartyActorRelationshipEvidence :=
+  DVASection1ThirdPartyActorNoRelationshipEvidence complainant actor
 
 private def familyRelationshipEvidence (complainant respondent : Nat) :
     DVASection1DomesticRelationshipEvidence :=
@@ -162,8 +213,10 @@ example : DVASection1ThirdPartyActorQualifies
       usedByRespondent := False
       committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
       aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False } := by
-  simp [DVASection1ThirdPartyActorQualifies,noRelationshipEvidence,
-    DVASection1DomesticRelationshipEstablished]
+  simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,noRelationshipEvidence,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
 
 example : DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
