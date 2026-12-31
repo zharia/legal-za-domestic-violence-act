@@ -35,14 +35,18 @@ theorem dva_s5b3_provider_application_requires_section1_prescribed_manner
     (h : DVASection5BProviderApplicationPrescribedLinked f) :
     DVASection1PrescribedQualifies
       f.applicationMannerEvidence.prescribedMatter :=
-  h.2.1.2.2.2
+  (by
+    rcases h.2.1 with ⟨_, _, _, _, hPrescribed⟩
+    exact hPrescribed)
 
 theorem dva_s5b3_provider_application_requires_section1_prescribed_affidavit_form
     (f : DVASection5BProviderApplicationPrescribedLinkFacts)
     (h : DVASection5BProviderApplicationPrescribedLinked f) :
     DVASection1PrescribedQualifies
       f.applicationAffidavitEvidence.prescribedMatter :=
-  h.2.2.2.2.2
+  (by
+    rcases h.2.2 with ⟨_, _, _, _, hPrescribed⟩
+    exact hPrescribed)
 
 theorem dva_s5b3_provider_application_rejects_wrong_manner_event
     (f : DVASection5BProviderApplicationPrescribedLinkFacts)
@@ -90,14 +94,19 @@ theorem dva_s5b4_application_additional_evidence_requires_prescribed_manner_and_
     DVASection1PrescribedQualifies
       f.additionalEvidenceAffidavitForm.prescribedMatter := by
   rcases h.2.1 hRequested with ⟨hManner, hForm⟩
-  exact ⟨hManner.2.2.2.2.2, hForm.2.2.2.2.2⟩
+  rcases hManner with ⟨_, _, _, _, hMannerPrescribed⟩
+  rcases hForm with ⟨_, _, _, _, hFormPrescribed⟩
+  exact ⟨hMannerPrescribed, hFormPrescribed⟩
 
 theorem dva_s5b4_application_outcome_notice_requires_prescribed_form_and_manner
     (f : DVASection5BProviderApplicationDecisionPrescribedLinkFacts)
     (h : DVASection5BProviderApplicationDecisionPrescribedLinked f) :
     DVASection1PrescribedQualifies f.outcomeNoticeForm.prescribedMatter ∧
     DVASection1PrescribedQualifies f.outcomeNoticeManner.prescribedMatter :=
-  ⟨h.2.2.2.2.2, h.2.2.2.2.2⟩
+  by
+    rcases h.2.2.1 with ⟨_, _, _, _, hForm⟩
+    rcases h.2.2.2 with ⟨_, _, _, _, hManner⟩
+    exact ⟨hForm, hManner⟩
 
 theorem dva_s5b4_application_decision_rejects_wrong_outcome_notice_event
     (f : DVASection5BProviderApplicationDecisionPrescribedLinkFacts)
@@ -106,6 +115,7 @@ theorem dva_s5b4_application_decision_rejects_wrong_outcome_notice_event
         f.decisionFacts.applicationFacts.applicationIdentity) :
     ¬ DVASection5BProviderApplicationDecisionPrescribedLinked f := by
   intro h
-  exact hWrong h.2.2.2.1
+  rcases h.2.2.2 with ⟨_, hEvent, _, _, _⟩
+  exact hWrong hEvent
 
 end DomesticViolenceAct
