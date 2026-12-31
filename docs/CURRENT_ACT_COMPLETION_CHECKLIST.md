@@ -406,3 +406,10 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Added explicit ten-subject type, required list and complete/no-duplicate coverage predicate; kept capture (i) distinct from secure retention/subsequent production (h).
 - [x] Added positive complete-coverage and negative missing-capture, missing-retention and duplicate regressions.
 - [ ] Exact-head full CI, including executable model inventory, must pass before AR-048–049 acceptance.
+
+
+## Batch 5 — U-141 closed
+
+- [x] U-141: explicit ten-subject s 6A(3) directive inventory, complete/no-duplicate coverage predicate and positive/negative regressions.
+- [x] Exact-head full CI passed at `544cd69e126b3f653aa3c720dcae4b5a746c1982` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055025068)).
+- [ ] Complete Batch 5 source/semantic/reverse-traceability acceptance for all 82 units; preserve s 6A commencement hold.

@@ -311,3 +311,8 @@ Batch 5 AR-041–AR-050 covers s 5C(3), s 6, s 6A and s 7(1)–(2), not merely s
 ## Batch 5 — s 6A directive coverage refinement
 
 The nested-unit audit identified a substantive model gap: s 6A(3) directive issuance had been represented by one opaque proposition, despite the statutory ten-subject list. Replaced that with a typed ten-subject inventory and completeness/no-duplicates requirement, preserving capture (i) as distinct from secure retention and subsequent production (h). Added complete, missing-capture, missing-retention and duplicate regressions. Latest code commits: `e1b19eb106d51a59c019f995d532c3583c29d646`, `a2f1277ca4ad56bbb8645dc8a6ca8698a1bda240`, `3def07ce5222cbbae0a3abf828208577ed8ac97a`. Exact-head CI pending; AR-048–049 remains open.
+
+
+## U-141 — s 6A(3) directive coverage verified
+
+The former opaque directive-issuance proposition is now accompanied by an explicit ten-subject statutory inventory and complete/no-duplicate coverage requirement. The model separately represents secure retention/subsequent production (h) and document capture (i), and keeps actual issuance plus both consultation requirements. Complete, missing-capture, missing-retention and duplicate regressions pass. Exact-head full CI succeeded at `544cd69e126b3f653aa3c720dcae4b5a746c1982` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055025068)). U-141 is closed for implementation and executable verification; s 6A commencement remains unresolved.

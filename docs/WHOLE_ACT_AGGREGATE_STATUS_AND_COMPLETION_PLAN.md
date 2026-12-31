@@ -801,3 +801,8 @@ Batch 5 AR-041–AR-050 covers **s 5C(3), s 6, s 6A and s 7(1)–(2)**. AR-050 i
 ## Batch 5 finding — s 6A(3) directive coverage (1 January 2027)
 
 The nested-unit audit found that the DVA-only s 6A model represented directive issuance as an opaque proposition rather than structurally requiring all ten s 6A(3)(a)–(j) subjects. This gap is now addressed with a ten-constructor directive-subject type, required-subject inventory, complete/no-duplicate coverage predicate, and positive/negative regressions. Capture (i) and secure retention/subsequent production (h) remain separate. Latest code commits: `e1b19eb106d51a59c019f995d532c3583c29d646`, `a2f1277ca4ad56bbb8645dc8a6ca8698a1bda240`, `3def07ce5222cbbae0a3abf828208577ed8ac97a`. Verification pending; Batch 5 is not accepted.
+
+
+## 1 January 2027 — s 6A directive-coverage correction verified
+
+U-141 is closed for implementation and executable verification. The DVA-only s 6A model now enumerates all ten s 6A(3)(a)–(j) directive subjects, requires complete duplicate-free coverage, and keeps capture (i) separate from secure retention/subsequent production (h). Added positive/negative regressions. Exact-head full CI passed at `544cd69e126b3f653aa3c720dcae4b5a746c1982` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055025068)). s 6A commencement remains unresolved; Batch 5 is still in progress for the remaining AR-041–AR-050 review.

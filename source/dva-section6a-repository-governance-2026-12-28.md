@@ -49,3 +49,10 @@ The initial standalone module run [52288898052](https://github.com/zharia/legal-
 ## Primary source
 
 Act 14 of 2021, s 12, official signed English text, GG 45824, printed folios 42–44: https://www.justice.gov.za/legislation/acts/2021-014.pdf (section insertion at printed folios 42–44).
+
+
+## 1 January 2027 — implementation coverage correction
+
+A review of the active DVA-only module found that the ten s 6A(3)(a)–(j) directive subjects were represented only by an opaque issuance proposition, notwithstanding the source hierarchy's complete ten-subject inventory. This gap is corrected: all ten subjects now have typed constructors and a required-subject list; compliance requires complete, duplicate-free coverage in addition to actual issuance and both statutory consultations. Capture (i) and secure retention/subsequent production (h) are distinct. Added positive/negative regressions for complete, missing-capture, missing-retention and duplicate coverage.
+
+Exact-head full CI passed at `544cd69e126b3f653aa3c720dcae4b5a746c1982` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055025068)). U-141 is closed for implementation and executable verification. The separate s 28(1) commencement interval remains unresolved; this does not assert actual appointment or an operational repository.

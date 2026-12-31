@@ -70,3 +70,8 @@ Complete the current-Act semantic and nested-unit verification for the next ten 
 The B1 source review enumerates ten directive subjects, but the DVA-only code initially carried them as one opaque proposition. This is now corrected in `Section6ARepositoryGovernance.lean`: explicit ten-subject inductive type, required list, completeness plus no-duplicates predicate, and composition with actual directive issuance. Capture (i) and secure retention/subsequent production (h) are separate constructors. Added complete, missing-capture, missing-retention and duplicate regressions, plus a theorem exposing all ten required subjects.
 
 Code commits: `e1b19eb106d51a59c019f995d532c3583c29d646`, `a2f1277ca4ad56bbb8645dc8a6ca8698a1bda240`, `3def07ce5222cbbae0a3abf828208577ed8ac97a`. Exact-head CI is pending; AR-048–049 remains open until full build and executable inventory pass.
+
+
+## s 6A(3) directive-coverage correction — verified
+
+The typed ten-subject implementation is complete. The DVA-only model now requires all ten s 6A(3)(a)–(j) subjects, with no duplicates, and separately retains the actual issuance, administrator consultation and Information Regulator consultation facts. Paragraph (h) secure retention/subsequent production and paragraph (i) document capture are separate constructors. Positive/negative regressions cover complete, missing-capture, missing-retention and duplicate lists. Exact-head full CI passed at `544cd69e126b3f653aa3c720dcae4b5a746c1982` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055025068)). The s 6A commencement hold remains; no actual administrator appointment or production repository is asserted.
