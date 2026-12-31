@@ -99,7 +99,7 @@ theorem dva_s13_shared_residence_end_to_end_selects_correct_person
     f.sharedResidenceFacts.serviceFacts.recipientIdentity =
       DVASection13SharedResidenceExpectedRecipient
         f.sharedResidenceFacts.serviceFacts :=
-  ⟨h.2.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2.2⟩
+  ⟨h.2.2.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2.2.2⟩
 
 private def s13EndToEndClerk : DVASection1ClerkOfCourtFacts :=
   { personIdentity := 13
