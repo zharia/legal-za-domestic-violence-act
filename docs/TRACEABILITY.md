@@ -1,7 +1,7 @@
 > **CONTROLLING WHOLE-ACT COMPLETION PLAN — 29 DECEMBER 2026**  
 > The aggregate report, per-section status, ordered completion sequence and acceptance criteria are consolidated in [WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md). Traceability is incomplete until every nested statutory unit maps to a Lean representation/test or explicit unresolved disposition, and every operative Lean proposition maps back to a permitted DVA source unit. Stage 1 has identified an s 4(4) destination-court omission; the active model now carries the DVA-defined court and same destination identity. See `source/dva-section4-4-court-definition-and-child-route-closure-2026-12-29.md`; exact-head full CI [52507473410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52507473410) passed at `b54bea35ab0d757fdc0c357d15c3d42d77324847`; the correction is accepted, while full s 4 closure remains open.  
 >  
-> **Last exact-head CI-verified code baseline:** current DVA-only s 1 “prescribed” definition, 54-use master prescribed inventory across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A and 5B, code head `06b8f737c3e09a1a2452d2fa0291c655a568761c`; exact-head full CI [53027340678](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53027340678) passed, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Subsequent commits update the current-Act source collation and documentation; each is subject to the same exact-head verification. Build success is not legal completeness. Preserve the Act-only source lock and execute the controlling plan in order.  
+> **Last exact-head CI-verified code baseline:** current DVA-only s 1 “prescribed” definition, 67-use master prescribed inventory across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6 and 8, code head `84638419042d7693bd114178b37f8e67da83cde6`; exact-head full CI [53028533593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028533593) passed, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Subsequent commits update the current-Act source collation and documentation; each is subject to the same exact-head verification. Build success is not legal completeness. Preserve the Act-only source lock and execute the controlling plan in order.  
 >  
 > ---
 > 
@@ -392,7 +392,7 @@ Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-vio
 
 ## 31 December 2026 — s 5B prescribed-use closure
 
-<badge color="success">54/54 currently inventoried use-sites operationally joined</badge>
+<badge color="success">67/67 currently inventoried use-sites operationally joined</badge>
 
 All 19 distinct s 5B prescribed-use constructors are composed with active operational facts and identity anchors; s 4 adds four sites, s 4A adds ten, and s 5A adds one. The master inventory is 42/42 across ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B. Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at `74a753c9516ed52c60f145fd9c8753e0cc7cd681`, including the executable model inventory. The wider Act-wide A5 consumer audit remains open. See the [s 5B closure](source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md) and [s 4 closure](source/dva-section1-prescribed-s4-consumer-closure-2026-12-31.md).
 
