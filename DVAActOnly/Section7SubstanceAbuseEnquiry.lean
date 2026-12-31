@@ -318,47 +318,47 @@ private def s7_4aContextualApplication : DVASection7_4AContextualApplicationFact
 
 example : DVASection7_4AAppearanceOrderCompliant s7_4aAppearanceOrder := by
   simp [DVASection7_4AAppearanceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
 
 example : ¬ DVASection7_4AAppearanceOrderCompliant
     { s7_4aAppearanceOrder with
       evidenceAdducedAtSection6Hearing := False } := by
   simp [DVASection7_4AAppearanceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
 
 
 example : ¬ DVASection7_4AAppearanceOrderCompliant
     { s7_4aAppearanceOrder with evidenceSubjectRespondentIdentity := 99 } := by
   simp [DVASection7_4AAppearanceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
 
 
 example : ¬ DVASection7_4AAppearanceOrderCompliant
     { s7_4aAppearanceOrder with evidenceHearingIdentity := 99 } := by
   simp [DVASection7_4AAppearanceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
 
 example : ¬ DVASection7_4AAppearanceOrderCompliant
     { s7_4aAppearanceOrder with evidenceProtectionOrderIdentity := 99 } := by
   simp [DVASection7_4AAppearanceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
 
 example : DVASection7_4AWarrantCompliant s7_4aWarrant := by
   simp [DVASection7_4AWarrantCompliant,
     DVASection7_4AAppearanceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_4aWarrant,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
 
 example : ¬ DVASection7_4AWarrantCompliant
     { s7_4aWarrant with failurePlaceIdentity := 99 } := by
   simp [DVASection7_4AWarrantCompliant,
     DVASection7_4AAppearanceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_4aWarrant,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
 
 example : DVASection7_4AReportDutySatisfied s7_4aReport := by
@@ -565,7 +565,7 @@ example : DVASection7_4ARecordProductionCompliant
     DVASection7_5AddressOmissionCompliant,
     DVASection7_5ProtectedPersonQualifies,
     DVASection7_5SafetyDirectionCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1Child,s7_4aRecordProductionFixture,
     s7_4aRecordAppearanceOrder,s7_4aRecordCertification,
     s7_4aRecordAddressProtection,s7_4aRecordCourtFacts]
@@ -594,7 +594,7 @@ example : ¬ DVASection7_4ARecordProductionCompliant
       recordProductionCompliesWithAppearanceOrderDirection := False } := by
   simp [DVASection7_4ARecordProductionCompliant,
     DVASection7_4AAppearanceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s7_4aRecordProductionFixture,s7_4aRecordAppearanceOrder,
     s7_4aRecordCourtFacts]
 
@@ -640,7 +640,7 @@ example : ¬ DVASection7_4ARecordProductionCompliant
     DVASection7_5SafetyDirectionCompliant,
     DVASection7ChildAddressNonDisclosureCompliant,
     DVASection7ChildAddressProtectedPersonQualifies,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1Child,s7_4aRecordProductionFixture,
     s7_4aRecordAppearanceOrder,s7_4aRecordCertification,
     s7_4aRecordAddressProtection,s7_4aRecordCourtFacts,
@@ -660,7 +660,7 @@ example : DVASection7_4ARecordProductionCompliant
     DVASection7_5SafetyDirectionCompliant,
     DVASection7ChildAddressNonDisclosureCompliant,
     DVASection7ChildAddressProtectedPersonQualifies,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1Child,s7_4aRecordProductionFixture,
     s7_4aRecordAppearanceOrder,s7_4aRecordCertification,
     s7_4aRecordAddressProtection,s7_4aRecordCourtFacts,
@@ -684,7 +684,7 @@ example : ¬ DVASection7_4ARecordProductionCompliant
     DVASection7_5SafetyDirectionCompliant,
     DVASection7ChildAddressNonDisclosureCompliant,
     DVASection7ChildAddressProtectedPersonQualifies,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     DVASection1Child,s7_4aRecordProductionFixture,
     s7_4aRecordAppearanceOrder,s7_4aRecordCertification,
     s7_4aRecordAddressProtection,s7_4aRecordCourtFacts,
