@@ -65,6 +65,38 @@ theorem dva_s2a_report_manner_rejects_wrong_report_matter
   rcases hEvidence hTrigger with ⟨_, hManner⟩
   exact hWrong hManner.2.1
 
+theorem dva_s2a_report_form_rejects_wrong_report_matter
+    (f : DVASection2AReportPrescribedLinkFacts)
+    (hTrigger : DVASection2AReportingTrigger f.reportingLink.reportingFacts)
+    (hWrong :
+      f.reportFormEvidence.matterIdentity ≠
+        f.reportingLink.procedureFacts.reportIdentity) :
+    ¬ DVASection2AReportPrescribedLinked f := by
+  intro h
+  rcases h with ⟨_, hEvidence⟩
+  rcases hEvidence hTrigger with ⟨hForm, _⟩
+  exact hWrong hForm.2.1
+
+theorem dva_s2a_report_manner_rejects_wrong_report_event
+    (f : DVASection2AReportPrescribedLinkFacts)
+    (hTrigger : DVASection2AReportingTrigger f.reportingLink.reportingFacts)
+    (hWrong :
+      f.reportMannerEvidence.eventIdentity ≠
+        f.reportingLink.procedureFacts.reportIdentity) :
+    ¬ DVASection2AReportPrescribedLinked f := by
+  intro h
+  rcases h with ⟨_, hEvidence⟩
+  rcases hEvidence hTrigger with ⟨_, hManner⟩
+  exact hWrong hManner.1
+
+theorem dva_s2a_no_reporting_trigger_does_not_require_prescribed_evidence
+    (f : DVASection2AReportPrescribedLinkFacts)
+    (hBase : DVASection2AFullCompliance f.reportingLink)
+    (hNoTrigger :
+      ¬ DVASection2AReportingTrigger f.reportingLink.reportingFacts) :
+    DVASection2AReportPrescribedLinked f := by
+  exact ⟨hBase, fun hTrigger => False.elim (hNoTrigger hTrigger)⟩
+
 structure DVASection2BReportPrescribedLinkFacts where
   failureFacts : DVASection2BFailureFacts
   procedureFacts : DVASection2BReportProcedureFacts
@@ -117,5 +149,39 @@ theorem dva_s2b_report_manner_rejects_wrong_report_matter
   rcases h with ⟨_, _, _, hEvidence⟩
   rcases hEvidence hReport with ⟨_, hManner⟩
   exact hWrong hManner.2.1
+
+theorem dva_s2b_report_form_rejects_wrong_report_matter
+    (f : DVASection2BReportPrescribedLinkFacts)
+    (hReport : f.procedureFacts.reportMade)
+    (hWrong :
+      f.reportFormEvidence.matterIdentity ≠ f.procedureFacts.reportIdentity) :
+    ¬ DVASection2BReportPrescribedLinked f := by
+  intro h
+  rcases h with ⟨_, _, _, hEvidence⟩
+  rcases hEvidence hReport with ⟨hForm, _⟩
+  exact hWrong hForm.2.1
+
+theorem dva_s2b_report_manner_rejects_wrong_report_event
+    (f : DVASection2BReportPrescribedLinkFacts)
+    (hReport : f.procedureFacts.reportMade)
+    (hWrong :
+      f.reportMannerEvidence.eventIdentity ≠ f.procedureFacts.reportIdentity) :
+    ¬ DVASection2BReportPrescribedLinked f := by
+  intro h
+  rcases h with ⟨_, _, _, hEvidence⟩
+  rcases hEvidence hReport with ⟨_, hManner⟩
+  exact hWrong hManner.1
+
+theorem dva_s2b_no_report_made_does_not_require_prescribed_evidence
+    (f : DVASection2BReportPrescribedLinkFacts)
+    (hFailureReportIdentity :
+      f.failureFacts.reportIdentity = f.procedureFacts.reportIdentity)
+    (hReporterIdentity :
+      f.failureFacts.reporterIdentity = f.procedureFacts.reporterIdentity)
+    (hBase : DVASection2BReportProcedureCompliant f.procedureFacts)
+    (hNotMade : ¬ f.procedureFacts.reportMade) :
+    DVASection2BReportPrescribedLinked f := by
+  exact ⟨hFailureReportIdentity, hReporterIdentity, hBase,
+    fun hReport => False.elim (hNotMade hReport)⟩
 
 end DomesticViolenceAct
