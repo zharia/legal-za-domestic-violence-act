@@ -1,5 +1,5 @@
 import DVAActOnly.Section5BProviderDuties
-import DVAActOnly.Section5BRemovalOrderLink
+import DVAActOnly.Section5BRemovalOrderPrescribedLink
 
 namespace DomesticViolenceAct
 
@@ -18,7 +18,8 @@ structure DVASection5BEndToEndFacts where
   responseFacts : DVASection5BResponseFacts
   responseDirectionIdentity : Nat
   responseProviderIdentity : Nat
-  removalOrderFacts : DVASection5BRemovalOrderTargetFacts
+  protectionOrderIdentity : Nat
+  removalOrderPrescribedFacts : DVASection5BRemovalOrderPrescribedLinkFacts
   notificationFacts : DVASection5BRespondentNotificationFacts
 
 def DVASection5BEndToEndCompliant
@@ -28,8 +29,9 @@ def DVASection5BEndToEndCompliant
   f.responseDirectionIdentity = f.serviceFacts.directionIdentity ∧
   f.responseProviderIdentity = f.serviceFacts.providerFacts.providerIdentity ∧
   DVASection5BResponseDeadlineSatisfied f.responseFacts ∧
-  DVASection5BRemovalOrderTargetQualifies f.removalOrderFacts ∧
-  f.removalOrderFacts.orderedProviderIdentity =
+  DVASection5BRemovalOrderPrescribedLinked f.removalOrderPrescribedFacts ∧
+  f.removalOrderPrescribedFacts.targetFacts.protectionOrderIdentity = f.protectionOrderIdentity ∧
+  f.removalOrderPrescribedFacts.targetFacts.orderedProviderIdentity =
     f.serviceFacts.providerFacts.providerIdentity ∧
   DVASection5BRespondentNotificationDutySatisfied f.notificationFacts ∧
   f.notificationFacts.informationProviderIdentity =
@@ -39,14 +41,35 @@ def DVASection5BEndToEndCompliant
   f.notificationFacts.directionIdentity =
     f.serviceFacts.directionIdentity ∧
   f.responseFacts.communicationIdentity =
-    f.removalOrderFacts.orderedCommunicationIdentity
+    f.removalOrderPrescribedFacts.targetFacts.orderedCommunicationIdentity
+
+
+theorem dva_s5b_end_to_end_requires_same_protection_order_identity
+    (f : DVASection5BEndToEndFacts)
+    (h : DVASection5BEndToEndCompliant f) :
+    f.removalOrderPrescribedFacts.targetFacts.protectionOrderIdentity =
+      f.protectionOrderIdentity := by
+  rcases h with ⟨_,_,_,_,_,_,hSameProtectionOrder,_,_,_,_,_⟩
+  exact hSameProtectionOrder
+
+theorem dva_s5b_end_to_end_requires_prescribed_removal_order_form_and_manner
+    (f : DVASection5BEndToEndFacts)
+    (h : DVASection5BEndToEndCompliant f) :
+    DVASection1PrescribedQualifies
+      f.removalOrderPrescribedFacts.removalOrderFormEvidence.prescribedMatter ∧
+    DVASection1PrescribedQualifies
+      f.removalOrderPrescribedFacts.removalOrderMannerEvidence.prescribedMatter :=
+  ⟨dva_s5b6a_removal_order_requires_section1_prescribed_form
+      f.removalOrderPrescribedFacts h.2.2.2.2.2.2.1,
+   dva_s5b6a_removal_order_requires_section1_prescribed_manner
+      f.removalOrderPrescribedFacts h.2.2.2.2.2.2.1⟩
 
 theorem dva_s5b_end_to_end_binds_same_provider_across_service_response_order_and_notice
     (f : DVASection5BEndToEndFacts)
     (h : DVASection5BEndToEndCompliant f) :
     f.responseProviderIdentity =
         f.serviceFacts.providerFacts.providerIdentity ∧
-      f.removalOrderFacts.orderedProviderIdentity =
+      f.removalOrderPrescribedFacts.targetFacts.orderedProviderIdentity =
         f.serviceFacts.providerFacts.providerIdentity ∧
       f.notificationFacts.informationProviderIdentity =
         f.serviceFacts.providerFacts.providerIdentity := by
