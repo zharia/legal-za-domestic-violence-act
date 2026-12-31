@@ -2368,3 +2368,10 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 **Verification:** exact-head full CI [52980519095](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52980519095) passed at code head `6d7a8105e67433486ab1647ca6b28b8bf94fb1ce`, including full Lean build and executable model inventory.
 
 **Disposition — RESOLVED:** the refusal model no longer carries a fictional protection-order identity. AR-050 remains open for complete section 7 review.
+
+
+## Current Act s 1(1) third-party actor — six-route evidence contract accepted — 31 December 2026
+
+The active DVA-only model represents the outsider condition with `DVASection1ThirdPartyActorRelationshipEvidence` and `DVASection1ThirdPartyActorOutsiderEvidenceQualifies`. The contract contains six distinct route records, binds each to the same complainant and actor, and requires that no corresponding domestic relationship be established. Consumer fixtures have been migrated across the identified current actor-consuming DVA modules. Respondent nexus and actor conduct remain independent OR limbs. Exact-head full CI [52997096618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997096618) passed at `417ad33e273aca4a220610984aa3198ea2624116`.
+
+**Disposition:** the bounded current s 1(1) outsider-evidence implementation and identified consumer migrations are accepted. Residual work is the full A5 consumer-discovery/closure audit, full section 1 source and reverse traceability, whole-Act semantic closure, unresolved commencement intervals, and independent legal review. Evidence propositions are not factual authentication or judicial findings. See `source/dva-section1-third-party-actor-six-route-outsider-evidence-2026-12-31.md`.
