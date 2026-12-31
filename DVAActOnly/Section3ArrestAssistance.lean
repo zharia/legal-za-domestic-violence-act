@@ -199,8 +199,14 @@ structure DVASection3AssistanceFacts where
   noticeLanguage : Nat
   noticeLanguageIsOfficial : Prop
   reasonablyPossibleToExplainNotice : Prop
+  /-- Identity of the s 3(3)(b)(iii) explanation event. -/
+  explanationIdentity : Nat := 0
   noticeExplainedDVARemedies : Prop
   noticeExplainedCriminalComplaintRightIfApplicable : Prop
+  /-- The notice carries the information prescribed for s 3(3)(b)(ii). -/
+  noticeContainsPrescribedInformation : Prop
+  /-- The explanation is given in the prescribed manner under s 3(3)(b)(iii). -/
+  explanationInPrescribedManner : Prop
   furtherSection18BAssistanceProvided : Prop
 
 /-- The literal s 3(3)(b) gateway is disjunctive: no protection order has been
@@ -234,11 +240,13 @@ def DVASection3AssistanceCompliant
       f.prescribedListIncludesPublicHealthEstablishments ∧
       (f.reasonablyPossibleToHandNotice →
         f.noticeHanded ∧
+           f.noticeContainsPrescribedInformation ∧
           f.noticeLanguage = f.complainantChosenOfficialLanguage ∧
           f.noticeLanguageIsOfficial) ∧
       (f.reasonablyPossibleToExplainNotice →
         f.noticeExplainedDVARemedies ∧
-          f.noticeExplainedCriminalComplaintRightIfApplicable)) ∧
+          f.noticeExplainedCriminalComplaintRightIfApplicable ∧
+           f.explanationInPrescribedManner)) ∧
   f.furtherSection18BAssistanceProvided
 
 theorem dva_s3_3_requires_non_saps_peace_officer
