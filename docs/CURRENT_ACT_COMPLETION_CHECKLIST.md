@@ -16,7 +16,7 @@ The completion denominator is the current Act's operative units: Preamble, long 
 | Current Act unit | Existing model/evidence | Remaining acceptance work |
 |---|---|---|
 | Preamble / long title | Structural/source inventory exists | Final source-unit and semantic traceability reconciliation |
-| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried; current s 1 “prescribed” definition and 20-use s 5B inventory exist; s 5B(2) service plus six s 5B(3)(b)–(4) application/decision uses are operationally joined, while 13 s 5B uses and the Act-wide consumer audit remain open | A5 definition-consumer closure for all remaining terms; current-source/effective-status reconciliation. U-083 remains a reasoned provisional interpretation; U-084 typed harassment communication evidence is resolved; s 1(1) third-party actor outsider evidence now has six identity-bound route records and DVA-only consumer integration. Independent legal review remains Stage 10 |
+| s 1 — definitions and interpretation | Extensive semantic declarations, types, predicates and cross-reference representations; 52 candidate terms inventoried; current s 1 “prescribed” definition and 20-use s 5B inventory exist; s 5B(2) service plus six s 5B(3)(b)–(4) application/decision uses are operationally joined, while 11 s 5B uses and the Act-wide consumer audit remain open | A5 definition-consumer closure for all remaining terms; current-source/effective-status reconciliation. U-083 remains a reasoned provisional interpretation; U-084 typed harassment communication evidence is resolved; s 1(1) third-party actor outsider evidence now has six identity-bound route records and DVA-only consumer integration. Independent legal review remains Stage 10 |
 | s 2 — duties of SAPS and clerks | Assistance and rights models exist | Paragraph-level source-to-model disposition and independent review |
 | s 3 — arrest | Current arrest framework modelled | Source-to-predicate and boundary review |
 | s 3A — entry into private residence | Private-residence entry gateway modelled; CPA reference opaque | Current-source and commencement-status closure; no CPA test imported |
@@ -291,4 +291,15 @@ The 19-use s 5B prescribed inventory is accepted as a finite source-use catalogu
 - [x] Wrong application-event, wrong matter and wrong outcome-notice event/matter regressions are present.
 - [x] Exact-head full CI [53014917685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53014917685) passed at `1af8dc76a2ae805ed3b08b7989dd559659f374aa`.
 
-**Remaining:** 13 of 20 s 5B use-sites and all other current “prescribed” occurrences outside s 5B remain subject to operational joins or reasoned dispositions. This does not close A5/U-001/U-002. See `source/dva-section1-prescribed-s5b-application-decision-join-2026-12-31.md`.
+**Remaining:** 11 of 20 s 5B use-sites and all other current “prescribed” occurrences outside s 5B remain subject to operational joins or reasoned dispositions. This does not close A5/U-001/U-002. See `source/dva-section1-prescribed-s5b-application-decision-join-2026-12-31.md`.
+
+
+## 31 December 2026 — s 5B(6)(a) removal-order prescribed join
+
+- [x] Prescribed removal-order form and manner evidence are composed with `DVASection5BRemovalOrderTargetQualifies`.
+- [x] Both use-site/event/matter identities are bound to the same `removalOrderIdentity`.
+- [x] Positive implication proofs and wrong-event/wrong-matter negative theorems cover both form and manner.
+- [x] `DVAActOnly/Section5BRemovalOrderPrescribedLink.lean` is imported by `DomesticViolenceActCore.lean`.
+- [x] Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53015888694) passed at `6092242010894f306a16cb28f3161b41c7f58351`.
+
+**Remaining:** 11 of 20 s 5B prescribed use-sites and the Act-wide prescribed-use audit remain open. See `source/dva-section1-prescribed-s5b-removal-order-join-2026-12-31.md`.
