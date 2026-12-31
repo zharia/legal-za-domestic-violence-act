@@ -7,8 +7,8 @@
 
 ## Verified implementation checkpoint
 
-- **Latest accepted code head:** `74a753c9516ed52c60f145fd9c8753e0cc7cd681`.
-- **Exact-head full CI:** [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed.
+- **Latest accepted code head:** `06b8f737c3e09a1a2452d2fa0291c655a568761c`.
+- **Exact-head full CI:** [53027340678](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53027340678) passed.
 - **Gates passed:** DVA-only import/scope boundary, whitespace validation, proof-hole/admitted-proof scan, Lake resolution, full Lean build and executable model inventory.
 - **Previous CI defects:** the s 5B prescribed-consumer negative proofs failed because the updated fixture records were not unfolded in the contradiction proofs. The proofs were corrected; the exact-head run above passed. A subsequent inventory-hardening increment added explicit no-duplicates and constructor-completeness proofs and also passed.
 
@@ -18,7 +18,11 @@ A green build verifies formal consistency and the executable inventory at the te
 
 ### Section 1 — “prescribed” definition: 42-site master inventory
 
-The canonical inventory now contains 42 distinct use-sites across ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B, all joined to operational consumers with event/matter identity bindings and the s 1/s 19 regulation predicate. The ten s 4A sites cover route-conditional application form/manner, issued-notice form, two separate service events, clerk notification/forwarding events, other prescribed repository information, execution and expiry-report information/manner. Source: `source/dva-section1-prescribed-s4a-consumer-closure-2026-12-31.md`. Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at `74a753c9516ed52c60f145fd9c8753e0cc7cd681`.
+The canonical inventory now contains 54 distinct use-sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A and 5B, all joined to operational consumers with event/matter identity bindings and the s 1/s 19 regulation predicate. The ten s 4A sites cover route-conditional application form/manner, issued-notice form, two separate service events, clerk notification/forwarding events, other prescribed repository information, execution and expiry-report information/manner. Source: `source/dva-section1-prescribed-s4a-consumer-closure-2026-12-31.md`. Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at `74a753c9516ed52c60f145fd9c8753e0cc7cd681`.
+
+### Section 1 — “prescribed” definition: section 5 consumer closure
+
+Twelve s 5 use-sites are joined to interim-order form, respondent service, immediate/no-order/post-service clerk notifications, prescribed show-cause notice, complainant service and police-station forwarding. The evidence is bound to the corresponding order, notice, service, notification or forwarding identity; statutory triggers remain conditional. Source: `source/dva-section1-prescribed-s5-consumer-closure-2026-12-31.md`. Exact-head full CI [53027340678](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53027340678) passed at `06b8f737c3e09a1a2452d2fa0291c655a568761c`.
 
 ### Section 1 — “prescribed” definition: section 5A subpoena consumer
 
@@ -118,4 +122,4 @@ All 19 distinct s 5B prescribed-use constructors are composed with active operat
 
 Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at code head `74a753c9516ed52c60f145fd9c8753e0cc7cd681`. Details: source closure notes for ss 2–5B.
 
-**Still open at this checkpoint:** prescribed-use consumer grouping and joins in ss 5, 6, 8, 9, 10, 13 and 19; the 93-rule semantic review; per-unit 720-source-unit Lean proof/test and reverse traceability; bounded interpretation/commencement; independent legal review.
+**Still open at this checkpoint:** prescribed-use consumer grouping and joins in ss 6, 8, 9, 10, 13 and 19; the 93-rule semantic review; per-unit 720-source-unit Lean proof/test and reverse traceability; bounded interpretation/commencement; independent legal review.
