@@ -6,7 +6,7 @@
 
 ## Source and commencement
 
-Domestic Violence Amendment Act 14 of 2021, section 24, Government Gazette 45824, 28 January 2022, printed folios 58–60. Section 24 inserts sections 18A and 18B after section 18. The amendment was assented to on 25 January 2022. Section 24 came into operation on 14 April 2023 under Proclamation R.117 of 2023, Government Gazette 48419. Section 19A is a separate provision and commenced on publication of the Amendment Act, 28 January 2022.
+Domestic Violence Amendment Act 14 of 2021, section 24, Government Gazette 45824, 28 January 2022, printed folios 58–60. Section 24 inserts sections 18A and 18B after section 18. The amendment was assented to on 25 January 2022. The effective interval for section 24 is unresolved under the permitted source boundary: Act 14/2021 s 28(1) makes commencement proclamation-dependent, and proclamations are excluded. No date is assigned. Section 19A is a separate provision and its publication commencement is expressly stated by Act 14/2021 s 28(2), 28 January 2022.
 
 ## Section 18A — Directives for clerks of court
 
