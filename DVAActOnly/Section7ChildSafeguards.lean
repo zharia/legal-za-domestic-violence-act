@@ -427,4 +427,56 @@ example : ¬ DVASection7ChildAddressNonDisclosureCompliant
   simp [DVASection7ChildAddressNonDisclosureCompliant,
     DVASection7ChildAddressProtectedPersonQualifies,DVASection1Child]
 
+
+example : ¬ DVASection7ChildAddressNonDisclosureCompliant
+    { protectionOrderIdentity := 10
+      disclosureProtectionOrderIdentity := 10
+      orderComplainantIdentity := 1
+      orderProtectedPersonIdentity := 1
+      protectedPersonRole := .complainant
+      complainantIdentity := 1
+      protectedPersonIdentity := 1
+      relatedPersonEvidence := none
+      childAgeInYears := 12
+      childrenCourtInquiryHeld := False
+      physicalAddressDisclosed := False
+      homeAddressDisclosed := True
+      workAddressDisclosed := False } := by
+  simp [DVASection7ChildAddressNonDisclosureCompliant,
+    DVASection7ChildAddressProtectedPersonQualifies,DVASection1Child]
+
+example : ¬ DVASection7ChildAddressNonDisclosureCompliant
+    { protectionOrderIdentity := 10
+      disclosureProtectionOrderIdentity := 10
+      orderComplainantIdentity := 1
+      orderProtectedPersonIdentity := 1
+      protectedPersonRole := .complainant
+      complainantIdentity := 1
+      protectedPersonIdentity := 1
+      relatedPersonEvidence := none
+      childAgeInYears := 12
+      childrenCourtInquiryHeld := False
+      physicalAddressDisclosed := False
+      homeAddressDisclosed := False
+      workAddressDisclosed := True } := by
+  simp [DVASection7ChildAddressNonDisclosureCompliant,
+    DVASection7ChildAddressProtectedPersonQualifies,DVASection1Child]
+
+example : ¬ DVASection7ChildAddressNonDisclosureCompliant
+    { protectionOrderIdentity := 10
+      disclosureProtectionOrderIdentity := 10
+      orderComplainantIdentity := 1
+      orderProtectedPersonIdentity := 1
+      protectedPersonRole := .complainant
+      complainantIdentity := 1
+      protectedPersonIdentity := 1
+      relatedPersonEvidence := none
+      childAgeInYears := 18
+      childrenCourtInquiryHeld := False
+      physicalAddressDisclosed := False
+      homeAddressDisclosed := False
+      workAddressDisclosed := False } := by
+  simp [DVASection7ChildAddressNonDisclosureCompliant,
+    DVASection7ChildAddressProtectedPersonQualifies,DVASection1Child]
+
 end DomesticViolenceAct
