@@ -45,7 +45,7 @@ The completion denominator is the current Act's operative units: Preamble, long 
 | s 19 — regulations | Regulation-making power, six subject categories, consultation and parliamentary constraints modelled | Final reconciliation; regulations themselves excluded |
 | s 19A — parliamentary reporting | Deadlines, reporting authority, failure reports, continuing reports and late-submission validity modelled | Source/effective-date reconciliation |
 | s 20 — amendment of other laws | Current s 20 and four literal Schedule amendment instructions have source-unit treatment | Explicit operative-effect and traceability acceptance |
-| s 21 — transitional provisions | Historical source/transitional work exists, including correction of an unsupported pending-at-commencement prerequisite | Complete current Act-only semantic disposition and source/version closure |
+| s 21 — repeal and savings | Active DVA-only model enumerates the five repeal targets and implements the three s 21(2) deeming classes with matching statutory verbs; no pending-at-commencement condition is imposed. U-081 resolved semantically. | Exact-head CI acceptance; source locator/reverse traceability and whole-Act semantic closure |
 | s 22 — short title and commencement | Exact short title, presidential-proclamation gateway, Gazette-publication gateway, date-presence condition and guarded optional date projection are formalised in `DVAActOnly.ClosingProvisions`; positive/negative regressions passed exact-head CI [52554837491](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52554837491) | Exact source locator/reverse traceability, effective-date evidence (no date assigned), and independent legal review remain open |
 | Schedule | Four literal amendment instructions represented; external Act content not imported | Final source-unit and s 20 reconciliation |
 
@@ -104,3 +104,11 @@ This checklist supersedes the former broad-scope checklist. It is the controllin
 - [x] **s 7(7)(b):** no unsupported requirement that the order expressly cite the other relevant law; the afforded opportunity is bound to the same opaque law identity. U-113 resolved.
 
 Source notes: `source/dva-section7-6-contact-decision-branch-2026-12-31.md`, `source/dva-section7-7a-refusal-target-coverage-2026-12-31.md`, `source/dva-section7-7b-opportunity-law-identity-2026-12-31.md`. Exact-head full CI [52948996505](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52948996505) passed at code head `7368b31bb5156412b99ae7bddc6419f3530d6f4d`, including full Lean build and executable model inventory. AR-050 remains open; U-108 remains a separate unresolved construction issue.
+
+
+## 31 December 2026 — s 21(2) current-Act semantic correction
+
+- [x] **s 21(2):** active predicate requires predecessor-Act origin and exactly one of the three named statutory classes with its matching verb; it does not add a pending-at-commencement condition absent from the enacted wording. U-081 resolved semantically.
+- [ ] **Verification:** exact-head full CI [52951989926](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52951989926) must pass the full executable model inventory on the corrected core projection before this increment is CI-accepted.
+
+The predecessor enactment is not formalised; it is treated only as the opaque Act identified by current DVA s 21.
