@@ -403,7 +403,7 @@ theorem dva_s4a_9_b_no_other_prescribed_information_requires_no_evidence
     (hNoEvidence : f.prescribedInformationEvidence = []) :
     DVASection4AOtherPrescribedInformationLinked f := by
   simp [DVASection4AOtherPrescribedInformationLinked, hBase,
-    hNone, hNoCaptures, hNoEvidence]
+    hNone, hNoEvidence]
 
 theorem dva_s4a_9_b_rejects_wrong_other_information_event_list
     (f : DVASection4AOtherPrescribedInformationLinkFacts)
