@@ -669,3 +669,16 @@ The latest continuation batch has corrected and extended several bounded semanti
 6. Complete source/version reconciliation, final proof-hole and CI review, scenario regressions, and independent South African legal review.
 
 No whole-Act completion or legal-opinion claim is made by these bounded changes.
+
+
+## 31 December 2026 — AR-001–010 acceptance and AR-011–020 review findings
+
+**AR-001–010 accepted:** the integrated s 2A/s 3/s 3A identity correction head `f16444dfcf8a8bac001ea86560e98d95026770ac` passed exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564), including the executable model inventory. This supersedes the earlier pending checkpoint at `7f2a37b`. The s 2A discretionary-service correction, s 3(3) independent-assistance correction, s 2B recipient proof repair and s 3A suspicion identity joins are compiled and inventory-verified at that head.
+
+**AR-011–020 source review:** the current source text for ss 3A, 4, 4A and 5 has been compared with the active models. Two further over/under-constraint defects were found and corrected in code, but their exact-head CI is pending:
+- s 4A(7): an issued direction must select at least one of the listed monitoring actions; the “any or all” wording does not permit an empty list.
+- s 4A(8): service on both the station commander and respondent is required, but distinct service-event identities are not a textual requirement. The model now permits a common event while preserving both recipient/service obligations.
+
+These corrections are tracked as U-124 and U-125. AR-011–020 is not yet accepted as a complete semantic batch. Continue review of the remaining s 4, s 4A and s 5 nested elements, especially conditionality, clerk submission/capture, service, return-date and order-effect lifecycle links.
+
+The global closure gates remain: section 1 definition-consumer closure beyond the 72 prescribed-use sites; semantic acceptance of all 93 ActRule rows; per-unit semantic/proof/test and reverse-traceability acceptance for all 720 source units; cross-section semantic-vacuity/integrity review; bounded interpretation and commencement dispositions; source/version reconciliation; and independent South African legal review.
