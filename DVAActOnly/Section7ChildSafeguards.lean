@@ -127,7 +127,10 @@ def DVASection7ChildContactPowerQualifies
   f.childIdentity = f.childIdentityInBestInterestsFinding ∧
   f.respondentIdentity = f.respondentIdentityInContactDecision ∧
   f.courtSatisfiedBestInterestsOfChild ∧
-  (f.contactConditionsReference.isSome → f.contactConditionsSpecifiedByCourt)
+  (match f.decision with
+   | .refuseRespondentContact => f.contactConditionsReference = none
+   | .orderRespondentContact =>
+       f.contactConditionsReference.isSome → f.contactConditionsSpecifiedByCourt)
 
 theorem dva_s7_6_contact_power_requires_DVA_child_and_same_child
     (f : DVASection7ChildContactPowerFacts)
@@ -149,8 +152,11 @@ theorem dva_s7_6_contact_power_requires_contact_conditions_to_be_court_specified
     (h : DVASection7ChildContactPowerQualifies f)
     (hConditions : f.contactConditionsReference.isSome) :
     f.contactConditionsSpecifiedByCourt := by
-  rcases h with ⟨_,_,_,_,_,_,hSpecified⟩
-  exact hSpecified hConditions
+  cases hDecision : f.decision with
+  | refuseRespondentContact =>
+      simp [DVASection7ChildContactPowerQualifies,hDecision] at h
+  | orderRespondentContact =>
+      exact (h.2.2.2.2.2.2) hConditions
 
 theorem dva_s7_6_contact_power_requires_court_best_interests_finding
     (f : DVASection7ChildContactPowerFacts)
@@ -478,5 +484,21 @@ example : ¬ DVASection7ChildAddressNonDisclosureCompliant
       workAddressDisclosed := False } := by
   simp [DVASection7ChildAddressNonDisclosureCompliant,
     DVASection7ChildAddressProtectedPersonQualifies,DVASection1Child]
+
+
+example : ¬ DVASection7ChildContactPowerQualifies
+    { courtIdentity := 1
+      courtFacts := s7ChildCourtFacts
+      childIdentity := 21
+      childIdentityInBestInterestsFinding := 21
+      childAgeInYears := 10
+      respondentIdentity := 31
+      respondentIdentityInContactDecision := 31
+      courtSatisfiedBestInterestsOfChild := True
+      decision := .refuseRespondentContact
+      contactConditionsReference := some 700
+      contactConditionsSpecifiedByCourt := True } := by
+  simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
 
 end DomesticViolenceAct
