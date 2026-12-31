@@ -642,7 +642,7 @@ theorem act_only_core_s5b10_complainant_cost_liability_requires_all_categories
     (h : DVASection5BCostLiabilityQualifies f) :
     ∀ category, category ∈ dvaSection5BTariffCategories →
       category ∈ f.costCategories :=
-  h.2.2.2.2.2.2.2.2.2
+  h.2.2.2.2.2.2.2.2
 
 theorem act_only_core_s5b10_complainant_costs_bind_same_direction_provider_communication
     (f : DVASection5BCostLiabilityFacts)
