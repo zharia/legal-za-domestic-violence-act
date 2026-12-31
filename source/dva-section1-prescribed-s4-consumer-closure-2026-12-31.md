@@ -32,4 +32,4 @@ These sites are constructors in the canonical `DVASection1PrescribedConsumerUse`
 
 ## Remaining Act-wide work
 
-The master inventory has 31/31 operationally joined sites across ss 2, 2A, 2B, 3, 4 and 5B. The remaining source-first batches are s 4A, s 5, s 5A, s 6, ss 8–10, s 13 and s 19. The 65 literal occurrences outside the s 1 definition sentence still require grouping into distinct statutory use-sites; occurrence count is not use-site count.
+The master inventory has 42/42 operationally joined sites across ss 2, 2A, 2B, 3, 4, 4A, 5A and 5B. The remaining source-first batches are s 5, s 6, ss 8–10, s 13 and s 19. The 65 literal occurrences outside the s 1 definition sentence still require grouping into distinct statutory use-sites; occurrence count is not use-site count.
