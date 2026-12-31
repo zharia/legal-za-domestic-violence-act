@@ -1,3 +1,11 @@
+## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
+
+**Latest code commit:** cfa7d75ece5c60392197ee381a9a1831d0e14e14 on main. The 72-constructor inventory and five section 9/10/13 joins are present. The latest hardening adds 13 negative Lean theorems covering wrong use-site, event and matter identities across those five links. Exact-head CI for this hardening commit is pending; do not describe it as passed until GitHub Actions reports success.
+
+**Prescribed-use status:** 72 distinct operative use-sites are represented in DVAActOnly/Definitions.lean. The five latest sites are s 9(4)(a), s 10(1)(a), s 10(3), s 13(1)(a) and s 13(1)(c), linked in DVAActOnly/Section9To13PrescribedLink.lean. Section 19(1)(a) and (d) are regulation-making subject descriptions, not downstream definition-consumer sites; s 19(1)(e) uses the verb “prescribe”. Their source disposition is recorded in source/dva-section1-prescribed-s19-nonconsumer-disposition-2026-12-31.md. The prescribed-use slice of U-107 is therefore closed, subject to exact-head CI for the latest regression hardening.
+
+**Still open:** the remaining section 1 definition-consumer audit beyond “prescribed”; the 93-rule semantic review; per-unit source-to-predicate/proof/test acceptance and reverse traceability across the 720-unit source register; semantic-vacuity and cross-section identity review; bounded interpretation and commencement issues; and independent South African legal review. A successful Lean build is not legal completeness.
+
 # Current-Act completion progress
 
 **Status date:** 31 December 2026  
