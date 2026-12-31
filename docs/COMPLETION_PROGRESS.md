@@ -1,8 +1,8 @@
-# Whole-Act aggregate report and controlling execution baseline — 30 December 2026
+# Whole-Act aggregate report and controlling execution baseline — 31 December 2026
 
-## Current-law scope correction — 30 December 2026
+## Current-law scope correction — 31 December 2026
 
-The user's instruction is now explicit: deliver the **current amended Domestic Violence Act 116 of 1998**, not historical versions. The current operative text is the sole completion target. Historical version reconstruction, historical chronology, and pre-amendment semantic coverage are not deliverables and must not be counted as progress. Amendment provisions may be consulted only to establish the present wording, repeal/substitution/insertion effect, or a current commencement qualification. Existing version-aware models must be audited and retained only where a distinction is necessary to represent the present operative rule or an unresolved commencement boundary.
+The user's instruction is explicit: deliver the **current amended Domestic Violence Act 116 of 1998**, not historical versions. The current operative text is the sole completion target. Historical version reconstruction, historical chronology, and pre-amendment semantic coverage are not deliverables and must not be counted as progress. Amendment provisions may be consulted only to establish the present wording, repeal/substitution/insertion effect, or a current commencement qualification. Existing version-aware models must be audited and retained only where a distinction is necessary to represent the present operative rule or an unresolved commencement boundary.
 
 The following scope-control documents were committed directly to `main`:
 - `docs/CURRENT_ACT_BASELINE.md` — commit `521a915641ae0f087317dba198419aab1a958f4b`.
@@ -12223,3 +12223,12 @@ The current s 7(5)(a) model now requires each included protected detail (physica
 ## Section 7(5)(c) and 7(4A)(e) child-address order continuity — accepted 31 December 2026
 
 The child-address nondisclosure facts now bind the disclosure record to the same protection-order identity, complainant identity and protected-person identity. The rule still applies only to a DVA-defined child and the physical, home and work addresses named in s 7(5)(c), until the children's court inquiry is held. The s 7(4A)(e) record-production chain now binds the nested child-address facts to the same appearance-order identity as the outer child-address record and joins the same child, complainant and protected person. Added separate negative cases for physical, home and work address disclosure, age 18, order/protected-person mismatch and an unrelated nested order in the s 7(4A)(e) chain. Source: `source/dva-section7-5c-child-address-order-identity-2026-12-31.md`. Exact-head full CI [52947787719](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52947787719) passed at code head `f657c203a18fff9093e0691f215bd7fb3a471bb3`, including full Lean build and executable model inventory. U-112 resolved as a bounded identity-continuity correction; AR-050 remains open.
+
+
+## 31 December 2026 — section 7(6), 7(7)(a) and 7(7)(b) correctness refinements
+
+The s 7(6) contact decision now forbids a refusal branch from carrying contact conditions; conditions may be attached only to the contact-order branch and must be court-specified when present. U-114 is resolved. Section 7(7)(b) no longer requires the order expressly to reference the other relevant law; it binds the opportunity to seek relief to the same opaque law identity and preserves the mandatory limited-period/order/opportunity requirements. U-113 is resolved. Section 7(7)(a) now has separate negative regressions for refusing a condition and refusing another section 7 order merely because other remedies are available, complementing the protection-order refusal case; U-115 is resolved as a bounded branch-coverage increment. Exact-head full CI [52948996505](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52948996505) passed at `7368b31bb5156412b99ae7bddc6419f3530d6f4d`, including full Lean build and executable inventory.
+
+## 31 December 2026 — current-only checklist authority
+
+Created `docs/CURRENT_ACT_COMPLETION_CHECKLIST.md` as the sole itemised status register for the current operative Act. The former `docs/OUTSTANDING_WORK_CHECKLIST.md` mixed current Act work with excluded regulations, forms, directives, National Instructions, external statutes, Legal Aid and historical-version tasks; it is now a supersession notice and is excluded from the completion denominator. The whole-Act plan and scope quarantine register now point to the current-only checklist. This corrects task accounting; it does not close the remaining current-Act audit.
