@@ -2,7 +2,7 @@
 
 **Date:** 31 December 2026  
 **Batch:** 4 of the 93-rule semantic review.  
-**Status:** IN PROGRESS — U-136, U-137 and U-138 passed exact-head full CI; U-139 remains open for s 5B(10)(a) cost-event/provider/direction/communication continuity.  
+**Status:** IMPLEMENTATION + EXACT-HEAD CI COMPLETE for U-136–U-140; Batch 4 remains IN PROGRESS pending the nested-unit source/semantic/reverse-traceability audit.  
 **Primary source:** current consolidated transcription, `source/domestic-violence-act-116-of-1998.md`, ss 5B(1)–(11), 5B(12) and 5C(1)–(2).  
 **Active implementation boundary:** `DVAActOnly/` and `DomesticViolenceActCore.lean`.
 
@@ -91,3 +91,17 @@ Latest code head: `64cf91cf60b0aee615b0849e524b8179b1965d6b`. Exact-head workflo
 The category-specific cost implementation now uses a factored direction-context predicate. The s 5B(1)(b) direction gateway applies conditionally to furnishing and respondent-notification costs; removal-only costs are tied instead to the s 5B(6)(a) target and its protection-order complainant, removal-order, provider and communication identities. Separate incurred flags and event identities remain in force, and the tariff-category list must match the events actually incurred. Regressions cover the three individual categories, combined furnishing/notification, duplicate event identity, category exactness and provider/direction/complainant/order/communication mismatches.
 
 Latest code head: `6f8e389c203053b78d67155487f6f8e270f46725`. Exact-head full CI [53047953665](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53047953665) has completed the Lean build and is still executing the model inventory at the time of this note. U-139 is not verification-accepted until the inventory and full workflow pass. Batch 4 AR-031–040 remains open; Batch 5 AR-041–050 remains unstarted. Source/nested-unit/reverse-traceability review remains an acceptance gate.
+
+
+## U-139 — category-event implementation and exact-head verification CLOSED (1 January 2027)
+
+The s 5B(10)(a) predicate now models the three s 5B(9) cost categories as separate incurred-cost events. Furnishing and respondent notification attach to the s 5B(1)(b) directed provider/direction but retain distinct event identities. Removal/disablement attaches to the provider actually named in the s 5B(6)(a) order, the protection-order complainant identity, the order identity and the targeted communication; the provider may be a hosting provider distinct from the disclosure provider. Removal-only costs do not require a s 5B(1)(b) direction. The finite tariff-category set is exact against the categories actually incurred.
+
+Positive/negative regressions cover each category, the combined furnishing/notification path, a distinct hosting provider, duplicate event identity, no-cost and phantom-category cases, and provider/direction/complainant/order/communication mismatches. Exact-head full CI [53053096003] passed at `b252b8082901753f5733cf41b9065a567cf21f23`, including all gates and executable model inventory. **U-139 is closed for implementation and executable verification.** AR-037 still requires nested-unit source/version and reverse-traceability acceptance. Batch 4 remains open until that full review is complete; Batch 5 AR-041–050 remains gated.
+
+## Remaining Batch 4 and whole-Act acceptance work
+
+- Finish source/version reconciliation and rule-by-rule semantic review for every nested unit in ss 5B–5C(2), including actors, triggers, conditional branches, timing, provider/order/communication identities, cross-section consumers and delegated-prescription boundaries.
+- Complete reverse traceability from each source row to model, theorem and regression, and back; Batch 4 is not accepted until the review is complete.
+- Batch 5 AR-041–050 starts at s 5C(3) (existing-order recording, non-contradiction and urgent override), then s 6 and s 6A. Continue in ten-rule batches through AR-093.
+- Whole-Act gates remain: 693 nested-unit reconciliation; 720-row source reverse traceability; 52-term section 1 definition-consumer audit; semantic-vacuity and cross-section integrity; commencement/interpretation holds; independent South African legal review.

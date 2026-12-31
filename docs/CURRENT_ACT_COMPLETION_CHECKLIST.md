@@ -370,3 +370,14 @@ Latest code head: `64cf91cf60b0aee615b0849e524b8179b1965d6b`. Exact-head workflo
 The category-specific cost implementation now uses a factored direction-context predicate. The s 5B(1)(b) direction gateway applies conditionally to furnishing and respondent-notification costs; removal-only costs are tied instead to the s 5B(6)(a) target and its protection-order complainant, removal-order, provider and communication identities. Separate incurred flags and event identities remain in force, and the tariff-category list must match the events actually incurred. Regressions cover the three individual categories, combined furnishing/notification, duplicate event identity, category exactness and provider/direction/complainant/order/communication mismatches.
 
 Latest code head: `6f8e389c203053b78d67155487f6f8e270f46725`. Exact-head full CI [53047953665](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53047953665) has completed the Lean build and is still executing the model inventory at the time of this note. U-139 is not verification-accepted until the inventory and full workflow pass. Batch 4 AR-031–040 remains open; Batch 5 AR-041–050 remains unstarted. Source/nested-unit/reverse-traceability review remains an acceptance gate.
+
+
+## 1 January 2027 — U-139 closed; Batch 4 acceptance remains open
+
+**U-139 — CLOSED (implementation + executable verification).** The s 5B(10)(a) cost predicate now separates furnishing, respondent notification and removal/disablement costs, with distinct event identities, conditional incurrence and exact tariff-category membership. Furnishing/notification bind to the directed provider and direction; removal binds independently to the s 5B(6)(a) removal-order target, its provider/order/communication and the protection-order complainant. Regressions cover all three categories, a distinct hosting provider, combined events, collisions and mismatched identities. Exact-head full CI [53053096003] passed all six substantive gates at `b252b8082901753f5733cf41b9065a567cf21f23`.
+
+**Batch 4 AR-031–040 — IN PROGRESS.** Remaining acceptance work: complete the nested-unit source/version audit across ss 5B–5C(2), validate every rule's actor/trigger/condition/identity/timing/exception, and finish reverse traceability for every source row and model/test. U-136–U-140 have exact-head executable verification, but this does not close the semantic batch.
+
+**Batch 5 AR-041–050 — NOT STARTED / GATED.** Begins at s 5C(3), then s 6 and s 6A. It starts only after Batch 4 acceptance.
+
+**Whole-Act gates still open:** 693 nested-unit reconciliation; 720-row reverse traceability; 52-term section 1 definition-consumer audit; semantic-vacuity/cross-section integrity; commencement and interpretation holds; independent South African legal review; then remaining AR-051–093 in ten-rule batches.
