@@ -249,8 +249,7 @@ theorem dva_s5b10_a_complainant_is_liable_for_incurred_costs
     (f : DVASection5BCostLiabilityFacts)
     (h : DVASection5BCostLiabilityQualifies f) :
     f.complainantLiableForCosts := by
-  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hLiable,_⟩
-  exact hLiable
+  exact h.2.2.2.2.2.2.2.2.2.1
 
 theorem dva_s5b10_a_costs_bind_each_category_to_its_statutory_event
     (f : DVASection5BCostLiabilityFacts)
@@ -273,17 +272,20 @@ theorem dva_s5b10_a_costs_bind_each_category_to_its_statutory_event
         f.removalCostProviderIdentity = removalFacts.orderedProviderIdentity ∧
         f.removalCostCommunicationIdentity =
           removalFacts.orderedCommunicationIdentity) := by
-  rcases h with ⟨_,hProvision,hNotification,hRemoval,_,_,_,_,_,_⟩
+  have hProvision := h.2.1
+  have hNotification := h.2.2.1
+  have hRemoval := h.2.2.2.1
   refine ⟨?_,?_,?_⟩
   · intro hIncurred
     exact ⟨(hProvision hIncurred).2.1,(hProvision hIncurred).2.2⟩
   · intro hIncurred
-    obtain ⟨_hEvent,notificationFacts,hSome,hDuty,hDirection,hProvider⟩ :=
-      hNotification hIncurred
+    obtain ⟨_hEvent, hExists⟩ := hNotification hIncurred
+    rcases hExists with ⟨notificationFacts,hSome,_hDuty,_hDirection,hProvider⟩
     exact ⟨notificationFacts,hSome,hProvider⟩
   · intro hIncurred
-    obtain ⟨_hEvent,removalFacts,hSome,hTarget,hComplainant,hOrder,hProvider,hCommunication⟩ :=
-      hRemoval hIncurred
+    obtain ⟨_hEvent, hExists⟩ := hRemoval hIncurred
+    rcases hExists with
+      ⟨removalFacts,hSome,_hTarget,hComplainant,hOrder,hProvider,hCommunication⟩
     exact ⟨removalFacts,hSome,hComplainant,hOrder,hProvider,hCommunication⟩
 
 theorem dva_s5b10_a_cost_categories_exactly_track_incurred_events
