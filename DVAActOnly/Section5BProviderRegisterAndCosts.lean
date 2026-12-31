@@ -602,7 +602,13 @@ private def s5bCostLiabilityFixture : DVASection5BCostLiabilityFacts :=
 @[simp] private theorem s5bCostLiabilityFixture_direction_context_qualifies :
     DVASection5BCostDirectionContextQualifies s5bCostLiabilityFixture := by
   unfold DVASection5BCostDirectionContextQualifies
-  exact ⟨s5bCostLiabilityFixture_gateway_qualifies, by decide, by decide, by decide⟩
+  refine ⟨s5bCostLiabilityFixture_gateway_qualifies, ?_, ?_, ?_⟩
+  · change 0 < 80
+    decide
+  · change 80 = 80
+    rfl
+  · change 40 = 40
+    rfl
 
 @[simp] private theorem s5bCostLiabilityFixture_information_costs :
     s5bCostLiabilityFixture.informationProvisionCostsActuallyIncurred := by
@@ -631,7 +637,12 @@ example : ¬ DVASection5BCostLiabilityQualifies
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with costDirectionIdentity := 999 } := by
   intro h
-  have hContext := h.1 (by simp [s5bCostLiabilityFixture])
+  have hInfo :
+      ({ s5bCostLiabilityFixture with costDirectionIdentity := 999 } :
+        DVASection5BCostLiabilityFacts).informationProvisionCostsActuallyIncurred := by
+    change True
+    trivial
+  have hContext := h.1 (Or.inl hInfo)
   have hMismatch : ¬ (999 = 80) := by decide
   exact hMismatch hContext.2.2.1
 
