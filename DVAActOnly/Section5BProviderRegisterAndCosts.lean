@@ -614,8 +614,7 @@ example : ¬ DVASection5BCostLiabilityQualifies
     dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
-    { s5bCostLiabilityFixture with informationProvisionCostsActuallyIncurred := False,
-      costCategories := [] } := by
+    { s5bCostLiabilityFixture with informationProvisionCostsActuallyIncurred := False } := by
   simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
     dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
