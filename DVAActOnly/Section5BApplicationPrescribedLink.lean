@@ -23,11 +23,11 @@ def DVASection5BProviderApplicationPrescribedLinked
   DVASection5BProviderApplicationQualifies f.applicationFacts ∧
   DVASection5BPrescribedUseEvidenceQualifies
     f.applicationMannerEvidence .providerApplicationManner
-    f.applicationFacts.directionIdentity
+    f.applicationFacts.applicationIdentity
     f.applicationMannerEvidence.matterIdentity ∧
   DVASection5BPrescribedUseEvidenceQualifies
     f.applicationAffidavitEvidence .providerApplicationAffidavitForm
-    f.applicationFacts.directionIdentity
+    f.applicationFacts.applicationIdentity
     f.applicationAffidavitEvidence.matterIdentity
 
 theorem dva_s5b3_provider_application_requires_section1_prescribed_manner
@@ -48,7 +48,7 @@ theorem dva_s5b3_provider_application_rejects_wrong_manner_event
     (f : DVASection5BProviderApplicationPrescribedLinkFacts)
     (hWrong :
       f.applicationMannerEvidence.eventIdentity ≠
-        f.applicationFacts.directionIdentity) :
+        f.applicationFacts.applicationIdentity) :
     ¬ DVASection5BProviderApplicationPrescribedLinked f := by
   intro h
   exact hWrong h.2.1.2.1
@@ -66,19 +66,19 @@ def DVASection5BProviderApplicationDecisionPrescribedLinked
   (f.decisionFacts.additionalEvidenceRequested →
     DVASection5BPrescribedUseEvidenceQualifies
       f.additionalEvidenceManner .providerApplicationAdditionalEvidenceManner
-      f.decisionFacts.applicationFacts.directionIdentity
+      f.decisionFacts.applicationFacts.applicationIdentity
       f.additionalEvidenceManner.matterIdentity ∧
     DVASection5BPrescribedUseEvidenceQualifies
       f.additionalEvidenceAffidavitForm .providerApplicationAffidavitForm
-      f.decisionFacts.applicationFacts.directionIdentity
+      f.decisionFacts.applicationFacts.applicationIdentity
       f.additionalEvidenceAffidavitForm.matterIdentity) ∧
   DVASection5BPrescribedUseEvidenceQualifies
     f.outcomeNoticeForm .providerApplicationOutcomeNoticeForm
-    f.decisionFacts.applicationFacts.directionIdentity
+    f.decisionFacts.applicationFacts.applicationIdentity
     f.outcomeNoticeForm.matterIdentity ∧
   DVASection5BPrescribedUseEvidenceQualifies
     f.outcomeNoticeManner .providerApplicationOutcomeNoticeManner
-    f.decisionFacts.applicationFacts.directionIdentity
+    f.decisionFacts.applicationFacts.applicationIdentity
     f.outcomeNoticeManner.matterIdentity
 
 theorem dva_s5b4_application_additional_evidence_requires_prescribed_manner_and_affidavit
@@ -103,7 +103,7 @@ theorem dva_s5b4_application_decision_rejects_wrong_outcome_notice_event
     (f : DVASection5BProviderApplicationDecisionPrescribedLinkFacts)
     (hWrong :
       f.outcomeNoticeManner.eventIdentity ≠
-        f.decisionFacts.applicationFacts.directionIdentity) :
+        f.decisionFacts.applicationFacts.applicationIdentity) :
     ¬ DVASection5BProviderApplicationDecisionPrescribedLinked f := by
   intro h
   exact hWrong h.2.2.2.1
