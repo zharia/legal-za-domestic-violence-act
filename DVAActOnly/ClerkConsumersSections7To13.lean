@@ -229,6 +229,8 @@ structure DVASection13SharedResidencePersonalServiceFacts where
   respondentIdentity : Nat
   complainantAndRespondentShareSameResidence : Prop
   documentIdentity : Nat
+  /-- Identity of the s 13(1)(b) personal hand-service event. -/
+  serviceEventIdentity : Nat := 0
   documentGroup : DVASection13SharedResidenceDocumentGroup
   recipientIdentity : Nat
   serviceEffectedByHand : Prop
