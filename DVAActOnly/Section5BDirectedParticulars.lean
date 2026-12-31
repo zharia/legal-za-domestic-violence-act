@@ -349,7 +349,7 @@ private abbrev s5bParticularsFixture := dvaSection5BParticularsTestFixture
 
 example : DVASection5BDirectedParticularsQualify s5bParticularsFixture := by
   simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,DVASection1DomesticViolenceEvidenceComplainantIdentity,DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,s5bComplainantEvidence,
-    s5bParticularsFixture,
+    s5bParticularsFixture,dvaSection5BParticularsTestFixture,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
@@ -374,7 +374,7 @@ theorem dva_s5b_particulars_fixture_gateway_qualifies :
 example : ¬ DVASection5BDirectionGatewayQualifies
     { s5bParticularsFixture.directionGateway with
       section4ProtectionOrderApplicationMade := False } := by
-  simp [DVASection5BDirectionGatewayQualifies,DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,DVASection1DomesticViolenceEvidenceComplainantIdentity,DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,s5bComplainantEvidence,s5bParticularsFixture,
+  simp [DVASection5BDirectionGatewayQualifies,DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,DVASection1DomesticViolenceEvidenceComplainantIdentity,DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,s5bComplainantEvidence,s5bParticularsFixture,dvaSection5BParticularsTestFixture,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
@@ -392,7 +392,7 @@ example : ¬ DVASection5BDirectionGatewayQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
-    s5bParticularsFixture,s5bComplainantEvidence,
+    s5bParticularsFixture,dvaSection5BParticularsTestFixture,s5bComplainantEvidence,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
@@ -402,7 +402,7 @@ example : ¬ DVASection5BDirectionGatewayQualifies
 example : ¬ DVASection5BDirectionGatewayQualifies
     { s5bParticularsFixture.directionGateway with
       necessaryToDetermineWhetherDisclosedByRespondent := False } := by
-  simp [DVASection5BDirectionGatewayQualifies,DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,DVASection1DomesticViolenceEvidenceComplainantIdentity,DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,s5bComplainantEvidence,s5bParticularsFixture,
+  simp [DVASection5BDirectionGatewayQualifies,DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,DVASection1DomesticViolenceEvidenceComplainantIdentity,DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,s5bComplainantEvidence,s5bParticularsFixture,dvaSection5BParticularsTestFixture,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
@@ -414,7 +414,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
       originatingIdentityNumber :=
         { technicalIdentificationLabel := "origin-77", role := .destination } } := by
   simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,DVASection1DomesticViolenceEvidenceComplainantIdentity,DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,s5bComplainantEvidence,
-    s5bParticularsFixture,
+    s5bParticularsFixture,dvaSection5BParticularsTestFixture,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
@@ -425,7 +425,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
     { s5bParticularsFixture with
       originatingIdentityNumberCommunicationIdentity := 99 } := by
   simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,DVASection1DomesticViolenceEvidenceComplainantIdentity,DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,s5bComplainantEvidence,
-    s5bParticularsFixture,
+    s5bParticularsFixture,dvaSection5BParticularsTestFixture,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
@@ -437,7 +437,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
       assignedPerson := { s5bParticularsFixture.assignedPerson with
         assignedTechnicalIdentityLabel := "different-origin" } } := by
   simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,DVASection1DomesticViolenceEvidenceComplainantIdentity,DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,s5bComplainantEvidence,
-    s5bParticularsFixture,
+    s5bParticularsFixture,dvaSection5BParticularsTestFixture,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
@@ -451,7 +451,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
           technicalIdentityNumber :=
             { technicalIdentificationLabel := "destination-88", role := .origin } } } := by
   simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,DVASection1DomesticViolenceEvidenceComplainantIdentity,DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,s5bComplainantEvidence,
-    s5bParticularsFixture,
+    s5bParticularsFixture,dvaSection5BParticularsTestFixture,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
@@ -474,7 +474,7 @@ example : DVASection5BDirectedParticularsQualify
           canDisableCommunicationAccess := false
           canDisableLinkAccess := false } } := by
   simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,DVASection1DomesticViolenceEvidenceComplainantIdentity,DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,s5bComplainantEvidence,
-    s5bParticularsFixture,
+    s5bParticularsFixture,dvaSection5BParticularsTestFixture,
     s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
@@ -492,7 +492,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
     DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
-    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bComplainantEvidence,s5bParticularsFixture,dvaSection5BParticularsTestFixture,s5bProviderFixture,
     s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
@@ -508,7 +508,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
     DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
-    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bComplainantEvidence,s5bParticularsFixture,dvaSection5BParticularsTestFixture,s5bProviderFixture,
     s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
@@ -524,7 +524,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
     DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
-    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bComplainantEvidence,s5bParticularsFixture,dvaSection5BParticularsTestFixture,s5bProviderFixture,
     s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
@@ -540,7 +540,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
     DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
-    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bComplainantEvidence,s5bParticularsFixture,dvaSection5BParticularsTestFixture,s5bProviderFixture,
     s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
@@ -556,7 +556,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
     DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
-    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bComplainantEvidence,s5bParticularsFixture,dvaSection5BParticularsTestFixture,s5bProviderFixture,
     s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
@@ -566,7 +566,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
       complainantDestinationIdentityNumberCommunicationIdentity := 99 } := by
   simp [DVASection5BDirectedParticularsQualify,
     DVASection5BDirectionGatewayQualifies,
-    s5bParticularsFixture,s5bProviderFixture,s5bCommunicationFixture,
+    s5bParticularsFixture,dvaSection5BParticularsTestFixture,s5bProviderFixture,s5bCommunicationFixture,
     DVASection1ElectronicCommunicationQualifies,
     DVASection1DisclosureQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
@@ -585,7 +585,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
     DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
-    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bComplainantEvidence,s5bParticularsFixture,dvaSection5BParticularsTestFixture,s5bProviderFixture,
     s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
@@ -602,7 +602,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
     DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
-    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bComplainantEvidence,s5bParticularsFixture,dvaSection5BParticularsTestFixture,s5bProviderFixture,
     s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
@@ -619,7 +619,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
     DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
-    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bComplainantEvidence,s5bParticularsFixture,dvaSection5BParticularsTestFixture,s5bProviderFixture,
     s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
@@ -635,7 +635,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
     DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
-    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bComplainantEvidence,s5bParticularsFixture,dvaSection5BParticularsTestFixture,s5bProviderFixture,
     s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
@@ -652,7 +652,7 @@ example : ¬ DVASection5BDirectedParticularsQualify
     DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,
-    s5bComplainantEvidence,s5bParticularsFixture,s5bProviderFixture,
+    s5bComplainantEvidence,s5bParticularsFixture,dvaSection5BParticularsTestFixture,s5bProviderFixture,
     s5bCommunicationFixture,DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies,
     DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies]
