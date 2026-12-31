@@ -37,7 +37,7 @@ A case-insensitive text scan finds **67 literal occurrences on 64 lines**. Two o
 
 ## Current s 5B status
 
-The 20 distinct s 5B use-sites are catalogued in `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`. The abstract bridge compiles and has complete/no-duplicates inventory proofs. Nine s 5B use-sites now have operational joins: s 5B(2) direction service and six s 5B(3)(b)–(4) application/decision uses. The remaining 11 s 5B use-sites still require operational composition or a reasoned statutory-use disposition. The 65 occurrences outside the definition are not all 65 independent use-sites; group repeated mentions only where they refer to the same statutory event/condition. The other sections listed above remain to be audited and linked.
+The 19 distinct s 5B use-sites are catalogued in `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`; all 19 have accepted operational joins in the active DVA-only core. The 65 occurrences outside the definition are not all 65 independent use-sites; group repeated mentions only where they refer to the same statutory event/condition. The remaining occurrences in ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19 still require source-first grouping, consumer joins or explicit opaque/non-mechanisable dispositions.
 
 ## Acceptance rule
 
