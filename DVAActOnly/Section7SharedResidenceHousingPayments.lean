@@ -312,6 +312,15 @@ example : ¬ DVASection7_3HousingPaymentPermitted
   simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture,
     s7_1_cFixture]
 
+
+example : ¬ DVASection7_3HousingPaymentPermitted
+    { s7_3Fixture with obligationBearerIdentity := 99 } := by
+  simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture,s7_1_cFixture]
+
+example : ¬ DVASection7_3HousingPaymentPermitted
+    { s7_3Fixture with paymentResidenceIdentity := 99 } := by
+  simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture,s7_1_cFixture]
+
 example : ¬ DVASection7_3HousingPaymentPermitted
     { s7_3Fixture with paymentKinds := [] } := by
   simp [DVASection7_3HousingPaymentPermitted,s7_3Fixture]
