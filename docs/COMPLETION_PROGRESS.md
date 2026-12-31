@@ -370,3 +370,8 @@ The s 9(3) model allowed a weapon to be both already returned and subject to a f
 ## U-144 — exact-head verification passed
 
 The s 9(3) return/forfeiture state conflict is closed. Forfeiture requires the weapon not to have been returned; positive forfeiture fixtures were corrected and the negative conflict regression passes. Exact-head full CI passed at `e6029f08987ee5509ae728d74ef838c542167b9f` ([53057417927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057417927)). U-144 closed for implementation and executable verification; AR-060 remains within Batch 6's broader acceptance.
+
+
+## Batch 6 scope correction
+
+A further source-register reconciliation found that the earlier 50-row denominator omitted s 7(4A) and its five nested units, which are explicitly included in AR-052. Corrected Batch 6 denominator: **56 rows** (20 s 7, 22 s 8, 14 s 9). The detailed matrix now includes all 56 source-unit IDs and maps s 7(4A) to `Section7SubstanceAbuseEnquiry`.

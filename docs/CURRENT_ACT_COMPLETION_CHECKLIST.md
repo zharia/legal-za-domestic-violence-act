@@ -491,3 +491,10 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Three positive forfeiture fixtures model not-yet-returned state.
 - [x] Negative returned/forfeited conflict regression passes.
 - [x] Exact-head full CI passed at `e6029f08987ee5509ae728d74ef838c542167b9f` ([53057417927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057417927)).
+
+
+## Batch 6 denominator correction
+
+- [x] Corrected denominator to 56 source rows after including s 7(4A) and its five nested units.
+- [x] Row distribution: s 7(3)–(7) including s 7(4A): 20; s 8 component plus (1)–(6): 22; s 9 component plus (1)–(3): 14.
+- [x] Rebuilt unit matrix with all 56 source IDs and s 7(4A) evidence.

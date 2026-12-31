@@ -849,3 +849,8 @@ Batch 6 AR-051–AR-060 remains active: 50 source-register rows across s 7(3)–
 
 
 The active-core projection correction after U-142 was verified at `1633c86cad84dbbffa017595d3802bd20d130703` ([53057306628](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057306628)); use this as the final exact-head verification reference for U-142/U-143.
+
+
+## Batch 6 denominator correction — s 7(4A) included
+
+The earlier 50-row count omitted s 7(4A) and its five nested source units. AR-052 explicitly covers s 7(4A), so the correct Batch 6 denominator is **56 rows**: s 7(3)–(7) including s 7(4A), 20; s 8 component plus (1)–(6), 22; s 9 component plus (1)–(3), 14. The source-to-model matrix has been rebuilt for all 56 rows.

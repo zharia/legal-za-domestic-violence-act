@@ -99,3 +99,8 @@ A new semantic gap was found in the weapon lifecycle: the model allowed a weapon
 ## U-144 closure — exact-head CI passed
 
 The s 9(3) weapon lifecycle now rejects simultaneous returned and forfeited state. The three positive forfeiture fixtures explicitly model a weapon not yet returned; the new negative conflict regression passes. Exact-head full CI passed at `e6029f08987ee5509ae728d74ef838c542167b9f` ([53057417927](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057417927)). U-144 is closed for implementation/executable verification. Batch 6 remains in progress pending the complete 50-row semantic and reverse-traceability acceptance.
+
+
+## Scope denominator correction — 1 January 2027
+
+The earlier 50-row count omitted inserted s 7(4A) and its five child units, although AR-052 explicitly includes that subsection. The correct Batch 6 denominator is **56 rows**: s 7(3)–(7), including s 7(4A), 20 rows; s 8 component plus (1)–(6), 22 rows; s 9 component plus (1)–(3), 14 rows. The nested-unit review has been rebuilt with all 56 IDs and explicit s 7(4A) mapping.
