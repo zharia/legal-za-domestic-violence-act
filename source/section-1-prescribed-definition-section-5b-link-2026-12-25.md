@@ -1,3 +1,5 @@
+> **LEGACY IMPLEMENTATION NOTE — NOT CURRENT-ACT COMPLETION EVIDENCE (31 December 2026):** This note describes the superseded `DomesticViolence/` model and an earlier two-use s 5B link. The active current-only model is `DVAActOnly/Section5BPrescribedDefinitionLink.lean`, which enumerates 19 s 5B form/manner use-sites and composes with the current s 1 predicate. Use `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md` and the current A5 audit row as the authority. Do not use delegated-instrument content or historical commencement assertions from this legacy note.
+
 # Section 1 “prescribed” definition → section 5B form and service manner
 
 **Date:** 25 December 2026  
