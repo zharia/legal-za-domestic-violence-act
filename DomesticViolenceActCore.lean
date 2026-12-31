@@ -646,15 +646,11 @@ theorem act_only_core_s18b_director_general_consultation_office :
       some (.directorGeneral dvaSection1DirectorGeneralOffice) :=
   dva_s18b_director_general_consultation_uses_DVA_defined_office
 
-theorem act_only_core_s1_court_text_version_inventory :
-    dvaSection1CourtTextVersions.length = 3 :=
-  dva_s1_court_has_three_enacted_text_states
-
-theorem act_only_core_s1_court_qualification_preserved
+theorem act_only_core_s1_current_court_qualification
     (f : DVASection1CourtFacts)
     (h : DVASection1CourtQualifies f) :
     f.magistratesCourtForDistrictContemplatedUnderReferencedAct :=
-  dva_s1_court_2021_text_requires_district_magistrates_court f h
+  dva_s1_current_court_definition_requires_district_magistrates_court f h
 
 theorem act_only_core_s1_clerk_of_court_role_inventory :
     dvaSection1ClerkOfCourtRoles.length = 2 :=
