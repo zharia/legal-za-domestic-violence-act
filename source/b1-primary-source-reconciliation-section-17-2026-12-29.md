@@ -95,8 +95,8 @@ The two unnumbered connectors remain separate source units and are not collapsed
 
 The unnumbered phrase “is guilty of an offence and liable on conviction—” connects the four s 17(1)(a)–(d) offence routes to the two penalty branches. The active model now represents this as:
 
-- `DVASection17Subsection1LiabilityApplies`: the selected versioned offence predicate and a conviction-established fact must both hold;
-- `DVASection17Subsection1ApplicablePenalty`: selects the penalty by the same paragraph, text version and conviction history; and
+- `DVASection17Subsection1LiabilityApplies`: the current selected paragraph offence predicate and a conviction-established fact must both hold;
+- `DVASection17Subsection1ApplicablePenalty`: selects the current penalty by the same paragraph and conviction history; and
 - `act_only_core_s17_1_unnumbered_offence_consequence_connector`: exposes the connector projection in the active core.
 
 Positive, no-conviction and no-offence regressions, plus a same-paragraph penalty-selection regression, passed exact-head full CI [52542162486](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52542162486) at code head `48838849a93b5fba138386b217a1f5ff8ed732ec`.
