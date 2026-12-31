@@ -123,6 +123,10 @@ theorem dva_s5b_gateway_requires_provider_believed_able
 
 structure DVASection5BDirectedParticularsFacts where
   directionGateway : DVASection5BDirectionGatewayFacts
+  /-- Identity of the s 5B(1)(b) direction carrying these particulars. -/
+  directionIdentity : Nat
+  /-- Identity of the particulars record furnished in response to the direction. -/
+  informationIdentity : Nat
   originatingIdentityNumber : DVASection1ElectronicCommunicationsIdentityNumberFacts
   /-- The communication event to which the requested origin label belongs.
   Section 5B(1)(b)(i) asks for the identity number from where this particular
