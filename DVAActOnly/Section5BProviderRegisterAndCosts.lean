@@ -620,6 +620,18 @@ private def s5bCostLiabilityFixture : DVASection5BCostLiabilityFacts :=
   change ¬ False
   trivial
 
+@[simp] private theorem s5bCostLiabilityFixture_provider_mismatch_context :
+    DVASection5BCostDirectionContextQualifies
+      { s5bCostLiabilityFixture with costProviderIdentity := 999 } := by
+  change DVASection5BCostDirectionContextQualifies s5bCostLiabilityFixture
+  exact s5bCostLiabilityFixture_direction_context_qualifies
+
+@[simp] private theorem s5bCostLiabilityFixture_communication_mismatch_context :
+    DVASection5BCostDirectionContextQualifies
+      { s5bCostLiabilityFixture with costCommunicationIdentity := 999 } := by
+  change DVASection5BCostDirectionContextQualifies s5bCostLiabilityFixture
+  exact s5bCostLiabilityFixture_direction_context_qualifies
+
 example : DVASection5BCostLiabilityQualifies s5bCostLiabilityFixture := by
   simp [DVASection5BCostLiabilityQualifies,
     dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,s5bCostLiabilityFixture_gateway_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
@@ -1019,6 +1031,22 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
     s5bCostNotificationOnlyFixture.notificationCostsActuallyIncurred := by
   change True
   trivial
+
+@[simp] private theorem s5bCostNotificationOnlyFixture_wrong_provider_context :
+    DVASection5BCostDirectionContextQualifies
+      { s5bCostNotificationOnlyFixture with
+        notificationFacts := some
+          { s5bCostNotificationFactsFixture with informationProviderIdentity := 999 } } := by
+  change DVASection5BCostDirectionContextQualifies s5bCostNotificationOnlyFixture
+  exact s5bCostNotificationOnlyFixture_direction_context_qualifies
+
+@[simp] private theorem s5bCostNotificationOnlyFixture_wrong_direction_context :
+    DVASection5BCostDirectionContextQualifies
+      { s5bCostNotificationOnlyFixture with
+        notificationFacts := some
+          { s5bCostNotificationFactsFixture with directionIdentity := 999 } } := by
+  change DVASection5BCostDirectionContextQualifies s5bCostNotificationOnlyFixture
+  exact s5bCostNotificationOnlyFixture_direction_context_qualifies
 
 example : DVASection5BCostLiabilityQualifies s5bCostNotificationOnlyFixture := by
   simp [DVASection5BCostLiabilityQualifies,
