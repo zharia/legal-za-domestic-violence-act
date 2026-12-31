@@ -13,7 +13,7 @@ The row-level manifest contained 18 unattached nodes outside the section 1 defin
 | s 11(1)(a) interests-of-justice proviso | AR-066 | `DVASection11AttendanceCompliant` |
 | s 12(1) jurisdictional conclusion | AR-068 | `DVASection12CourtHasJurisdiction` |
 | s 17(1) heading and offence-consequence connector | AR-075–078 | `DVASection17Subsection1LiabilityApplies`, `DVASection17Subsection1ApplicablePenalty` |
-| s 17(1)(i), (aa), (bb) penalty nodes | AR-075 | Versioned `DVASection17PenaltyForTextVersion` |
+| s 17(1)(i), (aa), (bb) penalty nodes | AR-075 | Current-only `DVASection17CurrentPenaltyFor`, with the paragraph and conviction-history selection exposed by `DVASection17Subsection1ApplicablePenalty` |
 | s 17(3) actor/penalty connector | AR-038 and AR-080 | `DVASection17_3PenaltyForActor`, `Section17ECSPOffenceActorRouteLinked` |
 | s 18(1) shared-scope clause and trailing authorisation qualifier | AR-082 | `DVASection18ProtectedProsecutionQualifies`, `DVASection18AuthorisationValid`, broad/narrow decision predicates |
 | s 20 operative sentence and Schedule (a), (b), (b)(i), (b)(ii) | AR-091 | `DVASection20ScheduleEntryIncorporated`, `dvaScheduleEntries` |
