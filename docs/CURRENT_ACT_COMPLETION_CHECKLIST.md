@@ -7,7 +7,7 @@
 
 ## 1. Current accepted implementation head
 
-Latest accepted substantive code head: `ef296e14e1fcfd072b3584437765e0301c7c85bf`. Exact-head full CI [52977027017](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977027017) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The latest accepted section 16 model contains only the current amended appeal/review cross-references; the external Acts remain opaque.
+Latest accepted substantive code head: `a4b48c88dc4e0cff021383d32664625bd3e2eb83`. Exact-head full CI [52977533378](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977533378) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The latest accepted section 16 model contains only the current amended appeal/review cross-references; the external Acts remain opaque.
 
 ## 2. Statutory coverage checkpoint
 
@@ -178,3 +178,13 @@ Source: `source/dva-section7-1-d-g-order-target-identity-2026-12-31.md`. U-119 i
 - [x] Exact-head full CI [52977027017](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977027017) passed at code head `ef296e14e1fcfd072b3584437765e0301c7c85bf`.
 
 Source: `source/dva-section7-2-b-police-station-recommendation-2026-12-31.md`. U-120 is resolved; AR-050 remains open for full section 7 closure.
+
+
+## 31 December 2026 — s 7(2)(a)(ii) accompaniment destination identity
+
+- [x] The accompaniment destination identity is bound to the specified place in the order term.
+- [x] The existing DVA peace-officer, complainant, accompaniment and personal-property assistance requirements remain.
+- [x] Negative regression rejects a different accompaniment destination.
+- [x] Exact-head full CI [52977533378](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52977533378) passed at code head `a4b48c88dc4e0cff021383d32664625bd3e2eb83`.
+
+Source: `source/dva-section7-2-a-ii-accompaniment-destination-2026-12-31.md`. U-121 is resolved; AR-050 remains open for full section 7 closure.
