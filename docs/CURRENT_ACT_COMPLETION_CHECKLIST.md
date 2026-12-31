@@ -195,3 +195,12 @@ Source: `source/dva-section7-2-a-ii-accompaniment-destination-2026-12-31.md`. U-
 - [x] s 7(7)(b) explicitly represents the Maintenance Act, 1998, named in the current DVA text, while retaining an opaque constructor for other relevant laws. The opportunity is bound to the same law reference; a named-law positive and mismatched-law negative regression are present. U-122 resolved.
 - [x] s 7(7)(a) refusal facts no longer carry a protection-order identity/source that the statutory refusal rule does not require and that could be fictional where the court refuses to issue an order. U-123 resolved.
 - [x] Exact-head full CI [52980519095](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52980519095) passed at code head `6d7a8105e67433486ab1647ca6b28b8bf94fb1ce`.
+
+
+## 31 December 2026 — current Act transcription-wide commencement annotation cleanup
+
+- [x] All 38 remaining Act 14/2021 editorial assertions of commencement on 14 April 2023 were removed from the current-text comparison transcription.
+- [x] Proclamation R.117 was removed; the affected intervals remain unresolved under the permitted source boundary.
+- [x] Direct commencement dates stated in permitted amending-Act text remain recorded; the operative wording was not altered.
+- [x] Source record: `source/current-act-transcription-current-scope-cleanup-2026-12-31.md`.
+- [x] Exact-head current code CI [52981098391](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52981098391) passed at `9d7e0c6724bfa543efb0ddab6a02f98344cd0c8f`.
