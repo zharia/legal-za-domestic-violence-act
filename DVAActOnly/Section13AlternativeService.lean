@@ -37,8 +37,6 @@ theorem dva_s13_1_c_alternative_service_requires_qualified_court_and_inability_f
 
 private def s13AlternativeServiceCourt : DVASection1CourtFacts :=
   { courtIdentity := 13
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 example : DVASection13AlternativeServiceOrderCompliant
@@ -47,7 +45,7 @@ example : DVASection13AlternativeServiceOrderCompliant
       courtMadeAlternativeServiceOrder := True
       orderSpecifiesAlternativeFormOrManner := True } := by
   simp [DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s13AlternativeServiceCourt]
 
 example : ¬ DVASection13AlternativeServiceOrderCompliant
@@ -56,7 +54,7 @@ example : ¬ DVASection13AlternativeServiceOrderCompliant
       courtMadeAlternativeServiceOrder := True
       orderSpecifiesAlternativeFormOrManner := True } := by
   simp [DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s13AlternativeServiceCourt]
 
 example : ¬ DVASection13AlternativeServiceOrderCompliant
@@ -65,7 +63,7 @@ example : ¬ DVASection13AlternativeServiceOrderCompliant
       courtMadeAlternativeServiceOrder := True
       orderSpecifiesAlternativeFormOrManner := False } := by
   simp [DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     s13AlternativeServiceCourt]
 
 end DomesticViolenceAct
