@@ -28,11 +28,6 @@ recommendation remains a sibling route.
 /-- The two possible readings of the printed "and" between s 7(2)(a)(i)
 and (ii). This is an explicit interpretation parameter, not an asserted
 resolution of the statutory wording. -/
-inductive DVASection7_2OrderConjunctionReading
-  | bothTermsRequired
-  | eitherTermMayBeSelected
-  deriving DecidableEq, Repr
-
 structure DVASection7_2WeaponSeizureTermFacts where
   protectionOrderIdentity : Nat
   respondentIdentity : Nat
@@ -82,7 +77,6 @@ structure DVASection7_2OrderTermsFacts where
   protectionOrderIdentity : Nat
   complainantIdentity : Nat
   respondentIdentity : Nat
-  interpretation : DVASection7_2OrderConjunctionReading
   weaponSeizureTerm : DVASection7_2WeaponSeizureTermFacts
   peaceOfficerAccompanimentTerm : DVASection7_2PeaceOfficerAccompanimentTermFacts
   orderImposed : Prop
@@ -93,13 +87,8 @@ def DVASection7_2OrderTermsCompliant
     (f.weaponSeizureTerm.protectionOrderIdentity = f.protectionOrderIdentity ∧
       f.peaceOfficerAccompanimentTerm.protectionOrderIdentity =
         f.protectionOrderIdentity ∧
-      (match f.interpretation with
-       | .bothTermsRequired =>
-           f.weaponSeizureTerm.termImposed ∧
-             f.peaceOfficerAccompanimentTerm.termImposed
-       | .eitherTermMayBeSelected =>
-           f.weaponSeizureTerm.termImposed ∨
-             f.peaceOfficerAccompanimentTerm.termImposed) ∧
+      f.weaponSeizureTerm.termImposed ∧
+        f.peaceOfficerAccompanimentTerm.termImposed ∧
       DVASection7_2WeaponSeizureTermCompliant f.weaponSeizureTerm
         f.protectionOrderIdentity f.respondentIdentity ∧
       DVASection7_2PeaceOfficerAccompanimentTermCompliant
@@ -216,26 +205,13 @@ theorem dva_s7_2_additional_condition_requires_base_section7_1_order
   rcases h hImposed with ⟨_,_,_,_,_,_,hBaseOrder,_,_,_,_⟩
   exact hBaseOrder
 
-theorem dva_s7_2_order_preserves_both_subparagraph_terms
+theorem dva_s7_2_order_requires_both_subparagraph_terms
     (f : DVASection7_2OrderTermsFacts)
     (h : DVASection7_2OrderTermsCompliant f)
-    (hOrder : f.orderImposed)
-    (hReading : f.interpretation = .bothTermsRequired) :
+    (hOrder : f.orderImposed) :
     f.weaponSeizureTerm.termImposed ∧
       f.peaceOfficerAccompanimentTerm.termImposed := by
   have hTerms := h hOrder
-  rw [hReading] at hTerms
-  exact hTerms.2.2.1
-
-theorem dva_s7_2_order_preserves_either_term_reading
-    (f : DVASection7_2OrderTermsFacts)
-    (h : DVASection7_2OrderTermsCompliant f)
-    (hOrder : f.orderImposed)
-    (hReading : f.interpretation = .eitherTermMayBeSelected) :
-    f.weaponSeizureTerm.termImposed ∨
-      f.peaceOfficerAccompanimentTerm.termImposed := by
-  have hTerms := h hOrder
-  rw [hReading] at hTerms
   exact hTerms.2.2.1
 
 private def s7_2CourtFacts : DVASection1CourtFacts :=
@@ -332,7 +308,6 @@ private def s7_2BothTermsOrder : DVASection7_2OrderTermsFacts :=
   { protectionOrderIdentity := 10
     complainantIdentity := 2
     respondentIdentity := 3
-    interpretation := .bothTermsRequired
     weaponSeizureTerm := s7_2WeaponTerm
     peaceOfficerAccompanimentTerm := s7_2PeaceOfficerTerm
     orderImposed := True }
@@ -447,58 +422,6 @@ example : ¬ DVASection7_2AdditionalConditionPermitted
     DVASection7_2PoliceStationRecommendationCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s7_2RecommendationCondition,s7_2Recommendation,s7_2CourtFacts]
-
-example : DVASection7_2AdditionalConditionPermitted
-    { s7_2OrderCondition with
-      conditionEvidence := .orderUnderParagraphA
-        { s7_2BothTermsOrder with
-          interpretation := .eitherTermMayBeSelected
-          peaceOfficerAccompanimentTerm :=
-            { s7_2PeaceOfficerTerm with termImposed := False } } } := by
-  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
-    DVASection7_2ConditionEvidenceQualifies,
-    DVASection7_2OrderTermsCompliant,
-    DVASection7_2WeaponSeizureTermCompliant,
-    DVASection7_2PeaceOfficerAccompanimentTermCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
-    DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
-    s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
-    s7_2PeaceOfficerTerm,s7_2CourtFacts]
-
-
-example : DVASection7_2AdditionalConditionPermitted
-    { s7_2OrderCondition with
-      conditionEvidence := .orderUnderParagraphA
-        { s7_2BothTermsOrder with
-          interpretation := .eitherTermMayBeSelected
-          weaponSeizureTerm := { s7_2WeaponTerm with termImposed := False } } } := by
-  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
-    DVASection7_2ConditionEvidenceQualifies,
-    DVASection7_2OrderTermsCompliant,
-    DVASection7_2WeaponSeizureTermCompliant,
-    DVASection7_2PeaceOfficerAccompanimentTermCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
-    DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
-    s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
-    s7_2PeaceOfficerTerm,s7_2CourtFacts]
-
-example : ¬ DVASection7_2AdditionalConditionPermitted
-    { s7_2OrderCondition with
-      conditionEvidence := .orderUnderParagraphA
-        { s7_2BothTermsOrder with
-          interpretation := .eitherTermMayBeSelected
-          weaponSeizureTerm := { s7_2WeaponTerm with termImposed := False }
-          peaceOfficerAccompanimentTerm :=
-            { s7_2PeaceOfficerTerm with termImposed := False } } } := by
-  simp [DVASection7_2AdditionalConditionPermitted, s7_2BaseContextSatisfies,
-    DVASection7_2ConditionEvidenceQualifies,
-    DVASection7_2OrderTermsCompliant,
-    DVASection7_2WeaponSeizureTermCompliant,
-    DVASection7_2PeaceOfficerAccompanimentTermCompliant,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
-    DVASection1WeaponQualifies,DVASection1PeaceOfficerQualifies,
-    s7_2OrderCondition,s7_2BothTermsOrder,s7_2WeaponTerm,
-    s7_2PeaceOfficerTerm,s7_2CourtFacts]
 
 example : ¬ DVASection7_2AdditionalConditionPermitted
     { s7_2OrderCondition with
