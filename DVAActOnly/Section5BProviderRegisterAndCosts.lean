@@ -624,4 +624,183 @@ example : ¬ DVASection5BCostLiabilityQualifies
   simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
     dvaSection5BTariffCategories,dva_s5b_particulars_fixture_gateway_qualifies]
 
+structure DVASection5BStateCostRefundFacts where
+  stateWasOrderedToPayCosts : Prop
+  paymentOrderFacts : DVASection5BCostPaymentOrderFacts
+  paymentOrderIdentity : Nat
+  refundPaymentOrderIdentity : Nat
+  statePaymentOrderCourtIdentity : Nat
+  stateActuallyPaidCosts : Prop
+  refundDirectionIssued : Prop
+  refundDirectionCourtIdentity : Nat
+  refundingPartyIdentity : Option Nat
+
+def DVASection5BStateCostRefundDecisionCompliant
+    (f : DVASection5BStateCostRefundFacts) : Prop :=
+  f.stateWasOrderedToPayCosts ∧
+  DVASection5BCostPaymentOrderQualifies f.paymentOrderFacts ∧
+  f.paymentOrderFacts.paymentOrderIdentity = f.paymentOrderIdentity ∧
+  f.paymentOrderFacts.stateDirectedToPayCosts ∧
+  0 < f.paymentOrderIdentity ∧
+  f.refundPaymentOrderIdentity = f.paymentOrderIdentity ∧
+  f.paymentOrderFacts.inquiryFacts.inquiryCourtIdentity =
+    f.statePaymentOrderCourtIdentity ∧
+  (f.refundDirectionIssued →
+    (f.stateActuallyPaidCosts ∧
+      f.refundDirectionCourtIdentity = f.statePaymentOrderCourtIdentity ∧
+      f.refundingPartyIdentity.isSome))
+
+theorem dva_s5b10_d_refund_direction_requires_prior_state_payment_order
+    (f : DVASection5BStateCostRefundFacts)
+    (h : DVASection5BStateCostRefundDecisionCompliant f) :
+    f.stateWasOrderedToPayCosts := h.1
+
+
+theorem dva_s5b10_d_refund_binds_same_qualifying_payment_order_and_court
+    (f : DVASection5BStateCostRefundFacts)
+    (h : DVASection5BStateCostRefundDecisionCompliant f) :
+    f.paymentOrderFacts.paymentOrderIdentity = f.paymentOrderIdentity ∧
+      f.refundPaymentOrderIdentity = f.paymentOrderIdentity ∧
+      DVASection1CourtQualifies f.paymentOrderFacts.inquiryFacts.courtFacts ∧
+      f.paymentOrderFacts.inquiryFacts.inquiryCourtIdentity =
+        f.statePaymentOrderCourtIdentity := by
+  rcases h with ⟨_,hOrder,hOrderIdentity,_,_,hRefundIdentity,hCourt,_⟩
+  have hCourtQualified :=
+    dva_s5b10_b_inquiry_requires_current_DVA_court
+      f.paymentOrderFacts.inquiryFacts
+      hOrder.2.2.1
+      hOrder.2.1
+  exact ⟨hOrderIdentity,hRefundIdentity,hCourtQualified.1,hCourt⟩
+
+
+theorem dva_s5b10_d_refund_rejects_different_payment_order_identity
+    (f : DVASection5BStateCostRefundFacts)
+    (hMismatch :
+      f.paymentOrderFacts.paymentOrderIdentity ≠ f.paymentOrderIdentity) :
+    ¬ DVASection5BStateCostRefundDecisionCompliant f := by
+  intro h
+  exact hMismatch h.2.2.1
+
+theorem dva_s5b10_d_refund_direction_binds_paid_costs_same_court_and_party
+    (f : DVASection5BStateCostRefundFacts)
+    (h : DVASection5BStateCostRefundDecisionCompliant f)
+    (hRefund : f.refundDirectionIssued) :
+    f.stateActuallyPaidCosts ∧
+      f.refundDirectionCourtIdentity = f.statePaymentOrderCourtIdentity ∧
+      f.refundingPartyIdentity.isSome :=
+  by
+    rcases h with ⟨_,_,_,_,_,_,_,hRefundable⟩
+    exact hRefundable hRefund
+
+private def s5bCostCourtFixture : DVASection1CourtFacts :=
+  { courtIdentity := 10
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+private def s5bCostInquiryFixture : DVASection5BCostAbilityInquiryFacts :=
+  { courtHoldsInquiry := True
+    courtFacts := s5bCostCourtFixture
+    inquiryCourtIdentity := 10
+    heldAtAnyTime := True
+    inquiryDeterminesAbilityToPayCosts := True
+    meansOfComplainantConsidered := True
+    courtIdentifiedOtherRelevantCircumstances := False
+    otherRelevantCircumstancesConsidered := False }
+
+private def s5bCostPaymentOrderFixture :
+    DVASection5BCostPaymentOrderFacts :=
+  { paymentOrderIdentity := 100
+    inquiryFacts :=
+      { courtHoldsInquiry := True
+        courtFacts :=
+          { courtIdentity := 10
+            magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+        inquiryCourtIdentity := 10
+        heldAtAnyTime := True
+        inquiryDeterminesAbilityToPayCosts := True
+        meansOfComplainantConsidered := True
+        courtIdentifiedOtherRelevantCircumstances := False
+        otherRelevantCircumstancesConsidered := False }
+    inquiryConcluded := True
+    courtMakesPaymentOrder := True
+    orderAsCourtDeemsFit := True
+    stateDirectedToPayCosts := True
+    subjectToSection15 := True
+    withinAvailableResources := True }
+
+example : DVASection5BStateCostRefundDecisionCompliant
+    { stateWasOrderedToPayCosts := True
+      paymentOrderFacts := s5bCostPaymentOrderFixture
+      paymentOrderIdentity := 100
+      refundPaymentOrderIdentity := 100
+      statePaymentOrderCourtIdentity := 10
+      stateActuallyPaidCosts := False
+      refundDirectionIssued := False
+      refundDirectionCourtIdentity := 10
+      refundingPartyIdentity := none } := by
+  simp [DVASection5BStateCostRefundDecisionCompliant,
+    DVASection5BCostPaymentOrderQualifies,
+    DVASection5BCostAbilityInquiryQualifies,
+    DVASection1CourtQualifies,s5bCostPaymentOrderFixture]
+
+example : DVASection5BStateCostRefundDecisionCompliant
+    { stateWasOrderedToPayCosts := True
+      paymentOrderFacts := s5bCostPaymentOrderFixture
+      paymentOrderIdentity := 100
+      refundPaymentOrderIdentity := 100
+      statePaymentOrderCourtIdentity := 10
+      stateActuallyPaidCosts := True
+      refundDirectionIssued := True
+      refundDirectionCourtIdentity := 10
+      refundingPartyIdentity := some 20 } := by
+  simp [DVASection5BStateCostRefundDecisionCompliant,
+    DVASection5BCostPaymentOrderQualifies,
+    DVASection5BCostAbilityInquiryQualifies,
+    DVASection1CourtQualifies,s5bCostPaymentOrderFixture]
+
+example : ¬ DVASection5BStateCostRefundDecisionCompliant
+    { stateWasOrderedToPayCosts := True
+      paymentOrderFacts := s5bCostPaymentOrderFixture
+      paymentOrderIdentity := 100
+      refundPaymentOrderIdentity := 100
+      statePaymentOrderCourtIdentity := 10
+      stateActuallyPaidCosts := False
+      refundDirectionIssued := True
+      refundDirectionCourtIdentity := 10
+      refundingPartyIdentity := some 20 } := by
+  simp [DVASection5BStateCostRefundDecisionCompliant,
+    DVASection5BCostPaymentOrderQualifies,
+    DVASection5BCostAbilityInquiryQualifies,
+    DVASection1CourtQualifies,s5bCostPaymentOrderFixture]
+
+example : ¬ DVASection5BStateCostRefundDecisionCompliant
+    { stateWasOrderedToPayCosts := True
+      paymentOrderFacts := s5bCostPaymentOrderFixture
+      paymentOrderIdentity := 100
+      refundPaymentOrderIdentity := 100
+      statePaymentOrderCourtIdentity := 10
+      stateActuallyPaidCosts := True
+      refundDirectionIssued := True
+      refundDirectionCourtIdentity := 11
+      refundingPartyIdentity := some 20 } := by
+  simp [DVASection5BStateCostRefundDecisionCompliant,
+    DVASection5BCostPaymentOrderQualifies,
+    DVASection5BCostAbilityInquiryQualifies,
+    DVASection1CourtQualifies,s5bCostPaymentOrderFixture]
+
+example : ¬ DVASection5BStateCostRefundDecisionCompliant
+    { stateWasOrderedToPayCosts := True
+      paymentOrderFacts := s5bCostPaymentOrderFixture
+      paymentOrderIdentity := 100
+      refundPaymentOrderIdentity := 100
+      statePaymentOrderCourtIdentity := 10
+      stateActuallyPaidCosts := True
+      refundDirectionIssued := True
+      refundDirectionCourtIdentity := 10
+      refundingPartyIdentity := none } := by
+  simp [DVASection5BStateCostRefundDecisionCompliant,
+    DVASection5BCostPaymentOrderQualifies,
+    DVASection5BCostAbilityInquiryQualifies,
+    DVASection1CourtQualifies,s5bCostPaymentOrderFixture]
+
+
 end DomesticViolenceAct
