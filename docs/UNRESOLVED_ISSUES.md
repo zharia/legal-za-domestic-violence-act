@@ -513,7 +513,7 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 **Severity:** High  
 **Category:** A1 source discrepancy / B2 cross-provision semantic traceability  
-**Anchors:** DVA s 15(2)(c)–(d), substituted by Act 14 of 2021 s 20, GG 45824 printed folio 54; DVA s 5B(6)–(7), inserted by Act 14 of 2021 s 10, GG 45824 printed pp. 34–38; effective 14 April 2023 under Proclamation R.117 of 2023.
+**Anchors:** current DVA s 15(2)(c)–(d), substituted by Act 14 of 2021 s 20, GG 45824 printed folio 54; current DVA s 5B(6)–(7), inserted by Act 14 of 2021 s 10, GG 45824 printed pp. 34–38. The effective interval is unresolved under the permitted source boundary because Act 14 s 28(1) requires an excluded proclamation.
 
 **Observed source facts:**
 - s 15(2)(c) requires costs in respect of “providing of the information referred to in section 5B(6)”.
@@ -553,7 +553,7 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 **Severity:** High  
 **Category:** A1 source interpretation / B1 nested source-unit hierarchy / A5 definition semantics  
-**Anchors:** DVA s 1(1), “harassment” definition, para (a)(i)–(ii); Act 14 of 2021 s 2, GG 45824 printed pp. 10–12; effective 14 April 2023.
+**Anchors:** current DVA s 1(1), “harassment” definition, para (a)(i)–(ii); Act 14 of 2021 s 2, GG 45824 printed pp. 10–12. The effective interval is unresolved under the permitted source boundary because Act 14 s 28(1) requires an excluded proclamation.
 
 **Observed source facts:** Paragraph (a) begins “the unreasonable—”, contains following/watching/stalking/pursuing/accosting in subpara (i), and loitering in subpara (ii). The trailing “which inspires the belief…” clause appears immediately after the subpara (ii) place description. Candidate B1 IDs: `DVA:s-1:L363:a`, `DVA:s-1:L365:i`, `DVA:s-1:L368:ii`. The trailing clause is an unnumbered continuation.
 
@@ -1496,6 +1496,8 @@ The historical `applicationDate` correction and its prior CI result are retained
 **Regressions added:** valid prescribed form/manner; unprescribed form; unprescribed service manner; form identity mismatch; service event mismatch; no-direction boundary; alternative-service boundary. Exact-head full CI [51832027718](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51832027718) passed, including executable inventory.
 
 **Disposition — RESOLVED for s 5B(1)(b)/s 5B(2):** the prescribed form and ordinary service manner are linked to the DVA s 1 definition and s 19 regulation-making route; alternative court-ordered service remains distinct. This does not close the separate A5 audit of other “prescribed” consumers across ss 2–19. Actual forms, regulations and service procedures remain outside the DVA-only formalisation scope.
+
+**Current-Act follow-up — 31 December 2026:** the earlier two-use legacy bridge is superseded for active completion evidence. `DVAActOnly/Section5BPrescribedDefinitionLink.lean` now inventories all 19 current s 5B form/manner use-sites and binds each occurred use to the same event/matter and current s 1 predicate. The finite inventory is proved complete and duplicate-free; exact-head full CI [53004233383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53004233383) passed at `9e49801e368d1bf6c5d2d56b54ee23ba42c30002`. The wider A5 search for other uses of “prescribed” in ss 2–19 remains open. Source: `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`.
 
 
 **Section 5B(3)–(4) identity-continuity increment (25 December 2026):** `Section5BProviderApplicationDecisionIdentityLink` now joins the service-linked response, prescribed provider application and subsection (4) decision to the same direction, provider and application identity. `Section5BProviderApplicationKind` and `Section5BProviderApplicationOutcome` distinguish extension from cancellation and prevent an outcome constructor for one kind being used for the other. Granted extension/cancellation outcomes consume the existing service-linked substantive gates; refusals remain expressible. Initial regressions cover positive extension, direction mismatch, application/decision mismatch, served-provider mismatch and kind/outcome mismatch. Source note: `source/section-5b-provider-application-decision-identity-link-2026-12-25.md`. Exact-head full CI pending; do not close U-028. Remaining ordinary-court-day arithmetic, further cancellation/refusal regressions, provenance and full s 5B scenario audit remain open.
