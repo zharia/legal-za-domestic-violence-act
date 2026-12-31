@@ -236,6 +236,7 @@ private def s7SpecifiedPartResidenceLink : DVASection7_1_DResidenceDefinitionLin
       sharedResidenceIdentity := 40
       sharedByComplainantAndRespondent := True
       specifiedPartIdentity := 41
+      orderSpecifiedPartIdentity := 41
       specifiedPartParentResidenceIdentity := 40
       specifiedPartBelongsToSharedResidence := True
       prohibitionImposed := True }
@@ -259,6 +260,7 @@ private def s7PreventionResidenceLink : DVASection7_1_GResidenceDefinitionLinkFa
       complainantOrdinarilyLivesOrLivedInSharedResidence := True
       locationKind := .specifiedPart
       specifiedPartIdentity := some 41
+      orderSpecifiedPartIdentity := some 41
       specifiedPartParentResidenceIdentity := some 40
       specifiedPartBelongsToSharedResidence := True
       respondentPreventionOfEntryOrRemainingSpecifiedAsProhibited := True
