@@ -57,7 +57,7 @@ theorem dva_s4a_8_notice_must_be_served_on_both_recipients
     f.noticeServedOnStationCommander ∧
       f.noticeServedOnRespondent ∧
       f.serviceInPrescribedManner := by
-  rcases h with ⟨_,_,_,_,_,_,hStation,hRespondent,hManner,_,_,_⟩
+  rcases h with ⟨_,_,_,_,_,_,hStation,hRespondent,hManner,_,_⟩
   exact ⟨hStation,hRespondent,hManner⟩
 
 theorem dva_s4a_8_annexure_is_not_disclosed_to_respondent
@@ -68,7 +68,7 @@ theorem dva_s4a_8_annexure_is_not_disclosed_to_respondent
     ¬ f.annexureDisclosedToRespondent := by
   have hPresent : f.annexureIdentity.isSome := by
     simp [hAnnexure]
-  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hAnnexureNotDisclosed,_⟩
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,hAnnexureNotDisclosed,_⟩
   exact (hAnnexureNotDisclosed hPresent).2
 
 theorem dva_s4a_8_electronic_contact_requires_annexure
@@ -76,7 +76,7 @@ theorem dva_s4a_8_electronic_contact_requires_annexure
     (h : DVASection4A8NoticeServiceCompliant f)
     (hContact : DVASection4A7ElectronicContactSelected f.directionFacts) :
     f.annexureIdentity.isSome := by
-  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hContactRequired⟩
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hContactRequired⟩
   exact hContactRequired hContact
 
 /-- The Act requires service on both recipients but does not require
