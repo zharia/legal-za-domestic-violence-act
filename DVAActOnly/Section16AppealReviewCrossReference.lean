@@ -10,40 +10,23 @@ test or procedure from them is imported.
 
 inductive DVASection16AppealReviewSource
   | magistratesCourtsAct1944
-  | supremeCourtAct1959
   | superiorCourtsAct2013
   deriving DecidableEq, Repr
 
-/-- The amending Act substitutes the external statute reference, but the
-permitted source corpus does not establish the proclamation-dependent
-commencement interval. The text version is therefore an explicit input, not
-a date inferred from an excluded proclamation. -/
-inductive DVASection16TextVersion
-  | originalAct116
-  | substitutedByAct14Of2021
-  deriving DecidableEq, Repr
-
-def dvaSection16OriginalAppealReviewSources :
-    List DVASection16AppealReviewSource :=
-  [ .magistratesCourtsAct1944, .supremeCourtAct1959 ]
-
+/-- The current amended s 16 names the Magistrates' Courts Act 1944 and
+Superior Courts Act 2013. No earlier wording or external procedural rules
+are part of this current-Act model. -/
 def dvaSection16CurrentAppealReviewSources :
     List DVASection16AppealReviewSource :=
   [ .magistratesCourtsAct1944, .superiorCourtsAct2013 ]
 
-/-- Return the enacted reference set for an explicitly selected text
-version. This does not determine when the substituted version commenced. -/
-def DVASection16ApplicableAppealReviewSources
-    (version : DVASection16TextVersion) : List DVASection16AppealReviewSource :=
-  match version with
-  | .originalAct116 => dvaSection16OriginalAppealReviewSources
-  | .substitutedByAct14Of2021 => dvaSection16CurrentAppealReviewSources
+theorem dva_s16_current_cross_references_are_two :
+    dvaSection16CurrentAppealReviewSources.length = 2 := by decide
 
 structure DVASection16AppealReviewFacts where
   proceedingsUnderThisAct : Prop
   proceedingIdentity : Nat
   appealReviewProceedingIdentity : Nat
-  textVersion : DVASection16TextVersion
   externalAppealReviewSourcesApplied :
     List DVASection16AppealReviewSource
 
@@ -55,7 +38,7 @@ def DVASection16AppealReviewCrossReferenceCompliant
   f.proceedingsUnderThisAct →
     (f.appealReviewProceedingIdentity = f.proceedingIdentity ∧
       ∀ source,
-        source ∈ DVASection16ApplicableAppealReviewSources f.textVersion →
+        source ∈ dvaSection16CurrentAppealReviewSources →
         source ∈ f.externalAppealReviewSourcesApplied)
 
 theorem dva_s16_original_cross_references_are_two :
@@ -78,35 +61,21 @@ example : DVASection16AppealReviewCrossReferenceCompliant
     { proceedingsUnderThisAct := True
       proceedingIdentity := 160
       appealReviewProceedingIdentity := 160
-      textVersion := .originalAct116
       externalAppealReviewSourcesApplied :=
         dvaSection16OriginalAppealReviewSources } := by
   simp [DVASection16AppealReviewCrossReferenceCompliant,
-    DVASection16ApplicableAppealReviewSources,
-    dvaSection16OriginalAppealReviewSources]
+    dvaSection16CurrentAppealReviewSources]
 
 example : DVASection16AppealReviewCrossReferenceCompliant
     { proceedingsUnderThisAct := True
       proceedingIdentity := 160
       appealReviewProceedingIdentity := 160
-      textVersion := .substitutedByAct14Of2021
       externalAppealReviewSourcesApplied :=
         dvaSection16CurrentAppealReviewSources } := by
   simp [DVASection16AppealReviewCrossReferenceCompliant,
     DVASection16ApplicableAppealReviewSources,
     dvaSection16CurrentAppealReviewSources]
 
-example : ¬ DVASection16AppealReviewCrossReferenceCompliant
-    { proceedingsUnderThisAct := True
-      proceedingIdentity := 160
-      appealReviewProceedingIdentity := 160
-      textVersion := .substitutedByAct14Of2021
-      externalAppealReviewSourcesApplied :=
-        dvaSection16OriginalAppealReviewSources } := by
-  simp [DVASection16AppealReviewCrossReferenceCompliant,
-    DVASection16ApplicableAppealReviewSources,
-    dvaSection16OriginalAppealReviewSources,
-    dvaSection16CurrentAppealReviewSources]
 
 example : DVASection16AppealReviewCrossReferenceCompliant
     { proceedingsUnderThisAct := False
