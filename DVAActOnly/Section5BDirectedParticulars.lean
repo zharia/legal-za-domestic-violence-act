@@ -302,7 +302,7 @@ private def s5bComplainantEvidence : DVASection1ComplainantEvidence :=
         substanceClass := none
         substanceAdministrationWithoutConsent := False } } }
 
-private def s5bParticularsFixture :
+def dvaSection5BParticularsTestFixture :
     DVASection5BDirectedParticularsFacts :=
   { directionGateway :=
       { section4ProtectionOrderApplicationMade := True
@@ -344,6 +344,8 @@ private def s5bParticularsFixture :
         canRemoveLink := false
         canDisableCommunicationAccess := true
         canDisableLinkAccess := false } }
+
+private abbrev s5bParticularsFixture := dvaSection5BParticularsTestFixture
 
 example : DVASection5BDirectedParticularsQualify s5bParticularsFixture := by
   simp [DVASection5BDirectedParticularsQualify,DVASection5BDirectionGatewayQualifies,DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,DVASection1ComplainantPersonIdentity,DVASection1DomesticRelationshipEstablished,DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceEvidenceForm,DVASection1DomesticViolenceEvidenceComplainantIdentity,DVASection1DomesticViolenceEvidenceQualifies,DVASection1PhysicalAbuseQualifies,s5bComplainantEvidence,
