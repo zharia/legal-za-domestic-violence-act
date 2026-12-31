@@ -360,3 +360,8 @@ The local s 7(6) module and regressions built; exact-head full CI then found the
 ## U-142 and U-143 — exact-head verification passed
 
 U-142's s 7(6) protection-order/respondent identity link and U-143's s 9(1) complainant-bound domestic-relationship target/subject model both pass the full DVA-only workflow at code head `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). This includes import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete formalisation build and executable model inventory. Both issues are closed for implementation and executable verification. Batch 5 AR-041–AR-050 is re-accepted; Batch 6 AR-051–AR-060 remains active.
+
+
+## U-144 identified and corrected in code — verification pending
+
+The s 9(3) model allowed a weapon to be both already returned and subject to a forfeiture order. Added the invariant that forfeiture requires the weapon not to have been returned; updated three positive forfeiture fixtures and added a negative regression for the conflicting state. Code commit `e6029f08987ee5509ae728d74ef838c542167b9f`; exact-head full CI pending. AR-060 remains open.

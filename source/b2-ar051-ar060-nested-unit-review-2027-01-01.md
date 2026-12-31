@@ -133,3 +133,8 @@ The source review identified an underconstrained identity category in s 9(1)(a) 
 ## U-143 closure — s 9(1) domestic-relationship identity
 
 The section 1 domestic relationship is between complainant and respondent. The model no longer accepts an opaque boolean for the "person in the domestic relationship": s 9(1)(a) target and s 9(1)(b) subject now equal the complainant identity. The positive and mismatch regressions pass exact-head full CI at code head `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). U-143 is closed for implementation/executable verification. Batch 6 remains in progress pending all other 50-row source, semantic and reverse-traceability gates.
+
+
+## U-144 — s 9(3) returned/forfeited state gap
+
+The prior model admitted a weapon simultaneously marked as returned and subject to forfeiture. The forfeiture branch now requires that the weapon has not already been returned; three positive forfeiture fixtures were corrected, and a negative regression rejects the conflicting state. Code commit `e6029f08987ee5509ae728d74ef838c542167b9f`; exact-head CI pending. U-144 is open until verification passes.

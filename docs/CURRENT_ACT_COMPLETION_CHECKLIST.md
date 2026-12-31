@@ -475,3 +475,11 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] U-143: s 9(1)(a)/(b) domestic-relationship person bound to complainant identity; positive/negative regressions pass.
 - [x] Exact-head full CI passed at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)).
 - [x] AR-050 re-accepted; Batch 6 continues with remaining 50-row review and acceptance gates.
+
+
+## U-144 — s 9(3) forfeiture lifecycle
+
+- [x] Added `¬ weaponReturned` to the forfeiture-order compliance branch.
+- [x] Updated three positive forfeiture fixtures to model a not-yet-returned weapon.
+- [x] Added negative regression rejecting simultaneous returned-weapon and forfeiture-order state.
+- [ ] Exact-head full CI for `e6029f08987ee5509ae728d74ef838c542167b9f`.

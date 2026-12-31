@@ -481,3 +481,8 @@ The "person in the domestic relationship" threat target and best-interests subje
 ## AR-050 / AR-059 correction verification
 
 U-142 s 7(6) order/respondent identity and U-143 s 9(1) complainant-bound domestic-relationship target/subject corrections both pass exact-head full CI at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). U-142 is closed and AR-050 re-accepted; U-143 is closed for code/test verification while AR-059 remains within Batch 6's broader acceptance.
+
+
+## AR-060 — U-144 s 9(3) forfeiture lifecycle correction
+
+Forfeiture now requires the weapon not to have been returned. Updated the three positive forfeiture examples and added a negative returned/forfeited conflict regression. Code commit `e6029f08987ee5509ae728d74ef838c542167b9f`; exact-head full CI pending.

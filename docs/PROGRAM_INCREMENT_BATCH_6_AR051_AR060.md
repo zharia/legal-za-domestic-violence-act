@@ -89,3 +89,8 @@ The section 1 definition makes the domestic relationship one between complainant
 ## U-143 verification — closed
 
 The s 9(1)(a) threat-target and s 9(1)(b) best-interests subject categories now bind the "person in the domestic relationship" to the complainant identity. Positive and negative identity regressions pass exact-head full CI at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). U-143 is closed for implementation and executable verification. Batch 6 remains active for full source/semantic/reverse-traceability acceptance of all 50 rows.
+
+
+## U-144 — s 9(3) return/forfeiture state correction
+
+A new semantic gap was found in the weapon lifecycle: the model allowed a weapon already returned to be forfeited to the State in the same state. Forfeiture now requires `¬ weaponReturned`; three positive forfeiture fixtures were corrected and a negative conflicting-state regression added. Code commit `e6029f08987ee5509ae728d74ef838c542167b9f`; exact-head full CI pending. AR-060 remains open pending verification.

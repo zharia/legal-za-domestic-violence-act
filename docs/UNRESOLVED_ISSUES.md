@@ -2572,3 +2572,12 @@ The typed protection-order context, same-order and same-respondent constraints, 
 ## U-143 closure — s 9(1) domestic-relationship identity (1 January 2027)
 
 The opaque relationship-category booleans have been removed. Both the s 9(1)(a) threat-target and s 9(1)(b) best-interests subject categories now bind to the complainant identity under the section 1 domestic-relationship definition. Positive/negative same-person and mismatch regressions pass. Exact-head full CI passed at `0c8fab25f2a73052eeecb82feaf00c6e41fbf165` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53056942230)). **U-143 CLOSED** for implementation and executable verification; AR-059 remains open only for the wider Batch 6 source/semantic/reverse-traceability acceptance.
+
+
+## U-144 — s 9(3) returned/forfeited weapon state conflict (1 January 2027)
+
+**Finding:** `DVASection9ParagraphBWeaponCustodyCompliant` allowed `weaponReturned = True` and `forfeitureOrderIssued = True` in the same state, despite forfeiture being an order against a weapon still available for forfeiture to the State. The existing positive forfeiture fixtures inherited a returned-weapon fixture, masking this lifecycle inconsistency.
+
+**Correction:** A forfeiture order now requires `¬ weaponReturned`. The three positive forfeiture fixtures explicitly represent a weapon not yet returned, and a negative regression supplies an otherwise valid court forfeiture order and statutory ground while marking the weapon as already returned.
+
+**Verification:** code commit `e6029f08987ee5509ae728d74ef838c542167b9f`; exact-head full CI pending. U-144 and AR-060 remain open until executable verification passes.
