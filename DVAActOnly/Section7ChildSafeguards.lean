@@ -221,7 +221,11 @@ example : DVASection7ChildAddressNonDisclosureCompliant
     DVASection7ChildAddressProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection7ChildAddressNonDisclosureCompliant
-    { protectedPersonRole := .complainant
+    { protectionOrderIdentity := 10
+      disclosureProtectionOrderIdentity := 10
+      orderComplainantIdentity := 1
+      orderProtectedPersonIdentity := 1
+      protectedPersonRole := .complainant
       complainantIdentity := 1
       protectedPersonIdentity := 1
       relatedPersonEvidence := none
