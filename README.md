@@ -4,7 +4,7 @@ This repository formalises the **current operative text** of South Africa's Dome
 
 ## Project status
 
-<badge>IN PROGRESS — NOT COMPLETE</badge>
+**Status: IN PROGRESS — NOT COMPLETE**
 
 The active DVA-only Lean formalisation has substantial coverage across the Preamble, section 1 definitions, sections 2–22 and the Schedule. The model includes typed statutory facts, operative predicates, cross-section identity links, positive and negative regressions, and an executable model inventory.
 
