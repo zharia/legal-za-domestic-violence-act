@@ -537,3 +537,8 @@ The accompaniment destination is now explicitly bound to the specified place in 
 ## 31 December 2026 — AR-050 section 7 current-unit routing matrix
 
 The current section 7 hierarchy is now mapped from the source text to active DVA-only predicates and integration modules in `source/dva-section7-current-act-source-to-model-matrix-2026-12-31.md`. The matrix covers the chapeau and every nested unit of s 7(1)–(7), including s 7(2)(a)(i)–(ii), s 7(4A)(a)–(e) and s 7(7)(a)–(b). This closes the routing inventory for s 7, not AR-050 itself. Remaining acceptance is a row-by-row legal-semantic, source and reverse-traceability review, followed by exact-head CI.
+
+
+## 31 December 2026 — section 7(7) named-law and refusal-facts corrections accepted
+
+The current s 7(7)(b) model now explicitly represents the Maintenance Act, 1998, named in the text, while keeping other relevant laws opaque and binding the opportunity to the same law reference (U-122). Section 7(7)(a) no longer carries unused order identity/source fields where the court may refuse to issue the order itself (U-123). Exact-head full CI [52980519095](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52980519095) passed at `6d7a8105e67433486ab1647ca6b28b8bf94fb1ce`. AR-050 remains open for full section 7 closure.
