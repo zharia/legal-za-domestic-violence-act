@@ -1407,8 +1407,11 @@ theorem act_only_core_s7_6_child_contact_power_requires_same_child_and_best_inte
       DVASection1Child f.childAgeInYears ∧
       f.childIdentity = f.childIdentityInBestInterestsFinding ∧
       f.courtSatisfiedBestInterestsOfChild ∧
-      (f.contactConditionsReference.isSome →
-        f.contactConditionsSpecifiedByCourt) :=
+      (match f.decision with
+       | .refuseRespondentContact => f.contactConditionsReference = none
+       | .orderRespondentContact =>
+           f.contactConditionsReference.isSome →
+             f.contactConditionsSpecifiedByCourt) :=
   ⟨(dva_s7_6_contact_power_requires_DVA_qualified_court f h).2,
    (dva_s7_6_contact_power_requires_DVA_qualified_court f h).1,
    (dva_s7_6_contact_power_requires_DVA_child_and_same_child f h).1,
