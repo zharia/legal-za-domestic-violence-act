@@ -27,6 +27,13 @@ def DVASection5ApplicationConsiderationDutySatisfied
   (f.applicationReceived →
     f.courtConsideredAsSoonAsReasonablyPossible)
 
+theorem dva_s5_1_consideration_requires_same_qualified_DVA_court
+    (f : DVASection5ApplicationConsiderationFacts)
+    (h : DVASection5ApplicationConsiderationDutySatisfied f) :
+    DVASection1CourtQualifies f.courtFacts ∧
+      f.consideringCourtIdentity = f.courtFacts.courtIdentity :=
+  ⟨h.1,h.2.1⟩
+
 example : DVASection5ApplicationConsiderationDutySatisfied
     { applicationReceived := True
       courtFacts := {
@@ -110,6 +117,13 @@ theorem dva_s5_2_interim_order_duty_requires_harm_and_immediate_necessity
     f.complainantSufferingOrMaySufferHarmAsResult ∧
     f.issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm :=
   ⟨h.2.2.2.2.2.1,h.2.2.2.2.2.2⟩
+
+theorem dva_s5_2_interim_order_requires_same_qualified_DVA_court
+    (f : DVASection5InterimProtectionOrderFacts)
+    (h : DVASection5InterimProtectionOrderDutyApplies f) :
+    DVASection1CourtQualifies f.applicationCourtFacts ∧
+      f.applicationCourtIdentity = f.applicationCourtFacts.courtIdentity :=
+  ⟨h.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2⟩
 
 theorem dva_s5_2_compliance_issues_order_when_duty_applies
     (f : DVASection5InterimProtectionOrderFacts)
