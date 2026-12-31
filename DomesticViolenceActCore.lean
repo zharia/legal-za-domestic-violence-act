@@ -1956,15 +1956,16 @@ theorem act_only_core_s7_1_b_requires_distinct_enlisted_helper
       f.helperIntendedToCommitAct :=
   dva_s7_1_b_helper_must_be_another_person_and_enlisted f h hImposed
 
-theorem act_only_core_s7_1_d_requires_part_of_shared_residence
+theorem act_only_core_s7_1_d_requires_order_target_and_shared_residence_part
     (f : DVASection7_1DSpecifiedPartProhibitionFacts)
     (h : DVASection7_1DSpecifiedPartProhibitionPermitted f)
     (hImposed : f.prohibitionImposed) :
-    f.sharedByComplainantAndRespondent ∧
+    f.specifiedPartIdentity = f.orderSpecifiedPartIdentity ∧
+      f.sharedByComplainantAndRespondent ∧
       f.specifiedPartParentResidenceIdentity = f.sharedResidenceIdentity ∧
-      f.specifiedPartBelongsToSharedResidence :=
-  dva_s7_1_d_specified_part_requires_shared_residence_but_not_c_proviso
-    f h hImposed
+      f.specifiedPartBelongsToSharedResidence := by
+  rcases h hImposed with ⟨_,hShared,hTarget,hParent,hBelongs⟩
+  exact ⟨hTarget,hShared,hParent,hBelongs⟩
 
 theorem act_only_core_s7_1_e_requires_complainant_residence
     (f : DVASection7_1EComplainantResidenceProhibitionFacts)
