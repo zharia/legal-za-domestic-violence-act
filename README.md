@@ -116,7 +116,7 @@ Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-vio
 
 <badge color="success">31/31 currently inventoried use-sites operationally joined</badge>
 
-All 19 distinct s 5B prescribed-use constructors are now composed with active operational facts and identity anchors in the DVA-only core. Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at `03ff4a33dac5378552c4d80f66e44beea1ac2047`, including the executable model inventory. The ss 2, 2A, 2B, 3 and 5B sub-audits are closed; the wider Act-wide A5 consumer audit remains open. See [the complete 19-use mapping](source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md).
+All 19 distinct s 5B prescribed-use constructors are composed with active operational facts and identity anchors; four additional s 4 use-sites are now joined. The master inventory is 31/31 across ss 2, 2A, 2B, 3, 4 and 5B. Exact-head full CI [53023363039](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53023363039) passed at `da6af7a8dce5fe390285316838e537613e501018`, including the executable model inventory. The wider Act-wide A5 consumer audit remains open. See the [s 5B closure](source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md) and [s 4 closure](source/dva-section1-prescribed-s4-consumer-closure-2026-12-31.md).
 
 **Source correction:** s 5B(4)(b) does not prescribe the form of the provider's additional-evidence affidavit; s 5B(6)(c) prescribes the form of the court's request affidavit, while the provider's evidence is by affidavit. The model preserves that distinction.
 
