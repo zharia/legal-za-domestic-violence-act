@@ -46,7 +46,7 @@ structure DVASection5InterimProtectionOrderFacts where
   /-- Identity of the s 5(2) interim protection order. -/
   interimOrderIdentity : Nat := 0
   /-- Whether the issued interim order uses the prescribed form. -/
-  interimProtectionOrderInPrescribedForm : Prop := True
+  interimProtectionOrderInPrescribedForm : Prop := False
 
 def DVASection5InterimProtectionOrderDutyApplies
     (f : DVASection5InterimProtectionOrderFacts) : Prop :=
@@ -64,7 +64,9 @@ def DVASection5InterimProtectionOrderDutyApplies
 def DVASection5InterimProtectionOrderCompliant
     (f : DVASection5InterimProtectionOrderFacts) : Prop :=
   DVASection5InterimProtectionOrderDutyApplies f →
-    f.interimProtectionOrderIssued
+    (f.interimProtectionOrderIssued ∧
+      f.interimProtectionOrderInPrescribedForm ∧
+      0 < f.interimOrderIdentity)
 
 theorem dva_s5_2_interim_order_binds_defined_complainant_and_application
     (f : DVASection5InterimProtectionOrderFacts)
@@ -96,7 +98,9 @@ theorem dva_s5_2_compliance_issues_order_when_duty_applies
     (f : DVASection5InterimProtectionOrderFacts)
     (hDuty : DVASection5InterimProtectionOrderDutyApplies f)
     (hCompliant : DVASection5InterimProtectionOrderCompliant f) :
-    f.interimProtectionOrderIssued :=
+    f.interimProtectionOrderIssued ∧
+      f.interimProtectionOrderInPrescribedForm ∧
+      0 < f.interimOrderIdentity :=
   hCompliant hDuty
 
 /-!
@@ -2320,6 +2324,38 @@ example : ¬ DVASection6FinalOrderEffectQualifies
   simp [DVASection6FinalOrderEffectQualifies]
 
 
+
+example : DVASection5InterimProtectionOrderCompliant
+    s5InterimOrderEffectFixture.orderFacts := by
+  simp [DVASection5InterimProtectionOrderCompliant,
+    DVASection5InterimProtectionOrderDutyApplies,
+    s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+    s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1ComplainantQualifies,DVASection1ComplainantPersonIdentity,
+    DVASection1RespondentQualifies,DVASection1DomesticRelationshipQualifies,
+    DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceActQualifies,
+    DVASection1PhysicalAbuseQualifies,DVASection1Child,DVASection1ThisAct,
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts]
+
+example : ¬ DVASection5InterimProtectionOrderCompliant
+    { s5InterimOrderEffectFixture.orderFacts with
+      interimProtectionOrderInPrescribedForm := False } := by
+  intro h
+  have hDuty : DVASection5InterimProtectionOrderDutyApplies
+      { s5InterimOrderEffectFixture.orderFacts with
+        interimProtectionOrderInPrescribedForm := False } := by
+    simp [DVASection5InterimProtectionOrderDutyApplies,
+      s5InterimOrderEffectFixture,s5s6RespondentDomesticViolenceLink,
+      s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
+      DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+      DVASection1ComplainantQualifies,DVASection1ComplainantPersonIdentity,
+      DVASection1RespondentQualifies,DVASection1DomesticRelationshipQualifies,
+      DVASection1DomesticViolenceQualifies,DVASection1DomesticViolenceActQualifies,
+      DVASection1PhysicalAbuseQualifies,DVASection1Child,DVASection1ThisAct,
+      DVASection1RespondentDomesticViolenceEvidenceLinkFacts]
+  exact hDuty |> (fun hd => (h hd).2.1)
+
 private def s5InterimOrderEffectFixture :
     DVASection5InterimOrderEffectFacts :=
   { orderFacts := {
@@ -2331,7 +2367,9 @@ private def s5InterimOrderEffectFixture :
       courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
       complainantSufferingOrMaySufferHarmAsResult := True
       issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
-      interimProtectionOrderIssued := True }
+      interimProtectionOrderIssued := True
+      interimOrderIdentity := 500
+      interimProtectionOrderInPrescribedForm := True }
     orderIdentity := 500
     issuedOrderIdentity := 500
     servedOrderIdentity := 500
