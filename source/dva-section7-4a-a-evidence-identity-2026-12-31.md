@@ -1,7 +1,7 @@
 # Section 7(4A)(a) — hearing evidence identity continuity
 
 **Date:** 31 December 2026  
-**Status:** Implementation committed; exact-head CI pending.  
+**Status:** Accepted; exact-head full CI passed.  
 **Source:** Act 116 of 1998, s 7(4A)(a), `source/domestic-violence-act-116-of-1998.md`, within the s 7(4A) text at lines 1530–1540.
 
 ## Defect
@@ -19,5 +19,5 @@ The core projection theorem `act_only_core_s7_4a_a_evidence_binds_same_hearing_o
 
 ## Verification
 
-Exact-head full CI [52954999569](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954999569) is pending for the latest regression head. Do not claim acceptance until the full Lean build and executable model inventory pass.
+Exact-head full CI [52955273333](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52955273333) passed at code head `c9d06582f0ae6d0449ecff15b3cd24b5e3364c71`, including full Lean build and executable model inventory. This run includes the three identity mismatch regressions and the corrected jurisdiction projection.
 
