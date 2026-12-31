@@ -7,7 +7,7 @@
 
 ## 1. Current accepted implementation head
 
-Latest accepted substantive code head: `9d7e0c6724bfa543efb0ddab6a02f98344cd0c8f`. Exact-head full CI [52981098391](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52981098391) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The latest accepted section 16 model contains only the current amended appeal/review cross-references; the external Acts remain opaque.
+Latest accepted substantive code head: `2ddeb315bde266b31ca425f0529bea7344898091`. Exact-head full CI [52984023589](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52984023589) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The latest accepted section 16 model contains only the current amended appeal/review cross-references; the external Acts remain opaque.
 
 ## 2. Statutory coverage checkpoint
 
