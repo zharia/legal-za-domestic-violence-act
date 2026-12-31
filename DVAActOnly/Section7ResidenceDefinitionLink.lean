@@ -306,7 +306,7 @@ example : DVASection7_1_CResidenceDefinitionLinked s7SharedResidenceLink := by
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7ResidenceComplainantEvidence,
     DVASection1ResidenceQualifies,DVASection1CourtQualifies,
-    ,s7SharedResidenceLink,
+    s7SharedResidenceLink,
     s7ResidenceEvidence,s7SharedResidenceRelation,s7ResidenceCourt]
 
 example : DVASection7_1_DResidenceDefinitionLinked
@@ -324,7 +324,7 @@ example : DVASection7_1_DResidenceDefinitionLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7ResidenceComplainantEvidence,
     DVASection1ResidenceQualifies,DVASection1CourtQualifies,
-    ,s7SpecifiedPartResidenceLink,
+    s7SpecifiedPartResidenceLink,
     s7ResidenceEvidence,s7SharedResidenceRelation,s7ResidenceCourt]
 
 
@@ -344,7 +344,7 @@ example : DVASection7_1_GResidenceDefinitionLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7ResidenceComplainantEvidence,
     DVASection1ResidenceQualifies,DVASection1CourtQualifies,
-    ,s7PreventionResidenceLink,
+    s7PreventionResidenceLink,
     s7ResidenceEvidence,s7SharedResidenceRelation,s7ResidenceCourt]
 
 example : ¬ DVASection7_1_GResidenceDefinitionLinked
@@ -365,7 +365,7 @@ example : ¬ DVASection7_1_GResidenceDefinitionLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7ResidenceComplainantEvidence,
     DVASection1ResidenceQualifies,DVASection1CourtQualifies,
-    ,s7PreventionResidenceLink,
+    s7PreventionResidenceLink,
     s7ResidenceEvidence,s7SharedResidenceRelation,s7ResidenceCourt]
 
 
@@ -384,7 +384,7 @@ example : DVASection7_1_EResidenceDefinitionLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7ResidenceComplainantEvidence,
     DVASection1ResidenceQualifies,DVASection1CourtQualifies,
-    ,s7ComplainantResidenceLink,
+    s7ComplainantResidenceLink,
     s7ResidenceCourt]
 
 example : ¬ DVASection7_1_CResidenceDefinitionLinked
@@ -403,7 +403,7 @@ example : ¬ DVASection7_1_CResidenceDefinitionLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7ResidenceComplainantEvidence,
     DVASection1ResidenceQualifies,DVASection1CourtQualifies,
-    ,s7SharedResidenceLink,
+    s7SharedResidenceLink,
     s7ResidenceEvidence,s7SharedResidenceRelation,s7ResidenceCourt]
 
 example : ¬ DVASection7_1_CResidenceDefinitionLinked
@@ -422,7 +422,7 @@ example : ¬ DVASection7_1_CResidenceDefinitionLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7ResidenceComplainantEvidence,
     DVASection1ResidenceQualifies,DVASection1CourtQualifies,
-    ,s7SharedResidenceLink,
+    s7SharedResidenceLink,
     s7ResidenceEvidence,s7SharedResidenceRelation,s7ResidenceCourt]
 
 example : DVASection7_1_EResidenceDefinitionLinked
@@ -443,7 +443,7 @@ example : DVASection7_1_EResidenceDefinitionLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s7ResidenceComplainantEvidence,
     DVASection1ResidenceQualifies,DVASection1CourtQualifies,
-    ,s7ComplainantResidenceLink,
+    s7ComplainantResidenceLink,
     s7ResidenceCourt]
 
 end DomesticViolenceAct
