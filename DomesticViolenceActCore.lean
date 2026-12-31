@@ -1973,12 +1973,14 @@ theorem act_only_core_s7_1_e_requires_complainant_residence
     f.identifiedAsComplainantResidence :=
   (h hImposed).2
 
-theorem act_only_core_s7_1_f_requires_same_order_place_and_complainant_work_or_study_place
+theorem act_only_core_s7_1_f_requires_same_order_place_and_kind_specific_complainant_place
     (f : DVASection7_1FPlaceProhibitionFacts)
     (h : DVASection7_1FPlaceProhibitionPermitted f)
     (hImposed : f.prohibitionImposed) :
     f.placeIdentity = f.orderPlaceIdentity ∧
-      f.placeIsComplainantWorkplaceOrPlaceOfStudies :=
+      (match f.placeKind with
+       | .workplace => f.placeIsComplainantWorkplace
+       | .placeOfStudies => f.placeIsComplainantPlaceOfStudies) :=
   dva_s7_1_f_place_is_the_same_place_named_by_order f h hImposed
 
 theorem act_only_core_s7_1_g_requires_ordinary_shared_residence_and_prevention
