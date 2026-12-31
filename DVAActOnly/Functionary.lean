@@ -73,6 +73,7 @@ def DVASection1FunctionaryDetailedQualifies
         DVASection1CareGiverQualifies evidence
   | .additionalPersonDesignatedUnderSection2A1 =>
       ∃ designation, f.section2A1Designation = some designation ∧
+        designation.designatedPersonIdentity = f.personIdentity ∧
         DVASection2A1DesignationValid designation
 
 theorem dva_s1_functionary_health_care_personnel_requires_both_DVA_conditions
@@ -118,6 +119,7 @@ theorem dva_s1_functionary_designated_route_uses_DVA_s2A1
     (hRoute : f.route = .additionalPersonDesignatedUnderSection2A1)
     (h : DVASection1FunctionaryDetailedQualifies f) :
     ∃ designation, f.section2A1Designation = some designation ∧
+      designation.designatedPersonIdentity = f.personIdentity ∧
       DVASection2A1DesignationValid designation := by
   simpa [DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,hRoute] using h
 
@@ -189,8 +191,11 @@ example : DVASection1FunctionaryDetailedQualifies
       educatorEvidence := none
       careGiverEvidence := none
       section2A1Designation := some {
+        designatedPersonIdentity := 77
         ministerDesignatesPersonOrCategory := True
         designationRoute := .personBelongingToClassOrCategory
+        personBelongsToDesignatedClassOrCategory := True
+        personEmployedByEntityWithinDesignatedClassOrCategory := False
         designationPublishedByNoticeInGazette := True } } := by
   simp [DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,
     DVASection2A1DesignationValid]
