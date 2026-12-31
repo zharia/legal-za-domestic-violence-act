@@ -71,8 +71,6 @@ theorem dva_s12_complainant_connection_requires_matching_court_area
 
 private def s12LinkedCourt : DVASection1CourtFacts :=
   { courtIdentity := 12
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 private def s12LinkedRelationship (person respondent : Nat) :
@@ -143,7 +141,7 @@ private theorem s12LinkedComplainantConnectionQualifies
       dvaSection12JurisdictionBases]
   · rfl
   · simp [DVASection1CourtQualifies,
-      DVASection1CourtQualifiesForVersion,s12LinkedCourt]
+      ,s12LinkedCourt]
 
 example : DVASection12ComplainantConnectionQualifies
     (s12LinkedComplainantConnectionFor .permanentResidence) :=
@@ -179,7 +177,7 @@ example : ¬ DVASection12ComplainantConnectionQualifies
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s12LinkedRelationship,
     s12LinkedDomesticViolence,s12LinkedCourt,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : ¬ DVASection12ComplainantConnectionQualifies
     { s12LinkedComplainantConnectionFor .temporaryResidence with
@@ -199,15 +197,13 @@ example : ¬ DVASection12ComplainantConnectionQualifies
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s12LinkedRelationship,
     s12LinkedDomesticViolence,s12LinkedCourt,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 example : ¬ DVASection12ComplainantConnectionQualifies
     { s12LinkedComplainantConnectionFor .temporaryResidence with
       jurisdictionFacts := {
         courtFacts := {
           courtIdentity := 12
-          anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-          familyCourtEstablishedInTermsOfAnActOfParliament := True
           magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
         connectingBasisMatchesCourtArea := fun _ => True } } := by
   simp [DVASection12ComplainantConnectionQualifies,
@@ -223,6 +219,6 @@ example : ¬ DVASection12ComplainantConnectionQualifies
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s12LinkedRelationship,
     s12LinkedDomesticViolence,s12LinkedCourt,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion]
+    ]
 
 end DomesticViolenceAct
