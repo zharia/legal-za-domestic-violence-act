@@ -685,7 +685,7 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 **Implementation update (24 December 2026):** Section4ComplainantDefinitionLinkedCompliant now consumes DomesticRelationshipResidenceDefinitionLink, requires same complainant/respondent identities and exact route correspondence via RelationshipBasis.toStatutoryRoute, and requires DomesticRelationshipResidenceDefinitionLinked. This makes all six statutory relationship routes evidence-backed at the s 4(1) complainant consumer; route (f) retains court assessment, shared/formerly-shared residence, qualifying residence and same-party residence relation. The adjacent RespondentDefinitionRelationshipLink applies the same route/identity/evidence contract to the respondent definition. Regressions cover all six mappings, the close-route court and residence conditions, and respondent identity mismatch. Run [51650628753](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51650628753) compiled but exposed four unfinished simp goals because the reusable marriage fixture was not unfolded. The proof lists were corrected at code head `83f370734b3e3d0d7d2e1ed8812ed1bc47c79cf2`. Exact-head run [51650965786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51650965786) passed the full Lean build; executable inventory remains in progress. Keep U-085 open until the exact-head run succeeds.
 
-## U-086 — third-party actor outsider status lacks route-specific identity evidence
+## U-086 — third-party actor outsider status lacks route-specific identity evidence — RESOLVED
 
 **Severity:** Medium  
 **Category:** B2 semantic formalisation / definition dependency  
@@ -734,6 +734,9 @@ Disposition: resolved narrowly. Exact-head CI passed in [run 51386327020](https:
 
 **U-082 implementation acceptance — 24 December 2026:** exact-head full CI [51655691226](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51655691226) passed at code head `20c983461e9a83604d9fe38384dc367f8bdc2268`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The s 4 aggregate/document correspondence and s 4A/s 5/s 6 event-specific links are now in the model. U-082 remains open for complete inventory assurance and the external evidence/commencement boundary; do not infer that the integrated repository or directives are actually operational.
 
+
+
+**Current-Act closure — 31 December 2026.** The active DVA-only model now requires six separately typed, same-party relationship records and proves the absence of each statutory domestic-relationship route before an actor can qualify as a third-party actor. Six route-specific negative regressions, wrong-identity coverage and current consumer integration are accepted. The independent respondent-nexus and actor-conduct alternatives remain intact. Source: `source/dva-section1-third-party-actor-six-route-outsider-evidence-2026-12-31.md`. Exact-head full CI [52997096618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52997096618) passed at code head `417ad33e273aca4a220610984aa3198ea2624116`, including full Lean build and executable model inventory. U-086 is closed as a bounded current-Act semantic defect; AR-068 and independent legal review remain open.
 
 ## U-087 — Evidence provenance and assessment boundary for section 4 allegations / section 5 prima facie evidence — RESOLVED (DVA statutory lifecycle)
 
