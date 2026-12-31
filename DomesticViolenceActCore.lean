@@ -1855,6 +1855,7 @@ theorem act_only_core_s7_4a_c_requires_report_from_relevant_court_prosecutor
     (h : DVASection7_4AReportDutySatisfied f)
     (hOrder : f.appearanceOrderFacts.appearanceOrderIssued) :
     f.prosecutorAttachedToRelevantCourt ∧
+      f.reportObtainedByProsecutorIdentity = f.prosecutorIdentity ∧
       f.prosecutorCourtIdentity =
         f.appearanceOrderFacts.specifiedMagistratesCourtIdentity ∧
       f.reportObtained ∧
