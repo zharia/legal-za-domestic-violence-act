@@ -60,7 +60,7 @@ theorem dva_s5b_end_to_end_requires_prescribed_removal_order_form_and_manner
     DVASection1PrescribedQualifies
       f.removalOrderPrescribedFacts.removalOrderMannerEvidence.prescribedMatter :=
   ⟨dva_s5b6a_removal_order_requires_section1_prescribed_form
-      f.removalOrderPrescribedFacts h.2.2.2.2.2.2.1,
+      f.removalOrderPrescribedFacts h.2.2.2.2.2.1,
    dva_s5b6a_removal_order_requires_section1_prescribed_manner
       f.removalOrderPrescribedFacts h.2.2.2.2.2.2.1⟩
 
