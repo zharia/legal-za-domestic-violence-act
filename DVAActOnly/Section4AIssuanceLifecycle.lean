@@ -35,6 +35,17 @@ theorem dva_s4a_5_6_issuance_uses_same_considered_application_and_court
         f.considerationFacts.considerationCourtIdentity :=
   ⟨h.2.2.1,h.2.2.2⟩
 
+theorem dva_s4a_6_issued_notice_requires_both_reasonable_grounds_after_consideration
+    (f : DVASection4AIssuanceLifecycleFacts)
+    (h : DVASection4AIssuanceLifecycleLinked f)
+    (hIssued : f.noticeThresholdFacts.noticeIssued) :
+    DVASection1CourtQualifies f.noticeThresholdFacts.courtFacts ∧
+      f.noticeThresholdFacts.informationOnOathOrAffirmationInApplication ∧
+      f.noticeThresholdFacts.reasonableGroundsForBelievingJointResidence ∧
+      f.noticeThresholdFacts.reasonableGroundsToSuspectThreatToComplainantPersonalSafety :=
+  dva_s4a_6_notice_issuance_requires_both_reasonable_grounds
+    f.noticeThresholdFacts h.2.1 hIssued
+
 theorem dva_s4a_6_issuance_does_not_require_additional_evidence
     (f : DVASection4AIssuanceLifecycleFacts)
     (h : DVASection4AIssuanceLifecycleLinked f)
@@ -46,17 +57,6 @@ theorem dva_s4a_6_issuance_does_not_require_additional_evidence
       f.noticeThresholdFacts.reasonableGroundsToSuspectThreatToComplainantPersonalSafety :=
   dva_s4a_6_issued_notice_requires_both_reasonable_grounds_after_consideration
     f h hIssued
-
-theorem dva_s4a_6_issued_notice_requires_both_reasonable_grounds_after_consideration
-    (f : DVASection4AIssuanceLifecycleFacts)
-    (h : DVASection4AIssuanceLifecycleLinked f)
-    (hIssued : f.noticeThresholdFacts.noticeIssued) :
-    DVASection1CourtQualifies f.noticeThresholdFacts.courtFacts ∧
-      f.noticeThresholdFacts.informationOnOathOrAffirmationInApplication ∧
-      f.noticeThresholdFacts.reasonableGroundsForBelievingJointResidence ∧
-      f.noticeThresholdFacts.reasonableGroundsToSuspectThreatToComplainantPersonalSafety :=
-  dva_s4a_6_notice_issuance_requires_both_reasonable_grounds
-    f.noticeThresholdFacts h.2.1 hIssued
 
 /-- A threshold packet for a different residence/application cannot be
 substituted after the court has considered the original application. -/
