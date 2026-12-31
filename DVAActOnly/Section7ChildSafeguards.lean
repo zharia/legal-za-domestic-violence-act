@@ -508,4 +508,69 @@ example : ¬ DVASection7ChildContactPowerQualifies
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
 
+
+-- Current-text negative coverage: the s 7(6) discretion is available only
+-- where the DVA court is satisfied of the child's best interests, the
+-- decision concerns the same respondent, and the subject is a DVA child.
+example : ¬ DVASection7ChildContactPowerQualifies
+    { courtIdentity := 1
+      courtFacts := s7ChildCourtFacts
+      childIdentity := 22
+      childIdentityInBestInterestsFinding := 22
+      childAgeInYears := 12
+      respondentIdentity := 32
+      respondentIdentityInContactDecision := 32
+      courtSatisfiedBestInterestsOfChild := False
+      decision := .refuseRespondentContact
+      contactConditionsReference := none
+      contactConditionsSpecifiedByCourt := False } := by
+  simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+
+example : ¬ DVASection7ChildContactPowerQualifies
+    { courtIdentity := 1
+      courtFacts := { s7ChildCourtFacts with
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
+      childIdentity := 23
+      childIdentityInBestInterestsFinding := 23
+      childAgeInYears := 12
+      respondentIdentity := 33
+      respondentIdentityInContactDecision := 33
+      courtSatisfiedBestInterestsOfChild := True
+      decision := .refuseRespondentContact
+      contactConditionsReference := none
+      contactConditionsSpecifiedByCourt := False } := by
+  simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+
+example : ¬ DVASection7ChildContactPowerQualifies
+    { courtIdentity := 1
+      courtFacts := s7ChildCourtFacts
+      childIdentity := 24
+      childIdentityInBestInterestsFinding := 24
+      childAgeInYears := 12
+      respondentIdentity := 34
+      respondentIdentityInContactDecision := 35
+      courtSatisfiedBestInterestsOfChild := True
+      decision := .orderRespondentContact
+      contactConditionsReference := none
+      contactConditionsSpecifiedByCourt := False } := by
+  simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+
+example : ¬ DVASection7ChildContactPowerQualifies
+    { courtIdentity := 1
+      courtFacts := s7ChildCourtFacts
+      childIdentity := 25
+      childIdentityInBestInterestsFinding := 25
+      childAgeInYears := 18
+      respondentIdentity := 36
+      respondentIdentityInContactDecision := 36
+      courtSatisfiedBestInterestsOfChild := True
+      decision := .refuseRespondentContact
+      contactConditionsReference := none
+      contactConditionsSpecifiedByCourt := False } := by
+  simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+
 end DomesticViolenceAct
