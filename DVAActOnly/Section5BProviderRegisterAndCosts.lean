@@ -249,7 +249,7 @@ theorem dva_s5b10_a_complainant_is_liable_for_incurred_costs
     (f : DVASection5BCostLiabilityFacts)
     (h : DVASection5BCostLiabilityQualifies f) :
     f.complainantLiableForCosts := by
-  exact h.2.2.2.2.2.2.2.2.2.1
+  exact h.2.2.2.2.2.2.2.2.1
 
 theorem dva_s5b10_a_costs_bind_each_category_to_its_statutory_event
     (f : DVASection5BCostLiabilityFacts)
