@@ -91,7 +91,7 @@ theorem dva_s7_5_c_address_rule_protects_physical_home_and_work_addresses
     ¬ f.physicalAddressDisclosed ∧
     ¬ f.homeAddressDisclosed ∧
     ¬ f.workAddressDisclosed := by
-  rcases h.2.2.2.2 with hInquiry | hProtected
+  rcases h.2.2.2.2.2 with hInquiry | hProtected
   · exact False.elim (hNoInquiry hInquiry)
   · exact hProtected
 
@@ -204,7 +204,11 @@ example : DVASection7ChildAddressNonDisclosureCompliant
     DVASection1RelatedPersonEstablished]
 
 example : DVASection7ChildAddressNonDisclosureCompliant
-    { protectedPersonRole := .complainant
+    { protectionOrderIdentity := 10
+      disclosureProtectionOrderIdentity := 10
+      orderComplainantIdentity := 1
+      orderProtectedPersonIdentity := 1
+      protectedPersonRole := .complainant
       complainantIdentity := 1
       protectedPersonIdentity := 1
       relatedPersonEvidence := none
@@ -230,7 +234,11 @@ example : ¬ DVASection7ChildAddressNonDisclosureCompliant
     DVASection7ChildAddressProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection7ChildAddressNonDisclosureCompliant
-    { protectedPersonRole := .relatedPerson
+    { protectionOrderIdentity := 11
+      disclosureProtectionOrderIdentity := 11
+      orderComplainantIdentity := 1
+      orderProtectedPersonIdentity := 3
+      protectedPersonRole := .relatedPerson
       complainantIdentity := 1
       protectedPersonIdentity := 3
       relatedPersonEvidence := some section7RelatedPersonFixture
