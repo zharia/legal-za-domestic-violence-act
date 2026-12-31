@@ -190,18 +190,44 @@ private def noRelationshipEvidence (complainant actor : Nat) :
     DVASection1ThirdPartyActorRelationshipEvidence :=
   DVASection1ThirdPartyActorNoRelationshipEvidence complainant actor
 
-private def familyRelationshipEvidence (complainant respondent : Nat) :
-    DVASection1DomesticRelationshipEvidence :=
-  { complainantIdentity := complainant
-    respondentIdentity := respondent
-    route := .familyConsanguinityAffinityOrAdoption
-    marriedUnderLawCustomOrReligion := False
-    cohabitedInNatureOfMarriage := False
-    parentOrHadParentalResponsibility := False
-    familyRelatedByConsanguinityAffinityOrAdoption := True
-    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-    closeRelationshipAssessment := none
-    sharedOrFormerlySharedResidence := False }
+private def thirdPartyActorEvidenceWithRelationshipRoute
+    (complainant actor : Nat)
+    (route : DVASection1DomesticRelationshipRoute) :
+    DVASection1ThirdPartyActorRelationshipEvidence :=
+  let routeEvidence : DVASection1DomesticRelationshipEvidence :=
+    { complainantIdentity := complainant
+      respondentIdentity := actor
+      route := route
+      marriedUnderLawCustomOrReligion :=
+        route = .marriedUnderLawCustomOrReligion
+      cohabitedInNatureOfMarriage :=
+        route = .cohabitingInNatureOfMarriage
+      parentOrHadParentalResponsibility :=
+        route = .parentOrParentalResponsibility
+      familyRelatedByConsanguinityAffinityOrAdoption :=
+        route = .familyConsanguinityAffinityOrAdoption
+      engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship :=
+        route = .engagedDatingCustomaryOrActualOrPerceivedIntimate
+      closeRelationshipAssessment :=
+        if route = .closeRelationshipAndSharedResidence then
+          some {
+            complainantIdentity := complainant
+            respondentIdentity := actor
+            evidenceForCriterion := fun _ => True
+            criteriaConsidered := [.degreeOfTrust]
+            courtDeterminesCloseRelationship := True }
+        else none
+      sharedOrFormerlySharedResidence :=
+        route = .closeRelationshipAndSharedResidence }
+  let base := DVASection1ThirdPartyActorNoRelationshipEvidence complainant actor
+  match route with
+  | .marriedUnderLawCustomOrReligion => { base with married := routeEvidence }
+  | .cohabitingInNatureOfMarriage => { base with cohabiting := routeEvidence }
+  | .parentOrParentalResponsibility => { base with parental := routeEvidence }
+  | .familyConsanguinityAffinityOrAdoption => { base with family := routeEvidence }
+  | .engagedDatingCustomaryOrActualOrPerceivedIntimate =>
+      { base with intimate := routeEvidence }
+  | .closeRelationshipAndSharedResidence => { base with close := routeEvidence }
 
 example : DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
@@ -228,8 +254,10 @@ example : DVASection1ThirdPartyActorQualifies
       usedByRespondent := False
       committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := False
       aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := True } := by
-  simp [DVASection1ThirdPartyActorQualifies,noRelationshipEvidence,
-    DVASection1DomesticRelationshipEstablished]
+  simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,noRelationshipEvidence,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
 
 example : DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
@@ -254,8 +282,113 @@ example : ¬ DVASection1ThirdPartyActorQualifies
       usedByRespondent := False
       committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
       aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False } := by
-  simp [DVASection1ThirdPartyActorQualifies,familyRelationshipEvidence,
-    DVASection1DomesticRelationshipEstablished]
+  simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    thirdPartyActorEvidenceWithRelationshipRoute,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+
+example : ¬ DVASection1ThirdPartyActorQualifies
+    { actorIdentity := 30
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorDomesticRelationshipEvidence :=
+        thirdPartyActorEvidenceWithRelationshipRoute 20 30 .marriedUnderLawCustomOrReligion
+      conspiredWithRespondent := True
+      procuredByRespondent := False
+      usedByRespondent := False
+      committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+      aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False } := by
+  simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    thirdPartyActorEvidenceWithRelationshipRoute,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+
+example : ¬ DVASection1ThirdPartyActorQualifies
+    { actorIdentity := 30
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorDomesticRelationshipEvidence :=
+        thirdPartyActorEvidenceWithRelationshipRoute 20 30 .cohabitingInNatureOfMarriage
+      conspiredWithRespondent := True
+      procuredByRespondent := False
+      usedByRespondent := False
+      committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+      aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False } := by
+  simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    thirdPartyActorEvidenceWithRelationshipRoute,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+
+example : ¬ DVASection1ThirdPartyActorQualifies
+    { actorIdentity := 30
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorDomesticRelationshipEvidence :=
+        thirdPartyActorEvidenceWithRelationshipRoute 20 30 .parentOrParentalResponsibility
+      conspiredWithRespondent := True
+      procuredByRespondent := False
+      usedByRespondent := False
+      committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+      aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False } := by
+  simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    thirdPartyActorEvidenceWithRelationshipRoute,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+
+example : ¬ DVASection1ThirdPartyActorQualifies
+    { actorIdentity := 30
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorDomesticRelationshipEvidence :=
+        thirdPartyActorEvidenceWithRelationshipRoute 20 30 .familyConsanguinityAffinityOrAdoption
+      conspiredWithRespondent := True
+      procuredByRespondent := False
+      usedByRespondent := False
+      committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+      aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False } := by
+  simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    thirdPartyActorEvidenceWithRelationshipRoute,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+
+example : ¬ DVASection1ThirdPartyActorQualifies
+    { actorIdentity := 30
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorDomesticRelationshipEvidence :=
+        thirdPartyActorEvidenceWithRelationshipRoute 20 30 .engagedDatingCustomaryOrActualOrPerceivedIntimate
+      conspiredWithRespondent := True
+      procuredByRespondent := False
+      usedByRespondent := False
+      committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+      aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False } := by
+  simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    thirdPartyActorEvidenceWithRelationshipRoute,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
+
+example : ¬ DVASection1ThirdPartyActorQualifies
+    { actorIdentity := 30
+      respondentIdentity := 10
+      complainantIdentity := 20
+      actorDomesticRelationshipEvidence :=
+        thirdPartyActorEvidenceWithRelationshipRoute 20 30 .closeRelationshipAndSharedResidence
+      conspiredWithRespondent := True
+      procuredByRespondent := False
+      usedByRespondent := False
+      committedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+      aidedOrAllegedlyAidedRespondentInActOfDomesticViolenceAgainstComplainant := False } := by
+  simp [DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    thirdPartyActorEvidenceWithRelationshipRoute,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
     { actorIdentity := 30
