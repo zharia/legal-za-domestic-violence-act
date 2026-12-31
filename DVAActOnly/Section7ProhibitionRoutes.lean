@@ -116,6 +116,7 @@ structure DVASection7_1DSpecifiedPartProhibitionFacts where
   sharedResidenceIdentity : Nat
   sharedByComplainantAndRespondent : Prop
   specifiedPartIdentity : Nat
+  orderSpecifiedPartIdentity : Nat
   specifiedPartParentResidenceIdentity : Nat
   specifiedPartBelongsToSharedResidence : Prop
   prohibitionImposed : Prop
@@ -125,6 +126,7 @@ def DVASection7_1DSpecifiedPartProhibitionPermitted
   f.prohibitionImposed →
     (DVASection7_1ProhibitionContextQualifies f.context ∧
       f.sharedByComplainantAndRespondent ∧
+      f.specifiedPartIdentity = f.orderSpecifiedPartIdentity ∧
       f.specifiedPartParentResidenceIdentity = f.sharedResidenceIdentity ∧
       f.specifiedPartBelongsToSharedResidence)
 
@@ -181,6 +183,7 @@ structure DVASection7_1GPreventionProhibitionFacts where
   complainantOrdinarilyLivesOrLivedInSharedResidence : Prop
   locationKind : DVASection7_1GLocationKind
   specifiedPartIdentity : Option Nat
+  orderSpecifiedPartIdentity : Option Nat
   specifiedPartParentResidenceIdentity : Option Nat
   specifiedPartBelongsToSharedResidence : Prop
   respondentPreventionOfEntryOrRemainingSpecifiedAsProhibited : Prop
@@ -247,6 +250,25 @@ theorem dva_s7_1_h_other_act_is_the_same_act_named_by_order
     (hImposed : f.prohibitionImposed) :
     f.otherActIdentity = f.orderSpecifiedActIdentity :=
   (h hImposed).2.1
+
+
+theorem dva_s7_1_d_specified_part_matches_order_target
+    (f : DVASection7_1DSpecifiedPartProhibitionFacts)
+    (h : DVASection7_1DSpecifiedPartProhibitionPermitted f)
+    (hImposed : f.prohibitionImposed) :
+    f.specifiedPartIdentity = f.orderSpecifiedPartIdentity := by
+  rcases h hImposed with ⟨_,_,hSame,_,_⟩
+  exact hSame
+
+theorem dva_s7_1_g_specified_part_matches_order_target
+    (f : DVASection7_1GPreventionProhibitionFacts)
+    (h : DVASection7_1GPreventionProhibitionPermitted f)
+    (hImposed : f.prohibitionImposed)
+    (hSpecifiedPart : f.locationKind = .specifiedPart) :
+    f.orderSpecifiedPartIdentity = f.specifiedPartIdentity := by
+  rcases h hImposed with ⟨_,_,_,hLocation,_⟩
+  rw [hSpecifiedPart] at hLocation
+  exact hLocation.2.1.symm
 
 theorem dva_s7_1_a_prohibition_requires_qualifying_DVA_act
     (f : DVASection7_1AProhibitionFacts)
@@ -429,6 +451,7 @@ example : DVASection7_1DSpecifiedPartProhibitionPermitted
       sharedResidenceIdentity := 20
       sharedByComplainantAndRespondent := True
       specifiedPartIdentity := 21
+      orderSpecifiedPartIdentity := 21
       specifiedPartParentResidenceIdentity := 20
       specifiedPartBelongsToSharedResidence := True
       prohibitionImposed := True } := by
@@ -453,6 +476,7 @@ example : ¬ DVASection7_1DSpecifiedPartProhibitionPermitted
       sharedResidenceIdentity := 20
       sharedByComplainantAndRespondent := True
       specifiedPartIdentity := 21
+      orderSpecifiedPartIdentity := 21
       specifiedPartParentResidenceIdentity := 22
       specifiedPartBelongsToSharedResidence := True
       prohibitionImposed := True } := by
@@ -546,6 +570,7 @@ example : DVASection7_1GPreventionProhibitionPermitted
       complainantOrdinarilyLivesOrLivedInSharedResidence := True
       locationKind := .specifiedPart
       specifiedPartIdentity := some 21
+      orderSpecifiedPartIdentity := some 21
       specifiedPartParentResidenceIdentity := some 20
       specifiedPartBelongsToSharedResidence := True
       respondentPreventionOfEntryOrRemainingSpecifiedAsProhibited := True
@@ -664,6 +689,7 @@ example : ¬ DVASection7_1GPreventionProhibitionPermitted
       complainantOrdinarilyLivesOrLivedInSharedResidence := True
       locationKind := .specifiedPart
       specifiedPartIdentity := some 21
+      orderSpecifiedPartIdentity := some 21
       specifiedPartParentResidenceIdentity := some 22
       specifiedPartBelongsToSharedResidence := True
       respondentPreventionOfEntryOrRemainingSpecifiedAsProhibited := True
@@ -678,6 +704,7 @@ example : ¬ DVASection7_1GPreventionProhibitionPermitted
       complainantOrdinarilyLivesOrLivedInSharedResidence := False
       locationKind := .sharedResidence
       specifiedPartIdentity := none
+      orderSpecifiedPartIdentity := none
       specifiedPartParentResidenceIdentity := none
       specifiedPartBelongsToSharedResidence := False
       respondentPreventionOfEntryOrRemainingSpecifiedAsProhibited := True
@@ -946,6 +973,56 @@ example : ¬ DVASection7_1FPlaceProhibitionPermitted
       placeIsComplainantPlaceOfStudies := True
       prohibitionImposed := True } := by
   simp [DVASection7_1FPlaceProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7_1ComplainantEvidence,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
+
+
+example : ¬ DVASection7_1DSpecifiedPartProhibitionPermitted
+    { context := s7_1ProhibitionContext
+      sharedResidenceIdentity := 20
+      sharedByComplainantAndRespondent := True
+      specifiedPartIdentity := 21
+      orderSpecifiedPartIdentity := 22
+      specifiedPartParentResidenceIdentity := 20
+      specifiedPartBelongsToSharedResidence := True
+      prohibitionImposed := True } := by
+  simp [DVASection7_1DSpecifiedPartProhibitionPermitted,
+    DVASection7_1ProhibitionContextQualifies,
+    DVASection7_1ComplainantRespondentIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s7_1ComplainantEvidence,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_1ProhibitionContext,s7_1ProhibitionCourtFacts]
+
+example : ¬ DVASection7_1GPreventionProhibitionPermitted
+    { context := s7_1ProhibitionContext
+      sharedResidenceIdentity := 20
+      sharedByComplainantAndRespondent := True
+      complainantOrdinarilyLivesOrLivedInSharedResidence := True
+      locationKind := .specifiedPart
+      specifiedPartIdentity := some 21
+      orderSpecifiedPartIdentity := some 22
+      specifiedPartParentResidenceIdentity := some 20
+      specifiedPartBelongsToSharedResidence := True
+      respondentPreventionOfEntryOrRemainingSpecifiedAsProhibited := True
+      prohibitionImposed := True } := by
+  simp [DVASection7_1GPreventionProhibitionPermitted,
     DVASection7_1ProhibitionContextQualifies,
     DVASection7_1ComplainantRespondentIdentityLinked,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
