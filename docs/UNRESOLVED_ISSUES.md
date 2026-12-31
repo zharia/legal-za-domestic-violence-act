@@ -155,6 +155,9 @@ Source audit: `source/section-6a-commencement-status-update-2026-12-20.md`; also
 
 The Lean commencement evidence gate was also hardened: all five evidence locators must be non-empty before the evidence-derived status can become `commenced`; regressions reject missing Gazette-source and express commencement-date values. This is structural validation only, not authentication. Exact-head full CI [51612370815](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51612370815) passed. Formalisation record: `source/section-6a-proclamation-evidence-completeness-formalisation-2026-12-24.md`. U-055 remains open until a valid commencement proclamation is located and inspected.
 
+
+**Current-status re-check — 31 December 2026:** the official Justice consolidated Act PDF continues to mark s 6A as pending insertion/commencement with the date not determined; Proclamation R.117/2023 expressly excepts s 6A; and the Minister's 3 December 2025 National Assembly reply still describes s 6A as outstanding and identifies proclamation as a remaining step. A targeted official-domain search on 31 December 2026 found no later commencement proclamation. This is bounded negative-search evidence, not proof that no later Gazette instrument exists. Source record: `source/current-act-currency-check-2026-12-31.md`. U-055 remains open; do not assign an effective date absent the primary Gazette instrument.
+
 ## U-056 — Transitional application to pending DVA proceedings requires legal qualification (20 December 2026)
 
 **Severity:** High  
