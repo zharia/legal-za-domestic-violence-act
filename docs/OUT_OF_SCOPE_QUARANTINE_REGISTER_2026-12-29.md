@@ -114,3 +114,8 @@ The prior quarantine status said the historical source notes had been given scop
 ## 12. Current-only checklist supersession — 31 December 2026
 
 The former `docs/OUTSTANDING_WORK_CHECKLIST.md` mixed current DVA statutory work with excluded regulations, forms, National Instructions, directives, external statutes, Legal Aid procedures and historical-version tasks. It has been replaced by a supersession notice. The controlling task register is now `docs/CURRENT_ACT_COMPLETION_CHECKLIST.md`, limited to current Act 116 operative units and the cross-cutting proof/source/traceability/verification controls required to formalise them. The former checklist contents remain in Git history and are not a completion denominator.
+
+
+## 13. Section 17(1)(d) legacy declaration identity and occurrence models — 31 December 2026
+
+`source/section-17-1-d-declaration-application-identity-link-2026-12-25.md` and `source/section-17-1-d-declaration-occurrence-evidence-2026-12-25.md` document the superseded `DomesticViolence/Offences.lean` versioned implementation. They previously claimed a proclamation-based date gate and a matching declaration/application/declarant identity interface. Those claims are not part of the active current-Act model. The active `DVAActOnly/Offences.lean` predicate `DVASection17ParagraphDCurrentTextSatisfied` represents the current text's two alternative document routes (s 8(4)(a) affidavit OR declaration relating to an application contemplated in the Act), with material falsity AND wilfulness. It adds no unsupported identity-continuity requirement and imports no proclamation-derived commencement date. Both legacy notes now carry an explicit out-of-scope banner. Current model source: `source/section-17-act-only-text-model-2026-12-27.md`.
