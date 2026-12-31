@@ -686,3 +686,8 @@ No whole-Act completion or legal-opinion claim is made by these bounded changes.
 These corrections are tracked as U-125 and U-126; U-124 is reserved for the separate s 3(3)(b) recipient-identity gap. AR-011–020 is not yet accepted as a complete semantic batch. Continue review of the remaining s 4, s 4A and s 5 nested elements, especially conditionality, clerk submission/capture, service, return-date and order-effect lifecycle links.
 
 The global closure gates remain: section 1 definition-consumer closure beyond the 72 prescribed-use sites; semantic acceptance of all 93 ActRule rows; per-unit semantic/proof/test and reverse-traceability acceptance for all 720 source units; cross-section semantic-vacuity/integrity review; bounded interpretation and commencement dispositions; source/version reconciliation; and independent South African legal review.
+
+
+## 31 December 2026 — AR-020 additional s 4A(8) confidentiality correction
+
+A further vacuity review found that Annexure non-disclosure was conditional on an Annexure identity being present. This allowed a record with no Annexure identity to claim disclosure to the respondent without failing compliance. U-127 is implemented: an identified Annexure must be attached, and non-disclosure is now unconditional. A negative theorem rejects disclosure even when the identity is absent. Exact-head CI remains pending. AR-011–020 is still in progress; do not accept the batch until all s 4A and s 5 nested conditions, service/capture links and negative/boundary regressions are source-reviewed and the complete CI gate passes.
