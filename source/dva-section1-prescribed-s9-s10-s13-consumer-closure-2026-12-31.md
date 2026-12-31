@@ -1,8 +1,20 @@
+## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
+
+**Latest accepted code head:** f16444dfcf8a8bac001ea86560e98d95026770ac on main. Exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564) passed: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The later documentation/crosswalk updates also passed exact-head full CI [53034081534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034081534).
+
+**Prescribed-use status:** 72/72 distinct operative use-sites are joined across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10 and 13. The s 19(1)(a)/(d) references are regulation-authority scope descriptions, not additional consumer sites; s 19(1)(e) uses the verb “prescribe”. U-107's prescribed-use audit is closed. Fifteen negative Lean theorems protect the five latest s 9/10/13 joins.
+
+**Semantic batch 1:** AR-001–AR-010 is accepted at the exact-head CI above. The batch corrected s 2A discretionary further-service semantics, designation identity/route evidence, s 2A/s 2B report and recipient identity links, s 2A(3) report-linked immunity, s 3 arrest/assistance separation, and s 3A suspicion identity continuity. The s 13 shared-residence end-to-end model now binds immediate service and personal hand-service to one service-event identity. The full review is recorded in source/b2-ar001-ar010-semantic-review-2026-12-31.md.
+
+**Open issue U-124:** the s 3(3)(b) prescribed list, notice and explanation facts are not yet explicitly recipient-bound to the same DVA-defined complainant; the explanation is not explicitly bound to the same notice. The current actor/assistance interpretation is documented in the AR-010 review. U-124 requires identity-bound recipient and same-notice regressions before AR-010 can be treated as fully closed at the consumer-identity level.
+
+**Remaining work:** continue AR-011–AR-020 (s 3A, s 4 and s 4A), then ten-rule batches through AR-093; complete the remaining section 1 definition-consumer audit beyond “prescribed”; reconcile all 693 nested units to predicates/proofs/tests and the 720-row reverse traceability register; finish semantic-vacuity and cross-section identity review; resolve bounded commencement/interpretation holds; obtain independent South African legal review. A successful Lean build is not legal completeness.
+
 # Section 1 “prescribed” — sections 9, 10 and 13 consumer closure
 
 **Date:** 31 December 2026  
 **Status:** ACCEPTED — all five s 9/10/13 use-sites are operationally joined.  
-**Accepted code head:** `6481d69111daa08489f6c879740169e65b72f68b`.  
+**Accepted code head:** `f16444dfcf8a8bac001ea86560e98d95026770ac`.  
 **Scope:** the current DVA text only. Prescribed procedures and instruments remain opaque; no regulations, forms, National Instructions or external enactments are imported.
 
 ## Source-derived use-sites and active joins
@@ -35,6 +47,6 @@ The five constructors extend the master `DVASection1PrescribedConsumerUse` inven
 
 ## Acceptance boundary
 
-**Exact-head full CI:** [53029936199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53029936199) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory, including the 15 identity-boundary regression theorems.
+**Exact-head full CI:** [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory, including the 15 identity-boundary regression theorems.
 
 This increment closes the five s 9, s 10 and s 13 consumer sites. Fifteen negative theorems now reject wrong use-site, event and matter/document identities across the five joins. This closes U-107's prescribed-use inventory. It does not close the 93-rule semantic review, 693 nested-unit semantic/proof/test acceptance, 720-row reverse traceability, unresolved commencement intervals or independent legal review.
