@@ -125,6 +125,7 @@ def DVASection7_4AWarrantCompliant
       f.magistrateCourtFacts.magistratesCourtForDistrictContemplatedUnderReferencedAct ∧
       f.magistrateBelongsToRelevantCourt ∧
       f.prosecutorAttachedToRelevantCourt ∧
+      f.reportObtainedByProsecutorIdentity = f.prosecutorIdentity ∧
       f.prosecutorCourtIdentity =
         f.appearanceOrderFacts.specifiedMagistratesCourtIdentity ∧
       f.warrantRequestedByProsecutor ∧
@@ -156,6 +157,7 @@ structure DVASection7_4AReportFacts where
   prosecutorAttachedToRelevantCourt : Prop
   prosecutorCourtIdentity : Nat
   reportIdentity : Nat
+  reportObtainedByProsecutorIdentity : Nat
   reportObtained : Prop
   reportReferenceUnderExternalSection33_4Satisfied : Prop
 
@@ -163,6 +165,7 @@ def DVASection7_4AReportDutySatisfied
     (f : DVASection7_4AReportFacts) : Prop :=
   f.appearanceOrderFacts.appearanceOrderIssued →
     (f.prosecutorAttachedToRelevantCourt ∧
+      f.reportObtainedByProsecutorIdentity = f.prosecutorIdentity ∧
       f.prosecutorCourtIdentity =
         f.appearanceOrderFacts.specifiedMagistratesCourtIdentity ∧
       f.reportObtained ∧
@@ -280,6 +283,7 @@ private def s7_4aReport : DVASection7_4AReportFacts :=
     prosecutorAttachedToRelevantCourt := True
     prosecutorCourtIdentity := 2
     reportIdentity := 40
+    reportObtainedByProsecutorIdentity := 5
     reportObtained := True
     reportReferenceUnderExternalSection33_4Satisfied := True }
 
@@ -324,6 +328,12 @@ example : DVASection7_4AReportDutySatisfied s7_4aReport := by
 
 example : ¬ DVASection7_4AReportDutySatisfied
     { s7_4aReport with reportObtained := False } := by
+  simp [DVASection7_4AReportDutySatisfied,
+    s7_4aReport,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+
+example : ¬ DVASection7_4AReportDutySatisfied
+    { s7_4aReport with reportObtainedByProsecutorIdentity := 6 } := by
   simp [DVASection7_4AReportDutySatisfied,
     s7_4aReport,s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
 
