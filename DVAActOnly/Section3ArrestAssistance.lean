@@ -458,7 +458,7 @@ theorem dva_s3_3_rejects_explanation_for_different_complainant
       f.arrestFacts.complainantIdentity) : False := by
   have hObligations :=
     dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice f h hGateway
-  exact hWrong (hObligations.2.2.2.2.2 hPossible).2.2.2.1
+  exact hWrong (hObligations.2.2.2.2.2 hPossible).2.2.2
 
 example (complainant : DVASection1ComplainantEvidence) :
     ¬ DVASection3AssistanceCompliant
@@ -470,7 +470,7 @@ example (complainant : DVASection1ComplainantEvidence) :
         prescribedListRecipientIdentity := 99 } := by
     simp [DVASection3NoOrderOrNoPendingApplication,
       s3AssistanceWithoutArrestThresholdFacts]
-  exact dva_s3_3_rejects_list_for_different_complainant _ h hGateway (by decide)
+  exact dva_s3_3_rejects_list_for_different_complainant _ h hGateway (by simp [s3AssistanceWithoutArrestThresholdFacts])
 
 example (complainant : DVASection1ComplainantEvidence) :
     ¬ DVASection3AssistanceCompliant
