@@ -215,7 +215,7 @@ theorem dva_s7_1_g_specified_part_binds_same_shared_residence
       some f.sharedResidenceIdentity := by
   rcases h hImposed with ⟨_, _, _, hLocation, _⟩
   rw [hSpecifiedPart] at hLocation
-  exact hLocation.2.1
+  exact hLocation.2.2.1
 
 /-- Section 7(1)(h): the open residual prohibition is tied to an act
 actually specified in the protection order. -/
@@ -294,7 +294,7 @@ theorem dva_s7_1_d_specified_part_requires_shared_residence_but_not_c_proviso
     f.sharedByComplainantAndRespondent ∧
       f.specifiedPartParentResidenceIdentity = f.sharedResidenceIdentity ∧
       f.specifiedPartBelongsToSharedResidence := by
-  rcases h hImposed with ⟨_, hShared, hSameResidence, hBelongs⟩
+  rcases h hImposed with ⟨_, hShared, _, hSameResidence, hBelongs⟩
   exact ⟨hShared, hSameResidence, hBelongs⟩
 
 private def s7_1ProhibitionCourtFacts : DVASection1CourtFacts :=
