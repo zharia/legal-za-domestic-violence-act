@@ -696,3 +696,8 @@ A further vacuity review found that Annexure non-disclosure was conditional on a
 ## 31 December 2026 — AR-020 s 4A(7) command-identity binding
 
 U-128: the s 4A(7) direction previously represented the command relationship as an unindexed Boolean. The model now records the commanding officer identity and requires it to equal the station commander identified in the direction. A negative theorem rejects substitution of another commander. Exact-head CI remains pending.
+
+
+## 31 December 2026 — AR-020 s 4A(5)–(6) optional-evidence correction
+
+U-129: the s 4A(6) issuance predicate previously required additional evidence to have been considered, although s 4A(5) makes the taking of such evidence discretionary. The s 4A(6) threshold now rests on the sworn application and both statutory reasonable-grounds findings; the s 4A(5) model still requires any additional evidence actually considered to be included in the record. A no-additional-evidence issuance theorem records the boundary. Exact-head CI remains pending.
