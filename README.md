@@ -16,7 +16,7 @@ This repository formalises the **current operative text** of South Africa's Dome
 
 The active DVA-only Lean formalisation has substantial coverage across the Preamble, section 1 definitions, sections 2–22 and the Schedule. The model includes typed statutory facts, operative predicates, cross-section identity links, positive and negative regressions, and an executable model inventory.
 
-Latest code commit: `cfa7d75ece5c60392197ee381a9a1831d0e14e14` (identity-regression hardening; exact-head CI pending).
+**Latest accepted code head:** `9f79119854` on main. The 72-constructor inventory and five section 9/10/13 joins are present; evidence now binds directly to operational notification, notice and service event identities. Exact-head full CI [53029726861](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53029726861) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 Exact-head full CI [53028706335](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028706335) passed at code head `84638419042d7693bd114178b37f8e67da83cde6`, including the full Lean build and executable model inventory.
 
