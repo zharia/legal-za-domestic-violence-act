@@ -12,25 +12,27 @@ The DVA definition makes a matter “prescribed” only where it is provided for
 
 The active finite type `DVASection5BPrescribedUse` enumerates 19 use-sites:
 
-1. direction form;
-2. information-furnishing manner;
-3. information affidavit form;
-4. direction-service manner;
-5. provider-application manner;
-6. provider-application affidavit form;
-7. provider-application additional-evidence manner;
-8. provider-application outcome-notice form;
-9. provider-application outcome-notice manner;
-10. removal-order form;
-11. removal-order manner;
-12. provider-challenge manner;
-13. provider-challenge affidavit form;
-14. challenge additional-evidence manner;
-15. challenge additional-evidence affidavit form;
-16. challenge outcome-notice form;
-17. challenge outcome-notice manner;
-18. provider-list compilation manner; and
-19. provider-list provision manner.
+| Use-site | Current DVA provision |
+|---|---|
+| direction form | s 5B(1)(b) |
+| information-furnishing manner | s 5B(1)(b) |
+| information affidavit form | s 5B(1)(b) |
+| direction-service manner | s 5B(2) |
+| provider-application manner | s 5B(3)(b) |
+| provider-application affidavit form | s 5B(3)(b) |
+| provider-application additional-evidence manner | s 5B(4)(b) |
+| provider-application outcome-notice form | s 5B(4)(d) |
+| provider-application outcome-notice manner | s 5B(4)(d) |
+| removal-order form | s 5B(6)(a) |
+| removal-order manner | s 5B(6)(a) |
+| provider-challenge manner | s 5B(6)(b) |
+| provider-challenge affidavit form | s 5B(6)(b) |
+| challenge additional-evidence manner | s 5B(6)(c) |
+| challenge additional-evidence affidavit form | s 5B(6)(c) |
+| challenge outcome-notice form | s 5B(6)(d) |
+| challenge outcome-notice manner | s 5B(6)(d) |
+| provider-list compilation/change-notification manner | s 5B(8)(c) |
+| provider-list provision manner | s 5B(8)(d) |
 
 The executable inventory is guarded by three proofs: exact list length (19), duplicate-freedom, and completeness for every constructor of the finite use-site type. These checks prevent a length-only test from concealing an omitted or duplicated constructor.
 
