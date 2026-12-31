@@ -12252,3 +12252,8 @@ Resolved U-108 from the current enacted wording. Paragraph (a) specifies one ord
 ## Section 7(3) housing-payment identity regression — accepted 31 December 2026
 
 The existing s 7(3) predicate bound the payment obligation to the s 7(1)(c) shared-residence prohibition, same protection order and parties, respondent as payer, and both parties' financial needs/resources. Added explicit negative regressions for a non-respondent payer and a different payment residence. Existing rent-only, mortgage-only and combined positive cases remain. Source: `source/dva-section7-3-housing-payment-identity-2026-12-31.md`. Exact-head full CI [52953675251](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52953675251) passed at `8b70a7a1186cc1c02fe31666d6c6c940d753c551`, including full Lean build and executable model inventory.
+
+
+## Section 7(4A)(c) report-acquiring prosecutor identity — 31 December 2026
+
+Found and corrected an unused actor identity in the s 7(4A)(c) report-duty facts. The duty now binds the identity of the prosecutor who obtains the report to the same prosecutor whose attachment to the relevant court is established. A negative regression rejects a different report-acquiring prosecutor, and the core theorem exposes the equality. The unused paragraph (b) magistrate identity token was removed; the court-membership qualification remains. Source: `source/dva-section7-4a-c-prosecutor-report-identity-2026-12-31.md`. U-116 is in verification; latest exact-head CI [52954459500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954459500) is pending.
