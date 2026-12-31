@@ -222,3 +222,8 @@ The s 5(2) compliance predicate now requires an issued interim order to use the 
 Added the dedicated AR-021–030 semantic review and reconciled the crosswalk. Active s 5A subpoena/warning process identity (U-130), s 4A(9) common notification event (U-131), s 4A(11) delegate identity (U-132), s 4A(10) execution identity (U-133), current DVA court qualification for s 5(1)/(1A)/(2) (U-134), and s 5(2) prescribed form/order identity (U-135) are implemented or in final integration.
 
 The s 5(2) court and prescribed-form changes affect dependent capture/effect consumers. CI runs identified proof and fixture issues, which were repaired. Exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed all stages including executable model inventory. Batch 3 remains open only for complete nested-unit source/semantic and reverse-traceability review.
+
+
+## 31 December 2026 — Batch 4 AR-031–040 commenced; U-136–U-138
+
+Added `source/b2-ar031-ar040-semantic-review-2026-12-31.md` and updated the crosswalk. U-136 corrects s 5B(1)(b)(iv)–(v) availability/data consistency and passed exact-head full CI [53040324169](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53040324169). U-137 strengthens s 5B(6)(a) by binding the removal order to the same protection order, requiring immediate removal/disablement and composing prescribed form/manner into the end-to-end path. U-138 binds s 5B(10) cost inquiries and State-refund decisions to a qualifying DVA court and the same payment-order identity. The U-137/U-138 full Lean build passes; executable model inventory and exact-head CI remain pending.
