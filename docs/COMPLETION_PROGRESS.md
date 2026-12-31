@@ -210,3 +210,8 @@ Removed the unsupported requirement that the three clerk duties (outcome notific
 ## 31 December 2026 — U-131/U-132 Section 4A execution and expiry-report identity
 
 U-131 replaces the s 4A(11) delegate Boolean with identity-bound delegation to the station commander named in the s 4A(7) direction; it also requires a positive report identity. U-132 requires a positive execution-event identity only when s 4A(10) execution actually occurs, retaining prescribed manner as a conditional requirement. Both corrections are implemented; exact-head full CI is pending.
+
+
+## 31 December 2026 — U-134 s 5(2) prescribed-form consequence
+
+The s 5(2) compliance predicate now requires an issued interim order to use the prescribed form and have a positive order identity. The form field defaults to false rather than silently asserting compliance when omitted. Positive and negative compliance regressions have been added, and the s 5 court wrapper projects the strengthened order result. Exact-head full CI remains pending.
