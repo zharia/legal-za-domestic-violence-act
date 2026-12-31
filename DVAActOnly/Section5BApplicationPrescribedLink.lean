@@ -88,7 +88,7 @@ def DVASection5BProviderApplicationDecisionPrescribedLinked
       f.decisionFacts.applicationFacts.applicationIdentity
       f.decisionFacts.applicationFacts.applicationIdentity ∧
     DVASection5BPrescribedUseEvidenceQualifies
-      f.additionalEvidenceAffidavitForm .providerApplicationAffidavitForm
+      f.additionalEvidenceAffidavitForm .providerApplicationAdditionalEvidenceAffidavitForm
       f.decisionFacts.applicationFacts.applicationIdentity
       f.decisionFacts.applicationFacts.applicationIdentity) ∧
   DVASection5BPrescribedUseEvidenceQualifies
