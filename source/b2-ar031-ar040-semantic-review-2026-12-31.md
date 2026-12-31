@@ -30,6 +30,7 @@ Review each current-Act rule for actors, triggers, mandatory/discretionary wordi
 - **U-136 — s 5B(1)(b)(iv)–(v):** availability flags now agree with the actual non-empty identifying information; blank-only host clues no longer satisfy the information requirement. Exact-head CI [53040324169](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53040324169) passed.
 - **U-137 — s 5B(6)(a):** removal order now binds to the same protection order, requires positive order identities and explicitly directs immediate removal/disablement. End-to-end flow consumes prescribed form and manner, not merely a target predicate.
 - **U-138 — s 5B(10)(b)–(d):** held cost inquiries require the current DVA court and same-court identity; State refund is bound to the same qualifying payment-order identity and inquiry court.
+- **U-139 — s 5B(10)(a):** remains open for typed cost/provider/direction/communication continuity. Corrected the issue register's earlier unsupported claim that paragraph (a) contains a court-otherwise exception; paragraph (c)'s discretionary payment order is a separate mechanism.
 
 ## Verification and acceptance
 
@@ -40,6 +41,7 @@ Batch 4 acceptance requires one exact-head workflow run with all gates successfu
 ## Remaining work after this batch
 
 - Complete exact-head CI for U-137/U-138 and resolve every failure.
+- Resolve U-139 by modelling incurred costs against the same complainant, direction, provider and communication lifecycle, without inventing a paragraph (a) exception.
 - Verify s 5B(6)(a) prescribed form/manner, immediate action, same protection order, same communication/provider and all challenge/variation consumers.
 - Verify s 5B(10) complainant liability, tariff cost enumeration, ability inquiry, State payment order, section 15/resource conditions and same-order refund route.
 - Complete the source/version and nested-unit audit for all of s 5B(1)–(11) and s 5C(1)–(2).
