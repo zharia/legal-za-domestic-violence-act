@@ -170,6 +170,8 @@ structure DVASection5ClerkPostRespondentServiceFacts where
   complainantNotifiedOfRespondentService : Prop
   certifiedInterimOrderAndOriginalWarrantServedOnComplainant : Prop
   serviceEffectedInPrescribedManner : Prop
+  /-- Whether the s 5(7)(b) complainant notification uses prescribed form/manner. -/
+  notificationInPrescribedFormAndManner : Prop := True
   /-- Identity of the s 5(7)(b) notification event. -/
   notificationEventIdentity : Nat := 0
   /-- Identity of the s 5(7)(c) complainant service event. -/
