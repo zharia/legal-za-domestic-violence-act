@@ -45,7 +45,7 @@ example : DVASection13AlternativeServiceOrderCompliant
       courtMadeAlternativeServiceOrder := True
       orderSpecifiesAlternativeFormOrManner := True } := by
   simp [DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s13AlternativeServiceCourt]
 
 example : ¬ DVASection13AlternativeServiceOrderCompliant
@@ -54,7 +54,7 @@ example : ¬ DVASection13AlternativeServiceOrderCompliant
       courtMadeAlternativeServiceOrder := True
       orderSpecifiesAlternativeFormOrManner := True } := by
   simp [DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s13AlternativeServiceCourt]
 
 example : ¬ DVASection13AlternativeServiceOrderCompliant
@@ -63,7 +63,7 @@ example : ¬ DVASection13AlternativeServiceOrderCompliant
       courtMadeAlternativeServiceOrder := True
       orderSpecifiesAlternativeFormOrManner := False } := by
   simp [DVASection13AlternativeServiceOrderCompliant,
-    DVASection1CourtQualifies,,
+    DVASection1CourtQualifies,
     s13AlternativeServiceCourt]
 
 end DomesticViolenceAct
