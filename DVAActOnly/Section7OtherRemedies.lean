@@ -187,13 +187,13 @@ example : ¬ DVASection7_7LimitedPeriodDutySatisfied
       limitedPeriodDeterminedByCourt := False } := by
   simp [DVASection7_7LimitedPeriodDutySatisfied,
     s7_7LimitedPeriod,DVASection1CourtQualifies,
-    ,s7_7CourtFacts]
+    s7_7CourtFacts]
 
 example : ¬ DVASection7_7LimitedPeriodDutySatisfied
     { s7_7LimitedPeriod with opportunityPartyIdentity := 99 } := by
   simp [DVASection7_7LimitedPeriodDutySatisfied,
     s7_7LimitedPeriod,DVASection1CourtQualifies,
-    ,s7_7CourtFacts]
+    s7_7CourtFacts]
 
 
 example : ¬ DVASection7_7RefusalCompliant
@@ -214,7 +214,7 @@ example : ¬ DVASection7_7LimitedPeriodDutySatisfied
     { s7_7LimitedPeriod with opportunityOtherRelevantLaw := .other 99 } := by
   simp [DVASection7_7LimitedPeriodDutySatisfied,
     s7_7LimitedPeriod,DVASection1CourtQualifies,
-    ,s7_7CourtFacts]
+    s7_7CourtFacts]
 
 
 example : DVASection7_7LimitedPeriodDutySatisfied
@@ -223,7 +223,7 @@ example : DVASection7_7LimitedPeriodDutySatisfied
       opportunityOtherRelevantLaw := .maintenanceAct1998 } := by
   simp [DVASection7_7LimitedPeriodDutySatisfied,
     s7_7LimitedPeriod,DVASection1CourtQualifies,
-    ,s7_7CourtFacts]
+    s7_7CourtFacts]
 
 example : ¬ DVASection7_7LimitedPeriodDutySatisfied
     { s7_7LimitedPeriod with
@@ -231,6 +231,6 @@ example : ¬ DVASection7_7LimitedPeriodDutySatisfied
       opportunityOtherRelevantLaw := .other 30 } := by
   simp [DVASection7_7LimitedPeriodDutySatisfied,
     s7_7LimitedPeriod,DVASection1CourtQualifies,
-    ,s7_7CourtFacts]
+    s7_7CourtFacts]
 
 end DomesticViolenceAct
