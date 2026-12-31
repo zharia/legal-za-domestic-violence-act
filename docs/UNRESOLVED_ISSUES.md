@@ -2237,7 +2237,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Updated prescribed-use position:** all 72/72 currently inventoried use-sites across ss 2–13 are operationally joined; s 19(1)(a)/(d) are explicitly dispositioned as regulation-authority scope references. U-107's “prescribed” slice is closed. The wider 52-term section 1 definition-consumer audit, 93-rule semantic review, 693 nested-unit proof/test acceptance, 720-row reverse traceability, bounded commencement/interpretation work and independent South African legal review remain open.
 
 
-## U-124 — Section 4A(7) allowed an empty monitoring-action selection — IMPLEMENTED, VERIFICATION PENDING
+## U-125 — Section 4A(7) allowed an empty monitoring-action selection — IMPLEMENTED, VERIFICATION PENDING
 
 **Current-Act scope:** Act 116 of 1998, s 4A(7).
 
@@ -2249,7 +2249,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Disposition:** implementation complete; CI and full AR-011–020 source/semantic acceptance remain open.
 
-## U-125 — Section 4A(8) imposed distinct service-event identities without statutory basis — IMPLEMENTED, VERIFICATION PENDING
+## U-126 — Section 4A(8) imposed distinct service-event identities without statutory basis — IMPLEMENTED, VERIFICATION PENDING
 
 **Current-Act scope:** Act 116 of 1998, s 4A(8).
 
