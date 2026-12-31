@@ -1388,9 +1388,16 @@ theorem act_only_core_s5_1a_b_designated_social_worker_requires_same_DVA_child_a
 theorem act_only_core_s7_5_c_child_address_rule_requires_DVA_child_and_protected_person
     (f : DVASection7ChildAddressNonDisclosureFacts)
     (h : DVASection7ChildAddressNonDisclosureCompliant f) :
+    f.disclosureProtectionOrderIdentity = f.protectionOrderIdentity ∧
+    f.orderComplainantIdentity = f.complainantIdentity ∧
+    f.orderProtectedPersonIdentity = f.protectedPersonIdentity ∧
     DVASection1Child f.childAgeInYears ∧
     DVASection7ChildAddressProtectedPersonQualifies f :=
-  ⟨dva_s7_5_c_address_rule_requires_DVA_child f h,h.2.1⟩
+  ⟨(dva_s7_5_c_address_rule_binds_same_order_and_protected_person f h).1,
+   (dva_s7_5_c_address_rule_binds_same_order_and_protected_person f h).2.1,
+   (dva_s7_5_c_address_rule_binds_same_order_and_protected_person f h).2.2,
+   dva_s7_5_c_address_rule_requires_DVA_child f h,
+   dva_s7_5_c_address_rule_requires_protected_person f h⟩
 
 theorem act_only_core_s7_6_child_contact_power_requires_same_child_and_best_interests
     (f : DVASection7ChildContactPowerFacts)
