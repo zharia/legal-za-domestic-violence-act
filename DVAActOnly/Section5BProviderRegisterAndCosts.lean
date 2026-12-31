@@ -312,6 +312,7 @@ example : DVASection5BProviderRegisterChangeDutySatisfied
     { directorGeneralOffice := .communicationsAndDigitalTechnologies
       providerFacts := s5bRegisterProviderFixture
       changedParticular := .electronicMailAddress
+      changeNotificationIdentity := 100
       broughtToDirectorGeneralAttention := True
       inPrescribedManner := True
       withoutUndueDelay := True } := by
@@ -324,6 +325,7 @@ example : ¬ DVASection5BProviderRegisterChangeDutySatisfied
     { directorGeneralOffice := .communicationsAndDigitalTechnologies
       providerFacts := s5bRegisterProviderFixture
       changedParticular := .electronicMailAddress
+      changeNotificationIdentity := 100
       broughtToDirectorGeneralAttention := True
       inPrescribedManner := True
       withoutUndueDelay := False } := by
@@ -335,6 +337,7 @@ example : ¬ DVASection5BProviderRegisterChangeDutySatisfied
 example : DVASection5BProviderRegisterAvailabilityDutySatisfied
     { directorGeneralIdentity := 1
       directorGeneralOffice := .communicationsAndDigitalTechnologies
+      listProvisionIdentity := 200
       listAndSubsequentAmendmentsAvailableToAllCourts := True
       inPrescribedManner := True
       withoutUndueDelay := True } := by
@@ -344,6 +347,7 @@ example : DVASection5BProviderRegisterAvailabilityDutySatisfied
 example : ¬ DVASection5BProviderRegisterAvailabilityDutySatisfied
     { directorGeneralIdentity := 1
       directorGeneralOffice := .communicationsAndDigitalTechnologies
+      listProvisionIdentity := 200
       listAndSubsequentAmendmentsAvailableToAllCourts := False
       inPrescribedManner := True
       withoutUndueDelay := True } := by
@@ -553,6 +557,7 @@ example : ¬ DVASection5BProviderRegisterChangeDutySatisfied
     { directorGeneralOffice := .communicationsAndDigitalTechnologies
       providerFacts := s5bRegisterProviderFixture
       changedParticular := .electronicMailAddress
+      changeNotificationIdentity := 100
       broughtToDirectorGeneralAttention := False
       inPrescribedManner := True
       withoutUndueDelay := True } := by
@@ -566,6 +571,7 @@ example : ¬ DVASection5BProviderRegisterChangeDutySatisfied
 example : ¬ DVASection5BProviderRegisterAvailabilityDutySatisfied
     { directorGeneralIdentity := 1
       directorGeneralOffice := .communicationsAndDigitalTechnologies
+      listProvisionIdentity := 200
       listAndSubsequentAmendmentsAvailableToAllCourts := False
       inPrescribedManner := True
       withoutUndueDelay := True } := by
