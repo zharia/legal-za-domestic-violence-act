@@ -1893,7 +1893,7 @@ the Superior Courts Act, 2013 (Act No. 10 of 2013), apply to any proceedings in 
 
 (d)    in an affidavit referred to in section 8(4)(a), or in a declaration relating to any application  
 contemplated in this Act, wilfully makes a false statement in a material respect,  
-> [S 17(1)(d) substituted by s 19 of Act 15 of 2023 with effect from 3 April 2024.]
+> [S 17(1)(d) substituted by s 19 of Act 15 of 2023; commencement interval unresolved under the permitted source boundary.]
 
 is guilty of an offence and liable on conviction—  
 
