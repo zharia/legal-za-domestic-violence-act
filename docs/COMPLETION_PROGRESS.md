@@ -7,8 +7,8 @@
 
 ## Verified implementation checkpoint
 
-- **Code head:** `9e49801e368d1bf6c5d2d56b54ee23ba42c30002`.
-- **Exact-head full CI:** [53004233383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53004233383) passed.
+- **Code head:** `54695fd3f42dc2ad5cd9051715f53682f73d6ab5`.
+- **Exact-head full CI:** [53006786138](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53006786138) passed.
 - **Gates passed:** DVA-only import/scope boundary, whitespace validation, proof-hole/admitted-proof scan, Lake resolution, full Lean build and executable model inventory.
 - **Previous CI defects:** the s 5B prescribed-consumer negative proofs failed because the updated fixture records were not unfolded in the contradiction proofs. The proofs were corrected; the exact-head run above passed. A subsequent inventory-hardening increment added explicit no-duplicates and constructor-completeness proofs and also passed.
 
@@ -22,7 +22,7 @@ The current DVA-only model requires six distinct identity-bound relationship-rou
 
 ### Section 1 — “prescribed” definition and section 5B source-use inventory
 
-The active DVA-only definition now records that a matter is prescribed only where it is provided for by a regulation made under DVA s 19. The s 5B bridge enumerates 19 form/manner use-sites, binds each occurred use to its event and matter identities, and requires the s 1 definition predicate. Inventory proofs establish exact length, no duplicates and coverage of every constructor. Positive and negative regressions cover qualification, wrong event, wrong matter and unprovided matter. Regulations and forms remain opaque and outside scope. Source: `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`. Exact-head CI [53004233383](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53004233383) passed.
+The active DVA-only definition now records that a matter is prescribed only where it is provided for by a regulation made under DVA s 19. The s 5B bridge enumerates 19 form/manner use-sites, binds each occurred use to its event and matter identities, and requires the s 1 definition predicate. Inventory proofs establish exact length, no duplicates and coverage of every constructor. Positive and negative regressions cover qualification, wrong event, wrong matter and unprovided matter. Regulations and forms remain opaque and outside scope. Source: `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`. Exact-head CI [53006786138](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53006786138) passed.
 
 ### Other accepted current-Act corrections
 
@@ -40,7 +40,7 @@ The current completion checklist and unresolved-issue register are the detailed 
 |---|---|---|
 | 1. Whole-Act source and semantic audit | Complete provision-by-provision review of every current operative unit, including nested paragraphs, provisos, unnumbered text and Schedule instructions. Existing 720/720 source-path mappings and 93 ActRule routes are routing evidence, not semantic acceptance. | Each unit has an exact permitted source anchor, operative predicate or justified non-formalisable disposition, actor/modality/trigger/exception/effect analysis, and positive/negative/boundary evidence. |
 | 2. Bidirectional traceability | Reconcile the 693 nested-register units to predicates, proofs and tests, then reverse-map every active operative declaration. The current attachment relation records 483 attached, 22 multiply attached and 210 unattached; 26 unattached nodes are structural roots and 184 are section 1 definition units requiring A5 closure. | Deterministic forward/reverse report; zero unexplained operative gaps, duplicate ownership or orphan declarations. |
-| 3. A5 definition-consumer audit | Finish source-first discovery and closure of all current section 1 definitions and all DVA consumers. The 19 s 5B prescribed-use sites are inventoried, but not yet composed with their actual operational records; other occurrences in ss 2–19 also remain. | Complete current-Act term/use matrix; every statutory use is linked to its actual consumer or expressly classified as an opaque external reference/non-operative occurrence. |
+| 3. A5 definition-consumer audit | Finish source-first discovery and closure of all current section 1 definitions and all DVA consumers. The 19 s 5B prescribed-use sites are inventoried; only s 5B(2) prescribed service is yet composed with its actual operational record. The other 18 s 5B use-sites and other occurrences in ss 2–19 remain. | Complete current-Act term/use matrix; every statutory use is linked to its actual consumer or expressly classified as an opaque external reference/non-operative occurrence. |
 | 4. Semantic-vacuity and cross-section integrity | Continue theorem-by-theorem review for unused fields, tautological/vacuous implications, unsupported conditions, wrong-party/order/court/document links, trigger mismatches and impossible states. | Explicit disposition per reviewed predicate and regression for each discovered defect. |
 | 5. Source and commencement boundaries | Resolve all transcription/source variances from permitted Act text; retain unresolved commencement intervals where the permitted text requires an excluded proclamation or does not state commencement. | Source manifest and interval register agree with the active model; no excluded proclamation or instrument is used as proof. |
 | 6. Known interpretation blockers | Preserve, without silently choosing, the s 15(2) cross-reference anomaly (U-076), s 1 harassment belief-clause scope (U-078), close-relationship criteria scope (U-083), s 18(1) authorisation proviso (U-096), and pending-proceeding transition question (U-056). | Reasoned independent South African legal interpretation, or an explicit unresolved assumption/limitation approved for a non-final research release. |
@@ -65,3 +65,10 @@ No work is required on regulations, prescribed forms, directives, National Instr
 ## Prescribed-use integration correction — 31 December 2026
 
 The finite s 5B prescribed-use inventory is not counted as closure of the operational consumers. Its abstract `eventOccurs`, `eventIdentity` and `matterIdentity` inputs are not yet derived from the active direction, service, application, court-decision, removal-order, challenge and provider-register records. The current s 5B operation modules still contain independent `Prop` flags for prescribed form/manner compliance. This is a concrete next implementation batch, not a legal-review blocker. See `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`.
+
+
+## s 5B(2) prescribed-service operational join — accepted
+
+`DVASection5BDirectionServicePrescribedLinked` now composes the actual direction-service record with section 1 evidence for the prescribed manner. It binds the evidence event to the direction identity, rejects a wrong-direction evidence item, and preserves the court-authorised alternative-service route without requiring prescribed-service evidence when that route is used. Exact-head full CI [53006786138](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53006786138) passed at code head `54695fd3f42dc2ad5cd9051715f53682f73d6ab5`.
+
+**Remaining:** the other 18 s 5B use-sites and the prescribed uses in ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19 still require actual consumer joins or reasoned dispositions. Full occurrence inventory: `source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md`.
