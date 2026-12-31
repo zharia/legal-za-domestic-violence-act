@@ -250,6 +250,7 @@ private def s17ProviderOffenceFacts (actor : Section17ECSPActor) :
         directionCancelled := False
         informationFurnishedToCourt := False
         informationIdentity := 0
+        communicationIdentity := 0
         ordinaryCourtDaysFromService := 6
         extensionGranted := False
         extensionAffidavitFiled := False
