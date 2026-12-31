@@ -2279,3 +2279,16 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 **Verification:** Exact-head full CI [52948996505](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52948996505) passed at code head `7368b31bb5156412b99ae7bddc6419f3530d6f4d`, including full Lean build and executable model inventory.
 
 **Disposition — RESOLVED:** all three s 7(7)(a) protected decision classes have negative coverage. AR-050 remains open for full nested-unit review.
+
+
+## U-116 — Section 7(4A)(c) report acquisition was not bound to the attached prosecutor identity — IN VERIFICATION
+
+**Current-Act scope:** Act 116 of 1998, s 7(4A)(c). The external report regime remains opaque.
+
+**Defect:** `DVASection7_4AReportFacts.prosecutorIdentity` was unused. The report duty required an attached prosecutor and an obtained report, but did not bind the report acquisition to that prosecutor.
+
+**Correction:** added `reportObtainedByProsecutorIdentity`; the active duty now requires equality with `prosecutorIdentity` whenever the paragraph (a) appearance order exists. The core projection exposes the equality. Added a negative regression rejecting a report attributed to a different prosecutor. Removed the unused `magistrateIdentity` field from the paragraph (b) warrant facts while retaining the statutory magistrate-of-relevant-court qualification proposition. Source: `source/dva-section7-4a-c-prosecutor-report-identity-2026-12-31.md`.
+
+**Verification:** exact-head full CI [52954396965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954396965) is the initial code verification; latest field-cleanup head is queued in [52954459500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954459500). Do not resolve until the latest exact-head run passes the full Lean build and executable model inventory.
+
+**Closure criteria:** full exact-head CI; confirm the report actor equality is exposed in the core projection and the negative mismatch regression is in the executable inventory.
