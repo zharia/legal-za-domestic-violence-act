@@ -11,4 +11,4 @@ The s 17(1)(b) and (c) offences remain separate. The absolute identity-publicati
 
 ## Verification
 
-The current-only s 11 direction predicate and s 17 consumer are in DVAActOnly/Section11AttendancePublication.lean and DVAActOnly/Offences.lean. Exact-head CI for the combined current-only correction is pending. Criminal proof, authenticity, evidential reliability and independent legal review remain separate assurance boundaries.
+The current-only s 11 direction predicate and s 17 consumer are in DVAActOnly/Section11AttendancePublication.lean and DVAActOnly/Offences.lean. Exact-head full CI [52984023589](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52984023589) passed at code head `2ddeb315bde266b31ca425f0529bea7344898091`, including the DVA-only import boundary, whitespace validation, proof-hole/admitted-proof scan, Lake resolution, full Lean build and executable model inventory. Criminal proof, authenticity, evidential reliability and independent legal review remain separate assurance boundaries.
