@@ -68,7 +68,6 @@ theorem dva_s4a_8_annexure_is_not_disclosed_to_respondent
 
 theorem dva_s4a_8_rejects_disclosure_even_without_annexure_identity
     (f : DVASection4A8NoticeServiceFacts)
-    (hNone : f.annexureIdentity = none)
     (hDisclosed : f.annexureDisclosedToRespondent) :
     ¬ DVASection4A8NoticeServiceCompliant f := by
   intro h
