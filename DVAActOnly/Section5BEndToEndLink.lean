@@ -75,7 +75,7 @@ theorem dva_s5b_end_to_end_binds_notification_to_served_direction
     (h : DVASection5BEndToEndCompliant f) :
     f.notificationFacts.directionIdentity = f.serviceFacts.directionIdentity := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hDirection⟩
-  exact hDirection
+  exact hDirection.1
 
 theorem dva_s5b_end_to_end_binds_response_to_ordered_communication
     (f : DVASection5BEndToEndFacts)
