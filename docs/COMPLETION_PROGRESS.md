@@ -207,7 +207,7 @@ The active s 5A warning route no longer treats absence of a warning as permissio
 Removed the unsupported requirement that the three clerk duties (outcome notification, service/return notification and certified-copy forwarding) occur in distinct events. Each duty retains its own prescribed-use evidence; a common event identity is permitted. U-131 is implemented; exact-head full CI remains pending.
 
 
-## 31 December 2026 — U-131/U-132 Section 4A execution and expiry-report identity
+## 31 December 2026 — U-132/U-133 Section 4A execution and expiry-report identity
 
 U-131 replaces the s 4A(11) delegate Boolean with identity-bound delegation to the station commander named in the s 4A(7) direction; it also requires a positive report identity. U-132 requires a positive execution-event identity only when s 4A(10) execution actually occurs, retaining prescribed manner as a conditional requirement. Both corrections are implemented; exact-head full CI is pending.
 
