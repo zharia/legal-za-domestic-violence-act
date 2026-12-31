@@ -272,8 +272,6 @@ example : ¬ DVASection7ChildAddressNonDisclosureCompliant
 
 private def s7ChildCourtFacts : DVASection1CourtFacts :=
   { courtIdentity := 1
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 
@@ -290,7 +288,7 @@ example : DVASection7ChildContactPowerQualifies
       contactConditionsReference := none
       contactConditionsSpecifiedByCourt := False } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+    DVASection1CourtQualifies,,s7ChildCourtFacts]
 
 example : DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
@@ -305,7 +303,7 @@ example : DVASection7ChildContactPowerQualifies
       contactConditionsReference := none
       contactConditionsSpecifiedByCourt := False } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+    DVASection1CourtQualifies,,s7ChildCourtFacts]
 
 example : DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
@@ -320,7 +318,7 @@ example : DVASection7ChildContactPowerQualifies
       contactConditionsReference := some 700
       contactConditionsSpecifiedByCourt := True } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+    DVASection1CourtQualifies,,s7ChildCourtFacts]
 
 example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
@@ -335,7 +333,7 @@ example : ¬ DVASection7ChildContactPowerQualifies
       contactConditionsReference := none
       contactConditionsSpecifiedByCourt := False } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+    DVASection1CourtQualifies,,s7ChildCourtFacts]
 
 example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
@@ -350,7 +348,7 @@ example : ¬ DVASection7ChildContactPowerQualifies
       contactConditionsReference := none
       contactConditionsSpecifiedByCourt := False } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+    DVASection1CourtQualifies,,s7ChildCourtFacts]
 
 example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
@@ -365,7 +363,7 @@ example : ¬ DVASection7ChildContactPowerQualifies
       contactConditionsReference := none
       contactConditionsSpecifiedByCourt := False } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+    DVASection1CourtQualifies,,s7ChildCourtFacts]
 
 
 
@@ -382,7 +380,7 @@ example : ¬ DVASection7ChildContactPowerQualifies
       contactConditionsReference := some 700
       contactConditionsSpecifiedByCourt := False } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+    DVASection1CourtQualifies,,s7ChildCourtFacts]
 
 
 
@@ -400,7 +398,7 @@ example : ¬ DVASection7ChildContactPowerQualifies
       contactConditionsReference := none
       contactConditionsSpecifiedByCourt := False } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+    DVASection1CourtQualifies,,s7ChildCourtFacts]
 
 
 
@@ -506,7 +504,7 @@ example : ¬ DVASection7ChildContactPowerQualifies
       contactConditionsReference := some 700
       contactConditionsSpecifiedByCourt := True } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+    DVASection1CourtQualifies,,s7ChildCourtFacts]
 
 
 -- Current-text negative coverage: the s 7(6) discretion is available only
@@ -525,7 +523,7 @@ example : ¬ DVASection7ChildContactPowerQualifies
       contactConditionsReference := none
       contactConditionsSpecifiedByCourt := False } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+    DVASection1CourtQualifies,,s7ChildCourtFacts]
 
 example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
@@ -541,7 +539,7 @@ example : ¬ DVASection7ChildContactPowerQualifies
       contactConditionsReference := none
       contactConditionsSpecifiedByCourt := False } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+    DVASection1CourtQualifies,,s7ChildCourtFacts]
 
 example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
@@ -556,7 +554,7 @@ example : ¬ DVASection7ChildContactPowerQualifies
       contactConditionsReference := none
       contactConditionsSpecifiedByCourt := False } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+    DVASection1CourtQualifies,,s7ChildCourtFacts]
 
 example : ¬ DVASection7ChildContactPowerQualifies
     { courtIdentity := 1
@@ -571,6 +569,6 @@ example : ¬ DVASection7ChildContactPowerQualifies
       contactConditionsReference := none
       contactConditionsSpecifiedByCourt := False } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+    DVASection1CourtQualifies,,s7ChildCourtFacts]
 
 end DomesticViolenceAct
