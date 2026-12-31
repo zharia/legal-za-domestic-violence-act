@@ -862,6 +862,7 @@ example : DVASection7_4ARecordProductionCompliant
     DVASection1CourtQualifies,
     DVASection1Child,s7_4aRecordProductionFixture,
     s7_4aRecordAppearanceOrder,s7_4aRecordCertificationByClerk,
+    s7_4aRecordCertification,
     s7_4aRecordClerkFacts,s7_4aRecordAddressProtection,
     s7_4aRecordCourtFacts]
 
@@ -881,7 +882,7 @@ example : ¬ DVASection7_4ARecordProductionCompliant
       f h hProduced
   have hRecordIdentity :
       (999 : Nat) = s7_4aRecordAppearanceOrder.section6HearingRecordIdentity :=
-    hEvidence.1.2
+    hEvidence.2.1
   have hMismatch :
       ¬ (999 : Nat) = s7_4aRecordAppearanceOrder.section6HearingRecordIdentity := by
     decide
@@ -903,7 +904,7 @@ example : ¬ DVASection7_4ARecordProductionCompliant
   have hEvidence :=
     dva_s7_4a_e_record_production_requires_same_hearing_record_and_s7_5
       f h hProduced
-  have hChildFacts := hEvidence.2.2.2.2 (by decide)
+  have hChildFacts := hEvidence.2.2.2.2.1 (by decide)
   simp [f,s7_4aRecordProductionFixture] at hChildFacts
 
 end DomesticViolenceAct
