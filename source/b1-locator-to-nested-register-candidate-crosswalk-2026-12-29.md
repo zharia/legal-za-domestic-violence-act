@@ -1,6 +1,6 @@
 # B1 source-register reconciliation crosswalk — 29 December 2026
 
-**Status:** structural reconciliation complete; 720/720 mappings have bounded primary-source path acceptance and unique proposed canonical statutory IDs; zero candidate mappings remain; **not Stage 1 semantic/proof acceptance**.  
+**Status:** 720/720 locator paths have bounded primary-source path acceptance and unique proposed canonical statutory IDs; zero path candidates remain. The separate per-unit alignment between the 693-row nested register, the 720-row locator ledger and the B1–B2 ActRule join remains open under U-145; **not Stage 1 semantic/proof acceptance**.  
 **Branch:** `main` only.  
 **Inputs:** the 720-row locator ledger, 693-row nested register and separate 27-row Preamble/Schedule register, all read from `main`.
 
@@ -1599,6 +1599,8 @@ A structural parent-pointer audit of the 693 nested-register rows found:
 | Orphan or unresolved parent references | 0 |
 | Child-path prefix exceptions | 2 |
 
+**Scope limitation (U-145, 1 January 2027):** the zero-orphan result proves parent-pointer integrity only for the 693 rows present in the nested register; it does not prove that every detailed statutory path in the locator ledger has a corresponding nested-register node. The candidate crosswalk enumerates s 10 (9 paths), s 11 (16), s 12 (8) and s 13 (8), while the nested register currently has section component roots for s 10 and s 13 and only selected unnumbered nodes for s 11/s 12. The "42 additional units" heading for the s 10–14 path-acceptance table is also not reconciled to its 43 table rows (9 + 16 + 8 + 8 + 2). Batch 7 resolves the row-level source snapshot → canonical statutory ID → nested-register ID → ActRule join. Until then, 720/720 is a path-locator acceptance result, not proof of exhaustive nested-register coverage or B1–B2 semantic mapping.
+
 The two prefix exceptions are the s 18(1)(i) and s 18(1)(ii) child units. Their parent is the separately recorded unnumbered shared scope clause, whose descriptive path is `s 18(1) shared scope clause`; the statutory child paths correctly remain `s 18(1)(i)` and `s 18(1)(ii)`. The s 18 source note expressly validates this parent/child relationship. They are not orphan references or mis-parenting. The 35 component rows use `Act` as a root sentinel, not as an unregistered source-unit ID.
 
 ## B1 disposition synchronization
@@ -1615,6 +1617,7 @@ The B1–B2 join reports 676 B1 rows processed, 458 distinct nested-register IDs
 2. Confirm that every parent pointer and legal-effect classification matches the enacted hierarchy; preserve known commencement holds and statutory exclusions.
 3. Reconcile the 676-row B1–B2 processing counter from its generator/input snapshot.
 4. Complete B2 semantic, Lean proof/test and reverse traceability acceptance before Stage 1 closure.
+5. Resolve U-145: reconcile the detailed s 10–13 locator paths against the nested register and 93-row ActRule attachments; verify the 42/43 s 10–14 count before claiming exhaustive register alignment.
 
 ## Final primary-source path acceptance — remaining eight structural units
 
