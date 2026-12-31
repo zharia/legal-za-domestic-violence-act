@@ -23,8 +23,6 @@ private def s7GAContext (order respondent : Nat)
     courtIdentity := 1
     courtFacts := {
       courtIdentity := 1
-      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-      familyCourtEstablishedInTermsOfAnActOfParliament := False
       magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
     complainantIdentity := 20
     complainantEvidence := .direct {
@@ -66,7 +64,7 @@ private theorem s7GAContextQualifies (order respondent : Nat)
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
+    DVASection1CourtQualifies,]
 
 private theorem s7GAContextProjectionIdentities (order respondent : Nat)
     (source : DVASection7ProtectionOrderSource := .section6) :
