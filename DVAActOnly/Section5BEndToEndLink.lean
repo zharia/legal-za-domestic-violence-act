@@ -73,8 +73,8 @@ theorem dva_s5b_end_to_end_binds_same_provider_across_service_response_order_and
         f.serviceFacts.providerFacts.providerIdentity ∧
       f.notificationFacts.informationProviderIdentity =
         f.serviceFacts.providerFacts.providerIdentity := by
-  rcases h with ⟨_, _, _, hResponseProvider, _, _, hRemovalProvider,
-    _, hNotificationProvider, _, _⟩
+  rcases h with ⟨_,_,_,hResponseProvider,_,_,_,hRemovalProvider,
+    _,hNotificationProvider,_,_,_⟩
   exact ⟨hResponseProvider, hRemovalProvider, hNotificationProvider⟩
 
 theorem dva_s5b_end_to_end_binds_same_direction_and_response_deadline
@@ -82,7 +82,7 @@ theorem dva_s5b_end_to_end_binds_same_direction_and_response_deadline
     (h : DVASection5BEndToEndCompliant f) :
     f.responseDirectionIdentity = f.serviceFacts.directionIdentity ∧
       DVASection5BResponseDeadlineSatisfied f.responseFacts := by
-  rcases h with ⟨_, _, hDirection, _, hDeadline, _, _, _, _, _, _⟩
+  rcases h with ⟨_,_,hDirection,_,hDeadline,_,_,_,_,_,_,_,_⟩
   exact ⟨hDirection, hDeadline⟩
 
 theorem dva_s5b_end_to_end_binds_furnished_information_record_to_response_and_notice
@@ -90,32 +90,32 @@ theorem dva_s5b_end_to_end_binds_furnished_information_record_to_response_and_no
     (h : DVASection5BEndToEndCompliant f) :
     f.responseFacts.informationIdentity =
       f.notificationFacts.informationFurnishedIdentity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hInformation, _⟩
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hInformation,_,_⟩
   exact hInformation
 
 theorem dva_s5b_end_to_end_binds_notification_to_served_direction
     (f : DVASection5BEndToEndFacts)
     (h : DVASection5BEndToEndCompliant f) :
     f.notificationFacts.directionIdentity = f.serviceFacts.directionIdentity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hDirection⟩
-  exact hDirection.1
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hDirection,_⟩
+  exact hDirection
 
 theorem dva_s5b_end_to_end_binds_response_to_ordered_communication
     (f : DVASection5BEndToEndFacts)
     (h : DVASection5BEndToEndCompliant f) :
     f.responseFacts.communicationIdentity =
-      f.removalOrderFacts.orderedCommunicationIdentity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hCommunication⟩
+      f.removalOrderPrescribedFacts.targetFacts.orderedCommunicationIdentity := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,_,hCommunication⟩
   exact hCommunication
 
 theorem dva_s5b_end_to_end_rejects_removal_order_for_different_provider
     (f : DVASection5BEndToEndFacts)
     (hMismatch :
-      f.removalOrderFacts.orderedProviderIdentity ≠
+      f.removalOrderPrescribedFacts.targetFacts.orderedProviderIdentity ≠
         f.serviceFacts.providerFacts.providerIdentity) :
     ¬ DVASection5BEndToEndCompliant f := by
   intro h
-  rcases h with ⟨_, _, _, _, _, _, hRemovalProvider, _, _, _, _⟩
+  rcases h with ⟨_,_,_,_,_,_,_,hRemovalProvider,_,_,_,_,_⟩
   exact hMismatch hRemovalProvider
 
 theorem dva_s5b_end_to_end_rejects_notification_by_different_provider
@@ -125,7 +125,7 @@ theorem dva_s5b_end_to_end_rejects_notification_by_different_provider
         f.serviceFacts.providerFacts.providerIdentity) :
     ¬ DVASection5BEndToEndCompliant f := by
   intro h
-  rcases h with ⟨_, _, _, _, _, _, _, _, hNotificationProvider, _, _⟩
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,hNotificationProvider,_,_,_⟩
   exact hMismatch hNotificationProvider
 
 theorem dva_s5b_end_to_end_rejects_information_record_mismatch
@@ -135,7 +135,7 @@ theorem dva_s5b_end_to_end_rejects_information_record_mismatch
         f.notificationFacts.informationFurnishedIdentity) :
     ¬ DVASection5BEndToEndCompliant f := by
   intro h
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hInformation, _⟩
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hInformation,_,_⟩
   exact hMismatch hInformation
 
 theorem dva_s5b_end_to_end_rejects_notification_for_different_direction
@@ -145,7 +145,7 @@ theorem dva_s5b_end_to_end_rejects_notification_for_different_direction
         f.serviceFacts.directionIdentity) :
     ¬ DVASection5BEndToEndCompliant f := by
   intro h
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hDirection⟩
-  exact hMismatch hDirection.1
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hDirection,_⟩
+  exact hMismatch hDirection
 
 end DomesticViolenceAct
