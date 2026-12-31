@@ -8,7 +8,7 @@
 1. The official South African Government [Domestic Violence Act 116 of 1998 page](https://www.gov.za/documents/domestic-violence-act) lists the Act's amendments, with Act 15 of 2023 as the latest, and links the complete amended Act updated to 3 April 2024. The linked consolidation date agrees with the repository comparison transcription. This is currency evidence, not substantive authority for individual legal propositions.
 2. The official Department of Justice [Act 116 PDF](https://www.justice.gov.za/legislation/acts/1998-116.pdf) describes itself as updated to Gazette 48419 of 14 April 2023. It is therefore not, by itself, a complete current consolidation for the later Act 15 of 2023 amendment.
 3. The official Government Gazette [Judicial Matters Amendment Act 15 of 2023](https://www.gov.za/documents/acts/judicial-matters-amendment-act-15-2023-english-afrikaans-3-apr-2024) is the enacted source for the 2024 amendment operation; the repository's permitted source records govern its treatment in the current text.
-4. Notices concerning the Domestic Violence Regulations, 2022, including 2026 amendments, do not amend Act 116 and remain outside this Act-only formalisation scope.
+4. The official Government notice [Domestic Violence Regulations, 2022: Amendment, GoN 7372, Gazette 54519 (17 April 2026)](https://www.gov.za/documents/notices/domestic-violence-act-domestic-violence-regulations-2022-amendment-17-apr-2026) amends the Regulations, not Act 116. It is expressly excluded from this Act-only formalisation. The Act page continues to identify Act 15 of 2023 as the latest amendment to Act 116.
 
 ## Source treatment
 
