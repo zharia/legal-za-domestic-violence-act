@@ -2234,3 +2234,16 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 **Verification:** exact-head full CI [52945849785](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52945849785) passed all gates at code head `a68dd6b367b4055d8be3e39bfd453d5ac55b7391`, including full Lean build and executable model inventory. The run covers the corrected fixtures and the active model.
 
 **Disposition — RESOLVED:** every included detail must be individually identified as necessitated by the nature of the protection-order terms. Default omission remains compliant. Positive, negative mismatch and empty-list regressions pass. Traceability, checklist and progress ledger updated. This closes U-111 only; AR-050 remains open for remaining nested-unit review.
+
+
+## U-112 — Section 7(5)(c) child-address record lacks same-order identity continuity — RESOLVED
+
+**Current-law scope:** Act 116 of 1998, s 7(5)(c), and the dependent s 7(4A)(e) production safeguard. Historical versions are not modelled.
+
+**Defect:** the child-address facts required a DVA child and the correct complainant/related-person subject but did not bind the disclosure record to the same protection order and the order's complainant/protected-person identities. In the s 7(4A)(e) composition, the nested child-address facts could therefore identify a different order from the paragraph (a) appearance order.
+
+**Correction:** `DVASection7ChildAddressNonDisclosureFacts` now requires equality of protection-order/disclosure-order identities and binds the order's complainant and protected-person identities to the child-address subject. The s 7(4A)(e) composition binds the nested facts' order identity to the outer child-address record and the same appearance order, while preserving child-age, complainant and protected-person continuity. Separate regressions cover each protected address class, the age-18 boundary, mismatched order/protected person, and a different nested order in the s 7(4A)(e) chain. Source: `source/dva-section7-5c-child-address-order-identity-2026-12-31.md`.
+
+**Verification:** Exact-head full CI [52947787719](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52947787719) passed at code head `f657c203a18fff9093e0691f215bd7fb3a471bb3`, including full Lean build and executable model inventory.
+
+**Disposition — RESOLVED:** bounded s 7(5)(c)/s 7(4A)(e) identity continuity accepted. The children's court inquiry remains an opaque statutory event; no external procedure is imported. AR-050 and whole-Act semantic/source/version/reverse-traceability work remain open.
