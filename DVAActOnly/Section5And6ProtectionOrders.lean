@@ -184,6 +184,8 @@ structure DVASection6FinalProtectionOrderFacts where
   hearingCompleted : Prop
   courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred : Prop
   finalProtectionOrderIssued : Prop
+  /-- Identity of the s 6 final protection order. -/
+  finalOrderIdentity : Nat := 0
   /-- Sections 6(1), 6(1A) and 6(4) require the prescribed order form. -/
   finalProtectionOrderInPrescribedForm : Prop
 
@@ -429,6 +431,10 @@ structure DVASection6FinalOrderServiceFacts where
   certifiedCopyServedOnComplainant : Prop
   originalWarrantServedOnComplainant : Prop
   serviceInPrescribedManner : Prop
+  /-- Identity of the s 6(5) final-order service event. -/
+  serviceEventIdentity : Nat := 0
+  /-- Identity of the final order served. -/
+  finalOrderIdentity : Nat := 0
 
 def DVASection6FinalOrderServiceActorQualifies
     (f : DVASection6FinalOrderServiceFacts) : Prop :=
@@ -493,6 +499,10 @@ structure DVASection6PoliceForwardingFacts where
   certifiedOrderAndWarrantForwardedByClerk : Prop
   forwardedImmediately : Prop
   forwardingInPrescribedManner : Prop
+  /-- Identity of the s 6(6)(a) forwarding event. -/
+  forwardingEventIdentity : Nat := 0
+  /-- Identity of the final order/warrant matter forwarded. -/
+  finalOrderIdentity : Nat := 0
 
 def DVASection6PoliceForwardingDutySatisfied
     (f : DVASection6PoliceForwardingFacts) : Prop :=
