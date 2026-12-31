@@ -49,7 +49,7 @@ The 19 distinct s 5B use-sites are catalogued in `source/dva-section1-prescribed
 
 ## Acceptance rule
 
-Do not close the A5 “prescribed” row until the full 65-occurrence scan has been grouped into a source-verified use-site inventory and every distinct use-site has a disposition. The s 5B subset is already closed; the other sections still require actual consumer joins or justified opaque/non-mechanisable dispositions, with positive/negative/boundary tests for conditional triggers and identity continuity.
+The A5 “prescribed” use-site slice is CLOSED: 72 distinct operative use-sites have canonical inventory entries, source-grounded dispositions, operational consumer joins, event/matter identity bindings and exact-length/no-duplicate/completeness proofs. The remaining literal occurrences are explicitly classified, including the three s 19 non-consumer references. This does not close the wider A5 audit for the other section 1 definitions, the whole-Act semantic review or bidirectional traceability.
 
 
 
@@ -61,8 +61,8 @@ The finite s 5B inventory contains **19** distinct use-site constructors, all 19
 Exact-head full CI [53027340678](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53027340678) passed at code head `06b8f737c3e09a1a2452d2fa0291c655a568761c`. The full Act-wide scan contains 65 occurrences outside the s 1 definition sentence. The s 5B subset is already grouped into 19 operational use-sites; the remaining occurrences in ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19 still require grouping and disposition. The 65 textual occurrences are not presumed to be 65 distinct statutory use-sites.
 
 
-## 31 December 2026 — 67-site master consumer inventory
+## 31 December 2026 — 72-site master consumer inventory
 
-The master `DVASection1PrescribedConsumerUse` inventory now covers 67 distinct use-sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6 and 8. It has exact-length, duplicate-free and completeness proofs. Generic prescribed-use evidence is tagged by canonical use-site and bound to operational event/matter identities and the s 1/s 19 definition. The s 5B 19-site subinventory maps into the master inventory. Exact-head full CI [53028533593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028533593) passed at code head `84638419042d7693bd114178b37f8e67da83cde6`.
+The master `DVASection1PrescribedConsumerUse` inventory now covers 72 distinct use-sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10 and 13. It has exact-length, duplicate-free and completeness proofs. Generic prescribed-use evidence is tagged by canonical use-site and bound to operational event/matter identities and the s 1/s 19 definition. The s 5B 19-site subinventory maps into the master inventory. Exact-head full CI [53029936199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53029936199) passed at code head `6481d69111daa08489f6c879740169e65b72f68b`.
 
-The full scan still records 65 literal occurrences outside the s 1 definition sentence. The remaining section groups are ss 9, 10, 13 and 19. These must be source-grouped into distinct use-sites and linked or expressly dispositioned; the 65 occurrences are not 65 necessarily distinct use-sites.
+The full scan still records 65 literal occurrences outside the s 1 definition sentence; these are now grouped into 72 operative use-sites or explicit non-consumer dispositions. Sections 9, 10 and 13 add five operational joins. Section 19(1)(a), (d) and (e) are expressly dispositioned. The 72-site prescribed-use slice is closed; broader A5, B2 semantic acceptance and reverse traceability remain open.
