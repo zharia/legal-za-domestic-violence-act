@@ -52,6 +52,17 @@ theorem dva_s5b_end_to_end_requires_same_protection_order_identity
   rcases h with ⟨_,_,_,_,_,_,hSameProtectionOrder,_,_,_,_,_⟩
   exact hSameProtectionOrder
 
+
+theorem dva_s5b_end_to_end_requires_same_qualified_removal_order_court
+    (f : DVASection5BEndToEndFacts)
+    (h : DVASection5BEndToEndCompliant f) :
+    DVASection1CourtQualifies
+        f.removalOrderPrescribedFacts.targetFacts.protectionOrderCourtFacts ∧
+      f.removalOrderPrescribedFacts.targetFacts.removalOrderCourtIdentity =
+        f.removalOrderPrescribedFacts.targetFacts.protectionOrderCourtFacts.courtIdentity :=
+  dva_s5b6_order_target_requires_qualified_protection_order_court
+    f.removalOrderPrescribedFacts.targetFacts h.2.2.2.2.2.1.1
+
 theorem dva_s5b_end_to_end_requires_prescribed_removal_order_form_and_manner
     (f : DVASection5BEndToEndFacts)
     (h : DVASection5BEndToEndCompliant f) :
