@@ -75,17 +75,8 @@ theorem dva_s1_residual_behaviour_requires_harm_or_reasonable_belief
   h.2.2.2
 
 private def residualNoRelationshipEvidence (complainant actor : Nat) :
-    DVASection1DomesticRelationshipEvidence :=
-  { complainantIdentity := complainant
-    respondentIdentity := actor
-    route := .marriedUnderLawCustomOrReligion
-    marriedUnderLawCustomOrReligion := False
-    cohabitedInNatureOfMarriage := False
-    parentOrHadParentalResponsibility := False
-    familyRelatedByConsanguinityAffinityOrAdoption := False
-    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
-    closeRelationshipAssessment := none
-    sharedOrFormerlySharedResidence := False }
+    DVASection1ThirdPartyActorRelationshipEvidence :=
+  DVASection1ThirdPartyActorNoRelationshipEvidence complainant actor
 
 example : DVASection1ResidualDomesticViolenceQualifies
     { respondentIdentity := 10
@@ -121,6 +112,10 @@ example : DVASection1ResidualDomesticViolenceQualifies
       inspiresReasonableBeliefHarmMayBeCausedToComplainant := True } := by
   simp [DVASection1ResidualDomesticViolenceQualifies,
     DVASection1RespondentAttributionQualifies, DVASection1ThirdPartyActorQualifies,
+    DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,
     DVASection1DomesticRelationshipEstablished,residualNoRelationshipEvidence]
 
 example : DVASection1ResidualDomesticViolenceQualifies
