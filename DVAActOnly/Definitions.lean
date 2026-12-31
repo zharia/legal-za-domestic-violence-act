@@ -242,4 +242,32 @@ example : ¬ DVASection1FunctionaryQualifies
 
 
 
+/-- Section 1 "prescribed": a matter is prescribed only where a
+regulation made under DVA section 19 provides for it. The regulation's
+contents and legal operation remain opaque; this records only the DVA
+definition's statutory source condition. -/
+structure DVASection1PrescribedEvidence where
+  matterIdentity : Nat
+  providedForBySection19Regulation : Prop
+
+def DVASection1PrescribedQualifies
+    (evidence : DVASection1PrescribedEvidence) : Prop :=
+  evidence.providedForBySection19Regulation
+
+theorem dva_s1_prescribed_requires_section19_regulation
+    (evidence : DVASection1PrescribedEvidence)
+    (h : DVASection1PrescribedQualifies evidence) :
+    evidence.providedForBySection19Regulation :=
+  h
+
+example : DVASection1PrescribedQualifies
+    { matterIdentity := 1
+      providedForBySection19Regulation := True } := by
+  simp [DVASection1PrescribedQualifies]
+
+example : ¬ DVASection1PrescribedQualifies
+    { matterIdentity := 1
+      providedForBySection19Regulation := False } := by
+  simp [DVASection1PrescribedQualifies]
+
 end DomesticViolenceAct
