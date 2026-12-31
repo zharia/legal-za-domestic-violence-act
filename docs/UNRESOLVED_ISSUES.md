@@ -2225,12 +2225,12 @@ The specified-part alternatives in s 7(1)(d) and (g) now bind the specified part
 **Verification:** final regression head `6c162eb00bd837460711105ca7a94d60fb452240` passed exact-head full CI [52687796761](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52687796761), including the full Lean build and executable model inventory. The final set includes a positive contact order with no conditions selected and a negative non-DVA-court case. U-110 is resolved as a bounded s 7(6) correction; AR-050 remains open for the remaining section 7 nested units and whole-Act traceability.
 
 
-## U-111 — Section 7(5)(a) inclusion necessity must attach to each detail — IN VERIFICATION
+## U-111 — Section 7(5)(a) inclusion necessity must attach to each detail — RESOLVED
 
 **Defect:** the prior model used one global necessity proposition whenever any protected address/contact detail was included. It did not prove that each particular included detail was necessitated by the nature of the protection-order terms.
 
 **Correction committed:** the model now carries a set of detail kinds necessitated by the order terms and requires every included detail to be a member of that set. Default omission remains compliant when the inclusion list is empty. A negative regression rejects inclusion of a physical address when only a work address is identified as necessary. Source: `source/dva-section7-5a-per-detail-necessity-2026-12-30.md`.
 
-**Verification:** code head `834e34c9d2657b78937f31cec22a4b2c878a85ed`; exact-head full CI pending.
+**Verification:** exact-head full CI [52945849785](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52945849785) passed all gates at code head `a68dd6b367b4055d8be3e39bfd453d5ac55b7391`, including full Lean build and executable model inventory. The run covers the corrected fixtures and the active model.
 
-**Closure:** exact-head full CI, including executable inventory, then update traceability and checklist. This is a bounded s 7(5)(a) correction; AR-050 remains open for remaining nested-unit review.
+**Disposition — RESOLVED:** every included detail must be individually identified as necessitated by the nature of the protection-order terms. Default omission remains compliant. Positive, negative mismatch and empty-list regressions pass. Traceability, checklist and progress ledger updated. This closes U-111 only; AR-050 remains open for remaining nested-unit review.
