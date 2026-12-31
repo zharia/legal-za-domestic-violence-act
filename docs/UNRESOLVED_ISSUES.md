@@ -2195,9 +2195,9 @@ The shared s 7(1) context now joins direct complainant evidence's respondent ide
 
 **Source note:** `source/dva-section7-2-conjunction-current-text-disposition-2026-12-31.md`. The older parameterised interpretation note is superseded for current-Act modelling.
 
-**Verification:** initial builds exposed a stale projection and a remaining removed structure field; these were corrected. Exact-head full CI [52953197705](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52953197705) is the acceptance gate for the corrected code head. Do not mark CI accepted until the full Lean build and executable model inventory pass.
+**Verification:** exact-head full CI [52953197705](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52953197705) passed at code head `0d35d4a31e7baf27d9cbbfc66f854b367d6d1a20`, including full Lean build and executable model inventory. Earlier failed attempts exposed and corrected a stale projection and a removed structure field.
 
-**Disposition:** RESOLVED as a current-text semantic construction. Broader AR-050 nested-unit source/reverse-traceability review remains open.
+**Disposition — RESOLVED:** the active predicate enforces both paragraph (a) terms and exact-head full CI passed. Broader AR-050 nested-unit source/reverse-traceability review remains open.
 
 ## Current-Act AR-050 bounded acceptance — section 7(1)(d) and (g)
 
