@@ -143,11 +143,11 @@ inductive DVASection6ADirectiveSubject
   | functionalRequirements
   | technicalSpecifications
   | authorisedInterfaceSpecifications
-  | authorisedAccessCategories
+  | authorisedAccessPersonsCategoriesOrClasses
   | informationSecurityStandards
   | repositoryOperation
   | informationProcessing
-  | secureRetentionAndProduction
+  | secureRetentionAndSubsequentProduction
   | documentCapture
   | otherNecessaryOrExpedient
   deriving DecidableEq, Repr
@@ -156,11 +156,11 @@ def DVASection6ARequiredDirectiveSubjects : List DVASection6ADirectiveSubject :=
   [ .functionalRequirements
   , .technicalSpecifications
   , .authorisedInterfaceSpecifications
-  , .authorisedAccessCategories
+  , .authorisedAccessPersonsCategoriesOrClasses
   , .informationSecurityStandards
   , .repositoryOperation
   , .informationProcessing
-  , .secureRetentionAndProduction
+  , .secureRetentionAndSubsequentProduction
   , .documentCapture
   , .otherNecessaryOrExpedient
   ]
@@ -332,11 +332,11 @@ example : ¬ DVASection6ADirectiveCoverageComplete
     [ .functionalRequirements
     , .technicalSpecifications
     , .authorisedInterfaceSpecifications
-    , .authorisedAccessCategories
+    , .authorisedAccessPersonsCategoriesOrClasses
     , .informationSecurityStandards
     , .repositoryOperation
     , .informationProcessing
-    , .secureRetentionAndProduction
+    , .secureRetentionAndSubsequentProduction
     , .otherNecessaryOrExpedient ] := by
   simp [DVASection6ADirectiveCoverageComplete,
     DVASection6ARequiredDirectiveSubjects]
@@ -345,7 +345,7 @@ example : ¬ DVASection6ADirectiveCoverageComplete
     [ .functionalRequirements
     , .technicalSpecifications
     , .authorisedInterfaceSpecifications
-    , .authorisedAccessCategories
+    , .authorisedAccessPersonsCategoriesOrClasses
     , .informationSecurityStandards
     , .repositoryOperation
     , .informationProcessing
