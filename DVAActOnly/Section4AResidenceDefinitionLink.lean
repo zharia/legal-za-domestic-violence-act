@@ -130,8 +130,6 @@ private def s4aResidenceApplication :
 
 private def s4aCourt : DVASection1CourtFacts :=
   { courtIdentity := 74
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 private def s4aNoticeThreshold :
@@ -170,7 +168,7 @@ example : DVASection4AJointResidenceNoticeThresholdLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,DVASection1ResidenceQualifies,
     DVASection1ComplainantPersonIdentity,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion,s4aNoticeThreshold,
+    ,s4aNoticeThreshold,
     s4aResidenceApplication,s4aComplainantEvidence,
     s4aComplainantRelationship,s4aComplainantViolence,s4aCourt]
 
@@ -221,7 +219,7 @@ example : ¬ DVASection4AJointResidenceNoticeThresholdLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,DVASection1ResidenceQualifies,
     DVASection1ComplainantPersonIdentity,DVASection1CourtQualifies,
-    DVASection1CourtQualifiesForVersion,s4aNoticeThreshold,
+    ,s4aNoticeThreshold,
     s4aResidenceApplication,s4aComplainantEvidence,
     s4aComplainantRelationship,s4aComplainantViolence,s4aCourt]
 
