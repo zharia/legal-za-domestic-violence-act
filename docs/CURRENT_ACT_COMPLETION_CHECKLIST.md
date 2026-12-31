@@ -117,4 +117,4 @@ The predecessor enactment is not formalised; it is treated only as the opaque Ac
 ## 31 December 2026 — s 7(2)(a) cumulative terms
 
 - [x] **U-108:** the current text's paragraph (a) single order contains subparagraphs (i) and (ii) joined by “and”; both terms are required when that paragraph (a) order is imposed. The model no longer offers an either-term interpretation. Independent negative regressions reject omission of either component. Source: `source/dva-section7-2-conjunction-current-text-disposition-2026-12-31.md`.
-- [ ] **Verification:** exact-head full CI [52953197705](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52953197705) must pass the full executable model inventory before this correction is CI-accepted.
+- [x] **Verification:** exact-head full CI [52953197705](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52953197705) passed at code head `0d35d4a31e7baf27d9cbbfc66f854b367d6d1a20`, including full Lean build and executable model inventory.
