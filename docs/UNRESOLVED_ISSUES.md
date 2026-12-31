@@ -2448,3 +2448,9 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Verification:** exact-head full CI pending.
 
 **Disposition:** partial implementation. Do not close U-139 or AR-037 until exact-head CI passes and the category-specific provider/event nexus is resolved.
+
+## U-139 — 31 December 2026 exact-head verification repair note
+
+Run [53044215978](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53044215978) at `9dca7e6d5058fe39367fab923b78af10d0e12362` completed with failure at executable model inventory. The full Lean build passed; six cost-liability fixture proof obligations failed because the fixture's direction-gateway qualification was not simplified through the shared fixture projection. Commit `ccbdb9e2362049c279fc5c2ad9cd603753dcd702` adds an explicit simp theorem for that fixture projection. This does not alter or weaken the statutory predicate. Exact-head run [53044538631](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53044538631) is queued/in progress and must pass all six CI gates before U-139 or U-140 is marked verified.
+
+The category-specific semantic question remains unresolved: do not force s 5B(7) notification costs or s 5B(6)(a) removal costs onto the s 5B(1) directed provider/communication if the statutory event involves another provider? Resolve by tracing the actual statutory cost categories and their triggering events, then model distinct provider/event identities where required. No inferred exception to s 5B(10)(a) is permitted.
