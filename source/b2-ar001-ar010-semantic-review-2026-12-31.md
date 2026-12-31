@@ -1,3 +1,15 @@
+## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
+
+**Latest accepted code head:** f16444dfcf8a8bac001ea86560e98d95026770ac on main. Exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564) passed: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The later documentation/crosswalk updates also passed exact-head full CI [53034081534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034081534).
+
+**Prescribed-use status:** 72/72 distinct operative use-sites are joined across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10 and 13. The s 19(1)(a)/(d) references are regulation-authority scope descriptions, not additional consumer sites; s 19(1)(e) uses the verb “prescribe”. U-107's prescribed-use audit is closed. Fifteen negative Lean theorems protect the five latest s 9/10/13 joins.
+
+**Semantic batch 1:** AR-001–AR-010 is accepted at the exact-head CI above. The batch corrected s 2A discretionary further-service semantics, designation identity/route evidence, s 2A/s 2B report and recipient identity links, s 2A(3) report-linked immunity, s 3 arrest/assistance separation, and s 3A suspicion identity continuity. The s 13 shared-residence end-to-end model now binds immediate service and personal hand-service to one service-event identity. The full review is recorded in source/b2-ar001-ar010-semantic-review-2026-12-31.md.
+
+**Open issue U-124:** the s 3(3)(b) prescribed list, notice and explanation facts are not yet explicitly recipient-bound to the same DVA-defined complainant; the explanation is not explicitly bound to the same notice. The current actor/assistance interpretation is documented in the AR-010 review. U-124 requires identity-bound recipient and same-notice regressions before AR-010 can be treated as fully closed at the consumer-identity level.
+
+**Remaining work:** continue AR-011–AR-020 (s 3A, s 4 and s 4A), then ten-rule batches through AR-093; complete the remaining section 1 definition-consumer audit beyond “prescribed”; reconcile all 693 nested units to predicates/proofs/tests and the 720-row reverse traceability register; finish semantic-vacuity and cross-section identity review; resolve bounded commencement/interpretation holds; obtain independent South African legal review. A successful Lean build is not legal completeness.
+
 # Whole-Act semantic review — AR-001 to AR-010
 
 **Date:** 31 December 2026  
@@ -26,7 +38,7 @@ For each crosswalk row, compare the current statutory text with (1) the active L
 
 ## Additional adjacent boundary correction — AR-011 / s 3A
 
-The s 3A entry model was also hardened during this batch because its gateway had treated actual presence of the information-holder at the residence as a precondition. Section 3A(1)(b) requires reasonable suspicion that the information-holder is in a private residence; it does not require the suspicion to prove actual presence. The actual-presence predicate was removed from the gateway and execution conditions. The model now binds the reported incident and alleged offence to one incident identity, and binds the reasonable suspicion to the SAPS member's identity. A false actual-presence observation does not defeat the gateway; wrong incident/member identities do. The further refinement binding the suspicion to the exact information-holder and residence identities is being verified separately.
+The s 3A entry model was also hardened during this batch because its gateway had treated actual presence of the information-holder at the residence as a precondition. Section 3A(1)(b) requires reasonable suspicion that the information-holder is in a private residence; it does not require the suspicion to prove actual presence. The actual-presence predicate was removed from the gateway and execution conditions. The model now binds the reported incident and alleged offence to one incident identity, and binds the reasonable suspicion to the SAPS member's identity. A false actual-presence observation does not defeat the gateway; wrong incident/member identities do. The further refinement binding the suspicion to the exact information-holder and residence identities is included in accepted code head `f16444dfcf8a8bac001ea86560e98d95026770ac`.
 
 This adjacent correction is recorded here for transparency; AR-011's full subsection semantic review remains in the next batch.
 
