@@ -179,14 +179,25 @@ theorem dva_s2a1_has_two_designation_routes :
     dvaSection2A1DesignationRoutes.length = 2 := by decide
 
 structure DVASection2A1DesignationFacts where
+  /-- Identity of the person covered by this designation record. -/
+  designatedPersonIdentity : Nat
   ministerDesignatesPersonOrCategory : Prop
   designationRoute : DVASection2A1DesignationRoute
+  /-- The person belongs to the designated class/category route in s 2A(1)(a). -/
+  personBelongsToDesignatedClassOrCategory : Prop
+  /-- The person is employed by an entity within the designated class/category route in s 2A(1)(b). -/
+  personEmployedByEntityWithinDesignatedClassOrCategory : Prop
   designationPublishedByNoticeInGazette : Prop
 
 def DVASection2A1DesignationValid
     (f : DVASection2A1DesignationFacts) : Prop :=
   f.ministerDesignatesPersonOrCategory ∧
-    f.designationPublishedByNoticeInGazette
+    f.designationPublishedByNoticeInGazette ∧
+    (match f.designationRoute with
+      | .personBelongingToClassOrCategory =>
+          f.personBelongsToDesignatedClassOrCategory
+      | .personEmployedByClassOrCategoryOfEntities =>
+          f.personEmployedByEntityWithinDesignatedClassOrCategory)
 
 inductive DVASection1FunctionaryEvidence
   | medicalPractitioner (qualification : Prop)
@@ -215,27 +226,54 @@ def dvaSection1FunctionaryClasses : List String :=
 theorem dva_s1_functionary_has_seven_statutory_routes :
     dvaSection1FunctionaryClasses.length = 7 := by decide
 
-theorem dva_s1_designated_person_requires_section2a1_designation
+example : ¬ DVASection1FunctionaryQualifies
+    (.additionalPersonDesignatedUnderSection2A1
+      { designatedPersonIdentity := 13
+        ministerDesignatesPersonOrCategory := True
+        designationRoute := .personBelongingToClassOrCategory
+        personBelongsToDesignatedClassOrCategory := False
+        personEmployedByEntityWithinDesignatedClassOrCategory := True
+        designationPublishedByNoticeInGazette := True }) := by
+  unfold DVASection1FunctionaryQualifies DVASection2A1DesignationValid
+  decide
+
+example : ¬ DVASection1FunctionaryQualifies
+    (.additionalPersonDesignatedUnderSection2A1
+      { designatedPersonIdentity := 14
+        ministerDesignatesPersonOrCategory := True
+        designationRoute := .personEmployedByClassOrCategoryOfEntities
+        personBelongsToDesignatedClassOrCategory := True
+        personEmployedByEntityWithinDesignatedClassOrCategory := False
+        designationPublishedByNoticeInGazette := True }) := by
+  unfold DVASection1FunctionaryQualifies DVASection2A1DesignationValid
+  decide
+
+theorem dva_s1_designated_person_requires_section2a1_designation_and_route_evidence
     (designation : DVASection2A1DesignationFacts)
     (h : DVASection1FunctionaryQualifies
       (.additionalPersonDesignatedUnderSection2A1 designation)) :
-    designation.ministerDesignatesPersonOrCategory ∧
-      designation.designationPublishedByNoticeInGazette := h
+    DVASection2A1DesignationValid designation := h
 
 
 
 example : ¬ DVASection1FunctionaryQualifies
     (.additionalPersonDesignatedUnderSection2A1
-      { ministerDesignatesPersonOrCategory := True
+      { designatedPersonIdentity := 11
+        ministerDesignatesPersonOrCategory := True
         designationRoute := .personBelongingToClassOrCategory
+        personBelongsToDesignatedClassOrCategory := True
+        personEmployedByEntityWithinDesignatedClassOrCategory := False
         designationPublishedByNoticeInGazette := False }) := by
   unfold DVASection1FunctionaryQualifies DVASection2A1DesignationValid
   decide
 
 example : ¬ DVASection1FunctionaryQualifies
     (.additionalPersonDesignatedUnderSection2A1
-      { ministerDesignatesPersonOrCategory := False
+      { designatedPersonIdentity := 12
+        ministerDesignatesPersonOrCategory := False
         designationRoute := .personEmployedByClassOrCategoryOfEntities
+        personBelongsToDesignatedClassOrCategory := False
+        personEmployedByEntityWithinDesignatedClassOrCategory := True
         designationPublishedByNoticeInGazette := True }) := by
   unfold DVASection1FunctionaryQualifies DVASection2A1DesignationValid
   decide
