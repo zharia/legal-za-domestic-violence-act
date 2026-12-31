@@ -111,7 +111,7 @@ theorem dva_s3a_force_requires_non_admission_resistance_and_necessity
     f.resistanceAgainstEntry ∧
     f.forceReasonablyNecessaryToOvercomeResistance := by
   rcases h hEntry with
-    ⟨_,_,_,_,_,_,_,_,hForceAllowed⟩
+    ⟨_,_,_,_,_,_,_,hForceAllowed⟩
   exact hForceAllowed hForce
 
 private def s3aMember : DVASection1MemberOfSAPSFact :=
