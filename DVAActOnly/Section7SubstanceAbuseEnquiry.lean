@@ -32,6 +32,9 @@ structure DVASection7_4AAppearanceOrderFacts where
   hearingCourtIdentity : Nat
   hearingCourtFacts : DVASection1CourtFacts
   evidenceAdducedAtSection6Hearing : Prop
+  evidenceHearingIdentity : Nat
+  evidenceProtectionOrderIdentity : Nat
+  evidenceSubjectRespondentIdentity : Nat
   courtSatisfiedRespondentProbablyContemplatedByExternalSection33_1 : Prop
   specifiedMagistratesCourtIdentity : Nat
   specifiedMagistratesCourtFacts : DVASection1CourtFacts
@@ -50,6 +53,9 @@ def DVASection7_4AAppearanceOrderCompliant
     (f.hearingCourtFacts.courtIdentity = f.hearingCourtIdentity ∧
       DVASection1CourtQualifies f.hearingCourtFacts ∧
       f.evidenceAdducedAtSection6Hearing ∧
+      f.evidenceHearingIdentity = f.section6HearingIdentity ∧
+      f.evidenceProtectionOrderIdentity = f.protectionOrderIdentity ∧
+      f.evidenceSubjectRespondentIdentity = f.respondentIdentity ∧
       f.courtSatisfiedRespondentProbablyContemplatedByExternalSection33_1 ∧
       f.specifiedMagistratesCourtFacts.courtIdentity =
         f.specifiedMagistratesCourtIdentity ∧
@@ -68,7 +74,21 @@ theorem dva_s7_4a_a_appearance_order_requires_section6_evidence_and_probability_
     (hOrder : f.appearanceOrderIssued) :
     f.evidenceAdducedAtSection6Hearing ∧
       f.courtSatisfiedRespondentProbablyContemplatedByExternalSection33_1 :=
-  ⟨(h hOrder).2.2.1,(h hOrder).2.2.2.1⟩
+  by
+  rcases h hOrder with
+    ⟨_,_,hEvidence,_,_,_,hProbability,_,_,_,_,_,_,_,_,_⟩
+  exact ⟨hEvidence,hProbability⟩
+
+theorem dva_s7_4a_a_evidence_binds_same_hearing_order_and_respondent
+    (f : DVASection7_4AAppearanceOrderFacts)
+    (h : DVASection7_4AAppearanceOrderCompliant f)
+    (hOrder : f.appearanceOrderIssued) :
+    f.evidenceHearingIdentity = f.section6HearingIdentity ∧
+      f.evidenceProtectionOrderIdentity = f.protectionOrderIdentity ∧
+      f.evidenceSubjectRespondentIdentity = f.respondentIdentity := by
+  rcases h hOrder with
+    ⟨_,_,_,hHearing,hOrderIdentity,hRespondent,_,_,_,_,_,_,_,_,_,_⟩
+  exact ⟨hHearing,hOrderIdentity,hRespondent⟩
 
 theorem dva_s7_4a_a_requires_specified_jurisdictional_court_and_appearance_details
     (f : DVASection7_4AAppearanceOrderFacts)
@@ -245,6 +265,9 @@ private def s7_4aAppearanceOrder : DVASection7_4AAppearanceOrderFacts :=
     hearingCourtIdentity := 1
     hearingCourtFacts := s7_4aDistrictCourtFacts 1
     evidenceAdducedAtSection6Hearing := True
+    evidenceHearingIdentity := 10
+    evidenceProtectionOrderIdentity := 70
+    evidenceSubjectRespondentIdentity := 3
     courtSatisfiedRespondentProbablyContemplatedByExternalSection33_1 := True
     specifiedMagistratesCourtIdentity := 2
     specifiedMagistratesCourtFacts := s7_4aDistrictCourtFacts 2
@@ -303,6 +326,13 @@ example : DVASection7_4AAppearanceOrderCompliant s7_4aAppearanceOrder := by
 example : ¬ DVASection7_4AAppearanceOrderCompliant
     { s7_4aAppearanceOrder with
       evidenceAdducedAtSection6Hearing := False } := by
+  simp [DVASection7_4AAppearanceOrderCompliant,
+    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
+
+
+example : ¬ DVASection7_4AAppearanceOrderCompliant
+    { s7_4aAppearanceOrder with evidenceSubjectRespondentIdentity := 99 } := by
   simp [DVASection7_4AAppearanceOrderCompliant,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
     s7_4aAppearanceOrder,s7_4aDistrictCourtFacts]
@@ -455,6 +485,9 @@ private def s7_4aRecordAppearanceOrder : DVASection7_4AAppearanceOrderFacts :=
     hearingCourtIdentity := 3
     hearingCourtFacts := s7_4aRecordCourtFacts 3
     evidenceAdducedAtSection6Hearing := True
+    evidenceHearingIdentity := 100
+    evidenceProtectionOrderIdentity := 10
+    evidenceSubjectRespondentIdentity := 2
     courtSatisfiedRespondentProbablyContemplatedByExternalSection33_1 := True
     specifiedMagistratesCourtIdentity := 4
     specifiedMagistratesCourtFacts := s7_4aRecordCourtFacts 4
