@@ -26,6 +26,9 @@ inductive DVASection7ChildAddressProtectedPersonRole
   deriving DecidableEq, Repr
 
 structure DVASection7ChildAddressNonDisclosureFacts where
+  protectionOrderIdentity : Nat
+  orderComplainantIdentity : Nat
+  orderProtectedPersonIdentity : Nat
   protectedPersonRole : DVASection7ChildAddressProtectedPersonRole
   complainantIdentity : Nat
   protectedPersonIdentity : Nat
@@ -50,6 +53,8 @@ def DVASection7ChildAddressProtectedPersonQualifies
 
 def DVASection7ChildAddressNonDisclosureCompliant
     (f : DVASection7ChildAddressNonDisclosureFacts) : Prop :=
+  f.orderComplainantIdentity = f.complainantIdentity ∧
+  f.orderProtectedPersonIdentity = f.protectedPersonIdentity ∧
   DVASection1Child f.childAgeInYears ∧
   DVASection7ChildAddressProtectedPersonQualifies f ∧
   (f.childrenCourtInquiryHeld ∨
@@ -61,7 +66,14 @@ theorem dva_s7_5_c_address_rule_requires_DVA_child
     (f : DVASection7ChildAddressNonDisclosureFacts)
     (h : DVASection7ChildAddressNonDisclosureCompliant f) :
     DVASection1Child f.childAgeInYears :=
-  h.1
+  h.2.2.1
+
+theorem dva_s7_5_c_address_rule_binds_same_order_and_protected_person
+    (f : DVASection7ChildAddressNonDisclosureFacts)
+    (h : DVASection7ChildAddressNonDisclosureCompliant f) :
+    f.orderComplainantIdentity = f.complainantIdentity ∧
+      f.orderProtectedPersonIdentity = f.protectedPersonIdentity :=
+  ⟨h.1,h.2.1⟩
 
 theorem dva_s7_5_c_address_rule_protects_physical_home_and_work_addresses
     (f : DVASection7ChildAddressNonDisclosureFacts)
@@ -70,7 +82,7 @@ theorem dva_s7_5_c_address_rule_protects_physical_home_and_work_addresses
     ¬ f.physicalAddressDisclosed ∧
     ¬ f.homeAddressDisclosed ∧
     ¬ f.workAddressDisclosed := by
-  rcases h.2.2 with hInquiry | hProtected
+  rcases h.2.2.2 with hInquiry | hProtected
   · exact False.elim (hNoInquiry hInquiry)
   · exact hProtected
 
@@ -147,7 +159,10 @@ private def section7RelatedPersonFixture :
     closeRelationshipAssessment := none }
 
 example : DVASection7ChildAddressNonDisclosureCompliant
-    { protectedPersonRole := .complainant
+    { protectionOrderIdentity := 10
+      orderComplainantIdentity := 1
+      orderProtectedPersonIdentity := 1
+      protectedPersonRole := .complainant
       complainantIdentity := 1
       protectedPersonIdentity := 1
       relatedPersonEvidence := none
@@ -160,7 +175,10 @@ example : DVASection7ChildAddressNonDisclosureCompliant
     DVASection7ChildAddressProtectedPersonQualifies,DVASection1Child]
 
 example : DVASection7ChildAddressNonDisclosureCompliant
-    { protectedPersonRole := .relatedPerson
+    { protectionOrderIdentity := 11
+      orderComplainantIdentity := 1
+      orderProtectedPersonIdentity := 2
+      protectedPersonRole := .relatedPerson
       complainantIdentity := 1
       protectedPersonIdentity := 2
       relatedPersonEvidence := some section7RelatedPersonFixture
@@ -347,5 +365,23 @@ example : ¬ DVASection7ChildContactPowerQualifies
       contactConditionsSpecifiedByCourt := False } := by
   simp [DVASection7ChildContactPowerQualifies,DVASection1Child,
     DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,s7ChildCourtFacts]
+
+
+
+example : ¬ DVASection7ChildAddressNonDisclosureCompliant
+    { protectionOrderIdentity := 10
+      orderComplainantIdentity := 1
+      orderProtectedPersonIdentity := 99
+      protectedPersonRole := .complainant
+      complainantIdentity := 1
+      protectedPersonIdentity := 1
+      relatedPersonEvidence := none
+      childAgeInYears := 12
+      childrenCourtInquiryHeld := False
+      physicalAddressDisclosed := False
+      homeAddressDisclosed := False
+      workAddressDisclosed := False } := by
+  simp [DVASection7ChildAddressNonDisclosureCompliant,
+    DVASection7ChildAddressProtectedPersonQualifies,DVASection1Child]
 
 end DomesticViolenceAct
