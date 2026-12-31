@@ -2433,13 +2433,15 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Disposition:** implementation complete; verify all cost inquiry, State-payment and refund consumers and complete the AR-037 nested-unit/source review.
 
 
-## U-139 — Section 5B(10)(a) cost liability omits the court-otherwise exception and direction/provider cost nexus — OPEN
+## U-139 — Section 5B(10)(a) cost liability lacks typed direction/provider/communication nexus — OPEN
 
-**Current-Act scope:** s 5B(10)(a).
+**Current-Act scope:** s 5B(10)(a), read with ss 5B(1)(b), 5B(6)(a), 5B(7) and 5B(9).
 
-**Defect:** the current cost-liability predicate requires the complainant to be liable for the enumerated tariff categories unconditionally. It does not model the express “unless the court orders otherwise” exception, nor does it bind the costs to costs actually incurred by the service provider in complying with the same s 5B(1) direction. The current facts carry a complainant identity but no typed direction/provider/communication link.
+**Source correction:** the current consolidated Act text does **not** state an express “unless the court orders otherwise” exception in s 5B(10)(a). Paragraph (a) states that the complainant is liable for the specified costs. Paragraphs (b) and (c) separately give the court discretion to hold an ability-to-pay inquiry and make an order relating to payment, including a State-payment order. That payment discretion must not be misrepresented as an express exception to paragraph (a)'s liability rule. The earlier issue wording asserting such an exception was inaccurate and is superseded by this correction.
 
-**Required correction:** link the cost liability to a valid s 5B(1) direction, the same DVA complainant, directed provider and communication; represent the costs as incurred by that provider in complying with that direction; and model the court-otherwise order as a conditional, same-DVA-court override without assuming the court must always absolve the complainant. Add positive, no-override, override, wrong-provider, wrong-direction and no-costs regressions.
+**Defect:** the current cost-liability predicate requires complainant liability for the enumerated tariff categories, but it does not bind the claimed costs to costs actually incurred by the relevant provider in carrying out the same DVA direction/communication lifecycle. The facts carry a complainant identity but no typed direction/provider/communication continuity.
+
+**Required correction:** retain the statutory liability rule without inventing a court-otherwise exception; model the categories of costs actually incurred under s 5B(10)(a), and bind the complainant, directed provider, direction, communication and relevant service/removal/notification events to the same source facts. Keep the discretionary payment inquiry and payment-order route in s 5B(10)(b)–(c) separate from liability. Add positive, no-cost, wrong-provider, wrong-direction and wrong-communication regressions.
 
 **Verification:** not implemented; no CI claim.
 
