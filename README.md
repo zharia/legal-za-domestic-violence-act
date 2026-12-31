@@ -122,16 +122,16 @@ Exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-vio
 
 ## 31 December 2026 — s 5B prescribed-use closure
 
-<badge color="success">67/67 currently inventoried use-sites operationally joined</badge>
+<badge color="success">72/72 prescribed-use sites operationally joined</badge>
 
-All 19 distinct s 5B prescribed-use constructors are composed with active operational facts and identity anchors. The s 4, s 4A, s 5A, s 5, s 6 and s 8 batches add 25 further use-sites. The master inventory is 67/67 across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6 and 8. Exact-head full CI [53028706335](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028706335) passed at `5c0fa0ed3e6eece01dbb3481331be1b52f13ab9b`, including the executable model inventory. The wider Act-wide A5 consumer audit remains open. See the dated source closure notes for ss 2–8.
+All 19 distinct s 5B prescribed-use constructors are composed with active operational facts and identity anchors. The s 4, s 4A, s 5A, s 5, s 6, s 8, s 9, s 10 and s 13 batches complete the master inventory at 72/72 across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10 and 13. Exact-head full CI [53029936199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53029936199) passed at `6481d69111daa08489f6c879740169e65b72f68b`, including the executable model inventory. The prescribed-use slice of U-107 is closed; the broader section 1 definition-consumer audit remains open. See the dated source closure notes.
 
 **Source correction:** s 5B(4)(b) does not prescribe the form of the provider's additional-evidence affidavit; s 5B(6)(c) prescribes the form of the court's request affidavit, while the provider's evidence is by affidavit. The model preserves that distinction.
 
 
 ## 31 December 2026 — cross-section prescribed-use expansion
 
-**67/67 currently inventoried use-sites are now operationally joined** across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6 and 8. The master finite inventory in `DVAActOnly/Definitions.lean` has exact-length, duplicate-free and completeness proofs. Each generic prescribed-use evidence record is tagged with a canonical use-site and bound to the operational event/matter identity and the s 1/s 19 definition. The s 5B-specific 19-site inventory maps into this master list.
+**72/72 currently inventoried use-sites are now operationally joined** across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10 and 13. The master finite inventory in `DVAActOnly/Definitions.lean` has exact-length, duplicate-free and completeness proofs. Each generic prescribed-use evidence record is tagged with a canonical use-site and bound to the operational event/matter identity and the s 1/s 19 definition. The s 5B-specific 19-site inventory maps into this master list.
 
 Exact-head full CI [53028706335](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028706335) passed at code head `84638419042d7693bd114178b37f8e67da83cde6`. Details: the source closure notes for ss 2–8.
 
