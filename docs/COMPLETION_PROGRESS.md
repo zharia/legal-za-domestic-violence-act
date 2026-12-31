@@ -12256,4 +12256,9 @@ The existing s 7(3) predicate bound the payment obligation to the s 7(1)(c) shar
 
 ## Section 7(4A)(c) report-acquiring prosecutor identity — 31 December 2026
 
-Found and corrected an unused actor identity in the s 7(4A)(c) report-duty facts. The duty now binds the identity of the prosecutor who obtains the report to the same prosecutor whose attachment to the relevant court is established. A negative regression rejects a different report-acquiring prosecutor, and the core theorem exposes the equality. The unused paragraph (b) magistrate identity token was removed; the court-membership qualification remains. Source: `source/dva-section7-4a-c-prosecutor-report-identity-2026-12-31.md`. U-116 is in verification; latest exact-head CI [52954459500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954459500) is pending.
+Found and corrected an unused actor identity in the s 7(4A)(c) report-duty facts. The duty now binds the identity of the prosecutor who obtains the report to the same prosecutor whose attachment to the relevant court is established. A negative regression rejects a different report-acquiring prosecutor, and the core theorem exposes the equality. The unused paragraph (b) magistrate identity token was removed; the court-membership qualification remains. Source: `source/dva-section7-4a-c-prosecutor-report-identity-2026-12-31.md`. U-116 is resolved; exact-head full CI [52954752370](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954752370) passed at `7329e7808d3922be76fdc8a10f6adf5c35f49073`.
+
+
+## Section 7(4A)(a) evidence identity continuity — 31 December 2026
+
+Bound the evidence supporting a paragraph (a) appearance order to the same section 6 hearing, protection order and respondent recorded in the order facts. Added separate negative regressions for mismatched hearing, protection-order and respondent identities; a core theorem exposes all three links. Source: `source/dva-section7-4a-a-evidence-identity-2026-12-31.md`. U-117 is in verification; exact-head full CI [52954999569](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52954999569) pending.
