@@ -38,3 +38,8 @@ Accepted operational s 5B uses now include:
 Thus 7 of 20 distinct s 5B use-sites have accepted operational joins; 13 remain. The outstanding sites concern the s 5B(1)(b) direction form and information furnishing/affidavit; s 5B(6) removal-order and provider-challenge forms/manners/additional evidence/outcome notice; and s 5B(9) provider-register change notification and list availability. The other sections' current “prescribed” occurrences across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19 also remain to be grouped, dispositioned and linked.
 
 This is a bounded A5 increment, not closure of A5, U-001 or U-002. Regulations and form contents remain opaque. See also `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md` and `source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md`.
+
+
+## Subsequent s 5B(6)(a) acceptance
+
+The removal-order form and manner were subsequently joined to the active removal-order record in `DVAActOnly/Section5BRemovalOrderPrescribedLink.lean`; exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53015888694) passed. The aggregate accepted count is now nine of 20. See `source/dva-section1-prescribed-s5b-removal-order-join-2026-12-31.md`.
