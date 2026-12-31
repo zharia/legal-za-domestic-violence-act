@@ -2,7 +2,7 @@
 
 **Date:** 31 December 2026  
 **Status:** ACCEPTED — all five s 9/10/13 use-sites are operationally joined.  
-**Accepted code head:** `9f79119854`.  
+**Accepted code head:** `6481d69111daa08489f6c879740169e65b72f68b`.  
 **Scope:** the current DVA text only. Prescribed procedures and instruments remain opaque; no regulations, forms, National Instructions or external enactments are imported.
 
 ## Source-derived use-sites and active joins
@@ -35,6 +35,6 @@ The five constructors extend the master `DVASection1PrescribedConsumerUse` inven
 
 ## Acceptance boundary
 
-**Exact-head full CI:** [53029726861](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53029726861) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+**Exact-head full CI:** [53029936199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53029936199) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory, including the 15 identity-boundary regression theorems.
 
-This increment closes the five s 9, s 10 and s 13 consumer sites. It does not complete the whole 65-occurrence semantic classification until the occurrence ledger is reconciled against these five joins and the two s 19 scope dispositions. It does not close the 93-rule semantic review, 693 nested-unit semantic/proof/test acceptance, 720-row reverse traceability, unresolved commencement intervals or independent legal review.
+This increment closes the five s 9, s 10 and s 13 consumer sites. Fifteen negative theorems now reject wrong use-site, event and matter/document identities across the five joins. This closes U-107's prescribed-use inventory. It does not close the 93-rule semantic review, 693 nested-unit semantic/proof/test acceptance, 720-row reverse traceability, unresolved commencement intervals or independent legal review.
