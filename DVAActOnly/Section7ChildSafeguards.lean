@@ -78,6 +78,12 @@ theorem dva_s7_5_c_address_rule_binds_same_order_and_protected_person
       f.orderProtectedPersonIdentity = f.protectedPersonIdentity :=
   ⟨h.1,h.2.1,h.2.2.1⟩
 
+theorem dva_s7_5_c_address_rule_requires_protected_person
+    (f : DVASection7ChildAddressNonDisclosureFacts)
+    (h : DVASection7ChildAddressNonDisclosureCompliant f) :
+    DVASection7ChildAddressProtectedPersonQualifies f :=
+  h.2.2.2.2.1
+
 theorem dva_s7_5_c_address_rule_protects_physical_home_and_work_addresses
     (f : DVASection7ChildAddressNonDisclosureFacts)
     (h : DVASection7ChildAddressNonDisclosureCompliant f)
