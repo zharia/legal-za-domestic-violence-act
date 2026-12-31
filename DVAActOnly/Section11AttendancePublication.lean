@@ -2,11 +2,6 @@ import DVAActOnly.Court
 
 namespace DomesticViolenceAct
 
-inductive DVASection11TextVersion
-  | originalAct116
-  | substitutedByAct14Of2021
-  deriving DecidableEq, Repr
-
 /-!
 # DVA section 11: attendance and publication
 
@@ -109,7 +104,6 @@ def DVASection11IdentityPublicationCompliant
      ¬ f.informationMightIndirectlyRevealPartyIdentity)
 
 structure DVASection11CourtPublicationDirectionFacts where
-  textVersion : DVASection11TextVersion
   informationRelatesToDVAProceedings : Prop
   informationIsFurtherToIdentityProhibition : Prop
   courtFacts : DVASection1CourtFacts
@@ -128,21 +122,16 @@ def DVASection11LawReportException
     ¬ f.lawReportRevealsPartyIdentities ∧
     ¬ f.lawReportRevealsWitnessIdentities
 
-/-- The original paragraph (b) required information "further to" the
-identity prohibition; the substituted paragraph removes that limitation.
-The text version is explicit because its commencement interval is not
-established by permitted Act text. -/
+/-- Current s 11(2)(b): a direction may concern any information relating
+to proceedings under the Act; no "further to" identity-prohibition
+qualification is imported. -/
 def DVASection11CourtPublicationDirectionCompliant
     (f : DVASection11CourtPublicationDirectionFacts) : Prop :=
   f.courtDirectedNoPublication →
     (DVASection1CourtQualifies f.courtFacts ∧
       f.courtSatisfiedInterestsOfJustice ∧
-      f.informationRelatesToDVAProceedings ∧
-      (f.textVersion = .substitutedByAct14Of2021 ∨
-        f.informationIsFurtherToIdentityProhibition))
+      f.informationRelatesToDVAProceedings)
 
-/-- A direction applies to publication of information relating to DVA
-proceedings, except for a bona fide report meeting all statutory safeguards. -/
 def DVASection11PublicationDirectionApplies
     (f : DVASection11CourtPublicationDirectionFacts) : Prop :=
   f.courtDirectedNoPublication ∧
@@ -156,9 +145,7 @@ theorem dva_s11_publication_direction_requires_interests_of_justice
     (hDirected : f.courtDirectedNoPublication) :
     DVASection1CourtQualifies f.courtFacts ∧
       f.courtSatisfiedInterestsOfJustice ∧
-      f.informationRelatesToDVAProceedings ∧
-      (f.textVersion = .substitutedByAct14Of2021 ∨
-        f.informationIsFurtherToIdentityProhibition) :=
+      f.informationRelatesToDVAProceedings :=
   h hDirected
 
 structure DVASection11PublicationFacts where
@@ -255,8 +242,7 @@ example : ¬ DVASection11AttendanceCompliant
 
 private def s11AnonymousBonaFideReport :
     DVASection11CourtPublicationDirectionFacts :=
-  { textVersion := .substitutedByAct14Of2021
-    informationRelatesToDVAProceedings := True
+  { informationRelatesToDVAProceedings := True
     informationIsFurtherToIdentityProhibition := False
     courtFacts := s11CourtFacts
     courtDirectedNoPublication := True
@@ -286,22 +272,6 @@ example : ¬ DVASection11IdentityPublicationCompliant
       informationMightDirectlyRevealPartyIdentity := False
       informationMightIndirectlyRevealPartyIdentity := True } := by
   simp [DVASection11IdentityPublicationCompliant]
-
-example : ¬ DVASection11CourtPublicationDirectionCompliant
-    { s11AnonymousBonaFideReport with
-      textVersion := .originalAct116
-      informationIsFurtherToIdentityProhibition := False } := by
-  simp [DVASection11CourtPublicationDirectionCompliant,
-    s11AnonymousBonaFideReport,s11CourtFacts,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
-
-example : DVASection11CourtPublicationDirectionCompliant
-    { s11AnonymousBonaFideReport with
-      textVersion := .originalAct116
-      informationIsFurtherToIdentityProhibition := True } := by
-  simp [DVASection11CourtPublicationDirectionCompliant,
-    s11AnonymousBonaFideReport,s11CourtFacts,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion]
 
 example : DVASection11CourtPublicationDirectionCompliant
     { s11AnonymousBonaFideReport with
