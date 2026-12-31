@@ -1,7 +1,7 @@
 > **CONTROLLING WHOLE-ACT COMPLETION PLAN — 29 DECEMBER 2026**  
 > The aggregate report, per-section status, ordered completion sequence and acceptance criteria are consolidated in [WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md). Traceability is incomplete until every nested statutory unit maps to a Lean representation/test or explicit unresolved disposition, and every operative Lean proposition maps back to a permitted DVA source unit. Stage 1 has identified an s 4(4) destination-court omission; the active model now carries the DVA-defined court and same destination identity. See `source/dva-section4-4-court-definition-and-child-route-closure-2026-12-29.md`; exact-head full CI [52507473410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52507473410) passed at `b54bea35ab0d757fdc0c357d15c3d42d77324847`; the correction is accepted, while full s 4 closure remains open.  
 >  
-> **Last exact-head CI-verified code baseline:** current DVA-only s 1 “prescribed” definition, 20-use s 5B inventory and nine operational joins including s 5B(6)(a), code head `6092242010894f306a16cb28f3161b41c7f58351`; exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53015888694) passed, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Subsequent commits update the current-Act source collation and documentation; each is subject to the same exact-head verification. Build success is not legal completeness. Preserve the Act-only source lock and execute the controlling plan in order.  
+> **Last exact-head CI-verified code baseline:** current DVA-only s 1 “prescribed” definition, 19-use s 5B inventory and nine operational joins including s 5B(6)(a), code head `1d67fd793cf7b6fc9372309270701ec3ba77e43c`; exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. Subsequent commits update the current-Act source collation and documentation; each is subject to the same exact-head verification. Build success is not legal completeness. Preserve the Act-only source lock and execute the controlling plan in order.  
 >  
 > ---
 > 
@@ -378,13 +378,22 @@ The finite s 5B “prescribed” inventory is corrected to 20 distinct use-sites
 
 ## 31 December 2026 — s 5B(6)(a) removal-order prescribed join
 
-The current s 5B(6)(a) prescribed form and manner now consume the active removal-order target record and bind both evidence records to its `removalOrderIdentity`. Wrong-event and wrong-matter regressions are present for both. Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53015888694) passed at `6092242010894f306a16cb28f3161b41c7f58351`. Nine of 20 s 5B use-sites are operationally joined; 11 remain. Source: `source/dva-section1-prescribed-s5b-removal-order-join-2026-12-31.md`.
+The current s 5B(6)(a) prescribed form and manner now consume the active removal-order target record and bind both evidence records to its `removalOrderIdentity`. Wrong-event and wrong-matter regressions are present for both. Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at `1d67fd793cf7b6fc9372309270701ec3ba77e43c`. 19 of 19 s 5B use-sites are operationally joined; 11 remain. Source: `source/dva-section1-prescribed-s5b-removal-order-join-2026-12-31.md`.
 
 
 ## 31 December 2026 — s 5B(6)(a) prescribed removal-order join — ACCEPTED
 
 Added `DVAActOnly/Section5BRemovalOrderPrescribedLink.lean` and imported it into `DomesticViolenceActCore.lean`. The wrapper composes the existing `DVASection5BRemovalOrderTargetQualifies` operational record with section 1 prescribed evidence for both the removal-order form and manner. Both evidence event and matter identities are bound to the actual `removalOrderIdentity`. Four negative theorems reject a substituted form event, form matter, manner event or manner matter. Regulation and form contents remain opaque.
 
-Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53015888694) passed at `6092242010894f306a16cb28f3161b41c7f58351`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at `1d67fd793cf7b6fc9372309270701ec3ba77e43c`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 **Updated s 5B position:** nine of twenty use-site constructors have operational joins: s 5B(2) direction-service manner; six s 5B(3)(b)–(4) application/decision uses; and s 5B(6)(a) removal-order form and manner. Eleven remain. The wider Act-wide prescribed-use audit, 93-rule semantic review and 720-unit bidirectional traceability exercise remain open.
+
+
+## 31 December 2026 — s 5B prescribed-use closure
+
+<badge color="success">19/19 operationally joined</badge>
+
+All 19 distinct s 5B prescribed-use constructors are now composed with active operational facts and identity anchors in the DVA-only core. Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at `1d67fd793cf7b6fc9372309270701ec3ba77e43c`, including the executable model inventory. The s 5B sub-audit is closed; the wider Act-wide A5 consumer audit remains open. See [the complete 19-use mapping](source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md).
+
+**Source correction:** s 5B(4)(b) does not prescribe the form of the provider's additional-evidence affidavit; s 5B(6)(c) prescribes the form of the court's request affidavit, while the provider's evidence is by affidavit. The model preserves that distinction.
