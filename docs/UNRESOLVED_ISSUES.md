@@ -2230,4 +2230,4 @@ Added `DVAActOnly/Section5BRemovalOrderPrescribedLink.lean` and imported it into
 
 Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53015888694) passed at `6092242010894f306a16cb28f3161b41c7f58351`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-**Updated s 5B position:** all 19 of 19 prescribed-use constructors are operationally joined. The wider Act-wide prescribed-use audit, 93-rule semantic review and per-unit 720-source-unit Lean proof/test and reverse-traceability work remain open.
+**Updated prescribed-use position:** all 72/72 currently inventoried use-sites across ss 2–13 are operationally joined; s 19(1)(a)/(d) are explicitly dispositioned as regulation-authority scope references. U-107's “prescribed” slice is closed. The wider 52-term section 1 definition-consumer audit, 93-rule semantic review, 693 nested-unit proof/test acceptance, 720-row reverse traceability, bounded commencement/interpretation work and independent South African legal review remain open.
