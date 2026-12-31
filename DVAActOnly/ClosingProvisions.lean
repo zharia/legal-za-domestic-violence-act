@@ -68,20 +68,20 @@ def DVASection21SavingsApplies
   f.matterMadeInstitutedOrGrantedUnderThatAct ∧
   f.sourceMatterKind ≠ .other
 
-/-- The kind is preserved by the deeming rule; the DVA does not silently
-convert an application or proceeding into an interdict/protection order. -/
+/-- The deemed matter kind is available only after proof that the
+statutory predecessor-Act and matter-class conditions are satisfied. The
+kind is preserved; no application/proceeding is silently converted into an
+interdict. -/
 def DVASection21DeemedMatterKind
-    (kind : DVASection21LegacyMatterKind) :
-    Option DVASection21LegacyMatterKind :=
-  match kind with
-  | .application => some .application
-  | .proceeding => some .proceeding
-  | .interdict => some .interdict
-  | .other => none
+    (f : DVASection21SavingsFacts)
+    (_h : DVASection21SavingsApplies f) : DVASection21LegacyMatterKind :=
+  f.sourceMatterKind
 
-/-- The original matter identity is retained through the statutory deeming. -/
+/-- The deemed matter identity is available only for a matter satisfying
+the statutory savings gateway. -/
 def DVASection21DeemedMatterIdentity
-    (f : DVASection21SavingsFacts) : Nat :=
+    (f : DVASection21SavingsFacts)
+    (_h : DVASection21SavingsApplies f) : Nat :=
   f.sourceMatterIdentity
 
 theorem dva_s21_savings_requires_repealed_act_and_qualifying_matter
@@ -92,20 +92,30 @@ theorem dva_s21_savings_requires_repealed_act_and_qualifying_matter
       f.sourceMatterKind ≠ .other := h
 
 theorem dva_s21_savings_preserves_matter_identity
-    (f : DVASection21SavingsFacts) :
-    DVASection21DeemedMatterIdentity f = f.sourceMatterIdentity := rfl
+    (f : DVASection21SavingsFacts)
+    (h : DVASection21SavingsApplies f) :
+    DVASection21DeemedMatterIdentity f h = f.sourceMatterIdentity := rfl
 
-theorem dva_s21_application_is_deemed_as_application :
-    DVASection21DeemedMatterKind .application = some .application := rfl
+theorem dva_s21_application_is_deemed_as_application
+    (f : DVASection21SavingsFacts)
+    (h : DVASection21SavingsApplies f)
+    (hKind : f.sourceMatterKind = .application) :
+    DVASection21DeemedMatterKind f h = .application := by
+  simp [DVASection21DeemedMatterKind,hKind]
 
-theorem dva_s21_proceeding_is_deemed_as_proceeding :
-    DVASection21DeemedMatterKind .proceeding = some .proceeding := rfl
+theorem dva_s21_proceeding_is_deemed_as_proceeding
+    (f : DVASection21SavingsFacts)
+    (h : DVASection21SavingsApplies f)
+    (hKind : f.sourceMatterKind = .proceeding) :
+    DVASection21DeemedMatterKind f h = .proceeding := by
+  simp [DVASection21DeemedMatterKind,hKind]
 
-theorem dva_s21_interdict_is_deemed_as_interdict :
-    DVASection21DeemedMatterKind .interdict = some .interdict := rfl
-
-theorem dva_s21_other_matter_is_not_in_deeming_classes :
-    DVASection21DeemedMatterKind .other = none := rfl
+theorem dva_s21_interdict_is_deemed_as_interdict
+    (f : DVASection21SavingsFacts)
+    (h : DVASection21SavingsApplies f)
+    (hKind : f.sourceMatterKind = .interdict) :
+    DVASection21DeemedMatterKind f h = .interdict := by
+  simp [DVASection21DeemedMatterKind,hKind]
 
 theorem dva_s21_savings_rejects_non_predecessor_act_origin
     (f : DVASection21SavingsFacts)
@@ -124,12 +134,8 @@ theorem dva_s21_savings_rejects_matter_not_made_under_predecessor_act
 theorem dva_s21_savings_always_maps_to_one_of_three_deemed_classes
     (f : DVASection21SavingsFacts)
     (h : DVASection21SavingsApplies f) :
-    DVASection21DeemedMatterKind f.sourceMatterKind ≠ none := by
-  cases hKind : f.sourceMatterKind with
-  | application => simp [DVASection21DeemedMatterKind, hKind]
-  | proceeding => simp [DVASection21DeemedMatterKind, hKind]
-  | interdict => simp [DVASection21DeemedMatterKind, hKind]
-  | other => exact False.elim (h.2.2 hKind)
+    DVASection21DeemedMatterKind f h ≠ .other :=
+  h.2.2
 
 theorem dva_s21_savings_excludes_other_matter
     (f : DVASection21SavingsFacts)
@@ -165,11 +171,14 @@ example : DVASection21SavingsApplies s21ProceedingFixture := by
 example : DVASection21SavingsApplies s21InterdictFixture := by
   simp [DVASection21SavingsApplies,s21InterdictFixture]
 
-example : DVASection21DeemedMatterKind .application = some .application := rfl
+example : DVASection21DeemedMatterKind s21ApplicationFixture
+    (by simp [DVASection21SavingsApplies,s21ApplicationFixture]) = .application := rfl
 
-example : DVASection21DeemedMatterKind .proceeding = some .proceeding := rfl
+example : DVASection21DeemedMatterKind s21ProceedingFixture
+    (by simp [DVASection21SavingsApplies,s21ProceedingFixture]) = .proceeding := rfl
 
-example : DVASection21DeemedMatterKind .interdict = some .interdict := rfl
+example : DVASection21DeemedMatterKind s21InterdictFixture
+    (by simp [DVASection21SavingsApplies,s21InterdictFixture]) = .interdict := rfl
 
 example : ¬ DVASection21SavingsApplies
     { s21ApplicationFixture with sourceMatterKind := .other } := by
@@ -185,7 +194,8 @@ example : ¬ DVASection21SavingsApplies
       matterMadeInstitutedOrGrantedUnderThatAct := False } := by
   simp [DVASection21SavingsApplies,s21ApplicationFixture]
 
-example : DVASection21DeemedMatterIdentity s21ApplicationFixture = 101 := rfl
+example : DVASection21DeemedMatterIdentity s21ApplicationFixture
+    (by simp [DVASection21SavingsApplies,s21ApplicationFixture]) = 101 := rfl
 
 /-! ## Section 22 — short title and commencement -/
 
