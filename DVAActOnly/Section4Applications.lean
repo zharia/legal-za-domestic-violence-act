@@ -635,8 +635,6 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
     { childIdentity := 20
       courtFacts := {
         courtIdentity := 1
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
         magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
       applicationCourtIdentity := 1
       childAgeInYears := 17
@@ -652,8 +650,6 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
     { childIdentity := 20
       courtFacts := {
         courtIdentity := 1
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 2
       childAgeInYears := 17
@@ -748,8 +744,6 @@ example : DVASection4ChildIndependentApplicationPermitted
     { childIdentity := 20
       courtFacts := {
         courtIdentity := 1
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       childAgeInYears := 17
@@ -765,8 +759,6 @@ example : DVASection4ChildIndependentApplicationPermitted
     { childIdentity := 20
       courtFacts := {
         courtIdentity := 1
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       childAgeInYears := 12
@@ -782,8 +774,6 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
     { childIdentity := 20
       courtFacts := {
         courtIdentity := 1
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       childAgeInYears := 18
@@ -799,8 +789,6 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
     { childIdentity := 20
       courtFacts := {
         courtIdentity := 1
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       childAgeInYears := 17
@@ -816,8 +804,6 @@ example : ¬ DVASection4ChildIndependentApplicationPermitted
     { childIdentity := 20
       courtFacts := {
         courtIdentity := 1
-        anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-        familyCourtEstablishedInTermsOfAnActOfParliament := False
         magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
       applicationCourtIdentity := 1
       childAgeInYears := 17
@@ -1057,8 +1043,6 @@ private def section4JurisdictionFacts :
     DVASection12JurisdictionFacts :=
   { courtFacts := {
       courtIdentity := 70
-      anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-      familyCourtEstablishedInTermsOfAnActOfParliament := False
       magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
     connectingBasisMatchesCourtArea := fun basis =>
       basis = .complainantTemporaryResidence }
