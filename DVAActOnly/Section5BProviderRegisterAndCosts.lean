@@ -1005,4 +1005,62 @@ example : ¬ DVASection5BCostLiabilityQualifies
     DVASection1ElectronicCommunicationsServiceQualifies,dvaSection5BTariffCategories,
     dva_s5b_particulars_fixture_gateway_qualifies]
 
+
+private def s5bCostInformationAndNotificationFixture :
+    DVASection5BCostLiabilityFacts :=
+  { s5bCostNotificationOnlyFixture with
+    informationProvisionCostsActuallyIncurred := True
+    costCategories := [.informationUnderSection5B1b, .informationUnderSection5B7] }
+
+example : DVASection5BCostLiabilityQualifies
+    s5bCostInformationAndNotificationFixture := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostInformationAndNotificationFixture,
+    s5bCostNotificationOnlyFixture,s5bCostNotificationFactsFixture,
+    s5bCostNotificationCommunicationFixture,s5bCostLiabilityFixture,
+    DVASection5BRespondentNotificationDutySatisfied,
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,dvaSection5BTariffCategories,
+    dva_s5b_particulars_fixture_gateway_qualifies]
+
+example : ¬ DVASection5BCostLiabilityQualifies
+    { s5bCostInformationAndNotificationFixture with
+      notificationCostEventIdentity := informationProvisionCostEventIdentity } := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostInformationAndNotificationFixture,
+    s5bCostNotificationOnlyFixture,s5bCostNotificationFactsFixture,
+    s5bCostNotificationCommunicationFixture,s5bCostLiabilityFixture,
+    DVASection5BRespondentNotificationDutySatisfied,
+    DVASection5BRespondentNotificationElectronicCommunicationQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,dvaSection5BTariffCategories,
+    dva_s5b_particulars_fixture_gateway_qualifies]
+
+example : ¬ DVASection5BCostLiabilityQualifies
+    { s5bCostRemovalOnlyFixture with removalCostOrderIdentity := 999 } := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostRemovalOnlyFixture,
+    s5bCostLiabilityFixture,s5bCostRemovalTargetFixture,
+    s5bCostRemovalCommunicationFixture,s5bCostRemovalProviderFixture,
+    s5bCostRemovalHostFixture,DVASection5BRemovalOrderTargetQualifies,
+    DVASection5BHostQualifies,DVASection1CourtQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies,DVASection1DisclosureCapability,
+    dvaSection5BTariffCategories]
+
+example : ¬ DVASection5BCostLiabilityQualifies
+    { s5bCostRemovalOnlyFixture with removalCostCommunicationIdentity := 999 } := by
+  simp [DVASection5BCostLiabilityQualifies,s5bCostRemovalOnlyFixture,
+    s5bCostLiabilityFixture,s5bCostRemovalTargetFixture,
+    s5bCostRemovalCommunicationFixture,s5bCostRemovalProviderFixture,
+    s5bCostRemovalHostFixture,DVASection5BRemovalOrderTargetQualifies,
+    DVASection5BHostQualifies,DVASection1CourtQualifies,
+    DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
+    DVASection1ElectronicCommunicationsServiceProviderQualifies,
+    DVASection1ElectronicCommunicationsServiceQualifies,
+    DVASection1ElectronicCommunicationsNetworkQualifies,DVASection1DisclosureCapability,
+    dvaSection5BTariffCategories]
+
 end DomesticViolenceAct
