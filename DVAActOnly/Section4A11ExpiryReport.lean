@@ -62,7 +62,7 @@ theorem dva_s4a_11_expiry_report_requires_same_notice_and_expired_period
     f.noticeIdentity = f.directionFacts.noticeIdentity ∧
       f.noticePeriodExpired ∧ f.reportFiledAtExpiry :=
   by
-    rcases h with ⟨_,hNotice,hExpired,_,_,_,_,hAtExpiry,_,_⟩
+    rcases h with ⟨_,hNotice,hExpired,_,_,_,_,_,hAtExpiry,_,_⟩
     exact ⟨hNotice,hExpired,hAtExpiry⟩
 
 theorem dva_s4a_11_report_requires_prescribed_information_and_clerk_filing
@@ -73,7 +73,7 @@ theorem dva_s4a_11_report_requires_prescribed_information_and_clerk_filing
       DVASection1ClerkOfCourtQualifies f.filingClerkFacts ∧
       f.filingClerkFacts.personIdentity = f.filingClerkIdentity ∧
       f.filingInPrescribedManner := by
-  rcases h with ⟨_,_,_,hContents,hFiled,hClerk,hClerkId,_,hManner,_⟩
+  rcases h with ⟨_,_,_,_,hContents,hFiled,hClerk,hClerkId,_,hManner,_⟩
   exact ⟨hContents,hFiled,hClerk,hClerkId,hManner⟩
 
 theorem dva_s4a_11_station_commander_route_uses_s4a7_commander
@@ -81,7 +81,7 @@ theorem dva_s4a_11_station_commander_route_uses_s4a7_commander
     (h : DVASection4A11ExpiryReportCompliant f)
     (hRoute : f.submitterRoute = .stationCommander) :
     f.submitterIdentity = f.directionFacts.stationCommanderIdentity := by
-  rcases h with ⟨_,_,_,_,_,_,_,_,_,hSubmitter⟩
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hSubmitter⟩
   simpa [DVASection4A11ExpiryReportCompliant,hRoute] using hSubmitter
 
 theorem dva_s4a_11_delegate_route_requires_delegation_by_same_commander
@@ -91,8 +91,8 @@ theorem dva_s4a_11_delegate_route_requires_delegation_by_same_commander
     f.submitterIdentity = f.delegateIdentity ∧
       f.delegationGrantedByIdentity = f.directionFacts.stationCommanderIdentity ∧
       0 < f.delegationIdentity := by
-  simp [DVASection4A11ExpiryReportCompliant,hRoute] at h
-  exact h.2.2.2.2.2.2.2.2.2.2
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,hSubmitter⟩
+  simpa [DVASection4A11ExpiryReportCompliant,hRoute] using hSubmitter
 
 
 theorem dva_s4a_11_report_requires_positive_report_identity
