@@ -85,7 +85,7 @@ theorem dva_s7_1_d_specified_part_uses_DVA_residence_without_c_best_interests
     ⟨hResidence,hResidenceIdentity,_,_,_,hShared,_⟩
   have hPart := h.1 hImposed
   have hPartSameResidence := hPart.2.2.2.1.trans hResidenceIdentity.symm
-  exact ⟨hResidence,hResidenceIdentity,hShared,hPartSameResidence,hPart.2.2.2⟩
+  exact ⟨hResidence,hResidenceIdentity,hShared,hPartSameResidence,hPart.2.2.2.2⟩
 
 
 
