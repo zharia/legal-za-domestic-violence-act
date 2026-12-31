@@ -124,7 +124,6 @@ def DVASection7_4AWarrantCompliant
       f.magistrateCourtFacts.magistratesCourtForDistrictContemplatedUnderReferencedAct ∧
       f.magistrateBelongsToRelevantCourt ∧
       f.prosecutorAttachedToRelevantCourt ∧
-      f.reportObtainedByProsecutorIdentity = f.prosecutorIdentity ∧
       f.prosecutorCourtIdentity =
         f.appearanceOrderFacts.specifiedMagistratesCourtIdentity ∧
       f.warrantRequestedByProsecutor ∧
