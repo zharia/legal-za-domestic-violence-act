@@ -629,3 +629,10 @@ Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-vio
 3. **720-unit Lean traceability closure:** the 720/720 source-path/canonical-ID mappings are accepted. The remaining task is per-unit semantic/proof/test acceptance and reverse traceability from operative Lean predicates back to source, not redoing the accepted path mapping.
 4. **Bounded interpretation and commencement:** resolve or explicitly disposition each remaining interval/commencement question using permitted Act/amending-Act sources. Preserve proclamation-dependent effective intervals and s 6A commencement as unresolved where the project source boundary does not establish a date; do not infer dates from excluded proclamations or external implementation material.
 5. **Final assurance:** complete source/version reconciliation, cross-scenario regressions, proof-hole and CI review, and independent South African legal review. No whole-Act completion claim before these gates close.
+
+
+## 31 December 2026 — current A5 prescribed-use position
+
+The master `DVASection1PrescribedConsumerUse` inventory now contains 27 distinct sites across ss 2, 2A, 2B, 3 and 5B. Exact length, no-duplicates and completeness are proved. Generic evidence is tagged with the canonical use-site and bound to the operational event/matter identity and s 1 definition. The 19 s 5B sites map into this master inventory. Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at `03ff4a33dac5378552c4d80f66e44beea1ac2047`. Details: `source/dva-section1-prescribed-ss2-3-consumer-closure-2026-12-31.md`.
+
+The next A5 batch is ss 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19. A5 remains open until those occurrences are grouped and linked or expressly dispositioned.
