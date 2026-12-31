@@ -24,7 +24,7 @@ The completion denominator is the current Act's operative units: Preamble, long 
 | s 4A — electronic applications | All twelve subsections represented; exact-head CI previously passed | Final source-unit and operative-boundary reconciliation |
 | s 5 — interim protection orders | Extensive interim-order model | Subsection source/semantic reconciliation and consumer audit |
 | s 5A — child investigation | Act-only child-investigation model exists | Complete provision-by-provision closure record |
-| s 5B — electronic service providers | Provider duties, removal orders, register, costs, response and offence interfaces substantially modelled; s 5B(11) routes composed with s 17(3); the 20-use prescribed inventory is present; s 5B(2) and six s 5B(3)(b)–(4) uses are joined to operational records, while 13 s 5B uses remain open | Subsection-level source proof and operative branch completeness |
+| s 5B — electronic service providers | Provider duties, removal orders, register, costs, response and offence interfaces substantially modelled; s 5B(11) routes composed with s 17(3); all 19 prescribed-use constructors are joined to operational records with identity continuity. | Remaining subsection-level source proof, reverse traceability and extension/cancellation cross-scenario review |
 | s 5C — reciprocal orders | Reciprocal protection-order model and court links exist | Final current-source and semantic reconciliation |
 | s 6 — final protection orders | Merits, hearing, service, forwarding, capture and effects extensively modelled | Source/traceability reconciliation |
 | s 6A — repository administrator | Appointment, qualifications, administrative duties, consultation and repository identity modelled | Commencement remains unestablished within the permitted source corpus; do not assign an effective date |
@@ -291,7 +291,7 @@ The 19-use s 5B prescribed inventory is accepted as a finite source-use catalogu
 - [x] Wrong application-event, wrong matter and wrong outcome-notice event/matter regressions are present.
 - [x] Exact-head full CI [53014917685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53014917685) passed at `1af8dc76a2ae805ed3b08b7989dd559659f374aa`.
 
-**Remaining:** 11 of 20 s 5B use-sites and all other current “prescribed” occurrences outside s 5B remain subject to operational joins or reasoned dispositions. This does not close A5/U-001/U-002. See `source/dva-section1-prescribed-s5b-application-decision-join-2026-12-31.md`.
+**Remaining:** 0 of 19 s 5B use-sites and all other current “prescribed” occurrences outside s 5B remain subject to operational joins or reasoned dispositions. This does not close A5/U-001/U-002. See `source/dva-section1-prescribed-s5b-application-decision-join-2026-12-31.md`.
 
 
 ## 31 December 2026 — s 5B(6)(a) removal-order prescribed join
@@ -302,7 +302,7 @@ The 19-use s 5B prescribed inventory is accepted as a finite source-use catalogu
 - [x] `DVAActOnly/Section5BRemovalOrderPrescribedLink.lean` is imported by `DomesticViolenceActCore.lean`.
 - [x] Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at `1d67fd793cf7b6fc9372309270701ec3ba77e43c`.
 
-**Remaining:** 11 of 20 s 5B prescribed use-sites and the Act-wide prescribed-use audit remain open. See `source/dva-section1-prescribed-s5b-removal-order-join-2026-12-31.md`.
+**Remaining:** 0 of 19 s 5B prescribed use-sites and the Act-wide prescribed-use audit remain open. See `source/dva-section1-prescribed-s5b-removal-order-join-2026-12-31.md`.
 
 
 ## 31 December 2026 — s 5B(6)(a) prescribed removal-order join — ACCEPTED
@@ -311,7 +311,7 @@ Added `DVAActOnly/Section5BRemovalOrderPrescribedLink.lean` and imported it into
 
 Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at `1d67fd793cf7b6fc9372309270701ec3ba77e43c`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-**Updated s 5B position:** nine of twenty use-site constructors have operational joins: s 5B(2) direction-service manner; six s 5B(3)(b)–(4) application/decision uses; and s 5B(6)(a) removal-order form and manner. Eleven remain. The wider Act-wide prescribed-use audit, 93-rule semantic review and 720-unit bidirectional traceability exercise remain open.
+**Updated s 5B position:** all 19 of 19 prescribed-use constructors are operationally joined. The wider Act-wide prescribed-use audit, 93-rule semantic review and per-unit 720-source-unit Lean proof/test and reverse-traceability work remain open.
 
 
 ## 31 December 2026 — s 5B prescribed-use closure
