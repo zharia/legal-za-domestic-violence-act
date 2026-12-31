@@ -359,8 +359,11 @@ theorem dva_s2a_services_or_referral_are_not_mandatory_compliance_elements
 example : DVASection2AReportingTrigger
     { reporterIdentity := 77
       functionaryEvidence := functionaryDesignated 77 {
+        designatedPersonIdentity := 77
         ministerDesignatesPersonOrCategory := True
         designationRoute := .personBelongingToClassOrCategory
+        personBelongsToDesignatedClassOrCategory := True
+        personEmployedByEntityWithinDesignatedClassOrCategory := False
         designationPublishedByNoticeInGazette := True }
       informationObtainedInCourseOfDuties := True
       protectedPersonEvidence := .child 12
@@ -437,8 +440,11 @@ example : ¬ DVASection2AReportingTrigger
 example : DVASection2AReportingTrigger
     { reporterIdentity := 78
       functionaryEvidence := functionaryDesignated 78 {
+        designatedPersonIdentity := 78
         ministerDesignatesPersonOrCategory := True
         designationRoute := .personEmployedByClassOrCategoryOfEntities
+        personBelongsToDesignatedClassOrCategory := False
+        personEmployedByEntityWithinDesignatedClassOrCategory := True
         designationPublishedByNoticeInGazette := True }
       informationObtainedInCourseOfDuties := True
       protectedPersonEvidence := .child 12
@@ -457,8 +463,11 @@ example : DVASection2AReportingTrigger
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 79
       functionaryEvidence := functionaryDesignated 79 {
+        designatedPersonIdentity := 79
         ministerDesignatesPersonOrCategory := True
         designationRoute := .personBelongingToClassOrCategory
+        personBelongsToDesignatedClassOrCategory := True
+        personEmployedByEntityWithinDesignatedClassOrCategory := False
         designationPublishedByNoticeInGazette := False }
       informationObtainedInCourseOfDuties := True
       protectedPersonEvidence := .child 12
@@ -477,8 +486,11 @@ example : ¬ DVASection2AReportingTrigger
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 80
       functionaryEvidence := functionaryDesignated 80 {
+        designatedPersonIdentity := 80
         ministerDesignatesPersonOrCategory := False
         designationRoute := .personEmployedByClassOrCategoryOfEntities
+        personBelongsToDesignatedClassOrCategory := False
+        personEmployedByEntityWithinDesignatedClassOrCategory := True
         designationPublishedByNoticeInGazette := True }
       informationObtainedInCourseOfDuties := True
       protectedPersonEvidence := .child 12
