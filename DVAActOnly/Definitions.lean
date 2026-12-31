@@ -254,6 +254,30 @@ def DVASection1PrescribedQualifies
     (evidence : DVASection1PrescribedEvidence) : Prop :=
   evidence.providedForBySection19Regulation
 
+/-- Typed evidence for an individual statutory use of a s 1 prescribed
+matter. The event and matter identities are supplied by the operational
+record, not by the evidence record itself. -/
+structure DVASection1PrescribedUseEvidence where
+  eventIdentity : Nat
+  matterIdentity : Nat
+  prescribedMatter : DVASection1PrescribedEvidence
+
+def DVASection1PrescribedUseEvidenceQualifies
+    (evidence : DVASection1PrescribedUseEvidence)
+    (expectedEventIdentity expectedMatterIdentity : Nat) : Prop :=
+  evidence.eventIdentity = expectedEventIdentity ∧
+    evidence.matterIdentity = expectedMatterIdentity ∧
+    evidence.prescribedMatter.matterIdentity = expectedMatterIdentity ∧
+    DVASection1PrescribedQualifies evidence.prescribedMatter
+
+theorem dva_s1_prescribed_use_evidence_binds_event_and_matter
+    (evidence : DVASection1PrescribedUseEvidence)
+    (h : DVASection1PrescribedUseEvidenceQualifies evidence
+      evidence.eventIdentity evidence.matterIdentity) :
+    evidence.prescribedMatter.matterIdentity = evidence.matterIdentity ∧
+      DVASection1PrescribedQualifies evidence.prescribedMatter := by
+  exact ⟨h.2.2.1, h.2.2.2⟩
+
 theorem dva_s1_prescribed_requires_section19_regulation
     (evidence : DVASection1PrescribedEvidence)
     (h : DVASection1PrescribedQualifies evidence) :
