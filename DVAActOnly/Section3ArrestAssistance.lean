@@ -297,6 +297,7 @@ theorem dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice
       f.prescribedListIncludesPublicHealthEstablishments ∧
       (f.reasonablyPossibleToHandNotice →
         f.noticeHanded ∧
+          f.noticeContainsPrescribedInformation ∧
           f.noticeLanguage = f.complainantChosenOfficialLanguage ∧
           f.noticeLanguageIsOfficial) ∧
       (f.reasonablyPossibleToExplainNotice →
