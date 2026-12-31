@@ -2,7 +2,7 @@
 
 # DVA section 7 — exact Gazette amendment collation
 
-**Review date:** 20 December 2026  
+**Review date:** 31 December 2026  
 **Checklist:** A1  
 **Principal Act:** Domestic Violence Act 116 of 1998, GG 19537, printed folio 10 (source for the retained current subsections)  
 **Amending instrument:** Domestic Violence Amendment Act 14 of 2021, Act s 13, GG 45824, printed folios 44, 46 and 48  
