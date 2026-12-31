@@ -1,7 +1,7 @@
 # Section 7(2)(a)(i)–(ii) — current-text conjunction disposition
 
 **Date:** 31 December 2026  
-**Status:** Current-text interpretation accepted; exact-head CI pending.  
+**Status:** Current-text interpretation and exact-head CI accepted.  
 **Source:** Act 116 of 1998, s 7(2)(a)(i)–(ii), current text in `source/domestic-violence-act-116-of-1998.md`, lines 1506–1515.
 
 ## Textual disposition
@@ -14,7 +14,9 @@ This does not mean that every s 7(2) additional condition must be a paragraph (a
 
 Removed the interpretation selector that allowed either subparagraph to be imposed alone. `DVASection7_2OrderTermsCompliant` now requires both `weaponSeizureTerm.termImposed` and `peaceOfficerAccompanimentTerm.termImposed` whenever the paragraph (a) order is imposed. The projection theorem `dva_s7_2_order_requires_both_subparagraph_terms` exposes both requirements.
 
-Regression coverage retains a positive paragraph (a) order with both terms and adds/retains independent negative cases rejecting omission of the weapon-seizure term and omission of the peace-officer accompaniment term. Existing identity, DVA weapon definition, section 9 linkage, peace-officer qualification, complainant and specified-place checks remain. Paragraph (b) remains independently modelled.
+Regression coverage retains a positive paragraph (a) order with both terms and independent negative cases rejecting omission of the weapon-seizure term and omission of the peace-officer accompaniment term. Existing identity, DVA weapon definition, section 9 linkage, peace-officer qualification, complainant and specified-place checks remain. Paragraph (b) remains independently modelled.
+
+**Verification:** exact-head full CI [52953197705](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52953197705) passed at code head `0d35d4a31e7baf27d9cbbfc66f854b367d6d1a20`, including full Lean build and executable model inventory.
 
 ## Scope and limitation
 
