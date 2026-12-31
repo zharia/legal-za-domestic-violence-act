@@ -90,17 +90,17 @@ The active DVA-only section 1 definition now requires a matter to be provided fo
 **A5 status clarification:** the 20 distinct s 5B prescribed-use sites are inventoried, but their connection to the active operational predicates remains outstanding. See [the current prescribed-use audit](source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md).
 
 
-**Remaining A5 prescribed-use work:** nine of the 20 s 5B use-sites now have accepted operational joins: s 5B(2) service and six s 5B(3)(b)–(4) application/decision uses. The remaining 11 s 5B uses and the uses in ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19 remain open. See [the Act-wide occurrence inventory](source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md).
+**Remaining A5 prescribed-use work:** the s 5B sub-inventory is closed at 19/19 operational joins. The cross-section prescribed-use audit across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 6, 8, 9, 10, 13 and 19 remains open. See [the Act-wide occurrence inventory](source/dva-section1-prescribed-act-wide-occurrence-inventory-2026-12-31.md).
 
 
 ## Latest A5 increment — s 5B provider application/decision prescribed joins
 
-The s 5B finite use-site inventory was corrected from 19 to 20 by separating the application affidavit form from the affidavit form for additional evidence requested by the court. The s 5B(3)(b) provider-application manner and affidavit form, and the s 5B(4) conditional additional-evidence manner/form and outcome-notice form/manner, are now joined to section 1 prescribed evidence using a distinct application identity. Nine of 20 s 5B uses are operationally joined, including the previously accepted s 5B(2) service use; 13 remain. Exact-head full CI [53014917685](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53014917685) passed. Details: [application/decision join](source/dva-section1-prescribed-s5b-application-decision-join-2026-12-31.md).
+The s 5B finite use-site inventory contains 19 constructors. All 19 now have operational joins. The earlier proposed s 5B(4)(b) prescribed-form affidavit use was removed after source review: the provider's additional evidence is by affidavit, but its form is not prescribed. See [the full 19-use closure](source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md).
 
 
 ## Latest A5 increment — s 5B(6)(a) removal-order prescribed join
 
-The prescribed removal-order form and manner are now bound to the same active removal-order identity. Positive implication proofs and wrong-event/wrong-matter negative theorems cover both form and manner. Nine of 20 s 5B prescribed uses now have operational joins; 11 remain. Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed. Details: [removal-order join](source/dva-section1-prescribed-s5b-removal-order-join-2026-12-31.md).
+The prescribed removal-order form and manner are bound to the active removal-order identity. This was one of the final integrations required to close all 19 s 5B prescribed-use sites. Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed. Details: [removal-order join](source/dva-section1-prescribed-s5b-removal-order-join-2026-12-31.md).
 
 
 ## 31 December 2026 — s 5B(6)(a) prescribed removal-order join — ACCEPTED
@@ -109,7 +109,7 @@ Added `DVAActOnly/Section5BRemovalOrderPrescribedLink.lean` and imported it into
 
 Exact-head full CI [53019072145](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53019072145) passed at `1d67fd793cf7b6fc9372309270701ec3ba77e43c`, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-**Updated s 5B position:** nine of twenty use-site constructors have operational joins: s 5B(2) direction-service manner; six s 5B(3)(b)–(4) application/decision uses; and s 5B(6)(a) removal-order form and manner. Eleven remain. The wider Act-wide prescribed-use audit, 93-rule semantic review and 720-unit bidirectional traceability exercise remain open.
+**Updated s 5B position:** all 19 of 19 prescribed-use constructors are operationally joined. The wider Act-wide prescribed-use audit, 93-rule semantic review and per-unit 720-source-unit Lean proof/test and reverse-traceability work remain open.
 
 
 ## 31 December 2026 — s 5B prescribed-use closure
