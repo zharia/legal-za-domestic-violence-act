@@ -136,6 +136,43 @@ def DVASection6AAdministratorDutiesCompliant
 in consultation with both the appointed administrator and the Information
 Regulator. Their identities are represented without importing the external
 statute that establishes the Information Regulator. -/
+/-- The ten directive subjects in s 6A(3)(a)–(j). Capture and secure
+retention are distinct constructors because paragraphs (i) and (h) are
+separate sibling subjects in the enacted hierarchy. -/
+inductive DVASection6ADirectiveSubject
+  | functionalRequirements
+  | technicalSpecifications
+  | authorisedInterfaceSpecifications
+  | authorisedAccessCategories
+  | informationSecurityStandards
+  | repositoryOperation
+  | informationProcessing
+  | secureRetentionAndProduction
+  | documentCapture
+  | otherNecessaryOrExpedient
+  deriving DecidableEq, Repr
+
+def DVASection6ARequiredDirectiveSubjects : List DVASection6ADirectiveSubject :=
+  [ .functionalRequirements
+  , .technicalSpecifications
+  , .authorisedInterfaceSpecifications
+  , .authorisedAccessCategories
+  , .informationSecurityStandards
+  , .repositoryOperation
+  , .informationProcessing
+  , .secureRetentionAndProduction
+  , .documentCapture
+  , .otherNecessaryOrExpedient
+  ]
+
+/-- Every statutory directive subject must be covered, with no duplicate
+subject standing in for a missing paragraph. The inductive type contains only
+the ten enacted s 6A(3) subjects. -/
+def DVASection6ADirectiveCoverageComplete
+    (subjects : List DVASection6ADirectiveSubject) : Prop :=
+  (∀ subject, subject ∈ DVASection6ARequiredDirectiveSubjects →
+    subject ∈ subjects) ∧ subjects.Nodup
+
 structure DVASection6ADirectiveIssuanceFacts where
   directorGeneralOffice : DVASection1DirectorGeneralOffice
   administratorConsultedIdentity : Nat
@@ -143,13 +180,28 @@ structure DVASection6ADirectiveIssuanceFacts where
   administratorConsulted : Prop
   informationRegulatorConsulted : Prop
   directivesIssuedAsRequiredBySection6A3 : Prop
+  directiveSubjects : List DVASection6ADirectiveSubject
 
 def DVASection6ADirectivesCompliant
     (f : DVASection6ADirectiveIssuanceFacts) : Prop :=
   f.directorGeneralOffice = dvaSection1DirectorGeneralOffice ∧
   f.administratorConsulted ∧
   f.informationRegulatorConsulted ∧
-  f.directivesIssuedAsRequiredBySection6A3
+  f.directivesIssuedAsRequiredBySection6A3 ∧
+  DVASection6ADirectiveCoverageComplete f.directiveSubjects
+
+theorem dva_s6a3_directive_coverage_requires_all_ten_subjects
+    (f : DVASection6ADirectiveIssuanceFacts)
+    (h : DVASection6ADirectivesCompliant f) :
+    ∀ subject, subject ∈ DVASection6ARequiredDirectiveSubjects →
+      subject ∈ f.directiveSubjects :=
+  h.2.2.2.2.1.1
+
+theorem dva_s6a3_directive_coverage_rejects_duplicate_subjects
+    (f : DVASection6ADirectiveIssuanceFacts)
+    (h : DVASection6ADirectivesCompliant f) :
+    f.directiveSubjects.Nodup :=
+  h.2.2.2.2.2
 
 structure DVASection6AImplementationFacts where
   repositoryDefinitionFacts : DVASection1IntegratedElectronicRepositoryFacts
@@ -254,7 +306,8 @@ private def s6aFixture : DVASection6AImplementationFacts :=
         informationRegulatorIdentity := 3
         administratorConsulted := True
         informationRegulatorConsulted := True
-        directivesIssuedAsRequiredBySection6A3 := True } }
+        directivesIssuedAsRequiredBySection6A3 := True
+        directiveSubjects := DVASection6ARequiredDirectiveSubjects } }
 
 example : DVASection6AImplementationCompliant .operative s6aFixture := by
   simp [DVASection6AImplementationCompliant,
@@ -262,11 +315,49 @@ example : DVASection6AImplementationCompliant .operative s6aFixture := by
     DVASection6AAdministratorAppointmentCompliant,
     DVASection6AAdministratorDutiesCompliant,
     DVASection6ADirectivesCompliant,
+    DVASection6ADirectiveCoverageComplete,
+    DVASection6ARequiredDirectiveSubjects,
     DVASection6ARepositoryDefinitionLinkQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies,s6aFixture]
 
 example : DVASection6AImplementationCompliant .notOperative s6aFixture :=
   True.intro
+
+example : DVASection6ADirectiveCoverageComplete
+    DVASection6ARequiredDirectiveSubjects := by
+  simp [DVASection6ADirectiveCoverageComplete,
+    DVASection6ARequiredDirectiveSubjects]
+
+example : ¬ DVASection6ADirectiveCoverageComplete
+    [ .functionalRequirements
+    , .technicalSpecifications
+    , .authorisedInterfaceSpecifications
+    , .authorisedAccessCategories
+    , .informationSecurityStandards
+    , .repositoryOperation
+    , .informationProcessing
+    , .secureRetentionAndProduction
+    , .otherNecessaryOrExpedient ] := by
+  simp [DVASection6ADirectiveCoverageComplete,
+    DVASection6ARequiredDirectiveSubjects]
+
+example : ¬ DVASection6ADirectiveCoverageComplete
+    [ .functionalRequirements
+    , .technicalSpecifications
+    , .authorisedInterfaceSpecifications
+    , .authorisedAccessCategories
+    , .informationSecurityStandards
+    , .repositoryOperation
+    , .informationProcessing
+    , .documentCapture
+    , .otherNecessaryOrExpedient ] := by
+  simp [DVASection6ADirectiveCoverageComplete,
+    DVASection6ARequiredDirectiveSubjects]
+
+example : ¬ DVASection6ADirectiveCoverageComplete
+    (DVASection6ARequiredDirectiveSubjects ++ [.documentCapture]) := by
+  simp [DVASection6ADirectiveCoverageComplete,
+    DVASection6ARequiredDirectiveSubjects]
 
 example : ¬ DVASection6AImplementationCompliant .operative
     { s6aFixture with
