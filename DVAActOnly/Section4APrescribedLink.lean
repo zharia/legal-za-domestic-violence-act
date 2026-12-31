@@ -95,8 +95,7 @@ theorem dva_s4a_6_issued_notice_requires_section1_prescribed_form
     (h : DVASection4AIssuedNoticePrescribedLinked f)
     (hIssued : f.issuanceFacts.noticeThresholdFacts.noticeIssued) :
     DVASection1PrescribedQualifies f.noticeFormEvidence.prescribedMatter := by
-  rcases h.2 hIssued with ⟨_, _, _, _, hPrescribed⟩
-  exact hPrescribed
+  exact (h.2 hIssued).2.2.2.2
 
 theorem dva_s4a_6_notice_form_rejects_wrong_event
     (f : DVASection4AIssuedNoticePrescribedLinkFacts)
