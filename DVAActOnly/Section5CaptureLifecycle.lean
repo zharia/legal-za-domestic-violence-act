@@ -52,6 +52,18 @@ theorem dva_s5_3_c_interim_order_notification_and_capture_bind_same_order
         f.orderFacts hIssuance).1,
       hTrigger,hKind,hIdentity⟩
 
+
+theorem dva_s5_3_capture_uses_same_compliant_s5_2_order_identity
+    (f : DVASection5InterimOrderCaptureNotificationFacts)
+    (h : DVASection5InterimOrderCaptureNotificationLinked f) :
+    f.orderFacts.interimOrderIdentity = f.orderIdentity ∧
+      f.orderFacts.interimProtectionOrderInPrescribedForm ∧
+      0 < f.orderFacts.interimOrderIdentity := by
+  have hIssuance :=
+    dva_s5_2_issuance_compliance_requires_form_and_positive_order_identity
+      f.orderFacts h.1
+  exact ⟨h.2.1,hIssuance.2.1,hIssuance.2.2⟩
+
 theorem dva_s5_3_c_notification_uses_same_complainant_and_clerk_as_capture
     (f : DVASection5InterimOrderCaptureNotificationFacts)
     (h : DVASection5InterimOrderCaptureNotificationLinked f) :
