@@ -2,8 +2,8 @@
 
 **Date:** 31 December 2026  
 **Status:** ACCEPTED — four s 4 use-sites operationally joined.  
-**Code head:** `da6af7a8dce5fe390285316838e537613e501018`.  
-**Exact-head full CI:** [53023363039](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53023363039) — passed, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+**Code head:** `74a753c9516ed52c60f145fd9c8753e0cc7cd681`.  
+**Exact-head full CI:** [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) — passed, including DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
 ## Source-derived use-sites
 
