@@ -6,7 +6,7 @@
 
 **Semantic batch 1:** AR-001–AR-010 is accepted at the exact-head CI above. The batch corrected s 2A discretionary further-service semantics, designation identity/route evidence, s 2A/s 2B report and recipient identity links, s 2A(3) report-linked immunity, s 3 arrest/assistance separation, and s 3A suspicion identity continuity. The s 13 shared-residence end-to-end model now binds immediate service and personal hand-service to one service-event identity. The full review is recorded in source/b2-ar001-ar010-semantic-review-2026-12-31.md.
 
-**Open issue U-124:** the s 3(3)(b) prescribed list, notice and explanation facts are not yet explicitly recipient-bound to the same DVA-defined complainant; the explanation is not explicitly bound to the same notice. The current actor/assistance interpretation is documented in the AR-010 review. U-124 requires identity-bound recipient and same-notice regressions before AR-010 can be treated as fully closed at the consumer-identity level.
+**U-124 implementation status:** recipient and same-notice identity conditions are now explicit in `DVASection3AssistanceCompliant`; wrong list recipient, wrong notice recipient, wrong explained notice and wrong explanation recipient regressions have been added. Exact-head full CI for the final regression expansion is pending. See `source/dva-section3-assistance-recipient-identity-open-issue-2026-12-31.md`.
 
 **Remaining work:** continue AR-011–AR-020 (s 3A, s 4 and s 4A), then ten-rule batches through AR-093; complete the remaining section 1 definition-consumer audit beyond “prescribed”; reconcile all 693 nested units to predicates/proofs/tests and the 720-row reverse traceability register; finish semantic-vacuity and cross-section identity review; resolve bounded commencement/interpretation holds; obtain independent South African legal review. A successful Lean build is not legal completeness.
 
@@ -2236,6 +2236,18 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Updated prescribed-use position:** all 72/72 currently inventoried use-sites across ss 2–13 are operationally joined; s 19(1)(a)/(d) are explicitly dispositioned as regulation-authority scope references. U-107's “prescribed” slice is closed. The wider 52-term section 1 definition-consumer audit, 93-rule semantic review, 693 nested-unit proof/test acceptance, 720-row reverse traceability, bounded commencement/interpretation work and independent South African legal review remain open.
 
+
+
+
+## U-124 — Section 3(3)(b) list, notice and explanation recipient identity — IMPLEMENTED, VERIFICATION PENDING
+
+**Current-Act scope:** Act 116 of 1998, s 3(3)(b)(i)–(iii).
+
+**Correction:** the active predicate binds the prescribed list recipient to the DVA-defined complainant whenever the disjunctive gateway applies; binds the notice recipient to the same complainant when handing is reasonably possible; and binds the explanation to the same notice and complainant when explanation is reasonably possible. Four negative regressions reject substitution of the list recipient, notice recipient, explained notice and explanation recipient. The optional handover/explanation conditions remain conditional.
+
+**Verification:** earlier recipient-bound implementation passed [53034471035](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034471035); the final four-case regression expansion at `b1c8e04b05ff` still requires exact-head full CI.
+
+**Disposition:** implementation complete; do not close until exact-head full CI and crosswalk/reverse-traceability updates are accepted. See the source note above.
 
 ## U-125 — Section 4A(7) allowed an empty monitoring-action selection — IMPLEMENTED, VERIFICATION PENDING
 
