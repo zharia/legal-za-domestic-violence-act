@@ -15,6 +15,7 @@ import DVAActOnly.Section4A7MonitoringDirections
 import DVAActOnly.Section4A8NoticeService
 import DVAActOnly.Section4A10Execution
 import DVAActOnly.Section4A11ExpiryReport
+import DVAActOnly.Section4APrescribedLink
 import DVAActOnly.Section4A12NationalInstructions
 import DVAActOnly.Section4CaptureLifecycle
 import DVAActOnly.Section4PrescribedLink
