@@ -284,7 +284,10 @@ example : ¬ DVASection1UnauthorisedEntryQualifies
       complainantConsentGiven := False
       partiesShareSameResidence := False } := by
   simp [DVASection1UnauthorisedEntryQualifies,
-    DVASection1RespondentAttributionQualifies, DVASection1ThirdPartyActorQualifies,
+    DVASection1RespondentAttributionQualifies, DVASection1ThirdPartyActorQualifies,DVASection1ThirdPartyActorOutsiderEvidenceQualifies,
+    DVASection1ThirdPartyActorRelationshipRouteAbsent,
+    DVASection1ThirdPartyActorNoRelationshipEvidence,
+    thirdPartyActorRelationshipEvidenceForRoute,
     DVASection1DomesticRelationshipEstablished]
 
 end DomesticViolenceAct
