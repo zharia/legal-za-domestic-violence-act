@@ -17,8 +17,10 @@ structure DVASection2AssistanceFacts where
   incidentIdentity : Nat
   complainantIdentity : Nat
   complainantEvidence : DVASection1ComplainantEvidence
-  sceneOrPromptResponseTimingApplies : Prop
-  sceneOrPromptResponseIncidentIdentity : Nat
+  atIncidentScene : Prop
+  /-- The member responds as soon thereafter as is reasonably possible. This is an evidence proposition; no clock threshold is inferred. -/
+  respondedAsSoonThereafterAsReasonablyPossible : Prop
+  sceneResponseIncidentIdentity : Nat
   incidentReportedToMember : Prop
   reportedIncidentIdentity : Nat
   assistanceRequiredByCircumstances : Prop
@@ -56,7 +58,7 @@ preserves the statutory “at the scene or as soon thereafter as is reasonably
 possible” requirement. -/
 def DVASection2AssistanceTrigger
     (f : DVASection2AssistanceFacts) : Prop :=
-  f.sceneOrPromptResponseTimingApplies ∨ f.incidentReportedToMember
+  f.atIncidentScene ∨ f.respondedAsSoonThereafterAsReasonablyPossible ∨ f.incidentReportedToMember
 
 /-- DVA s 2 compliance. Assistance, shelter and medical duties are conditional
 on what the circumstances require. Notice and explanation are each conditional
@@ -70,8 +72,8 @@ def DVASection2AssistanceCompliant
   DVASection1ComplainantPersonIdentity f.complainantEvidence =
     f.complainantIdentity ∧
   DVASection2AssistanceTrigger f ∧
-  (f.sceneOrPromptResponseTimingApplies →
-    f.sceneOrPromptResponseIncidentIdentity = f.incidentIdentity) ∧
+  ((f.atIncidentScene ∨ f.respondedAsSoonThereafterAsReasonablyPossible) →
+    f.sceneResponseIncidentIdentity = f.incidentIdentity) ∧
   (f.incidentReportedToMember →
     f.reportedIncidentIdentity = f.incidentIdentity) ∧
   (f.assistanceRequiredByCircumstances →
@@ -106,14 +108,16 @@ theorem dva_s2_assistance_requires_saps_member
 theorem dva_s2_assistance_requires_scene_or_prompt_response_or_report_route
     (f : DVASection2AssistanceFacts)
     (h : DVASection2AssistanceCompliant f) :
-    f.sceneOrPromptResponseTimingApplies ∨
+    f.atIncidentScene ∨
+      f.respondedAsSoonThereafterAsReasonablyPossible ∨
       f.incidentReportedToMember := h.2.2.2.1
 
 theorem dva_s2_scene_or_prompt_response_binds_same_incident
     (f : DVASection2AssistanceFacts)
     (h : DVASection2AssistanceCompliant f)
-    (hSceneOrPrompt : f.sceneOrPromptResponseTimingApplies) :
-    f.sceneOrPromptResponseIncidentIdentity = f.incidentIdentity :=
+    (hSceneOrPrompt : f.atIncidentScene ∨
+      f.respondedAsSoonThereafterAsReasonablyPossible) :
+    f.sceneResponseIncidentIdentity = f.incidentIdentity :=
   h.2.2.2.2.1 hSceneOrPrompt
 
 theorem dva_s2_assistance_is_not_excused_by_notice_impossibility
@@ -199,14 +203,16 @@ theorem dva_s2_rejects_non_saps_actor
   intro h
   exact hNotSAPS h.1
 
-theorem dva_s2_rejects_no_scene_or_prompt_response_and_no_report
+theorem dva_s2_rejects_no_scene_no_prompt_response_and_no_report
     (f : DVASection2AssistanceFacts)
-    (hNoSceneOrPrompt : ¬ f.sceneOrPromptResponseTimingApplies)
+    (hNoScene : ¬ f.atIncidentScene)
+    (hNoPromptResponse : ¬ f.respondedAsSoonThereafterAsReasonablyPossible)
     (hNoReport : ¬ f.incidentReportedToMember) :
     ¬ DVASection2AssistanceCompliant f := by
   intro h
-  rcases h.2.2.2.1 with hSceneOrPrompt | hReport
-  · exact hNoSceneOrPrompt hSceneOrPrompt
+  rcases h.2.2.2.1 with hScene | hPrompt | hReport
+  · exact hNoScene hScene
+  · exact hNoPromptResponse hPrompt
   · exact hNoReport hReport
 
 private def s2ComplainantEvidence : DVASection1ComplainantEvidence :=
@@ -253,8 +259,9 @@ private def s2ReportOnlyFixture : DVASection2AssistanceFacts :=
     incidentIdentity := 10
     complainantIdentity := 20
     complainantEvidence := s2ComplainantEvidence
-    sceneOrPromptResponseTimingApplies := False
-    sceneOrPromptResponseIncidentIdentity := 0
+    atIncidentScene := False
+    respondedAsSoonThereafterAsReasonablyPossible := False
+    sceneResponseIncidentIdentity := 0
     incidentReportedToMember := True
     reportedIncidentIdentity := 10
     assistanceRequiredByCircumstances := True
@@ -302,8 +309,41 @@ example : DVASection2AssistanceCompliant s2ReportOnlyFixture := by
 
 example : DVASection2AssistanceCompliant
     { s2ReportOnlyFixture with
-      sceneOrPromptResponseTimingApplies := True
-      sceneOrPromptResponseIncidentIdentity := 10
+      atIncidentScene := True
+      sceneResponseIncidentIdentity := 10
+      incidentReportedToMember := False } := by
+  simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
+    DVASection1MemberOfSAPSQualifies, DVASection1ComplainantPersonIdentity,
+    s2ComplainantEvidence, DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies, s2ReportOnlyFixture]
+
+example : DVASection2AssistanceCompliant
+    { s2ReportOnlyFixture with
+      atIncidentScene := False
+      respondedAsSoonThereafterAsReasonablyPossible := True
+      sceneResponseIncidentIdentity := 10
+      incidentReportedToMember := False } := by
+  simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
+    DVASection1MemberOfSAPSQualifies, DVASection1ComplainantPersonIdentity,
+    s2ComplainantEvidence, DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies, s2ReportOnlyFixture]
+
+example : ¬ DVASection2AssistanceCompliant
+    { s2ReportOnlyFixture with
+      atIncidentScene := True
+      sceneResponseIncidentIdentity := 11
       incidentReportedToMember := False } := by
   simp [DVASection2AssistanceCompliant, DVASection2AssistanceTrigger,
     DVASection1MemberOfSAPSQualifies, DVASection1ComplainantPersonIdentity,
