@@ -1,0 +1,44 @@
+# Current-Act “prescribed” occurrence inventory
+
+**Date:** 31 December 2026  
+**Source:** `source/domestic-violence-act-116-of-1998.md`, the repository's current working transcription of the operative Act.  
+**Purpose:** source-first inventory for A5 definition-to-use closure. This is an occurrence inventory, not proof that each use is linked to a Lean consumer.
+
+## Result
+
+A case-insensitive text scan finds **64 lines containing “prescribed”**: one is the section 1 definition itself and 63 are operative uses. Several lines contain more than one separate statutory use (for example, a prescribed manner and prescribed form on the same line); therefore line count is not the use-site count. The s 5B module's finite 19-constructor list is a separate finer-grained breakdown of the multiple form/manner references within that section.
+
+## Section distribution and transcription line locators
+
+- 1. Definitions: 1 occurrence line(s) — 490.
+- 2. Duty to assist and inform complainant of rights: 2 occurrence line(s) — 619, 623.
+- 2A. Obligations of functionaries relating to domestic violence: 2 occurrence line(s) — 642, 645.
+- 2B. Obligation to report domestic violence and to provide information: 2 occurrence line(s) — 677, 681.
+- 3. Arrest by peace officer without warrant and assistance to complainant: 2 occurrence line(s) — 715, 719.
+- 4. Application for protection order: 3 occurrence line(s) — 754, 772, 807.
+- 4A. Domestic violence safety monitoring notice: 8 occurrence line(s) — 823, 852, 875, 881, 894, 897, 900, 901.
+- 5. Consideration of application and issuing of interim protection order: 9 occurrence line(s) — 942, 955, 963, 970, 971, 974, 998, 1006, 1013.
+- 5A. Attendance of witnesses: 1 occurrence line(s) — 1024.
+- 5B. Electronic communications service provider to furnish particulars to court: 16 occurrence line(s) — 1064, 1066, 1098, 1099, 1108, 1129, 1134, 1135, 1148, 1156, 1157, 1161, 1162, 1167, 1198, 1202.
+- 6. Issuing of final protection order: 7 occurrence line(s) — 1302, 1314, 1343, 1358, 1379, 1390, 1393.
+- 8. Warrant of arrest upon issuing of protection order: 4 occurrence line(s) — 1605, 1616, 1624, 1635.
+- 9. Seizure of weapons: 1 occurrence line(s) — 1726.
+- 10. Variation or setting aside of protection order: 2 occurrence line(s) — 1748, 1767.
+- 13. Service of documents: 2 occurrence line(s) — 1835, 1846.
+- 19. Regulations: 2 occurrence line(s) — 2072, 2085.
+
+## Scope and exclusions
+
+- Only current DVA text is counted. Historical wording is not inventoried as a deliverable.
+- The section 1 definition refers internally to regulations made under s 19. Regulation contents, prescribed forms and delegated instruments remain opaque and excluded.
+- The verb “prescribe” in s 19 is not counted as an occurrence of the defined adjective “prescribed”; it is a separate regulation-making power.
+- Each operative occurrence must be classified as a form, manner, information, list, notice, service or other statutory requirement, then linked to the exact active DVA-only predicate and its event/identity conditions.
+- A generic Boolean or standalone `Prop` field is not, by itself, evidence that the s 1 definition is consumed. The model must bind the prescribed evidence to the actual event/record or explicitly justify why the term is not a definition use.
+
+## Current s 5B status
+
+The 19 s 5B use-sites are catalogued in `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`. The abstract bridge compiles and has complete/no-duplicates inventory proofs. Only s 5B(2) prescribed-service use has now been composed with its actual direction-service record in `DVASection5BDirectionServicePrescribedLinked`; the other s 5B uses still require operational composition. The other sections listed above remain to be audited and linked.
+
+## Acceptance rule
+
+Do not close the A5 “prescribed” row until all 63 operative uses have a per-use disposition, all in-scope occurrences are joined to their actual current operational facts or justified as opaque/non-mechanisable, and positive/negative/boundary tests cover conditional triggers and identity continuity.
