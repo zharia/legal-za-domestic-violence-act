@@ -4,7 +4,7 @@
 **Checklist:** B9  
 **DVA provisions:** ss 11(2)(a)–(b), 17(1)(b)–(c)  
 **Primary-source lineage:** Act 14 of 2021 s 22 (substitution of DVA s 17), effective interval unresolved under the permitted source boundary; Act 14/2021 s 28(1) requires a proclamation, which is excluded.  
-**Current paragraph (d) overlay:** Act 15 of 2023 s 19, effective 3 April 2024; this does not amend paragraphs (b) or (c).
+**Current paragraph (d) overlay:** Act 15 of 2023 s 19 substitutes paragraph (d) only; its effective interval is unresolved because Act 15 s 35(2) does not state a commencement date for s 19. It does not amend paragraphs (b) or (c).
 
 ## Incorporated statutory elements
 
@@ -45,7 +45,7 @@ This is a bounded source-to-model refinement. It does not close the general crim
 ## Sources
 
 - Act 14 of 2021, s 22, GG 45824 (28 January 2022): https://www.justice.gov.za/legislation/acts/2021-014.pdf
-- Proclamation R.117 of 2023, GG 48419 (14 April 2023): https://www.justice.gov.za/legislation/notices/2023/20230414-gg48419rg11571proc117-DVAA-Commencement.pdf
-- Act 15 of 2023, s 19, GG 50430 (3 April 2024): https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf
+- Proclamation R.117 of 2023 is excluded from the permitted source corpus and is not used to establish the effective interval.
+- Act 15 of 2023, s 19, GG 50430, printed p. 22 (amendment text; publication date is not treated as a commencement date): https://www.justice.gov.za/legislation/acts/2023-015-Judicial-Matters-Amendment-Act.pdf
 - Existing section 11 semantic model: `DomesticViolence/ProceedingsAndCosts.lean`.
 - Existing amendment chronology: `source/sections-13-to-22-historical-text-lineage-audit.md`.
