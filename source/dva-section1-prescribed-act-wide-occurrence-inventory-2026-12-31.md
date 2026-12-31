@@ -6,7 +6,7 @@
 
 ## Result
 
-A case-insensitive text scan finds **64 lines containing “prescribed”**: one is the section 1 definition itself and 63 are operative uses. Several lines contain more than one separate statutory use (for example, a prescribed manner and prescribed form on the same line); therefore line count is not the use-site count. The s 5B module's finite 19-constructor list is a separate finer-grained breakdown of the multiple form/manner references within that section.
+A case-insensitive text scan finds **67 literal occurrences on 64 lines**. Two occurrences are within the section 1 definition sentence itself (the defined term and its self-reference); **65 occurrences lie outside the definition** in sections 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10, 13 and 19. Several lines contain more than one statutory occurrence (for example, prescribed manner and prescribed form on the same line); therefore line count is not the use-site count. The s 5B module's finite 19-constructor list is a separate finer-grained use-site breakdown; one repeated reference in the s 5B(2) proviso concerns the same prescribed-service condition.
 
 ## Section distribution and transcription line locators
 
@@ -37,8 +37,8 @@ A case-insensitive text scan finds **64 lines containing “prescribed”**: one
 
 ## Current s 5B status
 
-The 19 s 5B use-sites are catalogued in `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`. The abstract bridge compiles and has complete/no-duplicates inventory proofs. Only s 5B(2) prescribed-service use has now been composed with its actual direction-service record in `DVASection5BDirectionServicePrescribedLinked`; the other s 5B uses still require operational composition. The other sections listed above remain to be audited and linked.
+The 19 s 5B use-sites are catalogued in `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`. The abstract bridge compiles and has complete/no-duplicates inventory proofs. Only s 5B(2) prescribed-service use has now been composed with its actual direction-service record in `DVASection5BDirectionServicePrescribedLinked`; the other s 5B uses still require operational composition. The 65 occurrences outside the definition are not all 65 independent use-sites; group repeated mentions only where they refer to the same statutory event/condition. The other sections listed above remain to be audited and linked.
 
 ## Acceptance rule
 
-Do not close the A5 “prescribed” row until all 63 operative uses have a per-use disposition, all in-scope occurrences are joined to their actual current operational facts or justified as opaque/non-mechanisable, and positive/negative/boundary tests cover conditional triggers and identity continuity.
+Do not close the A5 “prescribed” row until all 65 textual occurrences outside the definition have been grouped into a source-verified use-site inventory and each distinct use-site has a disposition, all in-scope occurrences are joined to their actual current operational facts or justified as opaque/non-mechanisable, and positive/negative/boundary tests cover conditional triggers and identity continuity.
