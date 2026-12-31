@@ -605,17 +605,17 @@ private def s5bCostLiabilityFixture : DVASection5BCostLiabilityFacts :=
   exact ⟨s5bCostLiabilityFixture_gateway_qualifies, by decide, by decide, by decide⟩
 
 example : DVASection5BCostLiabilityQualifies s5bCostLiabilityFixture := by
-  simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
+  simp [DVASection5BCostLiabilityQualifies,
     dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,s5bCostLiabilityFixture_gateway_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with complainantLiableForCosts := False } := by
-  simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
+  simp [DVASection5BCostLiabilityQualifies,
     dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,s5bCostLiabilityFixture_gateway_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with costProviderIdentity := 999 } := by
-  simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
+  simp [DVASection5BCostLiabilityQualifies,
     dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,s5bCostLiabilityFixture_gateway_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
@@ -627,18 +627,18 @@ example : ¬ DVASection5BCostLiabilityQualifies
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with costCommunicationIdentity := 999 } := by
-  simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
+  simp [DVASection5BCostLiabilityQualifies,
     dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,s5bCostLiabilityFixture_gateway_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with informationProvisionCostsActuallyIncurred := False } := by
-  simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
+  simp [DVASection5BCostLiabilityQualifies,
     dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,s5bCostLiabilityFixture_gateway_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostLiabilityFixture with costCategories :=
       [ .informationUnderSection5B1b, .informationUnderSection5B7 ] } := by
-  simp [DVASection5BCostLiabilityQualifies,s5bCostLiabilityFixture,
+  simp [DVASection5BCostLiabilityQualifies,
     dvaSection5BTariffCategories,dvaSection5BParticularsTestFixture,s5bCostLiabilityFixture_gateway_qualifies,dva_s5b_particulars_fixture_gateway_qualifies]
 
 structure DVASection5BStateCostRefundFacts where
@@ -990,8 +990,8 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
     s5bCostLiabilityFixture_direction_context_qualifies
 
 example : DVASection5BCostLiabilityQualifies s5bCostNotificationOnlyFixture := by
-  simp [DVASection5BCostLiabilityQualifies,s5bCostNotificationOnlyFixture,
-    s5bCostLiabilityFixture,
+  simp [DVASection5BCostLiabilityQualifies,
+    
     s5bCostNotificationFactsFixture,s5bCostNotificationCommunicationFixture,
     DVASection5BRespondentNotificationDutySatisfied,
     DVASection5BRespondentNotificationElectronicCommunicationQualifies,
@@ -1004,8 +1004,8 @@ example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostNotificationOnlyFixture with
       notificationFacts := some
         { s5bCostNotificationFactsFixture with informationProviderIdentity := 999 } } := by
-  simp [DVASection5BCostLiabilityQualifies,s5bCostNotificationOnlyFixture,
-    s5bCostLiabilityFixture,
+  simp [DVASection5BCostLiabilityQualifies,
+    
     s5bCostNotificationFactsFixture,s5bCostNotificationCommunicationFixture,
     DVASection5BRespondentNotificationDutySatisfied,
     DVASection5BRespondentNotificationElectronicCommunicationQualifies,
@@ -1018,8 +1018,8 @@ example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostNotificationOnlyFixture with
       notificationFacts := some
         { s5bCostNotificationFactsFixture with directionIdentity := 999 } } := by
-  simp [DVASection5BCostLiabilityQualifies,s5bCostNotificationOnlyFixture,
-    s5bCostLiabilityFixture,
+  simp [DVASection5BCostLiabilityQualifies,
+    
     s5bCostNotificationFactsFixture,s5bCostNotificationCommunicationFixture,
     DVASection5BRespondentNotificationDutySatisfied,
     DVASection5BRespondentNotificationElectronicCommunicationQualifies,
@@ -1042,9 +1042,9 @@ private def s5bCostInformationAndNotificationFixture :
 
 example : DVASection5BCostLiabilityQualifies
     s5bCostInformationAndNotificationFixture := by
-  simp [DVASection5BCostLiabilityQualifies,s5bCostInformationAndNotificationFixture,
-    s5bCostNotificationOnlyFixture,s5bCostNotificationFactsFixture,
-    s5bCostNotificationCommunicationFixture,s5bCostLiabilityFixture,
+  simp [DVASection5BCostLiabilityQualifies,
+    s5bCostNotificationFactsFixture,
+    s5bCostNotificationCommunicationFixture,
     DVASection5BRespondentNotificationDutySatisfied,
     DVASection5BRespondentNotificationElectronicCommunicationQualifies,
     DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
@@ -1055,9 +1055,9 @@ example : DVASection5BCostLiabilityQualifies
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostInformationAndNotificationFixture with
       notificationCostEventIdentity := 801 } := by
-  simp [DVASection5BCostLiabilityQualifies,s5bCostInformationAndNotificationFixture,
-    s5bCostNotificationOnlyFixture,s5bCostNotificationFactsFixture,
-    s5bCostNotificationCommunicationFixture,s5bCostLiabilityFixture,
+  simp [DVASection5BCostLiabilityQualifies,
+    s5bCostNotificationFactsFixture,
+    s5bCostNotificationCommunicationFixture,
     DVASection5BRespondentNotificationDutySatisfied,
     DVASection5BRespondentNotificationElectronicCommunicationQualifies,
     DVASection1ElectronicCommunicationQualifies,DVASection1DisclosureQualifies,
