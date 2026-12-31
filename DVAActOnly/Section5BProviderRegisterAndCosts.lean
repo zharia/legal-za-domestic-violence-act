@@ -1138,7 +1138,7 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
         s5bCostNotificationCommunicationFixture.disclosureFacts.serviceFacts
       change DVASection1ElectronicCommunicationsServiceQualifies
         s5bCostNotificationFactsFixture.notificationProviderFacts.serviceFacts
-      exact ⟨s5bCostNotificationFactsFixture_service_qualifies, by trivial⟩
+      exact ⟨s5bCostNotificationFactsFixture_service_qualifies, True.intro⟩
     · change True
       trivial
   · exact s5bCostNotificationFixture_provider_qualifies
