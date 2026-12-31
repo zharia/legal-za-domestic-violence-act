@@ -305,7 +305,8 @@ example : ¬ DVASection5AWitnessOffence
     DVASection5ASubpoenaOffenceIdentityLinked,
     DVASection5ASubpoenaPermitted,DVASection1CourtQualifies,
     DVASection5AWitnessFailureRoutes,
-    s5aSubpoenaOffenceFixture,s5aSubpoenaFixture,s5aCourtFixture]
+    s5aSubpoenaOffenceFixture,s5aSubpoenaFixture,
+    s5aWarningFixture,s5aCourtFixture]
 
 example : ¬ DVASection5AWitnessOffence
     { s5aWarningOffenceFixture with
