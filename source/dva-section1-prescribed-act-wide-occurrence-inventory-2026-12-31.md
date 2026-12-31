@@ -45,7 +45,7 @@ A case-insensitive text scan finds **67 literal occurrences on 64 lines**. Two o
 
 ## Current s 5B status
 
-The 19 distinct s 5B use-sites are catalogued in `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`; all 19 have accepted operational joins in the active DVA-only core. The 65 occurrences outside the definition are not all 65 independent use-sites. The current master inventory contains 67 operationally joined use-sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6 and 8. Repeated textual mentions must be grouped only where they refer to the same statutory event/condition. The other section groups (ss 9, 10, 13 and 19) still require source-first grouping, consumer joins or explicit opaque/non-mechanisable dispositions.
+The 19 distinct s 5B use-sites are catalogued in `source/dva-section1-prescribed-s5b-current-consumer-2026-12-31.md`; all 19 have accepted operational joins in the active DVA-only core. The 65 occurrences outside the definition are not all 65 independent use-sites. The current master inventory contains 72 operationally joined use-sites across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10 and 13. Section 19(1)(a) and (d) are regulation-making subject descriptions rather than downstream consumer sites, and s 19(1)(e) uses the verb “prescribe”; all three are expressly dispositioned. The 72-site prescribed-use slice is closed.
 
 ## Acceptance rule
 
