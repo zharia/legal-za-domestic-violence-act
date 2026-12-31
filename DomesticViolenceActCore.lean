@@ -2312,12 +2312,12 @@ theorem act_only_core_s11_2_b_direction_requires_qualified_court_and_interests
   h hDirection
 
 
-theorem act_only_core_s12_jurisdiction_requires_DVA_court_and_version_allowed_basis
+theorem act_only_core_s12_jurisdiction_requires_current_DVA_court_and_current_basis
     (f : DVASection12JurisdictionFacts)
     (h : DVASection12CourtHasJurisdiction f) :
-    DVASection1CourtQualifiesForVersion f.courtTextVersion f.courtFacts ∧
+    DVASection1CourtQualifies f.courtFacts ∧
       ∃ basis, f.connectingBasisMatchesCourtArea basis ∧
-        DVASection12BasisAllowed f.textVersion basis :=
+        DVASection12BasisAllowed basis :=
   h
 
 theorem act_only_core_s12_original_no_minimum_period_applies_to_complainant_residence :
