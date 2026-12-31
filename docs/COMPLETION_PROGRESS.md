@@ -7,14 +7,20 @@
 
 ## Verified implementation checkpoint
 
-- **Code head:** `da6af7a8dce5fe390285316838e537613e501018`.
-- **Exact-head full CI:** [53023363039](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53023363039) passed.
+- **Latest accepted code head:** `ae89957b6f93bd894867ba69f371191128dbc8a9`.
+- **Exact-head full CI:** [53025403626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53025403626) passed.
 - **Gates passed:** DVA-only import/scope boundary, whitespace validation, proof-hole/admitted-proof scan, Lake resolution, full Lean build and executable model inventory.
 - **Previous CI defects:** the s 5B prescribed-consumer negative proofs failed because the updated fixture records were not unfolded in the contradiction proofs. The proofs were corrected; the exact-head run above passed. A subsequent inventory-hardening increment added explicit no-duplicates and constructor-completeness proofs and also passed.
 
 A green build verifies formal consistency and the executable inventory at the tested head. It is not a legal opinion, proof of real-world facts, or evidence that the whole Act is complete.
 
 ## Accepted current-Act increments
+
+### Section 1 — “prescribed” definition: 41-site master inventory
+
+The canonical inventory now contains 41 distinct use-sites across ss 2, 2A, 2B, 3, 4, 4A and 5B, all joined to operational consumers with event/matter identity bindings and the s 1/s 19 regulation predicate. The ten s 4A sites cover route-conditional application form/manner, issued-notice form, two separate service events, clerk notification/forwarding events, other prescribed repository information, execution and expiry-report information/manner. Source: `source/dva-section1-prescribed-s4a-consumer-closure-2026-12-31.md`. Exact-head full CI [53025403626](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53025403626) passed at `ae89957b6f93bd894867ba69f371191128dbc8a9`.
+
+### Section 1 — “prescribed” definition and section 5B source-use inventory
 
 ### Section 1 — third-party actor outsider evidence
 
@@ -108,4 +114,4 @@ All 19 distinct s 5B prescribed-use constructors are composed with active operat
 
 Exact-head full CI [53022087196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53022087196) passed at code head `03ff4a33dac5378552c4d80f66e44beea1ac2047`. Details: `source/dva-section1-prescribed-ss2-3-consumer-closure-2026-12-31.md` and `source/dva-section1-prescribed-s5b-full-operational-closure-2026-12-31.md`.
 
-**Still open:** prescribed-use consumer grouping and joins in ss 4A, 5, 5A, 6, 8, 9, 10, 13 and 19; the 93-rule semantic review; per-unit 720-source-unit Lean proof/test and reverse traceability; bounded interpretation/commencement; independent legal review.
+**Still open at this checkpoint:** prescribed-use consumer grouping and joins in ss 5, 5A, 6, 8, 9, 10, 13 and 19; the 93-rule semantic review; per-unit 720-source-unit Lean proof/test and reverse traceability; bounded interpretation/commencement; independent legal review.
