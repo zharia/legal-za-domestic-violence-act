@@ -1026,7 +1026,7 @@ example : DVASection5BCostLiabilityQualifies
 
 example : ¬ DVASection5BCostLiabilityQualifies
     { s5bCostInformationAndNotificationFixture with
-      notificationCostEventIdentity := informationProvisionCostEventIdentity } := by
+      notificationCostEventIdentity := 801 } := by
   simp [DVASection5BCostLiabilityQualifies,s5bCostInformationAndNotificationFixture,
     s5bCostNotificationOnlyFixture,s5bCostNotificationFactsFixture,
     s5bCostNotificationCommunicationFixture,s5bCostLiabilityFixture,
