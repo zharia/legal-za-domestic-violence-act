@@ -683,6 +683,6 @@ No whole-Act completion or legal-opinion claim is made by these bounded changes.
 - s 4A(7): an issued direction must select at least one of the listed monitoring actions; the “any or all” wording does not permit an empty list.
 - s 4A(8): service on both the station commander and respondent is required, but distinct service-event identities are not a textual requirement. The model now permits a common event while preserving both recipient/service obligations.
 
-These corrections are tracked as U-124 and U-125. AR-011–020 is not yet accepted as a complete semantic batch. Continue review of the remaining s 4, s 4A and s 5 nested elements, especially conditionality, clerk submission/capture, service, return-date and order-effect lifecycle links.
+These corrections are tracked as U-125 and U-126; U-124 is reserved for the separate s 3(3)(b) recipient-identity gap. AR-011–020 is not yet accepted as a complete semantic batch. Continue review of the remaining s 4, s 4A and s 5 nested elements, especially conditionality, clerk submission/capture, service, return-date and order-effect lifecycle links.
 
 The global closure gates remain: section 1 definition-consumer closure beyond the 72 prescribed-use sites; semantic acceptance of all 93 ActRule rows; per-unit semantic/proof/test and reverse-traceability acceptance for all 720 source units; cross-section semantic-vacuity/integrity review; bounded interpretation and commencement dispositions; source/version reconciliation; and independent South African legal review.
