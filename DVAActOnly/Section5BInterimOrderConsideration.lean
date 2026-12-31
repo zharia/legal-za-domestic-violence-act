@@ -66,8 +66,6 @@ def DVASection5BInterimOrderConsiderationCompliant
 
 private def s5b5CourtFixture : DVASection1CourtFacts :=
   { courtIdentity := 100
-    anyCourtContemplatedUnderReferencedMagistratesCourtsAct := False
-    familyCourtEstablishedInTermsOfAnActOfParliament := False
     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 private def s5b5ProviderFixture : DVASection1ElectronicCommunicationsServiceProviderFacts :=
@@ -153,7 +151,7 @@ private theorem s5b5Fixture_simplification :
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5Fixture,s5b5FixtureFor,s5b5InformationFixtureFor,
     s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
@@ -169,7 +167,7 @@ example : DVASection5BInterimOrderConsiderationCompliant
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5FixtureFor,s5b5InformationFixtureFor,
     s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
@@ -181,7 +179,7 @@ example : ¬ DVASection5BInterimOrderConsiderationCompliant
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5FixtureFor,s5b5InformationFixtureFor,
     s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
@@ -193,7 +191,7 @@ example : ¬ DVASection5BInterimOrderConsiderationCompliant
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5FixtureFor,s5b5InformationFixtureFor,
     s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
@@ -205,7 +203,7 @@ example : ¬ DVASection5BInterimOrderConsiderationCompliant
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5FixtureFor,s5b5InformationFixtureFor,
     s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
@@ -217,7 +215,7 @@ example : ¬ DVASection5BInterimOrderConsiderationCompliant
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5FixtureFor,s5b5InformationFixtureFor,
     s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
@@ -229,7 +227,7 @@ example : ¬ DVASection5BInterimOrderConsiderationCompliant
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5FixtureFor,s5b5InformationFixtureFor,
     s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
@@ -241,7 +239,7 @@ example : ¬ DVASection5BInterimOrderConsiderationCompliant
   simp [DVASection5BInterimOrderConsiderationCompliant,
     s5b5FixtureFor,s5b5InformationFixtureFor,
     s5b5CourtFixture,s5b5ProviderFixture,s5b5RespondentFixture,
-    DVASection1CourtQualifies,DVASection1CourtQualifiesForVersion,
+    DVASection1CourtQualifies,,
     DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
     DVASection1DomesticRelationshipEstablished,
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
