@@ -294,3 +294,12 @@ The current s 7(7)(b) text expressly names the Maintenance Act, 1998. `DVASectio
 ## Current Act source boundary — transcription-wide commencement annotations
 
 The convenience transcription now removes all 38 remaining editorial assertions of 14 April 2023 commencement for Act 14/2021 amendments and the excluded Proclamation R.117 citation. Affected effective intervals remain unresolved under the permitted source corpus. Direct dates stated by permitted amending-Act text remain. No operative DVA wording was altered. See `source/current-act-transcription-current-scope-cleanup-2026-12-31.md`.
+
+
+## Current Act s 1(1) — harassment communication evidence
+
+The current harassment model in `DVAActOnly/Harassment.lean` maps the typed communication evidence consumers to s 1(1) harassment paragraphs (c), (d), (h) and (i). `DVASection1HarassmentCommunicationEvidence` binds a communication class and event kind to an evidence identity; `DVASection1HarassmentCommunicationEvidenceLinked` binds that identity to the event identity consumed by the harassment predicate. Paragraph (d) retains separate ordinary/electronic access routes; paragraph (h) retains electronic disclosure to the complainant versus ordinary communication received; paragraph (i) retains electronic disclosure to another person versus ordinary communication made available. Paragraph (c) consumes repeated sending/delivery and leaving-for-discovery communication evidence. The electronic routes consume the DVA electronic-communication definition and same disclosed-communication identity. Source: `source/dva-section1-harassment-typed-communication-evidence-2026-12-31.md`. U-084 resolved narrowly; exact-head full CI [52992231847](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52992231847) passed. Full s 1 source and reverse-traceability review remains open.
+
+## Current Act s 1(1) — court definition
+
+`DVASection1CourtQualifies` in `DVAActOnly/Court.lean` now expresses only the current DVA court definition. The active facts no longer carry superseded court-definition alternatives or a text-version selector. Section 4, section 4 capture/lodgement and section 12 use this same current predicate. Exact-head full CI [52992231847](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52992231847) passed at `ee955c74886ebf6c15461c79c285b21095eb9e9a`, including executable model inventory. Source: `source/b1-primary-source-reconciliation-section-1-court-2026-12-28.md`.
