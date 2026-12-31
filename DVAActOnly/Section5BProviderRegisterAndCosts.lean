@@ -1109,6 +1109,27 @@ private def s5bCostInformationAndNotificationFixture :
   change True
   trivial
 
+@[simp] private theorem s5bCostInformationAndNotificationFixture_information_event_identity :
+    s5bCostInformationAndNotificationFixture.informationProvisionCostEventIdentity = 801 := rfl
+
+@[simp] private theorem s5bCostInformationAndNotificationFixture_notification_event_identity :
+    s5bCostInformationAndNotificationFixture.notificationCostEventIdentity = 802 := rfl
+
+@[simp] private theorem s5bCostInformationAndNotificationFixture_cost_provider :
+    s5bCostInformationAndNotificationFixture.costProviderIdentity = 10 := rfl
+
+@[simp] private theorem s5bCostInformationAndNotificationFixture_cost_communication :
+    s5bCostInformationAndNotificationFixture.costCommunicationIdentity = 20 := rfl
+
+@[simp] private theorem s5bCostInformationAndNotificationFixture_removal_costs :
+    ¬ s5bCostInformationAndNotificationFixture.removalCostsActuallyIncurred := by
+  change ¬ False
+  trivial
+
+@[simp] private theorem s5bCostInformationAndNotificationFixture_categories :
+    s5bCostInformationAndNotificationFixture.costCategories =
+      [.informationUnderSection5B1b, .informationUnderSection5B7] := rfl
+
 example : DVASection5BCostLiabilityQualifies
     s5bCostInformationAndNotificationFixture := by
   simp [DVASection5BCostLiabilityQualifies,
