@@ -17,4 +17,4 @@ The active s 17(1)(b)–(c) offence links consume these current s 11 predicates 
 
 ## Verification boundary
 
-The source transcription and amendment operation provide provenance for the current text. The effective interval of the s 11(2) substitution remains unresolved under the permitted source boundary; no date-gated or historical alternative is retained in the active model. Exact-head CI for the current-only s 11/s 17 integration is pending; do not treat the earlier historical-version tests as current acceptance.
+The source transcription and amendment operation provide provenance for the current text. The effective interval of the s 11(2) substitution remains unresolved under the permitted source boundary; no date-gated or historical alternative is retained in the active model. Exact-head full CI [52984023589](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52984023589) passed at code head `2ddeb315bde266b31ca425f0529bea7344898091`, including the DVA-only import boundary, whitespace validation, proof-hole/admitted-proof scan, Lake resolution, full Lean build and executable model inventory.
