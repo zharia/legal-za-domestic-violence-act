@@ -869,17 +869,14 @@ example : ¬ DVASection7_4ARecordProductionCompliant
     { s7_4aRecordProductionFixture with
       certificationFacts :=
         { s7_4aRecordCertification with recordIdentity := 999 } } := by
-  simp [DVASection7_4ARecordProductionCompliant,
-    DVASection7_4AAppearanceOrderCompliant,
-    DVASection7_4ARecordCertificationQualifies,
-    DVASection7_5AddressProtectionCompliant,
-    DVASection7_5AddressOmissionCompliant,
-    DVASection7_5ProtectedPersonQualifies,
-    DVASection7_5SafetyDirectionCompliant,
-    DVASection1CourtQualifies,
-    DVASection1Child,s7_4aRecordProductionFixture,
-    s7_4aRecordAppearanceOrder,s7_4aRecordCertification,
-    s7_4aRecordAddressProtection,s7_4aRecordCourtFacts]
+  intro h
+  have hRecordIdentity :
+      (999 : Nat) = s7_4aRecordAppearanceOrder.section6HearingRecordIdentity :=
+    (h (by decide)).2.2.2.1
+  have hMismatch :
+      ¬ (999 : Nat) = s7_4aRecordAppearanceOrder.section6HearingRecordIdentity := by
+    decide
+  exact hMismatch hRecordIdentity
 
 example : ¬ DVASection7_4ARecordProductionCompliant
     { s7_4aRecordProductionFixture with
