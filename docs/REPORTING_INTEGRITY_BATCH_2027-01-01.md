@@ -37,6 +37,10 @@ Extraction theorems expose same-report/same-reporter continuity and procedure co
 
 Exact-head full CI passed at code head `43ae059778b42e70350738dad44c67399d6bea02`, [workflow 53202981139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202981139), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory. **U-210 is closed** for this bounded reporting/protection/procedure continuity gap.
 
+## U-210 follow-up regression hardening — IMPLEMENTED; CI PENDING
+
+Added a positive completed-report example and a no-report boundary example. The latter confirms that section 2B(2)'s conditional prescribed-form, prescribed-manner and reasons conditions are not imposed when no report is made. Implementation commit: `5238b4a3b04b6870ed6ec18c82f4cbb8b559be45`; exact-head full CI [53203335480](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203335480) is queued. The original U-210 implementation passed full CI at `43ae059778b42e70350738dad44c67399d6bea02`; this follow-up test expansion is not accepted until the new run passes.
+
 ## Remaining reporting-integrity work
 
 U-210 is a bounded correction, not a global reporting closure. Continue the source-first review of:
