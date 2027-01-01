@@ -385,6 +385,7 @@ example : DVASection9ClerkFinalOrderNotificationSatisfied
       protectionOrderIdentity := 10
       respondentIdentity := 3
       courtIdentity := 1
+      notificationEventIdentity := 61
       finalProtectionOrderIssuedAgainstRespondent := True
       stationCommanderNotified := True
       nationalCommissionerNotified := True
@@ -396,6 +397,7 @@ example : DVASection9ClerkFinalOrderNotificationSatisfied
 example : DVASection10ClerkNoticeForwardingSatisfied
     { clerkIdentity := 9
       clerkFacts := clerk713Fixture 9
+      noticeIdentity := 62
       protectionOrderVariedOrSetAside := True
       noticeForwardedToComplainant := True
       noticeForwardedToRespondent := True
