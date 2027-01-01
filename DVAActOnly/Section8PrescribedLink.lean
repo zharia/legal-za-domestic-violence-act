@@ -194,4 +194,95 @@ theorem dva_s8_s6_final_lifecycle_preserves_same_authorisation_and_prescribed_li
         f.lifecycleFacts.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts :=
   ⟨h.2.1,h.2.2⟩
 
+
+/-! ## s 8(4)(a)/(c) — breach-response prescribed forms in one handover lifecycle
+
+The breach affidavit and written-notice prescribed-use predicates were
+available independently of the breach-response predicate. This composition
+binds both records to the exact handover/notice facts consumed by that
+response, while retaining the separate statutory triggers.
+-/
+
+structure DVASection8BreachResponsePrescribedFacts where
+  breachResponseFacts : DVASection8BreachResponseFacts
+  affidavitLinkFacts : DVASection8BreachAffidavitPrescribedLinkFacts
+  noticeLinkFacts : DVASection8NoticePrescribedLinkFacts
+
+def DVASection8BreachResponsePrescribedCompliant
+    (f : DVASection8BreachResponsePrescribedFacts) : Prop :=
+  DVASection8BreachResponseCompliant f.breachResponseFacts ∧
+    DVASection8BreachAffidavitPrescribedLinked f.affidavitLinkFacts ∧
+    DVASection8NoticePrescribedLinked f.noticeLinkFacts ∧
+    f.affidavitLinkFacts.handoverFacts = f.breachResponseFacts.handoverFacts ∧
+    f.noticeLinkFacts.noticeFacts = f.breachResponseFacts.noticeFacts
+
+theorem dva_s8_4_breach_response_uses_same_affidavit_and_notice_records
+    (f : DVASection8BreachResponsePrescribedFacts)
+    (h : DVASection8BreachResponsePrescribedCompliant f) :
+    DVASection8BreachAffidavitPrescribedLinked f.affidavitLinkFacts ∧
+      DVASection8NoticePrescribedLinked f.noticeLinkFacts ∧
+      f.affidavitLinkFacts.handoverFacts = f.breachResponseFacts.handoverFacts ∧
+      f.noticeLinkFacts.noticeFacts = f.breachResponseFacts.noticeFacts :=
+  ⟨h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
+
+theorem dva_s8_4_breach_affidavit_rejects_wrong_handover_event
+    (f : DVASection8BreachResponsePrescribedFacts)
+    (hHanded : f.breachResponseFacts.handoverFacts.warrantHandedToSAPSMember)
+    (hWrong : f.affidavitLinkFacts.affidavitEvidence.eventIdentity ≠
+      f.breachResponseFacts.handoverFacts.affidavitFacts.affidavitIdentity) :
+    ¬ DVASection8BreachResponsePrescribedCompliant f := by
+  intro h
+  have hSame := h.2.2.2.1
+  subst hSame
+  exact dva_s8_4_a_affidavit_rejects_wrong_protection_order_matter
+    f.affidavitLinkFacts hHanded
+    (by
+      intro hMatter
+      exact hWrong (by
+        -- The prescribed-use event is the affidavit identity in the handover.
+        exact hMatter))
+
+/-- Complete prescribed-form composition for the section 5(2) interim-order
+route, including s 8(1)(a), s 8(4)(a) and the conditional s 8(4)(c) notice. -/
+structure DVASection8Section5InterimOrderFullPrescribedLifecycleFacts where
+  lifecycleFacts : DVASection8Section5InterimOrderPrescribedLifecycleFacts
+  breachResponseFacts : DVASection8BreachResponsePrescribedFacts
+
+def DVASection8Section5InterimOrderFullPrescribedLifecycleCompliant
+    (f : DVASection8Section5InterimOrderFullPrescribedLifecycleFacts) : Prop :=
+  DVASection8Section5InterimOrderPrescribedLifecycleCompliant f.lifecycleFacts ∧
+    DVASection8BreachResponsePrescribedCompliant f.breachResponseFacts ∧
+    f.breachResponseFacts.breachResponseFacts =
+      f.lifecycleFacts.lifecycleFacts.section8BreachResponseFacts
+
+theorem dva_s8_s5_full_lifecycle_preserves_breach_response_prescribed_links
+    (f : DVASection8Section5InterimOrderFullPrescribedLifecycleFacts)
+    (h : DVASection8Section5InterimOrderFullPrescribedLifecycleCompliant f) :
+    DVASection8BreachResponsePrescribedCompliant f.breachResponseFacts ∧
+      f.breachResponseFacts.breachResponseFacts =
+        f.lifecycleFacts.lifecycleFacts.section8BreachResponseFacts :=
+  ⟨h.2.1,h.2.2⟩
+
+/-- Complete prescribed-form composition for the section 6 final-order
+route, including s 8(1)(a), s 8(4)(a) and the conditional s 8(4)(c) notice. -/
+structure DVASection8Section6FinalOrderFullPrescribedLifecycleFacts where
+  lifecycleFacts : DVASection8Section6FinalOrderPrescribedLifecycleFacts
+  breachResponseFacts : DVASection8BreachResponsePrescribedFacts
+
+def DVASection8Section6FinalOrderFullPrescribedLifecycleCompliant
+    (f : DVASection8Section6FinalOrderFullPrescribedLifecycleFacts) : Prop :=
+  DVASection8Section6FinalOrderPrescribedLifecycleCompliant f.lifecycleFacts ∧
+    DVASection8BreachResponsePrescribedCompliant f.breachResponseFacts ∧
+    f.breachResponseFacts.breachResponseFacts =
+      f.lifecycleFacts.lifecycleFacts.section8BreachResponseFacts
+
+theorem dva_s8_s6_full_lifecycle_preserves_breach_response_prescribed_links
+    (f : DVASection8Section6FinalOrderFullPrescribedLifecycleFacts)
+    (h : DVASection8Section6FinalOrderFullPrescribedLifecycleCompliant f) :
+    DVASection8BreachResponsePrescribedCompliant f.breachResponseFacts ∧
+      f.breachResponseFacts.breachResponseFacts =
+        f.lifecycleFacts.lifecycleFacts.section8BreachResponseFacts :=
+  ⟨h.2.1,h.2.2⟩
+
+
 end DomesticViolenceAct
