@@ -77,6 +77,29 @@ The apparent register gap was caused by reading only the hierarchy-schema table 
 | `DVA:13-service-of-documents:L1839:(c)` | s 13(1)(c) | `DVA:s13(1)(c)` | `DVA:s-13:L1838:c` (present) | Section13AlternativeServiceAssessment; Section13AlternativeServiceJudicialLink; Section13AlternativeServiceJudiciallyLinkedPermitted | `DVAActOnly.Section13AlternativeService`, `DVAActOnly.Section13AlternativeServiceExecution` | DVASection13AlternativeServiceOrderCompliant; DVASection13AlternativeServiceExecutionCompliant; dva_s13_1_c_alternative_service_requires_qualified_court_and_inability_finding; same document/person/court order | Act 14/2021 s 19; commencement interval held under s 28(1) |
 | `DVA:13-service-of-documents:L1844:(2)` | s 13(2) | `DVA:s13(2)` | `DVA:s-13:L1843:2` (present) | Section13FinancialAssistanceProvisionRequired; Section13ServiceFeeAssistanceFacts | `DVAActOnly.Section13ServiceAndFees`, `DVAActOnly.Section13FeeBeneficiaryDefinitionLink`, `DVAActOnly.ClerkConsumersSections7To13` | DVASection13FinancialAssistanceSchemeCompliant; DVASection13ServiceFeeAssistanceCompliant; dva_s13_2_requires_both_party_classes_in_assistance_scheme; same service-document and beneficiary definition links | Act 116/1998 retained |
 
+## Reverse traceability: active modules back to source paths
+
+| Active core module | Source-unit scope | Reverse mapping and proof/test anchors |
+|---|---|---|
+| `DVAActOnly.Section9WeaponSeizure` | s 9(4)(a)–(b)(iii) | Final-order clerk notification, station-commander receipt, authorisation-status and firearm-fitness decision; `DVASection9FinalOrderNotificationIdentityCompliant`, `DVASection9StationCommanderDecisionCompliant`, `dva_s9_4_b_station_commander_must_determine_and_report_fitness`. |
+| `DVAActOnly.Weapon` | s 9(4) weapon identity/class | Section 1 weapon/firearm classification consumed by the s 9(4) firearm decision. |
+| `DVAActOnly.Section10Variation` | s 10(1)(a)–(b), (2)(a)–(c), (3) | Application, opposition, cumulative merits and clerk outcome notice; `DVASection10VariationApplicationCompliant`, `DVASection10OppositionCompliant`, `DVASection10CourtDecisionCompliant`, `DVASection10ClerkNoticeIdentityCompliant`. |
+| `DVAActOnly.ProtectionOrder` | s 10(1)–(3) | Final s 6 order identity and applicant/other-party continuity. |
+| `DVAActOnly.Section11AttendancePublication` | s 11(1)(a)–(b), (2)(a)–(b) | Eight attendee classes, separate support caps, exclusion/in-camera powers, identity-publication prohibition, discretionary direction and law-report exception. |
+| `DVAActOnly.ClerkConsumersSections7To13` | s 11, s 13 | Clerk duties and prescribed notice/service consumers composed into the active core. |
+| `DVAActOnly.Section12Jurisdiction` | s 12(1)–(3) | Versioned jurisdiction basis catalogue, no-minimum-period rule and nationwide enforceability. |
+| `DVAActOnly.Section12ComplainantLink` | s 12(1)(a) | DVA-defined complainant connection and court-area join. |
+| `DVAActOnly.Section12RespondentLink` | s 12(1)(b) | DVA-defined respondent connection and court-area join. |
+| `DVAActOnly.Court` | s 12(1)–(3) | Versioned section 1 court-definition predicate consumed by jurisdiction. |
+| `DVAActOnly.Section13AlternativeService` | s 13(1)(c) | Court order gateway for inability to effect prescribed service. |
+| `DVAActOnly.Section13AlternativeServiceExecution` | s 13(1)(c) | Execution of alternative service bound to the ordered document and affected person. |
+| `DVAActOnly.Section13ServiceAndFees` | s 13(1)(a)–(b), (2) | Ordinary service, shared-residence hand service, service actor/recipient identity and fee-assistance scheme. |
+| `DVAActOnly.Section13ResidenceDefinitionLink` | s 13(1)(a)–(b) | DVA-defined residence/shared-residence and service actor links. |
+| `DVAActOnly.Section13SharedResidenceEndToEnd` | s 13(1)(b)(i)–(ii) | Same shared residence, document, actor and party-specific hand-service continuity. |
+| `DVAActOnly.Section13FeeBeneficiaryDefinitionLink` | s 13(2) | Beneficiary classes linked to DVA-defined complainant/respondent identities. |
+
+Every module above is imported by `DomesticViolenceActCore.lean`. The unit matrix gives the forward source-path-to-module mapping; this table closes the reverse module-to-source mapping for the Batch 7 slice.
+
 ## Semantic and source/version review
 
 1. **s 9(4):** the clerk's notification to complainant and respondent is linked to the same final s 6 protection order, respondent and court. The station commander must receive the information, determine the respondent's authorisation status and the firearm's fitness under FCA s 102, and inform the National Commissioner of the same determination. Do not infer the result of the FCA assessment.
