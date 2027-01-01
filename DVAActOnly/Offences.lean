@@ -244,9 +244,44 @@ s 11(2)(a)–(b) as DVA-internal statutory conditions. Paragraph (d) uses
 the single current amended affidavit-or-declaration text.
 -/
 
+inductive DVASection17ParagraphATermKind
+  | prohibition
+  | condition
+  | obligation
+  | order
+  deriving DecidableEq, Repr
+
+/-- The s 17(1)(a) offence is attached to a particular s 7 order and
+particular term. The record keeps the issuing-order, term, current-validity
+and actual breach events distinct, and binds the breach to the same order,
+term and respondent. -/
+structure DVASection17ParagraphAContraventionFacts where
+  protectionOrderIdentity : Nat
+  orderIssuedUnderSection7 : Prop
+  respondentIdentity : Nat
+  termIdentity : Nat
+  termKind : DVASection17ParagraphATermKind
+  termImposedInProtectionOrder : Prop
+  termCurrentlyOperative : Prop
+  breachEventIdentity : Nat
+  breachProtectionOrderIdentity : Nat
+  breachTermIdentity : Nat
+  breachRespondentIdentity : Nat
+  breachOccurred : Prop
+
+def DVASection17ParagraphAContraventionQualifies
+    (f : DVASection17ParagraphAContraventionFacts) : Prop :=
+  f.orderIssuedUnderSection7 ∧
+    f.termImposedInProtectionOrder ∧
+    f.termCurrentlyOperative ∧
+    f.breachOccurred ∧
+    f.breachProtectionOrderIdentity = f.protectionOrderIdentity ∧
+    f.breachTermIdentity = f.termIdentity ∧
+    f.breachRespondentIdentity = f.respondentIdentity
+
 structure DVASection17Subsection1Facts where
   paragraph : DVASection17Subsection1Paragraph
-  section7ContraventionEstablished : Prop
+  paragraphAContraventionFacts : DVASection17ParagraphAContraventionFacts
   identityPublicationFacts : DVASection11IdentityPublicationFacts
   section11DirectionFacts : DVASection11CourtPublicationDirectionFacts
   failureToComplyWithSection11_2_bDirection : Prop
@@ -255,7 +290,7 @@ structure DVASection17Subsection1Facts where
 def DVASection17Subsection1OffenceCommitted
     (f : DVASection17Subsection1Facts) : Prop :=
   match f.paragraph with
-  | .paragraphA => f.section7ContraventionEstablished
+  | .paragraphA => DVASection17ParagraphAContraventionQualifies f.paragraphAContraventionFacts
   | .paragraphB =>
       f.identityPublicationFacts.publicationOccurs ∧
         ¬ DVASection11IdentityPublicationCompliant f.identityPublicationFacts
@@ -265,11 +300,12 @@ def DVASection17Subsection1OffenceCommitted
         f.failureToComplyWithSection11_2_bDirection
   | .paragraphD => DVASection17ParagraphDCurrentTextSatisfied f.paragraphDFacts
 
-theorem dva_s17_1_a_offence_projects_to_s7_contravention
+theorem dva_s17_1_a_offence_requires_same_current_s7_order_term_breach
     (f : DVASection17Subsection1Facts)
     (h : DVASection17Subsection1OffenceCommitted f)
     (hParagraph : f.paragraph = .paragraphA) :
-    f.section7ContraventionEstablished := by
+    DVASection17ParagraphAContraventionQualifies
+      f.paragraphAContraventionFacts := by
   simpa [DVASection17Subsection1OffenceCommitted,hParagraph] using h
 
 theorem dva_s17_1_b_requires_section11_2_a_publication_breach
@@ -345,10 +381,28 @@ private def s17ConnectorDirectionFacts :
     lawReportRevealsWitnessIdentities := False
   }
 
+private def s17ParagraphAContraventionFixture
+    (breachOccurred : Prop) : DVASection17ParagraphAContraventionFacts :=
+  { protectionOrderIdentity := 170
+    orderIssuedUnderSection7 := True
+    respondentIdentity := 17
+    termIdentity := 171
+    termKind := .prohibition
+    termImposedInProtectionOrder := True
+    termCurrentlyOperative := True
+    breachEventIdentity := 172
+    breachProtectionOrderIdentity := 170
+    breachTermIdentity := 171
+    breachRespondentIdentity := 17
+    breachOccurred := breachOccurred }
+
+private def s17NoParagraphAContravention : DVASection17ParagraphAContraventionFacts :=
+  s17ParagraphAContraventionFixture False
+
 private def s17ConnectorFacts
     (section7Contravention : Prop) : DVASection17Subsection1Facts :=
   { paragraph := .paragraphA
-    section7ContraventionEstablished := section7Contravention
+    paragraphAContraventionFacts := s17ParagraphAContraventionFixture section7Contravention
     identityPublicationFacts := s17ConnectorIdentityFacts
     section11DirectionFacts := s17ConnectorDirectionFacts
     failureToComplyWithSection11_2_bDirection := False
@@ -447,7 +501,7 @@ private def s17NoParagraphDFacts : DVASection17ParagraphDFacts :=
 example :
     DVASection17Subsection1OffenceCommitted
       { paragraph := .paragraphA
-        section7ContraventionEstablished := True
+        paragraphAContraventionFacts := s17ParagraphAContraventionFixture True
         identityPublicationFacts := s17NoIdentityRisk
         section11DirectionFacts := s17ValidPublicationDirection
         failureToComplyWithSection11_2_bDirection := False
@@ -457,7 +511,7 @@ example :
 example :
     ¬ DVASection17Subsection1OffenceCommitted
       { paragraph := .paragraphB
-        section7ContraventionEstablished := False
+        paragraphAContraventionFacts := s17NoParagraphAContravention
         identityPublicationFacts := s17NoIdentityRisk
         section11DirectionFacts := s17ValidPublicationDirection
         failureToComplyWithSection11_2_bDirection := False
@@ -468,7 +522,7 @@ example :
 example :
     DVASection17Subsection1OffenceCommitted
       { paragraph := .paragraphB
-        section7ContraventionEstablished := False
+        paragraphAContraventionFacts := s17NoParagraphAContravention
         identityPublicationFacts := s17IdentityRisk
         section11DirectionFacts := s17ValidPublicationDirection
         failureToComplyWithSection11_2_bDirection := False
@@ -479,7 +533,7 @@ example :
 example :
     DVASection17Subsection1OffenceCommitted
       { paragraph := .paragraphC
-        section7ContraventionEstablished := False
+        paragraphAContraventionFacts := s17NoParagraphAContravention
         identityPublicationFacts := s17NoIdentityRisk
         section11DirectionFacts := s17ValidPublicationDirection
         failureToComplyWithSection11_2_bDirection := True
@@ -493,7 +547,7 @@ example :
 example :
     ¬ DVASection17Subsection1OffenceCommitted
       { paragraph := .paragraphC
-        section7ContraventionEstablished := False
+        paragraphAContraventionFacts := s17NoParagraphAContravention
         identityPublicationFacts := s17NoIdentityRisk
         section11DirectionFacts :=
           { s17ValidPublicationDirection with bonaFideLawReport := True }
@@ -524,5 +578,29 @@ theorem dva_s17_3_linked_penalty_uses_offence_actor
   unfold DVASection17_3PenaltyForOffenceActor
   rw [h.2.1]
 
+
+example : ¬ DVASection17ParagraphAContraventionQualifies
+    { s17ParagraphAContraventionFixture True with
+      breachProtectionOrderIdentity := 999 } := by
+  simp [DVASection17ParagraphAContraventionQualifies,
+    s17ParagraphAContraventionFixture]
+
+example : ¬ DVASection17ParagraphAContraventionQualifies
+    { s17ParagraphAContraventionFixture True with
+      breachTermIdentity := 999 } := by
+  simp [DVASection17ParagraphAContraventionQualifies,
+    s17ParagraphAContraventionFixture]
+
+example : ¬ DVASection17ParagraphAContraventionQualifies
+    { s17ParagraphAContraventionFixture True with
+      breachRespondentIdentity := 999 } := by
+  simp [DVASection17ParagraphAContraventionQualifies,
+    s17ParagraphAContraventionFixture]
+
+example : ¬ DVASection17ParagraphAContraventionQualifies
+    { s17ParagraphAContraventionFixture True with
+      termCurrentlyOperative := False } := by
+  simp [DVASection17ParagraphAContraventionQualifies,
+    s17ParagraphAContraventionFixture]
 
 end DomesticViolenceAct
