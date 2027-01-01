@@ -979,3 +979,19 @@ These are focused correlation-token integrity closures only. Batch 16A–16F rem
 **Verification/correction trail:** Intermediate exact-head runs [53174078585](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174078585), [53174122288](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174122288), [53174354637](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174354637) and [53174461470](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174461470) exposed proof-projection/fixture issues; these were corrected. Exact-head full CI then passed at `4d54b805537615c68c29e99a451ff736c0dad21a` ([53174571034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174571034)). U-184 is closed for this internal event-correlation gate.
 
 **Batch 16 remains active:** global actor/protected-person, order/court/proceeding, chronology/evidence, statutory alternatives/conditionality, semantic-vacuity/unused-fact, active-core reachability and reverse-traceability audits remain open. U-177 interpretation, U-157 assurance, commencement holds and independent South African legal review remain explicit.
+
+## 1 January 2027 — s 5–6 event-correlation batch U-185 (implemented; exact-head acceptance pending)
+
+- [x] Require positive s 5(7)(b)–(c) notification/service correlation identities on the triggered branch.
+- [x] Require positive s 5(8)(b) forwarding-event and interim-order identities on the triggered branch.
+- [x] Require positive s 6(2A) notification-event and extended-return-date identities for both applicable trigger branches.
+- [x] Require positive s 6(2B) notification-event and new-return-date identities when a new oral-evidence return date is set.
+- [x] Require positive s 6(6)(a) forwarding-event and final-order identities when a final protection order is issued.
+- [x] Add extraction theorems, zero-sentinel rejection regressions and active-core projections.
+- [x] Correct the section 2A fixture proof and s 5 lifecycle fixture/projection defects found by CI.
+- [ ] Obtain exact-head full CI success, including executable model inventory, for the final code and documentation heads.
+- [ ] Only then close U-185; keep global Batch 16 acceptance separate.
+
+These are internal correlation-integrity constraints. They must not be described as statutory numeric identifiers, authentication, or event distinctness requirements.
+
+**Still open at whole-project level:** Batch 16A–16F global review; U-157 assurance; U-083 and U-096 interpretation; commencement/effective-interval holds not resolved by permitted sources; independent qualified South African legal review; final reverse traceability and whole-core semantic-vacuity audit. The project is not complete while these gates remain open.
