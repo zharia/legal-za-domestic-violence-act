@@ -1,3 +1,13 @@
+## Current continuation — 1 January 2027
+
+Latest accepted code head remains `0a83facab60f747f29cef3760020866ceabccbfe`, exact-head full CI [53206570859](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206570859) passed all gates. U-213, U-214, U-215 and U-216 are accepted bounded Section 8 closures.
+
+**U-217 — implemented; CI pending:** further-warrant processing under s 8(3) is now composed separately with the source-specific s 5(2) interim-order and s 6 final-order lifecycles. When the s 8(3) trigger is present, the prior warrant, protection order, issuing court, complainant and respondent must match the selected lifecycle and s 1 order-source/use-context. The existing conditional trigger is preserved. Source: `source/b2-s8-3-source-order-lifecycle-join-2027-01-01.md`. Working code head `111f9139cceb9583a02dddbbeb57fcb803ee83a3`; exact-head CI [53206997115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206997115) has passed the boundary, proof-hole, whitespace, toolchain and full Lean build gates; executable model inventory is still running.
+
+The whole project remains **IN PROGRESS — NOT COMPLETE**. Global Batch 16A–16F, U-157 substantive reverse traceability, retained statutory interpretation/commencement holds and independent qualified South African legal review remain open.
+
+---
+
 ## Superseding accepted checkpoint — 1 January 2027
 
 **Latest accepted code head:** `0a83facab60f747f29cef3760020866ceabccbfe`; exact-head full CI [53206570859](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206570859) passed every gate: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory.
