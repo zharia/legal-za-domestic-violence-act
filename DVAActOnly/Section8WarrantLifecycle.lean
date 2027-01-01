@@ -607,7 +607,7 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
       protectionOrderDefinitionFacts := {
         orderIdentity := 11
         issueSource := .section6Final
-        termUsedInSection6 := False } } := by
+        termUsedInSection6 := True } } := by
   simp [DVASection8WarrantAuthorisationCompliant,
     DVASection1ProtectionOrderQualifies,
     DVASection1CourtQualifies,
