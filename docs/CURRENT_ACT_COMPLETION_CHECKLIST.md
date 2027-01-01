@@ -1051,3 +1051,16 @@ These are focused correlation-token integrity closures only. Batch 16A–16F rem
 These are internal correlation-integrity constraints. They must not be described as statutory numeric identifiers, authentication, or event distinctness requirements.
 
 **Still open at whole-project level:** Batch 16A–16F global review; U-157 assurance; U-083 and U-096 interpretation; commencement/effective-interval holds not resolved by permitted sources; independent qualified South African legal review; final reverse traceability and whole-core semantic-vacuity audit. The project is not complete while these gates remain open.
+
+
+## Batch 16 — s 13/s 6 follow-on integrity corrections — 1 January 2027
+
+- [x] Require positive service-event correlation identity on effected s 13 ordinary and shared-residence service branches.
+- [x] Bind ordinary s 13 service and shared-residence personal service to the same service event in the end-to-end composition.
+- [x] Preserve conditionality when the parties do not share a residence; add zero-token and positive-path regressions.
+- [x] Bind s 6 final-order lifecycle issuing-court identity to the service-court identity.
+- [x] Compose peace-officer identifying-court continuity with the issuing/service-court lifecycle equality.
+- [x] Expose the corrected invariants through the active core.
+- [x] Exact-head full CI passed at `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5` ([53190575372](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+**Still open:** Batch 16A–16F global cross-section acceptance, U-157 substantive assurance, U-055/U-056 commencement/transitional holds, U-076/U-078/U-083/U-096/U-177 legal interpretation, independent qualified South African legal review and final whole-core reverse traceability/semantic-vacuity audit. Project status remains **IN PROGRESS — NOT COMPLETE**.
