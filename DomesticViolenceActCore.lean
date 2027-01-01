@@ -4117,7 +4117,7 @@ theorem act_only_core_s7_address_protection_binds_same_order_lifecycle
       f.lifecycleFacts.protectionOrderSource ∧
     f.addressProtectionFacts.omissionFacts.protectedPerson.complainantIdentity =
       f.lifecycleFacts.complainantIdentity :=
-  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
+  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2.1⟩
 
 theorem act_only_core_s7_child_address_binds_same_order_and_complainant
     (f : DVASection7ChildAddressLifecycleFacts)
