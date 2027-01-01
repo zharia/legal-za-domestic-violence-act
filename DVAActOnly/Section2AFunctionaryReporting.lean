@@ -130,8 +130,27 @@ def DVASection2AFullCompliance
     (link : DVASection2AReportingComplianceLink) : Prop :=
   DVASection2AReportingComplianceLinked link ∧
     (DVASection2AReportingTrigger link.reportingFacts →
-      (DVASection2ACompliant link.reportingFacts ∧
+      (0 < link.reportingFacts.reportIdentity ∧
+        DVASection2ACompliant link.reportingFacts ∧
         DVASection2AReportProcedureCompliant link.procedureFacts))
+
+
+theorem dva_s2a_triggered_full_report_requires_positive_identity
+    (link : DVASection2AReportingComplianceLink)
+    (h : DVASection2AFullCompliance link)
+    (hTrigger : DVASection2AReportingTrigger link.reportingFacts) :
+    0 < link.reportingFacts.reportIdentity :=
+  (h.2 hTrigger).1
+
+theorem dva_s2a_full_compliance_rejects_zero_report_identity
+    (link : DVASection2AReportingComplianceLink)
+    (hTrigger : DVASection2AReportingTrigger link.reportingFacts)
+    (hZero : link.reportingFacts.reportIdentity = 0) :
+    ¬ DVASection2AFullCompliance link := by
+  intro h
+  have hPositive := dva_s2a_triggered_full_report_requires_positive_identity link h hTrigger
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
 
 theorem dva_s2a_report_procedure_requires_prescribed_form_reasons_manner_and_delay
     (f : DVASection2AReportProcedureFacts)
