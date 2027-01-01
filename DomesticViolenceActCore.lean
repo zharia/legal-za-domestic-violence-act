@@ -1198,9 +1198,13 @@ theorem act_only_core_s2a_reporting_protection_uses_same_report_and_procedure
       link.reportingFacts.reportIdentity = link.protectionFacts.reportIdentity ∧
       link.reportingFacts.reporterIdentity = link.procedureFacts.reporterIdentity ∧
       link.reportingFacts.reporterIdentity = link.protectionFacts.reporterIdentity ∧
-      DVASection2AReportProcedureCompliant link.procedureFacts :=
+      DVASection2AReportingTrigger link.reportingFacts ∧
+      (DVASection2AReportProcedureCompliant link.procedureFacts ↔
+        link.protectionFacts.reportMadeInTermsOfSection2A2A) ∧
+      (link.reportingFacts.reportCompletedWithoutDelay ↔
+        link.procedureFacts.submittedWithoutDelay) :=
   ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1,
-    h.2.2.2.2.1⟩
+    h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
 
 theorem act_only_core_s2b_reporting_protection_uses_same_report_and_procedure
     (link : DVASection2BReportingProtectionProcedureLink)
