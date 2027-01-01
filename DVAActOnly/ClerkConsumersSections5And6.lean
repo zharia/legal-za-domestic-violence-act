@@ -703,6 +703,9 @@ example : DVASection5ClerkPostRespondentServiceSatisfied
     { clerkIdentity := 6
       clerkFacts := clerk56Fixture 6
       respondentServedOrReturnReceived := True
+      notificationEventIdentity := 141
+      serviceEventIdentity := 142
+      interimOrderIdentity := 143
       complainantNotifiedOfRespondentService := True
       certifiedInterimOrderAndOriginalWarrantServedOnComplainant := True
       serviceEffectedInPrescribedManner := True } := by
@@ -713,6 +716,8 @@ example : DVASection5ClerkForwardCopiesSatisfied
     { clerkIdentity := 7
       clerkFacts := clerk56Fixture 7
       complainantServedOrReturnReceived := True
+      forwardingEventIdentity := 144
+      interimOrderIdentity := 143
       certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation := True
       forwardingInPrescribedManner := True } := by
   simp [DVASection5ClerkForwardCopiesSatisfied,
