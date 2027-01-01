@@ -1,3 +1,15 @@
+## U-219 — s 9(1) standalone seizure-order metadata correction — CI PENDING
+
+**Finding:** `DVASection9WeaponSeizureOrderFacts.protectionOrderIdentity` was never consumed by the s 9(1) predicate, s 9(2) custody/referral compositions or s 9(4) lifecycle. It was disconnected metadata.
+
+**Source disposition:** s 9(1) independently authorises/requires the court's weapon-seizure order on its stated evidence, possession/control and statutory grounds. The s 9(1) text does not require a prior s 5/s 6 protection order. By contrast, s 9(4)(a) expressly conditions notification on a final protection order issued under s 6. The two statutory routes remain separate.
+
+**Correction:** Removed the unused field and its fixture value; added named positive regression `dva_s9_1_standalone_seizure_order_has_no_protection_order_prerequisite`. No new statutory condition was introduced. The s 9(4) trigger and s 6 order/court/respondent continuity remain unchanged.
+
+**Source record:** `source/b2-s9-1-standalone-seizure-order-no-protection-order-prerequisite-2027-01-01.md`. Code commits: `3992e1c3669b2987520a0264a7855429ef474fa0`, `90052201b2afb9bbad2f3dce76df6205219124cb`. Exact-head full CI [53209085304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209085304) was pending at checkpoint time. **Do not close U-219 until the executable model inventory and all other gates pass.**
+
+This is one bounded Batch 16B/16E correction; it does not close global Batch 16 or U-157.
+
 # Program Increment — Batch 16: Cross-section semantic integrity and vacuity review
 
 **Status:** Active  
