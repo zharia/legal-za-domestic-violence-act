@@ -30,7 +30,7 @@ The s 5 capture/notification record has no service-event field; this join theref
 
 ## Verification
 
-Exact code head: `e130df7fbb0a5a94199a54769057c59642bb012f`. Exact-head full CI is pending. U-229 is **IMPLEMENTED — CI PENDING**. Acceptance requires all `lean.yml` gates, including executable model inventory.
+Exact code head: `e130df7fbb0a5a94199a54769057c59642bb012f`. Exact-head full CI [53217353391](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53217353391) passed every gate: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory. **U-229 is accepted** for this bounded s 13(1)(c)/s 5 interim-order composition.
 
 ## Remaining scope
 
