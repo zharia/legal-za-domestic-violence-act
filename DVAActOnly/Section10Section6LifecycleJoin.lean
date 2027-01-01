@@ -329,7 +329,7 @@ theorem dva_s10_s6_court_decision_prescribed_application_uses_same_application
   have hPrescribedOrder := congrArg
     (fun a : DVASection10VariationApplicationFacts => a.protectionOrderIdentity)
     hSame
-  have hOrder := h.1.2.2.2.2.1
+  have hOrder := h.1.2.2.2.2.2.1
   exact ⟨hEvidence.2.1.trans hNotice,
     (hEvidence.2.2.1.trans hPrescribedOrder).trans hOrder⟩
 
@@ -378,7 +378,7 @@ theorem dva_s10_s6_clerk_notice_prescribed_application_uses_same_application
   have hPrescribedOrder := congrArg
     (fun a : DVASection10VariationApplicationFacts => a.protectionOrderIdentity)
     hSame
-  have hOrder := h.1.2.2.2.2.1
+  have hOrder := h.1.2.2.2.1
   exact ⟨hEvidence.2.1.trans hNotice,
     (hEvidence.2.2.1.trans hPrescribedOrder).trans hOrder⟩
 
