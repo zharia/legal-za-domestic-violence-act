@@ -300,7 +300,7 @@ theorem dva_s5_4_a_rejects_zero_service_event_identity
     (f : DVASection5ClerkCauseServiceFacts)
     (hDirected : f.courtDirectedClerkToCauseRespondentService)
     (hZero : f.serviceEventIdentity = 0) :
-    ¬ DVASection5ClerkCauseRespondentService f := by
+    ¬ DVASection5ClerkCauseRespondentServiceSatisfied f := by
   intro h
   have hPositive :=
     (dva_s5_4_a_triggered_service_requires_positive_event_and_notice_identities
@@ -312,7 +312,7 @@ theorem dva_s5_4_a_rejects_zero_show_cause_notice_identity
     (f : DVASection5ClerkCauseServiceFacts)
     (hDirected : f.courtDirectedClerkToCauseRespondentService)
     (hZero : f.showCauseNoticeIdentity = 0) :
-    ¬ DVASection5ClerkCauseRespondentService f := by
+    ¬ DVASection5ClerkCauseRespondentServiceSatisfied f := by
   intro h
   have hPositive :=
     (dva_s5_4_a_triggered_service_requires_positive_event_and_notice_identities
