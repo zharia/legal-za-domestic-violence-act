@@ -49,6 +49,7 @@ def DVASection6FinalOrderCaptureLifecycleCompliant
     f.serviceFacts.finalProtectionOrderIssued ∧
   DVASection1ClerkOfCourtQualifies f.forwardingClerkFacts ∧
   f.forwardingClerkFacts.personIdentity = f.forwardingClerkIdentity ∧
+  f.forwardingFacts.forwardingClerkIdentity = f.forwardingClerkIdentity ∧
   f.forwardingClerkIdentity = f.captureClerkIdentity ∧
   f.finalOrderCapture.consumerKind = .section6FinalProtectionOrder ∧
   f.finalOrderCapture.documentIdentity = f.finalOrderIdentity ∧
@@ -121,6 +122,13 @@ theorem dva_s6_6_a_lifecycle_binds_forwarding_record_to_same_final_order
     (h : DVASection6FinalOrderCaptureLifecycleCompliant f) :
     f.forwardingFacts.finalOrderIdentity = f.finalOrderIdentity := by
   simp_all [DVASection6FinalOrderCaptureLifecycleCompliant]
+
+
+theorem dva_s6_6_a_lifecycle_binds_forwarding_clerk_to_same_record
+    (f : DVASection6FinalOrderCaptureLifecycleFacts)
+    (h : DVASection6FinalOrderCaptureLifecycleCompliant f) :
+    f.forwardingFacts.forwardingClerkIdentity = f.forwardingClerkIdentity :=
+  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem dva_s6_6_a_lifecycle_rejects_forwarding_for_different_final_order
     (f : DVASection6FinalOrderCaptureLifecycleFacts)
@@ -385,6 +393,7 @@ private def s6FinalOrderCaptureLifecycleFixture :
       complainantChosenPoliceStationIdentity := 90
       forwardedToPoliceStationIdentity := 90
       certifiedOrderAndWarrantForwardedByClerk := True
+      forwardingClerkIdentity := 60
       forwardedImmediately := True
       forwardingInPrescribedManner := True
       forwardingEventIdentity := 611
