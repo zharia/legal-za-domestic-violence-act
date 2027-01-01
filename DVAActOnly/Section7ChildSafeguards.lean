@@ -137,6 +137,7 @@ def DVASection7ChildContactPowerQualifies
        f.contactConditionsReference.isSome → f.contactConditionsSpecifiedByCourt) ∧
   f.protectionOrderDefinitionFacts.orderIdentity = f.protectionOrderIdentity ∧
   DVASection1ProtectionOrderQualifies f.protectionOrderDefinitionFacts ∧
+  ¬ f.protectionOrderDefinitionFacts.termUsedInSection6 ∧
   f.respondentIdentity = f.protectionOrderRespondentIdentity
 
 theorem dva_s7_6_contact_power_requires_DVA_child_and_same_child
@@ -144,7 +145,7 @@ theorem dva_s7_6_contact_power_requires_DVA_child_and_same_child
     (h : DVASection7ChildContactPowerQualifies f) :
     DVASection1Child f.childAgeInYears ∧
     f.childIdentity = f.childIdentityInBestInterestsFinding := by
-  rcases h with ⟨_,_,hChild,hSame,_,_,_,_,_,_⟩
+  rcases h with ⟨_,_,hChild,hSame,_,_,_,_,_,_,_⟩
   exact ⟨hChild,hSame⟩
 
 theorem dva_s7_6_contact_power_requires_DVA_qualified_court
@@ -176,7 +177,7 @@ theorem dva_s7_6_contact_power_requires_court_best_interests_finding
     (f : DVASection7ChildContactPowerFacts)
     (h : DVASection7ChildContactPowerQualifies f) :
     f.courtSatisfiedBestInterestsOfChild := by
-  rcases h with ⟨_,_,_,_,_,hBest,_,_,_,_⟩
+  rcases h with ⟨_,_,_,_,_,hBest,_,_,_,_,_⟩
   exact hBest
 
 private def section7RelatedPersonFixture :
@@ -289,7 +290,7 @@ example : DVASection7ChildContactPowerQualifies
       protectionOrderDefinitionFacts := {
         orderIdentity := 40
         issueSource := .section6Final
-        termUsedInSection6 := True }
+        termUsedInSection6 := False }
       protectionOrderRespondentIdentity := 30
       childIdentity := 20
       childIdentityInBestInterestsFinding := 20
@@ -309,7 +310,7 @@ example : DVASection7ChildContactPowerQualifies
       protectionOrderIdentity := 40
       protectionOrderDefinitionFacts := {
         orderIdentity := 40
-        issueSource := .section5Interim
+        issueSource := .section6Final
         termUsedInSection6 := False }
       protectionOrderRespondentIdentity := 31
       childIdentity := 21
@@ -706,7 +707,7 @@ example : ¬ DVASection7ChildContactPowerQualifies
       protectionOrderIdentity := 40
       protectionOrderDefinitionFacts := {
         orderIdentity := 40
-        issueSource := .section5Interim
+        issueSource := .section6Final
         termUsedInSection6 := True }
       protectionOrderRespondentIdentity := 30
       childIdentity := 20
@@ -727,8 +728,9 @@ theorem dva_s7_6_contact_power_binds_same_protection_order_and_respondent
     (h : DVASection7ChildContactPowerQualifies f) :
     f.protectionOrderDefinitionFacts.orderIdentity = f.protectionOrderIdentity ∧
       DVASection1ProtectionOrderQualifies f.protectionOrderDefinitionFacts ∧
+      ¬ f.protectionOrderDefinitionFacts.termUsedInSection6 ∧
       f.respondentIdentity = f.protectionOrderRespondentIdentity := by
-  rcases h with ⟨_,_,_,_,_,_,_,hOrder,hDefinition,hRespondent⟩
-  exact ⟨hOrder,hDefinition,hRespondent⟩
+  rcases h with ⟨_,_,_,_,_,_,_,hOrder,hDefinition,hContext,hRespondent⟩
+  exact ⟨hOrder,hDefinition,hContext,hRespondent⟩
 
 end DomesticViolenceAct
