@@ -541,6 +541,24 @@ example : ¬ DVASection18DecisionPermittedBroad
     DVASection18AggravatingFactsHasFeature,
     DVASection1WeaponQualifies]
 
+private def s18DppAuthorisationFixture : DVASection18AuthorisationFacts :=
+  { office := .directorOfPublicProsecutions
+    generalOrSpecificCaseAuthority := True
+    writtenDesignationByDPP := False }
+
+private def s18DppAuthorisationIdentityFixture :
+    DVASection18AuthorisationIdentityLink :=
+  { authorisation := s18DppAuthorisationFixture
+    authorisingPersonIdentity := 3
+    dppIdentity := 3
+    designatedSeniorIdentity := 0
+    designationDPPIdentity := 0
+    designationSeniorIdentity := 0 }
+
+private def s18DppAuthorisationIdentityMismatchFixture :
+    DVASection18AuthorisationIdentityLink :=
+  { s18DppAuthorisationIdentityFixture with dppIdentity := 4 }
+
 example : DVASection18DecisionPermittedWeaponThreatOnly
     s18WeaponThreatProtectedFixture .refuseToInstituteProsecution
     (some s18DppAuthorisationIdentityFixture) := by
@@ -672,24 +690,6 @@ example : ¬ DVASection18AuthorisationIdentityLinkedValid
       designationSeniorIdentity := 8 } := by
   simp [DVASection18AuthorisationIdentityLinkedValid,
     DVASection18AuthorisationValid]
-
-private def s18DppAuthorisationFixture : DVASection18AuthorisationFacts :=
-  { office := .directorOfPublicProsecutions
-    generalOrSpecificCaseAuthority := True
-    writtenDesignationByDPP := False }
-
-private def s18DppAuthorisationIdentityFixture :
-    DVASection18AuthorisationIdentityLink :=
-  { authorisation := s18DppAuthorisationFixture
-    authorisingPersonIdentity := 3
-    dppIdentity := 3
-    designatedSeniorIdentity := 0
-    designationDPPIdentity := 0
-    designationSeniorIdentity := 0 }
-
-private def s18DppAuthorisationIdentityMismatchFixture :
-    DVASection18AuthorisationIdentityLink :=
-  { s18DppAuthorisationIdentityFixture with dppIdentity := 4 }
 
 example : DVASection18DecisionPermittedBroad
     s18Section17ProtectedFixture .refuseToInstituteProsecution
