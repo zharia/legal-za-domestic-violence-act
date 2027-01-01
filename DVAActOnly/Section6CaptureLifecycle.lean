@@ -979,4 +979,138 @@ example : ¬ DVASection6FinalOrderPrescribedCaptureLifecycleCompliant
       s6FinalOrderCaptureLifecycleFixture]
 
 
+
+private def s6FinalOrderDomesticRelationshipEvidence :
+    DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := 30
+    respondentIdentity := 20
+    route := .familyConsanguinityAffinityOrAdoption
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := True
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+private def s6FinalOrderPhysicalAbuseEvidence :
+    DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 30
+    form := .physicalAbuse
+    evidence := .physicalAbuse {
+      complainantIdentity := 30
+      mechanism := .physicalViolence
+      directedAtComplainant := True
+      substanceClass := none
+      substanceAdministrationWithoutConsent := False } }
+
+private def s6FinalOrderRespondentEvidenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts :=
+  { respondentFacts := {
+      respondentIdentity := 20
+      complainantIdentity := 30
+      domesticRelationshipEvidence := s6FinalOrderDomesticRelationshipEvidence
+      respondentCommittedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+      respondentUsedOrAllegedlyUsedThirdPartyActor := False
+      thirdPartyActorEvidence := none }
+    complainantEvidence := .direct {
+      personIdentity := 30
+      respondentIdentity := 20
+      isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+      domesticRelationshipEvidence := s6FinalOrderDomesticRelationshipEvidence
+      domesticViolenceFacts := s6FinalOrderPhysicalAbuseEvidence }
+    domesticViolenceFacts := s6FinalOrderPhysicalAbuseEvidence }
+
+private def s6FinalOrderFactsFixture :
+    DVASection6FinalProtectionOrderFacts :=
+  { route := .respondentAbsentAfterSection5_3
+    applicationComplainantIdentity := 30
+    applicationRespondentIdentity := 20
+    respondentDomesticViolenceEvidenceLink := s6FinalOrderRespondentEvidenceLink
+    properServiceEffected := True
+    applicationContainsPrimaFacieEvidenceOfDomesticViolence := True
+    previousEvidenceUnderSection5_1Considered := False
+    furtherAffidavitsOrOralEvidenceAsDirectedConsidered := False
+    furtherEvidenceDirected := False
+    furtherEvidenceAdduced := False
+    hearingCompleted := False
+    courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := False
+    finalProtectionOrderIssued := True
+    finalOrderIdentity := 1000
+    finalProtectionOrderInPrescribedForm := True }
+
+private def s6FinalOrderFormPrescribedLinkFixture :
+    DVASection6FinalOrderPrescribedLinkFacts :=
+  { orderFacts := s6FinalOrderFactsFixture
+    s1FormEvidence := {
+      useSite := .section6FinalOrderFormS1
+      eventIdentity := 1000
+      matterIdentity := 1000
+      prescribedMatter := {
+        matterIdentity := 1000
+        providedForBySection19Regulation := True } }
+    s1AFormEvidence := {
+      useSite := .section6FinalOrderFormS1A
+      eventIdentity := 1000
+      matterIdentity := 1000
+      prescribedMatter := {
+        matterIdentity := 1000
+        providedForBySection19Regulation := True } }
+    s4FormEvidence := {
+      useSite := .section6FinalOrderFormS4
+      eventIdentity := 1000
+      matterIdentity := 1000
+      prescribedMatter := {
+        matterIdentity := 1000
+        providedForBySection19Regulation := True } } }
+
+example : DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+    s6FinalOrderCaptureLifecycleFixture
+    s6FinalOrderServicePrescribedLinkFixture
+    s6FinalOrderForwardingPrescribedLinkFixture
+    s6FinalOrderFormPrescribedLinkFixture := by
+  simp [DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant,
+    DVASection6FinalOrderPrescribedCaptureLifecycleCompliant,
+    DVASection6FinalOrderCaptureLifecycleCompliant,
+    DVASection6FinalOrderPrescribedLinked,
+    DVASection6FinalProtectionOrderCompliant,
+    DVASection6FinalProtectionOrderDutyApplies,
+    DVASection6FinalOrderServicePrescribedLinked,
+    DVASection6PoliceForwardingPrescribedLinked,
+    DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
+    DVASection6PoliceForwardingDutySatisfied,
+    DVASection6RepositoryCaptureDutySatisfied,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1CaptureQualifies,
+    DVASection1PrescribedUseEvidenceQualifies,
+    DVASection1PrescribedQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1PhysicalAbuseQualifies,
+    s6FinalOrderFormPrescribedLinkFixture,s6FinalOrderFactsFixture,
+    s6FinalOrderRespondentEvidenceLink,s6FinalOrderDomesticRelationshipEvidence,
+    s6FinalOrderPhysicalAbuseEvidence,
+    s6FinalOrderServicePrescribedLinkFixture,
+    s6FinalOrderForwardingPrescribedLinkFixture,
+    s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
 end DomesticViolenceAct
