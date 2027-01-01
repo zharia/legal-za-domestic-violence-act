@@ -436,3 +436,16 @@ Source/model record: `source/b2-s13-s6-final-order-service-join-2027-01-01.md`. 
 **Verification for all three:** exact-head full CI passed at `fbadbbc2e1d2caa314cd404f8d1ce908e1259260`, [workflow 53198545882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53198545882). DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory passed.
 
 These bounded technical closures do not complete Batch 16A–16F globally, U-157 substantive assurance, statutory interpretation/commencement holds, or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+## 1 January 2027 — U-202 s 6 service record bound to the same captured final-order identity — CLOSED; EXACT-HEAD FULL CI PASSED
+
+**Finding:** The s 6 final-order capture lifecycle bound respondent-side service, complainant-side service, forwarding and capture document identities to the lifecycle's final-order identity, but did not bind `DVASection6FinalOrderServiceFacts.finalOrderIdentity` itself to that same lifecycle identity. The s 6 prescribed-manner evidence link consumes the service record's order identity, leaving a detached-record path.
+
+**Correction:** `DVASection6FinalOrderCaptureLifecycleCompliant` now requires `serviceFacts.finalOrderIdentity = finalOrderIdentity`. Added extraction and mismatch-rejection theorems and active-core projections. Existing positive fixture already carries the same order identity; no statutory service condition was added.
+
+**Source/model record:** `source/b2-s6-service-record-final-order-identity-join-2027-01-01.md`.
+
+**Verification:** code commit `f38b9b30b44aa4510d9516258a562a7943fcdcec`; exact-head full CI passed at the same head, [workflow 53198956564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53198956564), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory. **U-202 closed** for this bounded service-record/order continuity gap.
+
+Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
