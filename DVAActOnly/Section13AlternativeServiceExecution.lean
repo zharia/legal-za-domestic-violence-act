@@ -39,7 +39,17 @@ def DVASection13AlternativeServiceExecutionCompliant
       f.orderAffectedPersonIdentity = f.personAffectedIdentity ∧
       (f.alternativeServiceWasEffected →
         (f.servedPersonIdentity = some f.personAffectedIdentity ∧
-          f.alternativeServiceMatchesOrderSpecification))))
+          f.alternativeServiceMatchesOrderSpecification))) ∧
+  (f.alternativeServiceWasEffected →
+    0 < f.serviceAttemptEventIdentity))
+
+
+theorem dva_s13_1_c_effected_alternative_service_requires_positive_event_identity
+    (f : DVASection13AlternativeServiceExecutionFacts)
+    (h : DVASection13AlternativeServiceExecutionCompliant f)
+    (hExecuted : f.alternativeServiceWasEffected) :
+    0 < f.serviceAttemptEventIdentity :=
+  h.2.2.2 hExecuted
 
 theorem dva_s13_1_c_alternative_execution_binds_document_and_person
     (f : DVASection13AlternativeServiceExecutionFacts)
@@ -81,10 +91,19 @@ private def s13AltExecution : DVASection13AlternativeServiceExecutionFacts :=
     orderDocumentIdentity := 31
     orderAffectedPersonIdentity := 21
     alternativeServiceWasEffected := True
-    alternativeServiceMatchesOrderSpecification := True }
+    alternativeServiceMatchesOrderSpecification := True
+    serviceAttemptEventIdentity := 32 }
 
 example : DVASection13AlternativeServiceExecutionCompliant
     s13AltExecution := by
+  simp [DVASection13AlternativeServiceExecutionCompliant,
+    DVASection13AlternativeServiceOrderCompliant,
+    DVASection1CourtQualifies,
+    s13AltExecution,s13AltCourt]
+
+
+example : ¬ DVASection13AlternativeServiceExecutionCompliant
+    { s13AltExecution with serviceAttemptEventIdentity := 0 } := by
   simp [DVASection13AlternativeServiceExecutionCompliant,
     DVASection13AlternativeServiceOrderCompliant,
     DVASection1CourtQualifies,
