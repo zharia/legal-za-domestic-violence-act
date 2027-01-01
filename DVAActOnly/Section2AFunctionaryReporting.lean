@@ -552,7 +552,9 @@ example : DVASection2AFullCompliance
   · exact ⟨rfl,rfl⟩
   · intro _
     exact ⟨by decide,
-      ⟨True.intro,True.intro,by simp⟩,
+      (by
+        intro _
+        exact ⟨True.intro, True.intro, fun _ => True.intro⟩),
       ⟨True.intro,True.intro,True.intro,True.intro⟩⟩
 
 example : ¬ DVASection2AFullCompliance
