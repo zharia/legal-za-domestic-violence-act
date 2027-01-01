@@ -47,3 +47,8 @@ This model extension does not establish that any particular regulation was neces
 ## Additional statutory actor distinction — section 18B / section 19A(1)(b)
 
 The enacted text identifies five departmental Directors-General in section 18B(1), while the amended Act's section 1 defined term “Director-General” is the Director-General: Justice and Constitutional Development. Section 19A(1)(b) expressly refers to the Director-General responsible under section 18A or 18B. The five section 18B reporting actors are therefore represented by a separate departmental qualification type, not by reusing the Justice-only section 1 qualification. Primary enacted source: Domestic Violence Amendment Act 14 of 2021, s 24 (inserting s 18B) and s 25 (inserting s 19A), GG 45824, 28 January 2022, official Justice PDF.
+
+
+## 1 January 2027 — U-152 model correction
+
+The Act was assented to on 25 January 2022 and published on 28 January 2022. Section 19A commenced on publication under Act 14 s 28(2), but the statutory 12-month submission period is measured from assent and expires on 25 January 2023. The failure-report duty is before the end of February 2023. The formal model now stores 28 February as a calendar boundary marker only and separately requires `failureReportBeforeMonthEnd`; a date-only 28 February value is not treated as sufficient evidence of a timely report. Regressions cover the 25/26 January submission boundary, the month-end condition and late report dates. Exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow 53107011196](https://github.com/zharia/legal-za-domestic-violence-act)).
