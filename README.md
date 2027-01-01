@@ -137,7 +137,7 @@ The s 13 ordinary/shared-residence service lifecycle now enforces positive event
 **The project is not complete.** Batch 16A–16F global cross-section audit, U-157 substantive assurance, commencement and statutory-interpretation holds, final reverse-traceability audit and independent qualified South African legal review remain outstanding. See [the whole-Act aggregate status and completion plan](docs/WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md).
 
 
-## 1 January 2027 — Batch 16E s 9 metadata correction (verification pending)
+## 1 January 2027 — Batch 16E s 9 metadata correction (accepted; full CI passed)
 
 Removed two unconsumed fields from the s 9(3) other-weapon custody model after repository-wide exact-name search: `distinctiveMarkIdentity` and `retentionPeriodIdentity`. The statutory mark-to-weapon link, police custody and court/retention-period conditions remain. No unsupported numeric identifier is imposed. See `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`. Code commit `471fddef853d64e048424b06c9ce5026da1ff7ba`; exact-head full CI passed, including executable model inventory. The project remains in progress.
 
