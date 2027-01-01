@@ -668,4 +668,59 @@ example : ¬ DVASection8WarrantLifecycleCompliant
     DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8WarrantAuthorisation,s8CourtFacts]
 
+
+/-- The s 8(3) further-warrant route must be grounded in the same already
+issued warrant lifecycle when its affidavit trigger is satisfied. -/
+structure DVASection8FurtherWarrantExistingLifecycleFacts where
+  furtherWarrantFacts : DVASection8FurtherWarrantIdentityFacts
+  existingWarrantLifecycleFacts : DVASection8WarrantLifecycleFacts
+
+def DVASection8FurtherWarrantExistingLifecycleCompliant
+    (f : DVASection8FurtherWarrantExistingLifecycleFacts) : Prop :=
+  DVASection8FurtherWarrantIdentityCompliant f.furtherWarrantFacts ∧
+    (DVASection8FurtherWarrantTrigger f.furtherWarrantFacts →
+      (DVASection8WarrantLifecycleCompliant f.existingWarrantLifecycleFacts ∧
+        f.existingWarrantLifecycleFacts.statusFacts.warrantIssued ∧
+        f.existingWarrantLifecycleFacts.statusFacts.warrantIdentity =
+          f.furtherWarrantFacts.existingWarrantIdentity ∧
+        f.existingWarrantLifecycleFacts.statusFacts.protectionOrderIdentity =
+          f.furtherWarrantFacts.protectionOrderIdentity ∧
+        f.existingWarrantLifecycleFacts.authorisationFacts.courtIdentity =
+          f.furtherWarrantFacts.protectionOrderCourtIdentity))
+
+theorem dva_s8_3_further_warrant_uses_same_previously_issued_warrant_lifecycle
+    (f : DVASection8FurtherWarrantExistingLifecycleFacts)
+    (h : DVASection8FurtherWarrantExistingLifecycleCompliant f)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts) :
+    f.existingWarrantLifecycleFacts.statusFacts.warrantIssued ∧
+      f.existingWarrantLifecycleFacts.statusFacts.warrantIdentity =
+        f.furtherWarrantFacts.existingWarrantIdentity ∧
+      f.existingWarrantLifecycleFacts.statusFacts.protectionOrderIdentity =
+        f.furtherWarrantFacts.protectionOrderIdentity ∧
+      f.existingWarrantLifecycleFacts.authorisationFacts.courtIdentity =
+        f.furtherWarrantFacts.protectionOrderCourtIdentity := by
+  rcases h.2 hTrigger with ⟨_, hIssued, hWarrant, hOrder, hCourt⟩
+  exact ⟨hIssued,hWarrant,hOrder,hCourt⟩
+
+theorem dva_s8_3_further_warrant_rejects_substituted_existing_warrant
+    (f : DVASection8FurtherWarrantExistingLifecycleFacts)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts)
+    (hWrong :
+      f.existingWarrantLifecycleFacts.statusFacts.warrantIdentity ≠
+        f.furtherWarrantFacts.existingWarrantIdentity) :
+    ¬ DVASection8FurtherWarrantExistingLifecycleCompliant f := by
+  intro h
+  exact hWrong
+    (dva_s8_3_further_warrant_uses_same_previously_issued_warrant_lifecycle
+      f h hTrigger).2.1
+
+theorem dva_s8_3_further_warrant_requires_existing_warrant_to_have_been_issued
+    (f : DVASection8FurtherWarrantExistingLifecycleFacts)
+    (h : DVASection8FurtherWarrantExistingLifecycleCompliant f)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts) :
+    f.existingWarrantLifecycleFacts.statusFacts.warrantIssued :=
+  (dva_s8_3_further_warrant_uses_same_previously_issued_warrant_lifecycle
+    f h hTrigger).1
+
+
 end DomesticViolenceAct
