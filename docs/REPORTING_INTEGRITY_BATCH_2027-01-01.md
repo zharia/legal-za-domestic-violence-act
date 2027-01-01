@@ -37,9 +37,9 @@ Extraction theorems expose same-report/same-reporter continuity and procedure co
 
 Exact-head full CI passed at code head `43ae059778b42e70350738dad44c67399d6bea02`, [workflow 53202981139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202981139), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory. **U-210 is closed** for this bounded reporting/protection/procedure continuity gap.
 
-## U-210 follow-up regression hardening — IMPLEMENTED; CI PENDING
+## U-210 follow-up regression hardening — ACCEPTED; EXACT-HEAD FULL CI PASSED
 
-Added a positive completed-report example and a no-report boundary example. The latter confirms that section 2B(2)'s conditional prescribed-form, prescribed-manner and reasons conditions are not imposed when no report is made. Implementation commit: `5238b4a3b04b6870ed6ec18c82f4cbb8b559be45`; exact-head full CI [53203335480](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203335480) is queued. The original U-210 implementation passed full CI at `43ae059778b42e70350738dad44c67399d6bea02`; this follow-up test expansion is not accepted until the new run passes.
+Added a positive completed-report example and a no-report boundary example. The latter confirms that section 2B(2)'s conditional prescribed-form, prescribed-manner and reasons conditions are not imposed when no report is made. Implementation commit: `5238b4a3b04b6870ed6ec18c82f4cbb8b559be45`; exact-head full CI [53203335480](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203335480) passed. The positive completed-report and no-report conditional-boundary regression expansion is accepted.
 
 ## Remaining reporting-integrity work
 
@@ -57,10 +57,10 @@ Do not create artificial identity requirements where the Act does not require th
 
 Batch 16A–16F and U-157 substantive assurance remain open. Statutory interpretation and commencement holds, including U-056, U-076, U-078, U-083, U-096, U-177 and s 6A commencement, remain unresolved within their documented source boundaries. Independent qualified South African legal review remains an external release gate. The project remains **IN PROGRESS — NOT COMPLETE**.
 
-## U-211 — section 2A reporting/protection/procedure active-core projection — IMPLEMENTED; CI PENDING
+## U-211 — section 2A reporting/protection/procedure active-core projection — CLOSED; EXACT-HEAD FULL CI PASSED
 
 The section 2A(2)–(3) reporting/procedure/protection composition already existed in `ReportingProtection.lean`, but the active core lacked a corresponding projection. Added `act_only_core_s2a_reporting_protection_uses_same_report_and_procedure`, projecting the existing report/reporter identity equalities, reporting trigger and both existing status/chronology equivalences without strengthening the predicate. Source: `source/b2-s2a-reporting-protection-active-core-projection-2027-01-01.md`. The initial projection was corrected to expose the exact linked conditions. Exact-head full CI at `43ae059778b42e70350738dad44c67399d6bea02` is [workflow 53202981139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202981139); U-211 remains unaccepted until all gates pass.
 
-## U-212 — section 4A(11) expiry-report prescribed information/manner active-core projection — IMPLEMENTED; CI PENDING
+## U-212 — section 4A(11) expiry-report prescribed information/manner active-core projection — CLOSED; EXACT-HEAD FULL CI PASSED
 
-The expiry-report prescribed-information and prescribed-manner composition already existed in `Section4APrescribedLink.lean`, with each evidence record bound to the same report identity and negative mismatch theorems. The active core exposed the base expiry-report notice/clerk lifecycle but not this composed prescribed-use link. Added `act_only_core_s4a_11_expiry_report_uses_prescribed_information_and_manner` to expose the existing predicate unchanged. Source: `source/b2-s4a11-expiry-report-prescribed-active-core-2027-01-01.md`. Code commit: `976908f0088c905f23b43082224beac252dcfccf`; exact-head full CI is pending. Do not close U-212 until all gates, including executable model inventory, pass.
+The expiry-report prescribed-information and prescribed-manner composition already existed in `Section4APrescribedLink.lean`, with each evidence record bound to the same report identity and negative mismatch theorems. The active core exposed the base expiry-report notice/clerk lifecycle but not this composed prescribed-use link. Added `act_only_core_s4a_11_expiry_report_uses_prescribed_information_and_manner` to expose the existing predicate unchanged. Source: `source/b2-s4a11-expiry-report-prescribed-active-core-2027-01-01.md`. Code commit: `976908f0088c905f23b43082224beac252dcfccf`; exact-head full CI [53203421097](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203421097) passed all gates, including executable model inventory. U-212 is closed for this bounded active-core projection.
