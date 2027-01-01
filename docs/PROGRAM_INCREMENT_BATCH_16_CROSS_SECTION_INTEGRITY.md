@@ -630,3 +630,15 @@ The initial positive composed fixture contained a name not present in the DVA-on
 
 The exact-head CI [53206570859](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206570859) passed all gates, including executable model inventory. **U-215 and U-216 are both closed** for their bounded s 8(3) lifecycle and prescribed-affidavit compositions.
 
+
+
+## U-217 — s 8(3) further warrant joined to source-specific s 5(2)/s 6 order and party lifecycles — IMPLEMENTED; EXACT-HEAD CI IN PROGRESS
+
+**Finding:** U-215 bound the prior warrant to a compliant s 8(1)/(2) warrant lifecycle, but that lifecycle could still be detached from the actual source-specific s 5(2) interim or s 6 final-order lifecycle. The s 8(3) complainant/respondent identities also needed to resolve to the parties in that same source lifecycle.
+
+**Correction:** Added separate s 5(2) and s 6 compositions. When the s 8(3) trigger is present, each requires the relevant full order lifecycle, the matching prior-warrant authorisation order/court, the correct s 1 order-source/use-context, and the same protection-order, complainant and respondent identities. The prior-warrant-issued requirement from U-215 remains. Added extraction, wrong-order rejection and active-core projections. The trigger remains conditional.
+
+**Source/model record:** `source/b2-s8-3-source-order-lifecycle-join-2027-01-01.md`. Implementation commits: `8c2b40366334a271550f74f8ef123603c8572377`, `111f9139cceb9583a02dddbbeb57fcb803ee83a3`.
+
+Exact-head full CI [53206997115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206997115) has passed the DVA-only boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution and full Lean build; executable model inventory is in progress. U-217 remains open until all gates pass.
+
