@@ -684,3 +684,8 @@ The focused s 5–6 event-correlation batch adds conditional positive internal c
 **Verification:** At the time of this documentation update, the exact-head workflow for `7ebfec692c2d10a1013ee4d0fe483304d3010361` had passed the DVA-only import boundary, whitespace check, proof-hole scan, Lake resolution and full Lean build; the executable model inventory was still running. Do not mark U-185 closed until that inventory and the documentation commit's exact-head workflow pass.
 
 **Project disposition:** This is a bounded implementation batch, not whole-project completion. Batch 16A–16F global audits, U-157 assurance, U-083/U-096 interpretation holds, commencement/source holds and independent qualified South African legal review remain open.
+
+
+### U-185 correction update — 1 January 2027
+
+The first executable-inventory run at `7ebfec692c2d10a1013ee4d0fe483304d3010361` failed because one negative s 5(4)(b) fixture still populated the now-removed `applicationIdentity` field. Removed that stale fixture field in code commit `69bd5a779d14d01c517b9725cfd7607124550d81`. The earlier CI build phase had succeeded; this was a model-inventory source error, not a Lean theorem/build failure. The exact-head workflow for the correction has not yet been observed, so U-185 remains open.
