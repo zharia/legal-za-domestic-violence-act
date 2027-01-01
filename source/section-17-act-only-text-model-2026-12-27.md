@@ -27,3 +27,8 @@ The current amended text is the sole model target. The effective interval of the
 ## 1 January 2027 — s 17(1)(a) and (d) identity corrections
 
 The current-only s 17 model now represents paragraph (a) with a typed s 7 order/term/breach record, binding the breach to the same order, term kind, term and respondent and requiring current operativeness. Paragraph (d) now represents affidavit/declaration routes with same-document and same-declarant identity; the declaration is bound to the same Act application. Material falsity and wilfulness remain cumulative. Positive/negative regressions and active-core projections are included. Exact-head CI pending.
+
+
+## 1 January 2027 — typed offence-link corrections
+
+The s 17(1)(a) offence now binds the breach to the same issued s 7 order, operative term, term kind and respondent. The s 17(1)(d) affidavit route directly consumes `DVASection8BreachAffidavitFacts`, requiring prescribed form and the s 8(4)(a) contravention statement, and binding the false statement to the same affidavit identity and complainant/declarant. The declaration route binds to the same Act application, document and declarant. Materiality and wilfulness remain cumulative. Exact-head full CI passed at `18f37e9f8b9835324a815ba667d73be8e3d69380` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53104451043)).
