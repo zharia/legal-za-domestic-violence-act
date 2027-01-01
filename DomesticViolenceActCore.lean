@@ -3853,6 +3853,19 @@ theorem act_only_core_s4a_11_expiry_report_uses_notice_and_qualified_clerk
   ⟨(dva_s4a_11_expiry_report_requires_same_notice_and_expired_period f h).1,
     (dva_s4a_11_report_requires_prescribed_information_and_clerk_filing f h).2.2.1⟩
 
+theorem act_only_core_s4a_11_expiry_report_uses_prescribed_information_and_manner
+    (f : DVASection4AExpiryReportPrescribedLinkFacts)
+    (h : DVASection4AExpiryReportPrescribedLinked f) :
+    DVASection4A11ExpiryReportCompliant f.reportFacts ∧
+      DVASection1PrescribedUseEvidenceQualifies
+        f.informationEvidence .section4AExpiryReportInformation
+        f.reportFacts.reportIdentity f.reportFacts.reportIdentity ∧
+      DVASection1PrescribedUseEvidenceQualifies
+        f.mannerEvidence .section4AExpiryReportManner
+        f.reportFacts.reportIdentity f.reportFacts.reportIdentity :=
+  h
+
+
 
 theorem act_only_core_s4a_12_necessary_instructions_require_DG_consultation
     (f : DVASection4A12NationalInstructionsFacts)
