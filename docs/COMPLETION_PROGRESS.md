@@ -1,3 +1,28 @@
+## Superseding continuation — 1 January 2027: Section 9 and Section 10 integrity tranches accepted
+
+**Latest accepted code head:** `2de8616ebaa000d91030dc2b2af6c6759d54e8ac`. Exact-head full CI [53210510005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53210510005) passed every gate, including executable model inventory.
+
+**U-219–U-222 — Section 9 accepted:**
+- **U-219 — s 9(1):** removed the unused `protectionOrderIdentity` from the standalone weapon-seizure order facts. A positive regression confirms that s 9(1) does not require a prior s 5/s 6 protection order. The distinct s 9(4)(a) final-order notification trigger remains conditional.
+- **U-220 — s 9(1)(a):** removed the unused `threatMadeByMeansOfThisWeapon` fact. The statutory threat limb expressly applies whether or not the threat was made by means of the seized weapon; a named positive regression preserves this.
+- **U-221 — s 9(4)(b)(i):** removed an unused firearm-authorisation outcome enum/field while preserving the operative requirement that the station commander determine whether the respondent holds the specified authorisation.
+- **U-222 — s 9(2):** renamed clerk/court fields to identify the court that made the s 9(1) seizure order, avoiding a misleading implication that this route depends on a protection-order court. Existing identity equalities and regression semantics are unchanged.
+
+**U-223 — Section 10 accepted:** removed the unconsumed `DVASection10Relief` enum/field. The common court-order outcome is represented by `courtOrderIssued`; retained s 10(3)'s notice trigger is explicitly equivalent to that outcome. Added a named equivalence theorem, a negative regression rejecting a notice trigger without an issued order, and active-core projections. The court's s 10(2) discretion and its three cumulative satisfaction requirements remain unchanged.
+
+Source records:
+- `source/b2-s9-1-standalone-seizure-order-no-protection-order-prerequisite-2027-01-01.md`
+- `source/b2-s9-1-threat-route-no-means-of-weapon-requirement-2027-01-01.md`
+- `source/b2-s9-4-b-firearm-authorisation-outcome-unused-field-2027-01-01.md`
+- `source/b2-s9-2-clerk-court-is-seizure-order-court-terminology-2027-01-01.md`
+- `source/b2-s10-relief-discriminator-and-s10-3-notice-trigger-2027-01-01.md`
+
+Exact-head code CI passed individually: U-219 [53209085304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209085304), U-220 [53209375875](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209375875), U-221 [53209573543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209573543), U-222 [53209724926](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209724926), and U-223 [53210510005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53210510005).
+
+**Whole project remains IN PROGRESS — NOT COMPLETE.** Global Batch 16A–16F assurance, U-157 substantive reverse traceability, statutory interpretation/commencement holds and independent qualified South African legal review remain open. Documentation synchronization requires exact-head CI after these updates.
+
+---
+
 ## Superseding continuation — 1 January 2027: Section 9 integrity tranche accepted
 
 **Latest accepted code head:** `8e168e4c4348469546b5547ca7ebb8fe04517551`. Exact-head full CI [53209724926](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209724926) passed every gate, including executable model inventory.
@@ -216,7 +241,7 @@ Accepted work is no longer pending: AR-001–AR-093 were accepted across Batches
 | Batch 16B order/court/proceeding continuity | Active. | Same-order, issuing/service-court, case/application and party identity joins across cross-section compositions; positive/negative regressions. |
 | Batch 16C event/document chronology | Active. | Incident, communication, notice, affidavit, service, forwarding, notification and capture identity/timing consistency, preserving conditional triggers. |
 | Batch 16D alternatives/conditions/discretion | Active. | Source-led audit of every OR/AND alternative, proviso, exception, time limit, mandatory duty and discretionary power. |
-| Batch 16E semantic-vacuity and unused facts | Active. U-160/U-161/U-162/U-173/U-180 are focused closed sub-gates. | Whole-core unused-field/fact scan, tautology/vacuity audit, disconnected metadata and duplicate/unreachable declaration review. |
+| Batch 16E semantic-vacuity and unused facts | Active. U-160/U-161/U-162/U-173/U-180 are focused closed sub-gates. | Whole-core unused-field/fact scan, tautology/vacuity audit, disconnected metadata and duplicate/unreachable declaration review; focused s 9 and s 10 unused-fact corrections U-219–U-223 accepted. |
 | Batch 16F source/reverse traceability | Active. U-157 partial structural reconciliation. | Finish 693-unit source-to-predicate/test and reverse mapping; reconcile A1 current-text/amendment/effective-interval evidence; exact-head full CI. |
 | Interpretation/commencement | Open holds: U-056, U-076, U-078, U-083, U-096 and U-177; Act 14/2021 s 28(1) commencement interval unresolved at permitted source boundary. | Reasoned independent South African legal interpretation; no inferred commencement or correction of enacted wording. |
 | Independent review/release | Open. | Qualified reviewer, dated reasoned report, comment dispositions, limitations statement and reproducible final CI. |
