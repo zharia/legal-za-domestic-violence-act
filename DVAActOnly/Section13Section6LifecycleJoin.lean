@@ -190,7 +190,7 @@ def DVASection13Section6AlternativeServiceLifecycleCompliant
     f.section6ForwardingPrescribedLinkFacts f.section6FinalOrderPrescribedLinkFacts ∧
   DVASection13AlternativeServiceExecutionCompliant f.alternativeServiceExecutionFacts ∧
   DVASection13AlternativeServicePrescribedLinked f.prescribedAlternativeServiceFacts ∧
-  f.prescribedAlternativeServiceFacts.serviceFacts =
+  f.prescribedAlternativeServiceFacts.executionFacts =
     f.alternativeServiceExecutionFacts ∧
   f.alternativeServiceExecutionFacts.alternativeServiceWasEffected ∧
   f.alternativeServiceExecutionFacts.serviceAttemptEventIdentity =
@@ -234,7 +234,7 @@ theorem dva_s13_s6_alternative_service_prescribed_evidence_uses_same_order_and_d
         f.alternativeServiceExecutionFacts.documentIdentity := by
   have hSame := h.2.2.2.1
   have hEffect :
-      f.prescribedAlternativeServiceFacts.serviceFacts.alternativeServiceWasEffected := by
+      f.prescribedAlternativeServiceFacts.executionFacts.alternativeServiceWasEffected := by
     rw [hSame]
     exact h.2.2.2.2.1
   have hEvidence :=
@@ -252,7 +252,7 @@ theorem dva_s13_s6_alternative_service_prescribed_evidence_uses_same_order_and_d
 theorem dva_s13_s6_alternative_service_rejects_detached_prescribed_facts
     (f : DVASection13Section6AlternativeServiceLifecycleFacts)
     (hDetached :
-      f.prescribedAlternativeServiceFacts.serviceFacts ≠
+      f.prescribedAlternativeServiceFacts.executionFacts ≠
         f.alternativeServiceExecutionFacts) :
     ¬ DVASection13Section6AlternativeServiceLifecycleCompliant f := by
   intro h
