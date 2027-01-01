@@ -737,3 +737,22 @@ Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interp
 **Verification:** code commit `e863ddf27ead92ff3f901d4916e4dba0f1c2f48d`; exact-head full CI passed at the same head, [workflow 53199425691](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53199425691), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory. **U-203 closed** for this bounded cross-section lifecycle gap.
 
 Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+## 1 January 2027 — Batch 16B/16D acceptance: U-204 and U-205 — CLOSED; EXACT-HEAD FULL CI PASSED
+
+### U-204 — s 15(2) mandatory costs joined to the actual s 6 final-order lifecycle
+
+Added `DVASection15MandatoryCostsSection6LifecycleFacts` and its compliance predicate. It requires the full s 6 final-order form/service/forwarding/capture lifecycle, the s 15(2) mandatory-costs predicate, and equality of the final-order trigger, order identity, issuing court and respondent. Added extraction and negative mismatch-rejection theorems and active-core projections. The four mandatory cost categories and the separate s 15(1) discretionary test remain unchanged.
+
+Source/model record: `source/b2-s15-mandatory-costs-s6-lifecycle-join-2027-01-01.md`. Code commit: `d454d3fc98d8f190c8496a5810e31c034034b734`. **U-204 closed** for this bounded s 15(2) continuity gap.
+
+### U-205 — s 6(6)(a) forwarding clerk identity traceability and regression isolation
+
+The s 6 lifecycle predicate already required the forwarding record's clerk identity to equal the qualified lifecycle clerk/capture clerk. This increment makes that existing equality explicit through extraction, mismatch rejection and active-core projections. The positive and negative forwarding-duty fixtures identify the clerk where appropriate, so zero-identity and wrong-station regressions isolate their intended conditions. No new actor qualification rule was introduced.
+
+Source/model record: `source/b2-s6-forwarding-clerk-identity-continuity-2027-01-01.md`. Code commits: `4b90de10bdcd29dc70695bab595138e3de929f2a`, `100d2f54cf2685f91aacec8f2095a752b1788be0`, `2a0a7b1bd5e17ca760f0945d9a887d1f576aa8cb`. **U-205 closed** for this bounded s 6(6)(a) traceability/regression increment.
+
+**Verification for both:** exact-head full CI passed at `2a0a7b1bd5e17ca760f0945d9a887d1f576aa8cb`, [workflow 53200217900](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53200217900), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory.
+
+Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
