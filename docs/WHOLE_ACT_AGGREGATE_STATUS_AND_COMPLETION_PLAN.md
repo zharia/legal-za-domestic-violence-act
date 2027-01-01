@@ -1,3 +1,13 @@
+## Superseding execution checkpoint — 1 January 2027
+
+The current working code head is `3f10d87e5f8ede4758c5b6d2812502005e99bec7`; exact-head full CI [53205327583](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205327583) has passed the import-boundary, whitespace, proof-hole, toolchain/Lake and full Lean build gates. Executable model inventory remains in progress. U-213 adds conditional s 8(1)(a) prescribed-form composition to both s 5(2) and s 6 warrant lifecycles, with authorisation-record identity equality and active-core projections. Source record: `source/b2-s8-prescribed-warrant-form-lifecycle-join-2027-01-01.md`. Do not treat the increment as accepted until the exact-head run succeeds.
+
+U-210 follow-up regression CI [53203335480](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203335480) and U-212 exact-head CI [53203421097](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203421097) both passed. The latest documentation synchronization head `564555e35408b136935c99473e26c7a6083be26a` passed [53204848550](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53204848550).
+
+Global Batch 16A–16F, U-157 substantive reverse traceability, retained legal interpretation and commencement holds, independent qualified South African legal review and final exact-head release verification remain open. **IN PROGRESS — NOT COMPLETE.**
+
+---
+
 ## Current authoritative implementation checkpoint — 1 January 2027
 
 **Latest accepted code head:** `c8b5b5208c852fa2bf0925219923770a036ab1c4`; exact-head full CI passed [53203950384](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203950384). **Current documentation/main head:** `89f7b827cad0d42dad11513adb62e5ff090b98b9`; exact-head full CI passed [53204519055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53204519055).
