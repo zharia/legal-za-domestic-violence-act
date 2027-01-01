@@ -73,14 +73,17 @@ theorem dva_s13_1_b_shared_residence_peace_officer_requires_DVA_definition_link
       DVASection1PeaceOfficerQualifies peaceFacts :=
   h.2 hPeaceOfficer
 
-/-- The retained section 13(2) duty requires the court, in appropriate cases, to make available assistance to the complainant or respondent to defray service costs. The Act does not define 'appropriate cases' as a means test; the model therefore preserves the court's appropriateness determination as an explicit fact and does not formalise regulations or create a direct individual payment order. -/
+/-- Section 13(2) is a mandatory direction to regulations to provide State
+financial assistance with service fees for either statutory party class
+where that person lacks the means to pay. It is a scheme-level duty, not a
+self-executing judicial payment order. -/
 structure DVASection13FinancialAssistanceSchemeFacts where
-  complainantAppropriateCasesCovered : Prop
-  respondentAppropriateCasesCovered : Prop
+  complainantWithoutMeansCovered : Prop
+  respondentWithoutMeansCovered : Prop
 
 def DVASection13FinancialAssistanceSchemeCompliant
     (f : DVASection13FinancialAssistanceSchemeFacts) : Prop :=
-  f.complainantAppropriateCasesCovered ∧ f.respondentAppropriateCasesCovered
+  f.complainantWithoutMeansCovered ∧ f.respondentWithoutMeansCovered
 
 inductive DVASection13FeeBeneficiary
   | complainant
@@ -88,12 +91,9 @@ inductive DVASection13FeeBeneficiary
   deriving DecidableEq, Repr
 
 structure DVASection13ServiceFeeFacts where
-  serviceDocumentIdentity : Nat
-  courtIdentity : Nat
-  courtFacts : DVASection1CourtFacts
-  courtDeterminedCaseAppropriate : Prop
   serviceIsUnderThisAct : Prop
   feeForServiceIsPayable : Prop
+  beneficiaryLacksMeans : Prop
   complainantIdentity : Nat
   complainantEvidence : DVASection1ComplainantEvidence
   respondentIdentity : Nat
@@ -106,52 +106,42 @@ def DVASection13ServiceFeeAssistanceCompliant
   DVASection13FinancialAssistanceSchemeCompliant scheme ∧
     (f.serviceIsUnderThisAct ∧
       f.feeForServiceIsPayable ∧
-      f.courtDeterminedCaseAppropriate →
-      (f.courtFacts.courtIdentity = f.courtIdentity ∧
-        DVASection1CourtQualifies f.courtFacts ∧
-        (match f.beneficiaryRole with
-         | .complainant =>
-             DVASection1ComplainantQualifies f.complainantEvidence ∧
-               DVASection1ComplainantPersonIdentity f.complainantEvidence =
-                 f.complainantIdentity ∧
-               f.beneficiaryIdentity = f.complainantIdentity ∧
-               scheme.complainantAppropriateCasesCovered
-         | .respondent =>
-             f.beneficiaryIdentity = f.respondentIdentity ∧
-               scheme.respondentAppropriateCasesCovered)))
-
-theorem dva_s13_1_a_requires_same_affected_recipient
-    (f : DVASection13AffectedRecipientFacts)
-    (h : DVASection13AffectedRecipientCompliant f) :
-    f.servedPersonIdentity = some f.serviceFacts.personAffectedIdentity :=
-  h.2.2.2
-
-theorem dva_s13_2_requires_both_party_classes_in_assistance_scheme
-    (f : DVASection13FinancialAssistanceSchemeFacts)
-    (h : DVASection13FinancialAssistanceSchemeCompliant f) :
-    f.complainantAppropriateCasesCovered ∧ f.respondentAppropriateCasesCovered :=
-  h
-
-theorem dva_s13_2_triggered_fee_requires_scheme_coverage
-    (scheme : DVASection13FinancialAssistanceSchemeFacts)
-    (f : DVASection13ServiceFeeFacts)
-    (h : DVASection13ServiceFeeAssistanceCompliant scheme f)
-    (hService : f.serviceIsUnderThisAct)
-    (hFee : f.feeForServiceIsPayable)
-    (hAppropriate : f.courtDeterminedCaseAppropriate) :
-    f.courtFacts.courtIdentity = f.courtIdentity ∧
-      DVASection1CourtQualifies f.courtFacts ∧
+      f.beneficiaryLacksMeans →
       (match f.beneficiaryRole with
        | .complainant =>
            DVASection1ComplainantQualifies f.complainantEvidence ∧
              DVASection1ComplainantPersonIdentity f.complainantEvidence =
                f.complainantIdentity ∧
              f.beneficiaryIdentity = f.complainantIdentity ∧
-             scheme.complainantAppropriateCasesCovered
+             scheme.complainantWithoutMeansCovered
        | .respondent =>
            f.beneficiaryIdentity = f.respondentIdentity ∧
-             scheme.respondentAppropriateCasesCovered) :=
-  h.2 ⟨hService,hFee,hAppropriate⟩
+             scheme.respondentWithoutMeansCovered))
+
+theorem dva_s13_2_requires_both_party_classes_in_assistance_scheme
+    (f : DVASection13FinancialAssistanceSchemeFacts)
+    (h : DVASection13FinancialAssistanceSchemeCompliant f) :
+    f.complainantWithoutMeansCovered ∧ f.respondentWithoutMeansCovered :=
+  h
+
+theorem dva_s13_2_means_test_triggers_scheme_coverage
+    (scheme : DVASection13FinancialAssistanceSchemeFacts)
+    (f : DVASection13ServiceFeeFacts)
+    (h : DVASection13ServiceFeeAssistanceCompliant scheme f)
+    (hService : f.serviceIsUnderThisAct)
+    (hFee : f.feeForServiceIsPayable)
+    (hMeans : f.beneficiaryLacksMeans) :
+    (match f.beneficiaryRole with
+     | .complainant =>
+         DVASection1ComplainantQualifies f.complainantEvidence ∧
+           DVASection1ComplainantPersonIdentity f.complainantEvidence =
+             f.complainantIdentity ∧
+           f.beneficiaryIdentity = f.complainantIdentity ∧
+           scheme.complainantWithoutMeansCovered
+     | .respondent =>
+         f.beneficiaryIdentity = f.respondentIdentity ∧
+           scheme.respondentWithoutMeansCovered) :=
+  h.2 ⟨hService,hFee,hMeans⟩
 
 private def s13Clerk : DVASection1ClerkOfCourtFacts :=
   { personIdentity := 13
@@ -159,8 +149,7 @@ private def s13Clerk : DVASection1ClerkOfCourtFacts :=
     appointedUnderReferencedMagistratesCourtsActSection13 := True }
 
 private def s13FeeCourtFacts : DVASection1CourtFacts :=
-  { courtIdentity := 1
-    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+  {     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
 
 
 private def s13OrdinaryService : DVASection13ServiceFacts :=
@@ -328,74 +317,62 @@ private def s13ComplainantEvidence : DVASection1ComplainantEvidence :=
         substanceAdministrationWithoutConsent := False } } }
 
 example : DVASection13ServiceFeeAssistanceCompliant
-    { complainantAppropriateCasesCovered := True
-      respondentAppropriateCasesCovered := True }
-    { serviceDocumentIdentity := 1
-      courtIdentity := 1
-      courtFacts := s13FeeCourtFacts
-      serviceIsUnderThisAct := True
+    { complainantWithoutMeansCovered := True
+      respondentWithoutMeansCovered := True }
+    {                   serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       complainantIdentity := 3
       complainantEvidence := s13ComplainantEvidence
       respondentIdentity := 2
       beneficiaryRole := .respondent
       beneficiaryIdentity := 2
-      courtDeterminedCaseAppropriate := True } := by
+      beneficiaryLacksMeans := True } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant,
-    DVASection1CourtQualifies, s13FeeCourtFacts]
+
 
 example : ¬ DVASection13ServiceFeeAssistanceCompliant
-    { complainantAppropriateCasesCovered := True
-      respondentAppropriateCasesCovered := False }
-    { serviceDocumentIdentity := 1
-      courtIdentity := 1
-      courtFacts := s13FeeCourtFacts
-      serviceIsUnderThisAct := True
+    { complainantWithoutMeansCovered := True
+      respondentWithoutMeansCovered := False }
+    {                   serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       complainantIdentity := 3
       complainantEvidence := s13ComplainantEvidence
       respondentIdentity := 2
       beneficiaryRole := .respondent
       beneficiaryIdentity := 2
-      courtDeterminedCaseAppropriate := True } := by
+      beneficiaryLacksMeans := True } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant,
-    DVASection1CourtQualifies, s13FeeCourtFacts]
+
 
 example : ¬ DVASection13ServiceFeeAssistanceCompliant
-    { complainantAppropriateCasesCovered := True
-      respondentAppropriateCasesCovered := True }
-    { serviceDocumentIdentity := 1
-      courtIdentity := 1
-      courtFacts := s13FeeCourtFacts
-      serviceIsUnderThisAct := True
+    { complainantWithoutMeansCovered := True
+      respondentWithoutMeansCovered := True }
+    {                   serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       complainantIdentity := 3
       complainantEvidence := s13ComplainantEvidence
       respondentIdentity := 2
       beneficiaryRole := .respondent
       beneficiaryIdentity := 99
-      courtDeterminedCaseAppropriate := True } := by
+      beneficiaryLacksMeans := True } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant,
-    DVASection1CourtQualifies, s13FeeCourtFacts]
+
 
 
 example : DVASection13ServiceFeeAssistanceCompliant
-    { complainantAppropriateCasesCovered := True
-      respondentAppropriateCasesCovered := True }
-    { serviceDocumentIdentity := 1
-      courtIdentity := 1
-      courtFacts := s13FeeCourtFacts
-      serviceIsUnderThisAct := True
+    { complainantWithoutMeansCovered := True
+      respondentWithoutMeansCovered := True }
+    {                   serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       complainantIdentity := 3
       complainantEvidence := s13ComplainantEvidence
       respondentIdentity := 2
       beneficiaryRole := .complainant
       beneficiaryIdentity := 3
-      courtDeterminedCaseAppropriate := True } := by
+      beneficiaryLacksMeans := True } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
@@ -408,19 +385,16 @@ example : DVASection13ServiceFeeAssistanceCompliant
     DVASection1PhysicalAbuseQualifies,s13ComplainantEvidence]
 
 example : ¬ DVASection13ServiceFeeAssistanceCompliant
-    { complainantAppropriateCasesCovered := True
-      respondentAppropriateCasesCovered := True }
-    { serviceDocumentIdentity := 1
-      courtIdentity := 1
-      courtFacts := s13FeeCourtFacts
-      serviceIsUnderThisAct := True
+    { complainantWithoutMeansCovered := True
+      respondentWithoutMeansCovered := True }
+    {                   serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       complainantIdentity := 3
       complainantEvidence := s13ComplainantEvidence
       respondentIdentity := 2
       beneficiaryRole := .complainant
       beneficiaryIdentity := 99
-      courtDeterminedCaseAppropriate := True } := by
+      beneficiaryLacksMeans := True } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
@@ -433,11 +407,9 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
     DVASection1PhysicalAbuseQualifies,s13ComplainantEvidence]
 
 example : ¬ DVASection13ServiceFeeAssistanceCompliant
-    { complainantAppropriateCasesCovered := True
-      respondentAppropriateCasesCovered := True }
-    { serviceDocumentIdentity := 1
-      courtIdentity := 1
-      courtFacts := { s13FeeCourtFacts with courtIdentity := 2 }
+    { complainantWithoutMeansCovered := True
+      respondentWithoutMeansCovered := True }
+    {             courtFacts := { s13FeeCourtFacts with courtIdentity := 2 }
       serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       complainantIdentity := 3
@@ -445,17 +417,15 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
       respondentIdentity := 2
       beneficiaryRole := .respondent
       beneficiaryIdentity := 2
-      courtDeterminedCaseAppropriate := True } := by
+      beneficiaryLacksMeans := True } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant,
-    DVASection1CourtQualifies,s13FeeCourtFacts]
+
 
 example : ¬ DVASection13ServiceFeeAssistanceCompliant
-    { complainantAppropriateCasesCovered := True
-      respondentAppropriateCasesCovered := True }
-    { serviceDocumentIdentity := 1
-      courtIdentity := 1
-      courtFacts := { s13FeeCourtFacts with
+    { complainantWithoutMeansCovered := True
+      respondentWithoutMeansCovered := True }
+    {             courtFacts := { s13FeeCourtFacts with
         magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
       serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
@@ -464,27 +434,23 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
       respondentIdentity := 2
       beneficiaryRole := .respondent
       beneficiaryIdentity := 2
-      courtDeterminedCaseAppropriate := True } := by
+      beneficiaryLacksMeans := True } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant,
-    DVASection1CourtQualifies,s13FeeCourtFacts]
+
 
 example : DVASection13ServiceFeeAssistanceCompliant
-    { complainantAppropriateCasesCovered := True
-      respondentAppropriateCasesCovered := True }
-    { serviceDocumentIdentity := 1
-      courtIdentity := 1
-      courtFacts := { s13FeeCourtFacts with courtIdentity := 2 }
-      serviceIsUnderThisAct := True
+    { complainantWithoutMeansCovered := True
+      respondentWithoutMeansCovered := True }
+    { serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
+      beneficiaryLacksMeans := False
       complainantIdentity := 3
       complainantEvidence := s13ComplainantEvidence
       respondentIdentity := 2
       beneficiaryRole := .respondent
-      beneficiaryIdentity := 99
-      courtDeterminedCaseAppropriate := False } := by
+      beneficiaryIdentity := 99 } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
-    DVASection13FinancialAssistanceSchemeCompliant,
-    DVASection1CourtQualifies, s13FeeCourtFacts]
+    DVASection13FinancialAssistanceSchemeCompliant]
 
 end DomesticViolenceAct
