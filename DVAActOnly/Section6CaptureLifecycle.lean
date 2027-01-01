@@ -21,6 +21,8 @@ structure DVASection6FinalOrderCaptureLifecycleFacts where
   forwardingClerkIdentity : Nat
   forwardingClerkFacts : DVASection1ClerkOfCourtFacts
   captureClerkIdentity : Nat
+  /-- Court that issued the final order and directed its service. -/
+  courtIdentity : Nat := 0
   finalOrderIdentity : Nat
   warrantIdentity : Nat
   respondentReturnIdentity : Nat
@@ -194,7 +196,10 @@ def DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
   finalOrderPrescribedLinkFacts.orderFacts.applicationComplainantIdentity =
     lifecycleFacts.serviceFacts.complainantIdentity ∧
   finalOrderPrescribedLinkFacts.orderFacts.finalProtectionOrderIssued =
-    lifecycleFacts.serviceFacts.finalProtectionOrderIssued
+    lifecycleFacts.serviceFacts.finalProtectionOrderIssued ∧
+  finalOrderPrescribedLinkFacts.orderFacts.courtIdentity =
+    lifecycleFacts.courtIdentity ∧
+  lifecycleFacts.serviceFacts.courtIdentity = lifecycleFacts.courtIdentity
 
 theorem dva_s6_1_1a_4_full_lifecycle_requires_route_specific_order_form
     (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
@@ -281,6 +286,8 @@ private def s6FinalOrderCaptureLifecycleFixture :
       serviceActorIdentity := 80
       serviceActorClerkFacts := none
       serviceActorIdentifiedByCourt := True
+      courtIdentity := 70
+      serviceActorIdentifyingCourtIdentity := 70
       respondentIdentity := 20
       complainantIdentity := 30
       respondentServiceRecipientIdentity := 20
@@ -317,6 +324,7 @@ private def s6FinalOrderCaptureLifecycleFixture :
       role := .clerk
       appointedUnderReferencedMagistratesCourtsActSection13 := True }
     captureClerkIdentity := 60
+    courtIdentity := 70
     finalOrderIdentity := 1000
     warrantIdentity := 1001
     respondentReturnIdentity := 1002
@@ -1026,6 +1034,7 @@ private def s6FinalOrderFactsFixture :
   { route := .respondentAbsentAfterSection5_3
     applicationComplainantIdentity := 30
     applicationRespondentIdentity := 20
+    courtIdentity := 70
     respondentDomesticViolenceEvidenceLink := s6FinalOrderRespondentEvidenceLink
     properServiceEffected := True
     applicationContainsPrimaFacieEvidenceOfDomesticViolence := True
