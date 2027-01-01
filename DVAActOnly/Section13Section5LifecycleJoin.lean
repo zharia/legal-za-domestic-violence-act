@@ -237,4 +237,142 @@ theorem dva_s13_s5_interim_alternative_service_rejects_wrong_affected_party
   · exact hWrong.1 hRespondent
   · exact hWrong.2 hComplainant
 
+
+
+/-! ## U-230 — alternative service of the s 5(4)(a) show-cause notice
+
+The s 5(4)(a) route keeps the prescribed notice form and the other s 5
+service items, while replacing the ordinary prescribed-manner condition
+with the court-ordered alternative-service execution. The alternative
+execution is joined to the s 5 show-cause notice and service-event record.
+-/
+
+structure DVASection13Section5NoOrderAlternativeServiceLifecycleFacts where
+  section5LifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts
+  servicePrescribedLinkFacts : DVASection5NoOrderServicePrescribedLinkFacts
+  alternativeServiceExecutionFacts : DVASection13AlternativeServiceExecutionFacts
+  prescribedAlternativeServiceFacts : DVASection13AlternativeServicePrescribedLinkFacts
+
+def DVASection13Section5NoOrderAlternativeServiceLifecycleCompliant
+    (f : DVASection13Section5NoOrderAlternativeServiceLifecycleFacts) : Prop :=
+  DVASection5NoInterimOrderReturnCaptureLinked f.section5LifecycleFacts ∧
+  f.servicePrescribedLinkFacts.applicationIdentity =
+    f.section5LifecycleFacts.applicationIdentity ∧
+  DVASection1ClerkOfCourtQualifies
+    f.servicePrescribedLinkFacts.serviceFacts.clerkFacts ∧
+  f.servicePrescribedLinkFacts.serviceFacts.clerkFacts.personIdentity =
+    f.servicePrescribedLinkFacts.serviceFacts.clerkIdentity ∧
+  f.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService ∧
+  0 < f.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity ∧
+  0 < f.servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity ∧
+  f.servicePrescribedLinkFacts.serviceFacts.certifiedApplicationAndSupportingAffidavitsServed ∧
+  f.servicePrescribedLinkFacts.serviceFacts.prescribedShowCauseNoticeServed ∧
+  DVASection1PrescribedUseEvidenceQualifies
+    f.servicePrescribedLinkFacts.noticeEvidence
+    .section5NoOrderShowCauseNotice
+    f.servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity
+    f.servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity ∧
+  DVASection13AlternativeServiceExecutionCompliant f.alternativeServiceExecutionFacts ∧
+  DVASection13AlternativeServicePrescribedLinked f.prescribedAlternativeServiceFacts ∧
+  f.prescribedAlternativeServiceFacts.executionFacts =
+    f.alternativeServiceExecutionFacts ∧
+  f.alternativeServiceExecutionFacts.alternativeServiceWasEffected ∧
+  f.alternativeServiceExecutionFacts.serviceAttemptEventIdentity =
+    f.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity ∧
+  f.alternativeServiceExecutionFacts.documentIdentity =
+    f.servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity ∧
+  f.alternativeServiceExecutionFacts.personAffectedIdentity =
+    DVASection1ComplainantPrimaryRespondentIdentity
+      f.section5LifecycleFacts.applicationFacts.complainantEvidence
+
+theorem dva_s13_s5_no_order_alternative_service_uses_same_notice_respondent_and_event
+    (f : DVASection13Section5NoOrderAlternativeServiceLifecycleFacts)
+    (h : DVASection13Section5NoOrderAlternativeServiceLifecycleCompliant f) :
+    f.alternativeServiceExecutionFacts.serviceAttemptEventIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity ∧
+      f.alternativeServiceExecutionFacts.documentIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity ∧
+      f.alternativeServiceExecutionFacts.personAffectedIdentity =
+        DVASection1ComplainantPrimaryRespondentIdentity
+          f.section5LifecycleFacts.applicationFacts.complainantEvidence ∧
+      0 < f.alternativeServiceExecutionFacts.serviceAttemptEventIdentity := by
+  rcases h with
+    ⟨_, _, _, _, _, _, _, _, _, _, hExecution, _, _, hEffect, hEvent, hDocument, hRespondent⟩
+  have hPositive :=
+    dva_s13_1_c_effected_alternative_service_requires_positive_event_identity
+      f.alternativeServiceExecutionFacts hExecution hEffect
+  exact ⟨hEvent, hDocument, hRespondent, hPositive⟩
+
+theorem dva_s13_s5_no_order_alternative_service_prescribed_evidence_uses_same_notice
+    (f : DVASection13Section5NoOrderAlternativeServiceLifecycleFacts)
+    (h : DVASection13Section5NoOrderAlternativeServiceLifecycleCompliant f) :
+    f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.useSite =
+        .section13AlternativeServiceManner ∧
+      f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.eventIdentity =
+        f.alternativeServiceExecutionFacts.orderFacts.alternativeServiceOrderIdentity ∧
+      f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.matterIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity := by
+  rcases h with
+    ⟨_, _, _, _, _, _, _, _, _, _, hExecution, hPrescribed, hSame, hEffect,
+      _, hDocument, _⟩
+  have hOrderMadeExecution :
+      f.alternativeServiceExecutionFacts.orderFacts.courtMadeAlternativeServiceOrder :=
+    hExecution.2.1 hEffect
+  have hOrderMadePrescribed :
+      f.prescribedAlternativeServiceFacts.executionFacts.orderFacts.courtMadeAlternativeServiceOrder := by
+    rw [hSame]
+    exact hOrderMadeExecution
+  have hEvidence :=
+    dva_s13_1_c_alternative_service_requires_prescribed_manner_evidence
+      f.prescribedAlternativeServiceFacts hPrescribed hOrderMadePrescribed
+  have hOrderEvent := congrArg
+    (fun x : DVASection13AlternativeServiceExecutionFacts =>
+      x.orderFacts.alternativeServiceOrderIdentity) hSame
+  have hAltDocument := congrArg
+    (fun x : DVASection13AlternativeServiceExecutionFacts => x.documentIdentity)
+    hSame
+  exact ⟨hEvidence.1, hEvidence.2.1.trans hOrderEvent,
+    (hEvidence.2.2.trans hAltDocument).trans hDocument⟩
+
+theorem dva_s13_s5_no_order_alternative_service_rejects_detached_execution_facts
+    (f : DVASection13Section5NoOrderAlternativeServiceLifecycleFacts)
+    (hDetached :
+      f.prescribedAlternativeServiceFacts.executionFacts ≠
+        f.alternativeServiceExecutionFacts) :
+    ¬ DVASection13Section5NoOrderAlternativeServiceLifecycleCompliant f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hSame, _, _, _, _⟩
+  exact hDetached hSame
+
+theorem dva_s13_s5_no_order_alternative_service_rejects_wrong_show_cause_notice
+    (f : DVASection13Section5NoOrderAlternativeServiceLifecycleFacts)
+    (hWrong :
+      f.alternativeServiceExecutionFacts.documentIdentity ≠
+        f.servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity) :
+    ¬ DVASection13Section5NoOrderAlternativeServiceLifecycleCompliant f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hDocument, _⟩
+  exact hWrong hDocument
+
+theorem dva_s13_s5_no_order_alternative_service_rejects_wrong_service_event
+    (f : DVASection13Section5NoOrderAlternativeServiceLifecycleFacts)
+    (hWrong :
+      f.alternativeServiceExecutionFacts.serviceAttemptEventIdentity ≠
+        f.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity) :
+    ¬ DVASection13Section5NoOrderAlternativeServiceLifecycleCompliant f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hEvent, _, _⟩
+  exact hWrong hEvent
+
+theorem dva_s13_s5_no_order_alternative_service_rejects_wrong_respondent
+    (f : DVASection13Section5NoOrderAlternativeServiceLifecycleFacts)
+    (hWrong :
+      f.alternativeServiceExecutionFacts.personAffectedIdentity ≠
+        DVASection1ComplainantPrimaryRespondentIdentity
+          f.section5LifecycleFacts.applicationFacts.complainantEvidence) :
+    ¬ DVASection13Section5NoOrderAlternativeServiceLifecycleCompliant f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hRespondent⟩
+  exact hWrong hRespondent
+
 end DomesticViolenceAct
