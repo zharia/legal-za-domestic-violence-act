@@ -2966,7 +2966,7 @@ These focused closures do not constitute global Batch 16 acceptance. The remaini
 This does not close Batch 16B globally or the remaining Batch 16A/16C/16D/16E/16F audit, U-157 substantive assurance, legal/commencement holds or independent legal review.
 
 
-## U-190 — s 6(6)(a) forwarding record not joined to the s 6 final-order lifecycle — IMPLEMENTED; EXACT-HEAD VERIFICATION PENDING (1 January 2027)
+## U-190 — s 6(6)(a) forwarding record not joined to the s 6 final-order lifecycle — CLOSED; EXACT-HEAD FULL CI PASSED (1 January 2027)
 
 **Finding:** `DVASection6PoliceForwardingFacts.finalOrderIdentity` was consumed by the s 1 prescribed-manner evidence link, and the lifecycle separately carried its own `finalOrderIdentity`, but `DVASection6FinalOrderCaptureLifecycleCompliant` did not require the two values to match. The forwarding prescribed-use record could therefore be associated with a different final order from the order served and captured by the lifecycle.
 
@@ -2974,4 +2974,4 @@ This does not close Batch 16B globally or the remaining Batch 16A/16C/16D/16E/16
 
 **Source/model record:** `source/b2-s6-forwarding-final-order-identity-join-2027-01-01.md`.
 
-**Verification:** code commits `2e01cd808b8b5291b73a4b714510d9cffa9f580f` and `9bde64cf37fedb0e5f26f1201734e0f99161c036`; module-level CI [53193718241](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193718241) and active-core CI [53193745768](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193745768) passed the full Lean build and were still completing executable model inventory at the time of this entry. Do not close U-190 until exact-head full CI succeeds.
+**Verification:** code commits `2e01cd808b8b5291b73a4b714510d9cffa9f580f`, `9bde64cf37fedb0e5f26f1201734e0f99161c036` and projection correction `bd50951cea807ad935a4e25e14b424abb97b80d1`. Initial attempts exposed a shifted issuing-court theorem projection; the projection was corrected. Exact-head full CI [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed all gates, including executable model inventory. **U-190 closed** for this bounded technical integrity correction.
