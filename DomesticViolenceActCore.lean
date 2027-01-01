@@ -4160,4 +4160,22 @@ theorem act_only_core_s7_7_limited_period_binds_same_order_and_court
   dva_s7_7_limited_period_binds_same_order_and_court f h hOpinion
 
 
+
+theorem act_only_core_s8_s5_interim_lifecycle_uses_same_prescribed_warrant_authorisation
+    (f : DVASection8Section5InterimOrderPrescribedLifecycleFacts)
+    (h : DVASection8Section5InterimOrderPrescribedLifecycleCompliant f) :
+    DVASection8WarrantAuthorisationPrescribedLinked f.prescribedLinkFacts ∧
+      f.prescribedLinkFacts.authorisationFacts =
+        f.lifecycleFacts.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts :=
+  dva_s8_s5_interim_lifecycle_preserves_same_authorisation_and_prescribed_link f h
+
+theorem act_only_core_s8_s6_final_lifecycle_uses_same_prescribed_warrant_authorisation
+    (f : DVASection8Section6FinalOrderPrescribedLifecycleFacts)
+    (h : DVASection8Section6FinalOrderPrescribedLifecycleCompliant f) :
+    DVASection8WarrantAuthorisationPrescribedLinked f.prescribedLinkFacts ∧
+      f.prescribedLinkFacts.authorisationFacts =
+        f.lifecycleFacts.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts :=
+  dva_s8_s6_final_lifecycle_preserves_same_authorisation_and_prescribed_link f h
+
+
 end DomesticViolenceAct
