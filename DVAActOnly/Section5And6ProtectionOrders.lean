@@ -766,6 +766,8 @@ structure DVASection6PoliceForwardingFacts where
   complainantChosenPoliceStationIdentity : Nat
   forwardedToPoliceStationIdentity : Nat
   certifiedOrderAndWarrantForwardedByClerk : Prop
+  /-- Identity of the clerk who performed the s 6(6)(a) forwarding. -/
+  forwardingClerkIdentity : Nat := 0
   forwardedImmediately : Prop
   forwardingInPrescribedManner : Prop
   /-- Identity of the s 6(6)(a) forwarding event. -/
@@ -776,8 +778,9 @@ structure DVASection6PoliceForwardingFacts where
 def DVASection6PoliceForwardingDutySatisfied
     (f : DVASection6PoliceForwardingFacts) : Prop :=
   f.finalProtectionOrderIssued →
-    (f.complainantChosenPoliceStationIdentity =
-      f.forwardedToPoliceStationIdentity ∧
+    (0 < f.forwardingClerkIdentity ∧
+      f.complainantChosenPoliceStationIdentity =
+        f.forwardedToPoliceStationIdentity ∧
       f.certifiedOrderAndWarrantForwardedByClerk ∧
       f.forwardedImmediately ∧
       f.forwardingInPrescribedManner)
@@ -788,6 +791,14 @@ theorem dva_s6_6_a_forwarding_uses_complainant_chosen_police_station
     (hIssued : f.finalProtectionOrderIssued) :
     f.complainantChosenPoliceStationIdentity =
       f.forwardedToPoliceStationIdentity :=
+  (h hIssued).1
+
+
+theorem dva_s6_6_a_forwarding_requires_positive_clerk_identity
+    (f : DVASection6PoliceForwardingFacts)
+    (h : DVASection6PoliceForwardingDutySatisfied f)
+    (hIssued : f.finalProtectionOrderIssued) :
+    0 < f.forwardingClerkIdentity :=
   (h hIssued).1
 
 structure DVASection6RepositoryCaptureFacts where
