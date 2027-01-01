@@ -170,6 +170,81 @@ theorem dva_s6_5_6_lifecycle_rejects_wrong_service_event
   have hEvidence := hServiceLink.2 hIssued
   exact hWrongEvent hEvidence.2.1
 
+/-!
+## ss 6(1), 6(1A), 6(4)–(6): final-order form in the same service/forwarding/capture lifecycle
+
+The final-order form route is joined to the service, forwarding and repository
+capture lifecycle by order identity, complainant/respondent identity and
+issuance status. The route-specific prescribed form remains conditional on
+the statutory path that produced the final order.
+-/
+
+def DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+    (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
+    (servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts)
+    (forwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts)
+    (finalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts) : Prop :=
+  DVASection6FinalOrderPrescribedCaptureLifecycleCompliant
+    lifecycleFacts servicePrescribedLinkFacts forwardingPrescribedLinkFacts ∧
+  DVASection6FinalOrderPrescribedLinked finalOrderPrescribedLinkFacts ∧
+  finalOrderPrescribedLinkFacts.orderFacts.finalOrderIdentity =
+    lifecycleFacts.finalOrderIdentity ∧
+  finalOrderPrescribedLinkFacts.orderFacts.applicationRespondentIdentity =
+    lifecycleFacts.serviceFacts.respondentIdentity ∧
+  finalOrderPrescribedLinkFacts.orderFacts.applicationComplainantIdentity =
+    lifecycleFacts.serviceFacts.complainantIdentity ∧
+  finalOrderPrescribedLinkFacts.orderFacts.finalProtectionOrderIssued =
+    lifecycleFacts.serviceFacts.finalProtectionOrderIssued
+
+theorem dva_s6_1_1a_4_full_lifecycle_requires_route_specific_order_form
+    (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
+    (servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts)
+    (forwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts)
+    (finalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts)
+    (h : DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+      lifecycleFacts servicePrescribedLinkFacts forwardingPrescribedLinkFacts
+      finalOrderPrescribedLinkFacts)
+    (hIssued : lifecycleFacts.serviceFacts.finalProtectionOrderIssued) :
+    (finalOrderPrescribedLinkFacts.orderFacts.route =
+      .respondentAbsentAfterSection5_3 →
+      DVASection1PrescribedQualifies
+        finalOrderPrescribedLinkFacts.s1FormEvidence.prescribedMatter) ∧
+    (finalOrderPrescribedLinkFacts.orderFacts.route =
+      .respondentAbsentAfterSection5_4 →
+      DVASection1PrescribedQualifies
+        finalOrderPrescribedLinkFacts.s1AFormEvidence.prescribedMatter) ∧
+    (finalOrderPrescribedLinkFacts.orderFacts.route =
+      .respondentAppearsAndOpposes →
+      DVASection1PrescribedQualifies
+        finalOrderPrescribedLinkFacts.s4FormEvidence.prescribedMatter) := by
+  have hOrderIssued :
+      finalOrderPrescribedLinkFacts.orderFacts.finalProtectionOrderIssued := by
+    simpa [h.2.2.2.2.2] using hIssued
+  exact ⟨
+    fun hRoute =>
+      dva_s6_1_final_order_requires_section1_prescribed_form
+        finalOrderPrescribedLinkFacts h.2.1 hRoute hOrderIssued,
+    fun hRoute =>
+      dva_s6_1A_final_order_requires_section1_prescribed_form
+        finalOrderPrescribedLinkFacts h.2.1 hRoute hOrderIssued,
+    fun hRoute =>
+      dva_s6_4_opposed_final_order_requires_section1_prescribed_form
+        finalOrderPrescribedLinkFacts h.2.1 hRoute hOrderIssued⟩
+
+theorem dva_s6_1_1a_4_full_lifecycle_rejects_wrong_final_order_identity
+    (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
+    (servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts)
+    (forwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts)
+    (finalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts)
+    (hWrong : finalOrderPrescribedLinkFacts.orderFacts.finalOrderIdentity ≠
+      lifecycleFacts.finalOrderIdentity) :
+    ¬ DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+      lifecycleFacts servicePrescribedLinkFacts forwardingPrescribedLinkFacts
+      finalOrderPrescribedLinkFacts := by
+  intro h
+  exact hWrong h.2.2.1
+
+
 
 private def s6CaptureConsumerFixture
     (kind : DVASection1CaptureConsumerKind)
