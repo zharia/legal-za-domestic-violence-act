@@ -132,7 +132,7 @@ The existing modules enumerate the s 18(1) competing readings, s 18(2) DPP cover
 **U-152:** CLOSED; s 19A assent-based deadline and month-end report boundary corrected.  
 **Source/version hierarchy:** mapped to Act 14/2021 ss 22–27; s 28(1) commencement holds retained.  
 **s 18(1) interpretive boundary:** both readings preserved; no unauthorised selection.  
-**Batch 9 AR-081–AR-090: ACCEPTED** for 62/62 unique source units, active DVA-only module/predicate/test mapping, reverse traceability and exact-head full CI. U-150/U-151/U-152 are closed. Exact-head CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow 53107011196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53107011196)).
+**Batch 9 AR-081–AR-090: ACCEPTED** for 62/62 unique source units, active DVA-only module/predicate/test mapping, reverse traceability and exact-head full CI. U-150/U-151/U-152/U-153 are closed. U-150/U-151/U-152 exact-head CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow 53107011196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53107011196)); U-153 and the complete Batch 9 correction set passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow 53108655703](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
 
 Acceptance record:
 - all 62 matrix IDs are unique and source-anchored;
@@ -157,6 +157,6 @@ Exact-head full CI for U-151/U-152 passed at `08a704e2b9db985e949d18f26385493cdf
 
 ## U-153 — s 18(5)(c) and (d) reporting frequency — CLOSED after exact-head CI
 
-The prior model required `reportingIntervalMonths = 6`, excluding more frequent reports (for example, every three months) despite the enacted phrase “at least once every six months”. Both Secretariat and National Commissioner report predicates now require a positive interval no greater than six months. Regressions accept 3- and 6-month intervals and reject 0 and 7 months. Core theorem names and projections now express the maximum-interval rule.
+The prior model required `reportingIntervalMonths = 6`, excluding more frequent reports (for example, every three months) despite the enacted phrase “at least once every six months”. Both Secretariat and National Commissioner report predicates now require a positive interval no greater than six months. Regressions accept 3- and 6-month intervals and reject 0 and 7 months. Core theorem names and projections now express the maximum-interval rule. Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
 
 The Batch 9 traceability matrix now maps s 18(2) to `MinisterConsumers`; s 18A(1)–(4) to `DVASection18ADirectiveEventCompliant` with s 19A deadlines as a distinct duty; and s 18B to its four actual `DVASection18BSubsection*Compliant` predicates. Core projections expose all four s 18B predicates.
