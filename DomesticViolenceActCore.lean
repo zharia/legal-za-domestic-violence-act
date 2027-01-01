@@ -4178,4 +4178,22 @@ theorem act_only_core_s8_s6_final_lifecycle_uses_same_prescribed_warrant_authori
   dva_s8_s6_final_lifecycle_preserves_same_authorisation_and_prescribed_link f h
 
 
+
+theorem act_only_core_s8_s5_full_lifecycle_uses_same_breach_response_prescribed_records
+    (f : DVASection8Section5InterimOrderFullPrescribedLifecycleFacts)
+    (h : DVASection8Section5InterimOrderFullPrescribedLifecycleCompliant f) :
+    DVASection8BreachResponsePrescribedCompliant f.breachResponseFacts ∧
+      f.breachResponseFacts.breachResponseFacts =
+        f.lifecycleFacts.lifecycleFacts.section8BreachResponseFacts :=
+  dva_s8_s5_full_lifecycle_preserves_breach_response_prescribed_links f h
+
+theorem act_only_core_s8_s6_full_lifecycle_uses_same_breach_response_prescribed_records
+    (f : DVASection8Section6FinalOrderFullPrescribedLifecycleFacts)
+    (h : DVASection8Section6FinalOrderFullPrescribedLifecycleCompliant f) :
+    DVASection8BreachResponsePrescribedCompliant f.breachResponseFacts ∧
+      f.breachResponseFacts.breachResponseFacts =
+        f.lifecycleFacts.lifecycleFacts.section8BreachResponseFacts :=
+  dva_s8_s6_full_lifecycle_preserves_breach_response_prescribed_links f h
+
+
 end DomesticViolenceAct
