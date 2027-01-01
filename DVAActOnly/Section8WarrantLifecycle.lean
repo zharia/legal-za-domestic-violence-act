@@ -786,7 +786,7 @@ theorem dva_s8_3_further_warrant_rejects_existing_warrant_for_different_court
   intro h
   exact hWrong
     (dva_s8_3_further_warrant_uses_same_previously_issued_warrant_lifecycle
-      f h hTrigger).2.2.2.2
+      f h hTrigger).2.2.2
 
 
 end DomesticViolenceAct
