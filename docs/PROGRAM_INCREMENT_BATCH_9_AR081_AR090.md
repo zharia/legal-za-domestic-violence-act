@@ -47,7 +47,7 @@ Complete source/version, nested-unit, semantic, executable proof/test and revers
    - s 18(4)–(5): misconduct, immediate notice, discipline, parliamentary reporting and six-month reporting cadence.
    - s 18A: Director-General issuance, parliamentary submission, publication, disciplinary content, late/non-submission reporting and validity savings.
    - s 18B: five responsible DG classes, seven Cabinet portfolios, three other offices, eight minimum topics, child-related topics, issue/publication and failure.
-   - s 19: Minister issuer, permitted subject classes, prior parliamentary submission, conditional Finance consultation and penalty ceiling.
+   - s 19: Minister issuer, permitted subject classes, prior parliamentary submission, conditional Finance consultation and penalty ceiling. U-150 requires both complainant and respondent means-assistance routes under s 19(1)(b)(i), and all five legal-aid recipient classes under s 19(1)(c), with recipient-specific identity/definition links.
    - s 19A: instrument submission deadline, failure-report deadline, reasons and late-submission validity.
 3. **Model/test completion**
    - Add positive, negative and boundary regressions for each mandatory, conditional, alternative and unresolved reading.
@@ -69,6 +69,7 @@ Complete source/version, nested-unit, semantic, executable proof/test and revers
 ## Acceptance checklist
 
 - [ ] 61/61 nested units source-verified and mapped.
+- [x] U-150: both s 19(1)(b)(i) party classes and all five s 19(1)(c) legal-aid recipient classes are modelled and regression-tested; exact-head CI passed at `582ddd4c2592e860bfd93714a8d23f3f6e0dbf90` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act)).
 - [ ] Every unit linked to an active-core predicate and regression evidence.
 - [ ] Source/version and commencement intervals recorded without inference.
 - [ ] All identified semantic gaps resolved or explicitly held with source-backed disposition.
