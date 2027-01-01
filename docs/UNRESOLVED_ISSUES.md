@@ -2605,3 +2605,12 @@ Batch 6 AR-051–AR-060 is accepted across 56 source units at exact-head full CI
 ## U-145 closure — schema-aware nested-register reconciliation (1 January 2027)
 
 The apparent s 10–13 omission was a parsing error: the 693-row nested register contains both hierarchy-schema and source/version-schema tables. A schema-aware comparison confirms 47/47 Batch 7 destination IDs are unique and present in the nested register, and 47/47 locator source IDs are present in the 720-row ledger. The s 10–14 crosswalk's 43 rows consist of 42 statutory units plus the s 14 component heading, reconciling its "42 additional units" label. **U-145 CLOSED.** The 676-row B1–B2 processing-subset provenance remains a separate open task.
+
+
+## U-146 — s 13(2) "appropriate cases" and court identity (1 January 2027)
+
+**Finding:** The prior model replaced the statutory phrase "in appropriate cases" with an exclusive "beneficiary lacks means" trigger, despite s 13(2) not defining appropriate cases as a means test. It also did not bind the assistance decision to a DVA-qualified court, although the subsection imposes the duty on "the court".
+
+**Correction:** The scheme now records assistance coverage for complainants and respondents in appropriate cases. The service-fee facts carry a court identity, typed section 1 court facts and an explicit `courtDeterminedCaseAppropriate` proposition. Where service is under the Act, a fee is payable and the court determines the case appropriate, the model requires same-court identity, a DVA-qualified court and the relevant DVA-defined beneficiary/scheme coverage. The model no longer invents a means test; external regulations and criteria for "appropriate cases" remain outside the formalisation unless an authorised source supplies them. Added negative court-identity/unqualified-court regressions and a non-appropriate-case boundary regression.
+
+**Verification:** implementation commits `a60eee182ee11df12d609afa9c1f7dd1ebf1df8a`, `1d9467ee19d98b6b6ab051f14b9a243e95a0817b`, `dbd61e308db4e546cd0800089313450eb5b0b211`, `2cc6caa0a2613bb251e7426f8d00b488b31ca38f`; exact-head full CI pending. U-146 remains open until the DVA-only boundary, Lean build and executable model inventory pass.

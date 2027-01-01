@@ -392,3 +392,8 @@ Batch 7 AR-061–AR-070 is active. U-145 tracks the per-unit reconciliation betw
 ## U-145 closed — schema-aware reconciliation
 
 The apparent nested-register gap was caused by reading only the hierarchy-schema table. Both register schemas were compared: all 47 Batch 7 destination IDs are unique and present in the 693-row nested register, and all 47 source IDs are present in the 720-row locator ledger. The 42/43 count is reconciled by excluding the s 14 component heading from the 43-row table. U-145 is closed. The separate 676-row B1–B2 processing provenance remains open.
+
+
+## U-146 identified and corrected in code — verification pending
+
+The s 13(2) model previously treated "appropriate cases" as a means test and did not bind the court duty to a DVA-qualified court. It now uses an explicit court appropriateness determination, same court identity and section 1 court qualification; the scheme covers both beneficiary classes without inventing means criteria. Added court mismatch/unqualified-court negatives and a non-appropriate-case boundary. Code commits are recorded in `docs/UNRESOLVED_ISSUES.md`; exact-head CI pending. AR-070 remains open.

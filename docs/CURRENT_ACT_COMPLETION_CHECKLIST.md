@@ -527,3 +527,12 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] 47/47 locator source IDs present in the 720-row ledger.
 - [x] 42/43 count reconciled: 42 statutory units plus the s 14 component heading.
 - [ ] Separate 676-row B1–B2 processing-subset generator/input provenance.
+
+
+## U-146 — s 13(2) appropriate-case/court correction
+
+- [x] Removed the unsupported exclusive means-test trigger.
+- [x] Added explicit court-determined appropriate-case fact.
+- [x] Added typed DVA court facts, same-court identity and section 1 court qualification.
+- [x] Added negative mismatched/unqualified court regressions and non-appropriate-case boundary.
+- [ ] Exact-head full CI for the latest s 13(2) correction.

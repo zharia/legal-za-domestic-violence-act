@@ -494,3 +494,8 @@ The final active-core projection correction for AR-050 was verified at `1633c86c
 ## Batch 6 AR-051–AR-060 acceptance
 
 The 56-unit source-to-model/test matrix and reverse module-to-source map are recorded in `source/b2-ar051-ar060-nested-unit-review-2027-01-01.md`. U-142, U-143 and U-144 are closed. Exact-head full CI passed at `65ea40cbb9c324a7a7bb36af7b6fe43a0b62a1f5` ([53058619786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53058619786)). Batch 6 is accepted for source-unit mapping, semantic model coverage, reverse traceability and executable verification. Batch 7 AR-061–AR-070 is active; U-145 remains open for the B1 register/locator/ActRule reconciliation.
+
+
+## AR-070 — U-146 s 13(2) court appropriateness
+
+The s 13(2) model no longer equates "appropriate cases" with lack of means. It now binds the court's explicit appropriateness determination to a DVA-qualified court identity and requires the appropriate beneficiary/scheme branch. The Act does not specify a means test; external criteria remain held. Added court identity/qualification negatives and a non-appropriate-case boundary; exact-head CI pending.
