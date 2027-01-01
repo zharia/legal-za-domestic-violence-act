@@ -4196,4 +4196,20 @@ theorem act_only_core_s8_s6_full_lifecycle_uses_same_breach_response_prescribed_
   dva_s8_s6_full_lifecycle_preserves_breach_response_prescribed_links f h
 
 
+
+theorem act_only_core_s8_3_further_warrant_uses_same_existing_issued_warrant
+    (f : DVASection8FurtherWarrantExistingLifecycleFacts)
+    (h : DVASection8FurtherWarrantExistingLifecycleCompliant f)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts) :
+    f.existingWarrantLifecycleFacts.statusFacts.warrantIssued ∧
+      f.existingWarrantLifecycleFacts.statusFacts.warrantIdentity =
+        f.furtherWarrantFacts.existingWarrantIdentity ∧
+      f.existingWarrantLifecycleFacts.statusFacts.protectionOrderIdentity =
+        f.furtherWarrantFacts.protectionOrderIdentity ∧
+      f.existingWarrantLifecycleFacts.authorisationFacts.courtIdentity =
+        f.furtherWarrantFacts.protectionOrderCourtIdentity :=
+  dva_s8_3_further_warrant_uses_same_previously_issued_warrant_lifecycle
+    f h hTrigger
+
+
 end DomesticViolenceAct
