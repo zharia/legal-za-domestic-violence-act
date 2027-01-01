@@ -52,3 +52,7 @@ Do not create artificial identity requirements where the Act does not require th
 ## Global completion blockers
 
 Batch 16A–16F and U-157 substantive assurance remain open. Statutory interpretation and commencement holds, including U-056, U-076, U-078, U-083, U-096, U-177 and s 6A commencement, remain unresolved within their documented source boundaries. Independent qualified South African legal review remains an external release gate. The project remains **IN PROGRESS — NOT COMPLETE**.
+
+## U-211 — section 2A reporting/protection/procedure active-core projection — IMPLEMENTED; CI PENDING
+
+The section 2A(2)–(3) reporting/procedure/protection composition already existed in `ReportingProtection.lean`, but the active core lacked a corresponding projection. Added `act_only_core_s2a_reporting_protection_uses_same_report_and_procedure`, projecting the existing report/reporter identity equalities, reporting trigger and both existing status/chronology equivalences without strengthening the predicate. Source: `source/b2-s2a-reporting-protection-active-core-projection-2027-01-01.md`. The initial projection was corrected to expose the exact linked conditions. Exact-head full CI at `43ae059778b42e70350738dad44c67399d6bea02` is [workflow 53202981139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202981139); U-211 remains unaccepted until all gates pass.
