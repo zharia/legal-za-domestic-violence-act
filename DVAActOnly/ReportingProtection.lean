@@ -566,4 +566,59 @@ example : DVAReportingLiabilityProtected
     .criminal True := by
   simp [DVAReportingLiabilityProtected, DVAReportingGoodFaithImmunity]
 
+
+/-- Section 2B(3) protection is joined to the actual section 2B(2)
+report-procedure record as well as the same section 2B(1) report and
+reporter. A report cannot borrow the protection status of a different
+report, reporter, or procedural record. -/
+structure DVASection2BReportingProtectionProcedureLink where
+  reportFacts : DVASection2BFailureFacts
+  procedureFacts : DVASection2BReportProcedureFacts
+  protectionFacts : DVAReportingProtectionFacts
+
+def DVASection2BReportingProtectionProcedureLinked
+    (link : DVASection2BReportingProtectionProcedureLink) : Prop :=
+  link.reportFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
+    link.reportFacts.reporterIdentity = link.procedureFacts.reporterIdentity ∧
+    link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity ∧
+    link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity ∧
+    DVASection2BReportProcedureCompliant link.procedureFacts ∧
+    DVASection2BReportingProtectionLinked
+      { reportFacts := link.reportFacts
+        protectionFacts := link.protectionFacts } ∧
+    (link.procedureFacts.reportMade ↔
+      link.protectionFacts.reportMadeInTermsOfSection2B1)
+
+theorem dva_s2b_protection_procedure_link_requires_same_report_and_reporter
+    (link : DVASection2BReportingProtectionProcedureLink)
+    (h : DVASection2BReportingProtectionProcedureLinked link) :
+    link.reportFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
+      link.reportFacts.reporterIdentity = link.procedureFacts.reporterIdentity ∧
+      link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity ∧
+      link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity :=
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+theorem dva_s2b_protection_procedure_link_requires_compliant_report_procedure
+    (link : DVASection2BReportingProtectionProcedureLink)
+    (h : DVASection2BReportingProtectionProcedureLinked link) :
+    DVASection2BReportProcedureCompliant link.procedureFacts :=
+  h.2.2.2.2.2.1
+
+theorem dva_s2b_protection_procedure_link_rejects_wrong_report
+    (link : DVASection2BReportingProtectionProcedureLink)
+    (hWrong : link.reportFacts.reportIdentity ≠
+      link.procedureFacts.reportIdentity) :
+    ¬ DVASection2BReportingProtectionProcedureLinked link := by
+  intro h
+  exact hWrong h.1
+
+theorem dva_s2b_protection_procedure_link_rejects_wrong_reporter
+    (link : DVASection2BReportingProtectionProcedureLink)
+    (hWrong : link.reportFacts.reporterIdentity ≠
+      link.procedureFacts.reporterIdentity) :
+    ¬ DVASection2BReportingProtectionProcedureLinked link := by
+  intro h
+  exact hWrong h.2.1
+
+
 end DomesticViolenceAct
