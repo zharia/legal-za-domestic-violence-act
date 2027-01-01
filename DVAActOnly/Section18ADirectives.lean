@@ -130,6 +130,21 @@ example : DVASection18ADirectiveEventCompliant
     s18AMinister,DVASection1MinisterQualifies]
 
 example : ¬ DVASection18ADirectiveEventCompliant
+    { s18AIssuance with section18AOperative := False } := by
+  simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
+    s18AMinister,DVASection1MinisterQualifies]
+
+example : ¬ DVASection18ADirectiveEventCompliant
+    { s18AIssuance with directivesPublishedInGazette := False } := by
+  simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
+    s18AMinister,DVASection1MinisterQualifies]
+
+example : ¬ DVASection18ADirectiveEventCompliant
+    { s18AIssuance with directiveAppliesToClerkFunctionsUnderThisAct := False } := by
+  simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
+    s18AMinister,DVASection1MinisterQualifies]
+
+example : ¬ DVASection18ADirectiveEventCompliant
     { s18AIssuance with
       ministerSubmittingIdentity := 19 } := by
   simp [DVASection18ADirectiveEventCompliant,s18AIssuance,
