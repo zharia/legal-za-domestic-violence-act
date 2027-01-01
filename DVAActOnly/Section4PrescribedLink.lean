@@ -104,7 +104,7 @@ theorem dva_s4_2_clerk_information_event_identity_is_positive_when_unrepresented
     (h : DVASection4ClerkInformationPrescribedLinked f)
     (hUnrepresented : f.informationFacts.recipientNotRepresentedByLegalRepresentative) :
     0 < f.informationFacts.informationEventIdentity :=
-  h.2.2 hUnrepresented
+  h.2.1 hUnrepresented
 
 theorem dva_s4_2_clerk_information_rejects_zero_triggered_event_identity
     (f : DVASection4ClerkInformationPrescribedLinkFacts)
@@ -115,7 +115,8 @@ theorem dva_s4_2_clerk_information_rejects_zero_triggered_event_identity
   have hPositive :=
     dva_s4_2_clerk_information_event_identity_is_positive_when_unrepresented
       f h hUnrepresented
-  exact Nat.lt_irrefl 0 (by simpa [hZero] using hPositive)
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
 
 theorem dva_s4_2_clerk_information_requires_section1_prescribed_manner
     (f : DVASection4ClerkInformationPrescribedLinkFacts)
@@ -123,7 +124,7 @@ theorem dva_s4_2_clerk_information_requires_section1_prescribed_manner
     (hUnrepresented :
       f.informationFacts.recipientNotRepresentedByLegalRepresentative) :
     DVASection1PrescribedQualifies f.mannerEvidence.prescribedMatter := by
-  rcases h.2 hUnrepresented with ⟨_, _, _, _, hPrescribed⟩
+  rcases h.2.1 hUnrepresented with ⟨_, _, _, _, hPrescribed⟩
   exact hPrescribed
 
 theorem dva_s4_2_clerk_information_rejects_wrong_use_site
@@ -133,7 +134,7 @@ theorem dva_s4_2_clerk_information_rejects_wrong_use_site
     (hWrong : f.mannerEvidence.useSite ≠ .section4ClerkInformationManner) :
     ¬ DVASection4ClerkInformationPrescribedLinked f := by
   intro h
-  exact hWrong (h.2 hUnrepresented).1
+  exact hWrong (h.2.1 hUnrepresented).1
 
 theorem dva_s4_2_clerk_information_rejects_wrong_event
     (f : DVASection4ClerkInformationPrescribedLinkFacts)
@@ -143,7 +144,7 @@ theorem dva_s4_2_clerk_information_rejects_wrong_event
       f.informationFacts.informationEventIdentity) :
     ¬ DVASection4ClerkInformationPrescribedLinked f := by
   intro h
-  exact hWrong (h.2 hUnrepresented).2.1
+  exact hWrong (h.2.1 hUnrepresented).2.1
 
 theorem dva_s4_2_clerk_information_rejects_wrong_matter
     (f : DVASection4ClerkInformationPrescribedLinkFacts)
@@ -153,7 +154,7 @@ theorem dva_s4_2_clerk_information_rejects_wrong_matter
       f.informationFacts.informationEventIdentity) :
     ¬ DVASection4ClerkInformationPrescribedLinked f := by
   intro h
-  exact hWrong (h.2 hUnrepresented).2.2.1
+  exact hWrong (h.2.1 hUnrepresented).2.2.1
 
 theorem dva_s4_2_represented_recipient_does_not_require_prescribed_manner_evidence
     (f : DVASection4ClerkInformationPrescribedLinkFacts)
