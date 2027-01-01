@@ -1,3 +1,13 @@
+## Current authoritative implementation checkpoint — 1 January 2027
+
+**Latest accepted code head:** `c8b5b5208c852fa2bf0925219923770a036ab1c4`; exact-head full CI passed [53203950384](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203950384). The documentation-synchronised head `59d5c5c18ebfee7426c42db7fbde8f5e02bb15c1` also passed exact-head full CI [53203983930](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203983930).
+
+**Focused Batch 16 closures:** U-209 (section 7 order/court/party lifecycle integration and conditionality); U-210 (section 2B reporting/protection/procedure continuity); U-211 (section 2A reporting/protection active-core projection); U-212 (section 4A(11) expiry-report prescribed-information/manner active-core projection). Each is a bounded technical acceptance, not global Batch 16 completion.
+
+**Still open:** Batch 16A–16F global actor/protected-person, order/court/proceeding, incident/document chronology, statutory alternatives/conditionality, semantic-vacuity/unused-fact and reverse-traceability assurance; U-157 substantive assurance; U-177 legal interpretation; retained statutory interpretation and commencement holds; independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**. A green Lean build is not a legal-completeness certificate.
+
+---
+
 # Current authoritative completion worklist — 1 January 2027
 
 **This section supersedes every historical unchecked item below.** The older checklist entries are retained as audit history and must not be treated as current tasks where a later acceptance record closes or supersedes them.
@@ -8,7 +18,7 @@
 - [x] A5: all 52 section 1 definition candidates scanned and dispositioned; 72/72 prescribed-use sites joined; 46-hit domestic-violence umbrella scan accepted.
 - [x] B1 whole-Act source hierarchy: 693/693 nested IDs and 27/27 Preamble/Schedule units reconciled; 720/720 locator paths mapped.
 - [x] A1 technical source-evidence tranche: 35 current components / 49 version-operation rows, targeted Gazette image review and discrepancy dispositions accepted. Only the independent legal-review and source-boundary holds remain.
-- [x] Batch 16 focused closures U-158–U-201, including actor/order/event identity corrections, semantic-vacuity dispositions and exact structural inventories, as individually recorded in the Batch 16 increment.
+- [x] Batch 16 focused closures U-158–U-212, including actor/order/event identity corrections, semantic-vacuity dispositions and exact structural inventories, as individually recorded in the Batch 16 increment.
 - [x] U-027 closed for current-Act s 4/s 4A model and traceability scope against accepted Batches 12 and 13.
 
 ## Active technical work
