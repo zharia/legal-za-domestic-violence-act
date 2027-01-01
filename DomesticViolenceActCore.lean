@@ -2848,4 +2848,10 @@ theorem act_only_core_s20_schedule_entry_uses_exact_third_column_instruction
   h
 
 
+theorem act_only_core_s3a_binds_typed_DVA_domestic_violence_evidence_to_reported_incident
+    (f : DVASection3AEntryGatewayFacts)
+    (h : DVASection3AEntryGatewayAvailable f) :
+    f.domesticViolenceIncidentIdentity = f.incidentIdentity :=
+  dva_s3a_binds_typed_DVA_domestic_violence_evidence_to_reported_incident f h
+
 end DomesticViolenceAct
