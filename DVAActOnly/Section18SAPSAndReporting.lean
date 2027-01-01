@@ -211,17 +211,18 @@ structure DVASection18SecretariatReportFacts where
 
 def DVASection18SecretariatReportCompliant
     (f : DVASection18SecretariatReportFacts) : Prop :=
-  f.reportingIntervalMonths = 6 ∧
+  0 < f.reportingIntervalMonths ∧
+  f.reportingIntervalMonths ≤ 6 ∧
   f.reportSubmittedToParliament ∧
   f.numberOfReportedMattersIncluded ∧
   f.particularsOfReportedMattersIncluded ∧
   f.recommendationsIncluded
 
-theorem dva_s18_5_c_requires_six_monthly_secretariat_report
+theorem dva_s18_5_c_requires_at_least_once_every_six_months
     (f : DVASection18SecretariatReportFacts)
     (h : DVASection18SecretariatReportCompliant f) :
-    f.reportingIntervalMonths = 6 :=
-  h.1
+    0 < f.reportingIntervalMonths ∧ f.reportingIntervalMonths ≤ 6 :=
+  ⟨h.1,h.2.1⟩
 
 theorem dva_s18_5_c_requires_counts_particulars_and_recommendations
     (f : DVASection18SecretariatReportFacts)
@@ -251,11 +252,11 @@ def DVASection18NationalCommissionerReportCompliant
   f.reportSubmittedToParliament ∧
   f.stepsTakenAsResultOfSecretariatRecommendationsIncluded
 
-theorem dva_s18_5_d_requires_six_monthly_national_commissioner_report
+theorem dva_s18_5_d_requires_at_least_once_every_six_months
     (f : DVASection18NationalCommissionerReportFacts)
     (h : DVASection18NationalCommissionerReportCompliant f) :
-    f.reportingIntervalMonths = 6 :=
-  h.1
+    0 < f.reportingIntervalMonths ∧ f.reportingIntervalMonths ≤ 6 :=
+  ⟨h.1,h.2.1⟩
 
 theorem dva_s18_5_d_report_requires_steps_taken_on_secretariat_recommendations
     (f : DVASection18NationalCommissionerReportFacts)
@@ -412,10 +413,26 @@ example : DVASection18SecretariatReportCompliant
       numberOfReportedMattersIncluded := True
       particularsOfReportedMattersIncluded := True
       recommendationsIncluded := True } := by
-  exact ⟨rfl,True.intro,True.intro,True.intro,True.intro⟩
+  exact ⟨by omega,by omega,True.intro,True.intro,True.intro,True.intro⟩
+
+example : DVASection18SecretariatReportCompliant
+    { reportingIntervalMonths := 3
+      reportSubmittedToParliament := True
+      numberOfReportedMattersIncluded := True
+      particularsOfReportedMattersIncluded := True
+      recommendationsIncluded := True } := by
+  exact ⟨by omega,by omega,True.intro,True.intro,True.intro,True.intro⟩
 
 example : ¬ DVASection18SecretariatReportCompliant
-    { reportingIntervalMonths := 3
+    { reportingIntervalMonths := 7
+      reportSubmittedToParliament := True
+      numberOfReportedMattersIncluded := True
+      particularsOfReportedMattersIncluded := True
+      recommendationsIncluded := True } := by
+  simp [DVASection18SecretariatReportCompliant]
+
+example : ¬ DVASection18SecretariatReportCompliant
+    { reportingIntervalMonths := 0
       reportSubmittedToParliament := True
       numberOfReportedMattersIncluded := True
       particularsOfReportedMattersIncluded := True
@@ -426,7 +443,25 @@ example : DVASection18NationalCommissionerReportCompliant
     { reportingIntervalMonths := 6
       reportSubmittedToParliament := True
       stepsTakenAsResultOfSecretariatRecommendationsIncluded := True } := by
-  exact ⟨rfl,True.intro,True.intro⟩
+  exact ⟨by omega,by omega,True.intro,True.intro⟩
+
+example : DVASection18NationalCommissionerReportCompliant
+    { reportingIntervalMonths := 3
+      reportSubmittedToParliament := True
+      stepsTakenAsResultOfSecretariatRecommendationsIncluded := True } := by
+  exact ⟨by omega,by omega,True.intro,True.intro⟩
+
+example : ¬ DVASection18NationalCommissionerReportCompliant
+    { reportingIntervalMonths := 7
+      reportSubmittedToParliament := True
+      stepsTakenAsResultOfSecretariatRecommendationsIncluded := True } := by
+  simp [DVASection18NationalCommissionerReportCompliant]
+
+example : ¬ DVASection18NationalCommissionerReportCompliant
+    { reportingIntervalMonths := 0
+      reportSubmittedToParliament := True
+      stepsTakenAsResultOfSecretariatRecommendationsIncluded := True } := by
+  simp [DVASection18NationalCommissionerReportCompliant]
 
 example : ¬ DVASection18NationalCommissionerReportCompliant
     { reportingIntervalMonths := 6
