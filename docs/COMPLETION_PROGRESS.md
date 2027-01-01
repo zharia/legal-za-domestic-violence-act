@@ -802,7 +802,7 @@ Source/model record: source/b2-s10-s6-variation-join-2027-01-01.md. Exact-head f
 
 The s 10 court-decision lifecycle is now joined end-to-end to the s 6 final-order lifecycle. The composition binds the application order, court, complainant and respondent to the original s 6 order and requires the resulting court-order identity to remain the same. It preserves the s 10(2) discretionary court power and its material-change, good-cause and proper-service conditions. Added mismatch rejection and active-core projection.
 
-Source/model record: source/b2-s10-s6-court-decision-join-2027-01-01.md. Exact-head full CI passed at d925f5b30aba41ef132deca70eea167bd4c2c6ba, [workflow 53197364444](https://github.com/zharia/legal-za-domestic-violence-act), including executable model inventory. **U-197 closed** for this bounded s 10 court-decision continuity gap.
+Source/model record: source/b2-s10-s6-court-decision-join-2027-01-01.md. Exact-head full CI passed at fbadbbc2e1d2caa314cd404f8d1ce908e1259260, [workflow 53198545882](https://github.com/zharia/legal-za-domestic-violence-act), including executable model inventory. **U-197 closed** for this bounded s 10 court-decision continuity gap.
 
 
 ## 1 January 2027 — U-198 s 2B(2) positive identity for an actually made report — CLOSED; EXACT-HEAD FULL CI PASSED
