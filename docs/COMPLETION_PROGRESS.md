@@ -754,3 +754,10 @@ These are bounded accepted sub-gates, not global Batch 16 closure. The remaining
 The s 8(1) model now covers both statutory routes expressly named by Act 14/2021 s 14(a): a protection order in terms of s 5(2) and a final protection order in terms of s 6. The erroneous exclusion of the section 6 use-context was removed. The s 6 final-order and s 8 breach-response fixtures use the s 6 context; the s 5 interim route remains separately qualified. Positive tests cover both routes, and a negative test rejects a s 5 interim order incorrectly marked as s 6 context. The active-core projection and historical source/crosswalk records were corrected; DEC-044 records the decision.
 
 Source/model record: source/b2-s8-1-final-order-coverage-2027-01-01.md. Exact-head full CI passed at 341666ad568b3103953b86c10ae26501db194156, [workflow 53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093), including executable model inventory. **U-191 closed** for this bounded statutory-scope correction.
+
+
+## 1 January 2027 — Batch 16B U-193 s 6-to-s 8 warrant lifecycle join — ACCEPTED
+
+The s 8 warrant lifecycle is now joined to the actual s 6 final-order lifecycle. The composition binds the same final-order identity, issuing court and section 6 use-context. When a warrant is handed to a SAPS member, it also binds the handover order and respondent to the s 6 lifecycle and requires the full s 8 breach-response predicate. Added mismatch rejection and conditional respondent extraction; exposed the join through the active core.
+
+Source/model record: source/b2-s8-s6-final-order-warrant-join-2027-01-01.md. Exact-head full CI passed at d30edd4d1baa33e38a8418d04df74ca559f6a086, [workflow 53196258747](https://github.com/zharia/legal-za-domestic-violence-act), including executable model inventory. **U-193 closed** for this bounded cross-section gap.
