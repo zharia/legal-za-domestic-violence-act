@@ -128,3 +128,10 @@ All 19 distinct s 5B prescribed-use constructors are composed with active operat
 Exact-head full CI [53028706335](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028706335) passed at code head `84638419042d7693bd114178b37f8e67da83cde6`. Details: the source closure notes for ss 2–8.
 
 **Still open:** the broader 52-term section 1 definition-consumer audit beyond “prescribed”; the 93-rule semantic review; per-unit 720-source-unit / 693 nested-unit semantic, proof/test and reverse-traceability closure; semantic-vacuity and cross-section integrity; bounded interpretation/commencement; independent South African legal review.
+
+
+## 1 January 2027 — latest accepted technical integrity batch
+
+The s 13 ordinary/shared-residence service lifecycle now enforces positive event-correlation identity and binds both service records to the same event. The s 6 final-order capture lifecycle binds issuing court to service court, including the peace-officer identifying-court chain. U-186 and U-187 are closed for these bounded technical gaps. Exact-head full CI passed at `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5` ([workflow 53190575372](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53190575372)), including the full Lean build and executable model inventory.
+
+**The project is not complete.** Batch 16A–16F global cross-section audit, U-157 substantive assurance, commencement and statutory-interpretation holds, final reverse-traceability audit and independent qualified South African legal review remain outstanding. See [the whole-Act aggregate status and completion plan](docs/WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md).
