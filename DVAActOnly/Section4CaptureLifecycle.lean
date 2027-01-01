@@ -1188,9 +1188,7 @@ example : ¬ DVASection4RepresentativeCaptureLifecycleCompliant
       captureClerkIdentity := 99 } := by
   intro h
   have hClerk := (h.2.2.2.2.1).1
-  dsimp [s4RepresentativeCaptureLifecycleFixture,
-    s4CaptureConsumerFixture,
-    DVASection4RepresentativeCaptureUsesSameClerkAndRepository] at hClerk
+  change 50 = 99 at hClerk
   norm_num at hClerk
 
 example : ¬ DVASection4RepresentativeCaptureLifecycleCompliant
@@ -1200,8 +1198,7 @@ example : ¬ DVASection4RepresentativeCaptureLifecycleCompliant
           applicationIdentity := 101 } } := by
   intro h
   have hApplication := h.2.2.1
-  dsimp [s4RepresentativeCaptureLifecycleFixture,
-    s4CaptureConsumerFixture] at hApplication
+  change 100 = 101 at hApplication
   norm_num at hApplication
 
 end DomesticViolenceAct
