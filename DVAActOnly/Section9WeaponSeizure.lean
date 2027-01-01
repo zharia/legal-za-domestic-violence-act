@@ -80,7 +80,6 @@ structure DVASection9ThreatGroundFacts where
   respondentIdentity : Nat
   targetFacts : DVASection9ThreatTargetFacts
   respondentThreatenedOrExpressedIntentionToKillOrInjure : Prop
-  threatMadeByMeansOfThisWeapon : Prop
 
 structure DVASection9BestInterestsGroundFacts where
   respondentIdentity : Nat
@@ -527,7 +526,7 @@ private def s9SeizureOrder : DVASection9WeaponSeizureOrderFacts :=
       { respondentIdentity := 3
         targetFacts := s9ThreatTarget
         respondentThreatenedOrExpressedIntentionToKillOrInjure := True
-        threatMadeByMeansOfThisWeapon := False }
+        }
     seizureOrderMade := True
     orderDirectsSAPSMemberToSeize := True
     seizureOrderNotLimitedByEmploymentRequirements := True }
@@ -590,7 +589,7 @@ example : DVASection9WeaponSeizureOrderCompliant
               kind := .respondentSelf
               relatedPersonEvidence := none }
           respondentThreatenedOrExpressedIntentionToKillOrInjure := True
-          threatMadeByMeansOfThisWeapon := False } } := by
+          } } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
@@ -632,7 +631,7 @@ example : DVASection9WeaponSeizureOrderCompliant
               kind := .personInDomesticRelationship
               relatedPersonEvidence := none }
           respondentThreatenedOrExpressedIntentionToKillOrInjure := True
-          threatMadeByMeansOfThisWeapon := False } } := by
+          } } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
     DVASection1CourtQualifies,
@@ -654,7 +653,7 @@ example : DVASection9WeaponSeizureOrderCompliant
               kind := .otherPerson
               relatedPersonEvidence := none }
           respondentThreatenedOrExpressedIntentionToKillOrInjure := True
-          threatMadeByMeansOfThisWeapon := False } } := by
+          } } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
     DVASection1CourtQualifies,
@@ -676,7 +675,7 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
               kind := .personInDomesticRelationship
               relatedPersonEvidence := none }
           respondentThreatenedOrExpressedIntentionToKillOrInjure := True
-          threatMadeByMeansOfThisWeapon := False } } := by
+          } } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
     DVASection9WeaponSeizureOrderRequired,
     DVASection1CourtQualifies,
@@ -736,6 +735,22 @@ theorem dva_s9_1_standalone_seizure_order_has_no_protection_order_prerequisite :
     DVASection9BestInterestsSubjectQualifies,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+/-- The s 9(1)(a) threat route requires the threat/intention and a
+statutory target, but not that the threat was made by means of the seized
+weapon. -/
+theorem dva_s9_1_threat_route_does_not_require_use_of_seized_weapon :
+    DVASection9WeaponSeizureOrderCompliant s9SeizureOrder := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection9BestInterestsSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
 
 
 example : DVASection9WeaponSeizureOrderCompliant
