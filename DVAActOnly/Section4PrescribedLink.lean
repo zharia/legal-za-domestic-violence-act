@@ -103,7 +103,7 @@ theorem dva_s4_2_clerk_information_event_identity_is_positive_when_unrepresented
     (f : DVASection4ClerkInformationPrescribedLinkFacts)
     (h : DVASection4ClerkInformationPrescribedLinked f)
     (hUnrepresented : f.informationFacts.recipientNotRepresentedByLegalRepresentative) :
-    0 < f.informationFacts.informationEventIdentity :=
+    0 < f.informationFacts.informationEventIdentity := by
   have hPositive :
       f.informationFacts.recipientNotRepresentedByLegalRepresentative →
         0 < f.informationFacts.informationEventIdentity := h.2.2
