@@ -77,3 +77,10 @@ The s 6 final-order prescribed-form link is now composed with final-order servic
 Exact-head full CI passed at `c5652acda7062eff3754aba1f41a9b953309297b`: [workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128).
 
 U-171 remains open: s 6(5) service by a peace officer identified by the court is represented by a boolean. The source/semantic audit must determine whether a typed identifying-court identity is required and whether it must equal the final-order court. No speculative equality has been imposed.
+
+
+## U-171 — s 6(5) peace-officer identifying-court identity — CLOSED
+
+The service model now carries `courtIdentity` and `serviceActorIdentifyingCourtIdentity`; the final-order and capture lifecycle facts carry the issuing court identity. The peace-officer actor qualification requires the identifying court to equal the service court, and the full final-order composite binds that court to the order's court identity. Positive and negative wrong-court regression evidence is present, with active-core projection.
+
+Exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094`: [workflow 53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147).

@@ -584,3 +584,8 @@ Exact-head full CI passed at `c5652acda7062eff3754aba1f41a9b953309297b` ([workfl
 ## A1 technical source-evidence tranche accepted (1 January 2027)
 
 The five-Act source manifest, 35-component/49-operation version register, 720/720 B1 locator map, targeted Gazette image coverage and discrepancy dispositions are reconciled. Every effective interval is either established from permitted Act text or explicitly unresolved. A1 technical source-evidence work is complete; independent legal review and U-083/U-096 remain open.
+
+
+## U-171 — s 6(5) peace-officer court identity closed (1 January 2027)
+
+The s 6(5) peace-officer identification route now carries a typed identifying-court identity and requires it to equal the court identity on the final-order service/lifecycle facts. The final-order prescribed-form composite also binds the order facts to that same court. Added a positive route fixture, negative wrong-court regression, theorem and active-core projection. Exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094` ([workflow 53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147)). U-171 is closed. Batch 16 remains open for the wider cross-section audit.

@@ -839,3 +839,11 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [ ] Independent South African legal review and reasoned disposition of U-083/U-096.
 
 **A1 technical evidence: accepted. A1 independent legal sign-off: pending.**
+
+
+## U-171 — s 6(5) identifying-court identity
+
+- [x] Add typed court identities to final-order, service and lifecycle facts.
+- [x] Require a peace officer identified by the same court identity as the final-order/service court.
+- [x] Add positive route fixture, negative wrong-court regression, theorem and active-core projection.
+- [x] Exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094` ([workflow 53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147)).

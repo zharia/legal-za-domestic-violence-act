@@ -531,3 +531,16 @@ Exact-head full CI passed at `d35454c2cb997f5689ee0fb4c2483b29067f453c` ([workfl
 - **U-170 / s 6(1), (1A), (4):** U-165 final-order lifecycle + route-specific final-order prescribed link → `DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant`; binds order, parties and issue status and preserves all three statutory routes. Positive fixture and wrong-order-identity theorem; active-core projection.
 
 Exact-head full CI passed at `c5652acda7062eff3754aba1f41a9b953309297b` ([workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128)). U-171 remains open for the s 6(5) peace-officer identifying-court identity question.
+
+
+## U-171 — s 6(5) peace-officer identifying-court traceability
+
+- `DVASection6FinalProtectionOrderFacts.courtIdentity` — issuing court.
+- `DVASection6FinalOrderCaptureLifecycleFacts.courtIdentity` and `DVASection6FinalOrderServiceFacts.courtIdentity` — service/final-order court.
+- `DVASection6FinalOrderServiceFacts.serviceActorIdentifyingCourtIdentity` — court identifying the peace officer.
+- `DVASection6FinalOrderServiceActorQualifies` — for `.peaceOfficerIdentifiedByCourt`, requires identifying-court identity = service court identity.
+- `DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant` — binds final-order court and service court to the lifecycle court.
+- `dva_s6_5_peace_officer_must_be_identified_by_issuing_court` and `dva_s6_1_1a_4_full_lifecycle_rejects_wrong_issuing_court` — positive and negative theorem evidence.
+- Active core: `act_only_core_s6_5_peace_officer_must_be_identified_by_issuing_court`.
+
+Exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094` ([workflow 53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147)). U-171 closed.

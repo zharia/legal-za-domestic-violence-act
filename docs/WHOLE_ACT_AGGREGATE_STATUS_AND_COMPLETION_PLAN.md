@@ -1057,3 +1057,8 @@ Batch 16 overall remains open for the wider actor, order/court, chronology, alte
 ## A1 technical source-evidence tranche accepted — 1 January 2027
 
 A1's bounded technical source-evidence work is complete: 35 current components/49 version-operation rows, 720/720 B1 source-unit locators, explicit effective-interval dispositions, targeted Gazette page-image coverage and current discrepancy dispositions. No commencement date is inferred where the permitted Acts require an excluded proclamation. U-083/U-096 and independent South African legal review remain separate legal sign-off gates; the technical source tranche is not represented as independent legal approval.
+
+
+## 1 January 2027 — U-171 closed
+
+The s 6(5) peace-officer route now binds the identifying court, final-order court and service lifecycle court through typed identities. A positive route fixture and negative wrong-court regression pass. Exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094` ([workflow 53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147)). U-171 is closed; Batch 16 continues for wider actor/protected-person, order/court/proceeding, chronology, statutory-alternative and semantic-vacuity audits.

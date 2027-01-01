@@ -144,3 +144,10 @@ The final-order service/forwarding/capture lifecycle now requires both `DVASecti
 **U-171 open:** s 6(5) peace-officer identification is represented by a boolean without an identifying-court identity. Resolve whether that identity must be represented and bound to the final-order court. Preserve the question pending source/independent legal review; do not assume the answer.
 
 Remaining Batch 16 work: actor/protected-person continuity; order/court/proceeding identity; incident/document/service/notification chronology; statutory alternatives, conditions, exceptions and discretion; global semantic-vacuity/unused-fact audit; module-to-source and source-to-test final reconciliation. Whole-Act 720-row source mapping is already complete and must not be reopened as a duplicate task.
+
+
+## U-171 acceptance record
+
+The s 6(5) peace-officer route carries a typed identifying-court identity; the route qualification requires it to equal the final-order service court. The full final-order composite also binds the final-order facts to that court. Positive and negative wrong-court regressions pass. Exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094` ([workflow 53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147)). **U-171 closed.**
+
+Batch 16 still requires the wider actor/protected-person, order/court/proceeding, incident/document chronology, statutory alternatives/conditions/exceptions/discretion and semantic-vacuity/unused-fact audits.

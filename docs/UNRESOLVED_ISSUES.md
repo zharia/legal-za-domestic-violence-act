@@ -2819,3 +2819,12 @@ The route-specific final-order prescribed-form link existed separately from the 
 The current s 6(5) service-actor model represents `.peaceOfficerIdentifiedByCourt` and `serviceActorIdentifiedByCourt` as a boolean qualification but does not carry an identifying-court identity to compare with the court associated with the final order. Determine from the enacted wording and the existing source hierarchy whether the identifying court must be the same court that issued the final order. Do not add an equality constraint until that statutory identity is confirmed. Record either a source-backed model correction or an explicit non-identity disposition with independent review.
 
 Batch 16 overall remains open for U-171 and the remaining actor/protected-person, order/court/proceeding, incident/document chronology, statutory alternatives/conditions/exceptions/discretion and global semantic-vacuity audits. A1 effective-interval/source-currency, U-083/U-096, commencement/external-law and independent legal-review gates remain open.
+
+
+## U-171 — s 6(5) peace-officer identifying-court identity — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+**Finding:** The s 6(5) peace-officer route was represented by `serviceActorIdentifiedByCourt` alone. It did not carry the identity of the court that made the identification or compare it with the final-order court.
+
+**Correction:** `DVASection6FinalProtectionOrderFacts`, `DVASection6FinalOrderServiceFacts` and `DVASection6FinalOrderCaptureLifecycleFacts` now carry typed court identities. For the `.peaceOfficerIdentifiedByCourt` route, `DVASection6FinalOrderServiceActorQualifies` requires the identifying-court identity to equal the service/final-order court identity. The full final-order lifecycle additionally binds the prescribed-order facts and service facts to the same court. Added a theorem exposing the equality and a negative wrong-issuing-court regression.
+
+**Verification:** exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094` ([workflow 53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147)), including the full Lean build and executable model inventory. U-171 is closed for implementation and executable verification. This closes the specific s 6(5) court-identity question; Batch 16 remains open for the wider actor/order/chronology/alternatives/vacuity audit.
