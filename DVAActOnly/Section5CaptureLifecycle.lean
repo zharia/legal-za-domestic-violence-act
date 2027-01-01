@@ -554,7 +554,7 @@ theorem dva_s5_4_b_c_lifecycle_rejects_notification_from_different_application
     ¬ DVASection5NoOrderPrescribedReturnLifecycleCompliant
       lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts := by
   intro h
-  rcases h with ⟨_,_,_,_,_,hNotificationFacts,hApplication⟩
+  rcases h with ⟨_,_,_,_,_,hApplication⟩
   exact hWrongApplication hApplication
 
 
