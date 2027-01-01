@@ -1,3 +1,9 @@
+## 1 January 2027 — U-219 s 9(1) standalone seizure-order integrity — CI PENDING
+
+Removed the unused `protectionOrderIdentity` field from `DVASection9WeaponSeizureOrderFacts`. The current s 9(1) source collation treats the weapon-seizure order as a distinct court order triggered by the evidence/weapon/possession/statutory-ground test; it does not make a s 5/s 6 protection order a prerequisite. The separate s 9(4)(a) notification route remains conditional on a final protection order issued under s 6. Added named positive regression `dva_s9_1_standalone_seizure_order_has_no_protection_order_prerequisite`.
+
+Source record: `source/b2-s9-1-standalone-seizure-order-no-protection-order-prerequisite-2027-01-01.md`. Code commits: `3992e1c3669b2987520a0264a7855429ef474fa0`, `90052201b2afb9bbad2f3dce76df6205219124cb`. Exact-head CI [53209085304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209085304) was in progress at checkpoint time. U-219 remains pending until the full executable model inventory passes. No legal-completeness claim is made.
+
 ## Superseding accepted checkpoint — 1 January 2027
 
 **Latest accepted code head:** `4465366b7bf7f4746c6f69daf5cab551b788ff77`; exact-head full CI [53207322066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53207322066) passed all gates, including the executable model inventory. U-213–U-218 are accepted bounded technical closures.
