@@ -345,3 +345,10 @@ The s 8(1) predicate no longer excludes the section 6 use-context. The enacted t
 The s 8 warrant authorisation is now joined to the actual s 6 final-order lifecycle for same order identity, issuing court and section 6 use-context. When handover to a SAPS member occurs, the handover order and respondent must match the s 6 lifecycle and the full s 8 breach-response predicate must hold. Added order/court mismatch rejection and conditional respondent mismatch theorem; exposed through active core.
 
 Source/model record: source/b2-s8-s6-final-order-warrant-join-2027-01-01.md. Exact-head full CI [53196258747](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196258747) passed at d30edd4d1baa33e38a8418d04df74ca559f6a086. **U-193 closed** for this bounded s 6-to-s 8 join.
+
+
+## U-194 — s 5(2) interim-order to s 8 warrant lifecycle identity join — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+The s 8 warrant authorisation is now joined to the actual s 5(2) interim-order issuance/notification/capture lifecycle for same order identity, issuing court and s 5 interim use-context. When handover to a SAPS member occurs, the handover order and respondent must match the s 5 lifecycle and the full s 8 breach-response predicate must hold. Added order/court mismatch rejection and conditional respondent mismatch theorem; exposed through active core.
+
+Source/model record: source/b2-s8-s5-interim-order-warrant-join-2027-01-01.md. Exact-head full CI [53196441514](https://github.com/zharia/legal-za-domestic-violence-act) passed at 8d8b43cc0e1246f89c020232815f1b99cf5f445f. **U-194 closed** for this bounded s 5(2)-to-s 8 join.
