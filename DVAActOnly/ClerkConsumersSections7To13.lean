@@ -132,7 +132,8 @@ def DVASection9ClerkFinalOrderNotificationSatisfied
     (f.stationCommanderNotified ∧
       f.nationalCommissionerNotified ∧
       f.notificationAsSoonAsReasonablyPossible ∧
-      f.notificationInPrescribedManner))
+      f.notificationInPrescribedManner ∧
+      0 < f.notificationEventIdentity))
 
 structure DVASection10ClerkNoticeForwardingFacts where
   clerkIdentity : Nat
@@ -153,7 +154,45 @@ def DVASection10ClerkNoticeForwardingSatisfied
   (f.protectionOrderVariedOrSetAside →
     (f.noticeForwardedToComplainant ∧
       f.noticeForwardedToRespondent ∧
-      f.forwardingInPrescribedManner))
+      f.forwardingInPrescribedManner ∧
+      0 < f.noticeIdentity))
+
+
+theorem dva_s9_4_a_triggered_notification_requires_positive_event_identity
+    (f : DVASection9ClerkFinalOrderNotificationFacts)
+    (h : DVASection9ClerkFinalOrderNotificationSatisfied f)
+    (hIssued : f.finalProtectionOrderIssuedAgainstRespondent) :
+    0 < f.notificationEventIdentity :=
+  (h.2.2 hIssued).2.2.2.2
+
+theorem dva_s9_4_a_rejects_zero_notification_event_identity
+    (f : DVASection9ClerkFinalOrderNotificationFacts)
+    (hIssued : f.finalProtectionOrderIssuedAgainstRespondent)
+    (hZero : f.notificationEventIdentity = 0) :
+    ¬ DVASection9ClerkFinalOrderNotificationSatisfied f := by
+  intro h
+  have hPositive :=
+    dva_s9_4_a_triggered_notification_requires_positive_event_identity f h hIssued
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s10_3_triggered_notice_requires_positive_identity
+    (f : DVASection10ClerkNoticeForwardingFacts)
+    (h : DVASection10ClerkNoticeForwardingSatisfied f)
+    (hVariedOrSetAside : f.protectionOrderVariedOrSetAside) :
+    0 < f.noticeIdentity :=
+  (h.2.2 hVariedOrSetAside).2.2.2
+
+theorem dva_s10_3_rejects_zero_notice_identity
+    (f : DVASection10ClerkNoticeForwardingFacts)
+    (hVariedOrSetAside : f.protectionOrderVariedOrSetAside)
+    (hZero : f.noticeIdentity = 0) :
+    ¬ DVASection10ClerkNoticeForwardingSatisfied f := by
+  intro h
+  have hPositive :=
+    dva_s10_3_triggered_notice_requires_positive_identity f h hVariedOrSetAside
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
 
 inductive DVASection13ServiceActorRoute
   | clerk
