@@ -1222,3 +1222,6 @@ This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 
 
 
 - U-196 (Batch 16B): joined the s 10 variation application to the s 6 final-order identity, court, complainant and respondent; exact-head full CI [53197085103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53197085103) passed at 9f4c82c54b2e25da781438c3daf1193bdd24130a. Source: source/b2-s10-s6-variation-join-2027-01-01.md.
+
+
+- U-197 (Batch 16B): joined the s 10 court decision and resulting court-order identity to the same s 6 final-order lifecycle, including court/complainant/respondent continuity; exact-head full CI [53197364444](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53197364444) passed at d925f5b30aba41ef132deca70eea167bd4c2c6ba. Source: source/b2-s10-s6-court-decision-join-2027-01-01.md.
