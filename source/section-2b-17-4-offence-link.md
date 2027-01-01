@@ -43,3 +43,8 @@ The new `Section17VersionedAdultReportingOffenceIdentityFacts` joins the section
 ## Section 17(4) adult-reporter identity route — accepted
 
 Exact-head full CI [51761330427](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51761330427) passed for code head `7d89cb1a07a09a66721bf9ee3197328ee0c40d85`, including the full Lean build and executable model inventory. The s 17(4) identity-complete route therefore has accepted positive same-identity, identity-mismatch and under-18 reporter regressions.
+
+
+## U-163 — current s 17(4) penalty correction and s 2B(4) offence projection
+
+The current Act text at s 17(4) states that a person convicted of the s 2B(4) offence is liable to a fine, imprisonment not exceeding **three months**, or both. The active DVA-only model had erroneously represented 36 months. The penalty profile now uses 3 months, with an exact-value theorem and a negative proof rejecting 36 months. The active core exposes the exact offence identity between s 2B(4) and s 17(4), and the constituent failure-offence conditions. Full exact-head CI passed at `cec9c29f467747ef32c53db4e1a1afa2a4c3338c` ([workflow 53119026526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53119026526)); the executable inventory prints 3 months. This correction concerns current DVA text only; no external law is imported.

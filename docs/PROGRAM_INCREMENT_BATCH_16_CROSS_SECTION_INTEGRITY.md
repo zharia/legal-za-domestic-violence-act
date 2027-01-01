@@ -103,3 +103,13 @@ Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workfl
 - [x] Remove the duplicate direct `DVAActOnly.Schedule` import.
 - [x] Exact-head full CI passed at `242bb06b3ff6d6fac186bf7916a258b0fbdbeea9` ([workflow 53118562160](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118562160)).
 - [ ] Complete remaining Batch 16A–16F actor, order, chronology, conditionality and semantic-vacuity reviews.
+
+
+## U-163 verified — s 17(4) three-month penalty and s 2B(4) offence composition
+
+- [x] Reconcile active penalty value against current DVA s 17(4): three months, not 36.
+- [x] Set `DVASection17Subsection4Penalty.maximumImprisonmentMonths = 3`.
+- [x] Add exact three-month theorem and negative `≠ 36` regression.
+- [x] Expose the exact s 2B(4)/s 17(4) offence identity and required elements through the active core.
+- [x] Exact-head full CI passed at `cec9c29f467747ef32c53db4e1a1afa2a4c3338c` ([workflow 53119026526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53119026526)); executable output confirms three months.
+- [ ] Remaining Batch 16A–16F cross-section audits.

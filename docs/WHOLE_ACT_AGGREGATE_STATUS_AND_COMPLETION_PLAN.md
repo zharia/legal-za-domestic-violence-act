@@ -1006,3 +1006,10 @@ This closes one Batch 16E vacuity/proof-quality defect only. The global semantic
 ## U-162 — active-core module reachability
 
 The 154-file `DVAActOnly` module inventory was compared with the active core's recursive imports. All 154 modules are reachable: 152 unique direct imports plus the transitive `Reporting` import via `Offences` and `Section5BDirectedParticulars` via the s 5B provider/particulars modules. A duplicate direct `Schedule` import was removed. Exact-head full CI passed at `242bb06b3ff6d6fac186bf7916a258b0fbdbeea9` ([workflow 53118562160](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118562160)). This closes the import-reachability hygiene sub-gate only; global Batch 16 semantic acceptance remains open.
+
+
+## U-163 — s 17(4) penalty/source correction
+
+The active model's former 36-month imprisonment ceiling contradicted the current enacted DVA s 17(4), which provides a maximum of three months for the s 2B(4) failure-to-report offence. Corrected the active penalty value to 3 months; added a positive exact-value theorem and a negative `≠ 36` regression; exposed both through the active core. The s 2B(4) offence identity and required adult/protected-person/trigger/noncompliance conditions are now also projected from s 17(4) through the active core.
+
+Exact-head full CI passed at `cec9c29f467747ef32c53db4e1a1afa2a4c3338c` ([workflow 53119026526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53119026526)); the executable model inventory printed the three-month ceiling. **AR-007 source/model correction: CLOSED.**

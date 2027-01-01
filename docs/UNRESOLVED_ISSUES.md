@@ -2758,3 +2758,14 @@ Resolved the four compiler-reported unused-variable warnings without suppressing
 The active core imported `DVAActOnly.Schedule` twice. Removed the redundant second import. A reachability audit counted 154 DVA-only Lean modules: 152 unique direct imports and two transitive dependencies (`Reporting` through `Offences`; `Section5BDirectedParticulars` through the s 5B provider/particulars compositions). All 154 modules are reachable; no DVA-only module is orphaned from the active core.
 
 Exact-head full CI passed at `242bb06b3ff6d6fac186bf7916a258b0fbdbeea9` ([workflow 53118562160](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118562160)), including the full Lean build and executable model inventory. **Disposition: CLOSED** for active-core import reachability. This does not close the separate semantic-vacuity or cross-section identity audit.
+
+
+## U-163 — s 17(4) penalty overstated by active model — CLOSED (1 January 2027)
+
+**Finding:** The active DVA-only model set `DVASection17Subsection4Penalty.maximumImprisonmentMonths` to 36. The permitted current Act text, s 17(4), states “a period not exceeding three months”. This overstated the statutory maximum by a factor of twelve.
+
+**Correction:** Changed the active penalty profile from 36 to 3 months. Replaced `dva_s17_4_penalty_thirty_six_months` with `dva_s17_4_penalty_three_months`; added `dva_s17_4_penalty_is_not_thirty_six_months`. The active core now proves the exact three-month ceiling and rejects 36 months. Fine, imprisonment and both remain permitted, as the enacted “fine or imprisonment ... or both” wording requires.
+
+**Cross-section exposure:** Added active-core theorems for the exact identity of the s 2B(4) failure offence and s 17(4) offence, and for the adult reporter/s 2A exclusion, protected-person class, knowledge/belief/reasonable-suspicion trigger and failure to meet the report duty.
+
+**Verification:** exact-head full CI passed at `cec9c29f467747ef32c53db4e1a1afa2a4c3338c` ([workflow 53119026526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53119026526)); full Lean build and executable model inventory succeeded. Executable output: `Section 17(4) imprisonment ceiling (months): 3`. **Disposition: CLOSED.**

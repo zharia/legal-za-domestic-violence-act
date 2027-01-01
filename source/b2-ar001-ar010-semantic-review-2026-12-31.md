@@ -116,3 +116,8 @@ The active `DVASection3AssistanceCompliant` predicate binds the prescribed list 
 ### Acceptance
 
 **40/40 unique source units** are mapped to active DVA-only modules, predicate/test evidence and reverse module-to-source groups. All listed modules are imported by the active core. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53110222352)). Batch 1 AR-001–AR-010 is accepted for nested-unit source/model/test mapping and reverse traceability. Act 14/2021 s 28(1) commencement and delegated prescribed-content boundaries remain.
+
+
+## U-163 — s 17(4) current-text penalty and core exposure
+
+The active s 17(4) penalty was corrected from 36 months to **three months**, matching the enacted current Act text. The active-core source-to-model mapping now includes the exact s 2B(4)/s 17(4) offence equality, adult residual-route exclusion from s 2A, protected-person class, epistemic trigger, failure-to-report condition and three-month penalty ceiling. Exact-head full CI passed at `cec9c29f467747ef32c53db4e1a1afa2a4c3338c` ([workflow 53119026526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53119026526)); executable output confirms 3 months.

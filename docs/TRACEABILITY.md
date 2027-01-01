@@ -498,3 +498,11 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 ## U-162 — active-core import reachability and source-to-core boundary
 
 The active `DomesticViolenceActCore.lean` import graph reaches all 154 `DVAActOnly` Lean modules: 152 direct unique imports and two transitive modules (`Reporting` through `Offences`; `Section5BDirectedParticulars` through the s 5B provider/particulars composition). Removed a redundant duplicate `Schedule` import. Exact-head full CI passed at `242bb06b3ff6d6fac186bf7916a258b0fbdbeea9` ([workflow 53118562160](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118562160)). This verifies module reachability, not semantic completeness of every declaration.
+
+
+## U-163 — s 2B(4)/s 17(4) offence and penalty traceability
+
+- `DVAActOnly.Reporting.DVASection2BFailureOffence` models the adult residual route, protected-person class, knowledge/belief/reasonable-suspicion trigger and unmet reporting duty.
+- `DVAActOnly.Offences.DVASection17Subsection4OffenceCommitted` is definitionally the same s 2B(4) failure offence; the active core now exposes that equality and projects each required offence element.
+- `DVASection17Subsection4Penalty.maximumImprisonmentMonths` is **3**, as required by current DVA s 17(4), not 36. The active core exposes the exact ceiling and a negative 36-month boundary.
+- Exact-head full CI passed at `cec9c29f467747ef32c53db4e1a1afa2a4c3338c` ([workflow 53119026526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53119026526)); executable inventory printed the three-month maximum.

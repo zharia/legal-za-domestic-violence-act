@@ -765,3 +765,12 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Removed duplicate direct `DVAActOnly.Schedule` import.
 - [x] Exact-head full CI passed at `242bb06b3ff6d6fac186bf7916a258b0fbdbeea9` ([workflow 53118562160](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118562160)).
 - [ ] Remaining Batch 16A–16F semantic identity, chronology, alternatives and vacuity audits.
+
+
+## Batch 16 focused sub-gate — U-163 accepted
+
+- [x] U-163: corrected active s 17(4) imprisonment maximum from 36 months to the enacted three months.
+- [x] Added exact-value and 36-month-rejection proofs.
+- [x] Exposed s 2B(4)/s 17(4) offence identity and required offence elements in the active core.
+- [x] Exact-head full CI passed at `cec9c29f467747ef32c53db4e1a1afa2a4c3338c` ([workflow 53119026526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53119026526)); executable inventory output confirms `3` months.
+- [ ] Remaining Batch 16A–16F actor, order, chronology, alternative and semantic-vacuity audits.
