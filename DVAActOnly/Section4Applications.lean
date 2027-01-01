@@ -1319,7 +1319,8 @@ private def section4ClerkInformationFixture
     respondentCommittedCriminalOffence := True
     informedOfReliefAvailableUnderThisAct := True
     informedOfRightToLayCriminalComplaint := True
-    informationProvidedInPrescribedManner := True }
+    informationProvidedInPrescribedManner := True
+    informationEventIdentity := 101 }
 
 example : DVASection4ClerkInformationComplainantLinked
     { informationFacts := section4ClerkInformationFixture 90 90 10 20
