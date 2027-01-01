@@ -1,3 +1,15 @@
+## Superseding continuation — 2 January 2027: U-231 accepted; s 13 prescribed/shared-residence service continuity
+
+**Latest accepted code head:** `dc9ddea6728588f984a21ce120071e47fdc4ff33`; exact-head full CI [53218995490](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218995490) passed all gates, including the executable model inventory. The supporting U-231 implementation at `e9955630e17290e1f2ff2b286e189c2bea778e78` also passed full CI [53218378387](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218378387). Source record: `source/b2-s13-shared-residence-prescribed-service-end-to-end-2027-01-02.md` (commit `1e498caf4e5a178db7cbe4f66aa605bc9f972dbc`).
+
+**U-231 — s 13(1)(a)–(b) shared-residence prescribed service:** added `DVASection13SharedResidencePrescribedEndToEndFacts` and its compliance predicate. The typed prescribed-manner evidence must now refer to the exact affected-recipient facts consumed by the complete shared-residence service route. Extraction binds prescribed use-site, service event and document identity; a detached-recipient regression rejects a second service record. Added active-core projection `act_only_core_s13_shared_residence_prescribed_service_uses_same_event_and_document`. Statutory triggers and the distinction between ordinary service and shared-residence hand service are preserved.
+
+**Accepted bounded work:** U-219–U-231. This is not whole-Act completion.
+
+**Remaining project gates:** global Batch 16A–16F assurance; U-157 substantive reverse traceability; statutory interpretation/commencement holds U-056/U-076/U-078/U-083/U-096/U-177 and s 6A; independent qualified South African legal review; and exact-head CI after this documentation synchronization. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+---
+
 ## Superseding continuation — 2 January 2027: U-225–U-230 cross-section lifecycle compositions accepted
 
 **Latest accepted code head:** `1230ea51de431a3ddfaefebd7f5971d0a7d2cd45`; exact-head full CI [53217904181](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53217904181) passed every gate, including executable model inventory. U-219–U-230 are accepted bounded technical corrections.
