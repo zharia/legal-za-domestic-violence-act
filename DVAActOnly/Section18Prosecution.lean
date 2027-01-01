@@ -559,6 +559,24 @@ private def s18DppAuthorisationIdentityMismatchFixture :
     DVASection18AuthorisationIdentityLink :=
   { s18DppAuthorisationIdentityFixture with dppIdentity := 4 }
 
+private def s18SeniorMemberAuthorisationFixture : DVASection18AuthorisationFacts :=
+  { office := .seniorMemberDesignatedInWritingByDPP
+    generalOrSpecificCaseAuthority := True
+    writtenDesignationByDPP := True }
+
+private def s18SeniorMemberAuthorisationIdentityFixture :
+    DVASection18AuthorisationIdentityLink :=
+  { authorisation := s18SeniorMemberAuthorisationFixture
+    authorisingPersonIdentity := 5
+    dppIdentity := 3
+    designatedSeniorIdentity := 5
+    designationDPPIdentity := 3
+    designationSeniorIdentity := 5 }
+
+private def s18SeniorMemberAuthorisationIdentityMismatchFixture :
+    DVASection18AuthorisationIdentityLink :=
+  { s18SeniorMemberAuthorisationIdentityFixture with designationSeniorIdentity := 6 }
+
 example : DVASection18DecisionPermittedWeaponThreatOnly
     s18WeaponThreatProtectedFixture .refuseToInstituteProsecution
     (some s18DppAuthorisationIdentityFixture) := by
@@ -581,6 +599,53 @@ example : DVASection18DecisionPermittedWeaponThreatOnly
     DVASection18AuthorisationIdentityLinkedValid,
     DVASection18AuthorisationValid,
     s18DppAuthorisationFixture,s18DppAuthorisationIdentityFixture]
+
+example : DVASection18DecisionPermittedWeaponThreatOnly
+    s18WeaponThreatProtectedFixture .refuseToInstituteProsecution
+    (some s18SeniorMemberAuthorisationIdentityFixture) := by
+  simp [DVASection18DecisionPermittedWeaponThreatOnly,
+    DVASection18WeaponThreatBranchQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence,
+    s18WeaponThreatProtectedFixture,s18NoAggravators,
+    DVASection18RelatedPersonTargetsQualified,
+    DVASection18WeaponThreatDefinitionLinked,
+    DVASection18WeaponThreatEvidenceQualified,
+    DVASection1WeaponQualifies,
+    DVASection18AuthorisationIdentityLinkedValid,
+    DVASection18AuthorisationValid,
+    s18SeniorMemberAuthorisationFixture,s18SeniorMemberAuthorisationIdentityFixture]
+
+example : ¬ DVASection18DecisionPermittedWeaponThreatOnly
+    s18WeaponThreatProtectedFixture .refuseToInstituteProsecution
+    (some s18SeniorMemberAuthorisationIdentityMismatchFixture) := by
+  simp [DVASection18DecisionPermittedWeaponThreatOnly,
+    DVASection18WeaponThreatBranchQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence,
+    s18WeaponThreatProtectedFixture,s18NoAggravators,
+    DVASection18RelatedPersonTargetsQualified,
+    DVASection18WeaponThreatDefinitionLinked,
+    DVASection18WeaponThreatEvidenceQualified,
+    DVASection1WeaponQualifies,
+    DVASection18AuthorisationIdentityLinkedValid,
+    DVASection18AuthorisationValid,
+    s18SeniorMemberAuthorisationFixture,s18SeniorMemberAuthorisationIdentityFixture,
+    s18SeniorMemberAuthorisationIdentityMismatchFixture]
 
 example : ¬ DVASection18DecisionPermittedWeaponThreatOnly
     s18WeaponThreatProtectedFixture .refuseToInstituteProsecution
