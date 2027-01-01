@@ -78,6 +78,6 @@ The remaining A5 issue is whether the incident/report triggers in ss 2, 2A, 2B, 
 
 ## U-155/U-156 follow-through
 
-U-155 adds the missing same-incident identity between s 3A's typed DVA domestic-violence evidence and the reported incident. The new predicate, core projection and mismatch regression are in `DVAActOnly.Section3APrivateResidenceEntry` and `DomesticViolenceActCore.lean`; exact-head full CI pending.
+U-155 adds the missing same-incident identity between s 3A's typed DVA domestic-violence evidence and the reported incident. The new predicate, core projection and mismatch regression are in `DVAActOnly.Section3APrivateResidenceEntry` and `DomesticViolenceActCore.lean`. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53110222352)); U-155 is closed.
 
 U-156 preserves an open semantic question for ss 2, 2A, 2B and 3: whether their incident/report/suspicion thresholds require a typed s 1 act record or are properly represented by the enacted incident, protected-person, reasonable-grounds and suspicion propositions. The answer must not convert an early reporting/arrest threshold into a final-order or criminal-conviction standard.
