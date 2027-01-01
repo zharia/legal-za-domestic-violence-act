@@ -230,7 +230,7 @@ theorem dva_s18_5_c_requires_counts_particulars_and_recommendations
     f.numberOfReportedMattersIncluded ∧
       f.particularsOfReportedMattersIncluded ∧
       f.recommendationsIncluded :=
-  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
+  ⟨h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2⟩
 
 /-!
 ## Section 18(5)(d): National Commissioner six-monthly report
