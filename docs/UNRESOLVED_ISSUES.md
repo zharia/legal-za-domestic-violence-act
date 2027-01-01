@@ -2903,16 +2903,21 @@ The shared directed-service model already enforced typed sheriff and peace-offic
 
 Count-only structural checks did not prove the identity/order/content of all stored rows. Exact ordered projections now validate all 34 Arrangement number/heading pairs, all 35 Act-component/subsection-label entries, all four Schedule Act/year/title/provision records and all five Schedule provision-level targets. Exact-head full CI passed at `0da6004653f228ac86aeaac6b679613b67c6095e` ([53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340)), including executable model inventory. This closes the three identified metadata-inventory gaps only; the global Batch 16E semantic-vacuity audit remains open. Source note: `source/dva-structural-inventory-exactness-batch16e-2027-01-01.md`.
 
-## U-185 — s 5–6 triggered event-correlation identities — IMPLEMENTED; EXACT-HEAD ACCEPTANCE PENDING (1 January 2027)
+## U-185 — s 5–6 triggered event-correlation and application continuity — CLOSED; EXACT-HEAD FULL CI VERIFIED (1 January 2027)
 
-**Scope:** s 5(7)(b)–(c), s 5(8)(b), s 6(2A), s 6(2B) and s 6(6)(a).
+**Scope:** s 5(7)(b)–(c), s 5(8)(b), s 6(2A), s 6(2B), s 6(6)(a), and the s 5(4)(a)–(c) no-interim-order application/service/notification lifecycle.
 
-**Finding:** Triggered service, notification, return-date and forwarding obligations need to be correlated to the event/document being acted upon. The model's zero sentinel must not satisfy a triggered event link. The requirement is conditional: untriggered branches do not acquire an artificial event obligation.
+**Implementation:** Triggered s 5(7)(b)–(c) notification/service, s 5(8)(b) forwarding, s 6(2A) extended return-date notification, s 6(2B) new return-date notification and s 6(6)(a) final-order forwarding now require positive internal event/date/order correlation identities. The s 6(2A) alternatives remain distinct; no event-distinctness or statutory numeric-ID requirement is introduced.
 
-**Implementation:** Added positive event/date/order identity requirements for the listed triggered branches, positive extraction theorems, zero-sentinel rejection regressions and active-core projections. The s 6(2A) two trigger alternatives are preserved. The model does not require separate statutory duties to have different event tokens.
+The s 5(4)(a)–(c) lifecycle now binds:
+- the lifecycle application identity to the underlying s 4 direct-application record;
+- the prescribed service link to that same lifecycle application;
+- the s 5(4)(b) notification record and its application identity to that same lifecycle application.
 
-**Correction trail:** Intermediate CI runs exposed (i) a section 2A fixture proof mismatch and (ii) s 5 lifecycle fixture/projection failures. The proof and lifecycle source were corrected. A proposed extra s 5(4)(b) application-identity field was removed as an unsupported additional constraint; the model retains the s 5(4)(b) notification-event token and the separately justified s 5(4)(a) application-level service join. The implementation build head was `7ebfec692c2d10a1013ee4d0fe483304d3010361`; the stale negative-fixture field was removed in `8c67f99b26338e02582320e4c4dae2908d7660d7` and verified absent from the current file.
+Positive extraction, zero-sentinel rejection and wrong-application regressions are included. The application identity field is retained as correlation metadata for the prescribed-use join; no unsupported standalone statutory numeric-identity requirement is imposed.
 
-**Verification state:** DVA-only boundary, whitespace, proof-hole scan, Lake resolution and full Lean build passed on that exact code head. Executable model inventory was still running when this entry was written. U-185 remains open until full workflow success and exact-head verification of the documentation update. No legal conclusion is inferred from compilation or CI.
+**Source/model record:** `source/b2-s5-s6-event-correlation-integrity-2027-01-01.md`.
 
-**Residual work:** Batch 16A–16F remains globally active. U-083, U-096, U-157, commencement/source holds and independent South African legal review remain separate open gates.
+**Verification:** exact-head full CI passed at `c9c49fc2addb0fc56962bd53fa5253492b771340`, workflow [53188536560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53188536560). DVA-only import boundary, whitespace validation, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory all passed; no Lean warnings were reported.
+
+**Disposition:** U-185 is closed for this bounded technical integrity increment. Batch 16A–16F global acceptance, U-157 substantive assurance, U-083/U-096/U-177 legal interpretation, commencement/source holds and independent South African legal review remain separate open gates.
