@@ -1196,3 +1196,6 @@ The current technical checkpoint is `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5`. 
 
 
 - U-191 (Batch 16D): corrected the s 8(1) overconstraint so both s 5(2) interim and s 6 final protection-order routes are accepted in their proper use-context; added positive coverage for both and a negative misclassification regression. Exact-head full CI [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093) passed at 341666ad568b3103953b86c10ae26501db194156. Source: source/b2-s8-1-final-order-coverage-2027-01-01.md.
+
+
+- U-193 (Batch 16B): joined the s 8 warrant lifecycle to the s 6 final-order identity, issuing court and section 6 use-context; conditional handover also binds respondent and requires full s 8 breach-response compliance. Exact-head full CI [53196258747](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196258747) passed at d30edd4d1baa33e38a8418d04df74ca559f6a086. Source: source/b2-s8-s6-final-order-warrant-join-2027-01-01.md.
