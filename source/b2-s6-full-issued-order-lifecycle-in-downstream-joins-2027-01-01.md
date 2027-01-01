@@ -16,4 +16,4 @@ Each downstream cross-section join now carries the s 6 service-prescribed, forwa
 
 ## Verification
 
-Implementation commit: `e863ddf27ead92ff3f901d4916e4dba0f1c2f48d`. Exact-head full CI is pending. Acceptance requires the DVA-only import boundary, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory.
+Implementation commit: `e863ddf27ead92ff3f901d4916e4dba0f1c2f48d`. Exact-head full CI passed at `e863ddf27ead92ff3f901d4916e4dba0f1c2f48d`, [workflow 53199425691](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53199425691), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory. **U-203 is closed** for this bounded downstream lifecycle-strengthening gap.
