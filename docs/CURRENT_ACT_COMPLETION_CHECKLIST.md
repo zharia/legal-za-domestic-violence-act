@@ -1104,3 +1104,13 @@ These are internal correlation-integrity constraints. They must not be described
 - [x] Reject a section 5 interim order incorrectly marked as section 6 use-context.
 - [x] Update the active-core projection, s 8 breach-response fixture, source disposition, crosswalk and DEC-044.
 - [x] Exact-head full CI passed at 341666ad568b3103953b86c10ae26501db194156 ([workflow 53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093)).
+
+
+### U-193 — s 6 final-order to s 8 warrant/handover identity join — CLOSED
+
+- [x] Join s 8 warrant authorisation order identity to the s 6 final-order identity.
+- [x] Join issuing-court identity and require the s 6 final-order source/use-context.
+- [x] When handover occurs, bind handover order and respondent to the s 6 lifecycle and require full s 8 breach-response compliance.
+- [x] Add order/court mismatch rejection and conditional respondent mismatch regression.
+- [x] Expose the composition through the active core.
+- [x] Exact-head full CI passed at d30edd4d1baa33e38a8418d04df74ca559f6a086 ([workflow 53196258747](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196258747)).
