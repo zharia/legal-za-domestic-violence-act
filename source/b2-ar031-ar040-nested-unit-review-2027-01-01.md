@@ -139,3 +139,12 @@ This is not whole-Act completion. The remaining programme gates are:
 - Continue the 93-rule review through AR-093 in ten-rule batches.
 - Complete whole-Act semantic/reverse-traceability acceptance for all 720 source rows and the remaining nested units; the 720/720 path mapping is not proof that all 720 units are semantically complete.
 - Complete the 52-term section 1 definition-consumer audit, semantic-vacuity/cross-section integrity checks, commencement/interpretation holds and independent South African legal review.
+
+
+## Additional structural source-unit node
+
+| Canonical source-unit ID | Statutory unit | Active DVA-only module | Disposition |
+|---|---|---|---|
+| `DVA:component:s-5c` | s 5C component heading | `DVAActOnly.Section5CExistingAndReciprocalOrders` | Structural parent for s 5C(1)–(3); no independent operative rule. |
+
+Batch 4 source-unit count is therefore 70/70 when the s 5C component heading is included; the 69 operative/nested units previously mapped remain unchanged.
