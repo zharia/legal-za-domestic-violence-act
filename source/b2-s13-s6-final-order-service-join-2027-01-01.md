@@ -1,0 +1,24 @@
+# Batch 16B — section 13 shared-residence service joined to the section 6 final-order documents
+
+**Date:** 1 January 2027  
+**Provisions:** DVA ss 6(5)(a)–(b), 13(1)(a)–(b)  
+**Module:** `DVAActOnly/Section13Section6LifecycleJoin.lean`; active projection in `DomesticViolenceActCore.lean`.
+
+## Finding
+
+U-186 bound ordinary s 13 service and shared-residence personal hand service to the same document, actor and service event. The s 6 final-order lifecycle separately identified the order and warrant documents served on the respondent and complainant. The s 13 end-to-end model did not explicitly bind its document identity to the corresponding s 6(5)(a) or s 6(5)(b) document record.
+
+## Correction
+
+Added `DVASection13Section6FinalOrderServiceLifecycleFacts` and its compliance predicate. It requires a compliant s 6 final-order lifecycle and compliant s 13 ordinary/shared-residence end-to-end service. The document-group branch then binds:
+
+- s 6(5)(a) respondent-side service to the s 6 respondent-service order identity and respondent; or
+- s 6(5)(b) complainant-side service to either the s 6 complainant-service order identity or warrant identity, and to the complainant.
+
+The existing s 13 end-to-end predicate continues to bind ordinary/shared service to the same document and event, actor and affected recipient. Added branch-specific extraction and a negative mismatch theorem for the respondent-side order document. The active core exposes the group-sensitive join.
+
+The composition does not force the respondent-side document group onto complainant-side service or vice versa, and it does not introduce a new service actor or event duty.
+
+## Verification
+
+Code commits: `23f3650e40ff62294e0ec5aed5deb150bdf82961` (s 13-to-s 6 join module) and `02d2c73a137897c2b6b94114c3d4a2c5e85dd321` (active-core projection). Exact-head full CI is pending; do not close U-199 until the DVA-only boundary, proof-hole scan, pinned toolchain, full Lean build and executable model inventory pass.
