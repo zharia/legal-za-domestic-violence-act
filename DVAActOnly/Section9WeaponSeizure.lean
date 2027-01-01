@@ -710,6 +710,34 @@ example : DVASection9WeaponSeizureOrderCompliant
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
+/-- The standalone s 9(1) seizure-order route is compliant without
+a protection-order reference: the enacted subsection does not make an
+existing s 5/s 6 protection order a prerequisite. -/
+theorem dva_s9_1_standalone_seizure_order_has_no_protection_order_prerequisite :
+    DVASection9WeaponSeizureOrderCompliant
+      { s9SeizureOrder with
+        groundFacts := .notInBestInterests
+          { respondentIdentity := 3
+            subjectFacts :=
+              { respondentIdentity := 3
+                complainantIdentity := 2
+                subjectIdentity := 2
+                kind := .personInDomesticRelationship
+                relatedPersonEvidence := none }
+            possessionNotInBestInterestsOfSubject := True
+            ground := .inclinationToViolence
+            groundIsAttributableToRespondent := True } } := by
+  simp [DVASection9WeaponSeizureOrderCompliant,
+    DVASection9WeaponSeizureOrderRequired,
+    DVASection1CourtQualifies,
+    DVASection1WeaponQualifies,
+    DVASection9WeaponSeizureGroundQualifies,
+    DVASection9ThreatTargetQualifies,
+    DVASection9BestInterestsSubjectQualifies,
+    DVASection1RelatedPersonEstablished,
+    s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+
 example : DVASection9WeaponSeizureOrderCompliant
     { s9SeizureOrder with
       groundFacts := .notInBestInterests
