@@ -285,7 +285,8 @@ theorem dva_s4a_9_a_rejects_zero_outcome_notification_event_identity
   intro h
   have hPositive :=
     dva_s4a_9_a_outcome_notification_event_has_positive_identity f h hOutcome
-  exact Nat.lt_irrefl 0 (by simpa [hZero] using hPositive)
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
 
 theorem dva_s4a_9_a_rejects_zero_service_notification_event_identity
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
@@ -295,7 +296,8 @@ theorem dva_s4a_9_a_rejects_zero_service_notification_event_identity
   intro h
   have hPositive :=
     dva_s4a_9_a_service_notification_event_has_positive_identity f h hService
-  exact Nat.lt_irrefl 0 (by simpa [hZero] using hPositive)
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
 
 theorem dva_s4a_9_a_rejects_zero_copy_forward_event_identity
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
@@ -305,7 +307,8 @@ theorem dva_s4a_9_a_rejects_zero_copy_forward_event_identity
   intro h
   have hPositive :=
     dva_s4a_9_a_copy_forward_event_has_positive_identity f h hNotice
-  exact Nat.lt_irrefl 0 (by simpa [hZero] using hPositive)
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
 
 theorem dva_s4a_9_a_outcome_notification_requires_prescribed_form_and_manner
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
