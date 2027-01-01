@@ -574,7 +574,14 @@ theorem dva_s6_5_sheriff_route_requires_same_DVA_defined_sheriff
       f.serviceActorSheriffFacts = some sheriffFacts ∧
         sheriffFacts.personIdentity = f.serviceActorIdentity ∧
         DVASection1SheriffQualifies sheriffFacts := by
-  simpa [DVASection6FinalOrderServiceActorQualifies,hRoute] using h
+  have h' :
+      f.serviceActorClerkFacts = none ∧
+        (∃ sheriffFacts,
+          f.serviceActorSheriffFacts = some sheriffFacts ∧
+          sheriffFacts.personIdentity = f.serviceActorIdentity ∧
+          DVASection1SheriffQualifies sheriffFacts) := by
+    simpa [DVASection6FinalOrderServiceActorQualifies,hRoute] using h
+  exact h'.2
 
 theorem dva_s6_5_peace_officer_route_requires_same_DVA_defined_peace_officer
     (f : DVASection6FinalOrderServiceFacts)
@@ -585,7 +592,16 @@ theorem dva_s6_5_peace_officer_route_requires_same_DVA_defined_peace_officer
         f.serviceActorPeaceOfficerFacts = some peaceOfficerFacts ∧
         peaceOfficerFacts.personIdentity = f.serviceActorIdentity ∧
         DVASection1PeaceOfficerQualifies peaceOfficerFacts := by
-  simpa [DVASection6FinalOrderServiceActorQualifies,hRoute] using h
+  have h' :
+      f.serviceActorClerkFacts = none ∧
+        f.serviceActorIdentifiedByCourt ∧
+        f.serviceActorIdentifyingCourtIdentity = f.courtIdentity ∧
+        (∃ peaceOfficerFacts,
+          f.serviceActorPeaceOfficerFacts = some peaceOfficerFacts ∧
+          peaceOfficerFacts.personIdentity = f.serviceActorIdentity ∧
+          DVASection1PeaceOfficerQualifies peaceOfficerFacts) := by
+    simpa [DVASection6FinalOrderServiceActorQualifies,hRoute] using h
+  exact ⟨h'.2.2.1,h'.2.2.2⟩
 
 theorem dva_s6_5_rejects_sheriff_identity_mismatch
     (f : DVASection6FinalOrderServiceFacts)
@@ -2297,6 +2313,10 @@ example : DVASection6FinalOrderServiceDutySatisfied
       serviceActor := .peaceOfficerIdentifiedByCourt
       serviceActorIdentity := 50
       serviceActorClerkFacts := none
+      serviceActorSheriffFacts := none
+      serviceActorPeaceOfficerFacts := some {
+        personIdentity := 50
+        qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
       serviceActorIdentifiedByCourt := True
       respondentIdentity := 10
       complainantIdentity := 20
@@ -2327,6 +2347,8 @@ example : ¬ DVASection6FinalOrderServiceDutySatisfied
         personIdentity := 10
         role := .clerk
         appointedUnderReferencedMagistratesCourtsActSection13 := True }
+      serviceActorSheriffFacts := none
+      serviceActorPeaceOfficerFacts := none
       serviceActorIdentifiedByCourt := False
       respondentIdentity := 10
       complainantIdentity := 20
@@ -2379,6 +2401,11 @@ example : DVASection6FinalOrderServiceActorQualifies
       serviceActor := .sheriff
       serviceActorIdentity := 40
       serviceActorClerkFacts := none
+      serviceActorSheriffFacts := some {
+        personIdentity := 40
+        appointedUnderSheriffsActSection2 := True
+        actingSheriffAppointedUnderSection5 := False }
+      serviceActorPeaceOfficerFacts := none
       serviceActorIdentifiedByCourt := False
       respondentIdentity := 20
       complainantIdentity := 30
@@ -2402,6 +2429,8 @@ example : ¬ DVASection6FinalOrderServiceActorQualifies
       serviceActor := .clerkOfCourt
       serviceActorIdentity := 10
       serviceActorClerkFacts := none
+      serviceActorSheriffFacts := none
+      serviceActorPeaceOfficerFacts := none
       serviceActorIdentifiedByCourt := False
       respondentIdentity := 20
       complainantIdentity := 30
@@ -2426,6 +2455,8 @@ example : ¬ DVASection6FinalOrderServiceActorQualifies
       serviceActor := .peaceOfficerIdentifiedByCourt
       serviceActorIdentity := 50
       serviceActorClerkFacts := none
+      serviceActorSheriffFacts := none
+      serviceActorPeaceOfficerFacts := none
       serviceActorIdentifiedByCourt := False
       respondentIdentity := 20
       complainantIdentity := 30
