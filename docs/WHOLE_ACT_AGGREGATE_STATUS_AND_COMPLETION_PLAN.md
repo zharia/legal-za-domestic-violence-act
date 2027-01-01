@@ -1,8 +1,8 @@
 # Current authoritative status — 1 January 2027
 
-**Main code head:** `4d54b805537615c68c29e99a451ff736c0dad21a`; exact-head full CI passed [53174571034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174571034).
+**Main code head:** `bd50951cea807ad935a4e25e14b424abb97b80d1`; exact-head full CI passed [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686).
 
-**Completed foundation:** AR-001–AR-093 (Batches 1–10); A5's 52 definition-consumer candidates and 72 prescribed-use sites (Batch 11); AR-011–AR-030 (Batches 12–13); 18 Preamble/Arrangement units (Batch 14); 185 section 1 source units (Batch 15); 720/720 source-path locator mapping; and A1 technical source-evidence acceptance. Focused Batch 16 closures include U-158–U-184.
+**Completed foundation:** AR-001–AR-093 (Batches 1–10); A5's 52 definition-consumer candidates and 72 prescribed-use sites (Batch 11); AR-011–AR-030 (Batches 12–13); 18 Preamble/Arrangement units (Batch 14); 185 section 1 source units (Batch 15); 720/720 source-path locator mapping; and A1 technical source-evidence acceptance. Focused Batch 16 closures include U-158–U-190, with U-188/U-189/U-190 accepted by exact-head full CI.
 
 **Active:** Batch 16 global semantic integrity, cross-section actor/protected-person and order/court/proceeding continuity, incident/document chronology, statutory alternatives/conditionality, semantic-vacuity/unused-fact review and final reverse traceability. U-157 remains partially closed. U-177's model supports same-actor and separately qualified actor arrangements, but its legal interpretation remains open.
 
