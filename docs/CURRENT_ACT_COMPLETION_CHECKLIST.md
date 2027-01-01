@@ -1148,3 +1148,12 @@ This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 
 - [x] Add positive extraction and order/respondent/court mismatch rejection.
 - [x] Expose the composition through the active core.
 - [x] Exact-head full CI passed at 772a93a4167467bd57bf579c71366f63b2a27bf4 ([workflow 53196816939](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+
+### U-196 — s 10 variation application to s 6 final-order identity join — CLOSED
+
+- [x] Join s 10 application order identity to the s 6 final-order identity.
+- [x] Join application court, complainant and respondent identities to the s 6 lifecycle.
+- [x] Require an actually made application and preserve s 10 applicant-role, notice and prescribed-manner conditions.
+- [x] Add order/court/complainant/respondent mismatch rejection and active-core projection.
+- [x] Exact-head full CI passed at 9f4c82c54b2e25da781438c3daf1193bdd24130a ([workflow 53197085103](https://github.com/zharia/legal-za-domestic-violence-act)).
