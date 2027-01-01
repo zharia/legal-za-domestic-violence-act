@@ -2540,6 +2540,13 @@ theorem act_only_core_s17_1_c_offence_requires_valid_section11_2_b_direction_and
     f h hParagraph
 
 
+theorem act_only_core_s17_1_d_offence_requires_qualified_document_and_declarant
+    (f : DVASection17Subsection1Facts)
+    (h : DVASection17Subsection1OffenceCommitted f)
+    (hParagraph : f.paragraph = .paragraphD) :
+    DVASection17ParagraphDCurrentTextSatisfied f.paragraphDFacts := by
+  simpa [DVASection17Subsection1OffenceCommitted,hParagraph] using h
+
 theorem act_only_core_s18a_directive_event_requires_DG_publication_and_clerk_duty
     (f : DVASection18ADirectiveEventFacts)
     (h : DVASection18ADirectiveEventCompliant f)
