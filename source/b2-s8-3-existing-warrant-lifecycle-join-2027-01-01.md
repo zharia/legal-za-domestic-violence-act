@@ -26,7 +26,7 @@ Implementation commits:
 - `9de010008d04e05d6b61712c9c23ab1f38367f06` — positive composed regression fixture.
 - `2ae9a44ac6a64d7b25e18b13a1d95a737f4a9f55` — negative regressions reject an unissued prior warrant and substituted order/court identities.
 
-Exact-head full CI is pending. U-215 is not accepted until the DVA-only boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full Lean build and executable model inventory pass.
+The first exact-head run [53206124281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206124281) exposed an invalid, unnecessary simp identifier in the positive fixture; the formalisation build otherwise completed before the model inventory failed. Removed the invalid identifier in repair commit `3674058da052e3541d266077e2352bf4ce90d69c`. Exact-head full CI for the repaired code is pending. U-215 is not accepted until all gates, including executable model inventory, pass.
 
 ## Remaining work
 
