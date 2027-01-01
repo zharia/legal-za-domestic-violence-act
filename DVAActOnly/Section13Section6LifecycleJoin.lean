@@ -25,7 +25,7 @@ def DVASection13Section6FinalOrderServiceLifecycleCompliant
     f.section6LifecycleFacts f.section6ServicePrescribedLinkFacts
     f.section6ForwardingPrescribedLinkFacts f.section6FinalOrderPrescribedLinkFacts ∧
     DVASection13SharedResidenceEndToEndCompliant f.section13ServiceFacts ∧
-    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection = .section6 ∧
+    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection = .section6FinalOrder ∧
     (match f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentGroup with
      | .documentsUnderSection5_3aOr5_4Or6_5a =>
          (f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
@@ -43,13 +43,13 @@ def DVASection13Section6FinalOrderServiceLifecycleCompliant
 theorem dva_s13_s6_join_requires_section6_document_source
     (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
     (h : DVASection13Section6FinalOrderServiceLifecycleCompliant f) :
-    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection = .section6 :=
+    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection = .section6FinalOrder :=
   h.2.2.1
 
 theorem dva_s13_s6_join_rejects_section5_document_source
     (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
     (hWrong :
-      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection ≠ .section6) :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection ≠ .section6FinalOrder) :
     ¬ DVASection13Section6FinalOrderServiceLifecycleCompliant f := by
   intro h
   exact hWrong (dva_s13_s6_join_requires_section6_document_source f h)

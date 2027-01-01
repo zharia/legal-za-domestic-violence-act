@@ -297,7 +297,7 @@ private def s13SharedPeaceOfficerService :
     documentIdentity := 71
     serviceEventIdentity := 303
     documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
-    documentSourceSection := .section5
+    documentSourceSection := .section5InterimOrder
     recipientIdentity := 22
     serviceEffectedByHand := True
     recipientPersonallyServed := True }

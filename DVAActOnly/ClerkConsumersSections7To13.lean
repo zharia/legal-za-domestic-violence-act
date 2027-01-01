@@ -265,8 +265,9 @@ inductive DVASection13SharedResidenceDocumentGroup
 
 /-- Identifies which underlying DVA order/notice route supplied the s 13 document. -/
 inductive DVASection13DocumentSourceSection
-  | section5
-  | section6
+  | section5InterimOrder
+  | section5NoInterimOrder
+  | section6FinalOrder
   deriving DecidableEq, Repr
 
 structure DVASection13SharedResidencePersonalServiceFacts where
@@ -368,7 +369,7 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
       documentIdentity := 301
       serviceEventIdentity := 0
       documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
-      documentSourceSection := .section5
+      documentSourceSection := .section5InterimOrder
       recipientIdentity := 22
       serviceEffectedByHand := True
       recipientPersonallyServed := True } := by
@@ -387,7 +388,7 @@ example : DVASection13SharedResidencePersonalServiceCompliant
       documentIdentity := 302
       serviceEventIdentity := 0
       documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
-      documentSourceSection := .section5
+      documentSourceSection := .section5InterimOrder
       recipientIdentity := 0
       serviceEffectedByHand := False
       recipientPersonallyServed := False } := by
@@ -536,7 +537,7 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
 
       serviceEventIdentity := 102
       documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
-      documentSourceSection := .section5
+      documentSourceSection := .section5InterimOrder
       recipientIdentity := 21
       serviceEffectedByHand := True
       recipientPersonallyServed := True } := by
@@ -559,7 +560,7 @@ example : DVASection13SharedResidencePersonalServiceCompliant
 
       serviceEventIdentity := 103
       documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
-      documentSourceSection := .section5
+      documentSourceSection := .section5InterimOrder
       recipientIdentity := 22
       serviceEffectedByHand := True
       recipientPersonallyServed := True } := by
@@ -581,7 +582,7 @@ example : DVASection13SharedResidencePersonalServiceCompliant
 
       serviceEventIdentity := 104
       documentGroup := .documentsUnderSection5_7cOr6_5b
-      documentSourceSection := .section5
+      documentSourceSection := .section5InterimOrder
       recipientIdentity := 21
       serviceEffectedByHand := True
       recipientPersonallyServed := True } := by
@@ -603,7 +604,7 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
 
       serviceEventIdentity := 105
       documentGroup := .documentsUnderSection5_7cOr6_5b
-      documentSourceSection := .section5
+      documentSourceSection := .section5InterimOrder
       recipientIdentity := 21
       serviceEffectedByHand := False
       recipientPersonallyServed := True } := by

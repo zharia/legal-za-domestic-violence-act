@@ -120,6 +120,7 @@ import DVAActOnly.Section13ServiceAndFees
 import DVAActOnly.Section13FeeBeneficiaryDefinitionLink
 import DVAActOnly.Section13SharedResidenceEndToEnd
 import DVAActOnly.Section13Section6LifecycleJoin
+import DVAActOnly.Section13Section5LifecycleJoin
 import DVAActOnly.Section13ResidenceDefinitionLink
 import DVAActOnly.Section14LegalRepresentation
 import DVAActOnly.Section7AdditionalConditions
@@ -2543,13 +2544,13 @@ theorem act_only_core_s13_1_b_shared_residence_service_requires_positive_event_i
 theorem act_only_core_s13_s6_join_requires_section6_document_source
     (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
     (h : DVASection13Section6FinalOrderServiceLifecycleCompliant f) :
-    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection = .section6 :=
+    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection = .section6FinalOrder :=
   dva_s13_s6_join_requires_section6_document_source f h
 
 theorem act_only_core_s13_s6_join_rejects_section5_document_source
     (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
     (hWrong :
-      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection ≠ .section6) :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection ≠ .section6FinalOrder) :
     ¬ DVASection13Section6FinalOrderServiceLifecycleCompliant f :=
   dva_s13_s6_join_rejects_section5_document_source f hWrong
 
@@ -3908,5 +3909,27 @@ theorem act_only_core_s15_2_mandatory_costs_requires_qualifying_cost_order
     (h : DVASection15MandatoryCostsSection6LifecycleCompliant f) :
     DVASection15MandatoryCostsOrderQualifies f.costsFacts :=
   h.2.1
+
+
+theorem act_only_core_s13_s5_interim_join_requires_same_order_and_parties
+    (f : DVASection13Section5InterimOrderLifecycleFacts)
+    (h : DVASection13Section5InterimOrderLifecycleCompliant f) :
+    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection =
+      .section5InterimOrder ∧
+    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.complainantIdentity =
+      f.lifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.respondentIdentity =
+      f.lifecycleFacts.orderFacts.applicationRespondentIdentity :=
+  dva_s13_s5_interim_join_requires_same_order_and_parties f h
+
+theorem act_only_core_s13_s5_no_order_join_requires_show_cause_notice_and_same_respondent
+    (f : DVASection13Section5NoOrderLifecycleFacts)
+    (h : DVASection13Section5NoOrderLifecycleCompliant f) :
+    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
+      f.servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity ∧
+    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity =
+      DVASection1ComplainantPrimaryRespondentIdentity
+        f.lifecycleFacts.applicationFacts.complainantEvidence :=
+  dva_s13_s5_no_order_join_requires_show_cause_notice_and_same_respondent f h
 
 end DomesticViolenceAct
