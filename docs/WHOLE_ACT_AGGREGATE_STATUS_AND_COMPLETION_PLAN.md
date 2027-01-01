@@ -1049,7 +1049,7 @@ The s 5 and s 6 prescribed lifecycle sweep is verified at `c5652acda7062eff3754a
 - U-168/U-169: s 5 interim-order respondent service/effect, same order/court/respondent identity;
 - U-170: s 6(1), (1A), (4) route-specific final-order form tied to the service/forwarding/capture lifecycle.
 
-U-171 remains open to resolve whether s 6(5) peace-officer identification requires a typed identity for the identifying court and whether that court must be the issuing court. No unsupported legal identity constraint has been assumed.
+U-171 is closed: the s 6(5) peace-officer route carries a typed identifying-court identity, bound to the final-order/service court; positive and wrong-court regressions pass. Exact-head full CI passed at cc8122bd4ddd9a5cc25de0707f9d6733709bb094 [53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147).
 
 Batch 16 overall remains open for the wider actor, order/court, chronology, alternatives and semantic-vacuity audits. A1 source-version/effective-interval, U-083/U-096, commencement/external-law and independent South African legal review remain separate gates.
 
@@ -1067,3 +1067,8 @@ The s 6(5) peace-officer route now binds the identifying court, final-order cour
 ## 1 January 2027 — 676-row historical input provenance closed
 
 The 676-row B1–B2 historical input set has been independently reconciled to the exact historical 686-row nested-register snapshot. All 676 IDs are unique and present; the ten excluded nodes are the exact set difference; category arithmetic reconciles; the seven later-added nodes are excluded from the historical input but included in the current 693-row register. The original generator executable is absent, so only input membership reconstruction is claimed. This closes the historical subset provenance task and does not alter the 720-row current source locator map or 693-row nested-register denominator.
+
+
+## Batch 16 verification reconciliation — 1 January 2027
+
+U-164 proof and positive regression verification are complete: 26fbeb2f74f3513a490a93d3659dce7e720f6e7c passed [53130486823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53130486823), and ffb0708f23a01c744c5a1cd6124301a3a3888f51 passed [53131643015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131643015). The expanded U-164–U-170 sweep passed at c5652acda7062eff3754aba1f41a9b953309297b [53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128). U-171 is also closed with exact-head full CI at cc8122bd4ddd9a5cc25de0707f9d6733709bb094 [53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147). Batch 16 global acceptance remains open.

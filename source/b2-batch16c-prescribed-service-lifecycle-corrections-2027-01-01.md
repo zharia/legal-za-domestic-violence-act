@@ -76,7 +76,7 @@ The s 6 final-order prescribed-form link is now composed with final-order servic
 
 Exact-head full CI passed at `c5652acda7062eff3754aba1f41a9b953309297b`: [workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128).
 
-U-171 remains open: s 6(5) service by a peace officer identified by the court is represented by a boolean. The source/semantic audit must determine whether a typed identifying-court identity is required and whether it must equal the final-order court. No speculative equality has been imposed.
+Superseded checkpoint: U-171 was subsequently resolved by adding typed identifying-court identity and binding it to the final-order/service court. Positive and negative wrong-court regressions pass; exact-head full CI passed at cc8122bd4ddd9a5cc25de0707f9d6733709bb094 [53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147).
 
 
 ## U-171 — s 6(5) peace-officer identifying-court identity — CLOSED
@@ -84,3 +84,8 @@ U-171 remains open: s 6(5) service by a peace officer identified by the court is
 The service model now carries `courtIdentity` and `serviceActorIdentifyingCourtIdentity`; the final-order and capture lifecycle facts carry the issuing court identity. The peace-officer actor qualification requires the identifying court to equal the service court, and the full final-order composite binds that court to the order's court identity. Positive and negative wrong-court regression evidence is present, with active-core projection.
 
 Exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094`: [workflow 53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147).
+
+
+## Verification chronology correction — 1 January 2027
+
+The initial U-164 checkpoint above predates the proof and expanded regression commits. The identity-rewrite proof correction at 26fbeb2f74f3513a490a93d3659dce7e720f6e7c passed full CI [53130486823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53130486823). The positive end-to-end regression at ffb0708f23a01c744c5a1cd6124301a3a3888f51 passed full CI [53131643015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131643015). U-164–U-170 passed the expanded sweep at c5652acda7062eff3754aba1f41a9b953309297b [53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128). U-171 subsequently passed at cc8122bd4ddd9a5cc25de0707f9d6733709bb094 [53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147). The older pending/open wording above is historical and is superseded by this chronology.

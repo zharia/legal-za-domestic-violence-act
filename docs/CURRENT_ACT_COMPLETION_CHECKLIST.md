@@ -858,3 +858,13 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] No duplicate or missing input IDs.
 
 **Boundary:** the original generator executable is absent; the exact input membership is reconstructed from the historical snapshot and deterministic category rule. No claim of executing the original generator binary is made.
+
+
+## Batch 16 prescribed-lifecycle and court-identity verification reconciliation — 1 January 2027
+
+- [x] U-164 s 5(7)(b) prescribed notification / s 5(7)(c) complainant service are composed with the same operational service facts, order and notification event.
+- [x] U-164 proof correction at 26fbeb2f74f3513a490a93d3659dce7e720f6e7c; full CI [53130486823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53130486823).
+- [x] Expanded positive end-to-end regression at ffb0708f23a01c744c5a1cd6124301a3a3888f51; full CI [53131643015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131643015).
+- [x] U-164–U-170 complete prescribed lifecycle sweep; exact-head full CI [53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128).
+- [x] U-171 typed identifying-court identity, same-court composition and wrong-court regression; exact-head full CI [53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147).
+- [ ] Batch 16A–16F global actor, order, chronology, conditionality, semantic-vacuity and final traceability acceptance.

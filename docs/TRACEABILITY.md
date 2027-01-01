@@ -530,7 +530,7 @@ Exact-head full CI passed at `d35454c2cb997f5689ee0fb4c2483b29067f453c` ([workfl
 - **U-168/U-169 / s 5(2)–(3)(a), (6):** U-166 lifecycle + respondent-service prescribed link + order-effect facts → `DVASection5InterimOrderFullPrescribedLifecycleCompliant`; service is bound to the same order, court and respondent. Positive fixture; negative wrong-event and wrong-respondent theorems; active-core projection.
 - **U-170 / s 6(1), (1A), (4):** U-165 final-order lifecycle + route-specific final-order prescribed link → `DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant`; binds order, parties and issue status and preserves all three statutory routes. Positive fixture and wrong-order-identity theorem; active-core projection.
 
-Exact-head full CI passed at `c5652acda7062eff3754aba1f41a9b953309297b` ([workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128)). U-171 remains open for the s 6(5) peace-officer identifying-court identity question.
+Exact-head full CI passed at c5652acda7062eff3754aba1f41a9b953309297b ([workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128)). The subsequent typed court-identity correction and wrong-court regression closed U-171 at cc8122bd4ddd9a5cc25de0707f9d6733709bb094; exact-head full CI passed [53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147).
 
 
 ## U-171 — s 6(5) peace-officer identifying-court traceability

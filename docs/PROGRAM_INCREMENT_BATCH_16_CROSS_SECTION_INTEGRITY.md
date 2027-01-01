@@ -121,7 +121,7 @@ Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workfl
 
 **Correction:** Added `DVASection5ServiceReturnPrescribedLifecycleFacts` and `DVASection5ServiceReturnPrescribedLifecycleCompliant`, requiring the full prescribed-use link and exact equality of the embedded service facts with the lifecycle facts. The link binds prescribed notification form/manner to the same notification event and interim order, and complainant-service manner to the same service event/order. Added theorem and negative unprescribed-notification theorem, and exposed the composed result in `DomesticViolenceActCore.lean`.
 
-**Implementation:** `5b44a4d035249e04382a1291e799c0497c90adfd`; active-core projection `e2ef41258311b09f256d820ca02ee3abefd24bf3`. **Verification:** exact-head full CI pending. Do not mark U-164 or Batch 16 accepted until the full workflow passes.
+**Implementation:** `5b44a4d035249e04382a1291e799c0497c90adfd`; active-core projection `e2ef41258311b09f256d820ca02ee3abefd24bf3`. **Verification (superseding this initial checkpoint):** the proof correction at 26fbeb2f74f3513a490a93d3659dce7e720f6e7c passed full CI [53130486823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53130486823). The expanded positive end-to-end regression at ffb0708f23a01c744c5a1cd6124301a3a3888f51 also passed full CI [53131643015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131643015). Later U-164–U-170 lifecycle sweep passed at c5652acda7062eff3754aba1f41a9b953309297b [53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128). U-164 is accepted; Batch 16 overall remains open.
 
 
 ## U-164/U-165 — prescribed service lifecycle joins (1 January 2027)
