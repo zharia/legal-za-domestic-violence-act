@@ -1022,7 +1022,7 @@ theorem act_only_core_s18b_subsection2_requires_every_minimum_topic
     (f : DVASection18BDirectiveContentFacts)
     (h : DVASection18BSubsection2Compliant f) :
     ∀ topic, f.requiredTopicProvided topic := by
-  intro topic _hRequired
+  intro topic
   exact dva_s18b_subsection2_requires_every_minimum_topic f h topic
 
 theorem act_only_core_s18b_subsection3_requires_same_person_and_adequate_steps
