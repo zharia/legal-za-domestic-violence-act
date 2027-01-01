@@ -18,4 +18,4 @@ The source discriminator remains the existing s 7 distinction between s 5 and s 
 
 ## Verification
 
-Implementation commit: `09fadc30beb09337050fcf44d64b08c46f065e33`. Exact-head full CI is pending; close U-209 only after the DVA-only import boundary, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory pass.
+Implementation commit: `09fadc30beb09337050fcf44d64b08c46f065e33`. Exact-head full CI passed at `09fadc30beb09337050fcf44d64b08c46f065e33`, [workflow 53202589563](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202589563), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-209 is closed** for this bounded s 7 context/emergency-relief lifecycle link.
