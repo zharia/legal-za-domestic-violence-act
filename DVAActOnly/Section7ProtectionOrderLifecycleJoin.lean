@@ -296,4 +296,131 @@ theorem dva_s7_1_ga_term_binds_same_order_lifecycle
         lifecycleFacts := f.lifecycleFacts } :=
   h.2
 
+
+structure DVASection7_1AProhibitionLifecycleFacts where
+  prohibitionFacts : DVASection7_1AProhibitionFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7_1AProhibitionLifecycleCompliant
+    (f : DVASection7_1AProhibitionLifecycleFacts) : Prop :=
+  DVASection7_1AProhibitionPermitted f.prohibitionFacts ∧
+  DVASection7ProhibitionContextLifecycleCompliant
+    { context := f.prohibitionFacts.context
+      lifecycleFacts := f.lifecycleFacts }
+
+structure DVASection7_1BProhibitionLifecycleFacts where
+  prohibitionFacts : DVASection7_1BProhibitionFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7_1BProhibitionLifecycleCompliant
+    (f : DVASection7_1BProhibitionLifecycleFacts) : Prop :=
+  DVASection7_1BProhibitionPermitted f.prohibitionFacts ∧
+  DVASection7ProhibitionContextLifecycleCompliant
+    { context := f.prohibitionFacts.context
+      lifecycleFacts := f.lifecycleFacts }
+
+structure DVASection7_1DProhibitionLifecycleFacts where
+  prohibitionFacts : DVASection7_1DSpecifiedPartProhibitionFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7_1DProhibitionLifecycleCompliant
+    (f : DVASection7_1DProhibitionLifecycleFacts) : Prop :=
+  DVASection7_1DSpecifiedPartProhibitionPermitted f.prohibitionFacts ∧
+  DVASection7ProhibitionContextLifecycleCompliant
+    { context := f.prohibitionFacts.context
+      lifecycleFacts := f.lifecycleFacts }
+
+structure DVASection7_1EProhibitionLifecycleFacts where
+  prohibitionFacts : DVASection7_1EComplainantResidenceProhibitionFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7_1EProhibitionLifecycleCompliant
+    (f : DVASection7_1EProhibitionLifecycleFacts) : Prop :=
+  DVASection7_1EComplainantResidenceProhibitionPermitted f.prohibitionFacts ∧
+  DVASection7ProhibitionContextLifecycleCompliant
+    { context := f.prohibitionFacts.context
+      lifecycleFacts := f.lifecycleFacts }
+
+structure DVASection7_1FProhibitionLifecycleFacts where
+  prohibitionFacts : DVASection7_1FPlaceProhibitionFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7_1FProhibitionLifecycleCompliant
+    (f : DVASection7_1FProhibitionLifecycleFacts) : Prop :=
+  DVASection7_1FPlaceProhibitionPermitted f.prohibitionFacts ∧
+  DVASection7ProhibitionContextLifecycleCompliant
+    { context := f.prohibitionFacts.context
+      lifecycleFacts := f.lifecycleFacts }
+
+structure DVASection7_1GProhibitionLifecycleFacts where
+  prohibitionFacts : DVASection7_1GPreventionProhibitionFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7_1GProhibitionLifecycleCompliant
+    (f : DVASection7_1GProhibitionLifecycleFacts) : Prop :=
+  DVASection7_1GPreventionProhibitionPermitted f.prohibitionFacts ∧
+  DVASection7ProhibitionContextLifecycleCompliant
+    { context := f.prohibitionFacts.context
+      lifecycleFacts := f.lifecycleFacts }
+
+structure DVASection7_1HProhibitionLifecycleFacts where
+  prohibitionFacts : DVASection7_1HOtherSpecifiedActProhibitionFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7_1HProhibitionLifecycleCompliant
+    (f : DVASection7_1HProhibitionLifecycleFacts) : Prop :=
+  DVASection7_1HOtherSpecifiedActProhibitionPermitted f.prohibitionFacts ∧
+  DVASection7ProhibitionContextLifecycleCompliant
+    { context := f.prohibitionFacts.context
+      lifecycleFacts := f.lifecycleFacts }
+
+theorem dva_s7_1a_route_binds_same_protection_order_lifecycle
+    (f : DVASection7_1AProhibitionLifecycleFacts)
+    (h : DVASection7_1AProhibitionLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.prohibitionFacts.context
+        lifecycleFacts := f.lifecycleFacts } := h.2
+
+theorem dva_s7_1b_route_binds_same_protection_order_lifecycle
+    (f : DVASection7_1BProhibitionLifecycleFacts)
+    (h : DVASection7_1BProhibitionLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.prohibitionFacts.context
+        lifecycleFacts := f.lifecycleFacts } := h.2
+
+theorem dva_s7_1d_route_binds_same_protection_order_lifecycle
+    (f : DVASection7_1DProhibitionLifecycleFacts)
+    (h : DVASection7_1DProhibitionLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.prohibitionFacts.context
+        lifecycleFacts := f.lifecycleFacts } := h.2
+
+theorem dva_s7_1e_route_binds_same_protection_order_lifecycle
+    (f : DVASection7_1EProhibitionLifecycleFacts)
+    (h : DVASection7_1EProhibitionLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.prohibitionFacts.context
+        lifecycleFacts := f.lifecycleFacts } := h.2
+
+theorem dva_s7_1f_route_binds_same_protection_order_lifecycle
+    (f : DVASection7_1FProhibitionLifecycleFacts)
+    (h : DVASection7_1FProhibitionLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.prohibitionFacts.context
+        lifecycleFacts := f.lifecycleFacts } := h.2
+
+theorem dva_s7_1g_route_binds_same_protection_order_lifecycle
+    (f : DVASection7_1GProhibitionLifecycleFacts)
+    (h : DVASection7_1GProhibitionLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.prohibitionFacts.context
+        lifecycleFacts := f.lifecycleFacts } := h.2
+
+theorem dva_s7_1h_route_binds_same_protection_order_lifecycle
+    (f : DVASection7_1HProhibitionLifecycleFacts)
+    (h : DVASection7_1HProhibitionLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.prohibitionFacts.context
+        lifecycleFacts := f.lifecycleFacts } := h.2
+
 end DomesticViolenceAct
