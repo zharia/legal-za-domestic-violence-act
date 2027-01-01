@@ -496,26 +496,34 @@ def DVASection7LimitedPeriodLifecycleCompliant
     (f : DVASection7LimitedPeriodLifecycleFacts) : Prop :=
   DVASection7_7LimitedPeriodDutySatisfied f.limitedPeriodFacts ∧
   DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
-  f.limitedPeriodFacts.protectionOrderIdentity =
-    f.lifecycleFacts.protectionOrderIdentity ∧
-  f.limitedPeriodFacts.courtIdentity = f.lifecycleFacts.courtIdentity
+  ((f.limitedPeriodFacts.provisionDealsWithMatterToBeFurtherDealtWithUnderOtherRelevantLaw ∧
+      f.limitedPeriodFacts.furtherDealingIsInInterestsOfJustice) →
+    (f.limitedPeriodFacts.protectionOrderIdentity =
+        f.lifecycleFacts.protectionOrderIdentity ∧
+     f.limitedPeriodFacts.courtIdentity = f.lifecycleFacts.courtIdentity))
 
 theorem dva_s7_7_limited_period_binds_same_order_and_court
     (f : DVASection7LimitedPeriodLifecycleFacts)
-    (h : DVASection7LimitedPeriodLifecycleCompliant f) :
+    (h : DVASection7LimitedPeriodLifecycleCompliant f)
+    (hOpinion :
+      f.limitedPeriodFacts.provisionDealsWithMatterToBeFurtherDealtWithUnderOtherRelevantLaw ∧
+      f.limitedPeriodFacts.furtherDealingIsInInterestsOfJustice) :
     f.limitedPeriodFacts.protectionOrderIdentity =
       f.lifecycleFacts.protectionOrderIdentity ∧
     f.limitedPeriodFacts.courtIdentity = f.lifecycleFacts.courtIdentity :=
-  ⟨h.2.2.1,h.2.2.2⟩
+  h.2.2 hOpinion
 
 theorem dva_s7_7_limited_period_rejects_wrong_order
     (f : DVASection7LimitedPeriodLifecycleFacts)
+    (hOpinion :
+      f.limitedPeriodFacts.provisionDealsWithMatterToBeFurtherDealtWithUnderOtherRelevantLaw ∧
+      f.limitedPeriodFacts.furtherDealingIsInInterestsOfJustice)
     (hWrong :
       f.limitedPeriodFacts.protectionOrderIdentity ≠
         f.lifecycleFacts.protectionOrderIdentity) :
     ¬ DVASection7LimitedPeriodLifecycleCompliant f := by
   intro h
-  exact hWrong h.2.2.1
+  exact hWrong (dva_s7_7_limited_period_binds_same_order_and_court f h hOpinion).1
 
 
 /-- The s 7(4A) appearance order is made on evidence from the section 6
