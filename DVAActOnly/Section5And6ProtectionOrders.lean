@@ -633,7 +633,7 @@ theorem dva_s6_5_complainant_service_actor_override_is_qualified
     (hOverride : f.complainantServiceActorOverride = some actorEvidence) :
     DVASection6ComplainantServiceActorEvidenceQualifies
       actorEvidence f.courtIdentity := by
-  have hActors := (h hIssued).2.2.2.2
+  have hActors := (h hIssued).2.2.2.1
   simpa [DVASection6ComplainantServiceActorQualifies,hOverride]
     using hActors.2
 
@@ -678,7 +678,7 @@ theorem dva_s6_5_service_actor_is_DVA_qualified_clerk_when_clerk_route
       f.serviceActorClerkFacts = some clerkFacts ∧
       clerkFacts.personIdentity = f.serviceActorIdentity ∧
       DVASection1ClerkOfCourtQualifies clerkFacts := by
-  have hActor := (h hIssued).2.2.2.1
+  have hActor := (h hIssued).2.2.2.1.1
   simpa [DVASection6FinalOrderServiceActorQualifies,hClerk] using hActor
 
 structure DVASection6PoliceForwardingFacts where
