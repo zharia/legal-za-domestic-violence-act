@@ -1,3 +1,9 @@
+## Current continuation — U-219 s 9(1) standalone seizure-order correction
+
+The disconnected `protectionOrderIdentity` field has been removed from the s 9(1) seizure-order facts. The current s 9(1) source text does not make an existing s 5/s 6 protection order a prerequisite; s 9(4)(a)'s final-order notification trigger remains separately modelled. Named positive regression added. Source: `source/b2-s9-1-standalone-seizure-order-no-protection-order-prerequisite-2027-01-01.md`.
+
+Working code head `90052201b2afb9bbad2f3dce76df6205219124cb`; exact-head CI [53209085304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209085304) was pending at the time of this note. U-219 is a verification-pending technical correction, not a resolved legal interpretation issue. The wider Batch 16A–16F and U-157 work, legal/commencement holds and independent review remain open.
+
 ## Superseding accepted checkpoint — 1 January 2027
 
 **Latest accepted code head:** `4465366b7bf7f4746c6f69daf5cab551b788ff77`; exact-head full CI [53207322066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53207322066) passed all gates, including the executable model inventory. U-213–U-218 are accepted bounded technical closures.
