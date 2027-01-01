@@ -847,3 +847,14 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Require a peace officer identified by the same court identity as the final-order/service court.
 - [x] Add positive route fixture, negative wrong-court regression, theorem and active-core projection.
 - [x] Exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094` ([workflow 53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147)).
+
+
+## Historical B1–B2 676-row input provenance — CLOSED (1 January 2027)
+
+- [x] Exact historical register commit/blob verified: `9702a29a13676f5b11770272186eaea76f0106c2` / `d3a7f82f9b4924e01e1d2082818430b380c84739`.
+- [x] 686 historical rows partition into 676 unique input rows and exactly 10 listed exclusions.
+- [x] 676 input category counts reconcile: 35 component headings + 589 labelled candidates + 52 definition parents.
+- [x] All 676 IDs are present in the historical and current register; current 693-row register adds exactly seven later-added nodes.
+- [x] No duplicate or missing input IDs.
+
+**Boundary:** the original generator executable is absent; the exact input membership is reconstructed from the historical snapshot and deterministic category rule. No claim of executing the original generator binary is made.

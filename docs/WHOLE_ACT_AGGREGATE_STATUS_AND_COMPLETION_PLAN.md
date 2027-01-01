@@ -1062,3 +1062,8 @@ A1's bounded technical source-evidence work is complete: 35 current components/4
 ## 1 January 2027 — U-171 closed
 
 The s 6(5) peace-officer route now binds the identifying court, final-order court and service lifecycle court through typed identities. A positive route fixture and negative wrong-court regression pass. Exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094` ([workflow 53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147)). U-171 is closed; Batch 16 continues for wider actor/protected-person, order/court/proceeding, chronology, statutory-alternative and semantic-vacuity audits.
+
+
+## 1 January 2027 — 676-row historical input provenance closed
+
+The 676-row B1–B2 historical input set has been independently reconciled to the exact historical 686-row nested-register snapshot. All 676 IDs are unique and present; the ten excluded nodes are the exact set difference; category arithmetic reconciles; the seven later-added nodes are excluded from the historical input but included in the current 693-row register. The original generator executable is absent, so only input membership reconstruction is claimed. This closes the historical subset provenance task and does not alter the 720-row current source locator map or 693-row nested-register denominator.

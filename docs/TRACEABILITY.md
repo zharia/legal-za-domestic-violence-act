@@ -544,3 +544,8 @@ Exact-head full CI passed at `c5652acda7062eff3754aba1f41a9b953309297b` ([workfl
 - Active core: `act_only_core_s6_5_peace_officer_must_be_identified_by_issuing_court`.
 
 Exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094` ([workflow 53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147)). U-171 closed.
+
+
+## B1–B2 historical 676-row input provenance — verified
+
+The 676-row input manifest is checked against the historical register at commit `9702a29a13676f5b11770272186eaea76f0106c2`; the blob SHA is `d3a7f82f9b4924e01e1d2082818430b380c84739`. The 676 input IDs are unique and all present in the 686-row snapshot; the ten exclusions exactly equal the set difference; all seven later-added IDs are outside the historical snapshot and present in the current 693-row register. The input-category arithmetic is 35 component headings + 589 labelled candidates + 52 definition parents. Historical input provenance is closed, with the explicit limitation that the original generator executable is not stored and has not been run.

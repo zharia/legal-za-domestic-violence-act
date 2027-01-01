@@ -55,7 +55,7 @@ The 29 units comprise s 14 (2), s 15 (7), s 16 (2), and s 17(1)–(3) (18). The 
 
 ## Separate programme gates (not Batch 8 blockers)
 
-- The 676-row B1–B2 historical processing subset still needs generator/input-snapshot provenance.
+- The 676-row B1–B2 historical input membership is independently verified against the exact historical 686-row snapshot; original generator executable is absent, so no binary-execution claim is made.
 - Whole-Act 720-row semantic/reverse-traceability acceptance, the 52-term section 1 definition-consumer audit, semantic-vacuity/cross-section integrity, A1 source-currency/visual verification, commencement/interpretation holds and independent South African legal review remain separate gates.
 - AR-081–AR-093 are subsequent batches.
 

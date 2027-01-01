@@ -62,7 +62,7 @@ Work required:
 ## Acceptance checklist
 
 - [x] U-145 row-level locator/nested-register join reconciled; 47/47 Batch 7 IDs unique and present; count convention explained.
-- [ ] Reconcile the separate 676-row B1–B2 historical processing subset from its generator/input snapshot.
+- [x] Reconcile the separate 676-row B1–B2 historical input membership against the exact historical 686-row register snapshot; 676 unique input IDs, 10 exact exclusions, seven later-added IDs distinguished. The original generator executable is not present, so the record claims exact input reconstruction, not byte-for-byte generator execution.
 - [x] All 47 candidate statutory paths mapped to a canonical unit, active module and proof/regression evidence.
 - [x] Source/version operations and commencement holds reconciled against permitted Gazette instruments.
 - [x] Every identified statutory alternative, mandatory step, discretion and identity join has positive, negative and boundary coverage, including U-146's corrected s 13(2) means trigger.
@@ -85,4 +85,11 @@ The retained s 13(2) text expressly requires State financial assistance for a co
 
 **Accepted:** 47/47 AR-061–AR-070 statutory paths. The source review provides the forward source-to-module/predicate/regression map and reverse module-to-source map. U-145 is closed. U-146 is closed after correcting the s 13(2) means-test interpretation. Exact-head full CI passed at `e490629da79882bdfac6d668d0650d6b7c83ae5c` ([workflow 53102778196](https://github.com/zharia/legal-za-domestic-violence-act)).
 
-The 676-row B1–B2 historical processing subset remains a separate provenance task; it does not alter the 47-path Batch 7 statutory-source acceptance.
+The 676-row historical input membership is now independently verified against the exact 686-row snapshot; its input provenance is closed. The original generator executable is absent, so the repository does not claim to reproduce the original generator binary or runtime.
+
+
+## Historical 676-row input provenance — CLOSED (1 January 2027)
+
+The 29 December manifest has been independently checked against the exact historical snapshot commit `9702a29a13676f5b11770272186eaea76f0106c2`. The fetched historical register blob SHA equals the manifest's recorded `d3a7f82f9b4924e01e1d2082818430b380c84739`. The snapshot contains 686 unique rows; the manifest contains 676 unique input IDs; every input ID exists in the snapshot; the set difference is exactly the ten listed supplemental nodes. The 676 input categories reconcile to 35 component headings + 589 labelled candidates + 52 definition parents. The current register has 693 unique IDs, exactly seven later-added nodes beyond the historical snapshot, and all 676 historical input IDs remain present. No duplicates or missing IDs were found.
+
+**Disposition:** historical input membership/provenance is closed. The original generator executable is not in the repository; this record proves the input set from the exact snapshot and deterministic category rule, not byte-for-byte reproduction of an unavailable generator binary. The current 693/720 source hierarchy and B1–B2 attachment manifests remain distinct inventories.

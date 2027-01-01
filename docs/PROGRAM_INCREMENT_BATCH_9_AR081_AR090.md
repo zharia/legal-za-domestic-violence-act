@@ -77,7 +77,7 @@ s 19A's 12-month deadline is measured from assent (25 January 2022), not publica
 
 ## Separate programme gates (not Batch 9 blockers)
 
-- The 676-row B1–B2 historical processing subset still needs generator/input-snapshot provenance.
+- The 676-row B1–B2 historical input membership is independently verified against the exact historical 686-row snapshot; original generator executable is absent, so no binary-execution claim is made.
 - AR-091–AR-093 remain subsequent work.
 - Whole-Act 720-row semantic/reverse-traceability acceptance, 52-term section 1 definition-consumer audit, semantic-vacuity/cross-section integrity, A1 source-currency/visual verification, commencement/interpretation holds and independent South African legal review remain separate gates.
 

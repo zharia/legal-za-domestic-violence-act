@@ -589,3 +589,8 @@ The five-Act source manifest, 35-component/49-operation version register, 720/72
 ## U-171 — s 6(5) peace-officer court identity closed (1 January 2027)
 
 The s 6(5) peace-officer identification route now carries a typed identifying-court identity and requires it to equal the court identity on the final-order service/lifecycle facts. The final-order prescribed-form composite also binds the order facts to that same court. Added a positive route fixture, negative wrong-court regression, theorem and active-core projection. Exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094` ([workflow 53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147)). U-171 is closed. Batch 16 remains open for the wider cross-section audit.
+
+
+## B1–B2 historical 676-row input provenance closed (1 January 2027)
+
+Independently verified the reconstructed 676-row input against the exact historical 686-row nested-register snapshot. Historical blob SHA matches; 676 IDs are unique and all present; the ten excluded nodes are exactly the set difference; category counts reconcile to 35 + 589 + 52; the current register contains 693 unique IDs with exactly seven later-added nodes. No missing or duplicate input IDs. The original generator executable is absent, so the closure is for exact input membership/reconstruction, not binary reproduction.
