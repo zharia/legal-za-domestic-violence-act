@@ -171,6 +171,8 @@ def DVASection5InterimOrderFullPrescribedLifecycleCompliant
     lifecycleFacts.orderIdentity ∧
   respondentServicePrescribedLinkFacts.serviceFacts.directingCourtIdentity =
     lifecycleFacts.orderFacts.applicationCourtIdentity ∧
+  respondentServicePrescribedLinkFacts.serviceFacts.servedRespondentIdentity =
+    lifecycleFacts.orderFacts.applicationRespondentIdentity ∧
   effectFacts.orderFacts = lifecycleFacts.orderFacts ∧
   effectFacts.orderIdentity = lifecycleFacts.orderIdentity
 
@@ -1256,7 +1258,8 @@ private def s5InterimRespondentServicePrescribedLinkFixture :
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True
       serviceEventIdentity := 620
-      servedMatterIdentity := 600 }
+      servedMatterIdentity := 600
+      servedRespondentIdentity := 20 }
     mannerEvidence := {
       useSite := .section5RespondentServiceManner
       eventIdentity := 620
