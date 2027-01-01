@@ -1,6 +1,6 @@
 # Reporting integrity batch — 1 January 2027
 
-**Status:** U-210 and U-211 are CLOSED for their bounded technical scope at the accepted code head below. The wider reporting-integrity audit remains active.  
+**Status:** U-210 and U-211 are CLOSED for their bounded technical scope at code head `43ae059778b42e70350738dad44c67399d6bea02`; exact-head full CI passed [workflow 53202981139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202981139). The wider reporting-integrity audit remains active.  
 **Scope:** Current operative DVA 116 of 1998 only. No external procedural instruments or prescribed-form contents are reconstructed.
 
 ## Objective
@@ -35,7 +35,7 @@ Extraction theorems expose same-report/same-reporter continuity and procedure co
 
 ### Verification
 
-Exact-head full CI for code head `34ebbe058a29c02fefc28760a597dd64bab4555d` is [workflow 53202839402](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202839402). Acceptance requires all of the repository's gates: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory. The issue remains **implemented, not accepted** until that run succeeds at the exact code head or a later head containing the correction.
+Exact-head full CI passed at code head `43ae059778b42e70350738dad44c67399d6bea02`, [workflow 53202981139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202981139), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory. **U-210 is closed** for this bounded reporting/protection/procedure continuity gap.
 
 ## Remaining reporting-integrity work
 
