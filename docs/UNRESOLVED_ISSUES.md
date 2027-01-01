@@ -3044,3 +3044,14 @@ This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 
 **Source/model record:** source/b2-s10-s6-variation-join-2027-01-01.md.
 
 **Verification:** exact-head full CI passed at 9f4c82c54b2e25da781438c3daf1193bdd24130a, [workflow 53197085103](https://github.com/zharia/legal-za-domestic-violence-act), including full Lean build and executable model inventory. **U-196 closed** for this bounded s 10 application continuity gap.
+
+
+## U-197 — s 10 court decision not joined end-to-end to the s 6 final-order lifecycle — CLOSED; EXACT-HEAD FULL CI VERIFIED (1 January 2027)
+
+**Finding:** U-196 joined the s 10 variation application to the s 6 final-order lifecycle. The subsequent s 10 court-decision model consumed that application and tied the court order to the application identity, but the active core did not expose the complete s 6-to-s 10 court-decision chain.
+
+**Correction:** Added DVASection10Section6CourtDecisionLifecycleFacts and its compliance predicate. It requires a compliant s 6 lifecycle, compliant s 10 court decision, actually issued court order and application, and equality of application order/court/complainant/respondent identities with the s 6 lifecycle. The resulting court-order protection-order identity must also equal the same s 6 final-order identity. Added extraction and negative mismatch rejection; exposed through the active core. The s 10(2) discretionary conditions remain unchanged.
+
+**Source/model record:** source/b2-s10-s6-court-decision-join-2027-01-01.md.
+
+**Verification:** exact-head full CI passed at d925f5b30aba41ef132deca70eea167bd4c2c6ba, [workflow 53197364444](https://github.com/zharia/legal-za-domestic-violence-act), including full Lean build and executable model inventory. **U-197 closed** for this bounded s 10 court-decision continuity gap.
