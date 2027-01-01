@@ -39,7 +39,7 @@ def DVASection13AlternativeServiceExecutionCompliant
       f.orderAffectedPersonIdentity = f.personAffectedIdentity ∧
       (f.alternativeServiceWasEffected →
         (f.servedPersonIdentity = some f.personAffectedIdentity ∧
-          f.alternativeServiceMatchesOrderSpecification))) ∧
+          f.alternativeServiceMatchesOrderSpecification)))) ∧
   (f.alternativeServiceWasEffected →
     0 < f.serviceAttemptEventIdentity))
 
@@ -60,7 +60,7 @@ theorem dva_s13_1_c_alternative_execution_binds_document_and_person
     f.orderAffectedPersonIdentity = f.personAffectedIdentity ∧
     f.servedPersonIdentity = some f.personAffectedIdentity ∧
     f.alternativeServiceMatchesOrderSpecification := by
-  rcases h with ⟨_hOrderCompliant, _hExecutionRequiresOrder, hOrderDetails⟩
+  rcases h with ⟨_hOrderCompliant, _hExecutionRequiresOrder, hOrderDetails, _hPositiveEventIdentity⟩
   have hCore := hOrderDetails hOrder
   rcases hCore with ⟨_hSatisfied, _hSpecified, hDocument, hAffected, hExecution⟩
   rcases hExecution hExecuted with ⟨hRecipient, hMatches⟩
