@@ -612,6 +612,19 @@ theorem act_only_core_s6_1_1a_4_full_lifecycle_requires_route_specific_order_for
     h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2⟩
 
 
+theorem act_only_core_s6_5_6_lifecycle_binds_service_record_to_same_final_order
+    (f : DVASection6FinalOrderCaptureLifecycleFacts)
+    (h : DVASection6FinalOrderCaptureLifecycleCompliant f) :
+    f.serviceFacts.finalOrderIdentity = f.finalOrderIdentity :=
+  dva_s6_5_6_lifecycle_binds_service_record_to_same_final_order f h
+
+theorem act_only_core_s6_5_6_lifecycle_rejects_different_service_order_identity
+    (f : DVASection6FinalOrderCaptureLifecycleFacts)
+    (hWrong :
+      f.serviceFacts.finalOrderIdentity ≠ f.finalOrderIdentity) :
+    ¬ DVASection6FinalOrderCaptureLifecycleCompliant f :=
+  dva_s6_5_6_lifecycle_rejects_service_record_for_different_final_order f hWrong
+
 theorem act_only_core_s6_5_6_lifecycle_binds_issuing_court_to_service_court
     (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
     (h : DVASection6FinalOrderCaptureLifecycleCompliant lifecycleFacts) :
