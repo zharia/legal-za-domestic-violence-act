@@ -2519,6 +2519,30 @@ theorem act_only_core_s8_4_a_handover_requires_prescribed_breach_affidavit
       f.affidavitFacts.affidavitStatesRespondentContravenedProtectionOrderTerm :=
   dva_s8_4_a_warrant_handover_requires_prescribed_breach_affidavit f h hHanded
 
+theorem act_only_core_s8_4_a_handover_member_is_DVA_defined_member
+    (f : DVASection8BreachResponseMemberDefinitionLinkFacts)
+    (h : DVASection8BreachResponseMemberDefinitionLinked f)
+    (hHanded : f.responseFacts.handoverFacts.warrantHandedToSAPSMember) :
+    f.memberFacts.personIdentity =
+        f.responseFacts.handoverFacts.memberIdentity ∧
+      DVASection1MemberOfSAPSQualifies f.memberFacts ∧
+      f.responseFacts.handoverFacts.memberIsSAPSMember :=
+  dva_s8_4_a_handover_member_is_DVA_defined_member f h hHanded
+
+theorem act_only_core_s8_5_6_same_member_identity_flows_through_response
+    (f : DVASection8BreachResponseMemberDefinitionLinkFacts)
+    (h : DVASection8BreachResponseMemberDefinitionLinked f)
+    (hHanded : f.responseFacts.handoverFacts.warrantHandedToSAPSMember) :
+    f.responseFacts.harmAssessmentFacts.memberIdentity =
+        f.memberFacts.personIdentity ∧
+      f.responseFacts.chargeRightsFacts.memberIdentity =
+        f.memberFacts.personIdentity ∧
+      (f.responseFacts.insufficientGroundsForArrest →
+        f.responseFacts.noticeFacts.memberIdentity =
+          f.memberFacts.personIdentity) :=
+  dva_s8_5_6_same_member_identity_flows_through_response f h hHanded
+
+
 theorem act_only_core_s8_4_d_duplicate_original_has_prima_facie_effect
     (f : DVASection8NoticeFacts)
     (h : DVASection8NoticeCompliant f)
