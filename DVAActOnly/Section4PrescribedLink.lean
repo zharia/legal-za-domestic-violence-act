@@ -81,6 +81,14 @@ structure DVASection4ClerkInformationPrescribedLinkFacts where
   informationFacts : DVASection4ClerkInformationFacts
   mannerEvidence : DVASection1PrescribedUseEvidence
 
+/-- The s 4(2) information-event token is a positive correlation identity
+when the unrepresented-recipient trigger occurs. Zero remains the default
+sentinel and is allowed when the prescribed-use trigger is absent. -/
+def DVASection4ClerkInformationEventIdentityPositive
+    (f : DVASection4ClerkInformationFacts) : Prop :=
+  f.recipientNotRepresentedByLegalRepresentative →
+    0 < f.informationEventIdentity
+
 def DVASection4ClerkInformationPrescribedLinked
     (f : DVASection4ClerkInformationPrescribedLinkFacts) : Prop :=
   DVASection4ClerkInformationDutySatisfied f.informationFacts ∧
@@ -88,7 +96,26 @@ def DVASection4ClerkInformationPrescribedLinked
     DVASection1PrescribedUseEvidenceQualifies
       f.mannerEvidence .section4ClerkInformationManner
       f.informationFacts.informationEventIdentity
-      f.informationFacts.informationEventIdentity)
+      f.informationFacts.informationEventIdentity) ∧
+  DVASection4ClerkInformationEventIdentityPositive f.informationFacts
+
+theorem dva_s4_2_clerk_information_event_identity_is_positive_when_unrepresented
+    (f : DVASection4ClerkInformationPrescribedLinkFacts)
+    (h : DVASection4ClerkInformationPrescribedLinked f)
+    (hUnrepresented : f.informationFacts.recipientNotRepresentedByLegalRepresentative) :
+    0 < f.informationFacts.informationEventIdentity :=
+  h.2.2 hUnrepresented
+
+theorem dva_s4_2_clerk_information_rejects_zero_triggered_event_identity
+    (f : DVASection4ClerkInformationPrescribedLinkFacts)
+    (hUnrepresented : f.informationFacts.recipientNotRepresentedByLegalRepresentative)
+    (hZero : f.informationFacts.informationEventIdentity = 0) :
+    ¬ DVASection4ClerkInformationPrescribedLinked f := by
+  intro h
+  have hPositive :=
+    dva_s4_2_clerk_information_event_identity_is_positive_when_unrepresented
+      f h hUnrepresented
+  exact Nat.lt_irrefl 0 (by simpa [hZero] using hPositive)
 
 theorem dva_s4_2_clerk_information_requires_section1_prescribed_manner
     (f : DVASection4ClerkInformationPrescribedLinkFacts)
@@ -134,7 +161,9 @@ theorem dva_s4_2_represented_recipient_does_not_require_prescribed_manner_eviden
     (hRepresented :
       ¬ f.informationFacts.recipientNotRepresentedByLegalRepresentative) :
     DVASection4ClerkInformationPrescribedLinked f := by
-  exact ⟨hBase, fun hUnrepresented => False.elim (hRepresented hUnrepresented)⟩
+  exact ⟨hBase,
+    fun hUnrepresented => False.elim (hRepresented hUnrepresented),
+    fun hUnrepresented => False.elim (hRepresented hUnrepresented)⟩
 
 /-! ## Section 4(7)(a) — other prescribed information capture -/
 
