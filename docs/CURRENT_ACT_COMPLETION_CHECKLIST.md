@@ -708,3 +708,14 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Exact-head full CI passed at `2930621000a5ae708a8dfe12ed1b10a6c4043e5e` ([53112271359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53112271359)).
 - [ ] Cross-section semantic-vacuity/identity/source-version audit.
 - [ ] A1 current-Act source/effective-interval reconciliation and independent South African legal review.
+
+
+## Whole-Act source-unit mapping — accepted
+
+- [x] 693/693 unique nested-source IDs mapped to active DVA-only modules/predicates/tests or explicit structural dispositions, with reverse traceability.
+- [x] 27/27 separate Preamble/Schedule source units mapped (18 front matter/Arrangement; nine Schedule units).
+- [x] 720/720 locator paths reconciled; arithmetic and shared-edge deduplication recorded.
+- [x] Exact-head full CI passed at `a79438f5390b178c304173cd2b6d64b9cc40b0cc`.
+- [ ] Global semantic-vacuity/cross-section identity assurance.
+- [ ] A1 current-source/effective-interval and Gazette visual review.
+- [ ] U-083/U-096 interpretation, commencement/external-law holds and independent South African legal review.
