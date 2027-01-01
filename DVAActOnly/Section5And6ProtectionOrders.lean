@@ -2625,6 +2625,17 @@ example : DVASection6PoliceForwardingDutySatisfied
       forwardingInPrescribedManner := True } := by
   simp [DVASection6PoliceForwardingDutySatisfied]
 
+
+example : ¬ DVASection6PoliceForwardingDutySatisfied
+    { finalProtectionOrderIssued := True
+      complainantChosenPoliceStationIdentity := 30
+      forwardedToPoliceStationIdentity := 30
+      certifiedOrderAndWarrantForwardedByClerk := True
+      forwardingClerkIdentity := 0
+      forwardedImmediately := True
+      forwardingInPrescribedManner := True } := by
+  simp [DVASection6PoliceForwardingDutySatisfied]
+
 example : ¬ DVASection6PoliceForwardingDutySatisfied
     { finalProtectionOrderIssued := True
       complainantChosenPoliceStationIdentity := 30
