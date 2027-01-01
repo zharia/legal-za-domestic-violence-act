@@ -2361,7 +2361,9 @@ example : ¬ DVASection6FinalOrderServiceDutySatisfied
       serviceInPrescribedManner := True } := by
   simp [DVASection6FinalOrderServiceDutySatisfied,
     DVASection6FinalOrderServiceActorQualifies,
-    DVASection1ClerkOfCourtQualifies]
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1SheriffQualifies,
+    DVASection1PeaceOfficerQualifies]
 
 example : DVASection6FinalOrderServiceActorQualifies
     { finalProtectionOrderIssued := True
@@ -2418,7 +2420,8 @@ example : DVASection6FinalOrderServiceActorQualifies
       certifiedCopyServedOnComplainant := True
       originalWarrantServedOnComplainant := True
       serviceInPrescribedManner := True } := by
-  simp [DVASection6FinalOrderServiceActorQualifies]
+  simp [DVASection6FinalOrderServiceActorQualifies,
+    DVASection1SheriffQualifies,DVASection1PeaceOfficerQualifies]
 
 example : ¬ DVASection6FinalOrderServiceActorQualifies
     { finalProtectionOrderIssued := True
