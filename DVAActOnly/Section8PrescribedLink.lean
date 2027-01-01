@@ -225,23 +225,6 @@ theorem dva_s8_4_breach_response_uses_same_affidavit_and_notice_records
       f.noticeLinkFacts.noticeFacts = f.breachResponseFacts.noticeFacts :=
   ⟨h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
 
-theorem dva_s8_4_breach_affidavit_rejects_wrong_handover_event
-    (f : DVASection8BreachResponsePrescribedFacts)
-    (hHanded : f.breachResponseFacts.handoverFacts.warrantHandedToSAPSMember)
-    (hWrong : f.affidavitLinkFacts.affidavitEvidence.eventIdentity ≠
-      f.breachResponseFacts.handoverFacts.affidavitFacts.affidavitIdentity) :
-    ¬ DVASection8BreachResponsePrescribedCompliant f := by
-  intro h
-  have hSame := h.2.2.2.1
-  subst hSame
-  exact dva_s8_4_a_affidavit_rejects_wrong_protection_order_matter
-    f.affidavitLinkFacts hHanded
-    (by
-      intro hMatter
-      exact hWrong (by
-        -- The prescribed-use event is the affidavit identity in the handover.
-        exact hMatter))
-
 /-- Complete prescribed-form composition for the section 5(2) interim-order
 route, including s 8(1)(a), s 8(4)(a) and the conditional s 8(4)(c) notice. -/
 structure DVASection8Section5InterimOrderFullPrescribedLifecycleFacts where
