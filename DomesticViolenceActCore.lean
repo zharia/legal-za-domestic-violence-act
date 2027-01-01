@@ -2299,6 +2299,38 @@ theorem act_only_core_s6_2b_requires_same_qualified_clerk
       f.clerkFacts.personIdentity = f.clerkIdentity :=
   ⟨h.1,h.2.1⟩
 
+theorem act_only_core_s6_2a_first_trigger_requires_positive_notification_and_date_identities
+    (f : DVASection6ClerkReturnDateNotificationFacts)
+    (h : DVASection6_2AClerkReturnDateNotificationSatisfied f)
+    (hTrigger : f.respondentAppeared ∧ ¬ f.complainantAppeared) :
+    0 < f.notificationEventIdentity ∧ 0 < f.extendedDateIdentity :=
+  dva_s6_2a_first_trigger_requires_positive_notification_and_date_identities
+    f h hTrigger
+
+theorem act_only_core_s6_2a_second_trigger_requires_positive_notification_and_date_identities
+    (f : DVASection6ClerkReturnDateNotificationFacts)
+    (h : DVASection6_2AClerkReturnDateNotificationSatisfied f)
+    (hTrigger : ¬ f.respondentAppeared ∧ ¬ f.complainantAppeared) :
+    0 < f.notificationEventIdentity ∧ 0 < f.extendedDateIdentity :=
+  dva_s6_2a_second_trigger_requires_positive_notification_and_date_identities
+    f h hTrigger
+
+theorem act_only_core_s6_2b_triggered_notification_requires_positive_event_and_date_identities
+    (f : DVASection6ClerkNewReturnDateNotificationFacts)
+    (h : DVASection6_2BClerkNewReturnDateNotificationSatisfied f)
+    (hTriggered : f.newReturnDateSetForOralEvidence) :
+    0 < f.notificationEventIdentity ∧ 0 < f.newReturnDateIdentity :=
+  dva_s6_2b_triggered_notification_requires_positive_event_and_date_identities
+    f h hTriggered
+
+theorem act_only_core_s6_6a_triggered_forwarding_requires_positive_event_and_order_identities
+    (f : DVASection6ClerkForwardCopiesFacts)
+    (h : DVASection6ClerkForwardCopiesSatisfied f)
+    (hIssued : f.finalProtectionOrderIssued) :
+    0 < f.forwardingEventIdentity ∧ 0 < f.finalOrderIdentity :=
+  dva_s6_6a_triggered_forwarding_requires_positive_event_and_order_identities
+    f h hIssued
+
 theorem act_only_core_s6_6_a_requires_same_qualified_clerk
     (f : DVASection6ClerkForwardCopiesFacts)
     (h : DVASection6ClerkForwardCopiesSatisfied f) :
