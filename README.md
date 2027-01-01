@@ -1,43 +1,19 @@
-## Superseding continuation — 2 January 2027: U-225 s 10 prescribed-application lifecycle composition accepted
+## Superseding continuation — 2 January 2027: U-225/U-226 Section 10 prescribed lifecycle composition accepted
 
-**Latest accepted code head:** `87ab7d632111c304f2e38a7ecfd94b40915b7ec4`; exact-head full CI [53215006925](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215006925) passed every gate, including executable model inventory. U-219–U-225 are accepted bounded technical corrections.
+**Latest accepted code head:** `70974cbf74df3dcf524d0c1c95dc2e3cde0733e5`; exact-head full CI [53215427012](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215427012) passed every gate, including executable model inventory. U-219–U-226 are accepted bounded technical corrections.
 
-**U-225 — s 10(1)(a) prescribed application evidence joined to the s 6 lifecycle:** added wrappers for the variation-application, court-decision and clerk-notice routes. Each requires the typed prescribed-use record to contain the exact application facts used by the corresponding s 10/s 6 lifecycle. Extraction theorems bind the prescribed use-site, application-notice event and protection-order matter to the same s 6 final order; detached-application rejection and active-core projections are included.
+**U-225 — s 10(1)(a) prescribed application evidence:** added wrappers for the variation-application, court-decision and clerk-notice routes. Each requires the typed prescribed-use record to contain the exact application facts used by the corresponding s 10/s 6 lifecycle. Extraction theorems bind the prescribed use-site, application-notice event and protection-order matter to the same s 6 final order; detached-application rejection and active-core projections are included. Exact-head full CI [53215006925](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215006925) passed at `87ab7d632111c304f2e38a7ecfd94b40915b7ec4`.
 
-The first run [53214807037](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53214807037) caught three invalid nested-conjunction projections in the executable inventory. These were corrected in `87ab7d632111c304f2e38a7ecfd94b40915b7ec4`; the subsequent exact-head run [53215006925](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215006925) passed the full workflow.
+**U-226 — s 10(3) prescribed outcome notice:** extended the s 10/s 6 clerk-notice composition so the prescribed notice evidence must use the exact notice facts in the same clerk-notice lifecycle. Extraction binds the prescribed use-site, notice event and protection-order matter to the same s 6 final order. Negative theorems reject detached notice facts, a wrong notice event and a wrong order. The trigger remains conditional on variation or setting aside.
 
-Source record: `source/b2-s10-prescribed-application-s6-lifecycle-composition-2027-01-02.md`.
+Source records:
+- `source/b2-s10-prescribed-application-s6-lifecycle-composition-2027-01-02.md`
+- `source/b2-s10-outcome-notice-s6-lifecycle-composition-2027-01-02.md`
+
+U-225's first inventory run exposed three invalid conjunction projections; the proof corrections were made and the subsequent exact-head run passed. U-226 exact-head full CI [53215427012](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215427012) passed all gates.
 
 **Remaining project gates:** global Batch 16A–16F assurance; U-157 substantive reverse traceability; statutory interpretation/commencement holds U-056/U-076/U-078/U-083/U-096/U-177 and s 6A; independent qualified South African legal review; and exact-head CI after this documentation synchronization. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
-
-## Superseding continuation — 1 January 2027: Section 9, 10 and 13 integrity tranche accepted
-
-**Latest accepted code head:** `18aacd2e95e48d41995568ab5e77aff3a2ddcbcf`. Exact-head full CI [53212343104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53212343104) passed every gate, including executable model inventory.
-
-**U-219–U-222 — Section 9 accepted:**
-- **U-219 — s 9(1):** removed the unused `protectionOrderIdentity` from the standalone weapon-seizure order facts. A positive regression confirms that s 9(1) does not require a prior s 5/s 6 protection order. The distinct s 9(4)(a) final-order notification trigger remains conditional.
-- **U-220 — s 9(1)(a):** removed the unused `threatMadeByMeansOfThisWeapon` fact. The statutory threat limb expressly applies whether or not the threat was made by means of the seized weapon; a named positive regression preserves this.
-- **U-221 — s 9(4)(b)(i):** removed an unused firearm-authorisation outcome enum/field while preserving the operative requirement that the station commander determine whether the respondent holds the specified authorisation.
-- **U-222 — s 9(2):** renamed clerk/court fields to identify the court that made the s 9(1) seizure order, avoiding a misleading implication that this route depends on a protection-order court. Existing identity equalities and regression semantics are unchanged.
-
-**U-223 — Section 10 accepted:** removed the unconsumed `DVASection10Relief` enum/field. The common court-order outcome is represented by `courtOrderIssued`; retained s 10(3)'s notice trigger is explicitly equivalent to that outcome. Added a named equivalence theorem, a negative regression rejecting a notice trigger without an issued order, and active-core projections. The court's s 10(2) discretion and its three cumulative satisfaction requirements remain unchanged.
-
-**U-224 — Section 13(1)(c) accepted:** prescribed-manner evidence is now bound to the court's alternative-service order/finding event and the actual document, not to the later alternative-service execution event. Added a positive order identity, a zero-identity negative regression, positive and wrong-event negative prescribed-link regressions, and active-core projections. The distinct execution-event identity remains conditional on actual alternative service. No prior failed service attempt is imposed.
-
-Source records:
-- `source/b2-s9-1-standalone-seizure-order-no-protection-order-prerequisite-2027-01-01.md`
-- `source/b2-s9-1-threat-route-no-means-of-weapon-requirement-2027-01-01.md`
-- `source/b2-s9-4-b-firearm-authorisation-outcome-unused-field-2027-01-01.md`
-- `source/b2-s9-2-clerk-court-is-seizure-order-court-terminology-2027-01-01.md`
-- `source/b2-s10-relief-discriminator-and-s10-3-notice-trigger-2027-01-01.md`
-- `source/b2-s13-prescribed-manner-evidence-binds-court-order-event-2027-01-01.md`
-
-Exact-head code CI passed individually: U-219 [53209085304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209085304), U-220 [53209375875](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209375875), U-221 [53209573543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209573543), U-222 [53209724926](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209724926), U-223 [53210510005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53210510005), and U-224 [53212343104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53212343104).
-
-**Whole project remains IN PROGRESS — NOT COMPLETE.** Global Batch 16A–16F assurance, U-157 substantive reverse traceability, statutory interpretation/commencement holds and independent qualified South African legal review remain open. Documentation synchronization requires exact-head CI after these updates.
-
----
 
 ## Superseding continuation — 1 January 2027: Section 9 and Section 10 integrity tranches accepted
 
