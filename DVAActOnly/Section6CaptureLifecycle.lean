@@ -290,9 +290,9 @@ theorem dva_s6_5_peace_officer_must_be_identified_by_issuing_court
   have hActorFields := by
     simpa [DVASection6FinalOrderServiceActorQualifies, hPeaceOfficer]
       using hActorQualifies
-  rw [dva_s6_5_6_lifecycle_binds_issuing_court_to_service_court
-    lifecycleFacts h]
-  exact hActorFields.2.2.1
+  exact hActorFields.2.2.1.trans
+    (dva_s6_5_6_lifecycle_binds_issuing_court_to_service_court
+      lifecycleFacts h).symm
 
 
 
