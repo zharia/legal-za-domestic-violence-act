@@ -4223,4 +4223,30 @@ theorem act_only_core_s8_3_prescribed_affidavit_uses_same_prior_warrant_lifecycl
     f h
 
 
+
+theorem act_only_core_s8_s5_further_warrant_uses_same_interim_order_and_parties
+    (f : DVASection8Section5FurtherWarrantLifecycleFacts)
+    (h : DVASection8Section5FurtherWarrantLifecycleCompliant f)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts.furtherWarrantFacts) :
+    f.furtherWarrantFacts.furtherWarrantFacts.protectionOrderIdentity =
+        f.section5LifecycleFacts.section5LifecycleFacts.orderIdentity ∧
+      f.furtherWarrantFacts.furtherWarrantFacts.complainantIdentity =
+        f.section5LifecycleFacts.section5LifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+      f.furtherWarrantFacts.furtherWarrantFacts.respondentIdentity =
+        f.section5LifecycleFacts.section5LifecycleFacts.orderFacts.applicationRespondentIdentity :=
+  dva_s8_s5_further_warrant_uses_same_interim_order_and_parties f h hTrigger
+
+theorem act_only_core_s8_s6_further_warrant_uses_same_final_order_and_parties
+    (f : DVASection8Section6FurtherWarrantLifecycleFacts)
+    (h : DVASection8Section6FurtherWarrantLifecycleCompliant f)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts.furtherWarrantFacts) :
+    f.furtherWarrantFacts.furtherWarrantFacts.protectionOrderIdentity =
+        f.section6LifecycleFacts.section6LifecycleFacts.finalOrderIdentity ∧
+      f.furtherWarrantFacts.furtherWarrantFacts.complainantIdentity =
+        f.section6LifecycleFacts.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+      f.furtherWarrantFacts.furtherWarrantFacts.respondentIdentity =
+        f.section6LifecycleFacts.section6LifecycleFacts.serviceFacts.respondentIdentity :=
+  dva_s8_s6_further_warrant_uses_same_final_order_and_parties f h hTrigger
+
+
 end DomesticViolenceAct
