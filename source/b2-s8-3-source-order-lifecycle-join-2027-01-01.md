@@ -25,7 +25,7 @@ Implementation commits:
 - `8c2b40366334a271550f74f8ef123603c8572377` — source-specific s 5/s 6 composition.
 - `111f9139cceb9583a02dddbbeb57fcb803ee83a3` — active-core projections.
 
-Exact-head full CI is pending. U-217 is not accepted until the complete workflow, including executable model inventory, passes.
+Exact-head full CI [53206997115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206997115) passed every gate, including executable model inventory. **U-217 is accepted** for this bounded source-specific s 5(2)/s 6 order and party composition.
 
 ## Remaining work
 
