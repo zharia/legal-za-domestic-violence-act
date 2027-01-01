@@ -100,3 +100,7 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-046 | The s 9(4)(b) station-commander decision must retain the s 9(4)(a) notification's identity continuity to the same s 6 final order. | Compose the s 9(4)(b) decision with the s 6 final-order lifecycle through the notification; preserve order/respondent/court and trigger identity. Do not treat a locally compliant station-commander decision as proof of cross-section continuity. | U-195; `DVAActOnly/Section9Section6StationCommanderJoin.lean`; `source/b2-s9-s6-station-commander-join-2027-01-01.md` |
+
+
+| DEC-047 | The s 10 variation application must refer to the same s 6 final order, court, complainant and respondent. | Join the s 10 application to the s 6 final-order lifecycle; require an actually made application while preserving applicant-role and notice conditions. | U-196; `DVAActOnly/Section10Section6LifecycleJoin.lean`; `source/b2-s10-s6-variation-join-2027-01-01.md` |
+| DEC-048 | The s 10 court decision and resulting order must remain attached to the same s 6 final order and parties. | Compose s 10 court-decision compliance with the s 6 lifecycle; preserve the discretionary statutory satisfaction conditions and bind the resulting court-order identity. | U-197; `DVAActOnly/Section10Section6LifecycleJoin.lean`; `source/b2-s10-s6-court-decision-join-2027-01-01.md` |
