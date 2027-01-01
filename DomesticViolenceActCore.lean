@@ -2446,6 +2446,21 @@ theorem act_only_core_s13_1_a_clerk_service_requires_same_qualified_clerk
       DVASection1ClerkOfCourtQualifies clerkFacts := by
   simpa [DVASection13ServiceActorQualifies,hClerk] using h.1
 
+
+theorem act_only_core_s13_1_a_service_requires_positive_event_identity
+    (f : DVASection13ServiceFacts)
+    (h : DVASection13ServiceCompliant f) :
+    0 < f.serviceEventIdentity :=
+  dva_s13_1_a_service_requires_positive_event_identity f h
+
+theorem act_only_core_s13_1_b_shared_residence_service_requires_positive_event_identity
+    (f : DVASection13SharedResidencePersonalServiceFacts)
+    (h : DVASection13SharedResidencePersonalServiceCompliant f)
+    (hShared : f.complainantAndRespondentShareSameResidence) :
+    0 < f.serviceEventIdentity :=
+  dva_s13_1_b_shared_residence_service_requires_positive_event_identity
+    f h hShared
+
 theorem act_only_core_s13_1_b_shared_residence_personal_service_uses_DVA_clerk
     (f : DVASection13SharedResidencePersonalServiceFacts)
     (h : DVASection13SharedResidencePersonalServiceCompliant f)
