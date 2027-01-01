@@ -1,5 +1,6 @@
 import DVAActOnly.Section13ServiceAndFees
 import DVAActOnly.Section13ResidenceDefinitionLink
+import DVAActOnly.Section9To13PrescribedLink
 
 namespace DomesticViolenceAct
 
@@ -347,5 +348,64 @@ example : ¬ DVASection13SharedResidenceEndToEndCompliant
     DVASection1ClerkOfCourtQualifies,DVASection1ResidenceQualifies,
     s13EndToEndFixture,s13EndToEndOrdinaryFacts,
     s13EndToEndSharedFacts,s13EndToEndClerk]
+
+
+
+/-! ## U-231 — typed prescribed-manner evidence in shared-residence service
+
+Paragraph (a)'s prescribed-manner evidence and the paragraph (a)/(b)
+same-event shared-residence composition are now tied to the exact same
+affected-recipient record. This keeps the prescribed-use proof on the
+ordinary-service event that the hand/personal-service and residence
+requirements also consume.
+-/
+
+structure DVASection13SharedResidencePrescribedEndToEndFacts where
+  endToEndFacts : DVASection13SharedResidenceEndToEndFacts
+  prescribedServiceFacts : DVASection13OrdinaryServicePrescribedLinkFacts
+
+def DVASection13SharedResidencePrescribedEndToEndCompliant
+    (f : DVASection13SharedResidencePrescribedEndToEndFacts) : Prop :=
+  DVASection13SharedResidenceEndToEndCompliant f.endToEndFacts ∧
+  DVASection13OrdinaryServicePrescribedLinked f.prescribedServiceFacts ∧
+  f.prescribedServiceFacts.serviceFacts = f.endToEndFacts.affectedRecipientFacts
+
+theorem dva_s13_shared_residence_prescribed_service_uses_same_event_and_document
+    (f : DVASection13SharedResidencePrescribedEndToEndFacts)
+    (h : DVASection13SharedResidencePrescribedEndToEndCompliant f) :
+    f.prescribedServiceFacts.prescribedMannerEvidence.useSite =
+        .section13OrdinaryServiceManner ∧
+      f.prescribedServiceFacts.prescribedMannerEvidence.eventIdentity =
+        f.endToEndFacts.affectedRecipientFacts.serviceFacts.serviceEventIdentity ∧
+      f.prescribedServiceFacts.prescribedMannerEvidence.matterIdentity =
+        f.endToEndFacts.affectedRecipientFacts.serviceFacts.documentIdentity := by
+  have hSame := h.2.2
+  have hImmediate :=
+    dva_s13_shared_residence_end_to_end_requires_immediate_service
+      f.endToEndFacts h.1
+  have hImmediatePrescribed :
+      f.prescribedServiceFacts.serviceFacts.serviceFacts.serviceEffectedImmediately := by
+    rw [hSame]
+    exact hImmediate
+  have hEvidence :=
+    dva_s13_1_a_service_requires_prescribed_manner_evidence
+      f.prescribedServiceFacts h.2.1 hImmediatePrescribed
+  have hEvent := congrArg
+    (fun x : DVASection13AffectedRecipientFacts =>
+      x.serviceFacts.serviceEventIdentity) hSame
+  have hDocument := congrArg
+    (fun x : DVASection13AffectedRecipientFacts =>
+      x.serviceFacts.documentIdentity) hSame
+  exact ⟨hEvidence.1, hEvidence.2.1.trans hEvent,
+    hEvidence.2.2.trans hDocument⟩
+
+theorem dva_s13_shared_residence_prescribed_service_rejects_detached_recipient_facts
+    (f : DVASection13SharedResidencePrescribedEndToEndFacts)
+    (hDetached :
+      f.prescribedServiceFacts.serviceFacts ≠
+        f.endToEndFacts.affectedRecipientFacts) :
+    ¬ DVASection13SharedResidencePrescribedEndToEndCompliant f := by
+  intro h
+  exact hDetached h.2.2
 
 end DomesticViolenceAct
