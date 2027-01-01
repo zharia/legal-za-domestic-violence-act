@@ -606,6 +606,13 @@ theorem act_only_core_s6_1_1a_4_full_lifecycle_requires_route_specific_order_for
   exact ⟨hForms.1,hForms.2.1,hForms.2.2,
     h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2⟩
 
+
+theorem act_only_core_s6_5_6_lifecycle_binds_issuing_court_to_service_court
+    (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
+    (h : DVASection6FinalOrderCaptureLifecycleCompliant lifecycleFacts) :
+    lifecycleFacts.courtIdentity = lifecycleFacts.serviceFacts.courtIdentity :=
+  dva_s6_5_6_lifecycle_binds_issuing_court_to_service_court lifecycleFacts h
+
 theorem act_only_core_s6_5_peace_officer_must_be_identified_by_issuing_court
     (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
     (servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts)
