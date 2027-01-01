@@ -2789,6 +2789,13 @@ theorem act_only_core_s8_6_requires_simultaneous_charge_right_explanation
     f h hHandover hApplicable
 
 
+theorem act_only_core_s8_4_c_issued_notice_requires_positive_identity
+    (f : DVASection8NoticeFacts)
+    (h : DVASection8NoticeCompliant f)
+    (hIssued : f.noticeIssued) :
+    0 < f.noticeIdentity :=
+  dva_s8_4_c_issued_notice_requires_positive_identity f h hIssued
+
 theorem act_only_core_s8_4_a_handover_requires_prescribed_breach_affidavit
     (f : DVASection8WarrantHandoverFacts)
     (h : DVASection8WarrantHandoverCompliant f)
