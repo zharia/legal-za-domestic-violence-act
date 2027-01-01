@@ -613,4 +613,22 @@ example : ¬ DVASection17ParagraphAContraventionQualifies
   simp [DVASection17ParagraphAContraventionQualifies,
     s17ParagraphAContraventionFixture]
 
+example : ¬ DVASection17ParagraphAContraventionQualifies
+    { s17ParagraphAContraventionFixture True with
+      orderIssuedUnderSection7 := False } := by
+  simp [DVASection17ParagraphAContraventionQualifies,
+    s17ParagraphAContraventionFixture]
+
+example : ¬ DVASection17ParagraphAContraventionQualifies
+    { s17ParagraphAContraventionFixture True with
+      termImposedInProtectionOrder := False } := by
+  simp [DVASection17ParagraphAContraventionQualifies,
+    s17ParagraphAContraventionFixture]
+
+example : ¬ DVASection17ParagraphAContraventionQualifies
+    { s17ParagraphAContraventionFixture True with
+      breachOccurred := False } := by
+  simp [DVASection17ParagraphAContraventionQualifies,
+    s17ParagraphAContraventionFixture]
+
 end DomesticViolenceAct
