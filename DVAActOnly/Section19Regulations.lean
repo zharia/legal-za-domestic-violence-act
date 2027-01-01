@@ -274,18 +274,6 @@ structure DVASection19RegulationFacts where
   offenceProvisionIncluded : Prop
   offencePenalty : Option DVASection19RegulationPenalty
 
-theorem dva_s19_1_b_i_requires_financial_assistance_for_both_party_classes
-    (f : DVASection19RegulationFacts)
-    (h : DVASection19RegulationCompliant f)
-    (hMade : f.regulationMade)
-    (hSubject : DVASection19RegulationSubject.financialAssistanceComplainantOrRespondent
-      ∈ f.subjects) :
-    f.financialAssistanceForComplainantWithoutMeans ∧
-      f.financialAssistanceForRespondentWithoutMeans :=
-  (h hMade).2.2.1
-    DVASection19RegulationSubject.financialAssistanceComplainantOrRespondent
-    hSubject
-
 def DVASection19RegulationCompliant
     (f : DVASection19RegulationFacts) : Prop :=
   f.regulationMade →
@@ -315,6 +303,18 @@ def DVASection19RegulationCompliant
         ∃ penalty,
           f.offencePenalty = some penalty ∧
           DVASection19RegulationPenaltyCompliant penalty))
+
+theorem dva_s19_1_b_i_requires_financial_assistance_for_both_party_classes
+    (f : DVASection19RegulationFacts)
+    (h : DVASection19RegulationCompliant f)
+    (hMade : f.regulationMade)
+    (hSubject : DVASection19RegulationSubject.financialAssistanceComplainantOrRespondent
+      ∈ f.subjects) :
+    f.financialAssistanceForComplainantWithoutMeans ∧
+      f.financialAssistanceForRespondentWithoutMeans :=
+  (h hMade).2.2.1
+    DVASection19RegulationSubject.financialAssistanceComplainantOrRespondent
+    hSubject
 
 theorem dva_s19_regulation_must_be_made_by_DVA_defined_minister
     (f : DVASection19RegulationFacts)
