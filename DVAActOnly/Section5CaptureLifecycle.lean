@@ -211,6 +211,21 @@ theorem dva_s5_2_3_6_full_lifecycle_rejects_wrong_respondent_service_event
   exact dva_s5_3_a_service_rejects_wrong_event
     respondentServicePrescribedLinkFacts hWrongEvent h.2.1
 
+theorem dva_s5_2_3_6_full_lifecycle_rejects_wrong_served_respondent
+    (lifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts)
+    (orderPrescribedLinkFacts : DVASection5InterimOrderPrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5InterimNotificationPrescribedLinkFacts)
+    (respondentServicePrescribedLinkFacts : DVASection5RespondentServicePrescribedLinkFacts)
+    (effectFacts : DVASection5InterimOrderEffectFacts)
+    (hWrongRespondent :
+      respondentServicePrescribedLinkFacts.serviceFacts.servedRespondentIdentity ≠
+        lifecycleFacts.orderFacts.applicationRespondentIdentity) :
+    ¬ DVASection5InterimOrderFullPrescribedLifecycleCompliant
+      lifecycleFacts orderPrescribedLinkFacts notificationPrescribedLinkFacts
+      respondentServicePrescribedLinkFacts effectFacts := by
+  intro h
+  exact hWrongRespondent h.2.2.2.2.2.1
+
 
 
 private def s5CaptureRelationship
@@ -1353,5 +1368,29 @@ example : ¬ DVASection5InterimOrderFullPrescribedLifecycleCompliant
     s5InterimOrderEffectFixture
     (by simp [s5InterimRespondentServiceWrongEventFixture,
       s5InterimRespondentServicePrescribedLinkFixture])
+
+
+private def s5InterimRespondentServiceWrongRespondentFixture :
+    DVASection5RespondentServicePrescribedLinkFacts :=
+  { s5InterimRespondentServicePrescribedLinkFixture with
+    serviceFacts := {
+      s5InterimRespondentServicePrescribedLinkFixture.serviceFacts with
+      servedRespondentIdentity := 99 } }
+
+example : ¬ DVASection5InterimOrderFullPrescribedLifecycleCompliant
+    s5CaptureNotificationLinkFixture
+    s5CaptureOrderPrescribedLinkFixture
+    s5CaptureNotificationPrescribedLinkFixture
+    s5InterimRespondentServiceWrongRespondentFixture
+    s5InterimOrderEffectFixture := by
+  exact dva_s5_2_3_6_full_lifecycle_rejects_wrong_served_respondent
+    s5CaptureNotificationLinkFixture
+    s5CaptureOrderPrescribedLinkFixture
+    s5CaptureNotificationPrescribedLinkFixture
+    s5InterimRespondentServiceWrongRespondentFixture
+    s5InterimOrderEffectFixture
+    (by simp [s5InterimRespondentServiceWrongRespondentFixture,
+      s5InterimRespondentServicePrescribedLinkFixture,
+      s5CaptureOrderFacts])
 
 end DomesticViolenceAct
