@@ -402,3 +402,12 @@ Source/model record: source/b2-s10-s6-court-decision-join-2027-01-01.md. Exact-h
 The positive value is an internal correlation token, not a statutory numeric identifier, uniqueness rule, authentication claim or additional reporting duty. The s 2B(4) offence remains tied to failure to comply with subsection (1), not a separate offence for subsection (2).
 
 This does not close Batch 16A–16F globally, U-157 substantive assurance, unresolved statutory interpretation/commencement holds or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+## U-198/U-199 — s 10 clerk notice and s 13 service-document cross-section joins — CLOSED; FULL CI VERIFIED
+
+U-198 binds the s 10(3) clerk notice, clerk court and both notice recipients to the same s 6 final order and parties. U-199 binds the s 13 shared-residence document group to the actual s 6(5)(a) respondent-side order or s 6(5)(b) complainant-side order/warrant, preserving same-document/event/actor continuity.
+
+## U-200/U-201 — fixture and active-core field corrections — CLOSED; FULL CI VERIFIED
+
+U-200 supplied the missing s 10 court-decision court identity in the representative fixture and added wrong-court rejection. U-201 corrected the s 13 join to use recipientIdentity (the actual shared-residence service field) and added negative recipient/document mismatch regressions. Exact-head full CI [53198545882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53198545882) passed at fbadbbc2e1d2caa314cd404f8d1ce908e1259260, including proof-hole scan and executable model inventory.
