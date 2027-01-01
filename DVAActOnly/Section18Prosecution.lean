@@ -173,6 +173,17 @@ def DVASection18DecisionPermittedWeaponThreatOnly
         action = .withdrawCharge))) ∨
     ∃ a, authorisation = some a ∧ DVASection18AuthorisationIdentityLinkedValid a
 
+theorem dva_s18_1_weapon_threat_refusal_requires_identity_linked_authorisation_under_narrow_reading
+    (p : DVASection18ProtectedProsecutionFacts)
+    (a : Option DVASection18AuthorisationIdentityLink)
+    (hWeapon : DVASection18WeaponThreatBranchQualifies p)
+    (hPermitted : DVASection18DecisionPermittedWeaponThreatOnly
+      p .refuseToInstituteProsecution a) :
+    ∃ auth, a = some auth ∧ DVASection18AuthorisationIdentityLinkedValid auth := by
+  rcases hPermitted with hNotWeaponBranch | hAuthorised
+  · exact False.elim (hNotWeaponBranch ⟨hWeapon,Or.inl rfl⟩)
+  · exact hAuthorised
+
 theorem dva_s18_protected_prosecution_requires_DVA_complainant
     (f : DVASection18ProtectedProsecutionFacts)
     (h : DVASection18ProtectedProsecutionQualifies f) :
