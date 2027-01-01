@@ -1,0 +1,54 @@
+# Reporting integrity batch — 1 January 2027
+
+**Status:** Active; bounded U-210 implementation awaits exact-head full CI.  
+**Scope:** Current operative DVA 116 of 1998 only. No external procedural instruments or prescribed-form contents are reconstructed.
+
+## Objective
+
+Continue the Batch 16C/16F reporting and notification integrity review. Bind reporting facts, procedure records, protection records and their consumers to the same report, reporter and applicable statutory status. Do not mistake local component predicates for proof that the complete reporting lifecycle composes.
+
+## U-210 — section 2B reporting/protection/procedure continuity
+
+### Finding
+
+Section 2B(1) reporting duty facts and section 2B(3) protection facts were already linked by report and reporter identity, and the protection link related its section 2B(1) status to the recipient/timing duty. Section 2B(2)'s report-procedure facts were not included in that same protection composition. Section 2A already had a stronger reporting/procedure/protection composition.
+
+### Implementation
+
+Added `DVASection2BReportingProtectionProcedureLink` in `DVAActOnly/ReportingProtection.lean`. It binds:
+
+- section 2B(1) report identity to section 2B(2) procedure report identity;
+- section 2B(1) reporter identity to section 2B(2) procedure reporter identity;
+- the same report and reporter to the section 2B(3) protection record;
+- the existing conditional section 2B(2) procedure compliance;
+- the existing section 2B(3) protection link to the section 2B(1) recipient/timing duty; and
+- procedure report-made status to the protection record's section 2B(1) report status.
+
+Extraction theorems expose same-report/same-reporter continuity and procedure compliance. Generic negative theorems reject mismatched report and reporter identities. `DomesticViolenceActCore.lean` exposes the composition in the active DVA-only core.
+
+### Implementation commits
+
+- `25739fbd446a894486618431fc3140c94adba4ab`
+- `b039878f0ef555c15ed74583a9c13d0aad9c5f6e`
+- `34ebbe058a29c02fefc28760a597dd64bab4555d`
+- `e748e72d52e114633fe79bd3aeeb8b2d49194ccf` (source-record issue-number correction)
+
+### Verification
+
+Exact-head full CI for code head `34ebbe058a29c02fefc28760a597dd64bab4555d` is [workflow 53202839402](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202839402). Acceptance requires all of the repository's gates: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory. The issue remains **implemented, not accepted** until that run succeeds at the exact code head or a later head containing the correction.
+
+## Remaining reporting-integrity work
+
+U-210 is a bounded correction, not a global reporting closure. Continue the source-first review of:
+
+1. Section 2A/2B report, reporter, protected-person, recipient and procedural-record continuity across every applicable consumer.
+2. Section 2A/2B protection, immunity and confidentiality links, including conditional branches and the interests-of-justice exception.
+3. Reporting chronology and correlation identities across sections 2, 2A, 2B, 3, 4, 4A, 5–6, 8–10, 13 and 17 where an actual statutory hand-off exists.
+4. Negative cases for detached reports, substituted reporters/recipients, stale or mismatched notifications, and conditional duties that must not fire when their triggers are absent.
+5. Reverse traceability from each accepted predicate and regression to the operative current-Act source unit.
+
+Do not create artificial identity requirements where the Act does not require them. Do not treat an internal correlation token as proof of real-world identity, authenticity, completeness or successful external delivery.
+
+## Global completion blockers
+
+Batch 16A–16F and U-157 substantive assurance remain open. Statutory interpretation and commencement holds, including U-056, U-076, U-078, U-083, U-096, U-177 and s 6A commencement, remain unresolved within their documented source boundaries. Independent qualified South African legal review remains an external release gate. The project remains **IN PROGRESS — NOT COMPLETE**.
