@@ -422,8 +422,7 @@ private def s6FinalOrderCaptureLifecycleFixture :
       forwardedImmediately := True
       forwardingInPrescribedManner := True
       forwardingEventIdentity := 611
-      finalOrderIdentity := 1000
-      forwardingClerkIdentity := 60 }
+      finalOrderIdentity := 1000 }
     repositoryFacts := {
       finalProtectionOrderIssued := True
       integratedRepositoryFacts := {
