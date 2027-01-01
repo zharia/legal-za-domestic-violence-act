@@ -1,3 +1,59 @@
+# Current authoritative completion worklist — 1 January 2027
+
+**This section supersedes every historical unchecked item below.** The older checklist entries are retained as audit history and must not be treated as current tasks where a later acceptance record closes or supersedes them.
+
+## Accepted programme work
+
+- [x] AR-001–AR-093: all ten source/semantic batches accepted with per-unit source/model/test and reverse-traceability matrices.
+- [x] A5: all 52 section 1 definition candidates scanned and dispositioned; 72/72 prescribed-use sites joined; 46-hit domestic-violence umbrella scan accepted.
+- [x] B1 whole-Act source hierarchy: 693/693 nested IDs and 27/27 Preamble/Schedule units reconciled; 720/720 locator paths mapped.
+- [x] A1 technical source-evidence tranche: 35 current components / 49 version-operation rows, targeted Gazette image review and discrepancy dispositions accepted. Only the independent legal-review and source-boundary holds remain.
+- [x] Batch 16 focused closures U-158–U-184, including actor/order/event identity corrections and exact structural inventories, as individually recorded in the Batch 16 increment.
+- [x] U-027 closed for current-Act s 4/s 4A model and traceability scope against accepted Batches 12 and 13.
+
+## Active technical work
+
+### 1. Batch 16 global cross-section assurance — OPEN
+
+- [ ] **16A — Actor/protected-person continuity:** finish the whole-Act review of complainant, respondent, child, related person, third-party actor, functionary, clerk, sheriff, peace officer and other DVA-defined actors across every operative consumer. Verify identity, role, recipient and hand-off continuity.
+- [ ] **16B — Order/court/proceeding continuity:** finish the whole-Act review of application, interim/final order, order term, variation, warrant, seizure order, appeal/review and court identities across all composed lifecycles.
+- [ ] **16C — Incident/communication/evidence chronology:** finish the whole-Act review of incident, report, suspicion, communication, disclosure, provider, affidavit, hearing record, service, notification, repository and chronology joins.
+- [ ] **16D — Statutory alternatives and conditionality:** audit mandatory/discretionary duties, alternative routes, triggers, exceptions, negative conditions, no-action branches and statutory thresholds for both under- and over-constraint.
+- [ ] **16E — Semantic-vacuity and unused-fact audit:** inspect all active predicates and consumers for tautologies, unused fields, disconnected facts, vacuous implications, duplicate definitions, unsupported propositions and unconsumed declarations.
+- [ ] **16F — Final correction and acceptance:** for each confirmed defect, update the source disposition, predicate, active-core projection, positive/negative/boundary regressions and reverse traceability; exact-head full CI must pass.
+
+### 2. U-185 — s 5–6 event-correlation batch — OPEN; exact-head verification pending
+
+The triggered s 5(7)(b)–(c), s 5(8)(b), s 6(2A), s 6(2B) and s 6(6)(a) event/date/order identity gates and regressions are implemented. The s 5 no-interim-order prescribed-use lifecycle now retains an application correlation field and binds it to the same lifecycle application; a wrong-application regression is included. Do not close U-185 until the final exact-head workflow, including executable model inventory, succeeds.
+
+### 3. U-157 whole-Act assurance — PARTIALLY CLOSED
+
+The structural 720/720 locator mapping is accepted. Remaining work is substantive reverse assurance: verify every operative source unit against its active predicate/test or reasoned non-formalisation, and complete the cross-section semantic-vacuity/identity/source-version audit. Do not redo accepted row mapping absent a demonstrated defect.
+
+## External legal and commencement gates
+
+- [ ] **Independent South African legal review:** obtain a suitably qualified reviewer independent of the repository author; record scope, reviewer, date, findings and dispositions. This is not self-certifiable by CI.
+- [ ] **U-083:** obtain legal interpretation of the s 1 “close relationship” five-factor criteria and retain/revise the provisional model only on reasoned authority.
+- [ ] **U-078:** obtain legal interpretation of the s 1 harassment paragraph (a) trailing belief clause.
+- [ ] **U-096:** obtain legal interpretation of the s 18(1) trailing authorisation proviso scope.
+- [ ] **U-177:** obtain legal interpretation of whether the s 6(5) common actor phrase requires one natural person across both recipient-specific service acts or permits separately qualified actors.
+- [ ] **U-076:** retain the literal s 15(2)(c)–(d) cross-references and obtain reasoned legal disposition; do not silently transpose them.
+- [ ] **U-056 and other temporal holds:** resolve case-sensitive transitional applicability only with qualified legal analysis and permitted authoritative evidence.
+- [ ] **U-055 / s 6A:** establish commencement only if an authoritative proclamation within the permitted source boundary is produced. Do not infer commencement from development or appointment milestones.
+- [ ] **Other commencement/effective-interval holds:** preserve explicit unresolved intervals where Act 14/2021 s 28(1), transitional provisions or external instruments are outside the admitted corpus.
+- [ ] **U-059 / U-082 evidence boundary:** retain real-world identity/authentication, external completeness and repository-operational evidence as limitations unless independently sourced and verified.
+
+## Final release gate
+
+- [ ] Exact-head full CI passes on the final code and documentation commit: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory.
+- [ ] All Batch 16A–16F acceptance criteria and U-157 substantive assurance are closed or explicitly dispositioned.
+- [ ] Independent legal review and every legal/commencement hold are recorded with a reasoned outcome.
+- [ ] Publish a versioned release only after the preceding gates pass. Until then, project status remains **IN PROGRESS — NOT COMPLETE**.
+
+---
+
+**Historical checklist below:** retained for audit provenance only. Its unchecked items are superseded by this authoritative worklist and later acceptance records above.
+
 ## 1 January 2027 — current implementation checkpoint
 
 **Latest accepted code head:** `4d54b805537615c68c29e99a451ff736c0dad21a` on `main`. Exact-head full CI [53174571034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174571034) passed every gate: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
