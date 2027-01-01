@@ -122,9 +122,9 @@ Every module above is imported by `DomesticViolenceActCore.lean`. The unit matri
 
 
 
-## U-146 — s 13(2) appropriate-case model
+## U-146 — s 13(2) means test — CLOSED
 
-The prior means-test trigger is removed. Assistance now activates only where the service is under the Act, a fee is payable and the DVA-qualified court determines the case appropriate; the same court identity and DVA-defined beneficiary are bound. Scheme coverage is recorded for complainant and respondent classes in appropriate cases. Added positive, negative and boundary regressions. Exact-head CI pending.
+The prior court-appropriateness model was source-inaccurate and is superseded. The retained s 13(2) text expressly requires State assistance for complainants/respondents who lack means. The corrected model requires that means condition, both beneficiary classes, Act service, payable fee and DVA party identity; the exact-head full CI passed at `e490629da79882bdfac6d668d0650d6b7c83ae5c` ([53102778196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53102778196)).
 
 
 ## U-146 source correction — s 13(2) means test

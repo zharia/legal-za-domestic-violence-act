@@ -71,9 +71,9 @@ Work required:
 - [x] Update the source review, aggregate status, unresolved issues and completion progress. The separate 676-row historical processing-subset provenance remains open and is not a Batch 7 statutory-path acceptance blocker.
 
 
-## U-146 — s 13(2) appropriate-case/court identity correction
+## U-146 — source-corrected means test; CLOSED
 
-The statute says assistance must be made available "in appropriate cases"; it does not itself define this as a means test. The model now represents the court's appropriateness determination explicitly and binds the duty to a typed, DVA-qualified court with matching identity. Scheme coverage is for both complainant and respondent classes in appropriate cases. No external means test or regulation is invented. Negative court identity/qualification regressions and a non-appropriate-case boundary are added. U-146 is open pending exact-head full CI; AR-070 remains open.
+The initial court-appropriateness interpretation was source-inaccurate and is superseded. The retained s 13(2) text expressly requires assistance for complainants/respondents who lack means. The corrected model and passing exact-head CI are recorded in `docs/UNRESOLVED_ISSUES.md`.
 
 
 ## U-146 source correction

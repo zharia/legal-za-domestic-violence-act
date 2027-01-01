@@ -2609,12 +2609,11 @@ The apparent s 10–13 omission was a parsing error: the 693-row nested register
 
 ## U-146 — s 13(2) means-test correction — CLOSED; EXACT-HEAD CI VERIFIED (1 January 2027)
 
-**Finding:** The prior model replaced the statutory phrase "in appropriate cases" with an exclusive "beneficiary lacks means" trigger, despite s 13(2) not defining appropriate cases as a means test. It also did not bind the assistance decision to a DVA-qualified court, although the subsection imposes the duty on "the court".
+**Source correction:** The first U-146 interpretation incorrectly treated the retained s 13(2) as lacking a means test and introduced an unsupported court-appropriateness/court-qualification gate. The controlling consolidated Act text expressly requires State financial assistance for a complainant or respondent who does not have the means to pay fees of any service under the Act.
 
-**Correction:** The scheme now records assistance coverage for complainants and respondents in appropriate cases. The service-fee facts carry a court identity, typed section 1 court facts and an explicit `courtDeterminedCaseAppropriate` proposition. Where service is under the Act, a fee is payable and the court determines the case appropriate, the model requires same-court identity, a DVA-qualified court and the relevant DVA-defined beneficiary/scheme coverage. The model no longer invents a means test; external regulations and criteria for "appropriate cases" remain outside the formalisation unless an authorised source supplies them. Added negative court-identity/unqualified-court regressions and a non-appropriate-case boundary regression.
+**Corrected model:** Scheme coverage is explicit for both statutory party classes lacking means. An individual fee route requires service under the Act, a payable fee and lack of means, and binds the beneficiary to the DVA-defined complainant or respondent. The model remains a representation of the mandatory regulation-making duty and statutory eligibility conditions; it does not invent a court determination, a self-executing payment order or a means-assessment procedure.
 
-**Verification:** implementation commits `a60eee182ee11df12d609afa9c1f7dd1ebf1df8a`, `1d9467ee19d98b6b6ab051f14b9a243e95a0817b`, `dbd61e308db4e546cd0800089313450eb5b0b211`, `2cc6caa0a2613bb251e7426f8d00b488b31ca38f`; exact-head full CI pending. U-146 remains open until the DVA-only boundary, Lean build and executable model inventory pass.
-
+**Verification:** exact-head full CI passed at `e490629da79882bdfac6d668d0650d6b7c83ae5c`: [workflow 53102778196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53102778196). U-146 is closed for implementation and executable verification. Detailed s 19 regulations and evidential standards for lack of means remain outside the admitted source scope.
 
 ## U-146 source correction — s 13(2) means test (1 January 2027)
 
