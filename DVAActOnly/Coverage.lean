@@ -84,6 +84,7 @@ theorem subsection_coverage_has_every_component :
     subsectionCoverage.length = allActComponents.length := by decide
 
 
+set_option maxRecDepth 10000 in
 /-- Exact ordered component and subsection projection. A count-only
 check could pass after a component was omitted and another duplicated; this
 equality validates every label and its registered subsection identifiers. -/
