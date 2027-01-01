@@ -314,8 +314,8 @@ The final-order capture lifecycle now requires the lifecycle issuing-court ident
 **Batch 16 remains active:** the focused U-186/U-187 closures do not complete the global actor/protected-person, order/court/proceeding, chronology/evidence, alternatives/conditionality, semantic-vacuity/unused-fact and reverse-traceability audit. U-157 and external legal/source gates remain open.
 
 
-## U-188 — s 9(3) disconnected metadata removal — IMPLEMENTED; VERIFICATION PENDING (1 January 2027)
+## U-188 — s 9(3) disconnected metadata removal — CLOSED; EXACT-HEAD FULL CI PASSED (1 January 2027)
 
 A whole-repository exact-name search established that `distinctiveMarkIdentity` and `retentionPeriodIdentity` in `DVASection9ParagraphBWeaponCustodyFacts` had no consumer beyond their declarations and positive fixture. They were removed, rather than assigned arbitrary numeric semantics. The existing mark-to-weapon identity equality, distinctive-mark assignment, police custody, court-determined retention period and same-court binding remain unchanged.
 
-Source disposition: `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`. Code commit `f1b35980b27e33d34ad6c4dac78d8b862cef6247`; workflow [53192674797](https://github.com/zharia/legal-za-domestic-violence-act) passed the full Lean build and preceding gates; executable model inventory was still running at entry time. U-188 remains pending until the complete workflow succeeds. This bounded correction does not close Batch 16E globally.
+Source disposition: `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`. Code commit `471fddef853d64e048424b06c9ce5026da1ff7ba`; workflow [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) passed the full Lean build and preceding gates; executable model inventory passed. U-188 is closed for this bounded technical integrity correction. This bounded correction does not close Batch 16E globally.
