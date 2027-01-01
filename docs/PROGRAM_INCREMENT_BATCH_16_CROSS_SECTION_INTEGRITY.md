@@ -587,7 +587,7 @@ Batch 16A–16F global assurance, U-157 substantive reverse traceability, statut
 
 
 
-## U-214 — s 8(4)(a)/(c) breach-response prescribed forms composed with both order lifecycles — IMPLEMENTED; EXACT-HEAD CI IN PROGRESS
+## U-214 — s 8(4)(a)/(c) breach-response prescribed forms composed with both order lifecycles — CLOSED; EXACT-HEAD FULL CI PASSED
 
 **Finding:** The prescribed breach-affidavit and written-notice links were not required by the composed s 5(2)/s 6 warrant lifecycle. The base breach-response predicate was required when a warrant was handed to a SAPS member, but the prescribed-use links could remain detached from the exact handover and notice records consumed by that response.
 
@@ -595,7 +595,21 @@ Batch 16A–16F global assurance, U-157 substantive reverse traceability, statut
 
 **Source/model record:** `source/b2-s8-breach-response-prescribed-lifecycle-join-2027-01-01.md`. Implementation commits: `f1aeed0d8d494e3194f800a82e7082b61f16dedd`, `1b97ba46699f5af8f72af0ddfb85b73e3d6f9fd9`, `13ad19a97a450d6ead01b244fe57fd93eb9e952d`.
 
-**Verification:** exact-head full CI [53205718026](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205718026) has passed the DVA-only boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution and full Lean build; executable model inventory remains in progress. Do not close U-214 until the final gate succeeds.
+**Verification:** exact-head full CI [53205718026](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205718026) passed every gate, including executable model inventory. **U-214 is closed** for this bounded s 8(4)(a)/(c) composition gap.
 
 Batch 16A–16F global assurance, U-157 substantive reverse traceability, statutory interpretation/commencement holds and independent qualified South African legal review remain open. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+
+## U-215 — s 8(3) further warrant must resolve to the existing issued warrant lifecycle — IMPLEMENTED; EXACT-HEAD CI IN PROGRESS
+
+**Finding:** The s 8(3) further-warrant predicate bound positive prior-warrant metadata, the protection order, complainant and respondent, and required a distinct further-warrant identity. It did not require the existing-warrant identity to resolve to the same actually issued warrant in the s 8(1)/(2) authorisation/status lifecycle.
+
+**Correction:** Added `DVASection8FurtherWarrantExistingLifecycleCompliant`. Only when the s 8(3) affidavit trigger is satisfied, the existing warrant must have a compliant s 8(1)/(2) lifecycle, must have been issued, and must match the further-warrant record's existing warrant, protection order and court identities. Added a positive composed executable fixture and negative theorems rejecting a substituted warrant, an unissued prior warrant, a different protection order and a different court. The active core exposes the same-warrant/same-order/same-court/issued conditions.
+
+**Source/model record:** `source/b2-s8-3-existing-warrant-lifecycle-join-2027-01-01.md`. Implementation commits: `0846f3c4b9666bacc3a6f4328baf2ade65da4ac6`, `2515b34abab1e198257245842e1d0075992ddbbe`, `9de010008d04e05d6b61712c9c23ab1f38367f06`, `2ae9a44ac6a64d7b25e18b13a1d95a737f4a9f55`.
+
+**Verification:** exact-head CI is pending; do not close U-215 until the full workflow, including executable model inventory, passes.
+
+Further source-sensitive s 5(2)/s 6 party/order-lifecycle joins and affidavit prescribed-use binding remain under review. Global Batch 16A–16F, U-157, statutory interpretation/commencement holds and independent qualified South African legal review remain open. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
