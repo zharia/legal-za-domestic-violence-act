@@ -1,6 +1,6 @@
 # Current authoritative status — 1 January 2027
 
-**Main code head:** `bd50951cea807ad935a4e25e14b424abb97b80d1`; exact-head full CI passed [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686).
+**Main code head:** `341666ad568b3103953b86c10ae26501db194156`; exact-head full CI passed [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686).
 
 **Completed foundation:** AR-001–AR-093 (Batches 1–10); A5's 52 definition-consumer candidates and 72 prescribed-use sites (Batch 11); AR-011–AR-030 (Batches 12–13); 18 Preamble/Arrangement units (Batch 14); 185 section 1 source units (Batch 15); 720/720 source-path locator mapping; and A1 technical source-evidence acceptance. Focused Batch 16 closures include U-158–U-190, with U-188/U-189/U-190 accepted by exact-head full CI.
 
@@ -1193,3 +1193,6 @@ The current technical checkpoint is `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5`. 
 
 
 - U-190 (Batch 16B): the s 6 final-order lifecycle now binds the s 6(6)(a) forwarding record's order identity to the lifecycle final-order identity; mismatch regression and active-core projection added. Exact-head full CI [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed at `bd50951cea807ad935a4e25e14b424abb97b80d1`, including executable model inventory. Source: `source/b2-s6-forwarding-final-order-identity-join-2027-01-01.md`.
+
+
+- U-191 (Batch 16D): corrected the s 8(1) overconstraint so both s 5(2) interim and s 6 final protection-order routes are accepted in their proper use-context; added positive coverage for both and a negative misclassification regression. Exact-head full CI [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093) passed at 341666ad568b3103953b86c10ae26501db194156. Source: source/b2-s8-1-final-order-coverage-2027-01-01.md.
