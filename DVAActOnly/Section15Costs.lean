@@ -91,7 +91,11 @@ theorem dva_s15_2_mandatory_cost_categories_have_no_duplicates :
 
 structure DVASection15MandatoryCostsFacts where
   finalProtectionOrderIssuedUnderSection6 : Prop
+  finalProtectionOrderIdentity : Nat
+  finalProtectionOrderCourtIdentity : Nat
   respondentIdentity : Nat
+  costOrderFinalProtectionOrderIdentity : Nat
+  costOrderCourtIdentity : Nat
   costOrderAgainstRespondentIdentity : Nat
   costOrderMade : Prop
   costCategories : List DVASection15MandatoryCostCategory
@@ -105,6 +109,8 @@ def DVASection15MandatoryCostsOrderQualifies
   f.finalProtectionOrderIssuedUnderSection6 →
   (f.costOrderMade ∧
     f.costOrderAgainstRespondentIdentity = f.respondentIdentity ∧
+    f.costOrderFinalProtectionOrderIdentity = f.finalProtectionOrderIdentity ∧
+    f.costOrderCourtIdentity = f.finalProtectionOrderCourtIdentity ∧
     ∀ category, category ∈ dvaSection15MandatoryCostCategories →
       category ∈ f.costCategories)
 
@@ -114,6 +120,8 @@ theorem dva_s15_2_mandatory_costs_requires_final_protection_order_trigger
     (hFinal : f.finalProtectionOrderIssuedUnderSection6) :
     f.costOrderMade ∧
       f.costOrderAgainstRespondentIdentity = f.respondentIdentity ∧
+      f.costOrderFinalProtectionOrderIdentity = f.finalProtectionOrderIdentity ∧
+      f.costOrderCourtIdentity = f.finalProtectionOrderCourtIdentity ∧
       ∀ category, category ∈ dvaSection15MandatoryCostCategories →
         category ∈ f.costCategories :=
   h hFinal
@@ -131,7 +139,7 @@ theorem dva_s15_2_mandatory_costs_include_all_four_enumerated_categories
     (hFinal : f.finalProtectionOrderIssuedUnderSection6) :
     ∀ category, category ∈ dvaSection15MandatoryCostCategories →
       category ∈ f.costCategories :=
-  (h hFinal).2.2
+  (h hFinal).2.2.2
 
 example : DVASection15DiscretionaryCostsOrderQualifies
     {
@@ -172,7 +180,11 @@ example : ¬ DVASection15DiscretionaryCostsOrderQualifies
 example : DVASection15MandatoryCostsOrderQualifies
     {
       finalProtectionOrderIssuedUnderSection6 := True
+      finalProtectionOrderIdentity := 150
+      finalProtectionOrderCourtIdentity := 1
       respondentIdentity := 20
+      costOrderFinalProtectionOrderIdentity := 150
+      costOrderCourtIdentity := 1
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := True
       costCategories := dvaSection15MandatoryCostCategories } := by
@@ -182,7 +194,11 @@ example : DVASection15MandatoryCostsOrderQualifies
 example : ¬ DVASection15MandatoryCostsOrderQualifies
     {
       finalProtectionOrderIssuedUnderSection6 := True
+      finalProtectionOrderIdentity := 150
+      finalProtectionOrderCourtIdentity := 1
       respondentIdentity := 20
+      costOrderFinalProtectionOrderIdentity := 150
+      costOrderCourtIdentity := 1
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := False
       costCategories := dvaSection15MandatoryCostCategories } := by
@@ -191,7 +207,11 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
 example : ¬ DVASection15MandatoryCostsOrderQualifies
     {
       finalProtectionOrderIssuedUnderSection6 := True
+      finalProtectionOrderIdentity := 150
+      finalProtectionOrderCourtIdentity := 1
       respondentIdentity := 20
+      costOrderFinalProtectionOrderIdentity := 150
+      costOrderCourtIdentity := 1
       costOrderAgainstRespondentIdentity := 21
       costOrderMade := True
       costCategories := dvaSection15MandatoryCostCategories } := by
@@ -201,7 +221,11 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
 example : ¬ DVASection15MandatoryCostsOrderQualifies
     {
       finalProtectionOrderIssuedUnderSection6 := True
+      finalProtectionOrderIdentity := 150
+      finalProtectionOrderCourtIdentity := 1
       respondentIdentity := 20
+      costOrderFinalProtectionOrderIdentity := 150
+      costOrderCourtIdentity := 1
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := True
       costCategories :=
@@ -214,7 +238,11 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
 example : DVASection15MandatoryCostsOrderQualifies
     {
       finalProtectionOrderIssuedUnderSection6 := False
+      finalProtectionOrderIdentity := 150
+      finalProtectionOrderCourtIdentity := 1
       respondentIdentity := 20
+      costOrderFinalProtectionOrderIdentity := 150
+      costOrderCourtIdentity := 1
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := False
       costCategories := [] } := by
@@ -223,7 +251,11 @@ example : DVASection15MandatoryCostsOrderQualifies
 example : ¬ DVASection15MandatoryCostsOrderQualifies
     {
       finalProtectionOrderIssuedUnderSection6 := True
+      finalProtectionOrderIdentity := 150
+      finalProtectionOrderCourtIdentity := 1
       respondentIdentity := 20
+      costOrderFinalProtectionOrderIdentity := 150
+      costOrderCourtIdentity := 1
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := True
       costCategories :=
@@ -236,7 +268,11 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
 example : ¬ DVASection15MandatoryCostsOrderQualifies
     {
       finalProtectionOrderIssuedUnderSection6 := True
+      finalProtectionOrderIdentity := 150
+      finalProtectionOrderCourtIdentity := 1
       respondentIdentity := 20
+      costOrderFinalProtectionOrderIdentity := 150
+      costOrderCourtIdentity := 1
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := True
       costCategories :=
@@ -249,7 +285,11 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
 example : ¬ DVASection15MandatoryCostsOrderQualifies
     {
       finalProtectionOrderIssuedUnderSection6 := True
+      finalProtectionOrderIdentity := 150
+      finalProtectionOrderCourtIdentity := 1
       respondentIdentity := 20
+      costOrderFinalProtectionOrderIdentity := 150
+      costOrderCourtIdentity := 1
       costOrderAgainstRespondentIdentity := 20
       costOrderMade := True
       costCategories :=
