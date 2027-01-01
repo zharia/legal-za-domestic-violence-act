@@ -971,3 +971,10 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 ## Global ledger reconciliation — current verified structure
 
 The locator crosswalk records 720/720 unique locator paths, 693 mapped to the nested register and 27 to the Preamble/Schedule register; zero unmatched rows, destination collisions or canonical-ID collisions. The separate 693-to-AR attachment manifest records 483 nested IDs attached to one or more AR rows, 22 attached to multiple AR rows, and 210 without an AR attachment. Those 210 are classified as 26 structural component roots plus 184 section 1 definition nodes; the 185-row section 1 matrix now maps the section 1 component and all 184 definition nodes. Batch 14 maps the 18 front-matter/Arrangement units and Batch 10 maps the nine Schedule parent/operative units. This reconciles the inventory structures; it does not by itself close cross-section semantic-vacuity, A1 or independent legal review.
+
+
+## 1 January 2027 — 720/720 source-unit mapping accepted
+
+All 693 unique nested-source IDs and all 27 separate Preamble/Schedule source units now have source-to-model/disposition mapping and reverse traceability. AR-001–AR-093 matrices deduplicate to 507 unique nested IDs (515 occurrences less eight shared edges); the Section 1 matrix adds 185; the Preamble component adds one, completing 693. The separate 27-row Preamble/Schedule register is 18 front matter/Arrangement plus nine Schedule units. See `source/b2-whole-act-720-source-unit-closure-2027-01-01.md`.
+
+Exact-head full CI passed at `a79438f5390b178c304173cd2b6d64b9cc40b0cc` ([53112135956](https://github.com/zharia/legal-za-domestic-violence-act)). Source mapping/reverse traceability is closed; global semantic-vacuity/cross-section identity assurance, A1 source currency/effective intervals and Gazette visual review, U-083/U-096, commencement/external-law holds and independent legal review remain open.
