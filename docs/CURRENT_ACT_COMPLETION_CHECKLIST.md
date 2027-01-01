@@ -656,3 +656,15 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 
 - [x] U-155: s 3A typed domestic-violence evidence bound to same reported incident; mismatch regression and active-core theorem; exact-head CI passed at `29ee5bc159d687872634454f4c17e2321e4eee72`.
 - [ ] U-156: determine the source-grounded relationship between s 1 domestic-violence definition and incident/report/suspicion thresholds in ss 2, 2A, 2B and 3.
+
+## Batch 12/13 — AR-011–AR-030 accepted
+
+- [x] Batch 12 AR-011–AR-020: 49/49 nested units source/model/test mapped and reverse-traced.
+- [x] Batch 13 AR-021–AR-030: 66/66 source-unit occurrences mapped and reverse-traced; seven s 4A units overlap Batch 12 and s 17(2) overlaps Batch 8.
+- [x] U-155: s 3A typed DVA evidence bound to the same reported incident; negative mismatch regression and active-core projection.
+- [x] Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028`.
+- [x] AR-001–AR-093 batch-level source/model/test acceptance complete.
+- [ ] Batch 11 A5 52-term definition-consumer audit.
+- [ ] Global 720-row/693-unit semantic and reverse-traceability assurance.
+- [ ] Semantic-vacuity/cross-section identity and source-version consistency.
+- [ ] A1 source-currency/visual review; U-156/U-083/U-096; commencement holds; independent South African legal review.
