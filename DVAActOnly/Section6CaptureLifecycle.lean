@@ -130,6 +130,16 @@ theorem dva_s6_6_a_lifecycle_binds_forwarding_clerk_to_same_record
     f.forwardingFacts.forwardingClerkIdentity = f.forwardingClerkIdentity := by
   simp_all [DVASection6FinalOrderCaptureLifecycleCompliant]
 
+
+theorem dva_s6_6_a_lifecycle_rejects_different_forwarding_clerk_identity
+    (f : DVASection6FinalOrderCaptureLifecycleFacts)
+    (hWrong :
+      f.forwardingFacts.forwardingClerkIdentity ≠ f.forwardingClerkIdentity) :
+    ¬ DVASection6FinalOrderCaptureLifecycleCompliant f := by
+  intro h
+  exact hWrong
+    (dva_s6_6_a_lifecycle_binds_forwarding_clerk_to_same_record f h)
+
 theorem dva_s6_6_a_lifecycle_rejects_forwarding_for_different_final_order
     (f : DVASection6FinalOrderCaptureLifecycleFacts)
     (hWrong : f.forwardingFacts.finalOrderIdentity ≠ f.finalOrderIdentity) :
