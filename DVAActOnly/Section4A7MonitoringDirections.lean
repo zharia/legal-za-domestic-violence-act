@@ -152,6 +152,16 @@ theorem dva_s4a_7_rejects_member_under_different_commander
   exact hWrong
     (dva_s4a_7_member_commanding_officer_is_same_station_commander f h)
 
+theorem dva_s4a_7_rejects_member_identity_mismatch
+    (f : DVASection4A7DirectionFacts)
+    (hWrong : f.memberFacts.personIdentity ≠ f.memberIdentity) :
+    ¬ DVASection4A7DirectionCompliant f := by
+  intro h
+  exact hWrong
+    (dva_s4a_7_direction_requires_station_area_and_same_commanded_member
+      f h).2.2.2.2.1
+
+
 theorem dva_s4a_7_every_action_is_bound_to_notice_member_parties_and_residence
     (f : DVASection4A7DirectionFacts)
     (h : DVASection4A7DirectionCompliant f)
