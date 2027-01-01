@@ -338,3 +338,10 @@ Source/model record: `source/b2-s6-forwarding-final-order-identity-join-2027-01-
 ## U-191 — s 8(1) section 6 final-order route restored — CLOSED; FULL CI VERIFIED (1 January 2027)
 
 The s 8(1) predicate no longer excludes the section 6 use-context. The enacted text expressly covers protection orders issued in terms of s 5(2) or s 6. The s 6 final-order fixture and breach-response fixture now use the section 6 context; the s 5 interim route remains separately qualified. Positive tests cover both routes; a negative regression rejects a s 5 interim order marked as section 6 context. The active-core projection and source/crosswalk records were corrected. See source/b2-s8-1-final-order-coverage-2027-01-01.md and DEC-044. Exact-head full CI [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093) passed at 341666ad568b3103953b86c10ae26501db194156. **U-191 closed** for this bounded correction.
+
+
+## U-193 — s 6 final-order to s 8 warrant lifecycle identity join — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+The s 8 warrant authorisation is now joined to the actual s 6 final-order lifecycle for same order identity, issuing court and section 6 use-context. When handover to a SAPS member occurs, the handover order and respondent must match the s 6 lifecycle and the full s 8 breach-response predicate must hold. Added order/court mismatch rejection and conditional respondent mismatch theorem; exposed through active core.
+
+Source/model record: source/b2-s8-s6-final-order-warrant-join-2027-01-01.md. Exact-head full CI [53196258747](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196258747) passed at d30edd4d1baa33e38a8418d04df74ca559f6a086. **U-193 closed** for this bounded s 6-to-s 8 join.
