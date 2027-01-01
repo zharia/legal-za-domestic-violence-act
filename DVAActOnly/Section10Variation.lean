@@ -125,6 +125,8 @@ structure DVASection10CourtDecisionFacts where
   courtSatisfiedProperServiceOnRespondent : Prop
   complainantApplicationMadeFreelyAndVoluntarily : Prop
   courtOrderIssued : Prop
+  /-- Court making the variation/set-aside decision. -/
+  courtDecisionCourtIdentity : Nat
   courtOrderProtectionOrderIdentity : Nat
   courtOrderApplicantIdentity : Nat
   relief : DVASection10Relief
@@ -134,6 +136,8 @@ def DVASection10CourtDecisionCompliant
   DVASection10VariationProceedingsCompliant f.proceedingsFacts ∧
     (f.courtOrderIssued →
       (f.proceedingsFacts.applicationFacts.applicationMade ∧
+        f.courtDecisionCourtIdentity =
+          f.proceedingsFacts.applicationFacts.courtIdentity ∧
         f.courtSatisfiedMaterialChangeSinceOriginalOrder ∧
         f.courtSatisfiedGoodCause ∧
         f.courtSatisfiedProperServiceOnRespondent ∧
@@ -161,6 +165,14 @@ theorem dva_s10_2_court_order_requires_application
     f.proceedingsFacts.applicationFacts.applicationMade :=
   (h.2 hOrder).1
 
+theorem dva_s10_2_court_order_is_made_by_application_court
+    (f : DVASection10CourtDecisionFacts)
+    (h : DVASection10CourtDecisionCompliant f)
+    (hOrder : f.courtOrderIssued) :
+    f.courtDecisionCourtIdentity =
+      f.proceedingsFacts.applicationFacts.courtIdentity :=
+  (h.2 hOrder).2.1
+
 theorem dva_s10_2_court_order_requires_all_statutory_satisfaction_findings
     (f : DVASection10CourtDecisionFacts)
     (h : DVASection10CourtDecisionCompliant f)
@@ -169,7 +181,7 @@ theorem dva_s10_2_court_order_requires_all_statutory_satisfaction_findings
       f.courtSatisfiedGoodCause ∧
       f.courtSatisfiedProperServiceOnRespondent := by
   rcases h.2 hOrder with
-    ⟨_,hChange,hCause,hService,_,_,_⟩
+    ⟨_,_,hChange,hCause,hService,_,_,_⟩
   exact ⟨hChange,hCause,hService⟩
 
 theorem dva_s10_2_complainant_application_requires_free_voluntary_choice
@@ -179,7 +191,7 @@ theorem dva_s10_2_complainant_application_requires_free_voluntary_choice
     (hApplicant : f.proceedingsFacts.applicationFacts.applicantRole =
       .complainant) :
     f.complainantApplicationMadeFreelyAndVoluntarily := by
-  have hFree := (h.2 hOrder).2.2.2.2.2.2
+  have hFree := (h.2 hOrder).2.2.2.2.2.2.2
   simp [hApplicant] at hFree
   exact hFree
 

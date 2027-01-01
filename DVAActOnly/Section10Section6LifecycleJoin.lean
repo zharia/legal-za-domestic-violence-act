@@ -123,6 +123,16 @@ theorem dva_s10_s6_court_decision_join_binds_same_order_court_and_parties
   rcases h with ⟨_, _, _, _, _, hOrder, hCourt, hRespondent, hComplainant, hCourtOrder⟩
   exact ⟨hOrder, hCourt, hComplainant, hRespondent, hCourtOrder⟩
 
+theorem dva_s10_s6_court_decision_uses_same_issuing_court
+    (f : DVASection10Section6CourtDecisionLifecycleFacts)
+    (h : DVASection10Section6CourtDecisionLifecycleCompliant f) :
+    f.courtDecisionFacts.courtDecisionCourtIdentity =
+      f.section6LifecycleFacts.courtIdentity := by
+  have hDecisionCourt :=
+    dva_s10_2_court_order_is_made_by_application_court
+      f.courtDecisionFacts h.2.1 h.2.2.1
+  exact hDecisionCourt.trans h.2.2.2.2.2.2.1
+
 theorem dva_s10_s6_court_decision_join_rejects_wrong_court_order_identity
     (f : DVASection10Section6CourtDecisionLifecycleFacts)
     (hWrong :

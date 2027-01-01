@@ -3201,6 +3201,13 @@ theorem act_only_core_s10_s6_clerk_notice_joins_same_order_court_and_parties
         f.section6LifecycleFacts.serviceFacts.respondentIdentity :=
   dva_s10_s6_clerk_notice_join_binds_same_order_court_and_parties f h
 
+theorem act_only_core_s10_s6_court_decision_uses_same_issuing_court
+    (f : DVASection10Section6CourtDecisionLifecycleFacts)
+    (h : DVASection10Section6CourtDecisionLifecycleCompliant f) :
+    f.courtDecisionFacts.courtDecisionCourtIdentity =
+      f.section6LifecycleFacts.courtIdentity :=
+  dva_s10_s6_court_decision_uses_same_issuing_court f h
+
 theorem act_only_core_s10_1_b_opposition_deadline_is_ten_days
     (application : DVASection10VariationApplicationFacts)
     (f : DVASection10OppositionFacts)
