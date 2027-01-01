@@ -286,17 +286,14 @@ These are structural/source-index assertions only. They do not formalise the sub
 
 **Batch 16 remains active:** global actor/protected-person, order/court/proceeding, chronology/evidence, statutory alternatives/conditionality, semantic-vacuity/unused-fact, active-core reachability and reverse-traceability audits remain open. U-177 interpretation, U-157 assurance, commencement holds and independent South African legal review remain explicit.
 
-## U-185 — s 5–6 triggered event-correlation identities (1 January 2027; implemented, acceptance pending)
+## U-185 — s 5–6 event-correlation and same-application continuity — CLOSED; FULL CI VERIFIED
 
-The s 5(7)(b)–(c) complainant notification/service, s 5(8)(b) forwarding, s 6(2A) extended return-date notification, s 6(2B) new return-date notification and s 6(6)(a) final-order forwarding branches now require positive internal correlation identities when triggered. Added positive extraction, zero-sentinel rejection and active-core projection theorems. Trigger conditionality is preserved; no event-distinctness or statutory numeric-ID requirement is introduced.
+Triggered event/date/order identities for s 5(7)(b)–(c), s 5(8)(b), s 6(2A), s 6(2B) and s 6(6)(a) are implemented with positive extraction and zero-sentinel rejection regressions. Conditionality and the two s 6(2A) trigger alternatives are preserved; no distinct-event or statutory numeric-ID requirement is introduced.
 
-The correction pass also repaired the s 2A fixture proof and s 5 no-interim-order lifecycle predicate/fixture. The unsupported extra s 5(4)(b) application-identity condition was withdrawn. Lean build passed at `7ebfec692c2d10a1013ee4d0fe483304d3010361`, but executable model inventory failed on a stale `applicationIdentity` field in a negative fixture. The field was explicitly removed in `8c67f99b26338e02582320e4c4dae2908d7660d` and confirmed absent from the current file. U-185 remains open until exact-head full CI passes on the final documentation head.
+The s 5(4)(a)–(c) no-interim-order lifecycle also binds the lifecycle application identity to the underlying s 4 direct-application record, the service-prescribed link to the same application, and the s 5(4)(b) notification record/application identity to that same application. Positive and wrong-application regressions are present. The application identity is correlation metadata for the prescribed-use join, not a standalone statutory numeric-ID requirement.
 
-**Batch 16 global acceptance remains open:** 16A actor/protected-person continuity; 16B order/court/proceeding continuity; 16C incident/communication/evidence chronology; 16D statutory alternatives/conditionality; 16E semantic-vacuity, disconnected facts, duplicate definitions and unused declarations; 16F complete correction/source/core/regression/verification acceptance. U-083/U-096 interpretation, U-157 assurance and commencement/source holds remain explicit.
+**Evidence:** `source/b2-s5-s6-event-correlation-integrity-2027-01-01.md`.
 
+**Verification:** exact-head full CI passed at `c9c49fc2addb0fc56962bd53fa5253492b771340`, [workflow 53188536560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53188536560), including DVA-only boundary, whitespace, proof-hole scan, pinned Lean/Lake, full build and executable model inventory. No Lean warnings were reported. **U-185 closed** for this bounded technical increment.
 
-## Batch 16E — active-core module reachability sub-gate CLOSED (1 January 2027)
-
-A repository-wide import-graph audit enumerated all 154 `DVAActOnly/*.lean` modules. The active core has 152 direct DVA-only imports; the two non-direct modules, `DVAActOnly.Reporting` and `DVAActOnly.Section5BDirectedParticulars`, are reachable through the directly imported modules `Section2A2BPrescribedLink`/`Offences` and `Section5BProviderDuties`/`Section5BDirectionAndInformationPrescribedLink` respectively. **154/154 modules are reachable**; neither is orphaned. Full import edges and method are recorded in `source/b2-active-core-import-reachability-2027-01-01.md`.
-
-This closes only the module-reachability sub-gate. It does not close Batch 16E's semantic-vacuity, unused-field, disconnected-fact, duplicate-definition or source-to-predicate/test audits, and it does not close Batch 16 overall.
+**Batch 16 remains open:** global 16A–16F actor/protected-person, order/court/proceeding, incident/document chronology, alternatives/conditionality, semantic-vacuity/unused-fact and complete source-to-predicate/test/reverse-traceability acceptance remain outstanding. U-157 substantive assurance, legal interpretation and commencement/source holds remain separate.
