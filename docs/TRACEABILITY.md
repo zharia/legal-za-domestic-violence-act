@@ -473,3 +473,10 @@ Remaining traceability work is the whole-Act 720-row semantic review and 693-row
 - s 18(5)(c) Secretariat and s 18(5)(d) National Commissioner reports now permit any positive interval no greater than six months; three-month reporting is compliant.
 - s 18B(1)–(4) all have active-core projections; all s 18B(1) mandatory conjuncts have negative regressions; s 18A operative/publication boundaries have negative regressions.
 - Batch 9 source review/crosswalk updated; exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow 53108655703](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
+
+
+## Batch 11 — A5 definition-consumer closure
+
+All 52 section 1 definition candidates now have source-first consumer dispositions. The 72-site prescribed inventory is exact, duplicate-free and complete. The functionary scan and 46-hit domestic-violence consumer map are complete. U-155/U-156 close the s 3A same-incident evidence link and provision-specific incident/report/suspicion semantics. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+Remaining traceability work is the global 720-row/693-unit semantic/reverse-traceability assurance, especially Preamble/Arrangement residuals, and semantic-vacuity/cross-section identity/source-version consistency. A1 source-currency and Gazette visual review, U-083/U-096, commencement holds and independent South African legal review remain separate.
