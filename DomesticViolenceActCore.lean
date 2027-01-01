@@ -1006,6 +1006,40 @@ theorem act_only_core_s18b_child_topic_inventory :
     dvaSection18BChildRelatedTopics.length = 3 :=
   dva_s18b_has_three_child_related_minimum_topics
 
+theorem act_only_core_s18b_subsection1_requires_all_responsible_DGs_and_consultees
+    (f : DVASection18BDirectiveIssuanceFacts)
+    (h : DVASection18BSubsection1Compliant f) :
+    (∀ dg, f.responsibleDirectorGeneralParticipates dg) ∧
+      (∀ portfolio, f.cabinetMemberConsulted portfolio) ∧
+      (∀ office, f.consultationOfficeConsulted office) ∧
+      f.matterReasonablyNecessaryOrExpedient ∧
+      f.matterToBeFollowedByFunctionariesAndOtherRelevantPersons ∧
+      f.concernsDealingWithIncidentsOfDomesticViolence ∧
+      f.directedToAchieveObjectsOfThisAct ∧
+      f.directivesPublishedInGazette := h
+
+theorem act_only_core_s18b_subsection2_requires_every_minimum_topic
+    (f : DVASection18BDirectiveContentFacts)
+    (h : DVASection18BSubsection2Compliant f) :
+    ∀ topic, topic ∈ dvaSection18BRequiredDirectiveTopics →
+      f.requiredTopicProvided topic :=
+  dva_s18b_subsection2_requires_every_minimum_topic f h
+
+theorem act_only_core_s18b_subsection3_requires_same_person_and_adequate_steps
+    (f : DVASection18BDirectiveFailureFacts)
+    (h : DVASection18BSubsection3Compliant f)
+    (hFailure : f.failedToComplyWithAnyDirective) :
+    f.disciplinaryStepsAgainstPersonIdentity = f.personIdentity ∧
+      f.adequateDisciplinaryStepsTaken :=
+  dva_s18b_subsection3_requires_adequate_steps_against_same_person f h hFailure
+
+theorem act_only_core_s18b_subsection4_requires_submission_before_effect
+    (f : DVASection18BParliamentSubmissionFacts)
+    (h : DVASection18BSubsection4Compliant f)
+    (hEffective : f.directivesHaveTakenEffect) :
+    f.submittedToParliamentBeforeTakingEffect :=
+  dva_s18b_subsection4_precedes_effect f h hEffective
+
 theorem act_only_core_s18b_child_topics_consume_DVA_child_definition
     (f : DVASection18BDirectiveContentFacts)
     (h : DVASection18BSubsection2Compliant f)
