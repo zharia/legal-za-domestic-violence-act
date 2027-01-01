@@ -644,7 +644,7 @@ Exact-head full CI [53206997115](https://github.com/zharia/legal-za-domestic-vio
 
 
 
-## U-218 — s 8(3) prescribed affidavit joined to source-specific prior-warrant/order lifecycle — IMPLEMENTED; EXACT-HEAD CI IN PROGRESS
+## U-218 — s 8(3) prescribed affidavit joined to source-specific prior-warrant/order lifecycle — CLOSED; EXACT-HEAD FULL CI PASSED
 
 **Finding:** U-216 tied the prescribed affidavit to the prior-warrant lifecycle, and U-217 tied that lifecycle to the source-specific s 5(2) or s 6 order/party lifecycle. Those two compositions could still be instantiated with distinct further-warrant fact records.
 
@@ -652,5 +652,5 @@ Exact-head full CI [53206997115](https://github.com/zharia/legal-za-domestic-vio
 
 **Source/model record:** `source/b2-s8-3-prescribed-source-lifecycle-composition-2027-01-01.md`. Implementation commits: `7f39abcb5b6d84ef5ddd5f164ebeb73e9ca6da23`, `4465366b7bf7f4746c6f69daf5cab551b788ff77`.
 
-Exact-head full CI is pending. U-218 is not accepted until all gates, including executable model inventory, pass. Global Batch 16A–16F, U-157, statutory interpretation/commencement holds and independent qualified South African legal review remain open.
+Exact-head full CI [53207322066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53207322066) passed all gates, including executable model inventory. **U-218 is closed** for this bounded source-specific prescribed-affidavit composition. Global Batch 16A–16F, U-157, statutory interpretation/commencement holds and independent qualified South African legal review remain open.
 
