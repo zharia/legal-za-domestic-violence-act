@@ -18,4 +18,4 @@ This is an identity and trigger continuity requirement. It does not add a new co
 
 ## Verification
 
-Implementation commit: `d454d3fc98d8f190c8496a5810e31c034034b734`. Exact-head full CI is pending; close U-204 only after the DVA-only import boundary, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory pass.
+Implementation commit: `d454d3fc98d8f190c8496a5810e31c034034b734`. Exact-head full CI passed at `2a0a7b1bd5e17ca760f0945d9a887d1f576aa8cb`, [workflow 53200217900](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53200217900), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory. **U-204 is closed** for this bounded s 15(2)-to-s 6 continuity gap.
