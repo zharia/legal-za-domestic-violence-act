@@ -91,6 +91,7 @@ inductive DVASection13FeeBeneficiary
   deriving DecidableEq, Repr
 
 structure DVASection13ServiceFeeFacts where
+  serviceDocumentIdentity : Nat
   serviceIsUnderThisAct : Prop
   feeForServiceIsPayable : Prop
   beneficiaryLacksMeans : Prop
@@ -315,7 +316,8 @@ private def s13ComplainantEvidence : DVASection1ComplainantEvidence :=
 example : DVASection13ServiceFeeAssistanceCompliant
     { complainantWithoutMeansCovered := True
       respondentWithoutMeansCovered := True }
-    { serviceIsUnderThisAct := True
+    { serviceDocumentIdentity := 31
+      serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       beneficiaryLacksMeans := True
       complainantIdentity := 3
@@ -329,7 +331,8 @@ example : DVASection13ServiceFeeAssistanceCompliant
 example : ¬ DVASection13ServiceFeeAssistanceCompliant
     { complainantWithoutMeansCovered := True
       respondentWithoutMeansCovered := False }
-    { serviceIsUnderThisAct := True
+    { serviceDocumentIdentity := 31
+      serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       beneficiaryLacksMeans := True
       complainantIdentity := 3
@@ -343,7 +346,8 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
 example : ¬ DVASection13ServiceFeeAssistanceCompliant
     { complainantWithoutMeansCovered := True
       respondentWithoutMeansCovered := True }
-    { serviceIsUnderThisAct := True
+    { serviceDocumentIdentity := 31
+      serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       beneficiaryLacksMeans := True
       complainantIdentity := 3
@@ -357,7 +361,8 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
 example : DVASection13ServiceFeeAssistanceCompliant
     { complainantWithoutMeansCovered := True
       respondentWithoutMeansCovered := True }
-    { serviceIsUnderThisAct := True
+    { serviceDocumentIdentity := 31
+      serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       beneficiaryLacksMeans := True
       complainantIdentity := 3
@@ -379,7 +384,8 @@ example : DVASection13ServiceFeeAssistanceCompliant
 example : ¬ DVASection13ServiceFeeAssistanceCompliant
     { complainantWithoutMeansCovered := True
       respondentWithoutMeansCovered := True }
-    { serviceIsUnderThisAct := True
+    { serviceDocumentIdentity := 31
+      serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       beneficiaryLacksMeans := True
       complainantIdentity := 3
@@ -401,7 +407,8 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
 example : DVASection13ServiceFeeAssistanceCompliant
     { complainantWithoutMeansCovered := True
       respondentWithoutMeansCovered := True }
-    { serviceIsUnderThisAct := True
+    { serviceDocumentIdentity := 31
+      serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
       beneficiaryLacksMeans := False
       complainantIdentity := 3
