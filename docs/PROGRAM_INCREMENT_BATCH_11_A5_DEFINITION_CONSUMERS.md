@@ -1,0 +1,70 @@
+# Program Increment — Batch 11: Section 1 definition-consumer audit (A5)
+
+**Status:** Active  
+**Date:** 1 January 2027  
+**Repository:** `zharia/legal-za-domestic-violence-act`  
+**Predecessor:** AR-001–AR-093 batch work accepted through Batch 10; exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c`.
+
+## Objective
+
+Complete the DVA-only source-first definition-to-operative-use audit for all 52 section 1 definition candidates. Every term must have an explicit disposition for each in-scope occurrence, and every operative use must map to an active DVA-only predicate, proof/test or a source-backed class-level obligation. Do not count legacy `DomesticViolence` modules, external statutes, regulations, forms, directives or operational instruments as DVA-only consumer proof.
+
+## Denominator and boundaries
+
+- **52** section 1 definition candidates in the current consolidated-text inventory.
+- **72/72** prescribed-use sites are already enumerated, duplicate-free, complete and operationally joined; this is a closed sub-inventory, not the whole A5 denominator.
+- The current A5 source record is `source/a5-act-only-definition-consumer-audit-2026-12-28.md`.
+- The controlling DVA source boundary excludes delegated instruments and external enactments except where the DVA definition expressly leaves an external qualification opaque.
+- Source-version/effective-interval reconciliation remains an A1/B1 gate; independent legal review remains Stage 10. These must be cross-linked, not misrepresented as completed by A5.
+
+## Work packages
+
+### 1. Source-first 52-term reconciliation
+- Reconcile each term's exact DVA definition and every current-Act occurrence against the consolidated Act and admitted amending instruments.
+- Classify each occurrence as operative consumer, class/content-level directive requirement, literal cross-reference/title, structural/parent use, external opaque qualification or no additional operative use.
+- Distinguish defined-term use from incidental ordinary-language matches.
+- Record every occurrence and a reasoned disposition; no bare “no consumer” assertion without a text scan.
+
+### 2. Active-core consumer closure
+- For every operative use, identify the active DVA-only module, predicate/theorem and positive/negative/boundary regression.
+- Confirm module reachability from `DomesticViolenceActCore.lean`.
+- Reject legacy-only or declaration-name-only evidence.
+- Preserve identity continuity where the Act requires the same person, party, event, document, order, court, communication, recipient or instrument.
+- For class-level directive content, model the class obligation without inventing individual case identities.
+- Keep external qualification predicates opaque and separate from DVA-defined eligibility.
+
+### 3. Known correction/verification updates
+- Confirm 72/72 prescribed-use sites and replace stale 27-site A5 text.
+- Confirm s 12(1)(a)/(b) complainant/respondent definition links against the exact-head full CI.
+- Confirm s 2A/s 2B social-worker/SAPS recipient-definition links against the active DVA-only core.
+- Complete the functionary scan across ss 2A, 4(3) and 18B(1), (2)(b), (2)(e), (3); preserve the distinction between class-level directive content and individual failure actors.
+- Expand the s 1 domestic-violence umbrella consumer inventory beyond a generic “16-form umbrella” statement.
+- Reconcile any remaining stale “CI pending/running/queued” entries against the current full-head CI, while retaining historic run references.
+
+### 4. Interpretation and external-source holds
+- Preserve U-083 close-relationship interpretation and s 18(1) U-096 scope reading as unresolved unless a source-authorised legal determination resolves them.
+- Keep external statutory definitions (e.g. professional registration, SAPS membership, older-person qualification, firearms categories) opaque.
+- Do not import delegated instruments or infer commencement dates excluded by the source mandate.
+
+### 5. Verification and acceptance
+- Complete a 52/52 row-level source-to-use-to-module/predicate/test matrix and reverse term-to-consumer map.
+- Confirm the 72-site prescribed inventory's exact length, duplicate-freedom and completeness theorem.
+- Run exact-head full CI: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake, full build and executable model inventory.
+- Update the A5 audit, traceability, unresolved issues, completion checklist and aggregate status.
+
+## Acceptance checklist
+
+- [ ] 52/52 terms have source-first occurrence scans and explicit dispositions.
+- [ ] Every operative consumer maps to an active DVA-only module and proof/test evidence.
+- [ ] All class-level, literal, external and no-use dispositions are explicit and source-backed.
+- [x] Prescribed-use sub-inventory: 72/72 exact, duplicate-free, complete and operationally joined.
+- [x] s 12 complainant/respondent links and s 2A/s 2B recipient links compile in the exact-head full DVA-only workflow.
+- [x] Functionary direct-use scan and class-level versus individual-actor distinctions recorded in the A5 matrix.
+- [ ] Remaining A5 gaps, including the detailed domestic-violence umbrella consumer inventory, are closed or source-backed as unresolved.
+- [ ] Reverse term-to-consumer traceability complete.
+- [ ] Exact-head full CI passes all gates.
+- [ ] Documentation and whole-programme remaining-work matrix updated.
+
+## Separate gates
+
+A1 source-currency/visual review, whole-Act 720-row source-path semantic acceptance, 693-row reverse traceability, semantic-vacuity/cross-section identity assurance, unresolved legal interpretations, commencement intervals and independent South African legal review remain separately tracked. Batch 11 does not close them by implication.
