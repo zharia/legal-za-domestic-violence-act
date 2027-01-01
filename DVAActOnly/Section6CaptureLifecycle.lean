@@ -160,8 +160,9 @@ theorem dva_s6_5_6_lifecycle_rejects_unprescribed_service
         f.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity) :
     ¬ DVASection6FinalOrderPrescribedCaptureLifecycleCompliant f := by
   intro h
-  exact dva_s6_5_final_order_service_rejects_wrong_event
-    f.servicePrescribedLinkFacts hIssued hWrongEvent (h.2.1)
+  have hServiceLink := h.2.1
+  have hEvidence := hServiceLink.2 hIssued
+  exact hWrongEvent hEvidence.2.1
 
 
 private def s6CaptureConsumerFixture
