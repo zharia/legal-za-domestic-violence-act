@@ -2768,7 +2768,7 @@ Exact-head full CI passed at `242bb06b3ff6d6fac186bf7916a258b0fbdbeea9` ([workfl
 **Verification:** exact-head full CI passed at `cec9c29f467747ef32c53db4e1a1afa2a4c3338c` ([workflow 53119026526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53119026526)); full Lean build and executable model inventory succeeded. Executable output: `Section 17(4) imprisonment ceiling (months): 3`. **Disposition: CLOSED.**
 
 
-## U-164 — s 5(7)(b) prescribed notification was not required by the composed service-return lifecycle — IMPLEMENTED; EXACT-HEAD CI PENDING (1 January 2027)
+## U-164 — initial implementation checkpoint — SUPERSEDED BY VERIFIED CLOSURE
 
 **Finding:** `DVASection5PostRespondentServicePrescribedLinked` correctly represented the prescribed notification form/manner evidence and its event/order identity. However, `DVASection5ServiceReturnLifecycleCompliant` composed only the lower-level `DVASection5ClerkPostRespondentServiceSatisfied` predicate with return capture and forwarding facts. It did not require the separately modelled prescribed-use link. The lifecycle could therefore be accepted without proof that the s 5(7)(b) notification was in the prescribed form and manner, even though s 5(7)(b) expressly requires that.
 
@@ -2814,7 +2814,7 @@ The route-specific final-order prescribed-form link existed separately from the 
 
 **Exact-head verification for U-164 through U-170:** `c5652acda7062eff3754aba1f41a9b953309297b`, [workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128) — full CI passed, including DVA-only import boundary, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory.
 
-## U-171 — s 6(5) peace-officer identification court identity — OPEN; interpretation/model audit required
+## U-171 — initial interpretation checkpoint — SUPERSEDED BY VERIFIED CLOSURE
 
 The current s 6(5) service-actor model represents `.peaceOfficerIdentifiedByCourt` and `serviceActorIdentifiedByCourt` as a boolean qualification but does not carry an identifying-court identity to compare with the court associated with the final order. Determine from the enacted wording and the existing source hierarchy whether the identifying court must be the same court that issued the final order. Do not add an equality constraint until that statutory identity is confirmed. Record either a source-backed model correction or an explicit non-identity disposition with independent review.
 
@@ -2842,3 +2842,8 @@ The active core now exposes the DVA-defined SAPS member qualification, equality 
 ## U-175 — s 18B(2)(d) scene-assistance actor routes/core projection — CLOSED; FULL CI VERIFIED
 
 The active core now exposes both distinct s 18B(2)(d) actor alternatives: DVA-defined member of SAPS and DVA-defined peace officer. Each route retains its typed identity equality and qualification evidence. Existing positive and negative route regressions remain in `DVAActOnly/Section18BSceneAssistanceActorLink.lean`. Exact-head full CI passed at `f2a822623b9b4cbda22a4004a12ce63306589c51` [53141973495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141973495).
+
+
+## U-173 — s 8 unused duplicate-original identity field — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+Removed the unconsumed duplicateOriginalIdentity field. The operative duplicateRefersToNoticeIdentity relation, immediate forwarding and conditional prima facie effect remain unchanged. Exact-head full CI passed at a6c2846fc4170a988afd24ca05d0e0ec58fbbc0c [53141297876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141297876). U-173 closed; global semantic-vacuity review remains open.

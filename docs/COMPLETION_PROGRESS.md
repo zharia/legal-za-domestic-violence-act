@@ -604,3 +604,8 @@ The typed section 1 member-of-SAPS link for s 8(4)(a) was already modelled and r
 ## Batch 16A — U-174/U-175 closed (1 January 2027)
 
 Added active-core projections for the s 4A(7) monitoring-direction member identity/command continuity and both s 18B(2)(d) scene-assistance actor alternatives (DVA-defined SAPS member or peace officer). Added a negative s 4A(7) member-identity mismatch theorem; s 18B already had positive and negative route regressions. Exact-head full CI passed at `f2a822623b9b4cbda22a4004a12ce63306589c51` [53141973495](https://github.com/zharia/legal-za-domestic-violence-act). These are focused actor-link closures, not global Batch 16A acceptance.
+
+
+## U-173 closed — s 8 unused identity field removed (1 January 2027)
+
+Removed the unconsumed duplicateOriginalIdentity field from the s 8 notice model; retained the duplicate-to-notice correlation, immediate forwarding and conditional prima facie effect. Exact-head full CI passed at a6c2846fc4170a988afd24ca05d0e0ec58fbbc0c [53141297876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141297876).

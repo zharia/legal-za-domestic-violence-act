@@ -561,3 +561,8 @@ The 676-row input manifest is checked against the historical register at commit 
 - U-174 / s 4A(7): `DVASection4A7DirectionCompliant` → `dva_s4a_7_direction_requires_station_area_and_same_commanded_member` / `dva_s4a_7_rejects_member_identity_mismatch` → active-core same-member/station-commander projection and negative mismatch projection.
 - U-175 / s 18B(2)(d): `DVASection18BSceneAssistanceActorLinked` → route-specific SAPS-member and peace-officer qualification theorems → active-core projections for both alternatives.
 - Exact-head full CI passed at `f2a822623b9b4cbda22a4004a12ce63306589c51` [53141973495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141973495).
+
+
+## U-173 — unused s 8 duplicate-original identity removed
+
+DVASection8NoticeFacts no longer carries the unused duplicateOriginalIdentity field. The actual duplicate-to-notice identity relation remains; exact-head full CI passed at a6c2846fc4170a988afd24ca05d0e0ec58fbbc0c [53141297876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141297876).

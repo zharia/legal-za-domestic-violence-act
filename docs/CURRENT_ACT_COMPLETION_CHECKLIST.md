@@ -885,3 +885,10 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] U-174: s 4A(7) direction binds typed SAPS-member evidence to the same member and named station commander; wrong-member-identity regression and core projection; full CI [53141973495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141973495).
 - [x] U-175: s 18B(2)(d) separate SAPS-member and peace-officer actor routes exposed through active core; full CI [53141973495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141973495).
 - [ ] Remaining Batch 16A actor/protected-person consumer audit across all mapped sections.
+
+
+## Batch 16E — U-173 focused unused-fact correction
+
+- [x] Remove unused s 8 duplicateOriginalIdentity field; retain the actual duplicate-to-notice identity link.
+- [x] Exact-head full CI passed [53141297876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141297876).
+- [ ] Whole-core unused-field, vacuity and disconnected-fact audit remains open.
