@@ -2,6 +2,10 @@ import DVAActOnly.Section5CaptureLifecycle
 import DVAActOnly.Section6CaptureLifecycle
 import DVAActOnly.Section7ProhibitionRoutes
 import DVAActOnly.Section7EmergencyMonetaryRelief
+import DVAActOnly.Section7SharedResidenceHousingPayments
+import DVAActOnly.Section7ElectronicCommunicationOrderTerm
+import DVAActOnly.Section7AddressProtection
+import DVAActOnly.Section7AdditionalConditions
 
 namespace DomesticViolenceAct
 
@@ -170,5 +174,126 @@ theorem dva_s7_4_emergency_relief_rejects_wrong_respondent
     ¬ DVASection7EmergencyMonetaryReliefLifecycleCompliant f := by
   intro h
   exact hWrong h.2.2.2.2.2
+
+
+/-- Common identity join for section 7 facts that name their protection order,
+source section, court and parties explicitly. -/
+def DVASection7ProtectionOrderIdentityContextMatchesLifecycle
+    (orderIdentity : Nat)
+    (source : DVASection7ProtectionOrderSource)
+    (courtIdentity complainantIdentity respondentIdentity : Nat)
+    (lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts) : Prop :=
+  DVASection7ProtectionOrderLifecycleCompliant lifecycleFacts ∧
+  orderIdentity = lifecycleFacts.protectionOrderIdentity ∧
+  source = lifecycleFacts.protectionOrderSource ∧
+  courtIdentity = lifecycleFacts.courtIdentity ∧
+  complainantIdentity = lifecycleFacts.complainantIdentity ∧
+  respondentIdentity = lifecycleFacts.respondentIdentity
+
+structure DVASection7AdditionalConditionLifecycleFacts where
+  conditionFacts : DVASection7_2AdditionalConditionFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7AdditionalConditionLifecycleCompliant
+    (f : DVASection7AdditionalConditionLifecycleFacts) : Prop :=
+  DVASection7_2AdditionalConditionPermitted f.conditionFacts ∧
+  DVASection7ProtectionOrderIdentityContextMatchesLifecycle
+    f.conditionFacts.protectionOrderIdentity f.conditionFacts.protectionOrderSource
+    f.conditionFacts.courtIdentity f.conditionFacts.complainantIdentity
+    f.conditionFacts.respondentIdentity f.lifecycleFacts
+
+structure DVASection7SharedResidenceProhibitionLifecycleFacts where
+  prohibitionFacts : DVASection7_1_CSharedResidenceProhibitionFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7SharedResidenceProhibitionLifecycleCompliant
+    (f : DVASection7SharedResidenceProhibitionLifecycleFacts) : Prop :=
+  DVASection7_1_CSharedResidenceProhibitionPermitted f.prohibitionFacts ∧
+  DVASection7ProtectionOrderIdentityContextMatchesLifecycle
+    f.prohibitionFacts.protectionOrderIdentity f.prohibitionFacts.protectionOrderSource
+    f.prohibitionFacts.courtIdentity f.prohibitionFacts.complainantIdentity
+    f.prohibitionFacts.respondentIdentity f.lifecycleFacts
+
+structure DVASection7HousingPaymentLifecycleFacts where
+  paymentFacts : DVASection7_3HousingPaymentFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7HousingPaymentLifecycleCompliant
+    (f : DVASection7HousingPaymentLifecycleFacts) : Prop :=
+  DVASection7_3HousingPaymentPermitted f.paymentFacts ∧
+  DVASection7SharedResidenceProhibitionLifecycleCompliant
+    { prohibitionFacts := f.paymentFacts.prohibitionFacts
+      lifecycleFacts := f.lifecycleFacts }
+
+structure DVASection7ProtectedPersonLifecycleFacts where
+  protectedPersonFacts : DVASection7_5ProtectedPersonFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7ProtectedPersonLifecycleCompliant
+    (f : DVASection7ProtectedPersonLifecycleFacts) : Prop :=
+  DVASection7_5ProtectedPersonQualifies f.protectedPersonFacts ∧
+  DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
+  f.protectedPersonFacts.protectionOrderIdentity =
+    f.lifecycleFacts.protectionOrderIdentity ∧
+  f.protectedPersonFacts.protectionOrderSource =
+    f.lifecycleFacts.protectionOrderSource ∧
+  f.protectedPersonFacts.complainantIdentity =
+    f.lifecycleFacts.complainantIdentity
+
+structure DVASection7ElectronicCommunicationTermLifecycleFacts where
+  termFacts : DVASection7GAProtectionOrderTermFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7ElectronicCommunicationTermLifecycleCompliant
+    (f : DVASection7ElectronicCommunicationTermLifecycleFacts) : Prop :=
+  DVASection7GAProtectionOrderTermQualifies f.termFacts ∧
+  DVASection7ProhibitionContextLifecycleCompliant
+    { context := f.termFacts.context
+      lifecycleFacts := f.lifecycleFacts }
+
+theorem dva_s7_2_additional_condition_binds_same_protection_order_lifecycle
+    (f : DVASection7AdditionalConditionLifecycleFacts)
+    (h : DVASection7AdditionalConditionLifecycleCompliant f) :
+    DVASection7ProtectionOrderIdentityContextMatchesLifecycle
+      f.conditionFacts.protectionOrderIdentity f.conditionFacts.protectionOrderSource
+      f.conditionFacts.courtIdentity f.conditionFacts.complainantIdentity
+      f.conditionFacts.respondentIdentity f.lifecycleFacts :=
+  h.2
+
+theorem dva_s7_1_c_shared_residence_prohibition_binds_same_order_lifecycle
+    (f : DVASection7SharedResidenceProhibitionLifecycleFacts)
+    (h : DVASection7SharedResidenceProhibitionLifecycleCompliant f) :
+    DVASection7ProtectionOrderIdentityContextMatchesLifecycle
+      f.prohibitionFacts.protectionOrderIdentity f.prohibitionFacts.protectionOrderSource
+      f.prohibitionFacts.courtIdentity f.prohibitionFacts.complainantIdentity
+      f.prohibitionFacts.respondentIdentity f.lifecycleFacts :=
+  h.2
+
+theorem dva_s7_3_housing_payment_binds_same_order_lifecycle
+    (f : DVASection7HousingPaymentLifecycleFacts)
+    (h : DVASection7HousingPaymentLifecycleCompliant f) :
+    DVASection7SharedResidenceProhibitionLifecycleCompliant
+      { prohibitionFacts := f.paymentFacts.prohibitionFacts
+        lifecycleFacts := f.lifecycleFacts } :=
+  h.2
+
+theorem dva_s7_5_protected_person_binds_same_order_source_and_complainant
+    (f : DVASection7ProtectedPersonLifecycleFacts)
+    (h : DVASection7ProtectedPersonLifecycleCompliant f) :
+    f.protectedPersonFacts.protectionOrderIdentity =
+      f.lifecycleFacts.protectionOrderIdentity ∧
+    f.protectedPersonFacts.protectionOrderSource =
+      f.lifecycleFacts.protectionOrderSource ∧
+    f.protectedPersonFacts.complainantIdentity =
+      f.lifecycleFacts.complainantIdentity :=
+  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
+
+theorem dva_s7_1_ga_term_binds_same_order_lifecycle
+    (f : DVASection7ElectronicCommunicationTermLifecycleFacts)
+    (h : DVASection7ElectronicCommunicationTermLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.termFacts.context
+        lifecycleFacts := f.lifecycleFacts } :=
+  h.2
 
 end DomesticViolenceAct

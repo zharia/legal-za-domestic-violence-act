@@ -3975,4 +3975,50 @@ theorem act_only_core_s7_4_emergency_relief_rejects_wrong_protection_order
     ¬ DVASection7EmergencyMonetaryReliefLifecycleCompliant f :=
   dva_s7_4_emergency_relief_rejects_wrong_protection_order f hWrong
 
+
+theorem act_only_core_s7_2_additional_condition_binds_same_protection_order_lifecycle
+    (f : DVASection7AdditionalConditionLifecycleFacts)
+    (h : DVASection7AdditionalConditionLifecycleCompliant f) :
+    DVASection7ProtectionOrderIdentityContextMatchesLifecycle
+      f.conditionFacts.protectionOrderIdentity f.conditionFacts.protectionOrderSource
+      f.conditionFacts.courtIdentity f.conditionFacts.complainantIdentity
+      f.conditionFacts.respondentIdentity f.lifecycleFacts :=
+  dva_s7_2_additional_condition_binds_same_protection_order_lifecycle f h
+
+theorem act_only_core_s7_1_c_shared_residence_prohibition_binds_same_order_lifecycle
+    (f : DVASection7SharedResidenceProhibitionLifecycleFacts)
+    (h : DVASection7SharedResidenceProhibitionLifecycleCompliant f) :
+    DVASection7ProtectionOrderIdentityContextMatchesLifecycle
+      f.prohibitionFacts.protectionOrderIdentity f.prohibitionFacts.protectionOrderSource
+      f.prohibitionFacts.courtIdentity f.prohibitionFacts.complainantIdentity
+      f.prohibitionFacts.respondentIdentity f.lifecycleFacts :=
+  dva_s7_1_c_shared_residence_prohibition_binds_same_order_lifecycle f h
+
+theorem act_only_core_s7_3_housing_payment_binds_same_order_lifecycle
+    (f : DVASection7HousingPaymentLifecycleFacts)
+    (h : DVASection7HousingPaymentLifecycleCompliant f) :
+    DVASection7SharedResidenceProhibitionLifecycleCompliant
+      { prohibitionFacts := f.paymentFacts.prohibitionFacts
+        lifecycleFacts := f.lifecycleFacts } :=
+  dva_s7_3_housing_payment_binds_same_order_lifecycle f h
+
+theorem act_only_core_s7_5_protected_person_binds_same_order_source_and_complainant
+    (f : DVASection7ProtectedPersonLifecycleFacts)
+    (h : DVASection7ProtectedPersonLifecycleCompliant f) :
+    f.protectedPersonFacts.protectionOrderIdentity =
+      f.lifecycleFacts.protectionOrderIdentity ∧
+    f.protectedPersonFacts.protectionOrderSource =
+      f.lifecycleFacts.protectionOrderSource ∧
+    f.protectedPersonFacts.complainantIdentity =
+      f.lifecycleFacts.complainantIdentity :=
+  dva_s7_5_protected_person_binds_same_order_source_and_complainant f h
+
+theorem act_only_core_s7_1_ga_term_binds_same_order_lifecycle
+    (f : DVASection7ElectronicCommunicationTermLifecycleFacts)
+    (h : DVASection7ElectronicCommunicationTermLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.termFacts.context
+        lifecycleFacts := f.lifecycleFacts } :=
+  dva_s7_1_ga_term_binds_same_order_lifecycle f h
+
 end DomesticViolenceAct
