@@ -573,7 +573,7 @@ Code head: `c8b5b5208c852fa2bf0925219923770a036ab1c4`. Documentation-synchronise
 
 Source/model record: `source/b2-s7-protection-order-and-emergency-relief-lifecycle-join-2027-01-01.md`. The global Batch 16A–16F review and U-157 substantive assurance remain open; this focused acceptance is not whole-Act completion.
 
-## U-213 — s 8(1)(a) prescribed warrant form composed with both order lifecycles — IMPLEMENTED; EXACT-HEAD CI IN PROGRESS
+## U-213 — s 8(1)(a) prescribed warrant form composed with both order lifecycles — CLOSED; EXACT-HEAD FULL CI PASSED
 
 **Finding:** The prescribed-form evidence predicate and the two s 8 end-to-end order lifecycle joins existed independently. Neither s 5(2) nor s 6 lifecycle composition required the prescribed-use evidence to be attached to the exact warrant-authorisation facts embedded in that lifecycle. This left a detached component-evidence path.
 
@@ -581,7 +581,21 @@ Source/model record: `source/b2-s7-protection-order-and-emergency-relief-lifecyc
 
 **Source/model record:** `source/b2-s8-prescribed-warrant-form-lifecycle-join-2027-01-01.md`. Implementation commits: `2f7e2c0d0b35105785cc760e10b6358e025f3826`, `3f10d87e5f8ede4758c5b6d2812502005e99bec7`.
 
-**Verification:** exact-head full CI [53205327583](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205327583) has passed the DVA-only boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution and full Lean build; executable model inventory is still in progress. **Do not close U-213 until that gate and all remaining steps pass.**
+**Verification:** exact-head full CI [53205327583](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205327583) passed every gate, including executable model inventory. **U-213 is closed** for this bounded s 8(1)(a) composition gap.
+
+Batch 16A–16F global assurance, U-157 substantive reverse traceability, statutory interpretation/commencement holds and independent qualified South African legal review remain open. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+
+## U-214 — s 8(4)(a)/(c) breach-response prescribed forms composed with both order lifecycles — IMPLEMENTED; EXACT-HEAD CI IN PROGRESS
+
+**Finding:** The prescribed breach-affidavit and written-notice links were not required by the composed s 5(2)/s 6 warrant lifecycle. The base breach-response predicate was required when a warrant was handed to a SAPS member, but the prescribed-use links could remain detached from the exact handover and notice records consumed by that response.
+
+**Correction:** Added `DVASection8BreachResponsePrescribedCompliant`, requiring the base response, prescribed affidavit, prescribed notice, and equality of the link records with the exact handover and notice facts in the response. Added full-prescribed lifecycle wrappers for both the s 5(2) interim-order and s 6 final-order branches, plus active-core projections. Existing triggers remain conditional: no handover means no s 8(4)(a) form requirement; no notice issuance means no s 8(4)(c) form requirement.
+
+**Source/model record:** `source/b2-s8-breach-response-prescribed-lifecycle-join-2027-01-01.md`. Implementation commits: `f1aeed0d8d494e3194f800a82e7082b61f16dedd`, `1b97ba46699f5af8f72af0ddfb85b73e3d6f9fd9`, `13ad19a97a450d6ead01b244fe57fd93eb9e952d`.
+
+**Verification:** exact-head full CI [53205718026](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205718026) has passed the DVA-only boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution and full Lean build; executable model inventory remains in progress. Do not close U-214 until the final gate succeeds.
 
 Batch 16A–16F global assurance, U-157 substantive reverse traceability, statutory interpretation/commencement holds and independent qualified South African legal review remain open. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
