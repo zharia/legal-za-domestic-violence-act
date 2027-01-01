@@ -587,3 +587,12 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Legal Aid South Africa consultation, appropriate-case limitation and application assistance retained.
 - [x] Positive/negative regressions and exact-head full CI passed at `582ddd4c2592e860bfd93714a8d23f3f6e0dbf90` ([53105810499](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53105810499)).
 - [ ] Complete remaining Batch 9 source/semantic/reverse-traceability acceptance for 61 nested units.
+
+
+## Batch 9 — U-151/U-152 closed (1 January 2027)
+
+- [x] U-151: both broad and narrow s 18(1) readings require same-identity DPP or designated senior-member authorisation; positive/negative tests for both routes.
+- [x] U-152: assent-based s 19A deadline (25 January 2023) and before-end-of-February failure-report boundary; 28 February is a calendar marker plus separate month-end proposition.
+- [x] s 19A source version/commencement corrected: Act 14/2021 s 26; publication commencement 28 January 2022 under s 28(2).
+- [x] Exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([53107011196](https://github.com/zharia/legal-za-domestic-violence-act)).
+- [ ] Complete Batch 9 source/semantic/reverse-traceability acceptance for 62 nested units.
