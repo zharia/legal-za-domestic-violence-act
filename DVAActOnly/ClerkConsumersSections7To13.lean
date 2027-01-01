@@ -333,8 +333,11 @@ theorem dva_s13_1_b_rejects_no_order_complainant_document_group
     ¬ DVASection13SharedResidencePersonalServiceCompliant f := by
   intro h
   have hGroup := dva_s13_1_b_no_interim_order_requires_respondent_document_group f h hWrong.1
-  cases hGroup
-  cases hWrong.2
+  have hImpossible :
+      DVASection13SharedResidenceDocumentGroup.documentsUnderSection5_7cOr6_5b =
+        DVASection13SharedResidenceDocumentGroup.documentsUnderSection5_3aOr5_4Or6_5a :=
+    hWrong.2.symm.trans hGroup
+  cases hImpossible
 
 theorem dva_s13_1_b_shared_residence_service_requires_positive_event_identity
     (f : DVASection13SharedResidencePersonalServiceFacts)
