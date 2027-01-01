@@ -196,6 +196,13 @@ example : DVASection13AffectedRecipientCompliant
     DVASection13ServiceActorQualifies,
     s13OrdinaryService,s13Clerk,DVASection1ClerkOfCourtQualifies]
 
+
+example : ¬ DVASection13AffectedRecipientCompliant
+    { serviceFacts := { s13OrdinaryService with serviceEventIdentity := 0 }
+      peaceOfficerFacts := none
+      servedPersonIdentity := some 21 } := by
+  exact dva_s13_1_a_affected_recipient_rejects_zero_event_identity _ rfl
+
 example : ¬ DVASection13AffectedRecipientCompliant
     { serviceFacts := s13OrdinaryService
       peaceOfficerFacts := none
