@@ -757,3 +757,11 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Active-core projections added; prior assumption-returning tautology removed.
 - [x] Exact-head full CI passed at `7e83868c90521604f21b948ffc9c334c509e4daa` ([workflow 53118109794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118109794)).
 - [ ] Remaining Batch 16 actor, order/proceeding, incident/document chronology, alternative/conditionality, semantic-vacuity and reachability audits.
+
+
+## Batch 16 focused sub-gate — U-162 accepted
+
+- [x] U-162: recursive active-core reachability reviewed for all 154 DVA-only Lean modules; zero unreachable modules.
+- [x] Removed duplicate direct `DVAActOnly.Schedule` import.
+- [x] Exact-head full CI passed at `242bb06b3ff6d6fac186bf7916a258b0fbdbeea9` ([workflow 53118562160](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118562160)).
+- [ ] Remaining Batch 16A–16F semantic identity, chronology, alternatives and vacuity audits.

@@ -1001,3 +1001,8 @@ Batch 16 remains active: the remaining actor, order/court/proceeding, incident/d
 The s 4A(5) optional-evidence claim is now proved by preservation: any otherwise compliant consideration remains compliant after replacing its discretionary additional-evidence list with the empty list. The s 4A(6) issuance composition retains the same application, court, notice threshold and issued status under that replacement. The active core exposes both propositions. Exact-head full CI passed at `7e83868c90521604f21b948ffc9c334c509e4daa` ([workflow 53118109794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118109794)).
 
 This closes one Batch 16E vacuity/proof-quality defect only. The global semantic-vacuity, actor/order/chronology/alternatives and reachability reviews remain open.
+
+
+## U-162 — active-core module reachability
+
+The 154-file `DVAActOnly` module inventory was compared with the active core's recursive imports. All 154 modules are reachable: 152 unique direct imports plus the transitive `Reporting` import via `Offences` and `Section5BDirectedParticulars` via the s 5B provider/particulars modules. A duplicate direct `Schedule` import was removed. Exact-head full CI passed at `242bb06b3ff6d6fac186bf7916a258b0fbdbeea9` ([workflow 53118562160](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118562160)). This closes the import-reachability hygiene sub-gate only; global Batch 16 semantic acceptance remains open.

@@ -94,3 +94,12 @@ Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workfl
 - [x] Expose both propositions through the active core.
 - [x] Exact-head full CI passed at `7e83868c90521604f21b948ffc9c334c509e4daa` ([workflow 53118109794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118109794)); full Lean build and executable model inventory passed.
 - [ ] Complete the remaining Batch 16A–16F cross-section audits before global acceptance.
+
+
+## U-162 verified — active-core reachability (1 January 2027)
+
+- [x] Compare all 154 DVA-only Lean files against the active core's recursive import graph.
+- [x] Confirm 152 unique direct imports plus two reachable transitive modules: `Reporting` via `Offences`; `Section5BDirectedParticulars` via s 5B provider/particulars composition.
+- [x] Remove the duplicate direct `DVAActOnly.Schedule` import.
+- [x] Exact-head full CI passed at `242bb06b3ff6d6fac186bf7916a258b0fbdbeea9` ([workflow 53118562160](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118562160)).
+- [ ] Complete remaining Batch 16A–16F actor, order, chronology, conditionality and semantic-vacuity reviews.

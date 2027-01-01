@@ -2751,3 +2751,10 @@ Resolved the four compiler-reported unused-variable warnings without suppressing
 **Correction:** The s 4A(5) model now proves that an otherwise compliant consideration remains compliant after setting the additional-evidence list to empty. This preserves all mandatory application/submission/court/promptness conjuncts and discharges the record/uniqueness conditions for the empty list. The s 4A(6) theorem now composes that preservation result with the same notice threshold and proves the issued notice remains issued under the empty-evidence variant. Both propositions are projected through the active core. No statutory condition was added or removed.
 
 **Verification:** exact-head full CI passed at `7e83868c90521604f21b948ffc9c334c509e4daa` ([workflow 53118109794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118109794)); full Lean build and executable model inventory succeeded. **Disposition: CLOSED.** Broader Batch 16E review remains open.
+
+
+## U-162 — duplicate active-core import — CLOSED (1 January 2027)
+
+The active core imported `DVAActOnly.Schedule` twice. Removed the redundant second import. A reachability audit counted 154 DVA-only Lean modules: 152 unique direct imports and two transitive dependencies (`Reporting` through `Offences`; `Section5BDirectedParticulars` through the s 5B provider/particulars compositions). All 154 modules are reachable; no DVA-only module is orphaned from the active core.
+
+Exact-head full CI passed at `242bb06b3ff6d6fac186bf7916a258b0fbdbeea9` ([workflow 53118562160](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118562160)), including the full Lean build and executable model inventory. **Disposition: CLOSED** for active-core import reachability. This does not close the separate semantic-vacuity or cross-section identity audit.

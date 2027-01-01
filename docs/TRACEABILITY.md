@@ -493,3 +493,8 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - `DomesticViolenceActCore.act_only_core_s4a_5_consideration_remains_compliant_without_additional_evidence` and `act_only_core_s4a_6_issuance_does_not_require_additional_evidence` expose both claims in the active core.
 - The prior assumption-returning optional-evidence theorem/example and the issuance alias that only repeated the threshold theorem were removed/replaced.
 - Source: DVA s 4A(5)–(6). Exact-head full CI passed at `7e83868c90521604f21b948ffc9c334c509e4daa` ([workflow 53118109794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118109794)).
+
+
+## U-162 — active-core import reachability and source-to-core boundary
+
+The active `DomesticViolenceActCore.lean` import graph reaches all 154 `DVAActOnly` Lean modules: 152 direct unique imports and two transitive modules (`Reporting` through `Offences`; `Section5BDirectedParticulars` through the s 5B provider/particulars composition). Removed a redundant duplicate `Schedule` import. Exact-head full CI passed at `242bb06b3ff6d6fac186bf7916a258b0fbdbeea9` ([workflow 53118562160](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118562160)). This verifies module reachability, not semantic completeness of every declaration.
