@@ -99,7 +99,7 @@ s 19A's 12-month deadline is measured from assent (25 January 2022), not publica
 
 ## Acceptance record
 
-Batch 9 is accepted for the repository's source/version, nested-unit, DVA-only model/test, reverse-traceability and executable-verification gates, including U-153's at-least-once-every-six-months correction. The 62-row matrix was mechanically checked for 62 unique canonical IDs and contains active module/predicate/test evidence plus a reverse map. Exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53107011196)). This is not whole-Act legal completeness: U-096's interpretation, external qualifications and commencement intervals remain held.
+Batch 9 is accepted for the repository's source/version, nested-unit, DVA-only model/test, reverse-traceability and executable-verification gates, including U-153's at-least-once-every-six-months correction. The 62-row matrix was mechanically checked for 62 unique canonical IDs and contains active module/predicate/test evidence plus a reverse map. Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)). This is not whole-Act legal completeness: U-096's interpretation, external qualifications and commencement intervals remain held.
 
 
 ## U-153 — s 18(5)(c)/(d) report interval — CLOSED
