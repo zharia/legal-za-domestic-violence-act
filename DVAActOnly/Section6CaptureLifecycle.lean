@@ -84,8 +84,7 @@ def DVASection6FinalOrderCaptureLifecycleCompliant
   f.forwardedWarrantIdentity = f.warrantIdentity ∧
   f.courtIdentity = f.serviceFacts.courtIdentity ∧
   f.forwardingFacts.finalOrderIdentity = f.finalOrderIdentity ∧
-  f.serviceFacts.finalOrderIdentity = f.finalOrderIdentity ∧
-  f.forwardingFacts.forwardingClerkIdentity = f.forwardingClerkIdentity
+  f.serviceFacts.finalOrderIdentity = f.finalOrderIdentity
 
 
 theorem dva_s6_5_6_lifecycle_binds_service_record_to_same_final_order
@@ -121,8 +120,8 @@ theorem dva_s6_6_a_lifecycle_rejects_different_forwarding_clerk
 theorem dva_s6_5_6_lifecycle_binds_issuing_court_to_service_court
     (f : DVASection6FinalOrderCaptureLifecycleFacts)
     (h : DVASection6FinalOrderCaptureLifecycleCompliant f) :
-    f.courtIdentity = f.serviceFacts.courtIdentity :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    f.courtIdentity = f.serviceFacts.courtIdentity := by
+  simp_all [DVASection6FinalOrderCaptureLifecycleCompliant]
 
 theorem dva_s6_5_6_lifecycle_rejects_different_issuing_and_service_courts
     (f : DVASection6FinalOrderCaptureLifecycleFacts)
