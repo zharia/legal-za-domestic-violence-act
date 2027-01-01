@@ -803,3 +803,18 @@ Source/model record: source/b2-s10-s6-variation-join-2027-01-01.md. Exact-head f
 The s 10 court-decision lifecycle is now joined end-to-end to the s 6 final-order lifecycle. The composition binds the application order, court, complainant and respondent to the original s 6 order and requires the resulting court-order identity to remain the same. It preserves the s 10(2) discretionary court power and its material-change, good-cause and proper-service conditions. Added mismatch rejection and active-core projection.
 
 Source/model record: source/b2-s10-s6-court-decision-join-2027-01-01.md. Exact-head full CI passed at d925f5b30aba41ef132deca70eea167bd4c2c6ba, [workflow 53197364444](https://github.com/zharia/legal-za-domestic-violence-act), including executable model inventory. **U-197 closed** for this bounded s 10 court-decision continuity gap.
+
+
+## 1 January 2027 — U-198 s 2B(2) positive identity for an actually made report — CLOSED; EXACT-HEAD FULL CI PASSED
+
+**Finding:** The s 2B report-procedure record carried a report correlation identity and was joined to the failure, recipient and protection records, but `DVASection2BReportProcedureCompliant` did not reject the zero/unset identity when `reportMade` was true.
+
+**Correction:** The predicate now requires a positive internal report-correlation identity only on the actually-made-report branch. The no-report branch remains conditional and does not acquire an identity obligation. Added positive extraction and zero-identity rejection theorems, preserved the existing form/manner/reasons theorem's result shape, and exposed the invariant through `DomesticViolenceActCore.lean`.
+
+**Source/model record:** `source/b2-s2b-report-positive-identity-2027-01-01.md`.
+
+**Verification:** code commits `626a69bc615b0fb17acf433c7f08159a2e691327` and `d6235dad1373cccc9321e4b3f3c0382f3289b519`; exact-head full CI passed at `d6235dad1373cccc9321e4b3f3c0382f3289b519`, [workflow 53197343529](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53197343529). The DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory passed. **U-198 is closed** for this bounded technical report-identity gap.
+
+The positive value is an internal correlation token, not a statutory numeric identifier, uniqueness rule, authentication claim or additional reporting duty. The s 2B(4) offence remains tied to failure to comply with subsection (1), not a separate offence for subsection (2).
+
+This does not close Batch 16A–16F globally, U-157 substantive assurance, unresolved statutory interpretation/commencement holds or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
