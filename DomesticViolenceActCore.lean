@@ -3325,6 +3325,21 @@ theorem act_only_core_s8_1_2_warrant_lifecycle_uses_same_order_and_warrant
             some f.statusFacts.warrantIdentity)) :=
   dva_s8_1_2_lifecycle_binds_order_and_warrant f h
 
+theorem act_only_core_s8_1_issued_warrant_has_positive_identity
+    (f : DVASection8WarrantAuthorisationFacts)
+    (h : DVASection8WarrantAuthorisationCompliant f)
+    (hOrder : f.protectionOrderIssued)
+    (hWarrant : f.warrantIssued) :
+    0 < f.warrantIdentity.getD 0 :=
+  dva_s8_1_issued_warrant_requires_positive_identity f h hOrder hWarrant
+
+theorem act_only_core_s8_2_issued_warrant_has_positive_identity
+    (f : DVASection8WarrantStatusFacts)
+    (h : DVASection8WarrantStatusCompliant f)
+    (hWarrant : f.warrantIssued) :
+    0 < f.warrantIdentity :=
+  dva_s8_2_issued_warrant_requires_positive_identity f h hWarrant
+
 theorem act_only_core_s6_final_order_uses_contextual_protection_order_definition
     (f : DVASection6ProtectionOrderDefinitionLinkFacts)
     (h : DVASection6ProtectionOrderDefinitionLinked f) :
