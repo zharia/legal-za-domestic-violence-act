@@ -102,9 +102,7 @@ def DVASection5InterimOrderPrescribedCaptureNotificationCompliant
   DVASection5InterimOrderPrescribedLinked orderPrescribedLinkFacts ∧
   DVASection5InterimNotificationPrescribedLinked notificationPrescribedLinkFacts ∧
   orderPrescribedLinkFacts.orderFacts = lifecycleFacts.orderFacts ∧
-  notificationPrescribedLinkFacts.notificationFacts = lifecycleFacts.notificationFacts ∧
-  notificationPrescribedLinkFacts.notificationFacts.applicationIdentity =
-    lifecycleFacts.applicationIdentity
+  notificationPrescribedLinkFacts.notificationFacts = lifecycleFacts.notificationFacts
 
 theorem dva_s5_2_3_c_lifecycle_requires_prescribed_order_and_notification
     (lifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts)
@@ -512,7 +510,9 @@ def DVASection5NoOrderPrescribedReturnLifecycleCompliant
   DVASection5NoOrderServicePrescribedLinked servicePrescribedLinkFacts ∧
   DVASection5NoOrderNotificationPrescribedLinked notificationPrescribedLinkFacts ∧
   servicePrescribedLinkFacts.applicationIdentity = lifecycleFacts.applicationIdentity ∧
-  notificationPrescribedLinkFacts.notificationFacts = lifecycleFacts.notificationFacts
+  notificationPrescribedLinkFacts.notificationFacts = lifecycleFacts.notificationFacts ∧
+  notificationPrescribedLinkFacts.notificationFacts.applicationIdentity =
+    lifecycleFacts.applicationIdentity
 
 theorem dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
     (lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts)
@@ -534,7 +534,7 @@ theorem dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
     fun hNoOrder =>
       dva_s5_4_b_no_order_notification_requires_prescribed_form_and_manner
         notificationPrescribedLinkFacts h.2.2.1 hNoOrder,
-    h.2.2.2.1⟩
+    ⟨h.2.2.2.1,h.2.2.2.2⟩
 
 
 theorem dva_s5_4_b_c_lifecycle_rejects_notification_from_different_application
