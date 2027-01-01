@@ -4212,4 +4212,15 @@ theorem act_only_core_s8_3_further_warrant_uses_same_existing_issued_warrant
     f h hTrigger
 
 
+
+theorem act_only_core_s8_3_prescribed_affidavit_uses_same_prior_warrant_lifecycle
+    (f : DVASection8FurtherWarrantPrescribedExistingLifecycleFacts)
+    (h : DVASection8FurtherWarrantPrescribedExistingLifecycleCompliant f) :
+    DVASection8FurtherWarrantPrescribedLinked f.prescribedLinkFacts ∧
+      f.prescribedLinkFacts.furtherWarrantFacts =
+        f.lifecycleFacts.furtherWarrantFacts :=
+  dva_s8_3_prescribed_affidavit_uses_same_existing_warrant_lifecycle_facts
+    f h
+
+
 end DomesticViolenceAct
