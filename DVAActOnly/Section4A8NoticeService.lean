@@ -32,6 +32,14 @@ def DVASection4A7ElectronicContactSelected
   ∃ action, action ∈ f.actions ∧
     action.kind = .electronicContact
 
+/-- Both service acts under s 4A(8) are mandatory. Their internal
+correlation tokens must be positive rather than the zero/unset sentinel.
+The two acts may share a token: no statutory distinct-event rule is inferred. -/
+def DVASection4A8ServiceEventIdentitiesPositive
+    (f : DVASection4A8NoticeServiceFacts) : Prop :=
+  0 < f.stationCommanderServiceEventIdentity ∧
+  0 < f.respondentServiceEventIdentity
+
 def DVASection4A8NoticeServiceCompliant
     (f : DVASection4A8NoticeServiceFacts) : Prop :=
   DVASection4A7DirectionCompliant f.directionFacts ∧
@@ -48,7 +56,35 @@ def DVASection4A8NoticeServiceCompliant
   (f.annexureIdentity.isSome → f.annexureAttachedToNotice) ∧
   ¬ f.annexureDisclosedToRespondent ∧
   (DVASection4A7ElectronicContactSelected f.directionFacts →
-    f.annexureIdentity.isSome)
+    f.annexureIdentity.isSome) ∧
+  DVASection4A8ServiceEventIdentitiesPositive f
+
+theorem dva_s4a_8_service_events_require_positive_identities
+    (f : DVASection4A8NoticeServiceFacts)
+    (h : DVASection4A8NoticeServiceCompliant f) :
+    0 < f.stationCommanderServiceEventIdentity ∧
+      0 < f.respondentServiceEventIdentity := by
+  exact h.2.2.2.2.2.2.2.2.2.2.2.2
+
+theorem dva_s4a_8_rejects_zero_station_commander_service_event_identity
+    (f : DVASection4A8NoticeServiceFacts)
+    (hZero : f.stationCommanderServiceEventIdentity = 0) :
+    ¬ DVASection4A8NoticeServiceCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s4a_8_service_events_require_positive_identities f h
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive.1
+
+theorem dva_s4a_8_rejects_zero_respondent_service_event_identity
+    (f : DVASection4A8NoticeServiceFacts)
+    (hZero : f.respondentServiceEventIdentity = 0) :
+    ¬ DVASection4A8NoticeServiceCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s4a_8_service_events_require_positive_identities f h
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive.2
 
 theorem dva_s4a_8_notice_must_be_served_on_both_recipients
     (f : DVASection4A8NoticeServiceFacts)

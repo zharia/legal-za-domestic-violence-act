@@ -3233,6 +3233,26 @@ theorem act_only_core_s4a_7_action_class_inventory :
   dva_s4a_7_has_three_distinct_monitoring_action_classes
 
 
+theorem act_only_core_s4a_8_service_events_require_positive_identities
+    (f : DVASection4A8NoticeServiceFacts)
+    (h : DVASection4A8NoticeServiceCompliant f) :
+    0 < f.stationCommanderServiceEventIdentity ∧
+      0 < f.respondentServiceEventIdentity :=
+  dva_s4a_8_service_events_require_positive_identities f h
+
+theorem act_only_core_s4a_8_rejects_zero_station_service_event_identity
+    (f : DVASection4A8NoticeServiceFacts)
+    (hZero : f.stationCommanderServiceEventIdentity = 0) :
+    ¬ DVASection4A8NoticeServiceCompliant f :=
+  dva_s4a_8_rejects_zero_station_commander_service_event_identity f hZero
+
+theorem act_only_core_s4a_8_rejects_zero_respondent_service_event_identity
+    (f : DVASection4A8NoticeServiceFacts)
+    (hZero : f.respondentServiceEventIdentity = 0) :
+    ¬ DVASection4A8NoticeServiceCompliant f :=
+  dva_s4a_8_rejects_zero_respondent_service_event_identity f hZero
+
+
 theorem act_only_core_s4a_8_service_must_reach_both_recipients
     (f : DVASection4A8NoticeServiceFacts)
     (h : DVASection4A8NoticeServiceCompliant f) :
