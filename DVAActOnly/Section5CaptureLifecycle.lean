@@ -704,13 +704,9 @@ private def s5PostRespondentServicePrescribedLinkFixture :
         matterIdentity := 600
         providedForBySection19Regulation := True } } }
 
-private def s5PostRespondentServicePrescribedLifecycleFixture :
-    DVASection5ServiceReturnPrescribedLifecycleFacts :=
-  ⟨s5ServiceReturnLifecycleFixture,
-    s5PostRespondentServicePrescribedLinkFixture⟩
-
 example : DVASection5ServiceReturnPrescribedLifecycleCompliant
-    s5PostRespondentServicePrescribedLifecycleFixture := by
+    s5ServiceReturnLifecycleFixture
+    s5PostRespondentServicePrescribedLinkFixture := by
   simp [DVASection5ServiceReturnPrescribedLifecycleCompliant,
     DVASection5ServiceReturnLifecycleCompliant,
     DVASection5PostRespondentServicePrescribedLinked,
@@ -722,7 +718,7 @@ example : DVASection5ServiceReturnPrescribedLifecycleCompliant
     DVASection1IntegratedElectronicRepositoryQualifies,
     DVASection1PrescribedUseEvidenceQualifies,
     DVASection1PrescribedQualifies,
-    s5PostRespondentServicePrescribedLifecycleFixture,
+    s5PostRespondentServicePrescribedLinkFixture,
     s5ServiceReturnLifecycleFixture,s5CaptureConsumerFixture]
 
 example : DVASection5ServiceReturnLifecycleCompliant
@@ -772,45 +768,46 @@ notification-form/manner evidence. This composition binds that evidence to
 the exact same service facts, notification event and interim-order identity.
 -/
 
-structure DVASection5ServiceReturnPrescribedLifecycleFacts where
-  lifecycleFacts : DVASection5ServiceReturnLifecycleFacts
-  prescribedLinkFacts : DVASection5PostRespondentServicePrescribedLinkFacts
-
 def DVASection5ServiceReturnPrescribedLifecycleCompliant
-    (f : DVASection5ServiceReturnPrescribedLifecycleFacts) : Prop :=
-  DVASection5ServiceReturnLifecycleCompliant f.lifecycleFacts ∧
-  DVASection5PostRespondentServicePrescribedLinked f.prescribedLinkFacts ∧
-  f.prescribedLinkFacts.serviceFacts =
-    f.lifecycleFacts.postRespondentServiceFacts
+    (lifecycleFacts : DVASection5ServiceReturnLifecycleFacts)
+    (prescribedLinkFacts : DVASection5PostRespondentServicePrescribedLinkFacts) : Prop :=
+  DVASection5ServiceReturnLifecycleCompliant lifecycleFacts ∧
+  DVASection5PostRespondentServicePrescribedLinked prescribedLinkFacts ∧
+  prescribedLinkFacts.serviceFacts =
+    lifecycleFacts.postRespondentServiceFacts
 
 theorem dva_s5_7_8_lifecycle_requires_prescribed_notification_and_service
-    (f : DVASection5ServiceReturnPrescribedLifecycleFacts)
-    (h : DVASection5ServiceReturnPrescribedLifecycleCompliant f)
+    (lifecycleFacts : DVASection5ServiceReturnLifecycleFacts)
+    (prescribedLinkFacts : DVASection5PostRespondentServicePrescribedLinkFacts)
+    (h : DVASection5ServiceReturnPrescribedLifecycleCompliant
+      lifecycleFacts prescribedLinkFacts)
     (hTriggered :
-      f.lifecycleFacts.postRespondentServiceFacts.respondentServedOrReturnReceived) :
+      lifecycleFacts.postRespondentServiceFacts.respondentServedOrReturnReceived) :
     DVASection1PrescribedQualifies
-        f.prescribedLinkFacts.notificationFormEvidence.prescribedMatter ∧
+        prescribedLinkFacts.notificationFormEvidence.prescribedMatter ∧
       DVASection1PrescribedQualifies
-        f.prescribedLinkFacts.notificationMannerEvidence.prescribedMatter ∧
+        prescribedLinkFacts.notificationMannerEvidence.prescribedMatter ∧
       DVASection1PrescribedQualifies
-        f.prescribedLinkFacts.complainantServiceMannerEvidence.prescribedMatter := by
+        prescribedLinkFacts.complainantServiceMannerEvidence.prescribedMatter := by
   have hSame := h.2.2
   have hPrescribedTrigger :
-      f.prescribedLinkFacts.serviceFacts.respondentServedOrReturnReceived := by
+      prescribedLinkFacts.serviceFacts.respondentServedOrReturnReceived := by
     simpa [hSame] using hTriggered
   exact dva_s5_7_b_c_post_service_requires_prescribed_notification_and_service
-    f.prescribedLinkFacts h.2.1 hPrescribedTrigger
+    prescribedLinkFacts h.2.1 hPrescribedTrigger
 
 theorem dva_s5_7_8_lifecycle_rejects_unprescribed_notification
-    (f : DVASection5ServiceReturnPrescribedLifecycleFacts)
+    (lifecycleFacts : DVASection5ServiceReturnLifecycleFacts)
+    (prescribedLinkFacts : DVASection5PostRespondentServicePrescribedLinkFacts)
     (hTriggered :
-      f.prescribedLinkFacts.serviceFacts.respondentServedOrReturnReceived)
+      prescribedLinkFacts.serviceFacts.respondentServedOrReturnReceived)
     (hNotPrescribed :
-      ¬ f.prescribedLinkFacts.serviceFacts.notificationInPrescribedFormAndManner) :
-    ¬ DVASection5ServiceReturnPrescribedLifecycleCompliant f := by
+      ¬ prescribedLinkFacts.serviceFacts.notificationInPrescribedFormAndManner) :
+    ¬ DVASection5ServiceReturnPrescribedLifecycleCompliant
+      lifecycleFacts prescribedLinkFacts := by
   intro h
   exact dva_s5_7_b_post_service_rejects_unprescribed_notification
-    f.prescribedLinkFacts hTriggered hNotPrescribed (h.2.1)
+    prescribedLinkFacts hTriggered hNotPrescribed (h.2.1)
 
 
 end DomesticViolenceAct
