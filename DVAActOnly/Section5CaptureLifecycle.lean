@@ -783,6 +783,21 @@ example : ¬ DVASection5NoOrderPrescribedReturnLifecycleCompliant
     s5NoOrderNotificationWrongApplicationFixture
     (by decide)
 
+
+private def s5NoOrderWrongApplicationRecordFixture :
+    DVASection5NoInterimOrderReturnCaptureFacts :=
+  { s5NoOrderReturnCaptureFixture with applicationIdentity := 501 }
+
+example : ¬ DVASection5NoOrderPrescribedReturnLifecycleCompliant
+    s5NoOrderWrongApplicationRecordFixture
+    s5NoOrderServicePrescribedLinkFixture
+    s5NoOrderNotificationPrescribedLinkFixture := by
+  exact dva_s5_4_b_c_lifecycle_rejects_different_application_record_identity
+    s5NoOrderWrongApplicationRecordFixture
+    s5NoOrderServicePrescribedLinkFixture
+    s5NoOrderNotificationPrescribedLinkFixture
+    (by decide)
+
 example : ¬ DVASection5NoInterimOrderReturnCaptureLinked
     { s5NoOrderReturnCaptureFixture with
       notificationComplainantIdentity := 91 } := by
