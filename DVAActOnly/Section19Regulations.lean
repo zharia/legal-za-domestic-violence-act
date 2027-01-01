@@ -427,7 +427,7 @@ private def s19LegalAidRegulation : DVASection19RegulationFacts :=
 
 example : DVASection19RegulationCompliant s19LegalAidRegulation := by
   simp [DVASection19RegulationCompliant,s19LegalAidRegulation,
-    DVASection1MinisterQualifies,s19Minister,
+    DVASection1MinisterQualifies,s19Minister,s19BasicFormsRegulation,
     DVASection19LegalAidProvisionCompliant,
     DVASection19LegalAidRecipientCoverageComplete,
     s19AllLegalAidRecipients,dvaSection19LegalAidRecipients]
@@ -438,7 +438,7 @@ example : ¬ DVASection19RegulationCompliant
         { s19AllLegalAidRecipients with
           recipientCovered := fun recipient => recipient != .olderPerson } } := by
   simp [DVASection19RegulationCompliant,s19LegalAidRegulation,
-    DVASection1MinisterQualifies,s19Minister,
+    DVASection1MinisterQualifies,s19Minister,s19BasicFormsRegulation,
     DVASection19LegalAidProvisionCompliant,
     DVASection19LegalAidRecipientCoverageComplete,
     s19AllLegalAidRecipients,dvaSection19LegalAidRecipients]
@@ -503,7 +503,7 @@ example : ¬ DVASection19LegalAidChildRecipientQualifies
   simp [DVASection19LegalAidChildRecipientQualifies,DVASection1Child]
 
 private def s19ComplainantRecipientFacts : DVASection19LegalAidComplainantRecipientEvidence :=
-  { recipientIdentity := 3
+  { recipientIdentity := 71
     complainantEvidence := s19ComplainantEvidence }
 
 example : DVASection19LegalAidComplainantRecipientQualifies
@@ -541,8 +541,8 @@ example : ¬ DVASection19LegalAidComplainantRecipientQualifies
     DVASection1PhysicalAbuseQualifies,s19ComplainantEvidence]
 
 private def s19RespondentFacts : DVASection1RespondentFacts :=
-  { respondentIdentity := 2
-    complainantIdentity := 3
+  { respondentIdentity := 72
+    complainantIdentity := 71
     domesticRelationshipEvidence :=
       DVASection1ComplainantPrimaryRelationshipEvidence s19ComplainantEvidence
     respondentCommittedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
@@ -554,7 +554,7 @@ private def s19RespondentLink : DVASection1RespondentComplainantDefinitionLinkFa
     complainantEvidence := s19ComplainantEvidence }
 
 private def s19RespondentRecipientFacts : DVASection19LegalAidRespondentRecipientEvidence :=
-  { recipientIdentity := 2
+  { recipientIdentity := 72
     respondentComplainantLink := s19RespondentLink }
 
 example : DVASection19LegalAidRespondentRecipientQualifies
