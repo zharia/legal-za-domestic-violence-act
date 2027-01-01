@@ -134,7 +134,7 @@ theorem dva_s4a_7_direction_requires_station_area_and_same_commanded_member
       DVASection1MemberOfSAPSQualifies f.memberFacts ∧
       f.memberFacts.personIdentity = f.memberIdentity ∧
       f.memberUnderCommandOfStationCommander := by
-  rcases h with ⟨_,_,_,_,hCommander,hAssignment,hArea,hMember,
+  rcases h with ⟨_,_,_,_,hCommander,hAssignment,_,hArea,hMember,
     hMemberIdentity,hCommand,hPeriod,hConditions,_,_⟩
   exact ⟨hCommander,hAssignment,hArea,hMember,hMemberIdentity,hCommand⟩
 
@@ -161,7 +161,7 @@ theorem dva_s4a_7_member_commanding_officer_is_same_station_commander
     (h : DVASection4A7DirectionCompliant f) :
     f.memberCommandingOfficerIdentity = f.stationCommanderIdentity := by
   rcases h with ⟨hNotice,hApplication,hComplainant,hRespondent,
-    hCommander,hAssignment,hArea,hMember,hMemberIdentity,hCommand,
+    hCommander,hAssignment,hSameStation,hArea,hMember,hMemberIdentity,hCommand,
     hPeriod,hConditions,hActions,hKinds,hNonempty,hCommanderIdentity⟩
   exact hCommanderIdentity
 
@@ -194,7 +194,7 @@ theorem dva_s4a_7_every_action_is_bound_to_notice_member_parties_and_residence
       action.jointResidenceIdentity =
         f.residenceApplication.relationFacts.residenceIdentity ∧
       DVASection4A7MonitoringActionQualifies action := by
-  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,_,hActions,_⟩
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,hActions,_⟩
   exact hActions action hAction
 
 theorem dva_s4a_7_entry_direction_is_conditional_on_prevention
@@ -241,7 +241,7 @@ theorem dva_s4a_7_direction_requires_at_least_one_monitoring_action
     (h : DVASection4A7DirectionCompliant f) :
     f.actions ≠ [] := by
   rcases h with ⟨hNotice,hApplication,hComplainant,hRespondent,
-    hCommander,hAssignment,hArea,hMember,hMemberIdentity,hCommand,
+    hCommander,hAssignment,hSameStation,hArea,hMember,hMemberIdentity,hCommand,
     hPeriod,hConditions,hActions,hKinds,hNonempty,hCommanderIdentity⟩
   exact hNonempty
 
