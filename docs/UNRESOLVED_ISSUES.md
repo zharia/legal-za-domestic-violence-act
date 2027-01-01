@@ -2950,7 +2950,7 @@ These focused closures do not constitute global Batch 16 acceptance. The remaini
 
 **Source boundary:** `source/section-9-exact-gazette-collation.md` records the statutory marking and court-determined retention-period duties without prescribing numeric identities. Detailed disposition: `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`.
 
-**Verification:** code commit `471fddef853d64e048424b06c9ce5026da1ff7ba`; exact-head workflow [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) has passed the import-boundary, pinned toolchain, whitespace, proof-hole and full Lean build stages; executable model inventory passed. Do not close U-188 until the full workflow succeeds.
+**Verification:** code commit `471fddef853d64e048424b06c9ce5026da1ff7ba`; exact-head workflow [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) has passed the import-boundary, pinned toolchain, whitespace, proof-hole and full Lean build stages; executable model inventory passed. **U-188 is closed** for this bounded technical integrity correction.
 
 
 ## U-189 — s 9(4)(a) final-order notification not joined to the s 6 lifecycle — CLOSED; EXACT-HEAD FULL CI VERIFIED (1 January 2027)
