@@ -3070,3 +3070,32 @@ This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 
 The positive value is an internal correlation token, not a statutory numeric identifier, uniqueness rule, authentication claim or additional reporting duty. The s 2B(4) offence remains tied to failure to comply with subsection (1), not a separate offence for subsection (2).
 
 This does not close Batch 16A–16F globally, U-157 substantive assurance, unresolved statutory interpretation/commencement holds or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+## U-198 — s 10(3) clerk notice not joined to the s 6 final-order lifecycle — CLOSED; EXACT-HEAD FULL CI VERIFIED (1 January 2027)
+
+**Finding:** The s 10 clerk-notice identity model was locally bound to its application and court-decision facts, but the active core did not expose the complete s 6-to-s 10(3) notice chain.
+
+**Correction:** Added the s 6-to-s 10 clerk-notice composition. It requires a compliant s 6 lifecycle, compliant s 10 clerk-notice identity facts, an actual varied/set-aside outcome, and the same underlying application order/court/complainant/respondent identities. The existing s 10(3) rules then bind the clerk court and both notice-recipient identities to the same s 6 order and parties. Added notice-order and notice-respondent mismatch rejection and active-core projection.
+
+**Source/model record:** source/b2-s10-s6-clerk-notice-join-2027-01-01.md.
+
+**Verification:** exact-head full CI passed at fbadbbc2e1d2caa314cd404f8d1ce908e1259260, [workflow 53198545882](https://github.com/zharia/legal-za-domestic-violence-act), including full Lean build and executable model inventory. **U-198 closed** for this bounded s 10(3) continuity gap.
+
+## U-199 — s 13 shared-residence service document not joined to the s 6 final-order documents — CLOSED; EXACT-HEAD FULL CI VERIFIED (1 January 2027)
+
+**Finding:** U-186 bound ordinary and shared-residence service to the same document/event. The s 13 document identity was not explicitly bound to the corresponding s 6(5)(a) respondent-side order or s 6(5)(b) complainant-side order/warrant record.
+
+**Correction:** Added a group-sensitive s 13-to-s 6 service composition. The respondent group must use the s 6 respondent-service order identity and respondent; the complainant group must use either the s 6 complainant-service order identity or warrant identity and the complainant. The existing end-to-end s 13 predicate preserves same-document/event/actor continuity. Added recipient and document mismatch rejection and active-core projection.
+
+**Source/model record:** source/b2-s13-s6-final-order-service-join-2027-01-01.md.
+
+**Verification:** exact-head full CI passed at fbadbbc2e1d2caa314cd404f8d1ce908e1259260, [workflow 53198545882](https://github.com/zharia/legal-za-domestic-violence-act), including full Lean build and executable model inventory. **U-199 closed** for this bounded s 13-to-s 6 service-document join.
+
+## U-200 — s 10 court-decision fixture omitted the new court-decision court identity — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+The s 10 court-decision facts gained an explicit court-decision court identity, but the representative s10Decision fixture initially omitted the new field. The incomplete record produced a proof-hole/default placeholder and unsolved goals in the model inventory. Added courtDecisionCourtIdentity := 1 to the fixture in commit 293379444089f88d1633faeb708208f82e5e4120. Added a negative regression rejecting a court order issued by a different application court in commit 4e4d4f4e8a86f7c97377edffb2d1a566469d1efe. The exact-head proof-hole scan and full CI passed at fbadbbc2e1d2caa314cd404f8d1ce908e1259260 ([53198545882](https://github.com/zharia/legal-za-domestic-violence-act)). **U-200 closed** as a fixture/build-integrity defect.
+
+## U-201 — s 13 active-core join referenced a non-existent service recipient field — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+The s 13 shared-residence service structure exposes recipientIdentity; personAffectedIdentity belongs to the affected-recipient facts, not the shared-residence service facts. Corrected the cross-section join to use the actual recipientIdentity field and rely on the existing end-to-end predicate for affected-person continuity (commit a3d5a8a928df262eed980b03305b0a84a2117361). Corrected active-core projections (fbadbbc2e1d2caa314cd404f8d1ce908e1259260) and added negative recipient/document mismatch regressions (4e4d4f4e8a86f7c97377edffb2d1a566469d1efe). Exact-head full CI passed at fbadbbc2e1d2caa314cd404f8d1ce908e1259260 ([53198545882](https://github.com/zharia/legal-za-domestic-violence-act)). **U-201 closed** as a field/projection correctness defect.
