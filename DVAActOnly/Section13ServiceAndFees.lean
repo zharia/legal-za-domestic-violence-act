@@ -430,4 +430,58 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s13ComplainantEvidence]
 
+example : ¬ DVASection13ServiceFeeAssistanceCompliant
+    { complainantAppropriateCasesCovered := True
+      respondentAppropriateCasesCovered := True }
+    { serviceDocumentIdentity := 1
+      courtIdentity := 1
+      courtFacts := { s13FeeCourtFacts with courtIdentity := 2 }
+      serviceIsUnderThisAct := True
+      feeForServiceIsPayable := True
+      complainantIdentity := 3
+      complainantEvidence := s13ComplainantEvidence
+      respondentIdentity := 2
+      beneficiaryRole := .respondent
+      beneficiaryIdentity := 2
+      courtDeterminedCaseAppropriate := True } := by
+  simp [DVASection13ServiceFeeAssistanceCompliant,
+    DVASection13FinancialAssistanceSchemeCompliant,
+    DVASection1CourtQualifies,s13FeeCourtFacts]
+
+example : ¬ DVASection13ServiceFeeAssistanceCompliant
+    { complainantAppropriateCasesCovered := True
+      respondentAppropriateCasesCovered := True }
+    { serviceDocumentIdentity := 1
+      courtIdentity := 1
+      courtFacts := { s13FeeCourtFacts with
+        magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
+      serviceIsUnderThisAct := True
+      feeForServiceIsPayable := True
+      complainantIdentity := 3
+      complainantEvidence := s13ComplainantEvidence
+      respondentIdentity := 2
+      beneficiaryRole := .respondent
+      beneficiaryIdentity := 2
+      courtDeterminedCaseAppropriate := True } := by
+  simp [DVASection13ServiceFeeAssistanceCompliant,
+    DVASection13FinancialAssistanceSchemeCompliant,
+    DVASection1CourtQualifies,s13FeeCourtFacts]
+
+example : DVASection13ServiceFeeAssistanceCompliant
+    { complainantAppropriateCasesCovered := True
+      respondentAppropriateCasesCovered := True }
+    { serviceDocumentIdentity := 1
+      courtIdentity := 1
+      courtFacts := { s13FeeCourtFacts with courtIdentity := 2 }
+      serviceIsUnderThisAct := True
+      feeForServiceIsPayable := True
+      complainantIdentity := 3
+      complainantEvidence := s13ComplainantEvidence
+      respondentIdentity := 2
+      beneficiaryRole := .respondent
+      beneficiaryIdentity := 99
+      courtDeterminedCaseAppropriate := False } := by
+  simp [DVASection13ServiceFeeAssistanceCompliant,
+    DVASection13FinancialAssistanceSchemeCompliant]
+
 end DomesticViolenceAct
