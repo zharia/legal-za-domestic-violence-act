@@ -1177,3 +1177,9 @@ This section supersedes earlier progress snapshots where their status differs. E
 - U-059/U-082 real-world identity/authentication, external completeness and operational evidence limitations.
 
 **Project status: IN PROGRESS — NOT COMPLETE.** The accepted code increment does not close the global Batch 16 programme or the independent legal-review/release gate.
+
+
+- U-186: s 13 effected ordinary/shared-residence service event identity and same-event end-to-end continuity; exact-head full CI [53190575372](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53190575372) passed.
+- U-187: s 6(5) final-order issuing-court/service-court continuity, including peace-officer identifying-court composition; same exact-head full CI passed.
+
+The current technical checkpoint is `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5`. These focused corrections do not close Batch 16 globally. The outstanding 16A–16F audit packages, U-157 substantive assurance, commencement/transitional and interpretation holds, and independent qualified South African legal review remain release blockers.
