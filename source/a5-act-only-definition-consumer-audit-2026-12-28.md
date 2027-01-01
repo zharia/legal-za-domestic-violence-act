@@ -340,6 +340,6 @@ Historical row notes that said an exact-head CI run was pending, queued or runni
 
 ## U-155/U-156 — incident-stage consumer refinement (1 January 2027)
 
-U-155 found that s 3A's typed `DVASection1DomesticViolenceFacts` was not linked to the same incident as the member's report and alleged offence. The model now adds `domesticViolenceIncidentIdentity`, requires equality with the reported `incidentIdentity`, exposes a core theorem and rejects a mismatched evidence incident. Exact-head CI pending at `898e48c9f8c5e38e1e194e920cdbf76261ad40e7`.
+U-155 found that s 3A's typed `DVASection1DomesticViolenceFacts` was not linked to the same incident as the member's report and alleged offence. The model now adds `domesticViolenceIncidentIdentity`, requires equality with the reported `incidentIdentity`, exposes a core theorem and rejects a mismatched evidence incident. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53110222352)); U-155 is closed.
 
 U-156 remains open for ss 2, 2A, 2B and 3: decide whether the incident/report/suspicion stages require a typed s 1 act record or whether their enacted epistemic/contextual propositions are the intended inputs. Preserve reasonable-grounds and suspicion thresholds; do not require final adjudication. See `source/dva-section1-domestic-violence-definition-consumer-scan-2027-01-01.md` and `docs/UNRESOLVED_ISSUES.md`.
