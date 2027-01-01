@@ -2391,7 +2391,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Disposition:** implementation and exact-head CI are verified; Batch 3 source/semantic acceptance and reverse traceability are accepted. **Batch 3 closure:** this issue is closed for source/model/test semantics and reverse traceability under the accepted 66-occurrence AR-021–AR-030 review. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([workflow 53110222352](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53110222352)).
 
 
-## U-136 — Section 5B(1)(b)(iv)–(v) allowed availability flags to contradict supplied identifying information — IMPLEMENTED, EXACT-HEAD CI VERIFIED
+## U-136 — Section 5B(1)(b)(iv)–(v) allowed availability flags to contradict supplied identifying information — CLOSED — BATCH 4 ACCEPTED
 
 **Current-Act scope:** s 5B(1)(b)(iv)–(v).
 
@@ -2401,10 +2401,10 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Verification:** exact-head full CI [53040324169](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53040324169) passed, including executable model inventory.
 
-**Disposition:** implementation and CI verified; complete the AR-031 nested-unit/source and reverse-traceability review.
+**Disposition:** closed under accepted Batch 4 AR-031–AR-040 source/model/test mapping and reverse traceability. Batch 4 exact-head full CI passed at `53053096003` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53053096003)); subsequent documentation head also passed at `53053381715` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53053381715)).
 
 
-## U-137 — Section 5B(6)(a) removal order was not fully joined to the same protection order or immediate-removal instruction — IMPLEMENTED, EXACT-HEAD CI VERIFIED
+## U-137 — Section 5B(6)(a) removal order was not fully joined to the same protection order or immediate-removal instruction — CLOSED — BATCH 4 ACCEPTED
 
 **Current-Act scope:** s 5B(6)(a).
 
@@ -2414,10 +2414,10 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Verification:** exact-head full CI [53043008108](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53043008108) passed at code head `9dd67b7f4809280dd1221c6c94066c91f6fd9031`, including DVA-only import boundary, whitespace, proof-hole scan, pinned Lake resolution, full Lean build and executable model inventory.
 
-**Disposition:** bounded implementation verified; complete the AR-033 nested-unit/source and reverse-traceability review.
+**Disposition:** closed under accepted Batch 4 AR-031–AR-040 source/model/test mapping and reverse traceability. Batch 4 exact-head full CI passed at `53053096003` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53053096003)); subsequent documentation head also passed at `53053381715` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53053381715)).
 
 
-## U-138 — Section 5B(10)(b)–(d) cost inquiry and State-refund route lacked current DVA court and payment-order continuity — IMPLEMENTED, EXACT-HEAD CI VERIFIED
+## U-138 — Section 5B(10)(b)–(d) cost inquiry and State-refund route lacked current DVA court and payment-order continuity — CLOSED — BATCH 4 ACCEPTED
 
 **Current-Act scope:** s 5B(10)(b)–(d).
 
@@ -2427,7 +2427,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 
 **Verification:** exact-head full CI [53043008108](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53043008108) passed at code head `9dd67b7f4809280dd1221c6c94066c91f6fd9031`, including DVA-only import boundary, whitespace, proof-hole scan, pinned Lake resolution, full Lean build and executable model inventory.
 
-**Disposition:** bounded inquiry/payment/refund implementation verified; U-139 remains open for s 5B(10)(a) cost nexus and AR-037 nested-unit/source review.
+**Disposition:** closed under accepted Batch 4 AR-031–AR-040 source/model/test mapping and reverse traceability. Batch 4 exact-head full CI passed at `53053096003` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53053096003)); subsequent documentation head also passed at `53053381715` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53053381715)).
 
 
 ## U-139 — Section 5B(10)(a) cost liability lacks typed direction/provider/communication nexus — CLOSED; EXACT-HEAD CI VERIFIED
