@@ -784,7 +784,7 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] U-161 s 4A optional-evidence theorem made non-vacuous.
 - [x] U-162 all 154 DVA-only modules reachable; duplicate import removed.
 - [x] U-163 s 17(4) imprisonment maximum corrected to three months.
-- [ ] U-164 s 5(7)(b) prescribed-notification evidence composed into service-return lifecycle; implementation and core projection committed, exact-head CI pending.
+- [x] U-164 s 5(7)(b) prescribed-notification evidence composed into service-return lifecycle; proof and expanded positive regression full CI passed [53130486823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53130486823) and [53131643015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131643015); U-164–U-170 sweep passed [53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128).
 - [ ] Remaining actor/protected-person, order/court/proceeding, incident/document chronology, statutory alternatives and semantic-vacuity audits.
 - [ ] A1 source currency/effective intervals and Gazette image review; U-083/U-096 interpretation; commencement/external-law holds; independent South African legal review.
 

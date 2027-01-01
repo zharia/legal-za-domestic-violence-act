@@ -1015,9 +1015,9 @@ The active model's former 36-month imprisonment ceiling contradicted the current
 Exact-head full CI passed at `cec9c29f467747ef32c53db4e1a1afa2a4c3338c` ([workflow 53119026526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53119026526)); the executable model inventory printed the three-month ceiling. **AR-007 source/model correction: CLOSED.**
 
 
-## 1 January 2027 — U-164 cross-section correction in progress
+## 1 January 2027 — U-164 verification chronology (superseded pending checkpoint)
 
-U-164 identifies a composition gap in the s 5(7)(b)–(c) service-return lifecycle: the base lifecycle did not require the separately modelled prescribed notification form/manner evidence. A new composite now binds the prescribed link to the identical lifecycle service facts, event and interim-order identity, with a negative unprescribed-notification theorem and active-core projection. Implementation heads: `5b44a4d035249e04382a1291e799c0497c90adfd` and `e2ef41258311b09f256d820ca02ee3abefd24bf3`. Exact-head full CI pending. Batch 16 remains active; this is one confirmed defect, not global acceptance.
+The U-164 proof correction at `26fbeb2f74f3513a490a93d3659dce7e720f6e7c` passed full CI [53130486823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53130486823). The expanded positive end-to-end regression at `ffb0708f23a01c744c5a1cd6124301a3a3888f51` passed full CI [53131643015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131643015). The U-164–U-170 lifecycle sweep passed at `c5652acda7062eff3754aba1f41a9b953309297b` [53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128). Batch 16 remains active for the wider audits.
 
 
 ## 1 January 2027 — U-164 and U-165 closed; Batch 16 continues
@@ -1039,7 +1039,7 @@ The A1 discrepancy register and currency note previously retained stale referenc
 Created `docs/PROGRAM_INCREMENT_A1_SOURCE_CURRENCY_EFFECTIVE_INTERVALS.md` to replace the stale broad A1 task description with bounded work packages. It explicitly closes U-053 operative-text selection and B1 source-unit mapping, and limits remaining A1 work to the provision-specific version/effective-interval join, targeted retained-text/discrepancy disposition, commencement/external-law holds and independent South African legal review. No additional broad index/Gazette search or guessed commencement date is authorised.
 
 
-## 1 January 2027 — U-164 through U-170 closed; U-171 opened
+## 1 January 2027 — U-164 through U-171 closed
 
 The s 5 and s 6 prescribed lifecycle sweep is verified at `c5652acda7062eff3754aba1f41a9b953309297b` ([workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128)). Closed:
 - U-164: s 5(7)(b)–(c) notification/service and s 5(8)(b) forwarding manner;
@@ -1077,3 +1077,10 @@ U-164 proof and positive regression verification are complete: 26fbeb2f74f3513a4
 ## Batch 16A progress — U-172 closed (1 January 2027)
 
 The s 8 member-of-SAPS definition link is now explicitly projected through the active core. The member evidence identity is bound to the s 8(4)(a) handover actor; the same member identity is carried through the s 8(5) harm assessment, conditional notice and s 8(6) complainant-rights explanation. Exact-head full CI passed at `05800494dc59203712d3d77ab4cfcb0561e2d792` [53140933259](https://github.com/zharia/legal-za-domestic-violence-act). Batch 16A remains open for the remaining actor/protected-person hand-offs; Batch 16 overall remains open.
+
+
+## Batch 16 focused corrections U-172/U-173 — 1 January 2027
+
+- U-172: active-core projection for the s 8 DVA-defined SAPS member link and same-member continuity through harm assessment, conditional notice and charge-rights explanation; exact-head full CI passed [53140933259](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53140933259).
+- U-173: removed the unused s 8 duplicate-original identity field while retaining duplicate-to-notice identity, immediate forwarding and prima facie effect; exact-head full CI passed [53141297876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141297876).
+- Remaining: Batch 16A–16F global audits; U-083/U-096 and independent legal review; any commencement/external-law evidence outside the permitted source corpus.

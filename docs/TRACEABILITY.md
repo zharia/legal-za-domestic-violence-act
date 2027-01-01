@@ -431,7 +431,7 @@ The current s 13(2) text expressly directs regulations to provide State financia
 - U-148: `DVASection17ParagraphAContraventionFacts` → `DVASection17ParagraphAContraventionQualifies` → `dva_s17_1_a_offence_requires_same_current_s7_order_term_breach` and active-core projection.
 - U-149: `DVASection17ParagraphDFacts` / `DVASection17ParagraphDDocumentRoute` → `DVASection17ParagraphDCurrentTextSatisfied` → active-core paragraph (d) projection.
 
-Exact-head full CI pending.
+Exact-head full CI passed at `18f37e9f8b9835324a815ba667d73be8e3d69380` ([workflow 53104451043](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53104451043)).
 
 
 ## Batch 8 accepted — U-147/U-148/U-149 verified

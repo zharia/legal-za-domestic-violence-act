@@ -141,7 +141,7 @@ The final-order service/forwarding/capture lifecycle now requires both `DVASecti
 
 **U-164–U-170 accepted:** s 5 and s 6 prescribed-use links are now composed into their corresponding operational lifecycles, with identity-preserving equality joins, positive examples, negative/boundary theorems and active-core projections. The full exact-head CI passed at `c5652acda7062eff3754aba1f41a9b953309297b` ([workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128)).
 
-**U-171 open:** s 6(5) peace-officer identification is represented by a boolean without an identifying-court identity. Resolve whether that identity must be represented and bound to the final-order court. Preserve the question pending source/independent legal review; do not assume the answer.
+**U-171 closed:** s 6(5) peace-officer identification now carries typed identifying-court identity, bound to the final-order/service court; positive and wrong-court regressions and exact-head CI pass at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094` [53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147).
 
 Remaining Batch 16 work: actor/protected-person continuity; order/court/proceeding identity; incident/document/service/notification chronology; statutory alternatives, conditions, exceptions and discretion; global semantic-vacuity/unused-fact audit; module-to-source and source-to-test final reconciliation. Whole-Act 720-row source mapping is already complete and must not be reopened as a duplicate task.
 
