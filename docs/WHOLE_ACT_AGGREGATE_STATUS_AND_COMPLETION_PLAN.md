@@ -1032,3 +1032,8 @@ Both composites have positive regressions, negative boundary regressions and act
 ## A1 status correction — 1 January 2027
 
 The A1 discrepancy register and currency note previously retained stale references to the U-053 source question and incomplete B1 nested-ledger reconciliation. These are now corrected: U-053 is closed for operative-text selection, and B1 mapping is closed at 693/693 nested IDs plus 27/27 Preamble/Schedule units (720/720 locator paths). A1 remains open for the distinct effective-interval/source-version join, any specifically identified retained-text/legal-effect ambiguity, and independent South African legal review. Commencement dates are not guessed.
+
+
+## A1 source-currency/effective-interval increment — 1 January 2027
+
+Created `docs/PROGRAM_INCREMENT_A1_SOURCE_CURRENCY_EFFECTIVE_INTERVALS.md` to replace the stale broad A1 task description with bounded work packages. It explicitly closes U-053 operative-text selection and B1 source-unit mapping, and limits remaining A1 work to the provision-specific version/effective-interval join, targeted retained-text/discrepancy disposition, commencement/external-law holds and independent South African legal review. No additional broad index/Gazette search or guessed commencement date is authorised.

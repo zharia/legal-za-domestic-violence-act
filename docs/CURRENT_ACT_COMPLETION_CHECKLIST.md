@@ -806,3 +806,10 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [ ] Resolve any remaining specifically identified retained-text/partial-amendment/legal-effect source ambiguity.
 - [ ] U-083/U-096 independent legal interpretation; commencement/external-law evidence holds.
 - [ ] Independent South African legal review.
+
+
+## A1 source-currency/effective-interval increment — 1 January 2027
+
+- [x] B1 nested-source mapping and reverse traceability closed (693/693 + 27/27 = 720/720).
+- [x] U-053 operative-text selection closed.
+- [ ] Complete A1-1 to A1-5 in `docs/PROGRAM_INCREMENT_A1_SOURCE_CURRENCY_EFFECTIVE_INTERVALS.md`: 35-component version/interval join; targeted retained-text/discrepancy reconciliation; commencement/external-law reservations; independent legal review; final evidence/CI reconciliation.

@@ -563,3 +563,8 @@ Found that the post-respondent-service lifecycle composed clerk notification/ser
 ## A1 status reconciliation (1 January 2027)
 
 Corrected the stale A1 acceptance boundary: U-053 is closed for operative-text selection, and B1 nested source mapping/reverse traceability is complete (693/693 + 27/27 = 720/720 locator paths). Remaining A1 tasks are the component-specific source-version/effective-interval join, specifically identified retained-text/legal-effect ambiguities and independent South African legal review. The bounded 26 December 2026 currency refresh remains the latest permitted index check; no broader search is claimed.
+
+
+## A1 remaining-work increment created (1 January 2027)
+
+Added `docs/PROGRAM_INCREMENT_A1_SOURCE_CURRENCY_EFFECTIVE_INTERVALS.md`. The increment removes stale references to the already-closed U-053 operative-text question and 693/693 B1 mapping task. It defines the remaining A1 work as the 35-component source-version/effective-interval join, targeted retained-text and discrepancy reconciliation, explicit commencement/external-law reservations and independent South African legal review.
