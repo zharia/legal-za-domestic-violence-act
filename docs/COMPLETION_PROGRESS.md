@@ -430,3 +430,8 @@ Separate open gates: 676-row B1–B2 historical processing-subset provenance; AR
 ## 1 January 2027 — Batch 9 U-150 correction verified
 
 The s 19 audit found that one boolean did not distinguish complainant/respondent means-based financial assistance, and that legal-aid scheme compliance accepted a single recipient rather than all five statutory classes. U-150 is now closed: both party classes are separately required under s 19(1)(b)(i); s 19(1)(c) requires coverage of complainant, respondent, person with disability, older person and child, with identity-bound DVA definition evidence where applicable and an opaque external older-person qualification. Exact-head full CI passed at `582ddd4c2592e860bfd93714a8d23f3f6e0dbf90` ([53105810499](https://github.com/zharia/legal-za-domestic-violence-act)). Batch 9 remains active for the other 60 units and source/reverse-traceability acceptance.
+
+
+## 1 January 2027 — Batch 9 U-151/U-152 corrections verified
+
+U-151 closes the narrow s 18(1) authorisation identity gap: both broad and narrow readings now require identity-linked authorisation by the DPP or a senior member designated in writing by that DPP. U-152 corrects s 19A's assent-based 12-month deadline to 25 January 2023 and models the failure report as due before the end of February 2023, with a separate month-end proof. s 19A commenced on publication 28 January 2022 under Act 14 s 28(2). Exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([53107011196](https://github.com/zharia/legal-za-domestic-violence-act)). Batch 9 remains active for the remaining semantic and reverse-traceability work.
