@@ -2,9 +2,9 @@
 
 **Read first:** [Whole-Act aggregate status and completion plan](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md).
 
-**Current exact-head accepted code:** `685c9ee2c69ec71cc08bb82625053f7669555ede` on `main`; exact-head full CI [53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001) passed every gate, including executable model inventory. Continue directly on `main`; no branches or pull requests.
+**Current exact-head accepted code:** `4d54b805537615c68c29e99a451ff736c0dad21a` on `main`; exact-head full CI [53174571034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174571034) passed every gate, including executable model inventory. Continue directly on `main`; no branches or pull requests.
 
-The latest accepted focused Batch 16 work closes U-181 (conditional positive s 4A(9)(a) notification/forwarding event identities) and U-182 (conditional positive s 4(2) clerk-information event identity). These are technical sub-gates only. Batch 16A–16F remains active globally. U-177's actor-continuity interpretation, U-157 assurance, permitted-source commencement/interpretation holds and independent qualified South African legal review remain open. The project is not complete.
+The latest accepted focused Batch 16 work closes U-181 (conditional positive s 4A(9)(a) notification/forwarding event identities), U-182 (conditional positive s 4(2) clerk-information event identity), U-183 (triggered s 8(3) affidavit/warrant correlation identities) and U-184 (positive s 4A(8) dual-recipient service-event identities). These are technical sub-gates only. Batch 16A–16F remains active globally. U-177's actor-continuity interpretation, U-157 assurance, permitted-source commencement/interpretation holds and independent qualified South African legal review remain open. The project is not complete.
 
 **Scope:** current operative DVA 116 of 1998, its Schedule, and only those provisions of amending Acts that amend the DVA. Do not import external statutes, regulations, forms, directives, National Instructions, case law or proclamation-derived commencement evidence. Follow the controlling current-Act checklist and continue with the next in-scope open acceptance item.
 
