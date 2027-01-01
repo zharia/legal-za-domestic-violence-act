@@ -18,11 +18,6 @@ inductive DVASection10ApplicantRole
   | respondent
   deriving DecidableEq, Repr
 
-inductive DVASection10Relief
-  | variation
-  | settingAside
-  deriving DecidableEq, Repr
-
 structure DVASection10VariationApplicationFacts where
   protectionOrderIdentity : Nat
   protectionOrderIssuedUnderSection6 : Prop
@@ -124,12 +119,13 @@ structure DVASection10CourtDecisionFacts where
   courtSatisfiedGoodCause : Prop
   courtSatisfiedProperServiceOnRespondent : Prop
   complainantApplicationMadeFreelyAndVoluntarily : Prop
+  /-- Whether the court issued the variation/set-aside order. This is
+  the common outcome trigger consumed by retained s 10(3). -/
   courtOrderIssued : Prop
   /-- Court making the variation/set-aside decision. -/
   courtDecisionCourtIdentity : Nat
   courtOrderProtectionOrderIdentity : Nat
   courtOrderApplicantIdentity : Nat
-  relief : DVASection10Relief
 
 def DVASection10CourtDecisionCompliant
     (f : DVASection10CourtDecisionFacts) : Prop :=
@@ -326,7 +322,7 @@ private def s10Decision : DVASection10CourtDecisionFacts :=
     courtDecisionCourtIdentity := 1
     courtOrderProtectionOrderIdentity := 10
     courtOrderApplicantIdentity := 2
-    relief := .variation }
+ }
 
 example : DVASection10VariationApplicationCompliant s10Application := by
   simp [DVASection10VariationApplicationCompliant,
