@@ -2,7 +2,7 @@
 
 **Read first:** [Whole-Act aggregate status and completion plan](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md).
 
-**Latest accepted code head:** `32a1fef89149e92af53f94679b34ab84f8ece35b` on `main`; exact-head full CI [53203106333](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203106333) passed all gates, including executable model inventory. Continue directly on `main`; no branches or pull requests.
+**Latest working code head:** `5238b4a3b04b6870ed6ec18c82f4cbb8b559be45` on `main`; exact-head full CI [53203335480](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203335480) is queued for the additional section 2B positive/no-report regression hardening. The previous code head `32a1fef89149e92af53f94679b34ab84f8ece35b` passed exact-head full CI [53203106333](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203106333). Continue directly on `main`; no branches or pull requests.
 
 **Latest focused Batch 16 status:** U-209 (Section 7 protection-order lifecycle, including the s 5/s 6 order, court and party join) has been accepted after exact-head full CI. U-210 (section 2B(1)–(3) reporting/procedure/protection continuity) and U-211 (active-core projection of the existing section 2A reporting/procedure/protection composition) both passed exact-head full CI at `43ae059778b42e70350738dad44c67399d6bea02`, [workflow 53202981139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202981139). These are bounded technical sub-gates only. Batch 16A–16F remains active globally; U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain open. The project is not complete.
 
