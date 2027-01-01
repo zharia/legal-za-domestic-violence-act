@@ -552,6 +552,31 @@ private def s17CurrentParagraphDFacts : DVASection17ParagraphDFacts :=
 example : DVASection17ParagraphDCurrentTextSatisfied s17CurrentParagraphDFacts := by
   simp [DVASection17ParagraphDCurrentTextSatisfied,s17CurrentParagraphDFacts]
 
+private def s17CurrentAffidavitParagraphDFacts : DVASection17ParagraphDFacts :=
+  { documentRoute := .affidavit 174 True
+    statementDocumentIdentity := 174
+    documentDeclarantIdentity := 175
+    statementDeclarantIdentity := 175
+    statementFalseInMaterialRespect := True
+    statementMadeWilfully := True }
+
+example : DVASection17ParagraphDCurrentTextSatisfied
+    s17CurrentAffidavitParagraphDFacts := by
+  simp [DVASection17ParagraphDCurrentTextSatisfied,
+    s17CurrentAffidavitParagraphDFacts]
+
+example : ¬ DVASection17ParagraphDCurrentTextSatisfied
+    { s17CurrentAffidavitParagraphDFacts with
+      statementDocumentIdentity := 999 } := by
+  simp [DVASection17ParagraphDCurrentTextSatisfied,
+    s17CurrentAffidavitParagraphDFacts]
+
+example : ¬ DVASection17ParagraphDCurrentTextSatisfied
+    { s17CurrentAffidavitParagraphDFacts with
+      documentRoute := .affidavit 174 False } := by
+  simp [DVASection17ParagraphDCurrentTextSatisfied,
+    s17CurrentAffidavitParagraphDFacts]
+
 example : ¬ DVASection17ParagraphDCurrentTextSatisfied
     { s17CurrentParagraphDFacts with
       documentRoute := .declaration 171 172 173 True } := by
