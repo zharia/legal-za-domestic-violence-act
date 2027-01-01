@@ -233,13 +233,16 @@ theorem dva_s13_s6_alternative_service_prescribed_evidence_uses_same_order_and_d
       f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.matterIdentity =
         f.alternativeServiceExecutionFacts.documentIdentity := by
   have hSame := h.2.2.2.1
-  have hEffect :
-      f.prescribedAlternativeServiceFacts.executionFacts.alternativeServiceWasEffected := by
+  have hOrderMadeExecution :
+      f.alternativeServiceExecutionFacts.orderFacts.courtMadeAlternativeServiceOrder :=
+    h.2.1.2.1 h.2.2.2.2.1
+  have hOrderMadePrescribed :
+      f.prescribedAlternativeServiceFacts.executionFacts.orderFacts.courtMadeAlternativeServiceOrder := by
     rw [hSame]
-    exact h.2.2.2.2.1
+    exact hOrderMadeExecution
   have hEvidence :=
     dva_s13_1_c_alternative_service_requires_prescribed_manner_evidence
-      f.prescribedAlternativeServiceFacts h.2.2.1 hEffect
+      f.prescribedAlternativeServiceFacts h.2.2.1 hOrderMadePrescribed
   have hOrderIdentity := congrArg
     (fun x : DVASection13AlternativeServiceExecutionFacts =>
       x.orderFacts.alternativeServiceOrderIdentity) hSame
