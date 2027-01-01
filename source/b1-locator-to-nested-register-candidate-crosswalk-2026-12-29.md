@@ -1638,3 +1638,10 @@ The Preamble and Schedule hierarchy/meaning are established in `source/b1-preamb
 
 **Result: 720/720 crosswalk mappings now have bounded primary-source path acceptance and a unique proposed canonical statutory ID; zero candidate mappings remain.** This closes the path-mapping subtask only. It does not close A1 global source-currency/retained-text acceptance, B2 semantic acceptance, Lean proof/test coverage, the 676-row historical input provenance, reverse traceability, or independent legal review. Stage 1 remains IN PROGRESS — NOT ACCEPTED.
 
+
+
+## Final crosswalk status — 1 January 2027
+
+All **693/693** nested-source IDs are now linked to a DVA-only module/predicate/test or explicit non-operative structural disposition, with reverse module-to-source mapping. The 27 separate Preamble/Schedule source units are also mapped, completing the **720/720** locator ledger. See `source/b2-whole-act-720-source-unit-closure-2027-01-01.md`.
+
+The remaining global gate is not missing source-unit coverage; it is semantic-vacuity/cross-section identity assurance, A1 current-source/effective-interval reconciliation, commencement/interpretation holds and independent legal review.
