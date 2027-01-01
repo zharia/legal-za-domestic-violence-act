@@ -2641,6 +2641,7 @@ example : ¬ DVASection6PoliceForwardingDutySatisfied
       complainantChosenPoliceStationIdentity := 30
       forwardedToPoliceStationIdentity := 31
       certifiedOrderAndWarrantForwardedByClerk := True
+      forwardingClerkIdentity := 31
       forwardedImmediately := True
       forwardingInPrescribedManner := True } := by
   simp [DVASection6PoliceForwardingDutySatisfied]

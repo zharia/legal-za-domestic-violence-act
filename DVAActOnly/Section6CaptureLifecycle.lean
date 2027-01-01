@@ -84,7 +84,8 @@ def DVASection6FinalOrderCaptureLifecycleCompliant
   f.forwardedWarrantIdentity = f.warrantIdentity ∧
   f.courtIdentity = f.serviceFacts.courtIdentity ∧
   f.forwardingFacts.finalOrderIdentity = f.finalOrderIdentity ∧
-  f.serviceFacts.finalOrderIdentity = f.finalOrderIdentity
+  f.serviceFacts.finalOrderIdentity = f.finalOrderIdentity ∧
+  f.forwardingFacts.forwardingClerkIdentity = f.forwardingClerkIdentity
 
 
 theorem dva_s6_5_6_lifecycle_binds_service_record_to_same_final_order
@@ -101,6 +102,21 @@ theorem dva_s6_5_6_lifecycle_rejects_service_record_for_different_final_order
   intro h
   exact hWrong
     (dva_s6_5_6_lifecycle_binds_service_record_to_same_final_order f h)
+
+theorem dva_s6_6_a_lifecycle_binds_forwarding_clerk_to_qualified_clerk
+    (f : DVASection6FinalOrderCaptureLifecycleFacts)
+    (h : DVASection6FinalOrderCaptureLifecycleCompliant f) :
+    f.forwardingFacts.forwardingClerkIdentity = f.forwardingClerkIdentity := by
+  simp_all [DVASection6FinalOrderCaptureLifecycleCompliant]
+
+theorem dva_s6_6_a_lifecycle_rejects_different_forwarding_clerk
+    (f : DVASection6FinalOrderCaptureLifecycleFacts)
+    (hWrong :
+      f.forwardingFacts.forwardingClerkIdentity ≠ f.forwardingClerkIdentity) :
+    ¬ DVASection6FinalOrderCaptureLifecycleCompliant f := by
+  intro h
+  exact hWrong
+    (dva_s6_6_a_lifecycle_binds_forwarding_clerk_to_qualified_clerk f h)
 
 theorem dva_s6_5_6_lifecycle_binds_issuing_court_to_service_court
     (f : DVASection6FinalOrderCaptureLifecycleFacts)
@@ -407,7 +423,8 @@ private def s6FinalOrderCaptureLifecycleFixture :
       forwardedImmediately := True
       forwardingInPrescribedManner := True
       forwardingEventIdentity := 611
-      finalOrderIdentity := 1000 }
+      finalOrderIdentity := 1000
+      forwardingClerkIdentity := 60 }
     repositoryFacts := {
       finalProtectionOrderIssued := True
       integratedRepositoryFacts := {

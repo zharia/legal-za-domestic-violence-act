@@ -613,6 +613,19 @@ theorem act_only_core_s6_1_1a_4_full_lifecycle_requires_route_specific_order_for
     h.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2⟩
 
 
+theorem act_only_core_s6_6_a_lifecycle_binds_forwarding_clerk_to_qualified_clerk
+    (f : DVASection6FinalOrderCaptureLifecycleFacts)
+    (h : DVASection6FinalOrderCaptureLifecycleCompliant f) :
+    f.forwardingFacts.forwardingClerkIdentity = f.forwardingClerkIdentity :=
+  dva_s6_6_a_lifecycle_binds_forwarding_clerk_to_qualified_clerk f h
+
+theorem act_only_core_s6_6_a_lifecycle_rejects_different_forwarding_clerk
+    (f : DVASection6FinalOrderCaptureLifecycleFacts)
+    (hWrong :
+      f.forwardingFacts.forwardingClerkIdentity ≠ f.forwardingClerkIdentity) :
+    ¬ DVASection6FinalOrderCaptureLifecycleCompliant f :=
+  dva_s6_6_a_lifecycle_rejects_different_forwarding_clerk f hWrong
+
 theorem act_only_core_s6_5_6_lifecycle_binds_service_record_to_same_final_order
     (f : DVASection6FinalOrderCaptureLifecycleFacts)
     (h : DVASection6FinalOrderCaptureLifecycleCompliant f) :
