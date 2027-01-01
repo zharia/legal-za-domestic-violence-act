@@ -150,4 +150,4 @@ Removed two unconsumed fields from the s 9(3) other-weapon custody model after r
 These are bounded Batch 16 closures. The global 16A–16F audit, U-157 substantive assurance and external legal/commencement/review gates remain open.
 
 
-- **U-190 (verification pending):** joined the s 6(6)(a) forwarding record's final-order identity to the s 6 final-order lifecycle, with a wrong-order regression and active-core projection. Exact-head full CI is pending executable model inventory.
+- **U-190 (closed; full CI passed):** joined the s 6(6)(a) forwarding record's final-order identity to the s 6 final-order lifecycle, with a wrong-order regression and active-core projection. Exact-head full CI [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed at `bd50951cea807ad935a4e25e14b424abb97b80d1`.
