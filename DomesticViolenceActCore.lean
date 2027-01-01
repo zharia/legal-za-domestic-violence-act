@@ -1189,6 +1189,19 @@ theorem act_only_core_s2b_made_report_has_positive_identity
     0 < f.reportIdentity :=
   dva_s2b_report_when_made_requires_positive_identity f h hReport
 
+
+theorem act_only_core_s2b_reporting_protection_uses_same_report_and_procedure
+    (link : DVASection2BReportingProtectionProcedureLink)
+    (h : DVASection2BReportingProtectionProcedureLinked link) :
+    link.reportFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
+      link.reportFacts.reporterIdentity = link.procedureFacts.reporterIdentity ∧
+      link.reportFacts.reportIdentity = link.protectionFacts.reportIdentity ∧
+      link.reportFacts.reporterIdentity = link.protectionFacts.reporterIdentity ∧
+      DVASection2BReportProcedureCompliant link.procedureFacts :=
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1,
+    dva_s2b_protection_procedure_link_requires_compliant_report_procedure
+      link h⟩
+
 theorem act_only_core_s2b_submission_recipient_is_DVA_defined
     (link : DVASection2BRecipientDefinitionLinkFacts)
     (h : DVASection2BRecipientDefinitionLinked link)
