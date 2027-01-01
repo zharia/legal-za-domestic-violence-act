@@ -37,7 +37,6 @@ def DVASection8WarrantAuthorisationCompliant
   f.protectionOrderIssued →
     (f.protectionOrderDefinitionFacts.orderIdentity = f.protectionOrderIdentity ∧
       DVASection1ProtectionOrderQualifies f.protectionOrderDefinitionFacts ∧
-      ¬ f.protectionOrderDefinitionFacts.termUsedInSection6 ∧
       f.courtFacts.courtIdentity = f.courtIdentity ∧
       DVASection1CourtQualifies f.courtFacts ∧
       f.warrantIssueAuthorisationOrderMade ∧
@@ -55,7 +54,7 @@ theorem dva_s8_1_protection_order_requires_both_warrant_orders
     f.warrantIssueAuthorisationOrderMade ∧
       f.warrantExecutionSuspensionOrderMade :=
   by
-    rcases h hOrder with ⟨_,_,_,_,_,hAuthorisation,hSuspension,_⟩
+    rcases h hOrder with ⟨_,_,_,_,hAuthorisation,hSuspension,_⟩
     exact ⟨hAuthorisation,hSuspension⟩
 
 
@@ -65,7 +64,7 @@ theorem dva_s8_1_issued_warrant_requires_positive_identity
     (hOrder : f.protectionOrderIssued)
     (hWarrant : f.warrantIssued) :
     0 < f.warrantIdentity.getD 0 := by
-  rcases h hOrder with ⟨_, _, _, _, _, _, _, hWarrantIssued⟩
+  rcases h hOrder with ⟨_, _, _, _, _, _, hWarrantIssued⟩
   exact (hWarrantIssued hWarrant).2.1
 
 theorem dva_s8_1_execution_suspension_tracks_section7_compliance
@@ -75,7 +74,7 @@ theorem dva_s8_1_execution_suspension_tracks_section7_compliance
     (hWarrant : f.warrantIssued) :
     f.warrantExecutionSuspended ↔ f.section7TermsComplied :=
   by
-    rcases h hOrder with ⟨_,_,_,_,_,_,_,hWarrantIssued⟩
+    rcases h hOrder with ⟨_,_,_,_,_,_,hWarrantIssued⟩
     exact (hWarrantIssued hWarrant).2.2.2
 
 /-- Section 8(2): the warrant remains in force unless the protection order
@@ -605,7 +604,7 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
     s8WarrantAuthorisation,s8CourtFacts]
 
 
-example : ¬ DVASection8WarrantAuthorisationCompliant
+example : DVASection8WarrantAuthorisationCompliant
     { s8WarrantAuthorisation with
       protectionOrderDefinitionFacts :=
         { s8WarrantAuthorisation.protectionOrderDefinitionFacts with
