@@ -1,12 +1,12 @@
 # Current authoritative status — 1 January 2027
 
-**Main code head:** `0da6004653f228ac86aeaac6b679613b67c6095e`; exact-head full CI passed [53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340).
+**Main code head:** `685c9ee2c69ec71cc08bb82625053f7669555ede`; exact-head full CI passed [53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001).
 
-**Completed:** AR-001–AR-093 batch reviews (Batches 1–10); A5's 52-term definition-consumer audit and 72 prescribed-use sites (Batch 11); AR-011–AR-030 (Batches 12–13); 18 Preamble/Arrangement units (Batch 14); 185 Section 1 source units (Batch 15); 720/720 locator mapping; historical 676-row input provenance. A1 technical source-evidence acceptance is complete. Focused Batch 16 closures U-158–U-180 are recorded, including the s 4A(7) station-identity correction, s 6(5) recipient-specific actor model, and exact Arrangement/Coverage/Schedule inventories.
+**Completed foundation:** AR-001–AR-093 (Batches 1–10); A5's 52 definition-consumer candidates and 72 prescribed-use sites (Batch 11); AR-011–AR-030 (Batches 12–13); 18 Preamble/Arrangement units (Batch 14); 185 section 1 source units (Batch 15); 720/720 source-path locator mapping; and A1 technical source-evidence acceptance. Focused Batch 16 closures now include U-158–U-182, including s 4A(9)(a) and s 4(2) event-token integrity.
 
-**Active:** Batch 16 global semantic integrity, cross-section identity, alternatives/conditionality, global vacuity and final reverse-traceability review. U-157 remains partially closed. U-177's model supports both same-actor and separately qualified actor arrangements, but independent legal interpretation remains open.
+**Active:** Batch 16 global semantic integrity, cross-section actor/protected-person and order/court/proceeding continuity, incident/document chronology, statutory alternatives/conditionality, semantic-vacuity/unused-fact review and final reverse traceability. U-157 remains partially closed. U-177's model supports same-actor and separately qualified actor arrangements, but its legal interpretation remains open.
 
-**Remaining external gates:** commencement where the permitted statutory corpus requires excluded proclamations; reasoned interpretation of U-056/U-076/U-078/U-083/U-096/U-177; and an independent, qualified South African legal review. A green build is not a legal-completeness certificate.
+**Remaining external gates:** commencement intervals not determinable from the permitted statutory corpus; reasoned interpretation of U-056/U-076/U-078/U-083/U-096/U-177; and independent qualified South African legal review. A green build is not a legal-completeness certificate.
 
 **Do not conflate:** source-path mapping, nested-unit mapping, Lean compilation, executable model inventory and substantive legal correctness are distinct.
 
