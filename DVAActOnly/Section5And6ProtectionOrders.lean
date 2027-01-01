@@ -3,6 +3,7 @@ import DVAActOnly.ProtectionOrder
 import DVAActOnly.ClerkOfCourt
 import DVAActOnly.RespondentDomesticViolenceEvidenceLink
 import DVAActOnly.IntegratedElectronicRepository
+import DVAActOnly.PeaceOfficer
 
 namespace DomesticViolenceAct
 
@@ -521,6 +522,8 @@ structure DVASection6FinalOrderServiceFacts where
   serviceActor : DVASection6FinalOrderServiceActor
   serviceActorIdentity : Nat
   serviceActorClerkFacts : Option DVASection1ClerkOfCourtFacts
+  serviceActorSheriffFacts : Option DVASection1SheriffQualificationFacts
+  serviceActorPeaceOfficerFacts : Option DVASection1PeaceOfficerFacts
   serviceActorIdentifiedByCourt : Prop
   /-- Court identity governing the s 6(5) service direction. -/
   courtIdentity : Nat := 0
@@ -548,11 +551,66 @@ def DVASection6FinalOrderServiceActorQualifies
         f.serviceActorClerkFacts = some clerkFacts ∧
         clerkFacts.personIdentity = f.serviceActorIdentity ∧
         DVASection1ClerkOfCourtQualifies clerkFacts
-  | .sheriff => f.serviceActorClerkFacts = none
+  | .sheriff =>
+      f.serviceActorClerkFacts = none ∧
+      ∃ sheriffFacts,
+        f.serviceActorSheriffFacts = some sheriffFacts ∧
+        sheriffFacts.personIdentity = f.serviceActorIdentity ∧
+        DVASection1SheriffQualifies sheriffFacts
   | .peaceOfficerIdentifiedByCourt =>
       f.serviceActorClerkFacts = none ∧
       f.serviceActorIdentifiedByCourt ∧
-      f.serviceActorIdentifyingCourtIdentity = f.courtIdentity
+      f.serviceActorIdentifyingCourtIdentity = f.courtIdentity ∧
+      ∃ peaceOfficerFacts,
+        f.serviceActorPeaceOfficerFacts = some peaceOfficerFacts ∧
+        peaceOfficerFacts.personIdentity = f.serviceActorIdentity ∧
+        DVASection1PeaceOfficerQualifies peaceOfficerFacts
+
+theorem dva_s6_5_sheriff_route_requires_same_DVA_defined_sheriff
+    (f : DVASection6FinalOrderServiceFacts)
+    (h : DVASection6FinalOrderServiceActorQualifies f)
+    (hRoute : f.serviceActor = .sheriff) :
+    ∃ sheriffFacts,
+      f.serviceActorSheriffFacts = some sheriffFacts ∧
+        sheriffFacts.personIdentity = f.serviceActorIdentity ∧
+        DVASection1SheriffQualifies sheriffFacts := by
+  simpa [DVASection6FinalOrderServiceActorQualifies,hRoute] using h
+
+theorem dva_s6_5_peace_officer_route_requires_same_DVA_defined_peace_officer
+    (f : DVASection6FinalOrderServiceFacts)
+    (h : DVASection6FinalOrderServiceActorQualifies f)
+    (hRoute : f.serviceActor = .peaceOfficerIdentifiedByCourt) :
+    f.serviceActorIdentifyingCourtIdentity = f.courtIdentity ∧
+      ∃ peaceOfficerFacts,
+        f.serviceActorPeaceOfficerFacts = some peaceOfficerFacts ∧
+        peaceOfficerFacts.personIdentity = f.serviceActorIdentity ∧
+        DVASection1PeaceOfficerQualifies peaceOfficerFacts := by
+  simpa [DVASection6FinalOrderServiceActorQualifies,hRoute] using h
+
+theorem dva_s6_5_rejects_sheriff_identity_mismatch
+    (f : DVASection6FinalOrderServiceFacts)
+    (hRoute : f.serviceActor = .sheriff)
+    (hWrong : ∀ sheriffFacts,
+      f.serviceActorSheriffFacts = some sheriffFacts →
+      sheriffFacts.personIdentity ≠ f.serviceActorIdentity) :
+    ¬ DVASection6FinalOrderServiceActorQualifies f := by
+  intro h
+  rcases dva_s6_5_sheriff_route_requires_same_DVA_defined_sheriff f h hRoute with
+    ⟨sheriffFacts,hSome,hIdentity,_⟩
+  exact hWrong sheriffFacts hSome hIdentity
+
+theorem dva_s6_5_rejects_peace_officer_identity_mismatch
+    (f : DVASection6FinalOrderServiceFacts)
+    (hRoute : f.serviceActor = .peaceOfficerIdentifiedByCourt)
+    (hWrong : ∀ peaceOfficerFacts,
+      f.serviceActorPeaceOfficerFacts = some peaceOfficerFacts →
+      peaceOfficerFacts.personIdentity ≠ f.serviceActorIdentity) :
+    ¬ DVASection6FinalOrderServiceActorQualifies f := by
+  intro h
+  rcases (dva_s6_5_peace_officer_route_requires_same_DVA_defined_peace_officer
+    f h hRoute).2 with ⟨peaceOfficerFacts,hSome,hIdentity,_⟩
+  exact hWrong peaceOfficerFacts hSome hIdentity
+
 
 def DVASection6FinalOrderServiceDutySatisfied
     (f : DVASection6FinalOrderServiceFacts) : Prop :=
