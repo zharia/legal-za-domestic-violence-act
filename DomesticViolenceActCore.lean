@@ -3217,6 +3217,20 @@ theorem act_only_core_s13_1_a_service_requires_same_affected_recipient
     f.servedPersonIdentity = some f.serviceFacts.personAffectedIdentity :=
   dva_s13_1_a_requires_same_affected_recipient f h
 
+
+theorem act_only_core_s13_1_a_affected_recipient_requires_positive_event_identity
+    (f : DVASection13AffectedRecipientFacts)
+    (h : DVASection13AffectedRecipientCompliant f) :
+    0 < f.serviceFacts.serviceEventIdentity :=
+  dva_s13_1_a_affected_recipient_requires_positive_event_identity f h
+
+theorem act_only_core_s13_1_a_prescribed_service_requires_positive_event_identity
+    (f : DVASection13OrdinaryServicePrescribedLinkFacts)
+    (h : DVASection13OrdinaryServicePrescribedLinked f) :
+    0 < f.serviceFacts.serviceFacts.serviceEventIdentity :=
+  dva_s13_1_a_affected_recipient_requires_positive_event_identity
+    f.serviceFacts h.1
+
 theorem act_only_core_s13_1_a_peace_officer_requires_DVA_defined_status
     (f : DVASection13ServiceActorDefinitionLink)
     (h : DVASection13ServiceActorDefinitionLinkedQualifies f)
