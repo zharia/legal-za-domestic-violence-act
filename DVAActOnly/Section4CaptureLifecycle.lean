@@ -287,6 +287,7 @@ private def s4CaptureLodgementLink :
     DVASection4ApplicationLodgementDefinitionLinkFacts :=
   { applicationFacts := {
       applicantIdentity := 90
+      applicationIdentity := 100
       complainantEvidence := s4CaptureComplainantEvidence
       applicationMade := True
       applicationMadeExParte := True
