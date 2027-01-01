@@ -1,0 +1,98 @@
+import DVAActOnly.Section6CaptureLifecycle
+import DVAActOnly.Section13SharedResidenceEndToEnd
+
+namespace DomesticViolenceAct
+
+/-!
+# DVA sections 6 and 13: final-order service document join
+
+The s 13 shared-residence document groups expressly include the s 6(5)(a)
+respondent-side original order and the s 6(5)(b) complainant-side certified
+order copy/original warrant. This composition binds the s 13 service document
+to the corresponding document identity in the s 6 final-order lifecycle.
+-/
+
+structure DVASection13Section6FinalOrderServiceLifecycleFacts where
+  section6LifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts
+  section13ServiceFacts : DVASection13SharedResidenceEndToEndFacts
+
+def DVASection13Section6FinalOrderServiceLifecycleCompliant
+    (f : DVASection13Section6FinalOrderServiceLifecycleFacts) : Prop :=
+  DVASection6FinalOrderCaptureLifecycleCompliant f.section6LifecycleFacts ∧
+    DVASection13SharedResidenceEndToEndCompliant f.section13ServiceFacts ∧
+    (match f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentGroup with
+     | .documentsUnderSection5_3aOr5_4Or6_5a =>
+         (f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
+            f.section6LifecycleFacts.respondentServiceOrderIdentity ∧
+          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+            f.section6LifecycleFacts.serviceFacts.respondentIdentity)
+     | .documentsUnderSection5_7cOr6_5b =>
+         ((f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
+              f.section6LifecycleFacts.complainantServiceOrderIdentity ∨
+            f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
+              f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
+          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+            f.section6LifecycleFacts.serviceFacts.complainantIdentity))
+
+theorem dva_s13_s6_shared_residence_document_group_binds_same_s6_document_and_party
+    (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
+    (h : DVASection13Section6FinalOrderServiceLifecycleCompliant f) :
+    match f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentGroup with
+    | .documentsUnderSection5_3aOr5_4Or6_5a =>
+        (f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
+            f.section6LifecycleFacts.respondentServiceOrderIdentity ∧
+          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+            f.section6LifecycleFacts.serviceFacts.respondentIdentity)
+    | .documentsUnderSection5_7cOr6_5b =>
+        ((f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
+              f.section6LifecycleFacts.complainantServiceOrderIdentity ∨
+            f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
+              f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
+          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+            f.section6LifecycleFacts.serviceFacts.complainantIdentity) :=
+  h.2.2
+
+theorem dva_s13_s6_respondent_document_route_uses_same_final_order
+    (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
+    (h : DVASection13Section6FinalOrderServiceLifecycleCompliant f)
+    (hGroup :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentGroup =
+        .documentsUnderSection5_3aOr5_4Or6_5a) :
+    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
+        f.section6LifecycleFacts.respondentServiceOrderIdentity ∧
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+        f.section6LifecycleFacts.serviceFacts.respondentIdentity := by
+  have hRoute := h.2.2
+  simp [hGroup] at hRoute
+  exact hRoute
+
+theorem dva_s13_s6_complainant_document_route_uses_same_order_or_warrant
+    (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
+    (h : DVASection13Section6FinalOrderServiceLifecycleCompliant f)
+    (hGroup :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentGroup =
+        .documentsUnderSection5_7cOr6_5b) :
+    (f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
+        f.section6LifecycleFacts.complainantServiceOrderIdentity ∨
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
+        f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+        f.section6LifecycleFacts.serviceFacts.complainantIdentity := by
+  have hRoute := h.2.2
+  simp [hGroup] at hRoute
+  exact hRoute
+
+theorem dva_s13_s6_join_rejects_wrong_respondent_order_document
+    (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
+    (hGroup :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentGroup =
+        .documentsUnderSection5_3aOr5_4Or6_5a)
+    (hWrong :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity ≠
+        f.section6LifecycleFacts.respondentServiceOrderIdentity) :
+    ¬ DVASection13Section6FinalOrderServiceLifecycleCompliant f := by
+  intro h
+  have hSame := dva_s13_s6_respondent_document_route_uses_same_final_order f h hGroup
+  exact hWrong hSame.1
+
+end DomesticViolenceAct
