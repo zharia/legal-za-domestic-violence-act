@@ -513,3 +513,7 @@ Batch 15 maps all 185 section 1 nested-source IDs to base `DVAActOnly.Definition
 **Global source-unit mapping is now complete: 693/693 nested IDs and 720/720 locator paths.** The 693 comprise 507 unique AR-matrix IDs (515 occurrences less eight shared edges), 185 section 1 IDs and one Preamble component heading. The separate 27 Preamble/Schedule units (18 front matter/Arrangement and nine Schedule units) complete 720. Full arithmetic and source records: `source/b2-whole-act-720-source-unit-closure-2027-01-01.md`.
 
 Remaining work is now global semantic-vacuity/cross-section identity assurance, A1 source currency/effective intervals and Gazette visual review, U-083/U-096 interpretation, commencement/external-law holds and Stage 10 independent South African legal review.
+
+## 1 January 2027 — Batch 16 first cross-section correction
+
+Implemented U-158: s 8(1) warrant authorisation and s 8(2) warrant duration now have a tested composition requiring the same protection-order identity and, if issued, the same warrant identity. Added positive and mismatched-order/mismatched-warrant negative regressions, a theorem and an active-core projection. Exact-head full CI is pending at `048e2539364019e5c95a075045ef044a963b42e3`. Batch 16 remains active for the other actor, order, incident, chronology, alternative-route, semantic-vacuity and module-reachability audits.

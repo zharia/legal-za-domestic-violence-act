@@ -46,3 +46,14 @@ For every confirmed defect, update the model, active-core projection, regression
 - [ ] Every confirmed defect corrected with source-backed tests and active-core exposure.
 - [ ] Exact-head full CI passes.
 - [ ] U-083/U-096 and commencement/source holds remain explicit unless independently resolved.
+
+
+## Execution record — Batch 16B focused s 8 warrant lifecycle join (1 January 2027)
+
+**Finding:** `DVASection8WarrantLifecycleCompliant` already expressed the intended s 8(1) authorisation / s 8(2) duration join, but had no positive or negative regression and no active-core projection. The component predicates were tested independently; the cross-subsection composition itself was therefore not verified.
+
+**Correction:** Added `dva_s8_1_2_lifecycle_binds_order_and_warrant`, a positive lifecycle fixture, and negative regressions for (i) a different protection-order identity and (ii) a different warrant identity. The active `DomesticViolenceActCore.lean` now exposes `act_only_core_s8_1_2_warrant_lifecycle_uses_same_order_and_warrant`.
+
+**Exact-head verification:** pending at code head `048e2539364019e5c95a075045ef044a963b42e3`; do not mark this work accepted until the complete workflow, including the full Lean build and executable model inventory, succeeds.
+
+**Batch 16 status:** focused s 8(1)–(2) order/warrant continuity correction implemented; 16A actor continuity, the remainder of 16B, 16C chronology/evidence, 16D statutory alternatives, 16E semantic-vacuity/unused-fact review and 16F global correction/acceptance remain open. U-083 and U-096 remain interpretation holds.

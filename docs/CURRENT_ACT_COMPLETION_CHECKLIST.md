@@ -719,3 +719,14 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [ ] Global semantic-vacuity/cross-section identity assurance.
 - [ ] A1 current-source/effective-interval and Gazette visual review.
 - [ ] U-083/U-096 interpretation, commencement/external-law holds and independent South African legal review.
+
+## Batch 16 status — 1 January 2027
+
+- [x] U-158 implementation: s 8(1)–(2) lifecycle same-order/same-warrant composition, positive and two negative regressions, theorem and active-core projection.
+- [ ] Exact-head full CI at `048e2539364019e5c95a075045ef044a963b42e3` (pending).
+- [ ] Complete actor/protected-person continuity audit.
+- [ ] Complete remaining order/court/proceeding continuity audit.
+- [ ] Complete incident/communication/document/service/notification identity and chronology audit.
+- [ ] Complete statutory alternatives, conditions, exceptions and discretion audit.
+- [ ] Complete semantic-vacuity, unused-facts, duplicate-definition and active-core reachability audit.
+- [ ] Independent resolution of U-083/U-096; retain commencement and A1 source-version holds.
