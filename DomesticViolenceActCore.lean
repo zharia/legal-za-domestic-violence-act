@@ -95,6 +95,7 @@ import DVAActOnly.Section5BHostDisclosureConsumers
 import DVAActOnly.Section5BParticularsHostDisclosureComposition
 import DVAActOnly.Section7ElectronicCommunicationOrderTerm
 import DVAActOnly.Section15Costs
+import DVAActOnly.Section15Section6LifecycleJoin
 import DVAActOnly.Section16AppealReviewCrossReference
 import DVAActOnly.EmergencyMonetaryRelief
 import DVAActOnly.Section7EmergencyMonetaryRelief
@@ -3851,5 +3852,21 @@ theorem act_only_core_s3a_binds_typed_DVA_domestic_violence_evidence_to_reported
     (h : DVASection3AEntryGatewayAvailable f) :
     f.domesticViolenceIncidentIdentity = f.incidentIdentity :=
   dva_s3a_binds_typed_DVA_domestic_violence_evidence_to_reported_incident f h
+
+
+theorem act_only_core_s15_2_mandatory_costs_join_same_s6_order_court_and_respondent
+    (f : DVASection15MandatoryCostsSection6LifecycleFacts)
+    (h : DVASection15MandatoryCostsSection6LifecycleCompliant f) :
+    f.costsFacts.finalProtectionOrderIdentity = f.section6LifecycleFacts.finalOrderIdentity ∧
+      f.costsFacts.finalProtectionOrderCourtIdentity = f.section6LifecycleFacts.courtIdentity ∧
+      f.costsFacts.respondentIdentity =
+        f.section6LifecycleFacts.serviceFacts.respondentIdentity :=
+  dva_s15_s6_mandatory_costs_bind_same_final_order_court_and_respondent f h
+
+theorem act_only_core_s15_2_mandatory_costs_requires_qualifying_cost_order
+    (f : DVASection15MandatoryCostsSection6LifecycleFacts)
+    (h : DVASection15MandatoryCostsSection6LifecycleCompliant f) :
+    DVASection15MandatoryCostsOrderQualifies f.costsFacts :=
+  h.2.1
 
 end DomesticViolenceAct
