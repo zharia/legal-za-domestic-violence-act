@@ -670,7 +670,7 @@ The s 10(1) application now binds to the same s 6 final-order identity, issuing 
 
 ## 1 January 2027 — U-197 s 10 court-decision join — CLOSED
 
-The s 10 court decision now binds through the s 10 application to the same s 6 final-order identity, court and parties, including the resulting court-order identity. Source/model/test record: source/b2-s10-s6-court-decision-join-2027-01-01.md. Exact-head full CI [53197364444](https://github.com/zharia/legal-za-domestic-violence-act) passed at d925f5b30aba41ef132deca70eea167bd4c2c6ba.
+The s 10 court decision now binds through the s 10 application to the same s 6 final-order identity, court and parties, including the resulting court-order identity. Source/model/test record: source/b2-s10-s6-court-decision-join-2027-01-01.md. Exact-head full CI [53198545882](https://github.com/zharia/legal-za-domestic-violence-act) passed at fbadbbc2e1d2caa314cd404f8d1ce908e1259260.
 
 
 ## 1 January 2027 — U-198 s 2B(2) positive identity for an actually made report — CLOSED; EXACT-HEAD FULL CI PASSED
