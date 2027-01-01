@@ -1,8 +1,8 @@
 # Current authoritative status — 1 January 2027
 
-**Main code head:** `fbadbbc2e1d2caa314cd404f8d1ce908e1259260`; exact-head full CI passed [53198545882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686).
+**Main code head:** `fbadbbc2e1d2caa314cd404f8d1ce908e1259260`; exact-head full CI passed [53198545882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53198545882).
 
-**Completed foundation:** AR-001–AR-093 (Batches 1–10); A5's 52 definition-consumer candidates and 72 prescribed-use sites (Batch 11); AR-011–AR-030 (Batches 12–13); 18 Preamble/Arrangement units (Batch 14); 185 section 1 source units (Batch 15); 720/720 source-path locator mapping; and A1 technical source-evidence acceptance. Focused Batch 16 closures include U-158–U-190, with U-188/U-189/U-190 accepted by exact-head full CI.
+**Completed foundation:** AR-001–AR-093 (Batches 1–10); A5's 52 definition-consumer candidates and 72 prescribed-use sites (Batch 11); AR-011–AR-030 (Batches 12–13); 18 Preamble/Arrangement units (Batch 14); 185 section 1 source units (Batch 15); 720/720 source-path locator mapping; and A1 technical source-evidence acceptance. Focused Batch 16 closures include U-158–U-201, with U-188/U-189/U-190 accepted by exact-head full CI.
 
 **Active:** Batch 16 global semantic integrity, cross-section actor/protected-person and order/court/proceeding continuity, incident/document chronology, statutory alternatives/conditionality, semantic-vacuity/unused-fact review and final reverse traceability. U-157 remains partially closed. U-177's model supports same-actor and separately qualified actor arrangements, but its legal interpretation remains open.
 
@@ -1192,7 +1192,7 @@ The current technical checkpoint is `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5`. 
 - U-189 (Batch 16B): joined s 9(4)(a) notification to the actual s 6 final-order lifecycle for same order, respondent, issuing court and trigger; exact-head full CI [53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174) passed at `2600fa91623faec9b3e3181c4ebe4337c2a912f5`.
 
 
-- U-190 (Batch 16B): the s 6 final-order lifecycle now binds the s 6(6)(a) forwarding record's order identity to the lifecycle final-order identity; mismatch regression and active-core projection added. Exact-head full CI [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed at `bd50951cea807ad935a4e25e14b424abb97b80d1`, including executable model inventory. Source: `source/b2-s6-forwarding-final-order-identity-join-2027-01-01.md`.
+- U-190 (Batch 16B): the s 6 final-order lifecycle now binds the s 6(6)(a) forwarding record's order identity to the lifecycle final-order identity; mismatch regression and active-core projection added. Exact-head full CI [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53198545882) passed at `bd50951cea807ad935a4e25e14b424abb97b80d1`, including executable model inventory. Source: `source/b2-s6-forwarding-final-order-identity-join-2027-01-01.md`.
 
 
 - U-191 (Batch 16D): corrected the s 8(1) overconstraint so both s 5(2) interim and s 6 final protection-order routes are accepted in their proper use-context; added positive coverage for both and a negative misclassification regression. Exact-head full CI [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093) passed at 341666ad568b3103953b86c10ae26501db194156. Source: source/b2-s8-1-final-order-coverage-2027-01-01.md.
