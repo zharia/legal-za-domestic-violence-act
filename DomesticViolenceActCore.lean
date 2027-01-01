@@ -2476,19 +2476,21 @@ theorem act_only_core_s13_2_requires_scheme_coverage_when_fee_triggered
     (h : DVASection13ServiceFeeAssistanceCompliant scheme f)
     (hService : f.serviceIsUnderThisAct)
     (hFee : f.feeForServiceIsPayable)
-    (hNoMeans : f.beneficiaryLacksMeansToPayFee) :
-    (match f.beneficiaryRole with
-     | .complainant =>
-         DVASection1ComplainantQualifies f.complainantEvidence ∧
-           DVASection1ComplainantPersonIdentity f.complainantEvidence =
-             f.complainantIdentity ∧
-           f.beneficiaryIdentity = f.complainantIdentity ∧
-           scheme.complainantWithoutMeansCovered
-     | .respondent =>
-         f.beneficiaryIdentity = f.respondentIdentity ∧
-           scheme.respondentWithoutMeansCovered) :=
+    (hAppropriate : f.courtDeterminedCaseAppropriate) :
+    f.courtFacts.courtIdentity = f.courtIdentity ∧
+      DVASection1CourtQualifies f.courtFacts ∧
+      (match f.beneficiaryRole with
+       | .complainant =>
+           DVASection1ComplainantQualifies f.complainantEvidence ∧
+             DVASection1ComplainantPersonIdentity f.complainantEvidence =
+               f.complainantIdentity ∧
+             f.beneficiaryIdentity = f.complainantIdentity ∧
+             scheme.complainantAppropriateCasesCovered
+       | .respondent =>
+           f.beneficiaryIdentity = f.respondentIdentity ∧
+             scheme.respondentAppropriateCasesCovered) :=
   dva_s13_2_triggered_fee_requires_scheme_coverage
-    scheme f h hService hFee hNoMeans
+    scheme f h hService hFee hAppropriate
 
 
 theorem act_only_core_s16_current_appeal_review_cross_references_apply
