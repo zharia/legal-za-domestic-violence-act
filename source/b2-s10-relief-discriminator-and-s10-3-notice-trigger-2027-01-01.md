@@ -30,7 +30,7 @@ Implementation commits:
 - `bf5beee490d34c9c19843acbb7001931df37a2bd` — named trigger equivalence and negative regression.
 - `2de8616ebaa000d91030dc2b2af6c6759d54e8ac` — active-core projections.
 
-Exact-head full CI [53210510005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53210510005) was in progress when this record was written. Do not mark U-223 accepted until all gates, including executable model inventory, pass.
+Exact-head full CI passed at `2de8616ebaa000d91030dc2b2af6c6759d54e8ac` ([workflow 53210510005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53210510005)): DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-223 is accepted** for this bounded relief/notice-trigger integrity correction.
 
 ## Remaining scope
 
