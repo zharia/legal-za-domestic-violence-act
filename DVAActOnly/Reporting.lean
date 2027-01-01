@@ -97,7 +97,8 @@ structure DVASection2BReportProcedureFacts where
 def DVASection2BReportProcedureCompliant
     (f : DVASection2BReportProcedureFacts) : Prop :=
   f.reportMade →
-    (f.madeInPrescribedForm ∧
+    (0 < f.reportIdentity ∧
+      f.madeInPrescribedForm ∧
       f.madeInPrescribedManner ∧
       f.reasonsForReportSetOut)
 
@@ -107,8 +108,27 @@ theorem dva_s2b_report_procedure_requires_form_manner_and_reasons
     (hReport : f.reportMade) :
     f.madeInPrescribedForm ∧
       f.madeInPrescribedManner ∧
-      f.reasonsForReportSetOut :=
-  h hReport
+      f.reasonsForReportSetOut := by
+  rcases h hReport with ⟨_, hForm, hManner, hReasons⟩
+  exact ⟨hForm, hManner, hReasons⟩
+
+theorem dva_s2b_report_when_made_requires_positive_identity
+    (f : DVASection2BReportProcedureFacts)
+    (h : DVASection2BReportProcedureCompliant f)
+    (hReport : f.reportMade) :
+    0 < f.reportIdentity :=
+  (h hReport).1
+
+theorem dva_s2b_rejects_zero_report_identity_when_report_made
+    (f : DVASection2BReportProcedureFacts)
+    (hReport : f.reportMade)
+    (hZero : f.reportIdentity = 0) :
+    ¬ DVASection2BReportProcedureCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s2b_report_when_made_requires_positive_identity f h hReport
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
 
 
 def dvaSection2BProtectedClasses : List DVASection1ProtectedClass :=
