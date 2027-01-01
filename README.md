@@ -177,3 +177,6 @@ This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 
 
 
 - **U-195 (closed):** joined the s 9(4)(b) station-commander decision to the s 6 final-order lifecycle through the s 9(4)(a) notification, preserving order/respondent/court continuity. Exact-head full CI [53196816939](https://github.com/zharia/legal-za-domestic-violence-act) passed.
+
+
+- **U-196 (closed):** joined the s 10 variation application to the s 6 final-order identity, court, complainant and respondent. Exact-head full CI [53197085103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53197085103) passed.
