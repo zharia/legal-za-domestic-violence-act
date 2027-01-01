@@ -889,3 +889,8 @@ The following 38 rows were present in the corrected nested register but had no c
 ## 29 December 2026 — live row-count correction
 
 The live table now contains 720 distinct `DVA:` locator IDs. The earlier 664 and 682 totals are superseded: 682 was the pre-integration ledger, and 38 rows from the corrected nested register (37 s 1 definition parents and s 2(c)) have now been integrated. Component totals are corrected above. This remains a locator-ledger count, not an exhaustive legally accepted denominator. The separate nested register contains 686 distinct IDs; the Preamble/Schedule register contains 27 source-unit IDs; and the B1–B2 join's 676-row processing counter is a separate metric. The three-register candidate crosswalk and remaining unmatched units are recorded in `source/b1-locator-to-nested-register-candidate-crosswalk-2026-12-29.md` and `source/whole-act-nested-unit-audit-2026-12-29.md`. B1 remains open.
+
+
+## Final source-unit mapping status — 1 January 2027
+
+The locator ledger is reconciled at **720/720** source paths. The 693 nested-source IDs have per-unit model/disposition and reverse traceability; the 27 separate Preamble/Schedule source units are mapped in Batches 10 and 14. The full partition and overlap arithmetic is recorded in `source/b2-whole-act-720-source-unit-closure-2027-01-01.md`. Source-version/effective-interval and Gazette visual review remain separate A1/B1 gates; locator closure is not commencement or independent legal approval.
