@@ -320,3 +320,8 @@ The A5 audit's 52-term denominator is the definition-parent subset, not the full
 ## Exact-head verification and acceptance — 1 January 2027
 
 The matrix contains 185 rows and 185 unique source IDs. Independent structural checks found 88 distinct referenced DVA-only modules; every module file exists and every module is imported by `DomesticViolenceActCore.lean`. Exact-head full CI passed at `2930621000a5ae708a8dfe12ed1b10a6c4043e5e` ([53112271359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53112271359)), including the DVA-only boundary, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory. The 52-term A5 denominator is the definition-parent subset of the 185-node source hierarchy. U-083 remains an explicit legal interpretation hold; source/version and commencement questions remain separate.
+
+
+## Batch 15 acceptance — 1 January 2027
+
+**185/185 section 1 source units accepted** for source-to-model and reverse traceability. The A5 52-term consumer matrix is the parent-term consumer layer; this matrix adds all child paths and subsection (2)(a)–(c). Exact-head full CI passed at `a79438f5390b178c304173cd2b6d64b9cc40b0cc` ([53112135956](https://github.com/zharia/legal-za-domestic-violence-act)).
