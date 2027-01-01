@@ -24,8 +24,8 @@ The s 17(4) row is included; s 17(1)–(3) were accepted in Batch 8. The 62-row 
 - s 18 was substituted by Act 14/2021 s 23; commencement remains subject to s 28(1).
 - s 18A was inserted by Act 14/2021 s 24; commencement remains subject to s 28(1).
 - s 18B was inserted by Act 14/2021 s 25; commencement remains subject to s 28(1).
-- s 19 was substituted by Act 14/2021 s 26; commencement remains subject to s 28(1).
-- s 19A was inserted by Act 14/2021 s 27; commencement remains subject to s 28(1).
+- s 19 was substituted by Act 14/2021 s 27; commencement remains subject to s 28(1).
+- s 19A was inserted by Act 14/2021 s 26 and commenced on publication, 28 January 2022, under s 28(2). Its 12-month submission period runs from assent on 25 January 2022 and expires on 25 January 2023. The failure-report duty is before the end of February 2023; 28 February is a calendar boundary marker and the model separately requires `failureReportBeforeMonthEnd`.
 - s 18(1)'s trailing authorisation qualifier remains represented with both broad and narrow readings; this batch does not select one interpretation.
 - s 18(2)'s DPP qualification and complete consultation set remain source-evidenced external inputs; no fixed DPP count or office qualification is invented.
 - s 19(1)(c)'s older-person qualification remains linked to an opaque external definition. The DVA's own complainant, respondent, child and disability definitions are separately modelled.
@@ -42,7 +42,7 @@ The s 17(4) row is included; s 17(1)–(3) were accepted in Batch 8. The 62-row 
 | `DVA:s-18:L1937:i` | s 18(1)(i) | AR-082 | `DVAActOnly.Section18Prosecution` | DVASection18ProtectedProsecutionQualifies; protected offence classes; broad/narrow readings of trailing authorisation qualifier preserved; same authority/person identity and boundary regressions | Validated against Act 14/2021 s 23(a), GG 45824 pp. 56–58 and Act 1/2011 Sch 1 item 1, GG 34298 pp. 34, 36; see b1-primary-source-reconciliation-section-18-2026 |
 | `DVA:s-18:L1940:ii` | s 18(1)(ii) | AR-082 | `DVAActOnly.Section18Prosecution` | DVASection18ProtectedProsecutionQualifies; protected offence classes; broad/narrow readings of trailing authorisation qualifier preserved; same authority/person identity and boundary regressions | Validated against Act 14/2021 s 23(a), GG 45824 pp. 56–58 and Act 1/2011 Sch 1 item 1, GG 34298 pp. 34, 36; see b1-primary-source-reconciliation-section-18-2026 |
 | `DVA:s-18:L1940:authorisation-exception` | s 18(1)(ii) trailing authorisation qualifier | AR-082 | `DVAActOnly.Section18Prosecution` | DVASection18ProtectedProsecutionQualifies; protected offence classes; broad/narrow readings of trailing authorisation qualifier preserved; same authority/person identity and boundary regressions | Validated against Act 14/2021 s 23(a), GG 45824 pp. 56–58 and Act 1/2011 Sch 1 item 1, GG 34298 pp. 34, 36; see b1-primary-source-reconciliation-section-18-2026 |
-| `DVA:s-18:L1947:2` | s 18(2) | AR-083 | `DVAActOnly.Section18Prosecution` | DVASection18MinisterAndDPPFacts; DVASection18DPPSetCoverage; NDPP/Minister qualification; complete source-evidenced DPP consultation set without fixed count; policy determination and directives | Validated against Act 14/2021 s 23(a), GG 45824 pp. 56–58 and Act 1/2011 Sch 1 item 1, GG 34298 pp. 34, 36; see b1-primary-source-reconciliation-section-18-2026 |
+| `DVA:s-18:L1947:2` | s 18(2) | AR-083 | `DVAActOnly.Section18Prosecution` | DVASection18MinisterConsultationQualifies; DVASection18DPPConsultationCoverageComplete; DVASection18CompleteConsultationQualifies; NDPP/Minister qualification; complete source-evidenced DPP consultation set without fixed count; DPP consultation before policy determination and Minister participation in determination | Validated against Act 14/2021 s 23(a), GG 45824 pp. 56–58 and Act 1/2011 Sch 1 item 1, GG 34298 pp. 34, 36; see b1-primary-source-reconciliation-section-18-2026 |
 | `DVA:s-18:L1953:3` | s 18(3) | AR-084 | `DVAActOnly.Section18SAPSAndReporting` | National Commissioner issuer, instruction identity/publication and SAPS member compliance; same-instruction tests | Validated against Act 14/2021 s 23(a), GG 45824 pp. 56–58 and Act 1/2011 Sch 1 item 1, GG 34298 pp. 34, 36; see b1-primary-source-reconciliation-section-18-2026 |
 | `DVA:s-18:L1958:4` | s 18(4) | AR-085 | `DVAActOnly.Section18SAPSAndReporting` | DVASection18MemberFailureConsequences; member failure routes to misconduct and immediate Secretariat notice; same member/instruction/event | Validated against Act 14/2021 s 23(a), GG 45824 pp. 56–58 and Act 1/2011 Sch 1 item 1, GG 34298 pp. 34, 36; see b1-primary-source-reconciliation-section-18-2026 |
 | `DVA:s-18:L1959:a` | s 18(4)(a) | AR-085 | `DVAActOnly.Section18SAPSAndReporting` | DVASection18MemberFailureConsequences; member failure routes to misconduct and immediate Secretariat notice; same member/instruction/event | Validated against Act 14/2021 s 23(a), GG 45824 pp. 56–58 and Act 1/2011 Sch 1 item 1, GG 34298 pp. 34, 36; see b1-primary-source-reconciliation-section-18-2026 |
@@ -101,11 +101,11 @@ The s 17(4) row is included; s 17(1)–(3) were accepted in Batch 8. The 62-row 
 
 The former s 19(1)(b)(i) single boolean did not distinguish complainant and respondent assistance. It is now split into separate means-based routes, and both are required when that regulation subject is selected. The former s 19(1)(c) existential one-recipient condition is replaced by complete coverage of all five statutory classes: complainant, respondent, person with disability, older person and child. Individual evidence predicates bind complainants/respondents to DVA definitions, child/disability to DVA definitions, and older-person qualification to an identity-bound but opaque external definition. Legal Aid South Africa consultation, appropriate-case limitation and protection-order application assistance remain mandatory scheme conditions.
 
-Added positive/negative tests for missing complainant or respondent assistance, missing any legal-aid class, the integrated legal-aid regulation path, recipient identity mismatches and DVA definition links. Exact-head full CI passed at `582ddd4c2592e860bfd93714a8d23f3f6e0dbf90`: [workflow 53105810499](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53105810499).
+Added positive/negative tests for missing complainant or respondent assistance, missing any legal-aid class, the integrated legal-aid regulation path, recipient identity mismatches and DVA definition links. U-150 exact-head full CI passed at `582ddd4c2592e860bfd93714a8d23f3f6e0dbf90` ([53105810499](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53105810499)); U-151/U-152 passed exact-head full CI at `08a704e2b9db985e949d18f26385493cdf276be4` ([53107011196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53107011196)).
 
 ## Other Batch 9 semantic review
 
-The existing modules enumerate the s 18(1) competing readings, s 18(2) DPP coverage, s 18A submission/report/validity paths, s 18B responsible offices and required directive topics, and s 19A deadlines and savings. Each of the 62 units is mapped above to its active module and relevant predicate/test family. Final source-to-module proof/test acceptance for the full batch remains in progress.
+The existing modules enumerate the s 18(1) competing readings, s 18(2) DPP coverage, s 18A submission/report/validity paths, s 18B responsible offices and required directive topics, and s 19A deadlines and savings. U-151 closes the identity gap in the narrow s 18(1) reading; U-152 corrects the s 19A assent deadline and preserves the before-end-of-month reporting boundary. Each of the 62 units is mapped above to its active module and relevant predicate/test family. Final source-to-module proof/test acceptance for the full batch remains in progress.
 
 ## Reverse traceability: active modules to source-unit groups
 
@@ -113,7 +113,8 @@ The existing modules enumerate the s 18(1) competing readings, s 18(2) DPP cover
 |---|---|---|
 | `DVAActOnly.Offences` | s 17(4) | Offence and penalty; same s 2B(4) reporting failure and actor/event identity. |
 | `DVAActOnly.Section2A2BPrescribedLink` | s 17(4) | s 2B(4) reporting duty source link. |
-| `DVAActOnly.Section18Prosecution` | s 18(1)–(2) | Protected prosecution classes and unresolved authorisation readings; NDPP/Minister/DPP consultation and policy duties. |
+| `DVAActOnly.Section18Prosecution` | s 18(1) | Protected prosecution classes and unresolved authorisation readings; broad and narrow readings both require identity-linked DPP or designated senior-member authorisation (U-151). |
+| `DVAActOnly.MinisterConsumers` | s 18(2) | DVA Minister and opaque NDPP qualification, complete source-evidenced DPP set, consultation timing, policy determination and directives. |
 | `DVAActOnly.Section18SAPSAndReporting` | s 18(3)–(5) | National Commissioner instructions, member compliance, misconduct, Secretariat notice and six-monthly reports. |
 | `DVAActOnly.Section18ADirectives` | s 18A | DG directives, parliamentary submission, publication, failure reports, reasons and validity savings. |
 | `DVAActOnly.Section18BDirectives` | s 18B | Responsible DGs, consultation, required directive topics, publication and consequences. |
@@ -127,6 +128,8 @@ The existing modules enumerate the s 18(1) competing readings, s 18(2) DPP cover
 
 **Source-unit denominator:** 62/62 identified and mapped.  
 **U-150:** CLOSED; exact-head full CI passed.  
+**U-151:** CLOSED; both s 18(1) readings use identity-linked DPP/designated-senior authorisation.  
+**U-152:** CLOSED; s 19A assent-based deadline and month-end report boundary corrected.  
 **Source/version hierarchy:** mapped to Act 14/2021 ss 22–27; s 28(1) commencement holds retained.  
 **s 18(1) interpretive boundary:** both readings preserved; no unauthorised selection.  
 **Batch 9 AR-081–AR-090:** IN PROGRESS — full 62-unit semantic/proof/test acceptance, reverse traceability and exact-head full CI remain pending.
@@ -137,3 +140,14 @@ Acceptance gates:
 - preserve s 18(1), s 18(2), older-person and commencement boundaries;
 - complete positive, negative and boundary regressions;
 - pass exact-head full CI including DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory.
+
+
+## U-151 — s 18(1) narrow authorisation reading identity link — CLOSED
+
+The narrow reading previously used `DVASection18AuthorisationFacts` directly and therefore did not bind the authorising person to the DPP or to the senior member designated in writing by the DPP. It now accepts `DVASection18AuthorisationIdentityLink` and requires `DVASection18AuthorisationIdentityLinkedValid`, exactly as the broad reading does. Added positive/negative tests for both DPP and designated senior-member routes and an active-core projection. The competing scope readings under U-096 remain unresolved and are not selected.
+
+## U-152 — s 19A assent date and failure-report month-end precision — CLOSED
+
+The model previously confused publication/commencement (28 January 2022) with assent (25 January 2022). The 12-month submission deadline is now 25 January 2023. The failure-report deadline is before the end of February 2023; 28 February is retained only as a date boundary marker, and `failureReportBeforeMonthEnd` is separately required. Added exact deadline and month-end regressions. s 19A remains effective from publication under Act 14 s 28(2); s 19A is not subject to the general s 28(1) commencement hold.
+
+Exact-head full CI for U-151/U-152 passed at `08a704e2b9db985e949d18f26385493cdf276be4`: [workflow 53107011196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53107011196).
