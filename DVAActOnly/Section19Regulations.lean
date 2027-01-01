@@ -192,9 +192,7 @@ private def s19ComplainantEvidence : DVASection1ComplainantEvidence :=
         substanceAdministrationWithoutConsent := False } } }
 
 example : DVASection19LegalAidDisabilityRecipientQualifies
-    { recipientIdentity := 71
-      recipientCovered := fun recipient => recipient = .personWithDisability
-      complainantEvidence := none
+    { recipientCovered := fun recipient => recipient = .personWithDisability
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
@@ -209,13 +207,11 @@ example : DVASection19LegalAidDisabilityRecipientQualifies
     DVASection1DisabilityQualifies]
 
 example : ¬ DVASection19LegalAidDisabilityRecipientQualifies
-    { recipientIdentity := 71
-      recipientCovered := fun recipient => recipient = .personWithDisability
-      complainantEvidence := none
+    { recipientCovered := fun recipient => recipient = .personWithDisability
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
-    { recipientIdentity := 72
+    { recipientIdentity := 71
       disabilityEvidenceRecipientIdentity := 72
       disabilityFacts := {
         impairment := .sensory
@@ -277,6 +273,18 @@ structure DVASection19RegulationFacts where
   submittedToParliamentBeforeGazettePublication : Prop
   offenceProvisionIncluded : Prop
   offencePenalty : Option DVASection19RegulationPenalty
+
+theorem dva_s19_1_b_i_requires_financial_assistance_for_both_party_classes
+    (f : DVASection19RegulationFacts)
+    (h : DVASection19RegulationCompliant f)
+    (hMade : f.regulationMade)
+    (hSubject : DVASection19RegulationSubject.financialAssistanceComplainantOrRespondent
+      ∈ f.subjects) :
+    f.financialAssistanceForComplainantWithoutMeans ∧
+      f.financialAssistanceForRespondentWithoutMeans :=
+  (h hMade).2.2.1
+    DVASection19RegulationSubject.financialAssistanceComplainantOrRespondent
+    hSubject
 
 def DVASection19RegulationCompliant
     (f : DVASection19RegulationFacts) : Prop :=
