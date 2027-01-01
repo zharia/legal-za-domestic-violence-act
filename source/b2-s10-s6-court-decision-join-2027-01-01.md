@@ -16,4 +16,4 @@ The composition preserves s 10(2)'s discretionary court power and the existing m
 
 ## Verification
 
-Code commits: `a4cbfcb77690959760682dc39e34f0ba119d684f` (court-decision composition) and `d925f5b30aba41ef132deca70eea167bd4c2c6ba` (active-core projection). Exact-head full CI is pending; do not close U-197 until the DVA-only boundary, proof-hole scan, pinned toolchain, full Lean build and executable model inventory pass.
+Code commits: `a4cbfcb77690959760682dc39e34f0ba119d684f` (court-decision composition) and `d925f5b30aba41ef132deca70eea167bd4c2c6ba` (active-core projection). Exact-head full CI [53197364444](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53197364444) passed at code head `d925f5b30aba41ef132deca70eea167bd4c2c6ba`, including DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain, full Lean build and executable model inventory. **U-197 is closed** for this bounded s 10 court-decision continuity join.
