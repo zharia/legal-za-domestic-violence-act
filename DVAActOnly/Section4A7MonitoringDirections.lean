@@ -191,6 +191,7 @@ theorem dva_s4a_7_every_action_is_bound_to_notice_member_parties_and_residence
     (hAction : action ∈ f.actions) :
     0 < action.actionIdentity ∧
       action.noticeIdentity = f.noticeIdentity ∧
+      action.memberIdentity = f.memberIdentity ∧
       action.complainantIdentity = f.complainantIdentity ∧
       action.jointResidenceIdentity =
         f.residenceApplication.relationFacts.residenceIdentity ∧
