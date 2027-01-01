@@ -144,6 +144,12 @@ theorem dva_s13_2_means_test_triggers_scheme_coverage
            scheme.respondentWithoutMeansCovered) :=
   h.2 ⟨hService,hFee,hMeans⟩
 
+theorem dva_s13_1_a_requires_same_affected_recipient
+    (f : DVASection13AffectedRecipientFacts)
+    (h : DVASection13AffectedRecipientCompliant f) :
+    f.servedPersonIdentity = some f.serviceFacts.personAffectedIdentity :=
+  h.2.2.2
+
 private def s13Clerk : DVASection1ClerkOfCourtFacts :=
   { personIdentity := 13
     role := .clerk
