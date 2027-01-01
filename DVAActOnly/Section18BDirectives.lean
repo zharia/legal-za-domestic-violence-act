@@ -249,7 +249,7 @@ example : ¬ DVASection18BSubsection1Compliant
       directedToAchieveObjectsOfThisAct := True
       directivesPublishedInGazette := True } := by
   intro h
-  exact h.1 .health
+  exact (h.1 .health) rfl
 
 example : ¬ DVASection18BSubsection1Compliant
     { responsibleDirectorGeneralParticipates := fun _ => True
@@ -261,7 +261,7 @@ example : ¬ DVASection18BSubsection1Compliant
       directedToAchieveObjectsOfThisAct := True
       directivesPublishedInGazette := True } := by
   intro h
-  exact h.2.2.1 .nationalCommissionerOfSAPS
+  exact (h.2.2.1 .nationalCommissionerOfSAPS) rfl
 
 example : ¬ DVASection18BSubsection1Compliant
     { responsibleDirectorGeneralParticipates := fun _ => True
