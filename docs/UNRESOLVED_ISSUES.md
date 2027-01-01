@@ -2942,7 +2942,7 @@ Positive extraction, zero-sentinel rejection and wrong-application regressions a
 These focused closures do not constitute global Batch 16 acceptance. The remaining whole-Act audit and external legal/source gates remain open.
 
 
-## U-188 — s 9(3) disconnected weapon-mark and retention-period metadata — IMPLEMENTED; EXACT-HEAD VERIFICATION PENDING (1 January 2027)
+## U-188 — s 9(3) disconnected weapon-mark and retention-period metadata — CLOSED; EXACT-HEAD FULL CI PASSED (1 January 2027)
 
 **Finding:** `DVASection9ParagraphBWeaponCustodyFacts` contained `distinctiveMarkIdentity` and `retentionPeriodIdentity`. Repository-wide exact-name search found each field only at its declaration and in the positive fixture. Neither field constrained a predicate, theorem, active-core projection or downstream consumer. They were disconnected metadata and implied identity assurance the model did not provide.
 
@@ -2950,4 +2950,4 @@ These focused closures do not constitute global Batch 16 acceptance. The remaini
 
 **Source boundary:** `source/section-9-exact-gazette-collation.md` records the statutory marking and court-determined retention-period duties without prescribing numeric identities. Detailed disposition: `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`.
 
-**Verification:** code commit `f1b35980b27e33d34ad6c4dac78d8b862cef6247`; exact-head workflow [53192674797](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192674797) has passed the import-boundary, pinned toolchain, whitespace, proof-hole and full Lean build stages; executable model inventory was still running at the time of this entry. Do not close U-188 until the full workflow succeeds.
+**Verification:** code commit `471fddef853d64e048424b06c9ce5026da1ff7ba`; exact-head workflow [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) has passed the import-boundary, pinned toolchain, whitespace, proof-hole and full Lean build stages; executable model inventory passed. Do not close U-188 until the full workflow succeeds.
