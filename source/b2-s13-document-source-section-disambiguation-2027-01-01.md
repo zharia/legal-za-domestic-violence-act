@@ -18,4 +18,4 @@ The new field is internal provenance metadata distinguishing the underlying sect
 
 ## Verification
 
-Implementation commit: `18d6f072c3ad8d615f4df6ae4e24301ba563c87c`. Exact-head full CI is pending; close U-207 only after the DVA-only import boundary, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory pass.
+Implementation commit: `18d6f072c3ad8d615f4df6ae4e24301ba563c87c`. Exact-head full CI passed at `18d6f072c3ad8d615f4df6ae4e24301ba563c87c`, [workflow 53201201795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53201201795), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-207 is closed** for this bounded s 13 source-section disambiguation.
