@@ -35,7 +35,7 @@ Every module named in the source-unit matrices is imported by the active DVA-onl
 
 ## Disposition
 
-<badge>Accepted</badge> **720/720 source paths have a source-unit-to-model/disposition mapping and reverse traceability.** The 693 nested-unit denominator and 27 Preamble/Schedule denominator reconcile exactly.
+**Status: ACCEPTED.** 720/720 source paths have a source-unit-to-model/disposition mapping and reverse traceability.** The 693 nested-unit denominator and 27 Preamble/Schedule denominator reconcile exactly.
 
 This closure does **not** claim that every cross-section logical relationship is free of semantic vacuity, that all source-version/commencement intervals are resolved, or that external legal review is complete. Those remain separate acceptance gates:
 - A1/B1 current-source and effective-interval audit, including Gazette/source visual review;
