@@ -272,9 +272,15 @@ theorem dva_s6_5_peace_officer_must_be_identified_by_issuing_court
       lifecycleFacts.serviceFacts.serviceActor = .peaceOfficerIdentifiedByCourt) :
     lifecycleFacts.serviceFacts.serviceActorIdentifyingCourtIdentity =
       lifecycleFacts.courtIdentity := by
-  have hActor := (h.1 hIssued).2.2.2.1
-  have hActorCourt := hActor.2.2
-  simpa [hSameCourt, hPeaceOfficer] using hActorCourt
+  have hActorQualifies := (h.1 hIssued).2.2.2.1
+  have hActorFields :
+      lifecycleFacts.serviceFacts.serviceActorClerkFacts = none ∧
+      lifecycleFacts.serviceFacts.serviceActorIdentifiedByCourt ∧
+      lifecycleFacts.serviceFacts.serviceActorIdentifyingCourtIdentity =
+        lifecycleFacts.serviceFacts.courtIdentity := by
+    simpa [DVASection6FinalOrderServiceActorQualifies, hPeaceOfficer]
+      using hActorQualifies
+  simpa [hSameCourt] using hActorFields.2.2
 
 
 
