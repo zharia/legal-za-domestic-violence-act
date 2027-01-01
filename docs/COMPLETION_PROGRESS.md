@@ -522,3 +522,8 @@ Implemented U-158: s 8(1) warrant authorisation and s 8(2) warrant duration now 
 ## 1 January 2027 — U-158 closed and verified
 
 The s 8(1)–(2) warrant lifecycle composition is now tested and exposed in the active core. Positive and mismatched-order/mismatched-warrant negative regressions pass. Exact-head full CI passed at `048e2539364019e5c95a075045ef044a963b42e3` ([workflow 53115353201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53115353201)). Batch 16 remains active for the other global identity, chronology, conditionality, vacuity and reachability audits.
+
+
+## 1 January 2027 — U-159 and U-160 closed
+
+Completed and verified the representative-applicant s 4(3)/s 4(7)(a)/(b) capture/submission identity chain, including negative regressions for mismatched clerk, application, affidavit capture and prescribed-information repository, with active-core projections. Also resolved all four compiler-reported unused proof arguments by strengthening a theorem result, removing a vacuous theorem and removing two redundant assumptions. Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workflow 53116531915](https://github.com/zharia/legal-za-domestic-violence-act)); full Lean build and executable model inventory passed, and no unused-variable warnings remain. Batch 16 remains open for its global audits.

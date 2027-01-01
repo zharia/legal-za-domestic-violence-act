@@ -2733,3 +2733,12 @@ The module contained `DVASection8WarrantLifecycleCompliant`, whose purpose was t
 
 
 **U-158 disposition: CLOSED.** Exact-head full CI passed at `048e2539364019e5c95a075045ef044a963b42e3` ([workflow 53115353201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53115353201)), including DVA-only import boundary, proof-hole scan, pinned toolchain, full Lean build and executable model inventory. The positive and two negative composition regressions and active-core projection are verified.
+
+
+## U-159 — representative application capture/submission continuity — CLOSED
+
+The s 4(3) representative-application path is now regression-tested through s 4(7)(a) capture and s 4(7)(b) immediate clerk submission. Negative cases reject a mismatched capture clerk, application identity, supporting-affidavit capture clerk and other-prescribed-information repository. Active-core projections expose the same application, clerk, destination court, complete affidavit inventory, and same repository across every supporting affidavit and prescribed-information capture. Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workflow 53116531915](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53116531915)).
+
+## U-160 — four unused proof arguments / vacuous theorem surface — CLOSED
+
+Resolved the four compiler-reported unused-variable warnings without suppressing the Lean linter: s 1 route exclusion is now part of the theorem result; the tautological s 4A(12) theorem was removed; the irrelevant s 2A trigger argument and s 4A(6) empty-evidence argument were removed. Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workflow 53116531915](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53116531915)); build log: zero unused-variable warnings. The broader semantic-vacuity audit remains open under Batch 16E.

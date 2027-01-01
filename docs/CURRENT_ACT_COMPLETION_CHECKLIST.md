@@ -738,3 +738,13 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Active-core projection added.
 - [x] Exact-head full CI passed at `048e2539364019e5c95a075045ef044a963b42e3` ([workflow 53115353201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53115353201)).
 - [ ] Complete all remaining Batch 16 work packages; do not treat this focused sub-gate as global acceptance.
+
+
+## Batch 16 — focused sub-gates verified 1 January 2027
+
+- [x] U-158: s 8(1)–(2) same-order/same-warrant lifecycle join, positive/negative tests and active-core projection.
+- [x] U-159: s 4 representative capture/submission chain, four negative identity regressions and active-core projections.
+- [x] U-160: four unused-variable warnings resolved without suppressions; zero remain in exact-head build log.
+- [x] Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workflow 53116531915](https://github.com/zharia/legal-za-domestic-violence-act)).
+- [ ] Remaining Batch 16 actor/order/chronology/alternatives/vacuity/duplicate-definition/reachability audits.
+- [ ] U-083 and U-096 independent South African legal interpretation; commencement and A1 source-version evidence holds.

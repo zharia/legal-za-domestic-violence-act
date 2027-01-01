@@ -62,3 +62,26 @@ For every confirmed defect, update the model, active-core projection, regression
 ## U-158 verification — CLOSED (1 January 2027)
 
 Exact-head full CI passed at `048e2539364019e5c95a075045ef044a963b42e3`: [workflow 53115353201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53115353201). The DVA-only import boundary, pinned Lean build, proof-hole scan, whitespace checks, complete Lean build and executable model inventory all succeeded. The s 8(1)–(2) same-order/same-warrant composition sub-gate is accepted. Batch 16 remains active for all other cross-section audits.
+
+
+## U-159 — representative s 4(3), 4(7)(a) and 4(7)(b) capture/submission continuity — CLOSED (1 January 2027)
+
+**Finding:** The representative-applicant capture lifecycle predicate and clerk-submission join existed, but the capture lifecycle had no negative regressions for mismatched application/clerk/document identities and neither composition was projected into the active core. A successful component-level build did not establish the complete s 4(3) → s 4(7)(a) → s 4(7)(b) chain.
+
+**Correction:** Added negative regressions for a mismatched capture clerk, application identity, supporting-affidavit capture clerk and other-prescribed-information capture repository. The active core now exposes (i) the same representative application and capture clerk, (ii) clerk and repository continuity for every supporting affidavit and other prescribed-information capture, and (iii) the same clerk, application, destination court, affidavit inventory and compliant capture lifecycle at the immediate-submission stage.
+
+**Verification:** exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2`: [workflow 53116531915](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53116531915). The complete Lean build and executable model inventory passed. **Disposition: CLOSED** for this technical integrity sub-gate.
+
+## U-160 — unused proof arguments / vacuous theorem surfaces — CLOSED (1 January 2027)
+
+The compiler identified four unused proof arguments in active-core modules. The issues were reviewed rather than silenced: (1) the s 1 non-close-relationship route theorem now returns the route-exclusion fact as part of its conclusion; (2) the s 4A(12) theorem that merely returned its own assumptions was removed; (3) the s 2A no-service/no-referral theorem no longer accepts an irrelevant trigger assumption; and (4) the s 4A(6) issuance theorem no longer accepts an irrelevant empty-additional-evidence assumption. No linter suppression was introduced.
+
+Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workflow 53116531915](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53116531915)); the complete Lean build and executable model inventory succeeded, and the build log contains **zero unused-variable warnings**. **Disposition: CLOSED** for the four identified warnings. This does not assert that all possible semantic-vacuity or unused-fact issues across the full corpus have been exhausted; that global audit remains part of Batch 16E.
+
+## Batch 16 focused sub-gates accepted
+
+- [x] U-158: s 8(1)–(2) warrant authorisation/duration same-order and same-warrant composition; positive and negative regressions; active-core projection.
+- [x] U-159: representative application capture and immediate clerk submission continuity; four negative identity regressions; active-core projections.
+- [x] U-160: all four compiler-reported unused-variable warnings resolved without suppression.
+- [x] Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workflow 53116531915](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53116531915)); no unused-variable warnings remain in the build log.
+- [ ] Complete all other Batch 16 work packages before global acceptance.

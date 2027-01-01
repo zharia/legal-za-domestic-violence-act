@@ -987,3 +987,10 @@ The first confirmed cross-section integrity defect is U-158: the s 8(1)–(2) wa
 ## U-158 closure — exact-head verified
 
 The s 8(1)–(2) warrant lifecycle now has a positive composed fixture, mismatched-protection-order and mismatched-warrant negative regressions, a theorem exposing the joins and an active-core projection. Exact-head full CI passed at `048e2539364019e5c95a075045ef044a963b42e3` ([workflow 53115353201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53115353201)). This closes one focused Batch 16 cross-section sub-gate only; global Batch 16 acceptance remains open.
+
+
+## 1 January 2027 — Batch 16 execution update
+
+Two additional focused cross-section sub-gates are closed. U-159 closes the representative-applicant s 4(3) → s 4(7)(a) → s 4(7)(b) capture/submission identity chain with negative regressions and active-core projections. U-160 closes all four unused proof-argument warnings found by the Lean compiler, without suppressing warnings. The s 8(1)–(2) warrant lifecycle join U-158 is also verified. Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workflow 53116531915](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53116531915)); full Lean build and executable model inventory succeeded, with zero unused-variable warnings.
+
+Batch 16 remains active: the remaining actor, order/court/proceeding, incident/document/service/notification chronology, statutory alternative/exception, global semantic-vacuity, duplicate-definition and active-core reachability audits remain unaccepted. U-083/U-096 and the source-version/commencement holds remain external legal/source evidence gates.
