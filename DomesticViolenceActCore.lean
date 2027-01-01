@@ -2164,6 +2164,14 @@ theorem act_only_core_s5_4_b_no_order_notification_requires_positive_event_ident
   dva_s5_4_b_no_order_notification_requires_positive_event_identity
     f h hNoOrder
 
+theorem act_only_core_s5_4_b_no_order_notification_requires_positive_application_identity
+    (f : DVASection5ClerkNoInterimOrderNotificationFacts)
+    (h : DVASection5ClerkNoInterimOrderNotificationSatisfied f)
+    (hNoOrder : f.interimOrderNotIssued) :
+    0 < f.applicationIdentity :=
+  dva_s5_4_b_no_order_notification_requires_positive_application_identity
+    f h hNoOrder
+
 theorem act_only_core_s5_4_a_triggered_service_requires_positive_event_and_notice_identities
     (f : DVASection5ClerkCauseServiceFacts)
     (h : DVASection5ClerkCauseRespondentServiceSatisfied f)
