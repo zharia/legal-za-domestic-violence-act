@@ -186,7 +186,7 @@ theorem dva_s8_3_affidavit_triggers_further_warrant_for_same_parties
       f.furtherWarrantProtectionOrderIdentity = f.protectionOrderIdentity ∧
       f.baseFacts.furtherWarrantIssued := by
   rcases h.2.2.2.2.2 hTrigger with
-    ⟨_, _, _, _, hDifferent, hRecipient, hRespondent, hOrder, hIssued⟩
+    ⟨_, _, _, _, _, _, _, hDifferent, hRecipient, hRespondent, hOrder, hIssued⟩
   exact ⟨hDifferent,hRecipient,hRespondent,hOrder,hIssued⟩
 
 
@@ -360,6 +360,7 @@ private def s8FurtherWarrant : DVASection8FurtherWarrantIdentityFacts :=
     complainantIdentity := 2
     complainantEvidence := s8ComplainantEvidence
     affidavitComplainantIdentity := 2
+    affidavitIdentity := 19
     respondentIdentity := 3
     existingWarrantIdentity := 20
     existingWarrantProtectionOrderIdentity := 10
