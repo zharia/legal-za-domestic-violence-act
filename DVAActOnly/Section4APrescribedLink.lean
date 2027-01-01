@@ -206,6 +206,19 @@ structure DVASection4AClerkNotificationPrescribedLinkFacts where
   copyFormEvidence : DVASection1PrescribedUseEvidence
   copyMannerEvidence : DVASection1PrescribedUseEvidence
 
+/-- Notification/forwarding event tokens use positive natural numbers;
+zero is the record's default sentinel, not an event identity. The same
+positive token may be used by more than one triggered duty: the Act does not
+require these notification/forwarding acts to be distinct events. -/
+def DVASection4AClerkNotificationEventIdentitiesPositive
+    (f : DVASection4AClerkNotificationFacts) : Prop :=
+  (f.applicationOutcomeKnown →
+    0 < f.applicationOutcomeNotificationIdentity) ∧
+  (f.noticeServedOnRespondentOrReturnReceived →
+    0 < f.serviceNotificationIdentity) ∧
+  (f.monitoringNoticeIssued →
+    0 < f.certifiedCopyForwardIdentity)
+
 def DVASection4AClerkNotificationPrescribedLinked
     (f : DVASection4AClerkNotificationPrescribedLinkFacts) : Prop :=
   DVASection4AClerkNotificationComplainantLinked f.notificationLink ∧
@@ -239,7 +252,60 @@ def DVASection4AClerkNotificationPrescribedLinked
         f.notificationLink.notificationFacts.certifiedCopyForwardIdentity
         f.notificationLink.notificationNoticeIdentity)) ∧
   (f.notificationLink.notificationFacts.noticeServedOnRespondentOrReturnReceived →
-    f.notificationLink.notificationFacts.monitoringNoticeIssued)
+    f.notificationLink.notificationFacts.monitoringNoticeIssued) ∧
+  DVASection4AClerkNotificationEventIdentitiesPositive
+    f.notificationLink.notificationFacts
+
+theorem dva_s4a_9_a_outcome_notification_event_has_positive_identity
+    (f : DVASection4AClerkNotificationPrescribedLinkFacts)
+    (h : DVASection4AClerkNotificationPrescribedLinked f)
+    (hOutcome : f.notificationLink.notificationFacts.applicationOutcomeKnown) :
+    0 < f.notificationLink.notificationFacts.applicationOutcomeNotificationIdentity :=
+  (h.2.2.2.2.2.1).1 hOutcome
+
+theorem dva_s4a_9_a_service_notification_event_has_positive_identity
+    (f : DVASection4AClerkNotificationPrescribedLinkFacts)
+    (h : DVASection4AClerkNotificationPrescribedLinked f)
+    (hService : f.notificationLink.notificationFacts.noticeServedOnRespondentOrReturnReceived) :
+    0 < f.notificationLink.notificationFacts.serviceNotificationIdentity :=
+  (h.2.2.2.2.2.1).2.1 hService
+
+theorem dva_s4a_9_a_copy_forward_event_has_positive_identity
+    (f : DVASection4AClerkNotificationPrescribedLinkFacts)
+    (h : DVASection4AClerkNotificationPrescribedLinked f)
+    (hNotice : f.notificationLink.notificationFacts.monitoringNoticeIssued) :
+    0 < f.notificationLink.notificationFacts.certifiedCopyForwardIdentity :=
+  (h.2.2.2.2.2.1).2.2 hNotice
+
+theorem dva_s4a_9_a_rejects_zero_outcome_notification_event_identity
+    (f : DVASection4AClerkNotificationPrescribedLinkFacts)
+    (hOutcome : f.notificationLink.notificationFacts.applicationOutcomeKnown)
+    (hZero : f.notificationLink.notificationFacts.applicationOutcomeNotificationIdentity = 0) :
+    ¬ DVASection4AClerkNotificationPrescribedLinked f := by
+  intro h
+  have hPositive :=
+    dva_s4a_9_a_outcome_notification_event_has_positive_identity f h hOutcome
+  exact Nat.lt_irrefl 0 (by simpa [hZero] using hPositive)
+
+theorem dva_s4a_9_a_rejects_zero_service_notification_event_identity
+    (f : DVASection4AClerkNotificationPrescribedLinkFacts)
+    (hService : f.notificationLink.notificationFacts.noticeServedOnRespondentOrReturnReceived)
+    (hZero : f.notificationLink.notificationFacts.serviceNotificationIdentity = 0) :
+    ¬ DVASection4AClerkNotificationPrescribedLinked f := by
+  intro h
+  have hPositive :=
+    dva_s4a_9_a_service_notification_event_has_positive_identity f h hService
+  exact Nat.lt_irrefl 0 (by simpa [hZero] using hPositive)
+
+theorem dva_s4a_9_a_rejects_zero_copy_forward_event_identity
+    (f : DVASection4AClerkNotificationPrescribedLinkFacts)
+    (hNotice : f.notificationLink.notificationFacts.monitoringNoticeIssued)
+    (hZero : f.notificationLink.notificationFacts.certifiedCopyForwardIdentity = 0) :
+    ¬ DVASection4AClerkNotificationPrescribedLinked f := by
+  intro h
+  have hPositive :=
+    dva_s4a_9_a_copy_forward_event_has_positive_identity f h hNotice
+  exact Nat.lt_irrefl 0 (by simpa [hZero] using hPositive)
 
 theorem dva_s4a_9_a_outcome_notification_requires_prescribed_form_and_manner
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
@@ -339,7 +405,10 @@ theorem dva_s4a_9_a_no_notification_trigger_requires_no_prescribed_evidence
     fun hOutcome => False.elim (hNoOutcome hOutcome),
     fun hService => False.elim (hNoService hService),
     fun hNotice => False.elim (hNoNotice hNotice),
-    fun hService => False.elim (hNoService hService)⟩
+    fun hService => False.elim (hNoService hService),
+    ⟨fun hOutcome => False.elim (hNoOutcome hOutcome),
+      fun hService => False.elim (hNoService hService),
+      fun hNotice => False.elim (hNoNotice hNotice)⟩⟩
 
 /-! ## s 4A(9)(b) — capture other prescribed information -/
 
