@@ -1,8 +1,8 @@
 ## 1 January 2027 — current implementation checkpoint
 
-**Latest accepted code head:** `8d8b43cc0e1246f89c020232815f1b99cf5f445f` on `main`. Exact-head full CI [53196441514](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed every gate: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+**Latest accepted code head:** `578217bc5ced37f3d5f9086c413cbcc0b44bc2a7` on `main`. Exact-head full CI [53196816939](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed every gate: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-**Recent Batch 16 closures:** U-180–U-194 focused structural, actor/order, service-event, metadata and cross-section lifecycle corrections. The latest accepted sub-gates are U-188 (s 9(3) disconnected metadata removal), U-189 (s 9(4)(a) notification joined to the s 6 final-order lifecycle), and U-190 (s 6(6)(a) forwarding record joined to the same final-order lifecycle). These tokens are internal correlation metadata, not real-world identity/authentication proofs or additional statutory duties. The s 4A(8) model permits shared event identity.
+**Recent Batch 16 closures:** U-180–U-195 focused structural, actor/order, service-event, metadata and cross-section lifecycle corrections. The latest accepted sub-gates are U-188 (s 9(3) disconnected metadata removal), U-189 (s 9(4)(a) notification joined to the s 6 final-order lifecycle), and U-190 (s 6(6)(a) forwarding record joined to the same final-order lifecycle). These tokens are internal correlation metadata, not real-world identity/authentication proofs or additional statutory duties. The s 4A(8) model permits shared event identity.
 
 **Accepted foundation:** AR-001–AR-093; A5's 52 definition candidates and 72 prescribed-use joins; AR-011–AR-030; 18 Preamble/Arrangement units; 185 section 1 source units; and 720/720 source-path mappings.
 
