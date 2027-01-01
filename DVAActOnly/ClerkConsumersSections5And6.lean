@@ -410,6 +410,7 @@ example : DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     DVASection5And6ServiceActorQualifies,clerk56Fixture,
     DVASection1ClerkOfCourtQualifies]
 
@@ -426,6 +427,7 @@ example : ¬ DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     DVASection5And6ServiceActorQualifies]
 
 example : DVASection5And6DirectedServiceCompliant
@@ -447,6 +449,7 @@ example : DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     DVASection5And6ServiceActorQualifies,DVASection1SheriffQualifies]
 
 example : DVASection5And6DirectedServiceCompliant
@@ -468,6 +471,7 @@ example : DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     DVASection5And6ServiceActorQualifies,DVASection1SheriffQualifies]
 
 
@@ -487,6 +491,7 @@ example : ¬ DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     DVASection5And6ServiceActorQualifies,DVASection1SheriffQualifies]
 
 example : DVASection5And6DirectedServiceCompliant
@@ -507,6 +512,7 @@ example : DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     DVASection5And6ServiceActorQualifies,DVASection1PeaceOfficerQualifies]
 
 example : ¬ DVASection5And6DirectedServiceCompliant
@@ -524,6 +530,7 @@ example : ¬ DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     DVASection5And6ServiceActorQualifies,DVASection1PeaceOfficerQualifies]
 
 
@@ -543,6 +550,7 @@ example : ¬ DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     DVASection5And6ServiceActorQualifies,DVASection1SheriffQualifies]
 
 example : ¬ DVASection5And6DirectedServiceCompliant
@@ -560,6 +568,7 @@ example : ¬ DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     DVASection5And6ServiceActorQualifies,DVASection1PeaceOfficerQualifies]
 
 example : ¬ DVASection5And6DirectedServiceCompliant
@@ -577,6 +586,7 @@ example : ¬ DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     DVASection5And6ServiceActorQualifies,DVASection1PeaceOfficerQualifies]
 
 
@@ -595,6 +605,7 @@ example : ¬ DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     DVASection5And6ServiceActorQualifies,DVASection1PeaceOfficerQualifies]
 
 
@@ -732,6 +743,7 @@ example : DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     DVASection5And6ServiceActorQualifies,
     DVASection1PeaceOfficerQualifies]
 
@@ -750,6 +762,7 @@ example : ¬ DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     DVASection5And6ServiceActorQualifies,
     DVASection1PeaceOfficerQualifies]
 
@@ -768,6 +781,7 @@ example : ¬ DVASection5And6DirectedServiceCompliant
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
   simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     DVASection5And6ServiceActorQualifies,
     DVASection1PeaceOfficerQualifies]
 
