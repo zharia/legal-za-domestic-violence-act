@@ -2975,3 +2975,14 @@ This does not close Batch 16B globally or the remaining Batch 16A/16C/16D/16E/16
 **Source/model record:** `source/b2-s6-forwarding-final-order-identity-join-2027-01-01.md`.
 
 **Verification:** code commits `2e01cd808b8b5291b73a4b714510d9cffa9f580f`, `9bde64cf37fedb0e5f26f1201734e0f99161c036` and projection correction `bd50951cea807ad935a4e25e14b424abb97b80d1`. Initial attempts exposed a shifted issuing-court theorem projection; the projection was corrected. Exact-head full CI [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed all gates, including executable model inventory. **U-190 closed** for this bounded technical integrity correction.
+
+
+## U-191 — s 8(1) excluded the section 6 final-order route — CLOSED; EXACT-HEAD FULL CI VERIFIED (1 January 2027)
+
+**Finding:** Act 14/2021 s 14(a) substitutes s 8(1) to apply whenever a court issues a protection order in terms of s 5(2) or s 6. The model added a condition requiring termUsedInSection6 to be false, thereby excluding the expressly included s 6 use-context. The earlier negative regression and section 6 fixture concealed the overconstraint.
+
+**Correction:** Removed the unsupported exclusion. The s 6 final-order fixture and s 8 breach-response fixture now use the s 6 context; the s 5 interim route remains false. Added positive tests for both routes and a negative test rejecting a section 5 interim order incorrectly marked as a section 6 use-context. The wrong-order regression was kept in the valid s 6 context. Updated the active-core theorem and historical source/crosswalk records; the prior negative section 6-context conclusion is explicitly superseded.
+
+**Source/model record:** source/b2-s8-1-final-order-coverage-2027-01-01.md; supersession recorded in source/dva-section8-warrant-lifecycle-2026-12-28.md; decision DEC-044.
+
+**Verification:** exact-head full CI passed at 341666ad568b3103953b86c10ae26501db194156, workflow [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake, full Lean build and executable model inventory. **U-191 closed** for this bounded s 8(1) statutory-scope correction.
