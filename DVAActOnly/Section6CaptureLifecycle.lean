@@ -856,9 +856,9 @@ private def s6FinalOrderForwardingPrescribedLinkFixture :
 
 private def s6FinalOrderPrescribedCaptureLifecycleFixture :
     DVASection6FinalOrderPrescribedCaptureLifecycleFacts :=
-  { lifecycleFacts := s6FinalOrderCaptureLifecycleFixture
-    servicePrescribedLinkFacts := s6FinalOrderServicePrescribedLinkFixture
-    forwardingPrescribedLinkFacts := s6FinalOrderForwardingPrescribedLinkFixture }
+  ⟨s6FinalOrderCaptureLifecycleFixture,
+    s6FinalOrderServicePrescribedLinkFixture,
+    s6FinalOrderForwardingPrescribedLinkFixture⟩
 
 example : DVASection6FinalOrderPrescribedCaptureLifecycleCompliant
     s6FinalOrderPrescribedCaptureLifecycleFixture := by
