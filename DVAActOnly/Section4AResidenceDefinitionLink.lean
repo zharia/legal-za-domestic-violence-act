@@ -54,7 +54,8 @@ def DVASection4AJointResidenceNoticeThresholdLinked
     (DVASection1CourtQualifies f.courtFacts ∧
       f.informationOnOathOrAffirmationInApplication ∧
       f.reasonableGroundsForBelievingJointResidence ∧
-      f.reasonableGroundsToSuspectThreatToComplainantPersonalSafety))
+      f.reasonableGroundsToSuspectThreatToComplainantPersonalSafety ∧
+      0 < f.noticeIdentity))
 
 theorem dva_s4a_1_application_requires_same_DVA_complainant_respondent_and_residence
     (f : DVASection4AJointResidenceApplicationLinkFacts)
@@ -140,6 +141,7 @@ private def s4aNoticeThreshold :
     informationOnOathOrAffirmationInApplication := True
     reasonableGroundsForBelievingJointResidence := True
     reasonableGroundsToSuspectThreatToComplainantPersonalSafety := True
+    noticeIdentity := 90
     noticeIssued := True }
 
 example : DVASection4AJointResidenceApplicationLinked
