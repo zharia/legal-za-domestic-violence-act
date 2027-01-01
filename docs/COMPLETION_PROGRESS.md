@@ -487,3 +487,10 @@ The previously open semantic tranches are now closed at batch level:
 - Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
 
 **All AR-001–AR-093 batch-level source/model/test work is accepted.** Batch 11 (A5 52-term section 1 definition-consumer audit) remains active. Global 720-row/693-unit assurance, semantic-vacuity/cross-section integrity, A1 source-currency/visual review, U-156 incident-stage semantics, U-083/U-096 interpretation, commencement holds and independent South African legal review remain open.
+
+
+## Batch 11 accepted — A5 52-term definition-consumer audit (1 January 2027)
+
+Batch 11 A5 is accepted for all 52 section 1 definition candidates. Each term has a source-first occurrence disposition and a consumer-to-active-module/predicate/test or explicit class-level/external/no-use disposition. The prescribed-use sub-inventory is 72/72 exact, duplicate-free, complete and operationally joined. The functionary source scan is complete; the 46-hit domestic-violence consumer scan is complete; U-155 closes the s 3A typed-evidence/same-incident identity gap; U-156 closes the incident/report/suspicion procedural-stage disposition.
+
+Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)). U-083 and U-096 remain explicit interpretive holds. A1/B1 source-currency/effective-interval and Gazette visual review, external/delegated content, commencement intervals, semantic-vacuity/cross-section integrity and Stage 10 independent South African legal review remain open.
