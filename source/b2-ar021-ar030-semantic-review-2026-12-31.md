@@ -2,7 +2,7 @@
 
 **Date:** 31 December 2026  
 **Batch:** 3 of the 93-rule semantic review.  
-**Status:** IMPLEMENTATION CORRECTIONS VERIFIED — exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed; full batch semantic acceptance remains open.  
+**Status:** ACCEPTED — 66/66 source-unit occurrences mapped with reverse traceability; seven s 4A units overlap Batch 2 and s 17(2) overlaps Batch 8; exact-head full CI [53110222352](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53110222352) passed.  
 **Primary source:** current consolidated transcription, `source/domestic-violence-act-116-of-1998.md`, ss 4A(7)–(12), 5(1)–(9), 5A(1)–(3), and 17(2).  
 **Active implementation boundary:** `DVAActOnly/` and `DomesticViolenceActCore.lean`. Legacy `DomesticViolence/` modules are not evidence that an active DVA-only predicate is complete.
 
@@ -53,7 +53,7 @@ Implementation/CI verification is complete. The batch may be accepted only after
 
 After CI, perform the remaining nested-unit review and update the reverse crosswalk for every changed model. Do not close AR-021–030 merely because the modules compile.
 
-## Remaining work after this batch
+## Historical remaining-work list (superseded by the acceptance record below)
 
 - Finish exact-head CI and correct every failing stage, including dependent consumers of s 5(2).
 - Review all s 4A(7)–(12) nested units, including conditional triggers, common-event identity boundaries, expiry and delegate attribution.
@@ -151,3 +151,10 @@ After CI, perform the remaining nested-unit review and update the reverse crossw
 Seven s 4A(7)–(8) IDs overlap Batch 2; s 17(2) also appears in Batch 8. These are shared edges in the AR-to-source graph and do not inflate the 693 unique nested-unit denominator. Act 14/2021 s 28(1) commencement holds, delegated forms and external court-process content remain explicit.
 
 **66/66 source-unit occurrences are mapped** to active DVA-only modules and predicate/test evidence; all modules are imported by the active core. **Batch 3 AR-021–AR-030 is accepted** for nested-unit source/model/test mapping and reverse traceability. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53110222352)). U-076 remains held.
+
+
+## Final acceptance — Batch 3 (1 January 2027)
+
+Batch 3 AR-021–AR-030 is accepted for 66 source-unit occurrences: 16 s 4A(7)–(12), 37 s 5, 12 s 5A and one s 17(2) unit. Seven s 4A(7)–(8) units overlap Batch 2; s 17(2) overlaps Batch 8. These are shared AR-to-source graph edges, not duplicate rows in the 693-unit register. Every unit is mapped to active DVA-only modules and predicate/test evidence; the reverse map is recorded above. All mapped modules are reachable from the active core. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+Global A5, 720-row/693-unit reverse traceability, A1 source-currency/visual review, interpretation/commencement holds and independent South African legal review remain open.
