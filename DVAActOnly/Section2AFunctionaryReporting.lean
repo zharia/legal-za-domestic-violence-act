@@ -551,10 +551,9 @@ example : DVASection2AFullCompliance
   constructor
   · exact ⟨rfl,rfl⟩
   · intro _
-    constructor
-    · intro _
-      exact ⟨True.intro,True.intro,by simp⟩
-    · exact ⟨True.intro,True.intro,True.intro,True.intro⟩
+    exact ⟨by decide,
+      ⟨True.intro,True.intro,by simp⟩,
+      ⟨True.intro,True.intro,True.intro,True.intro⟩⟩
 
 example : ¬ DVASection2AFullCompliance
     { reportingFacts := {
