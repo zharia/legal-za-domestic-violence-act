@@ -1,3 +1,11 @@
+## Superseding checkpoint — 1 January 2027
+
+**Latest accepted code head:** `3f10d87e5f8ede4758c5b6d2812502005e99bec7`; exact-head full CI [53205327583](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205327583) passed all gates, including executable model inventory. U-213 is accepted.
+
+**Current working code head:** `13ad19a97a450d6ead01b244fe57fd93eb9e952d`. Exact-head full CI [53205718026](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205718026) has passed the DVA-only boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution and complete Lean build; executable model inventory is in progress. U-214 remains unaccepted pending that final gate. Source: `source/b2-s8-breach-response-prescribed-lifecycle-join-2027-01-01.md`.
+
+**U-213 finding and correction:** s 8(1)(a) prescribed-form evidence existed separately from the s 5(2) and s 6 warrant lifecycles. Added both lifecycle compositions and active-core projections, requiring exact authorisation-facts identity while preserving conditionality. U-213 exact-head CI passed.
+
 ## Superseding execution checkpoint — 1 January 2027
 
 The current working code head is `3f10d87e5f8ede4758c5b6d2812502005e99bec7`; exact-head full CI [53205327583](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205327583) has passed the import-boundary, whitespace, proof-hole, toolchain/Lake and full Lean build gates. Executable model inventory remains in progress. U-213 adds conditional s 8(1)(a) prescribed-form composition to both s 5(2) and s 6 warrant lifecycles, with authorisation-record identity equality and active-core projections. Source record: `source/b2-s8-prescribed-warrant-form-lifecycle-join-2027-01-01.md`. Do not treat the increment as accepted until the exact-head run succeeds.
