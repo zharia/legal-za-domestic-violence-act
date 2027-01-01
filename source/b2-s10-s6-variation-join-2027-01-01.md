@@ -16,4 +16,4 @@ This composition does not add an application duty; it is conditional on an appli
 
 ## Verification
 
-Code commits: `b522d0fae2c73268cdffad954d2e712dd65ac191` (s 10-to-s 6 join module) and `9f4c82c54b2e25da781438c3daf1193bdd24130a` (active-core projection). Exact-head full CI is pending; do not close U-196 until the DVA-only boundary, proof-hole scan, pinned toolchain, full Lean build and executable model inventory pass.
+Code commits: `b522d0fae2c73268cdffad954d2e712dd65ac191` (s 10-to-s 6 join module) and `9f4c82c54b2e25da781438c3daf1193bdd24130a` (active-core projection). Exact-head full CI [53197085103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53197085103) passed at code head `9f4c82c54b2e25da781438c3daf1193bdd24130a`, including DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain, full Lean build and executable model inventory. **U-196 is closed** for this bounded s 10 application-to-s 6 identity join.
