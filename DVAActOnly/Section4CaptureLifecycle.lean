@@ -1182,4 +1182,21 @@ example : ¬ DVASection4AClerkSubmissionApplicationLinked
     s4aSubmissionLinkFixture,s4aCaptureLifecycleFixture,
     s4CaptureConsumerFixture]
 
+
+example : ¬ DVASection4RepresentativeCaptureLifecycleCompliant
+    { s4RepresentativeCaptureLifecycleFixture with
+      captureClerkIdentity := 99 } := by
+  intro h
+  have hClerk := (h.2.2.2.2.1).1
+  simp [s4RepresentativeCaptureLifecycleFixture] at hClerk
+
+example : ¬ DVASection4RepresentativeCaptureLifecycleCompliant
+    { s4RepresentativeCaptureLifecycleFixture with
+      lodgementLink :=
+        { s4RepresentativeCaptureLifecycleFixture.lodgementLink with
+          applicationIdentity := 101 } } := by
+  intro h
+  have hApplication := h.2.2.1
+  simp [s4RepresentativeCaptureLifecycleFixture] at hApplication
+
 end DomesticViolenceAct
