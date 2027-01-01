@@ -1845,21 +1845,24 @@ theorem act_only_core_s5_7_requires_same_qualified_clerk
       f.clerkFacts.personIdentity = f.clerkIdentity :=
   ⟨h.1,h.2.1⟩
 
-theorem act_only_core_s5_7_8_lifecycle_requires_prescribed_notification_and_service
+theorem act_only_core_s5_7_8_lifecycle_requires_prescribed_notification_service_and_forwarding
     (lifecycleFacts : DVASection5ServiceReturnLifecycleFacts)
     (prescribedLinkFacts : DVASection5PostRespondentServicePrescribedLinkFacts)
+    (forwardCopiesPrescribedLinkFacts : DVASection5ForwardCopiesPrescribedLinkFacts)
     (h : DVASection5ServiceReturnPrescribedLifecycleCompliant
-      lifecycleFacts prescribedLinkFacts)
-    (hTriggered :
-      lifecycleFacts.postRespondentServiceFacts.respondentServedOrReturnReceived) :
-    DVASection1PrescribedQualifies
-        prescribedLinkFacts.notificationFormEvidence.prescribedMatter ∧
+      lifecycleFacts prescribedLinkFacts forwardCopiesPrescribedLinkFacts) :
+    (lifecycleFacts.postRespondentServiceFacts.respondentServedOrReturnReceived →
+      (DVASection1PrescribedQualifies
+          prescribedLinkFacts.notificationFormEvidence.prescribedMatter ∧
+        DVASection1PrescribedQualifies
+          prescribedLinkFacts.notificationMannerEvidence.prescribedMatter ∧
+        DVASection1PrescribedQualifies
+          prescribedLinkFacts.complainantServiceMannerEvidence.prescribedMatter)) ∧
+    (lifecycleFacts.forwardCopiesFacts.complainantServedOrReturnReceived →
       DVASection1PrescribedQualifies
-        prescribedLinkFacts.notificationMannerEvidence.prescribedMatter ∧
-      DVASection1PrescribedQualifies
-        prescribedLinkFacts.complainantServiceMannerEvidence.prescribedMatter :=
-  dva_s5_7_8_lifecycle_requires_prescribed_notification_and_service
-    lifecycleFacts prescribedLinkFacts h hTriggered
+        forwardCopiesPrescribedLinkFacts.mannerEvidence.prescribedMatter) :=
+  dva_s5_7_8_lifecycle_requires_prescribed_notification_service_and_forwarding
+    lifecycleFacts prescribedLinkFacts forwardCopiesPrescribedLinkFacts h
 
 theorem act_only_core_s5_8_b_requires_same_qualified_clerk
     (f : DVASection5ClerkForwardCopiesFacts)
