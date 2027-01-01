@@ -108,6 +108,7 @@ import DVAActOnly.Section8BreachResponse
 import DVAActOnly.Section8Section6LifecycleJoin
 import DVAActOnly.Section8Section5LifecycleJoin
 import DVAActOnly.Section9WeaponSeizure
+import DVAActOnly.Section9Section6StationCommanderJoin
 import DVAActOnly.Section10Variation
 import DVAActOnly.Section11AttendancePublication
 import DVAActOnly.Section12Jurisdiction
@@ -3102,6 +3103,18 @@ theorem act_only_core_s9_4_a_notification_joins_same_section6_order_respondent_a
       f.section9NotificationFacts.courtIdentity =
         f.section6LifecycleFacts.courtIdentity :=
   dva_s9_4_a_section6_join_binds_same_order_respondent_and_court f h
+
+
+theorem act_only_core_s9_4_b_station_commander_joins_same_section6_order_respondent_and_court
+    (f : DVASection9Section6StationCommanderDecisionLifecycleFacts)
+    (h : DVASection9Section6StationCommanderDecisionLifecycleCompliant f) :
+    f.section9DecisionFacts.notificationFacts.protectionOrderIdentity =
+        f.section6LifecycleFacts.finalOrderIdentity ∧
+      f.section9DecisionFacts.notificationFacts.respondentIdentity =
+        f.section6LifecycleFacts.serviceFacts.respondentIdentity ∧
+      f.section9DecisionFacts.notificationFacts.courtIdentity =
+        f.section6LifecycleFacts.courtIdentity :=
+  dva_s9_4_b_section6_join_binds_same_order_respondent_and_court f h
 
 theorem act_only_core_s9_4_b_station_commander_fitness_determination_and_report
     (f : DVASection9StationCommanderDecisionFacts)
