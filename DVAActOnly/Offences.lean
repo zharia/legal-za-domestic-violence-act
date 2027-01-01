@@ -89,17 +89,19 @@ theorem dva_s17_current_text_keeps_materiality_and_wilfulness_cumulative
 
 theorem dva_s17_affidavit_route_retained_by_current_text
     (affidavitFacts : DVASection8BreachAffidavitFacts)
+    (statementFalseInMaterialRespect statementMadeWilfully : Prop)
     (hForm : affidavitFacts.affidavitInPrescribedForm)
     (hContraventionStatement :
       affidavitFacts.affidavitStatesRespondentContravenedProtectionOrderTerm)
-    (hFalse hWilful : True) :
+    (hFalse : statementFalseInMaterialRespect)
+    (hWilful : statementMadeWilfully) :
     DVASection17ParagraphDCurrentTextSatisfied
       { documentRoute := .affidavit affidavitFacts
         statementDocumentIdentity := affidavitFacts.affidavitIdentity
         documentDeclarantIdentity := affidavitFacts.complainantIdentity
         statementDeclarantIdentity := affidavitFacts.complainantIdentity
-        statementFalseInMaterialRespect := hFalse
-        statementMadeWilfully := hWilful } := by
+        statementFalseInMaterialRespect := statementFalseInMaterialRespect
+        statementMadeWilfully := statementMadeWilfully } := by
   exact ⟨hForm,hContraventionStatement,rfl,rfl,rfl,hFalse,hWilful⟩
 
 theorem dva_s17_current_declaration_requires_act_application
@@ -479,7 +481,16 @@ private def s17ConnectorFacts
     section11DirectionFacts := s17ConnectorDirectionFacts
     failureToComplyWithSection11_2_bDirection := False
     paragraphDFacts :=
-      { documentRoute := .affidavit 0 False
+      { documentRoute :=
+          .affidavit
+            { protectionOrderIdentity := 0
+              complainantIdentity := 0
+              respondentIdentity := 0
+              affidavitIdentity := 0
+              affidavitInPrescribedForm := False
+              affidavitStatesRespondentContravenedProtectionOrderTerm := False
+              contravenedTermKind := .prohibition
+              contravenedTermIdentity := 0 }
         statementDocumentIdentity := 0
         documentDeclarantIdentity := 0
         statementDeclarantIdentity := 0
