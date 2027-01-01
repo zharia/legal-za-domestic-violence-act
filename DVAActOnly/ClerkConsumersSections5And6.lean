@@ -81,6 +81,55 @@ theorem dva_s5_s6_directed_service_clerk_route_requires_same_DVA_clerk
   simpa [DVASection5And6ServiceActorQualifies,hClerkRoute] using h.1
 
 
+theorem dva_s5_s6_directed_service_sheriff_route_requires_same_DVA_sheriff
+    (f : DVASection5And6DirectedServiceFacts)
+    (h : DVASection5And6DirectedServiceCompliant f)
+    (hSheriffRoute : f.serviceActorFacts.route = .sheriff) :
+    ∃ sheriffFacts,
+      f.serviceActorFacts.sheriffFacts = some sheriffFacts ∧
+        sheriffFacts.personIdentity = f.serviceActorFacts.actorIdentity ∧
+        DVASection1SheriffQualifies sheriffFacts := by
+  simpa [DVASection5And6ServiceActorQualifies,hSheriffRoute] using h.1
+
+theorem dva_s5_s6_directed_service_peace_officer_route_requires_same_DVA_peace_officer
+    (f : DVASection5And6DirectedServiceFacts)
+    (h : DVASection5And6DirectedServiceCompliant f)
+    (hPeaceOfficer : f.serviceActorFacts.route = .peaceOfficerIdentifiedByCourt) :
+    (∃ peaceOfficerFacts,
+      f.serviceActorFacts.peaceOfficerFacts = some peaceOfficerFacts ∧
+        peaceOfficerFacts.personIdentity = f.serviceActorFacts.actorIdentity ∧
+        DVASection1PeaceOfficerQualifies peaceOfficerFacts) ∧
+      f.serviceActorFacts.peaceOfficerIdentifyingCourtIdentity =
+        some f.directingCourtIdentity := by
+  exact ⟨by
+    simpa [DVASection5And6ServiceActorQualifies,hPeaceOfficer] using h.1,
+    h.2.1 hPeaceOfficer⟩
+
+theorem dva_s5_s6_directed_service_rejects_sheriff_identity_mismatch
+    (f : DVASection5And6DirectedServiceFacts)
+    (hSheriffRoute : f.serviceActorFacts.route = .sheriff)
+    (hWrong : ∀ sheriffFacts,
+      f.serviceActorFacts.sheriffFacts = some sheriffFacts →
+      sheriffFacts.personIdentity ≠ f.serviceActorFacts.actorIdentity) :
+    ¬ DVASection5And6DirectedServiceCompliant f := by
+  intro h
+  rcases dva_s5_s6_directed_service_sheriff_route_requires_same_DVA_sheriff
+    f h hSheriffRoute with ⟨sheriffFacts,hSome,hIdentity,_⟩
+  exact hWrong sheriffFacts hSome hIdentity
+
+theorem dva_s5_s6_directed_service_rejects_peace_officer_identity_mismatch
+    (f : DVASection5And6DirectedServiceFacts)
+    (hPeaceOfficer : f.serviceActorFacts.route = .peaceOfficerIdentifiedByCourt)
+    (hWrong : ∀ peaceOfficerFacts,
+      f.serviceActorFacts.peaceOfficerFacts = some peaceOfficerFacts →
+      peaceOfficerFacts.personIdentity ≠ f.serviceActorFacts.actorIdentity) :
+    ¬ DVASection5And6DirectedServiceCompliant f := by
+  intro h
+  rcases (dva_s5_s6_directed_service_peace_officer_route_requires_same_DVA_peace_officer
+    f h hPeaceOfficer).1 with ⟨peaceOfficerFacts,hSome,hIdentity,_⟩
+  exact hWrong peaceOfficerFacts hSome hIdentity
+
+
 theorem dva_s5_s6_peace_officer_identification_binds_same_directing_court
     (f : DVASection5And6DirectedServiceFacts)
     (h : DVASection5And6DirectedServiceCompliant f)
@@ -574,5 +623,85 @@ example : DVASection6ClerkForwardCopiesSatisfied
       forwardingInPrescribedManner := True } := by
   simp [DVASection6ClerkForwardCopiesSatisfied,
     clerk56Fixture,DVASection1ClerkOfCourtQualifies]
+
+
+example : DVASection5And6ServiceActorQualifies
+    { route := .sheriff
+      actorIdentity := 40
+      clerkFacts := none
+      sheriffFacts := some {
+        personIdentity := 40
+        appointedUnderSheriffsActSection2 := True
+        actingSheriffAppointedUnderSection5 := False }
+      peaceOfficerFacts := none
+      peaceOfficerIdentifyingCourtIdentity := none } := by
+  simp [DVASection5And6ServiceActorQualifies,DVASection1SheriffQualifies]
+
+example : ¬ DVASection5And6ServiceActorQualifies
+    { route := .sheriff
+      actorIdentity := 40
+      clerkFacts := none
+      sheriffFacts := some {
+        personIdentity := 41
+        appointedUnderSheriffsActSection2 := True
+        actingSheriffAppointedUnderSection5 := False }
+      peaceOfficerFacts := none
+      peaceOfficerIdentifyingCourtIdentity := none } := by
+  simp [DVASection5And6ServiceActorQualifies,DVASection1SheriffQualifies]
+
+example : DVASection5And6DirectedServiceCompliant
+    { serviceActorFacts := {
+        route := .peaceOfficerIdentifiedByCourt
+        actorIdentity := 50
+        clerkFacts := none
+        sheriffFacts := none
+        peaceOfficerFacts := some {
+          personIdentity := 50
+          qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
+        peaceOfficerIdentifyingCourtIdentity := some 70 }
+      directingCourtIdentity := 70
+      courtDirectedService := True
+      statutoryDocumentsServed := True
+      serviceEffectedInPrescribedManner := True } := by
+  simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6ServiceActorQualifies,
+    DVASection1PeaceOfficerQualifies]
+
+example : ¬ DVASection5And6DirectedServiceCompliant
+    { serviceActorFacts := {
+        route := .peaceOfficerIdentifiedByCourt
+        actorIdentity := 50
+        clerkFacts := none
+        sheriffFacts := none
+        peaceOfficerFacts := some {
+          personIdentity := 51
+          qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
+        peaceOfficerIdentifyingCourtIdentity := some 70 }
+      directingCourtIdentity := 70
+      courtDirectedService := True
+      statutoryDocumentsServed := True
+      serviceEffectedInPrescribedManner := True } := by
+  simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6ServiceActorQualifies,
+    DVASection1PeaceOfficerQualifies]
+
+example : ¬ DVASection5And6DirectedServiceCompliant
+    { serviceActorFacts := {
+        route := .peaceOfficerIdentifiedByCourt
+        actorIdentity := 50
+        clerkFacts := none
+        sheriffFacts := none
+        peaceOfficerFacts := some {
+          personIdentity := 50
+          qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
+        peaceOfficerIdentifyingCourtIdentity := some 71 }
+      directingCourtIdentity := 70
+      courtDirectedService := True
+      statutoryDocumentsServed := True
+      serviceEffectedInPrescribedManner := True } := by
+  simp [DVASection5And6DirectedServiceCompliant,
+    DVASection5And6ServiceActorQualifies,
+    DVASection1PeaceOfficerQualifies]
+
 
 end DomesticViolenceAct
