@@ -3304,6 +3304,13 @@ theorem act_only_core_s4a_5_6_issuance_is_same_application_and_court
   dva_s4a_5_6_issuance_uses_same_considered_application_and_court f h
 
 
+theorem act_only_core_s4a_6_issued_notice_requires_positive_identity
+    (f : DVASection4AJointResidenceNoticeThresholdFacts)
+    (h : DVASection4AJointResidenceNoticeThresholdLinked f)
+    (hIssued : f.noticeIssued) :
+    0 < f.noticeIdentity :=
+  dva_s4a_6_issued_notice_requires_positive_identity f h hIssued
+
 theorem act_only_core_s4a_7_direction_requires_same_s4a6_notice_threshold
     (f : DVASection4A7DirectionFacts)
     (h : DVASection4A7DirectionCompliant f) :
