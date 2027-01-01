@@ -613,6 +613,15 @@ theorem act_only_core_s6_5_6_lifecycle_binds_issuing_court_to_service_court
     lifecycleFacts.courtIdentity = lifecycleFacts.serviceFacts.courtIdentity :=
   dva_s6_5_6_lifecycle_binds_issuing_court_to_service_court lifecycleFacts h
 
+
+theorem act_only_core_s6_6a_lifecycle_binds_forwarding_record_to_same_final_order
+    (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
+    (h : DVASection6FinalOrderCaptureLifecycleCompliant lifecycleFacts) :
+    lifecycleFacts.forwardingFacts.finalOrderIdentity =
+      lifecycleFacts.finalOrderIdentity :=
+  dva_s6_6_a_lifecycle_binds_forwarding_record_to_same_final_order
+    lifecycleFacts h
+
 theorem act_only_core_s6_5_peace_officer_must_be_identified_by_issuing_court
     (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
     (servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts)
