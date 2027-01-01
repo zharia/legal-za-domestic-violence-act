@@ -2682,6 +2682,7 @@ theorem act_only_core_s19a_failure_requires_timely_report_and_reasons
       f.failureReportDateYYYYMMDD = some reportDate ∧
       dvaSection19A12MonthSubmissionDeadlineYYYYMMDD < reportDate ∧
       reportDate ≤ dvaSection19AFailureReportDeadlineYYYYMMDD ∧
+      f.failureReportBeforeMonthEnd ∧
       f.failureReportSubmittedToParliament ∧
       f.failureReportIncludesReasons ∧
       DVASection19AReportingAuthorityMatches f.instrumentKind f.failureReportAuthority ∧
