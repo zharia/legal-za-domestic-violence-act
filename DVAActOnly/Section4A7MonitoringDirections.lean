@@ -81,6 +81,7 @@ structure DVASection4A7DirectionFacts where
   complainantIdentity : Nat
   respondentIdentity : Nat
   residenceApplication : DVASection4AJointResidenceApplicationLinkFacts
+  noticeThresholdFacts : DVASection4AJointResidenceNoticeThresholdFacts
   stationCommanderIdentity : Nat
   stationCommanderQualificationUnderDVAReference : Prop
   stationCommanderAssignedToPoliceStation : Prop
@@ -98,9 +99,17 @@ structure DVASection4A7DirectionFacts where
   specifiedConditionsInNotice : Prop
   actions : List DVASection4A7MonitoringActionFacts
 
+def DVASection4A7NoticeThresholdAndIdentityLinked
+    (f : DVASection4A7DirectionFacts) : Prop :=
+  DVASection4AJointResidenceNoticeThresholdLinked f.noticeThresholdFacts ∧
+  f.noticeThresholdFacts.noticeIssued = f.noticeIssued ∧
+  f.noticeThresholdFacts.applicationLink = f.residenceApplication ∧
+  f.noticeThresholdFacts.noticeIdentity = f.noticeIdentity ∧
+  f.noticeIssued
+
 def DVASection4A7DirectionCompliant
     (f : DVASection4A7DirectionFacts) : Prop :=
-  f.noticeIssued ∧
+  DVASection4A7NoticeThresholdAndIdentityLinked f ∧
   DVASection4AJointResidenceApplicationLinked f.residenceApplication ∧
   f.residenceApplication.relationFacts.complainantIdentity =
     f.complainantIdentity ∧
@@ -125,6 +134,16 @@ def DVASection4A7DirectionCompliant
   (f.actions.map (fun action => action.kind)).Nodup ∧
   f.actions ≠ [] ∧
   f.memberCommandingOfficerIdentity = f.stationCommanderIdentity
+
+
+theorem dva_s4a_7_direction_requires_same_issued_notice_and_threshold
+    (f : DVASection4A7DirectionFacts)
+    (h : DVASection4A7DirectionCompliant f) :
+    DVASection4AJointResidenceNoticeThresholdLinked f.noticeThresholdFacts ∧
+      f.noticeThresholdFacts.applicationLink = f.residenceApplication ∧
+      f.noticeThresholdFacts.noticeIdentity = f.noticeIdentity := by
+  rcases h with ⟨hNoticeLink,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_⟩
+  exact ⟨hNoticeLink.1,hNoticeLink.2.2.1,hNoticeLink.2.2.2.1⟩
 
 theorem dva_s4a_7_direction_requires_station_area_and_same_commanded_member
     (f : DVASection4A7DirectionFacts)
