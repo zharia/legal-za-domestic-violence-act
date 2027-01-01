@@ -612,3 +612,8 @@ The proofs are exact list equalities, not merely row-count assertions. They vali
 ## U-182 — s 4(2) clerk-information event correlation
 
 `DVASection4ClerkInformationEventIdentityPositive` requires a positive event token only when the recipient is not represented by a legal representative. Prescribed-manner evidence is conditional on the same trigger. The represented-recipient branch does not acquire either requirement. The active core exposes positive extraction and zero-token rejection. Exact-head full CI passed at `685c9ee2c69ec71cc08bb82625053f7669555ede` ([53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001)).
+
+
+## 1 January 2027 — U-188 s 9(3) metadata disposition — verification pending
+
+The s 9(3) paragraph (b) weapon-custody model no longer contains the unconsumed `distinctiveMarkIdentity` or `retentionPeriodIdentity` fields. The operative mark-to-weapon and court/retention-period joins remain represented. See `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`. Code commit `f1b35980b27e33d34ad6c4dac78d8b862cef6247`; exact-head full CI [53192674797](https://github.com/zharia/legal-za-domestic-violence-act) was still completing executable model inventory. U-188 is not yet closed.
