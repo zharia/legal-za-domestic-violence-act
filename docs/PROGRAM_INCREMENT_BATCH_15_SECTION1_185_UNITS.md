@@ -26,3 +26,8 @@ Close the section 1 source-hierarchy gap between the 52-term A5 definition-consu
 
 
 **Final disposition (1 January 2027): ACCEPTED.** The 185-row section 1 slice contains 185 unique source IDs; the 52 A5 term parents are a subset, not the denominator. All 88 referenced DVA-only modules exist and are imported by the active core. Exact-head full CI passed at `2930621000a5ae708a8dfe12ed1b10a6c4043e5e` ([53112271359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53112271359)). U-083 remains an interpretive hold; no weighting rule is invented. This closes section 1 source-to-model/reverse traceability, not A1 source-version acceptance or independent legal review.
+
+
+## Acceptance record — 1 January 2027
+
+All 185 section 1 source units are mapped to base `DVAActOnly.Definitions` plus term-specific active modules. The 52 definition parents map to the accepted A5 consumer matrix. All mapped modules are imported directly by the active core. Exact-head full CI passed at `a79438f5390b178c304173cd2b6d64b9cc40b0cc` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53112135956)).
