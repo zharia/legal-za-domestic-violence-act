@@ -1,6 +1,6 @@
 ## Current authoritative implementation checkpoint — 1 January 2027
 
-**Latest accepted code head:** `c8b5b5208c852fa2bf0925219923770a036ab1c4`; exact-head full CI passed [53203950384](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203950384). The documentation-synchronised head `59d5c5c18ebfee7426c42db7fbde8f5e02bb15c1` also passed exact-head full CI [53203983930](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203983930).
+**Latest accepted code head:** `c8b5b5208c852fa2bf0925219923770a036ab1c4`; exact-head full CI passed [53203950384](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203950384). **Current documentation/main head:** `89f7b827cad0d42dad11513adb62e5ff090b98b9`; exact-head full CI passed [53204519055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53204519055).
 
 **Focused Batch 16 closures:** U-209 (section 7 order/court/party lifecycle integration and conditionality); U-210 (section 2B reporting/protection/procedure continuity); U-211 (section 2A reporting/protection active-core projection); U-212 (section 4A(11) expiry-report prescribed-information/manner active-core projection). Each is a bounded technical acceptance, not global Batch 16 completion.
 
