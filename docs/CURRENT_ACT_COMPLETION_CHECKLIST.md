@@ -578,3 +578,12 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Exact-head full CI passed at `18f37e9f8b9835324a815ba667d73be8e3d69380` ([53104451043](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53104451043)).
 - [ ] Batch 9 AR-081–AR-090: 61 nested source units.
 - [ ] Separate 676-row B1–B2 historical processing-subset provenance; AR-091–AR-093; whole-Act assurance gates.
+
+
+## Batch 9 — U-150 closed (1 January 2027)
+
+- [x] s 19(1)(b)(i): separate means-based financial-assistance coverage for complainant and respondent; both required when selected.
+- [x] s 19(1)(c): all five legal-aid recipient classes required; individual definition/identity links and opaque older-person qualification retained.
+- [x] Legal Aid South Africa consultation, appropriate-case limitation and application assistance retained.
+- [x] Positive/negative regressions and exact-head full CI passed at `582ddd4c2592e860bfd93714a8d23f3f6e0dbf90` ([53105810499](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53105810499)).
+- [ ] Complete remaining Batch 9 source/semantic/reverse-traceability acceptance for 61 nested units.
