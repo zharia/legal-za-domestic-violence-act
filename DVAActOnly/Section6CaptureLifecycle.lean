@@ -80,7 +80,23 @@ def DVASection6FinalOrderCaptureLifecycleCompliant
   f.complainantServiceOrderIdentity = f.finalOrderIdentity ∧
   f.complainantServiceWarrantIdentity = f.warrantIdentity ∧
   f.forwardedOrderIdentity = f.finalOrderIdentity ∧
-  f.forwardedWarrantIdentity = f.warrantIdentity
+  f.forwardedWarrantIdentity = f.warrantIdentity ∧
+  f.courtIdentity = f.serviceFacts.courtIdentity
+
+
+theorem dva_s6_5_6_lifecycle_binds_issuing_court_to_service_court
+    (f : DVASection6FinalOrderCaptureLifecycleFacts)
+    (h : DVASection6FinalOrderCaptureLifecycleCompliant f) :
+    f.courtIdentity = f.serviceFacts.courtIdentity :=
+  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+
+theorem dva_s6_5_6_lifecycle_rejects_different_issuing_and_service_courts
+    (f : DVASection6FinalOrderCaptureLifecycleFacts)
+    (hWrong : f.courtIdentity ≠ f.serviceFacts.courtIdentity) :
+    ¬ DVASection6FinalOrderCaptureLifecycleCompliant f := by
+  intro h
+  exact hWrong
+    (dva_s6_5_6_lifecycle_binds_issuing_court_to_service_court f h)
 
 theorem dva_s6_5_6_final_order_service_forwarding_and_capture_share_order_warrant
     (f : DVASection6FinalOrderCaptureLifecycleFacts)
@@ -265,8 +281,6 @@ theorem dva_s6_1_1a_4_full_lifecycle_rejects_wrong_issuing_court
 theorem dva_s6_5_peace_officer_must_be_identified_by_issuing_court
     (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
     (h : DVASection6FinalOrderCaptureLifecycleCompliant lifecycleFacts)
-    (hSameCourt :
-      lifecycleFacts.serviceFacts.courtIdentity = lifecycleFacts.courtIdentity)
     (hIssued : lifecycleFacts.serviceFacts.finalProtectionOrderIssued)
     (hPeaceOfficer :
       lifecycleFacts.serviceFacts.serviceActor = .peaceOfficerIdentifiedByCourt) :
@@ -276,7 +290,9 @@ theorem dva_s6_5_peace_officer_must_be_identified_by_issuing_court
   have hActorFields := by
     simpa [DVASection6FinalOrderServiceActorQualifies, hPeaceOfficer]
       using hActorQualifies
-  simpa [hSameCourt] using hActorFields.2.2.1
+  rw [← dva_s6_5_6_lifecycle_binds_issuing_court_to_service_court
+    lifecycleFacts h]
+  exact hActorFields.2.2.1
 
 
 
