@@ -2377,6 +2377,8 @@ example : DVASection6FinalOrderServiceActorQualifies
         personIdentity := 10
         role := .assistantClerk
         appointedUnderReferencedMagistratesCourtsActSection13 := True }
+      serviceActorSheriffFacts := none
+      serviceActorPeaceOfficerFacts := none
       serviceActorIdentifiedByCourt := False
       respondentIdentity := 20
       complainantIdentity := 30
