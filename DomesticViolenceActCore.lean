@@ -2819,6 +2819,20 @@ theorem act_only_core_s8_1_warrant_requires_contextual_protection_order_definiti
   rcases h hOrder with ⟨hIdentity,hDefinition,hNotSection6,_,_,_,_,_⟩
   exact ⟨hIdentity,hDefinition,hNotSection6⟩
 
+/-- The section 8(1) authorisation and section 8(2) duration models compose
+only where the same protection order and, if issued, the same warrant are
+joined across both subsections. -/
+theorem act_only_core_s8_1_2_warrant_lifecycle_uses_same_order_and_warrant
+    (f : DVASection8WarrantLifecycleFacts)
+    (h : DVASection8WarrantLifecycleCompliant f) :
+    f.statusFacts.protectionOrderIdentity =
+        f.authorisationFacts.protectionOrderIdentity ∧
+      (f.statusFacts.warrantIssued →
+        (f.authorisationFacts.warrantIssued ∧
+          f.authorisationFacts.warrantIdentity =
+            some f.statusFacts.warrantIdentity)) :=
+  dva_s8_1_2_lifecycle_binds_order_and_warrant f h
+
 theorem act_only_core_s6_final_order_uses_contextual_protection_order_definition
     (f : DVASection6ProtectionOrderDefinitionLinkFacts)
     (h : DVASection6ProtectionOrderDefinitionLinked f) :
