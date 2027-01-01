@@ -3008,6 +3008,14 @@ theorem act_only_core_s13_1_c_alternative_service_order_requires_DVA_court_and_s
 
 
 
+theorem act_only_core_s13_1_c_effected_alternative_service_requires_positive_event_identity
+    (f : DVASection13AlternativeServiceExecutionFacts)
+    (h : DVASection13AlternativeServiceExecutionCompliant f)
+    (hExecuted : f.alternativeServiceWasEffected) :
+    0 < f.serviceAttemptEventIdentity :=
+  dva_s13_1_c_effected_alternative_service_requires_positive_event_identity
+    f h hExecuted
+
 theorem act_only_core_s14_party_may_be_represented_by_legal_representative
     (f : DVASection14LegalRepresentationFacts)
     (h : DVASection14LegalRepresentationPermitted f)
