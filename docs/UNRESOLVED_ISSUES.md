@@ -2691,3 +2691,12 @@ The previous model required an interval of exactly six months, incorrectly exclu
 ## U-154 — s 22 commencement did not bind presidential fixing and Gazette publication to the same proclamation — CLOSED; EXACT-HEAD CI VERIFIED (1 January 2027)
 
 The prior s 22 facts used separate booleans for presidential fixing and Gazette publication, permitting facts from different proclamations to be combined. Added `proclamationIdentity` and `publishedProclamationIdentity`; commencement now requires identity equality, presidential fixing, Gazette publication and a recorded date. The commencement-date projection returns no date where the proclamation identities differ. Added a negative mismatched-proclamation regression. U-154 is closed at exact-head full CI `141114191423a48bf79f04cd795aa38609fac90c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
+
+
+## U-153 — s 18(5)(c)/(d) reporting cadence was over-constrained — CLOSED; EXACT-HEAD CI VERIFIED (1 January 2027)
+
+**Finding:** Both report predicates required `reportingIntervalMonths = 6`, incorrectly rejecting more frequent reports despite the statutory requirement to report “at least once every six months”.
+
+**Correction:** Secretariat and National Commissioner reporting now require a positive interval no greater than six months. The model accepts three- and six-month intervals and rejects zero- and seven-month intervals. The core theorem names and projections now express the maximum-interval rule. Added negative regressions for all other s 18B(1) issuance conjuncts and active-core projections for all four s 18B subsections; s 18A gained operative/publication negative regressions.
+
+**Verification:** exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c`: [workflow 53108655703](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703). Batch 9 AR-081–AR-090 remains accepted for its 62-unit source/model/test/reverse-traceability scope.
