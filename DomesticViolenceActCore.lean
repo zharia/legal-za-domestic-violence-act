@@ -1129,6 +1129,13 @@ theorem act_only_core_s2b_initial_recipient_is_DVA_defined
   dva_s2b_initial_recipient_uses_DVA_social_worker_or_SAPS_institution
     link h hInitialReport
 
+theorem act_only_core_s2b_made_report_has_positive_identity
+    (f : DVASection2BReportProcedureFacts)
+    (h : DVASection2BReportProcedureCompliant f)
+    (hReport : f.reportMade) :
+    0 < f.reportIdentity :=
+  dva_s2b_report_when_made_requires_positive_identity f h hReport
+
 theorem act_only_core_s2b_submission_recipient_is_DVA_defined
     (link : DVASection2BRecipientDefinitionLinkFacts)
     (h : DVASection2BRecipientDefinitionLinked link)
