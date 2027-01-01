@@ -3022,3 +3022,14 @@ This does not close Batch 16B globally or the remaining Batch 16A/16C/16D/16E/16
 **Verification:** code commits `82bb70c389c0748c6b7a87ae02b7c59e03ec8666` and `578217bc5ced37f3d5f9086c413cbcc0b44bc2a7`; exact-head full CI passed at `772a93a4167467bd57bf579c71366f63b2a27bf4`, [workflow 53196816939](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196816939). The DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory passed. **U-195 is closed for this bounded technical continuity gap.**
 
 This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 substantive assurance, outstanding source/commencement/interpretation holds or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+## U-195 — s 9(4)(b) station-commander decision not explicitly joined to the s 6 final-order lifecycle — CLOSED; EXACT-HEAD FULL CI VERIFIED (1 January 2027)
+
+**Finding:** U-189 joined the s 9(4)(a) notification to the actual s 6 final-order lifecycle. The s 9(4)(b) station-commander decision consumed that notification, but the active core did not expose an end-to-end s 6-to-s 9(4)(b) composition proving the same order, respondent and court through the decision stage.
+
+**Correction:** Added DVASection9Section6StationCommanderDecisionLifecycleFacts and its compliance predicate. It requires a compliant s 6 final-order lifecycle, a compliant s 9(4)(b) decision, and equality of notification order identity, respondent identity, issuing court and final-order trigger with the s 6 lifecycle. Added positive extraction and negative mismatch rejection for order, respondent and court. The active core exposes the combined result.
+
+**Source/model record:** source/b2-s9-s6-station-commander-join-2027-01-01.md.
+
+**Verification:** exact-head full CI passed at 772a93a4167467bd57bf579c71366f63b2a27bf4, [workflow 53196816939](https://github.com/zharia/legal-za-domestic-violence-act), including full Lean build and executable model inventory. **U-195 closed** for this bounded s 9(4)(b) continuity gap.
