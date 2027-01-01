@@ -719,8 +719,17 @@ theorem dva_s6_5_complainant_side_peace_officer_is_identified_by_same_court
   have hQualified :=
     dva_s6_5_complainant_service_actor_override_is_qualified
       f h hIssued actorEvidence hOverride
-  simpa [DVASection6ComplainantServiceActorEvidenceQualifies,hRoute]
-    using hQualified.2.2.1
+  have hPeace :
+      actorEvidence.clerkFacts = none ∧
+        actorEvidence.identifiedByCourt ∧
+        actorEvidence.identifyingCourtIdentity = f.courtIdentity ∧
+        (∃ peaceOfficerFacts,
+          actorEvidence.peaceOfficerFacts = some peaceOfficerFacts ∧
+          peaceOfficerFacts.personIdentity = actorEvidence.actorIdentity ∧
+          DVASection1PeaceOfficerQualifies peaceOfficerFacts) := by
+    simpa [DVASection6ComplainantServiceActorEvidenceQualifies,hRoute]
+      using hQualified
+  exact hPeace.2.2.1
 
 theorem dva_s6_5_final_order_service_requires_respondent_service_and_time
     (f : DVASection6FinalOrderServiceFacts)
