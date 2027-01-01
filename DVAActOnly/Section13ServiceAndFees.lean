@@ -148,10 +148,6 @@ private def s13Clerk : DVASection1ClerkOfCourtFacts :=
     role := .clerk
     appointedUnderReferencedMagistratesCourtsActSection13 := True }
 
-private def s13FeeCourtFacts : DVASection1CourtFacts :=
-  {     magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-
-
 private def s13OrdinaryService : DVASection13ServiceFacts :=
   { serviceActorFacts :=
       { route := .clerk
