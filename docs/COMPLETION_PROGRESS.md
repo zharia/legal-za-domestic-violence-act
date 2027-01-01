@@ -517,3 +517,8 @@ Remaining work is now global semantic-vacuity/cross-section identity assurance, 
 ## 1 January 2027 — Batch 16 first cross-section correction
 
 Implemented U-158: s 8(1) warrant authorisation and s 8(2) warrant duration now have a tested composition requiring the same protection-order identity and, if issued, the same warrant identity. Added positive and mismatched-order/mismatched-warrant negative regressions, a theorem and an active-core projection. Exact-head full CI is pending at `048e2539364019e5c95a075045ef044a963b42e3`. Batch 16 remains active for the other actor, order, incident, chronology, alternative-route, semantic-vacuity and module-reachability audits.
+
+
+## 1 January 2027 — U-158 closed and verified
+
+The s 8(1)–(2) warrant lifecycle composition is now tested and exposed in the active core. Positive and mismatched-order/mismatched-warrant negative regressions pass. Exact-head full CI passed at `048e2539364019e5c95a075045ef044a963b42e3` ([workflow 53115353201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53115353201)). Batch 16 remains active for the other global identity, chronology, conditionality, vacuity and reachability audits.

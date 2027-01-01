@@ -982,3 +982,8 @@ Exact-head full CI passed at `a79438f5390b178c304173cd2b6d64b9cc40b0cc` ([531121
 ## Batch 16 execution update — 1 January 2027
 
 The first confirmed cross-section integrity defect is U-158: the s 8(1)–(2) warrant lifecycle composition existed but was neither regression-tested nor projected into the active core. The implementation now has a positive fixture, mismatched-order and mismatched-warrant negative regressions, a theorem exposing both identity joins and an active-core projection. Exact-head full CI is pending at `048e2539364019e5c95a075045ef044a963b42e3`. Batch 16 remains active; no global cross-section or semantic-vacuity acceptance is claimed.
+
+
+## U-158 closure — exact-head verified
+
+The s 8(1)–(2) warrant lifecycle now has a positive composed fixture, mismatched-protection-order and mismatched-warrant negative regressions, a theorem exposing the joins and an active-core projection. Exact-head full CI passed at `048e2539364019e5c95a075045ef044a963b42e3` ([workflow 53115353201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53115353201)). This closes one focused Batch 16 cross-section sub-gate only; global Batch 16 acceptance remains open.

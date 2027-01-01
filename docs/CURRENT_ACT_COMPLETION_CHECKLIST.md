@@ -730,3 +730,11 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [ ] Complete statutory alternatives, conditions, exceptions and discretion audit.
 - [ ] Complete semantic-vacuity, unused-facts, duplicate-definition and active-core reachability audit.
 - [ ] Independent resolution of U-083/U-096; retain commencement and A1 source-version holds.
+
+
+## Batch 16 focused sub-gate — U-158 accepted
+
+- [x] Same protection-order and warrant identity join across s 8(1)–(2), with positive and two negative regressions.
+- [x] Active-core projection added.
+- [x] Exact-head full CI passed at `048e2539364019e5c95a075045ef044a963b42e3` ([workflow 53115353201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53115353201)).
+- [ ] Complete all remaining Batch 16 work packages; do not treat this focused sub-gate as global acceptance.

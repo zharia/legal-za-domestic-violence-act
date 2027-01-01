@@ -57,3 +57,8 @@ For every confirmed defect, update the model, active-core projection, regression
 **Exact-head verification:** pending at code head `048e2539364019e5c95a075045ef044a963b42e3`; do not mark this work accepted until the complete workflow, including the full Lean build and executable model inventory, succeeds.
 
 **Batch 16 status:** focused s 8(1)–(2) order/warrant continuity correction implemented; 16A actor continuity, the remainder of 16B, 16C chronology/evidence, 16D statutory alternatives, 16E semantic-vacuity/unused-fact review and 16F global correction/acceptance remain open. U-083 and U-096 remain interpretation holds.
+
+
+## U-158 verification — CLOSED (1 January 2027)
+
+Exact-head full CI passed at `048e2539364019e5c95a075045ef044a963b42e3`: [workflow 53115353201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53115353201). The DVA-only import boundary, pinned Lean build, proof-hole scan, whitespace checks, complete Lean build and executable model inventory all succeeded. The s 8(1)–(2) same-order/same-warrant composition sub-gate is accepted. Batch 16 remains active for all other cross-section audits.

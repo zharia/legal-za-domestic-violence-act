@@ -2730,3 +2730,6 @@ Provision-specific disposition:
 ## U-158 — s 8(1)–(2) warrant lifecycle composition was unverified — IMPLEMENTED; CI PENDING (1 January 2027)
 
 The module contained `DVASection8WarrantLifecycleCompliant`, whose purpose was to bind the s 8(1) authorisation and s 8(2) duration models to the same protection order and, when issued, the same warrant. The predicate had no regression examples and no active-core projection; the component predicates' separate tests did not establish the composition. Added a positive composed fixture, negative regressions for mismatched protection-order and warrant identities, an exposing theorem, and `act_only_core_s8_1_2_warrant_lifecycle_uses_same_order_and_warrant` in `DomesticViolenceActCore.lean`. Exact-head full CI is pending at `048e2539364019e5c95a075045ef044a963b42e3`; closure is conditional on success. This is a verification/traceability correction, not a change to the statutory rule.
+
+
+**U-158 disposition: CLOSED.** Exact-head full CI passed at `048e2539364019e5c95a075045ef044a963b42e3` ([workflow 53115353201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53115353201)), including DVA-only import boundary, proof-hole scan, pinned toolchain, full Lean build and executable model inventory. The positive and two negative composition regressions and active-core projection are verified.
