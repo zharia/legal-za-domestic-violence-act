@@ -661,3 +661,8 @@ This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 
 ## 1 January 2027 — U-195 s 9(4)(b) station-commander decision join — CLOSED
 
 The s 9(4)(b) decision now carries the s 9(4)(a) notification's s 6 order/respondent/court continuity through the station-commander decision. Source/model/test record: source/b2-s9-s6-station-commander-join-2027-01-01.md. Exact-head full CI [53196816939](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196816939) passed at 772a93a4167467bd57bf579c71366f63b2a27bf4.
+
+
+## 1 January 2027 — U-196 s 10 variation application join — CLOSED
+
+The s 10(1) application now binds to the same s 6 final-order identity, issuing court, complainant and respondent. Source/model/test record: source/b2-s10-s6-variation-join-2027-01-01.md. Exact-head full CI [53197085103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53197085103) passed at 9f4c82c54b2e25da781438c3daf1193bdd24130a.
