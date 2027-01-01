@@ -1,5 +1,7 @@
 import DVAActOnly.Section5CaptureLifecycle
 import DVAActOnly.Section13SharedResidenceEndToEnd
+import DVAActOnly.Section13AlternativeServiceExecution
+import DVAActOnly.Section9To13PrescribedLink
 
 namespace DomesticViolenceAct
 
@@ -132,5 +134,107 @@ theorem dva_s13_s5_no_order_join_rejects_wrong_show_cause_notice
     ¬ DVASection13Section5NoOrderLifecycleCompliant f := by
   intro h
   exact hWrong h.2.2.2.2.2.2.1
+
+
+
+/-! ## U-229 — s 13(1)(c) alternative service of a section 5 interim order
+
+The s 5(2)/(3) interim-order capture/notification lifecycle is the source of
+the actual interim-order identity and both application-party identities.
+This composition binds an effected s 13(1)(c) alternative service and its
+prescribed-use record to that same order and one of those parties.
+-/
+
+structure DVASection13Section5InterimAlternativeServiceLifecycleFacts where
+  section5LifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts
+  alternativeServiceExecutionFacts : DVASection13AlternativeServiceExecutionFacts
+  prescribedAlternativeServiceFacts : DVASection13AlternativeServicePrescribedLinkFacts
+
+def DVASection13Section5InterimAlternativeServiceLifecycleCompliant
+    (f : DVASection13Section5InterimAlternativeServiceLifecycleFacts) : Prop :=
+  DVASection5InterimOrderCaptureNotificationLinked f.section5LifecycleFacts ∧
+  DVASection13AlternativeServiceExecutionCompliant f.alternativeServiceExecutionFacts ∧
+  DVASection13AlternativeServicePrescribedLinked f.prescribedAlternativeServiceFacts ∧
+  f.prescribedAlternativeServiceFacts.executionFacts =
+    f.alternativeServiceExecutionFacts ∧
+  f.alternativeServiceExecutionFacts.alternativeServiceWasEffected ∧
+  f.alternativeServiceExecutionFacts.documentIdentity =
+    f.section5LifecycleFacts.orderIdentity ∧
+  (f.alternativeServiceExecutionFacts.personAffectedIdentity =
+      f.section5LifecycleFacts.orderFacts.applicationRespondentIdentity ∨
+    f.alternativeServiceExecutionFacts.personAffectedIdentity =
+      f.section5LifecycleFacts.orderFacts.applicationComplainantIdentity)
+
+theorem dva_s13_s5_interim_alternative_service_uses_same_order_and_party
+    (f : DVASection13Section5InterimAlternativeServiceLifecycleFacts)
+    (h : DVASection13Section5InterimAlternativeServiceLifecycleCompliant f) :
+    f.alternativeServiceExecutionFacts.documentIdentity =
+        f.section5LifecycleFacts.orderIdentity ∧
+      (f.alternativeServiceExecutionFacts.personAffectedIdentity =
+          f.section5LifecycleFacts.orderFacts.applicationRespondentIdentity ∨
+        f.alternativeServiceExecutionFacts.personAffectedIdentity =
+          f.section5LifecycleFacts.orderFacts.applicationComplainantIdentity) :=
+  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
+
+theorem dva_s13_s5_interim_alternative_service_prescribed_evidence_uses_same_order
+    (f : DVASection13Section5InterimAlternativeServiceLifecycleFacts)
+    (h : DVASection13Section5InterimAlternativeServiceLifecycleCompliant f) :
+    f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.useSite =
+        .section13AlternativeServiceManner ∧
+      f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.eventIdentity =
+        f.alternativeServiceExecutionFacts.orderFacts.alternativeServiceOrderIdentity ∧
+      f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.matterIdentity =
+        f.section5LifecycleFacts.orderIdentity := by
+  have hSame := h.2.2.2.1
+  have hOrderMadeExecution :
+      f.alternativeServiceExecutionFacts.orderFacts.courtMadeAlternativeServiceOrder :=
+    h.2.1.2.1 h.2.2.2.2.1
+  have hOrderMadePrescribed :
+      f.prescribedAlternativeServiceFacts.executionFacts.orderFacts.courtMadeAlternativeServiceOrder := by
+    rw [hSame]
+    exact hOrderMadeExecution
+  have hEvidence :=
+    dva_s13_1_c_alternative_service_requires_prescribed_manner_evidence
+      f.prescribedAlternativeServiceFacts h.2.2.1 hOrderMadePrescribed
+  have hOrderEvent := congrArg
+    (fun x : DVASection13AlternativeServiceExecutionFacts =>
+      x.orderFacts.alternativeServiceOrderIdentity) hSame
+  have hDocument := congrArg
+    (fun x : DVASection13AlternativeServiceExecutionFacts => x.documentIdentity)
+    hSame
+  have hS5Order := h.2.2.2.2.2.1
+  exact ⟨hEvidence.1, hEvidence.2.1.trans hOrderEvent,
+    (hEvidence.2.2.trans hDocument).trans hS5Order⟩
+
+theorem dva_s13_s5_interim_alternative_service_rejects_detached_prescribed_facts
+    (f : DVASection13Section5InterimAlternativeServiceLifecycleFacts)
+    (hDetached :
+      f.prescribedAlternativeServiceFacts.executionFacts ≠
+        f.alternativeServiceExecutionFacts) :
+    ¬ DVASection13Section5InterimAlternativeServiceLifecycleCompliant f := by
+  intro h
+  exact hDetached h.2.2.2.1
+
+theorem dva_s13_s5_interim_alternative_service_rejects_wrong_order_document
+    (f : DVASection13Section5InterimAlternativeServiceLifecycleFacts)
+    (hWrong :
+      f.alternativeServiceExecutionFacts.documentIdentity ≠
+        f.section5LifecycleFacts.orderIdentity) :
+    ¬ DVASection13Section5InterimAlternativeServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.2.2.1
+
+theorem dva_s13_s5_interim_alternative_service_rejects_wrong_affected_party
+    (f : DVASection13Section5InterimAlternativeServiceLifecycleFacts)
+    (hWrong :
+      f.alternativeServiceExecutionFacts.personAffectedIdentity ≠
+        f.section5LifecycleFacts.orderFacts.applicationRespondentIdentity ∧
+      f.alternativeServiceExecutionFacts.personAffectedIdentity ≠
+        f.section5LifecycleFacts.orderFacts.applicationComplainantIdentity) :
+    ¬ DVASection13Section5InterimAlternativeServiceLifecycleCompliant f := by
+  intro h
+  rcases h.2.2.2.2.2.2 with hRespondent | hComplainant
+  · exact hWrong.1 hRespondent
+  · exact hWrong.2 hComplainant
 
 end DomesticViolenceAct
