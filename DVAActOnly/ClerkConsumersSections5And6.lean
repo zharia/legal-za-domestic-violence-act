@@ -57,6 +57,8 @@ structure DVASection5And6DirectedServiceFacts where
   serviceEventIdentity : Nat := 0
   /-- Identity of the served statutory document/matter. -/
   servedMatterIdentity : Nat := 0
+  /-- Respondent who receives the s 5(3)(a) directed service. -/
+  servedRespondentIdentity : Nat := 0
 
 def DVASection5And6DirectedServiceCompliant
     (f : DVASection5And6DirectedServiceFacts) : Prop :=
