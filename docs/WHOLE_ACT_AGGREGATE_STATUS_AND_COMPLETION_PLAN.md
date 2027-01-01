@@ -1202,3 +1202,17 @@ The current technical checkpoint is `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5`. 
 
 
 - U-194 (Batch 16B): joined the s 8 warrant lifecycle to the s 5(2) interim-order identity, issuing court and interim use-context; conditional handover also binds respondent and requires full s 8 breach-response compliance. Exact-head full CI [53196441514](https://github.com/zharia/legal-za-domestic-violence-act) passed at 8d8b43cc0e1246f89c020232815f1b99cf5f445f. Source: source/b2-s8-s5-interim-order-warrant-join-2027-01-01.md.
+
+
+
+## 1 January 2027 — U-195 s 9(4)(b) station-commander decision joined to s 6 final-order lifecycle — ACCEPTED
+
+**Finding:** U-189 joined the s 9(4)(a) clerk notification to the s 6 final-order lifecycle, but the downstream s 9(4)(b) station-commander decision did not have an explicit end-to-end composition proving that its consumed notification remained tied to the same s 6 order, respondent, issuing court and final-order trigger.
+
+**Correction:** Added `DVASection9Section6StationCommanderDecisionLifecycleFacts` and `DVASection9Section6StationCommanderDecisionLifecycleCompliant` in `DVAActOnly/Section9Section6StationCommanderJoin.lean`. The composition requires both the s 6 final-order capture lifecycle and s 9(4)(b) station-commander decision to be compliant, then binds notification order, respondent, court and trigger to the s 6 lifecycle. Added extraction and wrong-order/respondent/court rejection theorems. The active core imports the module and exposes the joined invariant. Existing station-commander duties and decision criteria are unchanged.
+
+**Source/model record:** `source/b2-s9-s6-station-commander-join-2027-01-01.md`.
+
+**Verification:** code commits `82bb70c389c0748c6b7a87ae02b7c59e03ec8666` and `578217bc5ced37f3d5f9086c413cbcc0b44bc2a7`; exact-head full CI passed at `772a93a4167467bd57bf579c71366f63b2a27bf4`, [workflow 53196816939](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196816939). The DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory passed. **U-195 is closed for this bounded technical continuity gap.**
+
+This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 substantive assurance, outstanding source/commencement/interpretation holds or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
