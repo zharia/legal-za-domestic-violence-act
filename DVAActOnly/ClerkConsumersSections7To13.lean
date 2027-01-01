@@ -332,6 +332,60 @@ private def clerk713Fixture (identity : Nat) : DVASection1ClerkOfCourtFacts :=
     role := .clerk
     appointedUnderReferencedMagistratesCourtsActSection13 := True }
 
+
+example : ¬ DVASection13ServiceCompliant
+    { serviceActorFacts :=
+        { route := .clerk
+          actorIdentity := 10
+          clerkFacts := some (clerk713Fixture 10)
+          sheriffFacts := none
+          peaceOfficerFacts := none }
+      personAffectedIdentity := 20
+      documentIdentity := 30
+      serviceEventIdentity := 0
+      serviceLocation := .study
+      serviceEffectedImmediately := True
+      serviceInPrescribedManner := True } := by
+  exact dva_s13_1_a_rejects_zero_service_event_identity _ rfl
+
+example : ¬ DVASection13SharedResidencePersonalServiceCompliant
+    { serviceActorFacts :=
+        { route := .clerk
+          actorIdentity := 11
+          clerkFacts := some (clerk713Fixture 11)
+          sheriffFacts := none
+          peaceOfficerFacts := none }
+      complainantIdentity := 21
+      respondentIdentity := 22
+      complainantAndRespondentShareSameResidence := True
+      documentIdentity := 301
+      serviceEventIdentity := 0
+      documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
+      recipientIdentity := 22
+      serviceEffectedByHand := True
+      recipientPersonallyServed := True } := by
+  exact dva_s13_1_b_rejects_zero_service_event_identity_when_shared _ (by decide) rfl
+
+example : DVASection13SharedResidencePersonalServiceCompliant
+    { serviceActorFacts :=
+        { route := .clerk
+          actorIdentity := 12
+          clerkFacts := some (clerk713Fixture 12)
+          sheriffFacts := none
+          peaceOfficerFacts := none }
+      complainantIdentity := 21
+      respondentIdentity := 22
+      complainantAndRespondentShareSameResidence := False
+      documentIdentity := 302
+      serviceEventIdentity := 0
+      documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
+      recipientIdentity := 0
+      serviceEffectedByHand := False
+      recipientPersonallyServed := False } := by
+  simp [DVASection13SharedResidencePersonalServiceCompliant,
+    DVASection13ServiceActorQualifies,clerk713Fixture,
+    DVASection1ClerkOfCourtQualifies]
+
 example : DVASection7_4ARecordCertificationQualifies
     { hearingIdentity := 10
       recordIdentity := 11
