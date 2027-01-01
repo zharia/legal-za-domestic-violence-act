@@ -888,3 +888,10 @@ Batch 8 AR-071–AR-080 is active: s 14, s 15(1)–(2), s 16, s 17(1)–(3); 29 
 ## Batch 8 initial semantic corrections — 1 January 2027
 
 U-147, U-148 and U-149 were opened and implemented during the first Batch 8 audit. The s 15(2) costs order is now linked to the same final protection order and court. The s 17(1)(a) offence is linked to the same current s 7 order, term and respondent breach. The s 17(1)(d) statement is linked to the qualifying affidavit/declaration, document identity, declarant and (for declarations) the same Act application. Full exact-head CI is pending; Batch 8 remains active.
+
+
+## 1 January 2027 — Batch 8 accepted; Batch 9 active
+
+Batch 8 AR-071–AR-080 is accepted: 29 nested units mapped to source, current-version evidence, active modules, predicates and regression evidence, with reverse traceability. U-147/U-148/U-149 close the same-order/court, s 7 breach identity and s 8(4)(a) affidavit/declaration identity gaps. Exact-head full CI passed at `18f37e9f8b9835324a815ba667d73be8e3d69380` ([workflow 53104451043](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+Batch 9 AR-081–AR-090 is active; 61 nested units across s 17(4), s 18, s 18A, s 18B, s 19 and s 19A. Remaining programme gates include AR-091–AR-093, 676-row historical processing provenance, whole-Act 720-row semantic/reverse traceability, 52-term definition-consumer audit, semantic-vacuity/cross-section integrity, commencement/interpretation, A1 source currency and independent legal review.
