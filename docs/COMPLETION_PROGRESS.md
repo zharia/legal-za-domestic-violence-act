@@ -462,3 +462,12 @@ The historical 676-row B1–B2 generator input membership/provenance is reconstr
 U-153 corrected s 18(5)(c)/(d): “at least once every six months” now means any positive reporting interval up to six months, not exactly six. Three- and six-month intervals pass; zero and seven months fail. Added complete negative coverage for s 18B(1)'s responsible-DG, consultation-office, necessity, scope, incident-nexus and DVA-object conjuncts; added active-core projections for all four s 18B subsections and s 18A operative/publication boundaries. Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([53108655703](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
 
 Batch 9 AR-081–AR-090 is accepted for all 62 nested source units, semantic model/test evidence, reverse traceability and exact-head CI. Batch 10 AR-091–AR-093 remains active. Whole-Act assurance and independent legal review remain separate gates.
+
+
+## Batch 11 released — A5 section 1 definition-consumer audit (1 January 2027)
+
+The final ActRule batches (AR-001–AR-093) are accepted for their batch-level source/model/test and reverse-traceability work. The next increment is the 52-term section 1 definition-consumer audit. The existing A5 table has 52 rows; this pass corrected stale records for complainant/respondent territorial links and social-worker/SAPS reporting recipients against exact-head full CI, corrected the prescribed consumer count from 27 to 72/72, and completed the source-first functionary occurrence disposition across ss 2A, 4(3) and 18B(1), (2)(b), (2)(e) and (3). The current DVA-only exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([53108655703](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
+
+**Batch 11 remains active** for the complete 52/52 source-first occurrence scan, explicit disposition of every operative/literal/external/no-use occurrence, active-core predicate/test mapping, and reverse term-to-consumer traceability. The detailed domestic-violence umbrella consumer inventory remains a named gap. Program increment: `docs/PROGRAM_INCREMENT_BATCH_11_A5_DEFINITION_CONSUMERS.md`.
+
+The A5 work remains distinct from A1 source-currency/effective-interval reconciliation and Stage 10 independent South African legal review. U-083 and U-096 remain explicit interpretive holds.
