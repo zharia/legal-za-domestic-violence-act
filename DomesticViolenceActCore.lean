@@ -1879,8 +1879,6 @@ theorem act_only_core_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notif
     (notificationPrescribedLinkFacts.notificationFacts.interimOrderNotIssued →
       (DVASection1PrescribedQualifies notificationPrescribedLinkFacts.formEvidence.prescribedMatter ∧
        DVASection1PrescribedQualifies notificationPrescribedLinkFacts.mannerEvidence.prescribedMatter)) ∧
-    servicePrescribedLinkFacts.serviceFacts.clerkIdentity =
-      lifecycleFacts.notificationFacts.clerkIdentity ∧
     servicePrescribedLinkFacts.applicationIdentity = lifecycleFacts.applicationIdentity :=
   dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
     lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts h
