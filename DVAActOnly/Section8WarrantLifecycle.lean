@@ -44,6 +44,7 @@ def DVASection8WarrantAuthorisationCompliant
       f.warrantExecutionSuspensionOrderMade ∧
       (f.warrantIssued →
         (f.warrantIdentity.isSome ∧
+          0 < f.warrantIdentity.getD 0 ∧
           f.warrantInPrescribedForm ∧
           (f.warrantExecutionSuspended ↔ f.section7TermsComplied))))
 
@@ -57,6 +58,16 @@ theorem dva_s8_1_protection_order_requires_both_warrant_orders
     rcases h hOrder with ⟨_,_,_,_,_,hAuthorisation,hSuspension,_⟩
     exact ⟨hAuthorisation,hSuspension⟩
 
+
+theorem dva_s8_1_issued_warrant_requires_positive_identity
+    (f : DVASection8WarrantAuthorisationFacts)
+    (h : DVASection8WarrantAuthorisationCompliant f)
+    (hOrder : f.protectionOrderIssued)
+    (hWarrant : f.warrantIssued) :
+    0 < f.warrantIdentity.getD 0 := by
+  rcases h hOrder with ⟨_, _, _, _, _, _, _, hWarrantIssued⟩
+  exact (hWarrantIssued hWarrant).2.1
+
 theorem dva_s8_1_execution_suspension_tracks_section7_compliance
     (f : DVASection8WarrantAuthorisationFacts)
     (h : DVASection8WarrantAuthorisationCompliant f)
@@ -65,7 +76,7 @@ theorem dva_s8_1_execution_suspension_tracks_section7_compliance
     f.warrantExecutionSuspended ↔ f.section7TermsComplied :=
   by
     rcases h hOrder with ⟨_,_,_,_,_,_,_,hWarrantIssued⟩
-    exact (hWarrantIssued hWarrant).2.2
+    exact (hWarrantIssued hWarrant).2.2.2
 
 /-- Section 8(2): the warrant remains in force unless the protection order
 is set aside or the warrant is cancelled after execution. Cancellation
@@ -82,10 +93,19 @@ structure DVASection8WarrantStatusFacts where
 def DVASection8WarrantStatusCompliant
     (f : DVASection8WarrantStatusFacts) : Prop :=
   f.warrantIssued →
-    (f.warrantCancelledAfterExecution → f.warrantExecuted) ∧
-    (f.warrantRemainsInForce ↔
+    (0 < f.warrantIdentity ∧
+      (f.warrantCancelledAfterExecution → f.warrantExecuted) ∧
+      (f.warrantRemainsInForce ↔
       (¬ f.protectionOrderSetAside ∧
-        ¬ f.warrantCancelledAfterExecution))
+        ¬ f.warrantCancelledAfterExecution)))
+
+
+theorem dva_s8_2_issued_warrant_requires_positive_identity
+    (f : DVASection8WarrantStatusFacts)
+    (h : DVASection8WarrantStatusCompliant f)
+    (hWarrant : f.warrantIssued) :
+    0 < f.warrantIdentity :=
+  (h hWarrant).1
 
 theorem dva_s8_2_warrant_remains_in_force_until_statutory_termination
     (f : DVASection8WarrantStatusFacts)
@@ -94,7 +114,7 @@ theorem dva_s8_2_warrant_remains_in_force_until_statutory_termination
     (hOrderNotSetAside : ¬ f.protectionOrderSetAside)
     (hNotCancelled : ¬ f.warrantCancelledAfterExecution) :
     f.warrantRemainsInForce :=
-  (h hWarrant).2.mpr ⟨hOrderNotSetAside,hNotCancelled⟩
+  (h hWarrant).2.2.mpr ⟨hOrderNotSetAside,hNotCancelled⟩
 
 /-- The s 8(1) authorisation and s 8(2) duration rules must refer to the
 same protection order and, where issued, the same warrant. -/
@@ -236,6 +256,13 @@ example : DVASection8WarrantAuthorisationCompliant s8WarrantAuthorisation := by
     DVASection1ProtectionOrderQualifies,
     s8WarrantAuthorisation,s8CourtFacts]
 
+
+example : ¬ DVASection8WarrantAuthorisationCompliant
+    { s8WarrantAuthorisation with warrantIdentity := some 0 } := by
+  simp [DVASection8WarrantAuthorisationCompliant,
+    DVASection1CourtQualifies,DVASection1ProtectionOrderQualifies,
+    s8WarrantAuthorisation,s8CourtFacts]
+
 example : ¬ DVASection8WarrantAuthorisationCompliant
     { s8WarrantAuthorisation with
       warrantExecutionSuspended := False } := by
@@ -271,6 +298,17 @@ example : DVASection8WarrantAuthorisationCompliant
     DVASection1CourtQualifies,
     DVASection1ProtectionOrderQualifies,
     s8WarrantAuthorisation,s8CourtFacts]
+
+
+example : ¬ DVASection8WarrantStatusCompliant
+    { protectionOrderIdentity := 10
+      warrantIdentity := 0
+      warrantIssued := True
+      protectionOrderSetAside := False
+      warrantExecuted := False
+      warrantCancelledAfterExecution := False
+      warrantRemainsInForce := True } := by
+  simp [DVASection8WarrantStatusCompliant]
 
 example : DVASection8WarrantStatusCompliant
     { protectionOrderIdentity := 10
