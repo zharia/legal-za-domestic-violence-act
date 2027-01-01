@@ -149,7 +149,7 @@ theorem dva_s13_1_a_requires_same_affected_recipient
     (f : DVASection13AffectedRecipientFacts)
     (h : DVASection13AffectedRecipientCompliant f) :
     f.servedPersonIdentity = some f.serviceFacts.personAffectedIdentity :=
-  h.2.2.2
+  h.2.2.2.1
 
 
 theorem dva_s13_1_a_affected_recipient_requires_positive_event_identity
