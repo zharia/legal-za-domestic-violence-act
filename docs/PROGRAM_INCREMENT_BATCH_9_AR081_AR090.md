@@ -41,7 +41,7 @@ Complete source/version, nested-unit, semantic, executable proof/test and revers
    - Preserve the externally evidenced complete DPP set in s 18(2); do not invent a fixed DPP count or office qualification.
 2. **Semantic review**
    - s 17(4): same reporting failure under s 2B(4), actor identity and 36-month penalty.
-   - s 18(1): protected offence/prosecution scope, statutory authorisation exception, same designated authority and decision identity.
+   - s 18(1): protected offence/prosecution scope, statutory authorisation exception, same designated authority and decision identity. U-151 closes the narrow-reading identity gap: both preserved readings now require identity-linked DPP or designated senior-member authorisation.
    - s 18(2): DPP qualification, Minister qualification, consultation timing/coverage, policy determination and directives.
    - s 18(3): National Commissioner as issuer, instruction publication, same instruction and member compliance.
    - s 18(4)–(5): misconduct, immediate notice, discipline, parliamentary reporting and six-month reporting cadence.
@@ -70,6 +70,8 @@ Complete source/version, nested-unit, semantic, executable proof/test and revers
 
 - [ ] 62/62 nested units source-verified and mapped.
 - [x] U-150: both s 19(1)(b)(i) party classes and all five s 19(1)(c) legal-aid recipient classes are modelled and regression-tested; exact-head CI passed at `582ddd4c2592e860bfd93714a8d23f3f6e0dbf90` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act)).
+- [x] U-151: both s 18(1) readings require identity-linked DPP or designated senior-member authorisation; positive/negative tests for both offices.
+- [x] U-152: s 19A assent date 25 January 2022, submission deadline 25 January 2023 and before-end-of-February report condition corrected; exact-head CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act)).
 - [ ] Every unit linked to an active-core predicate and regression evidence.
 - [ ] Source/version and commencement intervals recorded without inference.
 - [ ] All identified semantic gaps resolved or explicitly held with source-backed disposition.
