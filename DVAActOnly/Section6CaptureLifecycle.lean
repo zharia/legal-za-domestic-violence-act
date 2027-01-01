@@ -155,7 +155,7 @@ theorem dva_s6_5_6_lifecycle_requires_prescribed_service_and_forwarding
     dva_s6_6_a_forwarding_requires_section1_prescribed_manner
       forwardingPrescribedLinkFacts h.2.2.1 hForwardIssued⟩
 
-theorem dva_s6_5_6_lifecycle_rejects_unprescribed_service
+theorem dva_s6_5_6_lifecycle_rejects_wrong_service_event
     (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
     (servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts)
     (forwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts)
@@ -883,6 +883,25 @@ example : DVASection6FinalOrderPrescribedCaptureLifecycleCompliant
     s6FinalOrderServicePrescribedLinkFixture,
     s6FinalOrderForwardingPrescribedLinkFixture,
     s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
+private def s6FinalOrderServiceWrongEventPrescribedLinkFixture :
+    DVASection6FinalOrderServicePrescribedLinkFacts :=
+  { s6FinalOrderServicePrescribedLinkFixture with
+    mannerEvidence := {
+      s6FinalOrderServicePrescribedLinkFixture.mannerEvidence with
+      eventIdentity := 999 } }
+
+example : ¬ DVASection6FinalOrderPrescribedCaptureLifecycleCompliant
+    s6FinalOrderCaptureLifecycleFixture
+    s6FinalOrderServiceWrongEventPrescribedLinkFixture
+    s6FinalOrderForwardingPrescribedLinkFixture := by
+  apply dva_s6_5_6_lifecycle_rejects_wrong_service_event
+  · simp [s6FinalOrderServiceWrongEventPrescribedLinkFixture,
+      s6FinalOrderServicePrescribedLinkFixture,
+      s6FinalOrderCaptureLifecycleFixture]
+  · simp [s6FinalOrderServiceWrongEventPrescribedLinkFixture,
+      s6FinalOrderServicePrescribedLinkFixture,
+      s6FinalOrderCaptureLifecycleFixture]
 
 
 end DomesticViolenceAct
