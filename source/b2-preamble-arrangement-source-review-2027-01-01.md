@@ -57,3 +57,11 @@
 **Active-core reachability:** Preamble and Arrangement are both imported.  
 **Exact-head full CI:** pending for the Arrangement module and exact long-title/enacting-formula additions.  
 **Disposition:** implementation and source mapping complete; acceptance awaits exact-head full CI.
+
+## Additional nested-register structural node
+
+| Canonical source-unit ID | Content unit | Source lines | Active DVA-only module | Evidence/disposition |
+|---|---|---:|---|---|
+| `DVA:component:preamble` | Preamble component heading | 38 | `DVAActOnly.Preamble` | Structural parent for the 15 typed Preamble items; no independent operative rule. |
+
+The 18 source units in the separate Preamble/Schedule register plus this one nested-register component produce 19 front-matter locator rows. The separate 27-row Preamble/Schedule register remains 18 front-matter content units plus nine Schedule parent/operative units.
