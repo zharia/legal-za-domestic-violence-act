@@ -339,3 +339,5 @@ Section 7 additional-condition, shared-residence, housing-payment, address-prote
 ## 1 January 2027 — reporting integrity continuation
 
 U-210 composes section 2B(1) reporting duty, section 2B(2) report procedure and section 2B(3) protection facts, preserving same-report/same-reporter continuity and conditional procedure compliance. The active core exposes the composition. See [the reporting integrity batch](docs/REPORTING_INTEGRITY_BATCH_2027-01-01.md) and [the source/model record](source/b2-s2b-reporting-protection-procedure-lifecycle-join-2027-01-01.md). Exact-head CI [53202839402](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202839402) is pending completion of the executable model inventory. U-210 is not yet accepted; the project remains **IN PROGRESS — NOT COMPLETE**.
+
+The reporting-integrity batch also exposes the existing section 2A(2)–(3) report/procedure/protection composition through the active core (U-211); see [its source record](source/b2-s2a-reporting-protection-active-core-projection-2027-01-01.md). U-210 and U-211 remain subject to exact-head full CI acceptance.
