@@ -27,7 +27,7 @@
 | 4 | s 13(1)(a) | Immediate service on the affected person at the listed location in the prescribed manner | `DVASection13OrdinaryServicePrescribedLinked` |
 | 5 | s 13(1)(c) | Court's inability-to-effect-service finding refers to the prescribed manner; evidence is bound to the attempted document service | `DVASection13AlternativeServicePrescribedLinked` |
 
-The wrappers compose the existing operational predicates with typed section 1 evidence. Event identities are now read directly from the operational facts: s 9 notification event from `DVASection9ClerkFinalOrderNotificationFacts`; s 10(3) notice identity from `DVASection10ClerkNoticeForwardingFacts`; s 13 ordinary-service event from `DVASection13ServiceFacts`; and s 13 attempted-service event from `DVASection13AlternativeServiceExecutionFacts`. The evidence matter identity is checked against the actual protection order or service document. The base predicates continue to enforce their statutory actors, recipients, triggers, notice/service facts and court conditions.
+The wrappers compose the existing operational predicates with typed section 1 evidence. Event identities are read directly from the operational facts: s 9 notification event from `DVASection9ClerkFinalOrderNotificationFacts`; s 10(3) notice identity from `DVASection10ClerkNoticeForwardingFacts`; s 13 ordinary-service event from `DVASection13ServiceFacts`; and, after U-224, s 13(1)(c) prescribed-manner evidence is anchored to the positive `alternativeServiceOrderIdentity` on `DVASection13AlternativeServiceOrderFacts`. The distinct `serviceAttemptEventIdentity` remains the later alternative-service execution event and is positive only when that service is effected. The evidence matter identity is checked against the actual protection order or service document. The base predicates continue to enforce their statutory actors, recipients, triggers, notice/service facts and court conditions.
 
 ## Identity and boundary controls
 
@@ -35,7 +35,7 @@ The wrappers compose the existing operational predicates with typed section 1 ev
 - **s 10(1)(a):** application-manner evidence is bound to the application notice and the existing s 6 order.
 - **s 10(3):** prescribed-notice evidence is bound to a notice event and the same varied/set-aside protection order; the existing predicate requires forwarding to both parties.
 - **s 13(1)(a):** ordinary-service evidence is bound to the service event and document identity; the existing predicate requires immediate service on the affected person by a qualified DVA route.
-- **s 13(1)(c):** attempted-service evidence is bound to the service attempt and document identity; the existing predicate retains the DVA-defined court, inability finding and order-specified alternative service. The ordered alternative itself remains opaque.
+- **s 13(1)(c):** prescribed-manner evidence is bound to the court-order/finding event and document identity, not the later alternative-service execution event. U-224 adds a positive order-event identity and a positive regression in which no alternative execution has yet occurred; the court's statutory discretion does not acquire a prior-attempt prerequisite. The ordered alternative itself remains opaque.
 
 ## Section 19 disposition
 
