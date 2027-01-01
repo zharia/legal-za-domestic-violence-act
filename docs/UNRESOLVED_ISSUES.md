@@ -82,13 +82,13 @@ An item closes only when its closure evidence is linked here and in the progress
 The section 3/3A exact-code workflow [50411152816](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/50411152816) completed successfully for `9a1178063ade50492759ef05c51511c7ec432564`. This resolves the pending CI-status question only. It does not resolve any substantive legal/source blocker. The repository remains not release-ready pending the open checklist, especially full Act currency reconciliation, operative sections 4–19A, missing departmental/prosecutorial instruments and reports, form schemas, source-to-Lean coverage, semantic audit and independent legal review.
 
 
-## U-027 — Section 4 and 4A operative procedure coverage
+## U-027 — Section 4 and 4A operative procedure coverage — CLOSED FOR CURRENT-ACT MODEL/TRACEABILITY SCOPE
 
-**Status:** Partially addressed, not closed.  
-**Evidence:** `DomesticViolence/Application.lean`, `DomesticViolence/Verification.lean`, and `source/section-4-application.md`.
+**Closure basis:** Batch 12 (AR-011–AR-020) accepted the 49 unique source units covering s 3A, s 4 and s 4A(1)–(8), with source/model/test and reverse module-to-source mapping. Batch 13 (AR-021–AR-030) accepted the s 4A(7)–(12) units and associated s 5/s 5A interfaces. Both batches passed exact-head full CI at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([workflow 53110222352](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53110222352)).
 
-Section 4(1), (2), (5), (6) and (7) now have typed predicates and regression examples; section 4(3) and (4) are represented by existing representative and child application predicates in `Model.lean`. Outstanding in-scope matters are the DVA-text jurisdictional gateways, complete scenario/exception coverage, semantic-vacuity review and source-to-model/reverse traceability. Prescribed-form schemas, external service procedures and the actual SAPS National Instruction are out of scope; prescribed form/manner and instruction content remain opaque where the DVA text refers to them. Section 4A(1)–(12) has principal DVA-only predicates for eligibility/timing, filing, evidence, processing, issue gateway, monitoring, conditional entry/force, service/confidentiality, clerk administration, expiry reporting and the DVA duty to issue national instructions. This is not independent legal sign-off and no B5 completeness claim is made.
+The current DVA-only implementation therefore covers the identified s 4 and s 4A operative procedure, jurisdictional gateways, actor/recipient links, prescribed-use and capture consumers, and mapped positive/negative/boundary regressions. The former U-027 worklist is superseded by the accepted AR batch matrices and A5 definition-consumer audit.
 
+**Boundary:** this closes U-027's bounded current-Act implementation and traceability scope only. The whole-core Batch 16A–16F semantic-vacuity/cross-section audit, source-version/commencement holds, real-world evidence/authentication limits and independent South African legal review remain separate programme gates. Prescribed-form schemas, external service procedures and the actual SAPS National Instruction remain outside the DVA-only formalisation boundary where the Act refers to them opaquely.
 
 ## Additional unresolved issues — 19 December 2026
 
