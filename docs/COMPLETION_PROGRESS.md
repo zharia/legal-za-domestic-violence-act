@@ -672,3 +672,15 @@ Exact-head full CI passed at `685c9ee2c69ec71cc08bb82625053f7669555ede` ([531717
 **Still open:** Batch 16A–16F global actor/protected-person, order/court/proceeding, event/document chronology, statutory alternatives/conditionality, semantic-vacuity and reverse-traceability review; U-157 assurance; retained legal/commencement holds; and independent qualified South African legal review. The project remains **IN PROGRESS — NOT COMPLETE**.
 
 Exact-head full CI passed at `4d54b805537615c68c29e99a451ff736c0dad21a` ([53174571034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174571034)). The three s 8(3) negative regressions reject zero affidavit, existing-warrant and further-warrant identities only on the triggered branch; the positive fixture uses `19`, `20` and `21`. The s 4A(8) service model rejects zero event tokens for either required recipient while preserving the same-event case. These are internal correlation-token integrity conditions, not statutory numeric-identity requirements.
+
+## 1 January 2027 — Batch 16C/16F s 5–6 event-correlation repair (implemented; verification pending)
+
+**Code head:** `7ebfec692c2d10a1013ee4d0fe483304d3010361`.
+
+The focused s 5–6 event-correlation batch adds conditional positive internal correlation identities for triggered s 5(7)(b)–(c) complainant notification/service, s 5(8)(b) forwarding, s 6(2A) extended return-date notification, s 6(2B) new return-date notification, and s 6(6)(a) final-order/warrant forwarding. Positive extraction theorems, zero-sentinel rejection regressions and active-core projections were added. These identifiers are model correlation tokens, not statutory numeric identity requirements, proof of authentication, or a demand that separate duties use distinct tokens.
+
+**Correction trail:** CI exposed an incorrect section 2A fixture proof and s 5 no-interim-order lifecycle fixture/projection failures. The section 2A proof was corrected. A proposed extra s 5(4)(b) application-identity field was withdrawn because it was not required by the statutory event join; the existing notification-event identity and separately modelled application-level service join remain. A dangling conjunction in the lifecycle predicate was corrected. No failing gate was waived.
+
+**Verification:** At the time of this documentation update, the exact-head workflow for `7ebfec692c2d10a1013ee4d0fe483304d3010361` had passed the DVA-only import boundary, whitespace check, proof-hole scan, Lake resolution and full Lean build; the executable model inventory was still running. Do not mark U-185 closed until that inventory and the documentation commit's exact-head workflow pass.
+
+**Project disposition:** This is a bounded implementation batch, not whole-project completion. Batch 16A–16F global audits, U-157 assurance, U-083/U-096 interpretation holds, commencement/source holds and independent qualified South African legal review remain open.
