@@ -347,13 +347,16 @@ evidence still attached to the same application that produced the decision. -/
 structure DVASection10Section6ClerkNoticePrescribedLifecycleFacts where
   lifecycleFacts : DVASection10Section6ClerkNoticeLifecycleFacts
   prescribedApplicationFacts : DVASection10ApplicationPrescribedLinkFacts
+  prescribedOutcomeNoticeFacts : DVASection10OutcomeNoticePrescribedLinkFacts
 
 def DVASection10Section6ClerkNoticePrescribedLifecycleCompliant
     (f : DVASection10Section6ClerkNoticePrescribedLifecycleFacts) : Prop :=
   DVASection10Section6ClerkNoticeLifecycleCompliant f.lifecycleFacts ∧
     DVASection10ApplicationPrescribedLinked f.prescribedApplicationFacts ∧
     f.prescribedApplicationFacts.applicationFacts =
-      f.lifecycleFacts.clerkNoticeFacts.decisionFacts.proceedingsFacts.applicationFacts
+      f.lifecycleFacts.clerkNoticeFacts.decisionFacts.proceedingsFacts.applicationFacts ∧
+    DVASection10OutcomeNoticePrescribedLinked f.prescribedOutcomeNoticeFacts ∧
+    f.prescribedOutcomeNoticeFacts.noticeFacts = f.lifecycleFacts.clerkNoticeFacts
 
 theorem dva_s10_s6_clerk_notice_prescribed_application_uses_same_application
     (f : DVASection10Section6ClerkNoticePrescribedLifecycleFacts)
@@ -364,7 +367,7 @@ theorem dva_s10_s6_clerk_notice_prescribed_application_uses_same_application
       f.lifecycleFacts.clerkNoticeFacts.decisionFacts.proceedingsFacts.applicationFacts.applicationNoticeIdentity ∧
     f.prescribedApplicationFacts.prescribedMannerEvidence.matterIdentity =
       f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity := by
-  have hSame := h.2.2
+  have hSame := h.2.2.1
   have hPrescribedApplication :
       f.prescribedApplicationFacts.applicationFacts.applicationMade := by
     rw [hSame]
@@ -389,7 +392,96 @@ theorem dva_s10_s6_clerk_notice_prescribed_application_rejects_detached_applicat
         f.lifecycleFacts.clerkNoticeFacts.decisionFacts.proceedingsFacts.applicationFacts) :
     ¬ DVASection10Section6ClerkNoticePrescribedLifecycleCompliant f := by
   intro h
-  exact hDetached h.2.2
+  exact hDetached h.2.2.1
 
+
+/-- The prescribed s 10(3) notice belongs to the same varied/set-aside
+outcome, notice event and s 6 final order as the clerk-notice lifecycle. -/
+theorem dva_s10_s6_clerk_notice_prescribed_outcome_uses_same_notice_and_order
+    (f : DVASection10Section6ClerkNoticePrescribedLifecycleFacts)
+    (h : DVASection10Section6ClerkNoticePrescribedLifecycleCompliant f)
+    (hVaried :
+      f.lifecycleFacts.clerkNoticeFacts.baseFacts.protectionOrderVariedOrSetAside) :
+    f.prescribedOutcomeNoticeFacts.prescribedNoticeEvidence.useSite =
+        .section10VariationOutcomeNotice ∧
+      f.prescribedOutcomeNoticeFacts.prescribedNoticeEvidence.eventIdentity =
+        f.lifecycleFacts.clerkNoticeFacts.baseFacts.noticeIdentity ∧
+      f.prescribedOutcomeNoticeFacts.prescribedNoticeEvidence.matterIdentity =
+        f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity := by
+  have hSameNotice := h.2.2.2.2
+  have hVariedNotice :
+      f.prescribedOutcomeNoticeFacts.noticeFacts.baseFacts.protectionOrderVariedOrSetAside := by
+    rw [hSameNotice]
+    exact hVaried
+  have hEvidence :=
+    dva_s10_3_notice_requires_prescribed_notice_evidence
+      f.prescribedOutcomeNoticeFacts h.2.2.2.1 hVariedNotice
+  have hNoticeEvent := congrArg
+    (fun n : DVASection10ClerkNoticeIdentityFacts => n.baseFacts.noticeIdentity)
+    hSameNotice
+  have hNoticeOrder := congrArg
+    (fun n : DVASection10ClerkNoticeIdentityFacts => n.noticeProtectionOrderIdentity)
+    hSameNotice
+  have hLifecycleOrder :=
+    dva_s10_s6_clerk_notice_join_binds_same_order_court_and_parties
+      f.lifecycleFacts h.1
+  exact ⟨hEvidence.1, hEvidence.2.1.trans hNoticeEvent,
+    (hEvidence.2.2.trans hNoticeOrder).trans hLifecycleOrder.2.1⟩
+
+theorem dva_s10_s6_clerk_notice_prescribed_outcome_rejects_detached_notice
+    (f : DVASection10Section6ClerkNoticePrescribedLifecycleFacts)
+    (hDetached :
+      f.prescribedOutcomeNoticeFacts.noticeFacts ≠
+        f.lifecycleFacts.clerkNoticeFacts) :
+    ¬ DVASection10Section6ClerkNoticePrescribedLifecycleCompliant f := by
+  intro h
+  exact hDetached h.2.2.2.2
+
+theorem dva_s10_s6_clerk_notice_prescribed_outcome_rejects_wrong_notice_event
+    (f : DVASection10Section6ClerkNoticePrescribedLifecycleFacts)
+    (h : DVASection10Section6ClerkNoticePrescribedLifecycleCompliant f)
+    (hVaried :
+      f.lifecycleFacts.clerkNoticeFacts.baseFacts.protectionOrderVariedOrSetAside)
+    (hWrong :
+      f.prescribedOutcomeNoticeFacts.prescribedNoticeEvidence.eventIdentity ≠
+        f.lifecycleFacts.clerkNoticeFacts.baseFacts.noticeIdentity) :
+    False := by
+  have hSameNotice := h.2.2.2.2
+  have hVariedNotice :
+      f.prescribedOutcomeNoticeFacts.noticeFacts.baseFacts.protectionOrderVariedOrSetAside := by
+    rw [hSameNotice]
+    exact hVaried
+  have hEvidence :=
+    dva_s10_3_notice_requires_prescribed_notice_evidence
+      f.prescribedOutcomeNoticeFacts h.2.2.2.1 hVariedNotice
+  have hNoticeEvent := congrArg
+    (fun n : DVASection10ClerkNoticeIdentityFacts => n.baseFacts.noticeIdentity)
+    hSameNotice
+  exact hWrong (hEvidence.2.1.trans hNoticeEvent)
+
+theorem dva_s10_s6_clerk_notice_prescribed_outcome_rejects_wrong_order
+    (f : DVASection10Section6ClerkNoticePrescribedLifecycleFacts)
+    (h : DVASection10Section6ClerkNoticePrescribedLifecycleCompliant f)
+    (hVaried :
+      f.lifecycleFacts.clerkNoticeFacts.baseFacts.protectionOrderVariedOrSetAside)
+    (hWrong :
+      f.prescribedOutcomeNoticeFacts.prescribedNoticeEvidence.matterIdentity ≠
+        f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity) :
+    False := by
+  have hSameNotice := h.2.2.2.2
+  have hVariedNotice :
+      f.prescribedOutcomeNoticeFacts.noticeFacts.baseFacts.protectionOrderVariedOrSetAside := by
+    rw [hSameNotice]
+    exact hVaried
+  have hEvidence :=
+    dva_s10_3_notice_requires_prescribed_notice_evidence
+      f.prescribedOutcomeNoticeFacts h.2.2.2.1 hVariedNotice
+  have hNoticeOrder := congrArg
+    (fun n : DVASection10ClerkNoticeIdentityFacts => n.noticeProtectionOrderIdentity)
+    hSameNotice
+  have hLifecycleOrder :=
+    dva_s10_s6_clerk_notice_join_binds_same_order_court_and_parties
+      f.lifecycleFacts h.1
+  exact hWrong ((hEvidence.2.2.trans hNoticeOrder).trans hLifecycleOrder.2.1)
 
 end DomesticViolenceAct
