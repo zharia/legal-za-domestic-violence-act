@@ -414,7 +414,7 @@ example : DVASection18SecretariatReportCompliant
       numberOfReportedMattersIncluded := True
       particularsOfReportedMattersIncluded := True
       recommendationsIncluded := True } := by
-  exact ⟨by omega,by omega,True.intro,True.intro,True.intro,True.intro⟩
+  exact ⟨by decide,by decide,True.intro,True.intro,True.intro,True.intro⟩
 
 example : DVASection18SecretariatReportCompliant
     { reportingIntervalMonths := 3
@@ -422,7 +422,7 @@ example : DVASection18SecretariatReportCompliant
       numberOfReportedMattersIncluded := True
       particularsOfReportedMattersIncluded := True
       recommendationsIncluded := True } := by
-  exact ⟨by omega,by omega,True.intro,True.intro,True.intro,True.intro⟩
+  exact ⟨by decide,by decide,True.intro,True.intro,True.intro,True.intro⟩
 
 example : ¬ DVASection18SecretariatReportCompliant
     { reportingIntervalMonths := 7
@@ -444,13 +444,13 @@ example : DVASection18NationalCommissionerReportCompliant
     { reportingIntervalMonths := 6
       reportSubmittedToParliament := True
       stepsTakenAsResultOfSecretariatRecommendationsIncluded := True } := by
-  exact ⟨by omega,by omega,True.intro,True.intro⟩
+  exact ⟨by decide,by decide,True.intro,True.intro⟩
 
 example : DVASection18NationalCommissionerReportCompliant
     { reportingIntervalMonths := 3
       reportSubmittedToParliament := True
       stepsTakenAsResultOfSecretariatRecommendationsIncluded := True } := by
-  exact ⟨by omega,by omega,True.intro,True.intro⟩
+  exact ⟨by decide,by decide,True.intro,True.intro⟩
 
 example : ¬ DVASection18NationalCommissionerReportCompliant
     { reportingIntervalMonths := 7
