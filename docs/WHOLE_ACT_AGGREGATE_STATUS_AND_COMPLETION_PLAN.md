@@ -1104,3 +1104,8 @@ The s 6(5) final-order service lifecycle now consumes typed DVA section 1 sherif
 ## U-177 — s 6(5) actor continuity remains a legal-review gate
 
 The s 6(5) model currently uses one actor identity for both respondent and complainant service. The common statutory actor phrase does not expressly resolve whether the same individual must perform both acts. This is an interpretive hold for independent South African legal review, not a technical CI defect. U-176's typed actor qualification is closed; U-177 remains open pending reasoned disposition.
+
+
+## Batch 16A progress — U-178 closed (1 January 2027)
+
+The shared s 5(3)(a)/s 6(5) directed-service model's sheriff and peace-officer alternatives are now explicitly projected through the active core. Both require DVA section 1 actor qualification and identity equality; the peace-officer route also binds the identifying court to the directing court. Positive/negative regressions and full CI passed at `47e8fc53ba73f450cd5e6e5ef0733f519464f55e` [53144326307](https://github.com/zharia/legal-za-domestic-violence-act). Batch 16A overall remains open for the remaining actor/protected-person consumer audit.

@@ -619,3 +619,8 @@ The final-order service model now requires a DVA-defined sheriff for the sheriff
 ## U-177 opened — s 6(5) same-actor assumption requires legal disposition (1 January 2027)
 
 The model's single s 6(5) serviceActor field spans service to the respondent and service to the complainant. The common statutory actor phrase may be read as one actor for both or as an authorised class applying independently to each service act. This ambiguity is not settled by compilation. Preserve the current model as an explicit assumption pending independent legal review; if separate actors are permitted, split recipient-specific actor facts without weakening DVA definition qualification.
+
+
+## U-178 closed — s 5/s 6 directed-service actor alternatives exposed through active core (1 January 2027)
+
+Added active-core projections for DVA-defined sheriff and peace-officer routes in the shared s 5(3)(a)/s 6(5) directed-service model. The peace-officer route retains same-court identity; wrong actor identity is rejected for both alternatives. Positive/negative regressions and exact-head full CI passed at `47e8fc53ba73f450cd5e6e5ef0733f519464f55e` [53144326307](https://github.com/zharia/legal-za-domestic-violence-act). U-178 closed.

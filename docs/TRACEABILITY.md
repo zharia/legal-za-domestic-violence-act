@@ -576,3 +576,8 @@ DVASection8NoticeFacts no longer carries the unused duplicateOriginalIdentity fi
 ## U-177 — s 6(5) actor-continuity interpretive hold
 
 The s 6(5) service record currently has one serviceActor identity for respondent service and complainant copy/warrant service. The source text's shared actor phrase does not expressly resolve whether the same natural person must perform both recipient-specific acts. Record as a legal interpretation hold; do not infer a same-person requirement or remove it without review. U-176 typed route qualification is verified independently.
+
+
+## U-178 — s 5/s 6 directed-service actor route traceability
+
+`DVASection5And6DirectedServiceCompliant` → `dva_s5_s6_directed_service_sheriff_route_requires_same_DVA_sheriff` / `dva_s5_s6_directed_service_peace_officer_route_requires_same_DVA_peace_officer` and wrong-identity rejection theorems → `act_only_core_s5_s6_sheriff_service_route_uses_DVA_definition` / `act_only_core_s5_s6_peace_officer_service_route_uses_DVA_definition` and core negative projections. The sheriff route uses `DVASection1SheriffQualifies`; the peace-officer route uses `DVASection1PeaceOfficerQualifies` and same directing-court identity. Exact-head full CI passed at `47e8fc53ba73f450cd5e6e5ef0733f519464f55e` [53144326307](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53144326307).

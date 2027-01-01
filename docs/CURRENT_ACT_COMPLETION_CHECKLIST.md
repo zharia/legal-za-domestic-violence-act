@@ -908,3 +908,12 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 
 - [ ] Obtain independent South African legal interpretation on whether the same natural person must perform both s 6(5)(a) respondent service and s 6(5)(b) complainant service.
 - [ ] If separate actors are permitted, split actor facts per recipient and retain the typed DVA clerk/sheriff/peace-officer qualification and court-identification constraints; otherwise document the same-actor basis.
+
+
+## Batch 16A — U-178 shared s 5/s 6 service actor alternatives
+
+- [x] Expose DVA-defined sheriff route and same-actor identity through the active core.
+- [x] Expose DVA-defined peace-officer route, same actor identity and directing-court identity through the active core.
+- [x] Add positive/negative route and wrong-identity regressions.
+- [x] Exact-head full CI passed [53144326307](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53144326307).
+- [ ] Complete the remaining whole-Act actor/protected-person consumer audit.

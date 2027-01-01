@@ -2857,3 +2857,8 @@ The final-order service actor predicate previously treated the sheriff route as 
 ## U-177 — s 6(5) actor continuity across respondent/complainant service — OPEN; LEGAL INTERPRETATION REQUIRED
 
 The s 6(5) model uses one natural-person service actor for both the original final-order service on the respondent and the certified-copy/warrant service on the complainant. The enacted text uses one shared authorised-actor phrase after both service duties but does not expressly state whether the same individual must perform both. This is a potential overconstraint, not a confirmed defect. Obtain reasoned South African legal interpretation. If different authorised actors are permitted, split the actor evidence per recipient and preserve each DVA section 1 actor qualification and peace-officer identifying-court link; otherwise retain the single actor with the legal basis. U-176 fixes actor qualification and identity for the current model but does not resolve U-177.
+
+
+## U-178 — s 5(3)(a) / s 6(5) directed-service sheriff and peace-officer core links — CLOSED; FULL CI VERIFIED
+
+The shared directed-service model already enforced typed sheriff and peace-officer evidence and actor identity; peace officers were also bound to the directing court. The active core lacked route-specific projections for those alternatives. Added extraction and wrong-identity theorems, positive/negative route regressions, and core projections. Exact-head full CI passed at `47e8fc53ba73f450cd5e6e5ef0733f519464f55e` [53144326307](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53144326307). U-178 closed.

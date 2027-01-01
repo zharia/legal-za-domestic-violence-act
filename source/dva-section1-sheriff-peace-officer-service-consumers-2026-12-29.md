@@ -93,3 +93,8 @@ The active core now exposes the s 4A(7) direction's typed DVA member qualificati
 ## U-176 — s 6(5) final-order service actor definition correction (1 January 2027)
 
 The final-order service model now consumes typed DVA section 1 sheriff and peace-officer evidence. The sheriff route requires an appointed or acting sheriff whose person identity equals the service actor identity. The peace-officer route requires the DVA peace-officer qualification and same actor identity, plus the court-identification flag and matching identifying/service court identity. Positive/negative regressions and active-core projections passed exact-head full CI at `3e6f7cb9fe53d073850d3d6838c1b889b9194d32` [53143737201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53143737201).
+
+
+## U-178 — shared s 5/s 6 directed-service actor projection (1 January 2027)
+
+The active core now exposes all three actor alternatives for the shared s 5(3)(a)/s 6(5) directed-service model: clerk, sheriff and peace officer. U-178 adds the previously missing sheriff and peace-officer projections, preserving DVA section 1 actor qualification, exact actor identity and same directing-court identity for the peace-officer route. Positive/negative regressions and full CI passed at `47e8fc53ba73f450cd5e6e5ef0733f519464f55e` [53144326307](https://github.com/zharia/legal-za-domestic-violence-act).
