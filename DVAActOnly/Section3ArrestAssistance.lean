@@ -394,6 +394,71 @@ theorem dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice
           f.explanationRecipientIdentity = f.arrestFacts.complainantIdentity) :=
   h.2.2.2.2.2.2.2.2.2.2.2.1 hGateway
 
+
+theorem dva_s3_3_gateway_requires_positive_prescribed_list_identity
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f)
+    (hGateway : DVASection3NoOrderOrNoPendingApplication f) :
+    0 < f.prescribedListIdentity := by
+  have hObligations :=
+    dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice f h hGateway
+  exact hObligations.2.2.2.1
+
+theorem dva_s3_3_notice_when_possible_requires_positive_notice_identity
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f)
+    (hGateway : DVASection3NoOrderOrNoPendingApplication f)
+    (hPossible : f.reasonablyPossibleToHandNotice) :
+    0 < f.noticeIdentity := by
+  have hObligations :=
+    dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice f h hGateway
+  exact (hObligations.2.2.2.2.2.1 hPossible).2.2.2.2.2
+
+theorem dva_s3_3_explanation_when_possible_requires_positive_notice_identity
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f)
+    (hGateway : DVASection3NoOrderOrNoPendingApplication f)
+    (hPossible : f.reasonablyPossibleToExplainNotice) :
+    0 < f.noticeIdentity := by
+  have hObligations :=
+    dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice f h hGateway
+  exact (hObligations.2.2.2.2.2.2 hPossible).2.2.2.2
+
+theorem dva_s3_3_rejects_zero_prescribed_list_identity
+    (f : DVASection3AssistanceFacts)
+    (hGateway : DVASection3NoOrderOrNoPendingApplication f)
+    (hZero : f.prescribedListIdentity = 0) :
+    ¬ DVASection3AssistanceCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s3_3_gateway_requires_positive_prescribed_list_identity f h hGateway
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s3_3_rejects_zero_notice_identity_when_notice_possible
+    (f : DVASection3AssistanceFacts)
+    (hGateway : DVASection3NoOrderOrNoPendingApplication f)
+    (hPossible : f.reasonablyPossibleToHandNotice)
+    (hZero : f.noticeIdentity = 0) :
+    ¬ DVASection3AssistanceCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s3_3_notice_when_possible_requires_positive_notice_identity f h hGateway hPossible
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s3_3_rejects_zero_notice_identity_when_explanation_possible
+    (f : DVASection3AssistanceFacts)
+    (hGateway : DVASection3NoOrderOrNoPendingApplication f)
+    (hPossible : f.reasonablyPossibleToExplainNotice)
+    (hZero : f.noticeIdentity = 0) :
+    ¬ DVASection3AssistanceCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s3_3_explanation_when_possible_requires_positive_notice_identity f h hGateway hPossible
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
 theorem dva_s3_3_gateway_false_when_order_and_application_both_exist
     (f : DVASection3AssistanceFacts)
     (hOrder : f.protectionOrderIssuedAgainstRespondent)
@@ -426,7 +491,7 @@ theorem dva_s3_3_rejects_list_for_different_complainant
       f.arrestFacts.complainantIdentity) : False := by
   have hObligations :=
     dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice f h hGateway
-  exact hWrong hObligations.2.2.2.1
+  exact hWrong hObligations.2.2.2.2.1
 
 theorem dva_s3_3_rejects_notice_for_different_complainant
     (f : DVASection3AssistanceFacts)
