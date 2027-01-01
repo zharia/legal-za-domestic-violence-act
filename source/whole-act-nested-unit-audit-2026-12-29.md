@@ -448,3 +448,17 @@ The active final-order predicate now requires the prescribed form for all repres
 ## 53. Section 7(1) prohibition-context respondent identity — 29 December 2026
 
 The shared s 7(1) context now requires the respondent identity in direct complainant evidence to match the respondent named by the protection-order context. A negative regression rejects a mismatch; child-in-care evidence remains available without inventing a separate respondent condition. The s 7 residence-definition consumer and Act-only core use the strengthened context. Exact-head CI [52610063947](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52610063947) passed at f2affc46900c2067354cc24828952aa4ed65068d, including executable model inventory. This closes only the bounded s 7(1) context link; complete s 7 source/version/semantic review remains open.
+
+
+## Final reconciliation — 1 January 2027
+
+**720/720 source paths now have source-unit-to-model/disposition mapping and reverse traceability.** The exact partition is:
+- 507 unique nested IDs across AR-001–AR-093 batch matrices (515 source-unit occurrences less eight shared edges: seven s 4A(7)–(8), one s 17(2));
+- 185 section 1 nested IDs in the 185-row definition/model matrix;
+- one Preamble component heading in the nested register;
+- these total 693/693 nested IDs;
+- 27 separate Preamble/Schedule source units (18 front matter/Arrangement plus nine Schedule units) complete the 720/720 locator ledger.
+
+The 18 front-matter units, nine Schedule units, s 5C and s 7 structural component headings, and all 185 section 1 units now have explicit model or non-operative structural dispositions. See `source/b2-whole-act-720-source-unit-closure-2027-01-01.md`.
+
+Exact-head full CI passed at `a79438f5390b178c304173cd2b6d64b9cc40b0cc` ([53112135956](https://github.com/zharia/legal-za-domestic-violence-act)). This closes source-unit mapping/reverse traceability only. Cross-section semantic-vacuity/identity integrity, A1 source currency/effective intervals, U-083/U-096, commencement holds and independent legal review remain open.
