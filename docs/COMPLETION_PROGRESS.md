@@ -614,3 +614,8 @@ Removed the unconsumed duplicateOriginalIdentity field from the s 8 notice model
 ## U-176 closed — s 6(5) typed sheriff and peace-officer service actors (1 January 2027)
 
 The final-order service model now requires a DVA-defined sheriff for the sheriff route and a DVA-defined peace officer for the peace-officer route, each bound to the same service-actor identity. The peace-officer identifying court remains bound to the final-order/service court. Positive and negative route regressions and active-core projections pass. Exact-head full CI passed at `3e6f7cb9fe53d073850d3d6838c1b889b9194d32` [53143737201](https://github.com/zharia/legal-za-domestic-violence-act). U-176 closed.
+
+
+## U-177 opened — s 6(5) same-actor assumption requires legal disposition (1 January 2027)
+
+The model's single s 6(5) serviceActor field spans service to the respondent and service to the complainant. The common statutory actor phrase may be read as one actor for both or as an authorised class applying independently to each service act. This ambiguity is not settled by compilation. Preserve the current model as an explicit assumption pending independent legal review; if separate actors are permitted, split recipient-specific actor facts without weakening DVA definition qualification.

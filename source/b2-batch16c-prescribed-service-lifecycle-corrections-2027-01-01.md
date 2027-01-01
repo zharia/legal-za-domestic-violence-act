@@ -89,3 +89,8 @@ Exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094`: [workfl
 ## Verification chronology correction — 1 January 2027
 
 The initial U-164 checkpoint above predates the proof and expanded regression commits. The identity-rewrite proof correction at 26fbeb2f74f3513a490a93d3659dce7e720f6e7c passed full CI [53130486823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53130486823). The positive end-to-end regression at ffb0708f23a01c744c5a1cd6124301a3a3888f51 passed full CI [53131643015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131643015). U-164–U-170 passed the expanded sweep at c5652acda7062eff3754aba1f41a9b953309297b [53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128). U-171 subsequently passed at cc8122bd4ddd9a5cc25de0707f9d6733709bb094 [53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147). The older pending/open wording above is historical and is superseded by this chronology.
+
+
+## U-177 — same-actor assumption across s 6(5)(a) and (b)
+
+The current final-order service record carries one actor identity across both recipient service duties. The statutory phrase names the authorised actor classes in a common trailing phrase, but does not expressly settle same-natural-person continuity. This remains a legal interpretation hold. U-176 separately ensures that the selected actor is DVA-qualified as clerk, sheriff or peace officer and, for the peace-officer route, identified by the same court.

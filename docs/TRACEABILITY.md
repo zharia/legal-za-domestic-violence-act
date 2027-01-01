@@ -571,3 +571,8 @@ DVASection8NoticeFacts no longer carries the unused duplicateOriginalIdentity fi
 ## U-176 — s 6(5) final-order service actor definition traceability
 
 `DVASection6FinalOrderServiceActorQualifies` now consumes `DVASection1SheriffQualificationFacts` / `DVASection1SheriffQualifies` for `.sheriff`, and `DVASection1PeaceOfficerFacts` / `DVASection1PeaceOfficerQualifies` for `.peaceOfficerIdentifiedByCourt`; both require typed identity equality to `serviceActorIdentity`. The peace-officer route additionally requires identifying-court identity = service court identity. The active core exposes the route-specific qualification and wrong-identity rejection theorems. Exact-head full CI passed at `3e6f7cb9fe53d073850d3d6838c1b889b9194d32` [53143737201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53143737201).
+
+
+## U-177 — s 6(5) actor-continuity interpretive hold
+
+The s 6(5) service record currently has one serviceActor identity for respondent service and complainant copy/warrant service. The source text's shared actor phrase does not expressly resolve whether the same natural person must perform both recipient-specific acts. Record as a legal interpretation hold; do not infer a same-person requirement or remove it without review. U-176 typed route qualification is verified independently.

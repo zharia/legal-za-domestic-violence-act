@@ -1099,3 +1099,8 @@ The unconsumed s 8 duplicateOriginalIdentity field was removed. The notice-refer
 ## Batch 16A progress — U-176 closed (1 January 2027)
 
 The s 6(5) final-order service lifecycle now consumes typed DVA section 1 sheriff and peace-officer qualifications, with exact service-actor identity binding; the peace-officer route also retains court-identification continuity. Positive/negative regressions and active-core projections passed exact-head full CI at `3e6f7cb9fe53d073850d3d6838c1b889b9194d32` [53143737201](https://github.com/zharia/legal-za-domestic-violence-act). Batch 16A overall remains open for the remaining actor/protected-person consumer audit.
+
+
+## U-177 — s 6(5) actor continuity remains a legal-review gate
+
+The s 6(5) model currently uses one actor identity for both respondent and complainant service. The common statutory actor phrase does not expressly resolve whether the same individual must perform both acts. This is an interpretive hold for independent South African legal review, not a technical CI defect. U-176's typed actor qualification is closed; U-177 remains open pending reasoned disposition.

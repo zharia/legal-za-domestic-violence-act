@@ -902,3 +902,9 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Active-core route extraction and negative projections.
 - [x] Exact-head full CI passed [53143737201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53143737201).
 - [ ] Complete the remaining Act-wide actor/protected-person audit.
+
+
+## Batch 16A/16C — U-177 interpretive hold
+
+- [ ] Obtain independent South African legal interpretation on whether the same natural person must perform both s 6(5)(a) respondent service and s 6(5)(b) complainant service.
+- [ ] If separate actors are permitted, split actor facts per recipient and retain the typed DVA clerk/sheriff/peace-officer qualification and court-identification constraints; otherwise document the same-actor basis.
