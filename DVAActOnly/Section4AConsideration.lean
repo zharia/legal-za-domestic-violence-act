@@ -85,18 +85,30 @@ theorem dva_s4a_5_additional_evidence_considered_is_part_of_record
   rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,_,hEvidence,_⟩
   exact hEvidence evidence hMember hConsidered
 
-theorem dva_s4a_5_additional_evidence_is_optional
+/-- Removing optional additional evidence does not invalidate an
+otherwise compliant s 4A(5) consideration. The mandatory application,
+submission, court-identity and prompt-consideration requirements remain
+unchanged; the empty evidence list satisfies the record and uniqueness
+conditions vacuously. -/
+theorem dva_s4a_5_consideration_remains_compliant_without_additional_evidence
     (f : DVASection4ACourtConsiderationFacts)
-    (hNoAdditionalEvidence : f.additionalEvidence = []) :
-    f.additionalEvidence = [] :=
-  hNoAdditionalEvidence
+    (h : DVASection4ACourtConsiderationCompliant f) :
+    DVASection4ACourtConsiderationCompliant
+      { f with additionalEvidence := [] } := by
+  rcases h with ⟨hWindow,hClerk,hReferredSubmission,hSubmittedSubmission,
+    hReferred,hSubmitted,hApplicationSubmitted,hApplicationConsidered,
+    hClerkIdentity,hSubmissionCourt,hConsiderationCourt,hPrompt,_,_⟩
+  refine ⟨hWindow,hClerk,hReferredSubmission,hSubmittedSubmission,
+    hReferred,hSubmitted,hApplicationSubmitted,hApplicationConsidered,
+    hClerkIdentity,hSubmissionCourt,hConsiderationCourt,hPrompt,?_,by simp⟩
+  intro evidence hMember
+  simp at hMember
 
-/-- The court may consider the application without taking additional
-evidence; the subsection does not make such evidence a precondition. -/
 example (f : DVASection4ACourtConsiderationFacts)
-    (hNone : f.additionalEvidence = []) :
-    f.additionalEvidence = [] :=
-  dva_s4a_5_additional_evidence_is_optional f hNone
+    (h : DVASection4ACourtConsiderationCompliant f) :
+    DVASection4ACourtConsiderationCompliant
+      { f with additionalEvidence := [] } :=
+  dva_s4a_5_consideration_remains_compliant_without_additional_evidence f h
 
 /-- Evidence actually considered by the court cannot be omitted from the
 proceedings record. -/
