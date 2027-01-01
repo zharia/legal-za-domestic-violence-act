@@ -80,4 +80,18 @@ theorem dva_s8_s6_final_order_join_rejects_wrong_issuing_court
   rcases h with ⟨_, _, _, _, hCourt, _, _, _⟩
   exact hWrong hCourt
 
+
+theorem dva_s8_s6_final_order_join_rejects_wrong_respondent_when_handed_over
+    (f : DVASection8Section6FinalOrderLifecycleFacts)
+    (hHanded : f.section8BreachResponseFacts.handoverFacts.warrantHandedToSAPSMember)
+    (hWrong :
+      f.section8BreachResponseFacts.handoverFacts.respondentIdentity ≠
+        f.section6LifecycleFacts.serviceFacts.respondentIdentity) :
+    ¬ DVASection8Section6FinalOrderLifecycleCompliant f := by
+  intro h
+  have hSame :=
+    dva_s8_s6_final_order_join_binds_same_respondent_when_handed_over
+      f h hHanded
+  exact hWrong hSame
+
 end DomesticViolenceAct
