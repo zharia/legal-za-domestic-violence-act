@@ -255,7 +255,8 @@ def DVASection13ServiceCompliant
     (f : DVASection13ServiceFacts) : Prop :=
   DVASection13ServiceActorQualifies f.serviceActorFacts ∧
   f.serviceEffectedImmediately ∧
-  f.serviceInPrescribedManner
+  f.serviceInPrescribedManner ∧
+  0 < f.serviceEventIdentity
 
 inductive DVASection13SharedResidenceDocumentGroup
   | documentsUnderSection5_3aOr5_4Or6_5a
@@ -288,7 +289,43 @@ def DVASection13SharedResidencePersonalServiceCompliant
        | .documentsUnderSection5_3aOr5_4Or6_5a =>
            f.recipientIdentity = f.respondentIdentity
        | .documentsUnderSection5_7cOr6_5b =>
-           f.recipientIdentity = f.complainantIdentity)))
+           f.recipientIdentity = f.complainantIdentity) ∧
+      0 < f.serviceEventIdentity))
+
+
+theorem dva_s13_1_a_service_requires_positive_event_identity
+    (f : DVASection13ServiceFacts)
+    (h : DVASection13ServiceCompliant f) :
+    0 < f.serviceEventIdentity :=
+  h.2.2.2
+
+theorem dva_s13_1_a_rejects_zero_service_event_identity
+    (f : DVASection13ServiceFacts)
+    (hZero : f.serviceEventIdentity = 0) :
+    ¬ DVASection13ServiceCompliant f := by
+  intro h
+  have hPositive := dva_s13_1_a_service_requires_positive_event_identity f h
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s13_1_b_shared_residence_service_requires_positive_event_identity
+    (f : DVASection13SharedResidencePersonalServiceFacts)
+    (h : DVASection13SharedResidencePersonalServiceCompliant f)
+    (hShared : f.complainantAndRespondentShareSameResidence) :
+    0 < f.serviceEventIdentity :=
+  (h.2 hShared).2.2.2
+
+theorem dva_s13_1_b_rejects_zero_service_event_identity_when_shared
+    (f : DVASection13SharedResidencePersonalServiceFacts)
+    (hShared : f.complainantAndRespondentShareSameResidence)
+    (hZero : f.serviceEventIdentity = 0) :
+    ¬ DVASection13SharedResidencePersonalServiceCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s13_1_b_shared_residence_service_requires_positive_event_identity
+      f h hShared
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
 
 private def clerk713Fixture (identity : Nat) : DVASection1ClerkOfCourtFacts :=
   { personIdentity := identity
@@ -414,6 +451,8 @@ example : DVASection13ServiceCompliant
           peaceOfficerFacts := none }
       personAffectedIdentity := 20
       documentIdentity := 30
+
+      serviceEventIdentity := 101
       serviceLocation := .study
       serviceEffectedImmediately := True
       serviceInPrescribedManner := True } := by
@@ -431,6 +470,8 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
       respondentIdentity := 22
       complainantAndRespondentShareSameResidence := True
       documentIdentity := 301
+
+      serviceEventIdentity := 102
       documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
       recipientIdentity := 21
       serviceEffectedByHand := True
@@ -451,6 +492,8 @@ example : DVASection13SharedResidencePersonalServiceCompliant
       respondentIdentity := 22
       complainantAndRespondentShareSameResidence := True
       documentIdentity := 302
+
+      serviceEventIdentity := 103
       documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
       recipientIdentity := 22
       serviceEffectedByHand := True
@@ -470,6 +513,8 @@ example : DVASection13SharedResidencePersonalServiceCompliant
       respondentIdentity := 22
       complainantAndRespondentShareSameResidence := True
       documentIdentity := 303
+
+      serviceEventIdentity := 104
       documentGroup := .documentsUnderSection5_7cOr6_5b
       recipientIdentity := 21
       serviceEffectedByHand := True
@@ -489,6 +534,8 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
       respondentIdentity := 22
       complainantAndRespondentShareSameResidence := True
       documentIdentity := 304
+
+      serviceEventIdentity := 105
       documentGroup := .documentsUnderSection5_7cOr6_5b
       recipientIdentity := 21
       serviceEffectedByHand := False
@@ -509,6 +556,8 @@ example : DVASection13ServiceCompliant
         peaceOfficerFacts := none }
       personAffectedIdentity := 32
       documentIdentity := 33
+
+      serviceEventIdentity := 106
       serviceLocation := .residence
       serviceEffectedImmediately := True
       serviceInPrescribedManner := True } := by
@@ -527,6 +576,8 @@ example : DVASection13ServiceCompliant
         peaceOfficerFacts := none }
       personAffectedIdentity := 50
       documentIdentity := 51
+
+      serviceEventIdentity := 107
       serviceLocation := .residence
       serviceEffectedImmediately := True
       serviceInPrescribedManner := True } := by
@@ -546,6 +597,8 @@ example : ¬ DVASection13ServiceCompliant
         peaceOfficerFacts := none }
       personAffectedIdentity := 35
       documentIdentity := 36
+
+      serviceEventIdentity := 108
       serviceLocation := .residence
       serviceEffectedImmediately := True
       serviceInPrescribedManner := True } := by
@@ -563,6 +616,8 @@ example : DVASection13ServiceCompliant
           qualifiesAsPeaceOfficerUnderReferencedSection1 := True } }
       personAffectedIdentity := 38
       documentIdentity := 39
+
+      serviceEventIdentity := 109
       serviceLocation := .residence
       serviceEffectedImmediately := True
       serviceInPrescribedManner := True } := by
@@ -580,6 +635,8 @@ example : ¬ DVASection13ServiceCompliant
           qualifiesAsPeaceOfficerUnderReferencedSection1 := False } }
       personAffectedIdentity := 41
       documentIdentity := 42
+
+      serviceEventIdentity := 110
       serviceLocation := .residence
       serviceEffectedImmediately := True
       serviceInPrescribedManner := True } := by
@@ -599,6 +656,8 @@ example : ¬ DVASection13ServiceCompliant
         peaceOfficerFacts := none }
       personAffectedIdentity := 44
       documentIdentity := 45
+
+      serviceEventIdentity := 111
       serviceLocation := .residence
       serviceEffectedImmediately := True
       serviceInPrescribedManner := True } := by
@@ -616,6 +675,8 @@ example : ¬ DVASection13ServiceCompliant
           qualifiesAsPeaceOfficerUnderReferencedSection1 := True } }
       personAffectedIdentity := 47
       documentIdentity := 48
+
+      serviceEventIdentity := 112
       serviceLocation := .residence
       serviceEffectedImmediately := True
       serviceInPrescribedManner := True } := by
