@@ -593,6 +593,6 @@ theorem dva_s7_4a_appearance_order_binds_same_s6_order_court_and_respondent
     f.appearanceFacts.protectionOrderIdentity = f.lifecycleFacts.protectionOrderIdentity ∧
     f.appearanceFacts.hearingCourtIdentity = f.lifecycleFacts.courtIdentity ∧
     f.appearanceFacts.respondentIdentity = f.lifecycleFacts.respondentIdentity :=
-  ⟨h.2.2.2, h.2.2.2.1, h.2.2.2.2⟩
+  ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
 
 end DomesticViolenceAct
