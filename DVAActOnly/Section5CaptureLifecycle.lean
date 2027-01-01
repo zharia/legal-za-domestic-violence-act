@@ -661,7 +661,9 @@ private def s5ServiceReturnLifecycleFixture :
         appointedUnderReferencedMagistratesCourtsActSection13 := True }
       complainantServedOrReturnReceived := True
       certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation := True
-      forwardingInPrescribedManner := True }
+      forwardingInPrescribedManner := True
+      forwardingEventIdentity := 512
+      interimOrderIdentity := 600 }
     captureClerkIdentity := 50
     respondentReturnIdentity := 801
     complainantReturnIdentity := 802
@@ -699,6 +701,17 @@ private def s5PostRespondentServicePrescribedLinkFixture :
     complainantServiceMannerEvidence := {
       useSite := .section5ComplainantServiceManner
       eventIdentity := 511
+      matterIdentity := 600
+      prescribedMatter := {
+        matterIdentity := 600
+        providedForBySection19Regulation := True } } }
+
+private def s5ForwardCopiesPrescribedLinkFixture :
+    DVASection5ForwardCopiesPrescribedLinkFacts :=
+  { forwardingFacts := s5ServiceReturnLifecycleFixture.forwardCopiesFacts
+    mannerEvidence := {
+      useSite := .section5PoliceStationForwardingManner
+      eventIdentity := 512
       matterIdentity := 600
       prescribedMatter := {
         matterIdentity := 600
@@ -753,52 +766,86 @@ the exact same service facts, notification event and interim-order identity.
 
 def DVASection5ServiceReturnPrescribedLifecycleCompliant
     (lifecycleFacts : DVASection5ServiceReturnLifecycleFacts)
-    (prescribedLinkFacts : DVASection5PostRespondentServicePrescribedLinkFacts) : Prop :=
+    (prescribedLinkFacts : DVASection5PostRespondentServicePrescribedLinkFacts)
+    (forwardCopiesPrescribedLinkFacts : DVASection5ForwardCopiesPrescribedLinkFacts) : Prop :=
   DVASection5ServiceReturnLifecycleCompliant lifecycleFacts ∧
   DVASection5PostRespondentServicePrescribedLinked prescribedLinkFacts ∧
+  DVASection5ForwardCopiesPrescribedLinked forwardCopiesPrescribedLinkFacts ∧
   prescribedLinkFacts.serviceFacts =
-    lifecycleFacts.postRespondentServiceFacts
+    lifecycleFacts.postRespondentServiceFacts ∧
+  forwardCopiesPrescribedLinkFacts.forwardingFacts =
+    lifecycleFacts.forwardCopiesFacts
 
-theorem dva_s5_7_8_lifecycle_requires_prescribed_notification_and_service
+theorem dva_s5_7_8_lifecycle_requires_prescribed_notification_service_and_forwarding
     (lifecycleFacts : DVASection5ServiceReturnLifecycleFacts)
     (prescribedLinkFacts : DVASection5PostRespondentServicePrescribedLinkFacts)
+    (forwardCopiesPrescribedLinkFacts : DVASection5ForwardCopiesPrescribedLinkFacts)
     (h : DVASection5ServiceReturnPrescribedLifecycleCompliant
-      lifecycleFacts prescribedLinkFacts)
-    (hTriggered :
-      lifecycleFacts.postRespondentServiceFacts.respondentServedOrReturnReceived) :
-    DVASection1PrescribedQualifies
-        prescribedLinkFacts.notificationFormEvidence.prescribedMatter ∧
+      lifecycleFacts prescribedLinkFacts forwardCopiesPrescribedLinkFacts) :
+    (lifecycleFacts.postRespondentServiceFacts.respondentServedOrReturnReceived →
+      (DVASection1PrescribedQualifies
+          prescribedLinkFacts.notificationFormEvidence.prescribedMatter ∧
+        DVASection1PrescribedQualifies
+          prescribedLinkFacts.notificationMannerEvidence.prescribedMatter ∧
+        DVASection1PrescribedQualifies
+          prescribedLinkFacts.complainantServiceMannerEvidence.prescribedMatter)) ∧
+    (lifecycleFacts.forwardCopiesFacts.complainantServedOrReturnReceived →
       DVASection1PrescribedQualifies
-        prescribedLinkFacts.notificationMannerEvidence.prescribedMatter ∧
-      DVASection1PrescribedQualifies
-        prescribedLinkFacts.complainantServiceMannerEvidence.prescribedMatter := by
-  have hSame := h.2.2
-  have hPrescribedTrigger :
-      prescribedLinkFacts.serviceFacts.respondentServedOrReturnReceived := by
-    simpa [hSame] using hTriggered
-  exact dva_s5_7_b_c_post_service_requires_prescribed_notification_and_service
-    prescribedLinkFacts h.2.1 hPrescribedTrigger
+        forwardCopiesPrescribedLinkFacts.mannerEvidence.prescribedMatter) := by
+  constructor
+  · intro hTriggered
+    have hSame := h.2.2.2.1
+    have hPrescribedTrigger :
+        prescribedLinkFacts.serviceFacts.respondentServedOrReturnReceived := by
+      simpa [hSame] using hTriggered
+    exact dva_s5_7_b_c_post_service_requires_prescribed_notification_and_service
+      prescribedLinkFacts h.2.1 hPrescribedTrigger
+  · intro hTriggered
+    have hSame := h.2.2.2.2
+    have hPrescribedTrigger :
+        forwardCopiesPrescribedLinkFacts.forwardingFacts.complainantServedOrReturnReceived := by
+      simpa [hSame] using hTriggered
+    exact dva_s5_8_b_forwarding_requires_section1_prescribed_manner
+      forwardCopiesPrescribedLinkFacts h.2.2.1 hPrescribedTrigger
 
 theorem dva_s5_7_8_lifecycle_rejects_unprescribed_notification
     (lifecycleFacts : DVASection5ServiceReturnLifecycleFacts)
     (prescribedLinkFacts : DVASection5PostRespondentServicePrescribedLinkFacts)
+    (forwardCopiesPrescribedLinkFacts : DVASection5ForwardCopiesPrescribedLinkFacts)
     (hTriggered :
       prescribedLinkFacts.serviceFacts.respondentServedOrReturnReceived)
     (hNotPrescribed :
       ¬ prescribedLinkFacts.serviceFacts.notificationInPrescribedFormAndManner) :
     ¬ DVASection5ServiceReturnPrescribedLifecycleCompliant
-      lifecycleFacts prescribedLinkFacts := by
+      lifecycleFacts prescribedLinkFacts forwardCopiesPrescribedLinkFacts := by
   intro h
   exact dva_s5_7_b_post_service_rejects_unprescribed_notification
     prescribedLinkFacts hTriggered hNotPrescribed (h.2.1)
 
+theorem dva_s5_7_8_lifecycle_rejects_wrong_forwarding_event
+    (lifecycleFacts : DVASection5ServiceReturnLifecycleFacts)
+    (prescribedLinkFacts : DVASection5PostRespondentServicePrescribedLinkFacts)
+    (forwardCopiesPrescribedLinkFacts : DVASection5ForwardCopiesPrescribedLinkFacts)
+    (hTriggered :
+      forwardCopiesPrescribedLinkFacts.forwardingFacts.complainantServedOrReturnReceived)
+    (hWrongEvent :
+      forwardCopiesPrescribedLinkFacts.mannerEvidence.eventIdentity ≠
+        forwardCopiesPrescribedLinkFacts.forwardingFacts.forwardingEventIdentity) :
+    ¬ DVASection5ServiceReturnPrescribedLifecycleCompliant
+      lifecycleFacts prescribedLinkFacts forwardCopiesPrescribedLinkFacts := by
+  intro h
+  have hEvidence := h.2.2.1.2 hTriggered
+  exact hWrongEvent hEvidence.2.1
+
 
 example : DVASection5ServiceReturnPrescribedLifecycleCompliant
     s5ServiceReturnLifecycleFixture
-    s5PostRespondentServicePrescribedLinkFixture := by
+    s5PostRespondentServicePrescribedLinkFixture
+    s5ForwardCopiesPrescribedLinkFixture := by
   simp [DVASection5ServiceReturnPrescribedLifecycleCompliant,
     DVASection5ServiceReturnLifecycleCompliant,
     DVASection5PostRespondentServicePrescribedLinked,
+    DVASection5ForwardCopiesPrescribedLinked,
     DVASection5ClerkPostRespondentServiceSatisfied,
     DVASection5ClerkForwardCopiesSatisfied,
     DVASection1CaptureConsumerLinked,
@@ -808,6 +855,7 @@ example : DVASection5ServiceReturnPrescribedLifecycleCompliant
     DVASection1PrescribedUseEvidenceQualifies,
     DVASection1PrescribedQualifies,
     s5PostRespondentServicePrescribedLinkFixture,
+    s5ForwardCopiesPrescribedLinkFixture,
     s5ServiceReturnLifecycleFixture,s5CaptureConsumerFixture]
 
 
