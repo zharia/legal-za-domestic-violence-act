@@ -1988,6 +1988,7 @@ private def section4OutsideHoursConsiderationFixture :
     DVASection4OutsideHoursConsiderationFacts :=
   { applicationFacts := {
       applicantIdentity := 90
+      applicationIdentity := 100
       complainantEvidence := section4ChildInCareEvidence
       applicationMade := True
       applicationMadeExParte := True
