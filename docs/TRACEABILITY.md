@@ -432,3 +432,12 @@ The current s 13(2) text expressly directs regulations to provide State financia
 - U-149: `DVASection17ParagraphDFacts` / `DVASection17ParagraphDDocumentRoute` → `DVASection17ParagraphDCurrentTextSatisfied` → active-core paragraph (d) projection.
 
 Exact-head full CI pending.
+
+
+## Batch 8 accepted — U-147/U-148/U-149 verified
+
+- U-147: same final s 6 protection-order and court identity in mandatory s 15(2) cost order.
+- U-148: s 17(1)(a) typed order/term/current-validity/breach link, same respondent, order, term and term kind.
+- U-149: s 17(1)(d) typed s 8(4)(a) affidavit route and Act-declaration route; same document/declarant/application identity; materiality and wilfulness cumulative.
+
+Exact-head full CI passed at `18f37e9f8b9835324a815ba667d73be8e3d69380` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53104451043)).
