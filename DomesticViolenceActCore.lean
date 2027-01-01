@@ -4249,4 +4249,24 @@ theorem act_only_core_s8_s6_further_warrant_uses_same_final_order_and_parties
   dva_s8_s6_further_warrant_uses_same_final_order_and_parties f h hTrigger
 
 
+
+theorem act_only_core_s8_s5_further_warrant_prescribed_lifecycle_uses_same_source_facts
+    (f : DVASection8Section5FurtherWarrantPrescribedLifecycleFacts)
+    (h : DVASection8Section5FurtherWarrantPrescribedLifecycleCompliant f) :
+    DVASection8FurtherWarrantPrescribedExistingLifecycleCompliant
+      f.prescribedLifecycleFacts ∧
+      f.prescribedLifecycleFacts.lifecycleFacts =
+        f.sourceLifecycleFacts.furtherWarrantFacts :=
+  dva_s8_s5_further_warrant_prescribed_lifecycle_uses_same_source_facts f h
+
+theorem act_only_core_s8_s6_further_warrant_prescribed_lifecycle_uses_same_source_facts
+    (f : DVASection8Section6FurtherWarrantPrescribedLifecycleFacts)
+    (h : DVASection8Section6FurtherWarrantPrescribedLifecycleCompliant f) :
+    DVASection8FurtherWarrantPrescribedExistingLifecycleCompliant
+      f.prescribedLifecycleFacts ∧
+      f.prescribedLifecycleFacts.lifecycleFacts =
+        f.sourceLifecycleFacts.furtherWarrantFacts :=
+  dva_s8_s6_further_warrant_prescribed_lifecycle_uses_same_source_facts f h
+
+
 end DomesticViolenceAct
