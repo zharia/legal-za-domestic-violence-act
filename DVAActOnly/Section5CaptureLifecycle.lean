@@ -85,6 +85,70 @@ theorem dva_s5_3_c_notification_uses_same_complainant_and_clerk_as_capture
     rcases h with ⟨_,_,_,_,hClerk,hComplainant,_,_,hCapture⟩
     exact ⟨hComplainant,hClerk,hCapture⟩
 
+/-!
+## s 5(2)–(3)(c): prescribed order/notification evidence in the same capture lifecycle
+
+The base lifecycle binds issuance, complainant notification and repository
+capture to one interim order. This composite additionally requires the
+separately typed prescribed order-form and notification form/manner evidence
+to refer to those exact same order and notification records.
+-/
+
+def DVASection5InterimOrderPrescribedCaptureNotificationCompliant
+    (lifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts)
+    (orderPrescribedLinkFacts : DVASection5InterimOrderPrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5InterimNotificationPrescribedLinkFacts) : Prop :=
+  DVASection5InterimOrderCaptureNotificationLinked lifecycleFacts ∧
+  DVASection5InterimOrderPrescribedLinked orderPrescribedLinkFacts ∧
+  DVASection5InterimNotificationPrescribedLinked notificationPrescribedLinkFacts ∧
+  orderPrescribedLinkFacts.orderFacts = lifecycleFacts.orderFacts ∧
+  notificationPrescribedLinkFacts.notificationFacts = lifecycleFacts.notificationFacts
+
+theorem dva_s5_2_3_c_lifecycle_requires_prescribed_order_and_notification
+    (lifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts)
+    (orderPrescribedLinkFacts : DVASection5InterimOrderPrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5InterimNotificationPrescribedLinkFacts)
+    (h : DVASection5InterimOrderPrescribedCaptureNotificationCompliant
+      lifecycleFacts orderPrescribedLinkFacts notificationPrescribedLinkFacts) :
+    (lifecycleFacts.orderFacts.interimProtectionOrderIssued →
+      DVASection1PrescribedQualifies
+        orderPrescribedLinkFacts.formEvidence.prescribedMatter) ∧
+    (lifecycleFacts.notificationFacts.interimOrderIssued →
+      (DVASection1PrescribedQualifies
+          notificationPrescribedLinkFacts.formEvidence.prescribedMatter ∧
+        DVASection1PrescribedQualifies
+          notificationPrescribedLinkFacts.mannerEvidence.prescribedMatter)) := by
+  constructor
+  · intro hIssued
+    have hSame := h.2.2.2.1
+    have hOrderIssued :
+        orderPrescribedLinkFacts.orderFacts.interimProtectionOrderIssued := by
+      simpa [hSame] using hIssued
+    exact dva_s5_2_issued_interim_order_requires_prescribed_form
+      orderPrescribedLinkFacts h.2.1 hOrderIssued
+  · intro hIssued
+    have hSame := h.2.2.2.2
+    have hNotificationIssued :
+        notificationPrescribedLinkFacts.notificationFacts.interimOrderIssued := by
+      simpa [hSame] using hIssued
+    exact dva_s5_3_c_interim_order_notification_requires_prescribed_form_and_manner
+      notificationPrescribedLinkFacts h.2.2.1 hNotificationIssued
+
+theorem dva_s5_2_3_c_lifecycle_rejects_wrong_notification_event
+    (lifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts)
+    (orderPrescribedLinkFacts : DVASection5InterimOrderPrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5InterimNotificationPrescribedLinkFacts)
+    (hIssued : notificationPrescribedLinkFacts.notificationFacts.interimOrderIssued)
+    (hWrongEvent :
+      notificationPrescribedLinkFacts.formEvidence.eventIdentity ≠
+        notificationPrescribedLinkFacts.notificationFacts.notificationEventIdentity) :
+    ¬ DVASection5InterimOrderPrescribedCaptureNotificationCompliant
+      lifecycleFacts orderPrescribedLinkFacts notificationPrescribedLinkFacts := by
+  intro h
+  exact dva_s5_3_c_notification_rejects_wrong_event
+    notificationPrescribedLinkFacts hIssued hWrongEvent h.2.2.1
+
+
 private def s5CaptureRelationship
     (complainant respondent : Nat) :
     DVASection1DomesticRelationshipEvidence :=
@@ -170,10 +234,41 @@ private def s5CaptureNotificationLinkFixture :
       clerkFacts := s5CaptureOrderConsumer.clerkFacts
       interimOrderIssued := True
       complainantNotifiedImmediately := True
-      notificationInPrescribedFormAndManner := True }
+      notificationInPrescribedFormAndManner := True
+      notificationEventIdentity := 610
+      interimOrderIdentity := 600 }
     notificationComplainantIdentity := 90
     orderIdentity := 600
     orderCapture := s5CaptureOrderConsumer }
+
+private def s5CaptureOrderPrescribedLinkFixture :
+    DVASection5InterimOrderPrescribedLinkFacts :=
+  { orderFacts := s5CaptureOrderFacts
+    formEvidence := {
+      useSite := .section5InterimOrderForm
+      eventIdentity := 600
+      matterIdentity := 600
+      prescribedMatter := {
+        matterIdentity := 600
+        providedForBySection19Regulation := True } } }
+
+private def s5CaptureNotificationPrescribedLinkFixture :
+    DVASection5InterimNotificationPrescribedLinkFacts :=
+  { notificationFacts := s5CaptureNotificationLinkFixture.notificationFacts
+    formEvidence := {
+      useSite := .section5InterimOrderNotificationForm
+      eventIdentity := 610
+      matterIdentity := 600
+      prescribedMatter := {
+        matterIdentity := 600
+        providedForBySection19Regulation := True } }
+    mannerEvidence := {
+      useSite := .section5InterimOrderNotificationManner
+      eventIdentity := 610
+      matterIdentity := 600
+      prescribedMatter := {
+        matterIdentity := 600
+        providedForBySection19Regulation := True } } }
 
 example : DVASection5InterimOrderCaptureNotificationLinked
     s5CaptureNotificationLinkFixture := by
@@ -857,6 +952,49 @@ example : DVASection5ServiceReturnPrescribedLifecycleCompliant
     s5PostRespondentServicePrescribedLinkFixture,
     s5ForwardCopiesPrescribedLinkFixture,
     s5ServiceReturnLifecycleFixture,s5CaptureConsumerFixture]
+
+
+
+example : DVASection5InterimOrderPrescribedCaptureNotificationCompliant
+    s5CaptureNotificationLinkFixture
+    s5CaptureOrderPrescribedLinkFixture
+    s5CaptureNotificationPrescribedLinkFixture := by
+  simp [DVASection5InterimOrderPrescribedCaptureNotificationCompliant,
+    DVASection5InterimOrderCaptureNotificationLinked,
+    DVASection5InterimOrderPrescribedLinked,
+    DVASection5InterimNotificationPrescribedLinked,
+    DVASection5InterimOrderIssuanceCompliant,
+    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderCompliant,
+    DVASection1CourtQualifies,
+    DVASection5ClerkInterimOrderNotificationSatisfied,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1PrescribedUseEvidenceQualifies,
+    DVASection1PrescribedQualifies,
+    s5CaptureNotificationLinkFixture,s5CaptureOrderFacts,
+    s5CaptureOrderConsumer,s5CaptureOrderPrescribedLinkFixture,
+    s5CaptureNotificationPrescribedLinkFixture,
+    s5CaptureRelationship,s5CapturePhysicalAbuse]
 
 
 end DomesticViolenceAct
