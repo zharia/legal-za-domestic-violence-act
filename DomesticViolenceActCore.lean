@@ -3390,6 +3390,23 @@ theorem act_only_core_s10_3_clerk_notice_requires_same_order_and_parties
     f h hVariedOrSetAside
 
 
+theorem act_only_core_s10_3_notice_trigger_matches_court_order_issuance
+    (f : DVASection10ClerkNoticeIdentityFacts)
+    (h : DVASection10ClerkNoticeIdentityCompliant f) :
+    f.baseFacts.protectionOrderVariedOrSetAside ↔
+      f.decisionFacts.courtOrderIssued :=
+  dva_s10_3_notice_trigger_matches_court_order_issuance f h
+
+theorem act_only_core_s10_3_rejects_notice_without_issued_order
+    (f : DVASection10ClerkNoticeIdentityFacts)
+    (hWrong :
+      f.baseFacts.protectionOrderVariedOrSetAside ∧
+      ¬ f.decisionFacts.courtOrderIssued) :
+    ¬ DVASection10ClerkNoticeIdentityCompliant f :=
+  dva_s10_3_notice_rejects_unissued_variation_or_setaside f hWrong
+
+
+
 theorem act_only_core_s11_attendance_limits_support_persons
     (f : DVASection11AttendanceFacts)
     (h : DVASection11AttendanceCompliant f)
