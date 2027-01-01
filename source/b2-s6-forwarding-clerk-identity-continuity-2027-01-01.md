@@ -14,4 +14,4 @@ Added whole-lifecycle extraction and mismatch-rejection theorems and active-core
 
 ## Verification
 
-Implementation commit: `4b90de10bdcd29dc70695bab595138e3de929f2a`; court-projection repair: `100d2f54cf2685f91aacec8f2095a752b1788be0`. Exact-head full CI is pending; close U-205 only after the DVA-only import boundary, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory pass.
+Implementation commit: `4b90de10bdcd29dc70695bab595138e3de929f2a`; court-projection repair: `100d2f54cf2685f91aacec8f2095a752b1788be0`. Exact-head full CI passed at `2a0a7b1bd5e17ca760f0945d9a887d1f576aa8cb`, [workflow 53200217900](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53200217900), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-205 is closed** for this bounded s 6(6)(a) clerk-identity traceability/regression increment.
