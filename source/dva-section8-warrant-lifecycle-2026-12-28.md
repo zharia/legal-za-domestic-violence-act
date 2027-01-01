@@ -63,3 +63,11 @@ The source text expressly covers protection orders issued under s 5(2) or s 6. T
 ## Section 8(1)–(2) regression follow-through — 29 December 2026
 
 The s 8(1) model retains positive fixtures for both s 5 interim and s 6 final protection-order sources. A negative use-context boundary test passed exact-head full CI [52619939691](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52619939691). Further s 8(1) tests reject omission of either mandatory authorisation or execution-suspension order, and affirm that execution is not suspended when s 7 terms are not complied with; exact-head full CI [52620398219](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52620398219) passed. Section 8(2) now has a positive set-aside termination route in addition to the existing cancellation-after-execution route; exact-head full CI [52620894695](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52620894695) passed at `048457eb09915e5a44f78edacbbd531472168a8e`. These are bounded regression acceptances only; the full AR-055 source/version/semantic/reverse-traceability review remains open.
+
+
+ 
+## Supersession — section 8(1) section 6 final-order route restored (1 January 2027)
+
+The 29 December 2026 “source/context regression audit” above contained an incorrect interpretation. It treated `termUsedInSection6 := True` as an invalid s 8 use-context, even though the enacted s 8(1) expressly covers protection orders issued in terms of s 5(2) **or s 6**. The older negative regression therefore over-constrained the s 6 route and is superseded.
+
+The correct distinction is the s 1 source constructor: `.section5Interim` must not be marked as a section 6 use-context; `.section6Final` is valid in that context. U-191 removes the extra negative condition from the s 8(1) predicate, changes the section 6 fixture to `termUsedInSection6 := True`, converts the former negative regression to positive, and adds a negative regression for a section 5 interim order incorrectly marked as section 6 context. See `source/b2-s8-1-final-order-coverage-2027-01-01.md`. This correction supersedes the conclusion in the historical paragraph above; it does not erase the record of the prior modelling error.
