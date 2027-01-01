@@ -229,8 +229,6 @@ structure DVASection5ClerkNoInterimOrderNotificationFacts where
   notificationInPrescribedFormAndManner : Prop
   /-- Identity of the s 5(4)(b) notification event. -/
   notificationEventIdentity : Nat := 0
-  /-- Identity of the application/no-order matter notified. -/
-  applicationIdentity : Nat := 0
 
 /-- Section 5(4)(b): where no interim order is issued, the clerk notifies
 the complainant of non-issue and the return date. -/
@@ -677,6 +675,7 @@ example : ¬ DVASection5ClerkNoInterimOrderNotificationSatisfied
     { clerkIdentity := 4
       clerkFacts := clerk56Fixture 4
       interimOrderNotIssued := True
+      notificationEventIdentity := 133
       complainantNotifiedOfNonIssue := True
       returnDateNotified := False
       notificationInPrescribedFormAndManner := True } := by
