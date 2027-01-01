@@ -1203,6 +1203,19 @@ example : ¬ DVASection6HearingEvidenceRecordLinked
     s6EvidenceDomesticViolenceQualifies]
 
 
+private def s6FinalOrderWrongForwardingClerkIdentityLifecycleFixture :
+    DVASection6FinalOrderCaptureLifecycleFacts :=
+  { s6FinalOrderCaptureLifecycleFixture with
+    forwardingFacts := {
+      s6FinalOrderCaptureLifecycleFixture.forwardingFacts with
+      forwardingClerkIdentity := 61 } }
+
+example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
+    s6FinalOrderWrongForwardingClerkIdentityLifecycleFixture := by
+  apply dva_s6_6_a_lifecycle_rejects_different_forwarding_clerk_identity
+  simp [s6FinalOrderWrongForwardingClerkIdentityLifecycleFixture,
+    s6FinalOrderCaptureLifecycleFixture]
+
 private def s6FinalOrderServicePrescribedLinkFixture :
     DVASection6FinalOrderServicePrescribedLinkFacts :=
   { serviceFacts := s6FinalOrderCaptureLifecycleFixture.serviceFacts
