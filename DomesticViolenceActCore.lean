@@ -620,7 +620,7 @@ theorem act_only_core_s6_5_peace_officer_must_be_identified_by_issuing_court
     lifecycleFacts.serviceFacts.serviceActorIdentifyingCourtIdentity =
       lifecycleFacts.courtIdentity :=
   dva_s6_5_peace_officer_must_be_identified_by_issuing_court
-    lifecycleFacts h.1.1 h.2.2.2.2.2.2.2 hIssued hPeaceOfficer
+    lifecycleFacts h.1.1 hIssued hPeaceOfficer
 
 theorem act_only_core_s6_5_6_lifecycle_requires_prescribed_service_and_forwarding
     (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
