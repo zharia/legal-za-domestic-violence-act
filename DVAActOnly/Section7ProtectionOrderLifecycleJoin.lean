@@ -5,6 +5,7 @@ import DVAActOnly.Section7EmergencyMonetaryRelief
 import DVAActOnly.Section7SharedResidenceHousingPayments
 import DVAActOnly.Section7ElectronicCommunicationOrderTerm
 import DVAActOnly.Section7AddressProtection
+import DVAActOnly.Section7ChildSafeguards
 import DVAActOnly.Section7AdditionalConditions
 
 namespace DomesticViolenceAct
@@ -422,5 +423,66 @@ theorem dva_s7_1h_route_binds_same_protection_order_lifecycle
     DVASection7ProhibitionContextLifecycleCompliant
       { context := f.prohibitionFacts.context
         lifecycleFacts := f.lifecycleFacts } := h.2
+
+
+structure DVASection7AddressProtectionLifecycleFacts where
+  addressProtectionFacts : DVASection7_5AddressProtectionFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7AddressProtectionLifecycleCompliant
+    (f : DVASection7AddressProtectionLifecycleFacts) : Prop :=
+  DVASection7_5AddressProtectionCompliant f.addressProtectionFacts ∧
+  DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
+  f.addressProtectionFacts.omissionFacts.protectedPerson.protectionOrderIdentity =
+    f.lifecycleFacts.protectionOrderIdentity ∧
+  f.addressProtectionFacts.omissionFacts.protectedPerson.protectionOrderSource =
+    f.lifecycleFacts.protectionOrderSource ∧
+  f.addressProtectionFacts.omissionFacts.protectedPerson.complainantIdentity =
+    f.lifecycleFacts.complainantIdentity ∧
+  (f.addressProtectionFacts.safetyDirectionFacts.directionIssued →
+    (f.addressProtectionFacts.safetyDirectionFacts.protectionOrderIdentity =
+        f.lifecycleFacts.protectionOrderIdentity ∧
+     f.addressProtectionFacts.safetyDirectionFacts.courtIdentity =
+        f.lifecycleFacts.courtIdentity ∧
+     f.addressProtectionFacts.safetyDirectionFacts.complainantIdentity =
+        f.lifecycleFacts.complainantIdentity))
+
+structure DVASection7ChildAddressLifecycleFacts where
+  childAddressFacts : DVASection7ChildAddressNonDisclosureFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7ChildAddressLifecycleCompliant
+    (f : DVASection7ChildAddressLifecycleFacts) : Prop :=
+  DVASection7ChildAddressNonDisclosureCompliant f.childAddressFacts ∧
+  DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
+  f.childAddressFacts.protectionOrderIdentity = f.lifecycleFacts.protectionOrderIdentity ∧
+  f.childAddressFacts.orderComplainantIdentity = f.lifecycleFacts.complainantIdentity
+
+structure DVASection7ChildContactLifecycleFacts where
+  childContactFacts : DVASection7ChildContactPowerFacts
+  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
+
+def DVASection7ChildContactLifecycleCompliant
+    (f : DVASection7ChildContactLifecycleFacts) : Prop :=
+  DVASection7ChildContactPowerQualifies f.childContactFacts ∧
+  DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
+  f.childContactFacts.protectionOrderIdentity = f.lifecycleFacts.protectionOrderIdentity ∧
+  f.childContactFacts.courtIdentity = f.lifecycleFacts.courtIdentity ∧
+  f.childContactFacts.respondentIdentity = f.lifecycleFacts.respondentIdentity
+
+theorem dva_s7_child_contact_binds_same_order_court_and_respondent
+    (f : DVASection7ChildContactLifecycleFacts)
+    (h : DVASection7ChildContactLifecycleCompliant f) :
+    f.childContactFacts.protectionOrderIdentity = f.lifecycleFacts.protectionOrderIdentity ∧
+    f.childContactFacts.courtIdentity = f.lifecycleFacts.courtIdentity ∧
+    f.childContactFacts.respondentIdentity = f.lifecycleFacts.respondentIdentity :=
+  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
+
+theorem dva_s7_child_address_binds_same_order_and_complainant
+    (f : DVASection7ChildAddressLifecycleFacts)
+    (h : DVASection7ChildAddressLifecycleCompliant f) :
+    f.childAddressFacts.protectionOrderIdentity = f.lifecycleFacts.protectionOrderIdentity ∧
+    f.childAddressFacts.orderComplainantIdentity = f.lifecycleFacts.complainantIdentity :=
+  ⟨h.2.2.1,h.2.2.2⟩
 
 end DomesticViolenceAct
