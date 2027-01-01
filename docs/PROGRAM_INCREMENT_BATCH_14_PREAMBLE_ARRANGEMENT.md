@@ -1,6 +1,6 @@
 # Program Increment — Batch 14: Preamble and Arrangement (18 units)
 
-**Status:** Active — exact-head CI pending  
+**Status:** Accepted (1 January 2027)  
 **Date:** 1 January 2027  
 **Source review:** `source/b2-preamble-arrangement-source-review-2027-01-01.md`
 
@@ -30,5 +30,5 @@ Complete the 18 non-Schedule units in the Preamble/Schedule source register with
 - [x] 34 Arrangement entries typed, ordered, unique and counted.
 - [x] Reverse module-to-source mapping complete.
 - [x] Both modules imported by the active core.
-- [ ] Exact-head full CI passes DVA-only boundary, proof-hole scan, full Lean build and executable model inventory.
-- [ ] Update global 720-row/693-unit source and reverse-traceability status after CI.
+- [x] Exact-head full CI passed DVA-only boundary, proof-hole scan, full Lean build and executable model inventory at `085000b6a33b2141c6a8e10bb1ba8db727d0f794` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53111730949)).
+- [x] Update global 720-row/693-unit source and reverse-traceability status after CI; 18 front-matter units are mapped and the 27-row Preamble/Schedule register is reconciled with Batch 10.
