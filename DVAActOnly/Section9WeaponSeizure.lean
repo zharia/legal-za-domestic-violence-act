@@ -262,12 +262,10 @@ alternative forfeiture grounds are retained separately. -/
 structure DVASection9ParagraphBWeaponCustodyFacts where
   seizureOrderFacts : DVASection9WeaponSeizureOrderFacts
   weaponSeized : Prop
-  distinctiveMarkIdentity : Nat
   distinctiveMarkWeaponIdentity : Nat
   distinctiveIdentificationMarkAssigned : Prop
   retainedInPoliceCustody : Prop
   custodyWeaponIdentity : Nat
-  retentionPeriodIdentity : Nat
   retentionPeriodCourtIdentity : Nat
   retentionPeriodDeterminedByCourt : Prop
   respondentIsOwner : Prop
