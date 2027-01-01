@@ -518,3 +518,12 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [ ] AR-061–AR-070 Batch 7: s 9(4), ss 10–13; 47 candidate statutory paths.
 - [ ] U-145: reconcile nested register, locator crosswalk and B1–B2 ActRule join; resolve 42/43 count discrepancy.
 - [ ] AR-071–AR-093 and whole-Act semantic/reverse-traceability gates.
+
+
+## U-145 closed
+
+- [x] Schema-aware comparison of both nested-register table schemas.
+- [x] 47/47 Batch 7 destination IDs unique and present in the 693-row nested register.
+- [x] 47/47 locator source IDs present in the 720-row ledger.
+- [x] 42/43 count reconciled: 42 statutory units plus the s 14 component heading.
+- [ ] Separate 676-row B1–B2 processing-subset generator/input provenance.

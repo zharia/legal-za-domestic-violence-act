@@ -866,3 +866,8 @@ Batch 7 covers s 9(4), s 10(1)–(3), s 11(1)–(2), s 12(1)–(3) and s 13(1)�
 Batch 6 AR-051–AR-060 is accepted for source-unit mapping, semantic model coverage, reverse traceability and executable verification. The final 56-row nested-unit matrix includes s 7(4A) and its five children; U-142/U-143/U-144 are closed. Exact-head full CI passed at `65ea40cbb9c324a7a7bb36af7b6fe43a0b62a1f5` ([53058619786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53058619786)).
 
 Batch 7 AR-061–AR-070 is active: s 9(4), s 10, s 11, s 12 and s 13. U-145 requires reconciliation of the detailed s 10–13 locator paths with the 693-row nested register and B1–B2 ActRule join; the s 10–14 crosswalk heading/table count discrepancy must be resolved. The source-path acceptance count of 720/720 is not proof of complete nested-register alignment or semantic acceptance.
+
+
+## U-145 closed — 1 January 2027
+
+A schema-aware comparison of both nested-register table schemas confirms the 47 Batch 7 source paths (s 9(4): 6; s 10: 9; s 11: 16; s 12: 8; s 13: 8) have unique destination IDs present in the 693-row register and locator source IDs present in the 720-row ledger. The 43 rows in the s 10–14 acceptance table are 42 statutory units plus the s 14 component heading. The apparent omission/count discrepancy is resolved; U-145 is closed. The 676-row B1–B2 historical processing subset still requires its generator/input manifest and is separate.

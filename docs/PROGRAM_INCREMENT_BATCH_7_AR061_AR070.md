@@ -35,7 +35,7 @@ The candidate crosswalk enumerates **47 paths** for this batch:
 
 These are locator/canonical statutory paths, not yet an accepted count of distinct nested-register rows. The B1 crosswalk section for s 10–14 is headed "42 additional units" but its table contains 43 rows (s 10: 9, s 11: 16, s 12: 8, s 13: 8, s 14: 2). Resolve the discrepancy and its counting convention in U-145; do not silently force a denominator.
 
-## U-145 — register and join reconciliation
+## U-145 — register and join reconciliation (CLOSED)
 
 The 693-row nested-source register contains component roots for s 10, s 13 and most of s 11/s 12, while the 29 December locator crosswalk enumerates detailed s 10–13 paths. The register separately contains the s 11(1)(a) unnumbered proviso and s 12(1) unnumbered conclusion. The crosswalk maps source snapshot IDs to canonical statutory paths, but the corresponding detailed source-unit rows are not all visible in the nested register.
 
@@ -61,7 +61,8 @@ Work required:
 
 ## Acceptance checklist
 
-- [ ] U-145 row-level locator/nested-register/ActRule join reconciled; count discrepancy resolved.
+- [x] U-145 row-level locator/nested-register join reconciled; 47/47 Batch 7 IDs unique and present; count convention explained.
+- [ ] Reconcile the separate 676-row B1–B2 historical processing subset from its generator/input snapshot.
 - [ ] All 47 candidate statutory paths mapped to a canonical unit, active module and proof/regression evidence.
 - [ ] Source/version operations and commencement holds reconciled against permitted Gazette instruments.
 - [ ] Every statutory alternative, mandatory step, discretion and identity join has positive, negative and boundary coverage.

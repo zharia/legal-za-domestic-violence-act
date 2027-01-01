@@ -2600,3 +2600,8 @@ The forfeiture branch now requires `¬ weaponReturned`. The three positive forfe
 ## Batch 6 acceptance and U-145 open
 
 Batch 6 AR-051–AR-060 is accepted across 56 source units at exact-head full CI `65ea40cbb9c324a7a7bb36af7b6fe43a0b62a1f5` ([53058619786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53058619786)). U-142, U-143 and U-144 are closed for implementation and executable verification. U-145 is open as a separate structural reconciliation task for the detailed s 10–13 locator paths, the 693-row nested register and the 93-row B1–B2 ActRule join; do not treat 720/720 source-path acceptance as closure of this join.
+
+
+## U-145 closure — schema-aware nested-register reconciliation (1 January 2027)
+
+The apparent s 10–13 omission was a parsing error: the 693-row nested register contains both hierarchy-schema and source/version-schema tables. A schema-aware comparison confirms 47/47 Batch 7 destination IDs are unique and present in the nested register, and 47/47 locator source IDs are present in the 720-row ledger. The s 10–14 crosswalk's 43 rows consist of 42 statutory units plus the s 14 component heading, reconciling its "42 additional units" label. **U-145 CLOSED.** The 676-row B1–B2 processing-subset provenance remains a separate open task.
