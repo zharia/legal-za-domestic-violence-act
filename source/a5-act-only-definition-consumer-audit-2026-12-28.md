@@ -336,3 +336,10 @@ Historical row notes that said an exact-head CI run was pending, queued or runni
 - Resolve the provision-specific meaning of the 46 current-text “domestic violence” occurrences, especially incident/report/suspicion uses in ss 2, 2A, 2B, 3 and 17; preserve the distinction between a report/suspicion and an adjudicated qualifying act.
 - Complete the A5 row-level review and remove any remaining stale or ambiguous status descriptions.
 - Keep U-083, U-096 and external qualification/commencement boundaries explicitly held.
+
+
+## U-155/U-156 — incident-stage consumer refinement (1 January 2027)
+
+U-155 found that s 3A's typed `DVASection1DomesticViolenceFacts` was not linked to the same incident as the member's report and alleged offence. The model now adds `domesticViolenceIncidentIdentity`, requires equality with the reported `incidentIdentity`, exposes a core theorem and rejects a mismatched evidence incident. Exact-head CI pending at `898e48c9f8c5e38e1e194e920cdbf76261ad40e7`.
+
+U-156 remains open for ss 2, 2A, 2B and 3: decide whether the incident/report/suspicion stages require a typed s 1 act record or whether their enacted epistemic/contextual propositions are the intended inputs. Preserve reasonable-grounds and suspicion thresholds; do not require final adjudication. See `source/dva-section1-domestic-violence-definition-consumer-scan-2027-01-01.md` and `docs/UNRESOLVED_ISSUES.md`.
