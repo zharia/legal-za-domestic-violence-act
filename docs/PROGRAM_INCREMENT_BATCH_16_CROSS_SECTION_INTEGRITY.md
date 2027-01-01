@@ -122,3 +122,16 @@ Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workfl
 **Correction:** Added `DVASection5ServiceReturnPrescribedLifecycleFacts` and `DVASection5ServiceReturnPrescribedLifecycleCompliant`, requiring the full prescribed-use link and exact equality of the embedded service facts with the lifecycle facts. The link binds prescribed notification form/manner to the same notification event and interim order, and complainant-service manner to the same service event/order. Added theorem and negative unprescribed-notification theorem, and exposed the composed result in `DomesticViolenceActCore.lean`.
 
 **Implementation:** `5b44a4d035249e04382a1291e799c0497c90adfd`; active-core projection `e2ef41258311b09f256d820ca02ee3abefd24bf3`. **Verification:** exact-head full CI pending. Do not mark U-164 or Batch 16 accepted until the full workflow passes.
+
+
+## U-164/U-165 — prescribed service lifecycle joins (1 January 2027)
+
+### U-164 — s 5(7)(b)–(c)
+
+The post-respondent-service lifecycle now requires `DVASection5PostRespondentServicePrescribedLinked` through `DVASection5ServiceReturnPrescribedLifecycleCompliant`. The prescribed-use link is tied to the exact same service facts; notification form/manner is tied to the notification event and interim-order identity; complainant-service manner is tied to the service event and order. Positive composition regression, negative unprescribed-notification theorem and active-core projection are present.
+
+### U-165 — s 6(5)–(6)(a)
+
+The final-order service/forwarding/capture lifecycle now requires both `DVASection6FinalOrderServicePrescribedLinked` and `DVASection6PoliceForwardingPrescribedLinked` through `DVASection6FinalOrderPrescribedCaptureLifecycleCompliant`. The embedded service and forwarding records must equal the lifecycle records. Both prescribed-use links bind to the same final-order identity and their own event identities. Positive composition regression and negative wrong-service-event regression are present, with active-core projection.
+
+**Verification:** exact-head full CI passed at `d35454c2cb997f5689ee0fb4c2483b29067f453c` ([workflow 53131794618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131794618)). These two focused Batch 16 sub-gates are accepted; Batch 16 overall is not.

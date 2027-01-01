@@ -787,3 +787,12 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [ ] U-164 s 5(7)(b) prescribed-notification evidence composed into service-return lifecycle; implementation and core projection committed, exact-head CI pending.
 - [ ] Remaining actor/protected-person, order/court/proceeding, incident/document chronology, statutory alternatives and semantic-vacuity audits.
 - [ ] A1 source currency/effective intervals and Gazette image review; U-083/U-096 interpretation; commencement/external-law holds; independent South African legal review.
+
+
+## Batch 16 — U-164/U-165 verified (1 January 2027)
+
+- [x] U-164: s 5(7)(b)–(c) prescribed notification form/manner and complainant-service manner composed with the same service-return lifecycle; positive and negative regression; active-core projection.
+- [x] U-165: s 6(5)–(6)(a) prescribed service and forwarding manner composed with the same final-order lifecycle; positive and wrong-event negative regression; active-core projection.
+- [x] Exact-head full CI passed at `d35454c2cb997f5689ee0fb4c2483b29067f453c` ([workflow 53131794618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131794618)).
+- [ ] Remaining Batch 16A–16F actor/protected-person, order/court/proceeding, incident/document chronology, alternatives/conditionality and semantic-vacuity audits.
+- [ ] A1 current-source/effective-interval and Gazette image review; U-083/U-096 interpretation; commencement/external-law holds; independent South African legal review.

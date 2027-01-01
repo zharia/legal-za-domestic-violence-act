@@ -551,3 +551,10 @@ Exact-head full CI passed at `cec9c29f467747ef32c53db4e1a1afa2a4c3338c` ([workfl
 ## U-164 — s 5(7)(b) prescribed-notification lifecycle composition (1 January 2027)
 
 Found that the post-respondent-service lifecycle composed clerk notification/service and capture facts but did not compose the separately modelled prescribed form/manner link for the complainant notification. Added an identity-preserving composite requiring the exact same service facts, notification event and interim-order identity; added a theorem exposing notification form, notification manner and complainant-service manner evidence, plus a negative unprescribed-notification theorem. Active-core projection is committed. Code head `5b44a4d035249e04382a1291e799c0497c90adfd`; core head `e2ef41258311b09f256d820ca02ee3abefd24bf3`. Exact-head full CI remains pending.
+
+
+## U-164/U-165 — prescribed service lifecycle compositions closed (1 January 2027)
+
+- **U-164, s 5(7)(b)–(c):** composed the post-respondent service-return lifecycle with prescribed notification-form/manner and complainant-service-manner evidence, requiring the same service facts, notification event and interim-order identity. Added a positive composition regression and negative unprescribed-notification theorem; exposed through the active core.
+- **U-165, s 6(5)–(6)(a):** composed the final-order service/forwarding/capture lifecycle with prescribed service-manner and forwarding-manner links, requiring the same service and forwarding records and final-order identity. Added positive composition and negative wrong-service-event regression; exposed through the active core.
+- Exact-head full CI passed at `d35454c2cb997f5689ee0fb4c2483b29067f453c` ([workflow 53131794618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131794618)). Both issues are closed for implementation and executable verification. Batch 16 remains active for its other global audits.

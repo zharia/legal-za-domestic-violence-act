@@ -511,3 +511,11 @@ The active `DomesticViolenceActCore.lean` import graph reaches all 154 `DVAActOn
 ## U-164 — s 5(7)(b) prescribed-notification continuity
 
 The accepted source/model matrix's base s 5(7)(b)–(c) service-return lifecycle did not itself require the separate prescribed-use evidence link. The new composite in `DVAActOnly.Section5CaptureLifecycle` requires the prescribed notification form/manner and complainant-service manner link, bound to the exact same lifecycle service facts, notification event and interim order. The active core exposes the composite. Implementation `5b44a4d035249e04382a1291e799c0497c90adfd`; core projection `e2ef41258311b09f256d820ca02ee3abefd24bf3`; exact-head CI pending. Source: current DVA s 5(7)(b)–(c), and `DVAActOnly.Section5PrescribedLink`.
+
+
+## U-164/U-165 — prescribed service/notification lifecycle traceability (1 January 2027)
+
+- **U-164 / s 5(7)(b)–(c):** `DVASection5ServiceReturnLifecycleCompliant` + `DVASection5PostRespondentServicePrescribedLinked` → `DVASection5ServiceReturnPrescribedLifecycleCompliant` → `dva_s5_7_8_lifecycle_requires_prescribed_notification_and_service` / `dva_s5_7_8_lifecycle_rejects_unprescribed_notification` → `act_only_core_s5_7_8_lifecycle_requires_prescribed_notification_and_service`.
+- **U-165 / s 6(5)–(6)(a):** `DVASection6FinalOrderCaptureLifecycleCompliant` + `DVASection6FinalOrderServicePrescribedLinked` + `DVASection6PoliceForwardingPrescribedLinked` → `DVASection6FinalOrderPrescribedCaptureLifecycleCompliant` → `dva_s6_5_6_lifecycle_requires_prescribed_service_and_forwarding` / `dva_s6_5_6_lifecycle_rejects_wrong_service_event` → `act_only_core_s6_5_6_lifecycle_requires_prescribed_service_and_forwarding`.
+
+Exact-head full CI passed at `d35454c2cb997f5689ee0fb4c2483b29067f453c` ([workflow 53131794618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131794618)). The correction closes the missing lifecycle composition joins, not the remaining Batch 16 global actor/order/chronology/alternatives/vacuity audit.
