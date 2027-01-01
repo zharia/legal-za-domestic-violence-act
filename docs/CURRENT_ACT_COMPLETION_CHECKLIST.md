@@ -681,3 +681,15 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [ ] 720-row/693-unit whole-Act source semantic/reverse-traceability assurance, including Preamble/Arrangement residuals.
 - [ ] Semantic-vacuity/cross-section identity integrity.
 - [ ] U-083/U-096 interpretation; commencement holds; external/delegated content; independent South African legal review.
+
+## Batch 14 — Preamble and Arrangement accepted
+
+- [x] 18/18 front-matter/Arrangement source units mapped.
+- [x] Exact long title and enacting formula recorded.
+- [x] 15 Preamble items typed with group and total cardinality proofs.
+- [x] 34 Arrangement entries (33 numbered sections plus Schedule) typed, unique and ordered; non-operative status explicit.
+- [x] Both modules imported by active DVA-only core.
+- [x] Exact-head full CI passed at `085000b6a33b2141c6a8e10bb1ba8db727d0f794` ([53111730949](https://github.com/zharia/legal-za-domestic-violence-act)).
+- [x] Full 27-row Preamble/Schedule register reconciled with Batch 10's nine Schedule units.
+- [ ] A1 source currency/effective intervals and Gazette visual review.
+- [ ] Global 720-row/693-unit semantic/reverse-traceability and semantic-vacuity/cross-section integrity.
