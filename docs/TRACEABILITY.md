@@ -554,3 +554,10 @@ The 676-row input manifest is checked against the historical register at commit 
 ## U-172 — s 8 member-of-SAPS active-core traceability (1 January 2027)
 
 `DVASection8BreachResponseMemberDefinitionLinkFacts` + `DVASection8BreachResponseMemberDefinitionLinked` → `dva_s8_4_a_handover_member_is_DVA_defined_member` and `dva_s8_5_6_same_member_identity_flows_through_response` → `act_only_core_s8_4_a_handover_member_is_DVA_defined_member` and `act_only_core_s8_5_6_same_member_identity_flows_through_response`. The existing source-level regressions cover valid same-member identity, substituted identity, unqualified member and the no-handover boundary. Exact-head full CI passed at `05800494dc59203712d3d77ab4cfcb0561e2d792` [53140933259](https://github.com/zharia/legal-za-domestic-violence-act).
+
+
+## U-174/U-175 — Batch 16A actor traceability (1 January 2027)
+
+- U-174 / s 4A(7): `DVASection4A7DirectionCompliant` → `dva_s4a_7_direction_requires_station_area_and_same_commanded_member` / `dva_s4a_7_rejects_member_identity_mismatch` → active-core same-member/station-commander projection and negative mismatch projection.
+- U-175 / s 18B(2)(d): `DVASection18BSceneAssistanceActorLinked` → route-specific SAPS-member and peace-officer qualification theorems → active-core projections for both alternatives.
+- Exact-head full CI passed at `f2a822623b9b4cbda22a4004a12ce63306589c51` [53141973495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141973495).

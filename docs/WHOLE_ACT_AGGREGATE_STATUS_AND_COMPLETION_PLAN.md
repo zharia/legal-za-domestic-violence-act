@@ -1084,3 +1084,8 @@ The s 8 member-of-SAPS definition link is now explicitly projected through the a
 - U-172: active-core projection for the s 8 DVA-defined SAPS member link and same-member continuity through harm assessment, conditional notice and charge-rights explanation; exact-head full CI passed [53140933259](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53140933259).
 - U-173: removed the unused s 8 duplicate-original identity field while retaining duplicate-to-notice identity, immediate forwarding and prima facie effect; exact-head full CI passed [53141297876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141297876).
 - Remaining: Batch 16A–16F global audits; U-083/U-096 and independent legal review; any commencement/external-law evidence outside the permitted source corpus.
+
+
+## Batch 16A focused actor-link progress — 1 January 2027
+
+U-172, U-174 and U-175 are closed for their defined technical sub-gates. The s 8 handover member link and same-member continuity are projected; the s 4A(7) typed SAPS member is bound to the directed member and station commander, with wrong-member-identity rejection; and both s 18B(2)(d) actor alternatives are projected. Exact-head full CI for U-174/U-175 passed at `f2a822623b9b4cbda22a4004a12ce63306589c51` [53141973495](https://github.com/zharia/legal-za-domestic-violence-act). These focused closures do not close the remaining whole-Act actor/protected-person audit.

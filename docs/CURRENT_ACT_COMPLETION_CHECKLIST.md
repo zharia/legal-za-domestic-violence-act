@@ -824,7 +824,7 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] U-168/U-169: s 5 respondent service, order effect, same order/court/respondent identity.
 - [x] U-170: s 6(1), (1A), (4) route-specific final-order form joined to service/forwarding/capture.
 - [x] Exact-head full CI passed at `c5652acda7062eff3754aba1f41a9b953309297b` ([workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128)).
-- [ ] U-171: resolve s 6(5) peace-officer identifying-court identity.
+- [x] U-171: s 6(5) peace-officer identifying-court identity typed and bound to the final-order/service court; exact-head full CI [53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147).
 - [ ] Remaining Batch 16 actor/protected-person, order/court/proceeding, chronology, statutory alternatives and semantic-vacuity audits.
 
 
@@ -877,3 +877,11 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Preserve existing positive, wrong-identity, unqualified-member and no-handover regressions.
 - [x] Exact-head full CI passed at `05800494dc59203712d3d77ab4cfcb0561e2d792` [53140933259](https://github.com/zharia/legal-za-domestic-violence-act).
 - [ ] Complete the remaining actor/protected-person consumer and hand-off audit across the Act.
+
+
+## Batch 16A — actor-definition projections (U-172/U-174/U-175)
+
+- [x] U-172: s 8(4)(a) SAPS-member definition and same-member continuity through s 8(5), conditional notice and s 8(6) projected through active core; full CI [53140933259](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53140933259).
+- [x] U-174: s 4A(7) direction binds typed SAPS-member evidence to the same member and named station commander; wrong-member-identity regression and core projection; full CI [53141973495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141973495).
+- [x] U-175: s 18B(2)(d) separate SAPS-member and peace-officer actor routes exposed through active core; full CI [53141973495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141973495).
+- [ ] Remaining Batch 16A actor/protected-person consumer audit across all mapped sections.

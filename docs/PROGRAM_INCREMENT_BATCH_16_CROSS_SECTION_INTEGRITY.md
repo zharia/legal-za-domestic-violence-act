@@ -160,3 +160,16 @@ Batch 16 still requires the wider actor/protected-person, order/court/proceeding
 **Correction:** Added `act_only_core_s8_4_a_handover_member_is_DVA_defined_member` and `act_only_core_s8_5_6_same_member_identity_flows_through_response` in `DomesticViolenceActCore.lean`. These expose the typed DVA section 1 qualification, member identity equality, and continuity through the s 8(5) harm assessment, conditional s 8(4)(c) notice and s 8(6) complainant-rights explanation. No external Police Service Act membership criteria were imported and the no-handover branch remains conditional.
 
 **Verification:** exact-head full CI passed at `05800494dc59203712d3d77ab4cfcb0561e2d792`, [workflow 53140933259](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53140933259). DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory all passed. **U-172 closed** for this active-core projection sub-gate. Batch 16A and Batch 16 overall remain open for the broader actor/protected-person audit.
+
+
+## U-174/U-175 — Batch 16A actor-definition projections — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+### U-174 — s 4A(7) monitoring-direction member identity
+
+The s 4A(7) direction predicate already required DVA section 1 member-of-SAPS evidence, identity equality with the directed member, command under the identified station commander and equality of the member's commanding-officer identity with that station commander. The active core exposed only the action-class inventory, not the direction's actor/command continuity. Added `act_only_core_s4a_7_direction_requires_DVA_member_and_same_station_commander` and `act_only_core_s4a_7_direction_rejects_member_identity_mismatch`; added the generic negative theorem `dva_s4a_7_rejects_member_identity_mismatch`.
+
+### U-175 — s 18B(2)(d) scene-assistance actor alternatives
+
+The source model already distinguished the member-of-SAPS and peace-officer routes and bound each typed qualification to the actor identity, with positive and negative regressions. The active core did not expose those route-specific definition links. Added active-core projections for both alternatives; the two statutory routes remain distinct and neither external Police Service Act nor Criminal Procedure Act qualification is opened or reconstructed.
+
+**Verification:** exact-head full CI passed at `f2a822623b9b4cbda22a4004a12ce63306589c51`, [workflow 53141973495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141973495), including DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory. U-174 and U-175 are closed for active-core projection and the stated regression scope. Batch 16A overall remains open for the remaining actor/protected-person hand-offs.

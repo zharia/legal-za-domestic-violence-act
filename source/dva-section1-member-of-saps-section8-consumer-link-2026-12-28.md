@@ -32,3 +32,8 @@ Initial CI exposed a reversed identity-equality composition in the downstream me
 ## Active-core projection — U-172 (1 January 2027)
 
 The existing typed member-of-SAPS link and its regression suite are now explicitly projected by the active core through `act_only_core_s8_4_a_handover_member_is_DVA_defined_member` and `act_only_core_s8_5_6_same_member_identity_flows_through_response`. Exact-head full CI passed at `05800494dc59203712d3d77ab4cfcb0561e2d792` [53140933259](https://github.com/zharia/legal-za-domestic-violence-act). The external membership definition remains opaque, and no-handover remains outside the qualification trigger.
+
+
+## U-172/U-174/U-175 active-core projection update — 1 January 2027
+
+The section 8 member link, s 4A(7) direction member/commander identity link and s 18B(2)(d) SAPS-member/peace-officer alternatives are now exposed through `DomesticViolenceActCore.lean`. Exact-head full CI for the s 4A(7) and s 18B projections passed at `f2a822623b9b4cbda22a4004a12ce63306589c51` [53141973495](https://github.com/zharia/legal-za-domestic-violence-act).

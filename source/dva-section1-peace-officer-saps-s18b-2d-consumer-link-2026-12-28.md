@@ -25,3 +25,8 @@ The two routes remain distinct. No Criminal Procedure Act or Police Service Act 
 ## Verification
 
 Module commit: `5d558d352d0e4cb743694c8953a5667bf59c573e`. Core integration commit: `d1a56544cf12ec6f5044692ebddf13f915ce4f3f`. Exact-head full CI [52392132127](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52392132127) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
+
+
+## Active-core projection update — U-175 (1 January 2027)
+
+Both s 18B(2)(d) scene-assistance actor alternatives are now exposed through the active core: DVA-defined member of SAPS and DVA-defined peace officer. Each preserves its typed actor identity and external qualification boundary. Exact-head full CI passed at `f2a822623b9b4cbda22a4004a12ce63306589c51` [53141973495](https://github.com/zharia/legal-za-domestic-violence-act).

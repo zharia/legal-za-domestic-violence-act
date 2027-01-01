@@ -2833,3 +2833,12 @@ Batch 16 overall remains open for U-171 and the remaining actor/protected-person
 ## U-172 — s 8 member-of-SAPS definition link not projected through active core — CLOSED; FULL CI VERIFIED (1 January 2027)
 
 The s 8(4)(a) member-of-SAPS link already existed in `DVAActOnly/Section8BreachResponse.lean`, with positive, wrong-identity, unqualified-member and no-handover regressions. The active core did not expose that typed link or its member-continuity theorem. Added two core theorems exposing (i) the typed DVA section 1 member qualification and identity equality with the handover actor, and (ii) same-member continuity through the s 8(5) assessment, conditional s 8(4)(c) notice and s 8(6) charge-rights explanation. Exact-head full CI passed at `05800494dc59203712d3d77ab4cfcb0561e2d792` [53140933259](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53140933259). The external Police Service Act qualification remains opaque; the no-handover branch remains conditional. U-172 closed for active-core reachability; Batch 16A overall remains open.
+
+
+## U-174 — s 4A(7) direction member identity/core projection — CLOSED; FULL CI VERIFIED
+
+The active core now exposes the DVA-defined SAPS member qualification, equality of the qualification evidence identity with the directed member identity, and equality of the member's commanding-officer identity with the named station commander. Added a negative member-identity mismatch theorem. Exact-head full CI passed at `f2a822623b9b4cbda22a4004a12ce63306589c51` [53141973495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141973495).
+
+## U-175 — s 18B(2)(d) scene-assistance actor routes/core projection — CLOSED; FULL CI VERIFIED
+
+The active core now exposes both distinct s 18B(2)(d) actor alternatives: DVA-defined member of SAPS and DVA-defined peace officer. Each route retains its typed identity equality and qualification evidence. Existing positive and negative route regressions remain in `DVAActOnly/Section18BSceneAssistanceActorLink.lean`. Exact-head full CI passed at `f2a822623b9b4cbda22a4004a12ce63306589c51` [53141973495](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141973495).

@@ -599,3 +599,8 @@ Independently verified the reconstructed 676-row input against the exact histori
 ## U-172 closed — s 8 member-of-SAPS definition link exposed through active core (1 January 2027)
 
 The typed section 1 member-of-SAPS link for s 8(4)(a) was already modelled and regression-tested, including same identity, unqualified-member rejection and the no-handover conditional boundary. The active core lacked an explicit projection. Added core theorems exposing the typed qualification and identity equality, and same-member propagation through s 8(5), conditional s 8(4)(c) notice and s 8(6). Exact-head full CI passed at `05800494dc59203712d3d77ab4cfcb0561e2d792` [53140933259](https://github.com/zharia/legal-za-domestic-violence-act), including DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory. U-172 closed. This closes one actor-link reachability sub-gate, not the whole Batch 16A audit.
+
+
+## Batch 16A — U-174/U-175 closed (1 January 2027)
+
+Added active-core projections for the s 4A(7) monitoring-direction member identity/command continuity and both s 18B(2)(d) scene-assistance actor alternatives (DVA-defined SAPS member or peace officer). Added a negative s 4A(7) member-identity mismatch theorem; s 18B already had positive and negative route regressions. Exact-head full CI passed at `f2a822623b9b4cbda22a4004a12ce63306589c51` [53141973495](https://github.com/zharia/legal-za-domestic-violence-act). These are focused actor-link closures, not global Batch 16A acceptance.

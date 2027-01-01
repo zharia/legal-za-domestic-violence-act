@@ -83,3 +83,8 @@ Accepted consumer chain:
 - s 13 service-fee and residence-definition consumers now carry the same actor evidence fields and continue to bind the affected recipient and shared-residence parties.
 
 The Sheriffs Act and Criminal Procedure Act substantive qualification tests remain opaque evidence inputs. **Accepted bounded A5 consumer increment; A5 remains open.**
+
+
+## Batch 16A actor projection update — s 4A(7) and s 18B(2)(d) (1 January 2027)
+
+The active core now exposes the s 4A(7) direction's typed DVA member qualification, member identity equality and same station-commander command identity; a negative member-identity mismatch theorem was added. The s 18B(2)(d) member-of-SAPS and peace-officer alternatives are also exposed through the active core, preserving both typed qualification routes. Exact-head full CI passed at `f2a822623b9b4cbda22a4004a12ce63306589c51` [53141973495](https://github.com/zharia/legal-za-domestic-violence-act).
