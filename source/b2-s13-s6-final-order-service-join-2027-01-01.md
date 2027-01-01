@@ -21,7 +21,7 @@ The composition does not force the respondent-side document group onto complaina
 
 ## Verification
 
-Code commits: `23f3650e40ff62294e0ec5aed5deb150bdf82961` (s 13-to-s 6 join module) and `02d2c73a137897c2b6b94114c3d4a2c5e85dd321` (active-core projection). Exact-head full CI is pending; do not close U-199 until the DVA-only boundary, proof-hole scan, pinned toolchain, full Lean build and executable model inventory pass.
+Code commits: `23f3650e40ff62294e0ec5aed5deb150bdf82961` (s 13-to-s 6 join module), `a3d5a8a928df262eed980b03305b0a84a2117361` (bind the service document to the actual recipient field), `4e4d4f4e8a86f7c97377edffb2d1a566469d1efe` (recipient/document mismatch regressions), and `fbadbbc2e1d2caa314cd404f8d1ce908e1259260` (active-core recipient projections). Exact-head full CI [53198545882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53198545882) passed at `fbadbbc2e1d2caa314cd404f8d1ce908e1259260`, including DVA-only boundary, proof-hole scan, full Lean build and executable model inventory. **U-199 is closed** for this bounded s 13-to-s 6 document/recipient join.
 
 
 ## Follow-on regression correction — 1 January 2027
