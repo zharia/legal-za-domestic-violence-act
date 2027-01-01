@@ -494,3 +494,9 @@ The previously open semantic tranches are now closed at batch level:
 Batch 11 A5 is accepted for all 52 section 1 definition candidates. Each term has a source-first occurrence disposition and a consumer-to-active-module/predicate/test or explicit class-level/external/no-use disposition. The prescribed-use sub-inventory is 72/72 exact, duplicate-free, complete and operationally joined. The functionary source scan is complete; the 46-hit domestic-violence consumer scan is complete; U-155 closes the s 3A typed-evidence/same-incident identity gap; U-156 closes the incident/report/suspicion procedural-stage disposition.
 
 Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)). U-083 and U-096 remain explicit interpretive holds. A1/B1 source-currency/effective-interval and Gazette visual review, external/delegated content, commencement intervals, semantic-vacuity/cross-section integrity and Stage 10 independent South African legal review remain open.
+
+## Batch 14 accepted — Preamble and Arrangement (1 January 2027)
+
+All 18 non-Schedule rows in the 27-row Preamble/Schedule register are now mapped: exact long title and enacting formula constants; 15 typed Preamble items with per-group and total cardinality proofs; and a 34-entry Arrangement inventory (33 numbered section headings plus Schedule) with uniqueness and Schedule-last proofs. Preamble and Arrangement are imported by the active core. Exact-head full CI passed at `085000b6a33b2141c6a8e10bb1ba8db727d0f794` ([53111730949](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+Together with Batch 10's nine Schedule parent/operative units, the full 27-row Preamble/Schedule register is reconciled. A1 source currency/effective intervals remain open; 720/720 locator mapping is not itself semantic/legal acceptance.
