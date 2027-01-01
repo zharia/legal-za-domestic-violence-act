@@ -994,7 +994,10 @@ private def s4aNotificationFacts :
     noticeServedOnRespondentOrReturnReceived := True
     complainantNotifiedOfNoticeService := True
     certifiedCopyOfNoticeForwardedToComplainant := True
-    notificationsAndForwardingInPrescribedFormAndManner := True }
+    notificationsAndForwardingInPrescribedFormAndManner := True
+    applicationOutcomeNotificationIdentity := 601
+    serviceNotificationIdentity := 602
+    certifiedCopyForwardIdentity := 603 }
 
 private def s4aNotificationLinkFixture :
     DVASection4AClerkNotificationComplainantLinkFacts :=
