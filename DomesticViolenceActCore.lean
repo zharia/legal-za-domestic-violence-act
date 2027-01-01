@@ -1926,6 +1926,51 @@ theorem act_only_core_s5_s6_clerk_service_route_uses_DVA_definition
       DVASection1ClerkOfCourtQualifies clerkFacts :=
   dva_s5_s6_directed_service_clerk_route_requires_same_DVA_clerk f h hClerkRoute
 
+theorem act_only_core_s5_s6_sheriff_service_route_uses_DVA_definition
+    (f : DVASection5And6DirectedServiceFacts)
+    (h : DVASection5And6DirectedServiceCompliant f)
+    (hSheriffRoute : f.serviceActorFacts.route = .sheriff) :
+    ∃ sheriffFacts,
+      f.serviceActorFacts.sheriffFacts = some sheriffFacts ∧
+        sheriffFacts.personIdentity = f.serviceActorFacts.actorIdentity ∧
+        DVASection1SheriffQualifies sheriffFacts :=
+  dva_s5_s6_directed_service_sheriff_route_requires_same_DVA_sheriff
+    f h hSheriffRoute
+
+theorem act_only_core_s5_s6_peace_officer_service_route_uses_DVA_definition
+    (f : DVASection5And6DirectedServiceFacts)
+    (h : DVASection5And6DirectedServiceCompliant f)
+    (hPeaceOfficer : f.serviceActorFacts.route = .peaceOfficerIdentifiedByCourt) :
+    (∃ peaceOfficerFacts,
+      f.serviceActorFacts.peaceOfficerFacts = some peaceOfficerFacts ∧
+        peaceOfficerFacts.personIdentity = f.serviceActorFacts.actorIdentity ∧
+        DVASection1PeaceOfficerQualifies peaceOfficerFacts) ∧
+      f.serviceActorFacts.peaceOfficerIdentifyingCourtIdentity =
+        some f.directingCourtIdentity :=
+  dva_s5_s6_directed_service_peace_officer_route_requires_same_DVA_peace_officer
+    f h hPeaceOfficer
+
+theorem act_only_core_s5_s6_rejects_sheriff_identity_mismatch
+    (f : DVASection5And6DirectedServiceFacts)
+    (hSheriffRoute : f.serviceActorFacts.route = .sheriff)
+    (hWrong : ∀ sheriffFacts,
+      f.serviceActorFacts.sheriffFacts = some sheriffFacts →
+      sheriffFacts.personIdentity ≠ f.serviceActorFacts.actorIdentity) :
+    ¬ DVASection5And6DirectedServiceCompliant f :=
+  dva_s5_s6_directed_service_rejects_sheriff_identity_mismatch
+    f hSheriffRoute hWrong
+
+theorem act_only_core_s5_s6_rejects_peace_officer_identity_mismatch
+    (f : DVASection5And6DirectedServiceFacts)
+    (hPeaceOfficer : f.serviceActorFacts.route = .peaceOfficerIdentifiedByCourt)
+    (hWrong : ∀ peaceOfficerFacts,
+      f.serviceActorFacts.peaceOfficerFacts = some peaceOfficerFacts →
+      peaceOfficerFacts.personIdentity ≠ f.serviceActorFacts.actorIdentity) :
+    ¬ DVASection5And6DirectedServiceCompliant f :=
+  dva_s5_s6_directed_service_rejects_peace_officer_identity_mismatch
+    f hPeaceOfficer hWrong
+
+
 theorem act_only_core_s5_3_c_requires_same_qualified_clerk
     (f : DVASection5ClerkInterimOrderNotificationFacts)
     (h : DVASection5ClerkInterimOrderNotificationSatisfied f) :
