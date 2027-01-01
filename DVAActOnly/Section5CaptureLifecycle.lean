@@ -580,6 +580,7 @@ theorem dva_s5_4_b_c_lifecycle_rejects_wrong_notification_event
 private def s5NoOrderApplicationFacts :
     DVASection4DirectApplicationFacts :=
   { applicantIdentity := 90
+    applicationIdentity := 500
     complainantEvidence := .direct {
       personIdentity := 90
       respondentIdentity := 20
