@@ -1142,8 +1142,12 @@ theorem act_only_core_s17_2_penalty_limit :
   dva_s17_2_penalty_six_months
 
 theorem act_only_core_s17_4_penalty_limit :
-    DVASection17Subsection4Penalty.maximumImprisonmentMonths = 36 :=
-  dva_s17_4_penalty_thirty_six_months
+    DVASection17Subsection4Penalty.maximumImprisonmentMonths = 3 :=
+  dva_s17_4_penalty_three_months
+
+theorem act_only_core_s17_4_penalty_rejects_thirty_six_months :
+    DVASection17Subsection4Penalty.maximumImprisonmentMonths ≠ 36 :=
+  dva_s17_4_penalty_is_not_thirty_six_months
 
 /-- Section 17(4) is the same failure offence defined by section 2B(4);
 the offence is not broadened or redefined at the penalty section. -/
