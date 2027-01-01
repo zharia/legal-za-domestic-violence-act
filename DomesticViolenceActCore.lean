@@ -2173,7 +2173,7 @@ theorem act_only_core_s5_4_b_c_notification_application_identity_matches_lifecyc
     notificationPrescribedLinkFacts.notificationFacts.applicationIdentity =
       lifecycleFacts.applicationIdentity :=
   (dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
-    lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts h).2.2
+    lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts h).2.2.2
 
 theorem act_only_core_s5_4_a_triggered_service_requires_positive_event_and_notice_identities
     (f : DVASection5ClerkCauseServiceFacts)
