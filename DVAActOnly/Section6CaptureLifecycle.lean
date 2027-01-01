@@ -520,6 +520,12 @@ example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
     DVASection1CaptureQualifies,
     s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
 
+
+example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
+    { s6FinalOrderCaptureLifecycleFixture with courtIdentity := 71 } := by
+  exact dva_s6_5_6_lifecycle_rejects_different_issuing_and_service_courts
+    _ (by decide)
+
 private def s6FinalOrderCaptureLifecycleSheriffFixture :
     DVASection6FinalOrderCaptureLifecycleFacts :=
   { s6FinalOrderCaptureLifecycleFixture with
