@@ -1341,3 +1341,15 @@ The section 2A(2)–(3) reporting/procedure/protection composition already exist
 ## U-212 — section 4A(11) expiry-report prescribed information/manner active-core projection — IMPLEMENTED; CI PENDING
 
 The expiry-report prescribed-information and prescribed-manner composition already existed in `Section4APrescribedLink.lean`, with each evidence record bound to the same report identity and negative mismatch theorems. The active core exposed the base expiry-report notice/clerk lifecycle but not this composed prescribed-use link. Added `act_only_core_s4a_11_expiry_report_uses_prescribed_information_and_manner` to expose the existing predicate unchanged. Source: `source/b2-s4a11-expiry-report-prescribed-active-core-2027-01-01.md`. Code commit: `976908f0088c905f23b43082224beac252dcfccf`; exact-head full CI is pending. Do not close U-212 until all gates, including executable model inventory, pass.
+
+
+
+## 1 January 2027 — U-209 expanded section 7 order-context and lifecycle integrity — CLOSED; EXACT-HEAD FULL CI PASSED
+
+The section 7 lifecycle integration now covers the source-sensitive s 5 interim-order / s 6 final-order context and the s 7(4) emergency monetary-relief order; the s 7(1)(a), (b), (d), (e), (f), (g), and (h) route contexts; the existing s 7(1)(c) shared-residence prohibition and s 7(3) housing-payment joins; s 7(2) additional conditions; s 7(5)(a)–(b) address omission/safety directions and (c) child-address non-disclosure; s 7(6) child-contact powers; and s 7(7)(b) limited-period continuation. Active-core projections expose the added joins.
+
+Conditionality is preserved: safety-direction identity constraints apply only when a direction is issued; the s 7(7)(b) order/court join applies only when both statutory opinion predicates are formed. The attempted s 7(4A)-to-issued-final-order join was removed because the enacted paragraph requires evidence from a s 6 hearing but does not expressly require that a final protection order was issued; the existing s 7(4A) chain retains its internal same-hearing/order-reference/respondent/report/certification links. No new final-order prerequisite is inferred.
+
+Code head: `c8b5b5208c852fa2bf0925219923770a036ab1c4`. Documentation-synchronised exact-head full CI passed at `59d5c5c18ebfee7426c42db7fbde8f5e02bb15c1`, [workflow 53203983930](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203983930). All gates passed: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-209 closed** for this bounded section 7 order/court/party lifecycle integration.
+
+Source/model record: `source/b2-s7-protection-order-and-emergency-relief-lifecycle-join-2027-01-01.md`. The global Batch 16A–16F review and U-157 substantive assurance remain open; this focused acceptance is not whole-Act completion.
