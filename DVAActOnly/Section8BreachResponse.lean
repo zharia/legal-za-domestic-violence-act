@@ -163,7 +163,6 @@ structure DVASection8NoticeFacts where
   clerkIdentity : Nat
   clerkFacts : DVASection1ClerkOfCourtFacts
   clerkCourtIdentity : Nat
-  duplicateOriginalIdentity : Nat
   duplicateRefersToNoticeIdentity : Nat
   duplicateOriginalForwardedToClerkImmediately : Prop
   duplicateOriginalProducedInCourt : Prop
@@ -431,7 +430,6 @@ private def s8Notice : DVASection8NoticeFacts :=
     clerkIdentity := 30
     clerkFacts := s8ClerkFacts
     clerkCourtIdentity := 1
-    duplicateOriginalIdentity := 81
     duplicateRefersToNoticeIdentity := 80
     duplicateOriginalForwardedToClerkImmediately := True
     duplicateOriginalProducedInCourt := False
