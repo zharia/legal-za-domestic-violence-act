@@ -54,7 +54,8 @@ example : DVASection13AlternativeServiceOrderCompliant
     s13AlternativeServiceCourt]
 
 example : ¬ DVASection13AlternativeServiceOrderCompliant
-    { courtFacts := s13AlternativeServiceCourt
+    { alternativeServiceOrderIdentity := 130
+      courtFacts := s13AlternativeServiceCourt
       courtSatisfiedPrescribedServiceCannotBeEffected := False
       courtMadeAlternativeServiceOrder := True
       orderSpecifiesAlternativeFormOrManner := True } := by
