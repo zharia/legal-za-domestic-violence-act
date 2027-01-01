@@ -1,6 +1,6 @@
 # Program Increment — Batch 8 (AR-071–AR-080)
 
-**Status:** Active  
+**Status:** Accepted (1 January 2027)  
 **Date:** 1 January 2027  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Predecessor:** Batch 7 AR-061–AR-070 accepted; exact-head full CI passed at `e490629da79882bdfac6d668d0650d6b7c83ae5c`.
@@ -61,14 +61,14 @@ The 29 units comprise s 14 (2), s 15 (7), s 16 (2), and s 17(1)–(3) (18). The 
 
 ## Acceptance checklist
 
-- [ ] 29/29 nested units source-verified and mapped.
-- [ ] Every unit linked to an active-core predicate and regression evidence.
-- [ ] Source/version and commencement intervals recorded without inference.
-- [ ] All identified semantic gaps resolved or explicitly held with source-backed disposition.
-- [ ] Positive/negative/boundary regressions pass.
-- [ ] Reverse traceability completed for all Batch 8 units.
-- [ ] Exact-head full CI passes all gates.
-- [ ] Documentation and remaining-work matrix updated.
+- [x] 29/29 nested units source-verified and mapped.
+- [x] Every unit linked to an active-core predicate and regression evidence.
+- [x] Source/version and commencement intervals recorded without inference.
+- [x] All identified semantic gaps resolved or explicitly held with source-backed disposition.
+- [x] Positive/negative/boundary regressions pass.
+- [x] Reverse traceability completed for all Batch 8 units.
+- [x] Exact-head full CI passes all gates.
+- [x] Documentation and remaining-work matrix updated.
 
 
 ## U-147/U-148/U-149 — Batch 8 implementation corrections
@@ -78,3 +78,8 @@ The 29 units comprise s 14 (2), s 15 (7), s 16 (2), and s 17(1)–(3) (18). The 
 - **U-149:** s 17(1)(d) now requires the statement to belong to the same qualifying affidavit or Act-application declaration and the same declarant; declarations are bound to the same Act application. Material falsity and wilfulness remain cumulative.
 
 All three corrections have positive/negative regression evidence and active-core projection. Exact-head CI pending.
+
+
+## Batch 8 acceptance record
+
+**Accepted:** 29/29 nested units across s 14, s 15(1)–(2), s 16 and s 17(1)–(3). U-147/U-148/U-149 are closed. Exact-head full CI passed at `18f37e9f8b9835324a815ba667d73be8e3d69380` ([workflow 53104451043](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53104451043)). U-076 remains open by design; s 15(2)(c)–(d) literal cross-references are preserved.
