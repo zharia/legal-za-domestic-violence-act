@@ -1230,3 +1230,16 @@ These bounded technical closures do not complete Batch 16A–16F globally, U-157
 **Verification:** code commit `f38b9b30b44aa4510d9516258a562a7943fcdcec`; exact-head full CI passed at the same head, [workflow 53198956564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53198956564), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory. **U-202 closed** for this bounded service-record/order continuity gap.
 
 Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+## 1 January 2027 — U-203 downstream joins require the full s 6 issued-order/form/service/capture lifecycle — CLOSED; EXACT-HEAD FULL CI PASSED
+
+**Finding:** The s 8 warrant/breach-response, s 9 notification and station-commander, s 10 variation/decision/clerk-notice, and s 13 shared-residence service joins accepted the base s 6 service/forwarding/capture lifecycle. They did not require the separately formalised s 6 final-order issuance and route-specific prescribed-form lifecycle.
+
+**Correction:** Each downstream join now carries the s 6 service-prescribed, forwarding-prescribed and final-order-prescribed link facts and requires `DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant`. This binds the actual s 6 order facts, route-specific prescribed form, service and forwarding evidence, order identity, court and parties to the same lifecycle before a downstream section can consume it.
+
+**Source/model record:** `source/b2-s6-full-issued-order-lifecycle-in-downstream-joins-2027-01-01.md`.
+
+**Verification:** code commit `e863ddf27ead92ff3f901d4916e4dba0f1c2f48d`; exact-head full CI passed at the same head, [workflow 53199425691](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53199425691), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory. **U-203 closed** for this bounded cross-section lifecycle gap.
+
+Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
