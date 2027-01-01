@@ -695,3 +695,15 @@ Detailed source/model/test disposition: `source/b2-s5-s6-event-correlation-integ
 A recursive repository-tree/import-graph audit found 154 DVA-only Lean modules and 152 direct imports in `DomesticViolenceActCore.lean`. The remaining two modules (`DVAActOnly.Reporting` and `DVAActOnly.Section5BDirectedParticulars`) are imported transitively by modules directly imported by the core. **154/154 module reachability is verified.** The exact import edges and audit method are in `source/b2-active-core-import-reachability-2027-01-01.md`.
 
 This closes only the active-core reachability sub-gate. Semantic-vacuity, unused/disconnected facts, duplicate definitions and complete source-to-predicate/test assurance remain open under Batch 16E/U-157.
+
+
+## 1 January 2027 — Batch 16 focused s 13/s 6 integrity corrections — ACCEPTED
+
+The follow-on cross-section pass identified two additional concrete gaps after U-185:
+
+- **s 13 service-event continuity:** effected ordinary service and shared-residence personal service now require positive internal service-event correlation identities on the applicable branch. The end-to-end s 13(a)/(b) composition binds ordinary and shared-residence service to the same service event. Added zero-event rejection, positive extraction, no-shared-residence conditionality and active-core projections.
+- **s 6(5) issuing/service court continuity:** the final-order capture lifecycle now binds its issuing-court identity to the court recorded on the final-order service facts. The peace-officer identifying court is composed with that lifecycle equality; the proof uses an explicit equality composition rather than a fragile rewrite.
+
+Exact-head full CI passed at `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5`, workflow [53190575372](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53190575372), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory. **The focused s 13 and s 6 defects are accepted as corrected.**
+
+This does not close Batch 16 globally. Actor/protected-person continuity, broader order/court/proceeding continuity, incident/document chronology, alternatives/conditionality, semantic-vacuity/unused-fact review, reverse traceability, U-157 substantive assurance and independent legal/source holds remain open.
