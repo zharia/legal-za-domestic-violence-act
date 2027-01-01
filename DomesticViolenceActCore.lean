@@ -2308,6 +2308,22 @@ theorem act_only_core_s10_3_notice_requires_same_qualified_clerk
       f.clerkFacts.personIdentity = f.clerkIdentity :=
   ⟨h.1,h.2.1⟩
 
+theorem act_only_core_s9_4_a_triggered_notification_requires_positive_event_identity
+    (f : DVASection9ClerkFinalOrderNotificationFacts)
+    (h : DVASection9ClerkFinalOrderNotificationSatisfied f)
+    (hIssued : f.finalProtectionOrderIssuedAgainstRespondent) :
+    0 < f.notificationEventIdentity :=
+  dva_s9_4_a_triggered_notification_requires_positive_event_identity
+    f h hIssued
+
+theorem act_only_core_s10_3_triggered_notice_requires_positive_identity
+    (f : DVASection10ClerkNoticeForwardingFacts)
+    (h : DVASection10ClerkNoticeForwardingSatisfied f)
+    (hVariedOrSetAside : f.protectionOrderVariedOrSetAside) :
+    0 < f.noticeIdentity :=
+  dva_s10_3_triggered_notice_requires_positive_identity
+    f h hVariedOrSetAside
+
 theorem act_only_core_s13_1_a_clerk_service_requires_same_qualified_clerk
     (f : DVASection13ServiceFacts)
     (h : DVASection13ServiceCompliant f)
