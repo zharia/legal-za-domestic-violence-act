@@ -45,3 +45,73 @@ The earlier s 3A identity batch passed exact-head full CI [53033913564](https://
 - Complete any remaining AR-011–020 nested-unit source/semantic and reverse-traceability checks; this note does not close all 720-unit review obligations.
 - **Batch 3:** AR-021–030, covering the remaining s 4A execution/capture lifecycle and s 5 order/child-investigation provisions.
 - Continue in ten-rule groups through AR-093. Each batch must include source reconciliation, actor/trigger/identity review, positive/negative/boundary regressions, reverse traceability and exact-head CI.
+
+
+
+## Batch 2 nested-unit acceptance matrix — 49 units
+
+| Canonical source-unit ID | Statutory unit | Active DVA-only module(s) | Predicate/theorem/regression evidence |
+|---|---|---|---|
+| `DVA:component:s-3a` | s 3A | `DVAActOnly.Section3APrivateResidenceEntry` | GatewayAvailable; EntryExecutionCompliant; report/offence/suspicion identities; U-155 same-incident typed DVA evidence link |
+| `DVA:s-3a:L723:1` | s 3A(1) | `DVAActOnly.Section3APrivateResidenceEntry` | GatewayAvailable; EntryExecutionCompliant; report/offence/suspicion identities; U-155 same-incident typed DVA evidence link |
+| `DVA:s-3a:L725:a` | s 3A(1)(a) | `DVAActOnly.Section3APrivateResidenceEntry` | GatewayAvailable; EntryExecutionCompliant; report/offence/suspicion identities; U-155 same-incident typed DVA evidence link |
+| `DVA:s-3a:L728:b` | s 3A(1)(b) | `DVAActOnly.Section3APrivateResidenceEntry` | GatewayAvailable; EntryExecutionCompliant; report/offence/suspicion identities; U-155 same-incident typed DVA evidence link |
+| `DVA:s-3a:L733:2` | s 3A(2) | `DVAActOnly.Section3APrivateResidenceEntry` | GatewayAvailable; EntryExecutionCompliant; report/offence/suspicion identities; U-155 same-incident typed DVA evidence link |
+| `DVA:s-3a:L735:a` | s 3A(2)(a) | `DVAActOnly.Section3APrivateResidenceEntry` | GatewayAvailable; EntryExecutionCompliant; report/offence/suspicion identities; U-155 same-incident typed DVA evidence link |
+| `DVA:s-3a:L738:b` | s 3A(2)(b) | `DVAActOnly.Section3APrivateResidenceEntry` | GatewayAvailable; EntryExecutionCompliant; report/offence/suspicion identities; U-155 same-incident typed DVA evidence link |
+| `DVA:component:s-4` | s 4 | `DVAActOnly.Section4Applications` | Section component/structural source node |
+| `DVA:s-4:L745:1` | s 4(1) | `DVAActOnly.Section4Applications`, `DVAActOnly.Court` | DirectApplicationPermitted; same complainant, court/jurisdiction, ex parte, prescribed form/manner and urgent direct-lodgement route |
+| `DVA:s-4:L746:a` | s 4(1)(a) | `DVAActOnly.Section4Applications`, `DVAActOnly.Court` | DirectApplicationPermitted; same complainant, court/jurisdiction, ex parte, prescribed form/manner and urgent direct-lodgement route |
+| `DVA:s-4:L749:b` | s 4(1)(b) | `DVAActOnly.Section4Applications`, `DVAActOnly.Court` | DirectApplicationPermitted; same complainant, court/jurisdiction, ex parte, prescribed form/manner and urgent direct-lodgement route |
+| `DVA:s-4:L750:i` | s 4(1)(b)(i) | `DVAActOnly.Section4Applications`, `DVAActOnly.Court` | DirectApplicationPermitted; same complainant, court/jurisdiction, ex parte, prescribed form/manner and urgent direct-lodgement route |
+| `DVA:s-4:L753:aa` | s 4(1)(b)(i)(aa) | `DVAActOnly.Section4Applications`, `DVAActOnly.Court` | DirectApplicationPermitted; same complainant, court/jurisdiction, ex parte, prescribed form/manner and urgent direct-lodgement route |
+| `DVA:s-4:L755:bb` | s 4(1)(b)(i)(bb) | `DVAActOnly.Section4Applications`, `DVAActOnly.Court` | DirectApplicationPermitted; same complainant, court/jurisdiction, ex parte, prescribed form/manner and urgent direct-lodgement route |
+| `DVA:s-4:L759:ii` | s 4(1)(b)(ii) | `DVAActOnly.Section4Applications`, `DVAActOnly.Court` | DirectApplicationPermitted; same complainant, court/jurisdiction, ex parte, prescribed form/manner and urgent direct-lodgement route |
+| `DVA:s-4:L763:2` | s 4(2) | `DVAActOnly.Section4Applications` | ClerkInformationDuty; both Act-relief and criminal-complaint information; recipient route |
+| `DVA:s-4:L767:a` | s 4(2)(a) | `DVAActOnly.Section4Applications` | ClerkInformationDuty; both Act-relief and criminal-complaint information; recipient route |
+| `DVA:s-4:L769:b` | s 4(2)(b) | `DVAActOnly.Section4Applications` | ClerkInformationDuty; both Act-relief and criminal-complaint information; recipient route |
+| `DVA:s-4:L772:3` | s 4(3) | `DVAActOnly.Section4Applications`, `DVAActOnly.Functionary` | OnBehalfApplicationQualifies; functionary/material-interest alternatives; consent and two exceptions; applicant/complainant identity |
+| `DVA:s-4:L773:a` | s 4(3)(a) | `DVAActOnly.Section4Applications`, `DVAActOnly.Functionary` | OnBehalfApplicationQualifies; functionary/material-interest alternatives; consent and two exceptions; applicant/complainant identity |
+| `DVA:s-4:L777:b` | s 4(3)(b) | `DVAActOnly.Section4Applications`, `DVAActOnly.Functionary` | OnBehalfApplicationQualifies; functionary/material-interest alternatives; consent and two exceptions; applicant/complainant identity |
+| `DVA:s-4:L780:i` | s 4(3)(b)(i) | `DVAActOnly.Section4Applications`, `DVAActOnly.Functionary` | OnBehalfApplicationQualifies; functionary/material-interest alternatives; consent and two exceptions; applicant/complainant identity |
+| `DVA:s-4:L783:ii` | s 4(3)(b)(ii) | `DVAActOnly.Section4Applications`, `DVAActOnly.Functionary` | OnBehalfApplicationQualifies; functionary/material-interest alternatives; consent and two exceptions; applicant/complainant identity |
+| `DVA:s-4:L785:4` | s 4(4) | `DVAActOnly.Section4Applications`, `DVAActOnly.Court` | ChildIndependentApplicationPermitted; under-18 and representative routes; no parental consent/assistance requirement |
+| `DVA:s-4:L789:5` | s 4(5) | `DVAActOnly.Section4Applications`, `DVAActOnly.Court` | OutsideHoursConsiderationAvailable; same application/court/complainant; immediate-harm gateway |
+| `DVA:s-4:L794:6` | s 4(6) | `DVAActOnly.Section4Applications` | SupportingAffidavitMayAccompany; knowledge-of-matter condition; same-application link; optionality |
+| `DVA:s-4:L797:7` | s 4(7) | `DVAActOnly.Section4Applications`, `DVAActOnly.Section4CaptureLifecycle` | Immediate clerk submission and capture of application/all supporting affidavits; same clerk/repository; document identity/disjointness |
+| `DVA:s-4:L798:a` | s 4(7)(a) | `DVAActOnly.Section4Applications`, `DVAActOnly.Section4CaptureLifecycle` | Immediate clerk submission and capture of application/all supporting affidavits; same clerk/repository; document identity/disjointness |
+| `DVA:s-4:L802:b` | s 4(7)(b) | `DVAActOnly.Section4Applications`, `DVAActOnly.Section4CaptureLifecycle` | Immediate clerk submission and capture of application/all supporting affidavits; same clerk/repository; document identity/disjointness |
+| `DVA:component:s-4a` | s 4A | `DVAActOnly.Section4AApplicationWindow` | Section 4A structural component |
+| `DVA:s-4a:L808:1` | s 4A(1) | `DVAActOnly.Section4AApplicationWindow`, `DVAActOnly.Section4AResidenceDefinitionLink`, `DVAActOnly.Section4ASupportingAffidavits`, `DVAActOnly.Section4CaptureLifecycle` | Three distinct application windows; same complainant/respondent/joint residence; optional affidavit; timely clerk submission/capture |
+| `DVA:s-4a:L810:a` | s 4A(1)(a) | `DVAActOnly.Section4AApplicationWindow`, `DVAActOnly.Section4AResidenceDefinitionLink`, `DVAActOnly.Section4ASupportingAffidavits`, `DVAActOnly.Section4CaptureLifecycle` | Three distinct application windows; same complainant/respondent/joint residence; optional affidavit; timely clerk submission/capture |
+| `DVA:s-4a:L814:b` | s 4A(1)(b) | `DVAActOnly.Section4AApplicationWindow`, `DVAActOnly.Section4AResidenceDefinitionLink`, `DVAActOnly.Section4ASupportingAffidavits`, `DVAActOnly.Section4CaptureLifecycle` | Three distinct application windows; same complainant/respondent/joint residence; optional affidavit; timely clerk submission/capture |
+| `DVA:s-4a:L818:2` | s 4A(2) | `DVAActOnly.Section4AApplicationWindow`, `DVAActOnly.Section4AResidenceDefinitionLink`, `DVAActOnly.Section4ASupportingAffidavits`, `DVAActOnly.Section4CaptureLifecycle` | Three distinct application windows; same complainant/respondent/joint residence; optional affidavit; timely clerk submission/capture |
+| `DVA:s-4a:L820:a` | s 4A(2)(a) | `DVAActOnly.Section4AApplicationWindow`, `DVAActOnly.Section4AResidenceDefinitionLink`, `DVAActOnly.Section4ASupportingAffidavits`, `DVAActOnly.Section4CaptureLifecycle` | Three distinct application windows; same complainant/respondent/joint residence; optional affidavit; timely clerk submission/capture |
+| `DVA:s-4a:L822:b` | s 4A(2)(b) | `DVAActOnly.Section4AApplicationWindow`, `DVAActOnly.Section4AResidenceDefinitionLink`, `DVAActOnly.Section4ASupportingAffidavits`, `DVAActOnly.Section4CaptureLifecycle` | Three distinct application windows; same complainant/respondent/joint residence; optional affidavit; timely clerk submission/capture |
+| `DVA:s-4a:L825:3` | s 4A(3) | `DVAActOnly.Section4AApplicationWindow`, `DVAActOnly.Section4AResidenceDefinitionLink`, `DVAActOnly.Section4ASupportingAffidavits`, `DVAActOnly.Section4CaptureLifecycle` | Three distinct application windows; same complainant/respondent/joint residence; optional affidavit; timely clerk submission/capture |
+| `DVA:s-4a:L828:4` | s 4A(4) | `DVAActOnly.Section4AApplicationWindow`, `DVAActOnly.Section4AResidenceDefinitionLink`, `DVAActOnly.Section4ASupportingAffidavits`, `DVAActOnly.Section4CaptureLifecycle` | Three distinct application windows; same complainant/respondent/joint residence; optional affidavit; timely clerk submission/capture |
+| `DVA:s-4a:L831:5` | s 4A(5) | `DVAActOnly.Section4AConsideration` | Prompt consideration; additional evidence discretionary; evidence actually considered enters record |
+| `DVA:s-4a:L836:6` | s 4A(6) | `DVAActOnly.Section4AConsideration`, `DVAActOnly.Section4AIssuanceLifecycle` | Sworn/affirmed application and both reasonable-grounds findings; additional evidence not mandatory (U-129) |
+| `DVA:s-4a:L839:a` | s 4A(6)(a) | `DVAActOnly.Section4AConsideration`, `DVAActOnly.Section4AIssuanceLifecycle` | Sworn/affirmed application and both reasonable-grounds findings; additional evidence not mandatory (U-129) |
+| `DVA:s-4a:L842:b` | s 4A(6)(b) | `DVAActOnly.Section4AConsideration`, `DVAActOnly.Section4AIssuanceLifecycle` | Sworn/affirmed application and both reasonable-grounds findings; additional evidence not mandatory (U-129) |
+| `DVA:s-4a:L846:7` | s 4A(7) | `DVAActOnly.Section4A7MonitoringDirections` | At least one of three action classes; same notice/member/parties/residence; station commander identity; conditional entry/force |
+| `DVA:s-4a:L851:a` | s 4A(7)(a) | `DVAActOnly.Section4A7MonitoringDirections` | At least one of three action classes; same notice/member/parties/residence; station commander identity; conditional entry/force |
+| `DVA:s-4a:L855:b` | s 4A(7)(b) | `DVAActOnly.Section4A7MonitoringDirections` | At least one of three action classes; same notice/member/parties/residence; station commander identity; conditional entry/force |
+| `DVA:s-4a:L858:c` | s 4A(7)(c) | `DVAActOnly.Section4A7MonitoringDirections` | At least one of three action classes; same notice/member/parties/residence; station commander identity; conditional entry/force |
+| `DVA:s-4a:L860:i` | s 4A(7)(c)(i) | `DVAActOnly.Section4A7MonitoringDirections` | At least one of three action classes; same notice/member/parties/residence; station commander identity; conditional entry/force |
+| `DVA:s-4a:L863:ii` | s 4A(7)(c)(ii) | `DVAActOnly.Section4A7MonitoringDirections` | At least one of three action classes; same notice/member/parties/residence; station commander identity; conditional entry/force |
+| `DVA:s-4a:L867:8` | s 4A(8) | `DVAActOnly.Section4A8NoticeService`, `DVAActOnly.Section4APrescribedLink` | Both recipients served; prescribed manner; unconditional Annexure non-disclosure; same event not excluded |
+
+### Reverse module-to-source map
+
+- `DVAActOnly.Section3APrivateResidenceEntry`: all seven s 3A units; report/offence/suspicion identities, typed DVA evidence, same incident, officer/information-holder/residence, entry/force conditions (including U-155).
+- `DVAActOnly.Section4Applications`: all 22 s 4 units; direct, clerk-information, on-behalf, child-independent, outside-hours and optional-affidavit routes.
+- `DVAActOnly.Section4CaptureLifecycle`: s 4(7)(a)–(b); immediate submission and capture, same clerk/repository, document identity/disjointness.
+- `DVAActOnly.Section4AApplicationWindow`, `Section4AResidenceDefinitionLink`, `Section4ASupportingAffidavits`: s 4A(1)–(4); distinct application windows, joint-residence/party links and optional affidavits.
+- `DVAActOnly.Section4AConsideration`, `Section4AIssuanceLifecycle`: s 4A(5)–(6); prompt consideration, discretionary evidence and the issuance threshold.
+- `DVAActOnly.Section4A7MonitoringDirections`: s 4A(7); action classes, at least one selected, same notice/member/parties/residence and station-commander identity.
+- `DVAActOnly.Section4A8NoticeService`, `Section4APrescribedLink`: s 4A(8); both recipients, prescribed manner and unconditional Annexure non-disclosure.
+
+### Source/version and acceptance
+
+The s 3A/s 4A Act 14/2021 s 28(1) commencement hold remains; prescribed instruments and external content remain opaque. All listed modules are imported by the active core. **49/49 units are mapped and Batch 2 is accepted** for source/model/test mapping and reverse traceability. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53110222352)).
