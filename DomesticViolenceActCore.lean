@@ -1845,6 +1845,24 @@ theorem act_only_core_s5_7_requires_same_qualified_clerk
       f.clerkFacts.personIdentity = f.clerkIdentity :=
   ⟨h.1,h.2.1⟩
 
+theorem act_only_core_s5_2_3_6_full_lifecycle_requires_prescribed_service_and_effect
+    (lifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts)
+    (orderPrescribedLinkFacts : DVASection5InterimOrderPrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5InterimNotificationPrescribedLinkFacts)
+    (respondentServicePrescribedLinkFacts : DVASection5RespondentServicePrescribedLinkFacts)
+    (effectFacts : DVASection5InterimOrderEffectFacts)
+    (h : DVASection5InterimOrderFullPrescribedLifecycleCompliant
+      lifecycleFacts orderPrescribedLinkFacts notificationPrescribedLinkFacts
+      respondentServicePrescribedLinkFacts effectFacts) :
+    DVASection1PrescribedQualifies
+      respondentServicePrescribedLinkFacts.mannerEvidence.prescribedMatter ∧
+    (effectFacts.orderEffective →
+      (effectFacts.noticeOfExistenceAndContentServedOnRespondent ∧
+       effectFacts.effectiveDateYYYYMMDD = effectFacts.serviceDateYYYYMMDD)) :=
+  dva_s5_2_3_6_full_lifecycle_requires_prescribed_respondent_service_and_effect
+    lifecycleFacts orderPrescribedLinkFacts notificationPrescribedLinkFacts
+    respondentServicePrescribedLinkFacts effectFacts h
+
 theorem act_only_core_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
     (lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts)
     (servicePrescribedLinkFacts : DVASection5NoOrderServicePrescribedLinkFacts)
