@@ -1703,13 +1703,14 @@ theorem act_only_core_s4_7_a_representative_capture_binds_same_application_clerk
     f.applicationCapture.documentIdentity =
         f.lodgementLink.applicationIdentity ∧
       DVASection1CaptureConsumerLinked f.applicationCapture ∧
-      f.applicationCapture.capturingClerkIdentity =
-        f.captureClerkIdentity ∧
-      f.applicationCapture.captureFacts.repositoryFacts.repositoryIdentity =
-        f.applicationCapture.captureFacts.repositoryFacts.repositoryIdentity := by
+      ∀ capture, capture ∈ f.supportingAffidavitCaptures →
+        (capture.capturingClerkIdentity = f.captureClerkIdentity ∧
+          capture.captureFacts.repositoryFacts.repositoryIdentity =
+            f.applicationCapture.captureFacts.repositoryFacts.repositoryIdentity) := by
   have hApplication := dva_s4_7_a_representative_capture_binds_same_application f h
-  have hClerkRepository := h.2.2.2.2.1
-  exact ⟨hApplication.1,hApplication.2,hClerkRepository.1,hClerkRepository.2⟩
+  rcases h with ⟨_,_,_,_,_,_,_,hCaptures,_,_,_,_⟩
+  exact ⟨hApplication.1,hApplication.2,
+    fun capture hMember => (hCaptures capture hMember).2.2⟩
 
 theorem act_only_core_s4a_lodgement_route_inventory :
     dvaSection4AMonitoringApplicationLodgementRoutes.length = 2 :=
