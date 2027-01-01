@@ -22,7 +22,7 @@ The existing identity equalities and positive/negative regression semantics are 
 
 ## Verification
 
-Implementation commit: `8e168e4c4348469546b5547ca7ebb8fe04517551`. Exact-head full CI is pending. Do not mark this terminology correction accepted until all gates, including executable model inventory, pass.
+Implementation commit: `8e168e4c4348469546b5547ca7ebb8fe04517551`. Exact-head full CI passed at the same head ([workflow 53209724926](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209724926)): DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-222 is accepted** for this bounded source/terminology correction.
 
 ## Remaining scope
 
