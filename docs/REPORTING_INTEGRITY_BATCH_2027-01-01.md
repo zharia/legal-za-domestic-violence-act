@@ -1,6 +1,6 @@
 # Reporting integrity batch — 1 January 2027
 
-**Status:** Active; bounded U-210 implementation awaits exact-head full CI.  
+**Status:** U-210 and U-211 are CLOSED for their bounded technical scope at the accepted code head below. The wider reporting-integrity audit remains active.  
 **Scope:** Current operative DVA 116 of 1998 only. No external procedural instruments or prescribed-form contents are reconstructed.
 
 ## Objective
