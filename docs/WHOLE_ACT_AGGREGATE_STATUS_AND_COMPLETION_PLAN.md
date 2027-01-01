@@ -949,3 +949,10 @@ A1 source currency/effective intervals, whole-Act 720-row semantic and 693-row r
 Batch 12 AR-011–AR-020 is accepted for 49/49 nested units (s 3A, s 4, s 4A(1)–(8)). Batch 13 AR-021–AR-030 is accepted for 66 source-unit occurrences (s 4A(7)–(12), s 5, s 5A and s 17(2)); seven s 4A units overlap Batch 12 and s 17(2) overlaps Batch 8. Each unit occurrence is mapped to active DVA-only modules, predicate/test evidence and reverse module-to-source traceability. U-155 closes the s 3A typed-evidence/same-incident identity gap. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
 
 **AR-001–AR-093 batch-level source/model/test acceptance is complete.** The programme is not yet whole-Act complete: Batch 11 A5 (52 terms) remains active; the global 720-row/693-unit source semantic/reverse-traceability audit, semantic-vacuity/cross-section identity assurance, A1 source-currency/visual review, U-156, U-083/U-096, commencement intervals and independent South African legal review remain open.
+
+
+## Batch 11 accepted — section 1 definition-consumer audit
+
+All 52 section 1 definition candidates now have a source-first consumer disposition and active DVA-only module/predicate/test or explicit class-level/external/no-use mapping. The 72 prescribed-use sites are closed as a complete duplicate-free sub-inventory. The functionary and 46-hit domestic-violence scans are complete; U-155/U-156 are closed. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+**AR-001–AR-093 batch-level source/model/test acceptance and A5 definition-consumer mapping are complete.** Remaining global gates: A1/B1 source-currency/effective-interval and Gazette visual review; 720-row/693-unit source-path semantic and reverse-traceability assurance (including Preamble/Arrangement residuals); semantic-vacuity/cross-section identity integrity; U-083/U-096 interpretation; commencement holds; external/delegated content; and independent South African legal review.
