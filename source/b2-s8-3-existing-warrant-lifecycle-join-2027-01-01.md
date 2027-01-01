@@ -24,6 +24,7 @@ Implementation commits:
 - `0846f3c4b9666bacc3a6f4328baf2ade65da4ac6` — conditional existing-warrant lifecycle composition and extraction/negative theorems.
 - `2515b34abab1e198257245842e1d0075992ddbbe` — active-core projection.
 - `9de010008d04e05d6b61712c9c23ab1f38367f06` — positive composed regression fixture.
+- `2ae9a44ac6a64d7b25e18b13a1d95a737f4a9f55` — negative regressions reject an unissued prior warrant and substituted order/court identities.
 
 Exact-head full CI is pending. U-215 is not accepted until the DVA-only boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full Lean build and executable model inventory pass.
 
