@@ -3,7 +3,7 @@
 **Date:** 1 January 2027  
 **Batch:** 16C / 16F — reporting integrity  
 **Issue:** U-211  
-**Status:** Implemented; exact-head full CI pending.
+**Status:** CLOSED for this bounded active-core projection; exact-head full CI passed.
 
 ## Finding and correction
 
