@@ -373,3 +373,10 @@ This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 
 The station-commander decision is now composed with the s 6 final-order lifecycle through the s 9(4)(a) notification. Order, respondent, court and final-order trigger continuity are explicit. The existing s 9(4)(b) firearm-authorisation, s 102 fitness and National Commissioner reporting requirements are unchanged. Added order/respondent/court mismatch rejection and active-core projection.
 
 Source/model record: source/b2-s9-s6-station-commander-join-2027-01-01.md. Exact-head full CI [53196816939](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196816939) passed at 772a93a4167467bd57bf579c71366f63b2a27bf4. **U-195 closed** for this bounded join.
+
+
+## U-196 — s 10 variation application to s 6 final-order lifecycle join — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+The s 10(1) application is joined to the actual s 6 final-order lifecycle for same order, court, complainant and respondent identities. The composition requires an actually made application and preserves the existing applicant-role, written-notice and prescribed-manner conditions. Added mismatch rejection and active-core projection.
+
+Source/model record: source/b2-s10-s6-variation-join-2027-01-01.md. Exact-head full CI [53197085103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53197085103) passed at 9f4c82c54b2e25da781438c3daf1193bdd24130a. **U-196 closed** for this bounded join.
