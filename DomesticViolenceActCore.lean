@@ -3038,6 +3038,13 @@ theorem act_only_core_s4a_7_direction_requires_DVA_member_and_same_station_comma
     dva_s4a_7_member_commanding_officer_is_same_station_commander f h⟩
 
 
+theorem act_only_core_s4a_7_direction_rejects_member_identity_mismatch
+    (f : DVASection4A7DirectionFacts)
+    (hWrong : f.memberFacts.personIdentity ≠ f.memberIdentity) :
+    ¬ DVASection4A7DirectionCompliant f :=
+  dva_s4a_7_rejects_member_identity_mismatch f hWrong
+
+
 theorem act_only_core_s4a_7_action_class_inventory :
     dvaSection4A7MonitoringActionKinds.length = 3 :=
   dva_s4a_7_has_three_distinct_monitoring_action_classes
