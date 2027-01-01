@@ -154,3 +154,6 @@ These are bounded Batch 16 closures. The global 16A–16F audit, U-157 substanti
 
 
 - **U-191 (closed):** corrected s 8(1) to cover both s 5(2) interim and s 6 final protection orders; positive route tests and a negative misclassification regression passed exact-head full CI [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093).
+
+
+- **U-193 (closed):** joined the s 8 warrant lifecycle to the s 6 final-order identity, issuing court and use-context; conditional handover binds the same respondent. Exact-head full CI [53196258747](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196258747) passed.
