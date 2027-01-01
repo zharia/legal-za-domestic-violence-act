@@ -195,9 +195,9 @@ structure DVASection9ParagraphAWeaponHandlingFacts where
   weaponRetainedBySAPS : Prop
   retainedWeaponIdentity : Nat
   clerkReferralFacts : DVASection9ClerkRecordReferralFacts
-  protectionOrderCourtIdentity : Nat
+  seizureOrderCourtIdentity : Nat
   clerkCourtIdentity : Nat
-  clerkAttachedToProtectionOrderCourt : Prop
+  clerkAttachedToSeizureOrderCourt : Prop
   recordIdentity : Nat
   stationCommanderIdentity : Nat
   nationalCommissionerIdentity : Nat
@@ -224,10 +224,10 @@ def DVASection9ParagraphAWeaponHandlingCompliant
       f.clerkReferralFacts.nationalCommissionerIdentity = f.nationalCommissionerIdentity ∧
       f.clerkReferralFacts.recordCopyRecipientStationCommanderIdentity = f.recordCopyRecipientStationCommanderIdentity ∧
       f.clerkReferralFacts.recordCopyRecipientNationalCommissionerIdentity = f.recordCopyRecipientNationalCommissionerIdentity ∧
-      f.protectionOrderCourtIdentity =
+      f.seizureOrderCourtIdentity =
         f.seizureOrderFacts.courtIdentity ∧
-      f.clerkCourtIdentity = f.protectionOrderCourtIdentity ∧
-      f.clerkAttachedToProtectionOrderCourt ∧
+      f.clerkCourtIdentity = f.seizureOrderCourtIdentity ∧
+      f.clerkAttachedToSeizureOrderCourt ∧
       f.stationCommanderIsRelevantForSeizingStation ∧
       f.recordCopyRecipientStationCommanderIdentity =
         f.stationCommanderIdentity ∧
@@ -337,7 +337,7 @@ structure DVASection9FinalOrderNotificationIdentityFacts where
   respondentIdentity : Nat
   courtIdentity : Nat
   clerkCourtIdentity : Nat
-  clerkAttachedToProtectionOrderCourt : Prop
+  clerkAttachedToSeizureOrderCourt : Prop
   stationCommanderIdentity : Nat
   notifiedStationCommanderIdentity : Nat
   nationalCommissionerIdentity : Nat
@@ -350,7 +350,7 @@ def DVASection9FinalOrderNotificationIdentityCompliant
     f.baseFacts.respondentIdentity = f.respondentIdentity ∧
     f.baseFacts.courtIdentity = f.courtIdentity ∧
     f.clerkCourtIdentity = f.courtIdentity ∧
-    f.clerkAttachedToProtectionOrderCourt ∧
+    f.clerkAttachedToSeizureOrderCourt ∧
     f.notifiedStationCommanderIdentity = f.stationCommanderIdentity ∧
     f.notifiedNationalCommissionerIdentity = f.nationalCommissionerIdentity ∧
     (f.baseFacts.finalProtectionOrderIssuedAgainstRespondent →
@@ -917,9 +917,9 @@ private def s9ParagraphAHandling : DVASection9ParagraphAWeaponHandlingFacts :=
         courtDirectedClerkToReferRecordCopy := True
         clerkReferredRecordCopyToStationCommander := True
         recordCopySubmittedToNationalCommissioner := True }
-    protectionOrderCourtIdentity := 1
+    seizureOrderCourtIdentity := 1
     clerkCourtIdentity := 1
-    clerkAttachedToProtectionOrderCourt := True
+    clerkAttachedToSeizureOrderCourt := True
     recordIdentity := 90
     stationCommanderIdentity := 40
     nationalCommissionerIdentity := 41
@@ -986,7 +986,7 @@ private def s9FinalOrderNotification : DVASection9FinalOrderNotificationIdentity
     respondentIdentity := 3
     courtIdentity := 1
     clerkCourtIdentity := 1
-    clerkAttachedToProtectionOrderCourt := True
+    clerkAttachedToSeizureOrderCourt := True
     stationCommanderIdentity := 40
     notifiedStationCommanderIdentity := 40
     nationalCommissionerIdentity := 41
