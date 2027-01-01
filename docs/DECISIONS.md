@@ -97,3 +97,6 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-045 | Section 8(1) warrant lifecycle joins must preserve the distinct s 5(2) interim and s 6 final-order routes. | Keep separate end-to-end joins to the actual s 5(2) issuance/capture lifecycle and s 6 final-order lifecycle; bind order/court identities and conditionally bind the respondent when a warrant is handed to a SAPS member. Do not collapse the two source/use-contexts into one permissive route. | U-193/U-194; `DVAActOnly/Section8Section6LifecycleJoin.lean`; `DVAActOnly/Section8Section5LifecycleJoin.lean`; `source/b2-s8-s6-final-order-warrant-join-2027-01-01.md`; `source/b2-s8-s5-interim-order-warrant-join-2027-01-01.md` |
+
+
+| DEC-046 | The s 9(4)(b) station-commander decision must retain the s 9(4)(a) notification's identity continuity to the same s 6 final order. | Compose the s 9(4)(b) decision with the s 6 final-order lifecycle through the notification; preserve order/respondent/court and trigger identity. Do not treat a locally compliant station-commander decision as proof of cross-section continuity. | U-195; `DVAActOnly/Section9Section6StationCommanderJoin.lean`; `source/b2-s9-s6-station-commander-join-2027-01-01.md` |
