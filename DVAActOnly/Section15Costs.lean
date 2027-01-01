@@ -133,13 +133,21 @@ theorem dva_s15_2_mandatory_costs_are_against_respondent
     f.costOrderAgainstRespondentIdentity = f.respondentIdentity :=
   (h hFinal).2.1
 
+theorem dva_s15_2_mandatory_costs_bind_same_final_order_and_court
+    (f : DVASection15MandatoryCostsFacts)
+    (h : DVASection15MandatoryCostsOrderQualifies f)
+    (hFinal : f.finalProtectionOrderIssuedUnderSection6) :
+    f.costOrderFinalProtectionOrderIdentity = f.finalProtectionOrderIdentity ∧
+      f.costOrderCourtIdentity = f.finalProtectionOrderCourtIdentity :=
+  ⟨(h hFinal).2.2.1, (h hFinal).2.2.2.1⟩
+
 theorem dva_s15_2_mandatory_costs_include_all_four_enumerated_categories
     (f : DVASection15MandatoryCostsFacts)
     (h : DVASection15MandatoryCostsOrderQualifies f)
     (hFinal : f.finalProtectionOrderIssuedUnderSection6) :
     ∀ category, category ∈ dvaSection15MandatoryCostCategories →
       category ∈ f.costCategories :=
-  (h hFinal).2.2.2
+  (h hFinal).2.2.2.2
 
 example : DVASection15DiscretionaryCostsOrderQualifies
     {
@@ -299,5 +307,31 @@ example : ¬ DVASection15MandatoryCostsOrderQualifies
   simp [DVASection15MandatoryCostsOrderQualifies,
     dvaSection15MandatoryCostCategories]
 
+
+example : ¬ DVASection15MandatoryCostsOrderQualifies
+    { finalProtectionOrderIssuedUnderSection6 := True
+      finalProtectionOrderIdentity := 150
+      finalProtectionOrderCourtIdentity := 1
+      respondentIdentity := 20
+      costOrderFinalProtectionOrderIdentity := 151
+      costOrderCourtIdentity := 1
+      costOrderAgainstRespondentIdentity := 20
+      costOrderMade := True
+      costCategories := dvaSection15MandatoryCostCategories } := by
+  simp [DVASection15MandatoryCostsOrderQualifies,
+    dvaSection15MandatoryCostCategories]
+
+example : ¬ DVASection15MandatoryCostsOrderQualifies
+    { finalProtectionOrderIssuedUnderSection6 := True
+      finalProtectionOrderIdentity := 150
+      finalProtectionOrderCourtIdentity := 1
+      respondentIdentity := 20
+      costOrderFinalProtectionOrderIdentity := 150
+      costOrderCourtIdentity := 2
+      costOrderAgainstRespondentIdentity := 20
+      costOrderMade := True
+      costCategories := dvaSection15MandatoryCostCategories } := by
+  simp [DVASection15MandatoryCostsOrderQualifies,
+    dvaSection15MandatoryCostCategories]
 
 end DomesticViolenceAct
