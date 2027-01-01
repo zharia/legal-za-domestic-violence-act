@@ -2461,6 +2461,15 @@ theorem act_only_core_s13_1_b_shared_residence_service_requires_positive_event_i
   dva_s13_1_b_shared_residence_service_requires_positive_event_identity
     f h hShared
 
+
+theorem act_only_core_s13_1_b_shared_residence_definition_link_requires_positive_event_identity
+    (f : DVASection13SharedResidenceActorDefinitionLink)
+    (h : DVASection13SharedResidenceServiceDefinitionLinkedCompliant f)
+    (hShared : f.serviceFacts.complainantAndRespondentShareSameResidence) :
+    0 < f.serviceFacts.serviceEventIdentity :=
+  dva_s13_1_b_shared_residence_service_requires_positive_event_identity
+    f.serviceFacts h.1 hShared
+
 theorem act_only_core_s13_1_b_shared_residence_personal_service_uses_DVA_clerk
     (f : DVASection13SharedResidencePersonalServiceFacts)
     (h : DVASection13SharedResidencePersonalServiceCompliant f)
