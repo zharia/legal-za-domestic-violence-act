@@ -511,6 +511,31 @@ theorem act_only_core_s6_6_b_capture_uses_DVA_integrated_repository
       f.integratedRepositoryFacts :=
   (h hIssued).1
 
+theorem act_only_core_s6_1_1a_4_full_lifecycle_requires_route_specific_order_form
+    (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
+    (servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts)
+    (forwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts)
+    (finalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts)
+    (h : DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+      lifecycleFacts servicePrescribedLinkFacts forwardingPrescribedLinkFacts
+      finalOrderPrescribedLinkFacts)
+    (hIssued : lifecycleFacts.serviceFacts.finalProtectionOrderIssued) :
+    (finalOrderPrescribedLinkFacts.orderFacts.route =
+      .respondentAbsentAfterSection5_3 →
+      DVASection1PrescribedQualifies
+        finalOrderPrescribedLinkFacts.s1FormEvidence.prescribedMatter) ∧
+    (finalOrderPrescribedLinkFacts.orderFacts.route =
+      .respondentAbsentAfterSection5_4 →
+      DVASection1PrescribedQualifies
+        finalOrderPrescribedLinkFacts.s1AFormEvidence.prescribedMatter) ∧
+    (finalOrderPrescribedLinkFacts.orderFacts.route =
+      .respondentAppearsAndOpposes →
+      DVASection1PrescribedQualifies
+        finalOrderPrescribedLinkFacts.s4FormEvidence.prescribedMatter) :=
+  dva_s6_1_1a_4_full_lifecycle_requires_route_specific_order_form
+    lifecycleFacts servicePrescribedLinkFacts forwardingPrescribedLinkFacts
+    finalOrderPrescribedLinkFacts h hIssued
+
 theorem act_only_core_s6_5_6_lifecycle_requires_prescribed_service_and_forwarding
     (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
     (servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts)
