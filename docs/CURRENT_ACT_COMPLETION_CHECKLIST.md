@@ -1192,3 +1192,28 @@ This does not close Batch 16A–16F globally, U-157 substantive assurance, unres
 - [x] Correct s 13 active-core projections to use the actual recipientIdentity field.
 - [x] Add negative recipient/document mismatch regressions.
 - [x] Exact-head full CI passed at fbadbbc2e1d2caa314cd404f8d1ce908e1259260 ([workflow 53198545882](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+
+## 1 January 2027 — Batch 16B cross-section acceptance: U-199, U-200 and U-201 — CLOSED; EXACT-HEAD FULL CI PASSED
+
+### U-199 — s 10(3) clerk notice to s 6 final-order lifecycle
+
+Joined the s 10(3) clerk-notice record to the actual s 6 final-order lifecycle. The composition requires an actual varied/set-aside outcome and binds the s 10 application order, court and parties to the same s 6 order; the clerk court and notice recipients then resolve to that same order and parties. The notice duty remains conditional on the order being varied or set aside. Added order/respondent mismatch rejection and active-core projection.
+
+Source/model record: `source/b2-s10-s6-clerk-notice-join-2027-01-01.md`. Code commits: `27c3c254138b4c958349db36f433b66fe8b86bcb`, `29385c099759303042c61be702a400a94ffd536e`, `7e41524164d25078da3102d094601fec3761c985`. **U-199 closed** for this bounded notice-continuity gap.
+
+### U-200 — s 10 court-decision identity to the application and s 6 issuing court
+
+Added `courtDecisionCourtIdentity` to the s 10 court-decision facts. Where a court order is issued, the decision court must equal the court to which the application was directed. The s 10-to-s 6 composition derives equality with the s 6 lifecycle issuing court. Added extraction and negative mismatch rejection, with active-core projections. The no-order branch remains conditional.
+
+Source/model record: `source/b2-s10-s6-court-decision-issuing-court-join-2027-01-01.md`. Code commits: `ee972a1570583209d161744748403616cfa80dfb`, `293379444089f88d1633faeb708208f82e5e4120`, `4e4d4f4e8a86f7c97377edffb2d1a566469d1efe`, `fbadbbc2e1d2caa314cd404f8d1ce908e1259260`. **U-200 closed** for this bounded decision-court continuity gap.
+
+### U-201 — s 13 shared-residence service document and recipient to s 6 final-order lifecycle
+
+Joined the s 13 shared-residence document group to the corresponding s 6(5)(a) respondent-side order or s 6(5)(b) complainant-side order/warrant, and to the correct respondent or complainant recipient. The implementation uses the actual `recipientIdentity` field in the shared-residence record. Added negative rejection for a mismatched respondent recipient, complainant recipient, and complainant document matching neither the s 6 order nor warrant. The shared-residence and document-group conditions remain intact.
+
+Source/model record: `source/b2-s13-s6-final-order-service-join-2027-01-01.md`. Code commits: `23f3650e40ff62294e0ec5aed5deb150bdf82961`, `02d2c73a137897c2b6b94114c3d4a2c5e85dd321`, `a3d5a8a928df262eed980b03305b0a84a2117361`, `4e4d4f4e8a86f7c97377edffb2d1a566469d1efe`, `fbadbbc2e1d2caa314cd404f8d1ce908e1259260`. **U-201 closed** for this bounded document/recipient continuity gap.
+
+**Verification for all three:** exact-head full CI passed at `fbadbbc2e1d2caa314cd404f8d1ce908e1259260`, [workflow 53198545882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53198545882). DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory passed.
+
+These bounded technical closures do not complete Batch 16A–16F globally, U-157 substantive assurance, statutory interpretation/commencement holds, or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
