@@ -49,7 +49,6 @@ theorem dva_s4a_6_issued_notice_requires_both_reasonable_grounds_after_considera
 theorem dva_s4a_6_issuance_does_not_require_additional_evidence
     (f : DVASection4AIssuanceLifecycleFacts)
     (h : DVASection4AIssuanceLifecycleLinked f)
-    (hNoAdditionalEvidence : f.considerationFacts.additionalEvidence = [])
     (hIssued : f.noticeThresholdFacts.noticeIssued) :
     DVASection1CourtQualifies f.noticeThresholdFacts.courtFacts ∧
       f.noticeThresholdFacts.informationOnOathOrAffirmationInApplication ∧
