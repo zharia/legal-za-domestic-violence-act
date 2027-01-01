@@ -30,7 +30,7 @@ The s 10(3) trigger remains conditional on the protection order having been vari
 
 ## Verification
 
-Exact code head: `70974cbf74df3dcf524d0c1c95dc2e3cde0733e5`. Exact-head full CI [53215427012](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215427012) was in progress when this record was written. U-226 is **IMPLEMENTED — CI PENDING**. Do not mark accepted until the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory all pass.
+Exact code head: `70974cbf74df3dcf524d0c1c95dc2e3cde0733e5`. Exact-head full CI [53215427012](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215427012) passed every gate: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory. **U-226 is accepted** for this bounded s 10(3) prescribed-notice composition.
 
 ## Remaining scope
 
