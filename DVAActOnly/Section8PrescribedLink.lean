@@ -268,4 +268,36 @@ theorem dva_s8_s6_full_lifecycle_preserves_breach_response_prescribed_links
   ⟨h.2.1,h.2.2⟩
 
 
+
+/-! ## s 8(3) — prescribed affidavit bound to the prior-warrant lifecycle -/
+
+structure DVASection8FurtherWarrantPrescribedExistingLifecycleFacts where
+  lifecycleFacts : DVASection8FurtherWarrantExistingLifecycleFacts
+  prescribedLinkFacts : DVASection8FurtherWarrantPrescribedLinkFacts
+
+def DVASection8FurtherWarrantPrescribedExistingLifecycleCompliant
+    (f : DVASection8FurtherWarrantPrescribedExistingLifecycleFacts) : Prop :=
+  DVASection8FurtherWarrantExistingLifecycleCompliant f.lifecycleFacts ∧
+    DVASection8FurtherWarrantPrescribedLinked f.prescribedLinkFacts ∧
+    f.prescribedLinkFacts.furtherWarrantFacts =
+      f.lifecycleFacts.furtherWarrantFacts
+
+theorem dva_s8_3_prescribed_affidavit_uses_same_existing_warrant_lifecycle_facts
+    (f : DVASection8FurtherWarrantPrescribedExistingLifecycleFacts)
+    (h : DVASection8FurtherWarrantPrescribedExistingLifecycleCompliant f) :
+    DVASection8FurtherWarrantPrescribedLinked f.prescribedLinkFacts ∧
+      f.prescribedLinkFacts.furtherWarrantFacts =
+        f.lifecycleFacts.furtherWarrantFacts :=
+  ⟨h.2.1,h.2.2⟩
+
+theorem dva_s8_3_prescribed_affidavit_rejects_detached_further_warrant_facts
+    (f : DVASection8FurtherWarrantPrescribedExistingLifecycleFacts)
+    (hWrong :
+      f.prescribedLinkFacts.furtherWarrantFacts ≠
+        f.lifecycleFacts.furtherWarrantFacts) :
+    ¬ DVASection8FurtherWarrantPrescribedExistingLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2
+
+
 end DomesticViolenceAct
