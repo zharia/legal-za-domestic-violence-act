@@ -1931,6 +1931,49 @@ theorem act_only_core_s4a_4_submission_requires_same_qualified_clerk
       f.clerkFacts.personIdentity = f.clerkIdentity :=
   dva_s4a_4_clerk_submission_requires_same_qualified_clerk f h
 
+theorem act_only_core_s4a_9_a_outcome_event_has_positive_identity
+    (f : DVASection4AClerkNotificationPrescribedLinkFacts)
+    (h : DVASection4AClerkNotificationPrescribedLinked f)
+    (hOutcome : f.notificationLink.notificationFacts.applicationOutcomeKnown) :
+    0 < f.notificationLink.notificationFacts.applicationOutcomeNotificationIdentity :=
+  dva_s4a_9_a_outcome_notification_event_has_positive_identity f h hOutcome
+
+theorem act_only_core_s4a_9_a_service_event_has_positive_identity
+    (f : DVASection4AClerkNotificationPrescribedLinkFacts)
+    (h : DVASection4AClerkNotificationPrescribedLinked f)
+    (hService : f.notificationLink.notificationFacts.noticeServedOnRespondentOrReturnReceived) :
+    0 < f.notificationLink.notificationFacts.serviceNotificationIdentity :=
+  dva_s4a_9_a_service_notification_event_has_positive_identity f h hService
+
+theorem act_only_core_s4a_9_a_copy_forward_event_has_positive_identity
+    (f : DVASection4AClerkNotificationPrescribedLinkFacts)
+    (h : DVASection4AClerkNotificationPrescribedLinked f)
+    (hNotice : f.notificationLink.notificationFacts.monitoringNoticeIssued) :
+    0 < f.notificationLink.notificationFacts.certifiedCopyForwardIdentity :=
+  dva_s4a_9_a_copy_forward_event_has_positive_identity f h hNotice
+
+theorem act_only_core_s4a_9_a_rejects_zero_outcome_event_identity
+    (f : DVASection4AClerkNotificationPrescribedLinkFacts)
+    (hOutcome : f.notificationLink.notificationFacts.applicationOutcomeKnown)
+    (hZero : f.notificationLink.notificationFacts.applicationOutcomeNotificationIdentity = 0) :
+    ¬ DVASection4AClerkNotificationPrescribedLinked f :=
+  dva_s4a_9_a_rejects_zero_outcome_notification_event_identity f hOutcome hZero
+
+theorem act_only_core_s4a_9_a_rejects_zero_service_event_identity
+    (f : DVASection4AClerkNotificationPrescribedLinkFacts)
+    (hService : f.notificationLink.notificationFacts.noticeServedOnRespondentOrReturnReceived)
+    (hZero : f.notificationLink.notificationFacts.serviceNotificationIdentity = 0) :
+    ¬ DVASection4AClerkNotificationPrescribedLinked f :=
+  dva_s4a_9_a_rejects_zero_service_notification_event_identity f hService hZero
+
+theorem act_only_core_s4a_9_a_rejects_zero_copy_forward_event_identity
+    (f : DVASection4AClerkNotificationPrescribedLinkFacts)
+    (hNotice : f.notificationLink.notificationFacts.monitoringNoticeIssued)
+    (hZero : f.notificationLink.notificationFacts.certifiedCopyForwardIdentity = 0) :
+    ¬ DVASection4AClerkNotificationPrescribedLinked f :=
+  dva_s4a_9_a_rejects_zero_copy_forward_event_identity f hNotice hZero
+
+
 theorem act_only_core_s4a_9_a_notifications_require_same_qualified_clerk
     (f : DVASection4AClerkNotificationFacts)
     (h : DVASection4AClerkNotificationDutiesSatisfied f) :
