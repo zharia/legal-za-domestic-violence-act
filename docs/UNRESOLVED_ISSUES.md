@@ -2986,3 +2986,14 @@ This does not close Batch 16B globally or the remaining Batch 16A/16C/16D/16E/16
 **Source/model record:** source/b2-s8-1-final-order-coverage-2027-01-01.md; supersession recorded in source/dva-section8-warrant-lifecycle-2026-12-28.md; decision DEC-044.
 
 **Verification:** exact-head full CI passed at 341666ad568b3103953b86c10ae26501db194156, workflow [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake, full Lean build and executable model inventory. **U-191 closed** for this bounded s 8(1) statutory-scope correction.
+
+
+## U-193 — s 8 warrant lifecycle not joined to the s 6 final-order lifecycle — CLOSED; EXACT-HEAD FULL CI VERIFIED (1 January 2027)
+
+**Finding:** The s 8 warrant lifecycle carried protection-order and court identities independently of the s 6 final-order lifecycle. It did not prove that a section 6 warrant authorisation concerned the same final order and issuing court. When a warrant was handed to a SAPS member, the handover respondent was not joined to the s 6 respondent.
+
+**Correction:** Added the s 6-to-s 8 final-order lifecycle composition. It requires a compliant s 6 lifecycle, compliant s 8 warrant lifecycle, an issued s 6 protection order, the same order and court identities, and the s 6 final-order source/use-context. If handover occurs, the handover order and respondent must match the s 6 lifecycle and the full s 8 breach-response predicate must hold. Added order/court mismatch rejection and conditional respondent extraction/mismatch theorems. The active core exposes the join.
+
+**Source/model record:** source/b2-s8-s6-final-order-warrant-join-2027-01-01.md.
+
+**Verification:** exact-head full CI passed at d30edd4d1baa33e38a8418d04df74ca559f6a086, [workflow 53196258747](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196258747), including the full Lean build and executable model inventory. **U-193 closed** for this bounded cross-section identity gap.
