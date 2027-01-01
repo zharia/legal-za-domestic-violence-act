@@ -279,4 +279,61 @@ theorem dva_s13_1_c_rejects_wrong_alternative_service_order_event
   have he := h.2 ht
   exact hw he.2.1
 
+private def s13PrescribedOrderCourt : DVASection1CourtFacts :=
+  { courtIdentity := 130
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+private def s13PrescribedOrderExecution : DVASection13AlternativeServiceExecutionFacts :=
+  { orderFacts :=
+      { alternativeServiceOrderIdentity := 130
+        courtFacts := s13PrescribedOrderCourt
+        courtSatisfiedPrescribedServiceCannotBeEffected := True
+        courtMadeAlternativeServiceOrder := True
+        orderSpecifiesAlternativeFormOrManner := True }
+    documentIdentity := 31
+    serviceAttemptEventIdentity := 0
+    personAffectedIdentity := 21
+    servedPersonIdentity := none
+    orderDocumentIdentity := 31
+    orderAffectedPersonIdentity := 21
+    alternativeServiceWasEffected := False
+    alternativeServiceMatchesOrderSpecification := False }
+
+private def s13PrescribedOrderEvidence : DVASection1PrescribedUseEvidence :=
+  { useSite := .section13AlternativeServiceManner
+    eventIdentity := 130
+    matterIdentity := 31
+    prescribedMatter :=
+      { matterIdentity := 31
+        providedForBySection19Regulation := True } }
+
+private def s13PrescribedOrderLink : DVASection13AlternativeServicePrescribedLinkFacts :=
+  { executionFacts := s13PrescribedOrderExecution
+    prescribedMannerEvidence := s13PrescribedOrderEvidence }
+
+example : DVASection13AlternativeServicePrescribedLinked
+    s13PrescribedOrderLink := by
+  simp [DVASection13AlternativeServicePrescribedLinked,
+    DVASection13AlternativeServiceExecutionCompliant,
+    DVASection13AlternativeServiceOrderCompliant,
+    DVASection1CourtQualifies,
+    DVASection1PrescribedUseEvidenceQualifies,
+    DVASection1PrescribedQualifies,
+    s13PrescribedOrderLink,s13PrescribedOrderExecution,
+    s13PrescribedOrderEvidence,s13PrescribedOrderCourt]
+
+example : ¬ DVASection13AlternativeServicePrescribedLinked
+    { s13PrescribedOrderLink with
+      prescribedMannerEvidence :=
+        { s13PrescribedOrderEvidence with eventIdentity := 132 } } := by
+  simp [DVASection13AlternativeServicePrescribedLinked,
+    DVASection13AlternativeServiceExecutionCompliant,
+    DVASection13AlternativeServiceOrderCompliant,
+    DVASection1CourtQualifies,
+    DVASection1PrescribedUseEvidenceQualifies,
+    DVASection1PrescribedQualifies,
+    s13PrescribedOrderLink,s13PrescribedOrderExecution,
+    s13PrescribedOrderEvidence,s13PrescribedOrderCourt]
+
+
 end DomesticViolenceAct
