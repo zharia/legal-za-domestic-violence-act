@@ -107,3 +107,8 @@ These `Nat` values are opaque model-level correlation tokens, not proof of real-
 ### Section 3 peace-officer actor attribution
 
 The section 3(1)–(2) arrest facts and section 3(3) assistance facts carry an opaque peace-officer identity token on the operation record. The corresponding Whole-Act qualification links require equality with a qualification-side token and the incorporated section 1 peace-officer definition. Deliberate mismatch regressions cover both the arrest and non-SAPS assistance routes. These are model-level correlation identifiers, not real-world identity or appointment evidence. Exact-head Lean CI passed in [run 51276120496](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51276120496). The wider actor-identity and documentary provenance audit remains open.
+
+
+### U-161 — s 4A discretionary additional evidence
+
+The s 4A(5) evidence option is now proved by preservation, not by returning an assumed empty-list equality: any compliant consideration remains compliant when the discretionary evidence list is empty. The s 4A(6) issuance composition proves the same application/court/notice lifecycle remains valid with that empty list, while retaining the separate statutory reasonable-grounds requirements. The active core exposes both propositions. Exact-head full CI passed at `7e83868c90521604f21b948ffc9c334c509e4daa` ([workflow 53118109794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118109794)).

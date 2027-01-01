@@ -484,3 +484,12 @@ Remaining traceability work is the global 720-row/693-unit semantic/reverse-trac
 ## Batch 15B accepted — section 1 source hierarchy (1 January 2027)
 
 The 185-node section 1 slice is fully mapped: 185/185 unique canonical source IDs, all 52 definition parents cross-referenced to A5, all child paths retained, and s 1(2)(a)–(c) treated as distinct operative routes. The reverse map covers 88 distinct modules; every referenced module file exists and is imported by the active DVA-only core. The base `DVAActOnly.Definitions` module is now an explicit core import. Exact-head full CI passed at `2930621000a5ae708a8dfe12ed1b10a6c4043e5e` ([53112271359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53112271359)). U-083 remains a legal interpretation hold; A1 source-version/effective-interval review and independent legal review remain open.
+
+
+## U-161 — s 4A(5)/(6) optional evidence: substantive proof and reverse traceability
+
+- `DVAActOnly.Section4AConsideration.dva_s4a_5_consideration_remains_compliant_without_additional_evidence` proves that removing the discretionary evidence list preserves an otherwise compliant consideration and all mandatory s 4A(5) conditions.
+- `DVAActOnly.Section4AIssuanceLifecycle.dva_s4a_6_issuance_does_not_require_additional_evidence` composes the empty-evidence variant through the same application, court and issued-notice lifecycle.
+- `DomesticViolenceActCore.act_only_core_s4a_5_consideration_remains_compliant_without_additional_evidence` and `act_only_core_s4a_6_issuance_does_not_require_additional_evidence` expose both claims in the active core.
+- The prior assumption-returning optional-evidence theorem/example and the issuance alias that only repeated the threshold theorem were removed/replaced.
+- Source: DVA s 4A(5)–(6). Exact-head full CI passed at `7e83868c90521604f21b948ffc9c334c509e4daa` ([workflow 53118109794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118109794)).
