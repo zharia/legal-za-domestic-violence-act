@@ -2618,6 +2618,36 @@ theorem act_only_core_s13_s6_shared_residence_service_binds_same_s6_document_and
   dva_s13_s6_shared_residence_document_group_binds_same_s6_document_and_party f h
 
 
+theorem act_only_core_s13_s6_alternative_service_uses_same_document_party_and_event
+    (f : DVASection13Section6AlternativeServiceLifecycleFacts)
+    (h : DVASection13Section6AlternativeServiceLifecycleCompliant f) :
+    f.alternativeServiceExecutionFacts.serviceAttemptEventIdentity =
+        f.section6LifecycleFacts.serviceFacts.serviceEventIdentity ∧
+      ((f.alternativeServiceExecutionFacts.documentIdentity =
+          f.section6LifecycleFacts.respondentServiceOrderIdentity ∧
+        f.alternativeServiceExecutionFacts.personAffectedIdentity =
+          f.section6LifecycleFacts.serviceFacts.respondentIdentity) ∨
+       ((f.alternativeServiceExecutionFacts.documentIdentity =
+            f.section6LifecycleFacts.complainantServiceOrderIdentity ∨
+          f.alternativeServiceExecutionFacts.documentIdentity =
+            f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
+        f.alternativeServiceExecutionFacts.personAffectedIdentity =
+          f.section6LifecycleFacts.serviceFacts.complainantIdentity)) :=
+  dva_s13_s6_alternative_service_uses_same_document_party_and_event f h
+
+theorem act_only_core_s13_s6_alternative_service_prescribed_evidence_uses_same_order_and_document
+    (f : DVASection13Section6AlternativeServiceLifecycleFacts)
+    (h : DVASection13Section6AlternativeServiceLifecycleCompliant f) :
+    f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.useSite =
+        .section13AlternativeServiceManner ∧
+      f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.eventIdentity =
+        f.alternativeServiceExecutionFacts.orderFacts.alternativeServiceOrderIdentity ∧
+      f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.matterIdentity =
+        f.alternativeServiceExecutionFacts.documentIdentity :=
+  dva_s13_s6_alternative_service_prescribed_evidence_uses_same_order_and_document
+    f h
+
+
 theorem act_only_core_s13_1_b_shared_residence_definition_link_requires_positive_event_identity
     (f : DVASection13SharedResidenceActorDefinitionLink)
     (h : DVASection13SharedResidenceServiceDefinitionLinkedCompliant f)
