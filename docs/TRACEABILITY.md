@@ -586,3 +586,12 @@ DVASection6FinalOrderServiceDutySatisfied requires both DVASection6FinalOrderSer
 
 `DVASection4A7DirectionCompliant` now includes `stationCommanderAssignedPoliceStationIdentity = policeStationIdentity`, in addition to the separate qualification and service-area facts. The source requirement is the station commander of the police station servicing the complainant's residential area. Positive extraction and negative different-station rejection are projected in `DomesticViolenceActCore.lean`.
 Exact-head full CI passed at `f8dd5547e459d04800d6a1576857274780108689`, [workflow 53149874740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53149874740).
+
+## U-180 — exact structural inventory traceability
+
+- `DVAActOnly.Arrangement.dva_act_arrangement_exact_order_and_headings` proves the ordered 34 section-number/heading records.
+- `DVAActOnly.Coverage.subsection_coverage_exactly_matches_components_and_labels` proves the ordered 35 component/subsection-label records.
+- `DVAActOnly.Schedule.dva_schedule_entry_metadata_is_exact_and_ordered` proves the Act number/year/short-title/target-provision tuples for all four Schedule rows.
+- `DVAActOnly.Schedule.dva_schedule_provision_targets_are_exact_and_ordered` proves the five provision-level Schedule targets.
+
+The proofs are exact list equalities, not merely row-count assertions. They validate DVA structural/source metadata and do not import or formalise external Acts. Exact-head full CI passed at `0da6004653f228ac86aeaac6b679613b67c6095e` ([53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340)). U-180 is closed for these structural inventories; Batch 16E remains open globally.

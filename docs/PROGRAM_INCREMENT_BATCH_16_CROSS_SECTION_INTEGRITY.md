@@ -224,3 +224,18 @@ Both s 6(5) actor arrangements are now represented. The positive end-to-end serv
 **Source basis:** s 4A(7) empowers the station commander of the police station servicing the complainant's residential area to direct a member under that command. The new equality models that exact institutional identity link; no external SAPS station-allocation rule is imported.
 
 **Verification:** exact-head full CI passed at `f8dd5547e459d04800d6a1576857274780108689`, [workflow 53149874740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53149874740), including DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory. **U-179 closed** for this source-backed identity gap. Batch 16A and Batch 16 remain open for the wider actor/protected-person and cross-section integrity audits.
+
+## U-180 — exact statutory structural inventories — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+**Finding:** Three source inventories were validated mainly by counts or terminal-entry checks. Those checks could pass while an internal component, subsection label, Arrangement heading or Schedule target metadata was altered, omitted or substituted without changing the total row count.
+
+**Correction:**
+- `DVAActOnly.Arrangement` now proves the exact ordered projection of all 34 section-number/heading pairs.
+- `DVAActOnly.Coverage` now proves the exact ordered projection of all 35 Act-component/subsection-label entries, rather than only equating the two list lengths.
+- `DVAActOnly.Schedule` now proves the exact ordered Act-number/year/short-title/target-provision metadata for all four Schedule rows and the exact ordered five provision-level amendment targets.
+
+These are structural/source-index assertions only. They do not formalise the substantive law of the external Acts named by the DVA Schedule.
+
+**Verification:** exact-head full CI passed at `0da6004653f228ac86aeaac6b679613b67c6095e`, workflow [53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340). The DVA-only import boundary, proof-hole scan, complete Lean build and executable model inventory all passed. The local reduction depth is raised only for the exact list-equality proofs to let Lean evaluate the static inventories.
+
+**Disposition:** U-180 is closed for these three structural inventory gaps. The wider Batch 16E audit of whole-core vacuity, disconnected facts and unused declarations remains open; Batch 16 overall remains active.

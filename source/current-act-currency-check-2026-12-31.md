@@ -26,3 +26,17 @@
 The official Justice consolidated Act PDF continues to label s 6A as a pending amendment to be inserted by s 12 of Act 14 of 2021, with commencement on a date fixed by presidential proclamation and the date not determined: https://justice.gov.za/legislation/acts/1998-116.pdf (s 6A note, PDF page 16). The official Proclamation R.117 of 2023 fixes 14 April 2023 for Act 14 of 2021 **except s 6A**: https://www.gov.za/sites/default/files/gcis_document/202304/48419rg11571proc117.pdf. The Minister of Justice's 3 December 2025 National Assembly replies still described s 6A as the outstanding section concerning appointment of the administrator and repository, with a proclamation among the outstanding steps: https://justice.gov.za/m_speeches/2025/20251203-Oral-Replies-Min.html.
 
 A targeted official-domain search on 31 December 2026 did not locate a later proclamation commencing s 6A. This is bounded negative-search evidence, not proof that no later Gazette instrument exists. The formalisation therefore continues to represent s 6A as enacted but not verified as commenced; no effective date is assigned. Do not infer commencement from repository development or appointment milestones. U-055 remains open pending a primary Gazette instrument expressly commencing s 6A, if one has been issued.
+
+
+## 1 January 2027 — current official Act record re-check
+
+A targeted current-status check of the official South African Government record for Act 116 of 1998 still identifies Act 15 of 2023 as the latest listed principal-Act amendment and links the complete amended text updated to 3 April 2024. The Department of Justice consolidated Act PDF still identifies its own update boundary as Gazette 48419 of 14 April 2023 and retains the unproclaimed-amendment notation. These records are comparison/currency evidence; the enacted Acts and permitted provision-version register remain the substantive source authority.
+
+The search did not identify a new principal-Act amendment or a s 6A commencement instrument in the targeted results. This is bounded search evidence, not proof of universal absence. It does not assign a commencement date and does not override U-055 or the Act 14/2021 s 28(1) holds.
+
+Sources checked on 1 January 2027:
+- Official South African Government — [Domestic Violence Act 116 of 1998](https://www.gov.za/documents/domestic-violence-act).
+- Department of Justice — [Domestic Violence Act 116 of 1998 consolidated PDF](https://www.justice.gov.za/legislation/acts/1998-116.pdf).
+- Official Act 14 of 2021 record — [Domestic Violence Amendment Act 14 of 2021](https://www.gov.za/documents/acts/domestic-violence-amendment-act-14-2021-english-afrikaans-28-jan-2022).
+
+No additional broad index or proclamation search is claimed.

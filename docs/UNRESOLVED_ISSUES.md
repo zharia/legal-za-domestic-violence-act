@@ -1,3 +1,10 @@
+## Current authoritative status — 1 January 2027
+
+Code head `0da6004653f228ac86aeaac6b679613b67c6095e` passed exact-head full CI [53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340), including the DVA-only import boundary, whitespace validation, proof-hole scan, full Lean build and executable model inventory. All 93 ActRule rows (Batches 1–10), A5's 52 definition candidates/72 prescribed-use sites, AR-011–030 (Batches 12–13), the 18 Preamble/Arrangement units (Batch 14), and the 185-unit Section 1 source hierarchy (Batch 15) remain accepted. The 720/720 locator map is closed.
+
+Batch 16 remains active. Focused technical closures include U-158–U-180 (with U-177's technical model complete but its statutory actor-continuity interpretation open). U-157 remains partially closed for global semantic/source-version/release assurance. The remaining external gates are the bounded commencement holds, U-056/U-076/U-078/U-083/U-096/U-177 legal interpretation, and independent South African legal review. The latest exact-head CI verifies formal and executable consistency, not the complete legal meaning or applicability of the Act.
+
+---
 ## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
 
 **Latest accepted code head:** f16444dfcf8a8bac001ea86560e98d95026770ac on main. Exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564) passed: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The later documentation/crosswalk updates also passed exact-head full CI [53034081534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034081534).
@@ -2885,3 +2892,7 @@ The shared directed-service model already enforced typed sheriff and peace-offic
 **Source basis:** s 4A(7) empowers the station commander of the police station servicing the complainant's residential area to direct a member under that command. The new equality models that exact institutional identity link; no external SAPS station-allocation rule is imported.
 
 **Verification:** exact-head full CI passed at `f8dd5547e459d04800d6a1576857274780108689`, [workflow 53149874740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53149874740), including DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory. **U-179 closed** for this source-backed identity gap. Batch 16A and Batch 16 remain open for the wider actor/protected-person and cross-section integrity audits.
+
+## U-180 — exact Arrangement, coverage and Schedule metadata inventories — CLOSED; FULL CI VERIFIED
+
+Count-only structural checks did not prove the identity/order/content of all stored rows. Exact ordered projections now validate all 34 Arrangement number/heading pairs, all 35 Act-component/subsection-label entries, all four Schedule Act/year/title/provision records and all five Schedule provision-level targets. Exact-head full CI passed at `0da6004653f228ac86aeaac6b679613b67c6095e` ([53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340)), including executable model inventory. This closes the three identified metadata-inventory gaps only; the global Batch 16E semantic-vacuity audit remains open. Source note: `source/dva-structural-inventory-exactness-batch16e-2027-01-01.md`.

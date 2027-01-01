@@ -1,6 +1,8 @@
 ## Current authoritative status — 1 January 2027
 
-Code head `f8dd5547e459d04800d6a1576857274780108689` passed exact-head full CI [workflow 53149874740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53149874740). All 93 ActRule rows (Batches 1–10), A5's 52 terms/72 prescribed-use sites, AR-011–030, the 18 Preamble/Arrangement units and the 185-unit section 1 source hierarchy are accepted. The 720/720 locator map is closed. Batch 16 remains the active global cross-section integrity/vacuity increment. U-179's s 4A(7) commander-to-servicing-station identity link is corrected and verified; U-172/U-173/U-174/U-175/U-176/U-178 are also focused closed technical sub-gates. U-157 remains partially closed, and U-056/U-076/U-078/U-083/U-096/U-177 remain legal/commencement interpretation gates.
+Code head `0da6004653f228ac86aeaac6b679613b67c6095e` passed exact-head full CI [53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340), including the DVA-only import boundary, whitespace validation, proof-hole scan, full Lean build and executable model inventory. All 93 ActRule rows (Batches 1–10), A5's 52 definition candidates/72 prescribed-use sites, AR-011–030 (Batches 12–13), the 18 Preamble/Arrangement units (Batch 14), and the 185-unit Section 1 source hierarchy (Batch 15) remain accepted. The 720/720 locator map is closed.
+
+Batch 16 remains active. Focused technical closures include U-158–U-180 (with U-177's technical model complete but its statutory actor-continuity interpretation open). U-157 remains partially closed for global semantic/source-version/release assurance. The remaining external gates are the bounded commencement holds, U-056/U-076/U-078/U-083/U-096/U-177 legal interpretation, and independent South African legal review. The latest exact-head CI verifies formal and executable consistency, not the complete legal meaning or applicability of the Act.
 
 ---
 ## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
@@ -85,7 +87,7 @@ Accepted work is no longer pending: AR-001–AR-093 were accepted across Batches
 | Batch 16B order/court/proceeding continuity | Active. | Same-order, issuing/service-court, case/application and party identity joins across cross-section compositions; positive/negative regressions. |
 | Batch 16C event/document chronology | Active. | Incident, communication, notice, affidavit, service, forwarding, notification and capture identity/timing consistency, preserving conditional triggers. |
 | Batch 16D alternatives/conditions/discretion | Active. | Source-led audit of every OR/AND alternative, proviso, exception, time limit, mandatory duty and discretionary power. |
-| Batch 16E semantic-vacuity and unused facts | Active. U-160/U-161/U-162/U-173 are focused closed sub-gates. | Whole-core unused-field/fact scan, tautology/vacuity audit, disconnected metadata and duplicate/unreachable declaration review. |
+| Batch 16E semantic-vacuity and unused facts | Active. U-160/U-161/U-162/U-173/U-180 are focused closed sub-gates. | Whole-core unused-field/fact scan, tautology/vacuity audit, disconnected metadata and duplicate/unreachable declaration review. |
 | Batch 16F source/reverse traceability | Active. U-157 partial structural reconciliation. | Finish 693-unit source-to-predicate/test and reverse mapping; reconcile A1 current-text/amendment/effective-interval evidence; exact-head full CI. |
 | Interpretation/commencement | Open holds: U-056, U-076, U-078, U-083, U-096 and U-177; Act 14/2021 s 28(1) commencement interval unresolved at permitted source boundary. | Reasoned independent South African legal interpretation; no inferred commencement or correction of enacted wording. |
 | Independent review/release | Open. | Qualified reviewer, dated reasoned report, comment dispositions, limitations statement and reproducible final CI. |
@@ -632,3 +634,8 @@ The model now supports both arrangements without selecting the legal interpretat
 ## U-178 closed — s 5/s 6 directed-service actor alternatives exposed through active core (1 January 2027)
 
 Added active-core projections for DVA-defined sheriff and peace-officer routes in the shared s 5(3)(a)/s 6(5) directed-service model. The peace-officer route retains same-court identity; wrong actor identity is rejected for both alternatives. Positive/negative regressions and exact-head full CI passed at `47e8fc53ba73f450cd5e6e5ef0733f519464f55e` [53144326307](https://github.com/zharia/legal-za-domestic-violence-act). U-178 closed.
+
+
+## U-180 closed — exact structural inventory projections (1 January 2027)
+
+Strengthened the DVA-only Arrangement, section/subsection coverage and Schedule indices with exact ordered equality theorems. The proofs validate all 34 Arrangement number/heading pairs, all 35 component/subsection lists, all four Schedule metadata tuples and all five Schedule provision targets. Exact-head full CI passed at `0da6004653f228ac86aeaac6b679613b67c6095e` ([53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340)). This is a focused Batch 16E closure, not global completion of semantic-vacuity review.

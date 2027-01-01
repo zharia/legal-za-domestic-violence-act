@@ -930,3 +930,12 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Expose both through the active core.
 - [x] Exact-head full CI passed [53149874740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53149874740).
 - [ ] Complete the remaining Act-wide actor/protected-person consumer audit.
+
+## Batch 16E — U-180 exact structural inventories — CLOSED
+
+- [x] Prove the exact ordered 34-entry Arrangement section-number and heading projection.
+- [x] Prove the exact ordered 35-entry Act-component and subsection-label projection.
+- [x] Prove the four Schedule rows' exact Act number, year, short title and target-provision metadata.
+- [x] Prove the five Schedule provision-level amendment targets and their order.
+- [x] Exact-head full CI passed at `0da6004653f228ac86aeaac6b679613b67c6095e` ([53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340)).
+- [ ] Complete the remaining whole-core semantic-vacuity, disconnected-fact and unused-declaration audit.

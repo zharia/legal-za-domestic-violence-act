@@ -1,12 +1,14 @@
 # Current authoritative status — 1 January 2027
 
-**Main code head:** `f8dd5547e459d04800d6a1576857274780108689`; exact-head full CI passed [workflow 53149874740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53149874740).
+**Main code head:** `0da6004653f228ac86aeaac6b679613b67c6095e`; exact-head full CI passed [53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340).
 
-**Completed:** AR-001–AR-093 batch reviews (Batches 1–10); A5 52-term definition-consumer audit (Batch 11); AR-011–AR-030 (Batches 12–13); Preamble/Arrangement 18-unit increment (Batch 14); Section 1 185-unit source mapping (Batch 15); 720/720 locator mapping; 72/72 prescribed-use joins; historical 676-row input provenance.
+**Completed:** AR-001–AR-093 batch reviews (Batches 1–10); A5's 52-term definition-consumer audit and 72 prescribed-use sites (Batch 11); AR-011–AR-030 (Batches 12–13); 18 Preamble/Arrangement units (Batch 14); 185 Section 1 source units (Batch 15); 720/720 locator mapping; historical 676-row input provenance. A1 technical source-evidence acceptance is complete. Focused Batch 16 closures U-158–U-180 are recorded, including the s 4A(7) station-identity correction, s 6(5) recipient-specific actor model, and exact Arrangement/Coverage/Schedule inventories.
 
-**Active:** Batch 16 global semantic integrity and cross-section/vacuity review. Focused technical sub-gates U-172/U-173/U-174/U-175/U-176/U-178/U-179 are closed. U-177's technical model supports both actor arrangements but legal interpretation remains open. U-157 remains a partially closed whole-programme structural/semantic assurance issue.
+**Active:** Batch 16 global semantic integrity, cross-section identity, alternatives/conditionality, global vacuity and final reverse-traceability review. U-157 remains partially closed. U-177's model supports both same-actor and separately qualified actor arrangements, but independent legal interpretation remains open.
 
-**Do not conflate:** source-path mapping, nested-unit mapping, Lean compilation and executable model inventory are distinct from proof of complete legal semantics, commencement applicability or independent legal correctness.
+**Remaining external gates:** commencement where the permitted statutory corpus requires excluded proclamations; reasoned interpretation of U-056/U-076/U-078/U-083/U-096/U-177; and an independent, qualified South African legal review. A green build is not a legal-completeness certificate.
+
+**Do not conflate:** source-path mapping, nested-unit mapping, Lean compilation, executable model inventory and substantive legal correctness are distinct.
 
 ---
 ## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
@@ -797,7 +799,7 @@ U-139 is closed for implementation and executable verification. AR-037 still req
 2. **Batch 16B — order/court/proceeding identity:** finish global same-order, issuing-court, service-court, case, application and party continuity review, including cross-section compositions not already audited.
 3. **Batch 16C — incident/document/service/notification chronology:** complete incident, communication, notice, affidavit, service, forwarding, notification and capture identity/timing joins, preserving conditional triggers.
 4. **Batch 16D — alternatives, exceptions and discretion:** check every statutory alternative, proviso, exception, time limit, mandatory duty and discretionary power for over- or under-constraint.
-5. **Batch 16E — semantic vacuity and disconnected facts:** whole-core audit for unused fields, unconstrained identity metadata, tautologies, vacuous implications, duplicate definitions and unreachable/unused declarations. U-160, U-161, U-162 and U-173 are focused closed sub-gates, not global acceptance.
+5. **Batch 16E — semantic vacuity and disconnected facts:** whole-core audit for unused fields, unconstrained identity metadata, tautologies, vacuous implications, duplicate definitions and unreachable/unused declarations. U-160, U-161, U-162, U-173 and U-180 are focused closed sub-gates, not global acceptance.
 6. **Batch 16F — source and reverse traceability:** close source-row-to-predicate/test and predicate-to-source mapping for all relevant operative units; reconcile outstanding A1 current-text/amendment/effective-interval records; rerun exact-head full CI after final changes.
 7. **Legal and commencement holds:** obtain reasoned independent South African interpretation for U-056 (transitional/pending-proceeding effects), U-076 (s 15(2) literal cross-reference anomaly), U-078 (s 1 harassment belief-clause scope), U-083 (close-relationship criteria), U-096 (s 18(1) trailing authorisation proviso) and U-177 (s 6(5) actor continuity). Preserve Act 14/2021 s 28(1) commencement uncertainty where the permitted source corpus does not include the necessary proclamation.
 8. **Independent review and release:** obtain a dated, qualified South African legal review; reconcile every finding; provide a limitations statement and exact-head reproducible CI evidence before any final legal-completeness/release claim.

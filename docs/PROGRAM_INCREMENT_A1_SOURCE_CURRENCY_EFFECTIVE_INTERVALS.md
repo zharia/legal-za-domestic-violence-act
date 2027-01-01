@@ -83,11 +83,18 @@ Independent South African legal review must be performed by a suitably qualified
 - [x] U-083/U-096 and all commencement/external-law matters are explicitly held; no unsupported interpretation or date is inferred.
 - [ ] Independent South African legal review completed and recorded (external reviewer/sign-off required).
 - [x] Aggregate status, unresolved issues, version register, discrepancy register and checklist reconciled; independent legal-review sign-off remains open.
-- [ ] Exact-head full CI passes after any model/source changes.
+- [x] Exact-head full CI passed after the latest model/source changes at `0da6004653f228ac86aeaac6b679613b67c6095e` ([53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340)).
 
 ## Current remaining blockers
 
-The source-unit mapping is closed. The remaining work is the effective-interval join, targeted retained-text/discrepancy reconciliation, and independent legal review. Some effective intervals cannot be closed from the permitted Acts because the commencement proclamations are expressly outside the project source boundary. U-083/U-096 require independent legal interpretation. These are evidence/legal-review blockers, not Lean proof failures.
+The A1 technical source-evidence tranche is accepted: the 35-component/49-operation version register, permitted-text effective-interval dispositions, targeted retained-text and Gazette image checks, discrepancy/publication-variance register and 720/720 source hierarchy are reconciled. Do not reopen those completed technical tasks without new permitted source evidence.
+
+Remaining A1-linked gates are:
+- independent South African legal review, including reasoned dispositions for U-083 and U-096;
+- commencement intervals that cannot be established by the permitted Acts because the governing proclamation is outside the source boundary, including the s 6A hold U-055 and other s 28(1) changes;
+- transitional applicability questions under U-056 and any other expressly retained legal holds.
+
+These are external legal/commencement blockers, not outstanding transcription work or Lean proof failures. The latest exact-head full CI after model/source changes passed at `0da6004653f228ac86aeaac6b679613b67c6095e` ([53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340)).
 
 
 ## A1 technical source-evidence acceptance — 1 January 2027
