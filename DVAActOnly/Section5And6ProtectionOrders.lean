@@ -271,6 +271,8 @@ structure DVASection6FinalProtectionOrderFacts where
   route : DVASection6FinalProtectionOrderRoute
   applicationComplainantIdentity : Nat
   applicationRespondentIdentity : Nat
+  /-- Court that issues this final protection order. -/
+  courtIdentity : Nat := 0
   respondentDomesticViolenceEvidenceLink :
     DVASection1RespondentDomesticViolenceEvidenceLinkFacts
   properServiceEffected : Prop
@@ -520,6 +522,10 @@ structure DVASection6FinalOrderServiceFacts where
   serviceActorIdentity : Nat
   serviceActorClerkFacts : Option DVASection1ClerkOfCourtFacts
   serviceActorIdentifiedByCourt : Prop
+  /-- Court identity governing the s 6(5) service direction. -/
+  courtIdentity : Nat := 0
+  /-- Court that identified a peace officer for service. -/
+  serviceActorIdentifyingCourtIdentity : Nat := 0
   respondentIdentity : Nat
   complainantIdentity : Nat
   respondentServiceRecipientIdentity : Nat
@@ -544,7 +550,9 @@ def DVASection6FinalOrderServiceActorQualifies
         DVASection1ClerkOfCourtQualifies clerkFacts
   | .sheriff => f.serviceActorClerkFacts = none
   | .peaceOfficerIdentifiedByCourt =>
-      f.serviceActorClerkFacts = none ∧ f.serviceActorIdentifiedByCourt
+      f.serviceActorClerkFacts = none ∧
+      f.serviceActorIdentifiedByCourt ∧
+      f.serviceActorIdentifyingCourtIdentity = f.courtIdentity
 
 def DVASection6FinalOrderServiceDutySatisfied
     (f : DVASection6FinalOrderServiceFacts) : Prop :=
