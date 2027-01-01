@@ -85,3 +85,12 @@ Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workfl
 - [x] U-160: all four compiler-reported unused-variable warnings resolved without suppression.
 - [x] Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workflow 53116531915](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53116531915)); no unused-variable warnings remain in the build log.
 - [ ] Complete all other Batch 16 work packages before global acceptance.
+
+
+## U-161 verified — s 4A optional evidence (1 January 2027)
+
+- [x] Replace tautological s 4A(5) optional-evidence theorem with a preservation proof from an otherwise compliant consideration to the empty-evidence variant.
+- [x] Prove s 4A(6) issuance remains linked to the same application/court and remains issued under the empty-evidence variant.
+- [x] Expose both propositions through the active core.
+- [x] Exact-head full CI passed at `7e83868c90521604f21b948ffc9c334c509e4daa` ([workflow 53118109794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118109794)); full Lean build and executable model inventory passed.
+- [ ] Complete the remaining Batch 16A–16F cross-section audits before global acceptance.

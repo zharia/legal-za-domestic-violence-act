@@ -994,3 +994,10 @@ The s 8(1)–(2) warrant lifecycle now has a positive composed fixture, mismatch
 Two additional focused cross-section sub-gates are closed. U-159 closes the representative-applicant s 4(3) → s 4(7)(a) → s 4(7)(b) capture/submission identity chain with negative regressions and active-core projections. U-160 closes all four unused proof-argument warnings found by the Lean compiler, without suppressing warnings. The s 8(1)–(2) warrant lifecycle join U-158 is also verified. Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workflow 53116531915](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53116531915)); full Lean build and executable model inventory succeeded, with zero unused-variable warnings.
 
 Batch 16 remains active: the remaining actor, order/court/proceeding, incident/document/service/notification chronology, statutory alternative/exception, global semantic-vacuity, duplicate-definition and active-core reachability audits remain unaccepted. U-083/U-096 and the source-version/commencement holds remain external legal/source evidence gates.
+
+
+## U-161 — non-vacuous s 4A optional-evidence composition (1 January 2027)
+
+The s 4A(5) optional-evidence claim is now proved by preservation: any otherwise compliant consideration remains compliant after replacing its discretionary additional-evidence list with the empty list. The s 4A(6) issuance composition retains the same application, court, notice threshold and issued status under that replacement. The active core exposes both propositions. Exact-head full CI passed at `7e83868c90521604f21b948ffc9c334c509e4daa` ([workflow 53118109794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118109794)).
+
+This closes one Batch 16E vacuity/proof-quality defect only. The global semantic-vacuity, actor/order/chronology/alternatives and reachability reviews remain open.

@@ -527,3 +527,10 @@ The s 8(1)–(2) warrant lifecycle composition is now tested and exposed in the 
 ## 1 January 2027 — U-159 and U-160 closed
 
 Completed and verified the representative-applicant s 4(3)/s 4(7)(a)/(b) capture/submission identity chain, including negative regressions for mismatched clerk, application, affidavit capture and prescribed-information repository, with active-core projections. Also resolved all four compiler-reported unused proof arguments by strengthening a theorem result, removing a vacuous theorem and removing two redundant assumptions. Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workflow 53116531915](https://github.com/zharia/legal-za-domestic-violence-act)); full Lean build and executable model inventory passed, and no unused-variable warnings remain. Batch 16 remains open for its global audits.
+
+
+## U-161 closed — s 4A optional additional evidence proved non-vacuously (1 January 2027)
+
+The former s 4A(5) optional-evidence theorem merely returned the supplied empty-list assumption and did not establish that the court's consideration remained compliant without additional evidence. Replaced it with `dva_s4a_5_consideration_remains_compliant_without_additional_evidence`: from an otherwise compliant s 4A(5) consideration, the model constructs a compliant consideration with the discretionary additional-evidence list empty while preserving the application, clerk submission, court identities and prompt-consideration requirements. The empty list satisfies the evidence-record and uniqueness conditions without imposing an additional duty.
+
+The s 4A(6) issuance theorem now composes this result: an issued notice retains the same compliant application, court and notice-threshold linkage when the discretionary evidence list is empty. The active core exposes both results. Exact-head full CI passed at `7e83868c90521604f21b948ffc9c334c509e4daa` ([workflow 53118109794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118109794)); full Lean build and executable model inventory succeeded. **U-161: CLOSED.** Batch 16 remains active for its other cross-section audits.

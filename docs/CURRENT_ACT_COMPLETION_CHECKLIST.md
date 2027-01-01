@@ -748,3 +748,12 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workflow 53116531915](https://github.com/zharia/legal-za-domestic-violence-act)).
 - [ ] Remaining Batch 16 actor/order/chronology/alternatives/vacuity/duplicate-definition/reachability audits.
 - [ ] U-083 and U-096 independent South African legal interpretation; commencement and A1 source-version evidence holds.
+
+
+## Batch 16 focused sub-gate — U-161 accepted
+
+- [x] U-161: s 4A(5) optional evidence is proved by preserving an otherwise compliant consideration after removing discretionary evidence.
+- [x] s 4A(6) issued-notice lifecycle remains compliant with the same application/court/threshold and empty evidence list.
+- [x] Active-core projections added; prior assumption-returning tautology removed.
+- [x] Exact-head full CI passed at `7e83868c90521604f21b948ffc9c334c509e4daa` ([workflow 53118109794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118109794)).
+- [ ] Remaining Batch 16 actor, order/proceeding, incident/document chronology, alternative/conditionality, semantic-vacuity and reachability audits.

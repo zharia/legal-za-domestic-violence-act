@@ -2742,3 +2742,12 @@ The s 4(3) representative-application path is now regression-tested through s 4(
 ## U-160 — four unused proof arguments / vacuous theorem surface — CLOSED
 
 Resolved the four compiler-reported unused-variable warnings without suppressing the Lean linter: s 1 route exclusion is now part of the theorem result; the tautological s 4A(12) theorem was removed; the irrelevant s 2A trigger argument and s 4A(6) empty-evidence argument were removed. Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workflow 53116531915](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53116531915)); build log: zero unused-variable warnings. The broader semantic-vacuity audit remains open under Batch 16E.
+
+
+## U-161 — s 4A(5)/(6) optional-evidence proof was tautological — CLOSED (1 January 2027)
+
+**Finding:** The previous s 4A(5) theorem accepted `f.additionalEvidence = []` and returned that same assumption. Its example repeated the same tautology. The s 4A(6) theorem named “does not require additional evidence” was only an alias for the ordinary issuance-threshold theorem; it did not prove evidence optionality.
+
+**Correction:** The s 4A(5) model now proves that an otherwise compliant consideration remains compliant after setting the additional-evidence list to empty. This preserves all mandatory application/submission/court/promptness conjuncts and discharges the record/uniqueness conditions for the empty list. The s 4A(6) theorem now composes that preservation result with the same notice threshold and proves the issued notice remains issued under the empty-evidence variant. Both propositions are projected through the active core. No statutory condition was added or removed.
+
+**Verification:** exact-head full CI passed at `7e83868c90521604f21b948ffc9c334c509e4daa` ([workflow 53118109794](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53118109794)); full Lean build and executable model inventory succeeded. **Disposition: CLOSED.** Broader Batch 16E review remains open.
