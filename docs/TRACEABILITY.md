@@ -688,11 +688,6 @@ The positive value is an internal correlation token, not a statutory numeric ide
 This does not close Batch 16A–16F globally, U-157 substantive assurance, unresolved statutory interpretation/commencement holds or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
 
-## 1 January 2027 — U-198–U-201 — CLOSED
-
-The s 10 clerk notice and s 13 shared-residence service documents are now joined to the same s 6 final-order lifecycle. The s 10 court-decision fixture and s 13 recipient projections were corrected; negative wrong-court, wrong-recipient and wrong-document regressions are present. Exact-head full CI [53198545882](https://github.com/zharia/legal-za-domestic-violence-act) passed at fbadbbc2e1d2caa314cd404f8d1ce908e1259260.
-
-
 ## 1 January 2027 — Batch 16B cross-section acceptance: U-199, U-200 and U-201 — CLOSED; EXACT-HEAD FULL CI PASSED
 
 ### U-199 — s 10(3) clerk notice to s 6 final-order lifecycle
