@@ -64,7 +64,9 @@ theorem dva_s4a_8_service_events_require_positive_identities
     (h : DVASection4A8NoticeServiceCompliant f) :
     0 < f.stationCommanderServiceEventIdentity ∧
       0 < f.respondentServiceEventIdentity := by
-  exact h.2.2.2.2.2.2.2.2.2.2.2.2
+  unfold DVASection4A8NoticeServiceCompliant at h
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,_,hPositive⟩
+  exact hPositive
 
 theorem dva_s4a_8_rejects_zero_station_commander_service_event_identity
     (f : DVASection4A8NoticeServiceFacts)
@@ -114,7 +116,9 @@ theorem dva_s4a_8_electronic_contact_requires_annexure
     (h : DVASection4A8NoticeServiceCompliant f)
     (hContact : DVASection4A7ElectronicContactSelected f.directionFacts) :
     f.annexureIdentity.isSome := by
-  exact h.2.2.2.2.2.2.2.2.2.2.2.1 hContact
+  unfold DVASection4A8NoticeServiceCompliant at h
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,hAnnexure,hPositive⟩
+  exact hAnnexure hContact
 
 /-- The Act requires service on both recipients but does not require
 those services to occur in distinct service events. The same-event case
@@ -125,7 +129,14 @@ theorem dva_s4a_8_same_service_event_is_not_excluded
     DVASection4A8NoticeServiceCompliant
       { f with respondentServiceEventIdentity :=
         f.stationCommanderServiceEventIdentity } := by
-  simpa [DVASection4A8NoticeServiceCompliant,
-    DVASection4A8ServiceEventIdentitiesPositive] using h
+  unfold DVASection4A8NoticeServiceCompliant at h ⊢
+  rcases h with ⟨hDirection,hNotice,hStationNotice,hRespondentNotice,
+    hStationRecipient,hRespondentRecipient,hStationServed,hRespondentServed,
+    hManner,hAttached,hNotDisclosed,hAnnexure,hPositive⟩
+  refine ⟨hDirection,hNotice,hStationNotice,hRespondentNotice,
+    hStationRecipient,hRespondentRecipient,hStationServed,hRespondentServed,
+    hManner,hAttached,hNotDisclosed,hAnnexure,?_⟩
+  unfold DVASection4A8ServiceEventIdentitiesPositive at hPositive ⊢
+  exact ⟨hPositive.1,hPositive.1⟩
 
 end DomesticViolenceAct
