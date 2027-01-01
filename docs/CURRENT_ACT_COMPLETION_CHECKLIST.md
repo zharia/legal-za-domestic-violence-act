@@ -1157,3 +1157,13 @@ This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 
 - [x] Require an actually made application and preserve s 10 applicant-role, notice and prescribed-manner conditions.
 - [x] Add order/court/complainant/respondent mismatch rejection and active-core projection.
 - [x] Exact-head full CI passed at 9f4c82c54b2e25da781438c3daf1193bdd24130a ([workflow 53197085103](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+
+### U-197 — s 10 court decision to s 6 final-order lifecycle join — CLOSED
+
+- [x] Bind s 10 court decision/application order identity to the s 6 final-order identity.
+- [x] Bind application court, complainant and respondent identities to the s 6 lifecycle.
+- [x] Require an actually issued court order and preserve s 10(2) discretion and satisfaction findings.
+- [x] Reject a mismatched resulting court-order identity and application order identity.
+- [x] Expose the complete composition through the active core.
+- [x] Exact-head full CI passed at d925f5b30aba41ef132deca70eea167bd4c2c6ba ([workflow 53197364444](https://github.com/zharia/legal-za-domestic-violence-act)).
