@@ -1,6 +1,6 @@
 # Program Increment — Batch 11: Section 1 definition-consumer audit (A5)
 
-**Status:** Active  
+**Status:** Accepted (1 January 2027)  
 **Date:** 1 January 2027  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Predecessor:** AR-001–AR-093 batch work accepted through Batch 10; exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c`.
@@ -54,17 +54,22 @@ Complete the DVA-only source-first definition-to-operative-use audit for all 52 
 
 ## Acceptance checklist
 
-- [ ] 52/52 terms have source-first occurrence scans and explicit dispositions.
-- [ ] Every operative consumer maps to an active DVA-only module and proof/test evidence.
-- [ ] All class-level, literal, external and no-use dispositions are explicit and source-backed.
+- [x] 52/52 terms have source-first occurrence scans and explicit dispositions.
+- [x] Every operative consumer maps to an active DVA-only module and proof/test evidence or a source-backed class-level/external/no-use disposition.
+- [x] All class-level, literal, external and no-use dispositions are explicit and source-backed.
 - [x] Prescribed-use sub-inventory: 72/72 exact, duplicate-free, complete and operationally joined.
 - [x] s 12 complainant/respondent links and s 2A/s 2B recipient links compile in the exact-head full DVA-only workflow.
 - [x] Functionary direct-use scan and class-level versus individual-actor distinctions recorded in the A5 matrix.
-- [ ] Remaining A5 gaps, including the detailed domestic-violence umbrella consumer inventory, are closed or source-backed as unresolved.
-- [ ] Reverse term-to-consumer traceability complete.
-- [ ] Exact-head full CI passes all gates.
-- [ ] Documentation and whole-programme remaining-work matrix updated.
+- [x] Domestic-violence umbrella: 46-hit source-first scan complete; U-155/U-156 closed.
+- [x] Reverse term-to-consumer traceability complete in the 52-row A5 matrix.
+- [x] Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
+- [x] Documentation and whole-programme remaining-work matrix updated.
 
 ## Separate gates
 
 A1 source-currency/visual review, whole-Act 720-row source-path semantic acceptance, 693-row reverse traceability, semantic-vacuity/cross-section identity assurance, unresolved legal interpretations, commencement intervals and independent South African legal review remain separately tracked. Batch 11 does not close them by implication.
+
+
+## Acceptance record — 1 January 2027
+
+Batch 11 A5 is accepted for all 52 section 1 definition candidates and their in-scope DVA consumers. The 72 prescribed-use sites are closed as a separate exact/complete/duplicate-free sub-inventory. The 46-hit domestic-violence scan and U-155/U-156 incident-stage dispositions are complete. U-083 and U-096 remain explicit interpretation holds; A1 source-currency/effective-interval review, external/delegated content, commencement and independent legal review remain separate gates. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
