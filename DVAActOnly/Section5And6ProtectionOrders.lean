@@ -516,6 +516,43 @@ inductive DVASection6FinalOrderServiceActor
   | peaceOfficerIdentifiedByCourt
   deriving DecidableEq, Repr
 
+/-- Section 6(5) permits each recipient-specific service act to be
+effected by an authorised actor. This record lets the complainant-side
+service use its own actor evidence; absence of an override retains the
+single-actor arrangement for compatibility and for the same-actor reading. -/
+structure DVASection6ComplainantServiceActorEvidence where
+  route : DVASection6FinalOrderServiceActor
+  actorIdentity : Nat
+  clerkFacts : Option DVASection1ClerkOfCourtFacts
+  sheriffFacts : Option DVASection1SheriffQualificationFacts
+  peaceOfficerFacts : Option DVASection1PeaceOfficerFacts
+  identifiedByCourt : Prop
+  identifyingCourtIdentity : Nat := 0
+
+def DVASection6ComplainantServiceActorEvidenceQualifies
+    (f : DVASection6ComplainantServiceActorEvidence)
+    (serviceCourtIdentity : Nat) : Prop :=
+  match f.route with
+  | .clerkOfCourt =>
+      ∃ clerkFacts,
+        f.clerkFacts = some clerkFacts ∧
+        clerkFacts.personIdentity = f.actorIdentity ∧
+        DVASection1ClerkOfCourtQualifies clerkFacts
+  | .sheriff =>
+      f.clerkFacts = none ∧
+      ∃ sheriffFacts,
+        f.sheriffFacts = some sheriffFacts ∧
+        sheriffFacts.personIdentity = f.actorIdentity ∧
+        DVASection1SheriffQualifies sheriffFacts
+  | .peaceOfficerIdentifiedByCourt =>
+      f.clerkFacts = none ∧
+      f.identifiedByCourt ∧
+      f.identifyingCourtIdentity = serviceCourtIdentity ∧
+      ∃ peaceOfficerFacts,
+        f.peaceOfficerFacts = some peaceOfficerFacts ∧
+        peaceOfficerFacts.personIdentity = f.actorIdentity ∧
+        DVASection1PeaceOfficerQualifies peaceOfficerFacts
+
 structure DVASection6FinalOrderServiceFacts where
   finalProtectionOrderIssued : Prop
   protectionOrderDefinitionLinkFacts : DVASection6ProtectionOrderDefinitionLinkFacts
@@ -529,6 +566,10 @@ structure DVASection6FinalOrderServiceFacts where
   courtIdentity : Nat := 0
   /-- Court that identified a peace officer for service. -/
   serviceActorIdentifyingCourtIdentity : Nat := 0
+  /-- Optional actor for s 6(5)(b) service on the complainant.
+      When absent, the respondent-side actor is also used for this service. -/
+  complainantServiceActorOverride :
+    Option DVASection6ComplainantServiceActorEvidence := none
   respondentIdentity : Nat
   complainantIdentity : Nat
   respondentServiceRecipientIdentity : Nat
@@ -565,6 +606,18 @@ def DVASection6FinalOrderServiceActorQualifies
         f.serviceActorPeaceOfficerFacts = some peaceOfficerFacts ∧
         peaceOfficerFacts.personIdentity = f.serviceActorIdentity ∧
         DVASection1PeaceOfficerQualifies peaceOfficerFacts
+
+/-- If the complainant-side service has its own actor record, that
+actor must independently satisfy the same DVA-defined authorised class and
+peace-officer court-identification constraint. With no override, the
+respondent-side actor is shared by both service acts. -/
+def DVASection6ComplainantServiceActorQualifies
+    (f : DVASection6FinalOrderServiceFacts) : Prop :=
+  match f.complainantServiceActorOverride with
+  | none => DVASection6FinalOrderServiceActorQualifies f
+  | some actorEvidence =>
+      DVASection6ComplainantServiceActorEvidenceQualifies
+        actorEvidence f.courtIdentity
 
 theorem dva_s6_5_sheriff_route_requires_same_DVA_defined_sheriff
     (f : DVASection6FinalOrderServiceFacts)
@@ -635,12 +688,25 @@ def DVASection6FinalOrderServiceDutySatisfied
         f.protectionOrderDefinitionLinkFacts ∧
       f.respondentServiceRecipientIdentity = f.respondentIdentity ∧
       f.complainantServiceRecipientIdentity = f.complainantIdentity ∧
-      DVASection6FinalOrderServiceActorQualifies f ∧
+      (DVASection6FinalOrderServiceActorQualifies f ∧
+        DVASection6ComplainantServiceActorQualifies f) ∧
       f.originalOrderServedOnRespondent ∧
       f.originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible ∧
       f.certifiedCopyServedOnComplainant ∧
       f.originalWarrantServedOnComplainant ∧
       f.serviceInPrescribedManner)
+
+theorem dva_s6_5_complainant_service_actor_override_is_qualified
+    (f : DVASection6FinalOrderServiceFacts)
+    (h : DVASection6FinalOrderServiceDutySatisfied f)
+    (hIssued : f.finalProtectionOrderIssued)
+    (actorEvidence : DVASection6ComplainantServiceActorEvidence)
+    (hOverride : f.complainantServiceActorOverride = some actorEvidence) :
+    DVASection6ComplainantServiceActorEvidenceQualifies
+      actorEvidence f.courtIdentity := by
+  have hActors := (h hIssued).2.2.2.2
+  simpa [DVASection6ComplainantServiceActorQualifies,hOverride]
+    using hActors.2
 
 theorem dva_s6_5_final_order_service_requires_respondent_service_and_time
     (f : DVASection6FinalOrderServiceFacts)
@@ -2318,6 +2384,16 @@ example : DVASection6FinalOrderServiceDutySatisfied
         personIdentity := 50
         qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
       serviceActorIdentifiedByCourt := True
+      complainantServiceActorOverride := some {
+        route := .sheriff
+        actorIdentity := 51
+        clerkFacts := none
+        sheriffFacts := some {
+          personIdentity := 51
+          appointedUnderSheriffsActSection2 := True
+          actingSheriffAppointedUnderSection5 := False }
+        peaceOfficerFacts := none
+        identifiedByCourt := False }
       respondentIdentity := 10
       complainantIdentity := 20
       respondentServiceRecipientIdentity := 10
@@ -2329,6 +2405,9 @@ example : DVASection6FinalOrderServiceDutySatisfied
       serviceInPrescribedManner := True } := by
   simp [DVASection6FinalOrderServiceDutySatisfied,
     DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ComplainantServiceActorQualifies,
+    DVASection6ComplainantServiceActorEvidenceQualifies,
+    DVASection1SheriffQualifies,
     DVASection6ProtectionOrderDefinitionLinked,
     DVASection1ProtectionOrderQualifies,
     DVASection1ClerkOfCourtQualifies,
@@ -2475,6 +2554,32 @@ example : ¬ DVASection6FinalOrderServiceActorQualifies
       originalWarrantServedOnComplainant := True
       serviceInPrescribedManner := True } := by
   simp [DVASection6FinalOrderServiceActorQualifies]
+
+example : ¬ DVASection6ComplainantServiceActorEvidenceQualifies
+    { route := .sheriff
+      actorIdentity := 51
+      clerkFacts := none
+      sheriffFacts := some {
+        personIdentity := 52
+        appointedUnderSheriffsActSection2 := True
+        actingSheriffAppointedUnderSection5 := False }
+      peaceOfficerFacts := none
+      identifiedByCourt := False } 70 := by
+  simp [DVASection6ComplainantServiceActorEvidenceQualifies,
+    DVASection1SheriffQualifies]
+
+example : ¬ DVASection6ComplainantServiceActorEvidenceQualifies
+    { route := .peaceOfficerIdentifiedByCourt
+      actorIdentity := 51
+      clerkFacts := none
+      sheriffFacts := none
+      peaceOfficerFacts := some {
+        personIdentity := 51
+        qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
+      identifiedByCourt := True
+      identifyingCourtIdentity := 71 } 70 := by
+  simp [DVASection6ComplainantServiceActorEvidenceQualifies,
+    DVASection1PeaceOfficerQualifies]
 
 example : DVASection6PoliceForwardingDutySatisfied
     { finalProtectionOrderIssued := True
