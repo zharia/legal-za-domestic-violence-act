@@ -1,8 +1,8 @@
 ## 1 January 2027 — current implementation checkpoint
 
-**Latest accepted code head:** `341666ad568b3103953b86c10ae26501db194156` on `main`. Exact-head full CI [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+**Latest accepted code head:** `8d8b43cc0e1246f89c020232815f1b99cf5f445f` on `main`. Exact-head full CI [53196441514](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-**Batch 16 focused closures:** U-180–U-191 focused structural, actor/order, service-event, metadata and cross-section lifecycle corrections. U-188, U-189 and U-190 are accepted bounded technical closures; the global 16A–16F assurance remains open.
+**Batch 16 focused closures:** U-180–U-194 focused structural, actor/order, service-event, metadata and cross-section lifecycle corrections. U-188, U-189 and U-190 are accepted bounded technical closures; the global 16A–16F assurance remains open.
 
 **Still open:** Batch 16A–16F global actor/protected-person, order/court/proceeding, chronology/evidence, statutory alternatives/conditionality, semantic-vacuity and reverse-traceability review; U-157 assurance; retained legal/commencement holds; independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
@@ -637,3 +637,8 @@ The s 8(1) model now reflects the enacted alternative routes under s 5(2) and s 
 ## 1 January 2027 — U-193 s 6/s 8 final-order warrant join — CLOSED
 
 The s 8 warrant authorisation now binds to the same s 6 final-order identity and issuing court. Conditional handover binds the same respondent and requires s 8 breach-response compliance. Source/model/test record: source/b2-s8-s6-final-order-warrant-join-2027-01-01.md. Exact-head full CI [53196258747](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196258747) passed at d30edd4d1baa33e38a8418d04df74ca559f6a086.
+
+
+## 1 January 2027 — U-194 s 5(2)/s 8 interim-order warrant join — CLOSED
+
+The s 8 warrant authorisation now binds to the same s 5(2) interim-order identity and issuing court. Conditional handover binds the same respondent and requires s 8 breach-response compliance. Source/model/test record: source/b2-s8-s5-interim-order-warrant-join-2027-01-01.md. Exact-head full CI [53196441514](https://github.com/zharia/legal-za-domestic-violence-act) passed at 8d8b43cc0e1246f89c020232815f1b99cf5f445f.
