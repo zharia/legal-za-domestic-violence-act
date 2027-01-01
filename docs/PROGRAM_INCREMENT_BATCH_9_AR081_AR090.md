@@ -1,0 +1,78 @@
+# Program Increment — Batch 9 (AR-081–AR-090)
+
+**Status:** Active  
+**Date:** 1 January 2027  
+**Repository:** `zharia/legal-za-domestic-violence-act`  
+**Predecessor:** Batch 8 AR-071–AR-080 accepted; exact-head full CI passed at `18f37e9f8b9835324a815ba667d73be8e3d69380`.
+
+## Objective
+
+Complete source/version, nested-unit, semantic, executable proof/test and reverse-traceability acceptance for AR-081–AR-090. This batch covers the remaining offence in s 17 and the final institutional, directive, regulation and parliamentary-reporting provisions.
+
+## Scope and nested-source denominator
+
+**61 nested source units**:
+- s 17(4): 1;
+- s 18(1)–(5): 19;
+- s 18A(1)–(4): 5;
+- s 18B(1)–(4): 14;
+- s 19(1)–(2): 13;
+- s 19A(1)–(2): 9.
+
+| AR | Statutory scope | Principal model areas |
+|---|---|---|
+| AR-081 | s 17(4) | Reporting-failure offence, s 2B(4) linkage, penalty profile and actor identity. |
+| AR-082 | s 18(1) | Protected prosecution scope, the two competing readings of the trailing authorisation qualifier, designated authority and same-person identity. |
+| AR-083 | s 18(2) | NDPP qualification, Minister consultation, DPP set coverage, prosecution-policy determination and policy directives. |
+| AR-084 | s 18(3) | National Commissioner instructions, publication, cross-reference qualification and member compliance. |
+| AR-085 | s 18(4)–(5) | SAPS failure as misconduct, immediate Secretariat notice, disciplinary process and parliamentary reporting. |
+| AR-086 | s 18A(1),(3) | Director-General directives, parliamentary submission before issue, publication and disciplinary provision. |
+| AR-087 | s 18A(2),(4) | Submission/late submission deadlines, failure reports, reasons and validity savings. |
+| AR-088 | s 18B | Responsible DG classes, Cabinet and other consultations, minimum directive topics, child-related content, issuance/publication and failure consequences. |
+| AR-089 | s 19(1)–(2) | Ministerial regulations, subject classes, prior parliamentary submission, conditional Finance consultation and penalty limit. |
+| AR-090 | s 19A | Twelve-month instrument submission, one-month failure report, reasons and late-submission validity saving. |
+
+## Work packages
+
+1. **Source/version reconciliation**
+   - Verify all 61 canonical source IDs against the consolidated Act and permitted amending instruments.
+   - Preserve Act 14/2021 s 28(1) commencement holds for ss 17–19A.
+   - Preserve the s 18(1) trailing authorisation-qualifier interpretation as an explicit unresolved reading; do not select broad or narrow scope without an authorised resolution.
+   - Preserve the externally evidenced complete DPP set in s 18(2); do not invent a fixed DPP count or office qualification.
+2. **Semantic review**
+   - s 17(4): same reporting failure under s 2B(4), actor identity and 36-month penalty.
+   - s 18(1): protected offence/prosecution scope, statutory authorisation exception, same designated authority and decision identity.
+   - s 18(2): DPP qualification, Minister qualification, consultation timing/coverage, policy determination and directives.
+   - s 18(3): National Commissioner as issuer, instruction publication, same instruction and member compliance.
+   - s 18(4)–(5): misconduct, immediate notice, discipline, parliamentary reporting and six-month reporting cadence.
+   - s 18A: Director-General issuance, parliamentary submission, publication, disciplinary content, late/non-submission reporting and validity savings.
+   - s 18B: five responsible DG classes, seven Cabinet portfolios, three other offices, eight minimum topics, child-related topics, issue/publication and failure.
+   - s 19: Minister issuer, permitted subject classes, prior parliamentary submission, conditional Finance consultation and penalty ceiling.
+   - s 19A: instrument submission deadline, failure-report deadline, reasons and late-submission validity.
+3. **Model/test completion**
+   - Add positive, negative and boundary regressions for each mandatory, conditional, alternative and unresolved reading.
+   - Verify all actor, instrument, office, consultation, publication, reporting and deadline identities.
+   - Keep external qualification sets opaque where the permitted source boundary does not supply their complete membership.
+4. **Reverse traceability and core integration**
+   - Complete the 61-unit source-to-module/predicate/test matrix and reverse module-to-source map.
+   - Verify all modules are reachable from `DomesticViolenceActCore.lean`.
+5. **Verification and acceptance**
+   - Run exact-head full CI: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake, full build and executable model inventory.
+   - Update aggregate status, unresolved issues, completion checklist and progress record.
+
+## Separate programme gates (not Batch 9 blockers)
+
+- The 676-row B1–B2 historical processing subset still needs generator/input-snapshot provenance.
+- AR-091–AR-093 remain subsequent work.
+- Whole-Act 720-row semantic/reverse-traceability acceptance, 52-term section 1 definition-consumer audit, semantic-vacuity/cross-section integrity, A1 source-currency/visual verification, commencement/interpretation holds and independent South African legal review remain separate gates.
+
+## Acceptance checklist
+
+- [ ] 61/61 nested units source-verified and mapped.
+- [ ] Every unit linked to an active-core predicate and regression evidence.
+- [ ] Source/version and commencement intervals recorded without inference.
+- [ ] All identified semantic gaps resolved or explicitly held with source-backed disposition.
+- [ ] Positive/negative/boundary regressions pass.
+- [ ] Reverse traceability completed for all Batch 9 units.
+- [ ] Exact-head full CI passes all gates.
+- [ ] Documentation and remaining-work matrix updated.
