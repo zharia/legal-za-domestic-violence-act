@@ -23,7 +23,7 @@ Implementation commits:
 - `7f39abcb5b6d84ef5ddd5f164ebeb73e9ca6da23` — complete s 5/s 6 composition and detached-facts regressions.
 - `4465366b7bf7f4746c6f69daf5cab551b788ff77` — active-core projections.
 
-Exact-head full CI is pending. U-218 is not accepted until the complete workflow, including executable model inventory, passes.
+Exact-head full CI [53207322066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53207322066) passed all gates, including executable model inventory. **U-218 is accepted** for this bounded source-specific prescribed-affidavit composition.
 
 ## Remaining work
 
