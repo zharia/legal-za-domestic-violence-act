@@ -1308,6 +1308,16 @@ theorem act_only_core_s18_1_broad_authorisation_gate_preserves_U096_alternative
   dva_s18_1_protected_refusal_requires_authorisation_under_broad_reading
     f hProtected a hPermitted
 
+theorem act_only_core_s18_1_narrow_weapon_authorisation_gate_preserves_U096_alternative
+    (f : DVASection18ProtectedProsecutionFacts)
+    (a : Option DVASection18AuthorisationIdentityLink)
+    (hWeapon : DVASection18WeaponThreatBranchQualifies f)
+    (hPermitted : DVASection18DecisionPermittedWeaponThreatOnly
+      f .refuseToInstituteProsecution a) :
+    ∃ auth, a = some auth ∧ DVASection18AuthorisationIdentityLinkedValid auth :=
+  dva_s18_1_weapon_threat_refusal_requires_identity_linked_authorisation_under_narrow_reading
+    f a hWeapon hPermitted
+
 theorem act_only_core_s18_3_issued_instruction_is_published
     (f : DVASection18NationalInstructionIssuanceFacts)
     (h : DVASection18NationalInstructionIssuanceCompliant f) :
