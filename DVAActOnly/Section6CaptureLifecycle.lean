@@ -89,7 +89,7 @@ theorem dva_s6_5_6_lifecycle_binds_issuing_court_to_service_court
     (f : DVASection6FinalOrderCaptureLifecycleFacts)
     (h : DVASection6FinalOrderCaptureLifecycleCompliant f) :
     f.courtIdentity = f.serviceFacts.courtIdentity :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem dva_s6_5_6_lifecycle_rejects_different_issuing_and_service_courts
     (f : DVASection6FinalOrderCaptureLifecycleFacts)
