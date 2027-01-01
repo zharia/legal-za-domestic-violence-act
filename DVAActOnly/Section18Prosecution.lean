@@ -167,11 +167,11 @@ def DVASection18WeaponThreatBranchQualifies
 def DVASection18DecisionPermittedWeaponThreatOnly
     (p : DVASection18ProtectedProsecutionFacts)
     (action : DVASection18ProsecutorialAction)
-    (authorisation : Option DVASection18AuthorisationFacts) : Prop :=
+    (authorisation : Option DVASection18AuthorisationIdentityLink) : Prop :=
   (¬ (DVASection18WeaponThreatBranchQualifies p ∧
       (action = .refuseToInstituteProsecution ∨
         action = .withdrawCharge))) ∨
-    ∃ a, authorisation = some a ∧ DVASection18AuthorisationValid a
+    ∃ a, authorisation = some a ∧ DVASection18AuthorisationIdentityLinkedValid a
 
 theorem dva_s18_protected_prosecution_requires_DVA_complainant
     (f : DVASection18ProtectedProsecutionFacts)
@@ -529,6 +529,53 @@ example : ¬ DVASection18DecisionPermittedBroad
     DVASection18WeaponThreatEvidenceQualified,
     DVASection18AggravatingFactsHasFeature,
     DVASection1WeaponQualifies]
+
+example : DVASection18DecisionPermittedWeaponThreatOnly
+    s18WeaponThreatProtectedFixture .refuseToInstituteProsecution
+    (some s18DppAuthorisationIdentityFixture) := by
+  simp [DVASection18DecisionPermittedWeaponThreatOnly,
+    DVASection18WeaponThreatBranchQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence,
+    s18WeaponThreatProtectedFixture,s18NoAggravators,
+    DVASection18RelatedPersonTargetsQualified,
+    DVASection18WeaponThreatDefinitionLinked,
+    DVASection18WeaponThreatEvidenceQualified,
+    DVASection1WeaponQualifies,
+    DVASection18AuthorisationIdentityLinkedValid,
+    DVASection18AuthorisationValid,
+    s18DppAuthorisationFixture,s18DppAuthorisationIdentityFixture]
+
+example : ¬ DVASection18DecisionPermittedWeaponThreatOnly
+    s18WeaponThreatProtectedFixture .refuseToInstituteProsecution
+    (some s18DppAuthorisationIdentityMismatchFixture) := by
+  simp [DVASection18DecisionPermittedWeaponThreatOnly,
+    DVASection18WeaponThreatBranchQualifies,
+    DVASection18ComplainantIdentityLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s18ComplainantEvidence,
+    s18WeaponThreatProtectedFixture,s18NoAggravators,
+    DVASection18RelatedPersonTargetsQualified,
+    DVASection18WeaponThreatDefinitionLinked,
+    DVASection18WeaponThreatEvidenceQualified,
+    DVASection1WeaponQualifies,
+    DVASection18AuthorisationIdentityLinkedValid,
+    DVASection18AuthorisationValid,
+    s18DppAuthorisationFixture,s18DppAuthorisationIdentityFixture,
+    s18DppAuthorisationIdentityMismatchFixture]
 
 example : ¬ DVASection18DecisionPermittedWeaponThreatOnly
     s18WeaponThreatProtectedFixture .refuseToInstituteProsecution none := by
