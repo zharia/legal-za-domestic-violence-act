@@ -206,101 +206,6 @@ structure DVASection4AClerkNotificationPrescribedLinkFacts where
   copyFormEvidence : DVASection1PrescribedUseEvidence
   copyMannerEvidence : DVASection1PrescribedUseEvidence
 
-example : DVASection4AClerkNotificationEventIdentitiesPositive
-    { clerkIdentity := 50
-      clerkFacts := {
-        personIdentity := 50
-        role := .clerk
-        appointedUnderReferencedMagistratesCourtsActSection13 := True }
-      complainantIdentity := 90
-      applicationOutcomeKnown := True
-      complainantNotifiedOfApplicationOutcome := True
-      monitoringNoticeIssued := True
-      noticeServedOnRespondentOrReturnReceived := True
-      complainantNotifiedOfNoticeService := True
-      certifiedCopyOfNoticeForwardedToComplainant := True
-      notificationsAndForwardingInPrescribedFormAndManner := True
-      applicationOutcomeNotificationIdentity := 1
-      serviceNotificationIdentity := 1
-      certifiedCopyForwardIdentity := 1 } := by
-  simp [DVASection4AClerkNotificationEventIdentitiesPositive]
-
-example : ¬ DVASection4AClerkNotificationEventIdentitiesPositive
-    { clerkIdentity := 50
-      clerkFacts := {
-        personIdentity := 50
-        role := .clerk
-        appointedUnderReferencedMagistratesCourtsActSection13 := True }
-      complainantIdentity := 90
-      applicationOutcomeKnown := True
-      complainantNotifiedOfApplicationOutcome := True
-      monitoringNoticeIssued := True
-      noticeServedOnRespondentOrReturnReceived := True
-      complainantNotifiedOfNoticeService := True
-      certifiedCopyOfNoticeForwardedToComplainant := True
-      notificationsAndForwardingInPrescribedFormAndManner := True
-      applicationOutcomeNotificationIdentity := 0
-      serviceNotificationIdentity := 1
-      certifiedCopyForwardIdentity := 1 } := by
-  simp [DVASection4AClerkNotificationEventIdentitiesPositive]
-
-example : ¬ DVASection4AClerkNotificationEventIdentitiesPositive
-    { clerkIdentity := 50
-      clerkFacts := {
-        personIdentity := 50
-        role := .clerk
-        appointedUnderReferencedMagistratesCourtsActSection13 := True }
-      complainantIdentity := 90
-      applicationOutcomeKnown := True
-      complainantNotifiedOfApplicationOutcome := True
-      monitoringNoticeIssued := True
-      noticeServedOnRespondentOrReturnReceived := True
-      complainantNotifiedOfNoticeService := True
-      certifiedCopyOfNoticeForwardedToComplainant := True
-      notificationsAndForwardingInPrescribedFormAndManner := True
-      applicationOutcomeNotificationIdentity := 1
-      serviceNotificationIdentity := 0
-      certifiedCopyForwardIdentity := 1 } := by
-  simp [DVASection4AClerkNotificationEventIdentitiesPositive]
-
-example : ¬ DVASection4AClerkNotificationEventIdentitiesPositive
-    { clerkIdentity := 50
-      clerkFacts := {
-        personIdentity := 50
-        role := .clerk
-        appointedUnderReferencedMagistratesCourtsActSection13 := True }
-      complainantIdentity := 90
-      applicationOutcomeKnown := True
-      complainantNotifiedOfApplicationOutcome := True
-      monitoringNoticeIssued := True
-      noticeServedOnRespondentOrReturnReceived := True
-      complainantNotifiedOfNoticeService := True
-      certifiedCopyOfNoticeForwardedToComplainant := True
-      notificationsAndForwardingInPrescribedFormAndManner := True
-      applicationOutcomeNotificationIdentity := 1
-      serviceNotificationIdentity := 1
-      certifiedCopyForwardIdentity := 0 } := by
-  simp [DVASection4AClerkNotificationEventIdentitiesPositive]
-
-example : DVASection4AClerkNotificationEventIdentitiesPositive
-    { clerkIdentity := 50
-      clerkFacts := {
-        personIdentity := 50
-        role := .clerk
-        appointedUnderReferencedMagistratesCourtsActSection13 := True }
-      complainantIdentity := 90
-      applicationOutcomeKnown := False
-      complainantNotifiedOfApplicationOutcome := False
-      monitoringNoticeIssued := False
-      noticeServedOnRespondentOrReturnReceived := False
-      complainantNotifiedOfNoticeService := False
-      certifiedCopyOfNoticeForwardedToComplainant := False
-      notificationsAndForwardingInPrescribedFormAndManner := False
-      applicationOutcomeNotificationIdentity := 0
-      serviceNotificationIdentity := 0
-      certifiedCopyForwardIdentity := 0 } := by
-  simp [DVASection4AClerkNotificationEventIdentitiesPositive]
-
 /-- Notification/forwarding event tokens use positive natural numbers;
 zero is the record's default sentinel, not an event identity. The same
 positive token may be used by more than one triggered duty: the Act does not
@@ -681,4 +586,100 @@ theorem dva_s4a_11_expiry_report_rejects_wrong_report_manner_matter
   intro h
   exact hWrong h.2.2.2.2.1
 
-end DomesticViolenceAct
+end DomesticViolenceActexample : DVASection4AClerkNotificationEventIdentitiesPositive
+    { clerkIdentity := 50
+      clerkFacts := {
+        personIdentity := 50
+        role := .clerk
+        appointedUnderReferencedMagistratesCourtsActSection13 := True }
+      complainantIdentity := 90
+      applicationOutcomeKnown := True
+      complainantNotifiedOfApplicationOutcome := True
+      monitoringNoticeIssued := True
+      noticeServedOnRespondentOrReturnReceived := True
+      complainantNotifiedOfNoticeService := True
+      certifiedCopyOfNoticeForwardedToComplainant := True
+      notificationsAndForwardingInPrescribedFormAndManner := True
+      applicationOutcomeNotificationIdentity := 1
+      serviceNotificationIdentity := 1
+      certifiedCopyForwardIdentity := 1 } := by
+  simp [DVASection4AClerkNotificationEventIdentitiesPositive]
+
+example : ¬ DVASection4AClerkNotificationEventIdentitiesPositive
+    { clerkIdentity := 50
+      clerkFacts := {
+        personIdentity := 50
+        role := .clerk
+        appointedUnderReferencedMagistratesCourtsActSection13 := True }
+      complainantIdentity := 90
+      applicationOutcomeKnown := True
+      complainantNotifiedOfApplicationOutcome := True
+      monitoringNoticeIssued := True
+      noticeServedOnRespondentOrReturnReceived := True
+      complainantNotifiedOfNoticeService := True
+      certifiedCopyOfNoticeForwardedToComplainant := True
+      notificationsAndForwardingInPrescribedFormAndManner := True
+      applicationOutcomeNotificationIdentity := 0
+      serviceNotificationIdentity := 1
+      certifiedCopyForwardIdentity := 1 } := by
+  simp [DVASection4AClerkNotificationEventIdentitiesPositive]
+
+example : ¬ DVASection4AClerkNotificationEventIdentitiesPositive
+    { clerkIdentity := 50
+      clerkFacts := {
+        personIdentity := 50
+        role := .clerk
+        appointedUnderReferencedMagistratesCourtsActSection13 := True }
+      complainantIdentity := 90
+      applicationOutcomeKnown := True
+      complainantNotifiedOfApplicationOutcome := True
+      monitoringNoticeIssued := True
+      noticeServedOnRespondentOrReturnReceived := True
+      complainantNotifiedOfNoticeService := True
+      certifiedCopyOfNoticeForwardedToComplainant := True
+      notificationsAndForwardingInPrescribedFormAndManner := True
+      applicationOutcomeNotificationIdentity := 1
+      serviceNotificationIdentity := 0
+      certifiedCopyForwardIdentity := 1 } := by
+  simp [DVASection4AClerkNotificationEventIdentitiesPositive]
+
+example : ¬ DVASection4AClerkNotificationEventIdentitiesPositive
+    { clerkIdentity := 50
+      clerkFacts := {
+        personIdentity := 50
+        role := .clerk
+        appointedUnderReferencedMagistratesCourtsActSection13 := True }
+      complainantIdentity := 90
+      applicationOutcomeKnown := True
+      complainantNotifiedOfApplicationOutcome := True
+      monitoringNoticeIssued := True
+      noticeServedOnRespondentOrReturnReceived := True
+      complainantNotifiedOfNoticeService := True
+      certifiedCopyOfNoticeForwardedToComplainant := True
+      notificationsAndForwardingInPrescribedFormAndManner := True
+      applicationOutcomeNotificationIdentity := 1
+      serviceNotificationIdentity := 1
+      certifiedCopyForwardIdentity := 0 } := by
+  simp [DVASection4AClerkNotificationEventIdentitiesPositive]
+
+example : DVASection4AClerkNotificationEventIdentitiesPositive
+    { clerkIdentity := 50
+      clerkFacts := {
+        personIdentity := 50
+        role := .clerk
+        appointedUnderReferencedMagistratesCourtsActSection13 := True }
+      complainantIdentity := 90
+      applicationOutcomeKnown := False
+      complainantNotifiedOfApplicationOutcome := False
+      monitoringNoticeIssued := False
+      noticeServedOnRespondentOrReturnReceived := False
+      complainantNotifiedOfNoticeService := False
+      certifiedCopyOfNoticeForwardedToComplainant := False
+      notificationsAndForwardingInPrescribedFormAndManner := False
+      applicationOutcomeNotificationIdentity := 0
+      serviceNotificationIdentity := 0
+      certifiedCopyForwardIdentity := 0 } := by
+  simp [DVASection4AClerkNotificationEventIdentitiesPositive]
+
+
+
