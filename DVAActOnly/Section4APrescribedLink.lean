@@ -261,21 +261,21 @@ theorem dva_s4a_9_a_outcome_notification_event_has_positive_identity
     (h : DVASection4AClerkNotificationPrescribedLinked f)
     (hOutcome : f.notificationLink.notificationFacts.applicationOutcomeKnown) :
     0 < f.notificationLink.notificationFacts.applicationOutcomeNotificationIdentity :=
-  (h.2.2.2.2.2.1).1 hOutcome
+  (h.2.2.2.2.2).1 hOutcome
 
 theorem dva_s4a_9_a_service_notification_event_has_positive_identity
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
     (h : DVASection4AClerkNotificationPrescribedLinked f)
     (hService : f.notificationLink.notificationFacts.noticeServedOnRespondentOrReturnReceived) :
     0 < f.notificationLink.notificationFacts.serviceNotificationIdentity :=
-  (h.2.2.2.2.2.1).2.1 hService
+  (h.2.2.2.2.2).2.1 hService
 
 theorem dva_s4a_9_a_copy_forward_event_has_positive_identity
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
     (h : DVASection4AClerkNotificationPrescribedLinked f)
     (hNotice : f.notificationLink.notificationFacts.monitoringNoticeIssued) :
     0 < f.notificationLink.notificationFacts.certifiedCopyForwardIdentity :=
-  (h.2.2.2.2.2.1).2.2 hNotice
+  (h.2.2.2.2.2).2.2 hNotice
 
 theorem dva_s4a_9_a_rejects_zero_outcome_notification_event_identity
     (f : DVASection4AClerkNotificationPrescribedLinkFacts)
@@ -371,8 +371,7 @@ theorem dva_s4a_9_a_rejects_service_notification_without_issued_notice
     (hNoNotice : ¬ f.notificationLink.notificationFacts.monitoringNoticeIssued) :
     ¬ DVASection4AClerkNotificationPrescribedLinked f := by
   intro h
-  rcases h with ⟨_, _, _, _, hServiceRequiresNotice⟩
-  exact hNoNotice (hServiceRequiresNotice hService)
+  exact hNoNotice (h.2.2.2.2.1 hService)
 
 /-- Section 4A(9)(a) imposes three notification/forwarding duties but
 does not require them to occur in distinct events. If one event satisfies
