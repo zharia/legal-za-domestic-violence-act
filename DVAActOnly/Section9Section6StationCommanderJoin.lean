@@ -123,9 +123,12 @@ theorem dva_s9_s6_prescribed_notification_uses_same_event_and_final_order
   have hEvent := congrArg
     (fun n : DVASection9FinalOrderNotificationIdentityFacts =>
       n.baseFacts.notificationEventIdentity) hSame
+  have hNotificationOrder := congrArg
+    (fun n : DVASection9FinalOrderNotificationIdentityFacts => n.protectionOrderIdentity)
+    hSame
   have hOrder := h.1.2.2.1
   exact ⟨hEvidence.1, hEvidence.2.1.trans hEvent,
-    hEvidence.2.2.trans hOrder⟩
+    (hEvidence.2.2.trans hNotificationOrder).trans hOrder⟩
 
 theorem dva_s9_s6_prescribed_notification_rejects_detached_notification
     (f : DVASection9Section6NotificationPrescribedLifecycleFacts)
@@ -175,8 +178,11 @@ theorem dva_s9_s6_prescribed_notification_rejects_wrong_final_order
   have hEvidence :=
     dva_s9_4_a_notification_requires_prescribed_manner_evidence
       f.prescribedNotificationFacts h.2.1 hTriggeredPrescribed
+  have hNotificationOrder := congrArg
+    (fun n : DVASection9FinalOrderNotificationIdentityFacts => n.protectionOrderIdentity)
+    hSame
   have hOrder := h.1.2.2.1
-  exact hWrong (hEvidence.2.2.trans hOrder)
+  exact hWrong ((hEvidence.2.2.trans hNotificationOrder).trans hOrder)
 
 
 end DomesticViolenceAct
