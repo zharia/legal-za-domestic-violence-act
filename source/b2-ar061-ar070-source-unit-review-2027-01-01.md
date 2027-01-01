@@ -130,3 +130,8 @@ The prior means-test trigger is removed. Assistance now activates only where the
 ## U-146 source correction — s 13(2) means test
 
 The controlling consolidated text and retained-text collation state that regulations under s 19 must provide State financial assistance to a complainant or respondent who does not have the means to pay service fees under the Act. The earlier court-appropriateness/court-qualification model contradicted that source and is superseded. The corrected typed model uses an explicit `beneficiaryLacksMeans` fact, scheme coverage for both beneficiary classes, Act-service and payable-fee conditions, and same-party identity. It does not invent a court determination or self-executing payment order. Regressions cover both party classes, missing respondent scheme coverage, wrong complainant/respondent identity and the no-means boundary. Exact-head CI pending.
+
+
+## Batch 7 acceptance — U-146 corrected and verified
+
+Batch 7 AR-061–AR-070 is accepted for its 47 statutory paths. U-145's row-level join and count convention are closed. U-146 is closed following a correction to the retained s 13(2) interpretation: the source expressly specifies lack of means; the typed model now includes that condition and both beneficiary classes, removes the unsupported court-appropriateness requirement, and binds the beneficiary to the DVA complainant/respondent definition. Exact-head full CI passed at `e490629da79882bdfac6d668d0650d6b7c83ae5c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53102778196)).

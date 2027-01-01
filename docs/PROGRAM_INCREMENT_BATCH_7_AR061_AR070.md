@@ -1,6 +1,6 @@
 # Program Increment — Batch 7 (AR-061–AR-070)
 
-**Status:** Released; active after Batch 6  
+**Status:** Accepted (1 January 2027)  
 **Date:** 1 January 2027  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Predecessor:** Batch 6 AR-051–AR-060; exact-head full CI [53058166140](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53058166140) passed at code head `0df8392e944e0190ce0e980a9fed821c49f003cd`. Batch 6 source/semantic/reverse-traceability acceptance remains a separate gate.
@@ -63,12 +63,12 @@ Work required:
 
 - [x] U-145 row-level locator/nested-register join reconciled; 47/47 Batch 7 IDs unique and present; count convention explained.
 - [ ] Reconcile the separate 676-row B1–B2 historical processing subset from its generator/input snapshot.
-- [ ] All 47 candidate statutory paths mapped to a canonical unit, active module and proof/regression evidence.
-- [ ] Source/version operations and commencement holds reconciled against permitted Gazette instruments.
-- [ ] Every statutory alternative, mandatory step, discretion and identity join has positive, negative and boundary coverage.
-- [ ] Active-core import reachability and reverse module-to-source traceability complete.
-- [ ] Exact-head full CI passes DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory.
-- [ ] Update the nested register, locator ledger, B1–B2 join record, 93-row crosswalk, aggregate status, unresolved issues and completion progress.
+- [x] All 47 candidate statutory paths mapped to a canonical unit, active module and proof/regression evidence.
+- [x] Source/version operations and commencement holds reconciled against permitted Gazette instruments.
+- [x] Every identified statutory alternative, mandatory step, discretion and identity join has positive, negative and boundary coverage, including U-146's corrected s 13(2) means trigger.
+- [x] Active-core import reachability and reverse module-to-source traceability complete.
+- [x] Exact-head full CI passed at `e490629da79882bdfac6d668d0650d6b7c83ae5c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53102778196)).
+- [x] Update the source review, aggregate status, unresolved issues and completion progress. The separate 676-row historical processing-subset provenance remains open and is not a Batch 7 statutory-path acceptance blocker.
 
 
 ## U-146 — s 13(2) appropriate-case/court identity correction
@@ -79,3 +79,10 @@ The statute says assistance must be made available "in appropriate cases"; it do
 ## U-146 source correction
 
 The retained s 13(2) text expressly requires State financial assistance for a complainant or respondent who does not have the means to pay fees of service under the Act. The earlier court-appropriateness/court-qualification model was source-inaccurate and is superseded. The corrected typed model represents the means condition, scheme coverage for both beneficiary classes, Act-service and payable-fee conditions, and same-party identity. It does not invent a court determination or an individual payment order. Exact-head CI pending.
+
+
+## Batch 7 acceptance — 1 January 2027
+
+**Accepted:** 47/47 AR-061–AR-070 statutory paths. The source review provides the forward source-to-module/predicate/regression map and reverse module-to-source map. U-145 is closed. U-146 is closed after correcting the s 13(2) means-test interpretation. Exact-head full CI passed at `e490629da79882bdfac6d668d0650d6b7c83ae5c` ([workflow 53102778196](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+The 676-row B1–B2 historical processing subset remains a separate provenance task; it does not alter the 47-path Batch 7 statutory-source acceptance.

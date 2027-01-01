@@ -2433,7 +2433,7 @@ Exact-head full CI [53015888694](https://github.com/zharia/legal-za-domestic-vio
 **Disposition:** bounded inquiry/payment/refund implementation verified; U-139 remains open for s 5B(10)(a) cost nexus and AR-037 nested-unit/source review.
 
 
-## U-139 — Section 5B(10)(a) cost liability lacks typed direction/provider/communication nexus — IMPLEMENTATION IN PROGRESS, VERIFICATION PENDING
+## U-139 — Section 5B(10)(a) cost liability lacks typed direction/provider/communication nexus — CLOSED; EXACT-HEAD CI VERIFIED
 
 **Current-Act scope:** s 5B(10)(a), read with ss 5B(1)(b), 5B(6)(a), 5B(7) and 5B(9).
 
@@ -2607,7 +2607,7 @@ Batch 6 AR-051–AR-060 is accepted across 56 source units at exact-head full CI
 The apparent s 10–13 omission was a parsing error: the 693-row nested register contains both hierarchy-schema and source/version-schema tables. A schema-aware comparison confirms 47/47 Batch 7 destination IDs are unique and present in the nested register, and 47/47 locator source IDs are present in the 720-row ledger. The s 10–14 crosswalk's 43 rows consist of 42 statutory units plus the s 14 component heading, reconciling its "42 additional units" label. **U-145 CLOSED.** The 676-row B1–B2 processing-subset provenance remains a separate open task.
 
 
-## U-146 — s 13(2) "appropriate cases" and court identity (1 January 2027)
+## U-146 — s 13(2) means-test correction — CLOSED; EXACT-HEAD CI VERIFIED (1 January 2027)
 
 **Finding:** The prior model replaced the statutory phrase "in appropriate cases" with an exclusive "beneficiary lacks means" trigger, despite s 13(2) not defining appropriate cases as a means test. It also did not bind the assistance decision to a DVA-qualified court, although the subsection imposes the duty on "the court".
 
@@ -2623,3 +2623,8 @@ The apparent s 10–13 omission was a parsing error: the 693-row nested register
 **Correction:** Removed the invented court-appropriateness and court-qualification gates. The scheme explicitly covers both statutory party classes who lack means. Individual fee facts require an Act service, payable fee and lack of means, and bind the beneficiary identity to the DVA-defined complainant or respondent. This remains a model of the mandatory regulation-making duty and statutory eligibility conditions, not a self-executing judicial payment order or an invented means-assessment procedure. The exact evidential test for lack of means and detailed regulations remain outside the admitted source scope. Positive/negative party-class, wrong-beneficiary-identity and no-means boundary regressions added.
 
 **Implementation:** `cf2b363d78a2d86c85e515973f20027af410ff6b`, `f552a142d2d93271302d35fee54f83665ac4c186`, `9f50c73d6c65b335856c7bf6306b823556a8a1c7`. Exact-head full CI pending; U-146 remains open until build and executable inventory pass.
+
+
+## U-146 closure — exact-head verification (1 January 2027)
+
+The source-corrected means-based s 13(2) model passed all CI gates at `e490629da79882bdfac6d668d0650d6b7c83ae5c`: [workflow 53102778196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53102778196). Pinned Lean toolchain, whitespace, proof-hole/admitted-proof scan, Lake resolution, full formalisation build and executable model inventory all succeeded. U-146 is closed for implementation and executable verification. The legal meaning/evidence of lacking means and the detailed s 19 regulations remain outside the admitted source scope; no payment entitlement or means-assessment procedure is inferred.

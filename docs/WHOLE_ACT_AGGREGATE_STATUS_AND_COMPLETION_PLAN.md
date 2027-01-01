@@ -876,3 +876,10 @@ A schema-aware comparison of both nested-register table schemas confirms the 47 
 ## 1 January 2027 — U-146 source correction
 
 The retained s 13(2) text expressly specifies lack of means as the eligibility condition. The prior court-appropriateness/court-qualification model was source-inaccurate and is superseded. The corrected model represents the statutory means test, both beneficiary classes, Act service, payable fee and party identity; it does not invent a court determination or individual payment order. Positive/negative party-class, identity and no-means boundary regressions added. Exact-head CI pending.
+
+
+## 1 January 2027 — Batch 7 accepted; Batch 8 active
+
+Batch 7 AR-061–AR-070 is accepted for 47 source paths. U-145's 47/47 locator/register join and 42/43 heading/table count are reconciled. U-146's s 13(2) source error is corrected: the retained subsection expressly requires State assistance for complainants/respondents who lack means; the invented court-appropriateness gate is removed. Exact-head full CI passed at `e490629da79882bdfac6d668d0650d6b7c83ae5c` ([workflow 53102778196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53102778196)).
+
+Batch 8 AR-071–AR-080 is active: s 14, s 15(1)–(2), s 16, s 17(1)–(3); 29 nested units. Remaining programme gates: AR-081–AR-093, 676-row processing-subset provenance, whole-Act 720-row semantic/reverse-traceability, 52-term definition-consumer audit, semantic-vacuity/cross-section integrity, commencement/interpretation, A1 source-currency/visual review and independent South African legal review.

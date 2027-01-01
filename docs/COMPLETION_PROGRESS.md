@@ -402,3 +402,12 @@ The s 13(2) model previously treated "appropriate cases" as a means test and did
 ## U-146 source correction — 1 January 2027
 
 The earlier U-146 court-appropriateness interpretation was wrong. Retained s 13(2) expressly requires State assistance for a complainant or respondent who does not have the means to pay service fees. Removed the invented court trigger and restored the explicit means condition. Scheme coverage applies to both party classes; the fee route requires Act service, payable fee, lack of means and correct party identity. Added positive/negative party-class, identity and no-means boundary regressions. Implementation commits: `cf2b363d78a2d86c85e515973f20027af410ff6b`, `f552a142d2d93271302d35fee54f83665ac4c186`, `9f50c73d6c65b335856c7bf6306b823556a8a1c7`. Exact-head CI pending.
+
+
+## 1 January 2027 — Batch 7 accepted; Batch 8 active
+
+Batch 7 AR-061–AR-070 is accepted for its 47 source paths, per-unit source/version mapping, active module/predicate/test mapping, semantic boundaries, reverse module-to-source mapping and exact-head full CI. U-145 is closed; U-146 is closed after the source correction restoring s 13(2)'s express means test and removing the invented court trigger. Full CI passed at `e490629da79882bdfac6d668d0650d6b7c83ae5c` ([53102778196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53102778196)).
+
+Batch 8 AR-071–AR-080 is active: s 14, s 15(1)–(2), s 16 and s 17(1)–(3), covering 29 nested source units. Program increment: `docs/PROGRAM_INCREMENT_BATCH_8_AR071_AR080.md`.
+
+Separate open programme gates remain: the 676-row B1–B2 historical processing-subset generator/input provenance; AR-081–AR-093; whole-Act 720-row semantic/reverse-traceability acceptance; 52-term section 1 definition-consumer audit; semantic-vacuity/cross-section integrity; commencement/interpretation holds; A1 source-currency/visual verification; and independent South African legal review.

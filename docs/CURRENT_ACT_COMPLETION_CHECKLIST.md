@@ -546,3 +546,15 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Require Act service, payable fee, lack of means and correct DVA party identity.
 - [x] Add positive/negative party-class, wrong-identity and no-means boundary regressions.
 - [ ] Exact-head full CI for corrected model.
+
+
+## Batch 7 accepted; Batch 8 active — 1 January 2027
+
+- [x] AR-061–AR-070: 47/47 source paths mapped and semantically reviewed.
+- [x] U-145: locator/nested-register join and 42/43 crosswalk count reconciled.
+- [x] U-146: s 13(2) means-test model corrected; invented court trigger removed.
+- [x] Active-core and reverse module-to-source traceability verified.
+- [x] Exact-head full CI passed at `e490629da79882bdfac6d668d0650d6b7c83ae5c` ([53102778196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53102778196)).
+- [ ] Batch 8 AR-071–AR-080: s 14, s 15, s 16 and s 17(1)–(3); 29 nested units.
+- [ ] Separate 676-row B1–B2 historical processing-subset provenance.
+- [ ] AR-081–AR-093 and whole-Act semantic/reverse-traceability and assurance gates.

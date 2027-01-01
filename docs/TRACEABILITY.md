@@ -418,3 +418,8 @@ All 19 distinct s 5B prescribed-use constructors are composed with active operat
 Exact-head full CI [53028706335](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028706335) passed at code head `84638419042d7693bd114178b37f8e67da83cde6`. Details: the source closure notes for ss 2–8.
 
 **Closed since this checkpoint:** the 72-site prescribed-use inventory now includes operational links for ss 9, 10 and 13; the two s 19(1) adjective references are explicitly dispositioned as regulation-authority scope clauses, and U-107 is resolved. **Still open:** the 93-rule semantic review; per-unit 720-source-unit Lean proof/test and reverse traceability; remaining section 1 definition-consumer audit; bounded interpretation/commencement; independent legal review.
+
+
+## Section 13(2) — corrected means-based assistance model
+
+The current s 13(2) text expressly directs regulations to provide State financial assistance to complainants and respondents who do not have the means to pay fees for services under the Act. The DVA-only model now represents this statutory means condition and both beneficiary classes; the complainant and respondent identities are linked to their section 1 definitions. The earlier court-appropriateness/court-qualification interpretation was source-inaccurate and has been removed. Exact-head full CI passed at `e490629da79882bdfac6d668d0650d6b7c83ae5c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53102778196)).
