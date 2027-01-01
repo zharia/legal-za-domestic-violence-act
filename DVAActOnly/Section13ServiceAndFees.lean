@@ -43,7 +43,8 @@ def DVASection13AffectedRecipientCompliant
       peaceOfficerFacts := f.peaceOfficerFacts } ∧
     f.serviceFacts.serviceEffectedImmediately ∧
     f.serviceFacts.serviceInPrescribedManner ∧
-    f.servedPersonIdentity = some f.serviceFacts.personAffectedIdentity
+    f.servedPersonIdentity = some f.serviceFacts.personAffectedIdentity ∧
+  0 < f.serviceFacts.serviceEventIdentity
 
 /-- Shared-residence hand service also binds a peace-officer route to
 the DVA section 1 peace-officer definition. Clerk qualification remains
@@ -149,6 +150,23 @@ theorem dva_s13_1_a_requires_same_affected_recipient
     (h : DVASection13AffectedRecipientCompliant f) :
     f.servedPersonIdentity = some f.serviceFacts.personAffectedIdentity :=
   h.2.2.2
+
+
+theorem dva_s13_1_a_affected_recipient_requires_positive_event_identity
+    (f : DVASection13AffectedRecipientFacts)
+    (h : DVASection13AffectedRecipientCompliant f) :
+    0 < f.serviceFacts.serviceEventIdentity :=
+  h.2.2.2.2
+
+theorem dva_s13_1_a_affected_recipient_rejects_zero_event_identity
+    (f : DVASection13AffectedRecipientFacts)
+    (hZero : f.serviceFacts.serviceEventIdentity = 0) :
+    ¬ DVASection13AffectedRecipientCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s13_1_a_affected_recipient_requires_positive_event_identity f h
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
 
 private def s13Clerk : DVASection1ClerkOfCourtFacts :=
   { personIdentity := 13
