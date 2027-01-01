@@ -728,3 +728,10 @@ Source/model record: `source/b2-s9-final-order-section6-lifecycle-join-2027-01-0
 The latest accepted technical increments are U-188 (s 9(3) disconnected metadata removed; exact-head full CI [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) passed) and U-189 (s 9(4)(a) notification joined to the s 6 final-order lifecycle for order/respondent/court/trigger continuity; exact-head full CI [53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174) passed).
 
 The project remains **IN PROGRESS — NOT COMPLETE**. Batch 16A–16F global acceptance and U-157 substantive assurance remain active; the outstanding commencement and statutory-interpretation holds, independent qualified South African legal review and final release gate remain non-self-certifiable external work. The latest documentation changes are subject to exact-head CI.
+
+
+## 1 January 2027 — Batch 16B U-190 s 6(6)(a) forwarding order identity — verification pending
+
+The s 6 final-order capture lifecycle now binds `forwardingFacts.finalOrderIdentity` to the lifecycle's `finalOrderIdentity`. This closes a gap between the s 6(6)(a) forwarding record (also used by the prescribed-manner evidence link) and the order served/captured in the end-to-end lifecycle. Added positive extraction, mismatch rejection, a negative fixture and an active-core projection. Source/model record: `source/b2-s6-forwarding-final-order-identity-join-2027-01-01.md`.
+
+Code commits: `2e01cd808b8b5291b73a4b714510d9cffa9f580f` and `9bde64cf37fedb0e5f26f1201734e0f99161c036`. Both exact-head workflows passed the full Lean build; executable model inventory was still running at entry time. U-190 remains open pending full CI.
