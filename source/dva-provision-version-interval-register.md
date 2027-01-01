@@ -118,3 +118,8 @@ No proclamation, regulation, notice, directive, external statute, case law, comm
 This register now provides the provision-level text-version inventory for the bounded five-amending-Act corpus without importing excluded commencement instruments. It does **not** certify that every retained text fragment has been redline-verified, that every source-unit mapping has been accepted, that every legal predicate has been formalised/tested, or that an independent South African legal review has been completed.
 
 A1, B1, B2, bidirectional traceability, regression completeness and independent legal review remain separate acceptance gates. The only commencement date formalised from the permitted corpus is DVA s 19A on publication, 28 January 2022. No overall completion claim is made.
+
+
+## 1 January 2027 — A1 technical source-version register acceptance
+
+The register reconciles all 35 current DVA components through 49 component/operation rows, joined to the completed 720/720 B1 source-unit map. Effective intervals are not missing fields: each is explicitly dated where the permitted Acts supply a date, or explicitly unresolved where the Acts require a proclamation or state no date. Only s 19A is dated 28 January 2022. A1 technical source-evidence work is complete; independent legal review remains a separate external gate. U-083 and U-096 are legal-interpretation reservations, not source-transcription gaps.

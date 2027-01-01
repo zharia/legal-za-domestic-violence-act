@@ -826,3 +826,16 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Exact-head full CI passed at `c5652acda7062eff3754aba1f41a9b953309297b` ([workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128)).
 - [ ] U-171: resolve s 6(5) peace-officer identifying-court identity.
 - [ ] Remaining Batch 16 actor/protected-person, order/court/proceeding, chronology, statutory alternatives and semantic-vacuity audits.
+
+
+## A1 — technical source-evidence closure (1 January 2027)
+
+- [x] Five-Act permitted-source manifest and bounded 26 December 2026 currency refresh reconciled.
+- [x] 35/35 current DVA components and 49 provision/operation rows in the version register.
+- [x] 720/720 B1 nested-source locator paths and reverse traceability.
+- [x] Effective intervals explicitly dated where permitted text supplies a date; otherwise held without inference.
+- [x] Targeted Gazette page-image coverage complete for the bounded corpus.
+- [x] Known transcription/OCR/publication discrepancies have current dispositions; U-053 and U-081 closed.
+- [ ] Independent South African legal review and reasoned disposition of U-083/U-096.
+
+**A1 technical evidence: accepted. A1 independent legal sign-off: pending.**

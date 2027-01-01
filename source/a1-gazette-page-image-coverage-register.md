@@ -5,7 +5,7 @@
 **Review date:** 20 December 2026  
 **Branch:** main  
 **Purpose:** distinguish page-image inspections actually recorded in the source audits from pages still requiring inspection and from textual comparisons still incomplete.  
-**Status:** coverage register established; A1 remains open.
+**Status:** targeted page-image coverage complete for the bounded five-Act DVA source corpus; independent legal review remains open.
 
 ## Reading this register
 
@@ -54,9 +54,11 @@ The A1 page-image register does not treat excluded proclamations as source evide
 
 Act 14/2021 s 11, substituting DVA s 6, has now received a dedicated exact collation in `source/section-6-exact-gazette-collation.md`. The official page images for printed pp. 40 and 42 were inspected directly. The full replacement was compared with the working transcription, including the subsection (3)(b) repeated inner paragraph labels. No discrepancy was identified. This upgrades the page-image evidence to a bounded provision-level text collation for s 6 only; other text on those pages and the wider ss 5–12 redline remain open.
 
-## A1 status
+## A1 status — 1 January 2027
 
-**Open — proportionate source closure only.** The page-image gap for Act 14/2021 ss 9–18 is closed, as is page-image coverage for the identified five-amending-Act corpus. A1 completion is governed by the proportionate acceptance standard in `a1-master-collation-ledger.md`: finish any specifically identified retained-text/version checks, reconcile known source/transcription discrepancies, and confirm every DVA-targeting amendment operation and source/version register entry. Do not add a blanket character-by-character redline or page-by-page reinspection of already verified material. Independent South African legal review remains a separate Stage 10 gate. No Lean code or test changed in this register.
+**Targeted page-image/source-evidence coverage: COMPLETE for the bounded five-Act DVA corpus.** The provision-level version register has 35 current components and 49 operation rows; B1 source-unit mapping/reverse traceability is complete at 720/720. The page-image and discrepancy registers contain the targeted visual checks and current dispositions. No blanket character-by-character redline or reinspection of already verified pages is required.
+
+**A1 overall sign-off remains open only for independent South African legal review and its U-083/U-096 interpretive questions.** Commencement dates that require excluded proclamations or are unstated remain explicitly unresolved; this is a source-boundary hold, not an unrecorded page-image task. No Lean code or test changed in this register.
 
 
 ## Section 4 provision-level collation update — 20 December 2026

@@ -76,3 +76,8 @@ Subsequent programme closure changes the A1 task boundary:
 - B1's 693/693 nested IDs, 27/27 Preamble/Schedule units and 720/720 locator paths are now mapped and reverse-traced. The former nested-ledger mapping task is closed.
 - A1 is still **not** complete: the component-specific effective-interval/source-version join, any remaining specifically identified retained-text/legal-effect ambiguity, and independent South African legal review remain open.
 - Commencement dates remain unassigned where the permitted Act text requires excluded proclamations. Section 6A is enacted; its commencement status is not inferred.
+
+
+## 8. A1 source-currency closure status — 1 January 2027
+
+The bounded official-index refresh dated 26 December 2026 remains the latest permitted currency check. The five-Act manifest is reconciled; no sixth DVA-targeting amending Act was identified in that bounded refresh. The provision-version register and page-image coverage register are complete for the permitted corpus; B1 source-unit mapping is complete at 720/720. U-053 operative-text selection and U-081 text/model boundary are closed. A1 technical source-evidence work is accepted. Independent legal review and U-083/U-096 remain open; no further broad external search or proclamation-based date assignment is authorised.

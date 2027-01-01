@@ -1052,3 +1052,8 @@ The s 5 and s 6 prescribed lifecycle sweep is verified at `c5652acda7062eff3754a
 U-171 remains open to resolve whether s 6(5) peace-officer identification requires a typed identity for the identifying court and whether that court must be the issuing court. No unsupported legal identity constraint has been assumed.
 
 Batch 16 overall remains open for the wider actor, order/court, chronology, alternatives and semantic-vacuity audits. A1 source-version/effective-interval, U-083/U-096, commencement/external-law and independent South African legal review remain separate gates.
+
+
+## A1 technical source-evidence tranche accepted — 1 January 2027
+
+A1's bounded technical source-evidence work is complete: 35 current components/49 version-operation rows, 720/720 B1 source-unit locators, explicit effective-interval dispositions, targeted Gazette page-image coverage and current discrepancy dispositions. No commencement date is inferred where the permitted Acts require an excluded proclamation. U-083/U-096 and independent South African legal review remain separate legal sign-off gates; the technical source tranche is not represented as independent legal approval.

@@ -361,3 +361,8 @@ The official South African Government DVA Act record and DOJ Acts-administered i
 ### U-081 closed at the text/model boundary — 26 December 2026
 
 The s 21(2) model no longer requires pending-at-commencement status in addition to predecessor-Act origin. The enacted text's three classes and origin limitation are represented directly; the pending fact remains in the facts record as context only. The verification suite covers the rule when pending status is false. This resolves the model's unsupported textual restriction, not the broader case-specific legal interpretation of historical concluded matters. Source note: `b1-primary-source-reconciliation-sections-21-and-22-2026-12-24.md`.
+
+
+## A1 technical source-evidence closure — 1 January 2027
+
+The provision-version register reconciles 35 current DVA components through 49 component/operation rows, with each version operation linked to its source record and the completed B1 720/720 nested-source locator hierarchy. Effective intervals are explicitly dispositioned: s 19A alone is dated from the permitted Acts (28 January 2022); the remaining proclamation-dependent or unstated dates remain unresolved rather than guessed. The Gazette image register records targeted page-image coverage across the bounded five-Act DVA source corpus, and the discrepancy register contains current dispositions for all known transcription/OCR/publication variances. U-053 and U-081 are closed. A1 technical source evidence is complete; independent legal review and U-083/U-096 remain open.

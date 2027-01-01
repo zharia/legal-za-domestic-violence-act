@@ -579,3 +579,8 @@ A model overconstraint was removed from U-167: the Act does not say that one nat
 Added U-171 as an explicit open question: whether the peace officer identified by the court for s 6(5) service must be bound to the final-order issuing court identity. No unsupported equality has been imposed.
 
 Exact-head full CI passed at `c5652acda7062eff3754aba1f41a9b953309297b` ([workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128)). Batch 16 remains active for U-171 and the other global actor/order/chronology/alternatives/vacuity reviews.
+
+
+## A1 technical source-evidence tranche accepted (1 January 2027)
+
+The five-Act source manifest, 35-component/49-operation version register, 720/720 B1 locator map, targeted Gazette image coverage and discrepancy dispositions are reconciled. Every effective interval is either established from permitted Act text or explicitly unresolved. A1 technical source-evidence work is complete; independent legal review and U-083/U-096 remain open.

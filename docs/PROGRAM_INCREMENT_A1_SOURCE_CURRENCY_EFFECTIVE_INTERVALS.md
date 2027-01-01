@@ -1,6 +1,6 @@
 # Program Increment — A1 source currency, version intervals and Gazette discrepancy acceptance
 
-**Status:** Active  
+**Status:** Technical source-evidence tranche complete; independent legal review pending  
 **Date:** 1 January 2027  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Prerequisites:** B1 source hierarchy and global locator mapping accepted (693/693 nested IDs; 27/27 Preamble/Schedule units; 720/720 locator paths).
@@ -75,16 +75,25 @@ Independent South African legal review must be performed by a suitably qualified
 
 ## Acceptance checklist
 
-- [ ] 35/35 current components have provision-specific text-version operations joined to nested source units.
-- [ ] Every effective interval is sourced to permitted Act text or explicitly held; no date is inferred.
-- [ ] Every discrepancy-register item has a current, non-stale disposition and a linked source collation.
-- [ ] All retained-text and partial-amendment boundaries have an explicit controlling source.
-- [ ] Gazette image inspection is complete only for the targeted discrepancy/coverage criteria; no blanket character comparison.
-- [ ] U-083/U-096 and all commencement/external-law matters remain held unless independently resolved with authoritative evidence.
-- [ ] Independent South African legal review completed and recorded.
-- [ ] Aggregate status, unresolved issues, version register, discrepancy register and checklist reconciled.
+- [x] 35/35 current components have provision-specific text-version operations joined to the completed 720/720 source-unit hierarchy; the version register contains 49 provision-level operation rows.
+- [x] Every effective interval is sourced to permitted Act text or explicitly held; only s 19A's 28 January 2022 date is established by the permitted Acts; no date is inferred for proclamation-dependent changes.
+- [x] Every known discrepancy/publication variance has a current disposition and linked source collation; transcription defects, OCR artefacts and secondary-publication variances are distinguished.
+- [x] Retained-text and partial-amendment boundaries have explicit controlling sources and version operations; U-083/U-096 remain legal-interpretation reservations, not source-transcription gaps.
+- [x] Targeted Gazette page-image coverage for the bounded five-Act corpus is complete; no blanket character comparison is required.
+- [x] U-083/U-096 and all commencement/external-law matters are explicitly held; no unsupported interpretation or date is inferred.
+- [ ] Independent South African legal review completed and recorded (external reviewer/sign-off required).
+- [x] Aggregate status, unresolved issues, version register, discrepancy register and checklist reconciled; independent legal-review sign-off remains open.
 - [ ] Exact-head full CI passes after any model/source changes.
 
 ## Current remaining blockers
 
 The source-unit mapping is closed. The remaining work is the effective-interval join, targeted retained-text/discrepancy reconciliation, and independent legal review. Some effective intervals cannot be closed from the permitted Acts because the commencement proclamations are expressly outside the project source boundary. U-083/U-096 require independent legal interpretation. These are evidence/legal-review blockers, not Lean proof failures.
+
+
+## A1 technical source-evidence acceptance — 1 January 2027
+
+The bounded A1 technical evidence tranche is accepted. The provision-version register covers all 35 current components through 49 component/operation rows; B1 supplies the completed 720/720 nested-source locator map and reverse traceability. Each effective interval is either dated where the permitted Acts supply a date, or explicitly unassigned where the Acts require a proclamation or state no date. Only DVA s 19A's publication commencement (28 January 2022) is dated from the permitted Acts.
+
+The targeted Gazette image register records complete page-image coverage for the DVA-targeting portions of the five permitted amending Acts. The discrepancy register records corrections, OCR artefacts, editorial normalisations and secondary-publication variances; U-053 and U-081 are closed. No blanket character-by-character redline or further broad external search is required by the mandate.
+
+**A1 status:** source-evidence and register reconciliation complete; independent South African legal review remains open. U-083 (s 1 close-relationship criteria) and U-096 (s 18(1) trailing authorisation proviso) are separate legal-interpretation questions for that review. Commencement/external-law evidence remains held where outside the permitted corpus.

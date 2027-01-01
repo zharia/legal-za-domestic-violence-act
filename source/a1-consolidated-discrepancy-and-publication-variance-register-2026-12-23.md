@@ -125,3 +125,8 @@ The current A1 work is narrower and must not be conflated with source-unit mappi
 - obtain independent South African legal review.
 
 U-053 is closed for operative-text selection. The Gazette-controlled s 1 wording is retained; the DOJ consolidation/SAFLII display variance is not an unresolved choice of operative wording. The 26 December 2026 official-index refresh remains the latest permitted currency refresh recorded in this repository; this status note does not authorise broader web or Gazette searching.
+
+
+## 8. A1 bounded source-evidence acceptance — 1 January 2027
+
+All known transcription defects, OCR artefacts, publication variances and disclosed normalisations in this register have a current disposition and linked source record. The five-Act permitted-source manifest and 26 December 2026 bounded currency refresh are reconciled; no further broad external search is authorised. U-053 and U-081 are closed. U-083 and U-096 remain legal-interpretation questions, not unresolved transcription or Gazette-page defects. A1 technical source-evidence work is complete; independent South African legal review remains open.
