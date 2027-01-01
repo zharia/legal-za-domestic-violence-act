@@ -22,9 +22,9 @@
 - [ ] **16E — Semantic-vacuity and unused-fact audit:** inspect all active predicates and consumers for tautologies, unused fields, disconnected facts, vacuous implications, duplicate definitions, unsupported propositions and unconsumed declarations. **Module reachability is closed:** 154/154 DVA-only modules are reachable from 152 direct core imports plus two transitive dependencies; see `source/b2-active-core-import-reachability-2027-01-01.md`.
 - [ ] **16F — Final correction and acceptance:** for each confirmed defect, update the source disposition, predicate, active-core projection, positive/negative/boundary regressions and reverse traceability; exact-head full CI must pass.
 
-### 2. U-185 — s 5–6 event-correlation batch — OPEN; exact-head verification pending
+### 2. U-185 — s 5–6 event-correlation and application continuity — CLOSED; exact-head full CI passed
 
-The triggered s 5(7)(b)–(c), s 5(8)(b), s 6(2A), s 6(2B) and s 6(6)(a) event/date/order identity gates and regressions are implemented. The s 5 no-interim-order prescribed-use lifecycle now retains an application correlation field and binds it to the same lifecycle application; a wrong-application regression is included. Do not close U-185 until the final exact-head workflow, including executable model inventory, succeeds.
+Triggered s 5(7)(b)–(c), s 5(8)(b), s 6(2A), s 6(2B) and s 6(6)(a) event/date/order identity gates, positive extraction and zero-sentinel rejection regressions are implemented. The s 5(4)(a)–(c) lifecycle binds the lifecycle identity to the underlying s 4 application, the prescribed service link and the s 5(4)(b) notification record/application identity. Wrong-application regressions reject mismatches. Exact-head full CI passed at `c9c49fc2addb0fc56962bd53fa5253492b771340` ([workflow 53188536560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53188536560)). See `source/b2-s5-s6-event-correlation-integrity-2027-01-01.md`.
 
 ### 3. U-157 whole-Act assurance — PARTIALLY CLOSED
 
