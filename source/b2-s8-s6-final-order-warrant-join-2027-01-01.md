@@ -25,6 +25,6 @@ The join does not impose the s 6 route on s 5(2) interim orders. It is a dedicat
 
 ## Verification
 
-Code commits: `7235994e06ae56bac696c5012460c965f336c89d` (join module), `11f30a49c89e8cbc7564d35cf4933891573f964d` (active-core projection), and `d30edd4d1baa33e38a8418d04df74ca559f6a086` (negative respondent mismatch theorem). Exact-head full CI is pending; do not close U-193 until the DVA-only boundary, proof-hole scan, pinned toolchain, full Lean build and executable model inventory pass.
+Code commits: `7235994e06ae56bac696c5012460c965f336c89d` (join module), `11f30a49c89e8cbc7564d35cf4933891573f964d` (active-core projection), and `d30edd4d1baa33e38a8418d04df74ca559f6a086` (negative respondent mismatch theorem). Exact-head full CI [53196258747](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196258747) passed at code head `d30edd4d1baa33e38a8418d04df74ca559f6a086`, including DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain, full Lean build and executable model inventory. **U-193 is closed** for this bounded s 6-to-s 8 identity join.
 
 This bounded composition does not close the global Batch 16 audit, U-157 substantive assurance, statutory interpretation/commencement holds or independent South African legal review.
