@@ -4120,6 +4120,30 @@ theorem act_only_core_s13_s5_interim_join_requires_same_order_and_parties
       f.lifecycleFacts.orderFacts.applicationRespondentIdentity :=
   dva_s13_s5_interim_join_requires_same_order_and_parties f h
 
+
+theorem act_only_core_s13_s5_interim_alternative_service_uses_same_order_and_party
+    (f : DVASection13Section5InterimAlternativeServiceLifecycleFacts)
+    (h : DVASection13Section5InterimAlternativeServiceLifecycleCompliant f) :
+    f.alternativeServiceExecutionFacts.documentIdentity =
+        f.section5LifecycleFacts.orderIdentity ∧
+      (f.alternativeServiceExecutionFacts.personAffectedIdentity =
+          f.section5LifecycleFacts.orderFacts.applicationRespondentIdentity ∨
+        f.alternativeServiceExecutionFacts.personAffectedIdentity =
+          f.section5LifecycleFacts.orderFacts.applicationComplainantIdentity) :=
+  dva_s13_s5_interim_alternative_service_uses_same_order_and_party f h
+
+theorem act_only_core_s13_s5_interim_alternative_service_prescribed_evidence_uses_same_order
+    (f : DVASection13Section5InterimAlternativeServiceLifecycleFacts)
+    (h : DVASection13Section5InterimAlternativeServiceLifecycleCompliant f) :
+    f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.useSite =
+        .section13AlternativeServiceManner ∧
+      f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.eventIdentity =
+        f.alternativeServiceExecutionFacts.orderFacts.alternativeServiceOrderIdentity ∧
+      f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.matterIdentity =
+        f.section5LifecycleFacts.orderIdentity :=
+  dva_s13_s5_interim_alternative_service_prescribed_evidence_uses_same_order
+    f h
+
 theorem act_only_core_s13_s5_no_order_join_requires_show_cause_notice_and_same_respondent
     (f : DVASection13Section5NoOrderLifecycleFacts)
     (h : DVASection13Section5NoOrderLifecycleCompliant f) :
