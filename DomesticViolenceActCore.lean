@@ -468,6 +468,47 @@ theorem act_only_core_s5_2_interim_order_requires_typed_DVA_respondent_evidence
       f.respondentDomesticViolenceEvidenceLink :=
   dva_s5_2_interim_order_duty_requires_DVA_respondent_and_domestic_violence f h
 
+theorem act_only_core_s6_5_sheriff_route_requires_DVA_defined_sheriff
+    (f : DVASection6FinalOrderServiceFacts)
+    (h : DVASection6FinalOrderServiceActorQualifies f)
+    (hRoute : f.serviceActor = .sheriff) :
+    ∃ sheriffFacts,
+      f.serviceActorSheriffFacts = some sheriffFacts ∧
+        sheriffFacts.personIdentity = f.serviceActorIdentity ∧
+        DVASection1SheriffQualifies sheriffFacts :=
+  dva_s6_5_sheriff_route_requires_same_DVA_defined_sheriff f h hRoute
+
+theorem act_only_core_s6_5_peace_officer_route_requires_DVA_defined_peace_officer
+    (f : DVASection6FinalOrderServiceFacts)
+    (h : DVASection6FinalOrderServiceActorQualifies f)
+    (hRoute : f.serviceActor = .peaceOfficerIdentifiedByCourt) :
+    f.serviceActorIdentifyingCourtIdentity = f.courtIdentity ∧
+      ∃ peaceOfficerFacts,
+        f.serviceActorPeaceOfficerFacts = some peaceOfficerFacts ∧
+        peaceOfficerFacts.personIdentity = f.serviceActorIdentity ∧
+        DVASection1PeaceOfficerQualifies peaceOfficerFacts :=
+  dva_s6_5_peace_officer_route_requires_same_DVA_defined_peace_officer
+    f h hRoute
+
+theorem act_only_core_s6_5_rejects_sheriff_identity_mismatch
+    (f : DVASection6FinalOrderServiceFacts)
+    (hRoute : f.serviceActor = .sheriff)
+    (hWrong : ∀ sheriffFacts,
+      f.serviceActorSheriffFacts = some sheriffFacts →
+      sheriffFacts.personIdentity ≠ f.serviceActorIdentity) :
+    ¬ DVASection6FinalOrderServiceActorQualifies f :=
+  dva_s6_5_rejects_sheriff_identity_mismatch f hRoute hWrong
+
+theorem act_only_core_s6_5_rejects_peace_officer_identity_mismatch
+    (f : DVASection6FinalOrderServiceFacts)
+    (hRoute : f.serviceActor = .peaceOfficerIdentifiedByCourt)
+    (hWrong : ∀ peaceOfficerFacts,
+      f.serviceActorPeaceOfficerFacts = some peaceOfficerFacts →
+      peaceOfficerFacts.personIdentity ≠ f.serviceActorIdentity) :
+    ¬ DVASection6FinalOrderServiceActorQualifies f :=
+  dva_s6_5_rejects_peace_officer_identity_mismatch f hRoute hWrong
+
+
 theorem act_only_core_s6_5_final_order_service
     (f : DVASection6FinalOrderServiceFacts)
     (h : DVASection6FinalOrderServiceDutySatisfied f)
