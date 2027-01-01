@@ -1,3 +1,9 @@
+## U-219 — s 9(1) standalone weapon-seizure order
+
+`DVASection9WeaponSeizureOrderFacts` no longer carries an unconsumed protection-order identity. The s 9(1) source unit maps to `DVASection9WeaponSeizureOrderRequired` and `DVASection9WeaponSeizureOrderCompliant`; named positive regression `dva_s9_1_standalone_seizure_order_has_no_protection_order_prerequisite` confirms the standalone route. The separate s 9(4)(a)/(b) notification facts map to `DVASection9FinalOrderNotificationIdentityCompliant` and `DVASection9StationCommanderDecisionCompliant`, with their s 6 lifecycle join retained. Source disposition: `source/b2-s9-1-standalone-seizure-order-no-protection-order-prerequisite-2027-01-01.md`.
+
+Code head `90052201b2afb9bbad2f3dce76df6205219124cb`; exact-head CI [53209085304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209085304) was pending. U-219 is not accepted until all gates pass.
+
 ## Superseding accepted checkpoint — 1 January 2027
 
 **Latest accepted code head:** `4465366b7bf7f4746c6f69daf5cab551b788ff77`; exact-head full CI [53207322066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53207322066) passed all gates, including the executable model inventory. U-213–U-218 are accepted bounded technical closures.
