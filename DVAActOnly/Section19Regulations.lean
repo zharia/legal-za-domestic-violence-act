@@ -171,6 +171,13 @@ theorem dva_s19_1_c_requires_all_five_legal_aid_recipient_classes
     ∀ recipient, recipient ∈ dvaSection19LegalAidRecipients →
       f.recipientCovered recipient := h
 
+def DVASection19LegalAidProvisionCompliant
+    (f : DVASection19LegalAidProvisionFacts) : Prop :=
+  DVASection19LegalAidRecipientCoverageComplete f ∧
+    f.appropriateCasesOnly ∧
+    f.consultedLegalAidSouthAfrica ∧
+    f.assistsWithApplicationForProtectionOrder
+
 private def s19ComplainantEvidence : DVASection1ComplainantEvidence :=
   .direct {
     personIdentity := 71
@@ -227,30 +234,6 @@ example : ¬ DVASection19LegalAidDisabilityRecipientQualifies
   simp [DVASection19LegalAidDisabilityRecipientQualifies]
 
 
-
-def DVASection19LegalAidComplainantRecipientQualifies
-    (f : DVASection19LegalAidProvisionFacts) : Prop :=
-  f.recipientCovered .complainant →
-    ∃ evidence, f.complainantEvidence = some evidence ∧
-      DVASection1ComplainantQualifies evidence ∧
-      DVASection1ComplainantPersonIdentity evidence = f.recipientIdentity
-
-theorem dva_s19_1_c_complainant_recipient_uses_DVA_definition_and_same_identity
-    (f : DVASection19LegalAidProvisionFacts)
-    (h : DVASection19LegalAidComplainantRecipientQualifies f)
-    (hCovered : f.recipientCovered .complainant) :
-    ∃ evidence, f.complainantEvidence = some evidence ∧
-      DVASection1ComplainantQualifies evidence ∧
-      DVASection1ComplainantPersonIdentity evidence = f.recipientIdentity :=
-  h hCovered
-
-def DVASection19LegalAidProvisionCompliant
-    (f : DVASection19LegalAidProvisionFacts) : Prop :=
-  (∃ recipient, f.recipientCovered recipient) ∧
-    DVASection19LegalAidComplainantRecipientQualifies f ∧
-    f.appropriateCasesOnly ∧
-    f.consultedLegalAidSouthAfrica ∧
-    f.assistsWithApplicationForProtectionOrder
 
 inductive DVASection19RegulationPenalty
   | fine
