@@ -1,3 +1,15 @@
+## Superseding accepted checkpoint — 1 January 2027
+
+**Latest accepted code head:** `13ad19a97a450d6ead01b244fe57fd93eb9e952d`; exact-head full CI [53205718026](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205718026) passed all gates, including executable model inventory. U-214 is accepted. U-213 is also accepted at `3f10d87e5f8ede4758c5b6d2812502005e99bec7`, exact-head CI [53205327583](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205327583).
+
+**U-213:** composed the s 8(1)(a) prescribed-form evidence with both s 5(2) and s 6 warrant lifecycles, binding it to the same authorisation facts.
+
+**U-214:** composed the s 8(4)(a) prescribed breach affidavit and s 8(4)(c) written notice with the exact breach-response handover/notice records and then with both s 5(2) and s 6 lifecycles. All statutory triggers remain conditional. Source: `source/b2-s8-breach-response-prescribed-lifecycle-join-2027-01-01.md`.
+
+**Still open:** global Batch 16A–16F assurance and U-157 substantive reverse traceability; unresolved statutory interpretation/commencement holds (including U-056/U-076/U-078/U-083/U-096/U-177 and s 6A); independent qualified South African legal review; final exact-head CI on the fully synchronised tree. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+---
+
 ## Current execution checkpoint — 1 January 2027
 
 **Latest accepted code head:** `3f10d87e5f8ede4758c5b6d2812502005e99bec7`; exact-head full CI [53205327583](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205327583) passed all gates, including executable model inventory. U-213 is accepted.
