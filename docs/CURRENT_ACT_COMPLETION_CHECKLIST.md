@@ -596,3 +596,15 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] s 19A source version/commencement corrected: Act 14/2021 s 26; publication commencement 28 January 2022 under s 28(2).
 - [x] Exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([53107011196](https://github.com/zharia/legal-za-domestic-violence-act)).
 - [ ] Complete Batch 9 source/semantic/reverse-traceability acceptance for 62 nested units.
+
+
+## Batch 9 accepted; Batch 10 active — 1 January 2027
+
+- [x] Batch 9 AR-081–AR-090: 62/62 nested source units; 62 unique IDs in the matrix; active module/predicate/test mapping and reverse module-to-source map.
+- [x] U-150: s 19 both party classes and all five legal-aid recipient classes.
+- [x] U-151: both s 18(1) readings require identity-linked DPP/designated-senior authorisation.
+- [x] U-152: s 19A assent-based deadline and before-end-of-February report condition.
+- [x] Exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53107011196)).
+- [x] 676-row B1–B2 historical input membership/provenance reconstructed in `source/b1-b2-676-row-generator-input-manifest-2026-12-29.md`; kept distinct from the 693-row output and 720-row locator ledger.
+- [ ] Batch 10 AR-091–AR-093: 22 combined source units (13 nested-register units plus nine supplemental Schedule group/operation IDs).
+- [ ] Whole-Act 720-row semantic/693-row reverse traceability; 52-term s 1 definition-consumer audit; semantic-vacuity/cross-section integrity; U-096/U-076/s 5C timing; A1 source currency/visual review; commencement holds; independent South African legal review.

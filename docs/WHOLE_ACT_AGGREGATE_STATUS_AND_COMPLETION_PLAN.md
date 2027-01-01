@@ -909,3 +909,14 @@ U-151: both s 18(1) scope readings require identity-linked DPP or designated sen
 U-152: s 19A's assent date is 25 January 2022, the 12-month submission deadline is 25 January 2023, and failure reporting is due before the end of February 2023 with an explicit month-end condition. s 19A commenced on publication 28 January 2022 under s 28(2).
 
 Exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow 53107011196](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+
+## 1 January 2027 — Batch 9 accepted; Batch 10 active
+
+Batch 9 AR-081–AR-090 is accepted for 62/62 nested-source units. The matrix contains 62 unique IDs, active-module/predicate/test evidence and a reverse module-to-source map. U-150/U-151/U-152 are closed. Exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53107011196]). Interpretive and external-source boundaries remain preserved.
+
+The historical 676-row B1–B2 input membership is reconstructed in `source/b1-b2-676-row-generator-input-manifest-2026-12-29.md`, independently of the 693-row output relation and 720-row source-path ledger. This provenance subtask is closed; it does not close semantic acceptance of the 93 AR rows.
+
+Batch 10 AR-091–AR-093 is active. Its combined scope is 22 source units: 13 from the nested register and nine supplemental Schedule parent/operation IDs. It covers s 20/Schedule, s 21 and s 22. See `docs/PROGRAM_INCREMENT_BATCH_10_AR091_AR093.md`.
+
+Remaining programme gates: Batch 10 acceptance; whole-Act semantic/reverse traceability; 52-term definition-consumer audit; semantic-vacuity/cross-section identity integrity; U-096/U-076 and s 5C timing interpretations; A1 source-currency/visual review; commencement holds; independent South African legal review.

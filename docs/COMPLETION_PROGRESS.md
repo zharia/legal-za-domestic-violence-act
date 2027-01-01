@@ -435,3 +435,14 @@ The s 19 audit found that one boolean did not distinguish complainant/respondent
 ## 1 January 2027 — Batch 9 U-151/U-152 corrections verified
 
 U-151 closes the narrow s 18(1) authorisation identity gap: both broad and narrow readings now require identity-linked authorisation by the DPP or a senior member designated in writing by that DPP. U-152 corrects s 19A's assent-based 12-month deadline to 25 January 2023 and models the failure report as due before the end of February 2023, with a separate month-end proof. s 19A commenced on publication 28 January 2022 under Act 14 s 28(2). Exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([53107011196](https://github.com/zharia/legal-za-domestic-violence-act)). Batch 9 remains active for the remaining semantic and reverse-traceability work.
+
+
+## 1 January 2027 — Batch 9 accepted; Batch 10 released
+
+Batch 9 AR-081–AR-090 is accepted for all 62 nested-source units. The unit matrix contains 62 unique canonical IDs (no duplicates), maps each to active DVA-only modules and semantic proof/test evidence, and supplies the reverse module-to-source map. U-150, U-151 and U-152 are closed. Exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53107011196]). The s 18(1) broad/narrow reading, external qualification inputs and Act 14/2021 s 28(1) commencement holds remain explicit and unresolved where required.
+
+The 676-row B1–B2 historical input provenance is also reconstructed and documented in `source/b1-b2-676-row-generator-input-manifest-2026-12-29.md`: the 676 input IDs are enumerated against the 686-row source snapshot and extraction-category rule; the separate 693-row output attachment relation is reproduced in its own manifest. This closes the historical-input membership/provenance task, not the semantic meaning of the 93 AR anchors or all 693 nested nodes.
+
+**Batch 10 AR-091–AR-093 is now active:** s 20 and the Schedule, s 21 savings/repeal, and s 22 short title/commencement. Its combined source slice is 22 units: 13 in the 693-row nested register plus nine supplemental Schedule parent/operation IDs in the separate Preamble/Schedule register. Program increment: `docs/PROGRAM_INCREMENT_BATCH_10_AR091_AR093.md`.
+
+Remaining whole-programme gates: complete Batch 10 semantic/source/reverse-traceability acceptance; whole-Act 720-row semantic and 693-row reverse-traceability closure; 52-term s 1 definition-consumer audit; semantic-vacuity and cross-section identity integrity; bounded interpretation questions (including U-096, U-076 and s 5C timing); source-currency/visual A1 review; commencement intervals excluded by the source mandate; and independent South African legal review.

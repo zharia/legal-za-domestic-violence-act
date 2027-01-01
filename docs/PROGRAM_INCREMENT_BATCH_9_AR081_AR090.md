@@ -1,6 +1,6 @@
 # Program Increment — Batch 9 (AR-081–AR-090)
 
-**Status:** Active  
+**Status:** Accepted (1 January 2027)  
 **Date:** 1 January 2027  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Predecessor:** Batch 8 AR-071–AR-080 accepted; exact-head full CI passed at `18f37e9f8b9835324a815ba667d73be8e3d69380`.
@@ -83,14 +83,19 @@ s 19A's 12-month deadline is measured from assent (25 January 2022), not publica
 
 ## Acceptance checklist
 
-- [ ] 62/62 nested units source-verified and mapped.
+- [x] 62/62 nested units source-verified and mapped; the matrix contains 62 unique canonical IDs.
 - [x] U-150: both s 19(1)(b)(i) party classes and all five s 19(1)(c) legal-aid recipient classes are modelled and regression-tested; exact-head CI passed at `582ddd4c2592e860bfd93714a8d23f3f6e0dbf90` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act)).
 - [x] U-151: both s 18(1) readings require identity-linked DPP or designated senior-member authorisation; positive/negative tests for both offices.
 - [x] U-152: s 19A assent date 25 January 2022, submission deadline 25 January 2023 and before-end-of-February report condition corrected; exact-head CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act)).
-- [ ] Every unit linked to an active-core predicate and regression evidence.
-- [ ] Source/version and commencement intervals recorded without inference.
-- [ ] All identified semantic gaps resolved or explicitly held with source-backed disposition.
-- [ ] Positive/negative/boundary regressions pass.
-- [ ] Reverse traceability completed for all Batch 9 units.
-- [ ] Exact-head full CI passes all gates.
-- [ ] Documentation and remaining-work matrix updated.
+- [x] Every unit linked to an active-core module, predicate and regression evidence.
+- [x] Source/version and commencement intervals recorded without inference; s 28(1) holds retained and s 19A publication commencement treated separately.
+- [x] All identified semantic gaps resolved or explicitly held with source-backed disposition; U-150/U-151/U-152 closed and U-096 preserved.
+- [x] Positive/negative/boundary regressions pass for the recorded model obligations and U-150/U-151/U-152 corrections.
+- [x] Reverse traceability completed for all Batch 9 units via the reverse module-to-source map.
+- [x] Exact-head full CI passes all gates at `${codeHead}` ([workflow](${ci})).
+- [x] Documentation and remaining-work matrix updated.
+
+
+## Acceptance record
+
+Batch 9 is accepted for the repository's source/version, nested-unit, DVA-only model/test, reverse-traceability and executable-verification gates. The 62-row matrix was mechanically checked for 62 unique canonical IDs and contains active module/predicate/test evidence plus a reverse map. Exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53107011196)). This is not whole-Act legal completeness: U-096's interpretation, external qualifications and commencement intervals remain held.

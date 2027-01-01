@@ -2675,3 +2675,10 @@ The narrow s 18(1) reading previously accepted bare `DVASection18AuthorisationFa
 ## U-152 — s 19A assent deadline and month-end report precision — CLOSED; EXACT-HEAD CI VERIFIED (1 January 2027)
 
 The model conflated s 19A's publication/commencement date (28 January 2022) with the Act's assent date (25 January 2022). The 12-month submission deadline is now 25 January 2023. The failure report is due before the end of February 2023; 28 February remains only a calendar boundary marker, with a separate `failureReportBeforeMonthEnd` proposition required. Added 25/26 January submission boundary tests and a negative month-end timing test. s 19A was inserted by Act 14 s 26 and commenced on publication under s 28(2), not the general s 28(1) proclamation rule. Exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4`: [workflow 53107011196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53107011196).
+
+
+## Historical 676-row B1–B2 input provenance — CLOSED (1 January 2027)
+
+The earlier open item concerned reconstruction of the historical 676-row generator input. `source/b1-b2-676-row-generator-input-manifest-2026-12-29.md` now enumerates the 676 IDs against the exact 686-row source-register snapshot and the documented extraction-category rule. It separately reconciles the 93/93 ActRule join, the current 693-row nested-register output relation, the supplemental s 14/s 16 operative units, and the 217 historical input IDs not attached to an AR anchor. The separate row-level output manifest reproduces the 693-node relation. This closes historical input membership and provenance only; it does not assert that un-attached units are legally irrelevant or that all 93 AR rows/693 units are semantically accepted.
+
+**Verification boundary:** documentary reproducibility is established by the enumerated source manifests. Whole-Act semantic and independent legal review remain open.

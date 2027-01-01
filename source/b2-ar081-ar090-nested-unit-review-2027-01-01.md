@@ -132,14 +132,16 @@ The existing modules enumerate the s 18(1) competing readings, s 18(2) DPP cover
 **U-152:** CLOSED; s 19A assent-based deadline and month-end report boundary corrected.  
 **Source/version hierarchy:** mapped to Act 14/2021 ss 22–27; s 28(1) commencement holds retained.  
 **s 18(1) interpretive boundary:** both readings preserved; no unauthorised selection.  
-**Batch 9 AR-081–AR-090:** IN PROGRESS — full 62-unit semantic/proof/test acceptance, reverse traceability and exact-head full CI remain pending.
+**Batch 9 AR-081–AR-090: ACCEPTED** for 62/62 unique source units, active DVA-only module/predicate/test mapping, reverse traceability and exact-head full CI. U-150/U-151/U-152 are closed. Exact-head CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow 53107011196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53107011196)).
 
-Acceptance gates:
-- verify all 62 rows against the source and B1/B2 ledger join;
-- verify active-core reachability and each cited predicate/theorem/regression;
-- preserve s 18(1), s 18(2), older-person and commencement boundaries;
-- complete positive, negative and boundary regressions;
-- pass exact-head full CI including DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory.
+Acceptance record:
+- all 62 matrix IDs are unique and source-anchored;
+- each unit maps to active DVA-only modules and semantic proof/test evidence;
+- reverse module-to-source mapping is recorded;
+- U-150/U-151/U-152 corrections and boundary regressions are verified;
+- exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow 53107011196](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+Acceptance does not select U-096's competing s 18(1) interpretations, import external qualification rules, or assert s 28(1) commencement.
 
 
 ## U-151 — s 18(1) narrow authorisation reading identity link — CLOSED
