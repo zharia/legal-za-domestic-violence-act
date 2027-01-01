@@ -91,3 +91,6 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-043 | Apply the section 1 defined DVA court qualification independently to both s 5B(1)(a) adjournment and s 5B(1)(b) provider-direction powers, while keeping their triggers and discretion distinct. | Section 5B(1)(a) and (b) share the s 4 application/necessity gateway, but paragraph (b) additionally requires the court to believe the provider can furnish particulars. A discretionary adjournment is not a provider direction, and provider qualification is not judicial qualification. | `Section5BCourtDefinitionLink`, `Section5BAdjournmentCourtDefinitionCompliant`, `Section5BDirectionCourtLinkedPermitted`; source `section-1-court-definition-section-5b-judicial-powers-link-2026-12-24.md` |
+
+
+| DEC-044 | DVA s 8(1) expressly covers protection orders issued in terms of s 5(2) or s 6; a section 6 final order must not be excluded by the section 1 use-context flag. | Keep the order source and the statutory use-context distinct: `.section6Final` with `termUsedInSection6 := True` is valid for s 8(1), while a section 5 interim order marked as a section 6 use-context is rejected by the section 1 qualifier. | `DVAActOnly/Section8WarrantLifecycle.lean`; `DVAActOnly/Section8BreachResponse.lean`; U-191; `source/b2-s8-1-final-order-coverage-2027-01-01.md` |
