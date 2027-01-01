@@ -202,11 +202,11 @@ theorem dva_s4a_7_every_action_is_bound_to_notice_member_parties_and_residence
 
 theorem dva_s4a_7_rejects_zero_identity_for_selected_action
     (f : DVASection4A7DirectionFacts)
-    (h : DVASection4A7DirectionCompliant f)
     (action : DVASection4A7MonitoringActionFacts)
     (hAction : action ∈ f.actions)
     (hZero : action.actionIdentity = 0) :
-    False := by
+    ¬ DVASection4A7DirectionCompliant f := by
+  intro h
   have hBound :=
     dva_s4a_7_every_action_is_bound_to_notice_member_parties_and_residence
       f h action hAction
