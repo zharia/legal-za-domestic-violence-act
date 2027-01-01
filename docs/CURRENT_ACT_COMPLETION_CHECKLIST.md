@@ -630,3 +630,13 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [ ] A1 source-currency and Gazette visual review.
 - [ ] Commencement intervals held under the binding source mandate.
 - [ ] Independent South African legal review.
+
+
+## Batch 9 — U-153 closed and acceptance reconfirmed (1 January 2027)
+
+- [x] s 18(5)(c)/(d): at least once every six months; positive intervals up to six months accepted, zero/seven months rejected.
+- [x] s 18B(1): negative regressions for every issuance conjunct; all four s 18B subsection predicates exposed through active-core projections.
+- [x] s 18A: operative-status and publication negative regressions.
+- [x] Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([53108655703](https://github.com/zharia/legal-za-domestic-violence-act)).
+- [x] Batch 9 AR-081–AR-090 accepted for 62/62 nested source units and reverse traceability.
+- [ ] Batch 10 AR-091–AR-093: 22 combined source units.
