@@ -2331,7 +2331,9 @@ example : DVASection6FinalOrderServiceDutySatisfied
     DVASection6FinalOrderServiceActorQualifies,
     DVASection6ProtectionOrderDefinitionLinked,
     DVASection1ProtectionOrderQualifies,
-    DVASection1ClerkOfCourtQualifies]
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1SheriffQualifies,
+    DVASection1PeaceOfficerQualifies]
 
 example : ¬ DVASection6FinalOrderServiceDutySatisfied
     { finalProtectionOrderIssued := True
