@@ -1,8 +1,8 @@
 ## 1 January 2027 — current implementation checkpoint
 
-**Latest accepted code head:** `d925f5b30aba41ef132deca70eea167bd4c2c6ba` on `main`. Exact-head full CI [53197364444](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+**Latest accepted code head:** `fbadbbc2e1d2caa314cd404f8d1ce908e1259260` on `main`. Exact-head full CI [53198545882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-**Batch 16 focused closures:** U-180–U-197 focused structural, actor/order, service-event, metadata and cross-section lifecycle corrections. U-188, U-189 and U-190 are accepted bounded technical closures; the global 16A–16F assurance remains open.
+**Batch 16 focused closures:** U-180–U-201 focused structural, actor/order, service-event, metadata and cross-section lifecycle corrections. U-188, U-189 and U-190 are accepted bounded technical closures; the global 16A–16F assurance remains open.
 
 **Still open:** Batch 16A–16F global actor/protected-person, order/court/proceeding, chronology/evidence, statutory alternatives/conditionality, semantic-vacuity and reverse-traceability review; U-157 assurance; retained legal/commencement holds; independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
@@ -686,3 +686,8 @@ The s 10 court decision now binds through the s 10 application to the same s 6 f
 The positive value is an internal correlation token, not a statutory numeric identifier, uniqueness rule, authentication claim or additional reporting duty. The s 2B(4) offence remains tied to failure to comply with subsection (1), not a separate offence for subsection (2).
 
 This does not close Batch 16A–16F globally, U-157 substantive assurance, unresolved statutory interpretation/commencement holds or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+## 1 January 2027 — U-198–U-201 — CLOSED
+
+The s 10 clerk notice and s 13 shared-residence service documents are now joined to the same s 6 final-order lifecycle. The s 10 court-decision fixture and s 13 recipient projections were corrected; negative wrong-court, wrong-recipient and wrong-document regressions are present. Exact-head full CI [53198545882](https://github.com/zharia/legal-za-domestic-violence-act) passed at fbadbbc2e1d2caa314cd404f8d1ce908e1259260.
