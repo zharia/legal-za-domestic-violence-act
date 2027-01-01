@@ -2470,27 +2470,25 @@ theorem act_only_core_s13_1_b_shared_residence_peace_officer_requires_DVA_defini
   dva_s13_1_b_shared_residence_peace_officer_requires_DVA_definition_link
     f h hPeaceOfficer
 
-theorem act_only_core_s13_2_requires_scheme_coverage_when_fee_triggered
+theorem act_only_core_s13_2_means_test_requires_scheme_coverage
     (scheme : DVASection13FinancialAssistanceSchemeFacts)
     (f : DVASection13ServiceFeeFacts)
     (h : DVASection13ServiceFeeAssistanceCompliant scheme f)
     (hService : f.serviceIsUnderThisAct)
     (hFee : f.feeForServiceIsPayable)
-    (hAppropriate : f.courtDeterminedCaseAppropriate) :
-    f.courtFacts.courtIdentity = f.courtIdentity ∧
-      DVASection1CourtQualifies f.courtFacts ∧
-      (match f.beneficiaryRole with
-       | .complainant =>
-           DVASection1ComplainantQualifies f.complainantEvidence ∧
-             DVASection1ComplainantPersonIdentity f.complainantEvidence =
-               f.complainantIdentity ∧
-             f.beneficiaryIdentity = f.complainantIdentity ∧
-             scheme.complainantAppropriateCasesCovered
-       | .respondent =>
-           f.beneficiaryIdentity = f.respondentIdentity ∧
-             scheme.respondentAppropriateCasesCovered) :=
-  dva_s13_2_triggered_fee_requires_scheme_coverage
-    scheme f h hService hFee hAppropriate
+    (hMeans : f.beneficiaryLacksMeans) :
+    (match f.beneficiaryRole with
+     | .complainant =>
+         DVASection1ComplainantQualifies f.complainantEvidence ∧
+           DVASection1ComplainantPersonIdentity f.complainantEvidence =
+             f.complainantIdentity ∧
+           f.beneficiaryIdentity = f.complainantIdentity ∧
+           scheme.complainantWithoutMeansCovered
+     | .respondent =>
+         f.beneficiaryIdentity = f.respondentIdentity ∧
+           scheme.respondentWithoutMeansCovered) :=
+  dva_s13_2_means_test_triggers_scheme_coverage
+    scheme f h hService hFee hMeans
 
 
 theorem act_only_core_s16_current_appeal_review_cross_references_apply
