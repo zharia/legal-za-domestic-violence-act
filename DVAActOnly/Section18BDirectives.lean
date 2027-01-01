@@ -240,6 +240,78 @@ example : DVASection18BSubsection1Compliant
     True.intro, True.intro⟩
 
 example : ¬ DVASection18BSubsection1Compliant
+    { responsibleDirectorGeneralParticipates := fun dg => dg ≠ .health
+      cabinetMemberConsulted := fun _ => True
+      consultationOfficeConsulted := fun _ => True
+      matterReasonablyNecessaryOrExpedient := True
+      matterToBeFollowedByFunctionariesAndOtherRelevantPersons := True
+      concernsDealingWithIncidentsOfDomesticViolence := True
+      directedToAchieveObjectsOfThisAct := True
+      directivesPublishedInGazette := True } := by
+  intro h
+  exact h.1 .health
+
+example : ¬ DVASection18BSubsection1Compliant
+    { responsibleDirectorGeneralParticipates := fun _ => True
+      cabinetMemberConsulted := fun _ => True
+      consultationOfficeConsulted := fun office => office ≠ .nationalCommissionerOfSAPS
+      matterReasonablyNecessaryOrExpedient := True
+      matterToBeFollowedByFunctionariesAndOtherRelevantPersons := True
+      concernsDealingWithIncidentsOfDomesticViolence := True
+      directedToAchieveObjectsOfThisAct := True
+      directivesPublishedInGazette := True } := by
+  intro h
+  exact h.2.2.1 .nationalCommissionerOfSAPS
+
+example : ¬ DVASection18BSubsection1Compliant
+    { responsibleDirectorGeneralParticipates := fun _ => True
+      cabinetMemberConsulted := fun _ => True
+      consultationOfficeConsulted := fun _ => True
+      matterReasonablyNecessaryOrExpedient := False
+      matterToBeFollowedByFunctionariesAndOtherRelevantPersons := True
+      concernsDealingWithIncidentsOfDomesticViolence := True
+      directedToAchieveObjectsOfThisAct := True
+      directivesPublishedInGazette := True } := by
+  intro h
+  exact h.2.2.2.1
+
+example : ¬ DVASection18BSubsection1Compliant
+    { responsibleDirectorGeneralParticipates := fun _ => True
+      cabinetMemberConsulted := fun _ => True
+      consultationOfficeConsulted := fun _ => True
+      matterReasonablyNecessaryOrExpedient := True
+      matterToBeFollowedByFunctionariesAndOtherRelevantPersons := False
+      concernsDealingWithIncidentsOfDomesticViolence := True
+      directedToAchieveObjectsOfThisAct := True
+      directivesPublishedInGazette := True } := by
+  intro h
+  exact h.2.2.2.2.1
+
+example : ¬ DVASection18BSubsection1Compliant
+    { responsibleDirectorGeneralParticipates := fun _ => True
+      cabinetMemberConsulted := fun _ => True
+      consultationOfficeConsulted := fun _ => True
+      matterReasonablyNecessaryOrExpedient := True
+      matterToBeFollowedByFunctionariesAndOtherRelevantPersons := True
+      concernsDealingWithIncidentsOfDomesticViolence := False
+      directedToAchieveObjectsOfThisAct := True
+      directivesPublishedInGazette := True } := by
+  intro h
+  exact h.2.2.2.2.2.1
+
+example : ¬ DVASection18BSubsection1Compliant
+    { responsibleDirectorGeneralParticipates := fun _ => True
+      cabinetMemberConsulted := fun _ => True
+      consultationOfficeConsulted := fun _ => True
+      matterReasonablyNecessaryOrExpedient := True
+      matterToBeFollowedByFunctionariesAndOtherRelevantPersons := True
+      concernsDealingWithIncidentsOfDomesticViolence := True
+      directedToAchieveObjectsOfThisAct := False
+      directivesPublishedInGazette := True } := by
+  intro h
+  exact h.2.2.2.2.2.2.1
+
+example : ¬ DVASection18BSubsection1Compliant
     { responsibleDirectorGeneralParticipates := fun _ => True
       cabinetMemberConsulted := fun portfolio => portfolio ≠ .police
       consultationOfficeConsulted := fun _ => True
