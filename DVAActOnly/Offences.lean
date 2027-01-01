@@ -263,9 +263,9 @@ structure DVASection17ParagraphAContraventionFacts where
   termKind : DVASection17ParagraphATermKind
   termImposedInProtectionOrder : Prop
   termCurrentlyOperative : Prop
-  breachEventIdentity : Nat
   breachProtectionOrderIdentity : Nat
   breachTermIdentity : Nat
+  breachTermKind : DVASection17ParagraphATermKind
   breachRespondentIdentity : Nat
   breachOccurred : Prop
 
@@ -277,6 +277,7 @@ def DVASection17ParagraphAContraventionQualifies
     f.breachOccurred ∧
     f.breachProtectionOrderIdentity = f.protectionOrderIdentity ∧
     f.breachTermIdentity = f.termIdentity ∧
+    f.breachTermKind = f.termKind ∧
     f.breachRespondentIdentity = f.respondentIdentity
 
 structure DVASection17Subsection1Facts where
@@ -390,9 +391,9 @@ private def s17ParagraphAContraventionFixture
     termKind := .prohibition
     termImposedInProtectionOrder := True
     termCurrentlyOperative := True
-    breachEventIdentity := 172
     breachProtectionOrderIdentity := 170
     breachTermIdentity := 171
+    breachTermKind := .prohibition
     breachRespondentIdentity := 17
     breachOccurred := breachOccurred }
 
@@ -603,6 +604,12 @@ example : ¬ DVASection17ParagraphAContraventionQualifies
 example : ¬ DVASection17ParagraphAContraventionQualifies
     { s17ParagraphAContraventionFixture True with
       termCurrentlyOperative := False } := by
+  simp [DVASection17ParagraphAContraventionQualifies,
+    s17ParagraphAContraventionFixture]
+
+example : ¬ DVASection17ParagraphAContraventionQualifies
+    { s17ParagraphAContraventionFixture True with
+      breachTermKind := .condition } := by
   simp [DVASection17ParagraphAContraventionQualifies,
     s17ParagraphAContraventionFixture]
 
