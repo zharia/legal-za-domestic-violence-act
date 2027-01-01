@@ -32,7 +32,8 @@ def DVASection4DirectApplicationPermitted
     f.applicantIdentity ∧
   f.applicationMade ∧
   f.applicationMadeExParte ∧
-  f.prescribedFormAndMannerRequirementSatisfied
+  f.prescribedFormAndMannerRequirementSatisfied ∧
+  0 < f.applicationIdentity
 
 theorem dva_s4_1_a_applicant_must_qualify_as_DVA_complainant
     (f : DVASection4DirectApplicationFacts)
@@ -47,12 +48,28 @@ theorem dva_s4_1_a_binds_applicant_to_actual_complainant
       f.applicantIdentity :=
   h.2.1
 
+
+theorem dva_s4_1_a_application_requires_positive_identity
+    (f : DVASection4DirectApplicationFacts)
+    (h : DVASection4DirectApplicationPermitted f) :
+    0 < f.applicationIdentity :=
+  h.2.2.2.2.2
+
+theorem dva_s4_1_a_rejects_zero_application_identity
+    (f : DVASection4DirectApplicationFacts)
+    (hZero : f.applicationIdentity = 0) :
+    ¬ DVASection4DirectApplicationPermitted f := by
+  intro h
+  have hPositive := dva_s4_1_a_application_requires_positive_identity f h
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
 theorem dva_s4_1_a_requires_ex_parte_and_prescribed_form_and_manner
     (f : DVASection4DirectApplicationFacts)
     (h : DVASection4DirectApplicationPermitted f) :
     f.applicationMadeExParte ∧
       f.prescribedFormAndMannerRequirementSatisfied :=
-  ⟨h.2.2.2.1,h.2.2.2.2⟩
+  ⟨h.2.2.2.1,h.2.2.2.2.1⟩
 
 /-!
 # DVA section 4(1)(b): application lodgement routes
@@ -91,6 +108,7 @@ def DVASection4ApplicationLodgementDefinitionLinked
   DVASection12CourtHasJurisdiction f.jurisdictionFacts ∧
   f.jurisdictionFacts.courtFacts.courtIdentity =
     f.destinationCourtIdentity ∧
+  f.applicationFacts.applicationIdentity = f.applicationIdentity ∧
   f.applicationIdentity = f.lodgementApplicationIdentity ∧
   DVASection4LodgementDestinationMatchesCourt f
 
@@ -100,16 +118,17 @@ theorem dva_s4_1_b_lodgement_requires_s12_jurisdiction_and_same_court
     DVASection12CourtHasJurisdiction f.jurisdictionFacts ∧
     f.jurisdictionFacts.courtFacts.courtIdentity =
       f.destinationCourtIdentity := by
-  rcases h with ⟨_,_,hJurisdiction,hCourtIdentity,_,_⟩
+  rcases h with ⟨_,_,hJurisdiction,hCourtIdentity,_,_,_⟩
   exact ⟨hJurisdiction,hCourtIdentity⟩
 
 theorem dva_s4_1_b_lodgement_keeps_same_application_and_destination
     (f : DVASection4ApplicationLodgementDefinitionLinkFacts)
     (h : DVASection4ApplicationLodgementDefinitionLinked f) :
+    f.applicationFacts.applicationIdentity = f.applicationIdentity ∧
     f.applicationIdentity = f.lodgementApplicationIdentity ∧
     DVASection4LodgementDestinationMatchesCourt f := by
-  rcases h with ⟨_,_,_,_,hSameApplication,hDestination⟩
-  exact ⟨hSameApplication,hDestination⟩
+  rcases h with ⟨_,_,_,_,hApplicationRecord,hSameApplication,hDestination⟩
+  exact ⟨hApplicationRecord,hSameApplication,hDestination⟩
 
 /-!
 # DVA section 4(7)(b): clerk submission of the lodged application
