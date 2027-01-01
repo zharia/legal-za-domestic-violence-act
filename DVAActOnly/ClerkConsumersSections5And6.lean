@@ -492,12 +492,16 @@ def DVASection6_2AClerkReturnDateNotificationSatisfied
   ((f.respondentAppeared ∧ ¬ f.complainantAppeared) →
     (f.interimOrderAndReturnDateExtended ∧
       f.complainantNotifiedOfExtendedDate ∧
-      f.notificationInPrescribedFormAndManner)) ∧
+      f.notificationInPrescribedFormAndManner ∧
+      0 < f.notificationEventIdentity ∧
+      0 < f.extendedDateIdentity)) ∧
   ((¬ f.respondentAppeared ∧ ¬ f.complainantAppeared) →
     (f.interimOrderAndReturnDateExtended ∧
       f.complainantNotifiedOfExtendedDate ∧
       f.respondentNotifiedOfExtendedDate ∧
-      f.notificationInPrescribedFormAndManner))
+      f.notificationInPrescribedFormAndManner ∧
+      0 < f.notificationEventIdentity ∧
+      0 < f.extendedDateIdentity))
 
 structure DVASection6ClerkNewReturnDateNotificationFacts where
   clerkIdentity : Nat
@@ -518,7 +522,9 @@ def DVASection6_2BClerkNewReturnDateNotificationSatisfied
   f.clerkFacts.personIdentity = f.clerkIdentity ∧
   (f.newReturnDateSetForOralEvidence →
     (f.partiesNotifiedOfNewReturnDate ∧
-      f.notificationInPrescribedFormAndManner))
+      f.notificationInPrescribedFormAndManner ∧
+      0 < f.notificationEventIdentity ∧
+      0 < f.newReturnDateIdentity))
 
 structure DVASection6ClerkForwardCopiesFacts where
   clerkIdentity : Nat
@@ -527,6 +533,10 @@ structure DVASection6ClerkForwardCopiesFacts where
   certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation : Prop
   forwardingImmediately : Prop
   forwardingInPrescribedManner : Prop
+  /-- Identity of the s 6(6)(a) forwarding event. -/
+  forwardingEventIdentity : Nat := 0
+  /-- Identity of the final order/warrant forwarded. -/
+  finalOrderIdentity : Nat := 0
 
 /-- Section 6(6)(a): upon issue of a final protection order, the clerk
 immediately forwards certified copies of the order and warrant to the
@@ -538,7 +548,42 @@ def DVASection6ClerkForwardCopiesSatisfied
   (f.finalProtectionOrderIssued →
     (f.certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation ∧
       f.forwardingImmediately ∧
-      f.forwardingInPrescribedManner))
+      f.forwardingInPrescribedManner ∧
+      0 < f.forwardingEventIdentity ∧
+      0 < f.finalOrderIdentity))
+
+
+theorem dva_s6_2a_first_trigger_requires_positive_notification_and_date_identities
+    (f : DVASection6ClerkReturnDateNotificationFacts)
+    (h : DVASection6_2AClerkReturnDateNotificationSatisfied f)
+    (hTrigger : f.respondentAppeared ∧ ¬ f.complainantAppeared) :
+    0 < f.notificationEventIdentity ∧ 0 < f.extendedDateIdentity := by
+  rcases h.2.2.1 hTrigger with ⟨_,_,_,hNotification,hDate⟩
+  exact ⟨hNotification,hDate⟩
+
+theorem dva_s6_2a_second_trigger_requires_positive_notification_and_date_identities
+    (f : DVASection6ClerkReturnDateNotificationFacts)
+    (h : DVASection6_2AClerkReturnDateNotificationSatisfied f)
+    (hTrigger : ¬ f.respondentAppeared ∧ ¬ f.complainantAppeared) :
+    0 < f.notificationEventIdentity ∧ 0 < f.extendedDateIdentity := by
+  rcases h.2.2.2 hTrigger with ⟨_,_,_,_,hNotification,hDate⟩
+  exact ⟨hNotification,hDate⟩
+
+theorem dva_s6_2b_triggered_notification_requires_positive_event_and_date_identities
+    (f : DVASection6ClerkNewReturnDateNotificationFacts)
+    (h : DVASection6_2BClerkNewReturnDateNotificationSatisfied f)
+    (hTriggered : f.newReturnDateSetForOralEvidence) :
+    0 < f.notificationEventIdentity ∧ 0 < f.newReturnDateIdentity := by
+  rcases h.2.2 hTriggered with ⟨_,_,hNotification,hDate⟩
+  exact ⟨hNotification,hDate⟩
+
+theorem dva_s6_6a_triggered_forwarding_requires_positive_event_and_order_identities
+    (f : DVASection6ClerkForwardCopiesFacts)
+    (h : DVASection6ClerkForwardCopiesSatisfied f)
+    (hIssued : f.finalProtectionOrderIssued) :
+    0 < f.forwardingEventIdentity ∧ 0 < f.finalOrderIdentity := by
+  rcases h.2.2 hIssued with ⟨_,_,_,hForwarding,hOrder⟩
+  exact ⟨hForwarding,hOrder⟩
 
 private def clerk56Fixture (identity : Nat) : DVASection1ClerkOfCourtFacts :=
   { personIdentity := identity
@@ -824,6 +869,8 @@ example : DVASection6_2AClerkReturnDateNotificationSatisfied
       respondentAppeared := False
       complainantAppeared := False
       interimOrderAndReturnDateExtended := True
+      notificationEventIdentity := 151
+      extendedDateIdentity := 152
       complainantNotifiedOfExtendedDate := True
       respondentNotifiedOfExtendedDate := True
       notificationInPrescribedFormAndManner := True } := by
@@ -846,6 +893,8 @@ example : DVASection6_2BClerkNewReturnDateNotificationSatisfied
     { clerkIdentity := 10
       clerkFacts := clerk56Fixture 10
       newReturnDateSetForOralEvidence := True
+      notificationEventIdentity := 153
+      newReturnDateIdentity := 154
       partiesNotifiedOfNewReturnDate := True
       notificationInPrescribedFormAndManner := True } := by
   simp [DVASection6_2BClerkNewReturnDateNotificationSatisfied,
@@ -855,6 +904,8 @@ example : DVASection6ClerkForwardCopiesSatisfied
     { clerkIdentity := 11
       clerkFacts := clerk56Fixture 11
       finalProtectionOrderIssued := True
+      forwardingEventIdentity := 155
+      finalOrderIdentity := 156
       certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation := True
       forwardingImmediately := True
       forwardingInPrescribedManner := True } := by
