@@ -1,6 +1,6 @@
 # Current authoritative status — 1 January 2027
 
-**Main code head:** `8d8b43cc0e1246f89c020232815f1b99cf5f445f`; exact-head full CI passed [53196441514](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686).
+**Main code head:** `578217bc5ced37f3d5f9086c413cbcc0b44bc2a7`; exact-head full CI passed [53196816939](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686).
 
 **Completed foundation:** AR-001–AR-093 (Batches 1–10); A5's 52 definition-consumer candidates and 72 prescribed-use sites (Batch 11); AR-011–AR-030 (Batches 12–13); 18 Preamble/Arrangement units (Batch 14); 185 section 1 source units (Batch 15); 720/720 source-path locator mapping; and A1 technical source-evidence acceptance. Focused Batch 16 closures include U-158–U-190, with U-188/U-189/U-190 accepted by exact-head full CI.
 
