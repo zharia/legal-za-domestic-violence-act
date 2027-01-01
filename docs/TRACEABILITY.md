@@ -632,3 +632,8 @@ The s 6 final-order lifecycle now binds the forwarding record's order identity t
 ## 1 January 2027 — U-191 s 8(1) section 6 final-order route — CLOSED
 
 The s 8(1) model now reflects the enacted alternative routes under s 5(2) and s 6. The section 6 final-order use-context is accepted; the section 5 interim route remains distinct. The active core exposes the corrected definition link. Source/model/test disposition: source/b2-s8-1-final-order-coverage-2027-01-01.md; DEC-044. Exact-head full CI [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093) passed at 341666ad568b3103953b86c10ae26501db194156.
+
+
+## 1 January 2027 — U-193 s 6/s 8 final-order warrant join — CLOSED
+
+The s 8 warrant authorisation now binds to the same s 6 final-order identity and issuing court. Conditional handover binds the same respondent and requires s 8 breach-response compliance. Source/model/test record: source/b2-s8-s6-final-order-warrant-join-2027-01-01.md. Exact-head full CI [53196258747](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196258747) passed at d30edd4d1baa33e38a8418d04df74ca559f6a086.
