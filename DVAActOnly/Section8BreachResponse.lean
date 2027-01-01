@@ -113,7 +113,7 @@ theorem dva_s8_4_a_warrant_handover_requires_prescribed_breach_affidavit
       f.affidavitFacts.affidavitStatesRespondentContravenedProtectionOrderTerm := by
   rcases h hHanded with
     ⟨hMember, _, _, _, _, _, hAffidavit, hOrder, hComplainant,
-      hRespondent, hForm, hContravention⟩
+      hRespondent, hForm, hContravention, _hPositiveIdentity⟩
   exact ⟨hMember,hAffidavit,hOrder,hComplainant,hRespondent,
     hForm,hContravention⟩
 
