@@ -41,6 +41,7 @@ private def s19ALate18ADirectiveLinked :
       instrumentNecessaryOrRequiredForProperImplementationAndAdministration := True
       submissionDateYYYYMMDD := some 20230210
       failureReportDateYYYYMMDD := some 20230228
+      failureReportBeforeMonthEnd := True
       failureReportSubmittedToParliament := True
       failureReportIncludesReasons := True
       failureReportAuthority := .directorGeneral18A
