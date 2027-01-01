@@ -1845,6 +1845,24 @@ theorem act_only_core_s5_7_requires_same_qualified_clerk
       f.clerkFacts.personIdentity = f.clerkIdentity :=
   ⟨h.1,h.2.1⟩
 
+theorem act_only_core_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
+    (lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts)
+    (servicePrescribedLinkFacts : DVASection5NoOrderServicePrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5NoOrderNotificationPrescribedLinkFacts)
+    (h : DVASection5NoOrderPrescribedReturnLifecycleCompliant
+      lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts) :
+    (servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService →
+      (DVASection1PrescribedQualifies servicePrescribedLinkFacts.noticeEvidence.prescribedMatter ∧
+       DVASection1PrescribedQualifies servicePrescribedLinkFacts.mannerEvidence.prescribedMatter)) ∧
+    (notificationPrescribedLinkFacts.notificationFacts.interimOrderNotIssued →
+      (DVASection1PrescribedQualifies notificationPrescribedLinkFacts.formEvidence.prescribedMatter ∧
+       DVASection1PrescribedQualifies notificationPrescribedLinkFacts.mannerEvidence.prescribedMatter)) ∧
+    servicePrescribedLinkFacts.serviceFacts.clerkIdentity =
+      lifecycleFacts.notificationFacts.clerkIdentity ∧
+    servicePrescribedLinkFacts.applicationIdentity = lifecycleFacts.applicationIdentity :=
+  dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
+    lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts h
+
 theorem act_only_core_s5_2_3_c_lifecycle_requires_prescribed_order_and_notification
     (lifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts)
     (orderPrescribedLinkFacts : DVASection5InterimOrderPrescribedLinkFacts)
