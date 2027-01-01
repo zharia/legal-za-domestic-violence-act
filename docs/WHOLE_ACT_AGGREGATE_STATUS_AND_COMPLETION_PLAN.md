@@ -934,3 +934,12 @@ Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workfl
 ## Batch 9 U-153 — reporting cadence correction verified (1 January 2027)
 
 The statutory phrase “at least once every six months” is modelled as a positive reporting interval no greater than six months for both s 18(5)(c) and (d). Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow 53108655703](https://github.com/zharia/legal-za-domestic-violence-act)). Batch 9 is accepted; Batch 10 remains active.
+
+
+## Batch 11 — A5 definition-consumer audit active (1 January 2027)
+
+AR-001–AR-093 batch work is accepted through Batch 10. The next work package is the 52-term section 1 definition-to-operative-use audit. The current A5 record contains 52 term rows. This checkpoint updates stale s 12 complainant/respondent and s 2A/s 2B social-worker/SAPS recipient CI statuses, records the 72/72 prescribed-use inventory as closed, and completes the functionary source scan across ss 2A, 4(3) and 18B(1), (2)(b), (2)(e) and (3). Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([53108655703](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
+
+Batch 11 remains active for the complete 52/52 occurrence/disposition matrix, the detailed s 1 domestic-violence umbrella consumer map and reverse term-to-consumer traceability. See `docs/PROGRAM_INCREMENT_BATCH_11_A5_DEFINITION_CONSUMERS.md`.
+
+A1 source currency/effective intervals, whole-Act 720-row semantic and 693-row reverse traceability, semantic-vacuity/cross-section identity assurance, unresolved interpretations, commencement holds and independent South African legal review remain separate gates.
