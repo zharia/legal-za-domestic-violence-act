@@ -33,3 +33,8 @@ The accepted s 9 collation records the paragraph (b) weapon-marking and court-de
 ## Verification and disposition
 
 The change is subject to exact-head full CI, including the proof-hole scan, pinned Lean/Lake resolution, full DVA-only build and executable model inventory. This is a bounded Batch 16E correction. It does not close the global Batch 16 audit, U-157 substantive assurance, commencement/interpretation holds or independent legal review.
+
+
+## Exact-head acceptance
+
+The initial code attempt at `f1b35980b27e33d34ad6c4dac78d8b862cef6247` failed executable model inventory because two stale fixture assignments remained after field removal. Those assignments were removed in corrective commit `471fddef853d64e048424b06c9ce5026da1ff7ba`. Exact-head full CI [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) passed the DVA-only import boundary, pinned toolchain, whitespace validation, proof-hole scan, full Lean build and executable model inventory. **U-188 is closed** for this bounded technical correction.
