@@ -180,6 +180,7 @@ example : DVASection15DiscretionaryCostsOrderQualifies
 
 example : DVASection15DiscretionaryCostsOrderQualifies
     {
+      proceedingsUnderThisAct := True
       partyIdentity := 10
       costOrderAgainstPartyIdentity := 10
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := True
@@ -189,6 +190,7 @@ example : DVASection15DiscretionaryCostsOrderQualifies
 
 example : ¬ DVASection15DiscretionaryCostsOrderQualifies
     {
+      proceedingsUnderThisAct := True
       partyIdentity := 10
       costOrderAgainstPartyIdentity := 10
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := True
@@ -198,6 +200,7 @@ example : ¬ DVASection15DiscretionaryCostsOrderQualifies
 
 example : ¬ DVASection15DiscretionaryCostsOrderQualifies
     {
+      proceedingsUnderThisAct := True
       partyIdentity := 10
       costOrderAgainstPartyIdentity := 10
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := False
