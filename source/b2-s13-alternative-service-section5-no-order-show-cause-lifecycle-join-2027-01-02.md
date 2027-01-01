@@ -37,7 +37,7 @@ Added positive extraction for same notice/respondent/event and positive event id
 
 ## Verification
 
-Exact code head: `1230ea51de431a3ddfaefebd7f5971d0a7d2cd45`. Exact-head full CI is pending. U-230 is **IMPLEMENTED — CI PENDING**. Acceptance requires all `lean.yml` gates, including executable model inventory.
+Exact code head: `1230ea51de431a3ddfaefebd7f5971d0a7d2cd45`. Exact-head full CI [53217904181](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53217904181) passed every gate: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory. **U-230 is accepted** for this bounded s 5(4)(a)/s 13(1)(c) alternative-service composition.
 
 ## Remaining scope
 
