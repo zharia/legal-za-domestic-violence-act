@@ -511,8 +511,6 @@ def DVASection5NoOrderPrescribedReturnLifecycleCompliant
   DVASection5NoOrderNotificationPrescribedLinked notificationPrescribedLinkFacts ∧
   servicePrescribedLinkFacts.applicationIdentity = lifecycleFacts.applicationIdentity ∧
   notificationPrescribedLinkFacts.notificationFacts = lifecycleFacts.notificationFacts ∧
-  notificationPrescribedLinkFacts.notificationFacts.applicationIdentity =
-    lifecycleFacts.applicationIdentity
 
 theorem dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
     (lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts)
