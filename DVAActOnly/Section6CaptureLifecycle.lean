@@ -81,7 +81,8 @@ def DVASection6FinalOrderCaptureLifecycleCompliant
   f.complainantServiceWarrantIdentity = f.warrantIdentity ∧
   f.forwardedOrderIdentity = f.finalOrderIdentity ∧
   f.forwardedWarrantIdentity = f.warrantIdentity ∧
-  f.courtIdentity = f.serviceFacts.courtIdentity
+  f.courtIdentity = f.serviceFacts.courtIdentity ∧
+  f.forwardingFacts.finalOrderIdentity = f.finalOrderIdentity
 
 
 theorem dva_s6_5_6_lifecycle_binds_issuing_court_to_service_court
@@ -97,6 +98,21 @@ theorem dva_s6_5_6_lifecycle_rejects_different_issuing_and_service_courts
   intro h
   exact hWrong
     (dva_s6_5_6_lifecycle_binds_issuing_court_to_service_court f h)
+
+
+theorem dva_s6_6_a_lifecycle_binds_forwarding_record_to_same_final_order
+    (f : DVASection6FinalOrderCaptureLifecycleFacts)
+    (h : DVASection6FinalOrderCaptureLifecycleCompliant f) :
+    f.forwardingFacts.finalOrderIdentity = f.finalOrderIdentity := by
+  simp_all [DVASection6FinalOrderCaptureLifecycleCompliant]
+
+theorem dva_s6_6_a_lifecycle_rejects_forwarding_for_different_final_order
+    (f : DVASection6FinalOrderCaptureLifecycleFacts)
+    (hWrong : f.forwardingFacts.finalOrderIdentity ≠ f.finalOrderIdentity) :
+    ¬ DVASection6FinalOrderCaptureLifecycleCompliant f := by
+  intro h
+  exact hWrong
+    (dva_s6_6_a_lifecycle_binds_forwarding_record_to_same_final_order f h)
 
 theorem dva_s6_5_6_final_order_service_forwarding_and_capture_share_order_warrant
     (f : DVASection6FinalOrderCaptureLifecycleFacts)
@@ -435,6 +451,28 @@ example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
       forwardingFacts := {
         s6FinalOrderCaptureLifecycleFixture.forwardingFacts with
         forwardedToPoliceStationIdentity := 91 } } := by
+  simp [DVASection6FinalOrderCaptureLifecycleCompliant,
+    DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ComplainantServiceActorQualifies,
+    DVASection6ComplainantServiceActorEvidenceQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
+    DVASection6PoliceForwardingDutySatisfied,
+    DVASection6RepositoryCaptureDutySatisfied,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1PeaceOfficerQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1CaptureQualifies,
+    s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
+
+example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
+    { s6FinalOrderCaptureLifecycleFixture with
+      forwardingFacts := {
+        s6FinalOrderCaptureLifecycleFixture.forwardingFacts with
+        finalOrderIdentity := 1001 } } := by
   simp [DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServiceDutySatisfied,
     DVASection6FinalOrderServiceActorQualifies,
