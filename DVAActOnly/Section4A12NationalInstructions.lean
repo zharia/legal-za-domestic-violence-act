@@ -72,15 +72,4 @@ theorem dva_s4a_12_issued_instructions_use_section18_3_issuance_record
           f.nationalCommissionerIdentity :=
   h.2.2.2.2 hIssued
 
-/-- Where the necessity assessment is negative and no instruction is issued,
-the conditional subsection (12) issuance duty creates no fictitious
-instruction event. -/
-theorem dva_s4a_12_no_necessity_does_not_compel_instruction_issuance
-    (f : DVASection4A12NationalInstructionsFacts)
-    (h : DVASection4A12NationalInstructionsCompliant f)
-    (hNotNecessary : ¬ f.instructionsNecessaryForSection4A)
-    (hNotIssued : ¬ f.instructionsIssued) :
-    ¬ f.instructionsNecessaryForSection4A ∧ ¬ f.instructionsIssued :=
-  ⟨hNotNecessary,hNotIssued⟩
-
 end DomesticViolenceAct
