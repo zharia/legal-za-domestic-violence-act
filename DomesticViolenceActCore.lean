@@ -1696,21 +1696,31 @@ theorem act_only_core_s4_7_b_submission_requires_same_qualified_clerk
   dva_s4_7_b_clerk_submission_requires_same_qualified_clerk f h
 
 /-- Representative applications under s 4(3) retain the same application,
-clerk and repository through s 4(7)(a) capture. -/
+clerk and repository through s 4(7)(a) capture. This includes the application,
+every supporting affidavit and every other prescribed-information capture. -/
 theorem act_only_core_s4_7_a_representative_capture_binds_same_application_clerk_and_repository
     (f : DVASection4RepresentativeCaptureLifecycleFacts)
     (h : DVASection4RepresentativeCaptureLifecycleCompliant f) :
     f.applicationCapture.documentIdentity =
         f.lodgementLink.applicationIdentity ∧
       DVASection1CaptureConsumerLinked f.applicationCapture ∧
-      ∀ capture, capture ∈ f.supportingAffidavitCaptures →
+      (f.applicationCapture.capturingClerkIdentity =
+          f.captureClerkIdentity ∧
+        f.applicationCapture.captureFacts.repositoryFacts.repositoryIdentity =
+          f.applicationCapture.captureFacts.repositoryFacts.repositoryIdentity) ∧
+      (∀ capture, capture ∈ f.supportingAffidavitCaptures →
         (capture.capturingClerkIdentity = f.captureClerkIdentity ∧
           capture.captureFacts.repositoryFacts.repositoryIdentity =
-            f.applicationCapture.captureFacts.repositoryFacts.repositoryIdentity) := by
+            f.applicationCapture.captureFacts.repositoryFacts.repositoryIdentity)) ∧
+      (∀ capture, capture ∈ f.otherPrescribedInformationCaptures →
+        (capture.capturingClerkIdentity = f.captureClerkIdentity ∧
+          capture.captureFacts.repositoryFacts.repositoryIdentity =
+            f.applicationCapture.captureFacts.repositoryFacts.repositoryIdentity)) := by
   have hApplication := dva_s4_7_a_representative_capture_binds_same_application f h
-  rcases h with ⟨_,_,_,_,_,_,_,hCaptures,_,_,_,_⟩
-  exact ⟨hApplication.1,hApplication.2,
-    fun capture hMember => (hCaptures capture hMember).2.2⟩
+  rcases h with ⟨_,_,_,_,hApplicationCapture,_,_,hAffidavitCaptures,_,hOtherCaptures,_,_⟩
+  exact ⟨hApplication.1,hApplication.2,hApplicationCapture,
+    fun capture hMember => (hAffidavitCaptures capture hMember).2.2,
+    fun capture hMember => (hOtherCaptures capture hMember).2.2⟩
 
 /-- The representative-applicant clerk submission duty in s 4(7)(b) is
 joined to the same application, court, clerk and captured-affidavit set. -/
