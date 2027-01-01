@@ -1,3 +1,9 @@
+## Current continuation — U-219 s 9(1) weapon-seizure route
+
+A bounded s 9(1) metadata correction is implemented: the unused protection-order identity was removed and a named positive regression verifies the standalone seizure-order route. The s 9(4)(a) final-order notification condition remains separate and unchanged. Source record: `source/b2-s9-1-standalone-seizure-order-no-protection-order-prerequisite-2027-01-01.md`.
+
+Working code head `90052201b2afb9bbad2f3dce76df6205219124cb`; exact-head full CI [53209085304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209085304) was in progress. U-219 remains pending until all gates pass. This does not close Batch 16 globally or U-157.
+
 ## Superseding accepted checkpoint — 1 January 2027
 
 **Latest accepted code head:** `4465366b7bf7f4746c6f69daf5cab551b788ff77`; exact-head full CI [53207322066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53207322066) passed all gates, including the executable model inventory. U-213–U-218 are accepted bounded technical closures.
