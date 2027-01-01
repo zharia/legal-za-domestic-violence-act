@@ -1186,3 +1186,7 @@ The current technical checkpoint is `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5`. 
 
 
 - U-188 (Batch 16E): removed two unconsumed s 9(3) metadata fields (`distinctiveMarkIdentity`, `retentionPeriodIdentity`) after repository-wide exact-name search; retained statutory marking, custody and court/retention-period joins. Source note: `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`. Code head `471fddef853d64e048424b06c9ce5026da1ff7ba`; exact-head workflow [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) had passed the full Lean build but executable model inventory was still running. U-188 remains pending until full CI passes.
+
+
+- U-188 (Batch 16E): removed two disconnected s 9(3) metadata fields after exact-name repository search; exact-head full CI [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) passed at `471fddef853d64e048424b06c9ce5026da1ff7ba`.
+- U-189 (Batch 16B): joined s 9(4)(a) notification to the actual s 6 final-order lifecycle for same order, respondent, issuing court and trigger; exact-head full CI [53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174) passed at `2600fa91623faec9b3e3181c4ebe4337c2a912f5`.
