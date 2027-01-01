@@ -148,6 +148,68 @@ theorem dva_s5_2_3_c_lifecycle_rejects_wrong_notification_event
   exact dva_s5_3_c_notification_rejects_wrong_event
     notificationPrescribedLinkFacts hIssued hWrongEvent h.2.2.1
 
+/-!
+## s 5(2)–(3)(a)–(c), (6): complete interim-order service/effect/notification/capture join
+
+The order, respondent service, service-effect rule, complainant notification
+and repository capture are joined to the same interim order. Service is tied
+to the issuing court and order identity; effect is tied to the same respondent
+and service of the order's existence and content.
+-/
+
+def DVASection5InterimOrderFullPrescribedLifecycleCompliant
+    (lifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts)
+    (orderPrescribedLinkFacts : DVASection5InterimOrderPrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5InterimNotificationPrescribedLinkFacts)
+    (respondentServicePrescribedLinkFacts : DVASection5RespondentServicePrescribedLinkFacts)
+    (effectFacts : DVASection5InterimOrderEffectFacts) : Prop :=
+  DVASection5InterimOrderPrescribedCaptureNotificationCompliant
+    lifecycleFacts orderPrescribedLinkFacts notificationPrescribedLinkFacts ∧
+  DVASection5RespondentServicePrescribedLinked respondentServicePrescribedLinkFacts ∧
+  DVASection5InterimOrderEffectQualifies effectFacts ∧
+  respondentServicePrescribedLinkFacts.serviceFacts.servedMatterIdentity =
+    lifecycleFacts.orderIdentity ∧
+  respondentServicePrescribedLinkFacts.serviceFacts.directingCourtIdentity =
+    lifecycleFacts.orderFacts.applicationCourtIdentity ∧
+  effectFacts.orderFacts = lifecycleFacts.orderFacts ∧
+  effectFacts.orderIdentity = lifecycleFacts.orderIdentity
+
+theorem dva_s5_2_3_6_full_lifecycle_requires_prescribed_respondent_service_and_effect
+    (lifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts)
+    (orderPrescribedLinkFacts : DVASection5InterimOrderPrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5InterimNotificationPrescribedLinkFacts)
+    (respondentServicePrescribedLinkFacts : DVASection5RespondentServicePrescribedLinkFacts)
+    (effectFacts : DVASection5InterimOrderEffectFacts)
+    (h : DVASection5InterimOrderFullPrescribedLifecycleCompliant
+      lifecycleFacts orderPrescribedLinkFacts notificationPrescribedLinkFacts
+      respondentServicePrescribedLinkFacts effectFacts) :
+    DVASection1PrescribedQualifies
+      respondentServicePrescribedLinkFacts.mannerEvidence.prescribedMatter ∧
+    (effectFacts.orderEffective →
+      (effectFacts.noticeOfExistenceAndContentServedOnRespondent ∧
+       effectFacts.effectiveDateYYYYMMDD = effectFacts.serviceDateYYYYMMDD)) :=
+  ⟨dva_s5_3_a_respondent_service_requires_section1_prescribed_manner
+      respondentServicePrescribedLinkFacts h.2.1,
+    fun hEffective =>
+      dva_s5_6_order_effect_requires_service_of_existence_and_content
+        effectFacts h.2.2 hEffective⟩
+
+theorem dva_s5_2_3_6_full_lifecycle_rejects_wrong_respondent_service_event
+    (lifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts)
+    (orderPrescribedLinkFacts : DVASection5InterimOrderPrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5InterimNotificationPrescribedLinkFacts)
+    (respondentServicePrescribedLinkFacts : DVASection5RespondentServicePrescribedLinkFacts)
+    (effectFacts : DVASection5InterimOrderEffectFacts)
+    (hWrongEvent : respondentServicePrescribedLinkFacts.mannerEvidence.eventIdentity ≠
+      respondentServicePrescribedLinkFacts.serviceFacts.serviceEventIdentity) :
+    ¬ DVASection5InterimOrderFullPrescribedLifecycleCompliant
+      lifecycleFacts orderPrescribedLinkFacts notificationPrescribedLinkFacts
+      respondentServicePrescribedLinkFacts effectFacts := by
+  intro h
+  exact dva_s5_3_a_service_rejects_wrong_event
+    respondentServicePrescribedLinkFacts hWrongEvent h.2.1
+
+
 
 private def s5CaptureRelationship
     (complainant respondent : Nat) :
