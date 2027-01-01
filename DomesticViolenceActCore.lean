@@ -2541,6 +2541,21 @@ theorem act_only_core_s13_1_b_shared_residence_service_requires_positive_event_i
     f h hShared
 
 
+theorem act_only_core_s13_1_b_no_interim_order_requires_respondent_document_group
+    (f : DVASection13SharedResidencePersonalServiceFacts)
+    (h : DVASection13SharedResidencePersonalServiceCompliant f) :
+    f.documentSourceSection = .section5NoInterimOrder →
+      f.documentGroup = .documentsUnderSection5_3aOr5_4Or6_5a :=
+  dva_s13_1_b_no_interim_order_requires_respondent_document_group f h
+
+theorem act_only_core_s13_1_b_rejects_no_order_complainant_document_group
+    (f : DVASection13SharedResidencePersonalServiceFacts)
+    (hWrong :
+      f.documentSourceSection = .section5NoInterimOrder ∧
+      f.documentGroup = .documentsUnderSection5_7cOr6_5b) :
+    ¬ DVASection13SharedResidencePersonalServiceCompliant f :=
+  dva_s13_1_b_rejects_no_order_complainant_document_group f hWrong
+
 theorem act_only_core_s13_s6_join_requires_section6_document_source
     (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
     (h : DVASection13Section6FinalOrderServiceLifecycleCompliant f) :

@@ -290,6 +290,8 @@ personally; s 5(7)(c), 6(5)(b) documents are served by hand on the complainant. 
 def DVASection13SharedResidencePersonalServiceCompliant
     (f : DVASection13SharedResidencePersonalServiceFacts) : Prop :=
   DVASection13ServiceActorQualifies f.serviceActorFacts ∧
+  (f.documentSourceSection = .section5NoInterimOrder →
+    f.documentGroup = .documentsUnderSection5_3aOr5_4Or6_5a) ∧
   (f.complainantAndRespondentShareSameResidence →
     (f.serviceEffectedByHand ∧
       f.recipientPersonallyServed ∧
@@ -316,12 +318,30 @@ theorem dva_s13_1_a_rejects_zero_service_event_identity
   rw [hZero] at hPositive
   exact Nat.lt_irrefl 0 hPositive
 
+theorem dva_s13_1_b_no_interim_order_requires_respondent_document_group
+    (f : DVASection13SharedResidencePersonalServiceFacts)
+    (h : DVASection13SharedResidencePersonalServiceCompliant f) :
+    f.documentSourceSection = .section5NoInterimOrder →
+      f.documentGroup = .documentsUnderSection5_3aOr5_4Or6_5a :=
+  h.2.1
+
+theorem dva_s13_1_b_rejects_no_order_complainant_document_group
+    (f : DVASection13SharedResidencePersonalServiceFacts)
+    (hWrong :
+      f.documentSourceSection = .section5NoInterimOrder ∧
+      f.documentGroup = .documentsUnderSection5_7cOr6_5b) :
+    ¬ DVASection13SharedResidencePersonalServiceCompliant f := by
+  intro h
+  exact (by
+    have hGroup := dva_s13_1_b_no_interim_order_requires_respondent_document_group f h
+    exact hWrong.2 hGroup)
+
 theorem dva_s13_1_b_shared_residence_service_requires_positive_event_identity
     (f : DVASection13SharedResidencePersonalServiceFacts)
     (h : DVASection13SharedResidencePersonalServiceCompliant f)
     (hShared : f.complainantAndRespondentShareSameResidence) :
     0 < f.serviceEventIdentity :=
-  (h.2 hShared).2.2.2
+  (h.2.2 hShared).2.2.2
 
 theorem dva_s13_1_b_rejects_zero_service_event_identity_when_shared
     (f : DVASection13SharedResidencePersonalServiceFacts)
