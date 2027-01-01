@@ -55,8 +55,8 @@
 **18/18 source units:** mapped to active DVA-only modules and explicit legal-effect dispositions.  
 **Reverse traceability:** complete.  
 **Active-core reachability:** Preamble and Arrangement are both imported.  
-**Exact-head full CI:** pending for the Arrangement module and exact long-title/enacting-formula additions.  
-**Disposition:** implementation and source mapping complete; acceptance awaits exact-head full CI.
+**Exact-head full CI:** passed at code head `085000b6a33b2141c6a8e10bb1ba8db727d0f794` ([workflow 53111730949](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53111730949)), including DVA-only boundary, proof-hole scan, full Lean build and executable model inventory.  
+**Disposition:** accepted. The 18/18 source units are mapped, typed and reverse-traceable; the Arrangement's 34-entry child inventory is ordered, unique and Schedule-last.
 
 ## Additional nested-register structural node
 
