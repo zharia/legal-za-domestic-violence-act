@@ -2497,14 +2497,14 @@ theorem act_only_core_s13_s6_shared_residence_service_binds_same_s6_document_and
     | .documentsUnderSection5_3aOr5_4Or6_5a =>
         (f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
             f.section6LifecycleFacts.respondentServiceOrderIdentity ∧
-          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity =
             f.section6LifecycleFacts.serviceFacts.respondentIdentity)
     | .documentsUnderSection5_7cOr6_5b =>
         ((f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
               f.section6LifecycleFacts.complainantServiceOrderIdentity ∨
             f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
               f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
-          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity =
             f.section6LifecycleFacts.serviceFacts.complainantIdentity) :=
   dva_s13_s6_shared_residence_document_group_binds_same_s6_document_and_party f h
 
