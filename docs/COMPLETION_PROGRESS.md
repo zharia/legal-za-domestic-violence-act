@@ -422,7 +422,7 @@ The first Batch 8 review identified three identity/provenance gaps and corrected
 
 Batch 8 AR-071–AR-080 is accepted for 29 nested source units, source/version mapping, active-core predicate/regression mapping, reverse traceability and exact-head full CI. U-147 binds s 15(2) costs to the same final s 6 order/court; U-148 binds s 17(1)(a) to the same current s 7 order/term/respondent breach; U-149 binds s 17(1)(d) to the same s 8(4)(a) affidavit or Act declaration/document/application/declarant. CI passed at `18f37e9f8b9835324a815ba667d73be8e3d69380` ([53104451043](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53104451043)).
 
-Batch 9 AR-081–AR-090 is active: s 17(4), s 18(1)–(5), s 18A(1)–(4), s 18B, s 19(1)–(2) and s 19A; 61 nested source units. Program increment: `docs/PROGRAM_INCREMENT_BATCH_9_AR081_AR090.md`.
+Batch 9 AR-081–AR-090 is active: s 17(4), s 18(1)–(5), s 18A(1)–(4), s 18B, s 19(1)–(2) and s 19A; 62 nested source units. Program increment: `docs/PROGRAM_INCREMENT_BATCH_9_AR081_AR090.md`.
 
 Separate open gates: 676-row B1–B2 historical processing-subset provenance; AR-091–AR-093; whole-Act 720-row semantic/reverse-traceability acceptance; 52-term definition-consumer audit; semantic-vacuity/cross-section integrity; commencement/interpretation holds; A1 source-currency/visual verification; independent South African legal review.
 
