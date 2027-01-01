@@ -81,6 +81,7 @@ private def s13AltCourt : DVASection1CourtFacts :=
 
 private def s13AltExecution : DVASection13AlternativeServiceExecutionFacts :=
   { orderFacts := {
+      alternativeServiceOrderIdentity := 130
       courtFacts := s13AltCourt
       courtSatisfiedPrescribedServiceCannotBeEffected := True
       courtMadeAlternativeServiceOrder := True
