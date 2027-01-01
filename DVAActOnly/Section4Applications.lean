@@ -1073,6 +1073,7 @@ private def section4LodgementLinkBase
     DVASection4ApplicationLodgementDefinitionLinkFacts :=
   { applicationFacts := {
       applicantIdentity := 90
+      applicationIdentity := 100
       complainantEvidence := section4ChildInCareEvidence
       applicationMade := True
       applicationMadeExParte := True
