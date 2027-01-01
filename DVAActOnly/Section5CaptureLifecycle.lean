@@ -1384,6 +1384,6 @@ example : ¬ DVASection5InterimOrderFullPrescribedLifecycleCompliant
     s5InterimOrderEffectFixture
     (by simp [s5InterimRespondentServiceWrongRespondentFixture,
       s5InterimRespondentServicePrescribedLinkFixture,
-      s5CaptureOrderFacts])
+      s5CaptureNotificationLinkFixture,s5CaptureOrderFacts])
 
 end DomesticViolenceAct
