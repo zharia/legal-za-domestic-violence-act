@@ -1,4 +1,4 @@
-# Section 3(3)(b) recipient and same-notice identity — implementation complete, verification pending
+# Section 3(3)(b) recipient and same-notice identity — CLOSED
 
 **Date:** 31 December 2026  
 **Issue:** U-124.  
@@ -17,8 +17,13 @@ The implementation is in `DVAActOnly/Section3ArrestAssistance.lean`, in `DVASect
 
 ## Verification
 
-The earlier exact-head full CI [53034471035](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034471035) passed for the recipient-bound implementation before the final four-case regression expansion. The final regression expansion is recorded at commit `b1c8e04b05ff`; exact-head full CI for that commit is still required before U-124 is accepted.
+The earlier exact-head full CI [53034471035](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034471035) passed for the recipient-bound implementation before the final four-case regression expansion. The final regression expansion and its exact-head full CI are verified at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([workflow 53110222352](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53110222352)); the full Lean build and executable model inventory passed.
 
 ## Disposition
 
-**Implementation complete; verification pending.** The substantive identity gap is corrected in the active predicate. Close U-124 only after exact-head full CI passes and the AR-010 crosswalk/reverse-traceability record is updated. The accepted s 3(3) actor interpretation remains unchanged: a non-SAPS peace officer responding to the same domestic-violence incident, with distinct SAPS assistance; no imported s 3(1)/(2) arrest threshold or scene-attendance condition.
+**CLOSED.** The substantive identity gap is corrected in the active predicate. Close U-124 only after exact-head full CI passes and the AR-010 crosswalk/reverse-traceability record is updated. The accepted s 3(3) actor interpretation remains unchanged: a non-SAPS peace officer responding to the same domestic-violence incident, with distinct SAPS assistance; no imported s 3(1)/(2) arrest threshold or scene-attendance condition.
+
+
+## Final acceptance record — 1 January 2027
+
+U-124 is closed. The four identity-negative regressions compile and pass in the exact-head full DVA-only workflow. Batch 1 AR-001–AR-010 is accepted for its 40-unit source/model/test matrix and reverse traceability in `source/b2-ar001-ar010-semantic-review-2026-12-31.md`.
