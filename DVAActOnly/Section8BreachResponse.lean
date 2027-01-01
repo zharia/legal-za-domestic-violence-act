@@ -62,7 +62,8 @@ def DVASection8WarrantHandoverCompliant
       f.affidavitFacts.complainantIdentity = f.complainantIdentity ∧
       f.affidavitFacts.respondentIdentity = f.respondentIdentity ∧
       f.affidavitFacts.affidavitInPrescribedForm ∧
-      f.affidavitFacts.affidavitStatesRespondentContravenedProtectionOrderTerm)
+      f.affidavitFacts.affidavitStatesRespondentContravenedProtectionOrderTerm ∧
+      0 < f.affidavitFacts.affidavitIdentity)
 
 /-- The person whose safety, health, wellbeing or property is assessed under
 s 8(5)(a), or whose prior harm is assessed under s 8(5)(d), is the
@@ -77,6 +78,27 @@ structure DVASection8HarmSubjectFacts where
   subjectIdentity : Nat
   role : DVASection8HarmSubjectRole
   relatedPersonEvidence : Option DVASection1RelatedPersonEvidence
+
+
+theorem dva_s8_4_a_handover_requires_positive_breach_affidavit_identity
+    (f : DVASection8WarrantHandoverFacts)
+    (h : DVASection8WarrantHandoverCompliant f)
+    (hHanded : f.warrantHandedToSAPSMember) :
+    0 < f.affidavitFacts.affidavitIdentity := by
+  rcases h hHanded with
+    ⟨_,_,_,_,_,_,_,_,_,_,_,_,hPositive⟩
+  exact hPositive
+
+theorem dva_s8_4_a_handover_rejects_zero_breach_affidavit_identity
+    (f : DVASection8WarrantHandoverFacts)
+    (hHanded : f.warrantHandedToSAPSMember)
+    (hZero : f.affidavitFacts.affidavitIdentity = 0) :
+    ¬ DVASection8WarrantHandoverCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s8_4_a_handover_requires_positive_breach_affidavit_identity f h hHanded
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
 
 theorem dva_s8_4_a_warrant_handover_requires_prescribed_breach_affidavit
     (f : DVASection8WarrantHandoverFacts)
@@ -381,6 +403,7 @@ private def s8BreachAffidavit : DVASection8BreachAffidavitFacts :=
   { protectionOrderIdentity := 10
     complainantIdentity := 2
     respondentIdentity := 3
+    affidavitIdentity := 75
     affidavitInPrescribedForm := True
     affidavitStatesRespondentContravenedProtectionOrderTerm := True
     contravenedTermKind := .prohibition
