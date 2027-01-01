@@ -618,3 +618,15 @@ Further source-sensitive s 5(2)/s 6 party/order-lifecycle joins and affidavit pr
 ### U-215 verification repair note
 
 The initial positive composed fixture contained a name not present in the DVA-only namespace; full Lean compilation completed but the executable model inventory failed on that fixture. The invalid simp identifier was removed in repair commit `3674058da052e3541d266077e2352bf4ce90d69c`. The repaired exact-head CI is pending. This is a verification repair, not an acceptance; U-215 remains open until the full inventory passes.
+
+
+## U-216 — s 8(3) prescribed affidavit bound to the existing-warrant lifecycle — IMPLEMENTED; EXACT-HEAD CI IN PROGRESS
+
+**Finding:** The prescribed-affidavit link could refer to a different further-warrant fact record from the one whose existing warrant had been tied to the compliant s 8(1)/(2) issued-warrant lifecycle.
+
+**Correction:** Added `DVASection8FurtherWarrantPrescribedExistingLifecycleCompliant`, composing the prior-warrant lifecycle predicate with the s 8(3) prescribed-affidavit link and requiring equality of the underlying further-warrant facts. The statutory trigger remains conditional. Added a detached-facts rejection theorem and active-core projection.
+
+**Source/model record:** `source/b2-s8-3-prescribed-affidavit-prior-lifecycle-join-2027-01-01.md`. Implementation commits: `ee055efc1a9a24a73d426045edad1639c4294442`, `2f980515bc4c47ea313dd640ccef7ba77ef7b2c9`.
+
+The current exact-head CI [53206570859](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206570859) also includes U-215 and has passed the DVA-only boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution and full Lean build; executable model inventory is in progress. Do not close U-215 or U-216 until that final gate passes.
+
