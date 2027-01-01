@@ -318,6 +318,10 @@ private def s6FinalOrderCaptureLifecycleFixture :
       serviceActor := .peaceOfficerIdentifiedByCourt
       serviceActorIdentity := 80
       serviceActorClerkFacts := none
+      serviceActorSheriffFacts := none
+      serviceActorPeaceOfficerFacts := some {
+        personIdentity := 80
+        qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
       serviceActorIdentifiedByCourt := True
       courtIdentity := 70
       serviceActorIdentifyingCourtIdentity := 70
@@ -385,6 +389,8 @@ example : DVASection6FinalOrderCaptureLifecycleCompliant
     DVASection6RepositoryCaptureDutySatisfied,
     DVASection1IntegratedElectronicRepositoryQualifies,
     DVASection1ClerkOfCourtQualifies,
+    DVASection1PeaceOfficerQualifies,
+    DVASection1SheriffQualifies,
     DVASection1CaptureConsumerLinked,
     DVASection1CaptureQualifies,
     s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
@@ -442,6 +448,127 @@ example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
     DVASection1CaptureConsumerLinked,
     DVASection1CaptureQualifies,
     s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
+
+
+example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
+    { s6FinalOrderCaptureLifecycleFixture with
+      serviceFacts := {
+        s6FinalOrderCaptureLifecycleFixture.serviceFacts with
+        serviceActorPeaceOfficerFacts := some {
+          personIdentity := 81
+          qualifiesAsPeaceOfficerUnderReferencedSection1 := True } } } := by
+  simp [DVASection6FinalOrderCaptureLifecycleCompliant,
+    DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
+    DVASection6PoliceForwardingDutySatisfied,
+    DVASection6RepositoryCaptureDutySatisfied,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1PeaceOfficerQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1CaptureQualifies,
+    s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
+example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
+    { s6FinalOrderCaptureLifecycleFixture with
+      serviceFacts := {
+        s6FinalOrderCaptureLifecycleFixture.serviceFacts with
+        serviceActorPeaceOfficerFacts := some {
+          personIdentity := 80
+          qualifiesAsPeaceOfficerUnderReferencedSection1 := False } } } := by
+  simp [DVASection6FinalOrderCaptureLifecycleCompliant,
+    DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
+    DVASection6PoliceForwardingDutySatisfied,
+    DVASection6RepositoryCaptureDutySatisfied,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1PeaceOfficerQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1CaptureQualifies,
+    s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
+private def s6FinalOrderCaptureLifecycleSheriffFixture :
+    DVASection6FinalOrderCaptureLifecycleFacts :=
+  { s6FinalOrderCaptureLifecycleFixture with
+    serviceFacts := {
+      s6FinalOrderCaptureLifecycleFixture.serviceFacts with
+      serviceActor := .sheriff
+      serviceActorSheriffFacts := some {
+        personIdentity := 80
+        appointedUnderSheriffsActSection2 := True
+        actingSheriffAppointedUnderSection5 := False }
+      serviceActorPeaceOfficerFacts := none
+      serviceActorIdentifiedByCourt := False } }
+
+example : DVASection6FinalOrderCaptureLifecycleCompliant
+    s6FinalOrderCaptureLifecycleSheriffFixture := by
+  simp [DVASection6FinalOrderCaptureLifecycleCompliant,
+    DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
+    DVASection6PoliceForwardingDutySatisfied,
+    DVASection6RepositoryCaptureDutySatisfied,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1SheriffQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1CaptureQualifies,
+    s6FinalOrderCaptureLifecycleSheriffFixture,
+    s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
+example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
+    { s6FinalOrderCaptureLifecycleSheriffFixture with
+      serviceFacts := {
+        s6FinalOrderCaptureLifecycleSheriffFixture.serviceFacts with
+        serviceActorSheriffFacts := some {
+          personIdentity := 81
+          appointedUnderSheriffsActSection2 := True
+          actingSheriffAppointedUnderSection5 := False } } } := by
+  simp [DVASection6FinalOrderCaptureLifecycleCompliant,
+    DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
+    DVASection6PoliceForwardingDutySatisfied,
+    DVASection6RepositoryCaptureDutySatisfied,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1SheriffQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1CaptureQualifies,
+    s6FinalOrderCaptureLifecycleSheriffFixture,
+    s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
+example : ¬ DVASection6FinalOrderCaptureLifecycleCompliant
+    { s6FinalOrderCaptureLifecycleSheriffFixture with
+      serviceFacts := {
+        s6FinalOrderCaptureLifecycleSheriffFixture.serviceFacts with
+        serviceActorSheriffFacts := some {
+          personIdentity := 80
+          appointedUnderSheriffsActSection2 := False
+          actingSheriffAppointedUnderSection5 := False } } } := by
+  simp [DVASection6FinalOrderCaptureLifecycleCompliant,
+    DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
+    DVASection6PoliceForwardingDutySatisfied,
+    DVASection6RepositoryCaptureDutySatisfied,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1SheriffQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1CaptureQualifies,
+    s6FinalOrderCaptureLifecycleSheriffFixture,
+    s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
 
 
 /-!
