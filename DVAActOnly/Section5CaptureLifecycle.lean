@@ -102,7 +102,9 @@ def DVASection5InterimOrderPrescribedCaptureNotificationCompliant
   DVASection5InterimOrderPrescribedLinked orderPrescribedLinkFacts ∧
   DVASection5InterimNotificationPrescribedLinked notificationPrescribedLinkFacts ∧
   orderPrescribedLinkFacts.orderFacts = lifecycleFacts.orderFacts ∧
-  notificationPrescribedLinkFacts.notificationFacts = lifecycleFacts.notificationFacts
+  notificationPrescribedLinkFacts.notificationFacts = lifecycleFacts.notificationFacts ∧
+  notificationPrescribedLinkFacts.notificationFacts.applicationIdentity =
+    lifecycleFacts.applicationIdentity
 
 theorem dva_s5_2_3_c_lifecycle_requires_prescribed_order_and_notification
     (lifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts)
@@ -533,6 +535,20 @@ theorem dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
       dva_s5_4_b_no_order_notification_requires_prescribed_form_and_manner
         notificationPrescribedLinkFacts h.2.2.1 hNoOrder,
     h.2.2.2.1⟩
+
+
+theorem dva_s5_4_b_c_lifecycle_rejects_notification_from_different_application
+    (lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts)
+    (servicePrescribedLinkFacts : DVASection5NoOrderServicePrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5NoOrderNotificationPrescribedLinkFacts)
+    (hWrongApplication :
+      notificationPrescribedLinkFacts.notificationFacts.applicationIdentity ≠
+        lifecycleFacts.applicationIdentity) :
+    ¬ DVASection5NoOrderPrescribedReturnLifecycleCompliant
+      lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts := by
+  intro h
+  rcases h with ⟨_,_,_,_,_,hApplication⟩
+  exact hWrongApplication hApplication
 
 theorem dva_s5_4_a_c_lifecycle_rejects_wrong_show_cause_notice_event
     (lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts)
