@@ -367,6 +367,30 @@ example : DVASection19RegulationCompliant s19BasicFormsRegulation := by
   simp [DVASection19RegulationCompliant,s19BasicFormsRegulation,
     DVASection1MinisterQualifies,s19Minister]
 
+example : DVASection19RegulationCompliant
+    { s19BasicFormsRegulation with
+      subjects := [.financialAssistanceComplainantOrRespondent]
+      financialAssistanceForComplainantWithoutMeans := True
+      financialAssistanceForRespondentWithoutMeans := True } := by
+  simp [DVASection19RegulationCompliant,s19BasicFormsRegulation,
+    DVASection1MinisterQualifies,s19Minister]
+
+example : ¬ DVASection19RegulationCompliant
+    { s19BasicFormsRegulation with
+      subjects := [.financialAssistanceComplainantOrRespondent]
+      financialAssistanceForComplainantWithoutMeans := True
+      financialAssistanceForRespondentWithoutMeans := False } := by
+  simp [DVASection19RegulationCompliant,s19BasicFormsRegulation,
+    DVASection1MinisterQualifies,s19Minister]
+
+example : ¬ DVASection19RegulationCompliant
+    { s19BasicFormsRegulation with
+      subjects := [.financialAssistanceComplainantOrRespondent]
+      financialAssistanceForComplainantWithoutMeans := False
+      financialAssistanceForRespondentWithoutMeans := True } := by
+  simp [DVASection19RegulationCompliant,s19BasicFormsRegulation,
+    DVASection1MinisterQualifies,s19Minister]
+
 example : ¬ DVASection19RegulationCompliant
     { s19BasicFormsRegulation with
       regulationMayResultInStateExpenditure := True
@@ -393,97 +417,74 @@ example : DVASection19RegulationPenaltyCompliant (.imprisonmentMonths 12) := by
 example : ¬ DVASection19RegulationPenaltyCompliant (.imprisonmentMonths 13) := by
   simp [DVASection19RegulationPenaltyCompliant]
 
-example : DVASection19LegalAidProvisionCompliant
-    { recipientIdentity := 71
-      recipientCovered := fun recipient => recipient = .child
-      complainantEvidence := none
-      appropriateCasesOnly := True
-      consultedLegalAidSouthAfrica := True
-      assistsWithApplicationForProtectionOrder := True } := by
-  simp [DVASection19LegalAidProvisionCompliant,DVASection19LegalAidComplainantRecipientQualifies]
+private def s19AllLegalAidRecipients : DVASection19LegalAidProvisionFacts :=
+  { recipientCovered := fun _ => True
+    appropriateCasesOnly := True
+    consultedLegalAidSouthAfrica := True
+    assistsWithApplicationForProtectionOrder := True }
+
+example : DVASection19LegalAidProvisionCompliant s19AllLegalAidRecipients := by
+  simp [DVASection19LegalAidProvisionCompliant,
+    DVASection19LegalAidRecipientCoverageComplete,
+    s19AllLegalAidRecipients,dvaSection19LegalAidRecipients]
 
 example : ¬ DVASection19LegalAidProvisionCompliant
-    { recipientIdentity := 71
-      recipientCovered := fun recipient => recipient = .child
-      complainantEvidence := none
-      appropriateCasesOnly := True
-      consultedLegalAidSouthAfrica := False
-      assistsWithApplicationForProtectionOrder := True } := by
-  simp [DVASection19LegalAidProvisionCompliant,DVASection19LegalAidComplainantRecipientQualifies]
+    { s19AllLegalAidRecipients with
+      recipientCovered := fun recipient => recipient != .olderPerson } := by
+  simp [DVASection19LegalAidProvisionCompliant,
+    DVASection19LegalAidRecipientCoverageComplete,
+    s19AllLegalAidRecipients,dvaSection19LegalAidRecipients]
 
 example : DVASection19LegalAidChildRecipientQualifies
-    { recipientIdentity := 71
-      recipientCovered := fun recipient => recipient = .child
-      complainantEvidence := none
+    { recipientCovered := fun recipient => recipient = .child
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
     { ageInYears := 17
       recipientIdentity := 71
       ageEvidenceRecipientIdentity := 71 } := by
-  simp [DVASection19LegalAidChildRecipientQualifies,
-    DVASection1Child]
+  simp [DVASection19LegalAidChildRecipientQualifies,DVASection1Child]
 
 example : ¬ DVASection19LegalAidChildRecipientQualifies
-    { recipientIdentity := 71
-      recipientCovered := fun recipient => recipient = .child
-      complainantEvidence := none
+    { recipientCovered := fun recipient => recipient = .child
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
     { ageInYears := 18
       recipientIdentity := 71
       ageEvidenceRecipientIdentity := 71 } := by
-  simp [DVASection19LegalAidChildRecipientQualifies,
-    DVASection1Child]
+  simp [DVASection19LegalAidChildRecipientQualifies,DVASection1Child]
 
 example : ¬ DVASection19LegalAidChildRecipientQualifies
-    { recipientIdentity := 71
-      recipientCovered := fun recipient => recipient = .child
-      complainantEvidence := none
+    { recipientCovered := fun recipient => recipient = .child
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
     { ageInYears := 17
       recipientIdentity := 71
       ageEvidenceRecipientIdentity := 72 } := by
-  simp [DVASection19LegalAidChildRecipientQualifies,
-    DVASection1Child]
+  simp [DVASection19LegalAidChildRecipientQualifies,DVASection1Child]
 
 example : ¬ DVASection19LegalAidChildRecipientQualifies
-    { recipientIdentity := 71
-      recipientCovered := fun _ => False
-      complainantEvidence := none
+    { recipientCovered := fun _ => False
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
     { ageInYears := 17
       recipientIdentity := 71
       ageEvidenceRecipientIdentity := 71 } := by
-  simp [DVASection19LegalAidChildRecipientQualifies,
-    DVASection1Child]
+  simp [DVASection19LegalAidChildRecipientQualifies,DVASection1Child]
 
-example : ¬ DVASection19LegalAidChildRecipientQualifies
-    { recipientIdentity := 71
-      recipientCovered := fun recipient => recipient = .child
-      complainantEvidence := none
+private def s19ComplainantRecipientFacts : DVASection19LegalAidComplainantRecipientEvidence :=
+  { recipientIdentity := 3
+    complainantEvidence := s19ComplainantEvidence }
+
+example : DVASection19LegalAidComplainantRecipientQualifies
+    { recipientCovered := fun recipient => recipient = .complainant
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
       assistsWithApplicationForProtectionOrder := True }
-    { ageInYears := 17
-      recipientIdentity := 72
-      ageEvidenceRecipientIdentity := 72 } := by
-  simp [DVASection19LegalAidChildRecipientQualifies,
-    DVASection1Child]
-
-
-example : DVASection19LegalAidComplainantRecipientQualifies
-    { recipientIdentity := 71
-      recipientCovered := fun recipient => recipient = .complainant
-      complainantEvidence := some s19ComplainantEvidence
-      appropriateCasesOnly := True
-      consultedLegalAidSouthAfrica := True
-      assistsWithApplicationForProtectionOrder := True } := by
+    s19ComplainantRecipientFacts := by
   simp [DVASection19LegalAidComplainantRecipientQualifies,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -492,15 +493,16 @@ example : DVASection19LegalAidComplainantRecipientQualifies
     DVASection1DomesticViolenceEvidenceForm,
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
-    DVASection1PhysicalAbuseQualifies,s19ComplainantEvidence]
+    DVASection1PhysicalAbuseQualifies,s19ComplainantEvidence,
+    s19ComplainantRecipientFacts]
 
 example : ¬ DVASection19LegalAidComplainantRecipientQualifies
-    { recipientIdentity := 73
-      recipientCovered := fun recipient => recipient = .complainant
-      complainantEvidence := some s19ComplainantEvidence
+    { recipientCovered := fun recipient => recipient = .complainant
       appropriateCasesOnly := True
       consultedLegalAidSouthAfrica := True
-      assistsWithApplicationForProtectionOrder := True } := by
+      assistsWithApplicationForProtectionOrder := True }
+    { recipientIdentity := 73
+      complainantEvidence := s19ComplainantEvidence } := by
   simp [DVASection19LegalAidComplainantRecipientQualifies,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -510,5 +512,85 @@ example : ¬ DVASection19LegalAidComplainantRecipientQualifies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s19ComplainantEvidence]
+
+private def s19RespondentFacts : DVASection1RespondentFacts :=
+  { respondentIdentity := 2
+    complainantIdentity := 3
+    domesticRelationshipEvidence :=
+      DVASection1ComplainantPrimaryRelationshipEvidence s19ComplainantEvidence
+    respondentCommittedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+    respondentUsedOrAllegedlyUsedThirdPartyActor := False
+    thirdPartyActorEvidence := none }
+
+private def s19RespondentLink : DVASection1RespondentComplainantDefinitionLinkFacts :=
+  { respondentFacts := s19RespondentFacts
+    complainantEvidence := s19ComplainantEvidence }
+
+private def s19RespondentRecipientFacts : DVASection19LegalAidRespondentRecipientEvidence :=
+  { recipientIdentity := 2
+    respondentComplainantLink := s19RespondentLink }
+
+example : DVASection19LegalAidRespondentRecipientQualifies
+    { recipientCovered := fun recipient => recipient = .respondent
+      appropriateCasesOnly := True
+      consultedLegalAidSouthAfrica := True
+      assistsWithApplicationForProtectionOrder := True }
+    s19RespondentRecipientFacts := by
+  simp [DVASection19LegalAidRespondentRecipientQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s19ComplainantEvidence,
+    s19RespondentFacts,s19RespondentLink,s19RespondentRecipientFacts]
+
+example : ¬ DVASection19LegalAidRespondentRecipientQualifies
+    { recipientCovered := fun recipient => recipient = .respondent
+      appropriateCasesOnly := True
+      consultedLegalAidSouthAfrica := True
+      assistsWithApplicationForProtectionOrder := True }
+    { recipientIdentity := 99
+      respondentComplainantLink := s19RespondentLink } := by
+  simp [DVASection19LegalAidRespondentRecipientQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1RespondentQualifies,DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s19ComplainantEvidence,
+    s19RespondentFacts,s19RespondentLink]
+
+example : DVASection19LegalAidOlderPersonRecipientQualifies
+    { recipientCovered := fun recipient => recipient = .olderPerson
+      appropriateCasesOnly := True
+      consultedLegalAidSouthAfrica := True
+      assistsWithApplicationForProtectionOrder := True }
+    { recipientIdentity := 81
+      qualificationEvidenceRecipientIdentity := 81
+      qualificationUnderReferencedDefinition := True } := by
+  simp [DVASection19LegalAidOlderPersonRecipientQualifies]
+
+example : ¬ DVASection19LegalAidOlderPersonRecipientQualifies
+    { recipientCovered := fun recipient => recipient = .olderPerson
+      appropriateCasesOnly := True
+      consultedLegalAidSouthAfrica := True
+      assistsWithApplicationForProtectionOrder := True }
+    { recipientIdentity := 81
+      qualificationEvidenceRecipientIdentity := 82
+      qualificationUnderReferencedDefinition := True } := by
+  simp [DVASection19LegalAidOlderPersonRecipientQualifies]
 
 end DomesticViolenceAct
