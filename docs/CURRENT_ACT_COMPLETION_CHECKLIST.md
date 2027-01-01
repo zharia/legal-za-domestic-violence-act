@@ -1074,3 +1074,14 @@ These are internal correlation-integrity constraints. They must not be described
 - [x] Add source/model disposition at `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`.
 - [ ] Exact-head full CI, including executable model inventory, succeeds before U-188 is closed.
 
+
+
+## Batch 16B follow-on — U-189 s 6-to-s 9 final-order notification join — CLOSED
+
+- [x] Join s 9(4)(a) notification order identity to the s 6 final-order lifecycle identity.
+- [x] Join respondent and issuing-court identities across the s 6/s 9 boundary.
+- [x] Bind the s 9 notification trigger and “issued under s 6” proposition to the s 6 final-order-issued trigger.
+- [x] Add positive extraction and wrong-order/respondent/court rejection theorems.
+- [x] Expose the end-to-end join through the active core.
+- [x] Exact-head full CI passed at `2600fa91623faec9b3e3181c4ebe4337c2a912f5` ([workflow 53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174)).
+
