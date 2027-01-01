@@ -248,7 +248,8 @@ structure DVASection18NationalCommissionerReportFacts where
 
 def DVASection18NationalCommissionerReportCompliant
     (f : DVASection18NationalCommissionerReportFacts) : Prop :=
-  f.reportingIntervalMonths = 6 ∧
+  0 < f.reportingIntervalMonths ∧
+  f.reportingIntervalMonths ≤ 6 ∧
   f.reportSubmittedToParliament ∧
   f.stepsTakenAsResultOfSecretariatRecommendationsIncluded
 
