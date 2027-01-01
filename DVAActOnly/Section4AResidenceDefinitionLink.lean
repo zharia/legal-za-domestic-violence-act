@@ -69,6 +69,25 @@ theorem dva_s4a_1_application_requires_same_DVA_complainant_respondent_and_resid
     f.relationFacts.sharedByComplainantAndRespondent :=
   ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1⟩
 
+
+theorem dva_s4a_6_issued_notice_requires_positive_identity
+    (f : DVASection4AJointResidenceNoticeThresholdFacts)
+    (h : DVASection4AJointResidenceNoticeThresholdLinked f)
+    (hIssued : f.noticeIssued) :
+    0 < f.noticeIdentity := by
+  rcases h.2 hIssued with ⟨_,_,_,_,hPositive⟩
+  exact hPositive
+
+theorem dva_s4a_6_rejects_zero_notice_identity
+    (f : DVASection4AJointResidenceNoticeThresholdFacts)
+    (hIssued : f.noticeIssued)
+    (hZero : f.noticeIdentity = 0) :
+    ¬ DVASection4AJointResidenceNoticeThresholdLinked f := by
+  intro h
+  have hPositive := dva_s4a_6_issued_notice_requires_positive_identity f h hIssued
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
 theorem dva_s4a_6_notice_issuance_requires_both_reasonable_grounds
     (f : DVASection4AJointResidenceNoticeThresholdFacts)
     (h : DVASection4AJointResidenceNoticeThresholdLinked f)
