@@ -4107,4 +4107,31 @@ theorem act_only_core_s7_1h_route_binds_same_protection_order_lifecycle
         lifecycleFacts := f.lifecycleFacts } :=
   dva_s7_1h_route_binds_same_protection_order_lifecycle f h
 
+
+theorem act_only_core_s7_address_protection_binds_same_order_lifecycle
+    (f : DVASection7AddressProtectionLifecycleFacts)
+    (h : DVASection7AddressProtectionLifecycleCompliant f) :
+    f.addressProtectionFacts.omissionFacts.protectedPerson.protectionOrderIdentity =
+      f.lifecycleFacts.protectionOrderIdentity ∧
+    f.addressProtectionFacts.omissionFacts.protectedPerson.protectionOrderSource =
+      f.lifecycleFacts.protectionOrderSource ∧
+    f.addressProtectionFacts.omissionFacts.protectedPerson.complainantIdentity =
+      f.lifecycleFacts.complainantIdentity :=
+  ⟨h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
+
+theorem act_only_core_s7_child_address_binds_same_order_and_complainant
+    (f : DVASection7ChildAddressLifecycleFacts)
+    (h : DVASection7ChildAddressLifecycleCompliant f) :
+    f.childAddressFacts.protectionOrderIdentity = f.lifecycleFacts.protectionOrderIdentity ∧
+    f.childAddressFacts.orderComplainantIdentity = f.lifecycleFacts.complainantIdentity :=
+  dva_s7_child_address_binds_same_order_and_complainant f h
+
+theorem act_only_core_s7_child_contact_binds_same_order_court_and_respondent
+    (f : DVASection7ChildContactLifecycleFacts)
+    (h : DVASection7ChildContactLifecycleCompliant f) :
+    f.childContactFacts.protectionOrderIdentity = f.lifecycleFacts.protectionOrderIdentity ∧
+    f.childContactFacts.courtIdentity = f.lifecycleFacts.courtIdentity ∧
+    f.childContactFacts.respondentIdentity = f.lifecycleFacts.respondentIdentity :=
+  dva_s7_child_contact_binds_same_order_court_and_respondent f h
+
 end DomesticViolenceAct
