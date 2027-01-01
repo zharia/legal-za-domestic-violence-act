@@ -466,3 +466,10 @@ Exact-head full CI passed at `18f37e9f8b9835324a815ba667d73be8e3d69380` ([workfl
 - Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
 
 Remaining traceability work is the whole-Act 720-row semantic review and 693-row nested-unit reverse mapping, including the 52-term definition-consumer audit and cross-section semantic-vacuity/identity assurance.
+
+
+## U-153 — s 18(5)(c)/(d) cadence and active-core coverage
+
+- s 18(5)(c) Secretariat and s 18(5)(d) National Commissioner reports now permit any positive interval no greater than six months; three-month reporting is compliant.
+- s 18B(1)–(4) all have active-core projections; all s 18B(1) mandatory conjuncts have negative regressions; s 18A operative/publication boundaries have negative regressions.
+- Batch 9 source review/crosswalk updated; exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow 53108655703](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
