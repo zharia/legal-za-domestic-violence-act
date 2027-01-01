@@ -653,3 +653,6 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [ ] Complete detailed s 1 domestic-violence umbrella consumer inventory.
 - [ ] Exact-head full CI after remaining A5 corrections.
 - [ ] A1 source-currency/effective-interval reconciliation and independent legal review remain separate.
+
+- [x] U-155: s 3A typed domestic-violence evidence bound to same reported incident; mismatch regression and active-core theorem; exact-head CI passed at `29ee5bc159d687872634454f4c17e2321e4eee72`.
+- [ ] U-156: determine the source-grounded relationship between s 1 domestic-violence definition and incident/report/suspicion thresholds in ss 2, 2A, 2B and 3.
