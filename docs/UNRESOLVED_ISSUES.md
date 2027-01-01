@@ -2657,3 +2657,12 @@ The source-corrected means-based s 13(2) model passed all CI gates at `e490629da
 ## U-147/U-148/U-149 closure — exact-head verification (1 January 2027)
 
 All three Batch 8 corrections passed full CI at code head `18f37e9f8b9835324a815ba667d73be8e3d69380`: [workflow 53104451043](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53104451043). The DVA-only import boundary, whitespace check, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory all succeeded. U-147, U-148 and U-149 are closed for implementation and executable verification.
+
+
+## U-150 — s 19 financial/legal-aid recipient coverage was incomplete — CLOSED; EXACT-HEAD CI VERIFIED (1 January 2027)
+
+**Finding:** The s 19(1)(b)(i) scheme model used one boolean for financial assistance to a complainant or respondent, so it did not prove coverage of both statutory party classes. The s 19(1)(c) legal-aid model required only one covered recipient and embedded complainant evidence, leaving respondent, disability, older-person and child coverage unproved.
+
+**Correction:** Split the means-based financial-assistance requirements into separate complainant and respondent routes and require both when the subject is selected. Legal-aid scheme compliance now requires all five enacted recipient classes: complainant, respondent, person with a disability, older person and child. Individual recipient predicates bind complainants and respondents to the DVA definitions, children to the DVA child definition, disability to the DVA disability definition, and older-person qualification to an identity-bound but externally opaque definition. Legal Aid South Africa consultation, appropriate-case limitation and assistance with a protection-order application remain required. Added positive/negative tests for both financial-assistance classes, all-five coverage, each identity route and the regulation integration.
+
+**Verification:** exact-head full CI passed at `582ddd4c2592e860bfd93714a8d23f3f6e0dbf90`: [workflow 53105810499](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53105810499). U-150 is closed for implementation and executable verification.
