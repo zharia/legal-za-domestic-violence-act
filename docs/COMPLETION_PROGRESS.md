@@ -471,3 +471,9 @@ The final ActRule batches (AR-001–AR-093) are accepted for their batch-level s
 **Batch 11 remains active** for the complete 52/52 source-first occurrence scan, explicit disposition of every operative/literal/external/no-use occurrence, active-core predicate/test mapping, and reverse term-to-consumer traceability. The detailed domestic-violence umbrella consumer inventory remains a named gap. Program increment: `docs/PROGRAM_INCREMENT_BATCH_11_A5_DEFINITION_CONSUMERS.md`.
 
 The A5 work remains distinct from A1 source-currency/effective-interval reconciliation and Stage 10 independent South African legal review. U-083 and U-096 remain explicit interpretive holds.
+
+## U-155 closed — s 3A incident identity (1 January 2027)
+
+The s 3A typed DVA s 1 domestic-violence evidence is now bound to the same incident identity as the report and alleged offence. The active gateway requires `domesticViolenceIncidentIdentity = incidentIdentity`; an explicit theorem, negative mismatched-incident regression and active-core projection are included. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)). U-155 is closed.
+
+U-156 remains open for the provision-specific classification of incident/report/suspicion uses in ss 2, 2A, 2B and 3. Preserve the lower epistemic thresholds; do not turn them into final-order or criminal-conviction proof.
