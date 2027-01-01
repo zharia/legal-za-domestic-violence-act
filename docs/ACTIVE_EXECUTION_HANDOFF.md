@@ -1,3 +1,9 @@
+## 1 January 2027 — U-219 continuation
+
+The next active Batch 16 target is the s 9(1) standalone weapon-seizure model. The disconnected `protectionOrderIdentity` field was removed from `DVASection9WeaponSeizureOrderFacts`; a named positive regression records that s 9(1) does not require a pre-existing s 5/s 6 protection order. The s 9(4)(a) final-order notification trigger remains a separate conditional route. Source: `source/b2-s9-1-standalone-seizure-order-no-protection-order-prerequisite-2027-01-01.md`.
+
+Working code head: `90052201b2afb9bbad2f3dce76df6205219124cb`; exact-head CI [53209085304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209085304) was running when recorded. U-219 is **pending**, not accepted. Continue with the remaining Batch 16 and U-157 work after checking this run's final executable-inventory result.
+
 ## Superseding accepted checkpoint — 1 January 2027
 
 **Latest accepted code head:** `4465366b7bf7f4746c6f69daf5cab551b788ff77`; exact-head full CI [53207322066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53207322066) passed all gates, including the executable model inventory. U-213–U-218 are accepted bounded technical closures.
