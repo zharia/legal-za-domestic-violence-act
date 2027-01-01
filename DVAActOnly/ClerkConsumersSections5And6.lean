@@ -210,7 +210,9 @@ def DVASection5ClerkInterimOrderNotificationSatisfied
   DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
   f.clerkFacts.personIdentity = f.clerkIdentity ∧
   (f.interimOrderIssued →
-    (f.complainantNotifiedImmediately ∧
+    (0 < f.notificationEventIdentity ∧
+      0 < f.interimOrderIdentity ∧
+      f.complainantNotifiedImmediately ∧
       f.notificationInPrescribedFormAndManner))
 
 theorem dva_s5_3_c_notification_requires_same_qualified_clerk
@@ -219,6 +221,97 @@ theorem dva_s5_3_c_notification_requires_same_qualified_clerk
     DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
       f.clerkFacts.personIdentity = f.clerkIdentity :=
   ⟨h.1,h.2.1⟩
+
+
+theorem dva_s5_3_c_triggered_notification_requires_positive_identities
+    (f : DVASection5ClerkInterimOrderNotificationFacts)
+    (h : DVASection5ClerkInterimOrderNotificationSatisfied f)
+    (hIssued : f.interimOrderIssued) :
+    0 < f.notificationEventIdentity ∧ 0 < f.interimOrderIdentity := by
+  rcases h.2.2 hIssued with ⟨hNotification,hOrder,_,_⟩
+  exact ⟨hNotification,hOrder⟩
+
+theorem dva_s5_3_c_rejects_zero_notification_identity
+    (f : DVASection5ClerkInterimOrderNotificationFacts)
+    (hIssued : f.interimOrderIssued)
+    (hZero : f.notificationEventIdentity = 0) :
+    ¬ DVASection5ClerkInterimOrderNotificationSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s5_3_c_triggered_notification_requires_positive_identities f h hIssued).1
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s5_3_c_rejects_zero_interim_order_identity
+    (f : DVASection5ClerkInterimOrderNotificationFacts)
+    (hIssued : f.interimOrderIssued)
+    (hZero : f.interimOrderIdentity = 0) :
+    ¬ DVASection5ClerkInterimOrderNotificationSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s5_3_c_triggered_notification_requires_positive_identities f h hIssued).2
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s5_7_b_c_rejects_zero_notification_event_identity
+    (f : DVASection5ClerkPostRespondentServiceFacts)
+    (hTriggered : f.respondentServedOrReturnReceived)
+    (hZero : f.notificationEventIdentity = 0) :
+    ¬ DVASection5ClerkPostRespondentServiceSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s5_7_b_c_triggered_complainant_service_requires_positive_identities
+      f h hTriggered).1
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s5_7_b_c_rejects_zero_service_event_identity
+    (f : DVASection5ClerkPostRespondentServiceFacts)
+    (hTriggered : f.respondentServedOrReturnReceived)
+    (hZero : f.serviceEventIdentity = 0) :
+    ¬ DVASection5ClerkPostRespondentServiceSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s5_7_b_c_triggered_complainant_service_requires_positive_identities
+      f h hTriggered).2.1
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s5_7_b_c_rejects_zero_interim_order_identity
+    (f : DVASection5ClerkPostRespondentServiceFacts)
+    (hTriggered : f.respondentServedOrReturnReceived)
+    (hZero : f.interimOrderIdentity = 0) :
+    ¬ DVASection5ClerkPostRespondentServiceSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s5_7_b_c_triggered_complainant_service_requires_positive_identities
+      f h hTriggered).2.2
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s5_8_b_rejects_zero_forwarding_event_identity
+    (f : DVASection5ClerkForwardCopiesFacts)
+    (hTriggered : f.complainantServedOrReturnReceived)
+    (hZero : f.forwardingEventIdentity = 0) :
+    ¬ DVASection5ClerkForwardCopiesSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s5_8_b_triggered_forwarding_requires_positive_identities
+      f h hTriggered).1
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s5_8_b_rejects_zero_interim_order_identity
+    (f : DVASection5ClerkForwardCopiesFacts)
+    (hTriggered : f.complainantServedOrReturnReceived)
+    (hZero : f.interimOrderIdentity = 0) :
+    ¬ DVASection5ClerkForwardCopiesSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s5_8_b_triggered_forwarding_requires_positive_identities
+      f h hTriggered).2
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
 
 structure DVASection5ClerkNoInterimOrderNotificationFacts where
   clerkIdentity : Nat
@@ -671,6 +764,8 @@ example : DVASection5ClerkInterimOrderNotificationSatisfied
     { clerkIdentity := 3
       clerkFacts := clerk56Fixture 3
       interimOrderIssued := True
+      notificationEventIdentity := 145
+      interimOrderIdentity := 146
       complainantNotifiedImmediately := True
       notificationInPrescribedFormAndManner := True } := by
   simp [DVASection5ClerkInterimOrderNotificationSatisfied,
