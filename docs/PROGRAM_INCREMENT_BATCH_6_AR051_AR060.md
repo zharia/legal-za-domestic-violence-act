@@ -109,3 +109,8 @@ The earlier 50-row count omitted inserted s 7(4A) and its five child units, alth
 ## Batch 6 final acceptance — 1 January 2027
 
 Batch 6 AR-051–AR-060 is **ACCEPTED**. The final source-unit denominator is 56, including s 7(4A) and all five child units. U-142, U-143 and U-144 are closed. Exact-head full CI passed at `65ea40cbb9c324a7a7bb36af7b6fe43a0b62a1f5` ([53058619786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53058619786)). Batch 7 AR-061–AR-070 is released; U-145 tracks the source-register/locator crosswalk/B1–B2 join reconciliation.
+
+
+## U-191 — s 8(1) section 6 final-order route — CLOSED
+
+The earlier s 8(1) use-context exclusion was an overconstraint: Act 14/2021 s 14(a) expressly covers s 5(2) and s 6 protection orders. The active model now positively covers a section 6 final order in section 6 use-context and retains the s 5 interim route. Exact-head full CI [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093) passed at 341666ad568b3103953b86c10ae26501db194156. See U-191 and DEC-044.
