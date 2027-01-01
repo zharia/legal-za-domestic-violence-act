@@ -1144,6 +1144,31 @@ theorem act_only_core_s18b_subsection1_requires_all_responsible_DGs_and_consulte
       f.directedToAchieveObjectsOfThisAct ∧
       f.directivesPublishedInGazette := h
 
+theorem act_only_core_s3_gateway_requires_positive_prescribed_list_identity
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f)
+    (hGateway : DVASection3NoOrderOrNoPendingApplication f) :
+    0 < f.prescribedListIdentity :=
+  dva_s3_3_gateway_requires_positive_prescribed_list_identity f h hGateway
+
+theorem act_only_core_s3_notice_when_possible_requires_positive_notice_identity
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f)
+    (hGateway : DVASection3NoOrderOrNoPendingApplication f)
+    (hPossible : f.reasonablyPossibleToHandNotice) :
+    0 < f.noticeIdentity :=
+  dva_s3_3_notice_when_possible_requires_positive_notice_identity
+    f h hGateway hPossible
+
+theorem act_only_core_s3_explanation_when_possible_requires_positive_notice_identity
+    (f : DVASection3AssistanceFacts)
+    (h : DVASection3AssistanceCompliant f)
+    (hGateway : DVASection3NoOrderOrNoPendingApplication f)
+    (hPossible : f.reasonablyPossibleToExplainNotice) :
+    0 < f.noticeIdentity :=
+  dva_s3_3_explanation_when_possible_requires_positive_notice_identity
+    f h hGateway hPossible
+
 theorem act_only_core_s2_notice_when_possible_requires_positive_identity
     (f : DVASection2AssistanceFacts)
     (h : DVASection2AssistanceCompliant f)
