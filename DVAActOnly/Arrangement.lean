@@ -64,6 +64,7 @@ theorem dva_act_arrangement_has_thirty_three_numbered_sections :
     (dvaActArrangementEntries.filter (fun entry => entry.sectionNumber != "Schedule")).length = 33 := by
   decide
 
+set_option maxRecDepth 10000 in
 /-- Exact ordered projection of the current statutory Arrangement. This
 guards against a same-length but incomplete, duplicated or mislabelled index. -/
 theorem dva_act_arrangement_exact_order_and_headings :
