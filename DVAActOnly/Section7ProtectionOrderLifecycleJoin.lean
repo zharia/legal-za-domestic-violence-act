@@ -78,6 +78,46 @@ theorem dva_s7_context_lifecycle_binds_same_order_court_and_parties
     f.context.respondentIdentity = f.lifecycleFacts.respondentIdentity :=
   ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1⟩
 
+theorem dva_s7_context_lifecycle_rejects_wrong_order
+    (f : DVASection7ProhibitionContextLifecycleFacts)
+    (hWrong :
+      f.context.protectionOrderIdentity ≠ f.lifecycleFacts.protectionOrderIdentity) :
+    ¬ DVASection7ProhibitionContextLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.1
+
+theorem dva_s7_context_lifecycle_rejects_wrong_source
+    (f : DVASection7ProhibitionContextLifecycleFacts)
+    (hWrong :
+      f.context.protectionOrderSource ≠ f.lifecycleFacts.protectionOrderSource) :
+    ¬ DVASection7ProhibitionContextLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.1
+
+theorem dva_s7_context_lifecycle_rejects_wrong_court
+    (f : DVASection7ProhibitionContextLifecycleFacts)
+    (hWrong :
+      f.context.courtIdentity ≠ f.lifecycleFacts.courtIdentity) :
+    ¬ DVASection7ProhibitionContextLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.1
+
+theorem dva_s7_context_lifecycle_rejects_wrong_complainant
+    (f : DVASection7ProhibitionContextLifecycleFacts)
+    (hWrong :
+      f.context.complainantIdentity ≠ f.lifecycleFacts.complainantIdentity) :
+    ¬ DVASection7ProhibitionContextLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.2.1
+
+theorem dva_s7_context_lifecycle_rejects_wrong_respondent
+    (f : DVASection7ProhibitionContextLifecycleFacts)
+    (hWrong :
+      f.context.respondentIdentity ≠ f.lifecycleFacts.respondentIdentity) :
+    ¬ DVASection7ProhibitionContextLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.2.2.1
+
 structure DVASection7EmergencyMonetaryReliefLifecycleFacts where
   lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
   reliefFacts : DVASection7EmergencyMonetaryReliefOrderFacts
@@ -107,5 +147,28 @@ theorem dva_s7_4_emergency_relief_rejects_wrong_protection_order
     ¬ DVASection7EmergencyMonetaryReliefLifecycleCompliant f := by
   intro h
   exact hWrong h.2.2.1
+
+theorem dva_s7_4_emergency_relief_rejects_wrong_court
+    (f : DVASection7EmergencyMonetaryReliefLifecycleFacts)
+    (hWrong : f.reliefFacts.courtIdentity ≠ f.lifecycleFacts.courtIdentity) :
+    ¬ DVASection7EmergencyMonetaryReliefLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.1
+
+theorem dva_s7_4_emergency_relief_rejects_wrong_complainant
+    (f : DVASection7EmergencyMonetaryReliefLifecycleFacts)
+    (hWrong :
+      f.reliefFacts.complainantIdentity ≠ f.lifecycleFacts.complainantIdentity) :
+    ¬ DVASection7EmergencyMonetaryReliefLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.2.1
+
+theorem dva_s7_4_emergency_relief_rejects_wrong_respondent
+    (f : DVASection7EmergencyMonetaryReliefLifecycleFacts)
+    (hWrong :
+      f.reliefFacts.respondentIdentity ≠ f.lifecycleFacts.respondentIdentity) :
+    ¬ DVASection7EmergencyMonetaryReliefLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.2.2
 
 end DomesticViolenceAct
