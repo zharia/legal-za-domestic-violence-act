@@ -2148,6 +2148,14 @@ theorem act_only_core_s5_4_b_requires_same_qualified_clerk
       f.clerkFacts.personIdentity = f.clerkIdentity :=
   ⟨h.1,h.2.1⟩
 
+theorem act_only_core_s5_4_b_no_order_notification_requires_positive_event_identity
+    (f : DVASection5ClerkNoInterimOrderNotificationFacts)
+    (h : DVASection5ClerkNoInterimOrderNotificationSatisfied f)
+    (hNoOrder : f.interimOrderNotIssued) :
+    0 < f.notificationEventIdentity :=
+  dva_s5_4_b_no_order_notification_requires_positive_event_identity
+    f h hNoOrder
+
 theorem act_only_core_s5_4_a_triggered_service_requires_positive_event_and_notice_identities
     (f : DVASection5ClerkCauseServiceFacts)
     (h : DVASection5ClerkCauseRespondentServiceSatisfied f)
