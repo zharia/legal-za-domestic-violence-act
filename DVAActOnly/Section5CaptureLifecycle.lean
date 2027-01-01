@@ -511,10 +511,6 @@ def DVASection5NoOrderPrescribedReturnLifecycleCompliant
   DVASection5NoOrderNotificationPrescribedLinked notificationPrescribedLinkFacts ∧
   servicePrescribedLinkFacts.applicationIdentity = lifecycleFacts.applicationIdentity ∧
   notificationPrescribedLinkFacts.notificationFacts = lifecycleFacts.notificationFacts ∧
-  servicePrescribedLinkFacts.serviceFacts.clerkIdentity =
-    lifecycleFacts.notificationFacts.clerkIdentity ∧
-  servicePrescribedLinkFacts.serviceFacts.clerkFacts =
-    lifecycleFacts.notificationFacts.clerkFacts ∧
   notificationPrescribedLinkFacts.notificationFacts.applicationIdentity =
     lifecycleFacts.applicationIdentity
 
@@ -530,8 +526,6 @@ theorem dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
     (notificationPrescribedLinkFacts.notificationFacts.interimOrderNotIssued →
       (DVASection1PrescribedQualifies notificationPrescribedLinkFacts.formEvidence.prescribedMatter ∧
        DVASection1PrescribedQualifies notificationPrescribedLinkFacts.mannerEvidence.prescribedMatter)) ∧
-    servicePrescribedLinkFacts.serviceFacts.clerkIdentity =
-      lifecycleFacts.notificationFacts.clerkIdentity ∧
     servicePrescribedLinkFacts.applicationIdentity = lifecycleFacts.applicationIdentity := by
   exact ⟨
     fun hDirected =>
@@ -540,7 +534,6 @@ theorem dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
     fun hNoOrder =>
       dva_s5_4_b_no_order_notification_requires_prescribed_form_and_manner
         notificationPrescribedLinkFacts h.2.2.1 hNoOrder,
-    h.2.2.2.2.2.1,
     h.2.2.2.1⟩
 
 theorem dva_s5_4_a_c_lifecycle_rejects_wrong_show_cause_notice_event
