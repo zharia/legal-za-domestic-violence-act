@@ -2,7 +2,7 @@
 
 **Date:** 31 December 2026  
 **Batch:** 2 of the 93-rule semantic review.  
-**Status:** IMPLEMENTED WITH CORRECTIONS — exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed; full AR-011–020 nested-unit semantic acceptance remains open.  
+**Status:** ACCEPTED — 49/49 nested units source/model/test mapped with reverse traceability; exact-head full CI [53110222352](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53110222352) passed.  
 **Source:** current consolidated transcription, `source/domestic-violence-act-116-of-1998.md`, ss 3A, 4, 4A and 5.
 
 ## Review method
@@ -40,7 +40,7 @@ The models describe the current consolidated statutory text; they do not assert 
 
 The earlier s 3A identity batch passed exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564). The s 4A action-selection and service-event corrections passed full CI at the earlier integrated checkpoint [53034230538](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034230538). The subsequent U-124–U-129 changes, including the final recipient regressions, unconditional Annexure confidentiality, commander identity and optional-evidence threshold, are included in exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114), which passed all stages including executable model inventory. This verifies the correction increment, not the entire AR-011–020 nested-unit semantic review or 720-row reverse-traceability obligation.
 
-## Remaining batches
+## Historical remaining-batch plan (superseded by the acceptance record below)
 
 - Complete any remaining AR-011–020 nested-unit source/semantic and reverse-traceability checks; this note does not close all 720-unit review obligations.
 - **Batch 3:** AR-021–030, covering the remaining s 4A execution/capture lifecycle and s 5 order/child-investigation provisions.
@@ -115,3 +115,10 @@ The earlier s 3A identity batch passed exact-head full CI [53033913564](https://
 ### Source/version and acceptance
 
 The s 3A/s 4A Act 14/2021 s 28(1) commencement hold remains; prescribed instruments and external content remain opaque. All listed modules are imported by the active core. **49/49 units are mapped and Batch 2 is accepted** for source/model/test mapping and reverse traceability. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53110222352)).
+
+
+## Final acceptance — Batch 2 (1 January 2027)
+
+Batch 2 AR-011–AR-020 is accepted for 49/49 nested source units: seven s 3A, 22 s 4 and 20 s 4A(1)–(8). Every unit is mapped to active DVA-only modules and predicate/test evidence; the reverse module-to-source map is recorded above. All modules are reachable from the active core. U-155 adds same-incident identity for typed s 1 domestic-violence evidence in s 3A. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+Batch 3 AR-021–AR-030 is accepted separately in `source/b2-ar021-ar030-semantic-review-2026-12-31.md`; it includes seven shared s 4A units and the s 17(2) interface. Global A5, 720-row/693-unit reverse traceability, A1 and independent legal-review gates remain open.
