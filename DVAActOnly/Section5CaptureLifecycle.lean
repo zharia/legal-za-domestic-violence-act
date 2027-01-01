@@ -1340,7 +1340,7 @@ example : DVASection5InterimOrderFullPrescribedLifecycleCompliant
     s5InterimRespondentServicePrescribedLinkFixture,
     s5InterimOrderEffectFixture,
     s5CaptureRelationship,s5CapturePhysicalAbuse]
-  all_goals norm_num [DVASection5And6DirectedServiceEventIdentitiesPositive]
+  all_goals decide
 
 private def s5InterimRespondentServiceWrongEventFixture :
     DVASection5RespondentServicePrescribedLinkFacts :=
