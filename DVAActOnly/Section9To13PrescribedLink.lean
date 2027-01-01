@@ -179,7 +179,7 @@ def DVASection13AlternativeServicePrescribedLinked
       DVASection1PrescribedUseEvidenceQualifies
         f.prescribedMannerEvidence
         .section13AlternativeServiceManner
-        f.executionFacts.serviceAttemptEventIdentity
+        f.executionFacts.orderFacts.alternativeServiceOrderIdentity
         f.executionFacts.documentIdentity)
 
 theorem dva_s13_1_c_alternative_service_requires_prescribed_manner_evidence
@@ -187,7 +187,7 @@ theorem dva_s13_1_c_alternative_service_requires_prescribed_manner_evidence
     (h : DVASection13AlternativeServicePrescribedLinked f)
     (ht : f.executionFacts.orderFacts.courtMadeAlternativeServiceOrder) :
     f.prescribedMannerEvidence.useSite = .section13AlternativeServiceManner ∧
-    f.prescribedMannerEvidence.eventIdentity = f.executionFacts.serviceAttemptEventIdentity ∧
+    f.prescribedMannerEvidence.eventIdentity = f.executionFacts.orderFacts.alternativeServiceOrderIdentity ∧
     f.prescribedMannerEvidence.matterIdentity =
       f.executionFacts.documentIdentity := by
   have he := h.2 ht
@@ -270,12 +270,12 @@ theorem dva_s13_1_c_rejects_wrong_alternative_service_use_site
   have he := h.2 ht
   exact hw he.1
 
-theorem dva_s13_1_c_rejects_wrong_alternative_service_event
+theorem dva_s13_1_c_rejects_wrong_alternative_service_order_event
     (f : DVASection13AlternativeServicePrescribedLinkFacts)
     (h : DVASection13AlternativeServicePrescribedLinked f)
     (ht : f.executionFacts.orderFacts.courtMadeAlternativeServiceOrder)
     (hw : f.prescribedMannerEvidence.eventIdentity ≠
-      f.executionFacts.serviceAttemptEventIdentity) : False := by
+      f.executionFacts.orderFacts.alternativeServiceOrderIdentity) : False := by
   have he := h.2 ht
   exact hw he.2.1
 
