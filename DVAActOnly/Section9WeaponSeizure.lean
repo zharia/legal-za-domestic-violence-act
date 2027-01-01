@@ -117,7 +117,6 @@ DVA-defined weapon in the respondent's possession or control and one of
 the two statutory grounds. The threat limb does not require the threat to
 have been made by means of the seized weapon. -/
 structure DVASection9WeaponSeizureOrderFacts where
-  protectionOrderIdentity : Nat
   courtIdentity : Nat
   courtFacts : DVASection1CourtFacts
   complainantIdentity : Nat
@@ -511,8 +510,7 @@ private def s9ThreatTarget : DVASection9ThreatTargetFacts :=
         closeRelationshipAssessment := none } }
 
 private def s9SeizureOrder : DVASection9WeaponSeizureOrderFacts :=
-  { protectionOrderIdentity := 10
-    courtIdentity := 1
+  { courtIdentity := 1
     courtFacts := s9CourtFacts
     complainantIdentity := 2
     respondentIdentity := 3
