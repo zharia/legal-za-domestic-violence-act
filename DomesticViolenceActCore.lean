@@ -353,6 +353,20 @@ theorem act_only_core_s5b_origin_number_binds_same_communication
       f.directionGateway.communicationFacts.communicationIdentity :=
   dva_s5b_particulars_bind_origin_number_to_disclosed_communication f h
 
+theorem act_only_core_s15_1_costs_order_requires_DVA_proceedings
+    (f : DVASection15DiscretionaryCostsFacts)
+    (h : DVASection15DiscretionaryCostsOrderQualifies f)
+    (hOrder : f.courtOrdersCostsAgainstParty) :
+    f.proceedingsUnderThisAct :=
+  dva_s15_1_costs_order_requires_DVA_proceedings f h hOrder
+
+theorem act_only_core_s15_1_rejects_cost_order_outside_DVA_proceedings
+    (f : DVASection15DiscretionaryCostsFacts)
+    (hOrder : f.courtOrdersCostsAgainstParty)
+    (hNotDVA : ¬ f.proceedingsUnderThisAct) :
+    ¬ DVASection15DiscretionaryCostsOrderQualifies f :=
+  dva_s15_1_rejects_cost_order_outside_DVA_proceedings f hOrder hNotDVA
+
 theorem act_only_core_s15_discretionary_costs_requires_regard_to_relevant_conduct
     (f : DVASection15DiscretionaryCostsFacts)
     (h : DVASection15DiscretionaryCostsOrderQualifies f)

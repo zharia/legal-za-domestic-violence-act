@@ -10,6 +10,7 @@ it is not silently redirected to s 5B(6)(a).
 -/
 
 structure DVASection15DiscretionaryCostsFacts where
+  proceedingsUnderThisAct : Prop
   partyIdentity : Nat
   costOrderAgainstPartyIdentity : Nat
   courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant : Prop
@@ -23,9 +24,25 @@ and direct the order against that same party. -/
 def DVASection15DiscretionaryCostsOrderQualifies
     (f : DVASection15DiscretionaryCostsFacts) : Prop :=
   f.courtOrdersCostsAgainstParty →
-    (f.courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably ∧
+    (f.proceedingsUnderThisAct ∧
+      f.courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably ∧
       f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant ∧
       f.costOrderAgainstPartyIdentity = f.partyIdentity)
+
+theorem dva_s15_1_costs_order_requires_DVA_proceedings
+    (f : DVASection15DiscretionaryCostsFacts)
+    (h : DVASection15DiscretionaryCostsOrderQualifies f)
+    (hOrder : f.courtOrdersCostsAgainstParty) :
+    f.proceedingsUnderThisAct :=
+  (h hOrder).1
+
+theorem dva_s15_1_rejects_cost_order_outside_DVA_proceedings
+    (f : DVASection15DiscretionaryCostsFacts)
+    (hOrder : f.courtOrdersCostsAgainstParty)
+    (hNotDVA : ¬ f.proceedingsUnderThisAct) :
+    ¬ DVASection15DiscretionaryCostsOrderQualifies f := by
+  intro h
+  exact hNotDVA (dva_s15_1_costs_order_requires_DVA_proceedings f h hOrder)
 
 theorem dva_s15_1_order_requires_stated_conduct_and_relevant_regard
     (f : DVASection15DiscretionaryCostsFacts)
@@ -33,8 +50,9 @@ theorem dva_s15_1_order_requires_stated_conduct_and_relevant_regard
     (hOrder : f.courtOrdersCostsAgainstParty) :
     f.courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably ∧
       f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant ∧
-      f.costOrderAgainstPartyIdentity = f.partyIdentity :=
-  h hOrder
+      f.costOrderAgainstPartyIdentity = f.partyIdentity := by
+  rcases h hOrder with ⟨_,hConduct,hRegard,hParty⟩
+  exact ⟨hConduct,hRegard,hParty⟩
 
 theorem dva_s15_1_discretionary_costs_requires_stated_conduct_satisfaction
     (f : DVASection15DiscretionaryCostsFacts)
@@ -61,6 +79,7 @@ theorem dva_s15_1_costs_order_targets_same_assessed_party
 
 example : ¬ DVASection15DiscretionaryCostsOrderQualifies
     {
+      proceedingsUnderThisAct := True
       partyIdentity := 10
       costOrderAgainstPartyIdentity := 11
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := False
@@ -151,6 +170,7 @@ theorem dva_s15_2_mandatory_costs_include_all_four_enumerated_categories
 
 example : DVASection15DiscretionaryCostsOrderQualifies
     {
+      proceedingsUnderThisAct := False
       partyIdentity := 10
       costOrderAgainstPartyIdentity := 11
       courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant := False
