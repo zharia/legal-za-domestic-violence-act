@@ -8,13 +8,13 @@
 
 **Open issue U-124:** the s 3(3)(b) prescribed list, notice and explanation facts are not yet explicitly recipient-bound to the same DVA-defined complainant; the explanation is not explicitly bound to the same notice. The current actor/assistance interpretation is documented in the AR-010 review. U-124 requires identity-bound recipient and same-notice regressions before AR-010 can be treated as fully closed at the consumer-identity level.
 
-**Remaining work:** continue AR-011–AR-020 (s 3A, s 4 and s 4A), then ten-rule batches through AR-093; complete the remaining section 1 definition-consumer audit beyond “prescribed”; reconcile all 693 nested units to predicates/proofs/tests and the 720-row reverse traceability register; finish semantic-vacuity and cross-section identity review; resolve bounded commencement/interpretation holds; obtain independent South African legal review. A successful Lean build is not legal completeness.
+**Remaining work:** AR-001–AR-093 batch-level work is accepted through Batch 13; the remaining work is global definition/source/semantic assurance, complete the remaining section 1 definition-consumer audit beyond “prescribed”; reconcile all 693 nested units to predicates/proofs/tests and the 720-row reverse traceability register; finish semantic-vacuity and cross-section identity review; resolve bounded commencement/interpretation holds; obtain independent South African legal review. A successful Lean build is not legal completeness.
 
 # B2 ActRule-to-semantic-model crosswalk — 23 December 2026
 
 **Source catalogue:** `DomesticViolence/WholeAct.lean` — `wholeActRules` (93 entries).  
 **Source-unit worklist:** `b1-nested-source-unit-register-2026-12-23.md` (589 labelled candidates, 52 definition parents, 35 components), `b1-preamble-and-schedule-source-units-2026-12-23.md`, and candidate join `b1-b2-candidate-source-unit-id-join-2026-12-23.md`.  
-**Status:** declaration-level mapping covers AR-001–AR-093. The B1 source-path/canonical-ID crosswalk is now accepted for all 720 rows, the historical 676-row input membership is reconstructed, and the 693-row output attachment relation is reproducible. Active-module alignment is being reconciled against the actual `DVAActOnly`/`DomesticViolenceActCore` build; legacy `DomesticViolence` module references are not active-build proof evidence. AR-001–AR-030, AR-039–AR-041 and AR-091–AR-093 have been remapped to active modules. The element-by-element B2 semantic audit, per-unit proof/test acceptance and independent legal review remain open.
+**Status:** declaration-level mapping covers AR-001–AR-093. The B1 source-path/canonical-ID crosswalk is now accepted for all 720 rows, the historical 676-row input membership is reconstructed, and the 693-row output attachment relation is reproducible. Active-module alignment is being reconciled against the actual `DVAActOnly`/`DomesticViolenceActCore` build; legacy `DomesticViolence` module references are not active-build proof evidence. AR-001–AR-093 now have accepted batch-level source/semantic/model/test and reverse-traceability records, with explicit overlap handling for shared source units. Batch 2 (49 units) and Batch 3 (66 source-unit occurrences) are now accepted. Global A5 definition-consumer completion, 720-row/693-unit whole-Act assurance, semantic-vacuity/cross-section integrity, A1 source-currency/visual review, interpretation/commencement holds and independent legal review remain open.
 
 ## 1. Current disposition
 
@@ -508,3 +508,11 @@ AR-081–AR-090 is accepted for 62/62 unique nested-source IDs, source/version m
 AR-091–AR-093 is accepted for 22 combined units (13 nested-register IDs plus nine supplemental Schedule IDs), mapped to `DVAActOnly.Schedule` and `DVAActOnly.ClosingProvisions`. U-154 binds s 22 presidential fixing and Gazette publication to the same proclamation identity.
 
 Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)). Whole-Act semantic acceptance and independent legal review remain open; this is not a declaration that all 93 AR rows are independently legally approved.
+
+
+## Batch 12/13 acceptance — 1 January 2027
+
+- **Batch 12 AR-011–AR-020:** 49/49 unique nested units (s 3A, s 4, s 4A(1)–(8)); active DVA-only module/predicate/test map and reverse map complete; U-155 included; exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
+- **Batch 13 AR-021–AR-030:** 66 source-unit occurrences (s 4A(7)–(12), s 5, s 5A, s 17(2)); seven s 4A overlaps with Batch 12 and s 17(2) overlap with Batch 8 explicitly preserved; active DVA-only module/predicate/test map and reverse map complete; same exact-head full CI passed.
+
+All AR-001–AR-093 batch-level source/model/test work is accepted. This does not close the global 720-row/693-unit semantic/reverse-traceability assurance, A5 52-term definition audit, A1 source-currency/visual review, semantic-vacuity/cross-section integrity, interpretation/commencement holds or independent South African legal review.
