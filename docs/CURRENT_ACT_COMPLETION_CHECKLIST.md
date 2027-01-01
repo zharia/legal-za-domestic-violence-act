@@ -8,7 +8,7 @@
 - [x] A5: all 52 section 1 definition candidates scanned and dispositioned; 72/72 prescribed-use sites joined; 46-hit domestic-violence umbrella scan accepted.
 - [x] B1 whole-Act source hierarchy: 693/693 nested IDs and 27/27 Preamble/Schedule units reconciled; 720/720 locator paths mapped.
 - [x] A1 technical source-evidence tranche: 35 current components / 49 version-operation rows, targeted Gazette image review and discrepancy dispositions accepted. Only the independent legal-review and source-boundary holds remain.
-- [x] Batch 16 focused closures U-158–U-190, including actor/order/event identity corrections, semantic-vacuity dispositions and exact structural inventories, as individually recorded in the Batch 16 increment.
+- [x] Batch 16 focused closures U-158–U-191, including actor/order/event identity corrections, semantic-vacuity dispositions and exact structural inventories, as individually recorded in the Batch 16 increment.
 - [x] U-027 closed for current-Act s 4/s 4A model and traceability scope against accepted Batches 12 and 13.
 
 ## Active technical work
@@ -1095,3 +1095,12 @@ These are internal correlation-integrity constraints. They must not be described
 - [x] Expose the identity join through the active core.
 - [x] Exact-head full CI passed at `bd50951cea807ad935a4e25e14b424abb97b80d1` ([workflow 53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686)), including executable model inventory.
 
+
+
+### U-191 — s 8(1) section 5(2)/section 6 final-order coverage — CLOSED
+
+- [x] Remove the unsupported exclusion of section 6 use-context from s 8(1).
+- [x] Positively test section 6 final-order context and section 5(2) interim-order context.
+- [x] Reject a section 5 interim order incorrectly marked as section 6 use-context.
+- [x] Update the active-core projection, s 8 breach-response fixture, source disposition, crosswalk and DEC-044.
+- [x] Exact-head full CI passed at 341666ad568b3103953b86c10ae26501db194156 ([workflow 53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093)).
