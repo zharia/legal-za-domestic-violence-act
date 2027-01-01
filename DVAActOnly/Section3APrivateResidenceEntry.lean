@@ -22,6 +22,8 @@ structure DVASection3AEntryGatewayFacts where
   reportIncidentIdentity : Nat
   allegedOffenceIncidentIdentity : Nat
   allegedOffenceContainsPhysicalViolenceElement : Prop
+  /-- The typed s 1 domestic-violence evidence must describe this same reported incident. -/
+  domesticViolenceIncidentIdentity : Nat
   domesticViolenceIncident : DVASection1DomesticViolenceFacts
   personWhoMayFurnishInformationIdentity : Nat
   /-- The person identity to which the officer's suspicion relates. -/
@@ -42,6 +44,7 @@ def DVASection3AEntryGatewayAvailable
   f.reportReceivedByMember ∧
   f.reportIncidentIdentity = f.incidentIdentity ∧
   f.allegedOffenceIncidentIdentity = f.incidentIdentity ∧
+  f.domesticViolenceIncidentIdentity = f.incidentIdentity ∧
   f.allegedOffenceContainsPhysicalViolenceElement ∧
   f.suspicionOfficerIdentity = f.memberFacts.personIdentity ∧
   f.suspicionInformationHolderIdentity = f.personWhoMayFurnishInformationIdentity ∧
@@ -100,6 +103,13 @@ theorem dva_s3a_entry_requires_member_report_physical_violence_domestic_violence
     h.2.2.2.2.2.2.2.2.2.2.2.1,
     h.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
+theorem dva_s3a_binds_typed_DVA_domestic_violence_evidence_to_reported_incident
+    (f : DVASection3AEntryGatewayFacts)
+    (h : DVASection3AEntryGatewayAvailable f) :
+    f.domesticViolenceIncidentIdentity = f.incidentIdentity := by
+  rcases h with ⟨_,_,_,_,hIncident,_,_,_,_,_,_,_,_,_⟩
+  exact hIncident
+
 theorem dva_s3a_binds_report_offence_and_suspicion_to_same_incident_and_member
     (f : DVASection3AEntryGatewayFacts)
     (h : DVASection3AEntryGatewayAvailable f) :
@@ -149,6 +159,7 @@ private def s3aGateway : DVASection3AEntryGatewayFacts :=
     reportIncidentIdentity := 70
     allegedOffenceIncidentIdentity := 70
     allegedOffenceContainsPhysicalViolenceElement := True
+    domesticViolenceIncidentIdentity := 70
     domesticViolenceIncident := s3aDomesticViolence
     personWhoMayFurnishInformationIdentity := 51
     suspicionInformationHolderIdentity := 51
@@ -227,6 +238,18 @@ example : ¬ DVASection3AEntryGatewayAvailable
 
 example : DVASection3AEntryGatewayAvailable
     { s3aGateway with personActuallyPresentAtResidence := False } := by
+  simp [DVASection3AEntryGatewayAvailable,
+    DVASection1MemberOfSAPSQualifies,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1ResidenceQualifies,s3aGateway,s3aMember,
+    s3aDomesticViolence]
+
+example : ¬ DVASection3AEntryGatewayAvailable
+    { s3aGateway with domesticViolenceIncidentIdentity := 71 } := by
   simp [DVASection3AEntryGatewayAvailable,
     DVASection1MemberOfSAPSQualifies,
     DVASection1DomesticViolenceQualifies,
