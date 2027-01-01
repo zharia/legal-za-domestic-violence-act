@@ -2724,7 +2724,7 @@ Provision-specific disposition:
 **Still open under U-157:** full cross-section semantic-vacuity and identity/source-version integrity review; source-to-predicate/test review beyond the accepted AR batches and section 1; A1 retained-text/current-source/effective-interval reconciliation; U-083/U-096 independent legal interpretation; commencement holds; independent South African legal review. Do not convert the structural ledger reconciliation into a claim of substantive legal completeness.
 
 
-## U-158 — s 8(1)–(2) warrant lifecycle composition was unverified — IMPLEMENTED; CI PENDING (1 January 2027)
+## U-158 — s 8(1)–(2) warrant lifecycle composition — CLOSED; EXACT-HEAD CI VERIFIED (1 January 2027)
 
 The module contained `DVASection8WarrantLifecycleCompliant`, whose purpose was to bind the s 8(1) authorisation and s 8(2) duration models to the same protection order and, when issued, the same warrant. The predicate had no regression examples and no active-core projection; the component predicates' separate tests did not establish the composition. Added a positive composed fixture, negative regressions for mismatched protection-order and warrant identities, an exposing theorem, and `act_only_core_s8_1_2_warrant_lifecycle_uses_same_order_and_warrant` in `DomesticViolenceActCore.lean`. Exact-head full CI is pending at `048e2539364019e5c95a075045ef044a963b42e3`; closure is conditional on success. This is a verification/traceability correction, not a change to the statutory rule.
 
