@@ -594,3 +594,8 @@ The s 6(5) peace-officer identification route now carries a typed identifying-co
 ## B1–B2 historical 676-row input provenance closed (1 January 2027)
 
 Independently verified the reconstructed 676-row input against the exact historical 686-row nested-register snapshot. Historical blob SHA matches; 676 IDs are unique and all present; the ten excluded nodes are exactly the set difference; category counts reconcile to 35 + 589 + 52; the current register contains 693 unique IDs with exactly seven later-added nodes. No missing or duplicate input IDs. The original generator executable is absent, so the closure is for exact input membership/reconstruction, not binary reproduction.
+
+
+## U-172 closed — s 8 member-of-SAPS definition link exposed through active core (1 January 2027)
+
+The typed section 1 member-of-SAPS link for s 8(4)(a) was already modelled and regression-tested, including same identity, unqualified-member rejection and the no-handover conditional boundary. The active core lacked an explicit projection. Added core theorems exposing the typed qualification and identity equality, and same-member propagation through s 8(5), conditional s 8(4)(c) notice and s 8(6). Exact-head full CI passed at `05800494dc59203712d3d77ab4cfcb0561e2d792` [53140933259](https://github.com/zharia/legal-za-domestic-violence-act), including DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory. U-172 closed. This closes one actor-link reachability sub-gate, not the whole Batch 16A audit.

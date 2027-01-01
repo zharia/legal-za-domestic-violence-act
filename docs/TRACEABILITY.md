@@ -549,3 +549,8 @@ Exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094` ([workfl
 ## B1–B2 historical 676-row input provenance — verified
 
 The 676-row input manifest is checked against the historical register at commit `9702a29a13676f5b11770272186eaea76f0106c2`; the blob SHA is `d3a7f82f9b4924e01e1d2082818430b380c84739`. The 676 input IDs are unique and all present in the 686-row snapshot; the ten exclusions exactly equal the set difference; all seven later-added IDs are outside the historical snapshot and present in the current 693-row register. The input-category arithmetic is 35 component headings + 589 labelled candidates + 52 definition parents. Historical input provenance is closed, with the explicit limitation that the original generator executable is not stored and has not been run.
+
+
+## U-172 — s 8 member-of-SAPS active-core traceability (1 January 2027)
+
+`DVASection8BreachResponseMemberDefinitionLinkFacts` + `DVASection8BreachResponseMemberDefinitionLinked` → `dva_s8_4_a_handover_member_is_DVA_defined_member` and `dva_s8_5_6_same_member_identity_flows_through_response` → `act_only_core_s8_4_a_handover_member_is_DVA_defined_member` and `act_only_core_s8_5_6_same_member_identity_flows_through_response`. The existing source-level regressions cover valid same-member identity, substituted identity, unqualified member and the no-handover boundary. Exact-head full CI passed at `05800494dc59203712d3d77ab4cfcb0561e2d792` [53140933259](https://github.com/zharia/legal-za-domestic-violence-act).

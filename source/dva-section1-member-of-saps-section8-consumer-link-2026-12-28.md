@@ -27,3 +27,8 @@ The qualification is conditional on an actual warrant handover. The no-handover 
 ## Verification
 
 Initial CI exposed a reversed identity-equality composition in the downstream member-continuity theorem. Corrected in code head `566be0b4fc9f3c4b9ff7666cbefdd85b75d95b64`. Exact-head full CI [52390481418](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52390481418) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. **Accepted.**
+
+
+## Active-core projection — U-172 (1 January 2027)
+
+The existing typed member-of-SAPS link and its regression suite are now explicitly projected by the active core through `act_only_core_s8_4_a_handover_member_is_DVA_defined_member` and `act_only_core_s8_5_6_same_member_identity_flows_through_response`. Exact-head full CI passed at `05800494dc59203712d3d77ab4cfcb0561e2d792` [53140933259](https://github.com/zharia/legal-za-domestic-violence-act). The external membership definition remains opaque, and no-handover remains outside the qualification trigger.

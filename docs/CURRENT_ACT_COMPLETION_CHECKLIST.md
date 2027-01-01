@@ -868,3 +868,12 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] U-164–U-170 complete prescribed lifecycle sweep; exact-head full CI [53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128).
 - [x] U-171 typed identifying-court identity, same-court composition and wrong-court regression; exact-head full CI [53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147).
 - [ ] Batch 16A–16F global actor, order, chronology, conditionality, semantic-vacuity and final traceability acceptance.
+
+
+## Batch 16A — s 8 member-of-SAPS active-core projection — CLOSED SUB-GATE
+
+- [x] Expose typed DVA section 1 member qualification for s 8(4)(a) through the active core.
+- [x] Expose same-member identity continuity through s 8(5), conditional s 8(4)(c) and s 8(6).
+- [x] Preserve existing positive, wrong-identity, unqualified-member and no-handover regressions.
+- [x] Exact-head full CI passed at `05800494dc59203712d3d77ab4cfcb0561e2d792` [53140933259](https://github.com/zharia/legal-za-domestic-violence-act).
+- [ ] Complete the remaining actor/protected-person consumer and hand-off audit across the Act.

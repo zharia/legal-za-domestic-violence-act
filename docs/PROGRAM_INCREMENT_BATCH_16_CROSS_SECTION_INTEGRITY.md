@@ -151,3 +151,12 @@ Remaining Batch 16 work: actor/protected-person continuity; order/court/proceedi
 The s 6(5) peace-officer route carries a typed identifying-court identity; the route qualification requires it to equal the final-order service court. The full final-order composite also binds the final-order facts to that court. Positive and negative wrong-court regressions pass. Exact-head full CI passed at `cc8122bd4ddd9a5cc25de0707f9d6733709bb094` ([workflow 53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147)). **U-171 closed.**
 
 Batch 16 still requires the wider actor/protected-person, order/court/proceeding, incident/document chronology, statutory alternatives/conditions/exceptions/discretion and semantic-vacuity/unused-fact audits.
+
+
+## U-172 — s 8 SAPS-member definition link exposed through active core — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+**Finding:** The section 8 breach-response model already had a source-backed wrapper, `DVASection8BreachResponseMemberDefinitionLinked`, requiring the member-of-SAPS evidence identity to equal the s 8(4)(a) handover member, requiring the DVA section 1 member qualification, and preserving the no-handover conditional boundary. Its positive, wrong-identity, unqualified-member and no-handover regressions were already present. However, the active core exposed the underlying response and a boolean member status, but not the typed definition-link theorem or the same-member propagation theorem. The definition-consumer model was therefore reachable but not explicitly projected at the core boundary.
+
+**Correction:** Added `act_only_core_s8_4_a_handover_member_is_DVA_defined_member` and `act_only_core_s8_5_6_same_member_identity_flows_through_response` in `DomesticViolenceActCore.lean`. These expose the typed DVA section 1 qualification, member identity equality, and continuity through the s 8(5) harm assessment, conditional s 8(4)(c) notice and s 8(6) complainant-rights explanation. No external Police Service Act membership criteria were imported and the no-handover branch remains conditional.
+
+**Verification:** exact-head full CI passed at `05800494dc59203712d3d77ab4cfcb0561e2d792`, [workflow 53140933259](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53140933259). DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory all passed. **U-172 closed** for this active-core projection sub-gate. Batch 16A and Batch 16 overall remain open for the broader actor/protected-person audit.

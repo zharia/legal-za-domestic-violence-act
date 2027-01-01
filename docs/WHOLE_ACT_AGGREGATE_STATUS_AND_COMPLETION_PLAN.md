@@ -1072,3 +1072,8 @@ The 676-row B1–B2 historical input set has been independently reconciled to th
 ## Batch 16 verification reconciliation — 1 January 2027
 
 U-164 proof and positive regression verification are complete: 26fbeb2f74f3513a490a93d3659dce7e720f6e7c passed [53130486823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53130486823), and ffb0708f23a01c744c5a1cd6124301a3a3888f51 passed [53131643015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131643015). The expanded U-164–U-170 sweep passed at c5652acda7062eff3754aba1f41a9b953309297b [53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128). U-171 is also closed with exact-head full CI at cc8122bd4ddd9a5cc25de0707f9d6733709bb094 [53135913147](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53135913147). Batch 16 global acceptance remains open.
+
+
+## Batch 16A progress — U-172 closed (1 January 2027)
+
+The s 8 member-of-SAPS definition link is now explicitly projected through the active core. The member evidence identity is bound to the s 8(4)(a) handover actor; the same member identity is carried through the s 8(5) harm assessment, conditional notice and s 8(6) complainant-rights explanation. Exact-head full CI passed at `05800494dc59203712d3d77ab4cfcb0561e2d792` [53140933259](https://github.com/zharia/legal-za-domestic-violence-act). Batch 16A remains open for the remaining actor/protected-person hand-offs; Batch 16 overall remains open.
