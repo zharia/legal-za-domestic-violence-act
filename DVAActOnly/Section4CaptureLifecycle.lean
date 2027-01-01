@@ -1189,7 +1189,7 @@ example : ¬ DVASection4RepresentativeCaptureLifecycleCompliant
   intro h
   have hClerk := (h.2.2.2.2.1).1
   change 50 = 99 at hClerk
-  norm_num at hClerk
+  simp at hClerk
 
 example : ¬ DVASection4RepresentativeCaptureLifecycleCompliant
     { s4RepresentativeCaptureLifecycleFixture with
@@ -1199,6 +1199,6 @@ example : ¬ DVASection4RepresentativeCaptureLifecycleCompliant
   intro h
   have hApplication := h.2.2.1
   change 100 = 101 at hApplication
-  norm_num at hApplication
+  simp at hApplication
 
 end DomesticViolenceAct
