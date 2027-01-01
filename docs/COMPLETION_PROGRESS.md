@@ -455,3 +455,10 @@ U-153 corrected s 18(5)(c)/(d): “at least once every six months” means a pos
 Batch 10 AR-091–AR-093 is accepted for 22 combined source units: 13 from the 693-row nested register and nine supplemental Schedule parent/operation IDs. The s 20/Schedule, s 21 and s 22 source-to-model/test matrix and reverse map are recorded in `source/b2-ar091-ar093-source-semantic-review-2027-01-01.md`. U-154 corrected s 22 by binding presidential fixing and Gazette publication to the same proclamation identity; a mismatched-proclamation negative regression passes. Full exact-head CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703]).
 
 The historical 676-row B1–B2 generator input membership/provenance is reconstructed in `source/b1-b2-676-row-generator-input-manifest-2026-12-29.md`; this closes that provenance task only. Remaining programme work is whole-Act semantic/reverse traceability, the 52-term definition-consumer audit, semantic-vacuity/cross-section identity assurance, unresolved interpretation/source questions, A1 source-currency/visual verification, commencement holds and independent South African legal review.
+
+
+## 1 January 2027 — Batch 9 accepted after U-153 correction
+
+U-153 corrected s 18(5)(c)/(d): “at least once every six months” now means any positive reporting interval up to six months, not exactly six. Three- and six-month intervals pass; zero and seven months fail. Added complete negative coverage for s 18B(1)'s responsible-DG, consultation-office, necessity, scope, incident-nexus and DVA-object conjuncts; added active-core projections for all four s 18B subsections and s 18A operative/publication boundaries. Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([53108655703](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
+
+Batch 9 AR-081–AR-090 is accepted for all 62 nested source units, semantic model/test evidence, reverse traceability and exact-head CI. Batch 10 AR-091–AR-093 remains active. Whole-Act assurance and independent legal review remain separate gates.
