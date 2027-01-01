@@ -536,7 +536,8 @@ theorem dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
     fun hNoOrder =>
       dva_s5_4_b_no_order_notification_requires_prescribed_form_and_manner
         notificationPrescribedLinkFacts h.2.2.1 hNoOrder,
-    ⟨h.2.2.2.1,h.2.2.2.2.2⟩
+    h.2.2.2.1,
+    h.2.2.2.2.2⟩
 
 
 theorem dva_s5_4_b_c_lifecycle_rejects_notification_from_different_application
