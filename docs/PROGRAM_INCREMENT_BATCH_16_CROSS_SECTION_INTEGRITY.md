@@ -297,3 +297,18 @@ The s 5(4)(a)–(c) no-interim-order lifecycle also binds the lifecycle applicat
 **Verification:** exact-head full CI passed at `c9c49fc2addb0fc56962bd53fa5253492b771340`, [workflow 53188536560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53188536560), including DVA-only boundary, whitespace, proof-hole scan, pinned Lean/Lake, full build and executable model inventory. No Lean warnings were reported. **U-185 closed** for this bounded technical increment.
 
 **Batch 16 remains open:** global 16A–16F actor/protected-person, order/court/proceeding, incident/document chronology, alternatives/conditionality, semantic-vacuity/unused-fact and complete source-to-predicate/test/reverse-traceability acceptance remain outstanding. U-157 substantive assurance, legal interpretation and commencement/source holds remain separate.
+
+
+## U-186/U-187 — s 13 service-event and s 6 issuing-court continuity — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+### U-186 — s 13 service-event continuity
+
+Effected ordinary and shared-residence service now require positive internal event-correlation identities. The end-to-end s 13(1)(a)/(b) composition binds ordinary service and shared-residence personal service to the same event. Positive extraction, zero-token rejection and no-shared-residence conditionality regressions are present, with active-core projections.
+
+### U-187 — s 6(5) court continuity
+
+The final-order capture lifecycle now requires the lifecycle issuing-court identity to equal the service-court identity. The peace-officer identifying-court proof is composed with this lifecycle equality; a mismatch cannot be hidden by locally satisfying the service-actor predicate.
+
+**Verification:** exact-head full CI passed at `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5`, [workflow 53190575372](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53190575372). DVA-only boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory passed.
+
+**Batch 16 remains active:** the focused U-186/U-187 closures do not complete the global actor/protected-person, order/court/proceeding, chronology/evidence, alternatives/conditionality, semantic-vacuity/unused-fact and reverse-traceability audit. U-157 and external legal/source gates remain open.
