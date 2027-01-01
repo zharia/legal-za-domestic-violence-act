@@ -1,6 +1,6 @@
 # Current authoritative status — 1 January 2027
 
-**Main code head:** `341666ad568b3103953b86c10ae26501db194156`; exact-head full CI passed [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686).
+**Main code head:** `8d8b43cc0e1246f89c020232815f1b99cf5f445f`; exact-head full CI passed [53196441514](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686).
 
 **Completed foundation:** AR-001–AR-093 (Batches 1–10); A5's 52 definition-consumer candidates and 72 prescribed-use sites (Batch 11); AR-011–AR-030 (Batches 12–13); 18 Preamble/Arrangement units (Batch 14); 185 section 1 source units (Batch 15); 720/720 source-path locator mapping; and A1 technical source-evidence acceptance. Focused Batch 16 closures include U-158–U-190, with U-188/U-189/U-190 accepted by exact-head full CI.
 
@@ -1199,3 +1199,6 @@ The current technical checkpoint is `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5`. 
 
 
 - U-193 (Batch 16B): joined the s 8 warrant lifecycle to the s 6 final-order identity, issuing court and section 6 use-context; conditional handover also binds respondent and requires full s 8 breach-response compliance. Exact-head full CI [53196258747](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196258747) passed at d30edd4d1baa33e38a8418d04df74ca559f6a086. Source: source/b2-s8-s6-final-order-warrant-join-2027-01-01.md.
+
+
+- U-194 (Batch 16B): joined the s 8 warrant lifecycle to the s 5(2) interim-order identity, issuing court and interim use-context; conditional handover also binds respondent and requires full s 8 breach-response compliance. Exact-head full CI [53196441514](https://github.com/zharia/legal-za-domestic-violence-act) passed at 8d8b43cc0e1246f89c020232815f1b99cf5f445f. Source: source/b2-s8-s5-interim-order-warrant-join-2027-01-01.md.
