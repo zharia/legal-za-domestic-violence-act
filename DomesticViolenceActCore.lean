@@ -1856,12 +1856,16 @@ theorem act_only_core_s5_2_3_6_full_lifecycle_requires_prescribed_service_and_ef
       respondentServicePrescribedLinkFacts effectFacts) :
     DVASection1PrescribedQualifies
       respondentServicePrescribedLinkFacts.mannerEvidence.prescribedMatter ∧
+    respondentServicePrescribedLinkFacts.serviceFacts.servedRespondentIdentity =
+      lifecycleFacts.orderFacts.applicationRespondentIdentity ∧
     (effectFacts.orderEffective →
       (effectFacts.noticeOfExistenceAndContentServedOnRespondent ∧
-       effectFacts.effectiveDateYYYYMMDD = effectFacts.serviceDateYYYYMMDD)) :=
-  dva_s5_2_3_6_full_lifecycle_requires_prescribed_respondent_service_and_effect
-    lifecycleFacts orderPrescribedLinkFacts notificationPrescribedLinkFacts
-    respondentServicePrescribedLinkFacts effectFacts h
+       effectFacts.effectiveDateYYYYMMDD = effectFacts.serviceDateYYYYMMDD)) := by
+  have hBase :=
+    dva_s5_2_3_6_full_lifecycle_requires_prescribed_respondent_service_and_effect
+      lifecycleFacts orderPrescribedLinkFacts notificationPrescribedLinkFacts
+      respondentServicePrescribedLinkFacts effectFacts h
+  exact ⟨hBase.1,h.2.2.2.2.2.1,hBase.2⟩
 
 theorem act_only_core_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
     (lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts)
