@@ -540,8 +540,7 @@ theorem dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
         notificationPrescribedLinkFacts h.2.2.1 hNoOrder,
     h.2.2.2.1,
     h.2.2.2.2.1,
-    h.2.2.2.2.1,
-    h.2.2.2.2.2⟩
+    h.2.2.2.2.2.2⟩
 
 
 theorem dva_s5_4_b_c_lifecycle_rejects_notification_from_different_application
@@ -554,7 +553,7 @@ theorem dva_s5_4_b_c_lifecycle_rejects_notification_from_different_application
     ¬ DVASection5NoOrderPrescribedReturnLifecycleCompliant
       lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts := by
   intro h
-  rcases h with ⟨_,_,_,_,_,hApplication⟩
+  rcases h with ⟨_,_,_,_,_,_,hApplication⟩
   exact hWrongApplication hApplication
 
 
@@ -567,7 +566,7 @@ theorem dva_s5_4_b_c_lifecycle_rejects_different_application_record_identity
     ¬ DVASection5NoOrderPrescribedReturnLifecycleCompliant
       lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts := by
   intro h
-  rcases h with ⟨_,_,_,hApplication,_,_⟩
+  rcases h with ⟨_,_,_,hApplication,_,_,_⟩
   exact hWrongApplication hApplication
 
 theorem dva_s5_4_a_c_lifecycle_rejects_wrong_show_cause_notice_event
