@@ -125,3 +125,8 @@ Every module above is imported by `DomesticViolenceActCore.lean`. The unit matri
 ## U-146 — s 13(2) appropriate-case model
 
 The prior means-test trigger is removed. Assistance now activates only where the service is under the Act, a fee is payable and the DVA-qualified court determines the case appropriate; the same court identity and DVA-defined beneficiary are bound. Scheme coverage is recorded for complainant and respondent classes in appropriate cases. Added positive, negative and boundary regressions. Exact-head CI pending.
+
+
+## U-146 source correction — s 13(2) means test
+
+The controlling consolidated text and retained-text collation state that regulations under s 19 must provide State financial assistance to a complainant or respondent who does not have the means to pay service fees under the Act. The earlier court-appropriateness/court-qualification model contradicted that source and is superseded. The corrected typed model uses an explicit `beneficiaryLacksMeans` fact, scheme coverage for both beneficiary classes, Act-service and payable-fee conditions, and same-party identity. It does not invent a court determination or self-executing payment order. Regressions cover both party classes, missing respondent scheme coverage, wrong complainant/respondent identity and the no-means boundary. Exact-head CI pending.

@@ -397,3 +397,8 @@ The apparent nested-register gap was caused by reading only the hierarchy-schema
 ## U-146 identified and corrected in code — verification pending
 
 The s 13(2) model previously treated "appropriate cases" as a means test and did not bind the court duty to a DVA-qualified court. It now uses an explicit court appropriateness determination, same court identity and section 1 court qualification; the scheme covers both beneficiary classes without inventing means criteria. Added court mismatch/unqualified-court negatives and a non-appropriate-case boundary. Code commits are recorded in `docs/UNRESOLVED_ISSUES.md`; exact-head CI pending. AR-070 remains open.
+
+
+## U-146 source correction — 1 January 2027
+
+The earlier U-146 court-appropriateness interpretation was wrong. Retained s 13(2) expressly requires State assistance for a complainant or respondent who does not have the means to pay service fees. Removed the invented court trigger and restored the explicit means condition. Scheme coverage applies to both party classes; the fee route requires Act service, payable fee, lack of means and correct party identity. Added positive/negative party-class, identity and no-means boundary regressions. Implementation commits: `cf2b363d78a2d86c85e515973f20027af410ff6b`, `f552a142d2d93271302d35fee54f83665ac4c186`, `9f50c73d6c65b335856c7bf6306b823556a8a1c7`. Exact-head CI pending.

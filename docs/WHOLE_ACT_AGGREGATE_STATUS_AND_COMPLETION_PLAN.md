@@ -871,3 +871,8 @@ Batch 7 AR-061–AR-070 is active: s 9(4), s 10, s 11, s 12 and s 13. U-145 requ
 ## U-145 closed — 1 January 2027
 
 A schema-aware comparison of both nested-register table schemas confirms the 47 Batch 7 source paths (s 9(4): 6; s 10: 9; s 11: 16; s 12: 8; s 13: 8) have unique destination IDs present in the 693-row register and locator source IDs present in the 720-row ledger. The 43 rows in the s 10–14 acceptance table are 42 statutory units plus the s 14 component heading. The apparent omission/count discrepancy is resolved; U-145 is closed. The 676-row B1–B2 historical processing subset still requires its generator/input manifest and is separate.
+
+
+## 1 January 2027 — U-146 source correction
+
+The retained s 13(2) text expressly specifies lack of means as the eligibility condition. The prior court-appropriateness/court-qualification model was source-inaccurate and is superseded. The corrected model represents the statutory means test, both beneficiary classes, Act service, payable fee and party identity; it does not invent a court determination or individual payment order. Positive/negative party-class, identity and no-means boundary regressions added. Exact-head CI pending.

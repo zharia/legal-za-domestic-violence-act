@@ -74,3 +74,8 @@ Work required:
 ## U-146 — s 13(2) appropriate-case/court identity correction
 
 The statute says assistance must be made available "in appropriate cases"; it does not itself define this as a means test. The model now represents the court's appropriateness determination explicitly and binds the duty to a typed, DVA-qualified court with matching identity. Scheme coverage is for both complainant and respondent classes in appropriate cases. No external means test or regulation is invented. Negative court identity/qualification regressions and a non-appropriate-case boundary are added. U-146 is open pending exact-head full CI; AR-070 remains open.
+
+
+## U-146 source correction
+
+The retained s 13(2) text expressly requires State financial assistance for a complainant or respondent who does not have the means to pay fees of service under the Act. The earlier court-appropriateness/court-qualification model was source-inaccurate and is superseded. The corrected typed model represents the means condition, scheme coverage for both beneficiary classes, Act-service and payable-fee conditions, and same-party identity. It does not invent a court determination or an individual payment order. Exact-head CI pending.

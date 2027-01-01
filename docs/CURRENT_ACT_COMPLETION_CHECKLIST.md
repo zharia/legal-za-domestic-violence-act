@@ -536,3 +536,13 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Added typed DVA court facts, same-court identity and section 1 court qualification.
 - [x] Added negative mismatched/unqualified court regressions and non-appropriate-case boundary.
 - [ ] Exact-head full CI for the latest s 13(2) correction.
+
+
+## U-146 corrected statutory model
+
+- [x] Reconcile retained s 13(2) against the source: explicit "does not have the means" condition.
+- [x] Remove invented court-appropriateness and DVA court-qualification gates.
+- [x] Require scheme coverage for complainant and respondent classes lacking means.
+- [x] Require Act service, payable fee, lack of means and correct DVA party identity.
+- [x] Add positive/negative party-class, wrong-identity and no-means boundary regressions.
+- [ ] Exact-head full CI for corrected model.
