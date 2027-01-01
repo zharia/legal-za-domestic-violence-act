@@ -344,7 +344,10 @@ def DVASection5ClerkPostRespondentServiceSatisfied
   DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
   f.clerkFacts.personIdentity = f.clerkIdentity ∧
   (f.respondentServedOrReturnReceived →
-    (f.complainantNotifiedOfRespondentService ∧
+    (0 < f.notificationEventIdentity ∧
+      0 < f.serviceEventIdentity ∧
+      0 < f.interimOrderIdentity ∧
+      f.complainantNotifiedOfRespondentService ∧
       f.certifiedInterimOrderAndOriginalWarrantServedOnComplainant ∧
       f.serviceEffectedInPrescribedManner))
 
@@ -367,7 +370,9 @@ def DVASection5ClerkForwardCopiesSatisfied
   DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
   f.clerkFacts.personIdentity = f.clerkIdentity ∧
   (f.complainantServedOrReturnReceived →
-    (f.certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation ∧
+    (0 < f.forwardingEventIdentity ∧
+      0 < f.interimOrderIdentity ∧
+      f.certifiedOrderAndWarrantForwardedToComplainantChosenPoliceStation ∧
       f.forwardingInPrescribedManner))
 
 structure DVASection6ClerkReturnDateNotificationFacts where
