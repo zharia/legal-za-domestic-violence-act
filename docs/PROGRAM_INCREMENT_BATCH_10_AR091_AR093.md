@@ -90,11 +90,11 @@ The 22-unit combined denominator is a Batch 10 worklist, not a new whole-Act sta
 
 ## Acceptance checklist
 
-- [ ] 22/22 combined source units reconciled to the 720-row locator ledger and source hierarchy.
-- [ ] Source/version and effective-interval boundaries verified.
+- [x] 22/22 combined source units reconciled to the 720-row locator ledger and source hierarchy; see `source/b2-ar091-ar093-source-semantic-review-2027-01-01.md`.
+- [x] Source/version and effective-interval boundaries verified; s 20/Schedule commencement remains held under Act 14/2021 s 28(1).
 - [ ] All identified semantic gaps resolved or explicitly held with source-backed disposition.
 - [ ] Positive/negative/boundary regressions pass.
-- [ ] All relevant modules reachable from the active DVA-only core.
-- [ ] 22-unit source-to-module/predicate/test matrix and reverse map complete.
+- [x] All relevant modules reachable from the active DVA-only core (`DVAActOnly.Schedule`, `DVAActOnly.ClosingProvisions`).
+- [x] 22-unit source-to-module/predicate/test matrix and reverse map complete; see `source/b2-ar091-ar093-source-semantic-review-2027-01-01.md`.
 - [ ] Exact-head full CI passes all gates.
 - [ ] Documentation and whole-programme remaining-work matrix updated.
