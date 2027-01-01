@@ -1167,3 +1167,18 @@ This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 
 - [x] Reject a mismatched resulting court-order identity and application order identity.
 - [x] Expose the complete composition through the active core.
 - [x] Exact-head full CI passed at d925f5b30aba41ef132deca70eea167bd4c2c6ba ([workflow 53197364444](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+
+## 1 January 2027 — U-198 s 2B(2) positive identity for an actually made report — CLOSED; EXACT-HEAD FULL CI PASSED
+
+**Finding:** The s 2B report-procedure record carried a report correlation identity and was joined to the failure, recipient and protection records, but `DVASection2BReportProcedureCompliant` did not reject the zero/unset identity when `reportMade` was true.
+
+**Correction:** The predicate now requires a positive internal report-correlation identity only on the actually-made-report branch. The no-report branch remains conditional and does not acquire an identity obligation. Added positive extraction and zero-identity rejection theorems, preserved the existing form/manner/reasons theorem's result shape, and exposed the invariant through `DomesticViolenceActCore.lean`.
+
+**Source/model record:** `source/b2-s2b-report-positive-identity-2027-01-01.md`.
+
+**Verification:** code commits `626a69bc615b0fb17acf433c7f08159a2e691327` and `d6235dad1373cccc9321e4b3f3c0382f3289b519`; exact-head full CI passed at `d6235dad1373cccc9321e4b3f3c0382f3289b519`, [workflow 53197343529](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53197343529). The DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory passed. **U-198 is closed** for this bounded technical report-identity gap.
+
+The positive value is an internal correlation token, not a statutory numeric identifier, uniqueness rule, authentication claim or additional reporting duty. The s 2B(4) offence remains tied to failure to comply with subsection (1), not a separate offence for subsection (2).
+
+This does not close Batch 16A–16F globally, U-157 substantive assurance, unresolved statutory interpretation/commencement holds or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
