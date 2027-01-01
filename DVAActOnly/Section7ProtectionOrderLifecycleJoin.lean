@@ -546,8 +546,9 @@ def DVASection7_4AAppearanceOrderLifecycleCompliant
     (f : DVASection7_4AAppearanceOrderLifecycleFacts) : Prop :=
   DVASection7_4AAppearanceOrderCompliant f.appearanceFacts ∧
   DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
-  DVASection7_4AAppearanceOrderMatchesLifecycle
-    f.appearanceFacts f.lifecycleFacts
+  (f.appearanceFacts.appearanceOrderIssued →
+    DVASection7_4AAppearanceOrderMatchesLifecycle
+      f.appearanceFacts f.lifecycleFacts)
 
 structure DVASection7_4AWarrantLifecycleFacts where
   warrantFacts : DVASection7_4AWarrantFacts
@@ -557,8 +558,9 @@ def DVASection7_4AWarrantLifecycleCompliant
     (f : DVASection7_4AWarrantLifecycleFacts) : Prop :=
   DVASection7_4AWarrantCompliant f.warrantFacts ∧
   DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
-  DVASection7_4AAppearanceOrderMatchesLifecycle
-    f.warrantFacts.appearanceOrderFacts f.lifecycleFacts
+  (f.warrantFacts.warrantIssued →
+    DVASection7_4AAppearanceOrderMatchesLifecycle
+      f.warrantFacts.appearanceOrderFacts f.lifecycleFacts)
 
 structure DVASection7_4AReportLifecycleFacts where
   reportFacts : DVASection7_4AReportFacts
@@ -568,8 +570,9 @@ def DVASection7_4AReportLifecycleCompliant
     (f : DVASection7_4AReportLifecycleFacts) : Prop :=
   DVASection7_4AReportDutySatisfied f.reportFacts ∧
   DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
-  DVASection7_4AAppearanceOrderMatchesLifecycle
-    f.reportFacts.appearanceOrderFacts f.lifecycleFacts
+  (f.reportFacts.appearanceOrderFacts.appearanceOrderIssued →
+    DVASection7_4AAppearanceOrderMatchesLifecycle
+      f.reportFacts.appearanceOrderFacts f.lifecycleFacts)
 
 structure DVASection7_4AContextualApplicationLifecycleFacts where
   applicationFacts : DVASection7_4AContextualApplicationFacts
@@ -579,10 +582,11 @@ def DVASection7_4AContextualApplicationLifecycleCompliant
     (f : DVASection7_4AContextualApplicationLifecycleFacts) : Prop :=
   DVASection7_4AContextualApplicationSatisfied f.applicationFacts ∧
   DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
-  DVASection7_4AAppearanceOrderMatchesLifecycle
-    f.applicationFacts.appearanceOrderFacts f.lifecycleFacts ∧
-  DVASection7_4AAppearanceOrderMatchesLifecycle
-    f.applicationFacts.reportFacts.appearanceOrderFacts f.lifecycleFacts
+  (f.applicationFacts.respondentAppearsPursuantToParagraphAOrder →
+    (DVASection7_4AAppearanceOrderMatchesLifecycle
+      f.applicationFacts.appearanceOrderFacts f.lifecycleFacts ∧
+     DVASection7_4AAppearanceOrderMatchesLifecycle
+      f.applicationFacts.reportFacts.appearanceOrderFacts f.lifecycleFacts))
 
 structure DVASection7_4ARecordProductionLifecycleFacts where
   recordProductionFacts : DVASection7_4ARecordProductionFacts
@@ -592,8 +596,9 @@ def DVASection7_4ARecordProductionLifecycleCompliant
     (f : DVASection7_4ARecordProductionLifecycleFacts) : Prop :=
   DVASection7_4ARecordProductionCompliant f.recordProductionFacts ∧
   DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
-  DVASection7_4AAppearanceOrderMatchesLifecycle
-    f.recordProductionFacts.appearanceOrderFacts f.lifecycleFacts
+  (f.recordProductionFacts.recordProducedAsEvidenceAtEnquiry →
+    DVASection7_4AAppearanceOrderMatchesLifecycle
+      f.recordProductionFacts.appearanceOrderFacts f.lifecycleFacts)
 
 theorem dva_s7_4a_appearance_order_binds_same_s6_order_court_and_respondent
     (f : DVASection7_4AAppearanceOrderLifecycleFacts)
