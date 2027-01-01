@@ -1,6 +1,6 @@
 # Program Increment — Batch 10 (AR-091–AR-093)
 
-**Status:** Active  
+**Status:** Accepted (1 January 2027)  
 **Date:** 1 January 2027  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Predecessor:** Batch 9 AR-081–AR-090 accepted; 62/62 nested units and exact-head CI passed.
@@ -92,9 +92,14 @@ The 22-unit combined denominator is a Batch 10 worklist, not a new whole-Act sta
 
 - [x] 22/22 combined source units reconciled to the 720-row locator ledger and source hierarchy; see `source/b2-ar091-ar093-source-semantic-review-2027-01-01.md`.
 - [x] Source/version and effective-interval boundaries verified; s 20/Schedule commencement remains held under Act 14/2021 s 28(1).
-- [ ] All identified semantic gaps resolved or explicitly held with source-backed disposition.
-- [ ] Positive/negative/boundary regressions pass.
+- [x] All identified semantic gaps resolved or explicitly held with source-backed disposition; U-154 closes the same-proclamation identity gap in s 22.
+- [x] Positive/negative/boundary regressions pass for the recorded DVA-only conditions, including U-154's mismatched-proclamation negative.
 - [x] All relevant modules reachable from the active DVA-only core (`DVAActOnly.Schedule`, `DVAActOnly.ClosingProvisions`).
 - [x] 22-unit source-to-module/predicate/test matrix and reverse map complete; see `source/b2-ar091-ar093-source-semantic-review-2027-01-01.md`.
-- [ ] Exact-head full CI passes all gates.
-- [ ] Documentation and whole-programme remaining-work matrix updated.
+- [x] Exact-head full CI passed at `${head}` ([workflow](${run})).
+- [x] Documentation and whole-programme remaining-work matrix updated.
+
+
+## Acceptance record — 1 January 2027
+
+Batch 10 AR-091–AR-093 is accepted for its 22 combined source units, active DVA-only model/test mapping, reverse traceability and exact-head executable verification. U-154 closes the s 22 same-proclamation identity gap. Full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)). Whole-Act assurance and independent legal review remain separate open gates.
