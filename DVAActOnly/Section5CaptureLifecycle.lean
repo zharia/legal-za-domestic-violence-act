@@ -542,6 +542,51 @@ private def s5NoOrderReturnCaptureFixture :
     returnIdentity := 700
     returnCapture := s5NoOrderReturnConsumer }
 
+private def s5NoOrderServicePrescribedLinkFixture :
+    DVASection5NoOrderServicePrescribedLinkFacts :=
+  { applicationIdentity := 500
+    serviceFacts := {
+      clerkIdentity := 50
+      clerkFacts := s5NoOrderReturnConsumer.clerkFacts
+      courtDirectedClerkToCauseRespondentService := True
+      certifiedApplicationAndSupportingAffidavitsServed := True
+      prescribedShowCauseNoticeServed := True
+      serviceEffectedInPrescribedManner := True
+      serviceEventIdentity := 520
+      showCauseNoticeIdentity := 501 }
+    noticeEvidence := {
+      useSite := .section5NoOrderShowCauseNotice
+      eventIdentity := 501
+      matterIdentity := 501
+      prescribedMatter := {
+        matterIdentity := 501
+        providedForBySection19Regulation := True } }
+    mannerEvidence := {
+      useSite := .section5NoOrderServiceManner
+      eventIdentity := 520
+      matterIdentity := 501
+      prescribedMatter := {
+        matterIdentity := 501
+        providedForBySection19Regulation := True } } }
+
+private def s5NoOrderNotificationPrescribedLinkFixture :
+    DVASection5NoOrderNotificationPrescribedLinkFacts :=
+  { notificationFacts := s5NoOrderReturnCaptureFixture.notificationFacts
+    formEvidence := {
+      useSite := .section5NoOrderNotificationForm
+      eventIdentity := 521
+      matterIdentity := 500
+      prescribedMatter := {
+        matterIdentity := 500
+        providedForBySection19Regulation := True } }
+    mannerEvidence := {
+      useSite := .section5NoOrderNotificationManner
+      eventIdentity := 521
+      matterIdentity := 500
+      prescribedMatter := {
+        matterIdentity := 500
+        providedForBySection19Regulation := True } } }
+
 example : DVASection5NoInterimOrderReturnCaptureLinked
     s5NoOrderReturnCaptureFixture := by
   simp [DVASection5NoInterimOrderReturnCaptureLinked,
@@ -561,6 +606,36 @@ example : DVASection5NoInterimOrderReturnCaptureLinked
     DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies,
     s5NoOrderReturnCaptureFixture,s5NoOrderApplicationFacts,
+    s5NoOrderReturnConsumer,s5CaptureRelationship,s5CapturePhysicalAbuse]
+
+example : DVASection5NoOrderPrescribedReturnLifecycleCompliant
+    s5NoOrderReturnCaptureFixture
+    s5NoOrderServicePrescribedLinkFixture
+    s5NoOrderNotificationPrescribedLinkFixture := by
+  simp [DVASection5NoOrderPrescribedReturnLifecycleCompliant,
+    DVASection5NoInterimOrderReturnCaptureLinked,
+    DVASection5NoOrderServicePrescribedLinked,
+    DVASection5NoOrderNotificationPrescribedLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection5ClerkNoInterimOrderNotificationSatisfied,
+    DVASection5ClerkCauseRespondentServiceSatisfied,
+    DVASection1ComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1PrescribedUseEvidenceQualifies,
+    DVASection1PrescribedQualifies,
+    s5NoOrderReturnCaptureFixture,s5NoOrderServicePrescribedLinkFixture,
+    s5NoOrderNotificationPrescribedLinkFixture,s5NoOrderApplicationFacts,
     s5NoOrderReturnConsumer,s5CaptureRelationship,s5CapturePhysicalAbuse]
 
 example : ¬ DVASection5NoInterimOrderReturnCaptureLinked
