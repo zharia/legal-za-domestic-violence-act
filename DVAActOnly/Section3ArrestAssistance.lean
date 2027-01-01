@@ -428,7 +428,7 @@ theorem dva_s3_3_explanation_when_possible_requires_positive_notice_identity
     0 < f.noticeIdentity := by
   have hObligations :=
     dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice f h hGateway
-  exact (hObligations.2.2.2.2.2.2 hPossible).2.2.2.1.2
+  exact (hObligations.2.2.2.2.2.2 hPossible).2.2.2.2
 
 theorem dva_s3_3_rejects_zero_prescribed_list_identity
     (f : DVASection3AssistanceFacts)
@@ -529,7 +529,7 @@ theorem dva_s3_3_rejects_explanation_for_different_complainant
       f.arrestFacts.complainantIdentity) : False := by
   have hObligations :=
     dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice f h hGateway
-  exact hWrong (hObligations.2.2.2.2.2 hPossible).2.2.2
+  exact hWrong (hObligations.2.2.2.2.2.2 hPossible).2.2.2.1
 
 example (complainant : DVASection1ComplainantEvidence) :
     ¬ DVASection3AssistanceCompliant
