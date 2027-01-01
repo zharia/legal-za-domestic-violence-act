@@ -32,11 +32,26 @@ Complete source/version, nested-unit, semantic, executable proof/test and revers
 | AR-089 | s 19(1)–(2) | Ministerial regulations, subject classes, prior parliamentary submission, conditional Finance consultation and penalty limit. |
 | AR-090 | s 19A | Twelve-month instrument submission, one-month failure report, reasons and late-submission validity saving. |
 
+## Source/version and commencement partition
+
+| DVA provision | Act 14 of 2021 amendment | Commencement treatment |
+|---|---|---|
+| s 17(4) | s 22 | s 28(1) proclamation-dependent interval remains held. |
+| s 18 | s 23 | s 28(1) proclamation-dependent interval remains held. |
+| s 18A | s 24 | s 28(1) proclamation-dependent interval remains held. |
+| s 18B | s 25 | s 28(1) proclamation-dependent interval remains held. |
+| s 19A | s 26 | s 28(2): commenced on publication, 28 January 2022. |
+| s 19 | s 27 | s 28(1) proclamation-dependent interval remains held. |
+
+s 19A's 12-month deadline is measured from assent (25 January 2022), not publication (28 January 2022): deadline 25 January 2023. The failure-report duty is before the end of February 2023. The model uses 28 February only as a date boundary and separately requires `failureReportBeforeMonthEnd`.
+
 ## Work packages
 
 1. **Source/version reconciliation**
    - Verify all 61 canonical source IDs against the consolidated Act and permitted amending instruments.
-   - Preserve Act 14/2021 s 28(1) commencement holds for ss 17–19A.
+   - Preserve Act 14/2021 s 28(1) commencement holds for s 17(4), s 18, s 18A, s 18B and s 19.
+   - Do not apply the s 28(1) hold to s 19A: Act 14 s 26 inserted it and s 28(2) commenced it on publication, 28 January 2022.
+   - For s 19A, measure the 12-month submission period from assent, 25 January 2022 (deadline 25 January 2023); failure reports are due before the end of February 2023, with 28 February only a date boundary marker plus a separate before-month-end condition.
    - Preserve the s 18(1) trailing authorisation-qualifier interpretation as an explicit unresolved reading; do not select broad or narrow scope without an authorised resolution.
    - Preserve the externally evidenced complete DPP set in s 18(2); do not invent a fixed DPP count or office qualification.
 2. **Semantic review**
