@@ -723,7 +723,7 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 ## Batch 16 status — 1 January 2027
 
 - [x] U-158 implementation: s 8(1)–(2) lifecycle same-order/same-warrant composition, positive and two negative regressions, theorem and active-core projection.
-- [ ] Exact-head full CI at `048e2539364019e5c95a075045ef044a963b42e3` (pending).
+- [x] U-158 exact-head full CI passed at `048e2539364019e5c95a075045ef044a963b42e3` ([workflow 53115353201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53115353201)).
 - [ ] Complete actor/protected-person continuity audit.
 - [ ] Complete remaining order/court/proceeding continuity audit.
 - [ ] Complete incident/communication/document/service/notification identity and chronology audit.
@@ -774,3 +774,16 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Exposed s 2B(4)/s 17(4) offence identity and required offence elements in the active core.
 - [x] Exact-head full CI passed at `cec9c29f467747ef32c53db4e1a1afa2a4c3338c` ([workflow 53119026526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53119026526)); executable inventory output confirms `3` months.
 - [ ] Remaining Batch 16A–16F actor, order, chronology, alternative and semantic-vacuity audits.
+
+
+## Batch 16 — U-164 implementation checkpoint (1 January 2027)
+
+- [x] U-158 s 8(1)–(2) warrant lifecycle composition and exact-head CI.
+- [x] U-159 representative s 4 application/capture/submission continuity.
+- [x] U-160 four unused proof arguments corrected without linter suppression.
+- [x] U-161 s 4A optional-evidence theorem made non-vacuous.
+- [x] U-162 all 154 DVA-only modules reachable; duplicate import removed.
+- [x] U-163 s 17(4) imprisonment maximum corrected to three months.
+- [ ] U-164 s 5(7)(b) prescribed-notification evidence composed into service-return lifecycle; implementation and core projection committed, exact-head CI pending.
+- [ ] Remaining actor/protected-person, order/court/proceeding, incident/document chronology, statutory alternatives and semantic-vacuity audits.
+- [ ] A1 source currency/effective intervals and Gazette image review; U-083/U-096 interpretation; commencement/external-law holds; independent South African legal review.

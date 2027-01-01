@@ -506,3 +506,8 @@ The active `DomesticViolenceActCore.lean` import graph reaches all 154 `DVAActOn
 - `DVAActOnly.Offences.DVASection17Subsection4OffenceCommitted` is definitionally the same s 2B(4) failure offence; the active core now exposes that equality and projects each required offence element.
 - `DVASection17Subsection4Penalty.maximumImprisonmentMonths` is **3**, as required by current DVA s 17(4), not 36. The active core exposes the exact ceiling and a negative 36-month boundary.
 - Exact-head full CI passed at `cec9c29f467747ef32c53db4e1a1afa2a4c3338c` ([workflow 53119026526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53119026526)); executable inventory printed the three-month maximum.
+
+
+## U-164 — s 5(7)(b) prescribed-notification continuity
+
+The accepted source/model matrix's base s 5(7)(b)–(c) service-return lifecycle did not itself require the separate prescribed-use evidence link. The new composite in `DVAActOnly.Section5CaptureLifecycle` requires the prescribed notification form/manner and complainant-service manner link, bound to the exact same lifecycle service facts, notification event and interim order. The active core exposes the composite. Implementation `5b44a4d035249e04382a1291e799c0497c90adfd`; core projection `e2ef41258311b09f256d820ca02ee3abefd24bf3`; exact-head CI pending. Source: current DVA s 5(7)(b)–(c), and `DVAActOnly.Section5PrescribedLink`.

@@ -1013,3 +1013,8 @@ The 154-file `DVAActOnly` module inventory was compared with the active core's r
 The active model's former 36-month imprisonment ceiling contradicted the current enacted DVA s 17(4), which provides a maximum of three months for the s 2B(4) failure-to-report offence. Corrected the active penalty value to 3 months; added a positive exact-value theorem and a negative `≠ 36` regression; exposed both through the active core. The s 2B(4) offence identity and required adult/protected-person/trigger/noncompliance conditions are now also projected from s 17(4) through the active core.
 
 Exact-head full CI passed at `cec9c29f467747ef32c53db4e1a1afa2a4c3338c` ([workflow 53119026526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53119026526)); the executable model inventory printed the three-month ceiling. **AR-007 source/model correction: CLOSED.**
+
+
+## 1 January 2027 — U-164 cross-section correction in progress
+
+U-164 identifies a composition gap in the s 5(7)(b)–(c) service-return lifecycle: the base lifecycle did not require the separately modelled prescribed notification form/manner evidence. A new composite now binds the prescribed link to the identical lifecycle service facts, event and interim-order identity, with a negative unprescribed-notification theorem and active-core projection. Implementation heads: `5b44a4d035249e04382a1291e799c0497c90adfd` and `e2ef41258311b09f256d820ca02ee3abefd24bf3`. Exact-head full CI pending. Batch 16 remains active; this is one confirmed defect, not global acceptance.

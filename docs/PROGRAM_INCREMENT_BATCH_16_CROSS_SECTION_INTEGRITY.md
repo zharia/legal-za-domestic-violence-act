@@ -113,3 +113,12 @@ Exact-head full CI passed at `b8a5feea22292429bfabb29484dd1eaa346e95a2` ([workfl
 - [x] Expose the exact s 2B(4)/s 17(4) offence identity and required elements through the active core.
 - [x] Exact-head full CI passed at `cec9c29f467747ef32c53db4e1a1afa2a4c3338c` ([workflow 53119026526](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53119026526)); executable output confirms three months.
 - [ ] Remaining Batch 16A–16F cross-section audits.
+
+
+## U-164 — s 5(7)(b) notification form/manner continuity (1 January 2027)
+
+**Finding:** The lifecycle `DVASection5ServiceReturnLifecycleCompliant` accepted the base clerk post-service facts and capture/forwarding joins without requiring the separately defined `DVASection5PostRespondentServicePrescribedLinked` evidence. The s 5(7)(b) notification could therefore bypass its prescribed form/manner evidence in the composed lifecycle.
+
+**Correction:** Added `DVASection5ServiceReturnPrescribedLifecycleFacts` and `DVASection5ServiceReturnPrescribedLifecycleCompliant`, requiring the full prescribed-use link and exact equality of the embedded service facts with the lifecycle facts. The link binds prescribed notification form/manner to the same notification event and interim order, and complainant-service manner to the same service event/order. Added theorem and negative unprescribed-notification theorem, and exposed the composed result in `DomesticViolenceActCore.lean`.
+
+**Implementation:** `5b44a4d035249e04382a1291e799c0497c90adfd`; active-core projection `e2ef41258311b09f256d820ca02ee3abefd24bf3`. **Verification:** exact-head full CI pending. Do not mark U-164 or Batch 16 accepted until the full workflow passes.
