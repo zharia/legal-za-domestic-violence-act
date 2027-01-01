@@ -90,7 +90,8 @@ def DVASection2AssistanceCompliant
       f.noticeOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
       f.noticeRecipientIdentity = f.complainantIdentity ∧
       f.noticeLanguage = f.complainantChosenOfficialLanguage ∧
-      f.noticeLanguageIsOfficial) ∧
+      f.noticeLanguageIsOfficial ∧
+      0 < f.noticeIdentity) ∧
   (f.explanationReasonablyPossible →
     f.noticeContentExplained ∧
       f.remediesExplained ∧
@@ -98,7 +99,8 @@ def DVASection2AssistanceCompliant
         f.criminalComplaintRightExplained) ∧
       f.explanationInPrescribedManner ∧
       f.explanationOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
-      f.explanationRecipientIdentity = f.complainantIdentity)
+      f.explanationRecipientIdentity = f.complainantIdentity ∧
+      0 < f.explanationIdentity)
 
 theorem dva_s2_assistance_requires_saps_member
     (f : DVASection2AssistanceFacts)
@@ -144,7 +146,7 @@ theorem dva_s2_notice_conditionally_requires_chosen_official_language
       f.noticeLanguage = f.complainantChosenOfficialLanguage ∧
       f.noticeLanguageIsOfficial := by
   rcases (h.2.2.2.2.2.2.2.2.2.1 hPossible) with
-    ⟨hHanded, hContent, _, _, hLanguage, hOfficial⟩
+    ⟨hHanded, hContent, _, _, hLanguage, hOfficial, _⟩
   exact ⟨hHanded, hContent, hLanguage, hOfficial⟩
 
 theorem dva_s2_explanation_conditionally_covers_remedies_and_complaint_right
@@ -157,7 +159,7 @@ theorem dva_s2_explanation_conditionally_covers_remedies_and_complaint_right
         f.criminalComplaintRightExplained) ∧
       f.explanationInPrescribedManner := by
   rcases (h.2.2.2.2.2.2.2.2.2.2 hPossible) with
-    ⟨hContent, hRemedies, hCriminal, hManner, _, _⟩
+    ⟨hContent, hRemedies, hCriminal, hManner, _, _, _⟩
   exact ⟨hContent, hRemedies, hCriminal, hManner⟩
 
 theorem dva_s2_notice_binds_same_saps_member_and_complainant
@@ -167,7 +169,7 @@ theorem dva_s2_notice_binds_same_saps_member_and_complainant
     f.noticeOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
       f.noticeRecipientIdentity = f.complainantIdentity := by
   rcases (h.2.2.2.2.2.2.2.2.2.1 hPossible) with
-    ⟨_, _, hOfficer, hRecipient, _, _⟩
+    ⟨_, _, hOfficer, hRecipient, _, _, _⟩
   exact ⟨hOfficer, hRecipient⟩
 
 theorem dva_s2_explanation_binds_same_saps_member_and_complainant
@@ -177,8 +179,49 @@ theorem dva_s2_explanation_binds_same_saps_member_and_complainant
     f.explanationOfficerIdentity = f.memberOfSAPSFact.personIdentity ∧
       f.explanationRecipientIdentity = f.complainantIdentity := by
   rcases (h.2.2.2.2.2.2.2.2.2.2 hPossible) with
-    ⟨_, _, _, _, hOfficer, hRecipient⟩
+    ⟨_, _, _, _, hOfficer, hRecipient, _⟩
   exact ⟨hOfficer, hRecipient⟩
+
+
+theorem dva_s2_notice_when_possible_requires_positive_identity
+    (f : DVASection2AssistanceFacts)
+    (h : DVASection2AssistanceCompliant f)
+    (hPossible : f.noticeReasonablyPossible) :
+    0 < f.noticeIdentity := by
+  rcases h.2.2.2.2.2.2.2.2.2.1 hPossible with
+    ⟨_, _, _, _, _, _, hPositive⟩
+  exact hPositive
+
+theorem dva_s2_explanation_when_possible_requires_positive_identity
+    (f : DVASection2AssistanceFacts)
+    (h : DVASection2AssistanceCompliant f)
+    (hPossible : f.explanationReasonablyPossible) :
+    0 < f.explanationIdentity := by
+  rcases h.2.2.2.2.2.2.2.2.2.2 hPossible with
+    ⟨_, _, _, _, _, _, hPositive⟩
+  exact hPositive
+
+theorem dva_s2_rejects_zero_notice_identity_when_notice_possible
+    (f : DVASection2AssistanceFacts)
+    (hPossible : f.noticeReasonablyPossible)
+    (hZero : f.noticeIdentity = 0) :
+    ¬ DVASection2AssistanceCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s2_notice_when_possible_requires_positive_identity f h hPossible
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s2_rejects_zero_explanation_identity_when_explanation_possible
+    (f : DVASection2AssistanceFacts)
+    (hPossible : f.explanationReasonablyPossible)
+    (hZero : f.explanationIdentity = 0) :
+    ¬ DVASection2AssistanceCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s2_explanation_when_possible_requires_positive_identity f h hPossible
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
 
 theorem dva_s2_requires_dva_defined_complainant
     (f : DVASection2AssistanceFacts)
@@ -288,6 +331,68 @@ private def s2ReportOnlyFixture : DVASection2AssistanceFacts :=
     explanationInPrescribedManner := False
     explanationOfficerIdentity := 0
     explanationRecipientIdentity := 0 }
+
+
+private def s2NoticeExplanationFixture : DVASection2AssistanceFacts :=
+  { s2ReportOnlyFixture with
+    noticeIdentity := 31
+    noticeReasonablyPossible := True
+    noticeHandedToComplainant := True
+    noticeContainsPrescribedInformation := True
+    noticeOfficerIdentity := 1
+    noticeRecipientIdentity := 20
+    noticeLanguage := 1
+    noticeLanguageIsOfficial := True
+    explanationIdentity := 32
+    explanationReasonablyPossible := True
+    noticeContentExplained := True
+    remediesExplained := True
+    criminalComplaintRightApplicable := True
+    criminalComplaintRightExplained := True
+    explanationInPrescribedManner := True
+    explanationOfficerIdentity := 1
+    explanationRecipientIdentity := 20 }
+
+example : DVASection2AssistanceCompliant s2NoticeExplanationFixture := by
+  simp [DVASection2AssistanceCompliant,DVASection2AssistanceTrigger,
+    DVASection1MemberOfSAPSQualifies,DVASection1ComplainantPersonIdentity,
+    s2ComplainantEvidence,DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s2ReportOnlyFixture,
+    s2NoticeExplanationFixture]
+
+example : ¬ DVASection2AssistanceCompliant
+    { s2NoticeExplanationFixture with noticeIdentity := 0 } := by
+  simp [DVASection2AssistanceCompliant,DVASection2AssistanceTrigger,
+    DVASection1MemberOfSAPSQualifies,DVASection1ComplainantPersonIdentity,
+    s2ComplainantEvidence,DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s2ReportOnlyFixture,
+    s2NoticeExplanationFixture]
+
+example : ¬ DVASection2AssistanceCompliant
+    { s2NoticeExplanationFixture with explanationIdentity := 0 } := by
+  simp [DVASection2AssistanceCompliant,DVASection2AssistanceTrigger,
+    DVASection1MemberOfSAPSQualifies,DVASection1ComplainantPersonIdentity,
+    s2ComplainantEvidence,DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,s2ReportOnlyFixture,
+    s2NoticeExplanationFixture]
 
 example : ¬ DVASection2AssistanceCompliant
     { s2ReportOnlyFixture with complainantIdentity := 99 } := by
