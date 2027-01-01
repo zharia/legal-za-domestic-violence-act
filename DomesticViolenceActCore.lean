@@ -2164,6 +2164,17 @@ theorem act_only_core_s5_4_b_no_order_notification_requires_positive_event_ident
   dva_s5_4_b_no_order_notification_requires_positive_event_identity
     f h hNoOrder
 
+theorem act_only_core_s5_4_b_c_application_identity_matches_underlying_application
+    (lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts)
+    (servicePrescribedLinkFacts : DVASection5NoOrderServicePrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5NoOrderNotificationPrescribedLinkFacts)
+    (h : DVASection5NoOrderPrescribedReturnLifecycleCompliant
+      lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts) :
+    lifecycleFacts.applicationIdentity =
+      lifecycleFacts.applicationFacts.applicationIdentity :=
+  (dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
+    lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts h).2.2.1
+
 theorem act_only_core_s5_4_b_c_notification_application_identity_matches_lifecycle
     (lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts)
     (servicePrescribedLinkFacts : DVASection5NoOrderServicePrescribedLinkFacts)
@@ -2173,7 +2184,7 @@ theorem act_only_core_s5_4_b_c_notification_application_identity_matches_lifecyc
     notificationPrescribedLinkFacts.notificationFacts.applicationIdentity =
       lifecycleFacts.applicationIdentity :=
   (dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
-    lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts h).2.2.2
+    lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts h).2.2.2.2
 
 theorem act_only_core_s5_4_a_triggered_service_requires_positive_event_and_notice_identities
     (f : DVASection5ClerkCauseServiceFacts)
@@ -2241,6 +2252,7 @@ theorem act_only_core_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notif
     (notificationPrescribedLinkFacts.notificationFacts.interimOrderNotIssued →
       (DVASection1PrescribedQualifies notificationPrescribedLinkFacts.formEvidence.prescribedMatter ∧
        DVASection1PrescribedQualifies notificationPrescribedLinkFacts.mannerEvidence.prescribedMatter)) ∧
+    lifecycleFacts.applicationIdentity = lifecycleFacts.applicationFacts.applicationIdentity ∧
     servicePrescribedLinkFacts.applicationIdentity = lifecycleFacts.applicationIdentity ∧
     notificationPrescribedLinkFacts.notificationFacts.applicationIdentity =
       lifecycleFacts.applicationIdentity :=
