@@ -4156,4 +4156,43 @@ theorem act_only_core_s7_7_limited_period_binds_same_order_and_court
     f.limitedPeriodFacts.courtIdentity = f.lifecycleFacts.courtIdentity :=
   dva_s7_7_limited_period_binds_same_order_and_court f h
 
+
+theorem act_only_core_s7_4a_appearance_order_binds_same_s6_order_court_and_respondent
+    (f : DVASection7_4AAppearanceOrderLifecycleFacts)
+    (h : DVASection7_4AAppearanceOrderLifecycleCompliant f) :
+    f.appearanceFacts.protectionOrderIdentity = f.lifecycleFacts.protectionOrderIdentity ∧
+    f.appearanceFacts.hearingCourtIdentity = f.lifecycleFacts.courtIdentity ∧
+    f.appearanceFacts.respondentIdentity = f.lifecycleFacts.respondentIdentity :=
+  dva_s7_4a_appearance_order_binds_same_s6_order_court_and_respondent f h
+
+theorem act_only_core_s7_4a_warrant_binds_same_s6_order_lifecycle
+    (f : DVASection7_4AWarrantLifecycleFacts)
+    (h : DVASection7_4AWarrantLifecycleCompliant f) :
+    DVASection7_4AAppearanceOrderMatchesLifecycle
+      f.warrantFacts.appearanceOrderFacts f.lifecycleFacts :=
+  h.2.2
+
+theorem act_only_core_s7_4a_report_binds_same_s6_order_lifecycle
+    (f : DVASection7_4AReportLifecycleFacts)
+    (h : DVASection7_4AReportLifecycleCompliant f) :
+    DVASection7_4AAppearanceOrderMatchesLifecycle
+      f.reportFacts.appearanceOrderFacts f.lifecycleFacts :=
+  h.2.2
+
+theorem act_only_core_s7_4a_contextual_application_binds_same_s6_order_lifecycle
+    (f : DVASection7_4AContextualApplicationLifecycleFacts)
+    (h : DVASection7_4AContextualApplicationLifecycleCompliant f) :
+    DVASection7_4AAppearanceOrderMatchesLifecycle
+      f.applicationFacts.appearanceOrderFacts f.lifecycleFacts ∧
+    DVASection7_4AAppearanceOrderMatchesLifecycle
+      f.applicationFacts.reportFacts.appearanceOrderFacts f.lifecycleFacts :=
+  ⟨h.2.2.1,h.2.2.2⟩
+
+theorem act_only_core_s7_4a_record_production_binds_same_s6_order_lifecycle
+    (f : DVASection7_4ARecordProductionLifecycleFacts)
+    (h : DVASection7_4ARecordProductionLifecycleCompliant f) :
+    DVASection7_4AAppearanceOrderMatchesLifecycle
+      f.recordProductionFacts.appearanceOrderFacts f.lifecycleFacts :=
+  h.2.2
+
 end DomesticViolenceAct
