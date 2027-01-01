@@ -7,11 +7,11 @@ namespace DomesticViolenceAct
 # DVA section 13(2) — respondent fee-beneficiary definition link
 
 The section 13(2) fee-assistance scheme names the DVA-defined complainant
-and respondent classes. The existing service-fee predicate already binds
-the complainant branch to the DVA s 1 complainant definition. This bridge
-adds the corresponding DVA s 1 respondent/complainant definition link for
-the respondent branch, without importing external means-testing or service
-rules.
+and respondent classes where the beneficiary lacks the means to pay. The
+service-fee predicate binds the complainant branch to the DVA s 1 complainant
+definition. This bridge adds the corresponding DVA s 1 respondent/complainant
+definition link for the respondent branch; the detailed means-assessment
+procedure remains outside this formalisation.
 -/
 
 structure DVASection13FeeBeneficiaryDefinitionLinkFacts where
@@ -27,7 +27,7 @@ def DVASection13FeeBeneficiaryDefinitionLinkedCompliant
     (f.feeFacts.beneficiaryRole = .complainant ∨
       ((f.feeFacts.serviceIsUnderThisAct ∧
         f.feeFacts.feeForServiceIsPayable ∧
-        f.feeFacts.courtDeterminedCaseAppropriate) →
+        f.feeFacts.beneficiaryLacksMeans) →
         ∃ respondentLink,
           f.respondentLinkFacts = some respondentLink ∧
           DVASection1RespondentComplainantDefinitionLinkQualifies respondentLink ∧
@@ -53,7 +53,7 @@ theorem dva_s13_2_respondent_fee_beneficiary_requires_DVA_respondent_link
   rcases h with ⟨_hServiceFee, ⟨_hDocument, hRoleOrConditionalLink⟩⟩
   rcases hRoleOrConditionalLink with hComplainant | hRespondentLink
   · exact False.elim (by rw [hRespondent] at hComplainant; contradiction)
-  · exact hRespondentLink ⟨hService,hFee,hAppropriate⟩
+  · exact hRespondentLink ⟨hService,hFee,hMeans⟩
 
 theorem dva_s13_2_complainant_fee_beneficiary_uses_existing_DVA_complainant_link
     (f : DVASection13FeeBeneficiaryDefinitionLinkFacts)
@@ -121,26 +121,19 @@ private def s13FeeRespondentLink (complainant respondent : Nat) :
     complainantEvidence := s13FeeComplainantEvidence complainant respondent }
 
 private def s13FeeScheme : DVASection13FinancialAssistanceSchemeFacts :=
-  { complainantAppropriateCasesCovered := True
-    respondentAppropriateCasesCovered := True }
-
-private def s13FeeCourtFacts : DVASection1CourtFacts :=
-  { courtIdentity := 1
-    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
-
+  { complainantWithoutMeansCovered := True
+    respondentWithoutMeansCovered := True }
 
 private def s13RespondentFeeFacts : DVASection13ServiceFeeFacts :=
   { serviceDocumentIdentity := 31
-    courtIdentity := 1
-    courtFacts := s13FeeCourtFacts
     serviceIsUnderThisAct := True
     feeForServiceIsPayable := True
+    beneficiaryLacksMeans := True
     complainantIdentity := 10
     complainantEvidence := s13FeeComplainantEvidence 10 20
     respondentIdentity := 20
     beneficiaryRole := .respondent
-    beneficiaryIdentity := 20
-    courtDeterminedCaseAppropriate := True }
+    beneficiaryIdentity := 20 }
 
 private def s13RespondentFeeLink :
     DVASection13FeeBeneficiaryDefinitionLinkFacts :=
@@ -249,7 +242,7 @@ example : DVASection13FeeBeneficiaryDefinitionLinkedCompliant
     { s13RespondentFeeLink with
       feeFacts := {
         s13RespondentFeeFacts with
-        courtDeterminedCaseAppropriate := False }
+        beneficiaryLacksMeans := False }
       respondentLinkFacts := none } := by
   simp [DVASection13FeeBeneficiaryDefinitionLinkedCompliant,
     DVASection13ServiceFeeAssistanceCompliant,
