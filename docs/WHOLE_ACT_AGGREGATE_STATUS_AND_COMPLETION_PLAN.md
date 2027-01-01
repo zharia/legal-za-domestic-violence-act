@@ -920,3 +920,12 @@ The historical 676-row B1–B2 input membership is reconstructed in `source/b1-b
 Batch 10 AR-091–AR-093 is active. Its combined scope is 22 source units: 13 from the nested register and nine supplemental Schedule parent/operation IDs. It covers s 20/Schedule, s 21 and s 22. See `docs/PROGRAM_INCREMENT_BATCH_10_AR091_AR093.md`.
 
 Remaining programme gates: Batch 10 acceptance; whole-Act semantic/reverse traceability; 52-term definition-consumer audit; semantic-vacuity/cross-section identity integrity; U-096/U-076 and s 5C timing interpretations; A1 source-currency/visual review; commencement holds; independent South African legal review.
+
+
+## 1 January 2027 — Batch 9 and Batch 10 accepted
+
+Batch 9 AR-081–AR-090: 62/62 unique nested units, corrected active module/predicate/test mapping, reverse module-to-source map and exact-head full CI. U-150 covers both party classes and all five legal-aid recipient classes; U-151 preserves both s 18(1) readings but identity-binds authorisation in each; U-152 corrects s 19A assent-based timing; U-153 corrects “at least once every six months” to a positive interval ≤6 months.
+
+Batch 10 AR-091–AR-093: 22 combined source units (13 nested-register IDs plus nine supplemental Schedule group/operation IDs) mapped to `DVAActOnly.Schedule` and `DVAActOnly.ClosingProvisions`, with source/version dispositions, semantic regressions and reverse traceability. U-154 binds s 22 presidential fixing and Gazette publication to the same proclamation identity.
+
+Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703]). This closes AR-081–AR-093's remaining batch-level source/model/test worklist, but **does not** close whole-Act 720-row semantic acceptance, 693-row reverse traceability, the 52-term s 1 definition-consumer audit, semantic-vacuity/cross-section identity assurance, A1 source-currency/visual review, unresolved interpretations, commencement holds or independent legal review.
