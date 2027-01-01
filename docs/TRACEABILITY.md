@@ -617,3 +617,8 @@ The proofs are exact list equalities, not merely row-count assertions. They vali
 ## 1 January 2027 — U-188 s 9(3) metadata disposition — verification pending
 
 The s 9(3) paragraph (b) weapon-custody model no longer contains the unconsumed `distinctiveMarkIdentity` or `retentionPeriodIdentity` fields. The operative mark-to-weapon and court/retention-period joins remain represented. See `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`. Code commit `471fddef853d64e048424b06c9ce5026da1ff7ba`; exact-head full CI [53192880015](https://github.com/zharia/legal-za-domestic-violence-act) was still completing executable model inventory. U-188 is closed for this bounded technical integrity correction.
+
+
+## 1 January 2027 — U-189 s 6/s 9 final-order notification join — CLOSED
+
+The s 9(4)(a) notification model is joined to the s 6 final-order lifecycle for order, respondent, issuing-court and trigger continuity. The active core exposes the end-to-end composition. Source/model/test disposition: `source/b2-s9-final-order-section6-lifecycle-join-2027-01-01.md`. Exact-head full CI [53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174) passed at `2600fa91623faec9b3e3181c4ebe4337c2a912f5`.
