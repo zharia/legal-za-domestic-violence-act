@@ -224,7 +224,7 @@ theorem dva_s6_1_1a_4_full_lifecycle_requires_route_specific_order_form
         finalOrderPrescribedLinkFacts.s4FormEvidence.prescribedMatter) := by
   have hOrderIssued :
       finalOrderPrescribedLinkFacts.orderFacts.finalProtectionOrderIssued := by
-    simpa [h.2.2.2.2.2] using hIssued
+    simpa [h.2.2.2.2.2.1] using hIssued
   exact ⟨
     fun hRoute =>
       dva_s6_1_final_order_requires_section1_prescribed_form
@@ -248,6 +248,30 @@ theorem dva_s6_1_1a_4_full_lifecycle_rejects_wrong_final_order_identity
       finalOrderPrescribedLinkFacts := by
   intro h
   exact hWrong h.2.2.1
+
+theorem dva_s6_1_1a_4_full_lifecycle_rejects_wrong_issuing_court
+    (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
+    (servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts)
+    (forwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts)
+    (finalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts)
+    (hWrong : finalOrderPrescribedLinkFacts.orderFacts.courtIdentity ≠
+      lifecycleFacts.courtIdentity) :
+    ¬ DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+      lifecycleFacts servicePrescribedLinkFacts forwardingPrescribedLinkFacts
+      finalOrderPrescribedLinkFacts := by
+  intro h
+  exact hWrong h.2.2.2.2.2.2.1
+
+theorem dva_s6_5_peace_officer_must_be_identified_by_issuing_court
+    (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
+    (h : DVASection6FinalOrderCaptureLifecycleCompliant lifecycleFacts)
+    (hIssued : lifecycleFacts.serviceFacts.finalProtectionOrderIssued)
+    (hPeaceOfficer :
+      lifecycleFacts.serviceFacts.serviceActor = .peaceOfficerIdentifiedByCourt) :
+    lifecycleFacts.serviceFacts.serviceActorIdentifyingCourtIdentity =
+      lifecycleFacts.courtIdentity := by
+  have hActor := (h.1 hIssued).2.2.2.1
+  simpa [hPeaceOfficer] using hActor.2.2
 
 
 
