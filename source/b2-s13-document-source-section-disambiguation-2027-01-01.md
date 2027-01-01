@@ -19,3 +19,8 @@ The new field is internal provenance metadata distinguishing the underlying sect
 ## Verification
 
 Implementation commit: `18d6f072c3ad8d615f4df6ae4e24301ba563c87c`. Exact-head full CI passed at `18d6f072c3ad8d615f4df6ae4e24301ba563c87c`, [workflow 53201201795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53201201795), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-207 is closed** for this bounded s 13 source-section disambiguation.
+
+
+## Follow-on route refinement — U-208
+
+The initial section 5/section 6 discriminator was refined into three routes, and the s 5 interim-order and no-interim-order lifecycle joins were added. See `source/b2-s13-section5-interim-and-no-order-lifecycle-joins-2027-01-01.md`. Full CI passed at `d174268b04bfcd61fbf2da8ce66a3d2a6736665e` ([workflow 53202249541](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202249541)).
