@@ -84,4 +84,63 @@ theorem dva_s10_s6_join_rejects_wrong_complainant
   rcases h with ⟨_, _, _, _, _, _, _, hComplainant⟩
   exact hWrong hComplainant
 
+/-- Full s 10 court-decision route joined to the same s 6 final order. -/
+structure DVASection10Section6CourtDecisionLifecycleFacts where
+  section6LifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts
+  courtDecisionFacts : DVASection10CourtDecisionFacts
+
+def DVASection10Section6CourtDecisionLifecycleCompliant
+    (f : DVASection10Section6CourtDecisionLifecycleFacts) : Prop :=
+  DVASection6FinalOrderCaptureLifecycleCompliant f.section6LifecycleFacts ∧
+    DVASection10CourtDecisionCompliant f.courtDecisionFacts ∧
+    f.courtDecisionFacts.courtOrderIssued ∧
+    f.courtDecisionFacts.proceedingsFacts.applicationFacts.applicationMade ∧
+    f.courtDecisionFacts.proceedingsFacts.applicationFacts.protectionOrderIssuedUnderSection6 ∧
+    f.courtDecisionFacts.proceedingsFacts.applicationFacts.protectionOrderIdentity =
+      f.section6LifecycleFacts.finalOrderIdentity ∧
+    f.courtDecisionFacts.proceedingsFacts.applicationFacts.courtIdentity =
+      f.section6LifecycleFacts.courtIdentity ∧
+    f.courtDecisionFacts.proceedingsFacts.applicationFacts.respondentIdentity =
+      f.section6LifecycleFacts.serviceFacts.respondentIdentity ∧
+    f.courtDecisionFacts.proceedingsFacts.applicationFacts.complainantIdentity =
+      f.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+    f.courtDecisionFacts.courtOrderProtectionOrderIdentity =
+      f.section6LifecycleFacts.finalOrderIdentity
+
+theorem dva_s10_s6_court_decision_join_binds_same_order_court_and_parties
+    (f : DVASection10Section6CourtDecisionLifecycleFacts)
+    (h : DVASection10Section6CourtDecisionLifecycleCompliant f) :
+    f.courtDecisionFacts.proceedingsFacts.applicationFacts.protectionOrderIdentity =
+        f.section6LifecycleFacts.finalOrderIdentity ∧
+      f.courtDecisionFacts.proceedingsFacts.applicationFacts.courtIdentity =
+        f.section6LifecycleFacts.courtIdentity ∧
+      f.courtDecisionFacts.proceedingsFacts.applicationFacts.complainantIdentity =
+        f.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+      f.courtDecisionFacts.proceedingsFacts.applicationFacts.respondentIdentity =
+        f.section6LifecycleFacts.serviceFacts.respondentIdentity ∧
+      f.courtDecisionFacts.courtOrderProtectionOrderIdentity =
+        f.section6LifecycleFacts.finalOrderIdentity := by
+  rcases h with ⟨_, _, _, _, _, hOrder, hCourt, hRespondent, hComplainant, hCourtOrder⟩
+  exact ⟨hOrder, hCourt, hComplainant, hRespondent, hCourtOrder⟩
+
+theorem dva_s10_s6_court_decision_join_rejects_wrong_court_order_identity
+    (f : DVASection10Section6CourtDecisionLifecycleFacts)
+    (hWrong :
+      f.courtDecisionFacts.courtOrderProtectionOrderIdentity ≠
+        f.section6LifecycleFacts.finalOrderIdentity) :
+    ¬ DVASection10Section6CourtDecisionLifecycleCompliant f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hCourtOrder⟩
+  exact hWrong hCourtOrder
+
+theorem dva_s10_s6_court_decision_join_rejects_wrong_application_order_identity
+    (f : DVASection10Section6CourtDecisionLifecycleFacts)
+    (hWrong :
+      f.courtDecisionFacts.proceedingsFacts.applicationFacts.protectionOrderIdentity ≠
+        f.section6LifecycleFacts.finalOrderIdentity) :
+    ¬ DVASection10Section6CourtDecisionLifecycleCompliant f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, hOrder, _, _, _, _⟩
+  exact hWrong hOrder
+
 end DomesticViolenceAct
