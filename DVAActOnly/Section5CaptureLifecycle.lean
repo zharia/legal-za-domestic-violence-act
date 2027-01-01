@@ -124,8 +124,8 @@ theorem dva_s5_2_3_c_lifecycle_requires_prescribed_order_and_notification
     have hOrderIssued :
         orderPrescribedLinkFacts.orderFacts.interimProtectionOrderIssued := by
       simpa [hSame] using hIssued
-    exact dva_s5_2_issued_interim_order_requires_prescribed_form
-      orderPrescribedLinkFacts h.2.1 hOrderIssued
+    exact (dva_s5_2_issued_interim_order_requires_prescribed_form
+      orderPrescribedLinkFacts h.2.1 hOrderIssued).2
   · intro hIssued
     have hSame := h.2.2.2.2
     have hNotificationIssued :
