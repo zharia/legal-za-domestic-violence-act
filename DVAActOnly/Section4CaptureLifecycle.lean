@@ -1201,4 +1201,44 @@ example : ¬ DVASection4RepresentativeCaptureLifecycleCompliant
   change 100 = 101 at hApplication
   simp at hApplication
 
+
+private def s4RepresentativeWrongSupportCaptureClerk :
+    DVASection1CaptureConsumerFacts :=
+  let capture := s4CaptureConsumerFixture .section4SupportingAffidavit 201
+  { capture with
+    capturingClerkIdentity := 99
+    clerkFacts := { capture.clerkFacts with personIdentity := 99 } }
+
+private def s4RepresentativeWrongOtherCaptureRepository :
+    DVASection1CaptureConsumerFacts :=
+  let capture :=
+    s4CaptureConsumerFixture .section4OtherPrescribedInformation 401
+  { capture with
+    captureFacts := {
+      capture.captureFacts with
+      repositoryFacts := {
+        capture.captureFacts.repositoryFacts with repositoryIdentity := 99 }
+      storedRepositoryIdentity := 99 } }
+
+example : ¬ DVASection4RepresentativeCaptureLifecycleCompliant
+    { s4RepresentativeCaptureLifecycleFixture with
+      supportingAffidavitCaptures := [s4RepresentativeWrongSupportCaptureClerk] } := by
+  intro h
+  rcases h with ⟨_,_,_,_,_,_,_,hCaptures,_,_,_,_⟩
+  have hSame :=
+    (hCaptures s4RepresentativeWrongSupportCaptureClerk (by simp)).2.2.1
+  change 99 = 50 at hSame
+  simp at hSame
+
+example : ¬ DVASection4RepresentativeCaptureLifecycleCompliant
+    { s4RepresentativeCaptureLifecycleFixture with
+      otherPrescribedInformationCaptures :=
+        [s4RepresentativeWrongOtherCaptureRepository] } := by
+  intro h
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,hCaptures,_,_⟩
+  have hSame :=
+    (hCaptures s4RepresentativeWrongOtherCaptureRepository (by simp)).2.2.2
+  change 99 = 10 at hSame
+  simp at hSame
+
 end DomesticViolenceAct
