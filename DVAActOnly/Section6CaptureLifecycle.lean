@@ -127,8 +127,8 @@ theorem dva_s6_6_a_lifecycle_binds_forwarding_record_to_same_final_order
 theorem dva_s6_6_a_lifecycle_binds_forwarding_clerk_to_same_record
     (f : DVASection6FinalOrderCaptureLifecycleFacts)
     (h : DVASection6FinalOrderCaptureLifecycleCompliant f) :
-    f.forwardingFacts.forwardingClerkIdentity = f.forwardingClerkIdentity :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    f.forwardingFacts.forwardingClerkIdentity = f.forwardingClerkIdentity := by
+  simp_all [DVASection6FinalOrderCaptureLifecycleCompliant]
 
 theorem dva_s6_6_a_lifecycle_rejects_forwarding_for_different_final_order
     (f : DVASection6FinalOrderCaptureLifecycleFacts)
