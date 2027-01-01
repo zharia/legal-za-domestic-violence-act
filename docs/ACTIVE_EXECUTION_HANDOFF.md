@@ -1,3 +1,25 @@
+## Superseding continuation — 1 January 2027: Section 9 integrity tranche accepted
+
+**Latest accepted code head:** `8e168e4c4348469546b5547ca7ebb8fe04517551`. Exact-head full CI [53209724926](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209724926) passed every gate, including executable model inventory.
+
+**U-219–U-222 are accepted bounded Section 9 corrections:**
+- **U-219 — s 9(1):** removed the unused `protectionOrderIdentity` from the standalone weapon-seizure order facts. Added a positive regression confirming that s 9(1) does not require a prior s 5/s 6 protection order. The distinct s 9(4)(a) final-order notification trigger remains conditional.
+- **U-220 — s 9(1)(a):** removed the unused `threatMadeByMeansOfThisWeapon` fact. The statutory threat limb expressly applies whether or not the threat was made by means of the seized weapon; a named positive regression preserves this.
+- **U-221 — s 9(4)(b)(i):** removed an unused firearm-authorisation outcome enum/field while preserving the operative requirement that the station commander determine whether the respondent holds the specified authorisation.
+- **U-222 — s 9(2):** renamed the clerk/court fields to identify the court that made the s 9(1) seizure order, avoiding a misleading implication that this route depends on a protection-order court. The existing equality and regression semantics are unchanged.
+
+Source records:
+- `source/b2-s9-1-standalone-seizure-order-no-protection-order-prerequisite-2027-01-01.md`
+- `source/b2-s9-1-threat-route-no-means-of-weapon-requirement-2027-01-01.md`
+- `source/b2-s9-4-b-firearm-authorisation-outcome-unused-field-2027-01-01.md`
+- `source/b2-s9-2-clerk-court-is-seizure-order-court-terminology-2027-01-01.md`
+
+Exact-head code CI also passed individually: U-219 [53209085304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209085304), U-220 [53209375875](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209375875), U-221 [53209573543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209573543), and U-222 [53209724926](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209724926).
+
+**Whole project remains IN PROGRESS — NOT COMPLETE.** Global Batch 16A–16F assurance, U-157 substantive reverse traceability, statutory interpretation/commencement holds and independent qualified South African legal review remain open. Documentation synchronization requires exact-head CI after these updates.
+
+---
+
 ## 1 January 2027 — U-219 continuation
 
 The next active Batch 16 target is the s 9(1) standalone weapon-seizure model. The disconnected `protectionOrderIdentity` field was removed from `DVASection9WeaponSeizureOrderFacts`; a named positive regression records that s 9(1) does not require a pre-existing s 5/s 6 protection order. The s 9(4)(a) final-order notification trigger remains a separate conditional route. Source: `source/b2-s9-1-standalone-seizure-order-no-protection-order-prerequisite-2027-01-01.md`.
