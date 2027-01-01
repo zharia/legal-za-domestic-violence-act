@@ -1712,6 +1712,23 @@ theorem act_only_core_s4_7_a_representative_capture_binds_same_application_clerk
   exact ⟨hApplication.1,hApplication.2,
     fun capture hMember => (hCaptures capture hMember).2.2⟩
 
+/-- The representative-applicant clerk submission duty in s 4(7)(b) is
+joined to the same application, court, clerk and captured-affidavit set. -/
+theorem act_only_core_s4_7_b_representative_submission_binds_capture_lifecycle
+    (f : DVASection4RepresentativeClerkSubmissionApplicationLinkFacts)
+    (h : DVASection4RepresentativeClerkSubmissionApplicationLinked f) :
+    f.submissionFacts.clerkIdentity = f.captureLifecycle.captureClerkIdentity ∧
+      f.submissionApplicationIdentity =
+        f.captureLifecycle.lodgementLink.applicationIdentity ∧
+      f.submissionCourtIdentity =
+        f.captureLifecycle.lodgementLink.destinationCourtIdentity ∧
+      f.submissionFacts.supportingAffidavitIdentities =
+        f.captureLifecycle.supportingAffidavits.map
+          (fun a => a.affidavitIdentity) ∧
+      DVASection4RepresentativeCaptureLifecycleCompliant f.captureLifecycle := by
+  rcases h with ⟨_,_,hClerk,hApplication,hCourt,hAffidavits,hLifecycle⟩
+  exact ⟨hClerk,hApplication,hCourt,hAffidavits,hLifecycle⟩
+
 theorem act_only_core_s4a_lodgement_route_inventory :
     dvaSection4AMonitoringApplicationLodgementRoutes.length = 2 :=
   dva_s4a_has_two_application_lodgement_routes
