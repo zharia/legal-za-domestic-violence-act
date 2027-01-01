@@ -4050,4 +4050,61 @@ theorem act_only_core_s7_1_ga_term_binds_same_order_lifecycle
         lifecycleFacts := f.lifecycleFacts } :=
   dva_s7_1_ga_term_binds_same_order_lifecycle f h
 
+
+theorem act_only_core_s7_1a_route_binds_same_protection_order_lifecycle
+    (f : DVASection7_1AProhibitionLifecycleFacts)
+    (h : DVASection7_1AProhibitionLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.prohibitionFacts.context
+        lifecycleFacts := f.lifecycleFacts } :=
+  dva_s7_1a_route_binds_same_protection_order_lifecycle f h
+
+theorem act_only_core_s7_1b_route_binds_same_protection_order_lifecycle
+    (f : DVASection7_1BProhibitionLifecycleFacts)
+    (h : DVASection7_1BProhibitionLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.prohibitionFacts.context
+        lifecycleFacts := f.lifecycleFacts } :=
+  dva_s7_1b_route_binds_same_protection_order_lifecycle f h
+
+theorem act_only_core_s7_1d_route_binds_same_protection_order_lifecycle
+    (f : DVASection7_1DProhibitionLifecycleFacts)
+    (h : DVASection7_1DProhibitionLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.prohibitionFacts.context
+        lifecycleFacts := f.lifecycleFacts } :=
+  dva_s7_1d_route_binds_same_protection_order_lifecycle f h
+
+theorem act_only_core_s7_1e_route_binds_same_protection_order_lifecycle
+    (f : DVASection7_1EProhibitionLifecycleFacts)
+    (h : DVASection7_1EProhibitionLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.prohibitionFacts.context
+        lifecycleFacts := f.lifecycleFacts } :=
+  dva_s7_1e_route_binds_same_protection_order_lifecycle f h
+
+theorem act_only_core_s7_1f_route_binds_same_protection_order_lifecycle
+    (f : DVASection7_1FProhibitionLifecycleFacts)
+    (h : DVASection7_1FProhibitionLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.prohibitionFacts.context
+        lifecycleFacts := f.lifecycleFacts } :=
+  dva_s7_1f_route_binds_same_protection_order_lifecycle f h
+
+theorem act_only_core_s7_1g_route_binds_same_protection_order_lifecycle
+    (f : DVASection7_1GProhibitionLifecycleFacts)
+    (h : DVASection7_1GProhibitionLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.prohibitionFacts.context
+        lifecycleFacts := f.lifecycleFacts } :=
+  dva_s7_1g_route_binds_same_protection_order_lifecycle f h
+
+theorem act_only_core_s7_1h_route_binds_same_protection_order_lifecycle
+    (f : DVASection7_1HProhibitionLifecycleFacts)
+    (h : DVASection7_1HProhibitionLifecycleCompliant f) :
+    DVASection7ProhibitionContextLifecycleCompliant
+      { context := f.prohibitionFacts.context
+        lifecycleFacts := f.lifecycleFacts } :=
+  dva_s7_1h_route_binds_same_protection_order_lifecycle f h
+
 end DomesticViolenceAct
