@@ -511,7 +511,9 @@ def DVASection5NoOrderPrescribedReturnLifecycleCompliant
   DVASection5NoOrderNotificationPrescribedLinked notificationPrescribedLinkFacts ∧
   lifecycleFacts.applicationIdentity = lifecycleFacts.applicationFacts.applicationIdentity ∧
   servicePrescribedLinkFacts.applicationIdentity = lifecycleFacts.applicationIdentity ∧
-  notificationPrescribedLinkFacts.notificationFacts = lifecycleFacts.notificationFacts
+  notificationPrescribedLinkFacts.notificationFacts = lifecycleFacts.notificationFacts ∧
+  notificationPrescribedLinkFacts.notificationFacts.applicationIdentity =
+    lifecycleFacts.applicationIdentity
 
 theorem dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
     (lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts)
@@ -538,7 +540,8 @@ theorem dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
         notificationPrescribedLinkFacts h.2.2.1 hNoOrder,
     h.2.2.2.1,
     h.2.2.2.2.1,
-    congrArg (fun facts => facts.applicationIdentity) h.2.2.2.2.2⟩
+    h.2.2.2.2.1,
+    h.2.2.2.2.2⟩
 
 
 theorem dva_s5_4_b_c_lifecycle_rejects_notification_from_different_application
@@ -551,9 +554,8 @@ theorem dva_s5_4_b_c_lifecycle_rejects_notification_from_different_application
     ¬ DVASection5NoOrderPrescribedReturnLifecycleCompliant
       lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts := by
   intro h
-  rcases h with ⟨_,_,_,_,_,hNotificationFacts⟩
-  exact hWrongApplication
-    (congrArg (fun facts => facts.applicationIdentity) hNotificationFacts)
+  rcases h with ⟨_,_,_,_,_,hNotificationFacts,hApplication⟩
+  exact hWrongApplication hApplication
 
 
 theorem dva_s5_4_b_c_lifecycle_rejects_different_application_record_identity
