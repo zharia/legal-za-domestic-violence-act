@@ -135,3 +135,8 @@ Exact-head full CI [53028706335](https://github.com/zharia/legal-za-domestic-vio
 The s 13 ordinary/shared-residence service lifecycle now enforces positive event-correlation identity and binds both service records to the same event. The s 6 final-order capture lifecycle binds issuing court to service court, including the peace-officer identifying-court chain. U-186 and U-187 are closed for these bounded technical gaps. Exact-head full CI passed at `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5` ([workflow 53190575372](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53190575372)), including the full Lean build and executable model inventory.
 
 **The project is not complete.** Batch 16A–16F global cross-section audit, U-157 substantive assurance, commencement and statutory-interpretation holds, final reverse-traceability audit and independent qualified South African legal review remain outstanding. See [the whole-Act aggregate status and completion plan](docs/WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md).
+
+
+## 1 January 2027 — Batch 16E s 9 metadata correction (verification pending)
+
+Removed two unconsumed fields from the s 9(3) other-weapon custody model after repository-wide exact-name search: `distinctiveMarkIdentity` and `retentionPeriodIdentity`. The statutory mark-to-weapon link, police custody and court/retention-period conditions remain. No unsupported numeric identifier is imposed. See `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`. Code commit `f1b35980b27e33d34ad6c4dac78d8b862cef6247`; exact-head full CI was still completing executable model inventory. The project remains in progress.
