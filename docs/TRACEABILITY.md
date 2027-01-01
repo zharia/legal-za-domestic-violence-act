@@ -1,3 +1,19 @@
+## Superseding accepted checkpoint — 1 January 2027
+
+**Latest accepted code head:** `4465366b7bf7f4746c6f69daf5cab551b788ff77`; exact-head full CI [53207322066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53207322066) passed every gate, including the executable model inventory.
+
+**Section 8 Batch 16 closures U-213–U-218 are accepted:**
+- U-213: s 8(1)(a) prescribed warrant form joined to both s 5(2) and s 6 order lifecycles.
+- U-214: s 8(4)(a)/(c) prescribed breach affidavit and notice joined to the same breach-response records and both order lifecycles.
+- U-215: s 8(3) further warrant bound to the same previously issued s 8(1)/(2) warrant, protection order and court.
+- U-216: s 8(3) prescribed affidavit bound to the exact prior-warrant lifecycle facts.
+- U-217: s 8(3) prior warrant joined to the source-specific s 5(2) interim or s 6 final order and parties.
+- U-218: the s 8(3) prescribed affidavit joined to the same source-specific further-warrant lifecycle facts.
+
+These are bounded technical closures only. **Still open:** global Batch 16A–16F assurance; U-157 substantive reverse traceability; statutory interpretation and commencement holds (including U-056/U-076/U-078/U-083/U-096/U-177 and s 6A); independent qualified South African legal review; and final exact-head CI after all documentation synchronisation. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+---
+
 ## Current continuation — 1 January 2027
 
 Latest accepted code head `111f9139cceb9583a02dddbbeb57fcb803ee83a3` passed exact-head full CI [53206997115](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206997115). U-217 is accepted: the s 8(3) prior warrant is joined to the source-specific s 5(2) or s 6 order lifecycle, including the actual court and complainant/respondent parties.
