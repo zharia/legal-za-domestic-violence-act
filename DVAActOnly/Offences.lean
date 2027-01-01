@@ -16,49 +16,86 @@ alternative. Commencement qualifications are documented separately and do
 not create historical text selectors.
 -/ 
 
+inductive DVASection17ParagraphDDocumentRoute
+  | affidavit (documentIdentity : Nat) (referredToInSection8_4_a : Prop)
+  | declaration
+      (documentIdentity : Nat)
+      (applicationIdentity : Nat)
+      (declarationApplicationIdentity : Nat)
+      (applicationContemplatedInAct : Prop)
+
 structure DVASection17ParagraphDFacts where
-  affidavitReferredToInSection8_4_a : Prop
-  declarationRelatingToApplicationContemplatedInAct : Prop
+  documentRoute : DVASection17ParagraphDDocumentRoute
+  statementDocumentIdentity : Nat
+  documentDeclarantIdentity : Nat
+  statementDeclarantIdentity : Nat
   statementFalseInMaterialRespect : Prop
   statementMadeWilfully : Prop
 
-/-- Current s 17(1)(d): either statutory document route, plus material
-falsity and wilfulness. -/
+/-- Current s 17(1)(d): the false statement must be in the same qualifying
+affidavit or Act-application declaration, made by the same declarant; material
+falsity and wilfulness are cumulative. -/
 def DVASection17ParagraphDCurrentTextSatisfied
     (f : DVASection17ParagraphDFacts) : Prop :=
-  (f.affidavitReferredToInSection8_4_a ∨
-    f.declarationRelatingToApplicationContemplatedInAct) ∧
-    f.statementFalseInMaterialRespect ∧
-    f.statementMadeWilfully
+  match f.documentRoute with
+  | .affidavit documentIdentity referredToInSection8_4_a =>
+      referredToInSection8_4_a ∧
+        f.statementDocumentIdentity = documentIdentity ∧
+        f.statementDeclarantIdentity = f.documentDeclarantIdentity ∧
+        f.statementFalseInMaterialRespect ∧
+        f.statementMadeWilfully
+  | .declaration documentIdentity applicationIdentity
+      declarationApplicationIdentity applicationContemplatedInAct =>
+      applicationContemplatedInAct ∧
+        declarationApplicationIdentity = applicationIdentity ∧
+        f.statementDocumentIdentity = documentIdentity ∧
+        f.statementDeclarantIdentity = f.documentDeclarantIdentity ∧
+        f.statementFalseInMaterialRespect ∧
+        f.statementMadeWilfully
 
 theorem dva_s17_current_text_accepts_declaration_alternative
-    (f : DVASection17ParagraphDFacts)
-    (hDeclaration : f.declarationRelatingToApplicationContemplatedInAct)
-    (hFalse : f.statementFalseInMaterialRespect)
-    (hWilful : f.statementMadeWilfully) :
-    DVASection17ParagraphDCurrentTextSatisfied f :=
-  ⟨Or.inr hDeclaration,hFalse,hWilful⟩
+    (documentIdentity applicationIdentity declarantIdentity : Nat)
+    (hApplication : True) (hFalse : True) (hWilful : True) :
+    DVASection17ParagraphDCurrentTextSatisfied
+      { documentRoute := .declaration documentIdentity applicationIdentity
+          applicationIdentity hApplication
+        statementDocumentIdentity := documentIdentity
+        documentDeclarantIdentity := declarantIdentity
+        statementDeclarantIdentity := declarantIdentity
+        statementFalseInMaterialRespect := hFalse
+        statementMadeWilfully := hWilful } := by
+  simp [DVASection17ParagraphDCurrentTextSatisfied]
 
 theorem dva_s17_current_text_keeps_materiality_and_wilfulness_cumulative
     (f : DVASection17ParagraphDFacts)
     (h : DVASection17ParagraphDCurrentTextSatisfied f) :
-    f.statementFalseInMaterialRespect ∧ f.statementMadeWilfully :=
-  ⟨h.2.1,h.2.2⟩
+    f.statementFalseInMaterialRespect ∧ f.statementMadeWilfully := by
+  cases f.documentRoute <;>
+    simp [DVASection17ParagraphDCurrentTextSatisfied] at h ⊢ <;>
+    exact ⟨h.2.2.2.1,h.2.2.2.2⟩
 
 theorem dva_s17_affidavit_route_retained_by_current_text
-    (f : DVASection17ParagraphDFacts)
-    (hAffidavit : f.affidavitReferredToInSection8_4_a)
-    (hFalse : f.statementFalseInMaterialRespect)
-    (hWilful : f.statementMadeWilfully) :
-    DVASection17ParagraphDCurrentTextSatisfied f :=
-  ⟨Or.inl hAffidavit,hFalse,hWilful⟩
+    (documentIdentity declarantIdentity : Nat)
+    (hAffidavit : True) (hFalse : True) (hWilful : True) :
+    DVASection17ParagraphDCurrentTextSatisfied
+      { documentRoute := .affidavit documentIdentity hAffidavit
+        statementDocumentIdentity := documentIdentity
+        documentDeclarantIdentity := declarantIdentity
+        statementDeclarantIdentity := declarantIdentity
+        statementFalseInMaterialRespect := hFalse
+        statementMadeWilfully := hWilful } := by
+  simp [DVASection17ParagraphDCurrentTextSatisfied]
 
 theorem dva_s17_current_declaration_requires_act_application
     (f : DVASection17ParagraphDFacts)
-    (h : DVASection17ParagraphDCurrentTextSatisfied f)
-    (hNoAffidavit : ¬ f.affidavitReferredToInSection8_4_a) :
-    f.declarationRelatingToApplicationContemplatedInAct :=
-  h.1.resolve_left hNoAffidavit
+    (h : DVASection17ParagraphDCurrentTextSatisfied f) :
+    match f.documentRoute with
+    | .declaration _ applicationIdentity declarationApplicationIdentity applicationContemplatedInAct =>
+        declarationApplicationIdentity = applicationIdentity ∧
+          applicationContemplatedInAct
+    | .affidavit _ _ => True := by
+  cases f.documentRoute <;>
+    simpa [DVASection17ParagraphDCurrentTextSatisfied] using h
 
 theorem dva_s17_3_has_four_ecsp_failure_routes :
     ([ Section17ECSPFailure.failureToProvideRequiredInformationInTime
@@ -408,8 +445,10 @@ private def s17ConnectorFacts
     section11DirectionFacts := s17ConnectorDirectionFacts
     failureToComplyWithSection11_2_bDirection := False
     paragraphDFacts :=
-      { affidavitReferredToInSection8_4_a := False
-        declarationRelatingToApplicationContemplatedInAct := False
+      { documentRoute := .affidavit 0 False
+        statementDocumentIdentity := 0
+        documentDeclarantIdentity := 0
+        statementDeclarantIdentity := 0
         statementFalseInMaterialRespect := False
         statementMadeWilfully := False } }
 
@@ -474,8 +513,10 @@ private def s17ValidPublicationDirection :
   }
 
 private def s17CurrentParagraphDFacts : DVASection17ParagraphDFacts :=
-  { affidavitReferredToInSection8_4_a := False
-    declarationRelatingToApplicationContemplatedInAct := True
+  { documentRoute := .declaration 171 172 172 True
+    statementDocumentIdentity := 171
+    documentDeclarantIdentity := 173
+    statementDeclarantIdentity := 173
     statementFalseInMaterialRespect := True
     statementMadeWilfully := True }
 
@@ -497,8 +538,10 @@ example : ¬ DVASection17ParagraphDCurrentTextSatisfied
   simp [DVASection17ParagraphDCurrentTextSatisfied,s17CurrentParagraphDFacts]
 
 private def s17NoParagraphDFacts : DVASection17ParagraphDFacts :=
-  { affidavitReferredToInSection8_4_a := False
-    declarationRelatingToApplicationContemplatedInAct := False
+  { documentRoute := .affidavit 0 False
+    statementDocumentIdentity := 0
+    documentDeclarantIdentity := 0
+    statementDeclarantIdentity := 0
     statementFalseInMaterialRespect := False
     statementMadeWilfully := False }
 
