@@ -1,8 +1,8 @@
 ## 1 January 2027 — current implementation checkpoint
 
-**Latest accepted code head:** `bd50951cea807ad935a4e25e14b424abb97b80d1` on `main`. Exact-head full CI [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+**Latest accepted code head:** `341666ad568b3103953b86c10ae26501db194156` on `main`. Exact-head full CI [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-**Batch 16 focused closures:** U-180–U-190 focused structural, actor/order, service-event, metadata and cross-section lifecycle corrections. U-188, U-189 and U-190 are accepted bounded technical closures; the global 16A–16F assurance remains open.
+**Batch 16 focused closures:** U-180–U-191 focused structural, actor/order, service-event, metadata and cross-section lifecycle corrections. U-188, U-189 and U-190 are accepted bounded technical closures; the global 16A–16F assurance remains open.
 
 **Still open:** Batch 16A–16F global actor/protected-person, order/court/proceeding, chronology/evidence, statutory alternatives/conditionality, semantic-vacuity and reverse-traceability review; U-157 assurance; retained legal/commencement holds; independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
@@ -627,3 +627,8 @@ The s 9(4)(a) notification model is joined to the s 6 final-order lifecycle for 
 ## 1 January 2027 — U-190 s 6(6)(a) forwarding order identity — CLOSED
 
 The s 6 final-order lifecycle now binds the forwarding record's order identity to the lifecycle final-order identity. This connects the prescribed-use forwarding record to the same order served and captured. See `source/b2-s6-forwarding-final-order-identity-join-2027-01-01.md`. Exact-head full CI [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed at `bd50951cea807ad935a4e25e14b424abb97b80d1`, including executable model inventory.
+
+
+## 1 January 2027 — U-191 s 8(1) section 6 final-order route — CLOSED
+
+The s 8(1) model now reflects the enacted alternative routes under s 5(2) and s 6. The section 6 final-order use-context is accepted; the section 5 interim route remains distinct. The active core exposes the corrected definition link. Source/model/test disposition: source/b2-s8-1-final-order-coverage-2027-01-01.md; DEC-044. Exact-head full CI [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093) passed at 341666ad568b3103953b86c10ae26501db194156.
