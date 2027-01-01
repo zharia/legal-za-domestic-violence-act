@@ -27,7 +27,7 @@ def DVASection13FeeBeneficiaryDefinitionLinkedCompliant
     (f.feeFacts.beneficiaryRole = .complainant ∨
       ((f.feeFacts.serviceIsUnderThisAct ∧
         f.feeFacts.feeForServiceIsPayable ∧
-        f.feeFacts.beneficiaryLacksMeansToPayFee) →
+        f.feeFacts.courtDeterminedCaseAppropriate) →
         ∃ respondentLink,
           f.respondentLinkFacts = some respondentLink ∧
           DVASection1RespondentComplainantDefinitionLinkQualifies respondentLink ∧
@@ -42,7 +42,7 @@ theorem dva_s13_2_respondent_fee_beneficiary_requires_DVA_respondent_link
     (hRespondent : f.feeFacts.beneficiaryRole = .respondent)
     (hService : f.feeFacts.serviceIsUnderThisAct)
     (hFee : f.feeFacts.feeForServiceIsPayable)
-    (hNoMeans : f.feeFacts.beneficiaryLacksMeansToPayFee) :
+    (hAppropriate : f.feeFacts.courtDeterminedCaseAppropriate) :
     ∃ respondentLink,
       f.respondentLinkFacts = some respondentLink ∧
       DVASection1RespondentComplainantDefinitionLinkQualifies respondentLink ∧
@@ -53,7 +53,7 @@ theorem dva_s13_2_respondent_fee_beneficiary_requires_DVA_respondent_link
   rcases h with ⟨_hServiceFee, ⟨_hDocument, hRoleOrConditionalLink⟩⟩
   rcases hRoleOrConditionalLink with hComplainant | hRespondentLink
   · exact False.elim (by rw [hRespondent] at hComplainant; contradiction)
-  · exact hRespondentLink ⟨hService,hFee,hNoMeans⟩
+  · exact hRespondentLink ⟨hService,hFee,hAppropriate⟩
 
 theorem dva_s13_2_complainant_fee_beneficiary_uses_existing_DVA_complainant_link
     (f : DVASection13FeeBeneficiaryDefinitionLinkFacts)
@@ -61,14 +61,14 @@ theorem dva_s13_2_complainant_fee_beneficiary_uses_existing_DVA_complainant_link
     (hComplainant : f.feeFacts.beneficiaryRole = .complainant)
     (hService : f.feeFacts.serviceIsUnderThisAct)
     (hFee : f.feeFacts.feeForServiceIsPayable)
-    (hNoMeans : f.feeFacts.beneficiaryLacksMeansToPayFee) :
+    (hAppropriate : f.feeFacts.courtDeterminedCaseAppropriate) :
     DVASection1ComplainantQualifies f.feeFacts.complainantEvidence ∧
       DVASection1ComplainantPersonIdentity f.feeFacts.complainantEvidence =
         f.feeFacts.complainantIdentity ∧
       f.feeFacts.beneficiaryIdentity = f.feeFacts.complainantIdentity :=
   by
     have hTriggered := dva_s13_2_triggered_fee_requires_scheme_coverage
-      f.scheme f.feeFacts h.1 hService hFee hNoMeans
+      f.scheme f.feeFacts h.1 hService hFee hAppropriate
     rw [hComplainant] at hTriggered
     rcases hTriggered with ⟨hQualifies,hIdentity,hBeneficiary,_hScheme⟩
     exact ⟨hQualifies,hIdentity,hBeneficiary⟩
@@ -121,11 +121,18 @@ private def s13FeeRespondentLink (complainant respondent : Nat) :
     complainantEvidence := s13FeeComplainantEvidence complainant respondent }
 
 private def s13FeeScheme : DVASection13FinancialAssistanceSchemeFacts :=
-  { complainantWithoutMeansCovered := True
-    respondentWithoutMeansCovered := True }
+  { complainantAppropriateCasesCovered := True
+    respondentAppropriateCasesCovered := True }
+
+private def s13FeeCourtFacts : DVASection1CourtFacts :=
+  { courtIdentity := 1
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
 
 private def s13RespondentFeeFacts : DVASection13ServiceFeeFacts :=
   { serviceDocumentIdentity := 31
+    courtIdentity := 1
+    courtFacts := s13FeeCourtFacts
     serviceIsUnderThisAct := True
     feeForServiceIsPayable := True
     complainantIdentity := 10
@@ -133,7 +140,7 @@ private def s13RespondentFeeFacts : DVASection13ServiceFeeFacts :=
     respondentIdentity := 20
     beneficiaryRole := .respondent
     beneficiaryIdentity := 20
-    beneficiaryLacksMeansToPayFee := True }
+    courtDeterminedCaseAppropriate := True }
 
 private def s13RespondentFeeLink :
     DVASection13FeeBeneficiaryDefinitionLinkFacts :=
@@ -242,7 +249,7 @@ example : DVASection13FeeBeneficiaryDefinitionLinkedCompliant
     { s13RespondentFeeLink with
       feeFacts := {
         s13RespondentFeeFacts with
-        beneficiaryLacksMeansToPayFee := False }
+        courtDeterminedCaseAppropriate := False }
       respondentLinkFacts := none } := by
   simp [DVASection13FeeBeneficiaryDefinitionLinkedCompliant,
     DVASection13ServiceFeeAssistanceCompliant,
