@@ -1,6 +1,7 @@
 import DVAActOnly.Minister
 import DVAActOnly.Complainant
 import DVAActOnly.Definitions
+import DVAActOnly.RespondentComplainantLink
 
 namespace DomesticViolenceAct
 
@@ -42,16 +43,16 @@ def dvaSection19LegalAidRecipients : List DVASection19LegalAidRecipient :=
   [ .complainant,.respondent,.personWithDisability,.olderPerson,.child ]
 
 structure DVASection19LegalAidProvisionFacts where
-  recipientIdentity : Nat
   recipientCovered : DVASection19LegalAidRecipient → Prop
-  complainantEvidence : Option DVASection1ComplainantEvidence
   appropriateCasesOnly : Prop
   consultedLegalAidSouthAfrica : Prop
   assistsWithApplicationForProtectionOrder : Prop
 
-/-- Evidence for the child branch in section 19(1)(c). The age evidence is
-bound to the same recipient identity; the recipient class itself is taken
-from the DVA legal-aid subject facts. No external legal-aid rule is imported. -/
+def DVASection19LegalAidRecipientCoverageComplete
+    (f : DVASection19LegalAidProvisionFacts) : Prop :=
+  ∀ recipient, recipient ∈ dvaSection19LegalAidRecipients →
+    f.recipientCovered recipient
+
 structure DVASection19LegalAidChildRecipientEvidence where
   ageInYears : Nat
   recipientIdentity : Nat
@@ -62,7 +63,6 @@ def DVASection19LegalAidChildRecipientQualifies
     (e : DVASection19LegalAidChildRecipientEvidence) : Prop :=
   f.recipientCovered .child ∧
   DVASection1Child e.ageInYears ∧
-  e.recipientIdentity = f.recipientIdentity ∧
   e.ageEvidenceRecipientIdentity = e.recipientIdentity
 
 theorem dva_s19_1_c_child_recipient_uses_DVA_child_definition_and_same_identity
@@ -70,15 +70,10 @@ theorem dva_s19_1_c_child_recipient_uses_DVA_child_definition_and_same_identity
     (e : DVASection19LegalAidChildRecipientEvidence)
     (h : DVASection19LegalAidChildRecipientQualifies f e) :
     DVASection1Child e.ageInYears ∧
-      e.recipientIdentity = f.recipientIdentity ∧
       e.ageEvidenceRecipientIdentity = e.recipientIdentity := by
-  rcases h with ⟨hCovered,hChild,hRecipient,hEvidence⟩
-  exact ⟨hChild,hRecipient,hEvidence⟩
+  rcases h with ⟨hCovered,hChild,hEvidence⟩
+  exact ⟨hChild,hEvidence⟩
 
-
-/-- Identity-bound evidence for the DVA-defined disability class in s 19(1)(c).
-This qualifies a candidate recipient; it does not create an individual
-entitlement to legal aid. -/
 structure DVASection19LegalAidDisabilityRecipientEvidence where
   recipientIdentity : Nat
   disabilityEvidenceRecipientIdentity : Nat
@@ -88,7 +83,6 @@ def DVASection19LegalAidDisabilityRecipientQualifies
     (f : DVASection19LegalAidProvisionFacts)
     (e : DVASection19LegalAidDisabilityRecipientEvidence) : Prop :=
   f.recipientCovered .personWithDisability ∧
-  e.recipientIdentity = f.recipientIdentity ∧
   e.disabilityEvidenceRecipientIdentity = e.recipientIdentity ∧
   DVASection1DisabilityQualifies e.disabilityFacts
 
@@ -97,10 +91,79 @@ theorem dva_s19_1_c_disability_recipient_uses_DVA_definition_and_same_identity
     (e : DVASection19LegalAidDisabilityRecipientEvidence)
     (h : DVASection19LegalAidDisabilityRecipientQualifies f e) :
     DVASection1DisabilityQualifies e.disabilityFacts ∧
-      e.recipientIdentity = f.recipientIdentity ∧
       e.disabilityEvidenceRecipientIdentity = e.recipientIdentity := by
-  rcases h with ⟨hCovered,hRecipient,hEvidence,hDisability⟩
-  exact ⟨hDisability,hRecipient,hEvidence⟩
+  rcases h with ⟨hCovered,hEvidence,hDisability⟩
+  exact ⟨hDisability,hEvidence⟩
+
+structure DVASection19LegalAidComplainantRecipientEvidence where
+  recipientIdentity : Nat
+  complainantEvidence : DVASection1ComplainantEvidence
+
+def DVASection19LegalAidComplainantRecipientQualifies
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidComplainantRecipientEvidence) : Prop :=
+  f.recipientCovered .complainant ∧
+    DVASection1ComplainantQualifies e.complainantEvidence ∧
+    DVASection1ComplainantPersonIdentity e.complainantEvidence =
+      e.recipientIdentity
+
+theorem dva_s19_1_c_complainant_recipient_uses_DVA_definition_and_same_identity
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidComplainantRecipientEvidence)
+    (h : DVASection19LegalAidComplainantRecipientQualifies f e) :
+    DVASection1ComplainantQualifies e.complainantEvidence ∧
+      DVASection1ComplainantPersonIdentity e.complainantEvidence =
+        e.recipientIdentity :=
+  ⟨h.2.1,h.2.2⟩
+
+structure DVASection19LegalAidRespondentRecipientEvidence where
+  recipientIdentity : Nat
+  respondentComplainantLink : DVASection1RespondentComplainantDefinitionLinkFacts
+
+def DVASection19LegalAidRespondentRecipientQualifies
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidRespondentRecipientEvidence) : Prop :=
+  f.recipientCovered .respondent ∧
+    DVASection1RespondentComplainantDefinitionLinkQualifies
+      e.respondentComplainantLink ∧
+    e.respondentComplainantLink.respondentFacts.respondentIdentity =
+      e.recipientIdentity
+
+theorem dva_s19_1_c_respondent_recipient_uses_DVA_definition_and_same_identity
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidRespondentRecipientEvidence)
+    (h : DVASection19LegalAidRespondentRecipientQualifies f e) :
+    DVASection1RespondentComplainantDefinitionLinkQualifies
+        e.respondentComplainantLink ∧
+      e.respondentComplainantLink.respondentFacts.respondentIdentity =
+        e.recipientIdentity :=
+  ⟨h.2.1,h.2.2⟩
+
+structure DVASection19LegalAidOlderPersonRecipientEvidence where
+  recipientIdentity : Nat
+  qualificationEvidenceRecipientIdentity : Nat
+  qualificationUnderReferencedDefinition : Prop
+
+def DVASection19LegalAidOlderPersonRecipientQualifies
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidOlderPersonRecipientEvidence) : Prop :=
+  f.recipientCovered .olderPerson ∧
+    e.qualificationUnderReferencedDefinition ∧
+    e.qualificationEvidenceRecipientIdentity = e.recipientIdentity
+
+theorem dva_s19_1_c_older_person_recipient_keeps_external_qualification_opaque
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidOlderPersonRecipientEvidence)
+    (h : DVASection19LegalAidOlderPersonRecipientQualifies f e) :
+    e.qualificationUnderReferencedDefinition ∧
+      e.qualificationEvidenceRecipientIdentity = e.recipientIdentity :=
+  ⟨h.2.1,h.2.2⟩
+
+theorem dva_s19_1_c_requires_all_five_legal_aid_recipient_classes
+    (f : DVASection19LegalAidProvisionFacts)
+    (h : DVASection19LegalAidRecipientCoverageComplete f) :
+    ∀ recipient, recipient ∈ dvaSection19LegalAidRecipients →
+      f.recipientCovered recipient := h
 
 private def s19ComplainantEvidence : DVASection1ComplainantEvidence :=
   .direct {
@@ -202,7 +265,8 @@ structure DVASection19RegulationFacts where
   ministerFacts : DVASection1MinisterFacts
   regulationMade : Prop
   subjects : List DVASection19RegulationSubject
-  financialAssistanceForComplainantOrRespondentWithoutMeans : Prop
+  financialAssistanceForComplainantWithoutMeans : Prop
+  financialAssistanceForRespondentWithoutMeans : Prop
   financialAssistanceForWitnessAttendingProceedings : Prop
   legalAidFacts : Option DVASection19LegalAidProvisionFacts
   otherMatterIsRequiredToBePrescribed : Prop
@@ -223,7 +287,8 @@ def DVASection19RegulationCompliant
         match subject with
         | .prescribedForms => True
         | .financialAssistanceComplainantOrRespondent =>
-            f.financialAssistanceForComplainantOrRespondentWithoutMeans
+            f.financialAssistanceForComplainantWithoutMeans ∧
+              f.financialAssistanceForRespondentWithoutMeans
         | .financialAssistanceWitness =>
             f.financialAssistanceForWitnessAttendingProceedings
         | .legalAidAtStateExpense =>
@@ -285,7 +350,8 @@ private def s19BasicFormsRegulation : DVASection19RegulationFacts :=
   { ministerFacts := s19Minister
     regulationMade := True
     subjects := [.prescribedForms]
-    financialAssistanceForComplainantOrRespondentWithoutMeans := False
+    financialAssistanceForComplainantWithoutMeans := False
+    financialAssistanceForRespondentWithoutMeans := False
     financialAssistanceForWitnessAttendingProceedings := False
     legalAidFacts := none
     otherMatterIsRequiredToBePrescribed := False
