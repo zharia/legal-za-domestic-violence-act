@@ -281,3 +281,16 @@ Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interp
 **Verification:** code commits `1f1f0c7a8db5597737c853809ed1590d0b1664f2`, `c94dd58fe66f373c52906309ebab46cefd26be25`, `1755c432425ae8dde4f7044655eca7410d3944d3`, `90e5acc679207a2bd025962fa015402b0b0b8972`; exact-head full CI passed at `90e5acc679207a2bd025962fa015402b0b0b8972`, [workflow 53200626852](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53200626852). DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory passed. **U-206 closed** for this bounded statutory-context correction.
 
 Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+## 1 January 2027 — U-207 s 13 shared-residence document source section disambiguation — CLOSED; EXACT-HEAD FULL CI PASSED
+
+**Finding:** The s 13(1)(b) document groups combine section 5 and section 6 alternatives. The s 13-to-s 6 join bound document and recipient identities to the s 6 lifecycle but lacked explicit provenance identifying which underlying section supplied the document. A section 5 record could therefore be presented to the s 6 join if numeric identities coincided.
+
+**Correction:** Added `DVASection13DocumentSourceSection` and `documentSourceSection` to shared-residence service facts. Existing base fixtures explicitly identify section 5 records. The s 6 join now requires `.section6` as well as the full s 6 issued-order/form/service/capture lifecycle and same-document/recipient conditions. Added extraction, section 5 rejection and active-core projections. The statutory document-group and recipient rules remain unchanged.
+
+**Source/model record:** `source/b2-s13-document-source-section-disambiguation-2027-01-01.md`.
+
+**Verification:** code commit `18d6f072c3ad8d615f4df6ae4e24301ba563c87c`; exact-head full CI passed at the same head, [workflow 53201201795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53201201795), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-207 closed** for this bounded source-provenance gap.
+
+The s 13 section 5 routes remain represented in the base service model; a separate s 5 lifecycle join remains a candidate for the next cross-section batch. Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
