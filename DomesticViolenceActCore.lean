@@ -4181,6 +4181,19 @@ theorem act_only_core_s13_s5_no_order_alternative_service_prescribed_evidence_us
   dva_s13_s5_no_order_alternative_service_prescribed_evidence_uses_same_notice
     f h
 
+theorem act_only_core_s13_shared_residence_prescribed_service_uses_same_event_and_document
+    (f : DVASection13SharedResidencePrescribedEndToEndFacts)
+    (h : DVASection13SharedResidencePrescribedEndToEndCompliant f) :
+    f.prescribedServiceFacts.prescribedMannerEvidence.useSite =
+        .section13OrdinaryServiceManner ∧
+      f.prescribedServiceFacts.prescribedMannerEvidence.eventIdentity =
+        f.endToEndFacts.affectedRecipientFacts.serviceFacts.serviceEventIdentity ∧
+      f.prescribedServiceFacts.prescribedMannerEvidence.matterIdentity =
+        f.endToEndFacts.affectedRecipientFacts.serviceFacts.documentIdentity :=
+  dva_s13_shared_residence_prescribed_service_uses_same_event_and_document
+    f h
+
+
 
 theorem act_only_core_s7_context_lifecycle_binds_same_order_court_and_parties
     (f : DVASection7ProhibitionContextLifecycleFacts)
