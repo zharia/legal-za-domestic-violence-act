@@ -566,3 +566,8 @@ The 676-row input manifest is checked against the historical register at commit 
 ## U-173 — unused s 8 duplicate-original identity removed
 
 DVASection8NoticeFacts no longer carries the unused duplicateOriginalIdentity field. The actual duplicate-to-notice identity relation remains; exact-head full CI passed at a6c2846fc4170a988afd24ca05d0e0ec58fbbc0c [53141297876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141297876).
+
+
+## U-176 — s 6(5) final-order service actor definition traceability
+
+`DVASection6FinalOrderServiceActorQualifies` now consumes `DVASection1SheriffQualificationFacts` / `DVASection1SheriffQualifies` for `.sheriff`, and `DVASection1PeaceOfficerFacts` / `DVASection1PeaceOfficerQualifies` for `.peaceOfficerIdentifiedByCourt`; both require typed identity equality to `serviceActorIdentity`. The peace-officer route additionally requires identifying-court identity = service court identity. The active core exposes the route-specific qualification and wrong-identity rejection theorems. Exact-head full CI passed at `3e6f7cb9fe53d073850d3d6838c1b889b9194d32` [53143737201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53143737201).

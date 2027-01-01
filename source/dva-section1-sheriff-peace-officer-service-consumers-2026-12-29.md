@@ -88,3 +88,8 @@ The Sheriffs Act and Criminal Procedure Act substantive qualification tests rema
 ## Batch 16A actor projection update — s 4A(7) and s 18B(2)(d) (1 January 2027)
 
 The active core now exposes the s 4A(7) direction's typed DVA member qualification, member identity equality and same station-commander command identity; a negative member-identity mismatch theorem was added. The s 18B(2)(d) member-of-SAPS and peace-officer alternatives are also exposed through the active core, preserving both typed qualification routes. Exact-head full CI passed at `f2a822623b9b4cbda22a4004a12ce63306589c51` [53141973495](https://github.com/zharia/legal-za-domestic-violence-act).
+
+
+## U-176 — s 6(5) final-order service actor definition correction (1 January 2027)
+
+The final-order service model now consumes typed DVA section 1 sheriff and peace-officer evidence. The sheriff route requires an appointed or acting sheriff whose person identity equals the service actor identity. The peace-officer route requires the DVA peace-officer qualification and same actor identity, plus the court-identification flag and matching identifying/service court identity. Positive/negative regressions and active-core projections passed exact-head full CI at `3e6f7cb9fe53d073850d3d6838c1b889b9194d32` [53143737201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53143737201).

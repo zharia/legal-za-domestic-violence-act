@@ -2847,3 +2847,8 @@ The active core now exposes both distinct s 18B(2)(d) actor alternatives: DVA-de
 ## U-173 — s 8 unused duplicate-original identity field — CLOSED; FULL CI VERIFIED (1 January 2027)
 
 Removed the unconsumed duplicateOriginalIdentity field. The operative duplicateRefersToNoticeIdentity relation, immediate forwarding and conditional prima facie effect remain unchanged. Exact-head full CI passed at a6c2846fc4170a988afd24ca05d0e0ec58fbbc0c [53141297876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141297876). U-173 closed; global semantic-vacuity review remains open.
+
+
+## U-176 — s 6(5) final-order sheriff/peace-officer qualification — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+The final-order service actor predicate previously treated the sheriff route as any non-clerk actor and the peace-officer route as a court-identification flag without typed DVA section 1 peace-officer evidence. Added identity-bearing DVA sheriff and peace-officer evidence. The sheriff route now requires `DVASection1SheriffQualifies` and exact service-actor identity; the peace-officer route requires `DVASection1PeaceOfficerQualifies`, exact service-actor identity, and the same identifying/issuing court. Added positive sheriff and peace-officer fixtures, wrong-identity and unqualified regressions, theorem extraction and active-core projections. Exact-head full CI passed at `3e6f7cb9fe53d073850d3d6838c1b889b9194d32` [53143737201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53143737201). U-176 closed.

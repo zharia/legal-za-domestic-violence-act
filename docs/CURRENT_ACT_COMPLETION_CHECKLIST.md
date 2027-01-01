@@ -892,3 +892,13 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Remove unused s 8 duplicateOriginalIdentity field; retain the actual duplicate-to-notice identity link.
 - [x] Exact-head full CI passed [53141297876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141297876).
 - [ ] Whole-core unused-field, vacuity and disconnected-fact audit remains open.
+
+
+## Batch 16A — U-176 s 6(5) actor qualification
+
+- [x] Sheriff route consumes DVA section 1 appointed/acting sheriff evidence and binds it to the service actor identity.
+- [x] Peace-officer route consumes DVA section 1 peace-officer evidence, binds the actor identity, and retains the same-court identification requirement.
+- [x] Positive sheriff and peace-officer fixtures; wrong-identity and unqualified regressions.
+- [x] Active-core route extraction and negative projections.
+- [x] Exact-head full CI passed [53143737201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53143737201).
+- [ ] Complete the remaining Act-wide actor/protected-person audit.

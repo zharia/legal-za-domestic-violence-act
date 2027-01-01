@@ -1094,3 +1094,8 @@ U-172, U-174 and U-175 are closed for their defined technical sub-gates. The s 8
 ## Batch 16E — U-173 closed (1 January 2027)
 
 The unconsumed s 8 duplicateOriginalIdentity field was removed. The notice-reference relation, immediate forwarding and conditional prima facie effect remain intact. Exact-head full CI passed at a6c2846fc4170a988afd24ca05d0e0ec58fbbc0c [53141297876](https://github.com/zharia/legal-za-domestic-violence-act). Global Batch 16E remains open.
+
+
+## Batch 16A progress — U-176 closed (1 January 2027)
+
+The s 6(5) final-order service lifecycle now consumes typed DVA section 1 sheriff and peace-officer qualifications, with exact service-actor identity binding; the peace-officer route also retains court-identification continuity. Positive/negative regressions and active-core projections passed exact-head full CI at `3e6f7cb9fe53d073850d3d6838c1b889b9194d32` [53143737201](https://github.com/zharia/legal-za-domestic-violence-act). Batch 16A overall remains open for the remaining actor/protected-person consumer audit.

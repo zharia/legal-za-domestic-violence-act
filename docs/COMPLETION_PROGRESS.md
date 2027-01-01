@@ -609,3 +609,8 @@ Added active-core projections for the s 4A(7) monitoring-direction member identi
 ## U-173 closed — s 8 unused identity field removed (1 January 2027)
 
 Removed the unconsumed duplicateOriginalIdentity field from the s 8 notice model; retained the duplicate-to-notice correlation, immediate forwarding and conditional prima facie effect. Exact-head full CI passed at a6c2846fc4170a988afd24ca05d0e0ec58fbbc0c [53141297876](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53141297876).
+
+
+## U-176 closed — s 6(5) typed sheriff and peace-officer service actors (1 January 2027)
+
+The final-order service model now requires a DVA-defined sheriff for the sheriff route and a DVA-defined peace officer for the peace-officer route, each bound to the same service-actor identity. The peace-officer identifying court remains bound to the final-order/service court. Positive and negative route regressions and active-core projections pass. Exact-head full CI passed at `3e6f7cb9fe53d073850d3d6838c1b889b9194d32` [53143737201](https://github.com/zharia/legal-za-domestic-violence-act). U-176 closed.
