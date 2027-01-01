@@ -1072,7 +1072,7 @@ These are internal correlation-integrity constraints. They must not be described
 - [x] Remove the two unconsumed fields and fixture assignments without adding unsupported numeric identity requirements.
 - [x] Preserve the statutory weapon-mark, police-custody, court-determined retention-period and same-court conditions.
 - [x] Add source/model disposition at `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`.
-- [ ] Exact-head full CI, including executable model inventory, succeeds before U-188 is closed.
+- [x] Exact-head full CI, including executable model inventory, passed at `471fddef853d64e048424b06c9ce5026da1ff7ba` ([53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015)); U-188 closed.
 
 
 
