@@ -30,7 +30,7 @@ Implementation commits:
 - `c0be5f9da154bd92b188da7c17d07b4dd8efa207` — bind prescribed evidence to order event.
 - `b59a59b109bd52b7b6d20538612253f06a51ead3` — active-core projections.
 
-The first exact-head CI [53211757852](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53211757852) exposed two s 13 negative fixtures that had not been updated with the new order identity; the Lean build itself reached the inventory stage after the missing fields were reported. Those fixtures were corrected in commit `79cd44415c3659623645c303eca102f5aae6c36b`. Exact-head full CI [53211944243](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53211944243) is now running at the corrected head. Do not mark U-224 accepted until every gate, including executable model inventory, passes.
+The first exact-head CI [53211757852](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53211757852) exposed two s 13 negative fixtures missing the new order identity. The next CI [53211944243](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53211944243) exposed one remaining negative fixture; the initial correction used a single-occurrence replacement and left that second fixture unchanged. The final fixture was corrected in commit `84e1085dac122bf3d2d47e29850a6cfb6bca45df`. Exact-head full CI [53212147582](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53212147582) is now running at the corrected head. Do not mark U-224 accepted until every gate, including executable model inventory, passes.
 
 ## Remaining scope
 
