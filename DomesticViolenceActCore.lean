@@ -2802,6 +2802,14 @@ theorem act_only_core_s8_4_a_handover_requires_prescribed_breach_affidavit
       f.affidavitFacts.affidavitStatesRespondentContravenedProtectionOrderTerm :=
   dva_s8_4_a_warrant_handover_requires_prescribed_breach_affidavit f h hHanded
 
+theorem act_only_core_s8_4_a_handover_requires_positive_breach_affidavit_identity
+    (f : DVASection8WarrantHandoverFacts)
+    (h : DVASection8WarrantHandoverCompliant f)
+    (hHanded : f.warrantHandedToSAPSMember) :
+    0 < f.affidavitFacts.affidavitIdentity :=
+  dva_s8_4_a_handover_requires_positive_breach_affidavit_identity
+    f h hHanded
+
 theorem act_only_core_s8_4_a_handover_member_is_DVA_defined_member
     (f : DVASection8BreachResponseMemberDefinitionLinkFacts)
     (h : DVASection8BreachResponseMemberDefinitionLinked f)
