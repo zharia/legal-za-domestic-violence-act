@@ -1,25 +1,23 @@
-## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
+## 1 January 2027 — current implementation checkpoint
 
-**Latest accepted code head:** f16444dfcf8a8bac001ea86560e98d95026770ac on main. Exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564) passed: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The later documentation/crosswalk updates also passed exact-head full CI [53034081534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034081534).
+**Latest accepted code head:** `685c9ee2c69ec71cc08bb82625053f7669555ede` on `main`. Exact-head full CI [53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001) passed every gate: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-**Prescribed-use status:** 72/72 distinct operative use-sites are joined across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10 and 13. The s 19(1)(a)/(d) references are regulation-authority scope descriptions, not additional consumer sites; s 19(1)(e) uses the verb “prescribe”. U-107's prescribed-use audit is closed. Fifteen negative Lean theorems protect the five latest s 9/10/13 joins.
+**Recent Batch 16 closures:** U-180 exact ordered Arrangement/Coverage/Schedule inventories; U-181 conditional positive s 4A(9)(a) notification/forwarding event identities (CI 53154532013); and U-182 conditional positive s 4(2) clerk-information event identity (CI 53171768001). Correlation tokens are model metadata, not real-world identity, uniqueness or authentication proofs. No extra statutory duty or event-distinctness condition is inferred.
 
-**Semantic batch 1:** AR-001–AR-010 is accepted at the exact-head CI above. The batch corrected s 2A discretionary further-service semantics, designation identity/route evidence, s 2A/s 2B report and recipient identity links, s 2A(3) report-linked immunity, s 3 arrest/assistance separation, and s 3A suspicion identity continuity. The s 13 shared-residence end-to-end model now binds immediate service and personal hand-service to one service-event identity. The full review is recorded in source/b2-ar001-ar010-semantic-review-2026-12-31.md.
+**Accepted foundation:** AR-001–AR-093; A5's 52 definition candidates and 72 prescribed-use joins; AR-011–AR-030; 18 Preamble/Arrangement units; 185 section 1 source units; and 720/720 source-path mappings.
 
-**Open issue U-124:** the s 3(3)(b) prescribed list, notice and explanation facts are not yet explicitly recipient-bound to the same DVA-defined complainant; the explanation is not explicitly bound to the same notice. The current actor/assistance interpretation is documented in the AR-010 review. U-124 requires identity-bound recipient and same-notice regressions before AR-010 can be treated as fully closed at the consumer-identity level.
-
-**Remaining work:** continue AR-011–AR-020 (s 3A, s 4 and s 4A), then ten-rule batches through AR-093; complete the remaining section 1 definition-consumer audit beyond “prescribed”; reconcile all 693 nested units to predicates/proofs/tests and the 720-row reverse traceability register; finish semantic-vacuity and cross-section identity review; resolve bounded commencement/interpretation holds; obtain independent South African legal review. A successful Lean build is not legal completeness.
+**Still open:** Batch 16A–16F global actor/protected-person, order/court/proceeding, event/document chronology, statutory alternatives/conditionality, semantic-vacuity and reverse-traceability review; U-157 assurance; retained legal/commencement holds; and independent qualified South African legal review. The project remains **IN PROGRESS — NOT COMPLETE**.
 
 # Current Act completion checklist
 
-**Review date:** 31 December 2026  
+**Review date:** 1 January 2027  
 **Sole target:** the current operative text of South Africa's Domestic Violence Act 116 of 1998, as amended and updated.  
 **Binding scope:** [DVA Scope Mandate](DVA_SCOPE_MANDATE.md) and [Current Act baseline](CURRENT_ACT_BASELINE.md).  
 **Status:** IN PROGRESS — NOT COMPLETE.
 
 ## 1. Current accepted implementation head
 
-Latest accepted code head: `6481d69111daa08489f6c879740169e65b72f68b`. Exact-head full CI [53029936199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53029936199) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The active s 1 court definition, s 11, s 12, s 15, s 16 and s 17 models target the current operative Act only; superseded harassment/emotional-abuse models and historical selectors are excluded from the active DVA-only core. External Acts remain opaque.
+Latest accepted code head: `685c9ee2c69ec71cc08bb82625053f7669555ede`. Exact-head full CI [53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The active s 1 court definition, s 11, s 12, s 15, s 16 and s 17 models target the current operative Act only; superseded harassment/emotional-abuse models and historical selectors are excluded from the active DVA-only core. External Acts remain opaque.
 
 ## 2. Statutory coverage checkpoint
 
@@ -32,8 +30,8 @@ The completion denominator is the current Act's operative units: Preamble, long 
 | s 2 — duties of SAPS and clerks | s 2 notice-information and explanation-manner consumers are bound to distinct operational identities and conditional triggers; s 2A and 2B prescribed report form/manner are report-identity bound | Paragraph-level source-to-model disposition and independent review |
 | s 3 — arrest | Current arrest framework modelled; s 3 prescribed list and prescribed-information notice are bound to separate list/notice identities and the disjunctive statutory gateway | Source-to-predicate and boundary review |
 | s 3A — entry into private residence | Private-residence entry gateway modelled; CPA reference opaque | Current-source and commencement-status closure; no CPA test imported |
-| s 4 — applications | Direct/representative routes, jurisdiction, identities, child routes, clerk information, capture and submission substantially modelled; s 4(1)(a) application form/manner, s 4(2) clerk-information manner and s 4(7)(a) prescribed-information capture are now operationally joined to application, clerk-event and capture-document identities | Close independent s 4(4) child-route boundary and all current subsection source dispositions |
-| s 4A — electronic applications | All twelve subsections represented; ten prescribed-use sites are joined in `DVAActOnly/Section4APrescribedLink.lean`; exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564) passed at `5c0fa0ed3e6eece01dbb3481331be1b52f13ab9b` | Final source-unit and operative-boundary reconciliation |
+| s 4 — applications | Direct/representative routes, jurisdiction, identities, child routes, clerk information, capture and submission substantially modelled; s 4(1)(a) application form/manner, s 4(2) clerk-information manner and s 4(7)(a) prescribed-information capture are operationally joined to application, clerk-event and capture-document identities; the s 4(2) event token must be positive only when the unrepresented-recipient trigger applies, with zero rejected on that triggered path (U-182) | Close independent s 4(4) child-route boundary and all current subsection source dispositions |
+| s 4A — electronic applications | All twelve subsections represented; ten prescribed-use sites are joined in `DVAActOnly/Section4APrescribedLink.lean`; s 4A(9)(a) triggered outcome-notification, service-notification and certified-copy-forward events require positive correlation tokens, while token reuse remains permitted (U-181); exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564) passed at `5c0fa0ed3e6eece01dbb3481331be1b52f13ab9b` | Final source-unit and operative-boundary reconciliation |
 | s 5 — interim protection orders | Twelve prescribed-use sites now join the interim-order, directed-service, clerk-notification, show-cause, complainant-service and police-forwarding consumers in `DVAActOnly/Section5PrescribedLink.lean`; exact-head full CI [53028706335](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53028706335) passed at `5c0fa0ed3e6eece01dbb3481331be1b52f13ab9b` | Complete s 5 subsection source/semantic review, reverse traceability and capture-lifecycle reconciliation |
 | s 5A — witness subpoena, warning and offence | The subpoena's prescribed-manner condition is joined to the s 1 definition through `DVASection5ASubpoenaPrescribedLinked`; exact-head full CI [53026803279](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53026803279) passed at `74a753c9516ed52c60f145fd9c8753e0cc7cd681` | Complete provision-by-provision source/semantic closure; warning/offence boundaries and reverse traceability |
 | s 5B — electronic service providers | Provider duties, removal orders, register, costs, response and offence interfaces substantially modelled; s 5B(11) routes composed with s 17(3); all 19 prescribed-use constructors are joined to operational records with identity continuity. | Remaining subsection-level source proof, reverse traceability and extension/cancellation cross-scenario review |
@@ -939,3 +937,24 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Prove the five Schedule provision-level amendment targets and their order.
 - [x] Exact-head full CI passed at `0da6004653f228ac86aeaac6b679613b67c6095e` ([53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340)).
 - [ ] Complete the remaining whole-core semantic-vacuity, disconnected-fact and unused-declaration audit.
+
+
+## Batch 16 focused event-identity closures — 1 January 2027
+
+### U-181 — s 4A(9)(a) triggered notification/forwarding event identities — CLOSED
+
+- [x] Positive outcome-notification identity when the application outcome is known.
+- [x] Positive service-notification identity when service or the return event is received.
+- [x] Positive certified-copy-forward identity when a monitoring notice is issued.
+- [x] Preserve conditionality and permit token reuse; no distinct-event requirement is added.
+- [x] Add zero-token rejection regressions and active-core projections.
+- [x] Exact-head full CI passed at `fb964fcdf237a7370693ded4a009a832b4747f34` ([53154532013](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53154532013)).
+
+### U-182 — s 4(2) triggered clerk-information event identity — CLOSED
+
+- [x] Require a positive event-correlation token only when the recipient is not represented by a legal representative.
+- [x] Preserve the represented-recipient branch without prescribed-manner evidence or a positive token.
+- [x] Add positive extraction, zero-token rejection and active-core projections; update the positive fixture with token `101`.
+- [x] Exact-head full CI passed at `685c9ee2c69ec71cc08bb82625053f7669555ede` ([53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001)).
+
+These are focused correlation-token integrity closures only. Batch 16A–16F remains active globally; U-157, commencement/interpretation holds and independent legal review remain open.

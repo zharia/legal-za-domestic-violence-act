@@ -1,9 +1,12 @@
 ## Current authoritative status — 1 January 2027
 
-Code head `0da6004653f228ac86aeaac6b679613b67c6095e` passed exact-head full CI [53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340), including the DVA-only import boundary, whitespace validation, proof-hole scan, full Lean build and executable model inventory. All 93 ActRule rows (Batches 1–10), A5's 52 definition candidates/72 prescribed-use sites, AR-011–030 (Batches 12–13), the 18 Preamble/Arrangement units (Batch 14), and the 185-unit Section 1 source hierarchy (Batch 15) remain accepted. The 720/720 locator map is closed.
+**Latest accepted code head:** `685c9ee2c69ec71cc08bb82625053f7669555ede` on `main`. Exact-head full CI [53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001) passed every gate: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-Batch 16 remains active. Focused technical closures include U-158–U-180 (with U-177's technical model complete but its statutory actor-continuity interpretation open). U-157 remains partially closed for global semantic/source-version/release assurance. The remaining external gates are the bounded commencement holds, U-056/U-076/U-078/U-083/U-096/U-177 legal interpretation, and independent South African legal review. The latest exact-head CI verifies formal and executable consistency, not the complete legal meaning or applicability of the Act.
+**Recent Batch 16 closures:** U-180 exact ordered Arrangement/Coverage/Schedule inventories; U-181 conditional positive s 4A(9)(a) notification/forwarding event identities (CI 53154532013); and U-182 conditional positive s 4(2) clerk-information event identity (CI 53171768001). Correlation tokens are model metadata, not real-world identity, uniqueness or authentication proofs. No extra statutory duty or event-distinctness condition is inferred.
 
+**Accepted foundation:** AR-001–AR-093; A5's 52 definition candidates and 72 prescribed-use joins; AR-011–AR-030; 18 Preamble/Arrangement units; 185 section 1 source units; and 720/720 source-path mappings.
+
+**Still open:** Batch 16A–16F global actor/protected-person, order/court/proceeding, event/document chronology, statutory alternatives/conditionality, semantic-vacuity and reverse-traceability review; U-157 assurance; retained legal/commencement holds; and independent qualified South African legal review. The project remains **IN PROGRESS — NOT COMPLETE**.
 ---
 ## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
 
@@ -639,3 +642,18 @@ Added active-core projections for DVA-defined sheriff and peace-officer routes i
 ## U-180 closed — exact structural inventory projections (1 January 2027)
 
 Strengthened the DVA-only Arrangement, section/subsection coverage and Schedule indices with exact ordered equality theorems. The proofs validate all 34 Arrangement number/heading pairs, all 35 component/subsection lists, all four Schedule metadata tuples and all five Schedule provision targets. Exact-head full CI passed at `0da6004653f228ac86aeaac6b679613b67c6095e` ([53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340)). This is a focused Batch 16E closure, not global completion of semantic-vacuity review.
+
+
+## U-181 closed — s 4A(9)(a) triggered event identities (1 January 2027)
+
+The s 4A(9)(a) clerk notification/forwarding model now requires positive correlation identities only for triggered events: application-outcome notification when the outcome is known, service notification when service or a return is received, and certified-copy forwarding when a monitoring notice is issued. Event identities may coincide; no distinct-event requirement is inferred. Zero remains valid for an untriggered branch.
+
+Added conditional positivity, extraction theorems, zero-token rejection regressions and active-core projections. The positive fixture uses explicit nonzero identities. Exact-head full CI passed at `fb964fcdf237a7370693ded4a009a832b4747f34` ([53154532013](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53154532013)), including the DVA-only boundary, proof-hole scan, full Lean build and executable model inventory. **U-181: CLOSED** for this technical event-identity gate.
+
+## U-182 closed — s 4(2) triggered clerk-information event identity (1 January 2027)
+
+The s 4(2) clerk-information model now requires a positive event-correlation token when the recipient is not represented by a legal representative. The represented-recipient branch remains conditional and does not acquire a prescribed-manner evidence or positive-token requirement. Added positive extraction, zero-token rejection and active-core projections; the positive fixture now carries event identity `101`.
+
+**Correction trail:** runs [53155311048](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53155311048), [53171333292](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171333292) and [53171565500](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171565500) failed on incorrect conjunction projections/tactic syntax in `Section4PrescribedLink.lean`. The proof projections and tactic-mode syntax were corrected; no failure was suppressed or waived.
+
+Exact-head full CI passed at `685c9ee2c69ec71cc08bb82625053f7669555ede` ([53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001)). All gates passed, including executable model inventory. **U-182: CLOSED** for this technical event-identity gate.
