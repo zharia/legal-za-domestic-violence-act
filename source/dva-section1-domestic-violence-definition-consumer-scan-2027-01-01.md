@@ -74,3 +74,10 @@ The s 1 definition has **16 typed forms** in `DVAActOnly.DomesticViolenceUmbrell
 
 The remaining A5 issue is whether the incident/report triggers in ss 2, 2A, 2B, 3, 3A and 17 need a typed reference to the s 1 umbrella, or whether the enacted context intentionally permits an incident-level reported/suspected classification distinct from proof of a qualifying act. This must be answered provision-by-provision from the enacted words and modelled without importing a criminal-proof or final-order threshold. The 46-row source scan is complete; this semantic classification and reverse mapping remain open.
 
+
+
+## U-155/U-156 follow-through
+
+U-155 adds the missing same-incident identity between s 3A's typed DVA domestic-violence evidence and the reported incident. The new predicate, core projection and mismatch regression are in `DVAActOnly.Section3APrivateResidenceEntry` and `DomesticViolenceActCore.lean`; exact-head full CI pending.
+
+U-156 preserves an open semantic question for ss 2, 2A, 2B and 3: whether their incident/report/suspicion thresholds require a typed s 1 act record or are properly represented by the enacted incident, protected-person, reasonable-grounds and suspicion propositions. The answer must not convert an early reporting/arrest threshold into a final-order or criminal-conviction standard.
