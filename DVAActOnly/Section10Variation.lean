@@ -312,6 +312,7 @@ private def s10Decision : DVASection10CourtDecisionFacts :=
     courtSatisfiedProperServiceOnRespondent := True
     complainantApplicationMadeFreelyAndVoluntarily := True
     courtOrderIssued := True
+    courtDecisionCourtIdentity := 1
     courtOrderProtectionOrderIdentity := 10
     courtOrderApplicantIdentity := 2
     relief := .variation }
