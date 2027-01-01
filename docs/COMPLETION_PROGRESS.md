@@ -709,8 +709,15 @@ Exact-head full CI passed at `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5`, workflo
 This does not close Batch 16 globally. Actor/protected-person continuity, broader order/court/proceeding continuity, incident/document chronology, alternatives/conditionality, semantic-vacuity/unused-fact review, reverse traceability, U-157 substantive assurance and independent legal/source holds remain open.
 
 
-## 1 January 2027 — Batch 16E U-188 s 9 disconnected metadata correction — verification pending
+## 1 January 2027 — Batch 16E U-188 s 9 disconnected metadata correction — accepted
 
 A repository-wide exact-name search found two fields in `DVASection9ParagraphBWeaponCustodyFacts` that were declared and fixture-populated but not consumed: `distinctiveMarkIdentity` and `retentionPeriodIdentity`. Both fields and fixture assignments have been removed. The statutory marking, custody, retention-period determination and same-court requirements remain intact. No numeric identity requirement has been invented. See `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`.
 
 Code commit: `471fddef853d64e048424b06c9ce5026da1ff7ba`; workflow [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) passed the full Lean build and all preceding gates; executable model inventory passed. U-188 is closed for this bounded technical integrity correction.
+
+
+## 1 January 2027 — Batch 16B U-189 s 6-to-s 9 final-order notification join — ACCEPTED
+
+The s 9(4)(a) notification model is now composed with the actual s 6 final-order capture lifecycle. The join binds the same final-order identity, respondent, issuing court and final-order trigger across the s 6/s 9 boundary. Positive extraction and negative mismatch-rejection theorems cover order, respondent and court identity. The active core exposes the composed result.
+
+Source/model record: `source/b2-s9-final-order-section6-lifecycle-join-2027-01-01.md`. Exact-head full CI passed at `2600fa91623faec9b3e3181c4ebe4337c2a912f5`, [workflow 53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174); module-level CI [53193153101](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193153101) also passed. **U-189 closed** for this bounded technical gap. Batch 16B remains globally open.
