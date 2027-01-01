@@ -9,13 +9,13 @@
 
 ## Scope and source-unit count
 
-The Batch 5 nested-unit slice contains **82 source units**:
+The Batch 5 nested-unit slice contains **83 source units** including the s 7 component heading:
 - s 5C(3): 4 units;
 - s 6: 43 register rows (42 labelled units plus component heading);
 - s 6A: 20 register rows (19 labelled units plus component heading);
 - s 7(1)–(2): 15 units.
 
-The whole-Act 720/720 source-path reconciliation is a locator/canonical-ID result, not a claim that all 720 source units have passed semantic acceptance. This review links the 82 Batch 5 units to active model modules, predicates and named theorem/regression evidence.
+The whole-Act 720/720 source-path reconciliation is a locator/canonical-ID result, not a claim that all 720 source units have passed semantic acceptance. This review links the 83 Batch 5 units to active model modules, predicates and named theorem/regression evidence.
 
 ## Source/version and temporal boundaries
 
@@ -143,12 +143,12 @@ The whole-Act 720/720 source-path reconciliation is a locator/canonical-ID resul
 
 ## Batch 5 disposition
 
-**Source-unit mapping: 82/82 units assigned to active modules and semantic evidence.**  
+**Source-unit mapping: 83/83 units assigned to active modules and semantic evidence.**  
 **Source/version hierarchy: reconciled against the cited current-Act/Gazette records; commencement holds retained.**  
 **Batch 5 AR-041–AR-050: IN PROGRESS — exact-head full CI and final semantic/reverse-traceability acceptance pending.**
 
 Acceptance gates:
-- inspect all 82 rows against the permitted current text and exact Gazette collations;
+- inspect all 83 rows against the permitted current text and exact Gazette collations;
 - verify each module's active-core import and each predicate/theorem/test mapping;
 - close or explicitly preserve all conditional, discretionary, mandatory, timing, identity and cross-reference boundaries;
 - run positive, negative and boundary regressions for each unresolved finding;
@@ -176,7 +176,7 @@ Exact-head full CI passed at `544cd69e126b3f653aa3c720dcae4b5a746c1982` ([workfl
 
 **Disposition: ACCEPTED for AR-041–AR-050 source-unit semantic coverage, active-core composition and reverse traceability.**
 
-- [x] 82/82 nested units mapped to active DVA-only modules and named theorem/regression evidence.
+- [x] 83/83 nested units mapped to active DVA-only modules and named theorem/regression evidence.
 - [x] Source/version hierarchy reconciled to the current-Act and exact Gazette collation records listed above; the Act 14/2021 s 28(1) commencement holds remain explicit.
 - [x] All Batch 5 modules checked as reachable through `DomesticViolenceActCore.lean`; the reverse map above links each active module back to its source-unit group.
 - [x] The semantic boundaries in this review are retained: separate s 6 return-date/evidential tracks; s 6(2A)/(2B) absence routes; duplicated s 6(3)(b) numbering; four s 6(6) capture objects; commencement-conditional s 6A; and the resolved both-terms construction for s 7(2)(a).
@@ -198,7 +198,7 @@ The first U-142 module-level repair compiled, but exact-head full CI exposed a s
 
 ## U-142 closure and Batch 5 re-acceptance
 
-The s 7(6) model now binds the child-contact power to a typed protection-order definition, the same order identity and the same respondent. Active-core composition and negative mismatch/use-context regressions pass exact-head full CI at `1633c86cad84dbbffa017595d3802bd20d130703` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057306628)). U-142 is closed and AR-050 is re-accepted. All original 82 source-unit mappings remain in force.
+The s 7(6) model now binds the child-contact power to a typed protection-order definition, the same order identity and the same respondent. Active-core composition and negative mismatch/use-context regressions pass exact-head full CI at `1633c86cad84dbbffa017595d3802bd20d130703` ([53056942230](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057306628)). U-142 is closed and AR-050 is re-accepted. All original 82 source-unit mappings remain in force; the additional s 7 component heading is mapped as a structural parent.
 
 
 The final active-core theorem projection correction was included and passed exact-head full CI at `1633c86cad84dbbffa017595d3802bd20d130703` ([53057306628](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057306628)); this supersedes the earlier successful module-level head reference.
@@ -210,4 +210,4 @@ The final active-core theorem projection correction was included and passed exac
 |---|---|---|---|
 | `DVA:component:s-7` | s 7 component heading | `DVAActOnly.Section7AdditionalConditions` | Structural parent for s 7(1)–(7); no independent operative rule. |
 
-Batch 5 source-unit count is therefore 83/83 when the s 7 component heading is included; the 82 operative/nested units previously mapped remain unchanged.
+The 82 operative/nested units previously mapped remain unchanged; the additional s 7 component heading is explicitly classified as structural and non-operative.
