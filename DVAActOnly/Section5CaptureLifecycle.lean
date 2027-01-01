@@ -194,7 +194,7 @@ theorem dva_s5_2_3_6_full_lifecycle_requires_prescribed_respondent_service_and_e
       respondentServicePrescribedLinkFacts h.2.1,
     fun hEffective =>
       dva_s5_6_order_effect_requires_service_of_existence_and_content
-        effectFacts h.2.2 hEffective⟩
+        effectFacts h.2.2.1 hEffective⟩
 
 theorem dva_s5_2_3_6_full_lifecycle_rejects_wrong_respondent_service_event
     (lifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts)
