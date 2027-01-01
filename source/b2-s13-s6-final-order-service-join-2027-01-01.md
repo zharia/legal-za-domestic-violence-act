@@ -22,3 +22,10 @@ The composition does not force the respondent-side document group onto complaina
 ## Verification
 
 Code commits: `23f3650e40ff62294e0ec5aed5deb150bdf82961` (s 13-to-s 6 join module) and `02d2c73a137897c2b6b94114c3d4a2c5e85dd321` (active-core projection). Exact-head full CI is pending; do not close U-199 until the DVA-only boundary, proof-hole scan, pinned toolchain, full Lean build and executable model inventory pass.
+
+
+## Follow-on regression correction — 1 January 2027
+
+The shared-residence fact record's actual recipient field is `recipientIdentity` (not `personAffectedIdentity`, which belongs to the alternative-service execution record). The s 13-to-s 6 join and active-core projection now use the correct field. Added negative rejection theorems for a mismatched respondent recipient, mismatched complainant recipient, and a complainant document identity matching neither the s 6 complainant-side order nor warrant. These are regressions around the existing group-sensitive rule; they do not alter the conditional shared-residence service duty.
+
+Implementation commits: `23f3650e40ff62294e0ec5aed5deb150bdf82961`, `02d2c73a137897c2b6b94114c3d4a2c5e85dd321`, `a3d5a8a928df262eed980b03305b0a84a2117361`, `fbadbbc2e1d2caa314cd404f8d1ce908e1259260`, and `4e4d4f4e8a86f7c97377edffb2d1a566469d1efe`. Exact-head full CI remains pending.
