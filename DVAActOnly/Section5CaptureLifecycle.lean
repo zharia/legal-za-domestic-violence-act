@@ -2,6 +2,7 @@ import DVAActOnly.Section4Applications
 import DVAActOnly.Section5And6ProtectionOrders
 import DVAActOnly.ClerkConsumersSections5And6
 import DVAActOnly.CaptureConsumers
+import DVAActOnly.Section5PrescribedLink
 
 namespace DomesticViolenceAct
 
@@ -711,5 +712,54 @@ example : ¬ DVASection5ServiceReturnLifecycleCompliant
     DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies,
     s5ServiceReturnLifecycleFixture,s5CaptureConsumerFixture]
+
+
+/-!
+## s 5(7)(b)–(c) prescribed-notification/service composition
+
+The post-respondent-service lifecycle above previously consumed the base
+service predicate without joining the separately modelled prescribed
+notification-form/manner evidence. This composition binds that evidence to
+the exact same service facts, notification event and interim-order identity.
+-/
+
+structure DVASection5ServiceReturnPrescribedLifecycleFacts where
+  lifecycleFacts : DVASection5ServiceReturnLifecycleFacts
+  prescribedLinkFacts : DVASection5PostRespondentServicePrescribedLinkFacts
+
+def DVASection5ServiceReturnPrescribedLifecycleCompliant
+    (f : DVASection5ServiceReturnPrescribedLifecycleFacts) : Prop :=
+  DVASection5ServiceReturnLifecycleCompliant f.lifecycleFacts ∧
+  DVASection5PostRespondentServicePrescribedLinked f.prescribedLinkFacts ∧
+  f.prescribedLinkFacts.serviceFacts =
+    f.lifecycleFacts.postRespondentServiceFacts
+
+theorem dva_s5_7_8_lifecycle_requires_prescribed_notification_and_service
+    (f : DVASection5ServiceReturnPrescribedLifecycleFacts)
+    (h : DVASection5ServiceReturnPrescribedLifecycleCompliant f)
+    (hTriggered :
+      f.lifecycleFacts.postRespondentServiceFacts.respondentServedOrReturnReceived) :
+    DVASection1PrescribedQualifies
+        f.prescribedLinkFacts.notificationFormEvidence.prescribedMatter ∧
+      DVASection1PrescribedQualifies
+        f.prescribedLinkFacts.notificationMannerEvidence.prescribedMatter ∧
+      DVASection1PrescribedQualifies
+        f.prescribedLinkFacts.complainantServiceMannerEvidence.prescribedMatter := by
+  have hSame := h.2.2
+  subst hSame
+  exact dva_s5_7_b_c_post_service_requires_prescribed_notification_and_service
+    f.prescribedLinkFacts h.2.1 hTriggered
+
+theorem dva_s5_7_8_lifecycle_rejects_unprescribed_notification
+    (f : DVASection5ServiceReturnPrescribedLifecycleFacts)
+    (hTriggered :
+      f.prescribedLinkFacts.serviceFacts.respondentServedOrReturnReceived)
+    (hNotPrescribed :
+      ¬ f.prescribedLinkFacts.serviceFacts.notificationInPrescribedFormAndManner) :
+    ¬ DVASection5ServiceReturnPrescribedLifecycleCompliant f := by
+  intro h
+  exact dva_s5_7_b_post_service_rejects_unprescribed_notification
+    f.prescribedLinkFacts hTriggered hNotPrescribed (h.2.1)
+
 
 end DomesticViolenceAct
