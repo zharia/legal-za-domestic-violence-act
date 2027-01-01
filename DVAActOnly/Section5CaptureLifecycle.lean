@@ -704,23 +704,6 @@ private def s5PostRespondentServicePrescribedLinkFixture :
         matterIdentity := 600
         providedForBySection19Regulation := True } } }
 
-example : DVASection5ServiceReturnPrescribedLifecycleCompliant
-    s5ServiceReturnLifecycleFixture
-    s5PostRespondentServicePrescribedLinkFixture := by
-  simp [DVASection5ServiceReturnPrescribedLifecycleCompliant,
-    DVASection5ServiceReturnLifecycleCompliant,
-    DVASection5PostRespondentServicePrescribedLinked,
-    DVASection5ClerkPostRespondentServiceSatisfied,
-    DVASection5ClerkForwardCopiesSatisfied,
-    DVASection1CaptureConsumerLinked,
-    DVASection1ClerkOfCourtQualifies,
-    DVASection1CaptureQualifies,
-    DVASection1IntegratedElectronicRepositoryQualifies,
-    DVASection1PrescribedUseEvidenceQualifies,
-    DVASection1PrescribedQualifies,
-    s5PostRespondentServicePrescribedLinkFixture,
-    s5ServiceReturnLifecycleFixture,s5CaptureConsumerFixture]
-
 example : DVASection5ServiceReturnLifecycleCompliant
     s5ServiceReturnLifecycleFixture := by
   simp [DVASection5ServiceReturnLifecycleCompliant,
@@ -808,6 +791,24 @@ theorem dva_s5_7_8_lifecycle_rejects_unprescribed_notification
   intro h
   exact dva_s5_7_b_post_service_rejects_unprescribed_notification
     prescribedLinkFacts hTriggered hNotPrescribed (h.2.1)
+
+
+example : DVASection5ServiceReturnPrescribedLifecycleCompliant
+    s5ServiceReturnLifecycleFixture
+    s5PostRespondentServicePrescribedLinkFixture := by
+  simp [DVASection5ServiceReturnPrescribedLifecycleCompliant,
+    DVASection5ServiceReturnLifecycleCompliant,
+    DVASection5PostRespondentServicePrescribedLinked,
+    DVASection5ClerkPostRespondentServiceSatisfied,
+    DVASection5ClerkForwardCopiesSatisfied,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1PrescribedUseEvidenceQualifies,
+    DVASection1PrescribedQualifies,
+    s5PostRespondentServicePrescribedLinkFixture,
+    s5ServiceReturnLifecycleFixture,s5CaptureConsumerFixture]
 
 
 end DomesticViolenceAct
