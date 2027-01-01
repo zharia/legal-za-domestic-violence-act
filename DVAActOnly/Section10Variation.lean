@@ -230,6 +230,29 @@ def DVASection10ClerkNoticeIdentityCompliant
         f.noticeRespondentIdentity =
           f.decisionFacts.proceedingsFacts.applicationFacts.respondentIdentity))
 
+
+/-- The retained s 10(3) notice trigger is exactly the court's
+variation/set-aside order outcome; the two forms of relief share this
+notification condition. -/
+theorem dva_s10_3_notice_trigger_matches_court_order_issuance
+    (f : DVASection10ClerkNoticeIdentityFacts)
+    (h : DVASection10ClerkNoticeIdentityCompliant f) :
+    f.baseFacts.protectionOrderVariedOrSetAside ↔
+      f.decisionFacts.courtOrderIssued :=
+  h.2.2.1
+
+theorem dva_s10_3_notice_rejects_unissued_variation_or_setaside
+    (f : DVASection10ClerkNoticeIdentityFacts)
+    (hWrong :
+      f.baseFacts.protectionOrderVariedOrSetAside ∧
+      ¬ f.decisionFacts.courtOrderIssued) :
+    ¬ DVASection10ClerkNoticeIdentityCompliant f := by
+  intro h
+  exact hWrong.2
+    ((dva_s10_3_notice_trigger_matches_court_order_issuance f h).mp
+      hWrong.1)
+
+
 theorem dva_s10_3_clerk_notice_is_for_same_order_and_both_parties
     (f : DVASection10ClerkNoticeIdentityFacts)
     (h : DVASection10ClerkNoticeIdentityCompliant f)
@@ -322,7 +345,7 @@ private def s10Decision : DVASection10CourtDecisionFacts :=
     courtDecisionCourtIdentity := 1
     courtOrderProtectionOrderIdentity := 10
     courtOrderApplicantIdentity := 2
- }
+  }
 
 example : DVASection10VariationApplicationCompliant s10Application := by
   simp [DVASection10VariationApplicationCompliant,
