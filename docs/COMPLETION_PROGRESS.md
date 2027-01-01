@@ -721,3 +721,10 @@ Code commit: `471fddef853d64e048424b06c9ce5026da1ff7ba`; workflow [53192880015](
 The s 9(4)(a) notification model is now composed with the actual s 6 final-order capture lifecycle. The join binds the same final-order identity, respondent, issuing court and final-order trigger across the s 6/s 9 boundary. Positive extraction and negative mismatch-rejection theorems cover order, respondent and court identity. The active core exposes the composed result.
 
 Source/model record: `source/b2-s9-final-order-section6-lifecycle-join-2027-01-01.md`. Exact-head full CI passed at `2600fa91623faec9b3e3181c4ebe4337c2a912f5`, [workflow 53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174); module-level CI [53193153101](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193153101) also passed. **U-189 closed** for this bounded technical gap. Batch 16B remains globally open.
+
+
+## 1 January 2027 — final Batch 16 continuation checkpoint
+
+The latest accepted technical increments are U-188 (s 9(3) disconnected metadata removed; exact-head full CI [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) passed) and U-189 (s 9(4)(a) notification joined to the s 6 final-order lifecycle for order/respondent/court/trigger continuity; exact-head full CI [53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174) passed).
+
+The project remains **IN PROGRESS — NOT COMPLETE**. Batch 16A–16F global acceptance and U-157 substantive assurance remain active; the outstanding commencement and statutory-interpretation holds, independent qualified South African legal review and final release gate remain non-self-certifiable external work. The latest documentation changes are subject to exact-head CI.
