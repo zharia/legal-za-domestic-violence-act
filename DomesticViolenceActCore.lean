@@ -1144,6 +1144,20 @@ theorem act_only_core_s18b_subsection1_requires_all_responsible_DGs_and_consulte
       f.directedToAchieveObjectsOfThisAct ∧
       f.directivesPublishedInGazette := h
 
+theorem act_only_core_s2_notice_when_possible_requires_positive_identity
+    (f : DVASection2AssistanceFacts)
+    (h : DVASection2AssistanceCompliant f)
+    (hPossible : f.noticeReasonablyPossible) :
+    0 < f.noticeIdentity :=
+  dva_s2_notice_when_possible_requires_positive_identity f h hPossible
+
+theorem act_only_core_s2_explanation_when_possible_requires_positive_identity
+    (f : DVASection2AssistanceFacts)
+    (h : DVASection2AssistanceCompliant f)
+    (hPossible : f.explanationReasonablyPossible) :
+    0 < f.explanationIdentity :=
+  dva_s2_explanation_when_possible_requires_positive_identity f h hPossible
+
 theorem act_only_core_s18b_subsection2_requires_every_minimum_topic
     (f : DVASection18BDirectiveContentFacts)
     (h : DVASection18BSubsection2Compliant f) :
