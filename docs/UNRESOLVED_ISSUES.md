@@ -3033,3 +3033,14 @@ This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 
 **Source/model record:** source/b2-s9-s6-station-commander-join-2027-01-01.md.
 
 **Verification:** exact-head full CI passed at 772a93a4167467bd57bf579c71366f63b2a27bf4, [workflow 53196816939](https://github.com/zharia/legal-za-domestic-violence-act), including full Lean build and executable model inventory. **U-195 closed** for this bounded s 9(4)(b) continuity gap.
+
+
+## U-196 — s 10 variation application not joined to the s 6 final-order lifecycle — CLOSED; EXACT-HEAD FULL CI VERIFIED (1 January 2027)
+
+**Finding:** A s 10(1) application carried protection-order, court, complainant and respondent identities, but did not explicitly bind them to the actual s 6 final-order service/capture lifecycle.
+
+**Correction:** Added DVASection10Section6VariationApplicationLifecycleFacts and its compliance predicate. It requires a compliant s 6 final-order lifecycle, a compliant and actually made s 10 application, the s 6 order-source condition, and exact equality of order, court, complainant and respondent identities. Added positive extraction and negative mismatch rejection for all four joins; exposed the result through the active core.
+
+**Source/model record:** source/b2-s10-s6-variation-join-2027-01-01.md.
+
+**Verification:** exact-head full CI passed at 9f4c82c54b2e25da781438c3daf1193bdd24130a, [workflow 53197085103](https://github.com/zharia/legal-za-domestic-violence-act), including full Lean build and executable model inventory. **U-196 closed** for this bounded s 10 application continuity gap.
