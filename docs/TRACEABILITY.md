@@ -456,3 +456,13 @@ Exact-head full CI passed at `18f37e9f8b9835324a815ba667d73be8e3d69380` ([workfl
 - U-151: narrow s 18(1) reading now uses the same identity-linked DPP/designated-senior authorisation type as the broad reading. The model does not resolve U-096's broad-versus-narrow statutory scope.
 - U-152: s 19A assent date 25 January 2022; 12-month deadline 25 January 2023; report due before end of February 2023. 28 February is a date boundary marker and `failureReportBeforeMonthEnd` is required. s 19A commenced on publication 28 January 2022 under Act 14 s 28(2).
 - Active-core projections and positive/negative boundary regressions pass exact-head full CI at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow 53107011196](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+
+## 1 January 2027 — Batch 9/10 acceptance and U-153/U-154
+
+- Batch 9 AR-081–AR-090: 62/62 unique nested units, active DVA-only module/predicate/test mapping and reverse module-to-source map. U-153 corrects s 18(5)(c)/(d) to a positive reporting interval no greater than six months.
+- Batch 10 AR-091–AR-093: 22 combined source units across s 20/Schedule, s 21 and s 22; source-to-model and reverse mappings are in `source/b2-ar091-ar093-source-semantic-review-2027-01-01.md`.
+- U-154 requires s 22 presidential fixing and Gazette publication to concern the same proclamation identity.
+- Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
+
+Remaining traceability work is the whole-Act 720-row semantic review and 693-row nested-unit reverse mapping, including the 52-term definition-consumer audit and cross-section semantic-vacuity/identity assurance.
