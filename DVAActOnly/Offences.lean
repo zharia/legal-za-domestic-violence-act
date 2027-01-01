@@ -589,13 +589,13 @@ private def s17CurrentAffidavitParagraphDFacts : DVASection17ParagraphDFacts :=
 example : DVASection17ParagraphDCurrentTextSatisfied
     s17CurrentAffidavitParagraphDFacts := by
   simp [DVASection17ParagraphDCurrentTextSatisfied,
-    s17CurrentAffidavitParagraphDFacts]
+    s17CurrentAffidavitParagraphDFacts,s17AffidavitFacts]
 
 example : ¬ DVASection17ParagraphDCurrentTextSatisfied
     { s17CurrentAffidavitParagraphDFacts with
       statementDocumentIdentity := 999 } := by
   simp [DVASection17ParagraphDCurrentTextSatisfied,
-    s17CurrentAffidavitParagraphDFacts]
+    s17CurrentAffidavitParagraphDFacts,s17AffidavitFacts]
 
 example : ¬ DVASection17ParagraphDCurrentTextSatisfied
     { s17CurrentAffidavitParagraphDFacts with
