@@ -1237,4 +1237,118 @@ example : DVASection5InterimOrderPrescribedCaptureNotificationCompliant
     s5CaptureRelationship,s5CapturePhysicalAbuse]
 
 
+
+private def s5InterimRespondentServicePrescribedLinkFixture :
+    DVASection5RespondentServicePrescribedLinkFacts :=
+  { serviceFacts := {
+      serviceActorFacts := {
+        route := .sheriff
+        actorIdentity := 30
+        clerkFacts := none
+        sheriffFacts := some {
+          personIdentity := 30
+          appointedUnderSheriffsActSection2 := True
+          actingSheriffAppointedUnderSection5 := False }
+        peaceOfficerFacts := none
+        peaceOfficerIdentifyingCourtIdentity := none }
+      directingCourtIdentity := 70
+      courtDirectedService := True
+      statutoryDocumentsServed := True
+      serviceEffectedInPrescribedManner := True
+      serviceEventIdentity := 620
+      servedMatterIdentity := 600 }
+    mannerEvidence := {
+      useSite := .section5RespondentServiceManner
+      eventIdentity := 620
+      matterIdentity := 600
+      prescribedMatter := {
+        matterIdentity := 600
+        providedForBySection19Regulation := True } } }
+
+private def s5InterimOrderEffectFixture :
+    DVASection5InterimOrderEffectFacts :=
+  { orderFacts := s5CaptureOrderFacts
+    orderIdentity := 600
+    issuedOrderIdentity := 600
+    servedOrderIdentity := 600
+    servedRespondentIdentity := 20
+    orderIssued := True
+    noticeOfExistenceAndContentServedOnRespondent := True
+    serviceDateYYYYMMDD := 20270101
+    effectiveDateYYYYMMDD := 20270101
+    orderEffective := True }
+
+example : DVASection5InterimOrderFullPrescribedLifecycleCompliant
+    s5CaptureNotificationLinkFixture
+    s5CaptureOrderPrescribedLinkFixture
+    s5CaptureNotificationPrescribedLinkFixture
+    s5InterimRespondentServicePrescribedLinkFixture
+    s5InterimOrderEffectFixture := by
+  simp [DVASection5InterimOrderFullPrescribedLifecycleCompliant,
+    DVASection5InterimOrderPrescribedCaptureNotificationCompliant,
+    DVASection5InterimOrderCaptureNotificationLinked,
+    DVASection5InterimOrderPrescribedLinked,
+    DVASection5InterimNotificationPrescribedLinked,
+    DVASection5InterimOrderIssuanceCompliant,
+    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderCompliant,
+    DVASection1CourtQualifies,
+    DVASection5ClerkInterimOrderNotificationSatisfied,
+    DVASection5RespondentServicePrescribedLinked,
+    DVASection5And6DirectedServiceCompliant,
+    DVASection5And6ServiceActorQualifies,
+    DVASection1SheriffQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1PrescribedUseEvidenceQualifies,
+    DVASection1PrescribedQualifies,
+    s5CaptureNotificationLinkFixture,s5CaptureOrderFacts,
+    s5CaptureOrderConsumer,s5CaptureOrderPrescribedLinkFixture,
+    s5CaptureNotificationPrescribedLinkFixture,
+    s5InterimRespondentServicePrescribedLinkFixture,
+    s5InterimOrderEffectFixture,
+    s5CaptureRelationship,s5CapturePhysicalAbuse]
+
+private def s5InterimRespondentServiceWrongEventFixture :
+    DVASection5RespondentServicePrescribedLinkFacts :=
+  { s5InterimRespondentServicePrescribedLinkFixture with
+    mannerEvidence := {
+      s5InterimRespondentServicePrescribedLinkFixture.mannerEvidence with
+      eventIdentity := 999 } }
+
+example : ¬ DVASection5InterimOrderFullPrescribedLifecycleCompliant
+    s5CaptureNotificationLinkFixture
+    s5CaptureOrderPrescribedLinkFixture
+    s5CaptureNotificationPrescribedLinkFixture
+    s5InterimRespondentServiceWrongEventFixture
+    s5InterimOrderEffectFixture := by
+  exact dva_s5_2_3_6_full_lifecycle_rejects_wrong_respondent_service_event
+    s5CaptureNotificationLinkFixture
+    s5CaptureOrderPrescribedLinkFixture
+    s5CaptureNotificationPrescribedLinkFixture
+    s5InterimRespondentServiceWrongEventFixture
+    s5InterimOrderEffectFixture
+    (by simp [s5InterimRespondentServiceWrongEventFixture,
+      s5InterimRespondentServicePrescribedLinkFixture])
+
 end DomesticViolenceAct
