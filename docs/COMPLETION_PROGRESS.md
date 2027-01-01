@@ -931,3 +931,14 @@ The s 13 section 5 routes remain represented in the base service model; a separa
 **Verification:** implementation commits `d3aaa2bcdae8097bccb7393025868c0ff3c48240`, `f705bc02ff620650203e003e3d22ebbd06098082`, `d174268b04bfcd61fbf2da8ce66a3d2a6736665e`; exact-head full CI passed at `d174268b04bfcd61fbf2da8ce66a3d2a6736665e`, [workflow 53202249541](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202249541), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-208 closed** for this bounded s 13 route-lifecycle integration.
 
 Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+## 1 January 2027 — U-208 s 13 section 5 interim/no-order lifecycle joins and document-group integrity — CLOSED; EXACT-HEAD FULL CI PASSED
+
+Added the two s 13-to-s 5 lifecycle joins: (1) interim-order route, joining the s 13 respondent-side order service and complainant-side post-respondent service to the same s 5 interim order, parties, service events and actors; and (2) no-interim-order route, joining the respondent-side s 13 service to the s 5 show-cause notice, service event, clerk and primary respondent. Refined the s 13 source discriminator to distinguish `.section5InterimOrder`, `.section5NoInterimOrder` and `.section6FinalOrder`. The base personal-service predicate now rejects the complainant-side s 13 document group for the no-interim-order route.
+
+The first full CI exposed a proof-script issue in the negative document-group theorem; this was corrected by deriving and eliminating an explicit impossible equality between distinct constructors. Exact-head full CI passed at `d174268b04bfcd61fbf2da8ce66a3d2a6736665e`, [workflow 53202249541](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202249541), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-208 closed** for this bounded integration.
+
+Source/model records: `source/b2-s13-document-source-section-disambiguation-2027-01-01.md` and `source/b2-s13-section5-interim-and-no-order-lifecycle-joins-2027-01-01.md`. Implementation commits: `d3aaa2bcdae8097bccb7393025868c0ff3c48240`, `f705bc02ff620650203e003e3d22ebbd06098082`, `370275cb4a20a2c5465741696b55968dc706612a`, `d174268b04bfcd61fbf2da8ce66a3d2a6736665e`.
+
+Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
