@@ -94,3 +94,6 @@ A decision is changed only when an authoritative source or a documented model de
 
 
 | DEC-044 | DVA s 8(1) expressly covers protection orders issued in terms of s 5(2) or s 6; a section 6 final order must not be excluded by the section 1 use-context flag. | Keep the order source and the statutory use-context distinct: `.section6Final` with `termUsedInSection6 := True` is valid for s 8(1), while a section 5 interim order marked as a section 6 use-context is rejected by the section 1 qualifier. | `DVAActOnly/Section8WarrantLifecycle.lean`; `DVAActOnly/Section8BreachResponse.lean`; U-191; `source/b2-s8-1-final-order-coverage-2027-01-01.md` |
+
+
+| DEC-045 | Section 8(1) warrant lifecycle joins must preserve the distinct s 5(2) interim and s 6 final-order routes. | Keep separate end-to-end joins to the actual s 5(2) issuance/capture lifecycle and s 6 final-order lifecycle; bind order/court identities and conditionally bind the respondent when a warrant is handed to a SAPS member. Do not collapse the two source/use-contexts into one permissive route. | U-193/U-194; `DVAActOnly/Section8Section6LifecycleJoin.lean`; `DVAActOnly/Section8Section5LifecycleJoin.lean`; `source/b2-s8-s6-final-order-warrant-join-2027-01-01.md`; `source/b2-s8-s5-interim-order-warrant-join-2027-01-01.md` |
