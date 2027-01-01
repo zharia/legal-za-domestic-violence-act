@@ -1,14 +1,15 @@
-## Superseding continuation — 2 January 2027: U-225 s 10 prescribed-application lifecycle composition
+## Superseding continuation — 2 January 2027: U-225 s 10 prescribed-application lifecycle composition accepted
 
-**Latest accepted code head:** `18aacd2e95e48d41995568ab5e77aff3a2ddcbcf`; exact-head full CI [53212343104](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53212343104) passed all gates, including executable model inventory. U-219–U-224 are accepted bounded technical corrections.
+**Latest accepted code head:** `87ab7d632111c304f2e38a7ecfd94b40915b7ec4`; exact-head full CI [53215006925](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215006925) passed every gate, including executable model inventory. U-219–U-225 are accepted bounded technical corrections.
 
-**U-225 — s 10(1)(a) prescribed application evidence joined to the s 6 lifecycle:** the existing typed prescribed-use record was separate from the s 10/s 6 variation-application, court-decision and clerk-notice lifecycle compositions. Added wrappers requiring the exact same application facts in the prescribed-link record and the application used by each lifecycle route. Added evidence-use-site/event/order extraction, detached-application rejection and active-core projections.
+**U-225 — s 10(1)(a) prescribed application evidence joined to the s 6 lifecycle:** added wrappers for the variation-application, court-decision and clerk-notice routes. Each requires the typed prescribed-use record to contain the exact application facts used by the corresponding s 10/s 6 lifecycle. Extraction theorems bind the prescribed use-site, application-notice event and protection-order matter to the same s 6 final order; detached-application rejection and active-core projections are included.
 
-**Current code under verification:** `9b50047b7b4d4fb328956f2b57f70f31d30d54a5`. U-225 is **IMPLEMENTED — CI PENDING**; no exact-head GitHub Actions run was returned when queried. Do not mark it accepted until the full `lean.yml` workflow passes all gates. Source record: `source/b2-s10-prescribed-application-s6-lifecycle-composition-2027-01-02.md`.
+The first run [53214807037](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53214807037) caught three invalid nested-conjunction projections in the executable inventory. These were corrected in `87ab7d632111c304f2e38a7ecfd94b40915b7ec4`; the subsequent exact-head run [53215006925](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215006925) passed the full workflow.
 
-**Remaining project gates:** global Batch 16A–16F assurance; U-157 substantive reverse traceability; statutory interpretation/commencement holds U-056/U-076/U-078/U-083/U-096/U-177 and s 6A; independent qualified South African legal review; and final exact-head CI after documentation synchronization. Project status remains **IN PROGRESS — NOT COMPLETE**.
+Source record: `source/b2-s10-prescribed-application-s6-lifecycle-composition-2027-01-02.md`.
 
----
+**Remaining project gates:** global Batch 16A–16F assurance; U-157 substantive reverse traceability; statutory interpretation/commencement holds U-056/U-076/U-078/U-083/U-096/U-177 and s 6A; independent qualified South African legal review; and exact-head CI after this documentation synchronization. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
 
 ## Superseding continuation — 1 January 2027: Section 9 and Section 10 integrity tranches accepted
 
