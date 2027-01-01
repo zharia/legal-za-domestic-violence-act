@@ -77,7 +77,8 @@ theorem dva_s4a_6_notice_issuance_requires_both_reasonable_grounds
     f.informationOnOathOrAffirmationInApplication ∧
     f.reasonableGroundsForBelievingJointResidence ∧
     f.reasonableGroundsToSuspectThreatToComplainantPersonalSafety := by
-  exact h.2 hIssued
+  rcases h.2 hIssued with ⟨hCourt,hOath,hJoint,hThreat,_hPositiveIdentity⟩
+  exact ⟨hCourt,hOath,hJoint,hThreat⟩
 
 private def s4aComplainantRelationship (person respondent : Nat) :
     DVASection1DomesticRelationshipEvidence :=
