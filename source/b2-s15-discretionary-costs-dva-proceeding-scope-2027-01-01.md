@@ -14,4 +14,4 @@ Added `proceedingsUnderThisAct` to the discretionary-costs facts. Where a costs 
 
 ## Verification
 
-Implementation commits: `1f1f0c7a8db5597737c853809ed1590d0b1664f2`, `c94dd58fe66f373c52906309ebab46cefd26be25`, `1755c432425ae8dde4f7044655eca7410d3944d3`, `90e5acc679207a2bd025962fa015402b0b0b8972`. Exact-head full CI is pending; close U-206 only after the DVA-only import boundary, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory pass.
+Implementation commits: `1f1f0c7a8db5597737c853809ed1590d0b1664f2`, `c94dd58fe66f373c52906309ebab46cefd26be25`, `1755c432425ae8dde4f7044655eca7410d3944d3`, `90e5acc679207a2bd025962fa015402b0b0b8972`. Exact-head full CI passed at `90e5acc679207a2bd025962fa015402b0b0b8972`, [workflow 53200626852](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53200626852), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-206 is closed** for this bounded s 15(1) statutory-context correction.
