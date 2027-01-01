@@ -173,6 +173,17 @@ theorem dva_s10_2_court_order_is_made_by_application_court
       f.proceedingsFacts.applicationFacts.courtIdentity :=
   (h.2 hOrder).2.1
 
+theorem dva_s10_2_rejects_order_issued_by_different_application_court
+    (f : DVASection10CourtDecisionFacts)
+    (hOrder : f.courtOrderIssued)
+    (hWrong :
+      f.courtDecisionCourtIdentity ≠
+        f.proceedingsFacts.applicationFacts.courtIdentity) :
+    ¬ DVASection10CourtDecisionCompliant f := by
+  intro h
+  exact hWrong
+    (dva_s10_2_court_order_is_made_by_application_court f h hOrder)
+
 theorem dva_s10_2_court_order_requires_all_statutory_satisfaction_findings
     (f : DVASection10CourtDecisionFacts)
     (h : DVASection10CourtDecisionCompliant f)

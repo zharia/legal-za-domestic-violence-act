@@ -3236,6 +3236,16 @@ theorem act_only_core_s10_1_b_opposition_deadline_is_ten_days
     f.oppositionNoticeDate ≤ f.applicationNoticeServiceDate + 10 :=
   dva_s10_1_b_opposition_is_within_ten_days application f h hOpposes
 
+theorem act_only_core_s10_2_rejects_order_by_different_application_court
+    (f : DVASection10CourtDecisionFacts)
+    (hOrder : f.courtOrderIssued)
+    (hWrong :
+      f.courtDecisionCourtIdentity ≠
+        f.proceedingsFacts.applicationFacts.courtIdentity) :
+    ¬ DVASection10CourtDecisionCompliant f :=
+  dva_s10_2_rejects_order_issued_by_different_application_court
+    f hOrder hWrong
+
 theorem act_only_core_s10_2_order_requires_material_change_good_cause_and_service
     (f : DVASection10CourtDecisionFacts)
     (h : DVASection10CourtDecisionCompliant f)

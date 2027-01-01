@@ -95,4 +95,51 @@ theorem dva_s13_s6_join_rejects_wrong_respondent_order_document
   have hSame := dva_s13_s6_respondent_document_route_uses_same_final_order f h hGroup
   exact hWrong hSame.1
 
+theorem dva_s13_s6_join_rejects_wrong_respondent_recipient_identity
+    (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
+    (hGroup :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentGroup =
+        .documentsUnderSection5_3aOr5_4Or6_5a)
+    (hWrong :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity ≠
+        f.section6LifecycleFacts.serviceFacts.respondentIdentity) :
+    ¬ DVASection13Section6FinalOrderServiceLifecycleCompliant f := by
+  intro h
+  have hSame :=
+    dva_s13_s6_respondent_document_route_uses_same_final_order f h hGroup
+  exact hWrong hSame.2
+
+theorem dva_s13_s6_join_rejects_wrong_complainant_recipient_identity
+    (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
+    (hGroup :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentGroup =
+        .documentsUnderSection5_7cOr6_5b)
+    (hWrong :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity ≠
+        f.section6LifecycleFacts.serviceFacts.complainantIdentity) :
+    ¬ DVASection13Section6FinalOrderServiceLifecycleCompliant f := by
+  intro h
+  have hSame :=
+    dva_s13_s6_complainant_document_route_uses_same_order_or_warrant f h hGroup
+  exact hWrong hSame.2
+
+theorem dva_s13_s6_join_rejects_wrong_complainant_order_or_warrant_document
+    (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
+    (hGroup :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentGroup =
+        .documentsUnderSection5_7cOr6_5b)
+    (hWrongOrder :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity ≠
+        f.section6LifecycleFacts.complainantServiceOrderIdentity)
+    (hWrongWarrant :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity ≠
+        f.section6LifecycleFacts.complainantServiceWarrantIdentity) :
+    ¬ DVASection13Section6FinalOrderServiceLifecycleCompliant f := by
+  intro h
+  have hSame :=
+    dva_s13_s6_complainant_document_route_uses_same_order_or_warrant f h hGroup
+  rcases hSame.1 with hOrder | hWarrant
+  · exact hWrongOrder hOrder
+  · exact hWrongWarrant hWarrant
+
 end DomesticViolenceAct
