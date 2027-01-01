@@ -3038,6 +3038,18 @@ theorem act_only_core_s9_4_a_notification_is_for_section6_final_order
     f.finalProtectionOrderIssuedUnderSection6 :=
   h.2.2.2.2.2.2.2.2 hFinalOrder
 
+
+theorem act_only_core_s9_4_a_notification_joins_same_section6_order_respondent_and_court
+    (f : DVASection9Section6FinalOrderNotificationLifecycleFacts)
+    (h : DVASection9Section6FinalOrderNotificationLifecycleCompliant f) :
+    f.section9NotificationFacts.protectionOrderIdentity =
+        f.section6LifecycleFacts.finalOrderIdentity ∧
+      f.section9NotificationFacts.respondentIdentity =
+        f.section6LifecycleFacts.serviceFacts.respondentIdentity ∧
+      f.section9NotificationFacts.courtIdentity =
+        f.section6LifecycleFacts.courtIdentity :=
+  dva_s9_4_a_section6_join_binds_same_order_respondent_and_court f h
+
 theorem act_only_core_s9_4_b_station_commander_fitness_determination_and_report
     (f : DVASection9StationCommanderDecisionFacts)
     (h : DVASection9StationCommanderDecisionCompliant f)
