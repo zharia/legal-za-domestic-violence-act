@@ -499,3 +499,12 @@ The 56-unit source-to-model/test matrix and reverse module-to-source map are rec
 ## AR-070 — U-146 s 13(2) court appropriateness
 
 The s 13(2) model no longer equates "appropriate cases" with lack of means. It now binds the court's explicit appropriateness determination to a DVA-qualified court identity and requires the appropriate beneficiary/scheme branch. The Act does not specify a means test; external criteria remain held. Added court identity/qualification negatives and a non-appropriate-case boundary; exact-head CI pending.
+
+
+## Batch 9 and Batch 10 final acceptance — 1 January 2027
+
+AR-081–AR-090 is accepted for 62/62 unique nested-source IDs, source/version mapping, active DVA-only predicates/tests and reverse module-to-source traceability. U-150 through U-153 close s 19 party/recipient coverage, s 18(1) authorisation identity, s 19A deadline and s 18(5)(c)/(d) reporting frequency.
+
+AR-091–AR-093 is accepted for 22 combined units (13 nested-register IDs plus nine supplemental Schedule IDs), mapped to `DVAActOnly.Schedule` and `DVAActOnly.ClosingProvisions`. U-154 binds s 22 presidential fixing and Gazette publication to the same proclamation identity.
+
+Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)). Whole-Act semantic acceptance and independent legal review remain open; this is not a declaration that all 93 AR rows are independently legally approved.
