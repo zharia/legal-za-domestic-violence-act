@@ -84,6 +84,9 @@ structure DVASection4A7DirectionFacts where
   stationCommanderIdentity : Nat
   stationCommanderQualificationUnderDVAReference : Prop
   stationCommanderAssignedToPoliceStation : Prop
+  /-- Identity of the police station to which this station commander is assigned. -/
+  stationCommanderAssignedPoliceStationIdentity : Nat
+  /-- Identity of the police station serving the complainant's residential area. -/
   policeStationIdentity : Nat
   policeStationServicesComplainantResidenceArea : Prop
   memberFacts : DVASection1MemberOfSAPSFact
@@ -104,6 +107,7 @@ def DVASection4A7DirectionCompliant
   f.residenceApplication.respondentIdentity = f.respondentIdentity ∧
   f.stationCommanderQualificationUnderDVAReference ∧
   f.stationCommanderAssignedToPoliceStation ∧
+  f.stationCommanderAssignedPoliceStationIdentity = f.policeStationIdentity ∧
   f.policeStationServicesComplainantResidenceArea ∧
   DVASection1MemberOfSAPSQualifies f.memberFacts ∧
   f.memberFacts.personIdentity = f.memberIdentity ∧
@@ -133,6 +137,23 @@ theorem dva_s4a_7_direction_requires_station_area_and_same_commanded_member
   rcases h with ⟨_,_,_,_,hCommander,hAssignment,hArea,hMember,
     hMemberIdentity,hCommand,hPeriod,hConditions,_,_⟩
   exact ⟨hCommander,hAssignment,hArea,hMember,hMemberIdentity,hCommand⟩
+
+
+theorem dva_s4a_7_station_commander_assignment_matches_servicing_station
+    (f : DVASection4A7DirectionFacts)
+    (h : DVASection4A7DirectionCompliant f) :
+    f.stationCommanderAssignedPoliceStationIdentity = f.policeStationIdentity := by
+  rcases h with ⟨_,_,_,_,_,_,hSameStation,_,_,_,_,_,_,_,_,_⟩
+  exact hSameStation
+
+theorem dva_s4a_7_rejects_commander_assigned_to_different_police_station
+    (f : DVASection4A7DirectionFacts)
+    (hWrong :
+      f.stationCommanderAssignedPoliceStationIdentity ≠ f.policeStationIdentity) :
+    ¬ DVASection4A7DirectionCompliant f := by
+  intro h
+  exact hWrong
+    (dva_s4a_7_station_commander_assignment_matches_servicing_station f h)
 
 
 theorem dva_s4a_7_member_commanding_officer_is_same_station_commander
