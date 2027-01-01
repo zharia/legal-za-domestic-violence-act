@@ -668,3 +668,16 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [ ] Global 720-row/693-unit semantic and reverse-traceability assurance.
 - [ ] Semantic-vacuity/cross-section identity and source-version consistency.
 - [ ] A1 source-currency/visual review; U-156/U-083/U-096; commencement holds; independent South African legal review.
+
+
+## Batch 11 — A5 definition-consumer audit accepted
+
+- [x] 52/52 section 1 definition candidates have source-first consumer dispositions and active DVA-only/explicit external or class-level mappings.
+- [x] 72/72 prescribed-use sites exact, duplicate-free, complete and operationally joined.
+- [x] Functionary source scan complete; 46-hit domestic-violence consumer scan complete.
+- [x] U-155 s 3A same-incident typed-evidence link; U-156 incident/report/suspicion procedural-stage disposition.
+- [x] Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028`.
+- [ ] A1/B1 source-currency/effective-interval and Gazette visual review.
+- [ ] 720-row/693-unit whole-Act source semantic/reverse-traceability assurance, including Preamble/Arrangement residuals.
+- [ ] Semantic-vacuity/cross-section identity integrity.
+- [ ] U-083/U-096 interpretation; commencement holds; external/delegated content; independent South African legal review.
