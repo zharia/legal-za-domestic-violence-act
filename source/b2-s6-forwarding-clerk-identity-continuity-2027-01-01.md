@@ -6,11 +6,11 @@
 
 ## Finding
 
-The s 6 lifecycle already qualified a forwarding clerk under the DVA s 1 clerk definition and bound that clerk to the capture clerk. The s 6(6)(a) forwarding record separately carried its own forwarding-clerk identity. The lifecycle did not bind the actual forwarding record's clerk to the qualified clerk, allowing a different or unset actor identity to sit on the forwarding record.
+The s 6 lifecycle predicate already carried the equality between the forwarding record's clerk identity and the qualified lifecycle clerk identity, and the forwarding duty had a positive-identity guard. However, the active core did not expose the whole-lifecycle equality as an explicit extraction/rejection pair, and the negative forwarding-station fixture also lacked an explicit clerk identity, so that regression did not isolate the station mismatch.
 
 ## Correction
 
-The lifecycle now requires the forwarding record's `forwardingClerkIdentity` to equal the lifecycle's `forwardingClerkIdentity`, which is already bound to the qualified s 1 clerk facts and capture clerk. The forwarding duty requires a positive identity when the final order is issued. Added extraction and mismatch-rejection theorems and active-core projections. Positive and negative forwarding-duty fixtures now identify the forwarding clerk explicitly so the tests isolate the intended condition.
+Added whole-lifecycle extraction and mismatch-rejection theorems and active-core projections for the existing equality between the forwarding record's clerk and the qualified/capture clerk. The positive and negative forwarding-duty fixtures now identify the forwarding clerk explicitly where appropriate, so the zero-identity and wrong-station regressions isolate their intended conditions. No new actor qualification rule was introduced.
 
 ## Verification
 
