@@ -267,13 +267,22 @@ theorem dva_s10_s6_prescribed_application_uses_same_application_and_order
       f.prescribedApplicationFacts.prescribedMannerEvidence.matterIdentity =
         f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity := by
   have hSame := h.2.2
-  subst hSame
+  have hPrescribedApplication :
+      f.prescribedApplicationFacts.applicationFacts.applicationMade := by
+    rw [hSame]
+    exact hApplication
   have hEvidence :=
     dva_s10_1_a_application_requires_prescribed_manner_evidence
-      f.prescribedApplicationFacts h.2.1 hApplication
-  rcases hEvidence with ⟨hSite, hEvent, hMatter⟩
+      f.prescribedApplicationFacts h.2.1 hPrescribedApplication
+  have hNotice := congrArg
+    (fun a : DVASection10VariationApplicationFacts => a.applicationNoticeIdentity)
+    hSame
+  have hPrescribedOrder := congrArg
+    (fun a : DVASection10VariationApplicationFacts => a.protectionOrderIdentity)
+    hSame
   have hOrder := h.1.2.2.2.2.1
-  exact ⟨hSite, hEvent, hMatter.trans hOrder⟩
+  exact ⟨hEvidence.1, hEvidence.2.1.trans hNotice,
+    (hEvidence.2.2.1.trans hPrescribedOrder).trans hOrder⟩
 
 theorem dva_s10_s6_prescribed_application_rejects_detached_application
     (f : DVASection10Section6VariationApplicationPrescribedLifecycleFacts)
@@ -306,13 +315,23 @@ theorem dva_s10_s6_court_decision_prescribed_application_uses_same_application
       f.lifecycleFacts.courtDecisionFacts.proceedingsFacts.applicationFacts.applicationNoticeIdentity ∧
     f.prescribedApplicationFacts.prescribedMannerEvidence.matterIdentity =
       f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity := by
+  have hSame := h.2.2
+  have hPrescribedApplication :
+      f.prescribedApplicationFacts.applicationFacts.applicationMade := by
+    rw [hSame]
+    exact hApplication
   have hEvidence :=
     dva_s10_1_a_application_requires_prescribed_manner_evidence
-      f.prescribedApplicationFacts h.2.1 hApplication
-  have hSame := h.2.2
-  subst hSame
-  have hOrder := h.1.2.2.2.2.2.1
-  exact ⟨hEvidence.2.1, hEvidence.2.2.1.trans hOrder⟩
+      f.prescribedApplicationFacts h.2.1 hPrescribedApplication
+  have hNotice := congrArg
+    (fun a : DVASection10VariationApplicationFacts => a.applicationNoticeIdentity)
+    hSame
+  have hPrescribedOrder := congrArg
+    (fun a : DVASection10VariationApplicationFacts => a.protectionOrderIdentity)
+    hSame
+  have hOrder := h.1.2.2.2.2.1
+  exact ⟨hEvidence.2.1.trans hNotice,
+    (hEvidence.2.2.1.trans hPrescribedOrder).trans hOrder⟩
 
 theorem dva_s10_s6_court_decision_prescribed_application_rejects_detached_application
     (f : DVASection10Section6CourtDecisionPrescribedLifecycleFacts)
@@ -345,13 +364,23 @@ theorem dva_s10_s6_clerk_notice_prescribed_application_uses_same_application
       f.lifecycleFacts.clerkNoticeFacts.decisionFacts.proceedingsFacts.applicationFacts.applicationNoticeIdentity ∧
     f.prescribedApplicationFacts.prescribedMannerEvidence.matterIdentity =
       f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity := by
+  have hSame := h.2.2
+  have hPrescribedApplication :
+      f.prescribedApplicationFacts.applicationFacts.applicationMade := by
+    rw [hSame]
+    exact hApplication
   have hEvidence :=
     dva_s10_1_a_application_requires_prescribed_manner_evidence
-      f.prescribedApplicationFacts h.2.1 hApplication
-  have hSame := h.2.2
-  subst hSame
+      f.prescribedApplicationFacts h.2.1 hPrescribedApplication
+  have hNotice := congrArg
+    (fun a : DVASection10VariationApplicationFacts => a.applicationNoticeIdentity)
+    hSame
+  have hPrescribedOrder := congrArg
+    (fun a : DVASection10VariationApplicationFacts => a.protectionOrderIdentity)
+    hSame
   have hOrder := h.1.2.2.2.2.1
-  exact ⟨hEvidence.2.1, hEvidence.2.2.1.trans hOrder⟩
+  exact ⟨hEvidence.2.1.trans hNotice,
+    (hEvidence.2.2.1.trans hPrescribedOrder).trans hOrder⟩
 
 theorem dva_s10_s6_clerk_notice_prescribed_application_rejects_detached_application
     (f : DVASection10Section6ClerkNoticePrescribedLifecycleFacts)
