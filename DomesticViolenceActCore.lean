@@ -2512,6 +2512,15 @@ theorem act_only_core_s16_current_appeal_review_cross_references_apply
   dva_s16_current_cross_references_apply_to_DVA_proceedings f h hProceedings
 
 
+theorem act_only_core_s17_1_a_offence_requires_same_current_s7_order_term_breach
+    (f : DVASection17Subsection1Facts)
+    (h : DVASection17Subsection1OffenceCommitted f)
+    (hParagraph : f.paragraph = .paragraphA) :
+    DVASection17ParagraphAContraventionQualifies
+      f.paragraphAContraventionFacts :=
+  dva_s17_1_a_offence_requires_same_current_s7_order_term_breach
+    f h hParagraph
+
 theorem act_only_core_s17_1_b_offence_is_section11_2_a_publication_breach
     (f : DVASection17Subsection1Facts)
     (h : DVASection17Subsection1OffenceCommitted f)
