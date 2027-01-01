@@ -263,9 +263,44 @@ def DVASection5ClerkCauseRespondentServiceSatisfied
   DVASection1ClerkOfCourtQualifies f.clerkFacts ∧
   f.clerkFacts.personIdentity = f.clerkIdentity ∧
   (f.courtDirectedClerkToCauseRespondentService →
-    (f.certifiedApplicationAndSupportingAffidavitsServed ∧
+    (0 < f.serviceEventIdentity ∧
+      0 < f.showCauseNoticeIdentity ∧
+      f.certifiedApplicationAndSupportingAffidavitsServed ∧
       f.prescribedShowCauseNoticeServed ∧
       f.serviceEffectedInPrescribedManner))
+
+
+theorem dva_s5_4_a_triggered_service_requires_positive_event_and_notice_identities
+    (f : DVASection5ClerkCauseServiceFacts)
+    (h : DVASection5ClerkCauseRespondentServiceSatisfied f)
+    (hDirected : f.courtDirectedClerkToCauseRespondentService) :
+    0 < f.serviceEventIdentity ∧ 0 < f.showCauseNoticeIdentity := by
+  rcases h.2.2 hDirected with ⟨hService,hNotice,_,_,_⟩
+  exact ⟨hService,hNotice⟩
+
+theorem dva_s5_4_a_rejects_zero_service_event_identity
+    (f : DVASection5ClerkCauseServiceFacts)
+    (hDirected : f.courtDirectedClerkToCauseRespondentService)
+    (hZero : f.serviceEventIdentity = 0) :
+    ¬ DVASection5ClerkCauseRespondentService f := by
+  intro h
+  have hPositive :=
+    (dva_s5_4_a_triggered_service_requires_positive_event_and_notice_identities
+      f h hDirected).1
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s5_4_a_rejects_zero_show_cause_notice_identity
+    (f : DVASection5ClerkCauseServiceFacts)
+    (hDirected : f.courtDirectedClerkToCauseRespondentService)
+    (hZero : f.showCauseNoticeIdentity = 0) :
+    ¬ DVASection5ClerkCauseRespondentService f := by
+  intro h
+  have hPositive :=
+    (dva_s5_4_a_triggered_service_requires_positive_event_and_notice_identities
+      f h hDirected).2
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
 
 structure DVASection5ClerkPostRespondentServiceFacts where
   clerkIdentity : Nat
