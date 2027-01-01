@@ -754,4 +754,40 @@ example : DVASection8FurtherWarrantExistingLifecycleCompliant
     s8FurtherWarrantExistingLifecycle]
 
 
+
+theorem dva_s8_3_further_warrant_rejects_unissued_existing_warrant
+    (f : DVASection8FurtherWarrantExistingLifecycleFacts)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts)
+    (hNotIssued : ¬ f.existingWarrantLifecycleFacts.statusFacts.warrantIssued) :
+    ¬ DVASection8FurtherWarrantExistingLifecycleCompliant f := by
+  intro h
+  exact hNotIssued
+    (dva_s8_3_further_warrant_requires_existing_warrant_to_have_been_issued
+      f h hTrigger)
+
+theorem dva_s8_3_further_warrant_rejects_existing_warrant_for_different_order
+    (f : DVASection8FurtherWarrantExistingLifecycleFacts)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts)
+    (hWrong :
+      f.existingWarrantLifecycleFacts.statusFacts.protectionOrderIdentity ≠
+        f.furtherWarrantFacts.protectionOrderIdentity) :
+    ¬ DVASection8FurtherWarrantExistingLifecycleCompliant f := by
+  intro h
+  exact hWrong
+    (dva_s8_3_further_warrant_uses_same_previously_issued_warrant_lifecycle
+      f h hTrigger).2.2.1
+
+theorem dva_s8_3_further_warrant_rejects_existing_warrant_for_different_court
+    (f : DVASection8FurtherWarrantExistingLifecycleFacts)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts)
+    (hWrong :
+      f.existingWarrantLifecycleFacts.authorisationFacts.courtIdentity ≠
+        f.furtherWarrantFacts.protectionOrderCourtIdentity) :
+    ¬ DVASection8FurtherWarrantExistingLifecycleCompliant f := by
+  intro h
+  exact hWrong
+    (dva_s8_3_further_warrant_uses_same_previously_issued_warrant_lifecycle
+      f h hTrigger).2.2.2.2
+
+
 end DomesticViolenceAct
