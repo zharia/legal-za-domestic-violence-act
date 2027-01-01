@@ -42,7 +42,7 @@ theorem dva_s13_2_respondent_fee_beneficiary_requires_DVA_respondent_link
     (hRespondent : f.feeFacts.beneficiaryRole = .respondent)
     (hService : f.feeFacts.serviceIsUnderThisAct)
     (hFee : f.feeFacts.feeForServiceIsPayable)
-    (hAppropriate : f.feeFacts.courtDeterminedCaseAppropriate) :
+    (hMeans : f.feeFacts.courtDeterminedCaseAppropriate) :
     ∃ respondentLink,
       f.respondentLinkFacts = some respondentLink ∧
       DVASection1RespondentComplainantDefinitionLinkQualifies respondentLink ∧
@@ -61,14 +61,14 @@ theorem dva_s13_2_complainant_fee_beneficiary_uses_existing_DVA_complainant_link
     (hComplainant : f.feeFacts.beneficiaryRole = .complainant)
     (hService : f.feeFacts.serviceIsUnderThisAct)
     (hFee : f.feeFacts.feeForServiceIsPayable)
-    (hAppropriate : f.feeFacts.courtDeterminedCaseAppropriate) :
+    (hMeans : f.feeFacts.courtDeterminedCaseAppropriate) :
     DVASection1ComplainantQualifies f.feeFacts.complainantEvidence ∧
       DVASection1ComplainantPersonIdentity f.feeFacts.complainantEvidence =
         f.feeFacts.complainantIdentity ∧
       f.feeFacts.beneficiaryIdentity = f.feeFacts.complainantIdentity :=
   by
-    have hTriggered := dva_s13_2_triggered_fee_requires_scheme_coverage
-      f.scheme f.feeFacts h.1 hService hFee hAppropriate
+    have hTriggered := dva_s13_2_means_test_triggers_scheme_coverage
+      f.scheme f.feeFacts h.1 hService hFee hMeans
     rw [hComplainant] at hTriggered
     rcases hTriggered with ⟨hQualifies,hIdentity,hBeneficiary,_hScheme⟩
     exact ⟨hQualifies,hIdentity,hBeneficiary⟩
