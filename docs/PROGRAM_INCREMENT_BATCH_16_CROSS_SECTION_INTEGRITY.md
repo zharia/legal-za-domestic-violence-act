@@ -613,3 +613,8 @@ Batch 16A–16F global assurance, U-157 substantive reverse traceability, statut
 
 Further source-sensitive s 5(2)/s 6 party/order-lifecycle joins and affidavit prescribed-use binding remain under review. Global Batch 16A–16F, U-157, statutory interpretation/commencement holds and independent qualified South African legal review remain open. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
+
+
+### U-215 verification repair note
+
+The initial positive composed fixture contained a name not present in the DVA-only namespace; full Lean compilation completed but the executable model inventory failed on that fixture. The invalid simp identifier was removed in repair commit `3674058da052e3541d266077e2352bf4ce90d69c`. The repaired exact-head CI is pending. This is a verification repair, not an acceptance; U-215 remains open until the full inventory passes.
