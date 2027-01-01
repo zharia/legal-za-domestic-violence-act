@@ -1150,3 +1150,30 @@ The s 6(5) final-order service lifecycle now consumes typed DVA section 1 sherif
 ## Batch 16A progress — U-178 closed (1 January 2027)
 
 The shared s 5(3)(a)/s 6(5) directed-service model's sheriff and peace-officer alternatives are now explicitly projected through the active core. Both require DVA section 1 actor qualification and identity equality; the peace-officer route also binds the identifying court to the directing court. Positive/negative regressions and full CI passed at `47e8fc53ba73f450cd5e6e5ef0733f519464f55e` [53144326307](https://github.com/zharia/legal-za-domestic-violence-act). Batch 16A overall remains open for the remaining actor/protected-person consumer audit.
+
+
+## Authoritative current disposition — 1 January 2027
+
+This section supersedes earlier progress snapshots where their status differs. Earlier entries remain as dated audit history.
+
+### Accepted
+- AR-001–AR-093: Batches 1–10 accepted with source/model/test and reverse-traceability evidence.
+- A5: 52/52 section 1 definition candidates and 72/72 prescribed-use joins accepted.
+- B1: 693/693 nested source IDs plus 27/27 Preamble/Schedule units; 720/720 locator paths reconciled.
+- A1: technical source/version/effective-interval and targeted Gazette discrepancy evidence accepted; independent legal review and external commencement/interpretation holds remain.
+- U-027: s 4/s 4A current-Act model and traceability scope closed against accepted Batches 12–13.
+- U-185: triggered s 5–6 event identities and s 5(4)(a)–(c) same-application lifecycle integrity closed at code head `c9c49fc2addb0fc56962bd53fa5253492b771340`; exact-head full CI [53188536560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53188536560) passed, including executable model inventory.
+- Batch 16E active-core module reachability: 154/154 DVA-only modules reachable (152 direct core imports plus two transitive dependencies); see `source/b2-active-core-import-reachability-2027-01-01.md`.
+
+### Remaining technical assurance
+- Batch 16A–16F global cross-section audit: actor/protected-person continuity; order/court/proceeding continuity; incident/communication/evidence chronology; statutory alternatives/conditionality; semantic-vacuity, unused/disconnected facts and duplicate definitions; final source-to-predicate/test/reverse-traceability reconciliation.
+- U-157 remains partially closed: structural locator reconciliation is accepted; substantive cross-section semantic-vacuity and identity/source-version assurance remain.
+- Exact-head full CI must pass on the final documentation commit as well as the accepted code head.
+
+### Remaining external legal and source-boundary gates
+- Independent qualified South African legal review, which cannot be self-certified by the repository author.
+- U-055 s 6A commencement and other proclamation-dependent effective intervals where no permitted authoritative commencement instrument is present.
+- U-056 transitional applicability; U-076 literal s 15(2)(c)–(d) cross-reference anomaly; U-078 harassment belief-clause scope; U-083 close-relationship criteria; U-096 s 18(1) authorisation proviso; U-177 s 6(5) common-actor interpretation.
+- U-059/U-082 real-world identity/authentication, external completeness and operational evidence limitations.
+
+**Project status: IN PROGRESS — NOT COMPLETE.** The accepted code increment does not close the global Batch 16 programme or the independent legal-review/release gate.
