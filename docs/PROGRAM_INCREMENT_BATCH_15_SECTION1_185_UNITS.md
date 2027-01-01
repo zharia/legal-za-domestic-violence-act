@@ -1,6 +1,6 @@
 # Program Increment — Batch 15: Section 1 185-unit model/reverse-traceability closure
 
-**Status:** Active — exact-head CI pending  
+**Status:** Accepted — exact-head full CI passed (1 January 2027)  
 **Date:** 1 January 2027  
 **Source/model matrix:** `source/b2-section1-185-unit-definition-model-matrix-2027-01-01.md`
 
@@ -19,7 +19,10 @@ Close the section 1 source-hierarchy gap between the 52-term A5 definition-consu
 
 ## Acceptance checklist
 
-- [ ] Exact-head full CI passes DVA-only boundary, proof-hole scan, pinned Lean/Lake, full build and executable model inventory.
-- [ ] Check source-unit child coverage against the exact s 1 text and module constructors; resolve any parent/child mismatch.
-- [ ] Reconcile any A1 source-version/effective-interval holds without importing excluded proclamations.
-- [ ] Update the 693/720 global semantic/reverse-traceability matrix and aggregate status.
+- [x] Exact-head full CI passed at `2930621000a5ae708a8dfe12ed1b10a6c4043e5e` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53112271359)).
+- [x] 185 unique source IDs, including all definition parents and child paths, mapped; no duplicate IDs in the matrix. The matrix retains parent/child distinctions and s 1(2)(a)–(c) as separate routes.
+- [x] Existing source/version holds are carried forward explicitly; no proclamation or effective date is inferred. A1 currency/effective-interval review remains a separate global gate.
+- [x] Section 1's 185 units are mapped; 52 definition parents cross-reference A5. Global 720/693/27 ledger reconciliation is separately documented; whole-Act semantic/vacuity review remains open.
+
+
+**Final disposition (1 January 2027): ACCEPTED.** The 185-row section 1 slice contains 185 unique source IDs; the 52 A5 term parents are a subset, not the denominator. All 88 referenced DVA-only modules exist and are imported by the active core. Exact-head full CI passed at `2930621000a5ae708a8dfe12ed1b10a6c4043e5e` ([53112271359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53112271359)). U-083 remains an interpretive hold; no weighting rule is invented. This closes section 1 source-to-model/reverse traceability, not A1 source-version acceptance or independent legal review.

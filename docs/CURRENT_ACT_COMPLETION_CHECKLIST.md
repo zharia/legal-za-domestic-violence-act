@@ -693,3 +693,18 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Full 27-row Preamble/Schedule register reconciled with Batch 10's nine Schedule units.
 - [ ] A1 source currency/effective intervals and Gazette visual review.
 - [ ] Global 720-row/693-unit semantic/reverse-traceability and semantic-vacuity/cross-section integrity.
+
+## Batch 15B accepted — section 1 source hierarchy (1 January 2027)
+
+The 185-node section 1 slice is fully mapped: 185/185 unique canonical source IDs, all 52 definition parents cross-referenced to A5, all child paths retained, and s 1(2)(a)–(c) treated as distinct operative routes. The reverse map covers 88 distinct modules; every referenced module file exists and is imported by the active DVA-only core. The base `DVAActOnly.Definitions` module is now an explicit core import. Exact-head full CI passed at `2930621000a5ae708a8dfe12ed1b10a6c4043e5e` ([53112271359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53112271359)). U-083 remains a legal interpretation hold; A1 source-version/effective-interval review and independent legal review remain open.
+
+
+## Global source-unit reconciliation — 1 January 2027
+
+- [x] 720/720 locator paths have unique canonical path IDs; 693 map to the nested register and 27 to the Preamble/Schedule register; no unmatched paths or collisions are reported in the reproducible crosswalk.
+- [x] 693-to-AR output relation: 483 attached nested IDs, 22 multiply attached IDs, 210 without AR attachment (26 structural roots plus 184 s 1 definition nodes).
+- [x] Section 1: 185/185 source nodes mapped to base Definitions and term-specific modules; all 88 modules exist and are active-core imported; 52 A5 definition parents are cross-referenced.
+- [x] Front matter/Schedule: 27/27 units mapped (18 Batch 14 plus nine Batch 10).
+- [x] Exact-head full CI passed at `2930621000a5ae708a8dfe12ed1b10a6c4043e5e` ([53112271359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53112271359)).
+- [ ] Cross-section semantic-vacuity/identity/source-version audit.
+- [ ] A1 current-Act source/effective-interval reconciliation and independent South African legal review.
