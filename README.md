@@ -294,3 +294,20 @@ Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interp
 **Verification:** code commit `18d6f072c3ad8d615f4df6ae4e24301ba563c87c`; exact-head full CI passed at the same head, [workflow 53201201795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53201201795), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-207 closed** for this bounded source-provenance gap.
 
 The s 13 section 5 routes remain represented in the base service model; a separate s 5 lifecycle join remains a candidate for the next cross-section batch. Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+## 1 January 2027 — U-208 section 13 service joined to all section 5/6 document routes — CLOSED; EXACT-HEAD FULL CI PASSED
+
+**Finding:** The s 13 shared-residence document groups combine section 5 and section 6 alternatives. A section-level discriminator was needed to prevent a section 5 document from satisfying an s 6 lifecycle join through coincident numeric identities. The section 5 source also needed to distinguish interim-order service from no-interim-order show-cause service.
+
+**Correction:** Refined `DVASection13DocumentSourceSection` into `.section5InterimOrder`, `.section5NoInterimOrder` and `.section6FinalOrder`. Added:
+- An s 5 interim-order join binding respondent-side s 13 service to the s 5 order, respondent, service event and service actor; and complainant-side service to the same order, complainant, post-respondent service event and clerk.
+- An s 5 no-interim-order join binding respondent-side service to the show-cause notice, service event, clerk and primary respondent derived from application evidence.
+- A base predicate guard preventing the s 5 no-interim-order route from using the complainant-side s 5(7)(c)/s 6(5)(b) document group.
+- The s 6 join now requires `.section6FinalOrder` provenance.
+
+**Source/model record:** `source/b2-s13-section5-interim-and-no-order-lifecycle-joins-2027-01-01.md`; follow-on provenance record `source/b2-s13-document-source-section-disambiguation-2027-01-01.md`.
+
+**Verification:** implementation commits `d3aaa2bcdae8097bccb7393025868c0ff3c48240`, `f705bc02ff620650203e003e3d22ebbd06098082`, `d174268b04bfcd61fbf2da8ce66a3d2a6736665e`; exact-head full CI passed at `d174268b04bfcd61fbf2da8ce66a3d2a6736665e`, [workflow 53202249541](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202249541), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-208 closed** for this bounded s 13 route-lifecycle integration.
+
+Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
