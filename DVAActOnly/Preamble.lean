@@ -90,6 +90,12 @@ theorem preamble_international_regard_inventory_count :
 theorem preamble_purpose_inventory_count :
     preamblePurposes.length = 3 := by decide
 
+theorem preamble_typed_context_inventory_total_count :
+    preambleRecognitions.length +
+      preambleConstitutionalRegards.length +
+      preambleInternationalRegards.length +
+      preamblePurposes.length = 15 := by decide
+
 /-- The three statutory purposes are kept distinct; the second is a
 state-implementation objective and is not collapsed into the first. -/
 theorem preamble_purposes_are_distinct :
