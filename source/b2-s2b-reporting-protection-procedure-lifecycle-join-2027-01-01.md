@@ -2,7 +2,7 @@
 
 **Date:** 1 January 2027  
 **Batch:** 16C / 16F — reporting and cross-section integrity  
-**Issue:** U-209  
+**Issue:** U-210  
 **Status:** Implemented; exact-head full CI pending at the current code head.
 
 ## Finding
