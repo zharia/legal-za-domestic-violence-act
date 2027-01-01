@@ -1,8 +1,8 @@
 ## 1 January 2027 — current implementation checkpoint
 
-**Latest accepted code head:** `685c9ee2c69ec71cc08bb82625053f7669555ede` on `main`. Exact-head full CI [53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001) passed every gate: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+**Latest accepted code head:** `4d54b805537615c68c29e99a451ff736c0dad21a` on `main`. Exact-head full CI [53174571034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174571034) passed every gate: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-**Recent Batch 16 closures:** U-180 exact ordered Arrangement/Coverage/Schedule inventories; U-181 conditional positive s 4A(9)(a) notification/forwarding event identities (CI 53154532013); and U-182 conditional positive s 4(2) clerk-information event identity (CI 53171768001). Correlation tokens are model metadata, not real-world identity, uniqueness or authentication proofs. No extra statutory duty or event-distinctness condition is inferred.
+**Batch 16 focused closures:** U-180 structural inventories; U-181 conditional s 4A(9)(a) notification/forwarding event identities; U-182 conditional s 4(2) clerk-information event identity; U-183 positive s 8(3) affidavit/existing-warrant/further-warrant correlation identities on the triggered branch; and U-184 positive s 4A(8) service-event identities for both mandatory recipients. These identifiers are internal correlation metadata, not real-world identity/authentication proofs or additional statutory duties. The s 4A(8) model permits the two recipients' services to share an event token.
 
 **Accepted foundation:** AR-001–AR-093; A5's 52 definition candidates and 72 prescribed-use joins; AR-011–AR-030; 18 Preamble/Arrangement units; 185 section 1 source units; and 720/720 source-path mappings.
 
@@ -958,3 +958,24 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Exact-head full CI passed at `685c9ee2c69ec71cc08bb82625053f7669555ede` ([53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001)).
 
 These are focused correlation-token integrity closures only. Batch 16A–16F remains active globally; U-157, commencement/interpretation holds and independent legal review remain open.
+
+
+## U-183 — s 8(3) triggered affidavit and further-warrant correlation identities — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+**Finding:** The s 8(3) identity composition bound the affidavit, existing warrant and further warrant to the same parties/order and required the new warrant to differ from the existing warrant, but zero remained admissible as an unset sentinel for each correlation identity on a triggered further-warrant branch.
+
+**Correction:** `DVASection8FurtherWarrantIdentityCompliant` now requires positive internal correlation identifiers for the affidavit, existing warrant and further warrant only when `DVASection8FurtherWarrantTrigger` holds. The existing distinct-warrant condition and all party/order joins remain unchanged. The untriggered branch may retain the zero sentinel; the positive fixture explicitly uses affidavit identity `19`.
+
+**Evidence:** Three negative regressions reject zero affidavit, existing-warrant and further-warrant identities; a positive extraction theorem and active-core projection `act_only_core_s8_3_triggered_warrants_and_affidavit_have_positive_identities` expose the invariant.
+
+**Verification:** Exact-head full CI passed at `4d54b805537615c68c29e99a451ff736c0dad21a` ([53174571034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174571034)). U-183 is closed for this internal correlation-integrity gate. This is not a statutory numeric-identity requirement or proof of real-world identity/authentication.
+
+## U-184 — s 4A(8) dual-recipient service-event identities — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+**Finding:** The s 4A(8) service composition required service on both the station commander and respondent, but the event-correlation fields admitted the zero/unset sentinel.
+
+**Correction:** `DVASection4A8ServiceEventIdentitiesPositive` requires positive event tokens for both service acts. It does not require different tokens: the Act's two-recipient service rule is not converted into an unsupported distinct-event condition. Added positive extraction, zero-token rejection regressions for both recipient paths, active-core projection `act_only_core_s4a_8_service_events_require_positive_identities`, and the same-event preservation proof.
+
+**Verification/correction trail:** Intermediate exact-head runs [53174078585](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174078585), [53174122288](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174122288), [53174354637](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174354637) and [53174461470](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174461470) exposed proof-projection/fixture issues; these were corrected. Exact-head full CI then passed at `4d54b805537615c68c29e99a451ff736c0dad21a` ([53174571034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174571034)). U-184 is closed for this internal event-correlation gate.
+
+**Batch 16 remains active:** global actor/protected-person, order/court/proceeding, chronology/evidence, statutory alternatives/conditionality, semantic-vacuity/unused-fact, active-core reachability and reverse-traceability audits remain open. U-177 interpretation, U-157 assurance, commencement holds and independent South African legal review remain explicit.

@@ -264,3 +264,24 @@ These are structural/source-index assertions only. They do not formalise the sub
 **Verification:** exact-head full CI passed at `685c9ee2c69ec71cc08bb82625053f7669555ede`, [workflow 53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001), including the DVA-only boundary, proof-hole scan, complete Lean build and executable model inventory. **U-182 closed** for this technical event-correlation gate.
 
 **Batch 16 remains active:** the wider 16A–16F actor/protected-person, order/court/proceeding, event/document chronology, statutory alternatives/conditionality, semantic-vacuity/unused-fact, active-core reachability and global reverse-traceability reviews remain open. U-177 interpretation, U-157 assurance, commencement holds and independent South African legal review remain explicit.
+
+
+## U-183 — s 8(3) triggered affidavit and further-warrant correlation identities — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+**Finding:** The s 8(3) identity composition bound the affidavit, existing warrant and further warrant to the same parties/order and required the new warrant to differ from the existing warrant, but zero remained admissible as an unset sentinel for each correlation identity on a triggered further-warrant branch.
+
+**Correction:** `DVASection8FurtherWarrantIdentityCompliant` now requires positive internal correlation identifiers for the affidavit, existing warrant and further warrant only when `DVASection8FurtherWarrantTrigger` holds. The existing distinct-warrant condition and all party/order joins remain unchanged. The untriggered branch may retain the zero sentinel; the positive fixture explicitly uses affidavit identity `19`.
+
+**Evidence:** Three negative regressions reject zero affidavit, existing-warrant and further-warrant identities; a positive extraction theorem and active-core projection `act_only_core_s8_3_triggered_warrants_and_affidavit_have_positive_identities` expose the invariant.
+
+**Verification:** Exact-head full CI passed at `4d54b805537615c68c29e99a451ff736c0dad21a` ([53174571034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174571034)). U-183 is closed for this internal correlation-integrity gate. This is not a statutory numeric-identity requirement or proof of real-world identity/authentication.
+
+## U-184 — s 4A(8) dual-recipient service-event identities — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+**Finding:** The s 4A(8) service composition required service on both the station commander and respondent, but the event-correlation fields admitted the zero/unset sentinel.
+
+**Correction:** `DVASection4A8ServiceEventIdentitiesPositive` requires positive event tokens for both service acts. It does not require different tokens: the Act's two-recipient service rule is not converted into an unsupported distinct-event condition. Added positive extraction, zero-token rejection regressions for both recipient paths, active-core projection `act_only_core_s4a_8_service_events_require_positive_identities`, and the same-event preservation proof.
+
+**Verification/correction trail:** Intermediate exact-head runs [53174078585](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174078585), [53174122288](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174122288), [53174354637](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174354637) and [53174461470](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174461470) exposed proof-projection/fixture issues; these were corrected. Exact-head full CI then passed at `4d54b805537615c68c29e99a451ff736c0dad21a` ([53174571034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174571034)). U-184 is closed for this internal event-correlation gate.
+
+**Batch 16 remains active:** global actor/protected-person, order/court/proceeding, chronology/evidence, statutory alternatives/conditionality, semantic-vacuity/unused-fact, active-core reachability and reverse-traceability audits remain open. U-177 interpretation, U-157 assurance, commencement holds and independent South African legal review remain explicit.
