@@ -245,7 +245,7 @@ def DVASection17Subsection4OffenceCommitted
   DVASection2BFailureOffence f.reportingFacts
 
 def DVASection17Subsection4Penalty : DVASection17PenaltyText :=
-  ⟨36,true,true,true⟩
+  ⟨3,true,true,true⟩
 
 theorem dva_s17_2_is_exact_section5a_3_witness_offence
     (f : DVASection17Subsection2Facts) :
@@ -260,8 +260,11 @@ theorem dva_s17_4_is_exact_section2b_4_failure_offence
 theorem dva_s17_2_penalty_six_months :
     DVASection17Subsection2Penalty.maximumImprisonmentMonths = 6 := rfl
 
-theorem dva_s17_4_penalty_thirty_six_months :
-    DVASection17Subsection4Penalty.maximumImprisonmentMonths = 36 := rfl
+theorem dva_s17_4_penalty_three_months :
+    DVASection17Subsection4Penalty.maximumImprisonmentMonths = 3 := rfl
+
+theorem dva_s17_4_penalty_is_not_thirty_six_months :
+    DVASection17Subsection4Penalty.maximumImprisonmentMonths ≠ 36 := by decide
 
 
 
