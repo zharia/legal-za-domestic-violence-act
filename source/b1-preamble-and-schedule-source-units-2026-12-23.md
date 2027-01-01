@@ -34,7 +34,9 @@
 |---|---|---:|---|
 | DVA:arrangement-of-sections:L59 | Arrangement of Sections | 58–95 | Inserted by Act 14/2021 s 1, GG 45824, printed folios 2 and 4. Act 14/2021 s 28(1) makes commencement proclamation-dependent; the actual commencement date is unresolved under the permitted source boundary. It is a navigation/arrangement index with 34 entries (33 numbered section headings and the Schedule). The Preamble is not listed; it is counted separately in the repository's 35-component inventory. The titles do not independently create duties, powers, offences or remedies. |
 
-The arrangement list is kept separate from the operative source-unit count. It is checked against the 35-component inventory, not modelled as 35 additional legal rules.
+The arrangement list is kept separate from the operative source-unit count. The active `DVAActOnly/Arrangement.lean` enumerates 33 numbered section headings plus Schedule (34 entries) and proves length, uniqueness and Schedule-last. The Arrangement is navigation only, not 34 additional legal rules. Exact-head CI passed at `085000b6a33b2141c6a8e10bb1ba8db727d0f794` ([53111730949](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+**Preamble/Arrangement source-unit disposition:** all 18 non-Schedule units are mapped to active DVA-only modules and accepted; the nine Schedule parent/operative units are accepted in Batch 10. The 27-row Preamble/Schedule register is therefore mapped in full. A1 source-currency/effective-interval review remains globally open.
 
 ## 3. Schedule table — parent enactment groups
 
@@ -95,3 +97,8 @@ The current s 20 operative sentence is separately registered as `DVA:s-20:operat
 The original long title, all three Preamble recitals and the enacting formula are anchored to Act 116/1998, GG 19537, printed folio 2. The existing page-image checked retained-text collation is reused; no fresh image inspection is claimed. The 15 typed Preamble items are classified as six recognitions, two constitutional regards, four international regards/named referents and three purposes. None is converted into an independent offence, remedy, deadline or actor-specific duty.
 
 The Arrangement is separately anchored to Act 14/2021 s 1, GG 45824, printed folios 2 and 4. Its actual commencement date remains unresolved because Act 14/2021 s 28(1) requires a proclamation, which is excluded by the binding source mandate. It contains 34 entries (33 numbered sections plus Schedule), not 35; the Preamble is a separate component in the repository's 35-component inventory. See `b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`.
+
+
+## Batch 14 acceptance — 1 January 2027
+
+All 18 front-matter/Arrangement units are accepted. The exact long title and enacting formula are retained as constants; all 15 Preamble items are typed and counted; the 34 Arrangement entries are typed, unique and ordered. Both modules are imported by the active core. Exact-head full CI passed at `085000b6a33b2141c6a8e10bb1ba8db727d0f794` ([53111730949](https://github.com/zharia/legal-za-domestic-violence-act)). Combined with Batch 10's nine Schedule units, the 27-row Preamble/Schedule register is fully mapped.
