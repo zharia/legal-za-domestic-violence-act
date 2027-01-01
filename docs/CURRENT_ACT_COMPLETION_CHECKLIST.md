@@ -608,3 +608,25 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] 676-row B1–B2 historical input membership/provenance reconstructed in `source/b1-b2-676-row-generator-input-manifest-2026-12-29.md`; kept distinct from the 693-row output and 720-row locator ledger.
 - [ ] Batch 10 AR-091–AR-093: 22 combined source units (13 nested-register units plus nine supplemental Schedule group/operation IDs).
 - [ ] Whole-Act 720-row semantic/693-row reverse traceability; 52-term s 1 definition-consumer audit; semantic-vacuity/cross-section integrity; U-096/U-076/s 5C timing; A1 source currency/visual review; commencement holds; independent South African legal review.
+
+
+## Batch 9 accepted — final semantic corrections
+
+- [x] U-153: s 18(5)(c)/(d) reporting interval is positive and no greater than six months; 3/6-month positive and 0/7-month negative regressions.
+- [x] Batch 9 62/62 unique source units mapped to actual active modules/predicates/tests with reverse module-to-source mapping.
+- [x] U-150/U-151/U-152/U-153 exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
+
+## Batch 10 accepted — AR-091–AR-093
+
+- [x] 22/22 combined source units (13 nested-register and nine supplemental Schedule IDs) source/model/test mapped.
+- [x] s 20/Schedule, s 21 and s 22 reverse traceability recorded.
+- [x] U-154: presidential fixing and Gazette publication bound to the same proclamation identity; mismatch regression rejects a split-proclamation state.
+- [x] Active DVA-only modules `Schedule` and `ClosingProvisions` are reachable from the core.
+- [x] Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
+- [ ] Whole-Act 720-row semantic review and 693-row reverse traceability.
+- [ ] 52-term s 1 definition-consumer audit.
+- [ ] Semantic-vacuity and cross-section identity/source-version assurance.
+- [ ] Resolve or retain source-backed dispositions for U-096, U-076, s 5C timing and other interpretation holds.
+- [ ] A1 source-currency and Gazette visual review.
+- [ ] Commencement intervals held under the binding source mandate.
+- [ ] Independent South African legal review.
