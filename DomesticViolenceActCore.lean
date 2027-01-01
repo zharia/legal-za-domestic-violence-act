@@ -1691,6 +1691,12 @@ theorem act_only_core_s1_care_giver_to_s2a_functionary_reporter
   dva_s2a_care_giver_functionary_binds_same_reporter f h hRoute
 
 
+theorem act_only_core_s4_1_a_direct_application_requires_positive_record_identity
+    (f : DVASection4DirectApplicationFacts)
+    (h : DVASection4DirectApplicationPermitted f) :
+    0 < f.applicationIdentity :=
+  dva_s4_1_a_application_requires_positive_identity f h
+
 theorem act_only_core_s4_1_a_direct_application_uses_defined_complainant
     (f : DVASection4DirectApplicationFacts)
     (h : DVASection4DirectApplicationPermitted f) :
