@@ -18,4 +18,4 @@ This is an internal record-continuity requirement between the s 6(5) service rec
 
 ## Verification
 
-Implementation commit: `f38b9b30b44aa4510d9516258a562a7943fcdcec`. Exact-head full CI is pending; close U-202 only after the DVA-only import boundary, proof-hole scan, pinned toolchain, full Lean build and executable model inventory pass.
+Implementation commit: `f38b9b30b44aa4510d9516258a562a7943fcdcec`. Exact-head full CI passed at `f38b9b30b44aa4510d9516258a562a7943fcdcec`, [workflow 53198956564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53198956564), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-202 is closed** for this bounded s 6 service-order continuity gap.
