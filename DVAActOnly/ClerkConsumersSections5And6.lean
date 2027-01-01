@@ -60,6 +60,15 @@ structure DVASection5And6DirectedServiceFacts where
   /-- Respondent who receives the s 5(3)(a) directed service. -/
   servedRespondentIdentity : Nat := 0
 
+/-- A completed directed-service record carries positive internal
+correlation identities for the service event, served matter and respondent.
+The tokens are not uniqueness constraints and add no event-distinctness rule. -/
+def DVASection5And6DirectedServiceEventIdentitiesPositive
+    (f : DVASection5And6DirectedServiceFacts) : Prop :=
+  0 < f.serviceEventIdentity ∧
+  0 < f.servedMatterIdentity ∧
+  0 < f.servedRespondentIdentity
+
 def DVASection5And6DirectedServiceCompliant
     (f : DVASection5And6DirectedServiceFacts) : Prop :=
   DVASection5And6ServiceActorQualifies f.serviceActorFacts ∧
@@ -68,7 +77,51 @@ def DVASection5And6DirectedServiceCompliant
       some f.directingCourtIdentity) ∧
   f.courtDirectedService ∧
   f.statutoryDocumentsServed ∧
-  f.serviceEffectedInPrescribedManner
+  f.serviceEffectedInPrescribedManner ∧
+  DVASection5And6DirectedServiceEventIdentitiesPositive f
+
+theorem dva_s5_s6_directed_service_requires_positive_event_matter_and_respondent_identities
+    (f : DVASection5And6DirectedServiceFacts)
+    (h : DVASection5And6DirectedServiceCompliant f) :
+    0 < f.serviceEventIdentity ∧
+      0 < f.servedMatterIdentity ∧
+      0 < f.servedRespondentIdentity := by
+  unfold DVASection5And6DirectedServiceCompliant at h
+  rcases h with ⟨_,_,_,_,_,hPositive⟩
+  exact hPositive
+
+theorem dva_s5_s6_directed_service_rejects_zero_event_identity
+    (f : DVASection5And6DirectedServiceFacts)
+    (hZero : f.serviceEventIdentity = 0) :
+    ¬ DVASection5And6DirectedServiceCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s5_s6_directed_service_requires_positive_event_matter_and_respondent_identities
+      f h
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive.1
+
+theorem dva_s5_s6_directed_service_rejects_zero_matter_identity
+    (f : DVASection5And6DirectedServiceFacts)
+    (hZero : f.servedMatterIdentity = 0) :
+    ¬ DVASection5And6DirectedServiceCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s5_s6_directed_service_requires_positive_event_matter_and_respondent_identities
+      f h
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive.2.1
+
+theorem dva_s5_s6_directed_service_rejects_zero_respondent_identity
+    (f : DVASection5And6DirectedServiceFacts)
+    (hZero : f.servedRespondentIdentity = 0) :
+    ¬ DVASection5And6DirectedServiceCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s5_s6_directed_service_requires_positive_event_matter_and_respondent_identities
+      f h
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive.2.2
 
 theorem dva_s5_s6_directed_service_clerk_route_requires_same_DVA_clerk
     (f : DVASection5And6DirectedServiceFacts)
@@ -350,6 +403,9 @@ example : DVASection5And6DirectedServiceCompliant
           peaceOfficerFacts := none
           peaceOfficerIdentifyingCourtIdentity := none }
       directingCourtIdentity := 70
+      serviceEventIdentity := 801
+      servedMatterIdentity := 901
+      servedRespondentIdentity := 1001
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
@@ -384,6 +440,9 @@ example : DVASection5And6DirectedServiceCompliant
           peaceOfficerFacts := none
           peaceOfficerIdentifyingCourtIdentity := none }
       directingCourtIdentity := 70
+      serviceEventIdentity := 802
+      servedMatterIdentity := 902
+      servedRespondentIdentity := 1002
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
@@ -402,6 +461,9 @@ example : DVASection5And6DirectedServiceCompliant
           peaceOfficerFacts := none
           peaceOfficerIdentifyingCourtIdentity := none }
       directingCourtIdentity := 70
+      serviceEventIdentity := 803
+      servedMatterIdentity := 903
+      servedRespondentIdentity := 1003
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
@@ -438,6 +500,9 @@ example : DVASection5And6DirectedServiceCompliant
             qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
           peaceOfficerIdentifyingCourtIdentity := some 70 }
       directingCourtIdentity := 70
+      serviceEventIdentity := 804
+      servedMatterIdentity := 904
+      servedRespondentIdentity := 1004
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by
@@ -660,6 +725,9 @@ example : DVASection5And6DirectedServiceCompliant
           qualifiesAsPeaceOfficerUnderReferencedSection1 := True }
         peaceOfficerIdentifyingCourtIdentity := some 70 }
       directingCourtIdentity := 70
+      serviceEventIdentity := 805
+      servedMatterIdentity := 905
+      servedRespondentIdentity := 1005
       courtDirectedService := True
       statutoryDocumentsServed := True
       serviceEffectedInPrescribedManner := True } := by

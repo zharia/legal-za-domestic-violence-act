@@ -1999,6 +1999,34 @@ theorem act_only_core_s4a_9_a_notifications_require_same_qualified_clerk
   dva_s4a_9_a_notifications_require_same_qualified_clerk f h
 
 
+theorem act_only_core_s5_s6_directed_service_requires_positive_event_matter_and_respondent_identities
+    (f : DVASection5And6DirectedServiceFacts)
+    (h : DVASection5And6DirectedServiceCompliant f) :
+    0 < f.serviceEventIdentity ∧
+      0 < f.servedMatterIdentity ∧
+      0 < f.servedRespondentIdentity :=
+  dva_s5_s6_directed_service_requires_positive_event_matter_and_respondent_identities
+    f h
+
+theorem act_only_core_s5_s6_directed_service_rejects_zero_event_identity
+    (f : DVASection5And6DirectedServiceFacts)
+    (hZero : f.serviceEventIdentity = 0) :
+    ¬ DVASection5And6DirectedServiceCompliant f :=
+  dva_s5_s6_directed_service_rejects_zero_event_identity f hZero
+
+theorem act_only_core_s5_s6_directed_service_rejects_zero_matter_identity
+    (f : DVASection5And6DirectedServiceFacts)
+    (hZero : f.servedMatterIdentity = 0) :
+    ¬ DVASection5And6DirectedServiceCompliant f :=
+  dva_s5_s6_directed_service_rejects_zero_matter_identity f hZero
+
+theorem act_only_core_s5_s6_directed_service_rejects_zero_respondent_identity
+    (f : DVASection5And6DirectedServiceFacts)
+    (hZero : f.servedRespondentIdentity = 0) :
+    ¬ DVASection5And6DirectedServiceCompliant f :=
+  dva_s5_s6_directed_service_rejects_zero_respondent_identity f hZero
+
+
 theorem act_only_core_s5_s6_clerk_service_route_uses_DVA_definition
     (f : DVASection5And6DirectedServiceFacts)
     (h : DVASection5And6DirectedServiceCompliant f)
