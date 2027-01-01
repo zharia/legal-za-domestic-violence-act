@@ -28,7 +28,7 @@ Implementation commits:
 - `1b97ba46699f5af8f72af0ddfb85b73e3d6f9fd9` — remove an unnecessary draft theorem.
 - `13ad19a97a450d6ead01b244fe57fd93eb9e952d` — active-core projections.
 
-Exact-head full CI is pending. U-214 is not accepted until the full workflow, including executable model inventory, passes.
+Exact-head full CI [53205718026](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205718026) passed every gate, including the executable model inventory. **U-214 is accepted** for this bounded s 8(4)(a)/(c) composition gap.
 
 ## Remaining work
 
