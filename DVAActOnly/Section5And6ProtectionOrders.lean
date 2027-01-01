@@ -96,6 +96,7 @@ def DVASection5InterimProtectionOrderDutyApplies
   f.applicationCourtIdentity = f.applicationCourtFacts.courtIdentity
 
 def DVASection5InterimProtectionOrderCompliant
+    (f : DVASection5InterimProtectionOrderFacts) : Prop :=
   DVASection5InterimProtectionOrderDutyApplies f →
     (f.interimProtectionOrderIssued ∧
       f.interimProtectionOrderInPrescribedForm ∧
@@ -103,20 +104,26 @@ def DVASection5InterimProtectionOrderCompliant
 
 
 def DVASection5InterimOrderIssuanceCompliant
+    (f : DVASection5InterimProtectionOrderFacts) : Prop :=
   DVASection5InterimProtectionOrderDutyApplies f ∧
   f.interimProtectionOrderIssued ∧
+  f.interimProtectionOrderInPrescribedForm ∧
   0 < f.interimOrderIdentity
 
 theorem dva_s5_2_issuance_compliance_requires_form_and_positive_order_identity
     (f : DVASection5InterimProtectionOrderFacts)
     (h : DVASection5InterimOrderIssuanceCompliant f) :
+    f.interimProtectionOrderIssued ∧
+      f.interimProtectionOrderInPrescribedForm ∧
       0 < f.interimOrderIdentity :=
   ⟨h.2.1,h.2.2.1,h.2.2.2⟩
 
 theorem dva_s5_2_interim_order_binds_defined_complainant_and_application
+    (f : DVASection5InterimProtectionOrderFacts)
     (h : DVASection5InterimProtectionOrderDutyApplies f) :
     DVASection1ComplainantQualifies
       f.respondentDomesticViolenceEvidenceLink.complainantEvidence ∧
+    f.applicationComplainantIdentity =
       DVASection1ComplainantPersonIdentity
         f.respondentDomesticViolenceEvidenceLink.complainantEvidence :=
   ⟨(dva_s1_respondent_typed_link_requires_DVA_complainant_definition
@@ -124,19 +131,29 @@ theorem dva_s5_2_interim_order_binds_defined_complainant_and_application
     h.2.1⟩
 
 theorem dva_s5_2_interim_order_duty_requires_DVA_respondent_and_domestic_violence
+    (f : DVASection5InterimProtectionOrderFacts)
+    (h : DVASection5InterimProtectionOrderDutyApplies f) :
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
       f.respondentDomesticViolenceEvidenceLink :=
   h.2.2.2.1
 
 theorem dva_s5_2_interim_order_duty_requires_harm_and_immediate_necessity
+    (f : DVASection5InterimProtectionOrderFacts)
+    (h : DVASection5InterimProtectionOrderDutyApplies f) :
+    f.complainantSufferingOrMaySufferHarmAsResult ∧
     f.issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm :=
   ⟨h.2.2.2.2.2.1,h.2.2.2.2.2.2.1⟩
 
 theorem dva_s5_2_interim_order_requires_same_qualified_DVA_court
+    (f : DVASection5InterimProtectionOrderFacts)
+    (h : DVASection5InterimProtectionOrderDutyApplies f) :
+    DVASection1CourtQualifies f.applicationCourtFacts ∧
       f.applicationCourtIdentity = f.applicationCourtFacts.courtIdentity :=
   ⟨h.2.2.2.2.2.2.2.1,h.2.2.2.2.2.2.2.2⟩
 
 
 theorem dva_s5_2_rejects_nonqualifying_DVA_court
+    (f : DVASection5InterimProtectionOrderFacts)
     (hNotCourt : ¬ DVASection1CourtQualifies f.applicationCourtFacts) :
     ¬ DVASection5InterimProtectionOrderDutyApplies f := by
   intro h
@@ -144,13 +161,20 @@ theorem dva_s5_2_rejects_nonqualifying_DVA_court
 
 
 theorem dva_s5_2_rejects_application_decision_court_identity_mismatch
+    (f : DVASection5InterimProtectionOrderFacts)
     (hMismatch : f.applicationCourtIdentity ≠ f.applicationCourtFacts.courtIdentity) :
+    ¬ DVASection5InterimProtectionOrderDutyApplies f := by
+  intro h
   exact hMismatch
     (dva_s5_2_interim_order_requires_same_qualified_DVA_court f h).2
 
 theorem dva_s5_2_compliance_issues_order_when_duty_applies
+    (f : DVASection5InterimProtectionOrderFacts)
     (hDuty : DVASection5InterimProtectionOrderDutyApplies f)
     (hCompliant : DVASection5InterimProtectionOrderCompliant f) :
+    f.interimProtectionOrderIssued ∧
+      f.interimProtectionOrderInPrescribedForm ∧
+      0 < f.interimOrderIdentity :=
   hCompliant hDuty
 
 /-!
@@ -204,21 +228,32 @@ theorem dva_s5_6_effect_uses_same_compliant_s5_2_order_identity
 
 
 theorem dva_s5_6_effect_rejects_different_s5_2_order_identity
+    (f : DVASection5InterimOrderEffectFacts)
     (hMismatch : f.orderFacts.interimOrderIdentity ≠ f.orderIdentity) :
     ¬ DVASection5InterimOrderEffectQualifies f := by
+  intro h
   exact hMismatch h.1.2
 
 theorem dva_s5_6_effective_order_is_same_issued_order_and_respondent
+    (f : DVASection5InterimOrderEffectFacts)
+    (h : DVASection5InterimOrderEffectQualifies f) :
+    f.issuedOrderIdentity = f.orderIdentity ∧
+    f.servedOrderIdentity = f.orderIdentity ∧
+    f.servedRespondentIdentity =
       f.orderFacts.applicationRespondentIdentity :=
   ⟨h.2.2.2.1,h.2.2.2.2.1,h.2.2.2.2.2.1⟩
 
 theorem dva_s5_6_order_effect_requires_service_of_existence_and_content
+    (f : DVASection5InterimOrderEffectFacts)
     (h : DVASection5InterimOrderEffectQualifies f)
     (hEffective : f.orderEffective) :
+    f.noticeOfExistenceAndContentServedOnRespondent ∧
     f.effectiveDateYYYYMMDD = f.serviceDateYYYYMMDD := by
   exact (h.2.2.2.2.2.2.mp hEffective).2
 
 theorem dva_s5_6_unserved_interim_order_is_not_effective
+    (f : DVASection5InterimOrderEffectFacts)
+    (h : DVASection5InterimOrderEffectQualifies f)
     (hNotServed :
       ¬ f.noticeOfExistenceAndContentServedOnRespondent) :
     ¬ f.orderEffective := by
@@ -235,8 +270,12 @@ inductive DVASection6FinalProtectionOrderRoute
 
 structure DVASection6FinalProtectionOrderFacts where
   route : DVASection6FinalProtectionOrderRoute
+  applicationComplainantIdentity : Nat
+  applicationRespondentIdentity : Nat
   /-- Court that issues this final protection order. -/
   courtIdentity : Nat := 0
+  respondentDomesticViolenceEvidenceLink :
+    DVASection1RespondentDomesticViolenceEvidenceLinkFacts
   properServiceEffected : Prop
   applicationContainsPrimaFacieEvidenceOfDomesticViolence : Prop
   previousEvidenceUnderSection5_1Considered : Prop
@@ -253,11 +292,18 @@ structure DVASection6FinalProtectionOrderFacts where
 
 def DVASection6FinalProtectionOrderDutyApplies
     (f : DVASection6FinalProtectionOrderFacts) : Prop :=
+  f.applicationComplainantIdentity =
+    DVASection1ComplainantPersonIdentity f.respondentDomesticViolenceEvidenceLink.complainantEvidence ∧
+  f.applicationRespondentIdentity =
+    f.respondentDomesticViolenceEvidenceLink.respondentFacts.respondentIdentity ∧
+  DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+    f.respondentDomesticViolenceEvidenceLink ∧
   match f.route with
   | .respondentAbsentAfterSection5_3 =>
       f.properServiceEffected ∧
       f.applicationContainsPrimaFacieEvidenceOfDomesticViolence
   | .respondentAbsentAfterSection5_4 =>
+      f.properServiceEffected ∧
       f.previousEvidenceUnderSection5_1Considered ∧
       (f.furtherEvidenceAdduced →
         (f.furtherEvidenceDirected ∧
@@ -265,23 +311,42 @@ def DVASection6FinalProtectionOrderDutyApplies
       f.hearingCompleted ∧
       f.courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred
   | .respondentAppearsAndOpposes =>
+      f.previousEvidenceUnderSection5_1Considered ∧
+      (f.furtherEvidenceAdduced →
+        (f.furtherEvidenceDirected ∧
+          f.furtherAffidavitsOrOralEvidenceAsDirectedConsidered)) ∧
+      f.hearingCompleted ∧
+      f.courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred
 
 def DVASection6FinalProtectionOrderCompliant
+    (f : DVASection6FinalProtectionOrderFacts) : Prop :=
   DVASection6FinalProtectionOrderDutyApplies f →
     f.finalProtectionOrderIssued ∧ f.finalProtectionOrderInPrescribedForm
 
 theorem dva_s6_final_order_binds_defined_complainant_and_application
     (f : DVASection6FinalProtectionOrderFacts)
     (h : DVASection6FinalProtectionOrderDutyApplies f) :
+    DVASection1ComplainantQualifies
+      f.respondentDomesticViolenceEvidenceLink.complainantEvidence ∧
+    f.applicationComplainantIdentity =
+      DVASection1ComplainantPersonIdentity
+        f.respondentDomesticViolenceEvidenceLink.complainantEvidence :=
+  ⟨(dva_s1_respondent_typed_link_requires_DVA_complainant_definition
       f.respondentDomesticViolenceEvidenceLink h.2.2.1).1,
     h.1⟩
 
 theorem dva_s6_final_order_duty_requires_same_DVA_respondent_and_domestic_violence
+    (f : DVASection6FinalProtectionOrderFacts)
+    (h : DVASection6FinalProtectionOrderDutyApplies f) :
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies
+      f.respondentDomesticViolenceEvidenceLink :=
   h.2.2.1
 
 theorem dva_s6_1_a_absent_respondent_route_requires_proper_service_and_prima_facie_evidence
+    (f : DVASection6FinalProtectionOrderFacts)
     (h : DVASection6FinalProtectionOrderDutyApplies f)
     (hRoute : f.route = .respondentAbsentAfterSection5_3) :
+    f.properServiceEffected ∧
       f.applicationContainsPrimaFacieEvidenceOfDomesticViolence := by
   simpa [DVASection6FinalProtectionOrderDutyApplies,hRoute] using h.2.2.2
 
@@ -304,6 +369,7 @@ theorem dva_s6_1A_rejects_absent_respondent_route_without_hearing
     (dva_s6_1A_absent_respondent_route_requires_hearing f hDuty hRoute)
 
 theorem dva_s6_1_a_absent_respondent_after_section5_4_requires_balance_of_probabilities
+    (f : DVASection6FinalProtectionOrderFacts)
     (h : DVASection6FinalProtectionOrderDutyApplies f)
     (hRoute : f.route = .respondentAbsentAfterSection5_4) :
     f.courtFindsOnBalanceOfProbabilitiesThatDomesticViolenceOccurred := by
@@ -349,10 +415,15 @@ theorem dva_s6_compliance_issues_final_order_when_duty_applies
   (hCompliant hDuty).1
 
 theorem dva_s6_compliance_requires_prescribed_form
+    (f : DVASection6FinalProtectionOrderFacts)
+    (hDuty : DVASection6FinalProtectionOrderDutyApplies f)
+    (hCompliant : DVASection6FinalProtectionOrderCompliant f) :
     f.finalProtectionOrderIssued ∧ f.finalProtectionOrderInPrescribedForm :=
   hCompliant hDuty
 
 theorem dva_s6_compliance_rejects_order_outside_prescribed_form
+    (f : DVASection6FinalProtectionOrderFacts)
+    (hDuty : DVASection6FinalProtectionOrderDutyApplies f)
     (hNotPrescribedForm : ¬ f.finalProtectionOrderInPrescribedForm) :
     ¬ DVASection6FinalProtectionOrderCompliant f := by
   intro hCompliant
@@ -536,10 +607,10 @@ def DVASection6FinalOrderServiceActorQualifies
         peaceOfficerFacts.personIdentity = f.serviceActorIdentity ∧
         DVASection1PeaceOfficerQualifies peaceOfficerFacts
 
-/-- If the complainant-side service has its own actor record, that
-actor must independently satisfy the same DVA-defined authorised class and
-peace-officer court-identification constraint. With no override, the
-respondent-side actor is shared by both service acts. -/
+/-- If complainant-side service has its own actor record, that actor
+must independently satisfy a DVA-defined authorised class and the
+peace-officer same-court identification constraint. Otherwise the actor
+used for respondent-side service is also used for complainant-side service. -/
 def DVASection6ComplainantServiceActorQualifies
     (f : DVASection6FinalOrderServiceFacts) : Prop :=
   match f.complainantServiceActorOverride with
@@ -1001,6 +1072,7 @@ def DVASection6DisputedFactExtensionDutyApplies
   f.interimProtectionOrderInForce
 
 def DVASection6DisputedFactExtensionCompliant
+    (f : DVASection6DisputedFactExtensionFacts) : Prop :=
   DVASection6DisputedFactExtensionDutyApplies f →
     f.interimProtectionOrderExtended
 
@@ -1432,6 +1504,7 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     s5s6ChildInCareRespondentDomesticViolenceLink,
     s5s6ChildInCareComplainantEvidence,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -1472,6 +1545,7 @@ example : ¬ DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies,
     s5s6ChildInCareRespondentDomesticViolenceLink,
     s5s6ChildInCareComplainantEvidence,
@@ -1515,6 +1589,7 @@ example : DVASection6FinalProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     s5s6ChildInCareRespondentDomesticViolenceLink,
     s5s6ChildInCareComplainantEvidence,
     s5s6RespondentFacts,s5s6DomesticRelationshipEvidence,
@@ -1556,6 +1631,7 @@ example : ¬ DVASection6FinalProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceActorIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1CoerciveBehaviourQualifies,
     DVASection1CoerciveBehaviourQualifies,
     s5s6ChildInCareRespondentDomesticViolenceLink,
     s5s6ChildInCareComplainantEvidence,
@@ -2349,6 +2425,7 @@ example : DVASection6FinalOrderServiceDutySatisfied
     DVASection6ProtectionOrderDefinitionLinked,
     DVASection1ProtectionOrderQualifies,
     DVASection1ClerkOfCourtQualifies,
+    DVASection1SheriffQualifies,
     DVASection1PeaceOfficerQualifies]
 
 example : ¬ DVASection6FinalOrderServiceDutySatisfied
