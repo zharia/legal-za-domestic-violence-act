@@ -110,6 +110,7 @@ import DVAActOnly.Section8Section5LifecycleJoin
 import DVAActOnly.Section9WeaponSeizure
 import DVAActOnly.Section9Section6StationCommanderJoin
 import DVAActOnly.Section10Variation
+import DVAActOnly.Section10Section6LifecycleJoin
 import DVAActOnly.Section11AttendancePublication
 import DVAActOnly.Section12Jurisdiction
 import DVAActOnly.Section13AlternativeService
@@ -3148,6 +3149,20 @@ theorem act_only_core_s10_1_a_application_requires_s6_order_and_written_notice
       hApplicant, hOtherParty, hOther, hCourtNotice, hManner⟩
   exact ⟨hOrder,hCourt,hComplainant,hComplainantIdentity,
     hApplicant,hOtherParty,hOther,hCourtNotice,hManner⟩
+
+
+theorem act_only_core_s10_s6_variation_application_joins_same_order_court_complainant_and_respondent
+    (f : DVASection10Section6VariationApplicationLifecycleFacts)
+    (h : DVASection10Section6VariationApplicationLifecycleCompliant f) :
+    f.variationApplicationFacts.protectionOrderIdentity =
+        f.section6LifecycleFacts.finalOrderIdentity ∧
+      f.variationApplicationFacts.courtIdentity =
+        f.section6LifecycleFacts.courtIdentity ∧
+      f.variationApplicationFacts.complainantIdentity =
+        f.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+      f.variationApplicationFacts.respondentIdentity =
+        f.section6LifecycleFacts.serviceFacts.respondentIdentity :=
+  dva_s10_s6_join_binds_same_order_court_complainant_and_respondent f h
 
 theorem act_only_core_s10_1_b_opposition_deadline_is_ten_days
     (application : DVASection10VariationApplicationFacts)
