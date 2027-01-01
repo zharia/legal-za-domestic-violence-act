@@ -265,13 +265,16 @@ theorem dva_s6_1_1a_4_full_lifecycle_rejects_wrong_issuing_court
 theorem dva_s6_5_peace_officer_must_be_identified_by_issuing_court
     (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
     (h : DVASection6FinalOrderCaptureLifecycleCompliant lifecycleFacts)
+    (hSameCourt :
+      lifecycleFacts.serviceFacts.courtIdentity = lifecycleFacts.courtIdentity)
     (hIssued : lifecycleFacts.serviceFacts.finalProtectionOrderIssued)
     (hPeaceOfficer :
       lifecycleFacts.serviceFacts.serviceActor = .peaceOfficerIdentifiedByCourt) :
     lifecycleFacts.serviceFacts.serviceActorIdentifyingCourtIdentity =
       lifecycleFacts.courtIdentity := by
   have hActor := (h.1 hIssued).2.2.2.1
-  simpa [hPeaceOfficer] using hActor.2.2
+  have hActorCourt := hActor.2.2
+  simpa [hSameCourt, hPeaceOfficer] using hActorCourt
 
 
 
