@@ -585,6 +585,103 @@ theorem dva_s6_6a_triggered_forwarding_requires_positive_event_and_order_identit
   rcases h.2.2 hIssued with ⟨_,_,_,hForwarding,hOrder⟩
   exact ⟨hForwarding,hOrder⟩
 
+
+theorem dva_s6_2a_rejects_zero_notification_identity_for_first_trigger
+    (f : DVASection6ClerkReturnDateNotificationFacts)
+    (hTrigger : f.respondentAppeared ∧ ¬ f.complainantAppeared)
+    (hZero : f.notificationEventIdentity = 0) :
+    ¬ DVASection6_2AClerkReturnDateNotificationSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s6_2a_first_trigger_requires_positive_notification_and_date_identities
+      f h hTrigger).1
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s6_2a_rejects_zero_date_identity_for_first_trigger
+    (f : DVASection6ClerkReturnDateNotificationFacts)
+    (hTrigger : f.respondentAppeared ∧ ¬ f.complainantAppeared)
+    (hZero : f.extendedDateIdentity = 0) :
+    ¬ DVASection6_2AClerkReturnDateNotificationSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s6_2a_first_trigger_requires_positive_notification_and_date_identities
+      f h hTrigger).2
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s6_2a_rejects_zero_notification_identity_for_second_trigger
+    (f : DVASection6ClerkReturnDateNotificationFacts)
+    (hTrigger : ¬ f.respondentAppeared ∧ ¬ f.complainantAppeared)
+    (hZero : f.notificationEventIdentity = 0) :
+    ¬ DVASection6_2AClerkReturnDateNotificationSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s6_2a_second_trigger_requires_positive_notification_and_date_identities
+      f h hTrigger).1
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s6_2a_rejects_zero_date_identity_for_second_trigger
+    (f : DVASection6ClerkReturnDateNotificationFacts)
+    (hTrigger : ¬ f.respondentAppeared ∧ ¬ f.complainantAppeared)
+    (hZero : f.extendedDateIdentity = 0) :
+    ¬ DVASection6_2AClerkReturnDateNotificationSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s6_2a_second_trigger_requires_positive_notification_and_date_identities
+      f h hTrigger).2
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s6_2b_rejects_zero_notification_identity
+    (f : DVASection6ClerkNewReturnDateNotificationFacts)
+    (hTriggered : f.newReturnDateSetForOralEvidence)
+    (hZero : f.notificationEventIdentity = 0) :
+    ¬ DVASection6_2BClerkNewReturnDateNotificationSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s6_2b_triggered_notification_requires_positive_event_and_date_identities
+      f h hTriggered).1
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s6_2b_rejects_zero_new_date_identity
+    (f : DVASection6ClerkNewReturnDateNotificationFacts)
+    (hTriggered : f.newReturnDateSetForOralEvidence)
+    (hZero : f.newReturnDateIdentity = 0) :
+    ¬ DVASection6_2BClerkNewReturnDateNotificationSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s6_2b_triggered_notification_requires_positive_event_and_date_identities
+      f h hTriggered).2
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s6_6a_rejects_zero_forwarding_event_identity
+    (f : DVASection6ClerkForwardCopiesFacts)
+    (hIssued : f.finalProtectionOrderIssued)
+    (hZero : f.forwardingEventIdentity = 0) :
+    ¬ DVASection6ClerkForwardCopiesSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s6_6a_triggered_forwarding_requires_positive_event_and_order_identities
+      f h hIssued).1
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
+theorem dva_s6_6a_rejects_zero_final_order_identity
+    (f : DVASection6ClerkForwardCopiesFacts)
+    (hIssued : f.finalProtectionOrderIssued)
+    (hZero : f.finalOrderIdentity = 0) :
+    ¬ DVASection6ClerkForwardCopiesSatisfied f := by
+  intro h
+  have hPositive :=
+    (dva_s6_6a_triggered_forwarding_requires_positive_event_and_order_identities
+      f h hIssued).2
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
 private def clerk56Fixture (identity : Nat) : DVASection1ClerkOfCourtFacts :=
   { personIdentity := identity
     role := .clerk
