@@ -114,7 +114,7 @@ theorem dva_s4a_8_electronic_contact_requires_annexure
     (h : DVASection4A8NoticeServiceCompliant f)
     (hContact : DVASection4A7ElectronicContactSelected f.directionFacts) :
     f.annexureIdentity.isSome := by
-  exact h.2.2.2.2.2.2.2.2.2.2.2 hContact
+  exact h.2.2.2.2.2.2.2.2.2.2.2.1 hContact
 
 /-- The Act requires service on both recipients but does not require
 those services to occur in distinct service events. The same-event case
@@ -125,6 +125,7 @@ theorem dva_s4a_8_same_service_event_is_not_excluded
     DVASection4A8NoticeServiceCompliant
       { f with respondentServiceEventIdentity :=
         f.stationCommanderServiceEventIdentity } := by
-  simpa [DVASection4A8NoticeServiceCompliant] using h
+  simpa [DVASection4A8NoticeServiceCompliant,
+    DVASection4A8ServiceEventIdentitiesPositive] using h
 
 end DomesticViolenceAct
