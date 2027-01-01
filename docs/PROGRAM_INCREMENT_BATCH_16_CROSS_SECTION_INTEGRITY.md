@@ -572,3 +572,16 @@ Conditionality is preserved: safety-direction identity constraints apply only wh
 Code head: `c8b5b5208c852fa2bf0925219923770a036ab1c4`. Documentation-synchronised exact-head full CI passed at `59d5c5c18ebfee7426c42db7fbde8f5e02bb15c1`, [workflow 53203983930](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203983930). All gates passed: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-209 closed** for this bounded section 7 order/court/party lifecycle integration.
 
 Source/model record: `source/b2-s7-protection-order-and-emergency-relief-lifecycle-join-2027-01-01.md`. The global Batch 16A–16F review and U-157 substantive assurance remain open; this focused acceptance is not whole-Act completion.
+
+## U-213 — s 8(1)(a) prescribed warrant form composed with both order lifecycles — IMPLEMENTED; EXACT-HEAD CI IN PROGRESS
+
+**Finding:** The prescribed-form evidence predicate and the two s 8 end-to-end order lifecycle joins existed independently. Neither s 5(2) nor s 6 lifecycle composition required the prescribed-use evidence to be attached to the exact warrant-authorisation facts embedded in that lifecycle. This left a detached component-evidence path.
+
+**Correction:** Added `DVASection8Section5InterimOrderPrescribedLifecycleCompliant` and `DVASection8Section6FinalOrderPrescribedLifecycleCompliant`. Each composes the existing corresponding lifecycle, the existing conditional s 8(1)(a) prescribed-form link, and equality of the prescribed-link authorisation record with the authorisation record inside the lifecycle. Active-core projections expose both routes. The prescribed form remains conditional on actual protection-order and warrant issuance; no unconditional form requirement was introduced.
+
+**Source/model record:** `source/b2-s8-prescribed-warrant-form-lifecycle-join-2027-01-01.md`. Implementation commits: `2f7e2c0d0b35105785cc760e10b6358e025f3826`, `3f10d87e5f8ede4758c5b6d2812502005e99bec7`.
+
+**Verification:** exact-head full CI [53205327583](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205327583) has passed the DVA-only boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution and full Lean build; executable model inventory is still in progress. **Do not close U-213 until that gate and all remaining steps pass.**
+
+Batch 16A–16F global assurance, U-157 substantive reverse traceability, statutory interpretation/commencement holds and independent qualified South African legal review remain open. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
