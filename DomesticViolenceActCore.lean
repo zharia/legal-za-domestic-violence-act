@@ -105,6 +105,7 @@ import DVAActOnly.Section7ResidenceDefinitionLink
 import DVAActOnly.ProtectionOrder
 import DVAActOnly.Section8WarrantLifecycle
 import DVAActOnly.Section8BreachResponse
+import DVAActOnly.Section8Section6LifecycleJoin
 import DVAActOnly.Section9WeaponSeizure
 import DVAActOnly.Section10Variation
 import DVAActOnly.Section11AttendancePublication
@@ -2929,6 +2930,27 @@ theorem act_only_core_s8_4_c_insufficient_grounds_require_notice
       f.noticeFacts.courtIdentity =
         f.handoverFacts.warrantLifecycleFacts.authorisationFacts.courtIdentity :=
   dva_s8_4_c_insufficient_grounds_require_immediate_notice f h hHandover hInsufficient
+
+
+theorem act_only_core_s8_s6_final_order_join_binds_same_order_court_and_section6_context
+    (f : DVASection8Section6FinalOrderLifecycleFacts)
+    (h : DVASection8Section6FinalOrderLifecycleCompliant f) :
+    f.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts.protectionOrderIdentity =
+        f.section6LifecycleFacts.finalOrderIdentity ∧
+      f.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts.courtIdentity =
+        f.section6LifecycleFacts.courtIdentity ∧
+      f.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts.protectionOrderDefinitionFacts.issueSource =
+        .section6Final ∧
+      f.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts.protectionOrderDefinitionFacts.termUsedInSection6 :=
+  dva_s8_s6_final_order_join_binds_same_order_court_and_section6_context f h
+
+theorem act_only_core_s8_s6_final_order_join_binds_same_respondent_when_handed_over
+    (f : DVASection8Section6FinalOrderLifecycleFacts)
+    (h : DVASection8Section6FinalOrderLifecycleCompliant f)
+    (hHanded : f.section8BreachResponseFacts.handoverFacts.warrantHandedToSAPSMember) :
+    f.section8BreachResponseFacts.handoverFacts.respondentIdentity =
+      f.section6LifecycleFacts.serviceFacts.respondentIdentity :=
+  dva_s8_s6_final_order_join_binds_same_respondent_when_handed_over f h hHanded
 
 theorem act_only_core_s8_6_requires_simultaneous_charge_right_explanation
     (f : DVASection8BreachResponseFacts)
