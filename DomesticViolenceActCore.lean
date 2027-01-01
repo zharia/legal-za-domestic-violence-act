@@ -4155,6 +4155,33 @@ theorem act_only_core_s13_s5_no_order_join_requires_show_cause_notice_and_same_r
   dva_s13_s5_no_order_join_requires_show_cause_notice_and_same_respondent f h
 
 
+theorem act_only_core_s13_s5_no_order_alternative_service_uses_same_notice_respondent_and_event
+    (f : DVASection13Section5NoOrderAlternativeServiceLifecycleFacts)
+    (h : DVASection13Section5NoOrderAlternativeServiceLifecycleCompliant f) :
+    f.alternativeServiceExecutionFacts.serviceAttemptEventIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity ∧
+      f.alternativeServiceExecutionFacts.documentIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity ∧
+      f.alternativeServiceExecutionFacts.personAffectedIdentity =
+        DVASection1ComplainantPrimaryRespondentIdentity
+          f.section5LifecycleFacts.applicationFacts.complainantEvidence ∧
+      0 < f.alternativeServiceExecutionFacts.serviceAttemptEventIdentity :=
+  dva_s13_s5_no_order_alternative_service_uses_same_notice_respondent_and_event
+    f h
+
+theorem act_only_core_s13_s5_no_order_alternative_service_prescribed_evidence_uses_same_notice
+    (f : DVASection13Section5NoOrderAlternativeServiceLifecycleFacts)
+    (h : DVASection13Section5NoOrderAlternativeServiceLifecycleCompliant f) :
+    f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.useSite =
+        .section13AlternativeServiceManner ∧
+      f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.eventIdentity =
+        f.alternativeServiceExecutionFacts.orderFacts.alternativeServiceOrderIdentity ∧
+      f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.matterIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity :=
+  dva_s13_s5_no_order_alternative_service_prescribed_evidence_uses_same_notice
+    f h
+
+
 theorem act_only_core_s7_context_lifecycle_binds_same_order_court_and_parties
     (f : DVASection7ProhibitionContextLifecycleFacts)
     (h : DVASection7ProhibitionContextLifecycleCompliant f) :
