@@ -99,7 +99,6 @@ structure DVASection13ServiceFeeFacts where
   respondentIdentity : Nat
   beneficiaryRole : DVASection13FeeBeneficiary
   beneficiaryIdentity : Nat
-  courtDeterminedCaseAppropriate : Prop
 
 def DVASection13ServiceFeeAssistanceCompliant
     (scheme : DVASection13FinancialAssistanceSchemeFacts)
