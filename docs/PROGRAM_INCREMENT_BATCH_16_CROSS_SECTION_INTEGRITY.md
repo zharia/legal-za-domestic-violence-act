@@ -239,3 +239,28 @@ These are structural/source-index assertions only. They do not formalise the sub
 **Verification:** exact-head full CI passed at `0da6004653f228ac86aeaac6b679613b67c6095e`, workflow [53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340). The DVA-only import boundary, proof-hole scan, complete Lean build and executable model inventory all passed. The local reduction depth is raised only for the exact list-equality proofs to let Lean evaluate the static inventories.
 
 **Disposition:** U-180 is closed for these three structural inventory gaps. The wider Batch 16E audit of whole-core vacuity, disconnected facts and unused declarations remains open; Batch 16 overall remains active.
+
+
+## U-181 — s 4A(9)(a) triggered notification/forwarding event identities — CLOSED; FULL CI VERIFIED
+
+**Finding:** The prescribed-use joins correlated notification/forwarding evidence to event identities, but a zero default token could still appear on a triggered branch.
+
+**Correction:** `DVASection4AClerkNotificationEventIdentitiesPositive` requires a positive identity for outcome notification when the application outcome is known, service notification when service or a return is received, and certified-copy forwarding when a monitoring notice is issued. Each condition is trigger-dependent. The model permits one event identity to satisfy more than one duty; it does not impose event distinctness.
+
+**Regressions/core:** Added positive extraction, zero-token rejection for each branch, no-trigger preservation, same-token non-exclusion, a nonzero fixture and active-core projections.
+
+**Verification:** exact-head full CI passed at `fb964fcdf237a7370693ded4a009a832b4747f34` ([53154532013](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53154532013)). **U-181 closed** for this event-correlation integrity gap.
+
+## U-182 — s 4(2) triggered clerk-information event identity — CLOSED; FULL CI VERIFIED
+
+**Finding:** The s 4(2) prescribed-use link correlated manner evidence to `informationEventIdentity` but did not reject the zero sentinel when the unrepresented-recipient trigger applied.
+
+**Correction:** `DVASection4ClerkInformationEventIdentityPositive` is conditional on `recipientNotRepresentedByLegalRepresentative`. The represented-recipient branch remains free of both a positive-token and prescribed-manner-evidence requirement. The positive fixture now uses token `101`.
+
+**Regressions/core:** Added positive extraction, zero-token rejection and active-core projections.
+
+**Correction trail:** Runs 53155311048 and 53171333292 exposed incorrect conjunction projections; 53171565500 exposed a missing tactic-mode `by`. These were corrected rather than waived.
+
+**Verification:** exact-head full CI passed at `685c9ee2c69ec71cc08bb82625053f7669555ede`, [workflow 53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001), including the DVA-only boundary, proof-hole scan, complete Lean build and executable model inventory. **U-182 closed** for this technical event-correlation gate.
+
+**Batch 16 remains active:** the wider 16A–16F actor/protected-person, order/court/proceeding, event/document chronology, statutory alternatives/conditionality, semantic-vacuity/unused-fact, active-core reachability and global reverse-traceability reviews remain open. U-177 interpretation, U-157 assurance, commencement holds and independent South African legal review remain explicit.

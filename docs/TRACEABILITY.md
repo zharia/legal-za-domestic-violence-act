@@ -595,3 +595,12 @@ Exact-head full CI passed at `f8dd5547e459d04800d6a1576857274780108689`, [workfl
 - `DVAActOnly.Schedule.dva_schedule_provision_targets_are_exact_and_ordered` proves the five provision-level Schedule targets.
 
 The proofs are exact list equalities, not merely row-count assertions. They validate DVA structural/source metadata and do not import or formalise external Acts. Exact-head full CI passed at `0da6004653f228ac86aeaac6b679613b67c6095e` ([53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340)). U-180 is closed for these structural inventories; Batch 16E remains open globally.
+
+
+## U-181 — s 4A(9)(a) notification/forwarding event correlation
+
+`DVASection4AClerkNotificationEventIdentitiesPositive` requires a positive token for each triggered s 4A(9)(a) branch: known application outcome, service/return receipt, and issued monitoring notice. Each requirement is conditional. The same token may serve multiple duties; no statutory distinct-event condition is inferred. The active core exposes positive extraction and zero-token rejection for each branch. Exact-head full CI passed at `fb964fcdf237a7370693ded4a009a832b4747f34` ([53154532013](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53154532013)).
+
+## U-182 — s 4(2) clerk-information event correlation
+
+`DVASection4ClerkInformationEventIdentityPositive` requires a positive event token only when the recipient is not represented by a legal representative. Prescribed-manner evidence is conditional on the same trigger. The represented-recipient branch does not acquire either requirement. The active core exposes positive extraction and zero-token rejection. Exact-head full CI passed at `685c9ee2c69ec71cc08bb82625053f7669555ede` ([53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001)).

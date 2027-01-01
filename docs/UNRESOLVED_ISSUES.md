@@ -1,8 +1,6 @@
 ## Current authoritative status — 1 January 2027
 
-Code head `0da6004653f228ac86aeaac6b679613b67c6095e` passed exact-head full CI [53151424340](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53151424340), including the DVA-only import boundary, whitespace validation, proof-hole scan, full Lean build and executable model inventory. All 93 ActRule rows (Batches 1–10), A5's 52 definition candidates/72 prescribed-use sites, AR-011–030 (Batches 12–13), the 18 Preamble/Arrangement units (Batch 14), and the 185-unit Section 1 source hierarchy (Batch 15) remain accepted. The 720/720 locator map is closed.
-
-Batch 16 remains active. Focused technical closures include U-158–U-180 (with U-177's technical model complete but its statutory actor-continuity interpretation open). U-157 remains partially closed for global semantic/source-version/release assurance. The remaining external gates are the bounded commencement holds, U-056/U-076/U-078/U-083/U-096/U-177 legal interpretation, and independent South African legal review. The latest exact-head CI verifies formal and executable consistency, not the complete legal meaning or applicability of the Act.
+Latest accepted code head `685c9ee2c69ec71cc08bb82625053f7669555ede` passed exact-head full CI [53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001), including full Lean build and executable model inventory. U-180–U-182 are accepted focused Batch 16 technical closures. Batch 16 remains open globally; U-157 remains partially closed. U-177 remains open for independent interpretation of s 6(5) recipient-specific actor continuity. Other retained legal/commencement holds remain open, including U-056/U-076/U-078/U-083/U-096 and s 6A commencement. Independent qualified South African legal review remains outstanding.
 
 ---
 ## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
@@ -19,7 +17,7 @@ Batch 16 remains active. Focused technical closures include U-158–U-180 (with 
 
 # Unresolved issues register
 
-**Last reviewed:** 31 December 2026  
+**Last reviewed:** 1 January 2027  
 **Overall status:** Open — the current-Act formalisation is incomplete. Historical-version and external-instrument tasks are excluded from the completion denominator. Historical out-of-scope work is quarantined and excluded from the completion denominator; see `docs/OUT_OF_SCOPE_QUARANTINE_REGISTER_2026-12-29.md`.
 
 **Current-Act update — 30 December 2026:** AR-050 / s 7(1)(d) had a concrete same-residence identity defect: the model stored the shared-residence identity but did not bind the specified part to that exact residence. The active predicate now requires equality between the specified-part parent residence and the order's shared-residence identity, with a negative mismatched-parent regression. Source: `source/dva-section7-1d-shared-residence-identity-2026-12-30.md`. Exact-head full CI [52684144367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52684144367) passed all gates, including executable inventory. This does not close AR-050 or U-001/U-002.
