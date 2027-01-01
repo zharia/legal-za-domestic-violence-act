@@ -649,7 +649,10 @@ private def s5ServiceReturnLifecycleFixture :
       respondentServedOrReturnReceived := True
       complainantNotifiedOfRespondentService := True
       certifiedInterimOrderAndOriginalWarrantServedOnComplainant := True
-      serviceEffectedInPrescribedManner := True }
+      serviceEffectedInPrescribedManner := True
+      notificationEventIdentity := 510
+      serviceEventIdentity := 511
+      interimOrderIdentity := 600 }
     forwardCopiesFacts := {
       clerkIdentity := 50
       clerkFacts := {
@@ -675,6 +678,49 @@ private def s5ServiceReturnLifecycleFixture :
     forwardedWarrantIdentity := 700
     chosenPoliceStationIdentity := 90
     forwardedPoliceStationIdentity := 90 }
+
+private def s5PostRespondentServicePrescribedLifecycleFixture :
+    DVASection5ServiceReturnPrescribedLifecycleFacts :=
+  { lifecycleFacts := s5ServiceReturnLifecycleFixture
+    prescribedLinkFacts := {
+      serviceFacts := s5ServiceReturnLifecycleFixture.postRespondentServiceFacts
+      notificationFormEvidence := {
+        useSite := .section5PostRespondentNotificationForm
+        eventIdentity := 510
+        matterIdentity := 600
+        prescribedMatter := {
+          matterIdentity := 600
+          providedForBySection19Regulation := True } }
+      notificationMannerEvidence := {
+        useSite := .section5PostRespondentNotificationManner
+        eventIdentity := 510
+        matterIdentity := 600
+        prescribedMatter := {
+          matterIdentity := 600
+          providedForBySection19Regulation := True } }
+      complainantServiceMannerEvidence := {
+        useSite := .section5ComplainantServiceManner
+        eventIdentity := 511
+        matterIdentity := 600
+        prescribedMatter := {
+          matterIdentity := 600
+          providedForBySection19Regulation := True } } } }
+
+example : DVASection5ServiceReturnPrescribedLifecycleCompliant
+    s5PostRespondentServicePrescribedLifecycleFixture := by
+  simp [DVASection5ServiceReturnPrescribedLifecycleCompliant,
+    DVASection5ServiceReturnLifecycleCompliant,
+    DVASection5PostRespondentServicePrescribedLinked,
+    DVASection5ClerkPostRespondentServiceSatisfied,
+    DVASection5ClerkForwardCopiesSatisfied,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1PrescribedUseEvidenceQualifies,
+    DVASection1PrescribedQualifies,
+    s5PostRespondentServicePrescribedLifecycleFixture,
+    s5ServiceReturnLifecycleFixture,s5CaptureConsumerFixture]
 
 example : DVASection5ServiceReturnLifecycleCompliant
     s5ServiceReturnLifecycleFixture := by
