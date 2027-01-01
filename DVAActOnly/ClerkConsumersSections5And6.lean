@@ -263,6 +263,8 @@ structure DVASection5ClerkNoInterimOrderNotificationFacts where
   notificationInPrescribedFormAndManner : Prop
   /-- Identity of the s 5(4)(b) notification event. -/
   notificationEventIdentity : Nat := 0
+  /-- Application to which the no-order notification relates. -/
+  applicationIdentity : Nat := 0
 
 /-- Section 5(4)(b): where no interim order is issued, the clerk notifies
 the complainant of non-issue and the return date. -/
