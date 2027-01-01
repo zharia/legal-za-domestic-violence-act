@@ -1,6 +1,7 @@
 import DVAActOnly.Section11AttendancePublication
 import DVAActOnly.Section17ECSP
 import DVAActOnly.Section5AWitness
+import DVAActOnly.Section8BreachResponse
 import DVAActOnly.Reporting
 
 namespace DomesticViolenceAct
@@ -17,7 +18,7 @@ not create historical text selectors.
 -/ 
 
 inductive DVASection17ParagraphDDocumentRoute
-  | affidavit (documentIdentity : Nat) (referredToInSection8_4_a : Prop)
+  | affidavit (facts : DVASection8BreachAffidavitFacts)
   | declaration
       (documentIdentity : Nat)
       (applicationIdentity : Nat)
@@ -32,15 +33,18 @@ structure DVASection17ParagraphDFacts where
   statementFalseInMaterialRespect : Prop
   statementMadeWilfully : Prop
 
-/-- Current s 17(1)(d): the false statement must be in the same qualifying
-affidavit or Act-application declaration, made by the same declarant; material
-falsity and wilfulness are cumulative. -/
+/-- Current s 17(1)(d): the statement must be in the same qualifying
+s 8(4)(a) affidavit or Act-application declaration and be made by the same
+declarant. The affidavit branch consumes the DVA's typed s 8(4)(a) facts;
+material falsity and wilfulness remain cumulative. -/
 def DVASection17ParagraphDCurrentTextSatisfied
     (f : DVASection17ParagraphDFacts) : Prop :=
   match f.documentRoute with
-  | .affidavit documentIdentity referredToInSection8_4_a =>
-      referredToInSection8_4_a ∧
-        f.statementDocumentIdentity = documentIdentity ∧
+  | .affidavit affidavitFacts =>
+      affidavitFacts.affidavitInPrescribedForm ∧
+        affidavitFacts.affidavitStatesRespondentContravenedProtectionOrderTerm ∧
+        f.statementDocumentIdentity = affidavitFacts.affidavitIdentity ∧
+        f.documentDeclarantIdentity = affidavitFacts.complainantIdentity ∧
         f.statementDeclarantIdentity = f.documentDeclarantIdentity ∧
         f.statementFalseInMaterialRespect ∧
         f.statementMadeWilfully
@@ -75,29 +79,28 @@ theorem dva_s17_current_text_keeps_materiality_and_wilfulness_cumulative
     (h : DVASection17ParagraphDCurrentTextSatisfied f) :
     f.statementFalseInMaterialRespect ∧ f.statementMadeWilfully := by
   cases hRoute : f.documentRoute with
-  | affidavit documentIdentity referredToInSection8_4_a =>
+  | affidavit affidavitFacts =>
       simp [DVASection17ParagraphDCurrentTextSatisfied,hRoute] at h
-      exact ⟨h.2.2.2.1,h.2.2.2.2⟩
+      exact ⟨h.2.2.2.2.2.1,h.2.2.2.2.2.2⟩
   | declaration documentIdentity applicationIdentity
       declarationApplicationIdentity applicationContemplatedInAct =>
       simp [DVASection17ParagraphDCurrentTextSatisfied,hRoute] at h
       exact ⟨h.2.2.2.2.1,h.2.2.2.2.2⟩
 
 theorem dva_s17_affidavit_route_retained_by_current_text
-    (documentIdentity declarantIdentity : Nat)
-    (affidavitReferredToInSection8_4_a statementFalseInMaterialRespect
-      statementMadeWilfully : Prop)
-    (hAffidavit : affidavitReferredToInSection8_4_a)
-    (hFalse : statementFalseInMaterialRespect)
-    (hWilful : statementMadeWilfully) :
+    (affidavitFacts : DVASection8BreachAffidavitFacts)
+    (hForm : affidavitFacts.affidavitInPrescribedForm)
+    (hContraventionStatement :
+      affidavitFacts.affidavitStatesRespondentContravenedProtectionOrderTerm)
+    (hFalse hWilful : True) :
     DVASection17ParagraphDCurrentTextSatisfied
-      { documentRoute := .affidavit documentIdentity affidavitReferredToInSection8_4_a
-        statementDocumentIdentity := documentIdentity
-        documentDeclarantIdentity := declarantIdentity
-        statementDeclarantIdentity := declarantIdentity
-        statementFalseInMaterialRespect := statementFalseInMaterialRespect
-        statementMadeWilfully := statementMadeWilfully } := by
-  exact ⟨hAffidavit,rfl,rfl,hFalse,hWilful⟩
+      { documentRoute := .affidavit affidavitFacts
+        statementDocumentIdentity := affidavitFacts.affidavitIdentity
+        documentDeclarantIdentity := affidavitFacts.complainantIdentity
+        statementDeclarantIdentity := affidavitFacts.complainantIdentity
+        statementFalseInMaterialRespect := hFalse
+        statementMadeWilfully := hWilful } := by
+  exact ⟨hForm,hContraventionStatement,rfl,rfl,rfl,hFalse,hWilful⟩
 
 theorem dva_s17_current_declaration_requires_act_application
     (f : DVASection17ParagraphDFacts)
@@ -106,9 +109,9 @@ theorem dva_s17_current_declaration_requires_act_application
     | .declaration _ applicationIdentity declarationApplicationIdentity applicationContemplatedInAct =>
         declarationApplicationIdentity = applicationIdentity ∧
           applicationContemplatedInAct
-    | .affidavit _ _ => True := by
+    | .affidavit _ => True := by
   cases hRoute : f.documentRoute with
-  | affidavit documentIdentity referred =>
+  | affidavit affidavitFacts =>
       simp [hRoute]
   | declaration documentIdentity applicationIdentity declarationApplicationIdentity applicationContemplatedInAct =>
       simp [DVASection17ParagraphDCurrentTextSatisfied,hRoute] at h
@@ -288,9 +291,11 @@ theorem dva_s17_current_affidavit_and_declaration_routes_are_alternatives
     (f : DVASection17ParagraphDFacts) :
     DVASection17ParagraphDCurrentTextSatisfied f ↔
       (match f.documentRoute with
-       | .affidavit documentIdentity referred =>
-           referred ∧
-             f.statementDocumentIdentity = documentIdentity ∧
+       | .affidavit affidavitFacts =>
+           affidavitFacts.affidavitInPrescribedForm ∧
+             affidavitFacts.affidavitStatesRespondentContravenedProtectionOrderTerm ∧
+             f.statementDocumentIdentity = affidavitFacts.affidavitIdentity ∧
+             f.documentDeclarantIdentity = affidavitFacts.complainantIdentity ∧
              f.statementDeclarantIdentity = f.documentDeclarantIdentity ∧
              f.statementFalseInMaterialRespect ∧
              f.statementMadeWilfully
@@ -552,8 +557,18 @@ private def s17CurrentParagraphDFacts : DVASection17ParagraphDFacts :=
 example : DVASection17ParagraphDCurrentTextSatisfied s17CurrentParagraphDFacts := by
   simp [DVASection17ParagraphDCurrentTextSatisfied,s17CurrentParagraphDFacts]
 
+private def s17AffidavitFacts : DVASection8BreachAffidavitFacts :=
+  { protectionOrderIdentity := 170
+    complainantIdentity := 175
+    respondentIdentity := 176
+    affidavitIdentity := 174
+    affidavitInPrescribedForm := True
+    affidavitStatesRespondentContravenedProtectionOrderTerm := True
+    contravenedTermKind := .prohibition
+    contravenedTermIdentity := 171 }
+
 private def s17CurrentAffidavitParagraphDFacts : DVASection17ParagraphDFacts :=
-  { documentRoute := .affidavit 174 True
+  { documentRoute := .affidavit s17AffidavitFacts
     statementDocumentIdentity := 174
     documentDeclarantIdentity := 175
     statementDeclarantIdentity := 175
@@ -573,9 +588,10 @@ example : ¬ DVASection17ParagraphDCurrentTextSatisfied
 
 example : ¬ DVASection17ParagraphDCurrentTextSatisfied
     { s17CurrentAffidavitParagraphDFacts with
-      documentRoute := .affidavit 174 False } := by
+      documentRoute := .affidavit
+        { s17AffidavitFacts with affidavitInPrescribedForm := False } } := by
   simp [DVASection17ParagraphDCurrentTextSatisfied,
-    s17CurrentAffidavitParagraphDFacts]
+    s17CurrentAffidavitParagraphDFacts,s17AffidavitFacts]
 
 example : ¬ DVASection17ParagraphDCurrentTextSatisfied
     { s17CurrentParagraphDFacts with
@@ -604,7 +620,16 @@ example : ¬ DVASection17ParagraphDCurrentTextSatisfied
   simp [DVASection17ParagraphDCurrentTextSatisfied,s17CurrentParagraphDFacts]
 
 private def s17NoParagraphDFacts : DVASection17ParagraphDFacts :=
-  { documentRoute := .affidavit 0 False
+  { documentRoute :=
+      .affidavit
+        { protectionOrderIdentity := 0
+          complainantIdentity := 0
+          respondentIdentity := 0
+          affidavitIdentity := 0
+          affidavitInPrescribedForm := False
+          affidavitStatesRespondentContravenedProtectionOrderTerm := False
+          contravenedTermKind := .prohibition
+          contravenedTermIdentity := 0 }
     statementDocumentIdentity := 0
     documentDeclarantIdentity := 0
     statementDeclarantIdentity := 0
