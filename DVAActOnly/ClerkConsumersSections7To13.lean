@@ -263,6 +263,12 @@ inductive DVASection13SharedResidenceDocumentGroup
   | documentsUnderSection5_7cOr6_5b
   deriving DecidableEq, Repr
 
+/-- Identifies which underlying DVA order/notice route supplied the s 13 document. -/
+inductive DVASection13DocumentSourceSection
+  | section5
+  | section6
+  deriving DecidableEq, Repr
+
 structure DVASection13SharedResidencePersonalServiceFacts where
   serviceActorFacts : DVASection13ServiceActorFacts
   complainantIdentity : Nat
@@ -272,6 +278,7 @@ structure DVASection13SharedResidencePersonalServiceFacts where
   /-- Identity of the s 13(1)(b) personal hand-service event. -/
   serviceEventIdentity : Nat := 0
   documentGroup : DVASection13SharedResidenceDocumentGroup
+  documentSourceSection : DVASection13DocumentSourceSection
   recipientIdentity : Nat
   serviceEffectedByHand : Prop
   recipientPersonallyServed : Prop
@@ -361,6 +368,7 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
       documentIdentity := 301
       serviceEventIdentity := 0
       documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
+      documentSourceSection := .section5
       recipientIdentity := 22
       serviceEffectedByHand := True
       recipientPersonallyServed := True } := by
@@ -379,6 +387,7 @@ example : DVASection13SharedResidencePersonalServiceCompliant
       documentIdentity := 302
       serviceEventIdentity := 0
       documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
+      documentSourceSection := .section5
       recipientIdentity := 0
       serviceEffectedByHand := False
       recipientPersonallyServed := False } := by
@@ -527,6 +536,7 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
 
       serviceEventIdentity := 102
       documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
+      documentSourceSection := .section5
       recipientIdentity := 21
       serviceEffectedByHand := True
       recipientPersonallyServed := True } := by
@@ -549,6 +559,7 @@ example : DVASection13SharedResidencePersonalServiceCompliant
 
       serviceEventIdentity := 103
       documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
+      documentSourceSection := .section5
       recipientIdentity := 22
       serviceEffectedByHand := True
       recipientPersonallyServed := True } := by
@@ -570,6 +581,7 @@ example : DVASection13SharedResidencePersonalServiceCompliant
 
       serviceEventIdentity := 104
       documentGroup := .documentsUnderSection5_7cOr6_5b
+      documentSourceSection := .section5
       recipientIdentity := 21
       serviceEffectedByHand := True
       recipientPersonallyServed := True } := by
@@ -591,6 +603,7 @@ example : ¬ DVASection13SharedResidencePersonalServiceCompliant
 
       serviceEventIdentity := 105
       documentGroup := .documentsUnderSection5_7cOr6_5b
+      documentSourceSection := .section5
       recipientIdentity := 21
       serviceEffectedByHand := False
       recipientPersonallyServed := True } := by

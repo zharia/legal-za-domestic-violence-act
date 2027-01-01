@@ -154,6 +154,7 @@ private def s13SharedResidenceService : DVASection13SharedResidencePersonalServi
     documentIdentity := 31
     serviceEventIdentity := 302
     documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
+    documentSourceSection := .section5
     recipientIdentity := 22
     serviceEffectedByHand := True
     recipientPersonallyServed := True }

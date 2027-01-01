@@ -2540,6 +2540,19 @@ theorem act_only_core_s13_1_b_shared_residence_service_requires_positive_event_i
     f h hShared
 
 
+theorem act_only_core_s13_s6_join_requires_section6_document_source
+    (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
+    (h : DVASection13Section6FinalOrderServiceLifecycleCompliant f) :
+    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection = .section6 :=
+  dva_s13_s6_join_requires_section6_document_source f h
+
+theorem act_only_core_s13_s6_join_rejects_section5_document_source
+    (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
+    (hWrong :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection ≠ .section6) :
+    ¬ DVASection13Section6FinalOrderServiceLifecycleCompliant f :=
+  dva_s13_s6_join_rejects_section5_document_source f hWrong
+
 theorem act_only_core_s13_s6_shared_residence_service_binds_same_s6_document_and_party
     (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
     (h : DVASection13Section6FinalOrderServiceLifecycleCompliant f) :

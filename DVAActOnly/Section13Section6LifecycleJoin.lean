@@ -25,6 +25,7 @@ def DVASection13Section6FinalOrderServiceLifecycleCompliant
     f.section6LifecycleFacts f.section6ServicePrescribedLinkFacts
     f.section6ForwardingPrescribedLinkFacts f.section6FinalOrderPrescribedLinkFacts ∧
     DVASection13SharedResidenceEndToEndCompliant f.section13ServiceFacts ∧
+    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection = .section6 ∧
     (match f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentGroup with
      | .documentsUnderSection5_3aOr5_4Or6_5a =>
          (f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
@@ -38,6 +39,20 @@ def DVASection13Section6FinalOrderServiceLifecycleCompliant
               f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
           f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity =
             f.section6LifecycleFacts.serviceFacts.complainantIdentity))
+
+theorem dva_s13_s6_join_requires_section6_document_source
+    (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
+    (h : DVASection13Section6FinalOrderServiceLifecycleCompliant f) :
+    f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection = .section6 :=
+  h.2.2.1
+
+theorem dva_s13_s6_join_rejects_section5_document_source
+    (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
+    (hWrong :
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentSourceSection ≠ .section6) :
+    ¬ DVASection13Section6FinalOrderServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong (dva_s13_s6_join_requires_section6_document_source f h)
 
 theorem dva_s13_s6_shared_residence_document_group_binds_same_s6_document_and_party
     (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
@@ -55,7 +70,7 @@ theorem dva_s13_s6_shared_residence_document_group_binds_same_s6_document_and_pa
               f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
           f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity =
             f.section6LifecycleFacts.serviceFacts.complainantIdentity) :=
-  h.2.2
+  h.2.2.2
 
 theorem dva_s13_s6_respondent_document_route_uses_same_final_order
     (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
@@ -67,7 +82,7 @@ theorem dva_s13_s6_respondent_document_route_uses_same_final_order
         f.section6LifecycleFacts.respondentServiceOrderIdentity ∧
       f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity =
         f.section6LifecycleFacts.serviceFacts.respondentIdentity := by
-  have hRoute := h.2.2
+  have hRoute := h.2.2.2
   simp [hGroup] at hRoute
   exact hRoute
 
@@ -83,7 +98,7 @@ theorem dva_s13_s6_complainant_document_route_uses_same_order_or_warrant
         f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
       f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity =
         f.section6LifecycleFacts.serviceFacts.complainantIdentity := by
-  have hRoute := h.2.2
+  have hRoute := h.2.2.2
   simp [hGroup] at hRoute
   exact hRoute
 

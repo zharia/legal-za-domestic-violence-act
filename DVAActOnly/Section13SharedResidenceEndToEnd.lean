@@ -139,6 +139,7 @@ private def s13EndToEndSharedFacts :
       documentIdentity := 31
       serviceEventIdentity := 31
       documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
+      documentSourceSection := .section5
       recipientIdentity := 22
       serviceEffectedByHand := True
       recipientPersonallyServed := True }
@@ -263,6 +264,7 @@ private def s13EndToEndComplainantService :
         documentIdentity := 32
         serviceEventIdentity := 31
         documentGroup := .documentsUnderSection5_7cOr6_5b
+        documentSourceSection := .section5
         recipientIdentity := 21
         serviceEffectedByHand := True
         recipientPersonallyServed := True }
