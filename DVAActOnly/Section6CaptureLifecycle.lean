@@ -143,9 +143,12 @@ theorem dva_s6_5_6_lifecycle_requires_prescribed_service_and_forwarding
   have hServiceIssued :
       f.servicePrescribedLinkFacts.serviceFacts.finalProtectionOrderIssued := by
     simpa [hServiceSame] using hIssued
+  have hForwardLifecycleIssued :
+      f.lifecycleFacts.forwardingFacts.finalProtectionOrderIssued :=
+    h.1.2.2.2.2.1.symm ▸ hIssued
   have hForwardIssued :
       f.forwardingPrescribedLinkFacts.forwardingFacts.finalProtectionOrderIssued := by
-    simpa [hForwardSame] using hIssued
+    simpa [hForwardSame] using hForwardLifecycleIssued
   exact ⟨
     dva_s6_5_final_order_service_requires_section1_prescribed_manner
       f.servicePrescribedLinkFacts h.2.1 hServiceIssued,
