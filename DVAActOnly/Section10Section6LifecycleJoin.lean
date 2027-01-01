@@ -214,7 +214,7 @@ theorem dva_s10_s6_clerk_notice_join_rejects_wrong_notice_respondent_identity
   intro h
   have hSame :=
     dva_s10_s6_clerk_notice_join_binds_same_order_court_and_parties f h
-  exact hWrong hSame.2.2.2.2
+  exact hWrong hSame.2.2.2
 
 
 end DomesticViolenceAct
