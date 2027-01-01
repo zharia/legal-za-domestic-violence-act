@@ -174,3 +174,6 @@ These are bounded Batch 16 closures. The global 16A–16F audit, U-157 substanti
 **Verification:** code commits `82bb70c389c0748c6b7a87ae02b7c59e03ec8666` and `578217bc5ced37f3d5f9086c413cbcc0b44bc2a7`; exact-head full CI passed at `772a93a4167467bd57bf579c71366f63b2a27bf4`, [workflow 53196816939](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196816939). The DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory passed. **U-195 is closed for this bounded technical continuity gap.**
 
 This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 substantive assurance, outstanding source/commencement/interpretation holds or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+- **U-195 (closed):** joined the s 9(4)(b) station-commander decision to the s 6 final-order lifecycle through the s 9(4)(a) notification, preserving order/respondent/court continuity. Exact-head full CI [53196816939](https://github.com/zharia/legal-za-domestic-violence-act) passed.
