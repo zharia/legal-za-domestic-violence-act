@@ -377,6 +377,7 @@ The return-of-service capture is joined to the same qualified clerk.
 
 structure DVASection5NoInterimOrderReturnCaptureFacts where
   applicationFacts : DVASection4DirectApplicationFacts
+  applicationIdentity : Nat
   notificationFacts : DVASection5ClerkNoInterimOrderNotificationFacts
   notificationComplainantIdentity : Nat
   returnOfServiceExists : Prop
@@ -412,6 +413,83 @@ theorem dva_s5_4_b_c_no_order_notice_uses_same_DVA_complainant_and_captured_retu
     rcases h with ⟨hApplication,hNotification,hNoOrder,hComplainant,
       hReturnExists,hKind,hReturnIdentity,hClerk,hCapture⟩
     exact ⟨hApplication.1,hComplainant,hReturnIdentity,hCapture⟩
+
+/-!
+## s 5(4)(a)–(c): prescribed service/notification and return-capture composition
+
+The no-interim-order route is now composed across respondent service,
+complainant notification and return-of-service capture. The separate
+prescribed-use records are bound to the same application and clerk; the
+notification and return-capture facts are the exact records in the lifecycle.
+-/
+
+def DVASection5NoOrderPrescribedReturnLifecycleCompliant
+    (lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts)
+    (servicePrescribedLinkFacts : DVASection5NoOrderServicePrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5NoOrderNotificationPrescribedLinkFacts) : Prop :=
+  DVASection5NoInterimOrderReturnCaptureLinked lifecycleFacts ∧
+  DVASection5NoOrderServicePrescribedLinked servicePrescribedLinkFacts ∧
+  DVASection5NoOrderNotificationPrescribedLinked notificationPrescribedLinkFacts ∧
+  servicePrescribedLinkFacts.applicationIdentity = lifecycleFacts.applicationIdentity ∧
+  notificationPrescribedLinkFacts.notificationFacts = lifecycleFacts.notificationFacts ∧
+  servicePrescribedLinkFacts.serviceFacts.clerkIdentity =
+    lifecycleFacts.notificationFacts.clerkIdentity ∧
+  servicePrescribedLinkFacts.serviceFacts.clerkFacts =
+    lifecycleFacts.notificationFacts.clerkFacts ∧
+  notificationPrescribedLinkFacts.notificationFacts.applicationIdentity =
+    lifecycleFacts.applicationIdentity
+
+theorem dva_s5_4_a_b_c_lifecycle_requires_prescribed_service_and_notification
+    (lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts)
+    (servicePrescribedLinkFacts : DVASection5NoOrderServicePrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5NoOrderNotificationPrescribedLinkFacts)
+    (h : DVASection5NoOrderPrescribedReturnLifecycleCompliant
+      lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts) :
+    (servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService →
+      (DVASection1PrescribedQualifies servicePrescribedLinkFacts.noticeEvidence.prescribedMatter ∧
+       DVASection1PrescribedQualifies servicePrescribedLinkFacts.mannerEvidence.prescribedMatter)) ∧
+    (notificationPrescribedLinkFacts.notificationFacts.interimOrderNotIssued →
+      (DVASection1PrescribedQualifies notificationPrescribedLinkFacts.formEvidence.prescribedMatter ∧
+       DVASection1PrescribedQualifies notificationPrescribedLinkFacts.mannerEvidence.prescribedMatter)) ∧
+    servicePrescribedLinkFacts.serviceFacts.clerkIdentity =
+      lifecycleFacts.notificationFacts.clerkIdentity ∧
+    servicePrescribedLinkFacts.applicationIdentity = lifecycleFacts.applicationIdentity := by
+  exact ⟨
+    fun hDirected =>
+      dva_s5_4_a_show_cause_service_requires_prescribed_notice_and_manner
+        servicePrescribedLinkFacts h.2.1 hDirected,
+    fun hNoOrder =>
+      dva_s5_4_b_no_order_notification_requires_prescribed_form_and_manner
+        notificationPrescribedLinkFacts h.2.2.1 hNoOrder,
+    h.2.2.2.2.2.1,
+    h.2.2.2.1⟩
+
+theorem dva_s5_4_a_c_lifecycle_rejects_wrong_show_cause_notice_event
+    (lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts)
+    (servicePrescribedLinkFacts : DVASection5NoOrderServicePrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5NoOrderNotificationPrescribedLinkFacts)
+    (hDirected : servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService)
+    (hWrongEvent : servicePrescribedLinkFacts.noticeEvidence.eventIdentity ≠
+      servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity) :
+    ¬ DVASection5NoOrderPrescribedReturnLifecycleCompliant
+      lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts := by
+  intro h
+  exact dva_s5_4_a_service_rejects_wrong_show_cause_notice_event
+    servicePrescribedLinkFacts hDirected hWrongEvent h.2.1
+
+theorem dva_s5_4_b_c_lifecycle_rejects_wrong_notification_event
+    (lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts)
+    (servicePrescribedLinkFacts : DVASection5NoOrderServicePrescribedLinkFacts)
+    (notificationPrescribedLinkFacts : DVASection5NoOrderNotificationPrescribedLinkFacts)
+    (hNoOrder : notificationPrescribedLinkFacts.notificationFacts.interimOrderNotIssued)
+    (hWrongEvent : notificationPrescribedLinkFacts.formEvidence.eventIdentity ≠
+      notificationPrescribedLinkFacts.notificationFacts.notificationEventIdentity) :
+    ¬ DVASection5NoOrderPrescribedReturnLifecycleCompliant
+      lifecycleFacts servicePrescribedLinkFacts notificationPrescribedLinkFacts := by
+  intro h
+  have hEvidence := (h.2.2.1).2 hNoOrder
+  exact hWrongEvent hEvidence.1.2.1
+
 
 private def s5NoOrderApplicationFacts :
     DVASection4DirectApplicationFacts :=
@@ -449,13 +527,16 @@ private def s5NoOrderReturnConsumer :
 private def s5NoOrderReturnCaptureFixture :
     DVASection5NoInterimOrderReturnCaptureFacts :=
   { applicationFacts := s5NoOrderApplicationFacts
+    applicationIdentity := 500
     notificationFacts := {
       clerkIdentity := 50
       clerkFacts := s5NoOrderReturnConsumer.clerkFacts
       interimOrderNotIssued := True
       complainantNotifiedOfNonIssue := True
       returnDateNotified := True
-      notificationInPrescribedFormAndManner := True }
+      notificationInPrescribedFormAndManner := True
+      notificationEventIdentity := 521
+      applicationIdentity := 500 }
     notificationComplainantIdentity := 90
     returnOfServiceExists := True
     returnIdentity := 700
