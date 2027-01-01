@@ -512,14 +512,18 @@ theorem act_only_core_s6_6_b_capture_uses_DVA_integrated_repository
   (h hIssued).1
 
 theorem act_only_core_s6_5_6_lifecycle_requires_prescribed_service_and_forwarding
-    (f : DVASection6FinalOrderPrescribedCaptureLifecycleFacts)
-    (h : DVASection6FinalOrderPrescribedCaptureLifecycleCompliant f)
-    (hIssued : f.lifecycleFacts.serviceFacts.finalProtectionOrderIssued) :
+    (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
+    (servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts)
+    (forwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts)
+    (h : DVASection6FinalOrderPrescribedCaptureLifecycleCompliant
+      lifecycleFacts servicePrescribedLinkFacts forwardingPrescribedLinkFacts)
+    (hIssued : lifecycleFacts.serviceFacts.finalProtectionOrderIssued) :
     DVASection1PrescribedQualifies
-        f.servicePrescribedLinkFacts.mannerEvidence.prescribedMatter ∧
+        servicePrescribedLinkFacts.mannerEvidence.prescribedMatter ∧
       DVASection1PrescribedQualifies
-        f.forwardingPrescribedLinkFacts.mannerEvidence.prescribedMatter :=
-  dva_s6_5_6_lifecycle_requires_prescribed_service_and_forwarding f h hIssued
+        forwardingPrescribedLinkFacts.mannerEvidence.prescribedMatter :=
+  dva_s6_5_6_lifecycle_requires_prescribed_service_and_forwarding
+    lifecycleFacts servicePrescribedLinkFacts forwardingPrescribedLinkFacts h hIssued
 
 theorem act_only_core_s6_7_effective_from_service_and_no_automatic_appeal_suspension
     (f : DVASection6FinalOrderEffectFacts)
