@@ -673,23 +673,22 @@ Exact-head full CI passed at `685c9ee2c69ec71cc08bb82625053f7669555ede` ([531717
 
 Exact-head full CI passed at `4d54b805537615c68c29e99a451ff736c0dad21a` ([53174571034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174571034)). The three s 8(3) negative regressions reject zero affidavit, existing-warrant and further-warrant identities only on the triggered branch; the positive fixture uses `19`, `20` and `21`. The s 4A(8) service model rejects zero event tokens for either required recipient while preserving the same-event case. These are internal correlation-token integrity conditions, not statutory numeric-identity requirements.
 
-## 1 January 2027 — Batch 16C/16F s 5–6 event-correlation repair (implemented; verification pending)
+## 1 January 2027 — U-185 s 5–6 event-correlation and application-continuity increment — CLOSED
 
-**Code head:** `7ebfec692c2d10a1013ee4d0fe483304d3010361`.
+**Code head:** `c9c49fc2addb0fc56962bd53fa5253492b771340`.  
+**Exact-head full CI:** [workflow 53188536560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53188536560) passed all gates, including the executable model inventory; no Lean warnings were reported.
 
-The focused s 5–6 event-correlation batch adds conditional positive internal correlation identities for triggered s 5(7)(b)–(c) complainant notification/service, s 5(8)(b) forwarding, s 6(2A) extended return-date notification, s 6(2B) new return-date notification, and s 6(6)(a) final-order/warrant forwarding. Positive extraction theorems, zero-sentinel rejection regressions and active-core projections were added. These identifiers are model correlation tokens, not statutory numeric identity requirements, proof of authentication, or a demand that separate duties use distinct tokens.
+Triggered s 5(7)(b)–(c), s 5(8)(b), s 6(2A), s 6(2B) and s 6(6)(a) event/date/order identities are positive on their applicable trigger branches. Positive extraction, zero-sentinel rejection and active-core projection theorems are present. The s 6(2A) alternatives remain separate; no statutory numeric-identity or distinct-event requirement is invented.
 
-**Correction trail:** CI exposed an incorrect section 2A fixture proof and s 5 no-interim-order lifecycle fixture/projection failures. The section 2A proof was corrected. A proposed extra s 5(4)(b) application-identity field was withdrawn because it was not required by the statutory event join; the existing notification-event identity and separately modelled application-level service join remain. A dangling conjunction in the lifecycle predicate was corrected. No failing gate was waived.
+The s 5(4)(a)–(c) lifecycle now binds the lifecycle application identity to the underlying s 4 application record, the prescribed service link to the same application, and the s 5(4)(b) notification record/application identity to that same application. Wrong-notification-application and wrong-underlying-application regressions reject mismatches. The application identity field remains as correlation metadata for the prescribed-use join; no standalone numeric positivity rule was added.
 
-**Verification:** At the time of this documentation update, the exact-head workflow for `7ebfec692c2d10a1013ee4d0fe483304d3010361` had passed the DVA-only import boundary, whitespace check, proof-hole scan, Lake resolution and full Lean build; the executable model inventory was still running. Do not mark U-185 closed until that inventory and the documentation commit's exact-head workflow pass.
+Detailed source/model/test disposition: `source/b2-s5-s6-event-correlation-integrity-2027-01-01.md`. **U-185 closed** for this bounded technical integrity increment.
 
-**Project disposition:** This is a bounded implementation batch, not whole-project completion. Batch 16A–16F global audits, U-157 assurance, U-083/U-096 interpretation holds, commencement/source holds and independent qualified South African legal review remain open.
+## 1 January 2027 — current completion disposition
 
+**Accepted:** AR-001–AR-093 (Batches 1–10); A5's 52 definition candidates and 72 prescribed-use joins; B1's 720/720 source-path map; A1 technical source-evidence tranche; U-027 current s 4/s 4A coverage; U-185 bounded s 5–6 event/application integrity; and Batch 16E active-core module reachability (154/154 modules).
 
-### U-185 correction update — 1 January 2027
-
-The first executable-inventory run at `7ebfec692c2d10a1013ee4d0fe483304d3010361` failed because one negative s 5(4)(b) fixture still populated the now-removed `applicationIdentity` field. The initial attempted correction commit `69bd5a779d14d01c517b9725cfd7607124550d81` was empty (the text replacement did not match). The field was then explicitly removed in code commit `8c67f99b26338e02582320e4c4dae2908d7660d7`; repository content was re-read to confirm the field is absent. The earlier CI build phase had succeeded; this was a model-inventory source error, not a Lean theorem/build failure. Exact-head workflow verification remains pending, so U-185 remains open.
-
+**Still open:** Batch 16A–16F global cross-section semantic-vacuity, actor/protected-person, order/court/proceeding, incident/document chronology, alternatives/conditionality and source-to-predicate/test assurance; U-157 substantive assurance; U-055/U-056 commencement/transitional holds; U-076/U-078/U-083/U-096/U-177 legal interpretations; and independent qualified South African legal review. The project remains **IN PROGRESS — NOT COMPLETE**.
 
 ## Batch 16E module-reachability sub-gate — CLOSED (1 January 2027)
 
