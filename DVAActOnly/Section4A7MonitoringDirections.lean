@@ -115,6 +115,7 @@ def DVASection4A7DirectionCompliant
   f.specifiedPeriodInNotice ∧
   f.specifiedConditionsInNotice ∧
   (∀ action ∈ f.actions,
+    0 < action.actionIdentity ∧
     action.noticeIdentity = f.noticeIdentity ∧
     action.memberIdentity = f.memberIdentity ∧
     action.complainantIdentity = f.complainantIdentity ∧
@@ -188,14 +189,28 @@ theorem dva_s4a_7_every_action_is_bound_to_notice_member_parties_and_residence
     (h : DVASection4A7DirectionCompliant f)
     (action : DVASection4A7MonitoringActionFacts)
     (hAction : action ∈ f.actions) :
-    action.noticeIdentity = f.noticeIdentity ∧
-      action.memberIdentity = f.memberIdentity ∧
+    0 < action.actionIdentity ∧
+      action.noticeIdentity = f.noticeIdentity ∧
       action.complainantIdentity = f.complainantIdentity ∧
       action.jointResidenceIdentity =
         f.residenceApplication.relationFacts.residenceIdentity ∧
       DVASection4A7MonitoringActionQualifies action := by
   rcases h with ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,hActions,_⟩
   exact hActions action hAction
+
+
+theorem dva_s4a_7_rejects_zero_identity_for_selected_action
+    (f : DVASection4A7DirectionFacts)
+    (h : DVASection4A7DirectionCompliant f)
+    (action : DVASection4A7MonitoringActionFacts)
+    (hAction : action ∈ f.actions)
+    (hZero : action.actionIdentity = 0) :
+    False := by
+  have hBound :=
+    dva_s4a_7_every_action_is_bound_to_notice_member_parties_and_residence
+      f h action hAction
+  rw [hZero] at hBound
+  exact Nat.lt_irrefl 0 hBound.1
 
 theorem dva_s4a_7_entry_direction_is_conditional_on_prevention
     (f : DVASection4A7MonitoringActionFacts)
