@@ -735,3 +735,12 @@ The project remains **IN PROGRESS — NOT COMPLETE**. Batch 16A–16F global acc
 The s 6 final-order capture lifecycle now binds `forwardingFacts.finalOrderIdentity` to the lifecycle's `finalOrderIdentity`. This closes a gap between the s 6(6)(a) forwarding record (also used by the prescribed-manner evidence link) and the order served/captured in the end-to-end lifecycle. Added positive extraction, mismatch rejection, a negative fixture and an active-core projection. Source/model record: `source/b2-s6-forwarding-final-order-identity-join-2027-01-01.md`.
 
 Code commits: `2e01cd808b8b5291b73a4b714510d9cffa9f580f`, `9bde64cf37fedb0e5f26f1201734e0f99161c036` and projection correction `bd50951cea807ad935a4e25e14b424abb97b80d1`. Exact-head full CI [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed all gates, including executable model inventory. **U-190 closed** for this bounded technical gap.
+
+
+## 1 January 2027 — Batch 16 accepted sub-gates U-188 to U-190
+
+- **U-188:** removed disconnected s 9(3) weapon-mark/retention metadata; exact-head full CI [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) passed.
+- **U-189:** joined s 9(4)(a) notification to the s 6 final-order lifecycle; exact-head full CI [53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174) passed.
+- **U-190:** joined the s 6(6)(a) forwarding record to the same s 6 final-order lifecycle; exact-head full CI [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed after correcting the issuing-court projection affected by the additional conjunct.
+
+These are bounded accepted sub-gates, not global Batch 16 closure. The remaining work is the global 16A–16F actor/order/event/alternatives/vacuity/reverse-traceability audit and U-157 substantive assurance. Independent qualified South African legal review, unresolved statutory interpretation and commencement/source holds remain release blockers. **Project status remains IN PROGRESS — NOT COMPLETE.** The exact-head CI for this documentation checkpoint is pending.
