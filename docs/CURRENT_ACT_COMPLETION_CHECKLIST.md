@@ -558,3 +558,11 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [ ] Batch 8 AR-071–AR-080: s 14, s 15, s 16 and s 17(1)–(3); 29 nested units.
 - [ ] Separate 676-row B1–B2 historical processing-subset provenance.
 - [ ] AR-081–AR-093 and whole-Act semantic/reverse-traceability and assurance gates.
+
+
+## Batch 8 initial semantic correction checklist
+
+- [x] U-147: bind s 15(2) cost order to triggering final s 6 order, issuing court and same respondent; preserve four cost heads and U-076 literal references.
+- [x] U-148: bind s 17(1)(a) to issued s 7 order, imposed/operative term, breach event, same order, term and respondent.
+- [x] U-149: bind s 17(1)(d) affidavit/declaration to statement document and declarant; declaration to same Act application; retain cumulative materiality/wilfulness.
+- [ ] Exact-head full CI for U-147/U-148/U-149.

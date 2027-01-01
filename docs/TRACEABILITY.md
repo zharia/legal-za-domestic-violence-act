@@ -423,3 +423,12 @@ Exact-head full CI [53028706335](https://github.com/zharia/legal-za-domestic-vio
 ## Section 13(2) — corrected means-based assistance model
 
 The current s 13(2) text expressly directs regulations to provide State financial assistance to complainants and respondents who do not have the means to pay fees for services under the Act. The DVA-only model now represents this statutory means condition and both beneficiary classes; the complainant and respondent identities are linked to their section 1 definitions. The earlier court-appropriateness/court-qualification interpretation was source-inaccurate and has been removed. Exact-head full CI passed at `e490629da79882bdfac6d668d0650d6b7c83ae5c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53102778196)).
+
+
+## Batch 8 traceability additions — U-147/U-148/U-149
+
+- U-147: `DVASection15MandatoryCostsFacts` → `DVASection15MandatoryCostsOrderQualifies` → `dva_s15_2_mandatory_costs_bind_same_final_order_and_court` and `act_only_core_s15_mandatory_cost_order_binds_same_final_order_and_court`.
+- U-148: `DVASection17ParagraphAContraventionFacts` → `DVASection17ParagraphAContraventionQualifies` → `dva_s17_1_a_offence_requires_same_current_s7_order_term_breach` and active-core projection.
+- U-149: `DVASection17ParagraphDFacts` / `DVASection17ParagraphDDocumentRoute` → `DVASection17ParagraphDCurrentTextSatisfied` → active-core paragraph (d) projection.
+
+Exact-head full CI pending.

@@ -22,3 +22,8 @@ The s 17(1)(a) link binds an actual issued s 7 order, included term, breach even
 ## Commencement and legal-proof boundary
 
 The current amended text is the sole model target. The effective interval of the Act 14 substitution remains unresolved under the permitted source boundary. Act 15 of 2023 s 19 supplies the current paragraph (d) wording; no historical paragraph selector or inferred commencement date is retained. Criminal fault beyond express statutory elements, evidential admissibility, authenticity, proof standards and independent legal review remain external assurance matters, not invented DVA offence elements.
+
+
+## 1 January 2027 — s 17(1)(a) and (d) identity corrections
+
+The current-only s 17 model now represents paragraph (a) with a typed s 7 order/term/breach record, binding the breach to the same order, term kind, term and respondent and requiring current operativeness. Paragraph (d) now represents affidavit/declaration routes with same-document and same-declarant identity; the declaration is bound to the same Act application. Material falsity and wilfulness remain cumulative. Positive/negative regressions and active-core projections are included. Exact-head CI pending.

@@ -411,3 +411,8 @@ Batch 7 AR-061–AR-070 is accepted for its 47 source paths, per-unit source/ver
 Batch 8 AR-071–AR-080 is active: s 14, s 15(1)–(2), s 16 and s 17(1)–(3), covering 29 nested source units. Program increment: `docs/PROGRAM_INCREMENT_BATCH_8_AR071_AR080.md`.
 
 Separate open programme gates remain: the 676-row B1–B2 historical processing-subset generator/input provenance; AR-081–AR-093; whole-Act 720-row semantic/reverse-traceability acceptance; 52-term section 1 definition-consumer audit; semantic-vacuity/cross-section integrity; commencement/interpretation holds; A1 source-currency/visual verification; and independent South African legal review.
+
+
+## Batch 8 — U-147/U-148/U-149 corrections in progress (1 January 2027)
+
+The first Batch 8 review identified three identity/provenance gaps and corrected the active models: U-147 binds mandatory s 15(2) costs to the same final s 6 order and court; U-148 replaces the s 17(1)(a) bare contravention flag with typed same-order/term/respondent/current-validity breach facts; U-149 binds s 17(1)(d) affidavit/declaration statements to the same document, declarant and (for declarations) Act application. Positive and negative regressions and active-core projections are added. Exact-head full CI remains pending.
