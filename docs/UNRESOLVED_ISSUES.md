@@ -3207,3 +3207,13 @@ Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interp
 **Verification:** code commit `09fadc30beb09337050fcf44d64b08c46f065e33`; exact-head full CI passed at the same head, [workflow 53202589563](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202589563), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-209 closed** for this bounded s 7 context/emergency-relief lifecycle link.
 
 Section 7 additional-condition, shared-residence, housing-payment, address-protection and electronic-communication term joins are being strengthened in the follow-on batch. Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+## 1 January 2027 — U-210 section 2B reporting/protection/procedure continuity — IMPLEMENTED; CI PENDING
+
+Section 2B(1) report and reporter identities are now composed with the section 2B(2) procedure record and section 2B(3) protection record. The predicate preserves conditional procedure compliance and the existing section 2B(1) recipient/timing relation. Extraction and generic mismatch-rejection theorems are included, with an active-core projection. Source: `source/b2-s2b-reporting-protection-procedure-lifecycle-join-2027-01-01.md`. Implementation head `34ebbe058a29c02fefc28760a597dd64bab4555d`; exact-head full CI [53202839402](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202839402) must pass before closure.
+
+## 1 January 2027 — U-211 section 2A reporting/protection/procedure active-core projection — IMPLEMENTED; CI PENDING
+
+The existing section 2A(2)–(3) reporting/procedure/protection composition is now explicitly exposed by the active core. The projection returns the exact report/reporter identity equalities, reporting trigger and existing procedure/protection and delay equivalences; it does not strengthen the statutory predicate. Source: `source/b2-s2a-reporting-protection-active-core-projection-2027-01-01.md`. Implementation head `43ae059778b42e70350738dad44c67399d6bea02`; exact-head full CI [53202981139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202981139) must pass before closure.
+
+Both are bounded technical increments. Batch 16A–16F global acceptance, U-157 substantive assurance, the documented statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
