@@ -96,7 +96,7 @@ The 22-unit combined denominator is a Batch 10 worklist, not a new whole-Act sta
 - [x] Positive/negative/boundary regressions pass for the recorded DVA-only conditions, including U-154's mismatched-proclamation negative.
 - [x] All relevant modules reachable from the active DVA-only core (`DVAActOnly.Schedule`, `DVAActOnly.ClosingProvisions`).
 - [x] 22-unit source-to-module/predicate/test matrix and reverse map complete; see `source/b2-ar091-ar093-source-semantic-review-2027-01-01.md`.
-- [x] Exact-head full CI passed at `${head}` ([workflow](${run})).
+- [x] Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
 - [x] Documentation and whole-programme remaining-work matrix updated.
 
 
