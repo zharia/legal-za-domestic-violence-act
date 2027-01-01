@@ -1,5 +1,21 @@
 ## Superseding accepted checkpoint — 1 January 2027
 
+**Latest accepted code head:** `0a83facab60f747f29cef3760020866ceabccbfe`; exact-head full CI [53206570859](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206570859) passed every gate: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory.
+
+**Accepted Section 8 Batch 16 closures:**
+- **U-213:** s 8(1)(a) prescribed warrant form is composed with both the s 5(2) interim-order and s 6 final-order lifecycles, using the same authorisation facts.
+- **U-214:** s 8(4)(a) prescribed breach affidavit and s 8(4)(c) prescribed notice are bound to the same breach-response records and both order lifecycles.
+- **U-215:** triggered s 8(3) further-warrant processing is bound to the same previously issued s 8(1)/(2) warrant, protection order and court.
+- **U-216:** the s 8(3) prescribed affidavit is bound to the exact further-warrant facts used by the prior-warrant lifecycle.
+
+All four are bounded technical closures, not global Batch 16 acceptance. The verification repair history for U-215 is retained in its source record.
+
+**Still open:** source-sensitive s 5(2)/s 6 party/order joins for the further-warrant branch; global Batch 16A–16F assurance and U-157 substantive reverse traceability; unresolved statutory interpretation/commencement holds (including U-056/U-076/U-078/U-083/U-096/U-177 and s 6A); independent qualified South African legal review; exact-head CI on the fully synchronised final tree. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+---
+
+## Superseding accepted checkpoint — 1 January 2027
+
 **Latest accepted code head:** `13ad19a97a450d6ead01b244fe57fd93eb9e952d`; exact-head full CI [53205718026](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205718026) passed all gates, including executable model inventory. U-214 is accepted. U-213 is also accepted at `3f10d87e5f8ede4758c5b6d2812502005e99bec7`, exact-head CI [53205327583](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205327583).
 
 **U-213:** composed the s 8(1)(a) prescribed-form evidence with both s 5(2) and s 6 warrant lifecycles, binding it to the same authorisation facts.
