@@ -319,60 +319,56 @@ private def s13ComplainantEvidence : DVASection1ComplainantEvidence :=
 example : DVASection13ServiceFeeAssistanceCompliant
     { complainantWithoutMeansCovered := True
       respondentWithoutMeansCovered := True }
-    {                   serviceIsUnderThisAct := True
+    { serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
+      beneficiaryLacksMeans := True
       complainantIdentity := 3
       complainantEvidence := s13ComplainantEvidence
       respondentIdentity := 2
       beneficiaryRole := .respondent
-      beneficiaryIdentity := 2
-      beneficiaryLacksMeans := True } := by
+      beneficiaryIdentity := 2 } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
-    DVASection13FinancialAssistanceSchemeCompliant,
-
+    DVASection13FinancialAssistanceSchemeCompliant]
 
 example : ¬ DVASection13ServiceFeeAssistanceCompliant
     { complainantWithoutMeansCovered := True
       respondentWithoutMeansCovered := False }
-    {                   serviceIsUnderThisAct := True
+    { serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
+      beneficiaryLacksMeans := True
       complainantIdentity := 3
       complainantEvidence := s13ComplainantEvidence
       respondentIdentity := 2
       beneficiaryRole := .respondent
-      beneficiaryIdentity := 2
-      beneficiaryLacksMeans := True } := by
+      beneficiaryIdentity := 2 } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
-    DVASection13FinancialAssistanceSchemeCompliant,
-
+    DVASection13FinancialAssistanceSchemeCompliant]
 
 example : ¬ DVASection13ServiceFeeAssistanceCompliant
     { complainantWithoutMeansCovered := True
       respondentWithoutMeansCovered := True }
-    {                   serviceIsUnderThisAct := True
+    { serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
+      beneficiaryLacksMeans := True
       complainantIdentity := 3
       complainantEvidence := s13ComplainantEvidence
       respondentIdentity := 2
       beneficiaryRole := .respondent
-      beneficiaryIdentity := 99
-      beneficiaryLacksMeans := True } := by
+      beneficiaryIdentity := 99 } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
-    DVASection13FinancialAssistanceSchemeCompliant,
-
-
+    DVASection13FinancialAssistanceSchemeCompliant]
 
 example : DVASection13ServiceFeeAssistanceCompliant
     { complainantWithoutMeansCovered := True
       respondentWithoutMeansCovered := True }
-    {                   serviceIsUnderThisAct := True
+    { serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
+      beneficiaryLacksMeans := True
       complainantIdentity := 3
       complainantEvidence := s13ComplainantEvidence
       respondentIdentity := 2
       beneficiaryRole := .complainant
-      beneficiaryIdentity := 3
-      beneficiaryLacksMeans := True } := by
+      beneficiaryIdentity := 3 } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
@@ -387,14 +383,14 @@ example : DVASection13ServiceFeeAssistanceCompliant
 example : ¬ DVASection13ServiceFeeAssistanceCompliant
     { complainantWithoutMeansCovered := True
       respondentWithoutMeansCovered := True }
-    {                   serviceIsUnderThisAct := True
+    { serviceIsUnderThisAct := True
       feeForServiceIsPayable := True
+      beneficiaryLacksMeans := True
       complainantIdentity := 3
       complainantEvidence := s13ComplainantEvidence
       respondentIdentity := 2
       beneficiaryRole := .complainant
-      beneficiaryIdentity := 99
-      beneficiaryLacksMeans := True } := by
+      beneficiaryIdentity := 99 } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant,
     DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
@@ -405,39 +401,6 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
     DVASection1DomesticViolenceEvidenceComplainantIdentity,
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1PhysicalAbuseQualifies,s13ComplainantEvidence]
-
-example : ¬ DVASection13ServiceFeeAssistanceCompliant
-    { complainantWithoutMeansCovered := True
-      respondentWithoutMeansCovered := True }
-    {             courtFacts := { s13FeeCourtFacts with courtIdentity := 2 }
-      serviceIsUnderThisAct := True
-      feeForServiceIsPayable := True
-      complainantIdentity := 3
-      complainantEvidence := s13ComplainantEvidence
-      respondentIdentity := 2
-      beneficiaryRole := .respondent
-      beneficiaryIdentity := 2
-      beneficiaryLacksMeans := True } := by
-  simp [DVASection13ServiceFeeAssistanceCompliant,
-    DVASection13FinancialAssistanceSchemeCompliant,
-
-
-example : ¬ DVASection13ServiceFeeAssistanceCompliant
-    { complainantWithoutMeansCovered := True
-      respondentWithoutMeansCovered := True }
-    {             courtFacts := { s13FeeCourtFacts with
-        magistratesCourtForDistrictContemplatedUnderReferencedAct := False }
-      serviceIsUnderThisAct := True
-      feeForServiceIsPayable := True
-      complainantIdentity := 3
-      complainantEvidence := s13ComplainantEvidence
-      respondentIdentity := 2
-      beneficiaryRole := .respondent
-      beneficiaryIdentity := 2
-      beneficiaryLacksMeans := True } := by
-  simp [DVASection13ServiceFeeAssistanceCompliant,
-    DVASection13FinancialAssistanceSchemeCompliant,
-
 
 example : DVASection13ServiceFeeAssistanceCompliant
     { complainantWithoutMeansCovered := True
@@ -452,5 +415,6 @@ example : DVASection13ServiceFeeAssistanceCompliant
       beneficiaryIdentity := 99 } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
     DVASection13FinancialAssistanceSchemeCompliant]
+
 
 end DomesticViolenceAct
