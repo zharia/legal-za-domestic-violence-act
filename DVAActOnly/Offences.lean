@@ -589,7 +589,9 @@ example :
         section11DirectionFacts := s17ValidPublicationDirection
         failureToComplyWithSection11_2_bDirection := False
         paragraphDFacts := s17NoParagraphDFacts } := by
-  simp [DVASection17Subsection1OffenceCommitted]
+  simp [DVASection17Subsection1OffenceCommitted,
+    DVASection17ParagraphAContraventionQualifies,
+    s17ParagraphAContraventionFixture]
 
 example :
     ¬ DVASection17Subsection1OffenceCommitted
