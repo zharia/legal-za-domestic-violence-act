@@ -1,5 +1,7 @@
 import DVAActOnly.Section6CaptureLifecycle
 import DVAActOnly.Section13SharedResidenceEndToEnd
+import DVAActOnly.Section13AlternativeServiceExecution
+import DVAActOnly.Section9To13PrescribedLink
 
 namespace DomesticViolenceAct
 
@@ -161,5 +163,125 @@ theorem dva_s13_s6_join_rejects_wrong_complainant_order_or_warrant_document
   rcases hSame.1 with hOrder | hWarrant
   · exact hWrongOrder hOrder
   · exact hWrongWarrant hWarrant
+
+
+
+/-! ## U-228 — s 13(1)(c) alternative service of a section 6 final-order document
+
+The alternative-service order/execution and prescribed-use records were
+individually compliant, while the s 6 final-order service lifecycle separately
+identified the respondent order, complainant copy/warrant, parties and service
+event. This composition binds all three records to the same document, person
+and effected-service event.
+-/
+
+structure DVASection13Section6AlternativeServiceLifecycleFacts where
+  section6LifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts
+  section6ServicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts
+  section6ForwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts
+  section6FinalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts
+  alternativeServiceExecutionFacts : DVASection13AlternativeServiceExecutionFacts
+  prescribedAlternativeServiceFacts : DVASection13AlternativeServicePrescribedLinkFacts
+
+def DVASection13Section6AlternativeServiceLifecycleCompliant
+    (f : DVASection13Section6AlternativeServiceLifecycleFacts) : Prop :=
+  DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+    f.section6LifecycleFacts f.section6ServicePrescribedLinkFacts
+    f.section6ForwardingPrescribedLinkFacts f.section6FinalOrderPrescribedLinkFacts ∧
+  DVASection13AlternativeServiceExecutionCompliant f.alternativeServiceExecutionFacts ∧
+  DVASection13AlternativeServicePrescribedLinked f.prescribedAlternativeServiceFacts ∧
+  f.prescribedAlternativeServiceFacts.serviceFacts =
+    f.alternativeServiceExecutionFacts ∧
+  f.alternativeServiceExecutionFacts.alternativeServiceWasEffected ∧
+  f.alternativeServiceExecutionFacts.serviceAttemptEventIdentity =
+    f.section6LifecycleFacts.serviceFacts.serviceEventIdentity ∧
+  ((f.alternativeServiceExecutionFacts.documentIdentity =
+      f.section6LifecycleFacts.respondentServiceOrderIdentity ∧
+    f.alternativeServiceExecutionFacts.personAffectedIdentity =
+      f.section6LifecycleFacts.serviceFacts.respondentIdentity) ∨
+   ((f.alternativeServiceExecutionFacts.documentIdentity =
+        f.section6LifecycleFacts.complainantServiceOrderIdentity ∨
+      f.alternativeServiceExecutionFacts.documentIdentity =
+        f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
+    f.alternativeServiceExecutionFacts.personAffectedIdentity =
+      f.section6LifecycleFacts.serviceFacts.complainantIdentity))
+
+theorem dva_s13_s6_alternative_service_uses_same_document_party_and_event
+    (f : DVASection13Section6AlternativeServiceLifecycleFacts)
+    (h : DVASection13Section6AlternativeServiceLifecycleCompliant f) :
+    f.alternativeServiceExecutionFacts.serviceAttemptEventIdentity =
+        f.section6LifecycleFacts.serviceFacts.serviceEventIdentity ∧
+      ((f.alternativeServiceExecutionFacts.documentIdentity =
+          f.section6LifecycleFacts.respondentServiceOrderIdentity ∧
+        f.alternativeServiceExecutionFacts.personAffectedIdentity =
+          f.section6LifecycleFacts.serviceFacts.respondentIdentity) ∨
+       ((f.alternativeServiceExecutionFacts.documentIdentity =
+            f.section6LifecycleFacts.complainantServiceOrderIdentity ∨
+          f.alternativeServiceExecutionFacts.documentIdentity =
+            f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
+        f.alternativeServiceExecutionFacts.personAffectedIdentity =
+          f.section6LifecycleFacts.serviceFacts.complainantIdentity)) := by
+  exact ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
+
+theorem dva_s13_s6_alternative_service_prescribed_evidence_uses_same_order_and_document
+    (f : DVASection13Section6AlternativeServiceLifecycleFacts)
+    (h : DVASection13Section6AlternativeServiceLifecycleCompliant f) :
+    f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.useSite =
+        .section13AlternativeServiceManner ∧
+      f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.eventIdentity =
+        f.alternativeServiceExecutionFacts.orderFacts.alternativeServiceOrderIdentity ∧
+      f.prescribedAlternativeServiceFacts.prescribedMannerEvidence.matterIdentity =
+        f.alternativeServiceExecutionFacts.documentIdentity := by
+  have hSame := h.2.2.2.1
+  have hEffect :
+      f.prescribedAlternativeServiceFacts.serviceFacts.alternativeServiceWasEffected := by
+    rw [hSame]
+    exact h.2.2.2.2.1
+  have hEvidence :=
+    dva_s13_1_c_alternative_service_requires_prescribed_manner_evidence
+      f.prescribedAlternativeServiceFacts h.2.2.1 hEffect
+  have hOrderIdentity := congrArg
+    (fun x : DVASection13AlternativeServiceExecutionFacts =>
+      x.orderFacts.alternativeServiceOrderIdentity) hSame
+  have hDocumentIdentity := congrArg
+    (fun x : DVASection13AlternativeServiceExecutionFacts => x.documentIdentity)
+    hSame
+  exact ⟨hEvidence.1, hEvidence.2.1.trans hOrderIdentity,
+    hEvidence.2.2.trans hDocumentIdentity⟩
+
+theorem dva_s13_s6_alternative_service_rejects_detached_prescribed_facts
+    (f : DVASection13Section6AlternativeServiceLifecycleFacts)
+    (hDetached :
+      f.prescribedAlternativeServiceFacts.serviceFacts ≠
+        f.alternativeServiceExecutionFacts) :
+    ¬ DVASection13Section6AlternativeServiceLifecycleCompliant f := by
+  intro h
+  exact hDetached h.2.2.2.1
+
+theorem dva_s13_s6_alternative_service_rejects_wrong_s6_service_event
+    (f : DVASection13Section6AlternativeServiceLifecycleFacts)
+    (hWrong :
+      f.alternativeServiceExecutionFacts.serviceAttemptEventIdentity ≠
+        f.section6LifecycleFacts.serviceFacts.serviceEventIdentity) :
+    ¬ DVASection13Section6AlternativeServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.2.2.1
+
+theorem dva_s13_s6_alternative_service_rejects_wrong_s6_document_or_party
+    (f : DVASection13Section6AlternativeServiceLifecycleFacts)
+    (hWrong :
+      ¬ ((f.alternativeServiceExecutionFacts.documentIdentity =
+            f.section6LifecycleFacts.respondentServiceOrderIdentity ∧
+          f.alternativeServiceExecutionFacts.personAffectedIdentity =
+            f.section6LifecycleFacts.serviceFacts.respondentIdentity) ∨
+         ((f.alternativeServiceExecutionFacts.documentIdentity =
+              f.section6LifecycleFacts.complainantServiceOrderIdentity ∨
+            f.alternativeServiceExecutionFacts.documentIdentity =
+              f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
+          f.alternativeServiceExecutionFacts.personAffectedIdentity =
+            f.section6LifecycleFacts.serviceFacts.complainantIdentity))) :
+    ¬ DVASection13Section6AlternativeServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.2.2.2
 
 end DomesticViolenceAct
