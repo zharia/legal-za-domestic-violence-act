@@ -1,3 +1,11 @@
+## 1 January 2027 — current implementation checkpoint
+
+**Latest accepted code head:** `4d54b805537615c68c29e99a451ff736c0dad21a` on `main`. Exact-head full CI [53174571034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174571034) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+**Batch 16 focused closures:** U-180 structural inventories; U-181 conditional s 4A(9)(a) notification/forwarding event identities; U-182 conditional s 4(2) clerk-information event identity; U-183 positive s 8(3) affidavit/existing-warrant/further-warrant correlation identities on the triggered branch; and U-184 positive s 4A(8) service-event identities for both mandatory recipients. These are internal correlation metadata, not real-world identity/authentication proofs or additional statutory duties. The s 4A(8) model permits shared event identity.
+
+**Still open:** Batch 16A–16F global actor/protected-person, order/court/proceeding, chronology/evidence, statutory alternatives/conditionality, semantic-vacuity and reverse-traceability review; U-157 assurance; retained legal/commencement holds; independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
 ## Current authoritative status — 1 January 2027
 
 Latest accepted code head `685c9ee2c69ec71cc08bb82625053f7669555ede` passed exact-head full CI [53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001), including full Lean build and executable model inventory. U-180–U-182 are accepted focused Batch 16 technical closures. Batch 16 remains open globally; U-157 remains partially closed. U-177 remains open for independent interpretation of s 6(5) recipient-specific actor continuity. Other retained legal/commencement holds remain open, including U-056/U-076/U-078/U-083/U-096 and s 6A commencement. Independent qualified South African legal review remains outstanding.

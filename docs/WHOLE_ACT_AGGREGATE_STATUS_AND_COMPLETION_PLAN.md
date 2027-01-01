@@ -1,5 +1,17 @@
 # Current authoritative status — 1 January 2027
 
+**Main code head:** `4d54b805537615c68c29e99a451ff736c0dad21a`; exact-head full CI passed [53174571034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53174571034).
+
+**Completed foundation:** AR-001–AR-093 (Batches 1–10); A5's 52 definition-consumer candidates and 72 prescribed-use sites (Batch 11); AR-011–AR-030 (Batches 12–13); 18 Preamble/Arrangement units (Batch 14); 185 section 1 source units (Batch 15); 720/720 source-path locator mapping; and A1 technical source-evidence acceptance. Focused Batch 16 closures include U-158–U-184.
+
+**Active:** Batch 16 global semantic integrity, cross-section actor/protected-person and order/court/proceeding continuity, incident/document chronology, statutory alternatives/conditionality, semantic-vacuity/unused-fact review and final reverse traceability. U-157 remains partially closed. U-177's model supports same-actor and separately qualified actor arrangements, but its legal interpretation remains open.
+
+**Remaining external gates:** commencement intervals not determinable from the permitted statutory corpus; reasoned interpretation of U-056/U-076/U-078/U-083/U-096/U-177; and independent qualified South African legal review. A green build is not a legal-completeness certificate.
+
+**Do not conflate:** source-path mapping, nested-unit mapping, Lean compilation, executable model inventory and substantive legal correctness are distinct.
+
+# Current authoritative status — 1 January 2027
+
 **Main code head:** `685c9ee2c69ec71cc08bb82625053f7669555ede`; exact-head full CI passed [53171768001](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53171768001).
 
 **Completed foundation:** AR-001–AR-093 (Batches 1–10); A5's 52 definition-consumer candidates and 72 prescribed-use sites (Batch 11); AR-011–AR-030 (Batches 12–13); 18 Preamble/Arrangement units (Batch 14); 185 section 1 source units (Batch 15); 720/720 source-path locator mapping; and A1 technical source-evidence acceptance. Focused Batch 16 closures now include U-158–U-182, including s 4A(9)(a) and s 4(2) event-token integrity.
