@@ -554,7 +554,7 @@ example : DVASection2AFullCompliance
     exact ⟨by decide,
       (by
         intro _
-        exact ⟨True.intro, True.intro, fun _ => True.intro⟩),
+        exact ⟨True.intro, True.intro, by simp⟩),
       ⟨True.intro,True.intro,True.intro,True.intro⟩⟩
 
 example : ¬ DVASection2AFullCompliance
