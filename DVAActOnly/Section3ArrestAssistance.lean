@@ -244,6 +244,7 @@ def DVASection3AssistanceCompliant
     f.prescribedListIncludesNamesAndContactParticulars ∧
       f.prescribedListIncludesAccessibleShelters ∧
       f.prescribedListIncludesPublicHealthEstablishments ∧
+      0 < f.prescribedListIdentity ∧
       f.prescribedListRecipientIdentity =
         f.arrestFacts.complainantIdentity ∧
       (f.reasonablyPossibleToHandNotice →
@@ -251,12 +252,14 @@ def DVASection3AssistanceCompliant
           f.noticeContainsPrescribedInformation ∧
           f.noticeRecipientIdentity = f.arrestFacts.complainantIdentity ∧
           f.noticeLanguage = f.complainantChosenOfficialLanguage ∧
-          f.noticeLanguageIsOfficial) ∧
+          f.noticeLanguageIsOfficial ∧
+          0 < f.noticeIdentity) ∧
       (f.reasonablyPossibleToExplainNotice →
         f.noticeExplainedDVARemedies ∧
           f.noticeExplainedCriminalComplaintRightIfApplicable ∧
           f.explainedNoticeIdentity = f.noticeIdentity ∧
-          f.explanationRecipientIdentity = f.arrestFacts.complainantIdentity)) ∧
+          f.explanationRecipientIdentity = f.arrestFacts.complainantIdentity ∧
+          0 < f.noticeIdentity)) ∧
   f.furtherSection18BAssistanceProvided
 
 /-- A non-SAPS peace officer may have the s 3(3) assistance duty even
@@ -380,18 +383,21 @@ theorem dva_s3_3_disjunctive_gateway_requires_list_and_conditional_notice
     f.prescribedListIncludesNamesAndContactParticulars ∧
       f.prescribedListIncludesAccessibleShelters ∧
       f.prescribedListIncludesPublicHealthEstablishments ∧
+      0 < f.prescribedListIdentity ∧
       f.prescribedListRecipientIdentity = f.arrestFacts.complainantIdentity ∧
       (f.reasonablyPossibleToHandNotice →
         f.noticeHanded ∧
           f.noticeContainsPrescribedInformation ∧
           f.noticeRecipientIdentity = f.arrestFacts.complainantIdentity ∧
           f.noticeLanguage = f.complainantChosenOfficialLanguage ∧
-          f.noticeLanguageIsOfficial) ∧
+          f.noticeLanguageIsOfficial ∧
+          0 < f.noticeIdentity) ∧
       (f.reasonablyPossibleToExplainNotice →
         f.noticeExplainedDVARemedies ∧
           f.noticeExplainedCriminalComplaintRightIfApplicable ∧
           f.explainedNoticeIdentity = f.noticeIdentity ∧
-          f.explanationRecipientIdentity = f.arrestFacts.complainantIdentity) :=
+          f.explanationRecipientIdentity = f.arrestFacts.complainantIdentity ∧
+          0 < f.noticeIdentity) :=
   h.2.2.2.2.2.2.2.2.2.2.2.1 hGateway
 
 
