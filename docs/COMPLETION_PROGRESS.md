@@ -504,3 +504,12 @@ Together with Batch 10's nine Schedule parent/operative units, the full 27-row P
 ## Batch 15B accepted — section 1 source hierarchy (1 January 2027)
 
 The 185-node section 1 slice is fully mapped: 185/185 unique canonical source IDs, all 52 definition parents cross-referenced to A5, all child paths retained, and s 1(2)(a)–(c) treated as distinct operative routes. The reverse map covers 88 distinct modules; every referenced module file exists and is imported by the active DVA-only core. The base `DVAActOnly.Definitions` module is now an explicit core import. Exact-head full CI passed at `2930621000a5ae708a8dfe12ed1b10a6c4043e5e` ([53112271359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53112271359)). U-083 remains a legal interpretation hold; A1 source-version/effective-interval review and independent legal review remain open.
+
+
+## Batch 15 accepted — Section 1 185-unit matrix; global 720/720 mapping closed (1 January 2027)
+
+Batch 15 maps all 185 section 1 nested-source IDs to base `DVAActOnly.Definitions` and term-specific active modules. The 52 definition parents also map to the accepted A5 consumer matrix. `Definitions` is now an explicit active-core import. Exact-head full CI passed at `a79438f5390b178c304173cd2b6d64b9cc40b0cc` ([53112135956](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+**Global source-unit mapping is now complete: 693/693 nested IDs and 720/720 locator paths.** The 693 comprise 507 unique AR-matrix IDs (515 occurrences less eight shared edges), 185 section 1 IDs and one Preamble component heading. The separate 27 Preamble/Schedule units (18 front matter/Arrangement and nine Schedule units) complete 720. Full arithmetic and source records: `source/b2-whole-act-720-source-unit-closure-2027-01-01.md`.
+
+Remaining work is now global semantic-vacuity/cross-section identity assurance, A1 source currency/effective intervals and Gazette visual review, U-083/U-096 interpretation, commencement/external-law holds and Stage 10 independent South African legal review.
