@@ -18,12 +18,12 @@ Complete the current-Act semantic and nested-unit verification for the next ten 
 | AR-048–049 | s 6A(1)–(3)(a)–(j) | Repository duty, administrator appointment/duties, consultation and directives |
 | AR-050 | s 7(1)–(2)(a)(i)–(ii),(b) | Prohibition routes, residence/identity conditions, electronic communication term and additional conditions |
 
-**Nested-unit denominator:** 82 source units (4 s 5C(3), 43 s 6 register rows, 20 s 6A register rows, 15 s 7(1)–(2) units).
+**Nested-unit denominator:** 83 source units (4 s 5C(3), 43 s 6 register rows, 20 s 6A register rows, 15 s 7(1)–(2) units, plus the s 7 component heading).
 
 ## Work packages
 
 1. **Source/version reconciliation**
-   - Reconcile the 82 canonical unit IDs to the current consolidated Act and permitted Gazette sources.
+   - Reconcile the 83 canonical unit IDs to the current consolidated Act and permitted Gazette sources.
    - Preserve Act 14/2021 s 28(1) commencement holds; do not infer commencement for s 5C, s 6, s 6A or amended s 7 units.
    - Preserve s 6(3)(b)'s enacted duplicate inner numbering and the corrected s 6A(3)(i) sibling hierarchy.
 2. **Semantic review**
@@ -56,7 +56,7 @@ Complete the current-Act semantic and nested-unit verification for the next ten 
 
 ## Acceptance checklist
 
-- [x] 82/82 nested units source-verified and mapped.
+- [x] 83/83 nested units source-verified and mapped, including the s 7 component heading.
 - [x] Every unit linked to an active-core model predicate and regression evidence.
 - [x] All identified semantic gaps resolved or explicitly held with source-backed disposition, including U-141's ten-subject s 6A(3) correction.
 - [ ] Positive/negative/boundary regressions pass.
@@ -79,14 +79,14 @@ The typed ten-subject implementation is complete. The DVA-only model now require
 
 ## Batch 5 acceptance — 1 January 2027
 
-All 82 nested units have source-to-model and reverse module-to-source mappings. The s 6A(3) ten-subject directive gap (U-141) is closed with typed subjects, complete/no-duplicate coverage and positive/negative regressions. The full exact-head CI passed at `ffe3859e213b823b08725728320383af0891ca01` ([workflow [53055456150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)]). Batch 5 AR-041–AR-050 is accepted. The s 6A commencement hold remains and no operational administrator/repository status is asserted.
+All 83 source units have source-to-model and reverse module-to-source mappings. The s 6A(3) ten-subject directive gap (U-141) is closed with typed subjects, complete/no-duplicate coverage and positive/negative regressions. The full exact-head CI passed at `ffe3859e213b823b08725728320383af0891ca01` ([workflow [53055456150](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)]). Batch 5 AR-041–AR-050 is accepted. The s 6A commencement hold remains and no operational administrator/repository status is asserted.
 
 **Next active increment:** Batch 6 AR-051–AR-060, covering s 7(3)–(7), s 8(1)–(6) and s 9(1)–(3), 49 nested-source register rows including the s 8 component heading. See `docs/PROGRAM_INCREMENT_BATCH_6_AR051_AR060.md`.
 
 
 ## Batch 5 acceptance record
 
-Batch 5 AR-041–AR-050 is accepted for all 82 source units. The nested-unit matrix covers s 5C(3), s 6(1)–(7), s 6A(1)–(3)(a)–(j), and s 7(1)–(2). U-141 closed the missing typed coverage for all ten s 6A(3) directive subjects. Exact-head full CI passed at `ffe3859e213b823b08725728320383af0891ca01` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)). Legal status holds remain explicit: Act 14/2021 s 28(1) commencement, external s 9/51A/51C references, and no claim of a live s 6A administrator or repository.
+Batch 5 AR-041–AR-050 is accepted for all 83 source units, including the s 7 structural component. The nested-unit matrix covers s 5C(3), s 6(1)–(7), s 6A(1)–(3)(a)–(j), and s 7(1)–(2). U-141 closed the missing typed coverage for all ten s 6A(3) directive subjects. Exact-head full CI passed at `ffe3859e213b823b08725728320383af0891ca01` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53055456150)). Legal status holds remain explicit: Act 14/2021 s 28(1) commencement, external s 9/51A/51C references, and no claim of a live s 6A administrator or repository.
 
 
 ## U-142 — s 7(6) identity correction (1 January 2027)
