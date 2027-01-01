@@ -34,6 +34,8 @@ def DVASection1EmergencyMonetaryReliefRespondentMatches
   | .maintenance facts => facts.respondentIdentity = respondentIdentity
 
 structure DVASection7EmergencyMonetaryReliefOrderFacts where
+  /-- Identity of the section 5 or section 6 protection order carrying this relief. -/
+  protectionOrderIdentity : Nat := 0
   complainantIdentity : Nat
   respondentIdentity : Nat
   courtIdentity : Nat

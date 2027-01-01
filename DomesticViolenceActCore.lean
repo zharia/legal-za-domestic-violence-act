@@ -99,6 +99,7 @@ import DVAActOnly.Section15Section6LifecycleJoin
 import DVAActOnly.Section16AppealReviewCrossReference
 import DVAActOnly.EmergencyMonetaryRelief
 import DVAActOnly.Section7EmergencyMonetaryRelief
+import DVAActOnly.Section7ProtectionOrderLifecycleJoin
 import DVAActOnly.Section7SharedResidenceHousingPayments
 import DVAActOnly.ResidenceDefinition
 import DVAActOnly.Section7ProhibitionRoutes
@@ -3946,5 +3947,32 @@ theorem act_only_core_s13_s5_no_order_join_requires_show_cause_notice_and_same_r
       DVASection1ComplainantPrimaryRespondentIdentity
         f.lifecycleFacts.applicationFacts.complainantEvidence :=
   dva_s13_s5_no_order_join_requires_show_cause_notice_and_same_respondent f h
+
+
+theorem act_only_core_s7_context_lifecycle_binds_same_order_court_and_parties
+    (f : DVASection7ProhibitionContextLifecycleFacts)
+    (h : DVASection7ProhibitionContextLifecycleCompliant f) :
+    f.context.protectionOrderIdentity = f.lifecycleFacts.protectionOrderIdentity ∧
+    f.context.protectionOrderSource = f.lifecycleFacts.protectionOrderSource ∧
+    f.context.courtIdentity = f.lifecycleFacts.courtIdentity ∧
+    f.context.complainantIdentity = f.lifecycleFacts.complainantIdentity ∧
+    f.context.respondentIdentity = f.lifecycleFacts.respondentIdentity :=
+  dva_s7_context_lifecycle_binds_same_order_court_and_parties f h
+
+theorem act_only_core_s7_4_emergency_relief_binds_same_protection_order_and_parties
+    (f : DVASection7EmergencyMonetaryReliefLifecycleFacts)
+    (h : DVASection7EmergencyMonetaryReliefLifecycleCompliant f) :
+    f.reliefFacts.protectionOrderIdentity = f.lifecycleFacts.protectionOrderIdentity ∧
+    f.reliefFacts.courtIdentity = f.lifecycleFacts.courtIdentity ∧
+    f.reliefFacts.complainantIdentity = f.lifecycleFacts.complainantIdentity ∧
+    f.reliefFacts.respondentIdentity = f.lifecycleFacts.respondentIdentity :=
+  dva_s7_4_emergency_relief_binds_same_protection_order_and_parties f h
+
+theorem act_only_core_s7_4_emergency_relief_rejects_wrong_protection_order
+    (f : DVASection7EmergencyMonetaryReliefLifecycleFacts)
+    (hWrong :
+      f.reliefFacts.protectionOrderIdentity ≠ f.lifecycleFacts.protectionOrderIdentity) :
+    ¬ DVASection7EmergencyMonetaryReliefLifecycleCompliant f :=
+  dva_s7_4_emergency_relief_rejects_wrong_protection_order f hWrong
 
 end DomesticViolenceAct
