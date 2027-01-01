@@ -1368,17 +1368,17 @@ theorem act_only_core_s18_5_submission_uses_correct_office
     DVASection18SubmissionOfficeMatches f.instrument f.submittingOffice :=
   dva_s18_5_requires_statutory_submitting_office f h
 
-theorem act_only_core_s18_5_c_secretariat_report_is_six_monthly
+theorem act_only_core_s18_5_c_secretariat_report_is_at_least_once_every_six_months
     (f : DVASection18SecretariatReportFacts)
     (h : DVASection18SecretariatReportCompliant f) :
-    f.reportingIntervalMonths = 6 :=
-  dva_s18_5_c_requires_six_monthly_secretariat_report f h
+    0 < f.reportingIntervalMonths ∧ f.reportingIntervalMonths ≤ 6 :=
+  dva_s18_5_c_requires_at_least_once_every_six_months f h
 
-theorem act_only_core_s18_5_d_national_commissioner_report_is_six_monthly
+theorem act_only_core_s18_5_d_national_commissioner_report_is_at_least_once_every_six_months
     (f : DVASection18NationalCommissionerReportFacts)
     (h : DVASection18NationalCommissionerReportCompliant f) :
-    f.reportingIntervalMonths = 6 :=
-  dva_s18_5_d_requires_six_monthly_national_commissioner_report f h
+    0 < f.reportingIntervalMonths ∧ f.reportingIntervalMonths ≤ 6 :=
+  dva_s18_5_d_requires_at_least_once_every_six_months f h
 
 theorem act_only_core_s19_1_power_is_discretionary_for_defined_minister
     (f : DVASection19MinisterPowerFacts)
