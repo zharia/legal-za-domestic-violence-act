@@ -640,3 +640,16 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([53108655703](https://github.com/zharia/legal-za-domestic-violence-act)).
 - [x] Batch 9 AR-081–AR-090 accepted for 62/62 nested source units and reverse traceability.
 - [ ] Batch 10 AR-091–AR-093: 22 combined source units.
+
+
+## Batch 11 — A5 definition-consumer audit active
+
+- [x] Current A5 definition inventory contains 52 candidate terms.
+- [x] Prescribed-use consumer inventory: 72/72 unique, exact, complete and operationally joined.
+- [x] s 12 complainant/respondent definition bridges and s 2A/s 2B social-worker/SAPS recipient bridges compile in exact-head full CI.
+- [x] Functionary occurrence scan records s 2A, s 4(3), s 18B(1), s 18B(2)(b), s 18B(2)(e) and s 18B(3), distinguishing class-level directive content from individual functionary-failure identity.
+- [ ] Complete 52/52 source-first occurrence scans and explicit dispositions.
+- [ ] Complete active DVA-only predicate/test and reverse term-to-consumer mapping.
+- [ ] Complete detailed s 1 domestic-violence umbrella consumer inventory.
+- [ ] Exact-head full CI after remaining A5 corrections.
+- [ ] A1 source-currency/effective-interval reconciliation and independent legal review remain separate.
