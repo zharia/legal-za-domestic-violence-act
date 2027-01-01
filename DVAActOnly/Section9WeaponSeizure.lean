@@ -2,6 +2,7 @@ import DVAActOnly.Court
 import DVAActOnly.Relationships
 import DVAActOnly.Weapon
 import DVAActOnly.ClerkConsumersSections7To13
+import DVAActOnly.Section6CaptureLifecycle
 
 namespace DomesticViolenceAct
 
@@ -356,6 +357,65 @@ def DVASection9FinalOrderNotificationIdentityCompliant
     f.notifiedNationalCommissionerIdentity = f.nationalCommissionerIdentity ∧
     (f.baseFacts.finalProtectionOrderIssuedAgainstRespondent →
       f.finalProtectionOrderIssuedUnderSection6)
+
+
+/-- End-to-end s 6 → s 9(4)(a) join. The notification must concern the
+same final order, respondent and issuing court as the compliant s 6 final-order
+lifecycle. This is a cross-section identity join, not a new statutory duty. -/
+structure DVASection9Section6FinalOrderNotificationLifecycleFacts where
+  section6LifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts
+  section9NotificationFacts : DVASection9FinalOrderNotificationIdentityFacts
+
+def DVASection9Section6FinalOrderNotificationLifecycleCompliant
+    (f : DVASection9Section6FinalOrderNotificationLifecycleFacts) : Prop :=
+  DVASection6FinalOrderCaptureLifecycleCompliant f.section6LifecycleFacts ∧
+    DVASection9FinalOrderNotificationIdentityCompliant f.section9NotificationFacts ∧
+    f.section9NotificationFacts.protectionOrderIdentity =
+      f.section6LifecycleFacts.finalOrderIdentity ∧
+    f.section9NotificationFacts.respondentIdentity =
+      f.section6LifecycleFacts.serviceFacts.respondentIdentity ∧
+    f.section9NotificationFacts.courtIdentity =
+      f.section6LifecycleFacts.courtIdentity ∧
+    f.section9NotificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent =
+      f.section6LifecycleFacts.serviceFacts.finalProtectionOrderIssued ∧
+    f.section9NotificationFacts.finalProtectionOrderIssuedUnderSection6 =
+      f.section6LifecycleFacts.serviceFacts.finalProtectionOrderIssued
+
+theorem dva_s9_4_a_section6_join_binds_same_order_respondent_and_court
+    (f : DVASection9Section6FinalOrderNotificationLifecycleFacts)
+    (h : DVASection9Section6FinalOrderNotificationLifecycleCompliant f) :
+    f.section9NotificationFacts.protectionOrderIdentity =
+        f.section6LifecycleFacts.finalOrderIdentity ∧
+      f.section9NotificationFacts.respondentIdentity =
+        f.section6LifecycleFacts.serviceFacts.respondentIdentity ∧
+      f.section9NotificationFacts.courtIdentity =
+        f.section6LifecycleFacts.courtIdentity := by
+  rcases h with ⟨_, _, hOrder, hRespondent, hCourt, _, _⟩
+  exact ⟨hOrder, hRespondent, hCourt⟩
+
+theorem dva_s9_4_a_section6_join_rejects_wrong_order_identity
+    (f : DVASection9Section6FinalOrderNotificationLifecycleFacts)
+    (hWrong : f.section9NotificationFacts.protectionOrderIdentity ≠
+      f.section6LifecycleFacts.finalOrderIdentity) :
+    ¬ DVASection9Section6FinalOrderNotificationLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.1
+
+theorem dva_s9_4_a_section6_join_rejects_wrong_respondent_identity
+    (f : DVASection9Section6FinalOrderNotificationLifecycleFacts)
+    (hWrong : f.section9NotificationFacts.respondentIdentity ≠
+      f.section6LifecycleFacts.serviceFacts.respondentIdentity) :
+    ¬ DVASection9Section6FinalOrderNotificationLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.1
+
+theorem dva_s9_4_a_section6_join_rejects_wrong_court_identity
+    (f : DVASection9Section6FinalOrderNotificationLifecycleFacts)
+    (hWrong : f.section9NotificationFacts.courtIdentity ≠
+      f.section6LifecycleFacts.courtIdentity) :
+    ¬ DVASection9Section6FinalOrderNotificationLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.2.1
 
 inductive DVASection9FirearmAuthorisationStatus
   | none
