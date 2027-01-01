@@ -624,6 +624,6 @@ The s 9(3) paragraph (b) weapon-custody model no longer contains the unconsumed 
 The s 9(4)(a) notification model is joined to the s 6 final-order lifecycle for order, respondent, issuing-court and trigger continuity. The active core exposes the end-to-end composition. Source/model/test disposition: `source/b2-s9-final-order-section6-lifecycle-join-2027-01-01.md`. Exact-head full CI [53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174) passed at `2600fa91623faec9b3e3181c4ebe4337c2a912f5`.
 
 
-## 1 January 2027 — U-190 s 6(6)(a) forwarding order identity — verification pending
+## 1 January 2027 — U-190 s 6(6)(a) forwarding order identity — CLOSED
 
-The s 6 final-order lifecycle now binds the forwarding record's order identity to the lifecycle final-order identity. This connects the prescribed-use forwarding record to the same order served and captured. See `source/b2-s6-forwarding-final-order-identity-join-2027-01-01.md`. Exact-head full CI is pending executable model inventory.
+The s 6 final-order lifecycle now binds the forwarding record's order identity to the lifecycle final-order identity. This connects the prescribed-use forwarding record to the same order served and captured. See `source/b2-s6-forwarding-final-order-identity-join-2027-01-01.md`. Exact-head full CI [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed at `bd50951cea807ad935a4e25e14b424abb97b80d1`, including executable model inventory.
