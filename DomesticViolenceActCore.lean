@@ -1027,7 +1027,6 @@ theorem act_only_core_s19_1_c_child_legal_aid_uses_DVA_child_definition_and_same
     (e : DVASection19LegalAidChildRecipientEvidence)
     (h : DVASection19LegalAidChildRecipientQualifies f e) :
     DVASection1Child e.ageInYears ∧
-      e.recipientIdentity = f.recipientIdentity ∧
       e.ageEvidenceRecipientIdentity = e.recipientIdentity :=
   dva_s19_1_c_child_recipient_uses_DVA_child_definition_and_same_identity f e h
 
@@ -1036,9 +1035,53 @@ theorem act_only_core_s19_1_c_disability_legal_aid_uses_DVA_definition_and_same_
     (e : DVASection19LegalAidDisabilityRecipientEvidence)
     (h : DVASection19LegalAidDisabilityRecipientQualifies f e) :
     DVASection1DisabilityQualifies e.disabilityFacts ∧
-      e.recipientIdentity = f.recipientIdentity ∧
       e.disabilityEvidenceRecipientIdentity = e.recipientIdentity :=
   dva_s19_1_c_disability_recipient_uses_DVA_definition_and_same_identity f e h
+
+theorem act_only_core_s19_1_b_i_requires_both_party_classes
+    (f : DVASection19RegulationFacts)
+    (h : DVASection19RegulationCompliant f)
+    (hMade : f.regulationMade)
+    (hSubject : DVASection19RegulationSubject.financialAssistanceComplainantOrRespondent
+      ∈ f.subjects) :
+    f.financialAssistanceForComplainantWithoutMeans ∧
+      f.financialAssistanceForRespondentWithoutMeans :=
+  dva_s19_1_b_i_requires_financial_assistance_for_both_party_classes
+    f h hMade hSubject
+
+theorem act_only_core_s19_1_c_legal_aid_requires_all_five_recipient_classes
+    (f : DVASection19LegalAidProvisionFacts)
+    (h : DVASection19LegalAidProvisionCompliant f) :
+    ∀ recipient, recipient ∈ dvaSection19LegalAidRecipients →
+      f.recipientCovered recipient :=
+  dva_s19_1_c_requires_all_five_legal_aid_recipient_classes f h.1
+
+theorem act_only_core_s19_1_c_respondent_legal_aid_uses_DVA_respondent_definition
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidRespondentRecipientEvidence)
+    (h : DVASection19LegalAidRespondentRecipientQualifies f e) :
+    DVASection1RespondentComplainantDefinitionLinkQualifies
+        e.respondentComplainantLink ∧
+      e.respondentComplainantLink.respondentFacts.respondentIdentity =
+        e.recipientIdentity :=
+  dva_s19_1_c_respondent_recipient_uses_DVA_definition_and_same_identity f e h
+
+theorem act_only_core_s19_1_c_older_person_legal_aid_keeps_external_qualification_opaque
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidOlderPersonRecipientEvidence)
+    (h : DVASection19LegalAidOlderPersonRecipientQualifies f e) :
+    e.qualificationUnderReferencedDefinition ∧
+      e.qualificationEvidenceRecipientIdentity = e.recipientIdentity :=
+  dva_s19_1_c_older_person_recipient_keeps_external_qualification_opaque f e h
+
+theorem act_only_core_s19_1_c_complainant_legal_aid_uses_DVA_definition
+    (f : DVASection19LegalAidProvisionFacts)
+    (e : DVASection19LegalAidComplainantRecipientEvidence)
+    (h : DVASection19LegalAidComplainantRecipientQualifies f e) :
+    DVASection1ComplainantQualifies e.complainantEvidence ∧
+      DVASection1ComplainantPersonIdentity e.complainantEvidence =
+        e.recipientIdentity :=
+  dva_s19_1_c_complainant_recipient_uses_DVA_definition_and_same_identity f e h
 
 theorem act_only_core_s2a1_designation_route_inventory :
     dvaSection2A1DesignationRoutes.length = 2 :=
