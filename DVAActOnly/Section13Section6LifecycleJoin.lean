@@ -24,14 +24,14 @@ def DVASection13Section6FinalOrderServiceLifecycleCompliant
      | .documentsUnderSection5_3aOr5_4Or6_5a =>
          (f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
             f.section6LifecycleFacts.respondentServiceOrderIdentity ∧
-          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity =
             f.section6LifecycleFacts.serviceFacts.respondentIdentity)
      | .documentsUnderSection5_7cOr6_5b =>
          ((f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
               f.section6LifecycleFacts.complainantServiceOrderIdentity ∨
             f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
               f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
-          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity =
             f.section6LifecycleFacts.serviceFacts.complainantIdentity))
 
 theorem dva_s13_s6_shared_residence_document_group_binds_same_s6_document_and_party
@@ -41,14 +41,14 @@ theorem dva_s13_s6_shared_residence_document_group_binds_same_s6_document_and_pa
     | .documentsUnderSection5_3aOr5_4Or6_5a =>
         (f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
             f.section6LifecycleFacts.respondentServiceOrderIdentity ∧
-          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity =
             f.section6LifecycleFacts.serviceFacts.respondentIdentity)
     | .documentsUnderSection5_7cOr6_5b =>
         ((f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
               f.section6LifecycleFacts.complainantServiceOrderIdentity ∨
             f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
               f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
-          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity =
             f.section6LifecycleFacts.serviceFacts.complainantIdentity) :=
   h.2.2
 
@@ -60,7 +60,7 @@ theorem dva_s13_s6_respondent_document_route_uses_same_final_order
         .documentsUnderSection5_3aOr5_4Or6_5a) :
     f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
         f.section6LifecycleFacts.respondentServiceOrderIdentity ∧
-      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity =
         f.section6LifecycleFacts.serviceFacts.respondentIdentity := by
   have hRoute := h.2.2
   simp [hGroup] at hRoute
@@ -76,7 +76,7 @@ theorem dva_s13_s6_complainant_document_route_uses_same_order_or_warrant
         f.section6LifecycleFacts.complainantServiceOrderIdentity ∨
       f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
         f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
-      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+      f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.recipientIdentity =
         f.section6LifecycleFacts.serviceFacts.complainantIdentity := by
   have hRoute := h.2.2
   simp [hGroup] at hRoute
