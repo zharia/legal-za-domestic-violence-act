@@ -3266,6 +3266,15 @@ theorem act_only_core_s4a_7_direction_rejects_member_identity_mismatch
   dva_s4a_7_rejects_member_identity_mismatch f hWrong
 
 
+theorem act_only_core_s4a_7_selected_action_requires_positive_identity
+    (f : DVASection4A7DirectionFacts)
+    (h : DVASection4A7DirectionCompliant f)
+    (action : DVASection4A7MonitoringActionFacts)
+    (hAction : action ∈ f.actions) :
+    0 < action.actionIdentity :=
+  (dva_s4a_7_every_action_is_bound_to_notice_member_parties_and_residence
+    f h action hAction).1
+
 theorem act_only_core_s4a_7_action_class_inventory :
     dvaSection4A7MonitoringActionKinds.length = 3 :=
   dva_s4a_7_has_three_distinct_monitoring_action_classes
