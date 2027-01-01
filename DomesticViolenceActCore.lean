@@ -1695,6 +1695,22 @@ theorem act_only_core_s4_7_b_submission_requires_same_qualified_clerk
       f.clerkFacts.personIdentity = f.clerkIdentity :=
   dva_s4_7_b_clerk_submission_requires_same_qualified_clerk f h
 
+/-- Representative applications under s 4(3) retain the same application,
+clerk and repository through s 4(7)(a) capture. -/
+theorem act_only_core_s4_7_a_representative_capture_binds_same_application_clerk_and_repository
+    (f : DVASection4RepresentativeCaptureLifecycleFacts)
+    (h : DVASection4RepresentativeCaptureLifecycleCompliant f) :
+    f.applicationCapture.documentIdentity =
+        f.lodgementLink.applicationIdentity ∧
+      DVASection1CaptureConsumerLinked f.applicationCapture ∧
+      f.applicationCapture.capturingClerkIdentity =
+        f.captureClerkIdentity ∧
+      f.applicationCapture.captureFacts.repositoryFacts.repositoryIdentity =
+        f.applicationCapture.captureFacts.repositoryFacts.repositoryIdentity := by
+  have hApplication := dva_s4_7_a_representative_capture_binds_same_application f h
+  have hClerkRepository := h.2.2.2.2.1
+  exact ⟨hApplication.1,hApplication.2,hClerkRepository.1,hClerkRepository.2⟩
+
 theorem act_only_core_s4a_lodgement_route_inventory :
     dvaSection4AMonitoringApplicationLodgementRoutes.length = 2 :=
   dva_s4a_has_two_application_lodgement_routes
