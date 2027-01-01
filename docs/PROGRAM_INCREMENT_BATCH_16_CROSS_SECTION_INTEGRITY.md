@@ -319,3 +319,10 @@ The final-order capture lifecycle now requires the lifecycle issuing-court ident
 A whole-repository exact-name search established that `distinctiveMarkIdentity` and `retentionPeriodIdentity` in `DVASection9ParagraphBWeaponCustodyFacts` had no consumer beyond their declarations and positive fixture. They were removed, rather than assigned arbitrary numeric semantics. The existing mark-to-weapon identity equality, distinctive-mark assignment, police custody, court-determined retention period and same-court binding remain unchanged.
 
 Source disposition: `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`. Code commit `471fddef853d64e048424b06c9ce5026da1ff7ba`; workflow [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) passed the full Lean build and preceding gates; executable model inventory passed. U-188 is closed for this bounded technical integrity correction. This bounded correction does not close Batch 16E globally.
+
+
+## U-189 — s 6-to-s 9(4)(a) final-order notification identity join — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+The s 9(4)(a) notification is now composed with the actual s 6 final-order capture lifecycle. The composition requires both underlying predicates and binds the same final-order identity, respondent identity, issuing court, and final-order-issued trigger. The s 9 “issued under s 6” proposition is tied to that same trigger. Added positive extraction, wrong-order/respondent/court rejection theorems and active-core exposure.
+
+Source/model record: `source/b2-s9-final-order-section6-lifecycle-join-2027-01-01.md`. Exact-head full CI passed at `2600fa91623faec9b3e3181c4ebe4337c2a912f5`, [workflow 53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174). **U-189 closed** for this bounded s 6/s 9 identity join. Batch 16B remains active for the wider Act-wide order/court/proceeding audit.
