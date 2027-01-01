@@ -689,3 +689,10 @@ The focused s 5–6 event-correlation batch adds conditional positive internal c
 ### U-185 correction update — 1 January 2027
 
 The first executable-inventory run at `7ebfec692c2d10a1013ee4d0fe483304d3010361` failed because one negative s 5(4)(b) fixture still populated the now-removed `applicationIdentity` field. The initial attempted correction commit `69bd5a779d14d01c517b9725cfd7607124550d81` was empty (the text replacement did not match). The field was then explicitly removed in code commit `8c67f99b26338e02582320e4c4dae2908d7660d7`; repository content was re-read to confirm the field is absent. The earlier CI build phase had succeeded; this was a model-inventory source error, not a Lean theorem/build failure. Exact-head workflow verification remains pending, so U-185 remains open.
+
+
+## Batch 16E module-reachability sub-gate — CLOSED (1 January 2027)
+
+A recursive repository-tree/import-graph audit found 154 DVA-only Lean modules and 152 direct imports in `DomesticViolenceActCore.lean`. The remaining two modules (`DVAActOnly.Reporting` and `DVAActOnly.Section5BDirectedParticulars`) are imported transitively by modules directly imported by the core. **154/154 module reachability is verified.** The exact import edges and audit method are in `source/b2-active-core-import-reachability-2027-01-01.md`.
+
+This closes only the active-core reachability sub-gate. Semantic-vacuity, unused/disconnected facts, duplicate definitions and complete source-to-predicate/test assurance remain open under Batch 16E/U-157.
