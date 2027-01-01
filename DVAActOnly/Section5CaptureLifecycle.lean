@@ -679,32 +679,35 @@ private def s5ServiceReturnLifecycleFixture :
     chosenPoliceStationIdentity := 90
     forwardedPoliceStationIdentity := 90 }
 
+private def s5PostRespondentServicePrescribedLinkFixture :
+    DVASection5PostRespondentServicePrescribedLinkFacts :=
+  { serviceFacts := s5ServiceReturnLifecycleFixture.postRespondentServiceFacts
+    notificationFormEvidence := {
+      useSite := .section5PostRespondentNotificationForm
+      eventIdentity := 510
+      matterIdentity := 600
+      prescribedMatter := {
+        matterIdentity := 600
+        providedForBySection19Regulation := True } }
+    notificationMannerEvidence := {
+      useSite := .section5PostRespondentNotificationManner
+      eventIdentity := 510
+      matterIdentity := 600
+      prescribedMatter := {
+        matterIdentity := 600
+        providedForBySection19Regulation := True } }
+    complainantServiceMannerEvidence := {
+      useSite := .section5ComplainantServiceManner
+      eventIdentity := 511
+      matterIdentity := 600
+      prescribedMatter := {
+        matterIdentity := 600
+        providedForBySection19Regulation := True } } }
+
 private def s5PostRespondentServicePrescribedLifecycleFixture :
     DVASection5ServiceReturnPrescribedLifecycleFacts :=
   { lifecycleFacts := s5ServiceReturnLifecycleFixture
-    prescribedLinkFacts := {
-      serviceFacts := s5ServiceReturnLifecycleFixture.postRespondentServiceFacts
-      notificationFormEvidence := {
-        useSite := .section5PostRespondentNotificationForm
-        eventIdentity := 510
-        matterIdentity := 600
-        prescribedMatter := {
-          matterIdentity := 600
-          providedForBySection19Regulation := True } }
-      notificationMannerEvidence := {
-        useSite := .section5PostRespondentNotificationManner
-        eventIdentity := 510
-        matterIdentity := 600
-        prescribedMatter := {
-          matterIdentity := 600
-          providedForBySection19Regulation := True } }
-      complainantServiceMannerEvidence := {
-        useSite := .section5ComplainantServiceManner
-        eventIdentity := 511
-        matterIdentity := 600
-        prescribedMatter := {
-          matterIdentity := 600
-          providedForBySection19Regulation := True } } } }
+    prescribedLinkFacts := s5PostRespondentServicePrescribedLinkFixture }
 
 example : DVASection5ServiceReturnPrescribedLifecycleCompliant
     s5PostRespondentServicePrescribedLifecycleFixture := by
