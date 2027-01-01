@@ -101,6 +101,7 @@ private def s13ResidenceService : DVASection13ServiceFacts :=
       peaceOfficerFacts := none }
     personAffectedIdentity := 21
     documentIdentity := 31
+    serviceEventIdentity := 301
     serviceLocation := .residence
     serviceEffectedImmediately := True
     serviceInPrescribedManner := True }
@@ -151,6 +152,7 @@ private def s13SharedResidenceService : DVASection13SharedResidencePersonalServi
     respondentIdentity := 22
     complainantAndRespondentShareSameResidence := True
     documentIdentity := 31
+    serviceEventIdentity := 302
     documentGroup := .documentsUnderSection5_3aOr5_4Or6_5a
     recipientIdentity := 22
     serviceEffectedByHand := True
