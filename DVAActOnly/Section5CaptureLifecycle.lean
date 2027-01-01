@@ -1295,7 +1295,8 @@ example : DVASection5InterimOrderFullPrescribedLifecycleCompliant
     s5CaptureNotificationPrescribedLinkFixture
     s5InterimRespondentServicePrescribedLinkFixture
     s5InterimOrderEffectFixture := by
-  simp [DVASection5InterimOrderFullPrescribedLifecycleCompliant,
+  simp [DVASection5And6DirectedServiceEventIdentitiesPositive,
+    DVASection5InterimOrderFullPrescribedLifecycleCompliant,
     DVASection5InterimOrderPrescribedCaptureNotificationCompliant,
     DVASection5InterimOrderCaptureNotificationLinked,
     DVASection5InterimOrderPrescribedLinked,
