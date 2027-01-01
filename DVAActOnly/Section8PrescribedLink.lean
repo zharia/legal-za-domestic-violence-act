@@ -408,4 +408,72 @@ theorem dva_s8_s6_further_warrant_rejects_different_final_order
       f h hTrigger).1
 
 
+
+/-! ## s 8(3) — source-specific prior-warrant route plus prescribed affidavit -/
+
+/-- Full s 8(3) prescribed-affidavit composition on the s 5(2) interim-order
+route. -/
+structure DVASection8Section5FurtherWarrantPrescribedLifecycleFacts where
+  sourceLifecycleFacts : DVASection8Section5FurtherWarrantLifecycleFacts
+  prescribedLifecycleFacts : DVASection8FurtherWarrantPrescribedExistingLifecycleFacts
+
+def DVASection8Section5FurtherWarrantPrescribedLifecycleCompliant
+    (f : DVASection8Section5FurtherWarrantPrescribedLifecycleFacts) : Prop :=
+  DVASection8Section5FurtherWarrantLifecycleCompliant f.sourceLifecycleFacts ∧
+    DVASection8FurtherWarrantPrescribedExistingLifecycleCompliant
+      f.prescribedLifecycleFacts ∧
+    f.prescribedLifecycleFacts.lifecycleFacts =
+      f.sourceLifecycleFacts.furtherWarrantFacts
+
+theorem dva_s8_s5_further_warrant_prescribed_lifecycle_uses_same_source_facts
+    (f : DVASection8Section5FurtherWarrantPrescribedLifecycleFacts)
+    (h : DVASection8Section5FurtherWarrantPrescribedLifecycleCompliant f) :
+    DVASection8FurtherWarrantPrescribedExistingLifecycleCompliant
+      f.prescribedLifecycleFacts ∧
+      f.prescribedLifecycleFacts.lifecycleFacts =
+        f.sourceLifecycleFacts.furtherWarrantFacts :=
+  ⟨h.2.1,h.2.2⟩
+
+theorem dva_s8_s5_further_warrant_prescribed_lifecycle_rejects_detached_prior_warrant
+    (f : DVASection8Section5FurtherWarrantPrescribedLifecycleFacts)
+    (hWrong :
+      f.prescribedLifecycleFacts.lifecycleFacts ≠
+        f.sourceLifecycleFacts.furtherWarrantFacts) :
+    ¬ DVASection8Section5FurtherWarrantPrescribedLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2
+
+/-- Full s 8(3) prescribed-affidavit composition on the s 6 final-order
+route. -/
+structure DVASection8Section6FurtherWarrantPrescribedLifecycleFacts where
+  sourceLifecycleFacts : DVASection8Section6FurtherWarrantLifecycleFacts
+  prescribedLifecycleFacts : DVASection8FurtherWarrantPrescribedExistingLifecycleFacts
+
+def DVASection8Section6FurtherWarrantPrescribedLifecycleCompliant
+    (f : DVASection8Section6FurtherWarrantPrescribedLifecycleFacts) : Prop :=
+  DVASection8Section6FurtherWarrantLifecycleCompliant f.sourceLifecycleFacts ∧
+    DVASection8FurtherWarrantPrescribedExistingLifecycleCompliant
+      f.prescribedLifecycleFacts ∧
+    f.prescribedLifecycleFacts.lifecycleFacts =
+      f.sourceLifecycleFacts.furtherWarrantFacts
+
+theorem dva_s8_s6_further_warrant_prescribed_lifecycle_uses_same_source_facts
+    (f : DVASection8Section6FurtherWarrantPrescribedLifecycleFacts)
+    (h : DVASection8Section6FurtherWarrantPrescribedLifecycleCompliant f) :
+    DVASection8FurtherWarrantPrescribedExistingLifecycleCompliant
+      f.prescribedLifecycleFacts ∧
+      f.prescribedLifecycleFacts.lifecycleFacts =
+        f.sourceLifecycleFacts.furtherWarrantFacts :=
+  ⟨h.2.1,h.2.2⟩
+
+theorem dva_s8_s6_further_warrant_prescribed_lifecycle_rejects_detached_prior_warrant
+    (f : DVASection8Section6FurtherWarrantPrescribedLifecycleFacts)
+    (hWrong :
+      f.prescribedLifecycleFacts.lifecycleFacts ≠
+        f.sourceLifecycleFacts.furtherWarrantFacts) :
+    ¬ DVASection8Section6FurtherWarrantPrescribedLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2
+
+
 end DomesticViolenceAct
