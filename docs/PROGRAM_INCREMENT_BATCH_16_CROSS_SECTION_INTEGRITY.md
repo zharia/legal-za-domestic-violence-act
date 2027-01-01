@@ -326,3 +326,10 @@ Source disposition: `source/b2-s9-unused-correlation-metadata-removal-2027-01-01
 The s 9(4)(a) notification is now composed with the actual s 6 final-order capture lifecycle. The composition requires both underlying predicates and binds the same final-order identity, respondent identity, issuing court, and final-order-issued trigger. The s 9 “issued under s 6” proposition is tied to that same trigger. Added positive extraction, wrong-order/respondent/court rejection theorems and active-core exposure.
 
 Source/model record: `source/b2-s9-final-order-section6-lifecycle-join-2027-01-01.md`. Exact-head full CI passed at `2600fa91623faec9b3e3181c4ebe4337c2a912f5`, [workflow 53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174). **U-189 closed** for this bounded s 6/s 9 identity join. Batch 16B remains active for the wider Act-wide order/court/proceeding audit.
+
+
+## U-190 — s 6(6)(a) forwarding record/final-order identity continuity — IMPLEMENTED; VERIFICATION PENDING (1 January 2027)
+
+The s 6 final-order capture lifecycle now requires the s 6(6)(a) forwarding record's `finalOrderIdentity` to equal the lifecycle's `finalOrderIdentity`. This joins the forwarding record used by the prescribed-manner evidence link to the order served and captured in the same lifecycle. Added positive extraction, mismatch rejection, negative fixture and active-core projection. Existing trigger, recipient and timing conditions remain unchanged.
+
+Source/model record: `source/b2-s6-forwarding-final-order-identity-join-2027-01-01.md`. Code commits `2e01cd808b8b5291b73a4b714510d9cffa9f580f` and `9bde64cf37fedb0e5f26f1201734e0f99161c036`; exact-head full CI was still completing executable model inventory. Do not close U-190 before full verification.
