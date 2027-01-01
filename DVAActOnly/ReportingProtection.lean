@@ -602,7 +602,7 @@ theorem dva_s2b_protection_procedure_link_requires_compliant_report_procedure
     (link : DVASection2BReportingProtectionProcedureLink)
     (h : DVASection2BReportingProtectionProcedureLinked link) :
     DVASection2BReportProcedureCompliant link.procedureFacts :=
-  h.2.2.2.2.2.1
+  h.2.2.2.2.1
 
 theorem dva_s2b_protection_procedure_link_rejects_wrong_report
     (link : DVASection2BReportingProtectionProcedureLink)
