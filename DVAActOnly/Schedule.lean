@@ -60,6 +60,7 @@ def dvaScheduleProvisionTargets : List String :=
   ]
 
 
+set_option maxRecDepth 10000 in
 /-- Exact source-row metadata projection. The four-row count alone
 cannot detect a substituted year, short title, Act number or target provision. -/
 theorem dva_schedule_entry_metadata_is_exact_and_ordered :
