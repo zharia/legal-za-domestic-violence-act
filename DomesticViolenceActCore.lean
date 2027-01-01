@@ -106,6 +106,7 @@ import DVAActOnly.ProtectionOrder
 import DVAActOnly.Section8WarrantLifecycle
 import DVAActOnly.Section8BreachResponse
 import DVAActOnly.Section8Section6LifecycleJoin
+import DVAActOnly.Section8Section5LifecycleJoin
 import DVAActOnly.Section9WeaponSeizure
 import DVAActOnly.Section10Variation
 import DVAActOnly.Section11AttendancePublication
@@ -2951,6 +2952,27 @@ theorem act_only_core_s8_s6_final_order_join_binds_same_respondent_when_handed_o
     f.section8BreachResponseFacts.handoverFacts.respondentIdentity =
       f.section6LifecycleFacts.serviceFacts.respondentIdentity :=
   dva_s8_s6_final_order_join_binds_same_respondent_when_handed_over f h hHanded
+
+
+theorem act_only_core_s8_s5_interim_order_join_binds_same_order_court_and_s5_context
+    (f : DVASection8Section5InterimOrderLifecycleFacts)
+    (h : DVASection8Section5InterimOrderLifecycleCompliant f) :
+    f.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts.protectionOrderIdentity =
+        f.section5LifecycleFacts.orderIdentity ∧
+      f.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts.courtIdentity =
+        f.section5LifecycleFacts.orderFacts.applicationCourtIdentity ∧
+      f.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts.protectionOrderDefinitionFacts.issueSource =
+        .section5Interim ∧
+      ¬ f.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts.protectionOrderDefinitionFacts.termUsedInSection6 :=
+  dva_s8_s5_interim_order_join_binds_same_order_court_and_s5_context f h
+
+theorem act_only_core_s8_s5_interim_order_join_binds_same_respondent_when_handed_over
+    (f : DVASection8Section5InterimOrderLifecycleFacts)
+    (h : DVASection8Section5InterimOrderLifecycleCompliant f)
+    (hHanded : f.section8BreachResponseFacts.handoverFacts.warrantHandedToSAPSMember) :
+    f.section8BreachResponseFacts.handoverFacts.respondentIdentity =
+      f.section5LifecycleFacts.orderFacts.applicationRespondentIdentity :=
+  dva_s8_s5_interim_order_join_binds_same_respondent_when_handed_over f h hHanded
 
 theorem act_only_core_s8_6_requires_simultaneous_charge_right_explanation
     (f : DVASection8BreachResponseFacts)
