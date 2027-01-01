@@ -725,9 +725,12 @@ Source/model record: `source/b2-s9-final-order-section6-lifecycle-join-2027-01-0
 
 ## 1 January 2027 — final Batch 16 continuation checkpoint
 
-The latest accepted technical increments are U-188 (s 9(3) disconnected metadata removed; exact-head full CI [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) passed) and U-189 (s 9(4)(a) notification joined to the s 6 final-order lifecycle for order/respondent/court/trigger continuity; exact-head full CI [53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174) passed).
+The latest accepted technical increments are:
+- U-188: s 9(3) disconnected metadata removed; exact-head full CI [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) passed.
+- U-189: s 9(4)(a) notification joined to the s 6 final-order lifecycle for order/respondent/court/trigger continuity; exact-head full CI [53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174) passed.
+- U-190: s 6(6)(a) forwarding record joined to the s 6 final-order lifecycle; exact-head full CI [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed.
 
-The project remains **IN PROGRESS — NOT COMPLETE**. Batch 16A–16F global acceptance and U-157 substantive assurance remain active; the outstanding commencement and statutory-interpretation holds, independent qualified South African legal review and final release gate remain non-self-certifiable external work. The latest documentation changes are subject to exact-head CI.
+The project remains **IN PROGRESS — NOT COMPLETE**. Batch 16A–16F global acceptance and U-157 substantive assurance remain active; the outstanding commencement and statutory-interpretation holds, independent qualified South African legal review and final release gate remain non-self-certifiable external work.
 
 
 ## 1 January 2027 — Batch 16B U-190 s 6(6)(a) forwarding order identity — accepted
