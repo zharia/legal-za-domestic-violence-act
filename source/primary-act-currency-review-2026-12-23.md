@@ -42,7 +42,7 @@ The 17 April 2026 notice GN R.7372, GG 54519, amends regulation 1(1) of the Dome
 - GN R.7372 is a 2026 regulation amendment, not a sixth amending Act.
 - This targeted refresh does not certify that every Gazette, proclamation or unpublished instrument has been exhaustively searched. If a later authoritative proclamation or amendment is found, the version register and commencement model must be updated.
 
-**A1/A3 status:** the bounded official-index refresh is complete for this date. A1 remains open for the U-053 s 1 source question, any specifically uncovered retained-text/source ambiguity, nested B1 provision reconciliation and independent South African legal review. A3 remains open for s 6A until authoritative commencement evidence is found.
+**A1/A3 status:** the bounded official-index refresh is complete for 26 December 2026. U-053 is closed for operative-text selection; the 693/693 nested-source and 720/720 locator mapping is also complete. A1 remains open only for the source-version/effective-interval join, any specifically uncovered retained-text/source ambiguity and independent South African legal review. A3 remains open for s 6A until authoritative commencement evidence is found.
 
 ## 5. Sources checked
 
@@ -65,3 +65,14 @@ A further targeted currency check was performed against the official South Afric
 - The 29 September 2026 Deputy Minister's general statement that the Amendment Act has been operationalised does not identify a s 6A commencement proclamation. The 2026/27 DOJ performance plan still describes the integrated repository as a planned rollout. Neither is a substitute for a commencement instrument. No later s 6A commencement proclamation was located in this bounded refresh.
 
 **Disposition:** no sixth principal-Act amending Act was identified in this refresh. The known five-Act corpus remains the bounded source set; the 2025 and 2026 delegated-instrument amendments remain in the Regulations workstream. Section 6A remains enacted but without verified commencement evidence. This is not universal absence proof.
+
+
+## 7. 1 January 2027 status reconciliation
+
+The 26 December 2026 official-index refresh remains the latest permitted currency refresh recorded in this repository. No new index search is implied or authorised by this status note.
+
+Subsequent programme closure changes the A1 task boundary:
+- U-053 is closed for operative-text selection; the enacted Gazette wording remains the controlling DVA text and the secondary-display variance is dispositioned.
+- B1's 693/693 nested IDs, 27/27 Preamble/Schedule units and 720/720 locator paths are now mapped and reverse-traced. The former nested-ledger mapping task is closed.
+- A1 is still **not** complete: the component-specific effective-interval/source-version join, any remaining specifically identified retained-text/legal-effect ambiguity, and independent South African legal review remain open.
+- Commencement dates remain unassigned where the permitted Act text requires excluded proclamations. Section 6A is enacted; its commencement status is not inferred.

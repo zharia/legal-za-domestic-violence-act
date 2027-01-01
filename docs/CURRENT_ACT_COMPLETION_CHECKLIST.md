@@ -796,3 +796,13 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Exact-head full CI passed at `d35454c2cb997f5689ee0fb4c2483b29067f453c` ([workflow 53131794618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131794618)).
 - [ ] Remaining Batch 16A–16F actor/protected-person, order/court/proceeding, incident/document chronology, alternatives/conditionality and semantic-vacuity audits.
 - [ ] A1 current-source/effective-interval and Gazette image review; U-083/U-096 interpretation; commencement/external-law holds; independent South African legal review.
+
+
+## A1 / source-currency remaining tasks — reconciled 1 January 2027
+
+- [x] U-053 operative-text selection: closed; Gazette wording controls and the secondary-publication variance is dispositioned.
+- [x] B1 nested-source mapping: 693/693 unique nested IDs; 27/27 Preamble/Schedule units; 720/720 locator paths and reverse traceability.
+- [ ] Component-specific source-version/effective-interval join, without guessed commencement dates.
+- [ ] Resolve any remaining specifically identified retained-text/partial-amendment/legal-effect source ambiguity.
+- [ ] U-083/U-096 independent legal interpretation; commencement/external-law evidence holds.
+- [ ] Independent South African legal review.

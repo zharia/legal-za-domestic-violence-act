@@ -558,3 +558,8 @@ Found that the post-respondent-service lifecycle composed clerk notification/ser
 - **U-164, s 5(7)(b)–(c):** composed the post-respondent service-return lifecycle with prescribed notification-form/manner and complainant-service-manner evidence, requiring the same service facts, notification event and interim-order identity. Added a positive composition regression and negative unprescribed-notification theorem; exposed through the active core.
 - **U-165, s 6(5)–(6)(a):** composed the final-order service/forwarding/capture lifecycle with prescribed service-manner and forwarding-manner links, requiring the same service and forwarding records and final-order identity. Added positive composition and negative wrong-service-event regression; exposed through the active core.
 - Exact-head full CI passed at `d35454c2cb997f5689ee0fb4c2483b29067f453c` ([workflow 53131794618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131794618)). Both issues are closed for implementation and executable verification. Batch 16 remains active for its other global audits.
+
+
+## A1 status reconciliation (1 January 2027)
+
+Corrected the stale A1 acceptance boundary: U-053 is closed for operative-text selection, and B1 nested source mapping/reverse traceability is complete (693/693 + 27/27 = 720/720 locator paths). Remaining A1 tasks are the component-specific source-version/effective-interval join, specifically identified retained-text/legal-effect ambiguities and independent South African legal review. The bounded 26 December 2026 currency refresh remains the latest permitted index check; no broader search is claimed.

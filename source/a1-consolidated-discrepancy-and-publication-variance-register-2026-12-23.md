@@ -81,7 +81,7 @@ The current Act-to-source crosswalk is `a1-current-act-to-source-register-crossw
 
 ## 6. Remaining A1 acceptance work
 
-1. Reconcile the B1 nested source-unit ledger to the 35 current components and the provision-version register. The 52 section 1 definition parents and the section-level labelled/unnumbered units have primary-source hierarchy dispositions; remaining acceptance is the complete locator-to-version-interval join and any specifically identified legal-effect/source ambiguity.
+1. **B1 source-unit hierarchy/mapping is now closed:** 693/693 unique nested-source IDs and 27/27 Preamble/Schedule units are mapped, with 720/720 locator paths reconciled and reverse traceability recorded. This closes the former nested-ledger/component mapping task. The distinct A1 effective-interval join and any specifically identified retained-text/legal-effect ambiguity remain open; a complete locator map does not itself assign commencement dates.
 3. The permitted-source manifest contains the five identified DVA-targeting amending Acts. The 26 December official-index refresh is retained as historical discovery only and is not substantive evidence or an active completion task. No further external index, delegated-instrument or proclamation search is authorised. Any additional DVA-targeting amending Act must be established from a permitted Act source before the manifest is changed.
 4. Confirm no remaining source discrepancy is left without a disposition in the provision-level collations; focus only on known ambiguous, partial-amendment and retained-text boundaries.
 5. Obtain independent South African legal review. This cannot be self-certified by the repository author or Lean proofs.
@@ -112,3 +112,16 @@ The Act 14/2021 Gazette clearly retains “stalking” in harassment para (a)(i)
 ## U-081 disposition — 26 December 2026
 
 The unsupported pending-at-commencement prerequisite has been removed from the Section 21(2) text-level model. The predicate now follows the enacted trigger (predecessor-Act origin) for applications, instituted proceedings and granted interdicts. The pending flag remains contextual evidence only. U-081 is closed as a model-boundary/source-fidelity defect; case-specific transitional consequences remain for independent South African legal review.
+
+
+## 7. Status reconciliation — 1 January 2027
+
+The older Section 6 list above is retained as an audit record but is superseded on the B1 mapping point: the whole-Act nested source hierarchy is now mapped and reverse-traced (693/693 unique nested IDs, 27/27 Preamble/Schedule units, 720/720 locator paths). See `source/b2-whole-act-720-source-unit-closure-2027-01-01.md` and the Batch 15/15B acceptance records.
+
+The current A1 work is narrower and must not be conflated with source-unit mapping:
+- finish the component-specific source-version/effective-interval join without assigning dates where the permitted Acts require excluded proclamations;
+- resolve only remaining specifically identified retained-text, partial-amendment or legal-effect source ambiguities;
+- preserve U-083/U-096 and commencement/external-law reservations pending independent legal interpretation or authoritative evidence;
+- obtain independent South African legal review.
+
+U-053 is closed for operative-text selection. The Gazette-controlled s 1 wording is retained; the DOJ consolidation/SAFLII display variance is not an unresolved choice of operative wording. The 26 December 2026 official-index refresh remains the latest permitted currency refresh recorded in this repository; this status note does not authorise broader web or Gazette searching.

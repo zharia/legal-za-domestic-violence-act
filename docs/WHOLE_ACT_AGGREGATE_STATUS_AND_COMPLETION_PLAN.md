@@ -1027,3 +1027,8 @@ Two further composition gaps were found and corrected:
 - U-165: the s 6(5)–(6)(a) final-order lifecycle now requires both prescribed service and forwarding manner links, tied to the exact same service/forwarding records and final order.
 
 Both composites have positive regressions, negative boundary regressions and active-core projections. Exact-head full CI passed at `d35454c2cb997f5689ee0fb4c2483b29067f453c` ([workflow 53131794618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131794618)). These close two Batch 16C/16E sub-gates only; the global cross-section review remains open.
+
+
+## A1 status correction — 1 January 2027
+
+The A1 discrepancy register and currency note previously retained stale references to the U-053 source question and incomplete B1 nested-ledger reconciliation. These are now corrected: U-053 is closed for operative-text selection, and B1 mapping is closed at 693/693 nested IDs plus 27/27 Preamble/Schedule units (720/720 locator paths). A1 remains open for the distinct effective-interval/source-version join, any specifically identified retained-text/legal-effect ambiguity, and independent South African legal review. Commencement dates are not guessed.
