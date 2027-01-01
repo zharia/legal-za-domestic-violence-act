@@ -282,7 +282,7 @@ theorem dva_s10_s6_prescribed_application_uses_same_application_and_order
     hSame
   have hOrder := h.1.2.2.2.2.1
   exact ⟨hEvidence.1, hEvidence.2.1.trans hNotice,
-    (hEvidence.2.2.1.trans hPrescribedOrder).trans hOrder⟩
+    (hEvidence.2.2.trans hPrescribedOrder).trans hOrder⟩
 
 theorem dva_s10_s6_prescribed_application_rejects_detached_application
     (f : DVASection10Section6VariationApplicationPrescribedLifecycleFacts)
@@ -331,7 +331,7 @@ theorem dva_s10_s6_court_decision_prescribed_application_uses_same_application
     hSame
   have hOrder := h.1.2.2.2.2.2.1
   exact ⟨hEvidence.2.1.trans hNotice,
-    (hEvidence.2.2.1.trans hPrescribedOrder).trans hOrder⟩
+    (hEvidence.2.2.trans hPrescribedOrder).trans hOrder⟩
 
 theorem dva_s10_s6_court_decision_prescribed_application_rejects_detached_application
     (f : DVASection10Section6CourtDecisionPrescribedLifecycleFacts)
@@ -380,7 +380,7 @@ theorem dva_s10_s6_clerk_notice_prescribed_application_uses_same_application
     hSame
   have hOrder := h.1.2.2.2.1
   exact ⟨hEvidence.2.1.trans hNotice,
-    (hEvidence.2.2.1.trans hPrescribedOrder).trans hOrder⟩
+    (hEvidence.2.2.trans hPrescribedOrder).trans hOrder⟩
 
 theorem dva_s10_s6_clerk_notice_prescribed_application_rejects_detached_application
     (f : DVASection10Section6ClerkNoticePrescribedLifecycleFacts)
