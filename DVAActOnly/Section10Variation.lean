@@ -690,6 +690,7 @@ private def s10ClerkNotice : DVASection10ClerkNoticeIdentityFacts :=
     baseFacts :=
       { clerkIdentity := 30
         clerkFacts := s10ClerkFacts
+        noticeIdentity := 70
         protectionOrderVariedOrSetAside := True
         noticeForwardedToComplainant := True
         noticeForwardedToRespondent := True
