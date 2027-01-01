@@ -2647,6 +2647,26 @@ theorem act_only_core_s13_s6_alternative_service_prescribed_evidence_uses_same_o
   dva_s13_s6_alternative_service_prescribed_evidence_uses_same_order_and_document
     f h
 
+theorem act_only_core_s13_s6_ordinary_service_uses_same_original_order_recipient_event_and_actor
+    (f : DVASection13Section6OrdinaryServiceLifecycleFacts)
+    (h : DVASection13Section6OrdinaryServiceLifecycleCompliant f) :
+    f.ordinaryServiceFacts.serviceFacts.documentIdentity =
+        f.section6LifecycleFacts.respondentServiceOrderIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.personAffectedIdentity =
+        f.section6LifecycleFacts.serviceFacts.respondentIdentity ∧
+      f.ordinaryServiceFacts.servedPersonIdentity =
+        some f.section6LifecycleFacts.serviceFacts.respondentIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceEventIdentity =
+        f.section6LifecycleFacts.serviceFacts.serviceEventIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        f.section6LifecycleFacts.serviceFacts.serviceActorIdentity ∧
+      DVASection13ActorRouteMatchesSection6
+        f.section6LifecycleFacts.serviceFacts.serviceActor
+        f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.route :=
+  dva_s13_s6_ordinary_service_uses_same_original_order_recipient_event_and_actor
+    f h
+
+
 
 theorem act_only_core_s13_1_b_shared_residence_definition_link_requires_positive_event_identity
     (f : DVASection13SharedResidenceActorDefinitionLink)
