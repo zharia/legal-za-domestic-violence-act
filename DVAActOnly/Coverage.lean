@@ -126,6 +126,6 @@ theorem subsection_coverage_exactly_matches_components_and_labels :
     , (.s21, ["(1)", "(2)"])
     , (.s22, [""])
     , (.schedule, [""])
-    ] := by decide
+    ] := by rfl
 
 end DomesticViolenceAct

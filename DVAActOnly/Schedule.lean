@@ -72,7 +72,7 @@ theorem dva_schedule_entry_metadata_is_exact_and_ordered :
     , (60, 2000, "Firearms Control Act, 2000", "Schedule 2, item 7(e)")
     , (17, 2011, "Protection from Harassment Act, 2011", "sections 1(2) and 10(5)(a)")
     , (10, 2013, "Superior Courts Act, 2013", "section 47(1)")
-    ] := by decide
+    ] := by rfl
 
 theorem dva_schedule_provision_targets_are_exact_and_ordered :
     dvaScheduleProvisionTargets =
@@ -81,7 +81,7 @@ theorem dva_schedule_provision_targets_are_exact_and_ordered :
     , "PHA s 1(2)"
     , "PHA s 10(5)(a)"
     , "SCA s 47(1)"
-    ] := by decide
+    ] := by rfl
 
 theorem dva_schedule_has_five_provision_level_targets :
     dvaScheduleProvisionTargets.length = 5 := by decide

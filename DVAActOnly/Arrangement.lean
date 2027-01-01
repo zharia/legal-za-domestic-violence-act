@@ -64,7 +64,6 @@ theorem dva_act_arrangement_has_thirty_three_numbered_sections :
     (dvaActArrangementEntries.filter (fun entry => entry.sectionNumber != "Schedule")).length = 33 := by
   decide
 
-set_option maxRecDepth 10000 in
 /-- Exact ordered projection of the current statutory Arrangement. This
 guards against a same-length but incomplete, duplicated or mislabelled index. -/
 theorem dva_act_arrangement_exact_order_and_headings :
@@ -104,6 +103,6 @@ theorem dva_act_arrangement_exact_order_and_headings :
     , ("21", "Repeal of laws and savings")
     , ("22", "Short title and commencement")
     , ("Schedule", "Schedule")
-    ] := by decide
+    ] := by rfl
 
 end DomesticViolenceAct
