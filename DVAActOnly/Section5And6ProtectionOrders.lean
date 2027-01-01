@@ -791,7 +791,7 @@ theorem dva_s6_6_a_forwarding_uses_complainant_chosen_police_station
     (hIssued : f.finalProtectionOrderIssued) :
     f.complainantChosenPoliceStationIdentity =
       f.forwardedToPoliceStationIdentity :=
-  (h hIssued).1
+  (h hIssued).2.1
 
 
 theorem dva_s6_6_a_forwarding_requires_positive_clerk_identity
