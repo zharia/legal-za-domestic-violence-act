@@ -879,6 +879,7 @@ private def s9FinalOrderNotificationBase : DVASection9ClerkFinalOrderNotificatio
     protectionOrderIdentity := 10
     respondentIdentity := 3
     courtIdentity := 1
+    notificationEventIdentity := 60
     finalProtectionOrderIssuedAgainstRespondent := True
     stationCommanderNotified := True
     nationalCommissionerNotified := True
