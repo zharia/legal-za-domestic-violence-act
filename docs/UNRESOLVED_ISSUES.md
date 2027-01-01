@@ -3140,3 +3140,16 @@ Source/model record: `source/b2-s6-forwarding-clerk-identity-continuity-2027-01-
 **Verification for both:** exact-head full CI passed at `2a0a7b1bd5e17ca760f0945d9a887d1f576aa8cb`, [workflow 53200217900](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53200217900), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory.
 
 Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+## 1 January 2027 — U-206 s 15(1) discretionary costs restricted to DVA proceedings — CLOSED; EXACT-HEAD FULL CI PASSED
+
+**Finding:** The s 15(1) discretionary-costs predicate represented the court's conduct finding, regard to relevant party conduct and same-party identity, but omitted the statutory context that the costs order is made in proceedings under the DVA.
+
+**Correction:** Added `proceedingsUnderThisAct` to `DVASection15DiscretionaryCostsFacts`. Where a costs order is made, the predicate now requires DVA proceedings alongside the existing conditions. The no-cost-order branch remains conditional. Added positive extraction, non-DVA rejection, active-core projections and fixtures isolating each condition. The s 15(2) mandatory-costs duty remains separate.
+
+**Source/model record:** `source/b2-s15-discretionary-costs-dva-proceeding-scope-2027-01-01.md`.
+
+**Verification:** code commits `1f1f0c7a8db5597737c853809ed1590d0b1664f2`, `c94dd58fe66f373c52906309ebab46cefd26be25`, `1755c432425ae8dde4f7044655eca7410d3944d3`, `90e5acc679207a2bd025962fa015402b0b0b8972`; exact-head full CI passed at `90e5acc679207a2bd025962fa015402b0b0b8972`, [workflow 53200626852](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53200626852). DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory passed. **U-206 closed** for this bounded statutory-context correction.
+
+Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
