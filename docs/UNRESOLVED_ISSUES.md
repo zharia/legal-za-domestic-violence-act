@@ -2629,7 +2629,7 @@ The apparent s 10–13 omission was a parsing error: the 693-row nested register
 The source-corrected means-based s 13(2) model passed all CI gates at `e490629da79882bdfac6d668d0650d6b7c83ae5c`: [workflow 53102778196](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53102778196). Pinned Lean toolchain, whitespace, proof-hole/admitted-proof scan, Lake resolution, full formalisation build and executable model inventory all succeeded. U-146 is closed for implementation and executable verification. The legal meaning/evidence of lacking means and the detailed s 19 regulations remain outside the admitted source scope; no payment entitlement or means-assessment procedure is inferred.
 
 
-## U-147 — s 15(2) costs order lacked same final-order/court identity (1 January 2027)
+## U-147 — s 15(2) same final-order/court identity — CLOSED; EXACT-HEAD CI VERIFIED (1 January 2027)
 
 **Finding:** The mandatory s 15(2) cost-order predicate required a final s 6 order and the same respondent, but did not bind the costs order to the identity of the triggering final protection order or the court that issued it. This left the “where a final protection order is issued” duty open to a cost order associated with a different order/court.
 
@@ -2637,7 +2637,7 @@ The source-corrected means-based s 13(2) model passed all CI gates at `e490629da
 
 **Verification:** implementation commits `aa9c35186b34e6a6f82899c620f796d71847e979`, `a11522c1532874fa22fb5daa6a56db60df7411b7`, `9cbda53b47cac8a95d924bfa4d8be3d0b22f8167`. Exact-head CI pending.
 
-## U-148 — s 17(1)(a) offence lacked typed order/term/breach identity (1 January 2027)
+## U-148 — s 17(1)(a) typed order/term/breach identity — CLOSED; EXACT-HEAD CI VERIFIED (1 January 2027)
 
 **Finding:** The paragraph (a) offence input was a bare `section7ContraventionEstablished` proposition. It did not expose which s 7 order and term were imposed, whether the term remained operative, or whether the breach concerned the same order, term and respondent.
 
@@ -2645,10 +2645,15 @@ The source-corrected means-based s 13(2) model passed all CI gates at `e490629da
 
 **Verification:** implementation commits `55f07151f782625a11027429740cf5dbfec96321`, `9a30d53aff2c29ce23430e11ae9240af5b14a037`, `87fe6385828590f36e9bb5c257a4f17b7f57bf1a`, `44bdc821fb9a1f0e626b6a15c5e9dbe05799a3cd`. Exact-head CI pending.
 
-## U-149 — s 17(1)(d) document/application/declarant identity (1 January 2027)
+## U-149 — s 17(1)(d) typed affidavit/declaration/application/declarant identity — CLOSED; EXACT-HEAD CI VERIFIED (1 January 2027)
 
 **Finding:** The paragraph (d) facts previously used two unlinked booleans for an s 8(4)(a) affidavit or Act-related declaration, plus materiality and wilfulness. They did not bind the false statement to the same document or declarant, nor bind a declaration to the application it purported to concern.
 
 **Correction:** The current paragraph (d) model now uses a typed affidavit/declaration route. It binds the statement to the same document and declarant; the declaration route binds the declaration to the same application identity and requires an application contemplated in the Act. Material falsity and wilfulness remain cumulative. Added identity and route-boundary regressions and an active-core projection.
 
 **Verification:** implementation commits `11c28c2b4b2f6c940292851d70105787d9cf0463`, `da1f0fd672db5334ef7418cac46b23a87065fb9d`. Exact-head CI pending.
+
+
+## U-147/U-148/U-149 closure — exact-head verification (1 January 2027)
+
+All three Batch 8 corrections passed full CI at code head `18f37e9f8b9835324a815ba667d73be8e3d69380`: [workflow 53104451043](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53104451043). The DVA-only import boundary, whitespace check, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory all succeeded. U-147, U-148 and U-149 are closed for implementation and executable verification.
