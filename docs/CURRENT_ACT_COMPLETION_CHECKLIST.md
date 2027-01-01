@@ -1085,3 +1085,13 @@ These are internal correlation-integrity constraints. They must not be described
 - [x] Expose the end-to-end join through the active core.
 - [x] Exact-head full CI passed at `2600fa91623faec9b3e3181c4ebe4337c2a912f5` ([workflow 53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174)).
 
+
+
+## Batch 16B follow-on — U-190 s 6(6)(a) forwarding-to-final-order identity — IMPLEMENTED; VERIFICATION PENDING
+
+- [x] Bind `forwardingFacts.finalOrderIdentity` to the s 6 lifecycle `finalOrderIdentity`.
+- [x] Add positive extraction and wrong-final-order rejection theorems.
+- [x] Add a negative fixture regression that changes the forwarding record's order identity.
+- [x] Expose the identity join through the active core.
+- [ ] Exact-head full CI, including executable model inventory, passes on the final code/documentation head.
+
