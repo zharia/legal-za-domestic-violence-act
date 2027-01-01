@@ -423,19 +423,22 @@ example : DVASection17Subsection1LiabilityApplies
     (s17ConnectorLiabilityFacts True True) := by
   simp [DVASection17Subsection1LiabilityApplies,
     DVASection17Subsection1OffenceCommitted,
-    s17ConnectorLiabilityFacts,s17ConnectorFacts]
+    s17ConnectorLiabilityFacts,s17ConnectorFacts,
+    s17ParagraphAContraventionFixture,DVASection17ParagraphAContraventionQualifies]
 
 example : ¬ DVASection17Subsection1LiabilityApplies
     (s17ConnectorLiabilityFacts True False) := by
   simp [DVASection17Subsection1LiabilityApplies,
     DVASection17Subsection1OffenceCommitted,
-    s17ConnectorLiabilityFacts,s17ConnectorFacts]
+    s17ConnectorLiabilityFacts,s17ConnectorFacts,
+    s17ParagraphAContraventionFixture,DVASection17ParagraphAContraventionQualifies]
 
 example : ¬ DVASection17Subsection1LiabilityApplies
     (s17ConnectorLiabilityFacts False True) := by
   simp [DVASection17Subsection1LiabilityApplies,
     DVASection17Subsection1OffenceCommitted,
-    s17ConnectorLiabilityFacts,s17ConnectorFacts]
+    s17ConnectorLiabilityFacts,s17ConnectorFacts,
+    s17ParagraphAContraventionFixture,DVASection17ParagraphAContraventionQualifies]
 
 example :
     (DVASection17Subsection1ApplicablePenalty
