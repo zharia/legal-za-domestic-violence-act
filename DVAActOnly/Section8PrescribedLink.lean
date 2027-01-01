@@ -1,5 +1,7 @@
 import DVAActOnly.Section8WarrantLifecycle
 import DVAActOnly.Section8BreachResponse
+import DVAActOnly.Section8Section5LifecycleJoin
+import DVAActOnly.Section8Section6LifecycleJoin
 import DVAActOnly.Definitions
 
 namespace DomesticViolenceAct
@@ -138,5 +140,58 @@ theorem dva_s8_4_c_notice_rejects_wrong_notice_event
     ¬ DVASection8NoticePrescribedLinked f := by
   intro h
   exact hWrong (h.2 hIssued).2.1
+
+
+/-! ## Cross-section warrant lifecycle → prescribed-form composition
+
+The general s 8(1)(a) prescribed-use predicate and the s 5/s 6 lifecycle
+joins were individually available, but the active composed lifecycle did
+not require the prescribed-use evidence to belong to the exact authorisation
+record in that lifecycle. These wrappers close that composition gap without
+making the form condition unconditional: the underlying prescribed link
+remains conditional on an order and warrant actually being issued.
+-/
+
+/-- Section 8 warrant authorisation prescribed-form evidence composed with
+the section 5(2) interim-order lifecycle. -/
+structure DVASection8Section5InterimOrderPrescribedLifecycleFacts where
+  lifecycleFacts : DVASection8Section5InterimOrderLifecycleFacts
+  prescribedLinkFacts : DVASection8WarrantAuthorisationPrescribedLinkFacts
+
+def DVASection8Section5InterimOrderPrescribedLifecycleCompliant
+    (f : DVASection8Section5InterimOrderPrescribedLifecycleFacts) : Prop :=
+  DVASection8Section5InterimOrderLifecycleCompliant f.lifecycleFacts ∧
+    DVASection8WarrantAuthorisationPrescribedLinked f.prescribedLinkFacts ∧
+    f.prescribedLinkFacts.authorisationFacts =
+      f.lifecycleFacts.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts
+
+theorem dva_s8_s5_interim_lifecycle_preserves_same_authorisation_and_prescribed_link
+    (f : DVASection8Section5InterimOrderPrescribedLifecycleFacts)
+    (h : DVASection8Section5InterimOrderPrescribedLifecycleCompliant f) :
+    DVASection8WarrantAuthorisationPrescribedLinked f.prescribedLinkFacts ∧
+      f.prescribedLinkFacts.authorisationFacts =
+        f.lifecycleFacts.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts :=
+  ⟨h.2.1,h.2.2⟩
+
+/-- Section 8 warrant authorisation prescribed-form evidence composed with
+the section 6 final-order lifecycle. -/
+structure DVASection8Section6FinalOrderPrescribedLifecycleFacts where
+  lifecycleFacts : DVASection8Section6FinalOrderLifecycleFacts
+  prescribedLinkFacts : DVASection8WarrantAuthorisationPrescribedLinkFacts
+
+def DVASection8Section6FinalOrderPrescribedLifecycleCompliant
+    (f : DVASection8Section6FinalOrderPrescribedLifecycleFacts) : Prop :=
+  DVASection8Section6FinalOrderLifecycleCompliant f.lifecycleFacts ∧
+    DVASection8WarrantAuthorisationPrescribedLinked f.prescribedLinkFacts ∧
+    f.prescribedLinkFacts.authorisationFacts =
+      f.lifecycleFacts.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts
+
+theorem dva_s8_s6_final_lifecycle_preserves_same_authorisation_and_prescribed_link
+    (f : DVASection8Section6FinalOrderPrescribedLifecycleFacts)
+    (h : DVASection8Section6FinalOrderPrescribedLifecycleCompliant f) :
+    DVASection8WarrantAuthorisationPrescribedLinked f.prescribedLinkFacts ∧
+      f.prescribedLinkFacts.authorisationFacts =
+        f.lifecycleFacts.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts :=
+  ⟨h.2.1,h.2.2⟩
 
 end DomesticViolenceAct
