@@ -667,6 +667,8 @@ example : DVASection5ClerkCauseRespondentServiceSatisfied
     { clerkIdentity := 5
       clerkFacts := clerk56Fixture 5
       courtDirectedClerkToCauseRespondentService := True
+      serviceEventIdentity := 131
+      showCauseNoticeIdentity := 132
       certifiedApplicationAndSupportingAffidavitsServed := True
       prescribedShowCauseNoticeServed := True
       serviceEffectedInPrescribedManner := True } := by
