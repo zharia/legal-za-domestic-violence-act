@@ -55,8 +55,9 @@ theorem dva_s1_other_domestic_relationship_routes_do_not_require_residence_evide
     (h : DVASection1DomesticRelationshipResidenceDefinitionLinked f)
     (hOtherRoute :
       f.relationshipFacts.route ≠ .closeRelationshipAndSharedResidence) :
-    DVASection1DomesticRelationshipEstablished f.relationshipFacts :=
-  h.1
+    DVASection1DomesticRelationshipEstablished f.relationshipFacts ∧
+      f.relationshipFacts.route ≠ .closeRelationshipAndSharedResidence :=
+  ⟨h.1,hOtherRoute⟩
 
 private def s1CloseRelationshipAssessment :
     DVASection1CloseRelationshipAssessment :=
