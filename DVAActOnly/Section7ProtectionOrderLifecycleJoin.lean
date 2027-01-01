@@ -7,7 +7,6 @@ import DVAActOnly.Section7ElectronicCommunicationOrderTerm
 import DVAActOnly.Section7AddressProtection
 import DVAActOnly.Section7ChildSafeguards
 import DVAActOnly.Section7OtherRemedies
-import DVAActOnly.Section7SubstanceAbuseEnquiry
 import DVAActOnly.Section7AdditionalConditions
 
 namespace DomesticViolenceAct
@@ -526,86 +525,5 @@ theorem dva_s7_7_limited_period_rejects_wrong_order
   exact hWrong (dva_s7_7_limited_period_binds_same_order_and_court f h hOpinion).1
 
 
-/-- The s 7(4A) appearance order is made on evidence from the section 6
-hearing and must concern the same final order, issuing/hearing court and
-respondent represented by the section 6 lifecycle. The separately specified
-magistrates' court under paragraph (a) is not conflated with the hearing court. -/
-def DVASection7_4AAppearanceOrderMatchesLifecycle
-    (appearance : DVASection7_4AAppearanceOrderFacts)
-    (lifecycle : DVASection7ProtectionOrderLifecycleFacts) : Prop :=
-  lifecycle.protectionOrderSource = .section6 ∧
-  appearance.protectionOrderIdentity = lifecycle.protectionOrderIdentity ∧
-  appearance.hearingCourtIdentity = lifecycle.courtIdentity ∧
-  appearance.respondentIdentity = lifecycle.respondentIdentity
-
-structure DVASection7_4AAppearanceOrderLifecycleFacts where
-  appearanceFacts : DVASection7_4AAppearanceOrderFacts
-  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
-
-def DVASection7_4AAppearanceOrderLifecycleCompliant
-    (f : DVASection7_4AAppearanceOrderLifecycleFacts) : Prop :=
-  DVASection7_4AAppearanceOrderCompliant f.appearanceFacts ∧
-  DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
-  (f.appearanceFacts.appearanceOrderIssued →
-    DVASection7_4AAppearanceOrderMatchesLifecycle
-      f.appearanceFacts f.lifecycleFacts)
-
-structure DVASection7_4AWarrantLifecycleFacts where
-  warrantFacts : DVASection7_4AWarrantFacts
-  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
-
-def DVASection7_4AWarrantLifecycleCompliant
-    (f : DVASection7_4AWarrantLifecycleFacts) : Prop :=
-  DVASection7_4AWarrantCompliant f.warrantFacts ∧
-  DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
-  (f.warrantFacts.warrantIssued →
-    DVASection7_4AAppearanceOrderMatchesLifecycle
-      f.warrantFacts.appearanceOrderFacts f.lifecycleFacts)
-
-structure DVASection7_4AReportLifecycleFacts where
-  reportFacts : DVASection7_4AReportFacts
-  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
-
-def DVASection7_4AReportLifecycleCompliant
-    (f : DVASection7_4AReportLifecycleFacts) : Prop :=
-  DVASection7_4AReportDutySatisfied f.reportFacts ∧
-  DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
-  (f.reportFacts.appearanceOrderFacts.appearanceOrderIssued →
-    DVASection7_4AAppearanceOrderMatchesLifecycle
-      f.reportFacts.appearanceOrderFacts f.lifecycleFacts)
-
-structure DVASection7_4AContextualApplicationLifecycleFacts where
-  applicationFacts : DVASection7_4AContextualApplicationFacts
-  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
-
-def DVASection7_4AContextualApplicationLifecycleCompliant
-    (f : DVASection7_4AContextualApplicationLifecycleFacts) : Prop :=
-  DVASection7_4AContextualApplicationSatisfied f.applicationFacts ∧
-  DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
-  (f.applicationFacts.respondentAppearsPursuantToParagraphAOrder →
-    (DVASection7_4AAppearanceOrderMatchesLifecycle
-      f.applicationFacts.appearanceOrderFacts f.lifecycleFacts ∧
-     DVASection7_4AAppearanceOrderMatchesLifecycle
-      f.applicationFacts.reportFacts.appearanceOrderFacts f.lifecycleFacts))
-
-structure DVASection7_4ARecordProductionLifecycleFacts where
-  recordProductionFacts : DVASection7_4ARecordProductionFacts
-  lifecycleFacts : DVASection7ProtectionOrderLifecycleFacts
-
-def DVASection7_4ARecordProductionLifecycleCompliant
-    (f : DVASection7_4ARecordProductionLifecycleFacts) : Prop :=
-  DVASection7_4ARecordProductionCompliant f.recordProductionFacts ∧
-  DVASection7ProtectionOrderLifecycleCompliant f.lifecycleFacts ∧
-  (f.recordProductionFacts.recordProducedAsEvidenceAtEnquiry →
-    DVASection7_4AAppearanceOrderMatchesLifecycle
-      f.recordProductionFacts.appearanceOrderFacts f.lifecycleFacts)
-
-theorem dva_s7_4a_appearance_order_binds_same_s6_order_court_and_respondent
-    (f : DVASection7_4AAppearanceOrderLifecycleFacts)
-    (h : DVASection7_4AAppearanceOrderLifecycleCompliant f) :
-    f.appearanceFacts.protectionOrderIdentity = f.lifecycleFacts.protectionOrderIdentity ∧
-    f.appearanceFacts.hearingCourtIdentity = f.lifecycleFacts.courtIdentity ∧
-    f.appearanceFacts.respondentIdentity = f.lifecycleFacts.respondentIdentity :=
-  ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
 
 end DomesticViolenceAct
