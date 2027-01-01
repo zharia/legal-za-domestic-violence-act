@@ -11,11 +11,11 @@ Complete source/version, nested-unit, semantic, executable proof/test and revers
 
 ## Scope and nested-source denominator
 
-**61 nested source units**:
+**62 nested source units**:
 - s 17(4): 1;
 - s 18(1)–(5): 19;
 - s 18A(1)–(4): 5;
-- s 18B(1)–(4): 14;
+- s 18B(1)–(4): 15;
 - s 19(1)–(2): 13;
 - s 19A(1)–(2): 9.
 
@@ -68,7 +68,7 @@ Complete source/version, nested-unit, semantic, executable proof/test and revers
 
 ## Acceptance checklist
 
-- [ ] 61/61 nested units source-verified and mapped.
+- [ ] 62/62 nested units source-verified and mapped.
 - [x] U-150: both s 19(1)(b)(i) party classes and all five s 19(1)(c) legal-aid recipient classes are modelled and regression-tested; exact-head CI passed at `582ddd4c2592e860bfd93714a8d23f3f6e0dbf90` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act)).
 - [ ] Every unit linked to an active-core predicate and regression evidence.
 - [ ] Source/version and commencement intervals recorded without inference.
