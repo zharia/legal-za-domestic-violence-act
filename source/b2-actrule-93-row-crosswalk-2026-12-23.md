@@ -516,3 +516,6 @@ Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workfl
 - **Batch 13 AR-021–AR-030:** 66 source-unit occurrences (s 4A(7)–(12), s 5, s 5A, s 17(2)); seven s 4A overlaps with Batch 12 and s 17(2) overlap with Batch 8 explicitly preserved; active DVA-only module/predicate/test map and reverse map complete; same exact-head full CI passed.
 
 All AR-001–AR-093 batch-level source/model/test work is accepted. This does not close the global 720-row/693-unit semantic/reverse-traceability assurance, A5 52-term definition audit, A1 source-currency/visual review, semantic-vacuity/cross-section integrity, interpretation/commencement holds or independent South African legal review.
+
+ 
+**U-191 — s 8(1) scope correction (1 January 2027):** the enacted “section 5(2) or 6” route now positively covers a section 6 final order in the section 6 use-context; the former exclusion was an overconstraint. The s 5 interim route remains separately qualified. Exact-head full CI [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093) passed at `341666ad568b3103953b86c10ae26501db194156`. See `source/b2-s8-1-final-order-coverage-2027-01-01.md`.
