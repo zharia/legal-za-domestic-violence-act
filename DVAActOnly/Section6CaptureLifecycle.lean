@@ -1149,4 +1149,26 @@ example : DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
     s6FinalOrderForwardingPrescribedLinkFixture,
     s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
 
+
+private def s6FinalOrderWrongCourtFormPrescribedLinkFixture :
+    DVASection6FinalOrderPrescribedLinkFacts :=
+  { s6FinalOrderFormPrescribedLinkFixture with
+    orderFacts := {
+      s6FinalOrderFactsFixture with
+      courtIdentity := 99 } }
+
+example : ¬ DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+    s6FinalOrderCaptureLifecycleFixture
+    s6FinalOrderServicePrescribedLinkFixture
+    s6FinalOrderForwardingPrescribedLinkFixture
+    s6FinalOrderWrongCourtFormPrescribedLinkFixture := by
+  exact dva_s6_1_1a_4_full_lifecycle_rejects_wrong_issuing_court
+    s6FinalOrderCaptureLifecycleFixture
+    s6FinalOrderServicePrescribedLinkFixture
+    s6FinalOrderForwardingPrescribedLinkFixture
+    s6FinalOrderWrongCourtFormPrescribedLinkFixture
+    (by simp [s6FinalOrderWrongCourtFormPrescribedLinkFixture,
+      s6FinalOrderFormPrescribedLinkFixture,
+      s6FinalOrderFactsFixture,s6FinalOrderCaptureLifecycleFixture])
+
 end DomesticViolenceAct
