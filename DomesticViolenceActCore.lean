@@ -3615,8 +3615,8 @@ theorem act_only_core_s8_1_warrant_requires_contextual_protection_order_definiti
     (hOrder : f.protectionOrderIssued) :
     f.protectionOrderDefinitionFacts.orderIdentity = f.protectionOrderIdentity ∧
       DVASection1ProtectionOrderQualifies f.protectionOrderDefinitionFacts := by
-  rcases h hOrder with ⟨hIdentity,hDefinition,_,_,_,_,_⟩
-  exact ⟨hIdentity,hDefinition⟩
+  have hFacts := h hOrder
+  exact ⟨hFacts.1, hFacts.2.1⟩
 
 /-- The section 8(1) authorisation and section 8(2) duration models compose
 only where the same protection order and, if issued, the same warrant are
