@@ -1138,3 +1138,13 @@ These are internal correlation-integrity constraints. They must not be described
 **Verification:** code commits `82bb70c389c0748c6b7a87ae02b7c59e03ec8666` and `578217bc5ced37f3d5f9086c413cbcc0b44bc2a7`; exact-head full CI passed at `772a93a4167467bd57bf579c71366f63b2a27bf4`, [workflow 53196816939](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196816939). The DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory passed. **U-195 is closed for this bounded technical continuity gap.**
 
 This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 substantive assurance, outstanding source/commencement/interpretation holds or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+### U-195 — s 9(4)(b) station-commander decision to s 6 final-order join — CLOSED
+
+- [x] Bind the station-commander decision's notification order identity to the s 6 final-order identity.
+- [x] Bind notification respondent and issuing court to the s 6 lifecycle.
+- [x] Bind final-order issuance trigger and preserve the existing s 9(4)(b) decision duties.
+- [x] Add positive extraction and order/respondent/court mismatch rejection.
+- [x] Expose the composition through the active core.
+- [x] Exact-head full CI passed at 772a93a4167467bd57bf579c71366f63b2a27bf4 ([workflow 53196816939](https://github.com/zharia/legal-za-domestic-violence-act)).
