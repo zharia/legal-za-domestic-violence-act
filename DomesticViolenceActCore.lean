@@ -4150,11 +4150,14 @@ theorem act_only_core_s7_child_contact_binds_same_order_court_and_respondent
 
 theorem act_only_core_s7_7_limited_period_binds_same_order_and_court
     (f : DVASection7LimitedPeriodLifecycleFacts)
-    (h : DVASection7LimitedPeriodLifecycleCompliant f) :
+    (h : DVASection7LimitedPeriodLifecycleCompliant f)
+    (hOpinion :
+      f.limitedPeriodFacts.provisionDealsWithMatterToBeFurtherDealtWithUnderOtherRelevantLaw ∧
+      f.limitedPeriodFacts.furtherDealingIsInInterestsOfJustice) :
     f.limitedPeriodFacts.protectionOrderIdentity =
       f.lifecycleFacts.protectionOrderIdentity ∧
     f.limitedPeriodFacts.courtIdentity = f.lifecycleFacts.courtIdentity :=
-  dva_s7_7_limited_period_binds_same_order_and_court f h
+  dva_s7_7_limited_period_binds_same_order_and_court f h hOpinion
 
 
 theorem act_only_core_s7_4a_appearance_order_binds_same_s6_order_court_and_respondent
