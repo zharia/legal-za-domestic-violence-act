@@ -2921,3 +2921,22 @@ Positive extraction, zero-sentinel rejection and wrong-application regressions a
 **Verification:** exact-head full CI passed at `c9c49fc2addb0fc56962bd53fa5253492b771340`, workflow [53188536560](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53188536560). DVA-only import boundary, whitespace validation, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory all passed; no Lean warnings were reported.
 
 **Disposition:** U-185 is closed for this bounded technical integrity increment. Batch 16A–16F global acceptance, U-157 substantive assurance, U-083/U-096/U-177 legal interpretation, commencement/source holds and independent South African legal review remain separate open gates.
+
+
+## U-186 — s 13 ordinary/shared-residence service-event continuity — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+**Finding:** The s 13 service and shared-residence models did not require a positive internal event-correlation token on an effected service branch, and the end-to-end composition did not force ordinary and shared-residence service to refer to the same service event.
+
+**Correction:** Added positive event-identity requirements to the applicable s 13 service predicates, positive extraction and zero-token rejection theorems, and an end-to-end equality join binding ordinary and shared-residence service to the same event. The no-shared-residence branch remains conditional; no extra service duty or event-distinctness requirement is introduced. The active core exposes the new integrity result.
+
+**Verification:** exact-head full CI passed at `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5`, [workflow 53190575372](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53190575372). **U-186 closed** for this bounded technical integrity gap.
+
+## U-187 — s 6(5) issuing court/service court continuity — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+**Finding:** The final-order lifecycle carried an issuing-court identity and service facts carried a service-court identity, but the lifecycle did not bind the two. The peace-officer identifying-court condition could therefore be locally satisfied without proving continuity to the lifecycle's issuing court.
+
+**Correction:** The s 6 final-order capture lifecycle now requires exact equality between the issuing court and service court. Added extraction and mismatch rejection through the lifecycle and active core. The peace-officer projection composes its identifying-court/service-court equality with the lifecycle's issuing/service-court equality.
+
+**Verification:** exact-head full CI passed at `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5`, [workflow 53190575372](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53190575372). **U-187 closed** for this technical continuity gap.
+
+These focused closures do not constitute global Batch 16 acceptance. The remaining whole-Act audit and external legal/source gates remain open.
