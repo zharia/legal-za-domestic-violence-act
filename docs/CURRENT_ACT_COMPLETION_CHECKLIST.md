@@ -1066,7 +1066,7 @@ These are internal correlation-integrity constraints. They must not be described
 **Still open:** Batch 16A–16F global cross-section acceptance, U-157 substantive assurance, U-055/U-056 commencement/transitional holds, U-076/U-078/U-083/U-096/U-177 legal interpretation, independent qualified South African legal review and final whole-core reverse traceability/semantic-vacuity audit. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
 
-## Batch 16E follow-on — U-188 s 9 disconnected metadata — IMPLEMENTED; VERIFICATION PENDING
+## Batch 16E follow-on — U-188 s 9 disconnected metadata — CLOSED; EXACT-HEAD FULL CI PASSED
 
 - [x] Repository-wide exact-name search confirmed `distinctiveMarkIdentity` and `retentionPeriodIdentity` were only declared and fixture-populated in `DVAActOnly/Section9WeaponSeizure.lean`.
 - [x] Remove the two unconsumed fields and fixture assignments without adding unsupported numeric identity requirements.
