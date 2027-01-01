@@ -71,3 +71,10 @@ These are complementary inventories. The combined worklist is not a replacement 
 The existing active DVA-only code and core imports provide declaration-level and executable-model coverage for the listed source units. This matrix establishes source-to-model/test and reverse module mapping for Batch 10. Final acceptance still requires exact-head full CI and a final review of source/identity joins. No claim is made that the proclamation-dependent commencement date is known or that the full external Acts are formalised.
 
 **Batch 10 status:** source/model/test mapping complete for 22/22 combined source units; exact-head CI and final acceptance pending.
+
+
+## U-154 — s 22 same-proclamation identity — CLOSED
+
+The prior commencement facts allowed the presidential date-fixing proposition and Gazette-publication proposition to be satisfied by different proclamation events. The active `DVASection22CommencementFacts` now carries `proclamationIdentity` and `publishedProclamationIdentity`; `DVASection22CommencementSatisfied` requires equality plus presidential fixing, Gazette publication and a recorded date. `DVASection22CommencementDate` returns `none` when the identities differ. Added a negative split-proclamation regression and a same-proclamation positive fixture.
+
+Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)). The effective date remains unknown under the source mandate; this correction strengthens the commencement mechanism without asserting an actual proclamation.
