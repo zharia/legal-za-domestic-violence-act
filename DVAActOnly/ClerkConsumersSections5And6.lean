@@ -938,7 +938,6 @@ example : ¬ DVASection5ClerkNoInterimOrderNotificationSatisfied
       clerkFacts := clerk56Fixture 4
       interimOrderNotIssued := True
       notificationEventIdentity := 133
-      applicationIdentity := 134
       complainantNotifiedOfNonIssue := True
       returnDateNotified := False
       notificationInPrescribedFormAndManner := True } := by
