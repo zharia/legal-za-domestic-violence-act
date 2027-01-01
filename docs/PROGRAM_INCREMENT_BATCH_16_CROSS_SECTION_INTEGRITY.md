@@ -601,7 +601,7 @@ Batch 16A–16F global assurance, U-157 substantive reverse traceability, statut
 
 
 
-## U-215 — s 8(3) further warrant must resolve to the existing issued warrant lifecycle — IMPLEMENTED; EXACT-HEAD CI IN PROGRESS
+## U-215 — s 8(3) further warrant must resolve to the existing issued warrant lifecycle — CLOSED; EXACT-HEAD FULL CI PASSED
 
 **Finding:** The s 8(3) further-warrant predicate bound positive prior-warrant metadata, the protection order, complainant and respondent, and required a distinct further-warrant identity. It did not require the existing-warrant identity to resolve to the same actually issued warrant in the s 8(1)/(2) authorisation/status lifecycle.
 
@@ -609,7 +609,7 @@ Batch 16A–16F global assurance, U-157 substantive reverse traceability, statut
 
 **Source/model record:** `source/b2-s8-3-existing-warrant-lifecycle-join-2027-01-01.md`. Implementation commits: `0846f3c4b9666bacc3a6f4328baf2ade65da4ac6`, `2515b34abab1e198257245842e1d0075992ddbbe`, `9de010008d04e05d6b61712c9c23ab1f38367f06`, `2ae9a44ac6a64d7b25e18b13a1d95a737f4a9f55`.
 
-**Verification:** exact-head CI is pending; do not close U-215 until the full workflow, including executable model inventory, passes.
+**Verification:** exact-head full CI [53206570859](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206570859) passed all gates, including executable model inventory. **U-215 is closed** for this bounded prior-warrant lifecycle composition.
 
 Further source-sensitive s 5(2)/s 6 party/order-lifecycle joins and affidavit prescribed-use binding remain under review. Global Batch 16A–16F, U-157, statutory interpretation/commencement holds and independent qualified South African legal review remain open. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
@@ -620,7 +620,7 @@ Further source-sensitive s 5(2)/s 6 party/order-lifecycle joins and affidavit pr
 The initial positive composed fixture contained a name not present in the DVA-only namespace; full Lean compilation completed but the executable model inventory failed on that fixture. The invalid simp identifier was removed in repair commit `3674058da052e3541d266077e2352bf4ce90d69c`. The repaired exact-head CI is pending. This is a verification repair, not an acceptance; U-215 remains open until the full inventory passes.
 
 
-## U-216 — s 8(3) prescribed affidavit bound to the existing-warrant lifecycle — IMPLEMENTED; EXACT-HEAD CI IN PROGRESS
+## U-216 — s 8(3) prescribed affidavit bound to the existing-warrant lifecycle — CLOSED; EXACT-HEAD FULL CI PASSED
 
 **Finding:** The prescribed-affidavit link could refer to a different further-warrant fact record from the one whose existing warrant had been tied to the compliant s 8(1)/(2) issued-warrant lifecycle.
 
@@ -628,5 +628,5 @@ The initial positive composed fixture contained a name not present in the DVA-on
 
 **Source/model record:** `source/b2-s8-3-prescribed-affidavit-prior-lifecycle-join-2027-01-01.md`. Implementation commits: `ee055efc1a9a24a73d426045edad1639c4294442`, `2f980515bc4c47ea313dd640ccef7ba77ef7b2c9`.
 
-The current exact-head CI [53206570859](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206570859) also includes U-215 and has passed the DVA-only boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution and full Lean build; executable model inventory is in progress. Do not close U-215 or U-216 until that final gate passes.
+The exact-head CI [53206570859](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206570859) passed all gates, including executable model inventory. **U-215 and U-216 are both closed** for their bounded s 8(3) lifecycle and prescribed-affidavit compositions.
 
