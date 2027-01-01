@@ -29,7 +29,7 @@ The prescribed evidence remains conditional on the s 9(4)(a) final-protection-or
 
 ## Verification
 
-Exact code head: `9ee8f4649faa2bb6f46857a5c0ba86bf43e7f905`. Exact-head full CI is pending. U-227 is **IMPLEMENTED — CI PENDING**. Do not mark accepted until all `lean.yml` gates pass, including executable model inventory.
+The first exact-head run [53215796432](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215796432) exposed a missing identity-equality bridge between the prescribed-link notification facts and the lifecycle notification order identity. The proof was corrected by transporting the protection-order identity through the exact notification-record equality. Corrected code head: `c2aadf80b40254fb995b57cc1e00332e715bb5e1`. Exact-head full CI [53215967654](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215967654) passed every gate: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory. **U-227 is accepted** for this bounded prescribed-notification composition.
 
 ## Remaining scope
 
