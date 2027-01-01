@@ -666,3 +666,8 @@ The s 9(4)(b) decision now carries the s 9(4)(a) notification's s 6 order/respon
 ## 1 January 2027 — U-196 s 10 variation application join — CLOSED
 
 The s 10(1) application now binds to the same s 6 final-order identity, issuing court, complainant and respondent. Source/model/test record: source/b2-s10-s6-variation-join-2027-01-01.md. Exact-head full CI [53197085103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53197085103) passed at 9f4c82c54b2e25da781438c3daf1193bdd24130a.
+
+
+## 1 January 2027 — U-197 s 10 court-decision join — CLOSED
+
+The s 10 court decision now binds through the s 10 application to the same s 6 final-order identity, court and parties, including the resulting court-order identity. Source/model/test record: source/b2-s10-s6-court-decision-join-2027-01-01.md. Exact-head full CI [53197364444](https://github.com/zharia/legal-za-domestic-violence-act) passed at d925f5b30aba41ef132deca70eea167bd4c2c6ba.
