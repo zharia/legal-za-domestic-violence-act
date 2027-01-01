@@ -35,7 +35,7 @@ The join applies only when alternative service is actually effected. It does not
 
 ## Verification
 
-Exact code head: `7c52cb2b2cf332abab829c7870db5ada73f1b3ac`. Exact-head full CI is pending. U-228 is **IMPLEMENTED — CI PENDING**. Acceptance requires all `lean.yml` gates, including executable model inventory.
+The first exact-head run [53216495372](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53216495372) caught incorrect field access on the prescribed-link wrapper. The next run [53216696628](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53216696628) caught a trigger mismatch: prescribed evidence is conditioned on the court having made the alternative-service order, not merely on service having been effected. Both defects were corrected. The final accepted code head is `d3d3766162381894de5832479eef10261e0b905a`; exact-head full CI [53216919709](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53216919709) passed every gate: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory. **U-228 is accepted** for this bounded s 13(1)(c)/s 6 composition.
 
 ## Remaining scope
 
