@@ -36,7 +36,7 @@ The existing lifecycle predicates and their established theorem projections rema
 
 ## Verification status
 
-The exact current code head is `9b50047b7b4d4fb328956f2b57f70f31d30d54a5`. No GitHub Actions run was returned for the new code commits when queried. Therefore U-225 is **IMPLEMENTED — CI PENDING**, not accepted. Acceptance requires the full `lean.yml` workflow: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory.
+The first exact-head run [53214807037](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53214807037) exposed three invalid projections from the prescribed-evidence theorem's nested conjunction; the full formalisation build passed, but the executable model inventory failed. The projections were corrected in `87ab7d632111c304f2e38a7ecfd94b40915b7ec4`. Exact-head full CI then passed at `87ab7d632111c304f2e38a7ecfd94b40915b7ec4` ([workflow 53215006925](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215006925)): DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory. **U-225 is accepted** for this bounded prescribed-application composition.
 
 ## Remaining scope
 
