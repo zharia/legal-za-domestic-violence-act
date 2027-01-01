@@ -118,6 +118,7 @@ import DVAActOnly.Section13AlternativeServiceExecution
 import DVAActOnly.Section13ServiceAndFees
 import DVAActOnly.Section13FeeBeneficiaryDefinitionLink
 import DVAActOnly.Section13SharedResidenceEndToEnd
+import DVAActOnly.Section13Section6LifecycleJoin
 import DVAActOnly.Section13ResidenceDefinitionLink
 import DVAActOnly.Section14LegalRepresentation
 import DVAActOnly.Section7AdditionalConditions
@@ -2487,6 +2488,25 @@ theorem act_only_core_s13_1_b_shared_residence_service_requires_positive_event_i
     0 < f.serviceEventIdentity :=
   dva_s13_1_b_shared_residence_service_requires_positive_event_identity
     f h hShared
+
+
+theorem act_only_core_s13_s6_shared_residence_service_binds_same_s6_document_and_party
+    (f : DVASection13Section6FinalOrderServiceLifecycleFacts)
+    (h : DVASection13Section6FinalOrderServiceLifecycleCompliant f) :
+    match f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentGroup with
+    | .documentsUnderSection5_3aOr5_4Or6_5a =>
+        (f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
+            f.section6LifecycleFacts.respondentServiceOrderIdentity ∧
+          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+            f.section6LifecycleFacts.serviceFacts.respondentIdentity)
+    | .documentsUnderSection5_7cOr6_5b =>
+        ((f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
+              f.section6LifecycleFacts.complainantServiceOrderIdentity ∨
+            f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentIdentity =
+              f.section6LifecycleFacts.complainantServiceWarrantIdentity) ∧
+          f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.personAffectedIdentity =
+            f.section6LifecycleFacts.serviceFacts.complainantIdentity) :=
+  dva_s13_s6_shared_residence_document_group_binds_same_s6_document_and_party f h
 
 
 theorem act_only_core_s13_1_b_shared_residence_definition_link_requires_positive_event_identity
