@@ -1,8 +1,8 @@
 ## 1 January 2027 — current implementation checkpoint
 
-**Latest accepted code head:** `8d8b43cc0e1246f89c020232815f1b99cf5f445f` on `main`. Exact-head full CI [53196441514](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+**Latest accepted code head:** `578217bc5ced37f3d5f9086c413cbcc0b44bc2a7` on `main`. Exact-head full CI [53196816939](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed the DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
 
-**Batch 16 focused closures:** U-180–U-194 focused structural, actor/order, service-event, metadata and cross-section lifecycle corrections. U-188, U-189 and U-190 are accepted bounded technical closures; the global 16A–16F assurance remains open.
+**Batch 16 focused closures:** U-180–U-195 focused structural, actor/order, service-event, metadata and cross-section lifecycle corrections. U-188, U-189 and U-190 are accepted bounded technical closures; the global 16A–16F assurance remains open.
 
 **Still open:** Batch 16A–16F global actor/protected-person, order/court/proceeding, chronology/evidence, statutory alternatives/conditionality, semantic-vacuity and reverse-traceability review; U-157 assurance; retained legal/commencement holds; independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
