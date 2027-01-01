@@ -566,3 +566,15 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] U-148: bind s 17(1)(a) to issued s 7 order, imposed/operative term, breach event, same order, term and respondent.
 - [x] U-149: bind s 17(1)(d) affidavit/declaration to statement document and declarant; declaration to same Act application; retain cumulative materiality/wilfulness.
 - [ ] Exact-head full CI for U-147/U-148/U-149.
+
+
+## Batch 8 accepted; Batch 9 active — 1 January 2027
+
+- [x] 29/29 Batch 8 nested source units mapped and reviewed.
+- [x] U-147: same final s 6 order/court identity in mandatory s 15(2) costs.
+- [x] U-148: typed same s 7 order/term/respondent/current-validity breach for s 17(1)(a).
+- [x] U-149: typed s 8(4)(a) affidavit or Act declaration, same document/declarant/application identity and cumulative materiality/wilfulness.
+- [x] Active-core and reverse source/module traceability complete.
+- [x] Exact-head full CI passed at `18f37e9f8b9835324a815ba667d73be8e3d69380` ([53104451043](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53104451043)).
+- [ ] Batch 9 AR-081–AR-090: 61 nested source units.
+- [ ] Separate 676-row B1–B2 historical processing-subset provenance; AR-091–AR-093; whole-Act assurance gates.
