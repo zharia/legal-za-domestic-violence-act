@@ -263,7 +263,7 @@ theorem dva_s18_5_d_report_requires_steps_taken_on_secretariat_recommendations
     (f : DVASection18NationalCommissionerReportFacts)
     (h : DVASection18NationalCommissionerReportCompliant f) :
     f.stepsTakenAsResultOfSecretariatRecommendationsIncluded :=
-  h.2.2
+  h.2.2.2
 
 private def s18SAPSMember : DVASection1MemberOfSAPSFact :=
   { personIdentity := 31
