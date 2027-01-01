@@ -21,7 +21,7 @@ Section 9(4)(b)(i) requires the relevant station commander to determine whether 
 
 ## Verification
 
-Implementation commit: `381731ef26ca32a16b703655a33ec7f28073bd95`. Exact-head full CI is pending. Do not mark this correction accepted until all gates, including executable model inventory, pass.
+Implementation commit: `381731ef26ca32a16b703655a33ec7f28073bd95`. Exact-head full CI passed at the same head ([workflow 53209573543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209573543)): DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-221 is accepted** for this bounded unused-fact correction.
 
 ## Remaining scope
 
