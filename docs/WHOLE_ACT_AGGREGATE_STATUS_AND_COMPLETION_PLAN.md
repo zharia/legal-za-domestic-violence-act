@@ -900,3 +900,12 @@ Batch 9 AR-081–AR-090 is active; 61 nested units across s 17(4), s 18, s 18A, 
 ## Batch 9 U-150 — s 19 coverage correction verified (1 January 2027)
 
 U-150 closes the under-specified s 19 scheme model. Means-based financial assistance now distinguishes complainant and respondent and requires both when the subject is selected. State-funded legal-aid coverage requires all five statutory recipient classes, with DVA identity/definition links for complainant, respondent, child and disability and an identity-bound opaque older-person qualification. Exact-head full CI passed at `582ddd4c2592e860bfd93714a8d23f3f6e0dbf90` ([workflow 53105810499](https://github.com/zharia/legal-za-domestic-violence-act)). Batch 9 remains active.
+
+
+## Batch 9 U-151/U-152 — verified (1 January 2027)
+
+U-151: both s 18(1) scope readings require identity-linked DPP or designated senior-member authorisation; U-096's scope interpretation remains unresolved.
+
+U-152: s 19A's assent date is 25 January 2022, the 12-month submission deadline is 25 January 2023, and failure reporting is due before the end of February 2023 with an explicit month-end condition. s 19A commenced on publication 28 January 2022 under s 28(2).
+
+Exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow 53107011196](https://github.com/zharia/legal-za-domestic-violence-act)).
