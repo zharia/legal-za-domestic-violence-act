@@ -810,3 +810,16 @@ The first full CI exposed a proof-script issue in the negative document-group th
 Source/model records: `source/b2-s13-document-source-section-disambiguation-2027-01-01.md` and `source/b2-s13-section5-interim-and-no-order-lifecycle-joins-2027-01-01.md`. Implementation commits: `d3aaa2bcdae8097bccb7393025868c0ff3c48240`, `f705bc02ff620650203e003e3d22ebbd06098082`, `370275cb4a20a2c5465741696b55968dc706612a`, `d174268b04bfcd61fbf2da8ce66a3d2a6736665e`.
 
 Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+## 1 January 2027 — U-209 s 7 protection-order context and emergency relief joined to s 5/s 6 lifecycle — CLOSED; EXACT-HEAD FULL CI PASSED
+
+**Finding:** Section 7 prohibition context carried order identity, source, court and parties, while s 7(4) emergency monetary-relief facts carried court and party identities but no protection-order identity. Neither was required to resolve to the actual s 5 interim or s 6 final protection-order lifecycle.
+
+**Correction:** Added a source-sensitive `DVASection7ProtectionOrderLifecycleFacts` selecting the full s 5 interim-order prescribed lifecycle or the full s 6 final-order form/service/forwarding/capture lifecycle and binding order identity, court, complainant and respondent. Added a prohibition-context lifecycle join. Added `protectionOrderIdentity` to s 7(4) emergency-relief facts and a join requiring the relief order to use the same protection order, court and parties. Added extraction and wrong-order rejection theorems and active-core projections.
+
+**Source/model record:** `source/b2-s7-protection-order-and-emergency-relief-lifecycle-join-2027-01-01.md`.
+
+**Verification:** code commit `09fadc30beb09337050fcf44d64b08c46f065e33`; exact-head full CI passed at the same head, [workflow 53202589563](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202589563), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-209 closed** for this bounded s 7 context/emergency-relief lifecycle link.
+
+Section 7 additional-condition, shared-residence, housing-payment, address-protection and electronic-communication term joins are being strengthened in the follow-on batch. Batch 16A–16F global acceptance, U-157 substantive assurance, statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
