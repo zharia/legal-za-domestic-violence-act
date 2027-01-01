@@ -1086,6 +1086,27 @@ theorem act_only_core_s18b_subsection2_requires_every_minimum_topic
     ∀ topic, f.requiredTopicProvided topic :=
   h
 
+theorem act_only_core_s18b_2_d_scene_assistance_actor_uses_DVA_saps_member_route
+    (f : DVASection18BSceneAssistanceActorLinkFacts)
+    (h : DVASection18BSceneAssistanceActorLinked f)
+    (hRoute : f.actorRoute = .memberOfSAPS) :
+    ∃ memberFacts,
+      f.memberOfSAPSFact = some memberFacts ∧
+        memberFacts.personIdentity = f.actorIdentity ∧
+        DVASection1MemberOfSAPSQualifies memberFacts :=
+  dva_s18b_2_d_scene_assistance_actor_uses_DVA_saps_member_route f h hRoute
+
+theorem act_only_core_s18b_2_d_scene_assistance_actor_uses_DVA_peace_officer_route
+    (f : DVASection18BSceneAssistanceActorLinkFacts)
+    (h : DVASection18BSceneAssistanceActorLinked f)
+    (hRoute : f.actorRoute = .peaceOfficer) :
+    ∃ peaceOfficerFacts,
+      f.peaceOfficerFact = some peaceOfficerFacts ∧
+        peaceOfficerFacts.personIdentity = f.actorIdentity ∧
+        DVASection1PeaceOfficerQualifies peaceOfficerFacts :=
+  dva_s18b_2_d_scene_assistance_actor_uses_DVA_peace_officer_route f h hRoute
+
+
 theorem act_only_core_s18b_subsection3_requires_same_person_and_adequate_steps
     (f : DVASection18BDirectiveFailureFacts)
     (h : DVASection18BSubsection3Compliant f)
@@ -3003,6 +3024,18 @@ theorem act_only_core_s4a_5_6_issuance_is_same_application_and_court
       f.noticeThresholdFacts.courtFacts.courtIdentity =
         f.considerationFacts.considerationCourtIdentity :=
   dva_s4a_5_6_issuance_uses_same_considered_application_and_court f h
+
+
+theorem act_only_core_s4a_7_direction_requires_DVA_member_and_same_station_commander
+    (f : DVASection4A7DirectionFacts)
+    (h : DVASection4A7DirectionCompliant f) :
+    DVASection1MemberOfSAPSQualifies f.memberFacts ∧
+      f.memberFacts.personIdentity = f.memberIdentity ∧
+      f.memberCommandingOfficerIdentity = f.stationCommanderIdentity := by
+  have hActor :=
+    dva_s4a_7_direction_requires_station_area_and_same_commanded_member f h
+  exact ⟨hActor.2.2.2.1,hActor.2.2.2.2.1,
+    dva_s4a_7_member_commanding_officer_is_same_station_commander f h⟩
 
 
 theorem act_only_core_s4a_7_action_class_inventory :
