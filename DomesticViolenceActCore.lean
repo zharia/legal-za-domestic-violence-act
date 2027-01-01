@@ -1079,6 +1079,13 @@ theorem act_only_core_s2a_report_recipient_inventory :
   dva_s2a_has_two_report_recipient_routes
 
 
+theorem act_only_core_s2a_triggered_full_report_requires_positive_identity
+    (link : DVASection2AReportingComplianceLink)
+    (h : DVASection2AFullCompliance link)
+    (hTrigger : DVASection2AReportingTrigger link.reportingFacts) :
+    0 < link.reportingFacts.reportIdentity :=
+  dva_s2a_triggered_full_report_requires_positive_identity link h hTrigger
+
 theorem act_only_core_s2a_report_recipient_is_DVA_defined
     (link : DVASection2AReportRecipientDefinitionLink)
     (h : DVASection2AReportRecipientDefinitionLinked link)
