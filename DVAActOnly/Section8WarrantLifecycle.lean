@@ -112,6 +112,17 @@ def DVASection8WarrantLifecycleCompliant
       (f.authorisationFacts.warrantIssued ∧
         f.authorisationFacts.warrantIdentity = some f.statusFacts.warrantIdentity))
 
+theorem dva_s8_1_2_lifecycle_binds_order_and_warrant
+    (f : DVASection8WarrantLifecycleFacts)
+    (h : DVASection8WarrantLifecycleCompliant f) :
+    f.statusFacts.protectionOrderIdentity =
+        f.authorisationFacts.protectionOrderIdentity ∧
+      (f.statusFacts.warrantIssued →
+        (f.authorisationFacts.warrantIssued ∧
+          f.authorisationFacts.warrantIdentity =
+            some f.statusFacts.warrantIdentity)) :=
+  ⟨h.2.2.1, h.2.2.2⟩
+
 /-- Section 8(3) extends the existing clerk-duty model with the
 protection-order court, old-warrant identity and new-warrant party joins. -/
 structure DVASection8FurtherWarrantIdentityFacts where
@@ -503,5 +514,47 @@ example : ¬ DVASection8WarrantAuthorisationCompliant
     DVASection1ProtectionOrderFacts,
     DVASection1CourtQualifies,
     s8WarrantAuthorisation,s8CourtFacts]
+
+
+private def s8WarrantLifecycle : DVASection8WarrantLifecycleFacts :=
+  { authorisationFacts := s8WarrantAuthorisation
+    statusFacts := {
+      protectionOrderIdentity := 10
+      warrantIdentity := 20
+      warrantIssued := True
+      protectionOrderSetAside := False
+      warrantExecuted := False
+      warrantCancelledAfterExecution := False
+      warrantRemainsInForce := True } }
+
+example : DVASection8WarrantLifecycleCompliant s8WarrantLifecycle := by
+  simp [DVASection8WarrantLifecycleCompliant,
+    DVASection8WarrantAuthorisationCompliant,
+    DVASection8WarrantStatusCompliant,
+    DVASection1CourtQualifies,
+    DVASection1ProtectionOrderQualifies,
+    s8WarrantLifecycle,s8WarrantAuthorisation,s8CourtFacts]
+
+example : ¬ DVASection8WarrantLifecycleCompliant
+    { s8WarrantLifecycle with
+      statusFacts := { s8WarrantLifecycle.statusFacts with
+        protectionOrderIdentity := 11 } } := by
+  simp [DVASection8WarrantLifecycleCompliant,
+    DVASection8WarrantAuthorisationCompliant,
+    DVASection8WarrantStatusCompliant,
+    DVASection1CourtQualifies,
+    DVASection1ProtectionOrderQualifies,
+    s8WarrantLifecycle,s8WarrantAuthorisation,s8CourtFacts]
+
+example : ¬ DVASection8WarrantLifecycleCompliant
+    { s8WarrantLifecycle with
+      statusFacts := { s8WarrantLifecycle.statusFacts with
+        warrantIdentity := 21 } } := by
+  simp [DVASection8WarrantLifecycleCompliant,
+    DVASection8WarrantAuthorisationCompliant,
+    DVASection8WarrantStatusCompliant,
+    DVASection1CourtQualifies,
+    DVASection1ProtectionOrderQualifies,
+    s8WarrantLifecycle,s8WarrantAuthorisation,s8CourtFacts]
 
 end DomesticViolenceAct
