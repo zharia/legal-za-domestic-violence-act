@@ -368,10 +368,20 @@ theorem act_only_core_s15_mandatory_cost_order_requires_all_enumerated_categorie
     (hFinal : f.finalProtectionOrderIssuedUnderSection6) :
     f.costOrderMade ∧
       f.costOrderAgainstRespondentIdentity = f.respondentIdentity ∧
+      f.costOrderFinalProtectionOrderIdentity = f.finalProtectionOrderIdentity ∧
+      f.costOrderCourtIdentity = f.finalProtectionOrderCourtIdentity ∧
       ∀ category, category ∈ dvaSection15MandatoryCostCategories →
         category ∈ f.costCategories :=
   dva_s15_2_mandatory_costs_requires_final_protection_order_trigger
     f h hFinal
+
+theorem act_only_core_s15_mandatory_cost_order_binds_same_final_order_and_court
+    (f : DVASection15MandatoryCostsFacts)
+    (h : DVASection15MandatoryCostsOrderQualifies f)
+    (hFinal : f.finalProtectionOrderIssuedUnderSection6) :
+    f.costOrderFinalProtectionOrderIdentity = f.finalProtectionOrderIdentity ∧
+      f.costOrderCourtIdentity = f.finalProtectionOrderCourtIdentity :=
+  dva_s15_2_mandatory_costs_bind_same_final_order_and_court f h hFinal
 
 theorem act_only_core_s7_prohibition_context_binds_direct_complainant_respondent
     (f : DVASection7_1ProhibitionContextFacts)
