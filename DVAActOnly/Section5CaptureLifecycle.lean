@@ -706,8 +706,8 @@ private def s5PostRespondentServicePrescribedLinkFixture :
 
 private def s5PostRespondentServicePrescribedLifecycleFixture :
     DVASection5ServiceReturnPrescribedLifecycleFacts :=
-  { lifecycleFacts := s5ServiceReturnLifecycleFixture
-    prescribedLinkFacts := s5PostRespondentServicePrescribedLinkFixture }
+  ⟨s5ServiceReturnLifecycleFixture,
+    s5PostRespondentServicePrescribedLinkFixture⟩
 
 example : DVASection5ServiceReturnPrescribedLifecycleCompliant
     s5PostRespondentServicePrescribedLifecycleFixture := by
