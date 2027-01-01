@@ -733,12 +733,10 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
 private def s9ParagraphBWeaponCustody : DVASection9ParagraphBWeaponCustodyFacts :=
   { seizureOrderFacts := s9SeizureOrder
     weaponSeized := True
-    distinctiveMarkIdentity := 60
     distinctiveMarkWeaponIdentity := 50
     distinctiveIdentificationMarkAssigned := True
     retainedInPoliceCustody := True
     custodyWeaponIdentity := 50
-    retentionPeriodIdentity := 12
     retentionPeriodCourtIdentity := 1
     retentionPeriodDeterminedByCourt := True
     respondentIsOwner := False
