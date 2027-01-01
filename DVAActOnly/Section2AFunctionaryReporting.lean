@@ -215,7 +215,6 @@ def DVASection2AMayProvideOrRefer
 
 theorem dva_s2a_no_further_service_or_referral_is_permitted
     (f : DVASection2AFunctionaryReportingFacts)
-    (hTrigger : DVASection2AReportingTrigger f)
     (hNoService : ¬ f.furtherServicesProvided)
     (hNoReferral : ¬ f.referralMade) :
     DVASection2AMayProvideOrRefer f := by
