@@ -366,3 +366,10 @@ Source/model record: source/b2-s8-s5-interim-order-warrant-join-2027-01-01.md. E
 **Verification:** code commits `82bb70c389c0748c6b7a87ae02b7c59e03ec8666` and `578217bc5ced37f3d5f9086c413cbcc0b44bc2a7`; exact-head full CI passed at `772a93a4167467bd57bf579c71366f63b2a27bf4`, [workflow 53196816939](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196816939). The DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory passed. **U-195 is closed for this bounded technical continuity gap.**
 
 This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 substantive assurance, outstanding source/commencement/interpretation holds or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+## U-195 — s 9(4)(b) station-commander decision to s 6 final-order lifecycle join — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+The station-commander decision is now composed with the s 6 final-order lifecycle through the s 9(4)(a) notification. Order, respondent, court and final-order trigger continuity are explicit. The existing s 9(4)(b) firearm-authorisation, s 102 fitness and National Commissioner reporting requirements are unchanged. Added order/respondent/court mismatch rejection and active-core projection.
+
+Source/model record: source/b2-s9-s6-station-commander-join-2027-01-01.md. Exact-head full CI [53196816939](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196816939) passed at 772a93a4167467bd57bf579c71366f63b2a27bf4. **U-195 closed** for this bounded join.
