@@ -1831,6 +1831,19 @@ theorem act_only_core_s5_7_requires_same_qualified_clerk
       f.clerkFacts.personIdentity = f.clerkIdentity :=
   ⟨h.1,h.2.1⟩
 
+theorem act_only_core_s5_7_8_lifecycle_requires_prescribed_notification_and_service
+    (f : DVASection5ServiceReturnPrescribedLifecycleFacts)
+    (h : DVASection5ServiceReturnPrescribedLifecycleCompliant f)
+    (hTriggered :
+      f.lifecycleFacts.postRespondentServiceFacts.respondentServedOrReturnReceived) :
+    DVASection1PrescribedQualifies
+        f.prescribedLinkFacts.notificationFormEvidence.prescribedMatter ∧
+      DVASection1PrescribedQualifies
+        f.prescribedLinkFacts.notificationMannerEvidence.prescribedMatter ∧
+      DVASection1PrescribedQualifies
+        f.prescribedLinkFacts.complainantServiceMannerEvidence.prescribedMatter :=
+  dva_s5_7_8_lifecycle_requires_prescribed_notification_and_service f h hTriggered
+
 theorem act_only_core_s5_8_b_requires_same_qualified_clerk
     (f : DVASection5ClerkForwardCopiesFacts)
     (h : DVASection5ClerkForwardCopiesSatisfied f) :
