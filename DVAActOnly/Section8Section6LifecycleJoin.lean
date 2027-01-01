@@ -16,11 +16,16 @@ section 6 final-order service lifecycle.
 warrant authorisation and conditional breach-response handover. -/
 structure DVASection8Section6FinalOrderLifecycleFacts where
   section6LifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts
+  section6ServicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts
+  section6ForwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts
+  section6FinalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts
   section8BreachResponseFacts : DVASection8BreachResponseFacts
 
 def DVASection8Section6FinalOrderLifecycleCompliant
     (f : DVASection8Section6FinalOrderLifecycleFacts) : Prop :=
-  DVASection6FinalOrderCaptureLifecycleCompliant f.section6LifecycleFacts ∧
+  DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+    f.section6LifecycleFacts f.section6ServicePrescribedLinkFacts
+    f.section6ForwardingPrescribedLinkFacts f.section6FinalOrderPrescribedLinkFacts ∧
     DVASection8WarrantLifecycleCompliant
       f.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts ∧
     f.section8BreachResponseFacts.handoverFacts.warrantLifecycleFacts.authorisationFacts.protectionOrderIssued ∧

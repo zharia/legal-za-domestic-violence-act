@@ -14,11 +14,16 @@ to the corresponding document identity in the s 6 final-order lifecycle.
 
 structure DVASection13Section6FinalOrderServiceLifecycleFacts where
   section6LifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts
+  section6ServicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts
+  section6ForwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts
+  section6FinalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts
   section13ServiceFacts : DVASection13SharedResidenceEndToEndFacts
 
 def DVASection13Section6FinalOrderServiceLifecycleCompliant
     (f : DVASection13Section6FinalOrderServiceLifecycleFacts) : Prop :=
-  DVASection6FinalOrderCaptureLifecycleCompliant f.section6LifecycleFacts ∧
+  DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+    f.section6LifecycleFacts f.section6ServicePrescribedLinkFacts
+    f.section6ForwardingPrescribedLinkFacts f.section6FinalOrderPrescribedLinkFacts ∧
     DVASection13SharedResidenceEndToEndCompliant f.section13ServiceFacts ∧
     (match f.section13ServiceFacts.sharedResidenceFacts.serviceFacts.documentGroup with
      | .documentsUnderSection5_3aOr5_4Or6_5a =>

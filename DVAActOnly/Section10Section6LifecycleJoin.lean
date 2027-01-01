@@ -13,11 +13,16 @@ to the actual s 6 final-order identity, issuing court, complainant and responden
 
 structure DVASection10Section6VariationApplicationLifecycleFacts where
   section6LifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts
+  section6ServicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts
+  section6ForwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts
+  section6FinalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts
   variationApplicationFacts : DVASection10VariationApplicationFacts
 
 def DVASection10Section6VariationApplicationLifecycleCompliant
     (f : DVASection10Section6VariationApplicationLifecycleFacts) : Prop :=
-  DVASection6FinalOrderCaptureLifecycleCompliant f.section6LifecycleFacts ∧
+  DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+    f.section6LifecycleFacts f.section6ServicePrescribedLinkFacts
+    f.section6ForwardingPrescribedLinkFacts f.section6FinalOrderPrescribedLinkFacts ∧
     DVASection10VariationApplicationCompliant f.variationApplicationFacts ∧
     f.variationApplicationFacts.applicationMade ∧
     f.variationApplicationFacts.protectionOrderIssuedUnderSection6 ∧
@@ -87,11 +92,16 @@ theorem dva_s10_s6_join_rejects_wrong_complainant
 /-- Full s 10 court-decision route joined to the same s 6 final order. -/
 structure DVASection10Section6CourtDecisionLifecycleFacts where
   section6LifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts
+  section6ServicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts
+  section6ForwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts
+  section6FinalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts
   courtDecisionFacts : DVASection10CourtDecisionFacts
 
 def DVASection10Section6CourtDecisionLifecycleCompliant
     (f : DVASection10Section6CourtDecisionLifecycleFacts) : Prop :=
-  DVASection6FinalOrderCaptureLifecycleCompliant f.section6LifecycleFacts ∧
+  DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+    f.section6LifecycleFacts f.section6ServicePrescribedLinkFacts
+    f.section6ForwardingPrescribedLinkFacts f.section6FinalOrderPrescribedLinkFacts ∧
     DVASection10CourtDecisionCompliant f.courtDecisionFacts ∧
     f.courtDecisionFacts.courtOrderIssued ∧
     f.courtDecisionFacts.proceedingsFacts.applicationFacts.applicationMade ∧
@@ -157,11 +167,16 @@ theorem dva_s10_s6_court_decision_join_rejects_wrong_application_order_identity
 same section 6 final-order lifecycle and both parties. -/
 structure DVASection10Section6ClerkNoticeLifecycleFacts where
   section6LifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts
+  section6ServicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts
+  section6ForwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts
+  section6FinalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts
   clerkNoticeFacts : DVASection10ClerkNoticeIdentityFacts
 
 def DVASection10Section6ClerkNoticeLifecycleCompliant
     (f : DVASection10Section6ClerkNoticeLifecycleFacts) : Prop :=
-  DVASection6FinalOrderCaptureLifecycleCompliant f.section6LifecycleFacts ∧
+  DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+    f.section6LifecycleFacts f.section6ServicePrescribedLinkFacts
+    f.section6ForwardingPrescribedLinkFacts f.section6FinalOrderPrescribedLinkFacts ∧
     DVASection10ClerkNoticeIdentityCompliant f.clerkNoticeFacts ∧
     f.clerkNoticeFacts.baseFacts.protectionOrderVariedOrSetAside ∧
     f.clerkNoticeFacts.decisionFacts.proceedingsFacts.applicationFacts.protectionOrderIdentity =

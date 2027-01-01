@@ -13,11 +13,16 @@ decision to the same section 6 final order, respondent and issuing court.
 
 structure DVASection9Section6StationCommanderDecisionLifecycleFacts where
   section6LifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts
+  section6ServicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts
+  section6ForwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts
+  section6FinalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts
   section9DecisionFacts : DVASection9StationCommanderDecisionFacts
 
 def DVASection9Section6StationCommanderDecisionLifecycleCompliant
     (f : DVASection9Section6StationCommanderDecisionLifecycleFacts) : Prop :=
-  DVASection6FinalOrderCaptureLifecycleCompliant f.section6LifecycleFacts ∧
+  DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+    f.section6LifecycleFacts f.section6ServicePrescribedLinkFacts
+    f.section6ForwardingPrescribedLinkFacts f.section6FinalOrderPrescribedLinkFacts ∧
     DVASection9StationCommanderDecisionCompliant f.section9DecisionFacts ∧
     f.section9DecisionFacts.notificationFacts.protectionOrderIdentity =
       f.section6LifecycleFacts.finalOrderIdentity ∧

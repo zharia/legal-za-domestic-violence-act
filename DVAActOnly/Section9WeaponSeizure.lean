@@ -364,11 +364,16 @@ same final order, respondent and issuing court as the compliant s 6 final-order
 lifecycle. This is a cross-section identity join, not a new statutory duty. -/
 structure DVASection9Section6FinalOrderNotificationLifecycleFacts where
   section6LifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts
+  section6ServicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts
+  section6ForwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts
+  section6FinalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts
   section9NotificationFacts : DVASection9FinalOrderNotificationIdentityFacts
 
 def DVASection9Section6FinalOrderNotificationLifecycleCompliant
     (f : DVASection9Section6FinalOrderNotificationLifecycleFacts) : Prop :=
-  DVASection6FinalOrderCaptureLifecycleCompliant f.section6LifecycleFacts ∧
+  DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+    f.section6LifecycleFacts f.section6ServicePrescribedLinkFacts
+    f.section6ForwardingPrescribedLinkFacts f.section6FinalOrderPrescribedLinkFacts ∧
     DVASection9FinalOrderNotificationIdentityCompliant f.section9NotificationFacts ∧
     f.section9NotificationFacts.protectionOrderIdentity =
       f.section6LifecycleFacts.finalOrderIdentity ∧
