@@ -3337,6 +3337,43 @@ theorem act_only_core_s10_s6_court_decision_uses_same_issuing_court
       f.section6LifecycleFacts.courtIdentity :=
   dva_s10_s6_court_decision_uses_same_issuing_court f h
 
+
+theorem act_only_core_s10_s6_prescribed_application_uses_same_application_and_order
+    (f : DVASection10Section6VariationApplicationPrescribedLifecycleFacts)
+    (h : DVASection10Section6VariationApplicationPrescribedLifecycleCompliant f)
+    (hApplication : f.lifecycleFacts.variationApplicationFacts.applicationMade) :
+    f.prescribedApplicationFacts.prescribedMannerEvidence.useSite =
+        .section10VariationApplicationManner ∧
+      f.prescribedApplicationFacts.prescribedMannerEvidence.eventIdentity =
+        f.lifecycleFacts.variationApplicationFacts.applicationNoticeIdentity ∧
+      f.prescribedApplicationFacts.prescribedMannerEvidence.matterIdentity =
+        f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity :=
+  dva_s10_s6_prescribed_application_uses_same_application_and_order f h hApplication
+
+theorem act_only_core_s10_s6_court_decision_prescribed_application_uses_same_application
+    (f : DVASection10Section6CourtDecisionPrescribedLifecycleFacts)
+    (h : DVASection10Section6CourtDecisionPrescribedLifecycleCompliant f)
+    (hApplication :
+      f.lifecycleFacts.courtDecisionFacts.proceedingsFacts.applicationFacts.applicationMade) :
+    f.prescribedApplicationFacts.prescribedMannerEvidence.eventIdentity =
+      f.lifecycleFacts.courtDecisionFacts.proceedingsFacts.applicationFacts.applicationNoticeIdentity ∧
+    f.prescribedApplicationFacts.prescribedMannerEvidence.matterIdentity =
+      f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity :=
+  dva_s10_s6_court_decision_prescribed_application_uses_same_application
+    f h hApplication
+
+theorem act_only_core_s10_s6_clerk_notice_prescribed_application_uses_same_application
+    (f : DVASection10Section6ClerkNoticePrescribedLifecycleFacts)
+    (h : DVASection10Section6ClerkNoticePrescribedLifecycleCompliant f)
+    (hApplication :
+      f.lifecycleFacts.clerkNoticeFacts.decisionFacts.proceedingsFacts.applicationFacts.applicationMade) :
+    f.prescribedApplicationFacts.prescribedMannerEvidence.eventIdentity =
+      f.lifecycleFacts.clerkNoticeFacts.decisionFacts.proceedingsFacts.applicationFacts.applicationNoticeIdentity ∧
+    f.prescribedApplicationFacts.prescribedMannerEvidence.matterIdentity =
+      f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity :=
+  dva_s10_s6_clerk_notice_prescribed_application_uses_same_application
+    f h hApplication
+
 theorem act_only_core_s10_1_b_opposition_deadline_is_ten_days
     (application : DVASection10VariationApplicationFacts)
     (f : DVASection10OppositionFacts)
