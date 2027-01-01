@@ -380,3 +380,10 @@ Source/model record: source/b2-s9-s6-station-commander-join-2027-01-01.md. Exact
 The s 10(1) application is joined to the actual s 6 final-order lifecycle for same order, court, complainant and respondent identities. The composition requires an actually made application and preserves the existing applicant-role, written-notice and prescribed-manner conditions. Added mismatch rejection and active-core projection.
 
 Source/model record: source/b2-s10-s6-variation-join-2027-01-01.md. Exact-head full CI [53197085103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53197085103) passed at 9f4c82c54b2e25da781438c3daf1193bdd24130a. **U-196 closed** for this bounded join.
+
+
+## U-197 — s 10 court-decision to s 6 final-order lifecycle join — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+The s 10 court decision is now joined to the s 6 final-order lifecycle through the application and resulting court order. Order, court, complainant and respondent identities are bound to the same s 6 order; the resulting court-order identity is also bound. The s 10(2) discretionary conditions are unchanged. Added mismatch rejection and active-core projection.
+
+Source/model record: source/b2-s10-s6-court-decision-join-2027-01-01.md. Exact-head full CI [53197364444](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53197364444) passed at d925f5b30aba41ef132deca70eea167bd4c2c6ba. **U-197 closed** for this bounded join.
