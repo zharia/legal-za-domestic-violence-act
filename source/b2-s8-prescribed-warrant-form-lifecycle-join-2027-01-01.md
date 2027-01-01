@@ -25,7 +25,7 @@ Implementation commits:
 - `2f7e2c0d0b35105785cc760e10b6358e025f3826` — lifecycle composition wrappers.
 - `3f10d87e5f8ede4758c5b6d2812502005e99bec7` — active-core projections.
 
-Exact-head full CI is pending. This increment is not accepted until the DVA-only boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory all pass.
+Exact-head full CI [53205327583](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53205327583) passed all gates: DVA-only import boundary, whitespace validation, proof-hole scan, pinned toolchain/Lake resolution, complete Lean build and executable model inventory. **U-213 is accepted** for this bounded s 8(1)(a) composition gap.
 
 ## Scope and remaining work
 
