@@ -8,7 +8,7 @@
 - [x] A5: all 52 section 1 definition candidates scanned and dispositioned; 72/72 prescribed-use sites joined; 46-hit domestic-violence umbrella scan accepted.
 - [x] B1 whole-Act source hierarchy: 693/693 nested IDs and 27/27 Preamble/Schedule units reconciled; 720/720 locator paths mapped.
 - [x] A1 technical source-evidence tranche: 35 current components / 49 version-operation rows, targeted Gazette image review and discrepancy dispositions accepted. Only the independent legal-review and source-boundary holds remain.
-- [x] Batch 16 focused closures U-158–U-191, including actor/order/event identity corrections, semantic-vacuity dispositions and exact structural inventories, as individually recorded in the Batch 16 increment.
+- [x] Batch 16 focused closures U-158–U-194, including actor/order/event identity corrections, semantic-vacuity dispositions and exact structural inventories, as individually recorded in the Batch 16 increment.
 - [x] U-027 closed for current-Act s 4/s 4A model and traceability scope against accepted Batches 12 and 13.
 
 ## Active technical work
@@ -1114,3 +1114,13 @@ These are internal correlation-integrity constraints. They must not be described
 - [x] Add order/court mismatch rejection and conditional respondent mismatch regression.
 - [x] Expose the composition through the active core.
 - [x] Exact-head full CI passed at d30edd4d1baa33e38a8418d04df74ca559f6a086 ([workflow 53196258747](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196258747)).
+
+
+### U-194 — s 5(2) interim-order to s 8 warrant/handover identity join — CLOSED
+
+- [x] Join s 8 warrant authorisation order identity to the s 5(2) interim-order identity.
+- [x] Join issuing-court identity and require the s 5 interim source/use-context.
+- [x] When handover occurs, bind handover order and respondent to the s 5 lifecycle and require full s 8 breach-response compliance.
+- [x] Add order/court mismatch rejection and conditional respondent mismatch regression.
+- [x] Expose the composition through the active core.
+- [x] Exact-head full CI passed at 8d8b43cc0e1246f89c020232815f1b99cf5f445f ([workflow 53196441514](https://github.com/zharia/legal-za-domestic-violence-act)).
