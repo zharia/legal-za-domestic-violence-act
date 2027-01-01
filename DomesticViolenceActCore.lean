@@ -149,7 +149,6 @@ import DVAActOnly.Section12RespondentLink
 import DVAActOnly.RespondentDomesticViolenceEvidenceLink
 import DVAActOnly.Weapon
 import DVAActOnly.ClosingProvisions
-import DVAActOnly.Schedule
 import DVAActOnly.Coverage
 
 /-!
