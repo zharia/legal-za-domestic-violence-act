@@ -41,7 +41,7 @@ def DVASection13AlternativeServiceExecutionCompliant
         (f.servedPersonIdentity = some f.personAffectedIdentity ∧
           f.alternativeServiceMatchesOrderSpecification)))) ∧
   (f.alternativeServiceWasEffected →
-    0 < f.serviceAttemptEventIdentity))
+    0 < f.serviceAttemptEventIdentity)
 
 
 theorem dva_s13_1_c_effected_alternative_service_requires_positive_event_identity
