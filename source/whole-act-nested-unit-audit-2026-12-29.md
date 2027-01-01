@@ -462,3 +462,17 @@ The shared s 7(1) context now requires the respondent identity in direct complai
 The 18 front-matter units, nine Schedule units, s 5C and s 7 structural component headings, and all 185 section 1 units now have explicit model or non-operative structural dispositions. See `source/b2-whole-act-720-source-unit-closure-2027-01-01.md`.
 
 Exact-head full CI passed at `a79438f5390b178c304173cd2b6d64b9cc40b0cc` ([53112135956](https://github.com/zharia/legal-za-domestic-violence-act)). This closes source-unit mapping/reverse traceability only. Cross-section semantic-vacuity/identity integrity, A1 source currency/effective intervals, U-083/U-096, commencement holds and independent legal review remain open.
+
+## Independent historical-input verification — 1 January 2027
+
+The 676-row input membership was independently parsed and compared with the historical register fetched at commit `9702a29a13676f5b11770272186eaea76f0106c2`. The historical register blob SHA matches the recorded `d3a7f82f9b4924e01e1d2082818430b380c84739`. Verification results:
+
+- Historical snapshot: 686 rows, 686 unique canonical IDs.
+- Input manifest: 676 rows, 676 unique IDs, zero duplicates.
+- Every input ID exists in the historical snapshot and the current register.
+- Exact historical set difference: the ten supplemental nodes listed in this manifest; no other exclusions.
+- Category arithmetic: 35 component headings + 589 labelled source-unit candidates + 52 section 1 definition parents = 676.
+- Current nested register: 693 rows/unique IDs; exactly seven later-added units beyond the historical 686-row snapshot, all listed separately in this manifest.
+- No missing historical input IDs; no overlap error between the historical input and the seven later-added nodes.
+
+**Disposition:** historical input membership/provenance is closed. The original generator executable is not stored in this repository; this verification proves the exact input set against its historical source snapshot and deterministic category rule, not byte-for-byte execution of an unavailable generator binary.

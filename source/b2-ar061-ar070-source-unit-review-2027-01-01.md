@@ -135,3 +135,18 @@ The controlling consolidated text and retained-text collation state that regulat
 ## Batch 7 acceptance — U-146 corrected and verified
 
 Batch 7 AR-061–AR-070 is accepted for its 47 statutory paths. U-145's row-level join and count convention are closed. U-146 is closed following a correction to the retained s 13(2) interpretation: the source expressly specifies lack of means; the typed model now includes that condition and both beneficiary classes, removes the unsupported court-appropriateness requirement, and binds the beneficiary to the DVA complainant/respondent definition. Exact-head full CI passed at `e490629da79882bdfac6d668d0650d6b7c83ae5c` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53102778196)).
+
+
+## Independent historical-input verification — 1 January 2027
+
+The 676-row input membership was independently parsed and compared with the historical register fetched at commit `9702a29a13676f5b11770272186eaea76f0106c2`. The historical register blob SHA matches the recorded `d3a7f82f9b4924e01e1d2082818430b380c84739`. Verification results:
+
+- Historical snapshot: 686 rows, 686 unique canonical IDs.
+- Input manifest: 676 rows, 676 unique IDs, zero duplicates.
+- Every input ID exists in the historical snapshot and the current register.
+- Exact historical set difference: the ten supplemental nodes listed in this manifest; no other exclusions.
+- Category arithmetic: 35 component headings + 589 labelled source-unit candidates + 52 section 1 definition parents = 676.
+- Current nested register: 693 rows/unique IDs; exactly seven later-added units beyond the historical 686-row snapshot, all listed separately in this manifest.
+- No missing historical input IDs; no overlap error between the historical input and the seven later-added nodes.
+
+**Disposition:** historical input membership/provenance is closed. The original generator executable is not stored in this repository; this verification proves the exact input set against its historical source snapshot and deterministic category rule, not byte-for-byte execution of an unavailable generator binary.

@@ -33,3 +33,18 @@ This closes the identified unnumbered/nested attachment gaps for these 18 units.
 ## s 5B(5)(a) and final operative-node attachment status
 
 The s 5B(5)(a) predicate now also binds the identity of the affidavit received by the court to the affidavit whose provider and information are modelled; a negative regression rejects substitution of a different received affidavit. Exact-head full CI [52576567647](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52576567647) passed at `bc33a3a58355db6168a79e183ff012eb3b7b86af`. The current 693-node attachment relation has 483 attached, 210 unattached and 22 multiply attached IDs; the 210 unattached nodes are 184 section 1 definition nodes and 26 component roots.
+
+
+## Independent historical-input verification — 1 January 2027
+
+The 676-row input membership was independently parsed and compared with the historical register fetched at commit `9702a29a13676f5b11770272186eaea76f0106c2`. The historical register blob SHA matches the recorded `d3a7f82f9b4924e01e1d2082818430b380c84739`. Verification results:
+
+- Historical snapshot: 686 rows, 686 unique canonical IDs.
+- Input manifest: 676 rows, 676 unique IDs, zero duplicates.
+- Every input ID exists in the historical snapshot and the current register.
+- Exact historical set difference: the ten supplemental nodes listed in this manifest; no other exclusions.
+- Category arithmetic: 35 component headings + 589 labelled source-unit candidates + 52 section 1 definition parents = 676.
+- Current nested register: 693 rows/unique IDs; exactly seven later-added units beyond the historical 686-row snapshot, all listed separately in this manifest.
+- No missing historical input IDs; no overlap error between the historical input and the seven later-added nodes.
+
+**Disposition:** historical input membership/provenance is closed. The original generator executable is not stored in this repository; this verification proves the exact input set against its historical source snapshot and deterministic category rule, not byte-for-byte execution of an unavailable generator binary.

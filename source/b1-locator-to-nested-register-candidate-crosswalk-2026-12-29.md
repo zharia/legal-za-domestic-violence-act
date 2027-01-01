@@ -1645,3 +1645,17 @@ The Preamble and Schedule hierarchy/meaning are established in `source/b1-preamb
 All **693/693** nested-source IDs are now linked to a DVA-only module/predicate/test or explicit non-operative structural disposition, with reverse module-to-source mapping. The 27 separate Preamble/Schedule source units are also mapped, completing the **720/720** locator ledger. See `source/b2-whole-act-720-source-unit-closure-2027-01-01.md`.
 
 The remaining global gate is not missing source-unit coverage; it is semantic-vacuity/cross-section identity assurance, A1 current-source/effective-interval reconciliation, commencement/interpretation holds and independent legal review.
+
+## Independent historical-input verification — 1 January 2027
+
+The 676-row input membership was independently parsed and compared with the historical register fetched at commit `9702a29a13676f5b11770272186eaea76f0106c2`. The historical register blob SHA matches the recorded `d3a7f82f9b4924e01e1d2082818430b380c84739`. Verification results:
+
+- Historical snapshot: 686 rows, 686 unique canonical IDs.
+- Input manifest: 676 rows, 676 unique IDs, zero duplicates.
+- Every input ID exists in the historical snapshot and the current register.
+- Exact historical set difference: the ten supplemental nodes listed in this manifest; no other exclusions.
+- Category arithmetic: 35 component headings + 589 labelled source-unit candidates + 52 section 1 definition parents = 676.
+- Current nested register: 693 rows/unique IDs; exactly seven later-added units beyond the historical 686-row snapshot, all listed separately in this manifest.
+- No missing historical input IDs; no overlap error between the historical input and the seven later-added nodes.
+
+**Disposition:** historical input membership/provenance is closed. The original generator executable is not stored in this repository; this verification proves the exact input set against its historical source snapshot and deterministic category rule, not byte-for-byte execution of an unavailable generator binary.

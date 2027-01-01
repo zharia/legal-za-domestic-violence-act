@@ -744,3 +744,18 @@ This manifest closes the reproducibility of the current 693-row output attachmen
 ## Disposition of the 26 unattached component roots — 29 December 2026
 
 The 26 unattached component-root IDs are classified as structural headings/container roots with no independent operative source proposition. Their child source units remain separately represented. See `source/b1-b2-unattached-component-root-disposition-2026-12-29.md`. This leaves 184 unattached section 1 definition nodes for the A5 consumer audit; the raw output relation remains 483 attached / 210 unattached / 22 multiply attached / zero unknown.
+
+
+## Independent historical-input verification — 1 January 2027
+
+The 676-row input membership was independently parsed and compared with the historical register fetched at commit `9702a29a13676f5b11770272186eaea76f0106c2`. The historical register blob SHA matches the recorded `d3a7f82f9b4924e01e1d2082818430b380c84739`. Verification results:
+
+- Historical snapshot: 686 rows, 686 unique canonical IDs.
+- Input manifest: 676 rows, 676 unique IDs, zero duplicates.
+- Every input ID exists in the historical snapshot and the current register.
+- Exact historical set difference: the ten supplemental nodes listed in this manifest; no other exclusions.
+- Category arithmetic: 35 component headings + 589 labelled source-unit candidates + 52 section 1 definition parents = 676.
+- Current nested register: 693 rows/unique IDs; exactly seven later-added units beyond the historical 686-row snapshot, all listed separately in this manifest.
+- No missing historical input IDs; no overlap error between the historical input and the seven later-added nodes.
+
+**Disposition:** historical input membership/provenance is closed. The original generator executable is not stored in this repository; this verification proves the exact input set against its historical source snapshot and deterministic category rule, not byte-for-byte execution of an unavailable generator binary.

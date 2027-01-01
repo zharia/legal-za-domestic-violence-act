@@ -59,3 +59,18 @@ The s 4(6) nested node `DVA:s-4:L794:6` is now attached to AR-017. Historical s 
 ## Output attachment metric update — 29 December 2026
 
 Current output metrics: 693 nested nodes; 483 attached; 210 unattached; 22 multiply attached; zero unknown. The remaining unattached nodes are exactly 184 section 1 definition nodes and 26 component roots. The historical 676-row input is unchanged; 481 are attached to AR rows and 195 are outside the AR anchor relation. The 18-node closure is listed in `source/b1-b2-unattached-operative-node-closure-2026-12-29.md`; exact-head CI [52576276029](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52576276029) passed. The canonical locator mapping remains 720/720 and the historical input membership remains 676 rows. These output metrics do not alter the canonical-ID denominator and do not imply semantic acceptance.
+
+
+## Independent historical-input verification — 1 January 2027
+
+The 676-row input membership was independently parsed and compared with the historical register fetched at commit `9702a29a13676f5b11770272186eaea76f0106c2`. The historical register blob SHA matches the recorded `d3a7f82f9b4924e01e1d2082818430b380c84739`. Verification results:
+
+- Historical snapshot: 686 rows, 686 unique canonical IDs.
+- Input manifest: 676 rows, 676 unique IDs, zero duplicates.
+- Every input ID exists in the historical snapshot and the current register.
+- Exact historical set difference: the ten supplemental nodes listed in this manifest; no other exclusions.
+- Category arithmetic: 35 component headings + 589 labelled source-unit candidates + 52 section 1 definition parents = 676.
+- Current nested register: 693 rows/unique IDs; exactly seven later-added units beyond the historical 686-row snapshot, all listed separately in this manifest.
+- No missing historical input IDs; no overlap error between the historical input and the seven later-added nodes.
+
+**Disposition:** historical input membership/provenance is closed. The original generator executable is not stored in this repository; this verification proves the exact input set against its historical source snapshot and deterministic category rule, not byte-for-byte execution of an unavailable generator binary.
