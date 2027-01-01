@@ -586,6 +586,26 @@ theorem dva_s4a_11_expiry_report_rejects_wrong_report_manner_matter
   intro h
   exact hWrong h.2.2.2.2.1
 
+
+example : DVASection4AClerkNotificationEventIdentitiesPositive
+    { clerkIdentity := 50
+      clerkFacts := {
+        personIdentity := 50
+        role := .clerk
+        appointedUnderReferencedMagistratesCourtsActSection13 := True }
+      complainantIdentity := 90
+      applicationOutcomeKnown := False
+      complainantNotifiedOfApplicationOutcome := False
+      monitoringNoticeIssued := False
+      noticeServedOnRespondentOrReturnReceived := False
+      complainantNotifiedOfNoticeService := False
+      certifiedCopyOfNoticeForwardedToComplainant := False
+      notificationsAndForwardingInPrescribedFormAndManner := False
+      applicationOutcomeNotificationIdentity := 0
+      serviceNotificationIdentity := 0
+      certifiedCopyForwardIdentity := 0 } := by
+  simp [DVASection4AClerkNotificationEventIdentitiesPositive]
+
 end DomesticViolenceActexample : DVASection4AClerkNotificationEventIdentitiesPositive
     { clerkIdentity := 50
       clerkFacts := {
