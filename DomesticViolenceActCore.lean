@@ -3253,6 +3253,21 @@ theorem act_only_core_s9_4_b_station_commander_joins_same_section6_order_respond
         f.section6LifecycleFacts.courtIdentity :=
   dva_s9_4_b_section6_join_binds_same_order_respondent_and_court f h
 
+
+theorem act_only_core_s9_4_a_prescribed_notification_uses_same_event_and_final_order
+    (f : DVASection9Section6NotificationPrescribedLifecycleFacts)
+    (h : DVASection9Section6NotificationPrescribedLifecycleCompliant f)
+    (hTriggered :
+      f.lifecycleFacts.section9DecisionFacts.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent) :
+    f.prescribedNotificationFacts.prescribedMannerEvidence.useSite =
+        .section9FinalOrderNotificationManner ∧
+      f.prescribedNotificationFacts.prescribedMannerEvidence.eventIdentity =
+        f.lifecycleFacts.section9DecisionFacts.notificationFacts.baseFacts.notificationEventIdentity ∧
+      f.prescribedNotificationFacts.prescribedMannerEvidence.matterIdentity =
+        f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity :=
+  dva_s9_s6_prescribed_notification_uses_same_event_and_final_order
+    f h hTriggered
+
 theorem act_only_core_s9_4_b_station_commander_fitness_determination_and_report
     (f : DVASection9StationCommanderDecisionFacts)
     (h : DVASection9StationCommanderDecisionCompliant f)
