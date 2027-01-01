@@ -287,6 +287,25 @@ theorem dva_s5_4_b_no_order_notification_requires_positive_event_identity
     0 < f.notificationEventIdentity :=
   (h.2.2 hNoOrder).1
 
+theorem dva_s5_4_b_no_order_notification_requires_positive_application_identity
+    (f : DVASection5ClerkNoInterimOrderNotificationFacts)
+    (h : DVASection5ClerkNoInterimOrderNotificationSatisfied f)
+    (hNoOrder : f.interimOrderNotIssued) :
+    0 < f.applicationIdentity :=
+  (h.2.2 hNoOrder).2.1
+
+theorem dva_s5_4_b_rejects_zero_application_identity
+    (f : DVASection5ClerkNoInterimOrderNotificationFacts)
+    (hNoOrder : f.interimOrderNotIssued)
+    (hZero : f.applicationIdentity = 0) :
+    ¬ DVASection5ClerkNoInterimOrderNotificationSatisfied f := by
+  intro h
+  have hPositive :=
+    dva_s5_4_b_no_order_notification_requires_positive_application_identity
+      f h hNoOrder
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
 theorem dva_s5_4_b_rejects_zero_notification_event_identity
     (f : DVASection5ClerkNoInterimOrderNotificationFacts)
     (hNoOrder : f.interimOrderNotIssued)
