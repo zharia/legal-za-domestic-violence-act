@@ -1,6 +1,6 @@
-## Superseding continuation — 2 January 2027: U-225–U-229 cross-section lifecycle compositions accepted
+## Superseding continuation — 2 January 2027: U-225–U-230 cross-section lifecycle compositions accepted
 
-**Latest accepted code head:** `e130df7fbb0a5a94199a54769057c59642bb012f`; exact-head full CI [53217353391](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53217353391) passed every gate, including executable model inventory. U-219–U-229 are accepted bounded technical corrections.
+**Latest accepted code head:** `1230ea51de431a3ddfaefebd7f5971d0a7d2cd45`; exact-head full CI [53217904181](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53217904181) passed every gate, including executable model inventory. U-219–U-230 are accepted bounded technical corrections.
 
 **U-225 — s 10(1)(a) prescribed application evidence:** wrappers for variation-application, court-decision and clerk-notice routes require the typed prescribed-use record to contain the exact application facts used by the corresponding s 10/s 6 lifecycle. Extraction binds use-site, application-notice event and protection-order matter to the same s 6 final order; detached-application rejection and active-core projections are included. Exact-head CI [53215006925](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215006925) passed at `87ab7d632111c304f2e38a7ecfd94b40915b7ec4`.
 
@@ -10,7 +10,9 @@
 
 **U-228 — s 13(1)(c) alternative service of a s 6 document:** added a cross-section composition requiring effected alternative-service execution and prescribed evidence to concern the same s 6 document, affected party and service event. The document route distinguishes the respondent-side original order from the complainant-side certified copy/warrant. No unsupported same-court condition is added. Negative theorems reject detached prescribed facts, wrong s 6 service event and wrong document/party. The prescribed-use evidence trigger remains tied to the court making the alternative-service order; actual execution is separately required. Exact-head CI [53216919709](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53216919709) passed at `d3d3766162381894de5832479eef10261e0b905a`.
 
-**U-229 — s 13(1)(c) alternative service of a s 5 interim order:** added a composition requiring the effected alternative-service execution and prescribed evidence to concern the exact s 5 interim-order document and one of its application parties. The s 5 capture/notification record does not contain a service-event field, so no false event equality is asserted; the alternative-service execution retains its own positive event identity. Exact-head CI [53217353391](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53217353391) passed at `e130df7fbb0a5a94199a54769057c59642bb012f`.
+**U-229 — s 13(1)(c) alternative service of a s 5 interim order:** added a composition requiring the effected alternative-service execution and prescribed evidence to concern the exact s 5 interim-order document and one of its application parties. The s 5 capture/notification record has no service-event field, so no false event equality is asserted; the alternative-service execution retains its own positive event identity. Exact-head CI [53217353391](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53217353391) passed at `e130df7fbb0a5a94199a54769057c59642bb012f`.
+
+**U-230 — s 13(1)(c) alternative service of the s 5(4)(a) show-cause notice:** added an explicit alternative-service branch for the no-interim-order route. It preserves the prescribed notice-form requirement and service of the application/supporting affidavits, but does not incorrectly require ordinary `serviceEffectedInPrescribedManner` alongside a court-ordered alternative. It binds the alternative execution to the same show-cause notice, respondent and s 5 service event, with detached-execution, wrong-document, wrong-event and wrong-respondent rejections. Exact-head CI [53217904181](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53217904181) passed at `1230ea51de431a3ddfaefebd7f5971d0a7d2cd45`.
 
 Source records:
 - `source/b2-s10-prescribed-application-s6-lifecycle-composition-2027-01-02.md`
@@ -18,6 +20,7 @@ Source records:
 - `source/b2-s9-final-order-prescribed-notification-s6-lifecycle-2027-01-02.md`
 - `source/b2-s13-alternative-service-section6-document-lifecycle-join-2027-01-02.md`
 - `source/b2-s13-alternative-service-section5-interim-order-lifecycle-join-2027-01-02.md`
+- `source/b2-s13-alternative-service-section5-no-order-show-cause-lifecycle-join-2027-01-02.md`
 
 **Remaining project gates:** global Batch 16A–16F assurance; U-157 substantive reverse traceability; statutory interpretation/commencement holds U-056/U-076/U-078/U-083/U-096/U-177 and s 6A; independent qualified South African legal review; and exact-head CI after this documentation synchronization. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
