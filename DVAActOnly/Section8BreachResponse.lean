@@ -193,7 +193,8 @@ structure DVASection8NoticeFacts where
 def DVASection8NoticeCompliant
     (f : DVASection8NoticeFacts) : Prop :=
   f.noticeIssued →
-    (f.respondentNameSpecified ∧
+    (0 < f.noticeIdentity ∧
+      f.respondentNameSpecified ∧
       f.respondentResidentialAddressSpecified ∧
       f.respondentWorkAddressSpecified ∧
       f.respondentOccupationOrStatusSpecified ∧
@@ -230,6 +231,24 @@ structure DVASection8ComplainantChargeRightsFacts where
   memberInformedComplainantOfSimultaneousChargeRight : Prop
   memberExplainedHowToLaySimultaneousCharge : Prop
 
+
+theorem dva_s8_4_c_issued_notice_requires_positive_identity
+    (f : DVASection8NoticeFacts)
+    (h : DVASection8NoticeCompliant f)
+    (hIssued : f.noticeIssued) :
+    0 < f.noticeIdentity :=
+  (h hIssued).1
+
+theorem dva_s8_4_c_rejects_zero_notice_identity
+    (f : DVASection8NoticeFacts)
+    (hIssued : f.noticeIssued)
+    (hZero : f.noticeIdentity = 0) :
+    ¬ DVASection8NoticeCompliant f := by
+  intro h
+  have hPositive := dva_s8_4_c_issued_notice_requires_positive_identity f h hIssued
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
 theorem dva_s8_4_d_duplicate_original_has_prima_facie_effect
     (f : DVASection8NoticeFacts)
     (h : DVASection8NoticeCompliant f)
@@ -237,7 +256,7 @@ theorem dva_s8_4_d_duplicate_original_has_prima_facie_effect
     (hProduced : f.duplicateOriginalProducedInCourt) :
     f.duplicateOriginalProductionIsPrimaFacieProofOriginalHandedToRespondent := by
   rcases h hIssued with
-    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
       hPrimaFacie⟩
   exact hPrimaFacie hProduced
 
