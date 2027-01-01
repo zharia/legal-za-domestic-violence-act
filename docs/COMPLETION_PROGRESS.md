@@ -1,8 +1,8 @@
 ## Current authoritative status — 1 January 2027
 
-**Latest accepted code head:** `bd50951cea807ad935a4e25e14b424abb97b80d1` on `main`. Exact-head full CI [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed every gate: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. No Lean warnings were emitted in the accepted build.
+**Latest accepted code head:** `341666ad568b3103953b86c10ae26501db194156` on `main`. Exact-head full CI [53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed every gate: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. No Lean warnings were emitted in the accepted build.
 
-**Batch 16 focused closures:** U-180–U-190 focused structural, actor/order, service-event, metadata and cross-section lifecycle corrections. U-188 removes disconnected s 9(3) metadata; U-189 binds s 9(4)(a) notification to the s 6 final-order lifecycle; U-190 binds the s 6(6)(a) forwarding record to that same final-order lifecycle. These are bounded technical closures; the global 16A–16F audit remains open.
+**Batch 16 focused closures:** U-180–U-191 focused structural, actor/order, service-event, metadata and cross-section lifecycle corrections. U-188 removes disconnected s 9(3) metadata; U-189 binds s 9(4)(a) notification to the s 6 final-order lifecycle; U-190 binds the s 6(6)(a) forwarding record to that same final-order lifecycle. These are bounded technical closures; the global 16A–16F audit remains open.
 
 **Accepted foundation:** AR-001–AR-093; A5's 52 definition candidates and 72 prescribed-use joins; AR-011–AR-030; 18 Preamble/Arrangement units; 185 section 1 source units; and 720/720 source-path mappings.
 
@@ -747,3 +747,10 @@ Code commits: `2e01cd808b8b5291b73a4b714510d9cffa9f580f`, `9bde64cf37fedb0e5f26f
 - **U-190:** joined the s 6(6)(a) forwarding record to the same s 6 final-order lifecycle; exact-head full CI [53193943686](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193943686) passed after correcting the issuing-court projection affected by the additional conjunct.
 
 These are bounded accepted sub-gates, not global Batch 16 closure. The remaining work is the global 16A–16F actor/order/event/alternatives/vacuity/reverse-traceability audit and U-157 substantive assurance. Independent qualified South African legal review, unresolved statutory interpretation and commencement/source holds remain release blockers. **Project status remains IN PROGRESS — NOT COMPLETE.** The exact-head CI for this documentation checkpoint is pending.
+
+
+## 1 January 2027 — Batch 16D U-191 s 8(1) statutory-scope correction — ACCEPTED
+
+The s 8(1) model now covers both statutory routes expressly named by Act 14/2021 s 14(a): a protection order in terms of s 5(2) and a final protection order in terms of s 6. The erroneous exclusion of the section 6 use-context was removed. The s 6 final-order and s 8 breach-response fixtures use the s 6 context; the s 5 interim route remains separately qualified. Positive tests cover both routes, and a negative test rejects a s 5 interim order incorrectly marked as s 6 context. The active-core projection and historical source/crosswalk records were corrected; DEC-044 records the decision.
+
+Source/model record: source/b2-s8-1-final-order-coverage-2027-01-01.md. Exact-head full CI passed at 341666ad568b3103953b86c10ae26501db194156, [workflow 53195627093](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53195627093), including executable model inventory. **U-191 closed** for this bounded statutory-scope correction.
