@@ -40,6 +40,15 @@ Implementation commits:
 
 Exact-head full CI passed at `43ae059778b42e70350738dad44c67399d6bea02`, [workflow 53202981139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202981139), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory.
 
+## Follow-up regression hardening — 1 January 2027
+
+Added two executable examples to `DVAActOnly/ReportingProtection.lean`:
+
+- A positive completed section 2B report, with the same report/reporter identities across the duty, procedure and protection records.
+- A no-report boundary case, demonstrating that the conditional section 2B(2) prescribed-form/manner/reasons conditions are not imposed when no report is made and the section 2B(1) duty is unsatisfied.
+
+Implementation commit: `5238b4a3b04b6870ed6ec18c82f4cbb8b559be45`. Exact-head full CI [53203335480](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203335480) is queued. The original U-210 closure remains evidenced at `43ae059778b42e70350738dad44c67399d6bea02`; acceptance of this additional regression hardening awaits its own exact-head run.
+
 ## Remaining work
 
 **U-210 is closed** for the identified section 2B reporting/protection composition gap. It does not close Batch 16A–16F globally, U-157 substantive assurance, other reporting/notification chronology joins, source/version and commencement holds, or independent qualified South African legal review.
