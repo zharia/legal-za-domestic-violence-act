@@ -1,5 +1,6 @@
 import DVAActOnly.Section6CaptureLifecycle
 import DVAActOnly.Section9WeaponSeizure
+import DVAActOnly.Section9To13PrescribedLink
 
 namespace DomesticViolenceAct
 
@@ -76,5 +77,106 @@ theorem dva_s9_4_b_section6_join_rejects_wrong_court_identity
   intro h
   rcases h with ⟨_, _, _, _, hCourt, _, _⟩
   exact hWrong hCourt
+
+
+
+/-! ## U-227 — prescribed s 9(4)(a) notification evidence joined to s 6 lifecycle
+
+The prescribed-manner consumer and the s 6-linked s 9(4)(a)/(b) notification
+lifecycle were previously separate. This wrapper requires the prescribed-use
+record to describe the exact notification facts used by the joined lifecycle.
+-/
+
+/-- The s 9(4)(a) prescribed notification record is attached to the same
+clerk notification and s 6 final-order lifecycle used by the station-commander
+decision route. -/
+structure DVASection9Section6NotificationPrescribedLifecycleFacts where
+  lifecycleFacts : DVASection9Section6StationCommanderDecisionLifecycleFacts
+  prescribedNotificationFacts : DVASection9FinalOrderNotificationPrescribedLinkFacts
+
+def DVASection9Section6NotificationPrescribedLifecycleCompliant
+    (f : DVASection9Section6NotificationPrescribedLifecycleFacts) : Prop :=
+  DVASection9Section6StationCommanderDecisionLifecycleCompliant f.lifecycleFacts ∧
+    DVASection9FinalOrderNotificationPrescribedLinked f.prescribedNotificationFacts ∧
+    f.prescribedNotificationFacts.notificationFacts =
+      f.lifecycleFacts.section9DecisionFacts.notificationFacts
+
+theorem dva_s9_s6_prescribed_notification_uses_same_event_and_final_order
+    (f : DVASection9Section6NotificationPrescribedLifecycleFacts)
+    (h : DVASection9Section6NotificationPrescribedLifecycleCompliant f)
+    (hTriggered :
+      f.lifecycleFacts.section9DecisionFacts.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent) :
+    f.prescribedNotificationFacts.prescribedMannerEvidence.useSite =
+        .section9FinalOrderNotificationManner ∧
+      f.prescribedNotificationFacts.prescribedMannerEvidence.eventIdentity =
+        f.lifecycleFacts.section9DecisionFacts.notificationFacts.baseFacts.notificationEventIdentity ∧
+      f.prescribedNotificationFacts.prescribedMannerEvidence.matterIdentity =
+        f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity := by
+  have hSame := h.2.2
+  have hTriggeredPrescribed :
+      f.prescribedNotificationFacts.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent := by
+    rw [hSame]
+    exact hTriggered
+  have hEvidence :=
+    dva_s9_4_a_notification_requires_prescribed_manner_evidence
+      f.prescribedNotificationFacts h.2.1 hTriggeredPrescribed
+  have hEvent := congrArg
+    (fun n : DVASection9FinalOrderNotificationIdentityFacts =>
+      n.baseFacts.notificationEventIdentity) hSame
+  have hOrder := h.1.2.2.1
+  exact ⟨hEvidence.1, hEvidence.2.1.trans hEvent,
+    hEvidence.2.2.trans hOrder⟩
+
+theorem dva_s9_s6_prescribed_notification_rejects_detached_notification
+    (f : DVASection9Section6NotificationPrescribedLifecycleFacts)
+    (hDetached :
+      f.prescribedNotificationFacts.notificationFacts ≠
+        f.lifecycleFacts.section9DecisionFacts.notificationFacts) :
+    ¬ DVASection9Section6NotificationPrescribedLifecycleCompliant f := by
+  intro h
+  exact hDetached h.2.2
+
+theorem dva_s9_s6_prescribed_notification_rejects_wrong_event
+    (f : DVASection9Section6NotificationPrescribedLifecycleFacts)
+    (h : DVASection9Section6NotificationPrescribedLifecycleCompliant f)
+    (hTriggered :
+      f.lifecycleFacts.section9DecisionFacts.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent)
+    (hWrong :
+      f.prescribedNotificationFacts.prescribedMannerEvidence.eventIdentity ≠
+        f.lifecycleFacts.section9DecisionFacts.notificationFacts.baseFacts.notificationEventIdentity) :
+    False := by
+  have hSame := h.2.2
+  have hTriggeredPrescribed :
+      f.prescribedNotificationFacts.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent := by
+    rw [hSame]
+    exact hTriggered
+  have hEvidence :=
+    dva_s9_4_a_notification_requires_prescribed_manner_evidence
+      f.prescribedNotificationFacts h.2.1 hTriggeredPrescribed
+  have hEvent := congrArg
+    (fun n : DVASection9FinalOrderNotificationIdentityFacts =>
+      n.baseFacts.notificationEventIdentity) hSame
+  exact hWrong (hEvidence.2.1.trans hEvent)
+
+theorem dva_s9_s6_prescribed_notification_rejects_wrong_final_order
+    (f : DVASection9Section6NotificationPrescribedLifecycleFacts)
+    (h : DVASection9Section6NotificationPrescribedLifecycleCompliant f)
+    (hTriggered :
+      f.lifecycleFacts.section9DecisionFacts.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent)
+    (hWrong :
+      f.prescribedNotificationFacts.prescribedMannerEvidence.matterIdentity ≠
+        f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity) :
+    False := by
+  have hSame := h.2.2
+  have hTriggeredPrescribed :
+      f.prescribedNotificationFacts.notificationFacts.baseFacts.finalProtectionOrderIssuedAgainstRespondent := by
+    rw [hSame]
+    exact hTriggered
+  have hEvidence :=
+    dva_s9_4_a_notification_requires_prescribed_manner_evidence
+      f.prescribedNotificationFacts h.2.1 hTriggeredPrescribed
+  have hOrder := h.1.2.2.1
+  exact hWrong (hEvidence.2.2.trans hOrder)
+
 
 end DomesticViolenceAct
