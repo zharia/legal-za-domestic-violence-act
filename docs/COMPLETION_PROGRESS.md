@@ -707,3 +707,10 @@ The follow-on cross-section pass identified two additional concrete gaps after U
 Exact-head full CI passed at `fba2a28168e7799c39cd14cc6cc65b72e7dbe4a5`, workflow [53190575372](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53190575372), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory. **The focused s 13 and s 6 defects are accepted as corrected.**
 
 This does not close Batch 16 globally. Actor/protected-person continuity, broader order/court/proceeding continuity, incident/document chronology, alternatives/conditionality, semantic-vacuity/unused-fact review, reverse traceability, U-157 substantive assurance and independent legal/source holds remain open.
+
+
+## 1 January 2027 — Batch 16E U-188 s 9 disconnected metadata correction — verification pending
+
+A repository-wide exact-name search found two fields in `DVASection9ParagraphBWeaponCustodyFacts` that were declared and fixture-populated but not consumed: `distinctiveMarkIdentity` and `retentionPeriodIdentity`. Both fields and fixture assignments have been removed. The statutory marking, custody, retention-period determination and same-court requirements remain intact. No numeric identity requirement has been invented. See `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`.
+
+Code commit: `f1b35980b27e33d34ad6c4dac78d8b862cef6247`; workflow [53192674797](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192674797) passed the full Lean build and all preceding gates; executable model inventory was still running at the time of this entry. U-188 remains open pending exact-head full CI.
