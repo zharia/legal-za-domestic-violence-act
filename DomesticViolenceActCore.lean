@@ -2203,6 +2203,16 @@ theorem act_only_core_s8_3_further_warrant_requires_same_qualified_clerk
       f.clerkFacts.personIdentity = f.clerkIdentity :=
   ⟨h.1,h.2.1⟩
 
+theorem act_only_core_s8_3_triggered_warrants_and_affidavit_have_positive_identities
+    (f : DVASection8FurtherWarrantIdentityFacts)
+    (h : DVASection8FurtherWarrantIdentityCompliant f)
+    (hTrigger : DVASection8FurtherWarrantTrigger f) :
+    0 < f.affidavitIdentity ∧
+      0 < f.existingWarrantIdentity ∧
+      0 < f.furtherWarrantIdentity :=
+  dva_s8_3_triggered_warrants_and_affidavit_have_positive_identities
+    f h hTrigger
+
 theorem act_only_core_s8_4_d_duplicate_recipient_requires_same_qualified_clerk
     (f : DVASection8DuplicateOriginalRecipientFacts)
     (h : DVASection8DuplicateOriginalRecipientQualifies f) :
