@@ -1704,10 +1704,8 @@ theorem act_only_core_s4_7_a_representative_capture_binds_same_application_clerk
     f.applicationCapture.documentIdentity =
         f.lodgementLink.applicationIdentity ∧
       DVASection1CaptureConsumerLinked f.applicationCapture ∧
-      (f.applicationCapture.capturingClerkIdentity =
-          f.captureClerkIdentity ∧
-        f.applicationCapture.captureFacts.repositoryFacts.repositoryIdentity =
-          f.applicationCapture.captureFacts.repositoryFacts.repositoryIdentity) ∧
+      f.applicationCapture.capturingClerkIdentity =
+        f.captureClerkIdentity ∧
       (∀ capture, capture ∈ f.supportingAffidavitCaptures →
         (capture.capturingClerkIdentity = f.captureClerkIdentity ∧
           capture.captureFacts.repositoryFacts.repositoryIdentity =
@@ -1718,7 +1716,7 @@ theorem act_only_core_s4_7_a_representative_capture_binds_same_application_clerk
             f.applicationCapture.captureFacts.repositoryFacts.repositoryIdentity)) := by
   have hApplication := dva_s4_7_a_representative_capture_binds_same_application f h
   rcases h with ⟨_,_,_,_,hApplicationCapture,_,_,hAffidavitCaptures,_,hOtherCaptures,_,_⟩
-  exact ⟨hApplication.1,hApplication.2,hApplicationCapture,
+  exact ⟨hApplication.1,hApplication.2,hApplicationCapture.1,
     fun capture hMember => (hAffidavitCaptures capture hMember).2.2,
     fun capture hMember => (hOtherCaptures capture hMember).2.2⟩
 
