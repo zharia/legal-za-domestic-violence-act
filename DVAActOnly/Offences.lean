@@ -62,7 +62,7 @@ theorem dva_s17_current_text_accepts_declaration_alternative
     (hWilful : statementMadeWilfully) :
     DVASection17ParagraphDCurrentTextSatisfied
       { documentRoute := .declaration documentIdentity applicationIdentity
-          applicationIdentity hApplication
+          applicationIdentity applicationContemplatedInAct
         statementDocumentIdentity := documentIdentity
         documentDeclarantIdentity := declarantIdentity
         statementDeclarantIdentity := declarantIdentity
@@ -74,9 +74,14 @@ theorem dva_s17_current_text_keeps_materiality_and_wilfulness_cumulative
     (f : DVASection17ParagraphDFacts)
     (h : DVASection17ParagraphDCurrentTextSatisfied f) :
     f.statementFalseInMaterialRespect ∧ f.statementMadeWilfully := by
-  cases f.documentRoute <;>
-    simp [DVASection17ParagraphDCurrentTextSatisfied] at h ⊢ <;>
-    exact ⟨h.2.2.2.1,h.2.2.2.2⟩
+  cases f.documentRoute with
+  | affidavit documentIdentity referredToInSection8_4_a =>
+      simp [DVASection17ParagraphDCurrentTextSatisfied] at h
+      exact ⟨h.2.2.2.1,h.2.2.2.2⟩
+  | declaration documentIdentity applicationIdentity
+      declarationApplicationIdentity applicationContemplatedInAct =>
+      simp [DVASection17ParagraphDCurrentTextSatisfied] at h
+      exact ⟨h.2.2.2.2.1,h.2.2.2.2.2⟩
 
 theorem dva_s17_affidavit_route_retained_by_current_text
     (documentIdentity declarantIdentity : Nat)
@@ -86,7 +91,7 @@ theorem dva_s17_affidavit_route_retained_by_current_text
     (hFalse : statementFalseInMaterialRespect)
     (hWilful : statementMadeWilfully) :
     DVASection17ParagraphDCurrentTextSatisfied
-      { documentRoute := .affidavit documentIdentity hAffidavit
+      { documentRoute := .affidavit documentIdentity affidavitReferredToInSection8_4_a
         statementDocumentIdentity := documentIdentity
         documentDeclarantIdentity := declarantIdentity
         statementDeclarantIdentity := declarantIdentity
@@ -102,11 +107,11 @@ theorem dva_s17_current_declaration_requires_act_application
         declarationApplicationIdentity = applicationIdentity ∧
           applicationContemplatedInAct
     | .affidavit _ _ => True := by
-  cases hRoute : f.documentRoute with
+  cases f.documentRoute with
   | affidavit documentIdentity referred =>
-      simp [hRoute]
+      trivial
   | declaration documentIdentity applicationIdentity declarationApplicationIdentity applicationContemplatedInAct =>
-      simp [DVASection17ParagraphDCurrentTextSatisfied,hRoute] at h
+      simp [DVASection17ParagraphDCurrentTextSatisfied] at h
       exact ⟨h.2.1,h.1⟩
 
 theorem dva_s17_3_has_four_ecsp_failure_routes :
