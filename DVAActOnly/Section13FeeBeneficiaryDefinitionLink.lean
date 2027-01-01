@@ -42,7 +42,7 @@ theorem dva_s13_2_respondent_fee_beneficiary_requires_DVA_respondent_link
     (hRespondent : f.feeFacts.beneficiaryRole = .respondent)
     (hService : f.feeFacts.serviceIsUnderThisAct)
     (hFee : f.feeFacts.feeForServiceIsPayable)
-    (hMeans : f.feeFacts.courtDeterminedCaseAppropriate) :
+    (hMeans : f.feeFacts.beneficiaryLacksMeans) :
     ∃ respondentLink,
       f.respondentLinkFacts = some respondentLink ∧
       DVASection1RespondentComplainantDefinitionLinkQualifies respondentLink ∧
@@ -61,7 +61,7 @@ theorem dva_s13_2_complainant_fee_beneficiary_uses_existing_DVA_complainant_link
     (hComplainant : f.feeFacts.beneficiaryRole = .complainant)
     (hService : f.feeFacts.serviceIsUnderThisAct)
     (hFee : f.feeFacts.feeForServiceIsPayable)
-    (hMeans : f.feeFacts.courtDeterminedCaseAppropriate) :
+    (hMeans : f.feeFacts.beneficiaryLacksMeans) :
     DVASection1ComplainantQualifies f.feeFacts.complainantEvidence ∧
       DVASection1ComplainantPersonIdentity f.feeFacts.complainantEvidence =
         f.feeFacts.complainantIdentity ∧
