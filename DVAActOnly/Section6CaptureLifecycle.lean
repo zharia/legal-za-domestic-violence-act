@@ -117,51 +117,54 @@ same service and forwarding records before the composed lifecycle is treated
 as prescribed-compliant.
 -/
 
-structure DVASection6FinalOrderPrescribedCaptureLifecycleFacts where
-  lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts
-  servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts
-  forwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts
-
 def DVASection6FinalOrderPrescribedCaptureLifecycleCompliant
-    (f : DVASection6FinalOrderPrescribedCaptureLifecycleFacts) : Prop :=
-  DVASection6FinalOrderCaptureLifecycleCompliant f.lifecycleFacts ∧
-  DVASection6FinalOrderServicePrescribedLinked f.servicePrescribedLinkFacts ∧
-  DVASection6PoliceForwardingPrescribedLinked f.forwardingPrescribedLinkFacts ∧
-  f.servicePrescribedLinkFacts.serviceFacts = f.lifecycleFacts.serviceFacts ∧
-  f.forwardingPrescribedLinkFacts.forwardingFacts = f.lifecycleFacts.forwardingFacts
+    (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
+    (servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts)
+    (forwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts) : Prop :=
+  DVASection6FinalOrderCaptureLifecycleCompliant lifecycleFacts ∧
+  DVASection6FinalOrderServicePrescribedLinked servicePrescribedLinkFacts ∧
+  DVASection6PoliceForwardingPrescribedLinked forwardingPrescribedLinkFacts ∧
+  servicePrescribedLinkFacts.serviceFacts = lifecycleFacts.serviceFacts ∧
+  forwardingPrescribedLinkFacts.forwardingFacts = lifecycleFacts.forwardingFacts
 
 theorem dva_s6_5_6_lifecycle_requires_prescribed_service_and_forwarding
-    (f : DVASection6FinalOrderPrescribedCaptureLifecycleFacts)
-    (h : DVASection6FinalOrderPrescribedCaptureLifecycleCompliant f)
-    (hIssued : f.lifecycleFacts.serviceFacts.finalProtectionOrderIssued) :
+    (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
+    (servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts)
+    (forwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts)
+    (h : DVASection6FinalOrderPrescribedCaptureLifecycleCompliant
+      lifecycleFacts servicePrescribedLinkFacts forwardingPrescribedLinkFacts)
+    (hIssued : lifecycleFacts.serviceFacts.finalProtectionOrderIssued) :
     DVASection1PrescribedQualifies
-        f.servicePrescribedLinkFacts.mannerEvidence.prescribedMatter ∧
+        servicePrescribedLinkFacts.mannerEvidence.prescribedMatter ∧
       DVASection1PrescribedQualifies
-        f.forwardingPrescribedLinkFacts.mannerEvidence.prescribedMatter := by
+        forwardingPrescribedLinkFacts.mannerEvidence.prescribedMatter := by
   have hServiceSame := h.2.2.2.1
   have hForwardSame := h.2.2.2.2
   have hServiceIssued :
-      f.servicePrescribedLinkFacts.serviceFacts.finalProtectionOrderIssued := by
+      servicePrescribedLinkFacts.serviceFacts.finalProtectionOrderIssued := by
     simpa [hServiceSame] using hIssued
   have hForwardLifecycleIssued :
-      f.lifecycleFacts.forwardingFacts.finalProtectionOrderIssued :=
+      lifecycleFacts.forwardingFacts.finalProtectionOrderIssued :=
     h.1.2.2.2.2.1.symm ▸ hIssued
   have hForwardIssued :
-      f.forwardingPrescribedLinkFacts.forwardingFacts.finalProtectionOrderIssued := by
+      forwardingPrescribedLinkFacts.forwardingFacts.finalProtectionOrderIssued := by
     simpa [hForwardSame] using hForwardLifecycleIssued
   exact ⟨
     dva_s6_5_final_order_service_requires_section1_prescribed_manner
-      f.servicePrescribedLinkFacts h.2.1 hServiceIssued,
+      servicePrescribedLinkFacts h.2.1 hServiceIssued,
     dva_s6_6_a_forwarding_requires_section1_prescribed_manner
-      f.forwardingPrescribedLinkFacts h.2.2.1 hForwardIssued⟩
+      forwardingPrescribedLinkFacts h.2.2.1 hForwardIssued⟩
 
 theorem dva_s6_5_6_lifecycle_rejects_unprescribed_service
-    (f : DVASection6FinalOrderPrescribedCaptureLifecycleFacts)
-    (hIssued : f.servicePrescribedLinkFacts.serviceFacts.finalProtectionOrderIssued)
+    (lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts)
+    (servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts)
+    (forwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts)
+    (hIssued : servicePrescribedLinkFacts.serviceFacts.finalProtectionOrderIssued)
     (hWrongEvent :
-      f.servicePrescribedLinkFacts.mannerEvidence.eventIdentity ≠
-        f.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity) :
-    ¬ DVASection6FinalOrderPrescribedCaptureLifecycleCompliant f := by
+      servicePrescribedLinkFacts.mannerEvidence.eventIdentity ≠
+        servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity) :
+    ¬ DVASection6FinalOrderPrescribedCaptureLifecycleCompliant
+      lifecycleFacts servicePrescribedLinkFacts forwardingPrescribedLinkFacts := by
   intro h
   have hServiceLink := h.2.1
   have hEvidence := hServiceLink.2 hIssued
@@ -857,14 +860,10 @@ private def s6FinalOrderForwardingPrescribedLinkFixture :
         matterIdentity := 1000
         providedForBySection19Regulation := True } } }
 
-private def s6FinalOrderPrescribedCaptureLifecycleFixture :
-    DVASection6FinalOrderPrescribedCaptureLifecycleFacts :=
-  ⟨s6FinalOrderCaptureLifecycleFixture,
-    s6FinalOrderServicePrescribedLinkFixture,
-    s6FinalOrderForwardingPrescribedLinkFixture⟩
-
 example : DVASection6FinalOrderPrescribedCaptureLifecycleCompliant
-    s6FinalOrderPrescribedCaptureLifecycleFixture := by
+    s6FinalOrderCaptureLifecycleFixture
+    s6FinalOrderServicePrescribedLinkFixture
+    s6FinalOrderForwardingPrescribedLinkFixture := by
   simp [DVASection6FinalOrderPrescribedCaptureLifecycleCompliant,
     DVASection6FinalOrderCaptureLifecycleCompliant,
     DVASection6FinalOrderServicePrescribedLinked,
@@ -881,7 +880,8 @@ example : DVASection6FinalOrderPrescribedCaptureLifecycleCompliant
     DVASection1CaptureQualifies,
     DVASection1PrescribedUseEvidenceQualifies,
     DVASection1PrescribedQualifies,
-    s6FinalOrderPrescribedCaptureLifecycleFixture,
+    s6FinalOrderServicePrescribedLinkFixture,
+    s6FinalOrderForwardingPrescribedLinkFixture,
     s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
 
 
