@@ -509,6 +509,29 @@ theorem act_only_core_s6_5_rejects_peace_officer_identity_mismatch
   dva_s6_5_rejects_peace_officer_identity_mismatch f hRoute hWrong
 
 
+theorem act_only_core_s6_5_complainant_service_actor_override_is_qualified
+    (f : DVASection6FinalOrderServiceFacts)
+    (h : DVASection6FinalOrderServiceDutySatisfied f)
+    (hIssued : f.finalProtectionOrderIssued)
+    (actorEvidence : DVASection6ComplainantServiceActorEvidence)
+    (hOverride : f.complainantServiceActorOverride = some actorEvidence) :
+    DVASection6ComplainantServiceActorEvidenceQualifies
+      actorEvidence f.courtIdentity :=
+  dva_s6_5_complainant_service_actor_override_is_qualified
+    f h hIssued actorEvidence hOverride
+
+theorem act_only_core_s6_5_complainant_peace_officer_override_uses_issuing_court
+    (f : DVASection6FinalOrderServiceFacts)
+    (h : DVASection6FinalOrderServiceDutySatisfied f)
+    (hIssued : f.finalProtectionOrderIssued)
+    (actorEvidence : DVASection6ComplainantServiceActorEvidence)
+    (hOverride : f.complainantServiceActorOverride = some actorEvidence)
+    (hRoute : actorEvidence.route = .peaceOfficerIdentifiedByCourt) :
+    actorEvidence.identifyingCourtIdentity = f.courtIdentity :=
+  dva_s6_5_complainant_side_peace_officer_is_identified_by_same_court
+    f h hIssued actorEvidence hOverride hRoute
+
+
 theorem act_only_core_s6_5_final_order_service
     (f : DVASection6FinalOrderServiceFacts)
     (h : DVASection6FinalOrderServiceDutySatisfied f)
