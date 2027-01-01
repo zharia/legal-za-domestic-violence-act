@@ -2997,3 +2997,14 @@ This does not close Batch 16B globally or the remaining Batch 16A/16C/16D/16E/16
 **Source/model record:** source/b2-s8-s6-final-order-warrant-join-2027-01-01.md.
 
 **Verification:** exact-head full CI passed at d30edd4d1baa33e38a8418d04df74ca559f6a086, [workflow 53196258747](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53196258747), including the full Lean build and executable model inventory. **U-193 closed** for this bounded cross-section identity gap.
+
+
+## U-194 — s 8(1) interim-order route not joined to the s 5(2) lifecycle — CLOSED; EXACT-HEAD FULL CI VERIFIED (1 January 2027)
+
+**Finding:** The s 8(1) warrant model supports a s 5(2) interim order, but its order/court identities and any later handover respondent were not joined to the actual s 5(2) issuance, clerk-notification and capture lifecycle.
+
+**Correction:** Added the s 5-to-s 8 lifecycle composition. It requires compliant s 5(2) issuance/notification/capture, compliant s 8 warrant lifecycle, actual s 5 order issuance, the same order and court identities, and the correct s 5 interim source/use-context. If handover occurs, the handover order and respondent must match the s 5 lifecycle and the full s 8 breach-response predicate must hold. Added order/court mismatch rejection and conditional respondent extraction/mismatch theorems. The active core exposes the join.
+
+**Source/model record:** source/b2-s8-s5-interim-order-warrant-join-2027-01-01.md.
+
+**Verification:** exact-head full CI passed at 8d8b43cc0e1246f89c020232815f1b99cf5f445f, [workflow 53196441514](https://github.com/zharia/legal-za-domestic-violence-act), including full Lean build and executable model inventory. **U-194 closed** for this bounded s 5(2)-to-s 8 identity gap.
