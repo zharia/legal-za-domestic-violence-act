@@ -425,3 +425,8 @@ Batch 8 AR-071–AR-080 is accepted for 29 nested source units, source/version m
 Batch 9 AR-081–AR-090 is active: s 17(4), s 18(1)–(5), s 18A(1)–(4), s 18B, s 19(1)–(2) and s 19A; 61 nested source units. Program increment: `docs/PROGRAM_INCREMENT_BATCH_9_AR081_AR090.md`.
 
 Separate open gates: 676-row B1–B2 historical processing-subset provenance; AR-091–AR-093; whole-Act 720-row semantic/reverse-traceability acceptance; 52-term definition-consumer audit; semantic-vacuity/cross-section integrity; commencement/interpretation holds; A1 source-currency/visual verification; independent South African legal review.
+
+
+## 1 January 2027 — Batch 9 U-150 correction verified
+
+The s 19 audit found that one boolean did not distinguish complainant/respondent means-based financial assistance, and that legal-aid scheme compliance accepted a single recipient rather than all five statutory classes. U-150 is now closed: both party classes are separately required under s 19(1)(b)(i); s 19(1)(c) requires coverage of complainant, respondent, person with disability, older person and child, with identity-bound DVA definition evidence where applicable and an opaque external older-person qualification. Exact-head full CI passed at `582ddd4c2592e860bfd93714a8d23f3f6e0dbf90` ([53105810499](https://github.com/zharia/legal-za-domestic-violence-act)). Batch 9 remains active for the other 60 units and source/reverse-traceability acceptance.
