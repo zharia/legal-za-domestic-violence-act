@@ -140,3 +140,11 @@ The s 13 ordinary/shared-residence service lifecycle now enforces positive event
 ## 1 January 2027 — Batch 16E s 9 metadata correction (verification pending)
 
 Removed two unconsumed fields from the s 9(3) other-weapon custody model after repository-wide exact-name search: `distinctiveMarkIdentity` and `retentionPeriodIdentity`. The statutory mark-to-weapon link, police custody and court/retention-period conditions remain. No unsupported numeric identifier is imposed. See `source/b2-s9-unused-correlation-metadata-removal-2027-01-01.md`. Code commit `471fddef853d64e048424b06c9ce5026da1ff7ba`; exact-head full CI passed, including executable model inventory. The project remains in progress.
+
+
+## 1 January 2027 — latest Batch 16 integrity corrections
+
+- **U-188:** removed two unconsumed s 9(3) weapon-mark/retention-period metadata fields without inventing numeric statutory identifiers. Exact-head full CI [53192880015](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53192880015) passed at `471fddef853d64e048424b06c9ce5026da1ff7ba`.
+- **U-189:** joined s 9(4)(a) notification to the actual s 6 final-order lifecycle for same order, respondent, issuing court and trigger. Exact-head full CI [53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174) passed at `2600fa91623faec9b3e3181c4ebe4337c2a912f5`.
+
+These are bounded Batch 16 closures. The global 16A–16F audit, U-157 substantive assurance and external legal/commencement/review gates remain open.
