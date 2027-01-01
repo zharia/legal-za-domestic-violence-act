@@ -723,4 +723,35 @@ theorem dva_s8_3_further_warrant_requires_existing_warrant_to_have_been_issued
     f h hTrigger).1
 
 
+
+private def s8FurtherWarrantExistingLifecycle :
+    DVASection8FurtherWarrantExistingLifecycleFacts :=
+  { furtherWarrantFacts := s8FurtherWarrant
+    existingWarrantLifecycleFacts := s8WarrantLifecycle }
+
+example : DVASection8FurtherWarrantExistingLifecycleCompliant
+    s8FurtherWarrantExistingLifecycle := by
+  simp [DVASection8FurtherWarrantExistingLifecycleCompliant,
+    DVASection8FurtherWarrantIdentityCompliant,
+    DVASection8FurtherWarrantTrigger,
+    DVASection8FurtherWarrantDutySatisfied,
+    DVASection8WarrantLifecycleCompliant,
+    DVASection8WarrantAuthorisationCompliant,
+    DVASection8WarrantStatusCompliant,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CourtQualifies,DVASection1ProtectionOrderQualifies,
+    DVASection1DomesticRelationshipQualifies,
+    s8FurtherWarrant,s8WarrantLifecycle,s8WarrantAuthorisation,
+    s8CourtFacts,s8ClerkFacts,s8ComplainantEvidence,
+    s8FurtherWarrantExistingLifecycle]
+
+
 end DomesticViolenceAct
