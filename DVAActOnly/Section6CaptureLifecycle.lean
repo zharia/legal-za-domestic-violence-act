@@ -1,6 +1,7 @@
 import DVAActOnly.Section5And6ProtectionOrders
 import DVAActOnly.CaptureConsumers
 import DVAActOnly.ClerkOfCourt
+import DVAActOnly.Section6PrescribedLink
 
 namespace DomesticViolenceAct
 
@@ -106,6 +107,63 @@ theorem dva_s6_6_b_captures_all_four_documents_by_same_clerk_and_repository
       f.repositoryFacts.integratedRepositoryFacts.repositoryIdentity := by
   simp_all [DVASection6FinalOrderCaptureLifecycleCompliant]
 
+
+/-!
+## s 6(5)–(6)(a) prescribed service/forwarding composition
+
+The base lifecycle joins service, forwarding and capture facts. The
+separately modelled prescribed-use links must also be joined to the exact
+same service and forwarding records before the composed lifecycle is treated
+as prescribed-compliant.
+-/
+
+structure DVASection6FinalOrderPrescribedCaptureLifecycleFacts where
+  lifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts
+  servicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts
+  forwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts
+
+def DVASection6FinalOrderPrescribedCaptureLifecycleCompliant
+    (f : DVASection6FinalOrderPrescribedCaptureLifecycleFacts) : Prop :=
+  DVASection6FinalOrderCaptureLifecycleCompliant f.lifecycleFacts ∧
+  DVASection6FinalOrderServicePrescribedLinked f.servicePrescribedLinkFacts ∧
+  DVASection6PoliceForwardingPrescribedLinked f.forwardingPrescribedLinkFacts ∧
+  f.servicePrescribedLinkFacts.serviceFacts = f.lifecycleFacts.serviceFacts ∧
+  f.forwardingPrescribedLinkFacts.forwardingFacts = f.lifecycleFacts.forwardingFacts
+
+theorem dva_s6_5_6_lifecycle_requires_prescribed_service_and_forwarding
+    (f : DVASection6FinalOrderPrescribedCaptureLifecycleFacts)
+    (h : DVASection6FinalOrderPrescribedCaptureLifecycleCompliant f)
+    (hIssued : f.lifecycleFacts.serviceFacts.finalProtectionOrderIssued) :
+    DVASection1PrescribedQualifies
+        f.servicePrescribedLinkFacts.mannerEvidence.prescribedMatter ∧
+      DVASection1PrescribedQualifies
+        f.forwardingPrescribedLinkFacts.mannerEvidence.prescribedMatter := by
+  have hServiceSame := h.2.2.2.1
+  have hForwardSame := h.2.2.2.2
+  have hServiceIssued :
+      f.servicePrescribedLinkFacts.serviceFacts.finalProtectionOrderIssued := by
+    simpa [hServiceSame] using hIssued
+  have hForwardIssued :
+      f.forwardingPrescribedLinkFacts.forwardingFacts.finalProtectionOrderIssued := by
+    simpa [hForwardSame] using hIssued
+  exact ⟨
+    dva_s6_5_final_order_service_requires_section1_prescribed_manner
+      f.servicePrescribedLinkFacts h.2.1 hServiceIssued,
+    dva_s6_6_a_forwarding_requires_section1_prescribed_manner
+      f.forwardingPrescribedLinkFacts h.2.2.1 hForwardIssued⟩
+
+theorem dva_s6_5_6_lifecycle_rejects_unprescribed_service
+    (f : DVASection6FinalOrderPrescribedCaptureLifecycleFacts)
+    (hIssued : f.servicePrescribedLinkFacts.serviceFacts.finalProtectionOrderIssued)
+    (hWrongEvent :
+      f.servicePrescribedLinkFacts.mannerEvidence.eventIdentity ≠
+        f.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity) :
+    ¬ DVASection6FinalOrderPrescribedCaptureLifecycleCompliant f := by
+  intro h
+  exact dva_s6_5_final_order_service_rejects_wrong_event
+    f.servicePrescribedLinkFacts hIssued hWrongEvent (h.2.1)
+
+
 private def s6CaptureConsumerFixture
     (kind : DVASection1CaptureConsumerKind)
     (identity : Nat) : DVASection1CaptureConsumerFacts :=
@@ -149,14 +207,18 @@ private def s6FinalOrderCaptureLifecycleFixture :
       originalOrderServedWithin48HoursOrAsSoonAsReasonablyPossible := True
       certifiedCopyServedOnComplainant := True
       originalWarrantServedOnComplainant := True
-      serviceInPrescribedManner := True }
+      serviceInPrescribedManner := True
+      serviceEventIdentity := 610
+      finalOrderIdentity := 1000 }
     forwardingFacts := {
       finalProtectionOrderIssued := True
       complainantChosenPoliceStationIdentity := 90
       forwardedToPoliceStationIdentity := 90
       certifiedOrderAndWarrantForwardedByClerk := True
       forwardedImmediately := True
-      forwardingInPrescribedManner := True }
+      forwardingInPrescribedManner := True
+      forwardingEventIdentity := 611
+      finalOrderIdentity := 1000 }
     repositoryFacts := {
       finalProtectionOrderIssued := True
       integratedRepositoryFacts := {
@@ -767,5 +829,50 @@ example : ¬ DVASection6HearingEvidenceRecordLinked
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies,
     s6EvidenceDomesticViolenceQualifies]
+
+
+private def s6FinalOrderPrescribedCaptureLifecycleFixture :
+    DVASection6FinalOrderPrescribedCaptureLifecycleFacts :=
+  { lifecycleFacts := s6FinalOrderCaptureLifecycleFixture
+    servicePrescribedLinkFacts := {
+      serviceFacts := s6FinalOrderCaptureLifecycleFixture.serviceFacts
+      mannerEvidence := {
+        useSite := .section6FinalOrderServiceManner
+        eventIdentity := 610
+        matterIdentity := 1000
+        prescribedMatter := {
+          matterIdentity := 1000
+          providedForBySection19Regulation := True } } }
+    forwardingPrescribedLinkFacts := {
+      forwardingFacts := s6FinalOrderCaptureLifecycleFixture.forwardingFacts
+      mannerEvidence := {
+        useSite := .section6PoliceForwardingManner
+        eventIdentity := 611
+        matterIdentity := 1000
+        prescribedMatter := {
+          matterIdentity := 1000
+          providedForBySection19Regulation := True } } } }
+
+example : DVASection6FinalOrderPrescribedCaptureLifecycleCompliant
+    s6FinalOrderPrescribedCaptureLifecycleFixture := by
+  simp [DVASection6FinalOrderPrescribedCaptureLifecycleCompliant,
+    DVASection6FinalOrderCaptureLifecycleCompliant,
+    DVASection6FinalOrderServicePrescribedLinked,
+    DVASection6PoliceForwardingPrescribedLinked,
+    DVASection6FinalOrderServiceDutySatisfied,
+    DVASection6FinalOrderServiceActorQualifies,
+    DVASection6ProtectionOrderDefinitionLinked,
+    DVASection1ProtectionOrderQualifies,
+    DVASection6PoliceForwardingDutySatisfied,
+    DVASection6RepositoryCaptureDutySatisfied,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1CaptureQualifies,
+    DVASection1PrescribedUseEvidenceQualifies,
+    DVASection1PrescribedQualifies,
+    s6FinalOrderPrescribedCaptureLifecycleFixture,
+    s6FinalOrderCaptureLifecycleFixture,s6CaptureConsumerFixture]
+
 
 end DomesticViolenceAct
