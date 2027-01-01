@@ -477,3 +477,13 @@ The A5 work remains distinct from A1 source-currency/effective-interval reconcil
 The s 3A typed DVA s 1 domestic-violence evidence is now bound to the same incident identity as the report and alleged offence. The active gateway requires `domesticViolenceIncidentIdentity = incidentIdentity`; an explicit theorem, negative mismatched-incident regression and active-core projection are included. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)). U-155 is closed.
 
 U-156 remains open for the provision-specific classification of incident/report/suspicion uses in ss 2, 2A, 2B and 3. Preserve the lower epistemic thresholds; do not turn them into final-order or criminal-conviction proof.
+
+## Batch 12 and Batch 13 accepted — AR-011–AR-030 (1 January 2027)
+
+The previously open semantic tranches are now closed at batch level:
+- **Batch 12 AR-011–AR-020:** 49/49 unique nested units across s 3A, s 4 and s 4A(1)–(8), each mapped to active DVA-only modules, predicates/tests and reverse traceability.
+- **Batch 13 AR-021–AR-030:** 66 source-unit occurrences across s 4A(7)–(12), s 5, s 5A and the s 17(2) interface. Seven s 4A(7)–(8) units are shared with Batch 12; s 17(2) is shared with Batch 8. These overlaps are graph relationships, not additional unique rows in the 693-unit register.
+- U-155 closed the missing s 3A same-incident identity between typed DVA evidence and the reported incident.
+- Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+**All AR-001–AR-093 batch-level source/model/test work is accepted.** Batch 11 (A5 52-term section 1 definition-consumer audit) remains active. Global 720-row/693-unit assurance, semantic-vacuity/cross-section integrity, A1 source-currency/visual review, U-156 incident-stage semantics, U-083/U-096 interpretation, commencement holds and independent South African legal review remain open.
