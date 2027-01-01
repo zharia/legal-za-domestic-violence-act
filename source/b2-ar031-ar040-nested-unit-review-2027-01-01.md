@@ -10,7 +10,7 @@
 
 ## Result
 
-The Batch 4 source-unit slice contains **69 source units**: 64 s 5B register rows (including the component heading) and five s 5C(1)–(2) rows. All 69 are present in the nested-source register and marked as primary-Gazette reconciled. The whole-Act source-path reconciliation already accepts 720/720 mappings; this review supplies the per-unit model/test mapping and reverse module-to-source map for this batch.
+The Batch 4 source-unit slice contains **70 source units**: 64 s 5B register rows (including the component heading), five s 5C(1)–(2) units and the s 5C component heading. All 69 are present in the nested-source register and marked as primary-Gazette reconciled. The whole-Act source-path reconciliation already accepts 720/720 mappings; this review supplies the per-unit model/test mapping and reverse module-to-source map for this batch.
 
 All listed modules are reachable in the active core import graph. `DomesticViolenceActCore.lean` directly imports the provider, interim-order, removal-order, register/cost, prescribed-link, host/disclosure, end-to-end and s 5C modules; `Section5BDirectedParticulars` is imported transitively through `Section5BProviderDuties`. These are not legacy-only files.
 
@@ -128,7 +128,7 @@ The module-level declarations and positive/negative/boundary examples named abov
 
 ## Batch 4 disposition
 
-**Nested-unit source-to-model mapping: 69/69 complete.**  
+**Nested-unit source-to-model mapping: 70/70 complete.**  
 **Active-core composition: verified.**  
 **Exact-head executable verification: passed.**  
 **Batch 4 AR-031–AR-040: ACCEPTED for source-unit mapping, semantic model coverage and reverse traceability.**
@@ -147,4 +147,4 @@ This is not whole-Act completion. The remaining programme gates are:
 |---|---|---|---|
 | `DVA:component:s-5c` | s 5C component heading | `DVAActOnly.Section5CExistingAndReciprocalOrders` | Structural parent for s 5C(1)–(3); no independent operative rule. |
 
-Batch 4 source-unit count is therefore 70/70 when the s 5C component heading is included; the 69 operative/nested units previously mapped remain unchanged.
+The 69 previously mapped operative/nested units remain unchanged; the additional s 5C component heading is explicitly classified as structural and non-operative.
