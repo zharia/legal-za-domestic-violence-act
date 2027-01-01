@@ -4164,6 +4164,26 @@ theorem act_only_core_s13_s5_interim_alternative_service_prescribed_evidence_use
   dva_s13_s5_interim_alternative_service_prescribed_evidence_uses_same_order
     f h
 
+theorem act_only_core_s13_s5_ordinary_service_uses_same_interim_order_respondent_event_and_actor
+    (f : DVASection13Section5OrdinaryServiceLifecycleFacts)
+    (h : DVASection13Section5OrdinaryServiceLifecycleCompliant f) :
+    f.ordinaryServiceFacts.serviceFacts.documentIdentity =
+        f.lifecycleFacts.orderIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.personAffectedIdentity =
+        f.lifecycleFacts.orderFacts.applicationRespondentIdentity ∧
+      f.ordinaryServiceFacts.servedPersonIdentity =
+        some f.lifecycleFacts.orderFacts.applicationRespondentIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceEventIdentity =
+        f.respondentServicePrescribedLinkFacts.serviceFacts.serviceEventIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        f.respondentServicePrescribedLinkFacts.serviceFacts.serviceActorFacts.actorIdentity ∧
+      DVASection13ActorRouteMatchesSection5
+        f.respondentServicePrescribedLinkFacts.serviceFacts.serviceActorFacts.route
+        f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.route :=
+  dva_s13_s5_ordinary_service_uses_same_interim_order_respondent_event_and_actor
+    f h
+
+
 theorem act_only_core_s13_s5_no_order_join_requires_show_cause_notice_and_same_respondent
     (f : DVASection13Section5NoOrderLifecycleFacts)
     (h : DVASection13Section5NoOrderLifecycleCompliant f) :
