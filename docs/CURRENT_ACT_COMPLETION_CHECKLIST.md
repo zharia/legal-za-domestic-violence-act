@@ -19,7 +19,7 @@
 - [ ] **16B — Order/court/proceeding continuity:** finish the whole-Act review of application, interim/final order, order term, variation, warrant, seizure order, appeal/review and court identities across all composed lifecycles.
 - [ ] **16C — Incident/communication/evidence chronology:** finish the whole-Act review of incident, report, suspicion, communication, disclosure, provider, affidavit, hearing record, service, notification, repository and chronology joins.
 - [ ] **16D — Statutory alternatives and conditionality:** audit mandatory/discretionary duties, alternative routes, triggers, exceptions, negative conditions, no-action branches and statutory thresholds for both under- and over-constraint.
-- [ ] **16E — Semantic-vacuity and unused-fact audit:** inspect all active predicates and consumers for tautologies, unused fields, disconnected facts, vacuous implications, duplicate definitions, unsupported propositions and unconsumed declarations.
+- [ ] **16E — Semantic-vacuity and unused-fact audit:** inspect all active predicates and consumers for tautologies, unused fields, disconnected facts, vacuous implications, duplicate definitions, unsupported propositions and unconsumed declarations. **Module reachability is closed:** 154/154 DVA-only modules are reachable from 152 direct core imports plus two transitive dependencies; see `source/b2-active-core-import-reachability-2027-01-01.md`.
 - [ ] **16F — Final correction and acceptance:** for each confirmed defect, update the source disposition, predicate, active-core projection, positive/negative/boundary regressions and reverse traceability; exact-head full CI must pass.
 
 ### 2. U-185 — s 5–6 event-correlation batch — OPEN; exact-head verification pending
