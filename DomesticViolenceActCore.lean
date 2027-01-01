@@ -3494,7 +3494,8 @@ theorem act_only_core_s13_1_c_alternative_service_order_requires_DVA_court_and_s
     (hOrder : f.courtMadeAlternativeServiceOrder) :
     DVASection1CourtQualifies f.courtFacts ∧
       f.courtSatisfiedPrescribedServiceCannotBeEffected ∧
-      f.orderSpecifiesAlternativeFormOrManner :=
+      f.orderSpecifiesAlternativeFormOrManner ∧
+      0 < f.alternativeServiceOrderIdentity :=
   dva_s13_1_c_alternative_service_requires_qualified_court_and_inability_finding
     f h hOrder
 
@@ -3507,6 +3508,31 @@ theorem act_only_core_s13_1_c_effected_alternative_service_requires_positive_eve
     0 < f.serviceAttemptEventIdentity :=
   dva_s13_1_c_effected_alternative_service_requires_positive_event_identity
     f h hExecuted
+
+theorem act_only_core_s13_1_c_prescribed_use_binds_order_and_document
+    (f : DVASection13AlternativeServicePrescribedLinkFacts)
+    (h : DVASection13AlternativeServicePrescribedLinked f)
+    (hOrder : f.executionFacts.orderFacts.courtMadeAlternativeServiceOrder) :
+    f.prescribedMannerEvidence.useSite = .section13AlternativeServiceManner ∧
+      f.prescribedMannerEvidence.eventIdentity =
+        f.executionFacts.orderFacts.alternativeServiceOrderIdentity ∧
+      f.prescribedMannerEvidence.matterIdentity =
+        f.executionFacts.documentIdentity :=
+  dva_s13_1_c_alternative_service_requires_prescribed_manner_evidence
+    f h hOrder
+
+theorem act_only_core_s13_1_c_rejects_wrong_prescribed_order_event
+    (f : DVASection13AlternativeServicePrescribedLinkFacts)
+    (h : DVASection13AlternativeServicePrescribedLinked f)
+    (hOrder : f.executionFacts.orderFacts.courtMadeAlternativeServiceOrder)
+    (hWrong :
+      f.prescribedMannerEvidence.eventIdentity ≠
+        f.executionFacts.orderFacts.alternativeServiceOrderIdentity) :
+    False :=
+  dva_s13_1_c_rejects_wrong_alternative_service_order_event
+    f h hOrder hWrong
+
+
 
 theorem act_only_core_s14_party_may_be_represented_by_legal_representative
     (f : DVASection14LegalRepresentationFacts)
