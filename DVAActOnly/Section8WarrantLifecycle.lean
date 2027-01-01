@@ -748,7 +748,6 @@ example : DVASection8FurtherWarrantExistingLifecycleCompliant
     DVASection1PhysicalAbuseQualifies,
     DVASection1ClerkOfCourtQualifies,
     DVASection1CourtQualifies,DVASection1ProtectionOrderQualifies,
-    DVASection1DomesticRelationshipQualifies,
     s8FurtherWarrant,s8WarrantLifecycle,s8WarrantAuthorisation,
     s8CourtFacts,s8ClerkFacts,s8ComplainantEvidence,
     s8FurtherWarrantExistingLifecycle]
