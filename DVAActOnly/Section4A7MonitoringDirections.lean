@@ -280,4 +280,152 @@ theorem dva_s4a_7_direction_requires_at_least_one_monitoring_action
     hPeriod,hConditions,hActions,hKinds,hNonempty,hCommanderIdentity⟩
   exact hNonempty
 
+
+private def s4a7ComplainantRelationship : DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := 701
+    respondentIdentity := 702
+    route := .familyConsanguinityAffinityOrAdoption
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := True
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+private def s4a7ComplainantViolence : DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 701
+    form := .physicalAbuse
+    evidence := .physicalAbuse {
+      complainantIdentity := 701
+      mechanism := .physicalViolence
+      directedAtComplainant := True
+      substanceClass := none
+      substanceAdministrationWithoutConsent := False } }
+
+private def s4a7ComplainantEvidence : DVASection1ComplainantEvidence :=
+  .direct {
+    personIdentity := 701
+    respondentIdentity := 702
+    isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+    domesticRelationshipEvidence := s4a7ComplainantRelationship
+    domesticViolenceFacts := s4a7ComplainantViolence }
+
+private def s4a7ResidenceApplication : DVASection4AJointResidenceApplicationLinkFacts :=
+  { complainantEvidence := s4a7ComplainantEvidence
+    respondentIdentity := 702
+    applicationMade := True
+    applicationWindowSatisfied := True
+    residenceEvidence := {
+      residenceIdentity := 703
+      kind := .house
+      usedAsPlaceOfResidenceByNaturalPerson := True
+      otherPersonsAlsoOccupy := True }
+    relationFacts := {
+      residenceIdentity := 703
+      complainantIdentity := 701
+      respondentIdentity := 702
+      sharedByComplainantAndRespondent := True
+      complainantUsesResidence := True
+      complainantOrdinarilyLivesOrLivedInResidence := True } }
+
+private def s4a7CourtFacts : DVASection1CourtFacts :=
+  { courtIdentity := 704
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+private def s4a7NoticeThreshold : DVASection4AJointResidenceNoticeThresholdFacts :=
+  { applicationLink := s4a7ResidenceApplication
+    courtFacts := s4a7CourtFacts
+    informationOnOathOrAffirmationInApplication := True
+    reasonableGroundsForBelievingJointResidence := True
+    reasonableGroundsToSuspectThreatToComplainantPersonalSafety := True
+    noticeIdentity := 705
+    noticeIssued := True }
+
+private def s4a7MemberFacts : DVASection1MemberOfSAPSFact :=
+  { personIdentity := 708
+    qualifiesAsMemberUnderReferencedDefinition := True }
+
+private def s4a7VisitAction : DVASection4A7MonitoringActionFacts :=
+  { kind := .jointResidenceVisit
+    actionIdentity := 709
+    noticeIdentity := 705
+    memberIdentity := 708
+    complainantIdentity := 701
+    jointResidenceIdentity := 703
+    electronicContactAtRegularIntervals := False
+    electronicServiceAtSpecifiedAddress := False
+    electronicAddressSpecifiedInAnnexure := False
+    wellbeingEnquiryRequired := False
+    residenceVisitAtRegularIntervals := True
+    visitIsToJointResidence := True
+    privateSeeingAndCommunicationRequired := True
+    entryDirectionConditionalOnPrevention := False
+    entryIsIntoJointResidence := False
+    privateSeeingAndCommunicationAfterEntryRequired := False
+    forceDirectionConditionalOnResistance := False
+    forceExtentLimitedToReasonableNecessity := False
+    breakingDoorOrWindowMayBeUsedWhereReasonablyRequired := False }
+
+private def s4a7DirectionFixture : DVASection4A7DirectionFacts :=
+  { noticeIdentity := 705
+    noticeIssued := True
+    complainantIdentity := 701
+    respondentIdentity := 702
+    residenceApplication := s4a7ResidenceApplication
+    noticeThresholdFacts := s4a7NoticeThreshold
+    stationCommanderIdentity := 706
+    stationCommanderQualificationUnderDVAReference := True
+    stationCommanderAssignedToPoliceStation := True
+    stationCommanderAssignedPoliceStationIdentity := 707
+    policeStationIdentity := 707
+    policeStationServicesComplainantResidenceArea := True
+    memberFacts := s4a7MemberFacts
+    memberIdentity := 708
+    memberUnderCommandOfStationCommander := True
+    memberCommandingOfficerIdentity := 706
+    specifiedPeriodInNotice := True
+    specifiedConditionsInNotice := True
+    actions := [s4a7VisitAction] }
+
+example : DVASection4A7DirectionCompliant s4a7DirectionFixture := by
+  simp [DVASection4A7DirectionCompliant,
+    DVASection4A7NoticeThresholdAndIdentityLinked,
+    DVASection4AJointResidenceNoticeThresholdLinked,
+    DVASection4AJointResidenceApplicationLinked,
+    DVASection4A7MonitoringActionQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,DVASection1ResidenceQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1CourtQualifies,
+    DVASection1MemberOfSAPSQualifies,
+    s4a7DirectionFixture,s4a7NoticeThreshold,s4a7ResidenceApplication,
+    s4a7ComplainantEvidence,s4a7ComplainantRelationship,
+    s4a7ComplainantViolence,s4a7CourtFacts,s4a7MemberFacts,s4a7VisitAction]
+
+example : ¬ DVASection4A7DirectionCompliant
+    { s4a7DirectionFixture with
+      noticeThresholdFacts := { s4a7NoticeThreshold with noticeIdentity := 799 } } := by
+  simp [DVASection4A7DirectionCompliant,
+    DVASection4A7NoticeThresholdAndIdentityLinked,
+    DVASection4AJointResidenceNoticeThresholdLinked,
+    DVASection4AJointResidenceApplicationLinked,
+    DVASection4A7MonitoringActionQualifies,
+    DVASection1ComplainantQualifies,DVASection1DirectComplainantQualifies,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,DVASection1ResidenceQualifies,
+    DVASection1ComplainantPersonIdentity,DVASection1CourtQualifies,
+    DVASection1MemberOfSAPSQualifies,
+    s4a7DirectionFixture,s4a7NoticeThreshold,s4a7ResidenceApplication,
+    s4a7ComplainantEvidence,s4a7ComplainantRelationship,
+    s4a7ComplainantViolence,s4a7CourtFacts,s4a7MemberFacts,s4a7VisitAction]
+
 end DomesticViolenceAct
