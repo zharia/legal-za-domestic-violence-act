@@ -300,4 +300,112 @@ theorem dva_s8_3_prescribed_affidavit_rejects_detached_further_warrant_facts
   exact hWrong h.2.2
 
 
+
+/-! ## s 8(3) — further-warrant prior lifecycle joined to the source order route -/
+
+/-- The s 8(3) prior warrant on the section 5(2) branch must belong to the
+same interim order, court and parties as the s 5 lifecycle. -/
+structure DVASection8Section5FurtherWarrantLifecycleFacts where
+  section5LifecycleFacts : DVASection8Section5InterimOrderLifecycleFacts
+  furtherWarrantFacts : DVASection8FurtherWarrantExistingLifecycleFacts
+
+def DVASection8Section5FurtherWarrantLifecycleCompliant
+    (f : DVASection8Section5FurtherWarrantLifecycleFacts) : Prop :=
+  DVASection8FurtherWarrantExistingLifecycleCompliant f.furtherWarrantFacts ∧
+    (DVASection8FurtherWarrantTrigger f.furtherWarrantFacts.furtherWarrantFacts →
+      (DVASection8Section5InterimOrderLifecycleCompliant f.section5LifecycleFacts ∧
+        f.furtherWarrantFacts.existingWarrantLifecycleFacts.authorisationFacts.protectionOrderIdentity =
+          f.section5LifecycleFacts.section5LifecycleFacts.orderIdentity ∧
+        f.furtherWarrantFacts.existingWarrantLifecycleFacts.authorisationFacts.courtIdentity =
+          f.section5LifecycleFacts.section5LifecycleFacts.orderFacts.applicationCourtIdentity ∧
+        f.furtherWarrantFacts.existingWarrantLifecycleFacts.authorisationFacts.protectionOrderDefinitionFacts.issueSource =
+          .section5Interim ∧
+        ¬ f.furtherWarrantFacts.existingWarrantLifecycleFacts.authorisationFacts.protectionOrderDefinitionFacts.termUsedInSection6 ∧
+        f.furtherWarrantFacts.furtherWarrantFacts.protectionOrderIdentity =
+          f.section5LifecycleFacts.section5LifecycleFacts.orderIdentity ∧
+        f.furtherWarrantFacts.furtherWarrantFacts.protectionOrderCourtIdentity =
+          f.section5LifecycleFacts.section5LifecycleFacts.orderFacts.applicationCourtIdentity ∧
+        f.furtherWarrantFacts.furtherWarrantFacts.complainantIdentity =
+          f.section5LifecycleFacts.section5LifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+        f.furtherWarrantFacts.furtherWarrantFacts.respondentIdentity =
+          f.section5LifecycleFacts.section5LifecycleFacts.orderFacts.applicationRespondentIdentity))
+
+theorem dva_s8_s5_further_warrant_uses_same_interim_order_and_parties
+    (f : DVASection8Section5FurtherWarrantLifecycleFacts)
+    (h : DVASection8Section5FurtherWarrantLifecycleCompliant f)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts.furtherWarrantFacts) :
+    f.furtherWarrantFacts.furtherWarrantFacts.protectionOrderIdentity =
+        f.section5LifecycleFacts.section5LifecycleFacts.orderIdentity ∧
+      f.furtherWarrantFacts.furtherWarrantFacts.complainantIdentity =
+        f.section5LifecycleFacts.section5LifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+      f.furtherWarrantFacts.furtherWarrantFacts.respondentIdentity =
+        f.section5LifecycleFacts.section5LifecycleFacts.orderFacts.applicationRespondentIdentity := by
+  rcases h.2 hTrigger with ⟨_, _, _, _, _, hOrder, _, hComplainant, hRespondent⟩
+  exact ⟨hOrder,hComplainant,hRespondent⟩
+
+theorem dva_s8_s5_further_warrant_rejects_different_interim_order
+    (f : DVASection8Section5FurtherWarrantLifecycleFacts)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts.furtherWarrantFacts)
+    (hWrong :
+      f.furtherWarrantFacts.furtherWarrantFacts.protectionOrderIdentity ≠
+        f.section5LifecycleFacts.section5LifecycleFacts.orderIdentity) :
+    ¬ DVASection8Section5FurtherWarrantLifecycleCompliant f := by
+  intro h
+  exact hWrong
+    (dva_s8_s5_further_warrant_uses_same_interim_order_and_parties
+      f h hTrigger).1
+
+/-- The s 8(3) prior warrant on the section 6 branch must belong to the
+same final order, court and parties as the s 6 lifecycle. -/
+structure DVASection8Section6FurtherWarrantLifecycleFacts where
+  section6LifecycleFacts : DVASection8Section6FinalOrderLifecycleFacts
+  furtherWarrantFacts : DVASection8FurtherWarrantExistingLifecycleFacts
+
+def DVASection8Section6FurtherWarrantLifecycleCompliant
+    (f : DVASection8Section6FurtherWarrantLifecycleFacts) : Prop :=
+  DVASection8FurtherWarrantExistingLifecycleCompliant f.furtherWarrantFacts ∧
+    (DVASection8FurtherWarrantTrigger f.furtherWarrantFacts.furtherWarrantFacts →
+      (DVASection8Section6FinalOrderLifecycleCompliant f.section6LifecycleFacts ∧
+        f.furtherWarrantFacts.existingWarrantLifecycleFacts.authorisationFacts.protectionOrderIdentity =
+          f.section6LifecycleFacts.section6LifecycleFacts.finalOrderIdentity ∧
+        f.furtherWarrantFacts.existingWarrantLifecycleFacts.authorisationFacts.courtIdentity =
+          f.section6LifecycleFacts.section6LifecycleFacts.courtIdentity ∧
+        f.furtherWarrantFacts.existingWarrantLifecycleFacts.authorisationFacts.protectionOrderDefinitionFacts.issueSource =
+          .section6Final ∧
+        f.furtherWarrantFacts.existingWarrantLifecycleFacts.authorisationFacts.protectionOrderDefinitionFacts.termUsedInSection6 ∧
+        f.furtherWarrantFacts.furtherWarrantFacts.protectionOrderIdentity =
+          f.section6LifecycleFacts.section6LifecycleFacts.finalOrderIdentity ∧
+        f.furtherWarrantFacts.furtherWarrantFacts.protectionOrderCourtIdentity =
+          f.section6LifecycleFacts.section6LifecycleFacts.courtIdentity ∧
+        f.furtherWarrantFacts.furtherWarrantFacts.complainantIdentity =
+          f.section6LifecycleFacts.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+        f.furtherWarrantFacts.furtherWarrantFacts.respondentIdentity =
+          f.section6LifecycleFacts.section6LifecycleFacts.serviceFacts.respondentIdentity))
+
+theorem dva_s8_s6_further_warrant_uses_same_final_order_and_parties
+    (f : DVASection8Section6FurtherWarrantLifecycleFacts)
+    (h : DVASection8Section6FurtherWarrantLifecycleCompliant f)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts.furtherWarrantFacts) :
+    f.furtherWarrantFacts.furtherWarrantFacts.protectionOrderIdentity =
+        f.section6LifecycleFacts.section6LifecycleFacts.finalOrderIdentity ∧
+      f.furtherWarrantFacts.furtherWarrantFacts.complainantIdentity =
+        f.section6LifecycleFacts.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+      f.furtherWarrantFacts.furtherWarrantFacts.respondentIdentity =
+        f.section6LifecycleFacts.section6LifecycleFacts.serviceFacts.respondentIdentity := by
+  rcases h.2 hTrigger with ⟨_, _, _, _, _, hOrder, _, hComplainant, hRespondent⟩
+  exact ⟨hOrder,hComplainant,hRespondent⟩
+
+theorem dva_s8_s6_further_warrant_rejects_different_final_order
+    (f : DVASection8Section6FurtherWarrantLifecycleFacts)
+    (hTrigger : DVASection8FurtherWarrantTrigger f.furtherWarrantFacts.furtherWarrantFacts)
+    (hWrong :
+      f.furtherWarrantFacts.furtherWarrantFacts.protectionOrderIdentity ≠
+        f.section6LifecycleFacts.section6LifecycleFacts.finalOrderIdentity) :
+    ¬ DVASection8Section6FurtherWarrantLifecycleCompliant f := by
+  intro h
+  exact hWrong
+    (dva_s8_s6_further_warrant_uses_same_final_order_and_parties
+      f h hTrigger).1
+
+
 end DomesticViolenceAct
