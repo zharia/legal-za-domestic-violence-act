@@ -48,6 +48,12 @@ structure DVASection19LegalAidProvisionFacts where
   consultedLegalAidSouthAfrica : Prop
   assistsWithApplicationForProtectionOrder : Prop
 
+theorem dva_s19_1_c_has_five_legal_aid_recipient_classes :
+    dvaSection19LegalAidRecipients.length = 5 := by decide
+
+theorem dva_s19_1_c_legal_aid_recipient_classes_are_duplicate_free :
+    dvaSection19LegalAidRecipients.Nodup := by decide
+
 def DVASection19LegalAidRecipientCoverageComplete
     (f : DVASection19LegalAidProvisionFacts) : Prop :=
   ∀ recipient, recipient ∈ dvaSection19LegalAidRecipients →
@@ -430,6 +436,36 @@ private def s19AllLegalAidRecipients : DVASection19LegalAidProvisionFacts :=
     appropriateCasesOnly := True
     consultedLegalAidSouthAfrica := True
     assistsWithApplicationForProtectionOrder := True }
+
+private def s19LegalAidRegulation : DVASection19RegulationFacts :=
+  { s19BasicFormsRegulation with
+    subjects := [.legalAidAtStateExpense]
+    legalAidFacts := some s19AllLegalAidRecipients }
+
+example : DVASection19RegulationCompliant s19LegalAidRegulation := by
+  simp [DVASection19RegulationCompliant,s19LegalAidRegulation,
+    DVASection1MinisterQualifies,s19Minister,
+    DVASection19LegalAidProvisionCompliant,
+    DVASection19LegalAidRecipientCoverageComplete,
+    s19AllLegalAidRecipients,dvaSection19LegalAidRecipients]
+
+example : ¬ DVASection19RegulationCompliant
+    { s19LegalAidRegulation with
+      legalAidFacts := some
+        { s19AllLegalAidRecipients with
+          recipientCovered := fun recipient => recipient != .olderPerson } } := by
+  simp [DVASection19RegulationCompliant,s19LegalAidRegulation,
+    DVASection1MinisterQualifies,s19Minister,
+    DVASection19LegalAidProvisionCompliant,
+    DVASection19LegalAidRecipientCoverageComplete,
+    s19AllLegalAidRecipients,dvaSection19LegalAidRecipients]
+
+example : ¬ DVASection19RegulationCompliant
+    { s19BasicFormsRegulation with
+      subjects := [.legalAidAtStateExpense]
+      legalAidFacts := none } := by
+  simp [DVASection19RegulationCompliant,s19BasicFormsRegulation,
+    DVASection1MinisterQualifies,s19Minister]
 
 example : DVASection19LegalAidProvisionCompliant s19AllLegalAidRecipients := by
   simp [DVASection19LegalAidProvisionCompliant,
