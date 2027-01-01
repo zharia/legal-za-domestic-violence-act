@@ -621,4 +621,94 @@ theorem dva_s2b_protection_procedure_link_rejects_wrong_reporter
   exact hWrong h.2.1
 
 
+
+example : DVASection2BReportingProtectionProcedureLinked
+    { reportFacts := {
+        reporterIdentity := 77
+        reportIdentity := 501
+        section2AFacts := {
+          reporterIdentity := 99
+          functionaryEvidence := functionaryMedical 99 False
+          informationObtainedInCourseOfDuties := False
+          protectedPersonEvidence := .child 12
+          protectedPersonMayBeComplainant := False
+          reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
+          reportCompletedWithoutDelay := False
+          riskAssessmentConducted := False
+          furtherServicesProvided := False
+          referralMade := False }
+        reporterAgeInYears := 40
+        protectedPersonEvidence := .child 12
+        knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
+        believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
+        reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
+        reportMadeToPermittedSection2B1Recipient := True
+        reportMadeAsSoonAsPossible := True }
+      procedureFacts := {
+        reportIdentity := 501
+        reporterIdentity := 77
+        reportMade := True
+        madeInPrescribedForm := True
+        madeInPrescribedManner := True
+        reasonsForReportSetOut := True }
+      protectionFacts := {
+        reportIdentity := 501
+        reporterIdentity := 77
+        reportMade := True
+        reportMadeInTermsOfDVA := True
+        reportMadeInTermsOfSection2A2A := False
+        reportMadeInTermsOfSection2B1 := True
+        reportMadeInGoodFaith := True
+        identityDisclosureRequiredByInterestsOfJustice := False
+        identityKeptConfidential := True } } := by
+  simp [DVASection2BReportingProtectionProcedureLinked,
+    DVASection2BReportingProtectionLinked,
+    DVASection2BReportingDutySatisfied,
+    DVASection2BReportProcedureCompliant]
+
+example : DVASection2BReportingProtectionProcedureLinked
+    { reportFacts := {
+        reporterIdentity := 77
+        reportIdentity := 0
+        section2AFacts := {
+          reporterIdentity := 99
+          functionaryEvidence := functionaryMedical 99 False
+          informationObtainedInCourseOfDuties := False
+          protectedPersonEvidence := .child 12
+          protectedPersonMayBeComplainant := False
+          reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
+          reportCompletedWithoutDelay := False
+          riskAssessmentConducted := False
+          furtherServicesProvided := False
+          referralMade := False }
+        reporterAgeInYears := 40
+        protectedPersonEvidence := .child 12
+        knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
+        believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
+        reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
+        reportMadeToPermittedSection2B1Recipient := False
+        reportMadeAsSoonAsPossible := False }
+      procedureFacts := {
+        reportIdentity := 0
+        reporterIdentity := 77
+        reportMade := False
+        madeInPrescribedForm := False
+        madeInPrescribedManner := False
+        reasonsForReportSetOut := False }
+      protectionFacts := {
+        reportIdentity := 0
+        reporterIdentity := 77
+        reportMade := False
+        reportMadeInTermsOfDVA := False
+        reportMadeInTermsOfSection2A2A := False
+        reportMadeInTermsOfSection2B1 := False
+        reportMadeInGoodFaith := False
+        identityDisclosureRequiredByInterestsOfJustice := False
+        identityKeptConfidential := False } } := by
+  simp [DVASection2BReportingProtectionProcedureLinked,
+    DVASection2BReportingProtectionLinked,
+    DVASection2BReportingDutySatisfied,
+    DVASection2BReportProcedureCompliant]
+
+
 end DomesticViolenceAct
