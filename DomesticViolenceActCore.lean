@@ -1842,6 +1842,23 @@ theorem act_only_core_s4_application_lodgement_route_inventory :
     dvaSection4ApplicationLodgementRoutes.length = 3 :=
   dva_s4_application_has_three_lodgement_routes
 
+theorem act_only_core_s4_2_clerk_information_event_identity_is_positive_when_unrepresented
+    (f : DVASection4ClerkInformationPrescribedLinkFacts)
+    (h : DVASection4ClerkInformationPrescribedLinked f)
+    (hUnrepresented : f.informationFacts.recipientNotRepresentedByLegalRepresentative) :
+    0 < f.informationFacts.informationEventIdentity :=
+  dva_s4_2_clerk_information_event_identity_is_positive_when_unrepresented
+    f h hUnrepresented
+
+theorem act_only_core_s4_2_clerk_information_rejects_zero_triggered_event_identity
+    (f : DVASection4ClerkInformationPrescribedLinkFacts)
+    (hUnrepresented : f.informationFacts.recipientNotRepresentedByLegalRepresentative)
+    (hZero : f.informationFacts.informationEventIdentity = 0) :
+    ¬ DVASection4ClerkInformationPrescribedLinked f :=
+  dva_s4_2_clerk_information_rejects_zero_triggered_event_identity
+    f hUnrepresented hZero
+
+
 theorem act_only_core_s4_2_clerk_information_requires_DVA_defined_clerk
     (f : DVASection4ClerkInformationFacts)
     (h : DVASection4ClerkInformationDutySatisfied f) :
