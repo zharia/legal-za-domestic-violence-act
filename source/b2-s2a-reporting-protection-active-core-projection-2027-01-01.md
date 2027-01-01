@@ -18,7 +18,7 @@ Added `act_only_core_s2a_reporting_protection_uses_same_report_and_procedure` to
 
 ## Verification
 
-Exact-head full CI at `43ae059778b42e70350738dad44c67399d6bea02` is [workflow 53202981139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202981139). U-211 remains unaccepted until the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory all pass.
+Exact-head full CI passed at `43ae059778b42e70350738dad44c67399d6bea02`, [workflow 53202981139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202981139), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory.
 
 ## Scope
 
