@@ -449,3 +449,10 @@ Exact-head full CI passed at `18f37e9f8b9835324a815ba667d73be8e3d69380` ([workfl
 - s 19(1)(c): `DVASection19LegalAidRecipientCoverageComplete` requires all five listed recipient classes. Separate predicates bind complainant, respondent, child, disability and older-person evidence; respondent links to the DVA complainant/respondent definition, older-person external qualification remains opaque.
 - Positive/negative tests cover omitted recipient classes and wrong identities; the s 19 regulation integration consumes the complete legal-aid scheme predicate.
 - Exact-head full CI passed at `582ddd4c2592e860bfd93714a8d23f3f6e0dbf90` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53105810499)).
+
+
+## U-151/U-152 — s 18(1) authorisation and s 19A timing
+
+- U-151: narrow s 18(1) reading now uses the same identity-linked DPP/designated-senior authorisation type as the broad reading. The model does not resolve U-096's broad-versus-narrow statutory scope.
+- U-152: s 19A assent date 25 January 2022; 12-month deadline 25 January 2023; report due before end of February 2023. 28 February is a date boundary marker and `failureReportBeforeMonthEnd` is required. s 19A commenced on publication 28 January 2022 under Act 14 s 28(2).
+- Active-core projections and positive/negative boundary regressions pass exact-head full CI at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow 53107011196](https://github.com/zharia/legal-za-domestic-violence-act)).
