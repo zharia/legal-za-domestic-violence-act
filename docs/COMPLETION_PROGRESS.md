@@ -820,15 +820,6 @@ The positive value is an internal correlation token, not a statutory numeric ide
 This does not close Batch 16A–16F globally, U-157 substantive assurance, unresolved statutory interpretation/commencement holds or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
 
-## 1 January 2027 — Batch 16B U-198/U-199 lifecycle joins and U-200/U-201 CI corrections — ACCEPTED
-
-U-198 joins the s 10(3) clerk notice to the s 6 final-order lifecycle, including clerk court and both notice recipients. U-199 joins s 13 shared-residence service documents to the actual s 6(5)(a) respondent-side order or s 6(5)(b) complainant-side order/warrant, preserving the existing same-document/event/actor service chain.
-
-The model-inventory failures also exposed two implementation defects: U-200 completed the s 10 court-decision fixture with its new court identity and added a wrong-court regression; U-201 corrected the s 13 active-core join to use the actual recipientIdentity field and added negative recipient/document mismatch regressions.
-
-Source/model records: source/b2-s10-s6-clerk-notice-join-2027-01-01.md and source/b2-s13-s6-final-order-service-join-2027-01-01.md. Exact-head full CI passed at fbadbbc2e1d2caa314cd404f8d1ce908e1259260, [workflow 53198545882](https://github.com/zharia/legal-za-domestic-violence-act), including the proof-hole scan, full Lean build and executable model inventory. **U-198–U-201 closed** for these bounded issues.
-
-
 ## 1 January 2027 — Batch 16B cross-section acceptance: U-199, U-200 and U-201 — CLOSED; EXACT-HEAD FULL CI PASSED
 
 ### U-199 — s 10(3) clerk notice to s 6 final-order lifecycle
