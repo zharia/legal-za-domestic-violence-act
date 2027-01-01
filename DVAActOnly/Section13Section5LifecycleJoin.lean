@@ -375,4 +375,108 @@ theorem dva_s13_s5_no_order_alternative_service_rejects_wrong_respondent
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hRespondent⟩
   exact hWrong hRespondent
 
+
+/-! ## U-233 — ordinary immediate service of the s 5(2) interim order
+
+The shared-residence and alternative-service compositions do not replace
+ordinary service under s 13(1)(a). This composition binds the ordinary
+affected-recipient service record for the s 5(2) interim order to the
+respondent-service record already consumed by the full s 5(2)/(3)(a)/(6)
+lifecycle.
+-/
+
+def DVASection13ActorRouteMatchesSection5
+    (section5Route : DVASection5And6ServiceActorRoute)
+    (section13Route : DVASection13ServiceActorRoute) : Prop :=
+  match section5Route, section13Route with
+  | .clerk, .clerk => True
+  | .sheriff, .sheriff => True
+  | .peaceOfficerIdentifiedByCourt, .peaceOfficer => True
+  | _, _ => False
+
+structure DVASection13Section5OrdinaryServiceLifecycleFacts where
+  lifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts
+  orderPrescribedLinkFacts : DVASection5InterimOrderPrescribedLinkFacts
+  notificationPrescribedLinkFacts : DVASection5InterimNotificationPrescribedLinkFacts
+  respondentServicePrescribedLinkFacts : DVASection5RespondentServicePrescribedLinkFacts
+  effectFacts : DVASection5InterimOrderEffectFacts
+  ordinaryServiceFacts : DVASection13AffectedRecipientFacts
+
+def DVASection13Section5OrdinaryServiceLifecycleCompliant
+    (f : DVASection13Section5OrdinaryServiceLifecycleFacts) : Prop :=
+  DVASection5InterimOrderFullPrescribedLifecycleCompliant
+    f.lifecycleFacts f.orderPrescribedLinkFacts
+    f.notificationPrescribedLinkFacts
+    f.respondentServicePrescribedLinkFacts f.effectFacts ∧
+  DVASection13AffectedRecipientCompliant f.ordinaryServiceFacts ∧
+  f.ordinaryServiceFacts.serviceFacts.documentIdentity =
+    f.lifecycleFacts.orderIdentity ∧
+  f.ordinaryServiceFacts.serviceFacts.personAffectedIdentity =
+    f.lifecycleFacts.orderFacts.applicationRespondentIdentity ∧
+  f.ordinaryServiceFacts.servedPersonIdentity =
+    some f.lifecycleFacts.orderFacts.applicationRespondentIdentity ∧
+  f.ordinaryServiceFacts.serviceFacts.serviceEventIdentity =
+    f.respondentServicePrescribedLinkFacts.serviceFacts.serviceEventIdentity ∧
+  f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+    f.respondentServicePrescribedLinkFacts.serviceFacts.serviceActorFacts.actorIdentity ∧
+  DVASection13ActorRouteMatchesSection5
+    f.respondentServicePrescribedLinkFacts.serviceFacts.serviceActorFacts.route
+    f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.route
+
+theorem dva_s13_s5_ordinary_service_uses_same_interim_order_respondent_event_and_actor
+    (f : DVASection13Section5OrdinaryServiceLifecycleFacts)
+    (h : DVASection13Section5OrdinaryServiceLifecycleCompliant f) :
+    f.ordinaryServiceFacts.serviceFacts.documentIdentity =
+        f.lifecycleFacts.orderIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.personAffectedIdentity =
+        f.lifecycleFacts.orderFacts.applicationRespondentIdentity ∧
+      f.ordinaryServiceFacts.servedPersonIdentity =
+        some f.lifecycleFacts.orderFacts.applicationRespondentIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceEventIdentity =
+        f.respondentServicePrescribedLinkFacts.serviceFacts.serviceEventIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        f.respondentServicePrescribedLinkFacts.serviceFacts.serviceActorFacts.actorIdentity ∧
+      DVASection13ActorRouteMatchesSection5
+        f.respondentServicePrescribedLinkFacts.serviceFacts.serviceActorFacts.route
+        f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.route := by
+  exact ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
+theorem dva_s13_s5_ordinary_service_rejects_wrong_interim_order_document
+    (f : DVASection13Section5OrdinaryServiceLifecycleFacts)
+    (hWrong :
+      f.ordinaryServiceFacts.serviceFacts.documentIdentity ≠
+        f.lifecycleFacts.orderIdentity) :
+    ¬ DVASection13Section5OrdinaryServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.1
+
+theorem dva_s13_s5_ordinary_service_rejects_wrong_respondent
+    (f : DVASection13Section5OrdinaryServiceLifecycleFacts)
+    (hWrong :
+      f.ordinaryServiceFacts.servedPersonIdentity ≠
+        some f.lifecycleFacts.orderFacts.applicationRespondentIdentity) :
+    ¬ DVASection13Section5OrdinaryServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.2.1
+
+theorem dva_s13_s5_ordinary_service_rejects_wrong_service_event
+    (f : DVASection13Section5OrdinaryServiceLifecycleFacts)
+    (hWrong :
+      f.ordinaryServiceFacts.serviceFacts.serviceEventIdentity ≠
+        f.respondentServicePrescribedLinkFacts.serviceFacts.serviceEventIdentity) :
+    ¬ DVASection13Section5OrdinaryServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.2.2.1
+
+theorem dva_s13_s5_ordinary_service_rejects_wrong_service_actor
+    (f : DVASection13Section5OrdinaryServiceLifecycleFacts)
+    (hWrong :
+      f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.actorIdentity ≠
+        f.respondentServicePrescribedLinkFacts.serviceFacts.serviceActorFacts.actorIdentity) :
+    ¬ DVASection13Section5OrdinaryServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.2.2.2.1
+
+
 end DomesticViolenceAct
