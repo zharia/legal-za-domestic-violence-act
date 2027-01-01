@@ -1,3 +1,17 @@
+## Superseding continuation — 2 January 2027: U-231–U-232 accepted; s 13/s 6 service lifecycle integrity
+
+**Latest accepted code head:** `db96693d98a139183ff09aabf9a87f8dfc3480cd`; exact-head full CI [53219431882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219431882) passed all gates, including executable model inventory. U-231’s supporting implementation and active-core projection passed [53218378387](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218378387) and [53218995490](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218995490), respectively. U-231 and U-232 are accepted bounded corrections.
+
+**U-231 — s 13(1)(a)–(b) shared-residence prescribed service:** the prescribed-manner evidence now uses the exact affected-recipient facts consumed by the complete shared-residence service route. The extraction theorem binds use-site, service event and document identity; a detached-recipient rejection and active-core projection are included. Source record: `source/b2-s13-shared-residence-prescribed-service-end-to-end-2027-01-02.md`.
+
+**U-232 — s 13(1)(a) ordinary service of the s 6(5)(a) original order:** a separate composition now binds the ordinary immediate-service record to the s 6 final-order lifecycle's respondent-side original order, affected/served respondent, service event and actor identity/route. Negative regressions reject a substituted document, recipient, event or actor. It does not conflate ordinary service with shared-residence hand service, alternative service, or complainant-side copy/warrant service. Source record: `source/b2-s13-ordinary-s6-original-order-service-lifecycle-join-2027-01-02.md`.
+
+**Accepted bounded work:** U-219–U-232. This is not whole-Act completion.
+
+**Remaining project gates:** global Batch 16A–16F assurance; U-157 substantive reverse traceability; statutory interpretation/commencement holds U-056/U-076/U-078/U-083/U-096/U-177 and s 6A; independent qualified South African legal review; and exact-head CI after this documentation synchronization. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+---
+
 ## Superseding continuation — 2 January 2027: U-231 accepted; s 13 prescribed/shared-residence service continuity
 
 **Latest accepted code head:** `dc9ddea6728588f984a21ce120071e47fdc4ff33`; exact-head full CI [53218995490](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218995490) passed all gates, including the executable model inventory. The supporting U-231 implementation at `e9955630e17290e1f2ff2b286e189c2bea778e78` also passed full CI [53218378387](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218378387). Source record: `source/b2-s13-shared-residence-prescribed-service-end-to-end-2027-01-02.md` (commit `1e498caf4e5a178db7cbe4f66aa605bc9f972dbc`).
