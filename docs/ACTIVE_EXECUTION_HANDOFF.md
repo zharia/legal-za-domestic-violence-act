@@ -1,5 +1,15 @@
 ## Superseding accepted checkpoint — 1 January 2027
 
+**Latest accepted code head:** `4465366b7bf7f4746c6f69daf5cab551b788ff77`; exact-head full CI [53207322066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53207322066) passed all gates, including the executable model inventory. U-213–U-218 are accepted bounded technical closures.
+
+U-218 closes the final s 8(3) composition gap: the prescribed affidavit, prior issued warrant and source-specific s 5(2)/s 6 order-and-party lifecycle are now required to use the same further-warrant facts. The s 8(3) trigger remains conditional. Source: `source/b2-s8-3-prescribed-source-lifecycle-composition-2027-01-01.md`.
+
+**Project status remains IN PROGRESS — NOT COMPLETE.** Global Batch 16A–16F assurance and U-157 substantive reverse traceability remain open, as do documented statutory interpretation/commencement holds and independent qualified South African legal review. The documentation synchronization now requires its own exact-head CI before that checkpoint is accepted.
+
+---
+
+## Superseding accepted checkpoint — 1 January 2027
+
 **Latest accepted code head:** `4465366b7bf7f4746c6f69daf5cab551b788ff77`; exact-head full CI [53207322066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53207322066) passed every gate, including the executable model inventory.
 
 **Section 8 Batch 16 closures U-213–U-218 are accepted:**
