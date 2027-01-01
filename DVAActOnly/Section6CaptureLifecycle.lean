@@ -831,27 +831,33 @@ example : ¬ DVASection6HearingEvidenceRecordLinked
     s6EvidenceDomesticViolenceQualifies]
 
 
+private def s6FinalOrderServicePrescribedLinkFixture :
+    DVASection6FinalOrderServicePrescribedLinkFacts :=
+  { serviceFacts := s6FinalOrderCaptureLifecycleFixture.serviceFacts
+    mannerEvidence := {
+      useSite := .section6FinalOrderServiceManner
+      eventIdentity := 610
+      matterIdentity := 1000
+      prescribedMatter := {
+        matterIdentity := 1000
+        providedForBySection19Regulation := True } } }
+
+private def s6FinalOrderForwardingPrescribedLinkFixture :
+    DVASection6PoliceForwardingPrescribedLinkFacts :=
+  { forwardingFacts := s6FinalOrderCaptureLifecycleFixture.forwardingFacts
+    mannerEvidence := {
+      useSite := .section6PoliceForwardingManner
+      eventIdentity := 611
+      matterIdentity := 1000
+      prescribedMatter := {
+        matterIdentity := 1000
+        providedForBySection19Regulation := True } } }
+
 private def s6FinalOrderPrescribedCaptureLifecycleFixture :
     DVASection6FinalOrderPrescribedCaptureLifecycleFacts :=
   { lifecycleFacts := s6FinalOrderCaptureLifecycleFixture
-    servicePrescribedLinkFacts := {
-      serviceFacts := s6FinalOrderCaptureLifecycleFixture.serviceFacts
-      mannerEvidence := {
-        useSite := .section6FinalOrderServiceManner
-        eventIdentity := 610
-        matterIdentity := 1000
-        prescribedMatter := {
-          matterIdentity := 1000
-          providedForBySection19Regulation := True } } }
-    forwardingPrescribedLinkFacts := {
-      forwardingFacts := s6FinalOrderCaptureLifecycleFixture.forwardingFacts
-      mannerEvidence := {
-        useSite := .section6PoliceForwardingManner
-        eventIdentity := 611
-        matterIdentity := 1000
-        prescribedMatter := {
-          matterIdentity := 1000
-          providedForBySection19Regulation := True } } } }
+    servicePrescribedLinkFacts := s6FinalOrderServicePrescribedLinkFixture
+    forwardingPrescribedLinkFacts := s6FinalOrderForwardingPrescribedLinkFixture }
 
 example : DVASection6FinalOrderPrescribedCaptureLifecycleCompliant
     s6FinalOrderPrescribedCaptureLifecycleFixture := by
