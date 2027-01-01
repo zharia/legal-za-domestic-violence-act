@@ -519,3 +519,15 @@ The accepted source/model matrix's base s 5(7)(b)–(c) service-return lifecycle
 - **U-165 / s 6(5)–(6)(a):** `DVASection6FinalOrderCaptureLifecycleCompliant` + `DVASection6FinalOrderServicePrescribedLinked` + `DVASection6PoliceForwardingPrescribedLinked` → `DVASection6FinalOrderPrescribedCaptureLifecycleCompliant` → `dva_s6_5_6_lifecycle_requires_prescribed_service_and_forwarding` / `dva_s6_5_6_lifecycle_rejects_wrong_service_event` → `act_only_core_s6_5_6_lifecycle_requires_prescribed_service_and_forwarding`.
 
 Exact-head full CI passed at `d35454c2cb997f5689ee0fb4c2483b29067f453c` ([workflow 53131794618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131794618)). The correction closes the missing lifecycle composition joins, not the remaining Batch 16 global actor/order/chronology/alternatives/vacuity audit.
+
+
+## U-164–U-170 — s 5/s 6 prescribed lifecycle reverse traceability (1 January 2027)
+
+- **U-164 / s 5(7)(b)–(c), (8)(b):** `DVASection5ServiceReturnLifecycleCompliant` + post-respondent notification/service prescribed link + forwarding prescribed link → `DVASection5ServiceReturnPrescribedLifecycleCompliant` → conditional evidence theorem, positive fixture, negative unprescribed-notification/wrong-forwarding-event theorems → active-core projection.
+- **U-165 / s 6(5)–(6)(a):** `DVASection6FinalOrderCaptureLifecycleCompliant` + service and police-forwarding prescribed links → `DVASection6FinalOrderPrescribedCaptureLifecycleCompliant` → positive fixture and wrong-service-event theorem → active-core projection.
+- **U-166 / s 5(2)–(3)(c):** interim-order issuance/notification/capture lifecycle + order-form and notification form/manner links → `DVASection5InterimOrderPrescribedCaptureNotificationCompliant` → positive fixture and wrong-notification-event theorem → active-core projection.
+- **U-167 / s 5(4)(a)–(c):** no-order service/notification/return-capture lifecycle + service and notification prescribed links → `DVASection5NoOrderPrescribedReturnLifecycleCompliant` → positive fixture and wrong-notification-event regression → active-core projection.
+- **U-168/U-169 / s 5(2)–(3)(a), (6):** U-166 lifecycle + respondent-service prescribed link + order-effect facts → `DVASection5InterimOrderFullPrescribedLifecycleCompliant`; service is bound to the same order, court and respondent. Positive fixture; negative wrong-event and wrong-respondent theorems; active-core projection.
+- **U-170 / s 6(1), (1A), (4):** U-165 final-order lifecycle + route-specific final-order prescribed link → `DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant`; binds order, parties and issue status and preserves all three statutory routes. Positive fixture and wrong-order-identity theorem; active-core projection.
+
+Exact-head full CI passed at `c5652acda7062eff3754aba1f41a9b953309297b` ([workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128)). U-171 remains open for the s 6(5) peace-officer identifying-court identity question.

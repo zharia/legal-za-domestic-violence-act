@@ -2790,3 +2790,32 @@ Exact-head full CI passed at `242bb06b3ff6d6fac186bf7916a258b0fbdbeea9` ([workfl
 **Correction:** `DVASection6FinalOrderPrescribedCaptureLifecycleCompliant` now composes the lifecycle with both prescribed-use links and requires exact equality of each embedded service/forwarding fact record with the corresponding lifecycle record. Both evidence links are tied to the same final-order identity and their respective service/forwarding event identities. Added a positive composed regression and a negative wrong-service-event regression. The active core exposes `act_only_core_s6_5_6_lifecycle_requires_prescribed_service_and_forwarding`.
 
 **Verification for U-164 and U-165:** exact-head full CI passed at `d35454c2cb997f5689ee0fb4c2483b29067f453c` ([workflow 53131794618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131794618)), including DVA-only import boundary, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory. Both issues are closed for implementation and executable verification. Batch 16 remains open for the other actor, order, incident chronology, statutory alternative and semantic-vacuity audits; U-083/U-096, A1/source-currency, commencement and independent legal-review gates remain open.
+
+
+## U-164 — s 5(7)(b)–(c), (8)(b) prescribed notification, service and forwarding — CLOSED; FULL CI VERIFIED
+
+**Final scope:** The s 5 service-return lifecycle now composes (i) respondent-service notification form/manner and complainant-service manner, and (ii) the separate s 5(8)(b) police-station forwarding-manner link. Both links are bound to the exact service/forwarding fact records, event identities and interim-order identity. `DVASection5ServiceReturnPrescribedLifecycleCompliant` requires the base lifecycle, both prescribed links and exact record equality. The active core exposes the conditional evidence obligations. Positive composed fixture and negative unprescribed-notification/wrong-forwarding-event theorems are present. Exact-head verification is included in the Batch 16 run below.
+
+## U-166 — s 5(2)–(3)(c) interim order form, notification and capture — CLOSED; FULL CI VERIFIED
+
+The base interim-order notification/capture lifecycle did not require the separately modelled prescribed order-form and notification form/manner links. `DVASection5InterimOrderPrescribedCaptureNotificationCompliant` now composes both links with the exact lifecycle order and notification facts. Added route/event identity theorems, positive composed fixture and active-core projection. The respondent service/effect path is extended separately under U-168/U-169.
+
+## U-167 — s 5(4)(a)–(c) no-interim-order service, notice and return capture — CLOSED; FULL CI VERIFIED
+
+The no-order service, complainant notification and return capture were separately modelled without an end-to-end identity join. `DVASection5NoOrderPrescribedReturnLifecycleCompliant` now joins the service and notification prescribed-use links with the exact notification/return-capture lifecycle, binds both links to the same application identity and separately qualifies the clerk actors. It deliberately does **not** require the same natural-person clerk across the service and notification events; the Act specifies the clerk-of-court function, not that one individual must perform every step. Added positive fixture, wrong-notification-event negative regression and active-core projection.
+
+## U-168/U-169 — s 5(2)–(3)(a), (6) interim order service/effect and respondent identity — CLOSED; FULL CI VERIFIED
+
+The interim-order prescribed lifecycle now composes respondent-service manner evidence and s 5(6) order-effect facts with the same order identity, issuing-court identity, respondent identity and service event. The generic directed-service facts now include `servedRespondentIdentity`; the composite rejects a service record naming a different respondent. Positive full-lifecycle fixture and negative wrong-service-event/wrong-respondent theorems are present. Active-core projection exposes prescribed service, recipient identity and the conditional effect rule.
+
+## U-170 — s 6(1), (1A), (4) final-order form route in service/forwarding/capture lifecycle — CLOSED; FULL CI VERIFIED
+
+The route-specific final-order prescribed-form link existed separately from the s 6(5)–(6)(a) service/forwarding/capture lifecycle. `DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant` now binds it to the same final-order identity, complainant/respondent identities and issuance status. The theorem preserves the three statutory routes (ss 6(1), 6(1A) and 6(4)) and their distinct prescribed-form evidence. Added positive route fixture, wrong-order-identity rejection theorem and active-core projection.
+
+**Exact-head verification for U-164 through U-170:** `c5652acda7062eff3754aba1f41a9b953309297b`, [workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128) — full CI passed, including DVA-only import boundary, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory.
+
+## U-171 — s 6(5) peace-officer identification court identity — OPEN; interpretation/model audit required
+
+The current s 6(5) service-actor model represents `.peaceOfficerIdentifiedByCourt` and `serviceActorIdentifiedByCourt` as a boolean qualification but does not carry an identifying-court identity to compare with the court associated with the final order. Determine from the enacted wording and the existing source hierarchy whether the identifying court must be the same court that issued the final order. Do not add an equality constraint until that statutory identity is confirmed. Record either a source-backed model correction or an explicit non-identity disposition with independent review.
+
+Batch 16 overall remains open for U-171 and the remaining actor/protected-person, order/court/proceeding, incident/document chronology, statutory alternatives/conditions/exceptions/discretion and global semantic-vacuity audits. A1 effective-interval/source-currency, U-083/U-096, commencement/external-law and independent legal-review gates remain open.

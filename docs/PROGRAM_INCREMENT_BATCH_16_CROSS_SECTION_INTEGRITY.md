@@ -135,3 +135,12 @@ The post-respondent-service lifecycle now requires `DVASection5PostRespondentSer
 The final-order service/forwarding/capture lifecycle now requires both `DVASection6FinalOrderServicePrescribedLinked` and `DVASection6PoliceForwardingPrescribedLinked` through `DVASection6FinalOrderPrescribedCaptureLifecycleCompliant`. The embedded service and forwarding records must equal the lifecycle records. Both prescribed-use links bind to the same final-order identity and their own event identities. Positive composition regression and negative wrong-service-event regression are present, with active-core projection.
 
 **Verification:** exact-head full CI passed at `d35454c2cb997f5689ee0fb4c2483b29067f453c` ([workflow 53131794618](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53131794618)). These two focused Batch 16 sub-gates are accepted; Batch 16 overall is not.
+
+
+## Batch 16 — prescribed lifecycle sweep checkpoint (1 January 2027)
+
+**U-164–U-170 accepted:** s 5 and s 6 prescribed-use links are now composed into their corresponding operational lifecycles, with identity-preserving equality joins, positive examples, negative/boundary theorems and active-core projections. The full exact-head CI passed at `c5652acda7062eff3754aba1f41a9b953309297b` ([workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128)).
+
+**U-171 open:** s 6(5) peace-officer identification is represented by a boolean without an identifying-court identity. Resolve whether that identity must be represented and bound to the final-order court. Preserve the question pending source/independent legal review; do not assume the answer.
+
+Remaining Batch 16 work: actor/protected-person continuity; order/court/proceeding identity; incident/document/service/notification chronology; statutory alternatives, conditions, exceptions and discretion; global semantic-vacuity/unused-fact audit; module-to-source and source-to-test final reconciliation. Whole-Act 720-row source mapping is already complete and must not be reopened as a duplicate task.

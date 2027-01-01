@@ -1037,3 +1037,18 @@ The A1 discrepancy register and currency note previously retained stale referenc
 ## A1 source-currency/effective-interval increment — 1 January 2027
 
 Created `docs/PROGRAM_INCREMENT_A1_SOURCE_CURRENCY_EFFECTIVE_INTERVALS.md` to replace the stale broad A1 task description with bounded work packages. It explicitly closes U-053 operative-text selection and B1 source-unit mapping, and limits remaining A1 work to the provision-specific version/effective-interval join, targeted retained-text/discrepancy disposition, commencement/external-law holds and independent South African legal review. No additional broad index/Gazette search or guessed commencement date is authorised.
+
+
+## 1 January 2027 — U-164 through U-170 closed; U-171 opened
+
+The s 5 and s 6 prescribed lifecycle sweep is verified at `c5652acda7062eff3754aba1f41a9b953309297b` ([workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128)). Closed:
+- U-164: s 5(7)(b)–(c) notification/service and s 5(8)(b) forwarding manner;
+- U-165: s 6(5) service and s 6(6)(a) forwarding manner;
+- U-166: s 5(2)–(3)(c) interim-order form, complainant notification and capture;
+- U-167: s 5(4)(a)–(c) no-order service, notification and return capture;
+- U-168/U-169: s 5 interim-order respondent service/effect, same order/court/respondent identity;
+- U-170: s 6(1), (1A), (4) route-specific final-order form tied to the service/forwarding/capture lifecycle.
+
+U-171 remains open to resolve whether s 6(5) peace-officer identification requires a typed identity for the identifying court and whether that court must be the issuing court. No unsupported legal identity constraint has been assumed.
+
+Batch 16 overall remains open for the wider actor, order/court, chronology, alternatives and semantic-vacuity audits. A1 source-version/effective-interval, U-083/U-096, commencement/external-law and independent South African legal review remain separate gates.

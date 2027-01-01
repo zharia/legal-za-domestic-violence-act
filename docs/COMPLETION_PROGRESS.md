@@ -568,3 +568,14 @@ Corrected the stale A1 acceptance boundary: U-053 is closed for operative-text s
 ## A1 remaining-work increment created (1 January 2027)
 
 Added `docs/PROGRAM_INCREMENT_A1_SOURCE_CURRENCY_EFFECTIVE_INTERVALS.md`. The increment removes stale references to the already-closed U-053 operative-text question and 693/693 B1 mapping task. It defines the remaining A1 work as the 35-component source-version/effective-interval join, targeted retained-text and discrepancy reconciliation, explicit commencement/external-law reservations and independent South African legal review.
+
+
+## Batch 16 — Section 5/6 prescribed lifecycle composition sweep (1 January 2027)
+
+Closed U-164 through U-170. The sweep now joins every s 5 prescribed-use route in the lifecycle models: interim-order form/notification; respondent service and s 5(6) effect; no-order service/notification/return capture; post-respondent notification/complainant service; and police-station forwarding. It also joins s 6 final-order form, service, forwarding and repository capture, preserving the three final-order form routes.
+
+A model overconstraint was removed from U-167: the Act does not say that one natural-person clerk must perform both no-order service and complainant notification. The two clerk actors are separately qualified and bound to the same application without asserting same-individual identity.
+
+Added U-171 as an explicit open question: whether the peace officer identified by the court for s 6(5) service must be bound to the final-order issuing court identity. No unsupported equality has been imposed.
+
+Exact-head full CI passed at `c5652acda7062eff3754aba1f41a9b953309297b` ([workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128)). Batch 16 remains active for U-171 and the other global actor/order/chronology/alternatives/vacuity reviews.

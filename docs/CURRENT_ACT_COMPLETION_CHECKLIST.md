@@ -813,3 +813,16 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] B1 nested-source mapping and reverse traceability closed (693/693 + 27/27 = 720/720).
 - [x] U-053 operative-text selection closed.
 - [ ] Complete A1-1 to A1-5 in `docs/PROGRAM_INCREMENT_A1_SOURCE_CURRENCY_EFFECTIVE_INTERVALS.md`: 35-component version/interval join; targeted retained-text/discrepancy reconciliation; commencement/external-law reservations; independent legal review; final evidence/CI reconciliation.
+
+
+## Batch 16 — s 5/s 6 prescribed lifecycle sweep (1 January 2027)
+
+- [x] U-164: s 5(7)(b)–(c) notification/service plus s 5(8)(b) forwarding prescribed links.
+- [x] U-165: s 6(5) service and s 6(6)(a) forwarding prescribed links.
+- [x] U-166: s 5(2)–(3)(c) interim-order form, notification and capture.
+- [x] U-167: s 5(4)(a)–(c) no-order service, notification and return capture; no unsupported same-natural-person clerk constraint.
+- [x] U-168/U-169: s 5 respondent service, order effect, same order/court/respondent identity.
+- [x] U-170: s 6(1), (1A), (4) route-specific final-order form joined to service/forwarding/capture.
+- [x] Exact-head full CI passed at `c5652acda7062eff3754aba1f41a9b953309297b` ([workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128)).
+- [ ] U-171: resolve s 6(5) peace-officer identifying-court identity.
+- [ ] Remaining Batch 16 actor/protected-person, order/court/proceeding, chronology, statutory alternatives and semantic-vacuity audits.

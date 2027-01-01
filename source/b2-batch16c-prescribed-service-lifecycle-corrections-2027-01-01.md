@@ -50,3 +50,30 @@ Exact-head full CI passed at `d35454c2cb997f5689ee0fb4c2483b29067f453c`: [workfl
 ## Remaining Batch 16 work
 
 These two sub-gates do not close Batch 16 overall. The remaining work packages are actor/protected-person continuity; order/court/proceeding continuity; incident, communication, document, service and notification chronology; statutory alternatives/conditions/exceptions/discretion; global semantic-vacuity/unused-fact review; and final cross-module acceptance. U-083/U-096, A1 source currency/effective intervals, commencement/external-law evidence and independent South African legal review remain separate gates.
+
+
+## U-164 extension — s 5(8)(b) police-station forwarding
+
+The final U-164 composite includes not only s 5(7)(b)–(c) notification and complainant service, but also the separate s 5(8)(b) prescribed-manner forwarding to the complainant's chosen police station. The forwarding prescribed-link facts must equal the lifecycle forwarding facts. Positive fixture and wrong-forwarding-event theorem are included.
+
+## U-166 — s 5(2)–(3)(c) interim-order form/notification/capture
+
+The prescribed interim-order form and complainant notification form/manner links are now composed with the exact order and notification records in the capture lifecycle. The composite binds order identity and notification event identity. A positive composed fixture, wrong-notification-event theorem and active-core projection are included.
+
+## U-167 — s 5(4)(a)–(c) no-order route
+
+The no-order route now composes the clerk's prescribed show-cause service, complainant no-order notification and return-of-service capture. The service link and notification link share the same application identity; the notification record is exactly the one used by the capture lifecycle. The service and notification clerk actors are separately qualified; the model does not assert that the same natural person must perform both duties. Positive fixture, wrong-notification-event regression and active-core projection are included.
+
+## U-168/U-169 — s 5 respondent service and order effect
+
+The full interim-order lifecycle now joins order issuance/form, respondent service/manner, complainant notification/capture and s 5(6) effectiveness. Directed service is tied to the exact order, directing court and respondent. The effect facts are tied to the same order and respondent and preserve the service-date rule. The generic directed-service facts now include `servedRespondentIdentity`. Positive fixture and negative wrong-event/wrong-respondent theorems are included.
+
+## U-170 — s 6 final-order form
+
+The s 6 final-order prescribed-form link is now composed with final-order service, forwarding and repository capture. It binds final-order identity, complainant/respondent identities and issuance status, and preserves the route-specific forms in ss 6(1), 6(1A) and 6(4). Positive fixture, wrong-order-identity theorem and active-core projection are included.
+
+## Verification and remaining hold
+
+Exact-head full CI passed at `c5652acda7062eff3754aba1f41a9b953309297b`: [workflow 53134649128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53134649128).
+
+U-171 remains open: s 6(5) service by a peace officer identified by the court is represented by a boolean. The source/semantic audit must determine whether a typed identifying-court identity is required and whether it must equal the final-order court. No speculative equality has been imposed.
