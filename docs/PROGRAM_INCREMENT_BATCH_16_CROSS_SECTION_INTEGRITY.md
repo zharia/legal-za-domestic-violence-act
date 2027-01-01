@@ -184,11 +184,17 @@ The source model already distinguished the member-of-SAPS and peace-officer rout
 **Verification:** exact-head full CI passed at `3e6f7cb9fe53d073850d3d6838c1b889b9194d32`, [workflow 53143737201](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53143737201). DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory all passed. **U-176 closed.** Batch 16A remains open for the remaining actor/protected-person consumer audit.
 
 
-## U-177 — s 6(5) same-natural-person service-actor assumption — LEGAL INTERPRETATION HOLD
+## U-177 — s 6(5) actor continuity across recipient-specific service — PARTIALLY CLOSED; MODEL SUPPORTS BOTH ARRANGEMENTS; LEGAL REVIEW OPEN
 
-The current `DVASection6FinalOrderServiceFacts` carries one service actor across (a) service of the original final order on the respondent and (b) service of the certified copy and original warrant on the complainant. The enacted text places the authorised actor list after both duties but does not expressly say whether one natural person must perform all of them or whether separate authorised actors may perform the two recipient-specific service acts. The current model therefore embodies a same-actor assumption. Do not silently treat this as settled or broaden/narrow the model without reasoned South African legal interpretation. U-176's typed sheriff/peace-officer qualification correction applies to the currently modelled actor; it does not resolve U-177.
+**Source question:** Section 6(5)(a) requires service of the original final order on the respondent; subsection (b) requires service of the certified copy and original warrant on the complainant. The common authorised-actor phrase follows both duties. It does not unequivocally say that the same natural person must perform both recipient-specific acts.
 
-**Required disposition:** independent legal review of the grammatical scope of the common actor phrase in s 6(5), including whether actor identity must be continuous across both recipient service duties. If the statute permits different actors, split the service actor facts by recipient while retaining each route's DVA section 1 qualification and peace-officer court-identification link. If one actor is required, retain the current single-actor field with the legal basis recorded. U-177 is an interpretive hold, not a CI failure.
+**Correction:** The DVASection6FinalOrderServiceFacts model now supports both possibilities without choosing between them. The existing serviceActor evidence remains the respondent-side actor. An optional complainantServiceActorOverride may carry a separate complainant-side actor. When absent, the same actor is used for both acts; when present, the complainant-side actor must independently satisfy the DVA section 1 clerk, sheriff or peace-officer definition and identity binding. A peace officer on either route remains bound to the issuing/service court. The duty composes both actor-qualification predicates.
+
+**Regression evidence:** the positive end-to-end service case uses a peace officer for respondent service and a different, DVA-qualified sheriff for complainant service. Negative evidence regressions reject a sheriff identity mismatch and a peace officer identified by a different court. The active core exposes the separate actor qualification and same-court proof.
+
+**Verification:** exact-head full CI passed at 6bb3e1f6fcef258cacf9337467273235255afa01, [full workflow 53146809825](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53146809825). The DVA-only import boundary, proof-hole scan, complete Lean build and executable model inventory all passed.
+
+**Disposition:** the technical overconstraint is removed and both same-actor and separate-actor arrangements are expressible. U-177 remains open only for independent South African legal interpretation of whether the enacted common actor phrase requires identity continuity or permits separately qualified actors. No legal conclusion is inferred from CI.
 
 
 ## U-178 — s 5(3)(a) / s 6(5) shared directed-service sheriff and peace-officer routes exposed — CLOSED; FULL CI VERIFIED (1 January 2027)
@@ -198,3 +204,8 @@ The current `DVASection6FinalOrderServiceFacts` carries one service actor across
 **Correction:** added route-specific extraction theorems for sheriff and peace-officer actors, wrong-identity rejection theorems, positive/negative actor fixtures and peace-officer same-court regressions in `ClerkConsumersSections5And6.lean`. Added matching active-core projections for both routes and rejection boundaries.
 
 **Verification:** exact-head full CI passed at `47e8fc53ba73f450cd5e6e5ef0733f519464f55e`, [workflow 53144326307](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53144326307). DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory all passed. **U-178 closed.** Batch 16A overall remains open for the remaining actor/protected-person consumer audit.
+
+
+## U-177 implementation and verification update — recipient-specific actor alternatives (1 January 2027)
+
+Both s 6(5) actor arrangements are now represented. The positive end-to-end service regression uses different qualified people for respondent and complainant service; negative regressions reject a mismatched sheriff identity and a peace officer identified by a different court. The active core exposes the override qualification and same-court proof. Exact-head full CI passed at 6bb3e1f6fcef258cacf9337467273235255afa01, [full workflow 53146809825](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53146809825). Independent legal interpretation remains open; Batch 16A overall and Batch 16 remain open.

@@ -904,10 +904,15 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [ ] Complete the remaining Act-wide actor/protected-person audit.
 
 
-## Batch 16A/16C — U-177 interpretive hold
+## Batch 16A/16C — U-177 recipient-specific actor model implemented; legal review open
 
-- [ ] Obtain independent South African legal interpretation on whether the same natural person must perform both s 6(5)(a) respondent service and s 6(5)(b) complainant service.
-- [ ] If separate actors are permitted, split actor facts per recipient and retain the typed DVA clerk/sheriff/peace-officer qualification and court-identification constraints; otherwise document the same-actor basis.
+- [x] Support the same actor for both s 6(5) service acts.
+- [x] Support a separately qualified complainant-side actor through complainantServiceActorOverride.
+- [x] Bind each actor to DVA section 1 clerk/sheriff/peace-officer evidence and exact identity.
+- [x] Preserve the peace-officer identifying-court = issuing/service-court constraint for either service act.
+- [x] Positive different-actor end-to-end regression and negative mismatched-identity/wrong-court regressions.
+- [x] Exact-head full CI passed [53146809825](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53146809825).
+- [ ] Obtain independent South African legal interpretation on whether the s 6(5) common actor phrase requires one individual or permits different authorised actors. The model preserves both possibilities pending that review.
 
 
 ## Batch 16A — U-178 shared s 5/s 6 service actor alternatives
