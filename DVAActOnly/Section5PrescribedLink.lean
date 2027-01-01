@@ -114,6 +114,7 @@ theorem dva_s5_3_c_notification_rejects_wrong_event
 /-! ## s 5(4)(a) — prescribed show-cause notice and respondent service -/
 
 structure DVASection5NoOrderServicePrescribedLinkFacts where
+  applicationIdentity : Nat := 0
   serviceFacts : DVASection5ClerkCauseServiceFacts
   noticeEvidence : DVASection1PrescribedUseEvidence
   mannerEvidence : DVASection1PrescribedUseEvidence
