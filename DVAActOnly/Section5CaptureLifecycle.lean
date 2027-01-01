@@ -638,6 +638,28 @@ example : DVASection5NoOrderPrescribedReturnLifecycleCompliant
     s5NoOrderNotificationPrescribedLinkFixture,s5NoOrderApplicationFacts,
     s5NoOrderReturnConsumer,s5CaptureRelationship,s5CapturePhysicalAbuse]
 
+private def s5NoOrderNotificationWrongEventFixture :
+    DVASection5NoOrderNotificationPrescribedLinkFacts :=
+  { s5NoOrderNotificationPrescribedLinkFixture with
+    formEvidence := {
+      s5NoOrderNotificationPrescribedLinkFixture.formEvidence with
+      eventIdentity := 999 } }
+
+example : ¬ DVASection5NoOrderPrescribedReturnLifecycleCompliant
+    s5NoOrderReturnCaptureFixture
+    s5NoOrderServicePrescribedLinkFixture
+    s5NoOrderNotificationWrongEventFixture := by
+  exact dva_s5_4_b_c_lifecycle_rejects_wrong_notification_event
+    s5NoOrderReturnCaptureFixture
+    s5NoOrderServicePrescribedLinkFixture
+    s5NoOrderNotificationWrongEventFixture
+    (by simp [s5NoOrderNotificationWrongEventFixture,
+      s5NoOrderNotificationPrescribedLinkFixture,
+      s5NoOrderReturnCaptureFixture])
+    (by simp [s5NoOrderNotificationWrongEventFixture,
+      s5NoOrderNotificationPrescribedLinkFixture,
+      s5NoOrderReturnCaptureFixture])
+
 example : ¬ DVASection5NoInterimOrderReturnCaptureLinked
     { s5NoOrderReturnCaptureFixture with
       notificationComplainantIdentity := 91 } := by
