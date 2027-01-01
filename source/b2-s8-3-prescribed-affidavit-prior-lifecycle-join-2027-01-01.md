@@ -18,7 +18,7 @@ Implementation commits:
 - `ee055efc1a9a24a73d426045edad1639c4294442` — prescribed-affidavit/prior-lifecycle composition and mismatch rejection.
 - `2f980515bc4c47ea313dd640ccef7ba77ef7b2c9` — active-core projection.
 
-Exact-head full CI is pending. U-216 is not accepted until the complete DVA-only workflow, including executable model inventory, passes.
+Exact-head full CI [53206570859](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206570859) passed all gates, including the executable model inventory. **U-216 is accepted** for this bounded prescribed-affidavit/lifecycle composition.
 
 ## Remaining work
 
