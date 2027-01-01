@@ -929,3 +929,8 @@ Batch 9 AR-081–AR-090: 62/62 unique nested units, corrected active module/pred
 Batch 10 AR-091–AR-093: 22 combined source units (13 nested-register IDs plus nine supplemental Schedule group/operation IDs) mapped to `DVAActOnly.Schedule` and `DVAActOnly.ClosingProvisions`, with source/version dispositions, semantic regressions and reverse traceability. U-154 binds s 22 presidential fixing and Gazette publication to the same proclamation identity.
 
 Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703]). This closes AR-081–AR-093's remaining batch-level source/model/test worklist, but **does not** close whole-Act 720-row semantic acceptance, 693-row reverse traceability, the 52-term s 1 definition-consumer audit, semantic-vacuity/cross-section identity assurance, A1 source-currency/visual review, unresolved interpretations, commencement holds or independent legal review.
+
+
+## Batch 9 U-153 — reporting cadence correction verified (1 January 2027)
+
+The statutory phrase “at least once every six months” is modelled as a positive reporting interval no greater than six months for both s 18(5)(c) and (d). Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow 53108655703](https://github.com/zharia/legal-za-domestic-violence-act)). Batch 9 is accepted; Batch 10 remains active.
