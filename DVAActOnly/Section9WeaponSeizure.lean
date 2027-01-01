@@ -420,14 +420,6 @@ theorem dva_s9_4_a_section6_join_rejects_wrong_court_identity
   intro h
   exact hWrong h.2.2.2.2.1
 
-inductive DVASection9FirearmAuthorisationStatus
-  | none
-  | licence
-  | permit
-  | competencyCertificate
-  | otherAuthorisation
-  deriving DecidableEq, Repr
-
 /-- Section 9(4)(b): on receipt of the clerk's final-order notification,
 the relevant station commander determines firearm authorisation status,
 makes the opaque FCA s 102 fitness determination and informs the National
@@ -440,7 +432,6 @@ structure DVASection9StationCommanderDecisionFacts where
   stationCommanderIsRelevantToProtectionOrderCourt : Prop
   respondentIdentity : Nat
   firearmAuthorisationStatusDetermined : Prop
-  firearmAuthorisationStatus : DVASection9FirearmAuthorisationStatus
   section102FitnessDeterminationMade : Prop
   respondentIsUnfitToPossessFirearm : Prop
   nationalCommissionerInformedOfFitnessDecision : Prop
@@ -1102,7 +1093,6 @@ private def s9StationCommanderDecision : DVASection9StationCommanderDecisionFact
     stationCommanderIsRelevantToProtectionOrderCourt := True
     respondentIdentity := 3
     firearmAuthorisationStatusDetermined := True
-    firearmAuthorisationStatus := .none
     section102FitnessDeterminationMade := True
     respondentIsUnfitToPossessFirearm := True
     nationalCommissionerInformedOfFitnessDecision := True
