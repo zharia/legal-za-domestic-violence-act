@@ -8,7 +8,7 @@
 - [x] A5: all 52 section 1 definition candidates scanned and dispositioned; 72/72 prescribed-use sites joined; 46-hit domestic-violence umbrella scan accepted.
 - [x] B1 whole-Act source hierarchy: 693/693 nested IDs and 27/27 Preamble/Schedule units reconciled; 720/720 locator paths mapped.
 - [x] A1 technical source-evidence tranche: 35 current components / 49 version-operation rows, targeted Gazette image review and discrepancy dispositions accepted. Only the independent legal-review and source-boundary holds remain.
-- [x] Batch 16 focused closures U-158–U-197, including actor/order/event identity corrections, semantic-vacuity dispositions and exact structural inventories, as individually recorded in the Batch 16 increment.
+- [x] Batch 16 focused closures U-158–U-201, including actor/order/event identity corrections, semantic-vacuity dispositions and exact structural inventories, as individually recorded in the Batch 16 increment.
 - [x] U-027 closed for current-Act s 4/s 4A model and traceability scope against accepted Batches 12 and 13.
 
 ## Active technical work
@@ -1182,3 +1182,13 @@ This does not close Batch 16B globally, the global Batch 16A–16F audit, U-157 
 The positive value is an internal correlation token, not a statutory numeric identifier, uniqueness rule, authentication claim or additional reporting duty. The s 2B(4) offence remains tied to failure to comply with subsection (1), not a separate offence for subsection (2).
 
 This does not close Batch 16A–16F globally, U-157 substantive assurance, unresolved statutory interpretation/commencement holds or independent qualified South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+### U-198–U-201 — section 10/13 lifecycle and CI corrections — CLOSED
+
+- [x] Join s 10(3) clerk notice and both recipients to the same s 6 final-order lifecycle.
+- [x] Join s 13 shared-residence service documents to the correct s 6(5)(a) respondent-side order or s 6(5)(b) complainant-side order/warrant.
+- [x] Complete the s 10 court-decision fixture with its court identity and add wrong-court rejection.
+- [x] Correct s 13 active-core projections to use the actual recipientIdentity field.
+- [x] Add negative recipient/document mismatch regressions.
+- [x] Exact-head full CI passed at fbadbbc2e1d2caa314cd404f8d1ce908e1259260 ([workflow 53198545882](https://github.com/zharia/legal-za-domestic-violence-act)).
