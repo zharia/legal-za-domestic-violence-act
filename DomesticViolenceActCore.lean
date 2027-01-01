@@ -3374,6 +3374,21 @@ theorem act_only_core_s10_s6_clerk_notice_prescribed_application_uses_same_appli
   dva_s10_s6_clerk_notice_prescribed_application_uses_same_application
     f h hApplication
 
+
+theorem act_only_core_s10_s6_clerk_notice_prescribed_outcome_uses_same_notice_and_order
+    (f : DVASection10Section6ClerkNoticePrescribedLifecycleFacts)
+    (h : DVASection10Section6ClerkNoticePrescribedLifecycleCompliant f)
+    (hVaried :
+      f.lifecycleFacts.clerkNoticeFacts.baseFacts.protectionOrderVariedOrSetAside) :
+    f.prescribedOutcomeNoticeFacts.prescribedNoticeEvidence.useSite =
+        .section10VariationOutcomeNotice ∧
+      f.prescribedOutcomeNoticeFacts.prescribedNoticeEvidence.eventIdentity =
+        f.lifecycleFacts.clerkNoticeFacts.baseFacts.noticeIdentity ∧
+      f.prescribedOutcomeNoticeFacts.prescribedNoticeEvidence.matterIdentity =
+        f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity :=
+  dva_s10_s6_clerk_notice_prescribed_outcome_uses_same_notice_and_order
+    f h hVaried
+
 theorem act_only_core_s10_1_b_opposition_deadline_is_ten_days
     (application : DVASection10VariationApplicationFacts)
     (f : DVASection10OppositionFacts)
