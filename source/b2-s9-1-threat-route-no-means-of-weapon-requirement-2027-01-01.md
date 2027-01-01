@@ -21,7 +21,7 @@ The s 9(1)(a) threat limb requires that the respondent threatened or expressed a
 
 ## Verification
 
-Implementation commit: `9354688e6df6d61f08c20c92b8dc78854a0a24c3`. Exact-head full CI [53209375875](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209375875) was in progress when this record was written. Do not mark U-220 accepted until all gates, including executable model inventory, pass.
+Implementation commit: `9354688e6df6d61f08c20c92b8dc78854a0a24c3`. Exact-head full CI passed at the same head ([workflow 53209375875](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209375875)): DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-220 is accepted** for this bounded unused-fact correction.
 
 ## Remaining scope
 
