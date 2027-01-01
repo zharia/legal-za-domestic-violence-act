@@ -253,6 +253,25 @@ theorem dva_s5_3_c_rejects_zero_interim_order_identity
   rw [hZero] at hPositive
   exact Nat.lt_irrefl 0 hPositive
 
+
+theorem dva_s5_7_b_c_triggered_complainant_service_requires_positive_identities
+    (f : DVASection5ClerkPostRespondentServiceFacts)
+    (h : DVASection5ClerkPostRespondentServiceSatisfied f)
+    (hTriggered : f.respondentServedOrReturnReceived) :
+    0 < f.notificationEventIdentity ∧
+      0 < f.serviceEventIdentity ∧
+      0 < f.interimOrderIdentity := by
+  rcases h.2.2 hTriggered with ⟨hNotice,hService,hOrder,_,_,_⟩
+  exact ⟨hNotice,hService,hOrder⟩
+
+theorem dva_s5_8_b_triggered_forwarding_requires_positive_identities
+    (f : DVASection5ClerkForwardCopiesFacts)
+    (h : DVASection5ClerkForwardCopiesSatisfied f)
+    (hTriggered : f.complainantServedOrReturnReceived) :
+    0 < f.forwardingEventIdentity ∧ 0 < f.interimOrderIdentity := by
+  rcases h.2.2 hTriggered with ⟨hForwarding,hOrder,_,_⟩
+  exact ⟨hForwarding,hOrder⟩
+
 theorem dva_s5_7_b_c_rejects_zero_notification_event_identity
     (f : DVASection5ClerkPostRespondentServiceFacts)
     (hTriggered : f.respondentServedOrReturnReceived)
