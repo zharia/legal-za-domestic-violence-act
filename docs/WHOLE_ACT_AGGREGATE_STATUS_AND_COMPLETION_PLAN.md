@@ -1,3 +1,14 @@
+# Current authoritative status — 1 January 2027
+
+**Main code head:** `f8dd5547e459d04800d6a1576857274780108689`; exact-head full CI passed [workflow 53149874740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53149874740).
+
+**Completed:** AR-001–AR-093 batch reviews (Batches 1–10); A5 52-term definition-consumer audit (Batch 11); AR-011–AR-030 (Batches 12–13); Preamble/Arrangement 18-unit increment (Batch 14); Section 1 185-unit source mapping (Batch 15); 720/720 locator mapping; 72/72 prescribed-use joins; historical 676-row input provenance.
+
+**Active:** Batch 16 global semantic integrity and cross-section/vacuity review. Focused technical sub-gates U-172/U-173/U-174/U-175/U-176/U-178/U-179 are closed. U-177's technical model supports both actor arrangements but legal interpretation remains open. U-157 remains a partially closed whole-programme structural/semantic assurance issue.
+
+**Do not conflate:** source-path mapping, nested-unit mapping, Lean compilation and executable model inventory are distinct from proof of complete legal semantics, commencement applicability or independent legal correctness.
+
+---
 ## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
 
 **Latest accepted code head:** f16444dfcf8a8bac001ea86560e98d95026770ac on main. Exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564) passed: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The later documentation/crosswalk updates also passed exact-head full CI [53034081534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034081534).
@@ -774,16 +785,24 @@ U-139's statutory provider/event question is resolved in code. Furnishing and re
 
 U-139 is closed for implementation and executable verification. AR-037 still requires its nested-unit source/version and reverse-traceability review. **Batch 4 AR-031–040 remains open** until the complete nested-unit source/semantic/reverse-traceability review is accepted. **Batch 5 AR-041–050 remains gated and unstarted.**
 
-## Remaining programme work — acceptance gates
+## Remaining programme work — authoritative acceptance gates (1 January 2027)
 
-1. **Batch 4 AR-031–040:** finish source-version reconciliation and the rule-by-rule semantic review for every nested unit in ss 5B–5C(2); verify all conditional triggers, actors, provider/order/communication identities, time boundaries, cross-section consumers and delegated-prescription limits; complete reverse traceability from every changed source row to Lean model/tests and back. U-136–U-140 now have exact-head executable verification; that does not substitute for this source audit.
-2. **Batch 5 AR-041–050:** after Batch 4 acceptance, formalise and review s 5C(3) existing-order recording, non-contradiction and urgent override, then s 6 and s 6A continuation; add positive, negative and boundary regressions and exact-head full CI.
-3. Continue the 93-rule review in ten-rule batches through **AR-093**, with a semantic review record and reverse crosswalk for each batch.
-4. Complete the whole-Act reconciliation of **693 nested units** and **720 source rows**, including source/version provenance, executable proof/test coverage, and reverse traceability.
-5. Complete the section 1 definition-consumer audit (52-term inventory), semantic-vacuity and cross-section integrity checks, commencement/interpretation holds, and independent South African legal review.
-6. Each batch remains provisional until its code-head full CI and source/semantic/reverse-traceability acceptance gates pass. Do not describe the whole Act as complete before all gates close.
+**Accepted increments:** The AR-001–AR-093 review is accepted across its ten-rule batches (Batches 1–10), subject to the explicitly recorded whole-Act limitations and legal holds. Batch 11 (A5, 52 section 1 definitions and 72 prescribed-use sites), Batch 12 (AR-011–020), Batch 13 (AR-021–030), Batch 14 (18 Preamble/Arrangement units), and Batch 15 (185 section 1 source units) are also accepted. Batch 16 is the active global cross-section integrity/vacuity increment. Batches 4 and 5 are not outstanding.
 
+**Verified structural inventories:** all 720 source-locator paths map uniquely to 693 nested-register nodes plus 27 Preamble/Schedule nodes. The 185-node section 1 slice, 52-term A5 matrix, 18 Preamble/Arrangement units and nine Schedule units have accepted source/model mapping. The historical 676-row B1–B2 input membership is verified against the 686-row snapshot; the original generator executable is absent and no binary-reproduction claim is made. Structural mapping and CI do not by themselves prove complete operative semantics or legal correctness.
 
+**Remaining gates:**
+
+1. **Batch 16A — actor/protected-person links:** complete the Act-wide review of each actor/recipient/party identity edge, including consumers not yet covered by focused closures. U-172, U-174, U-175, U-176, U-178 and U-179 are closed technical sub-gates; U-177 now models both same-actor and separately qualified actor arrangements but awaits legal interpretation.
+2. **Batch 16B — order/court/proceeding identity:** finish global same-order, issuing-court, service-court, case, application and party continuity review, including cross-section compositions not already audited.
+3. **Batch 16C — incident/document/service/notification chronology:** complete incident, communication, notice, affidavit, service, forwarding, notification and capture identity/timing joins, preserving conditional triggers.
+4. **Batch 16D — alternatives, exceptions and discretion:** check every statutory alternative, proviso, exception, time limit, mandatory duty and discretionary power for over- or under-constraint.
+5. **Batch 16E — semantic vacuity and disconnected facts:** whole-core audit for unused fields, unconstrained identity metadata, tautologies, vacuous implications, duplicate definitions and unreachable/unused declarations. U-160, U-161, U-162 and U-173 are focused closed sub-gates, not global acceptance.
+6. **Batch 16F — source and reverse traceability:** close source-row-to-predicate/test and predicate-to-source mapping for all relevant operative units; reconcile outstanding A1 current-text/amendment/effective-interval records; rerun exact-head full CI after final changes.
+7. **Legal and commencement holds:** obtain reasoned independent South African interpretation for U-056 (transitional/pending-proceeding effects), U-076 (s 15(2) literal cross-reference anomaly), U-078 (s 1 harassment belief-clause scope), U-083 (close-relationship criteria), U-096 (s 18(1) trailing authorisation proviso) and U-177 (s 6(5) actor continuity). Preserve Act 14/2021 s 28(1) commencement uncertainty where the permitted source corpus does not include the necessary proclamation.
+8. **Independent review and release:** obtain a dated, qualified South African legal review; reconcile every finding; provide a limitations statement and exact-head reproducible CI evidence before any final legal-completeness/release claim.
+
+U-157 remains partially closed: locator/path reconciliation and section 1/front-matter mapping are verified, but it remains open for whole-Act semantic-vacuity, source-version integrity and independent legal review. No excluded regulations, forms, directives, national instructions, external statutes' substantive tests or case law are imported as proof.
 ## 1 January 2027 — Batch 4 accepted; Batch 5 released
 
 Batch 4 AR-031–AR-040 is accepted. Its 69 nested source units (64 s 5B rows plus s 5C(1)–(2)) now have a unit-level source-to-model/test matrix and reverse module-to-source mapping in `source/b2-ar031-ar040-nested-unit-review-2027-01-01.md`. Active-core import reachability and exact-head executable verification are recorded there. U-139 is closed for implementation and executable verification.

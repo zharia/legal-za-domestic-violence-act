@@ -581,3 +581,8 @@ DVASection6FinalOrderServiceDutySatisfied requires both DVASection6FinalOrderSer
 ## U-178 — s 5/s 6 directed-service actor route traceability
 
 `DVASection5And6DirectedServiceCompliant` → `dva_s5_s6_directed_service_sheriff_route_requires_same_DVA_sheriff` / `dva_s5_s6_directed_service_peace_officer_route_requires_same_DVA_peace_officer` and wrong-identity rejection theorems → `act_only_core_s5_s6_sheriff_service_route_uses_DVA_definition` / `act_only_core_s5_s6_peace_officer_service_route_uses_DVA_definition` and core negative projections. The sheriff route uses `DVASection1SheriffQualifies`; the peace-officer route uses `DVASection1PeaceOfficerQualifies` and same directing-court identity. Exact-head full CI passed at `47e8fc53ba73f450cd5e6e5ef0733f519464f55e` [53144326307](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53144326307).
+
+## U-179 — s 4A(7) station commander to servicing-station reverse trace
+
+`DVASection4A7DirectionCompliant` now includes `stationCommanderAssignedPoliceStationIdentity = policeStationIdentity`, in addition to the separate qualification and service-area facts. The source requirement is the station commander of the police station servicing the complainant's residential area. Positive extraction and negative different-station rejection are projected in `DomesticViolenceActCore.lean`.
+Exact-head full CI passed at `f8dd5547e459d04800d6a1576857274780108689`, [workflow 53149874740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53149874740).

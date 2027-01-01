@@ -2870,3 +2870,18 @@ The final-order service actor predicate previously treated the sheriff route as 
 ## U-178 — s 5(3)(a) / s 6(5) directed-service sheriff and peace-officer core links — CLOSED; FULL CI VERIFIED
 
 The shared directed-service model already enforced typed sheriff and peace-officer evidence and actor identity; peace officers were also bound to the directing court. The active core lacked route-specific projections for those alternatives. Added extraction and wrong-identity theorems, positive/negative route regressions, and core projections. Exact-head full CI passed at `47e8fc53ba73f450cd5e6e5ef0733f519464f55e` [53144326307](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53144326307). U-178 closed.
+
+
+## U-179 — s 4A(7) station commander is not bound to the selected servicing police station — CLOSED; FULL CI VERIFIED (1 January 2027)
+
+**Finding:** The direction model separately required (i) that the station commander was assigned to a police station and (ii) that the police station serviced the complainant's residential area. It did not require the station commander to be assigned to that same station. A boolean could therefore pass while the commander belonged to a different station.
+
+**Correction:** `DVASection4A7DirectionFacts` now carries `stationCommanderAssignedPoliceStationIdentity` separately from `policeStationIdentity`. `DVASection4A7DirectionCompliant` requires exact identity equality between them. Added extraction and negative mismatch theorems, then projected both through the active core:
+- `dva_s4a_7_station_commander_assignment_matches_servicing_station`
+- `dva_s4a_7_rejects_commander_assigned_to_different_police_station`
+- `act_only_core_s4a_7_station_commander_assignment_matches_servicing_station`
+- `act_only_core_s4a_7_rejects_commander_assigned_to_different_police_station`
+
+**Source basis:** s 4A(7) empowers the station commander of the police station servicing the complainant's residential area to direct a member under that command. The new equality models that exact institutional identity link; no external SAPS station-allocation rule is imported.
+
+**Verification:** exact-head full CI passed at `f8dd5547e459d04800d6a1576857274780108689`, [workflow 53149874740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53149874740), including DVA-only import boundary, proof-hole scan, full Lean build and executable model inventory. **U-179 closed** for this source-backed identity gap. Batch 16A and Batch 16 remain open for the wider actor/protected-person and cross-section integrity audits.

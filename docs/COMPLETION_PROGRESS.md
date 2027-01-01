@@ -1,3 +1,8 @@
+## Current authoritative status — 1 January 2027
+
+Code head `f8dd5547e459d04800d6a1576857274780108689` passed exact-head full CI [workflow 53149874740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53149874740). All 93 ActRule rows (Batches 1–10), A5's 52 terms/72 prescribed-use sites, AR-011–030, the 18 Preamble/Arrangement units and the 185-unit section 1 source hierarchy are accepted. The 720/720 locator map is closed. Batch 16 remains the active global cross-section integrity/vacuity increment. U-179's s 4A(7) commander-to-servicing-station identity link is corrected and verified; U-172/U-173/U-174/U-175/U-176/U-178 are also focused closed technical sub-gates. U-157 remains partially closed, and U-056/U-076/U-078/U-083/U-096/U-177 remain legal/commencement interpretation gates.
+
+---
 ## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
 
 **Latest accepted code head:** f16444dfcf8a8bac001ea86560e98d95026770ac on main. Exact-head full CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564) passed: DVA-only import boundary, whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The later documentation/crosswalk updates also passed exact-head full CI [53034081534](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53034081534).
@@ -70,19 +75,22 @@ The active DVA-only definition now records that a matter is prescribed only wher
 - ss 21–22: active mapping corrected to `DVAActOnly/ClosingProvisions.lean`; no proclamation-derived commencement date is assigned.
 - Current-source records for ss 17–18B distinguish enacted wording from commencement intervals not established by the permitted Act corpus.
 
-## Remaining work — controlling batches
+## Remaining work — authoritative controlling gates (1 January 2027)
 
-The current completion checklist and unresolved-issue register are the detailed authorities. The remaining work is not a cosmetic pass.
+Accepted work is no longer pending: AR-001–AR-093 were accepted across Batches 1–10; A5's 52-term definition-consumer audit was accepted in Batch 11; AR-011–AR-030 were accepted in Batches 12–13; Preamble/Arrangement's 18 units were accepted in Batch 14; Section 1's 185 nested units were mapped in Batch 15. The 72 prescribed-use sites and 720/720 locator paths are also closed structural inventories.
 
-| Batch | Remaining work | Acceptance evidence |
+| Gate | Current position | Remaining acceptance evidence |
 |---|---|---|
-| 1. Whole-Act source and semantic audit | Complete provision-by-provision review of every current operative unit, including nested paragraphs, provisos, unnumbered text and Schedule instructions. Existing 720/720 source-path mappings and 93 ActRule routes are routing evidence, not semantic acceptance. | Each unit has an exact permitted source anchor, operative predicate or justified non-formalisable disposition, actor/modality/trigger/exception/effect analysis, and positive/negative/boundary evidence. |
-| 2. Bidirectional traceability | Reconcile the 693 nested-register units to predicates, proofs and tests, then reverse-map every active operative declaration. The current attachment relation records 483 attached, 22 multiply attached and 210 unattached; 26 unattached nodes are structural roots and 184 are section 1 definition units requiring A5 closure. | Deterministic forward/reverse report; zero unexplained operative gaps, duplicate ownership or orphan declarations. |
-| 3. A5 definition-consumer audit | 72/72 operative prescribed-use sites are joined across ss 2, 2A, 2B, 3, 4, 4A, 5, 5A, 5B, 6, 8, 9, 10 and 13. Section 19(1)(a)/(d) are source-dispositioned regulation-authority references, not downstream consumers; U-107 is closed. | Continue the separate definition-consumer audit for the remaining section 1 terms; preserve opaque external references and source-disposition non-operative occurrences. |
-| 4. Semantic-vacuity and cross-section integrity | Continue theorem-by-theorem review for unused fields, tautological/vacuous implications, unsupported conditions, wrong-party/order/court/document links, trigger mismatches and impossible states. | Explicit disposition per reviewed predicate and regression for each discovered defect. |
-| 5. Source and commencement boundaries | Resolve all transcription/source variances from permitted Act text; retain unresolved commencement intervals where the permitted text requires an excluded proclamation or does not state commencement. | Source manifest and interval register agree with the active model; no excluded proclamation or instrument is used as proof. |
-| 6. Known interpretation blockers | Preserve, without silently choosing, the s 15(2) cross-reference anomaly (U-076), s 1 harassment belief-clause scope (U-078), close-relationship criteria scope (U-083), s 18(1) authorisation proviso (U-096), and pending-proceeding transition question (U-056). | Reasoned independent South African legal interpretation, or an explicit unresolved assumption/limitation approved for a non-final research release. |
-| 7. Independent review and release | Obtain independent South African legal review; reconcile comments; run full exact-head CI after all code and documentation changes. | Reviewer identity/qualification, dated report, issue dispositions, limitations statement, reproducible exact-head CI and release decision. |
+| Batch 16A actor/protected-person continuity | Active. U-172/U-174/U-175/U-176/U-178/U-179 focused technical sub-gates closed. U-177 supports both possible s 6(5) actor arrangements pending legal interpretation. | Complete consumer-by-consumer party/actor/recipient qualification and identity review across all relevant sections. |
+| Batch 16B order/court/proceeding continuity | Active. | Same-order, issuing/service-court, case/application and party identity joins across cross-section compositions; positive/negative regressions. |
+| Batch 16C event/document chronology | Active. | Incident, communication, notice, affidavit, service, forwarding, notification and capture identity/timing consistency, preserving conditional triggers. |
+| Batch 16D alternatives/conditions/discretion | Active. | Source-led audit of every OR/AND alternative, proviso, exception, time limit, mandatory duty and discretionary power. |
+| Batch 16E semantic-vacuity and unused facts | Active. U-160/U-161/U-162/U-173 are focused closed sub-gates. | Whole-core unused-field/fact scan, tautology/vacuity audit, disconnected metadata and duplicate/unreachable declaration review. |
+| Batch 16F source/reverse traceability | Active. U-157 partial structural reconciliation. | Finish 693-unit source-to-predicate/test and reverse mapping; reconcile A1 current-text/amendment/effective-interval evidence; exact-head full CI. |
+| Interpretation/commencement | Open holds: U-056, U-076, U-078, U-083, U-096 and U-177; Act 14/2021 s 28(1) commencement interval unresolved at permitted source boundary. | Reasoned independent South African legal interpretation; no inferred commencement or correction of enacted wording. |
+| Independent review/release | Open. | Qualified reviewer, dated reasoned report, comment dispositions, limitations statement and reproducible final CI. |
+
+The 693-to-AR relation's 210 non-AR-attached nodes are not automatically orphaned: 26 structural roots and 184 section 1 definition nodes have dedicated mappings in Batches 14–15 and A5. U-157 nevertheless remains partly open because mapping does not prove global semantics, source currency or legal completeness.
 
 ## Explicitly excluded
 

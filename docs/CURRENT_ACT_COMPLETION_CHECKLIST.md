@@ -922,3 +922,11 @@ The 185-node section 1 slice is fully mapped: 185/185 unique canonical source ID
 - [x] Add positive/negative route and wrong-identity regressions.
 - [x] Exact-head full CI passed [53144326307](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53144326307).
 - [ ] Complete the remaining whole-Act actor/protected-person consumer audit.
+
+## Batch 16A — U-179 s 4A(7) station identity link — CLOSED
+
+- [x] Bind station commander assignment to the exact police-station identity that services the complainant's residential area.
+- [x] Add positive extraction and negative different-station rejection theorems.
+- [x] Expose both through the active core.
+- [x] Exact-head full CI passed [53149874740](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53149874740).
+- [ ] Complete the remaining Act-wide actor/protected-person consumer audit.
