@@ -28,6 +28,6 @@ Primary DVA wording and amendment disposition: `source/section-9-exact-gazette-c
 
 ## Verification
 
-Code commits: `ea5d84bb9b07162c9dd73eeb0ed060b693fc5a0a` (s 9 join) and `2600fa91623faec9b3e3181c4ebe4337c2a912f5` (active-core projection). The module-level full CI [53193153101](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193153101) passed. Exact-head full CI for the active-core commit [53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174) was still completing the executable model inventory at the time of this note. Do not close U-189 until the latter workflow succeeds.
+Code commits: `ea5d84bb9b07162c9dd73eeb0ed060b693fc5a0a` (s 9 join) and `2600fa91623faec9b3e3181c4ebe4337c2a912f5` (active-core projection). The module-level full CI [53193153101](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193153101) passed. Exact-head full CI for the active-core commit [53193173174](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53193173174) passed all gates, including the executable model inventory. U-189 is closed for this bounded s 6-to-s 9 cross-section identity join.
 
 This bounded join does not close Batch 16B globally, Batch 16A/16C/16D/16E/16F, U-157 substantive assurance, legal interpretation/commencement holds or independent legal review.
