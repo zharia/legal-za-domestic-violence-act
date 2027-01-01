@@ -2702,7 +2702,7 @@ The prior s 22 facts used separate booleans for presidential fixing and Gazette 
 **Verification:** exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c`: [workflow 53108655703](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703). Batch 9 AR-081–AR-090 remains accepted for its 62-unit source/model/test/reverse-traceability scope.
 
 
-## U-155 — s 3A typed domestic-violence evidence was not bound to the reported incident — IMPLEMENTED; EXACT-HEAD CI PENDING (1 January 2027)
+## U-155 — s 3A typed domestic-violence evidence was not bound to the reported incident — CLOSED (1 January 2027)
 
 The s 3A gateway already required the report incident and alleged-offence incident to match the incident under investigation, and required typed DVA s 1 domestic-violence facts. It did not bind that typed evidence record to the same incident identity. Added `domesticViolenceIncidentIdentity` to `DVASection3AEntryGatewayFacts`; the gateway now requires it to equal `incidentIdentity`. Added an exposing theorem, a negative mismatched-incident regression and an active-core projection. Exact-head full CI is pending for code head `898e48c9f8c5e38e1e194e920cdbf76261ad40e7`; do not mark closed until the full Lean build and executable model inventory pass.
 
