@@ -27,7 +27,7 @@ Implementation commits:
 - `3992e1c3669b2987520a0264a7855429ef474fa0` — remove disconnected metadata.
 - `90052201b2afb9bbad2f3dce76df6205219124cb` — named positive regression.
 
-Exact-head full CI is pending for `90052201b2afb9bbad2f3dce76df6205219124cb`. Do not mark this increment accepted until the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory all pass.
+Exact-head full CI passed at `90052201b2afb9bbad2f3dce76df6205219124cb` ([workflow 53209085304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209085304)): DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory. **U-219 is accepted** for this bounded metadata/source-alignment correction.
 
 ## Remaining scope
 
