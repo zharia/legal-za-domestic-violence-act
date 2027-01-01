@@ -441,3 +441,11 @@ Exact-head full CI pending.
 - U-149: s 17(1)(d) typed s 8(4)(a) affidavit route and Act-declaration route; same document/declarant/application identity; materiality and wilfulness cumulative.
 
 Exact-head full CI passed at `18f37e9f8b9835324a815ba667d73be8e3d69380` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53104451043)).
+
+
+## U-150 — s 19 financial and legal-aid coverage
+
+- s 19(1)(b)(i): `DVASection19RegulationFacts` now has separate complainant/respondent means-assistance facts; `dva_s19_1_b_i_requires_financial_assistance_for_both_party_classes` and the active-core projection prove both.
+- s 19(1)(c): `DVASection19LegalAidRecipientCoverageComplete` requires all five listed recipient classes. Separate predicates bind complainant, respondent, child, disability and older-person evidence; respondent links to the DVA complainant/respondent definition, older-person external qualification remains opaque.
+- Positive/negative tests cover omitted recipient classes and wrong identities; the s 19 regulation integration consumes the complete legal-aid scheme predicate.
+- Exact-head full CI passed at `582ddd4c2592e860bfd93714a8d23f3f6e0dbf90` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53105810499)).
