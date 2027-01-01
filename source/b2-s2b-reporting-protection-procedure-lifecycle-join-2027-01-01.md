@@ -38,8 +38,8 @@ Implementation commits:
 - `b039878f0ef555c15ed74583a9c13d0aad9c5f6e` — active-core projection;
 - `34ebbe058a29c02fefc28760a597dd64bab4555d` — proof projection correction.
 
-Exact-head full CI for `34ebbe058a29c02fefc28760a597dd64bab4555d` is [workflow 53202839402](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202839402). Acceptance is withheld until the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory all pass.
+Exact-head full CI passed at `43ae059778b42e70350738dad44c67399d6bea02`, [workflow 53202981139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202981139), including DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full Lean build and executable model inventory.
 
 ## Remaining work
 
-This closes only the identified section 2B reporting/protection composition gap if exact-head CI passes. It does not close Batch 16A–16F globally, U-157 substantive assurance, other reporting/notification chronology joins, source/version and commencement holds, or independent qualified South African legal review.
+**U-210 is closed** for the identified section 2B reporting/protection composition gap. It does not close Batch 16A–16F globally, U-157 substantive assurance, other reporting/notification chronology joins, source/version and commencement holds, or independent qualified South African legal review.
