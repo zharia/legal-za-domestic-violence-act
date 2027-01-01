@@ -202,3 +202,12 @@ The s 7(6) model now binds the child-contact power to a typed protection-order d
 
 
 The final active-core theorem projection correction was included and passed exact-head full CI at `1633c86cad84dbbffa017595d3802bd20d130703` ([53057306628](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53057306628)); this supersedes the earlier successful module-level head reference.
+
+
+## Additional structural source-unit node
+
+| Canonical source-unit ID | Statutory unit | Active DVA-only module | Disposition |
+|---|---|---|---|
+| `DVA:component:s-7` | s 7 component heading | `DVAActOnly.Section7AdditionalConditions` | Structural parent for s 7(1)–(7); no independent operative rule. |
+
+Batch 5 source-unit count is therefore 83/83 when the s 7 component heading is included; the 82 operative/nested units previously mapped remain unchanged.
