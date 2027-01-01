@@ -746,9 +746,11 @@ theorem dva_s5_7_8_lifecycle_requires_prescribed_notification_and_service
       DVASection1PrescribedQualifies
         f.prescribedLinkFacts.complainantServiceMannerEvidence.prescribedMatter := by
   have hSame := h.2.2
-  subst hSame
+  have hPrescribedTrigger :
+      f.prescribedLinkFacts.serviceFacts.respondentServedOrReturnReceived := by
+    simpa [hSame] using hTriggered
   exact dva_s5_7_b_c_post_service_requires_prescribed_notification_and_service
-    f.prescribedLinkFacts h.2.1 hTriggered
+    f.prescribedLinkFacts h.2.1 hPrescribedTrigger
 
 theorem dva_s5_7_8_lifecycle_rejects_unprescribed_notification
     (f : DVASection5ServiceReturnPrescribedLifecycleFacts)
