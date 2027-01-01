@@ -59,14 +59,14 @@ theorem dva_s15_1_discretionary_costs_requires_stated_conduct_satisfaction
     (h : DVASection15DiscretionaryCostsOrderQualifies f)
     (hOrder : f.courtOrdersCostsAgainstParty) :
     f.courtSatisfiedPartyActedFrivolouslyVexatiouslyOrUnreasonably :=
-  (h hOrder).1
+  (h hOrder).2.1
 
 theorem dva_s15_1_current_order_requires_regard_to_relevant_party_conduct
     (f : DVASection15DiscretionaryCostsFacts)
     (h : DVASection15DiscretionaryCostsOrderQualifies f)
     (hOrder : f.courtOrdersCostsAgainstParty) :
     f.courtHadRegardToRelevantConductOfPartiesAsFarAsRelevant :=
-  (h hOrder).2.1
+  (h hOrder).2.2.1
 
 
 theorem dva_s15_1_costs_order_targets_same_assessed_party
@@ -74,7 +74,7 @@ theorem dva_s15_1_costs_order_targets_same_assessed_party
     (h : DVASection15DiscretionaryCostsOrderQualifies f)
     (hOrder : f.courtOrdersCostsAgainstParty) :
     f.costOrderAgainstPartyIdentity = f.partyIdentity :=
-  (h hOrder).2.2
+  (h hOrder).2.2.2
 
 
 example : ¬ DVASection15DiscretionaryCostsOrderQualifies
