@@ -3171,6 +3171,22 @@ theorem act_only_core_s10_s6_variation_application_joins_same_order_court_compla
         f.section6LifecycleFacts.serviceFacts.respondentIdentity :=
   dva_s10_s6_join_binds_same_order_court_complainant_and_respondent f h
 
+
+theorem act_only_core_s10_s6_court_decision_joins_same_order_court_and_parties
+    (f : DVASection10Section6CourtDecisionLifecycleFacts)
+    (h : DVASection10Section6CourtDecisionLifecycleCompliant f) :
+    f.courtDecisionFacts.proceedingsFacts.applicationFacts.protectionOrderIdentity =
+        f.section6LifecycleFacts.finalOrderIdentity ∧
+      f.courtDecisionFacts.proceedingsFacts.applicationFacts.courtIdentity =
+        f.section6LifecycleFacts.courtIdentity ∧
+      f.courtDecisionFacts.proceedingsFacts.applicationFacts.complainantIdentity =
+        f.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+      f.courtDecisionFacts.proceedingsFacts.applicationFacts.respondentIdentity =
+        f.section6LifecycleFacts.serviceFacts.respondentIdentity ∧
+      f.courtDecisionFacts.courtOrderProtectionOrderIdentity =
+        f.section6LifecycleFacts.finalOrderIdentity :=
+  dva_s10_s6_court_decision_join_binds_same_order_court_and_parties f h
+
 theorem act_only_core_s10_1_b_opposition_deadline_is_ten_days
     (application : DVASection10VariationApplicationFacts)
     (f : DVASection10OppositionFacts)
