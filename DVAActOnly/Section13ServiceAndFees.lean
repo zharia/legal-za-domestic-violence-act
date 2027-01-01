@@ -342,7 +342,8 @@ example : DVASection13ServiceFeeAssistanceCompliant
       beneficiaryIdentity := 2
       courtDeterminedCaseAppropriate := True } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
-    DVASection13FinancialAssistanceSchemeCompliant]
+    DVASection13FinancialAssistanceSchemeCompliant,
+    DVASection1CourtQualifies, s13FeeCourtFacts]
 
 example : ¬ DVASection13ServiceFeeAssistanceCompliant
     { complainantAppropriateCasesCovered := True
@@ -359,7 +360,8 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
       beneficiaryIdentity := 2
       courtDeterminedCaseAppropriate := True } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
-    DVASection13FinancialAssistanceSchemeCompliant]
+    DVASection13FinancialAssistanceSchemeCompliant,
+    DVASection1CourtQualifies, s13FeeCourtFacts]
 
 example : ¬ DVASection13ServiceFeeAssistanceCompliant
     { complainantAppropriateCasesCovered := True
@@ -376,7 +378,8 @@ example : ¬ DVASection13ServiceFeeAssistanceCompliant
       beneficiaryIdentity := 99
       courtDeterminedCaseAppropriate := True } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
-    DVASection13FinancialAssistanceSchemeCompliant]
+    DVASection13FinancialAssistanceSchemeCompliant,
+    DVASection1CourtQualifies, s13FeeCourtFacts]
 
 
 example : DVASection13ServiceFeeAssistanceCompliant
@@ -481,6 +484,7 @@ example : DVASection13ServiceFeeAssistanceCompliant
       beneficiaryIdentity := 99
       courtDeterminedCaseAppropriate := False } := by
   simp [DVASection13ServiceFeeAssistanceCompliant,
-    DVASection13FinancialAssistanceSchemeCompliant]
+    DVASection13FinancialAssistanceSchemeCompliant,
+    DVASection1CourtQualifies, s13FeeCourtFacts]
 
 end DomesticViolenceAct
