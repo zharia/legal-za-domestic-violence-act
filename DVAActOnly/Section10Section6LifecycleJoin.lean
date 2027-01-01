@@ -1,5 +1,6 @@
 import DVAActOnly.Section6CaptureLifecycle
 import DVAActOnly.Section10Variation
+import DVAActOnly.Section9To13PrescribedLink
 
 namespace DomesticViolenceAct
 
@@ -230,6 +231,136 @@ theorem dva_s10_s6_clerk_notice_join_rejects_wrong_notice_respondent_identity
   have hSame :=
     dva_s10_s6_clerk_notice_join_binds_same_order_court_and_parties f h
   exact hWrong hSame.2.2.2
+
+
+
+
+/-! ## U-225 — typed prescribed application evidence in s 10/s 6 compositions
+
+The standalone prescribed-use consumer for s 10(1)(a) already bound evidence
+to the application notice and target protection order. These wrappers ensure
+that the very same application record is used by the s 6 lifecycle, the s 10
+court-decision route and the s 10(3) clerk-notice route.
+-/
+
+/-- The s 10(1)(a) prescribed-manner evidence is attached to the same
+application facts that are joined to the s 6 final-order lifecycle. -/
+structure DVASection10Section6VariationApplicationPrescribedLifecycleFacts where
+  lifecycleFacts : DVASection10Section6VariationApplicationLifecycleFacts
+  prescribedApplicationFacts : DVASection10ApplicationPrescribedLinkFacts
+
+def DVASection10Section6VariationApplicationPrescribedLifecycleCompliant
+    (f : DVASection10Section6VariationApplicationPrescribedLifecycleFacts) : Prop :=
+  DVASection10Section6VariationApplicationLifecycleCompliant f.lifecycleFacts ∧
+    DVASection10ApplicationPrescribedLinked f.prescribedApplicationFacts ∧
+    f.prescribedApplicationFacts.applicationFacts =
+      f.lifecycleFacts.variationApplicationFacts
+
+theorem dva_s10_s6_prescribed_application_uses_same_application_and_order
+    (f : DVASection10Section6VariationApplicationPrescribedLifecycleFacts)
+    (h : DVASection10Section6VariationApplicationPrescribedLifecycleCompliant f)
+    (hApplication : f.lifecycleFacts.variationApplicationFacts.applicationMade) :
+    f.prescribedApplicationFacts.prescribedMannerEvidence.useSite =
+        .section10VariationApplicationManner ∧
+      f.prescribedApplicationFacts.prescribedMannerEvidence.eventIdentity =
+        f.lifecycleFacts.variationApplicationFacts.applicationNoticeIdentity ∧
+      f.prescribedApplicationFacts.prescribedMannerEvidence.matterIdentity =
+        f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity := by
+  have hSame := h.2.2
+  subst hSame
+  have hEvidence :=
+    dva_s10_1_a_application_requires_prescribed_manner_evidence
+      f.prescribedApplicationFacts h.2.1 hApplication
+  rcases hEvidence with ⟨hSite, hEvent, hMatter⟩
+  have hOrder := h.1.2.2.2.2.1
+  exact ⟨hSite, hEvent, hMatter.trans hOrder⟩
+
+theorem dva_s10_s6_prescribed_application_rejects_detached_application
+    (f : DVASection10Section6VariationApplicationPrescribedLifecycleFacts)
+    (hDetached :
+      f.prescribedApplicationFacts.applicationFacts ≠
+        f.lifecycleFacts.variationApplicationFacts) :
+    ¬ DVASection10Section6VariationApplicationPrescribedLifecycleCompliant f := by
+  intro h
+  exact hDetached h.2.2
+
+/-- Court-decision lifecycle with typed prescribed evidence for the same
+s 10(1)(a) application that grounds the decision. -/
+structure DVASection10Section6CourtDecisionPrescribedLifecycleFacts where
+  lifecycleFacts : DVASection10Section6CourtDecisionLifecycleFacts
+  prescribedApplicationFacts : DVASection10ApplicationPrescribedLinkFacts
+
+def DVASection10Section6CourtDecisionPrescribedLifecycleCompliant
+    (f : DVASection10Section6CourtDecisionPrescribedLifecycleFacts) : Prop :=
+  DVASection10Section6CourtDecisionLifecycleCompliant f.lifecycleFacts ∧
+    DVASection10ApplicationPrescribedLinked f.prescribedApplicationFacts ∧
+    f.prescribedApplicationFacts.applicationFacts =
+      f.lifecycleFacts.courtDecisionFacts.proceedingsFacts.applicationFacts
+
+theorem dva_s10_s6_court_decision_prescribed_application_uses_same_application
+    (f : DVASection10Section6CourtDecisionPrescribedLifecycleFacts)
+    (h : DVASection10Section6CourtDecisionPrescribedLifecycleCompliant f)
+    (hApplication :
+      f.lifecycleFacts.courtDecisionFacts.proceedingsFacts.applicationFacts.applicationMade) :
+    f.prescribedApplicationFacts.prescribedMannerEvidence.eventIdentity =
+      f.lifecycleFacts.courtDecisionFacts.proceedingsFacts.applicationFacts.applicationNoticeIdentity ∧
+    f.prescribedApplicationFacts.prescribedMannerEvidence.matterIdentity =
+      f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity := by
+  have hEvidence :=
+    dva_s10_1_a_application_requires_prescribed_manner_evidence
+      f.prescribedApplicationFacts h.2.1 hApplication
+  have hSame := h.2.2
+  subst hSame
+  have hOrder := h.1.2.2.2.2.2.1
+  exact ⟨hEvidence.2.1, hEvidence.2.2.1.trans hOrder⟩
+
+theorem dva_s10_s6_court_decision_prescribed_application_rejects_detached_application
+    (f : DVASection10Section6CourtDecisionPrescribedLifecycleFacts)
+    (hDetached :
+      f.prescribedApplicationFacts.applicationFacts ≠
+        f.lifecycleFacts.courtDecisionFacts.proceedingsFacts.applicationFacts) :
+    ¬ DVASection10Section6CourtDecisionPrescribedLifecycleCompliant f := by
+  intro h
+  exact hDetached h.2.2
+
+/-- Clerk-notice lifecycle with the original application prescribed-use
+evidence still attached to the same application that produced the decision. -/
+structure DVASection10Section6ClerkNoticePrescribedLifecycleFacts where
+  lifecycleFacts : DVASection10Section6ClerkNoticeLifecycleFacts
+  prescribedApplicationFacts : DVASection10ApplicationPrescribedLinkFacts
+
+def DVASection10Section6ClerkNoticePrescribedLifecycleCompliant
+    (f : DVASection10Section6ClerkNoticePrescribedLifecycleFacts) : Prop :=
+  DVASection10Section6ClerkNoticeLifecycleCompliant f.lifecycleFacts ∧
+    DVASection10ApplicationPrescribedLinked f.prescribedApplicationFacts ∧
+    f.prescribedApplicationFacts.applicationFacts =
+      f.lifecycleFacts.clerkNoticeFacts.decisionFacts.proceedingsFacts.applicationFacts
+
+theorem dva_s10_s6_clerk_notice_prescribed_application_uses_same_application
+    (f : DVASection10Section6ClerkNoticePrescribedLifecycleFacts)
+    (h : DVASection10Section6ClerkNoticePrescribedLifecycleCompliant f)
+    (hApplication :
+      f.lifecycleFacts.clerkNoticeFacts.decisionFacts.proceedingsFacts.applicationFacts.applicationMade) :
+    f.prescribedApplicationFacts.prescribedMannerEvidence.eventIdentity =
+      f.lifecycleFacts.clerkNoticeFacts.decisionFacts.proceedingsFacts.applicationFacts.applicationNoticeIdentity ∧
+    f.prescribedApplicationFacts.prescribedMannerEvidence.matterIdentity =
+      f.lifecycleFacts.section6LifecycleFacts.finalOrderIdentity := by
+  have hEvidence :=
+    dva_s10_1_a_application_requires_prescribed_manner_evidence
+      f.prescribedApplicationFacts h.2.1 hApplication
+  have hSame := h.2.2
+  subst hSame
+  have hOrder := h.1.2.2.2.2.1
+  exact ⟨hEvidence.2.1, hEvidence.2.2.1.trans hOrder⟩
+
+theorem dva_s10_s6_clerk_notice_prescribed_application_rejects_detached_application
+    (f : DVASection10Section6ClerkNoticePrescribedLifecycleFacts)
+    (hDetached :
+      f.prescribedApplicationFacts.applicationFacts ≠
+        f.lifecycleFacts.clerkNoticeFacts.decisionFacts.proceedingsFacts.applicationFacts) :
+    ¬ DVASection10Section6ClerkNoticePrescribedLifecycleCompliant f := by
+  intro h
+  exact hDetached h.2.2
 
 
 end DomesticViolenceAct
