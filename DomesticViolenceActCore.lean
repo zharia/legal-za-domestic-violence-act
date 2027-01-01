@@ -2171,6 +2171,16 @@ theorem act_only_core_s5_4_a_requires_same_qualified_clerk
       f.clerkFacts.personIdentity = f.clerkIdentity :=
   ⟨h.1,h.2.1⟩
 
+theorem act_only_core_s5_7_triggered_complainant_service_requires_positive_identities
+    (f : DVASection5ClerkPostRespondentServiceFacts)
+    (h : DVASection5ClerkPostRespondentServiceSatisfied f)
+    (hTriggered : f.respondentServedOrReturnReceived) :
+    0 < f.notificationEventIdentity ∧
+      0 < f.serviceEventIdentity ∧
+      0 < f.interimOrderIdentity :=
+  dva_s5_7_b_c_triggered_complainant_service_requires_positive_identities
+    f h hTriggered
+
 theorem act_only_core_s5_7_requires_same_qualified_clerk
     (f : DVASection5ClerkPostRespondentServiceFacts)
     (h : DVASection5ClerkPostRespondentServiceSatisfied f) :
@@ -2251,6 +2261,14 @@ theorem act_only_core_s5_7_8_lifecycle_requires_prescribed_notification_service_
         forwardCopiesPrescribedLinkFacts.mannerEvidence.prescribedMatter) :=
   dva_s5_7_8_lifecycle_requires_prescribed_notification_service_and_forwarding
     lifecycleFacts prescribedLinkFacts forwardCopiesPrescribedLinkFacts h
+
+theorem act_only_core_s5_8_b_triggered_forwarding_requires_positive_identities
+    (f : DVASection5ClerkForwardCopiesFacts)
+    (h : DVASection5ClerkForwardCopiesSatisfied f)
+    (hTriggered : f.complainantServedOrReturnReceived) :
+    0 < f.forwardingEventIdentity ∧ 0 < f.interimOrderIdentity :=
+  dva_s5_8_b_triggered_forwarding_requires_positive_identities
+    f h hTriggered
 
 theorem act_only_core_s5_8_b_requires_same_qualified_clerk
     (f : DVASection5ClerkForwardCopiesFacts)
