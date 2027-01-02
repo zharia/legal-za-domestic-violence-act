@@ -4,6 +4,8 @@
 
 **Latest accepted service-evidence increment:** U-242–U-246, five of five bounded s 5/s 6/s 13 ordinary-service prescribed-evidence joins. The s 5(4)(a) no-order notice/application packet paths remain conditional on the court-directed clerk-service trigger. The Section 1 service-actor consumer matrix has been reconciled through U-246.
 
+**Documentation verification:** the corrected documentation head `e1f0752009339a6e75d0e45da5a672f530cddd6a` passed exact-head full CI [53241874023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53241874023), including executable model inventory. The A5 candidate inventory is not represented as exhaustive per-use acceptance; the 184-node definition-consumer/proof/test audit remains open.
+
 **Source currency:** U-055's s 6A commencement status was rechecked against the official Justice consolidated Act, R.117/2023 Gazette, South African Government Act 14 page and Ministerial reply. No later commencement instrument was located; this remains bounded negative evidence and s 6A is not assigned an effective date. Record: `source/section-6a-commencement-status-recheck-2027-01-02.md`.
 
 **Whole-project status: IN PROGRESS — NOT COMPLETE.** Open gates: global Batch 16A–16F semantic-vacuity/identity/chronology assurance; A5/U-157 exhaustive per-use definition-consumer and semantic reverse-traceability acceptance; U-056/U-076/U-078/U-083/U-096/U-177 legal interpretation and commencement holds; s 6A commencement proof; independent qualified South African legal review; final exact-head CI.
