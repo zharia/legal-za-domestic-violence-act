@@ -1,3 +1,20 @@
+## Controlling quantified checkpoint — 2 January 2027
+
+See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md` for denominator reconciliation and acceptance rules.
+
+| Workstream | Accepted / total | Outstanding |
+|---|---:|---:|
+| Whole-Act source-path mapping | 720/720 | 0 mapping gaps |
+| Unit-level evidence accounting | 576/720 | 144 units pending under the stated batch/unit gates |
+| ActRule semantic review | 90/93 | 3 rows (AR-091–AR-093) |
+| Detailed section 1 semantic tranches | 62/184 | 122 units |
+| Section 1 detailed mapping | 184/184 | 0 mapping gaps |
+| Section 1 structural mapping | 185/185 | 0 mapping gaps |
+| A5 candidate inventory | 52/52 | 0 inventory gaps; global per-use acceptance numerator not yet defensible |
+| Prescribed-use inventory | 72/72 | 0 inventory/join gaps |
+
+The 576/720 accounting is not a legal-completeness percentage: it combines disjoint, documented unit partitions with their relevant evidence gates. A5 per-occurrence closure, Batch 16 global assurance, legal interpretation/commencement and independent legal review remain separate.
+
 ## U-305 — weapon fifteen-occurrence disposition — 2 January 2027
 
 U-305 classifies 15/15 literal weapon occurrences: s 1 definition (1), s 7(2) (1), ss 9(1)–(3) (12) and s 18(1) (1). The DVA-only consumer groups retain weapon-definition qualification and identity continuity through the s 7 surrender, s 9 seizure/custody/forfeiture and s 18 optional weapon-threat routes. Source: `source/a5-weapon-fifteen-occurrence-disposition-2027-01-02.md`. Code CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454) passed; documentation-synchronised acceptance pending.

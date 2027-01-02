@@ -1,3 +1,20 @@
+## Controlling quantified checkpoint — 2 January 2027
+
+See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md` for denominator reconciliation and acceptance rules.
+
+| Workstream | Accepted / total | Outstanding |
+|---|---:|---:|
+| Whole-Act source-path mapping | 720/720 | 0 mapping gaps |
+| Unit-level evidence accounting | 576/720 | 144 units pending under the stated batch/unit gates |
+| ActRule semantic review | 90/93 | 3 rows (AR-091–AR-093) |
+| Detailed section 1 semantic tranches | 62/184 | 122 units |
+| Section 1 detailed mapping | 184/184 | 0 mapping gaps |
+| Section 1 structural mapping | 185/185 | 0 mapping gaps |
+| A5 candidate inventory | 52/52 | 0 inventory gaps; global per-use acceptance numerator not yet defensible |
+| Prescribed-use inventory | 72/72 | 0 inventory/join gaps |
+
+The 576/720 accounting is not a legal-completeness percentage: it combines disjoint, documented unit partitions with their relevant evidence gates. A5 per-occurrence closure, Batch 16 global assurance, legal interpretation/commencement and independent legal review remain separate.
+
 ## 2 January 2027 — U-301–U-304 A5 occurrence checkpoint — ACCEPTED
 
 U-301 Minister: 10/10 literal occurrences classified, 9/9 operative uses linked. U-302 nested functionary roles: 19/19 occurrences classified across six terms, with seven functionary routes represented and tested. U-303 peace officer: 14/14 literal occurrences classified and 10/10 operative uses typed. U-304 sheriff: 6/6 literal occurrences classified; three operative section groups consume identity-bound sheriff evidence. Exact-head full CI [53302920232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53302920232) passed all gates, including executable model inventory, at documentation head `cbbba4a76336ef7f6b2f0b2fe5796d0639d826ac`. Source records: `source/a5-minister-ten-occurrence-disposition-2027-01-02.md`, `source/a5-functionary-nested-role-occurrence-disposition-2027-01-02.md`, `source/a5-peace-officer-fourteen-occurrence-disposition-2027-01-02.md`, `source/a5-sheriff-six-occurrence-disposition-2027-01-02.md`.
