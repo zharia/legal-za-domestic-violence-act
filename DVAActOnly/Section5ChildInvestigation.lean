@@ -102,6 +102,12 @@ theorem dva_s5_1a_a_family_advocate_area_is_same_person_and_court
     hAreaCourtIdentity,hArea,hCaused,hDvaCourt,hCourtIdentity⟩
   exact ⟨hAreaAdvocateIdentity,hAreaCourtIdentity⟩
 
+theorem dva_s5_1a_a_requires_family_advocate_area_to_cover_application_court
+    (f : DVASection5FamilyAdvocateInvestigationFacts)
+    (h : DVASection5FamilyAdvocateInvestigationQualifies f) :
+    f.familyAdvocateArea.courtWithinAdvocateArea :=
+  h.2.2.2.2.2.2.2.2.2.2.1
+
 theorem dva_s5_1a_a_requires_qualified_DVA_court
     (f : DVASection5FamilyAdvocateInvestigationFacts)
     (h : DVASection5FamilyAdvocateInvestigationQualifies f) :
@@ -266,6 +272,23 @@ example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
       familyAdvocateQualification := {
         personIdentity := 32
         qualifiesUnderReferencedAct := True } } := by
+  simp [DVASection5FamilyAdvocateInvestigationQualifies,
+    section5FamilyAdvocateFixture,DVASection1Child,DVASection1CourtQualifies]
+
+example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
+    { section5FamilyAdvocateFixture with
+      familyAdvocateQualification := {
+        personIdentity := 30
+        qualifiesUnderReferencedAct := False } } := by
+  simp [DVASection5FamilyAdvocateInvestigationQualifies,
+    section5FamilyAdvocateFixture,DVASection1Child,DVASection1CourtQualifies]
+
+example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
+    { section5FamilyAdvocateFixture with
+      familyAdvocateArea := {
+        familyAdvocateIdentity := 30
+        courtIdentity := 1
+        courtWithinAdvocateArea := False } } := by
   simp [DVASection5FamilyAdvocateInvestigationQualifies,
     section5FamilyAdvocateFixture,DVASection1Child,DVASection1CourtQualifies]
 
