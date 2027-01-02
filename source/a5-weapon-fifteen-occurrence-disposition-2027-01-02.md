@@ -1,7 +1,7 @@
 # A5 — weapon fifteen-occurrence disposition (U-305)
 
 **Date:** 2 January 2027  
-**Status:** source-first occurrence classification complete; documentation-synchronised CI pending  
+**Status:** ACCEPTED — exact-head full CI [53303402543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53303402543) passed  
 **Scope:** all literal “weapon” occurrences in the current consolidated DVA comparison transcription and all direct DVA-defined consumer groups.
 
 ## Literal occurrence count
@@ -30,7 +30,7 @@ Source/model record: `source/dva-section1-weapon-operative-consumer-2026-12-29.m
 
 ## Verification boundary
 
-The current code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including the full Lean build and executable model inventory. The latest documentation-synchronised head must pass full CI before U-305 is accepted.
+The current code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including the full Lean build and executable model inventory. U-305 accepted: documentation-synchronised exact-head full CI [53303402543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53303402543) passed all gates, including executable model inventory.
 
 ## Limits
 
