@@ -268,7 +268,7 @@ theorem dva_s13_s6_alternative_service_rejects_wrong_s6_service_event
         f.section6LifecycleFacts.serviceFacts.serviceEventIdentity) :
     ¬ DVASection13Section6AlternativeServiceLifecycleCompliant f := by
   intro h
-  exact hWrong h.2.2.2.2.2.2.2.2.2.2.2.1
+  exact hWrong h.2.2.2.2.2.1
 
 theorem dva_s13_s6_alternative_service_rejects_wrong_s6_document_or_party
     (f : DVASection13Section6AlternativeServiceLifecycleFacts)
@@ -472,11 +472,10 @@ theorem dva_s13_s6_complainant_ordinary_service_uses_same_copy_warrant_recipient
         DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts ∧
       f.complainantWarrantServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
         DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts :=
-  rcases h with
-    ⟨_, _, _, hCopyDocument, hWarrantDocument, _, _, hCopyRecipient,
-      hWarrantRecipient, _, _, hCopyActor, hWarrantActor, _, _⟩
-  exact ⟨hCopyDocument, hWarrantDocument, hCopyRecipient,
-    hWarrantRecipient, hCopyActor, hWarrantActor⟩
+  exact ⟨h.2.2.2.1, h.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_copy_document
     (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
@@ -503,8 +502,7 @@ theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_recipient
         some f.section6LifecycleFacts.serviceFacts.complainantIdentity) :
     ¬ DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f := by
   intro h
-  rcases h with ⟨_, _, _, _, _, _, _, hServed, _, _, _, _, _, _, _⟩
-  exact hWrong hServed
+  exact hWrong h.2.2.2.2.2.2.2.1
 
 theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_effective_actor
     (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
@@ -513,8 +511,7 @@ theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_effective_actor
         DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts) :
     ¬ DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f := by
   intro h
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hActor, _, _, _⟩
-  exact hWrong hActor
+  exact hWrong h.2.2.2.2.2.2.2.2.2.2.2.1
 
 
 end DomesticViolenceAct
