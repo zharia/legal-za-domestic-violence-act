@@ -199,10 +199,20 @@ def DVASection2A1DesignationValid
       | .personEmployedByClassOrCategoryOfEntities =>
           f.personEmployedByEntityWithinDesignatedClassOrCategory)
 
+/-- The external Social Service Professions Act registration test remains
+opaque; the qualification is nevertheless attached to the identified person. -/
+structure DVASection1SocialWorkerFacts where
+  personIdentity : Nat
+  qualifiesUnderReferencedDefinition : Prop
+
+def DVASection1SocialWorkerQualifies
+    (facts : DVASection1SocialWorkerFacts) : Prop :=
+  facts.qualifiesUnderReferencedDefinition
+
 inductive DVASection1FunctionaryEvidence
   | medicalPractitioner (qualification : Prop)
   | healthCarePersonnel (qualification : Prop)
-  | socialWorker (qualification : Prop)
+  | socialWorker (facts : DVASection1SocialWorkerFacts)
   | publicHealthEstablishmentOfficial (qualification : Prop)
   | educator (qualification : Prop)
   | careGiver (qualification : Prop)
@@ -212,7 +222,7 @@ def DVASection1FunctionaryQualifies :
     DVASection1FunctionaryEvidence → Prop
   | .medicalPractitioner qualification => qualification
   | .healthCarePersonnel qualification => qualification
-  | .socialWorker qualification => qualification
+  | .socialWorker facts => DVASection1SocialWorkerQualifies facts
   | .publicHealthEstablishmentOfficial qualification => qualification
   | .educator qualification => qualification
   | .careGiver qualification => qualification
