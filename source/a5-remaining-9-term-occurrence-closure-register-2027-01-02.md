@@ -69,7 +69,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 
 
 
-| electronic communication | 27 | U-282/U-319 | classify communication representation, disclosure, storage, link, evidence and recipient uses |
+| electronic communication | 27 | U-282/U-317/U-345; U-362 maps all 27 literal hits to s 1, s 5B, s 7 and s 15 consumer contexts | final bounded acceptance pending exact-head CI; preserve U-076 s 15(2)(d) reference and singular/plural network distinction |
 
 
 | electronic communications service | 34 | U-285/U-319; U-360 maps all 34 literal hits to the s 1, s 5B and s 17 service/provider contexts | final bounded acceptance pending exact-head CI; preserve singular network wording and opaque broadcasting/network conditions |
@@ -102,4 +102,4 @@ A term closes only when the repository contains:
 
 Do not use the secondary hit counts as acceptance denominators. Do not infer an operative consumer merely from a lexical match. Keep external enactments, delegated instruments, commencement and effective-interval questions opaque/open where the repository's source evidence does not establish them.
 
-**Next batch order:** complete staged U-360/U-361 electronic-service/provider dispositions after exact-head CI; then close the 27-hit electronic-communication term (U-362) while preserving the s 15(2)(d)/U-076 reference. Next address integrated electronic repository/s 6A and capture/U-082, then child, clerk and close-relationship/U-083 source/legal holds, and harassment/U-078. U-359 (prescribed) is accepted; U-340–U-343 remain bounded mappings with their stated legal/source holds. U-344–U-359 are accepted A5 term closures.
+**Next batch order:** complete staged U-360–U-362 electronic service/provider/communication dispositions after exact-head CI. Next address integrated electronic repository/s 6A and capture/U-082, then child, clerk and close-relationship/U-083 source/legal holds, and harassment/U-078. U-359 (prescribed) is accepted; U-340–U-343 remain bounded mappings with their stated legal/source holds. U-344–U-359 are accepted A5 term closures.
