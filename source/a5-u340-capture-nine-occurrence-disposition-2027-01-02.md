@@ -24,22 +24,20 @@ The transcription line numbers are discovery locators, not independent legal aut
 
 ## 2. Model and consumer correspondence
 
-The shared definition in `DomesticViolence/Definitions.lean` is represented by `CaptureQualification` and `IsDvaCapture`. The definition requires the integrated repository condition, prescribed manner, prescribed format and storage in that repository; manner and format are conjunctive. It does not create a universal duty to capture.
+The active DVA-only definition is `DVASection1CaptureQualifies` in `DVAActOnly/Capture.lean`; source hierarchy is in `DVAActOnly/CaptureSourceUnits.lean`. It requires a DVA-qualified integrated repository, equality between the stored-repository identity and the qualified repository identity, document storage, and both directive-provided manner AND format. The manner/format requirements are conjunctive. The model does not import directive content or assert s 6A commencement.
 
-The operative event evidence `DvaCaptureEventEvidence` binds the statutory section, responsible actor, document identity, event occurrence, capture-duty status and the corresponding `CaptureQualification`. Existing document-specific consumers are:
+`DVASection1CaptureConsumerLinked` in `DVAActOnly/CaptureConsumers.lean` binds the capture document identity to the consumer document and the capturing clerk to DVA-defined clerk evidence. Its 17 named consumer kinds are: s 4 application, supporting affidavit and other prescribed information; s 4A monitoring application, monitoring notice, respondent return, station-commander return and other prescribed information; s 5 interim order, no-interim-order return, anticipated-return-date notice, interim-order return and complainant service return; and s 6 final order, warrant, respondent return and complainant order/warrant return. The section-specific lifecycle modules `DVAActOnly/Section4CaptureLifecycle.lean`, `Section5CaptureLifecycle.lean` and `Section6CaptureLifecycle.lean` compose these consumer links with their respective statutory triggers. The source record `source/dva-section1-capture-consumer-links-2026-12-28.md` records the identity bridge and regressions.
 
-- **s 4(7)(a):** `Section4RepositoryCaptureEvidence` enumerates the application, supporting affidavits and prescribed-information documents with explicit document identities and counts.
-- **s 4A:** separate application, notice, respondent-return, station-commander-return and other prescribed-information records are activated by their own statutory triggers.
-- **s 5:** section-specific wrappers cover the order, anticipated-date notice and service-return capture paths; they preserve the no-order and conditional-service boundaries.
-- **s 6:** the final-order lifecycle carries document-specific capture evidence and clerk/event identity continuity.
+The model's positive examples cover s 4 application, s 4A notice, s 5 interim order and s 6 final order. Negative examples reject document identity mismatch, clerk identity mismatch, unqualified clerk and repository identity mismatch. The complete named consumer inventory is 17/17, but the separate real-world document-universe assurance remains U-082.
 
-The corresponding implementation and historical exact-head verification records are linked from the B1 capture record and the section 1 definitions coverage matrix. The current main head has subsequently passed the full Lean workflow, including executable model inventory: [workflow 53314133997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53314133997), head `54b7ca35bf31a6980b8e2a65d80adec315ac442d`.
+The source-unit semantic tranche U-328 and the consumer-link tranche both have recorded full-CI acceptance. The current main head has subsequently passed the full Lean workflow, including executable model inventory: [workflow 53314133997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53314133997), head `54b7ca35bf31a6980b8e2a65d80adec315ac442d`.
 
 ## 3. What this increment accepts — and does not accept
 
 - [x] All nine secondary-index locators assigned to the definition or an operative DVA section.
 - [x] Definition hierarchy and cumulative manner/format semantics reconciled to the B1 source record.
-- [x] Operative consumers assigned to the existing s 4, s 4A, s 5 and s 6 document-specific model families.
+- [x] Operative consumers assigned to the 17 named s 4, s 4A, s 5 and s 6 document-specific model kinds.
+- [x] Active DVA-only definition, source-unit and consumer modules identified: `DVAActOnly/Capture.lean`, `CaptureSourceUnits.lean`, `CaptureConsumers.lean`, `Section4CaptureLifecycle.lean`, `Section5CaptureLifecycle.lean` and `Section6CaptureLifecycle.lean`.
 - [x] No universal capture duty inferred from the definition.
 - [x] Conditional triggers and document/actor identity distinctions retained.
 - [x] Current main full CI and executable model inventory verified.
