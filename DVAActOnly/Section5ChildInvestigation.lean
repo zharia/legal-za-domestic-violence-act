@@ -132,7 +132,7 @@ theorem dva_s5_1a_b_designated_social_worker_qualification_is_same_person
     (h : DVASection5DesignatedSocialWorkerInvestigationQualifies f) :
     f.designatedSocialWorkerQualification.personIdentity =
       f.designatedSocialWorkerIdentity :=
-  h.2.2.2.2.2.2.2.2.1
+  h.2.2.2.2.2.2.2.2.2.1
 
 theorem dva_s5_1a_b_designated_social_worker_route_requires_DVA_child
     (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
