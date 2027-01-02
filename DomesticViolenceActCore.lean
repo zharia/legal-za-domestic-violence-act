@@ -2666,6 +2666,25 @@ theorem act_only_core_s13_s6_ordinary_service_uses_same_original_order_recipient
   dva_s13_s6_ordinary_service_uses_same_original_order_recipient_event_and_actor
     f h
 
+theorem act_only_core_s13_s6_complainant_ordinary_service_uses_same_copy_warrant_recipient_and_effective_actor
+    (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
+    (h : DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f) :
+    f.complainantCopyServiceFacts.serviceFacts.documentIdentity =
+        f.section6LifecycleFacts.complainantServiceOrderIdentity ∧
+      f.complainantWarrantServiceFacts.serviceFacts.documentIdentity =
+        f.section6LifecycleFacts.complainantServiceWarrantIdentity ∧
+      f.complainantCopyServiceFacts.servedPersonIdentity =
+        some f.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+      f.complainantWarrantServiceFacts.servedPersonIdentity =
+        some f.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+      f.complainantCopyServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts ∧
+      f.complainantWarrantServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts :=
+  dva_s13_s6_complainant_ordinary_service_uses_same_copy_warrant_recipient_and_effective_actor
+    f h
+
+
 
 
 theorem act_only_core_s13_1_b_shared_residence_definition_link_requires_positive_event_identity
