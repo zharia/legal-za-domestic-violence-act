@@ -1,3 +1,17 @@
+## 2 January 2027 — U-286 electronic-service-provider parent and four combinations — IMPLEMENTED; VERIFICATION PENDING
+
+The single unnumbered parent `DVA:s1-def:L297:electronic-communications-service-provider` maps to entity OR person crossed with licensed OR exempted Chapter 3 authorisation, yielding four combinations. External Chapter 3 status remains opaque; the provided service must independently satisfy the DVA s 1 electronic-service predicate.
+
+Source record: `source/stage1-section1-electronic-service-provider-source-unit-2027-01-02.md`. Implementation commit: `b18b71dd18325a21c5e93358b65e01922033abd6`. Exact-head full CI [53280559041](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280559041) is running.
+
+**Quantification:** U-286 adds one parent node under verification. Accepted detailed section 1 coverage remains 149/184 (80.98%) after U-271–U-285; if U-286 passes both acceptance gates, it will become 150/184 (81.52%). This is not the global A5 per-use consumer acceptance numerator.
+
+## 2 January 2027 — U-285 electronic-service parent and five cumulative conditions — ACCEPTED
+
+The single unnumbered parent `DVA:s1-def:L293:electronic-communications-service` maps to five conditions: wholly OR mainly conveyance; conveyance by any means; conveys electronic communication; over an electronic communication network; and exclusion of a broadcasting service under the opaque referenced definition. The singular network wording is preserved; no unsupported equivalence is imposed.
+
+Source record: `source/stage1-section1-electronic-service-source-unit-2027-01-02.md`. Implementation exact-head full CI [53280077239](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280077239) and documentation-synchronised exact-head CI [53280021455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280021455) passed. U-285 is accepted.
+
 ## 2 January 2027 — U-285 electronic-service parent and five cumulative conditions — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
 
 The single unnumbered parent `DVA:s1-def:L293:electronic-communications-service` maps to five conditions: wholly OR mainly conveyance; conveyance by any means; conveys electronic communication; over an electronic communication network; and exclusion of a broadcasting service under the opaque referenced definition. The singular network wording is preserved; no unsupported equivalence is imposed.
