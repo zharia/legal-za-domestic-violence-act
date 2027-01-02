@@ -63,6 +63,8 @@ def main : IO Unit := do
   IO.println s!"Section 1 coercive-behaviour alternatives: {dvaSection1CoerciveBehaviourMechanisms.length}"
   IO.println "Section 1 communication source unit: DVA:s1-def:L138:communication"
   IO.println s!"Section 1 elder-abuse routes: {dvaSection1ElderAbuseRouteLabels.length}"
+  IO.println "Section 1 damage-to-property source units: DVA:s1-def:L159:damage-to-property; DVA:s-1:L161:a; DVA:s-1:L163:b"
+  IO.println s!"Section 1 damage-to-property child source-unit inventory: {dvaSection1DamageToPropertySourceUnits.length}"
   IO.println s!"Section 1 damage-to-property mechanisms: {dvaSection1DamageToPropertyMechanisms.length}"
   IO.println s!"Section 1 damage-to-property nexuses: {dvaSection1DamageToPropertyNexusKinds.length}"
   IO.println s!"Section 1 spiritual-abuse routes: {dvaSection1SpiritualAbuseMechanisms.length}"
