@@ -1,3 +1,12 @@
+## U-302 — 2 January 2027 — nested functionary-role occurrence audit
+
+**Status:** source-first occurrence classification complete; documentation-synchronised CI pending.  
+**Source record:** `source/a5-functionary-nested-role-occurrence-disposition-2027-01-02.md`.
+
+A direct exact-string scan of the current consolidated Act transcription classifies six nested functionary-role terms: care giver 2/2; educator 2/2; health care personnel 4/4; medical practitioner 3/3; official in the employ of a public health establishment 1/1; social worker 7/7. Total: **19/19 literal occurrences across 6/52 A5 terms**. Every occurrence is classified by provision and role: definition, functionary route, recipient duty or designated-worker provision. The active DVA-only functionary model contains all seven routes and identity-bound nested evidence; U-297 supplies positive end-to-end s 18B(3) coverage for all seven routes. Social-worker recipient and designated-worker stages remain distinct and are not collapsed into one individual where the DVA does not require that.
+
+External professional registration, referenced statutory definitions and designation instruments remain opaque. No external statute is imported. Exact-head full CI [53298290000](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53298290000) passed the active model build and executable inventory at code head `3f2dc781afb837beecd9dca10f8b78e79c11e4f8`; the documentation-synchronised head must pass full CI before U-302 is accepted.
+
 ## U-301 — 2 January 2027 — Minister ten-occurrence A5 disposition
 
 **Status:** source-first occurrence classification complete; documentation-synchronised CI pending.  
