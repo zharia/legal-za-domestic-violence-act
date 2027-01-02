@@ -1,7 +1,7 @@
 # Current execution checkpoint — 2 January 2027
 
 **Repository:** `zharia/legal-za-domestic-violence-act`  
-**Verified main head:** `5d1c16a20492aa81f55a5d1f7dd282ef0ad6a41a`; exact-head full CI [53351404994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53351404994) passed.
+**Verified main head:** `6e71a7b9f781c0619141b35783a9b07a4edde888`; exact-head full CI [53355087351](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53355087351) passed.
 
 ## Current quantified position
 
@@ -21,7 +21,7 @@
 | Batch 16B order/court/proceeding continuity | 1/1 accepted | U-076 and U-055 remain open. |
 | Batch 16C incident/communication/evidence chronology | 1/1 accepted | U-078/U-083 and U-157 remain open. |
 | Batch 16D statutory alternatives/conditionality | 1/1 accepted | U-076/U-096 and other interpretation holds remain open. |
-| Batch 16E semantic-vacuity/unused-fact audit | 0/1 package accepted | U-374 and U-375 bounded fixture corrections accepted; global 201-module audit remains open. |
+| Batch 16E semantic-vacuity/unused-fact audit | 0/1 package accepted | U-374–U-381 bounded sub-audits/dispositions accepted; global 201-module semantic-vacuity audit remains open. |
 | Batch 16F correction/final acceptance | 0/1 accepted | Final source-to-predicate/test/reverse reconciliation remains. |
 
 Batch 16 is **4/6 packages accepted (66.67%)**. U-374 and U-375 are accepted bounded corrections inside 16E; they do not close the 16E package. The package denominator is not a whole-project completion percentage. All workstream denominators overlap and must not be summed.
@@ -847,7 +847,7 @@ All four are bounded technical closures, not global Batch 16 acceptance. The ver
   - [x] U-378 s 7(4) active-core correction: civil-judgment-effect projection now requires full s 5/s 6 protection-order lifecycle and same-order/court/party join; exact-head full CI [53354177557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53354177557) passed.
   - [x] U-379 false-positive disposition: retained `DVASection1CaptureConsumerFacts.consumerKind` after confirming its cross-module consumers in `Section4CaptureLifecycle.lean` and `Section13Section5LifecycleJoin.lean`; the same-module scan was insufficient.
   - [x] U-380 bounded classification: harassment s 1(1)(b) conversation/information facts are intentionally non-gating; educator activity is type-level and extracurricular appointment is an inclusive non-gating fact.
-  - [ ] U-381 minister-consumer audit: removed unconsumed s 9(3)(b)(i) determination-reference metadata and bound s 18(2) National Director qualification to the identified person; exact-head CI pending.
+  - [x] U-381 minister-consumer audit: removed unconsumed s 9(3)(b)(i) determination-reference metadata and bound s 18(2) National Director qualification to the identified person; exact-head full CI [53355087351](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53355087351) passed.
 - [ ] **16F — Final correction and acceptance:** for each confirmed defect, update source disposition, predicate, active-core projection, positive/negative/boundary regressions and reverse traceability; exact-head full CI must pass.
 
 ### 2. U-185 — s 5–6 event-correlation and application continuity — CLOSED; exact-head full CI passed

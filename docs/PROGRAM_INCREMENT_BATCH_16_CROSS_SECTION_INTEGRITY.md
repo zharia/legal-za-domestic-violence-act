@@ -1,3 +1,17 @@
+## Current Batch 16 checkpoint — 2 January 2027, exact-head verified
+
+**Current `main`:** `6e71a7b9f781c0619141b35783a9b07a4edde888`. **Exact-head full CI:** [53355087351](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53355087351) passed.
+
+- **Global package acceptance:** 4/6 (66.67%): 16A, 16B, 16C and 16D accepted; 16E and 16F remain open.
+- **16E bounded work accepted through U-381:** U-374 explicit qualification/prescribed-notification inputs; U-375 explicit capture fixture assumptions; U-376 11/11 conditional event-identity sentinel families; U-377 2/2 s 2A/s 2B report-identity consumer chains; U-378 full s 5/s 6 lifecycle precondition on s 7(4) projection; U-379 false-positive disposition retaining cross-module-consumed `consumerKind`; U-380 non-gating/type-level educator and harassment facts; U-381 2/2 Minister-consumer fields reviewed, removing one unused field and binding the s 18(2) National Director qualification to the identified person.
+- **Global 16E remains 0/1 accepted.** The 201-module semantic-vacuity/unused-fact audit and U-157 consumer-edge denominator are not closed by these bounded sub-audits.
+- **16F remains 0/1 accepted.** Final source-to-predicate/proof/test/reverse reconciliation is outstanding.
+- **Legal/temporal holds remain:** U-055, U-056, U-076, U-078, U-083, U-096, U-177, U-299 and independent qualified South African legal review. No unresolved construction or commencement date is silently selected.
+
+The package denominator is not a whole-project completion percentage. Historical checkpoints below are retained for provenance; the dated checkpoint above controls current status.
+
+---
+
 ## 2 January 2027 — Batch 16A, 16B, 16C and 16D ACCEPTED
 
 **Package count:** 4/6 accepted (66.67%); Batch 16E–16F remain open.  

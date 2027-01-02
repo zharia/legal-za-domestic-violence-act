@@ -2,7 +2,7 @@
 
 **Date:** 2 January 2027  
 **Workstream:** Batch 16E — unused-field / identity-consumer audit  
-**Status:** IMPLEMENTED; exact-head full CI pending  
+**Status:** ACCEPTED — exact-head full CI [53355087351](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53355087351) passed at `6e71a7b9f781c0619141b35783a9b07a4edde888`.  
 **Review denominator:** 2/2 low-frequency minister-consumer fields reviewed.
 
 ## Finding A — s 9(3)(b)(i) Gazette determination reference
