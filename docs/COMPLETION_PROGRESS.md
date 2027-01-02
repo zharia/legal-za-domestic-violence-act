@@ -6,6 +6,14 @@ Source record: `source/stage1-section1-electronic-service-source-unit-2027-01-02
 
 **Quantification:** U-285 adds one parent node under verification. Accepted detailed section 1 coverage remains 148/184 (80.43%) after U-271–U-284; if U-285 passes both acceptance gates, it will become 149/184 (80.98%). This is not the global A5 per-use consumer acceptance numerator.
 
+## 2 January 2027 — U-285 electronic-service parent and five cumulative conditions — IMPLEMENTED; VERIFICATION PENDING
+
+The single unnumbered parent `DVA:s1-def:L293:electronic-communications-service` maps to five conditions: wholly OR mainly conveyance; conveyance by any means; conveys electronic communication; over an electronic communication network; and exclusion of a broadcasting service under the opaque referenced definition. The singular network wording is preserved; no unsupported equivalence is imposed.
+
+Source record: `source/stage1-section1-electronic-service-source-unit-2027-01-02.md`. Implementation commit: `45c2a43efa5b2d1901a2250c6b37e61950d1e13f`. Exact-head full CI [53280077239](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280077239) is running.
+
+**Quantification:** U-285 adds one parent node under verification. Accepted detailed section 1 coverage remains 148/184 (80.43%) after U-271–U-284; if U-285 passes both acceptance gates, it will become 149/184 (80.98%). This is not the global A5 per-use consumer acceptance numerator.
+
 ## 2 January 2027 — U-284 electronic-network parent and two alternative routes — ACCEPTED
 
 The single unnumbered parent `DVA:s1-def:L289:electronic-communications-network` maps to the opaque referenced ECA s 1 network definition OR the DVA's express computer-system inclusion. The external ECA predicate remains opaque and the computer-system route is independently accepted by the DVA model.
