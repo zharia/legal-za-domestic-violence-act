@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-313/U-314 — controlling behaviour and damage to property
 
 **Date:** 2 January 2027  
-**Status:** IMPLEMENTATION EVIDENCE STAGED — exact-head documentation-synchronised CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53305869624](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305869624) passed at `91396ab1f016512ce7fe303e9f03a8026d456823`, including the executable model inventory.  
 **Scope:** Eight detailed source units across two definition clusters.
 
 ## Source-unit scope
@@ -47,7 +47,7 @@ The current section 1 replacement text is sourced to Domestic Violence Amendment
 - [x] Positive and negative proof/test anchors inventoried.
 - [x] “Includes” illustrations remain non-exhaustive.
 - [x] Actor, complainant and property identity joins documented.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Exact-head full CI including executable model inventory — CI 53305869624.
+- [x] Documentation-synchronised exact-head full CI — CI 53305869624.
 
-**Accounting rule:** Do not add these eight nodes to the accepted 184-node semantic numerator or the 720-unit evidence numerator until the exact documentation-synchronised full CI passes. This bounded tranche does not close global A5/U-157 per-occurrence assurance, global Batch 16A–16F, source/effective-interval reconciliation, legal interpretation holds, or independent South African legal review.
+**Acceptance:** U-313/U-314's eight nodes are accepted: detailed section 1 semantic evidence is 126/184; whole-Act unit-level evidence accounting is 662/720. These are work-accounting measures, not legal-completeness percentages. This bounded tranche does not close global A5/U-157 per-occurrence assurance, global Batch 16A–16F, source/effective-interval reconciliation, legal interpretation holds, or independent South African legal review.
