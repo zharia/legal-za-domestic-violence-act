@@ -1,8 +1,16 @@
-## 2 January 2027 — U-288 capture parent and two conjunctive children — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-289 institutional and professional definition source-unit batch — IMPLEMENTED; VERIFICATION PENDING
+
+Eight unnumbered definition parents and the two cumulative children of the public-health-establishment-official definition are mapped: educator, health care personnel, integrated electronic repository, medical practitioner, SAPS member, Minister, public-health-establishment official (parent plus employment and designation children), and peace officer. Existing external qualification predicates remain opaque.
+
+Source record: `source/stage1-section1-institutional-professional-definition-source-units-2027-01-02.md`. Implementation commit: `a36777c5e2e22fb2c318b09fcd21e260424854d2`; source-record commit: `c3df109ae9cc130f2b6e4948d70bc16c3f40296d`. Exact-head full CI is pending.
+
+**Quantification:** U-289 maps ten candidate source-unit nodes. Accepted detailed section 1 source-unit coverage is 163/184 (88.59%) after U-287 and U-288; if U-289 passes both acceptance gates, it will become 173/184 (94.02%). This is not the global A5 per-use consumer acceptance numerator.
+
+## 2 January 2027 — U-288 capture parent and two conjunctive children — ACCEPTED
 
 The canonical parent `DVA:s1-def:L103:capture` maps to the two cumulative enacted children: directive-provided manner (a) AND format (b). The shared integrated-repository/directive qualifier applies to both and is not a third sibling. Directive contents remain opaque; s 6A's commencement exception remains open.
 
-Source record: `source/stage1-section1-capture-source-units-2027-01-02.md`. Implementation commit: `4eec8124129aa82b5f0d0e33b26e8b791efe8a68`; implementation exact-head full CI [53282611492](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282611492) passed all stages, including executable model inventory. Source-record CI [53282632474](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282632474) passed; final project-wide documentation-synchronised CI remains pending.
+Source record: `source/stage1-section1-capture-source-units-2027-01-02.md`. Implementation commit: `4eec8124129aa82b5f0d0e33b26e8b791efe8a68`; implementation exact-head full CI [53282611492](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282611492) and documentation-synchronised exact-head full CI [53282951136](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282951136) passed, including executable model inventory. U-288 is accepted.
 
 **Quantification:** U-288 maps three source-unit nodes. U-287 is now accepted, bringing accepted detailed section 1 source-unit coverage to 160/184 (86.96%). U-288's three nodes remain pending; if U-288 passes, coverage will become 163/184 (88.59%). This is not the global A5 per-use consumer acceptance numerator.
 
