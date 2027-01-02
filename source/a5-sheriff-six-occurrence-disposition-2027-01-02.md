@@ -1,7 +1,7 @@
 # A5 — sheriff six-occurrence disposition (U-304)
 
 **Date:** 2 January 2027  
-**Status:** source-first occurrence classification complete; documentation-synchronised CI pending  
+**Status:** source-first occurrence classification complete; documentation-synchronised exact-head full CI [53302920232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53302920232) passed  
 **Scope:** all literal “sheriff” occurrences in the current consolidated DVA comparison transcription and their DVA-only service consumers.
 
 ## Source count and disposition

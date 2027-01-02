@@ -1,7 +1,7 @@
 # A5 — nested functionary-role occurrence disposition (U-302)
 
 **Date:** 2 January 2027  
-**Status:** implementation ACCEPTED; documentation-synchronised CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53302920232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53302920232) passed  
 **Scope:** six section 1 functionary-role terms nested in the DVA functionary definition and their other current-Act uses.
 
 ## Source and counting method

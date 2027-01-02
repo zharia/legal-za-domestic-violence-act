@@ -1,7 +1,7 @@
 # A5 — Minister ten-occurrence disposition (U-301)
 
 **Date:** 2 January 2027  
-**Status:** implementation ACCEPTED; documentation-synchronised CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53302920232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53302920232) passed  
 **Source:** current consolidated DVA comparison transcription; exact term occurrences reconciled to Act-only consumer modules.
 
 ## Literal occurrence inventory
