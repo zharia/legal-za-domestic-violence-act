@@ -344,15 +344,17 @@ U-155 found that s 3A's typed `DVASection1DomesticViolenceFacts` was not linked 
 
 U-156 is closed by provision-specific source disposition: ss 2, 2A, 2B and 3 use their enacted incident/report/knowledge/belief/reasonable-suspicion propositions; s 3 explicitly carries the s 1 act qualification; s 3A's typed evidence is now same-incident bound by U-155. No final-order or criminal-conviction proof threshold is imported. See `source/dva-section1-domestic-violence-definition-consumer-scan-2027-01-01.md` and `docs/UNRESOLVED_ISSUES.md`.
 
-## A5 final acceptance — 1 January 2027
+## Historical A5 candidate-inventory checkpoint — 1 January 2027 (superseded; not whole-A5 acceptance)
 
-**Disposition: ACCEPTED for DVA-only section 1 definition-to-consumer mapping.**
+**Disposition at this checkpoint: candidate inventory and prescribed-use sub-inventory accepted only. The broader A5 definition-to-consumer audit remains OPEN.**
 
-- **52/52 definition candidates** have an explicit source-first consumer disposition in the table above: operative consumer(s), class/content-level obligation, literal/structural use, external opaque qualification, or no additional operative use.
-- **72/72 prescribed-use sites** are exact, duplicate-free, complete and operationally joined to the active DVA-only core.
-- The complainant/respondent s 12 territorial bridges and social-worker/SAPS recipient links compile in the full active-core workflow.
+- **52/52 definition candidates** have candidate-level source-first dispositions in the table above. This does not prove exhaustive per-occurrence mapping for all 184 definition-unit nodes.
+- **72/72 prescribed-use sites** are exact, duplicate-free, inventoried and operationally joined to the active DVA-only core. This is a bounded sub-inventory, not closure of all definition consumers.
+- The complainant/respondent s 12 territorial bridges and social-worker/SAPS recipient links compile in the full active-core workflow; this verifies those bounded consumer links only.
 - The seven-route functionary source scan covers ss 2A, 4(3) and 18B(1), (2)(b), (2)(e) and (3), distinguishing directive class/content obligations from individual functionary-failure actors.
 - The 46-hit current-text domestic-violence scan is recorded in `source/dva-section1-domestic-violence-definition-consumer-scan-2027-01-01.md`; U-155 closes s 3A same-incident identity, and U-156 closes the provision-specific incident/report/suspicion disposition.
 - Historical “CI pending/running/queued” labels are superseded by exact-head full CI at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)), which passed the DVA-only import boundary, proof-hole scan, pinned Lean build and executable model inventory.
 
-**Separate open gates, not A5 consumer gaps:** U-083 close-relationship interpretation; U-096 s 18(1) interpretation; A1/B1 authoritative source-version/effective-interval and Gazette visual review; external statutory qualifications and delegated instrument contents; commencement intervals excluded by the source mandate; semantic-vacuity/cross-section integrity; and Stage 10 independent South African legal review.
+**Remaining A5 work:** exhaustive per-occurrence mapping for all 52 terms and 184 definition-unit nodes, including exact source/version, every operative use, active DVA-only consumer, predicate/theorem/regression, active-core reachability, and reverse declaration-to-source/source-to-consumer traceability. The 720-source-unit Stage 1 semantic/version/proof/test gate is separately open.
+
+**Other separate open gates:** U-083 close-relationship interpretation; U-096 s 18(1) interpretation; A1/B1 authoritative source-version/effective-interval and Gazette visual review; external statutory qualifications and delegated instrument contents; commencement intervals excluded by the source mandate; semantic-vacuity/cross-section integrity; and Stage 10 independent South African legal review.
