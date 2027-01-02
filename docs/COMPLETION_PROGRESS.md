@@ -1,3 +1,19 @@
+## 2 January 2027 — U-276 close-relationship parent source-unit mapping — IMPLEMENTED; VERIFICATION PENDING
+
+The single unnumbered parent `DVA:s1-def:L120:close-relationship` now maps to the five criterion constructors already linked to the five nested statutory units in U-251. Added a one-entry parent inventory, exact parent-to-five-criteria image, equality with the nested-unit image, and extraction of the existing provisional assessment contract. No U-083 interpretation was resolved and no numeric, cumulative or weighting threshold was introduced.
+
+Source record: `source/stage1-section1-close-relationship-parent-source-unit-2027-01-02.md`. Implementation commit: `f8e95d0069c7720c183ea58c67edc1a079bb892f`; repair commit `9ec396ce75fa4bb92847e92a74f63406031f5227` changes Main inventory rendering to avoid requiring a `ToString` instance for the role list. Exact-head full CI is pending after this repair.
+
+**Quantification:** U-276 adds one parent node under verification. U-275 adds one clerk parent node under verification. The accepted detailed section 1 source-unit tranche baseline remains 139/184 (75.54%) after U-271–U-274. If U-275 and U-276 both pass their exact-head and documentation-synchronised acceptance gates, the count will become 141/184 (76.63%). This is not the global A5 per-use consumer acceptance numerator.
+
+## 2 January 2027 — U-275 clerk-of-the-court parent and included-role mapping — IMPLEMENTED; VERIFICATION PENDING
+
+The single unnumbered parent `DVA:s1-def:L117:clerk-of-the-court` maps to the existing clerk and assistant-clerk role constructors. Both retain the same opaque appointment condition under the referenced Magistrates' Courts Act s 13. Added one-entry source-unit inventory, exact role image, appointment-condition projection, active-core import and executable Main output.
+
+Source record: `source/stage1-section1-clerk-of-the-court-source-unit-2027-01-02.md`. Implementation commit `eda35e34ddd049f3425b853f5e12e9ea9a203b77` built all Lean modules but its executable inventory step failed because Main attempted to interpolate a list of role constructors without a `ToString` instance. Repair commit `9ec396ce75fa4bb92847e92a74f63406031f5227` prints the two grounded role labels directly. The post-repair exact-head full CI remains pending; do not accept U-275 yet.
+
+**Quantification:** one parent node under verification; accepted baseline remains 139/184 (75.54%).
+
 ## 2 January 2027 — U-275 clerk-of-the-court parent and included-role mapping — IMPLEMENTED; VERIFICATION PENDING
 
 The single unnumbered parent `DVA:s1-def:L117:clerk-of-the-court` now maps to the existing `.clerk` and `.assistantClerk` role constructors. Both retain the same opaque appointment condition under the referenced Magistrates' Courts Act s 13. Added a one-entry source-unit inventory, exact-image theorem, appointment-condition projection, active-core import and executable Main inventory output.
