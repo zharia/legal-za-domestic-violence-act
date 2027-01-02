@@ -846,6 +846,8 @@ All four are bounded technical closures, not global Batch 16 acceptance. The ver
   - [x] U-377 bounded consumer-edge audit: 2/2 s 2A/s 2B report-identity chains traced across procedure, prescribed evidence, recipient and protection consumers; zero/no-report branches remain conditional.
   - [x] U-378 s 7(4) active-core correction: civil-judgment-effect projection now requires full s 5/s 6 protection-order lifecycle and same-order/court/party join; exact-head full CI [53354177557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53354177557) passed.
   - [x] U-379 false-positive disposition: retained `DVASection1CaptureConsumerFacts.consumerKind` after confirming its cross-module consumers in `Section4CaptureLifecycle.lean` and `Section13Section5LifecycleJoin.lean`; the same-module scan was insufficient.
+  - [x] U-380 bounded classification: harassment s 1(1)(b) conversation/information facts are intentionally non-gating; educator activity is type-level and extracurricular appointment is an inclusive non-gating fact.
+  - [ ] U-381 minister-consumer audit: removed unconsumed s 9(3)(b)(i) determination-reference metadata and bound s 18(2) National Director qualification to the identified person; exact-head CI pending.
 - [ ] **16F — Final correction and acceptance:** for each confirmed defect, update source disposition, predicate, active-core projection, positive/negative/boundary regressions and reverse traceability; exact-head full CI must pass.
 
 ### 2. U-185 — s 5–6 event-correlation and application continuity — CLOSED; exact-head full CI passed

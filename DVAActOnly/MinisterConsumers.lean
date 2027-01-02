@@ -90,7 +90,6 @@ The amount and the Gazette determination's contents are not modelled.
 structure DVASection9MinisterWeaponValueReferenceFacts where
   ministerFacts : DVASection1MinisterFacts
   determinationIssuerIdentity : Nat
-  determinationReference : Nat
   determinationPublishedInGazette : Prop
   weaponFacts : DVASection1WeaponEvidence
   seizedWeaponIdentity : Nat
@@ -144,7 +143,7 @@ The DVA's own consultation sequence and required policy outputs are retained.
 
 structure DVASection18MinisterConsultationFacts where
   nationalDirectorIdentity : Nat
-  nationalDirectorQualificationUnderReferencedAct : Prop
+  nationalDirectorQualificationUnderReferencedAct : Nat → Prop
   ministerFacts : DVASection1MinisterFacts
   consultedMinisterIdentity : Nat
   directorsOfPublicProsecutionsConsulted : Prop
@@ -153,12 +152,18 @@ structure DVASection18MinisterConsultationFacts where
 
 def DVASection18MinisterConsultationQualifies
     (f : DVASection18MinisterConsultationFacts) : Prop :=
-  f.nationalDirectorQualificationUnderReferencedAct ∧
+  f.nationalDirectorQualificationUnderReferencedAct f.nationalDirectorIdentity ∧
   DVASection1MinisterQualifies f.ministerFacts ∧
   f.ministerFacts.personIdentity = f.consultedMinisterIdentity ∧
   f.directorsOfPublicProsecutionsConsulted ∧
   f.prosecutionPolicyDetermined ∧
   f.policyDirectivesIssued
+
+theorem dva_s18_2_consultation_binds_qualification_to_national_director
+    (f : DVASection18MinisterConsultationFacts)
+    (h : DVASection18MinisterConsultationQualifies f) :
+    f.nationalDirectorQualificationUnderReferencedAct f.nationalDirectorIdentity :=
+  h.1
 
 theorem dva_s18_2_consultation_requires_defined_minister
     (f : DVASection18MinisterConsultationFacts)
@@ -392,7 +397,6 @@ private def ministerConsumerS9Fixture :
     DVASection9MinisterWeaponValueReferenceFacts :=
   { ministerFacts := ministerConsumerMinister 2
     determinationIssuerIdentity := 2
-    determinationReference := 900
     determinationPublishedInGazette := True
     weaponFacts :=
       { weaponIdentity := 901
@@ -404,7 +408,7 @@ private def ministerConsumerS9Fixture :
 private def ministerConsumerS18Fixture :
     DVASection18MinisterConsultationFacts :=
   { nationalDirectorIdentity := 3
-    nationalDirectorQualificationUnderReferencedAct := True
+    nationalDirectorQualificationUnderReferencedAct := fun identity => identity = 3
     ministerFacts := ministerConsumerMinister 4
     consultedMinisterIdentity := 4
     directorsOfPublicProsecutionsConsulted := True
@@ -513,6 +517,14 @@ example : ¬ DVASection9MinisterWeaponValueReferenceQualifies
 
 example : DVASection18MinisterConsultationQualifies
     ministerConsumerS18Fixture := by
+  simp [DVASection18MinisterConsultationQualifies,
+    DVASection1MinisterQualifies,ministerConsumerS18Fixture,
+    ministerConsumerMinister]
+
+example : ¬ DVASection18MinisterConsultationQualifies
+    { ministerConsumerS18Fixture with
+      nationalDirectorQualificationUnderReferencedAct := fun identity =>
+        identity ≠ 3 } := by
   simp [DVASection18MinisterConsultationQualifies,
     DVASection1MinisterQualifies,ministerConsumerS18Fixture,
     ministerConsumerMinister]

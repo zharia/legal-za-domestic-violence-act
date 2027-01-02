@@ -21,11 +21,20 @@ U-376 ACCEPTED: bounded 16E review of 11/11 high-risk sentinel-zero event identi
 
 ## U-378 — s 7(4) civil-judgment-effect lifecycle precondition — 2 January 2027
 
-The active-core civil-judgment-effect projection previously accepted the local relief-component predicate without the complete s 5/s 6 lifecycle join. The projection now requires `DVASection7EmergencyMonetaryReliefLifecycleCompliant`, which binds the same protection order, court and parties; the lower-level theorem is explicitly named as a component result. Source: `source/b2-u378-s7-4-civil-effect-requires-lifecycle-2027-01-02.md`. Exact-head CI pending.
+The active-core civil-judgment-effect projection previously accepted the local relief-component predicate without the complete s 5/s 6 lifecycle join. The projection now requires `DVASection7EmergencyMonetaryReliefLifecycleCompliant`, which binds the same protection order, court and parties; the lower-level theorem is explicitly named as a component result. Exact-head full CI [53354177557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53354177557) passed. Source: `source/b2-u378-s7-4-civil-effect-requires-lifecycle-2027-01-02.md`.
 
 ## U-379 — remove unconsumed capture-consumer kind metadata — 2 January 2027
 
 **Rejected as an unused-field finding (false positive).** The same-module scan found only the declaration and fixture assignment, but cross-module consumers exist: `Section4CaptureLifecycle.lean` uses `consumerKind` to bind application, monitoring-notice and supporting-affidavit captures to their statutory lifecycle slots; `Section13Section5LifecycleJoin.lean` binds the s 5 interim-order capture to `.section5InterimProtectionOrder`. The field and fixture argument are restored. This is recorded as a cross-module consumer-edge audit lesson; no field removal is accepted. The field restoration and cross-module consumers passed exact-head full CI [53354177557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53354177557). Source: `source/b2-u379-remove-unused-capture-consumer-kind-field-2027-01-02.md`.
+
+## U-380 — non-gating and type-level educator/harassment facts — ACCEPTED
+
+Classified four low-frequency harassment facts: paragraph (b) `conversationEnsued` and `informationWasConveyed` are deliberately non-gating because the DVA applies irrespective whether either occurs; paragraph (c) discovery-placement facts are consumed by the predicate. The educator activity field is constrained by a closed inductive type, and the extracurricular-appointment fact is an inclusive non-gating source detail, not an extra gate. Added explicit comments for the harassment facts. Source: `source/b2-u380-classify-non-gating-educator-harassment-facts-2027-01-02.md`. Exact-head CI pending.
+
+## U-381 — minister-consumer field and identity-bound qualification — 2 January 2027
+
+Removed the unconsumed s 9(3)(b)(i) `determinationReference` metadata field; the Gazette threshold and its contents remain opaque. Bound the s 18(2) National Director's opaque external qualification predicate to `nationalDirectorIdentity`, added a positive extraction theorem and a negative mismatched-qualification regression. Source: `source/b2-u381-minister-consumer-field-and-identity-binding-2027-01-02.md`. Exact-head CI pending.
+
 
 
 
