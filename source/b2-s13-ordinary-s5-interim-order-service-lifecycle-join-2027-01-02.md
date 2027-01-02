@@ -34,3 +34,7 @@ Exact-head full CI passed at active-core head `174050ade1fc0de2adf6fedf8590fa9d7
 ## Remaining scope
 
 This is one bounded s 5/s 13 ordinary-service composition. It does not close global Batch 16A–16F, U-157 substantive reverse traceability, statutory interpretation/commencement holds or independent qualified South African legal review. Whole-project status remains **IN PROGRESS — NOT COMPLETE**.
+
+## Positive satisfiability witness
+
+Added `u233PositiveFixture` and an executable positive example showing that the s 5 interim-order prescribed lifecycle and s 13 ordinary service can be jointly satisfied with the same sheriff identity/route, respondent, order document and event. The witness uses the same DVA qualification predicates on both sides; it does not assert any external sheriff appointment facts beyond the existing opaque evidence input. The positive-witness code head `d365e1a37a6946add7b73cb3dddce79c34238e92` passed exact-head full CI [53221398693](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53221398693), including executable model inventory.
