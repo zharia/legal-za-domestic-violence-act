@@ -57,6 +57,8 @@ def main : IO Unit := do
   IO.println "Section 1 member of SAPS: membership under the referenced Act"
   IO.println "Section 1 peace officer: qualification under the referenced Criminal Procedure Act definition (opaque)"
   IO.println "Section 1 current court: magistrates court for a district under referenced Act (opaque)"
+  IO.println "Section 1 current-court parent source unit: DVA:s1-def:L157:court"
+  IO.println s!"Section 1 current-court source-unit inventory: {dvaSection1CourtSourceUnits.length}"
   IO.println "Section 1 clerk of the court: clerk OR assistant clerk appointed under referenced section 13 (opaque)"
   IO.println "Section 1 clerk-of-the-court parent source unit: DVA:s1-def:L117:clerk-of-the-court"
   IO.println s!"Section 1 clerk-of-the-court role source units: {dvaSection1ClerkOfCourtSourceUnitIds}"
