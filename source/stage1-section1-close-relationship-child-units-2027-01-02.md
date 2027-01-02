@@ -26,7 +26,7 @@ Added `DVASection1CloseRelationshipSourceUnit` and the exact forward/reverse map
 - `dvaSection1CloseRelationshipCriterionForSourceUnit`;
 - `dvaSection1CloseRelationshipSourceUnitForCriterion`.
 
-Theorems prove both round-trips, the five-entry source-unit inventory and its exact declared list. `DomesticViolenceActCore.lean` exposes the two round-trips and cardinality through `act_only_core_s1_close_relationship_source_units_map_bijectively_to_criteria`. `Main.lean` prints all five canonical source IDs and the executable inventory count.
+Theorems prove both round-trips, the five-entry source-unit inventory and its exact declared list, and that the existing five-criterion list is exactly the image of the source-unit list under the forward mapping (`dva_s1_close_relationship_criterion_inventory_is_exact_image`). `DomesticViolenceActCore.lean` exposes the two round-trips, cardinality and exact-image result through `act_only_core_s1_close_relationship_source_units_map_bijectively_to_criteria`. `Main.lean` prints all five canonical source IDs and the executable inventory count.
 
 ## Interpretation boundary
 
