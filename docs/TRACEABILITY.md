@@ -1,10 +1,10 @@
-## 2 January 2027 — U-286 electronic-service-provider parent and four combinations — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-286 electronic-service-provider parent and four combinations — ACCEPTED
 
 The single unnumbered parent `DVA:s1-def:L297:electronic-communications-service-provider` maps to entity OR person crossed with licensed OR exempted Chapter 3 authorisation, yielding four combinations. External Chapter 3 status remains opaque; the provided service must independently satisfy the DVA s 1 electronic-service predicate.
 
 Source record: `source/stage1-section1-electronic-service-provider-source-unit-2027-01-02.md`. Implementation commit: `b18b71dd18325a21c5e93358b65e01922033abd6`. Exact-head full CI [53280559041](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280559041) is running.
 
-**Quantification:** U-286 adds one parent node under verification. Accepted detailed section 1 coverage remains 149/184 (80.98%) after U-271–U-285; if U-286 passes both acceptance gates, it will become 150/184 (81.52%). This is not the global A5 per-use consumer acceptance numerator.
+**Quantification:** U-286 adds one accepted parent node. Accepted detailed section 1 source-unit coverage is 150/184 (81.52%) after U-271–U-286. This is not the global A5 per-use consumer acceptance numerator.
 
 ## 2 January 2027 — U-285 electronic-service parent and five cumulative conditions — ACCEPTED
 
