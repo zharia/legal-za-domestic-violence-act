@@ -163,7 +163,7 @@ Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
 - Whole-Act unit-level evidence: **720/720 accepted; 0 in the mapped evidence denominator**. Whole-Act global semantic assurance remains a separate Batch 16 gate.
 - Section 1 structural mapping: **185/185**; whole-Act source-path mapping: **720/720**.
 - ActRule inventory: **93/93**.
-- A5 candidate inventory: **52/52**; accepted bounded per-occurrence term dispositions: **37/52**; **15/52 remain open** under U-335.
+- A5 candidate inventory: **52/52**; accepted bounded per-occurrence term dispositions: **38/52**; **14/52 remain open** under U-335.
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability closure remains open.
 - Batch 16A–16F: **6 packages defined; 0/6 global sweeps accepted**.
 - Seven named legal/source holds U-056/U-076/U-078/U-083/U-096/U-177/U-299 remain open, together with s 6A/commencement/effective-interval questions. Independent qualified South African legal review has not been obtained.
@@ -172,9 +172,9 @@ Latest verified exact head: `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`; full CI 
 
 ## A5 per-occurrence closure — U-335 inventory
 
-The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **37/52 terms have accepted bounded per-occurrence dispositions and 15/52 remain open**. The remaining 15 are enumerated with existing evidence and required closure in `source/a5-remaining-15-term-occurrence-closure-register-2027-01-02.md`.
+The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **38/52 terms have accepted bounded per-occurrence dispositions and 14/52 remain open**. The remaining 14 are enumerated with existing evidence and required closure in `source/a5-remaining-14-term-occurrence-closure-register-2027-01-02.md`.
 
-The secondary consolidated-text index records 743 raw singular exact-string hits across the 15 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
+The secondary consolidated-text index records 732 raw singular exact-string hits across the 14 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
 
 ## U-330–U-334 — ACCEPTED; final 23 detailed section 1 nodes
 
