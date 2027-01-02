@@ -50,8 +50,8 @@ theorem dva_s1_care_giver_source_unit_maps_to_two_alternatives :
 theorem dva_s1_care_giver_source_unit_preserves_age_and_recipient_identity
     (facts : DVASection1CareGiverFacts)
     (qualifies : DVASection1CareGiverQualifies facts) :
-    facts.careGiverAgeInYears > 18 ∧
-      facts.careRecipientIdentity = facts.recipientStatusEvidence.personIdentity :=
+    18 < facts.personAgeInYears ∧
+      facts.careRecipientFacts.personIdentity = facts.careRecipientIdentity :=
   ⟨dva_s1_care_giver_must_be_older_than_18 facts qualifies,
    dva_s1_care_giver_recipient_status_evidence_belongs_to_same_person facts qualifies⟩
 
