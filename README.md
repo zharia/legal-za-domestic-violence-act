@@ -1,3 +1,7 @@
+## 2 January 2027 — U-301–U-304 A5 occurrence checkpoint — ACCEPTED
+
+U-301 Minister: 10/10 literal occurrences classified, 9/9 operative uses linked. U-302 nested functionary roles: 19/19 occurrences classified across six terms, seven functionary routes represented and tested. U-303 peace officer: 14/14 literal occurrences classified, 10/10 operative uses typed. U-304 sheriff: 6/6 literal occurrences classified, with three operative section groups consuming identity-bound sheriff evidence. Documentation-synchronised exact-head full CI [53302920232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53302920232) passed all gates, including executable model inventory. Source records are linked in the A5 audit and execution handoff.
+
 ## U-304 — sheriff six-occurrence disposition — 2 January 2027
 
 U-304 classifies 6/6 literal sheriff occurrences: three definition/qualification references and operative service groups in ss 5(3)(a), 6(5)(a)–(b) and 13(1)(a)–(b). Existing actor-identity-bound sheriff qualification is retained; external Sheriffs Act appointment tests remain opaque. Source: `source/a5-sheriff-six-occurrence-disposition-2027-01-02.md`. The current code head c534b48 passed full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454); documentation-synchronised acceptance is pending.
