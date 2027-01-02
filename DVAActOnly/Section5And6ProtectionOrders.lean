@@ -517,6 +517,13 @@ def dvaSection6DomesticRelationshipWitnessInterpretations :
     List DVASection6DomesticRelationshipWitnessInterpretation :=
   [ .section1DefinedTerm, .ordinaryRelationalMeaning ]
 
+/-- Ordinary-meaning witness evidence is kept opaque, but its witness and
+respondent identities are explicit and must join the s 6 proceeding. -/
+structure DVASection6OrdinaryDomesticRelationshipWitnessEvidence where
+  witnessIdentity : Nat
+  respondentIdentity : Nat
+  relationshipEstablished : Prop
+
 theorem dva_s6_3_b_witness_interpretations_are_two :
     dvaSection6DomesticRelationshipWitnessInterpretations.length = 2 := by decide
 
@@ -529,8 +536,7 @@ inductive DVASection6CrossExaminationRestrictionInitiator
   | domesticRelationshipWitnessRequest
       (witnessRelationshipFacts : DVASection1DomesticRelationshipEvidence)
   | ordinaryDomesticRelationshipWitnessRequest
-      (witnessIdentity : Nat)
-      (domesticRelationshipWithRespondent : Prop)
+      (witnessFacts : DVASection6OrdinaryDomesticRelationshipWitnessEvidence)
 
 inductive DVASection6FinalOrderServiceActor
   | clerkOfCourt
@@ -922,11 +928,13 @@ def DVASection6CrossExaminationRestrictionPermittedUnder
           witnessRelationshipFacts.respondentIdentity = f.respondentIdentity ∧
           DVASection1DomesticRelationshipEstablished witnessRelationshipFacts
       | .ordinaryRelationalMeaning => False
-  | .ordinaryDomesticRelationshipWitnessRequest witnessIdentity relation =>
+  | .ordinaryDomesticRelationshipWitnessRequest witnessFacts =>
       match interpretation with
       | .section1DefinedTerm => False
       | .ordinaryRelationalMeaning =>
-          f.requestingPartyIdentity = some witnessIdentity ∧ relation
+          f.requestingPartyIdentity = some witnessFacts.witnessIdentity ∧
+          witnessFacts.respondentIdentity = f.respondentIdentity ∧
+          witnessFacts.relationshipEstablished
 
 /-- Compatibility alias: the existing section 1 defined-term construction
 remains the provisional default pending qualified interpretation of U-299. -/
@@ -941,15 +949,16 @@ theorem dva_s6_3_b_witness_default_preserves_defined_term_reading
       DVASection6CrossExaminationRestrictionPermittedUnder
         .section1DefinedTerm f := rfl
 
-theorem dva_s6_3_b_ordinary_witness_requires_same_requester_identity_and_relationship
+theorem dva_s6_3_b_ordinary_witness_requires_same_requester_and_respondent_identity
     (f : DVASection6CrossExaminationRestrictionFacts)
-    (witnessIdentity : Nat)
-    (relation : Prop)
+    (witnessFacts : DVASection6OrdinaryDomesticRelationshipWitnessEvidence)
     (hInitiator : f.initiator =
-      .ordinaryDomesticRelationshipWitnessRequest witnessIdentity relation)
+      .ordinaryDomesticRelationshipWitnessRequest witnessFacts)
     (h : DVASection6CrossExaminationRestrictionPermittedUnder
       .ordinaryRelationalMeaning f) :
-    f.requestingPartyIdentity = some witnessIdentity ∧ relation := by
+    f.requestingPartyIdentity = some witnessFacts.witnessIdentity ∧
+      witnessFacts.respondentIdentity = f.respondentIdentity ∧
+      witnessFacts.relationshipEstablished := by
   rcases h with ⟨_,_,_,hBranch⟩
   rw [hInitiator] at hBranch
   simpa [DVASection6CrossExaminationRestrictionPermittedUnder] using hBranch
@@ -4988,7 +4997,10 @@ example : DVASection6CrossExaminationRestrictionPermittedUnder
       respondentIdentity := 10
       requestingPartyIdentity := some 30
       externalSections51A51CApply := False
-      initiator := .ordinaryDomesticRelationshipWitnessRequest 30 True
+      initiator :=  .ordinaryDomesticRelationshipWitnessRequest
+        { witnessIdentity := 30
+          respondentIdentity := 10
+          relationshipEstablished := True }
       respondentHasLegalRepresentative := False
       interestsOfJustice := True
       courtOrdersRestriction := True
@@ -5003,7 +5015,10 @@ example : ¬ DVASection6CrossExaminationRestrictionPermittedUnder
       respondentIdentity := 10
       requestingPartyIdentity := some 31
       externalSections51A51CApply := False
-      initiator := .ordinaryDomesticRelationshipWitnessRequest 30 True
+      initiator :=  .ordinaryDomesticRelationshipWitnessRequest
+        { witnessIdentity := 30
+          respondentIdentity := 10
+          relationshipEstablished := True }
       respondentHasLegalRepresentative := False
       interestsOfJustice := True
       courtOrdersRestriction := True
@@ -5018,7 +5033,10 @@ example : ¬ DVASection6CrossExaminationRestrictionPermittedUnder
       respondentIdentity := 10
       requestingPartyIdentity := some 30
       externalSections51A51CApply := False
-      initiator := .ordinaryDomesticRelationshipWitnessRequest 30 False
+      initiator :=  .ordinaryDomesticRelationshipWitnessRequest
+        { witnessIdentity := 30
+          respondentIdentity := 10
+          relationshipEstablished := False }
       respondentHasLegalRepresentative := False
       interestsOfJustice := True
       courtOrdersRestriction := True
