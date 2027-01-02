@@ -1,6 +1,6 @@
 ## U-337 — STAGED; related-person 20-hit disposition
 
-U-337 enumerates 20 located hits and maps them to the existing s 1, s 7(5), s 8(5), s 9(1) and s 18(1) consumer models. The remaining primary Gazette line-by-line collation and exact-head documentation CI gates are open. U-083 remains unresolved. Source: source/a5-u337-related-person-20-hit-occurrence-disposition-2027-01-02.md. No A5 term count increment: **26/52 accepted; 26/52 open**.
+U-337 enumerates 20 located hits and maps them to the existing s 1, s 7(5), s 8(5), s 9(1) and s 18(1) consumer models. The remaining primary Gazette line-by-line collation and exact-head documentation CI gates are open. U-083 remains unresolved. Source: source/a5-u337-related-person-20-hit-occurrence-disposition-2027-01-02.md. No A5 term count increment: **27/52 accepted; 27/52 open**.
 
 ## U-336 — STAGED; four high-volume A5 occurrence locators
 
@@ -10,7 +10,7 @@ U-336 closes court under the existing bounded court-definition consumer closure.
 
 ## U-336 — STAGED; four high-volume A5 terms
 
-U-336 consolidates the existing DVA-only definition and consumer evidence for complainant, respondent, court and protection order. Source record: `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. Secondary-index raw hits (210/108/196/83) are discovery locators only, not accepted denominators. U-336 is not accepted and adds zero to the A5 numerator. Current A5 term disposition remains **26/52 accepted; 26/52 outstanding**.
+U-336 consolidates the existing DVA-only definition and consumer evidence for complainant, respondent, court and protection order. Source record: `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. Secondary-index raw hits (210/108/196/83) are discovery locators only, not accepted denominators. U-336 is not accepted and adds zero to the A5 numerator. Current A5 term disposition remains **27/52 accepted; 27/52 outstanding**.
 ## A5 per-occurrence closure — U-335 inventory
 
 The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **27/52 terms have accepted bounded per-occurrence dispositions and 25/52 remain open**. The remaining 25 are enumerated with existing evidence and required closure in `source/a5-remaining-25-term-occurrence-closure-register-2027-01-02.md`.
