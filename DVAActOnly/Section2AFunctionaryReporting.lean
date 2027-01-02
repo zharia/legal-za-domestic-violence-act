@@ -307,7 +307,7 @@ example : ¬ DVASection2AMayProvideOrRefer
         referralMade := False } := by
     simp [DVASection2AReportingTrigger, functionarySocialWorker,
       functionaryMedical, DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
-      DVASection2AProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
+      DVASection2AProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection2AProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
       DVASection1Child]
   have hAction : (True ∨ False) := Or.inl True.intro
   have hEval := h hTrigger hAction
@@ -341,6 +341,12 @@ theorem dva_s2a_trigger_requires_evaluated_reasonable_grounds
       f.reasonableGroundsAfterEvaluationToBelieveOrSuspect := by
   rcases h with ⟨_, _, _, hProtected, hMayComplainant, hGrounds⟩
   exact ⟨hProtected,hMayComplainant,hGrounds⟩
+
+theorem dva_s2a_trigger_requires_same_protected_person_identity
+    (f : DVASection2AFunctionaryReportingFacts)
+    (h : DVASection2AReportingTrigger f) :
+    f.protectedPersonEvidence.personIdentity = f.protectedPersonIdentity :=
+  (dva_s2a_trigger_requires_evaluated_reasonable_grounds f h).1
 
 theorem dva_s2a_compliance_requires_report_and_risk_assessment
     (f : DVASection2AFunctionaryReportingFacts)
