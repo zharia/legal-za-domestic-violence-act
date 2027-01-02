@@ -1,3 +1,11 @@
+## U-256 domestic-relationship parent and six route source units — domestic-relationship parent and six route child units require bijective source mapping
+
+The section 1 parent `DVA:s1-def:L186:domestic-relationship` and six numbered routes (a)–(f) are now mapped bijectively to the six existing DVA-only route constructors. The mapping preserves the distinction between all six routes; the close-relationship assessment and shared-residence condition remain confined to route (f). Added forward/reverse mappings, round-trip proofs, exact-image proof, active-core projection `act_only_core_s1_domestic_relationship_source_units_map_bijectively_to_routes`, and Main inventory output listing the parent and six child IDs.
+
+Source record: `source/stage1-section1-domestic-relationship-source-units-2027-01-02.md`. Implementation commits: `131d5041`, `d352302c`, `4c7d9688`. Exact-head full CI pending.
+
+**Quantification:** 20/184 definition-unit nodes (10.87%) are covered by the six accepted detailed semantic tranches. U-255 adds three parent/child nodes and U-256 adds seven parent/child nodes under verification; if both are accepted, the explicit tranche count will be 30/184 (16.30%). This is not the global A5 accepted numerator.
+
 ## U-255 damage-to-property parent and two mechanism source units — damage-to-property parent and two numbered mechanism children require source-unit mapping
 
 The section 1 parent `DVA:s1-def:L159:damage-to-property` and numbered children (a) and (b) are now mapped explicitly: (a) wilful damaging/destruction; (b) threats to damage/destroy. Both share the four unnumbered property-nexus alternatives, retained as a separate typed inventory. Added forward/reverse source-unit mappings, round-trip proofs, exact-image proof, active-core projection `act_only_core_s1_damage_to_property_source_units_map_bijectively_to_mechanisms`, and Main inventory output listing the parent and child IDs. Existing same-actor, same-property, same-complainant, nexus and event regressions remain unchanged.
