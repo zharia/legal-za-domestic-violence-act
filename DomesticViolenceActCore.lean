@@ -4635,21 +4635,21 @@ theorem act_only_core_s4a_8_notice_service_uses_same_document_recipients_events_
 theorem act_only_core_s5_7_c_ordinary_service_uses_same_complainant_order_warrant_and_event
     (f : DVASection5ComplainantOrdinaryServiceLifecycleFacts)
     (h : DVASection5ComplainantOrdinaryServiceLifecycleCompliant f) :
-    f.certifiedOrderServiceFacts.serviceFacts.documentIdentity =
+    f.certifiedOrderServiceFacts.serviceFacts.serviceFacts.documentIdentity =
         f.orderLifecycleFacts.orderIdentity ∧
-      f.originalWarrantServiceFacts.serviceFacts.documentIdentity =
+      f.originalWarrantServiceFacts.serviceFacts.serviceFacts.documentIdentity =
         f.serviceReturnFacts.warrantIdentity ∧
-      f.certifiedOrderServiceFacts.serviceFacts.personAffectedIdentity =
+      f.certifiedOrderServiceFacts.serviceFacts.serviceFacts.personAffectedIdentity =
         f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
-      f.certifiedOrderServiceFacts.servedPersonIdentity =
+      f.certifiedOrderServiceFacts.serviceFacts.servedPersonIdentity =
         some f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
-      f.originalWarrantServiceFacts.serviceFacts.personAffectedIdentity =
+      f.originalWarrantServiceFacts.serviceFacts.serviceFacts.personAffectedIdentity =
         f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
-      f.originalWarrantServiceFacts.servedPersonIdentity =
+      f.originalWarrantServiceFacts.serviceFacts.servedPersonIdentity =
         some f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
-      f.certifiedOrderServiceFacts.serviceFacts.serviceEventIdentity =
+      f.certifiedOrderServiceFacts.serviceFacts.serviceFacts.serviceEventIdentity =
         f.serviceReturnFacts.postRespondentServiceFacts.serviceEventIdentity ∧
-      f.originalWarrantServiceFacts.serviceFacts.serviceEventIdentity =
+      f.originalWarrantServiceFacts.serviceFacts.serviceFacts.serviceEventIdentity =
         f.serviceReturnFacts.postRespondentServiceFacts.serviceEventIdentity :=
   dva_s5_7_c_ordinary_service_uses_same_complainant_order_warrant_and_event f h
 
