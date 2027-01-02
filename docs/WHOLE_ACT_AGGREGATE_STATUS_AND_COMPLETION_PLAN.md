@@ -60,7 +60,7 @@ Source record: `source/stage1-section1-electronic-service-source-unit-2027-01-02
 
 The single unnumbered parent `DVA:s1-def:L293:electronic-communications-service` maps to five conditions: wholly OR mainly conveyance; conveyance by any means; conveys electronic communication; over an electronic communication network; and exclusion of a broadcasting service under the opaque referenced definition. The singular network wording is preserved; no unsupported equivalence is imposed.
 
-Source record: `source/stage1-section1-electronic-service-source-unit-2027-01-02.md`. Implementation exact-head full CI [53280077239](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280077239) passed all stages, including executable model inventory. Documentation-synchronised CI pending.
+Source record: `source/stage1-section1-electronic-service-source-unit-2027-01-02.md`. Implementation exact-head full CI [53280077239](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280077239) passed all stages, including executable model inventory. Documentation-synchronised CI [53297530698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297530698) passed at the full current documentation head.
 
 **Quantification:** U-285 adds one parent node under verification. Accepted detailed section 1 coverage remains 148/184 (80.43%) after U-271–U-284; if U-285 passes documentation acceptance, it will become 149/184 (80.98%). This is not the global A5 per-use consumer acceptance numerator.
 
@@ -80,7 +80,7 @@ Source record: `source/stage1-section1-electronic-identity-number-source-unit-20
 
 The single unnumbered parent `DVA:s1-def:L289:electronic-communications-network` maps to the opaque referenced ECA s 1 network definition OR the DVA's express computer-system inclusion. The external ECA predicate remains opaque and the computer-system route is independently accepted by the DVA model.
 
-Source record: `source/stage1-section1-electronic-network-source-unit-2027-01-02.md`. Implementation exact-head full CI [53279749467](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279749467) passed all stages, including executable model inventory. Documentation-synchronised CI pending.
+Source record: `source/stage1-section1-electronic-network-source-unit-2027-01-02.md`. Implementation exact-head full CI [53279749467](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279749467) passed all stages, including executable model inventory. Documentation-synchronised CI [53297530698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297530698) passed at the full current documentation head.
 
 **Quantification:** U-284 adds one parent node under verification. Accepted detailed section 1 coverage is 148/184 (80.43%) after U-271–U-283; U-284 will bring it to 149/184 (80.98%) after documentation acceptance. This is not the global A5 per-use consumer acceptance numerator.
 
@@ -104,7 +104,7 @@ Source record: `source/stage1-section1-electronic-network-source-unit-2027-01-02
 
 The single unnumbered parent `DVA:s1-def:L286:electronic-communications-identity-number` maps to the two existing technical label roles: origin OR destination. The label remains unrestricted and is not narrowed to a telephone number or natural-person identifier. No external identity or numbering scheme is imported.
 
-Source record: `source/stage1-section1-electronic-identity-number-source-unit-2027-01-02.md`. Implementation exact-head full CI [53279550103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279550103) passed all stages, including executable model inventory. Documentation-synchronised CI pending.
+Source record: `source/stage1-section1-electronic-identity-number-source-unit-2027-01-02.md`. Implementation exact-head full CI [53279550103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279550103) passed all stages, including executable model inventory. Documentation-synchronised CI [53297530698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297530698) passed at the full current documentation head.
 
 **Quantification:** U-283 adds one parent node under verification. Accepted detailed section 1 coverage remains 147/184 (79.89%) after U-271–U-282; if U-283 passes documentation acceptance, it will become 148/184 (80.43%).
 
