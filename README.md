@@ -1,3 +1,11 @@
+## 2 January 2027 — Batch 16F / A5: s 1 domestic-violence form inventory
+
+Added formal proofs that the declared 16-form s 1 domestic-violence inventory is both duplicate-free and exhaustive over the declared `DVASection1DomesticViolenceForm` constructors. This closes the gap left by a list-length theorem alone. The source matrix now records the typed umbrella, same-complainant and constituent-predicate composition, and active DVA-only consumers. Implementation: `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`; source record: `source/b2-s1-domestic-violence-form-inventory-exhaustiveness-2027-01-02.md`; matrix update: `fe43d676c266ef66ca01767381e75403bb3cc68f`.
+
+Exact-head code CI is running for `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5` (workflow 53223416421); do not treat the increment as accepted until the executable model inventory and all gates pass. This bounded proof does not close legal exhaustiveness, per-consumer U-157 mapping, global Batch 16A–16F, statutory holds or independent South African legal review. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+---
+
 ## Latest verification checkpoint — 2 January 2027: U-235–U-236 accepted
 
 **Latest accepted code head:** `153ff4d3dce42b17e40d19df2fedea92c781b0f4`; exact-head full CI [53223034438](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223034438) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory.
