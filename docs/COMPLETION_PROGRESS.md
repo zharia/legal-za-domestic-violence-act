@@ -335,7 +335,7 @@ U-336 consolidates the existing DVA-only definition and consumer evidence for co
 
 The 184-node section 1 semantic audit is complete, and the distinct A5 per-occurrence audit remains active. The 52-term candidate inventory is complete; **34/52 terms have accepted bounded per-occurrence dispositions and 18/52 remain open**. The remaining 18 are enumerated with existing evidence and required closure in `source/a5-remaining-18-term-occurrence-closure-register-2027-01-02.md`.
 
-The secondary consolidated-text index records 886 raw exact-string hits across the 27 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
+The secondary consolidated-text index records 816 raw singular exact-string hits across the 18 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
 
 ## U-330–U-334 — ACCEPTED; final 23 detailed section 1 nodes
 
