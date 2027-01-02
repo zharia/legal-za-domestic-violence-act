@@ -1,3 +1,15 @@
+## U-313/U-314 — ACCEPTED; eight detailed section 1 nodes
+
+U-313 controlling behaviour (five source nodes) and U-314 damage to property (three source nodes) are accepted. Documentation-synchronised exact-head full CI [53305869624](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305869624) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain, complete Lean build and executable model inventory at `91396ab1f016512ce7fe303e9f03a8026d456823`. Source/proof/test record: `source/stage1-section1-controlling-and-property-damage-semantic-tranche-2027-01-02.md`.
+
+**Quantified update:** section 1 detailed semantic evidence advances from 118/184 to **126/184 (68.48%)**, leaving **58/184**. Whole-Act unit-level evidence advances from 654/720 to **662/720**, leaving **58/720**. The 720/720 locator mapping remains a separate structural result. These are evidence-accounting counts, not legal-completeness percentages.
+
+## U-315/U-316/U-317 — STAGED; exact-head CI pending
+
+U-315 related person abuse covers five nodes and has added complementary positive cases for each violence/property-damage disjunction, negative missing-threat cases for each threat route, and related-person identity mismatch rejection. Source record: `source/stage1-section1-related-person-abuse-semantic-tranche-2027-01-02.md`.
+
+U-316 coercive behaviour and U-317 communication each cover one definition-parent node, with source/model/consumer evidence recorded in `source/stage1-section1-coercive-behaviour-and-communication-semantic-tranche-2027-01-02.md`. The current combined documentation-synchronised exact-head full CI must pass before any of these eight nodes are counted. Current accepted denominator remains 126/184 and 662/720.
+
 ## U-313/U-314 — STAGED; eight source units; exact-head CI pending
 
 The next bounded batch is U-313 controlling behaviour (five source nodes: parent plus four “includes” illustrations) and U-314 damage to property (three source nodes: parent plus two mechanisms). Source/proof/test reconciliation is recorded in `source/stage1-section1-controlling-and-property-damage-semantic-tranche-2027-01-02.md`.
