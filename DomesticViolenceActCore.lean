@@ -51,6 +51,7 @@ import DVAActOnly.ThirdPartyHarassmentRelief
 import DVAActOnly.ThisActDefinition
 import DVAActOnly.Educator
 import DVAActOnly.Functionary
+import DVAActOnly.FunctionarySourceUnits
 import DVAActOnly.HealthCarePersonnel
 import DVAActOnly.IntegratedElectronicRepository
 import DVAActOnly.MedicalPractitioner
@@ -303,6 +304,12 @@ theorem act_only_core_s1_emotional_abuse_requires_direction_and_harm
 theorem act_only_core_s1_functionary_route_inventory :
     dvaSection1FunctionaryRoutes.length = 7 :=
   dva_s1_functionary_has_seven_routes
+
+theorem act_only_core_s1_functionary_source_units_preserve_seven_routes :
+    dvaSection1FunctionaryRoutes =
+      dvaSection1FunctionarySourceUnits.flatMap
+        dvaSection1FunctionaryRoutesForSourceUnit :=
+  dva_s1_functionary_source_units_are_exact_route_image
 
 theorem act_only_core_s1_disclosure_route_inventory :
     dvaSection1DisclosureRouteKinds.length = 3 :=
