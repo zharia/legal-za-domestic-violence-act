@@ -1029,10 +1029,14 @@ theorem act_only_core_s1_controlling_behaviour_source_units_map_bijectively_to_i
       dvaSection1ControllingBehaviourIllustrationForSourceUnit
         (dvaSection1ControllingBehaviourSourceUnitForIllustration illustration) =
           illustration) ∧
-    dvaSection1ControllingBehaviourSourceUnits.length = 4 := by
+    dvaSection1ControllingBehaviourSourceUnits.length = 4 ∧
+    dvaSection1ControllingBehaviourIllustrations =
+      dvaSection1ControllingBehaviourSourceUnits.map
+        dvaSection1ControllingBehaviourIllustrationForSourceUnit := by
   exact ⟨dva_s1_controlling_behaviour_source_unit_illustration_roundtrip,
     dva_s1_controlling_behaviour_illustration_source_unit_roundtrip,
-    dva_s1_controlling_behaviour_source_unit_inventory_has_four_entries⟩
+    dva_s1_controlling_behaviour_source_unit_inventory_has_four_entries,
+    dva_s1_controlling_behaviour_source_units_are_exact_illustration_image⟩
 
 theorem act_only_core_s1_coercive_behaviour_inventory :
     dvaSection1CoerciveBehaviourMechanisms.length = 2 :=
