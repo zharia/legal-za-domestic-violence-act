@@ -63,7 +63,7 @@ def dvaSection1EmotionalAbuseSourceUnitForIllustrationKind :
   | .threatOfSuicideOrSelfHarm => .paragraphH
 
 def dvaSection1EmotionalAbuseIllustrationKind :
-    DVASection1EmotionalVerbalPsychologicalAbuseIllustration →
+    DVASection1EmotionalAbuseIllustration →
       DVASection1EmotionalAbuseIllustrationKind
   | .insultsRidiculeOrNameCalling _ _ => .insultsRidiculeOrNameCalling
   | .threatsToCauseEmotionalPain _ _ => .threatsToCauseEmotionalPain
