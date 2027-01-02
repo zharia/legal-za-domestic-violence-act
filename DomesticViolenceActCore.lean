@@ -134,6 +134,7 @@ import DVAActOnly.Section7OtherRemedies
 import DVAActOnly.Section7SubstanceAbuseEnquiry
 import DVAActOnly.Section7ChildSafeguards
 import DVAActOnly.DomesticViolenceForms
+import DVAActOnly.PhysicalAbuseSourceUnits
 import DVAActOnly.DomesticViolenceSourceUnits
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.EconomicAbuseSourceUnits
@@ -211,6 +212,18 @@ theorem act_only_core_reporting_liability_inventory :
 theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
+
+theorem act_only_core_s1_physical_abuse_source_units_preserve_mechanisms :
+    dvaSection1PhysicalAbuseMechanisms =
+      dvaSection1PhysicalAbuseSourceUnits.flatMap
+        dvaSection1PhysicalAbuseMechanismsForSourceUnit :=
+  dva_s1_physical_abuse_source_units_are_exact_mechanism_image
+
+theorem act_only_core_s1_physical_abuse_nested_source_units_preserve_substance_classes :
+    dvaSection1PhysicalAbuseSubstanceClasses =
+      dvaSection1PhysicalAbuseSubstanceSourceUnits.map
+        dvaSection1PhysicalAbuseSubstanceClassForSourceUnit :=
+  dva_s1_physical_abuse_substance_source_units_are_exact_class_image
 
 theorem act_only_core_s1_domestic_violence_source_units_map_bijectively_to_forms :
     dvaSection1DomesticViolenceForms.length = 16 ∧
