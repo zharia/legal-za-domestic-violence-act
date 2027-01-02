@@ -1,47 +1,50 @@
 # Current execution checkpoint — 2 January 2027
 
-**Last verified code baseline before this documentation reconciliation:** `main` at `a38450628ebb5b87d53c54f7f6c5254933491b82`; exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed, including the DVA-only import boundary, proof-shortcut scan, pinned Lean/Lake setup, 408-target build and executable model inventory. Batch 16A–16C are accepted as bounded technical packages; this documentation batch requires its own exact-head CI.
+**Repository:** `zharia/legal-za-domestic-violence-act`  
+**Verified main head:** `f046bad90c23f055bca9ddd16ab64c666557f7f0`; exact-head full CI [53348754987](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53348754987) passed.
 
-## Accepted source and model evidence
+## Current quantified position
 
-| Deliverable | Accepted | Remaining |
+| Deliverable | Accepted / inventoried | Outstanding |
 |---|---:|---:|
-| A1 current-Act technical source evidence | Complete | Independent legal review only; no identified source-collation gap. |
-| A2 amendment chronology/version index | Complete within five identified amending Acts | Intervals not stated by permitted enacted text remain unresolved. |
+| A1 current-Act technical source evidence | Complete | Independent legal review remains external. |
+| A2 amendment chronology/version index | Complete within identified five-amending-Act corpus | Textually unstated commencement intervals remain unresolved. |
 | Section 1 detailed semantic tranche | 184/184 | 0 |
 | Section 1 structural mapping | 185/185 | 0 |
 | Whole-Act unit-level evidence | 720/720 | 0 |
 | Whole-Act source-path mapping | 720/720 | 0 |
 | ActRule inventory | 93/93 | 0 |
-| DVA-only module reachability | 154/154 | 0 orphan modules |
-| A5 definition candidates | 52/52 inventoried; 50/52 dispositions accepted | U-078 and U-083 remain legal-interpretation holds. |
-| Prescribed-use sites | 72/72 inventoried and operationally joined | 0 inventory/operational-join gaps; U-157 consumer-edge/reverse-declaration completeness remains separate. |
-| Batch 16A actor/protected-person continuity | **1/1 package accepted** | U-177 same-actor interpretation remains explicit; both arrangements are modelled. |
-| Batch 16B order/court/proceeding continuity | **1/1 package accepted** | U-076 cross-reference and U-055 commencement holds remain explicit. |
-| Batch 16C incident/communication/evidence chronology | **1/1 package accepted** | U-078/U-083 and U-157 residuals remain explicit. |
-| Batch 16D–16F global assurance | 0/3 packages accepted | Three global sweeps remain. |
+| Active DVA-only module reachability | **201/201** | 0 orphan modules; semantic use remains separate. |
+| A5 candidate terms | 52/52 inventoried; 50/52 dispositions accepted | U-078 and U-083 remain legal interpretation holds. |
+| Prescribed-use sites | 72/72 inventoried and operationally joined | U-157 reverse-declaration/consumer-edge closure remains separate. |
+| Batch 16A actor/protected-person continuity | 1/1 accepted | U-177 legal interpretation remains open. |
+| Batch 16B order/court/proceeding continuity | 1/1 accepted | U-076 and U-055 remain open. |
+| Batch 16C incident/communication/evidence chronology | 1/1 accepted | U-078/U-083 and U-157 remain open. |
+| Batch 16D statutory alternatives/conditionality | 1/1 accepted | U-076/U-096 and other interpretation holds remain open. |
+| Batch 16E semantic-vacuity/unused-fact audit | 0/1 accepted | Global declaration/field/use audit remains. |
+| Batch 16F correction/final acceptance | 0/1 accepted | Final source-to-predicate/test/reverse reconciliation remains. |
 
-These are separate, overlapping denominators; **no aggregate completion percentage is claimed**. The 720/720 unit-level evidence result and 154/154 module reachability do not establish global semantic non-vacuity or prove that every reachable declaration/field is consumed.
-
-A1 technical closure is supported by the 35-component / 49-operation provision-version register, targeted Gazette page-image coverage and discrepancy dispositions. A2 chronology/version indexing is complete within the identified corpus. A3 commencement remains unresolved where the permitted Act/amending-Act text supplies no date, particularly U-055 / s 6A; no proclamation is imported or inferred. The only commencement date established by that corpus is s 19A's publication commencement on 28 January 2022.
+Batch 16 is **4/6 packages accepted (66.67%)**. The package denominator is not a whole-project completion percentage. All workstream denominators overlap and must not be summed.
 
 ## Remaining work — ordered queue
 
-1. **U-157 / Batch 16E residual semantic assurance:** complete per-occurrence consumer/proof/test/reverse-declaration closure for every operative definition use; establish the unique use-site/consumer-edge denominator; audit declarations and structure fields across the 154 reachable DVA-only modules for non-vacuous predicates, actual semantic consumption and disconnected/redundant facts. The 720/720 unit-evidence and 154/154 reachability results are accepted prerequisites, not proof of this global property.
-2. **Batch 16D and 16F:** complete statutory alternatives/conditionality review and global correction/reverse-traceability acceptance. Focused U-158–U-246 sub-gates are not substitutes for package-level acceptance.
-3. **A5 legal holds:** obtain qualified interpretations for U-078 (harassment paragraph (a) belief-scope) and U-083 (close-relationship criteria). Both alternatives are represented; neither is to be silently selected.
-4. **Other interpretation holds:** U-056 transitional applicability; U-076 s 15(2)(c)–(d) cross-reference anomaly; U-096 s 18(1) authorisation proviso; U-177 s 6(5) common-actor question; U-299 s 6(3)(b) witness scope.
-5. **Commencement/effective intervals:** retain U-055 / s 6A and other Act 14/2021 s 28(1) boundaries as unresolved where the permitted enacted text does not supply the date. Do not import proclamations or infer commencement.
-6. **Independent legal review:** obtain qualified independent South African legal review. This external gate cannot be self-certified by engineering or CI.
-7. **Final reconciliation:** synchronise controlling records, inspect every remaining issue, run exact-HEAD CI and verify no contradictory current-status claims.
+1. **U-157 / Batch 16E:** establish a unique operative definition-use-site and consumer-edge denominator; for each use, connect source paragraph/version, active predicate, proof, positive/negative/boundary test and reverse declaration reference. Audit all 201 reachable modules for unused structure fields, fixture-only facts, tautological/vacuous predicates, missing statutory conjuncts, duplicate/local shadow declarations and disconnected metadata. Record each disposition, including reasoned non-formalisation where appropriate.
+2. **Batch 16F:** correct every confirmed defect; update active-core projections, tests, source matrices and unresolved-issue dispositions; perform final forward/reverse traceability and exact-head CI.
+3. **A5 interpretation holds:** obtain qualified determinations for U-078 (harassment belief-scope) and U-083 (close-relationship criteria). Preserve both readings until determined.
+4. **Other interpretation holds:** U-056 transitional applicability; U-076 s 15(2)(c)–(d) cross-reference; U-096 s 18(1) authorisation proviso; U-177 s 6(5) common-actor question; U-299 s 6(3)(b) witness scope.
+5. **Commencement/effective intervals:** retain U-055 / s 6A and other Act 14/2021 s 28(1) boundaries as unresolved where the permitted enacted text does not provide dates. Do not import proclamations or infer commencement.
+6. **Independent legal review:** obtain qualified independent South African legal review. This cannot be self-certified by engineering or CI.
+7. **Final documentation reconciliation:** reconcile controlling records, preserve historical checkpoints, verify exact-head CI and ensure no contradictory current-status claims.
 
 ## Scope and execution controls
 
-The sole legal subject is the current operative Domestic Violence Act 116 of 1998 and only those provisions of amending Acts that amend it. Regulations, forms, directives, other statutes, case law and operational instruments remain excluded; external references stay uninterpreted where necessary. Preserve historical checkpoints but do not treat them as current. Work directly on `main`; no branch or PR is authorised or required.
+The legal subject remains the current operative Domestic Violence Act 116 of 1998 and only those provisions of amending Acts that amend it. Regulations, forms, directives, other statutes, case law and operational instruments remain excluded; external references stay opaque where necessary. Continue directly on `main`; no branch or pull request is authorised or required.
 
-**Project status: IN PROGRESS — NOT COMPLETE.** A successful build proves compilation and configured CI gates, not complete legal fidelity or independent legal acceptance.
+**Project status: IN PROGRESS — NOT COMPLETE.** CI establishes the configured technical gates; it does not establish independent legal fidelity or close unresolved statutory interpretation and commencement questions.
 
-**Controlling records:** [execution status](EXECUTION_STATUS_2027-01-02.md) · [current Act checklist](CURRENT_ACT_COMPLETION_CHECKLIST.md) · [quantified ledger](QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md) · [whole-Act aggregate plan](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md) · [active handoff](ACTIVE_EXECUTION_HANDOFF.md).
+**Controlling records:** [current Act checklist](CURRENT_ACT_COMPLETION_CHECKLIST.md) · [quantified ledger](QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md) · [whole-Act aggregate plan](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md) · [active handoff](ACTIVE_EXECUTION_HANDOFF.md) · [Batch 16 plan](PROGRAM_INCREMENT_BATCH_16_CROSS_SECTION_INTEGRITY.md).
+
+---
 
 ---
 
