@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-328 — capture parent and two conjunctive children
 
 **Date:** 2 January 2027  
-**Status:** STAGED — exact-head full CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53307538778](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307538778) passed at `885ca334545658c45080c506b5aad2b584053a9b`, including executable model inventory.
 **Scope:** Three source units: one unnumbered definition parent and two numbered paragraph children.
 
 ## Canonical source units
@@ -36,7 +36,7 @@ The 17 named consumer kinds cover ss 4, 4A, 5 and 6. Each consumer binds the cap
 - [x] Shared repository/directive qualifier retained.
 - [x] Seventeen named consumer kinds and clerk/document identity joins inventoried.
 - [x] Positive and negative consumer regressions inventoried.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Exact-head full CI including executable model inventory — CI 53307538778.
+- [x] Documentation-synchronised exact-head full CI — CI 53307538778.
 
 **Accounting:** U-328's three nodes are not counted in the accepted semantic or whole-Act evidence numerators until exact-head full CI passes. Section 6A commencement and external directive content remain unresolved/opaque.
