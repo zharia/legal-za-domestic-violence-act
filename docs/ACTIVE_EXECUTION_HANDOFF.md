@@ -1,3 +1,11 @@
+## 2 January 2027 — continuation verification checkpoint
+
+Live `main` head at pre-update inspection: `69a6f9a926183a8087e79ff0055026c1feab9d21`. Exact-head GitHub Actions run [53242137080](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53242137080) completed successfully; its `build` job passed. This verifies the repository tree at that head, including the import-boundary, whitespace, proof-hole, pinned-toolchain, full-build and executable-model-inventory workflow. The next documentation commit must receive its own exact-head run before it is described as verified.
+
+**Bounded status:** U-242–U-246 are ACCEPTED. The 52-term A5 inventory and 72/72 prescribed-use inventory are accepted as bounded inventories, not exhaustive definition-consumer closure. The 184 section 1 definition-unit consumer/proof/test audit, all-unit Stage 1 semantic acceptance, global Batch 16A–16F assurance, statutory/source holds and independent qualified South African legal review remain OPEN. Whole project: **IN PROGRESS — NOT COMPLETE**.
+
+---
+
 ## 2 January 2027 — current handoff and verified documentation checkpoint
 
 Latest accepted code head: `e442ec32c7f88d80d2c121bfab09726fc48be143`; full CI [53239381599](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53239381599) passed for U-242–U-246. Corrected documentation head `e1f0752009339a6e75d0e45da5a672f530cddd6a` passed full CI [53241874023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53241874023). The A5 candidate inventory is accepted only as an inventory; exhaustive per-occurrence definition-consumer, source/version, predicate/proof/test and reverse mapping across 184 definition-unit nodes remains open. Global Batch 16A–16F, statutory interpretation/commencement holds and independent qualified South African legal review remain release gates. Continue on `main`; do not claim whole-project completion.
@@ -3078,7 +3086,7 @@ The shared s 7(1) context now binds direct complainant evidence to the responden
 The next A5 batch is ss 4 and 4A, followed by ss 5 and 5A, then ss 6, 8, 9, 10, 13 and 19. Extend the master `DVASection1PrescribedConsumerUse` inventory only after source-first grouping identifies distinct statutory use-sites. Each new generic evidence record must carry its canonical use-site, operational event identity, matter identity and opaque s 1 prescribed matter. Preserve all statutory trigger conditions. Do not infer prescribed-form content from excluded delegated instruments.
 
 
-## 2 January 2027 — U-242 s 6(5)(b) complainant copy/warrant prescribed-manner composition — VERIFICATION PENDING
+## 2 January 2027 — U-242 s 6(5)(b) complainant copy/warrant prescribed-manner composition — ACCEPTED
 
 U-235 joined s 13(1)(a) ordinary service of the s 6(5)(b) certified final-order copy and original warrant to the correct complainant, final-order lifecycle, event and effective actor, but represented the two service records only as affected-recipient facts. That left the typed s 1 prescribed-manner evidence unjoined for this pair. U-242 adds separate `DVASection13OrdinaryServicePrescribedLinkFacts` records for the copy and warrant, requires each to be compliant and exactly equal to its corresponding service facts, and exposes the typed prescribed-use site, service-event and document identities through extraction theorems and the active core. Detached copy/warrant prescribed facts are rejected. The U-177 same-actor/separate-actor interpretation remains deliberately unresolved.
 
@@ -3087,7 +3095,7 @@ Source record: `source/b2-s13-ordinary-s6-complainant-copy-warrant-prescribed-se
 Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Global Batch 16A–16F assurance, A5/U-157 semantic and reverse mapping, statutory interpretation/commencement holds, U-177 legal interpretation and independent qualified South African legal review remain open.
 
 
-## 2 January 2027 — U-243–U-246 s 5/s 6 ordinary-service prescribed-evidence sweep — VERIFICATION PENDING
+## 2 January 2027 — U-243–U-246 s 5/s 6 ordinary-service prescribed-evidence sweep — ACCEPTED
 
 The earlier s 5/s 6 ordinary-service joins already bound document, party, event and actor identities, but four paths lacked typed s 1 prescribed-manner evidence. Added `DVASection13OrdinaryServicePrescribedLifecycleSweep.lean` with four wrappers: U-243 s 6(5)(a) respondent original order; U-244 s 5(2)/(3)(a) respondent interim order; U-245 s 5(4)(a) clerk-directed show-cause notice; and U-246 s 5(4)(a) application/affidavit packet. Each wrapper binds prescribed-use evidence to the exact service facts; the two s 5(4)(a) paths remain conditional on the clerk-service trigger and do not invent a service where none is directed. Detached prescribed-link facts are rejected. Active-core projections expose all four evidence paths.
 
