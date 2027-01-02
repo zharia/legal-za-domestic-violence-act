@@ -484,3 +484,10 @@ The source-to-model/proof/test audit has been extended for four additional canon
 ## 2 January 2027 — section 1 semantic evidence tranche 2
 
 Four additional definition parents receive explicit source/predicate/proof/test and reverse-traceability evidence: care giver, child, clerk of the court and close relationship. Source record: `source/stage1-section1-caregiver-child-clerk-close-relationship-semantic-tranche-2027-01-02.md`. With the functionary/social-worker tranche, 8/184 definition-unit nodes are covered by these bounded evidence tranches; 176/184 remain outside them. This does not change the 693-node structural relation (483 attached, 210 unattached, 22 multiply attached, zero unknown) or close the 184-node A5 per-use audit.
+
+ 
+## 2 January 2027 — close-relationship child-unit mapping and coercive-behaviour source-unit tranche
+
+U-251 separately maps the five nested close-relationship units `DVA:s-1:L123:a`, `DVA:s-1:L125:b`, `DVA:s-1:L127:c`, `DVA:s-1:L129:d`, and `DVA:s-1:L131:e` bijectively to the five criterion constructors. Source/proof record: `source/stage1-section1-close-relationship-child-units-2027-01-02.md`. Implementation CI [53251314523](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53251314523) and documentation-synchronised CI [53251585249](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53251585249) passed. The three accepted semantic tranches now cover 13/184 definition-unit nodes (7.07%); 171/184 remain outside those tranches. U-083 remains open.
+
+U-252 adds a source-unit and consumer reconciliation for `DVA:s1-def:L135:coercive-behaviour`, preserving the two alternative mechanisms and the separate respondent-attribution layer. Source record: `source/stage1-section1-coercive-behaviour-source-unit-2027-01-02.md`. Implementation CI [53251707125](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53251707125) passed; documentation-synchronised exact-head CI remains pending. Do not count U-252 in the accepted 13/184 tranche total until documentation-synchronised verification passes.
