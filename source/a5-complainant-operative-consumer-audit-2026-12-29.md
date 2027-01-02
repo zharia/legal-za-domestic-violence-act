@@ -1,7 +1,7 @@
 # A5 — DVA-defined complainant operative-consumer audit
 
 **Date:** 29 December 2026  
-**Status:** U-336 per-occurrence disposition staged; exact-head full CI passed; primary-source line-level reconciliation and reverse traceability remain open  
+**Status:** U-355 ACCEPTED — 210/210 literal hits classified; full code-head CI [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed  
 **Scope:** DVA Act 116/1998 and its amendments only. No external enactment supplies the definition or any additional complainant test.
 
 ## Source-first discovery boundary
@@ -49,7 +49,7 @@ The U-336 line-level locator records **210** raw hits in the repository consolid
 | s 18B | 6 | complainant is a category of required directive subject matter, not a specific case complainant |
 | s 19 | 2 | complainant is an enumerated recipient category; DVA does not prescribe individual legal-aid eligibility/administration |
 
-The exact line numbers, nearest subsection/paragraph marker paths, excerpts and per-line multiplicity are in `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`. The section-level source reconciliation files and consumer modules are cross-referenced in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. All 112 operative non-section-1 hits fall within sections with accepted B1 primary-source collations and have a typed consumer disposition; the 94 section 1 hits are covered by the accepted 184/184 semantic source-node audit. The two TOC and two Schedule/Laws Amended hits are non-operative DVA text. The two s 2A hits are included: the protected-person evidence is bound to `protectedPersonIdentity`, and the complainant-possibility proposition concerns that same protected person. Every occurrence line is assigned to a section/context and a consumer class or non-operative category. This is a bounded term-level disposition; it does not close the other 27 A5 terms or certify independent legal interpretation.
+The exact line numbers, nearest subsection/paragraph marker paths, excerpts and per-line multiplicity are in `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`. The section-level source reconciliation files and consumer modules are cross-referenced in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. All 112 operative non-section-1 hits fall within sections with accepted B1 primary-source collations and have a typed consumer disposition; the 94 section 1 hits are covered by the accepted 184/184 semantic source-node audit. The two TOC and two Schedule/Laws Amended hits are non-operative DVA text. The two s 2A hits are included: the protected-person evidence is bound to `protectedPersonIdentity`, and the complainant-possibility proposition concerns that same protected person. Every occurrence line is assigned to a section/context and a consumer class or non-operative category. This is the bounded U-355 complainant term disposition. It does not close the other 12 A5 terms or certify independent legal interpretation.
 
 ## Current verification
 

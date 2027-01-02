@@ -5,7 +5,7 @@
 
 - Section 1 detailed semantic units: **184/184 accepted**.
 - Whole-Act source-path mapping: **720/720**; ActRule inventory: **93/93**.
-- A5 candidate terms: **52/52 inventoried; 38/52 accepted; 14/52 open**.
+- A5 candidate terms: **52/52 inventoried; 39/52 accepted; 13/52 open**.
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability assurance remains open.
 - Batch 16A–16F: **0/6 global sweeps accepted**.
 - U-340: nine “capture” occurrences mapped to 17 unique, exhaustive DVA-only consumer kinds; U-082 remains open.
@@ -23,6 +23,7 @@
 - U-352: all five “third party actor” occurrences mapped to the six source units and the outsider, respondent-nexus and actor-conduct limbs; bounded A5 term closure accepted.
 - U-353: all 29 “residence” occurrences mapped across s 1, s 3A, s 4A, s 7 and s 13; private/shared/general residence distinctions and place identity preserved; bounded A5 term closure accepted.
 - U-354: all 11 “member of the South African Police Service” occurrences mapped across s 1, s 2, s 2A, s 3A, s 4A, s 8, s 9, s 18 and s 18B; role distinctions preserved; bounded A5 term closure accepted.
+- U-355: all 210 “complainant” hits classified: 2 TOC, 94 s 1, 112 operative section uses and 2 Schedule/Laws Amended; bounded A5 term closure accepted.
 - Legal/source holds U-056, U-076, U-078, U-083, U-096, U-177 and U-299, s 6A/commencement questions, and independent qualified South African legal review remain outstanding.
 
 The exact acceptance denominators are separate; they must not be added into a single completion percentage. See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md` and `docs/ACTIVE_EXECUTION_HANDOFF.md` for the controlling task queue and resume instructions.
