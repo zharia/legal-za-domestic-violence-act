@@ -427,6 +427,12 @@ theorem act_only_core_s1_electronic_network_computer_system_included :
       { networkIdentity := 1, route := .computerSystem } :=
   dva_s1_electronic_network_includes_computer_system
 
+theorem act_only_core_s1_electronic_identity_number_requires_nonempty_label
+    (f : DVASection1ElectronicCommunicationsIdentityNumberFacts)
+    (h : DVASection1ElectronicCommunicationsIdentityNumberQualifies f) :
+    f.technicalIdentificationLabel ≠ "" :=
+  dva_s1_electronic_identity_number_requires_nonempty_technical_label f h
+
 theorem act_only_core_s1_electronic_identity_number_origin_or_destination
     (f : DVASection1ElectronicCommunicationsIdentityNumberFacts) :
     f.role = .origin ∨ f.role = .destination :=
