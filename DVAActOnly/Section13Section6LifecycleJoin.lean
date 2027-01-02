@@ -268,7 +268,7 @@ theorem dva_s13_s6_alternative_service_rejects_wrong_s6_service_event
         f.section6LifecycleFacts.serviceFacts.serviceEventIdentity) :
     ¬ DVASection13Section6AlternativeServiceLifecycleCompliant f := by
   intro h
-  exact hWrong h.2.2.2.2.2.1
+  exact hWrong h.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem dva_s13_s6_alternative_service_rejects_wrong_s6_document_or_party
     (f : DVASection13Section6AlternativeServiceLifecycleFacts)
@@ -472,8 +472,11 @@ theorem dva_s13_s6_complainant_ordinary_service_uses_same_copy_warrant_recipient
         DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts ∧
       f.complainantWarrantServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
         DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts :=
-  ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1,
-    h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1⟩
+  rcases h with
+    ⟨_, _, _, hCopyDocument, hWarrantDocument, _, _, hCopyRecipient,
+      hWarrantRecipient, _, _, hCopyActor, hWarrantActor, _, _⟩
+  exact ⟨hCopyDocument, hWarrantDocument, hCopyRecipient,
+    hWarrantRecipient, hCopyActor, hWarrantActor⟩
 
 theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_copy_document
     (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
