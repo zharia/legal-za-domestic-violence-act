@@ -32,9 +32,9 @@ Further accepted per-occurrence dispositions:
 - Court — `source/section-1-court-definition-consumer-closure-2026-12-25.md` classifies all identified operative DVA court uses in the 3 April 2024 comparison snapshot; U-336's updated singular/plural locator records 206 raw court/courts hits: 192 operative DVA section hits, 4 TOC hits, 2 s 16 amendment-text hits and 8 Schedule/Laws Amended hits. The non-operative groups are excluded from operative DVA consumer classification.
 - Related person — `source/dva-section1-related-person-act-only-consumer-audit-2026-12-29.md` classifies all 20/20 hits: 10 in s 1, four in s 7, two in s 8, two in s 9 and two in s 18. U-083 remains an interpretation hold.
 - Expose a child to domestic violence — U-258 classifies the exact 2/2 hits: s 1(1)(hD) and the definition head; both flow through the umbrella and s 5(2) regression.
-- Harassment — U-265/U-078 classify all 12/12 literal hits: seven in s 1 and five in Schedule/Laws Amended; the paragraph (a) scope issue remains a legal hold.
 
-**Functionary is not counted as closed:** U-297 adds all-seven-route s 18B(3) end-to-end consumer tests, but it is not a complete literal per-occurrence disposition for the ten occurrences of the term “functionary”.
+
+**Harassment is not counted as closed:** U-265 classifies all 12/12 literal hits, but U-078's paragraph (a) scope interpretation remains an open legal hold; the term is excluded from the 27/52 accepted numerator until that hold is resolved.\n\n**Functionary is not counted as closed:** U-297 adds all-seven-route s 18B(3) end-to-end consumer tests, but it is not a complete literal per-occurrence disposition for the ten occurrences of the term “functionary”.
 
 ## Remaining term-level closure queue
 
@@ -43,7 +43,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 | Term | Secondary raw hits | Existing bounded evidence | Remaining closure requirement |
 |---|---:|---|---|
 | capture | 9 | U-340 maps all nine occurrences to the s 1 definition and existing s 4/s 4A/s 5/s 6 document-specific consumers; current-head full CI passed | A5 closure remains open under U-082: exhaustive document-universe/omission-duplication assurance, provenance, and s 6A repository/directive establishment/availability evidence |
-| child | 25 | U-248/U-272/U-320 | classify each definition, status, care, age and operative consumer use |
+| child | 25 | U-341 maps all 25 hits to the definition and ss 2A, 2B, 4, 5, 7, 18B and 19 consumer families | exact current primary-source paragraph reconciliation, Act 14/2021 s 2 effective-interval disposition, and per-use reverse-traceability acceptance remain open |
 | clerk of court | 31 | U-275; capture clerk identity links | classify each clerk occurrence and distinguish office, actor and captured-document roles |
 | close relationship | 4 | U-083/U-251/U-276/U-324 | resolve per-use context; retain U-083 legal interpretation hold |
 | communication | 40 | U-253/U-317 | classify electronic/non-electronic uses and harassment/other statutory contexts |
