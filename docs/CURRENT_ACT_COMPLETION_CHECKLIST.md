@@ -1,3 +1,11 @@
+## 2 January 2027 — U-287 emergency-monetary-relief parent and nested children — IMPLEMENTED; VERIFICATION PENDING
+
+The canonical parent `DVA:s1-def:L301:emergency-monetary-relief` is mapped to two alternative top-level limbs (compensation and maintenance), with seven named compensation subparagraphs nested beneath paragraph (a). Ten source nodes are represented: one parent, two paragraph children and seven subparagraph children. The model's open `otherMonetaryLoss` route is not counted as an enacted eighth child.
+
+Source record: `source/stage1-section1-emergency-monetary-relief-source-units-2027-01-02.md`. Implementation commit: `9d160414bcc415633276e3604bc445f9268d8a79`; documentation/source-record commit: `433d2e669f6fbfb7bdf65f8f00e4b2561043c816`. Implementation exact-head full CI [53282141034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282141034) is running; the source-record head has queued CI [53282166859](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282166859).
+
+**Quantification:** U-287 maps ten candidate source-unit nodes. Accepted detailed section 1 coverage remains 150/184 (81.52%) pending both acceptance gates; if all ten nodes pass, coverage will become 160/184 (86.96%). This is not the global A5 per-use consumer acceptance numerator.
+
 ## 2 January 2027 — U-286 electronic-service-provider parent and four combinations — ACCEPTED
 
 The single unnumbered parent `DVA:s1-def:L297:electronic-communications-service-provider` maps to entity OR person crossed with licensed OR exempted Chapter 3 authorisation, yielding four combinations. External Chapter 3 status remains opaque; the provided service must independently satisfy the DVA s 1 electronic-service predicate.
