@@ -1534,7 +1534,7 @@ theorem dva_s5_7_c_ordinary_service_uses_same_complainant_order_warrant_and_even
         f.serviceReturnFacts.postRespondentServiceFacts.serviceEventIdentity ∧
       f.originalWarrantServiceFacts.serviceFacts.serviceFacts.serviceEventIdentity =
         f.serviceReturnFacts.postRespondentServiceFacts.serviceEventIdentity := by
-  rcases h with ⟨_,_,_,_,_,_,_,_,hOrderDoc,hWarrantDoc,
+  rcases h with ⟨_,_,_,_,_,_,_,_,_,hOrderDoc,hWarrantDoc,
     hOrderPerson,hOrderServed,hWarrantPerson,hWarrantServed,
     hOrderEvent,hWarrantEvent⟩
   exact ⟨hOrderDoc,hWarrantDoc,hOrderPerson,hOrderServed,
