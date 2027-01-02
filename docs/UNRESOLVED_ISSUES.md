@@ -8,13 +8,13 @@ Source record: `source/dva-section5-family-advocate-identity-and-area-2027-01-02
 
 **Boundary:** U-250 is a bounded section 5(1A)(a) correction; it does not close A5/U-157, whole-Act Stage 1, Batch 16A–16F, legal/source/commencement holds or independent South African legal review.
 
-## U-249 section 5(1A)(b) designated social-worker identity continuity — section 5(1A)(b) designated social-worker qualification must bind both external qualifications to the same person
+## U-249 — section 5(1A)(b) designated social-worker identity continuity — CLOSED
 
 The s 5(1A)(b) designated-social-worker investigation route previously carried a worker identity and an uncorrelated qualification proposition under Children's Act s 47. The route now carries both the canonical DVA s 17 social-worker registration evidence and identity-bearing opaque s 47 designation evidence. Both evidence identities must equal the same designatedSocialWorkerIdentity. This preserves the existing cumulative s 17 + s 47 treatment recorded in the section 1 coverage matrix; neither external Act is formalised.
 
-Added extraction theorems for both identity joins. Positive fixture updated; negative regressions reject a mismatched s 17 identity, a mismatched s 47 identity, and failed s 47 qualification. The source record is `source/dva-section5-designated-social-worker-identity-2027-01-02.md`.
+Added extraction theorems for both identity joins and active-core projection `act_only_core_s5_1a_b_designated_social_worker_requires_same_person_for_s17_and_s47`. Positive fixture updated; negative regressions reject a mismatched s 17 identity, a mismatched s 47 identity, and failed s 47 qualification. The source record is `source/dva-section5-designated-social-worker-identity-2027-01-02.md`.
 
-Implementation commits: `d30d67ba`, `418b545b`, `885165d2`. The first implementation run exposed a proof projection mismatch; it is retained as repair history. Corrected exact-head full CI [53249692654](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249692654) is the verification gate for code head `885165d276c7d343f91ebce43dd588d74e1bd519`; final acceptance requires executable model inventory and a passing documentation-synchronised exact-head run.
+Implementation commits: `d30d67ba`, `418b545b`, `885165d2`. The first implementation run exposed a proof projection mismatch; it is retained as repair history. Corrected implementation exact-head full CI [53249692654](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249692654) passed at code head `885165d276c7d343f91ebce43dd588d74e1bd519`. The combined active-core projection commit `ed91162c53477526a14586e59f8a610ff9b90b3d` passed [53250348734](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53250348734); documentation-synchronised head `8b10f0b1a98f3ebe75d59758b95505e14a9df763` passed [53249826336](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249826336). U-249 is accepted.
 
 **Boundary:** this closes neither the 52-term/184-node A5 audit nor whole-Act Stage 1, Batch 16A–16F, source/commencement holds or independent qualified South African legal review.
 
