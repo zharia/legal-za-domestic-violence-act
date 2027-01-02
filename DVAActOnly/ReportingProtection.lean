@@ -175,8 +175,8 @@ example : DVASection2AReportingProtectionProcedureLinked
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
   simp [DVASection2AReportingProtectionProcedureLinked,
-    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,
-    DVASection1ProtectedPersonQualifies,DVASection1Child,
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection2AReportProcedureCompliant]
 
 example : ¬ DVASection2AReportingProtectionProcedureLinked
@@ -212,8 +212,8 @@ example : ¬ DVASection2AReportingProtectionProcedureLinked
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
   simp [DVASection2AReportingProtectionProcedureLinked,
-    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,
-    DVASection1ProtectedPersonQualifies,DVASection1Child,
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection2AReportProcedureCompliant]
 
 
@@ -353,8 +353,8 @@ example : ¬ DVASection2AReportingProtectionLinked
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
-  simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,
-    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection1ProtectedPersonQualifies,
+  simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
+    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
 
@@ -382,8 +382,8 @@ example : ¬ DVASection2AReportingProtectionLinked
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
-  simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,
-    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection1ProtectedPersonQualifies,
+  simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
+    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
 example : ¬ DVASection2BReportingProtectionLinked
@@ -449,8 +449,8 @@ example : DVASection2AReportingProtectionLinked
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
-  simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,
-    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection1ProtectedPersonQualifies,
+  simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
+    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
 example : DVASection2BReportingProtectionLinked
@@ -517,8 +517,8 @@ example : DVASection2AReportingImmunity
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
   simp [DVASection2AReportingImmunity,DVASection2AReportingProtectionLinked,
-    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,
-    DVASection1ProtectedPersonQualifies,DVASection1Child,
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVAReportingGoodFaithImmunity]
 
 example : ¬ DVASection2AReportingImmunity
@@ -546,8 +546,8 @@ example : ¬ DVASection2AReportingImmunity
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
   simp [DVASection2AReportingImmunity,DVASection2AReportingProtectionLinked,
-    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,
-    DVASection1ProtectedPersonQualifies,DVASection1Child,
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVAReportingGoodFaithImmunity]
 
 
