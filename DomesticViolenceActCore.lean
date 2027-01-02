@@ -44,6 +44,7 @@ import DVAActOnly.Section19ADirectorGeneralConsumer
 import DVAActOnly.Relationships
 import DVAActOnly.Section1DomesticRelationshipResidenceLink
 import DVAActOnly.RespondentAttribution
+import DVAActOnly.RespondentSourceUnits
 import DVAActOnly.RespondentParentChildRelationshipLink
 import DVAActOnly.RespondentComplainantLink
 import DVAActOnly.ThirdPartyDeeming
@@ -285,6 +286,13 @@ theorem act_only_core_s1_sexual_abuse_parent_preserves_four_effect_routes :
     dvaSection1SexualAbuseEffects =
       dvaSection1SexualAbuseEffectKinds.map dvaSection1SexualAbuseEffectText :=
   dva_s1_sexual_abuse_parent_preserves_four_effect_routes
+
+theorem act_only_core_s1_respondent_source_units_preserve_two_routes :
+    [ DVASection1RespondentRouteKind.directCommissionOrAllegedCommission
+    , .useOrAllegedUseOfThirdPartyActor ] =
+      dvaSection1RespondentSourceUnits.map
+        dvaSection1RespondentRouteKindForSourceUnit :=
+  dva_s1_respondent_source_units_are_exact_route_image
 
 theorem act_only_core_s1_physical_abuse_nested_source_units_preserve_substance_classes :
     dvaSection1PhysicalAbuseSubstanceClasses =
