@@ -2695,6 +2695,29 @@ theorem act_only_core_s13_s6_complainant_ordinary_service_uses_same_copy_warrant
 
 
 
+theorem act_only_core_s13_s6_complainant_ordinary_service_requires_prescribed_manner_evidence
+    (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
+    (h : DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f)
+    (hCopyImmediate : f.complainantCopyServiceFacts.serviceFacts.serviceEffectedImmediately)
+    (hWarrantImmediate : f.complainantWarrantServiceFacts.serviceFacts.serviceEffectedImmediately) :
+    (f.complainantCopyPrescribedLinkFacts.prescribedMannerEvidence.useSite =
+        .section13OrdinaryServiceManner ∧
+      f.complainantCopyPrescribedLinkFacts.prescribedMannerEvidence.eventIdentity =
+        f.complainantCopyServiceFacts.serviceFacts.serviceEventIdentity ∧
+      f.complainantCopyPrescribedLinkFacts.prescribedMannerEvidence.matterIdentity =
+        f.complainantCopyServiceFacts.serviceFacts.documentIdentity) ∧
+    (f.complainantWarrantPrescribedLinkFacts.prescribedMannerEvidence.useSite =
+        .section13OrdinaryServiceManner ∧
+      f.complainantWarrantPrescribedLinkFacts.prescribedMannerEvidence.eventIdentity =
+        f.complainantWarrantServiceFacts.serviceFacts.serviceEventIdentity ∧
+      f.complainantWarrantPrescribedLinkFacts.prescribedMannerEvidence.matterIdentity =
+        f.complainantWarrantServiceFacts.serviceFacts.documentIdentity) :=
+  ⟨dva_s13_s6_complainant_ordinary_service_requires_copy_prescribed_evidence
+      f h hCopyImmediate,
+    dva_s13_s6_complainant_ordinary_service_requires_warrant_prescribed_evidence
+      f h hWarrantImmediate⟩
+
+
 theorem act_only_core_s13_1_b_shared_residence_definition_link_requires_positive_event_identity
     (f : DVASection13SharedResidenceActorDefinitionLink)
     (h : DVASection13SharedResidenceServiceDefinitionLinkedCompliant f)
