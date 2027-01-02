@@ -161,7 +161,7 @@ example : DVASection2BFailureOffence
         functionaryEvidence := functionaryMedical 101 False
         informationObtainedInCourseOfDuties := False
         protectedPersonIdentity := 1
-      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := False
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
         reportCompletedWithoutDelay := False
@@ -186,7 +186,7 @@ example : ¬ DVASection2BFailureOffence
         functionaryEvidence := functionaryMedical 101 False
         informationObtainedInCourseOfDuties := False
         protectedPersonIdentity := 1
-      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := False
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
         reportCompletedWithoutDelay := False
@@ -211,7 +211,7 @@ example : ¬ DVASection2BFailureOffence
         functionaryEvidence := functionaryMedical 101 False
         informationObtainedInCourseOfDuties := False
         protectedPersonIdentity := 1
-      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := False
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
         reportCompletedWithoutDelay := False
@@ -238,7 +238,7 @@ example : ¬ DVASection2BFailureOffence
         functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
         protectedPersonIdentity := 1
-      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := False
@@ -264,7 +264,7 @@ example : DVASection2BFailureOffence
         functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
         protectedPersonIdentity := 1
-      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := False
