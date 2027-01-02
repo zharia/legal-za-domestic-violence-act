@@ -41,3 +41,12 @@ The model records evidence-backed propositions; it does not itself decide whethe
 - [ ] Independent South African legal review of the Gazette page-image/text-layer reconciliation and semantic application.
 
 **This closes a bounded B1 definition hierarchy/model increment only. It does not close A1, B1, A5 or the Act as a whole.**
+
+
+## U-266 source-unit mapping — 2 January 2027
+
+The parent `DVA:s1-def:L426:intimidation` has four paragraph children (a)–(d), mapped to eight concrete route kinds: physical violence/property damage; threats of physical violence/property damage; deprivation/threat of liberty deprivation; and electronic threats of physical violence/property damage inducing fear. The common intent to compel the complainant to do or abstain from a lawful act remains a shared condition across all eight routes.
+
+The two electronic-threat modes and two compelled-choice values remain internal typed inventories, not additional statutory paragraph units.
+
+Implementation: `DVAActOnly/IntimidationSourceUnits.lean`, active-core exact-image projection and executable Main inventory. Exact-head full CI pending.
