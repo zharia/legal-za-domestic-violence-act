@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-332 — emergency monetary relief (ten units)
 
 **Date:** 2 January 2027  
-**Status:** IMPLEMENTATION REPAIRED — exact-head full CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53309086250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309086250) passed at `f8c2cff8ab67bf2c83e1b59b7ae9d3690e886adc`, including executable model inventory.
 **Scope:** Ten canonical units: parent, two top-level alternatives, and seven numbered compensation categories.
 
 ## Canonical source-unit inventory
@@ -45,7 +45,7 @@ Added theorem: `dva_s1_emergency_maintenance_requires_pending_proceedings`; acti
 - [x] Maintenance beneficiary class, care, duty and pending-proceedings conditions retained.
 - [x] New residual-category and missing-loss/pending-proceedings regressions added.
 - [x] Active-core pending-proceedings projection added.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Exact-head full CI including executable model inventory — CI 53309086250.
+- [x] Documentation-synchronised exact-head full CI — CI 53309086250.
 
-**Accounting:** U-332 adds ten new nodes to the 184-node semantic denominator only after exact-head full CI passes. It is not yet counted. External Maintenance Act/Older Persons Act detail, source/effective interval and independent legal review remain separate.
+**Acceptance:** U-332's ten nodes are accepted at exact-head full CI 53309086250. External Maintenance Act/Older Persons Act detail, source/effective interval and independent legal review remain separate.
