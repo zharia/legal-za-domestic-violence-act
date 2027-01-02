@@ -1,0 +1,36 @@
+# U-234 — Section 13 ordinary service of the Section 5(4)(a) show-cause notice
+
+**Date:** 2 January 2027  
+**Provisions:** DVA ss 5(4)(a), 13(1)(a)  
+**Module:** `DVAActOnly/Section13Section5LifecycleJoin.lean`
+
+## Finding
+
+The s 13/s 5 model already joined shared-residence hand service and s 13(1)(c) alternative service to the s 5(4)(a) no-interim-order show-cause route. It did not provide a separate ordinary immediate-service composition for the prescribed show-cause notice when the court directs the clerk to cause respondent service. The s 5 no-order prescribed-service record and the s 13 ordinary affected-recipient record could therefore describe different notices, respondents, events or clerks.
+
+## Correction
+
+Added `DVASection13Section5NoOrderOrdinaryServiceLifecycleFacts` and `DVASection13Section5NoOrderOrdinaryServiceLifecycleCompliant`. When the s 5(4)(a) clerk-directed service trigger is present, the composition requires a compliant s 13(1)(a) ordinary-service record tied to:
+- the same show-cause notice identity;
+- the respondent derived from the same s 5 application/complainant evidence;
+- the same service event;
+- the same clerk identity and DVA clerk facts; and
+- the clerk route under s 13.
+
+The no-directed-service branch remains conditional: the s 13 ordinary-service obligations are not imposed when the s 5(4)(a) clerk-service trigger is absent. Court-authorised alternative service remains a separate route and is not forced to satisfy ordinary prescribed-manner service. The extraction theorem is `dva_s13_s5_no_order_ordinary_service_uses_same_notice_respondent_event_and_clerk`; negative theorems reject a wrong notice, respondent, event or clerk. The active core exposes the composition through `act_only_core_s13_s5_no_order_ordinary_service_uses_same_notice_respondent_event_and_clerk`.
+
+## Statutory boundary
+
+This composition concerns the show-cause notice itself. It does not invent separate document identities for the application or supporting affidavits, which the underlying s 5 record represents through its own service proposition. It does not alter the U-230 alternative-service branch.
+
+## Verification
+
+Implementation commits:
+- `416ada233a8b304349ad2f5e5ec4dce425ab2feb` — lifecycle composition and negative regressions.
+- `07b9cdd645cbdd34614aa075e53b6198fdc2f08f` — active-core projection.
+
+Exact-head full CI is pending. Do not mark U-234 accepted until the DVA-only boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory all pass.
+
+## Remaining scope
+
+This is one bounded s 5/s 13 no-order ordinary-service composition. It does not close global Batch 16A–16F, U-157 substantive reverse traceability, statutory interpretation/commencement holds or independent qualified South African legal review. Whole-project status remains **IN PROGRESS — NOT COMPLETE**.
