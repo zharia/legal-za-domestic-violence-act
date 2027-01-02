@@ -1,18 +1,18 @@
-## 2 January 2027 — U-264 spiritual-abuse parent and three paragraph units — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-271 weapon parent and two alternatives — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
 
-The parent maps three paragraph units to advocacy/incitement, prevention of constitutional freedom and manipulation of beliefs. Six freedom interests remain internal to paragraph (b), not separate source units. Source: `source/stage1-section1-spiritual-abuse-source-units-2027-01-02.md`. Implementation CI [53272661524](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272661524) passed; documentation-synchronised CI pending. Four nodes added; accepted coverage remains 84/184 (45.65%).
+Two paragraph units map to seven weapon classes: six opaque Firearms Control Act classes in (a), and the residual-object class in (b), which excludes (a) and retains the grievous-bodily-harm OR dangerous-wound threshold. Implementation CI [53274227702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274227702) passed; documentation CI pending. Three nodes added; accepted coverage 133/184 (72.28%).
 
-## 2 January 2027 — U-263 related-person-abuse parent and four routes — ACCEPTED
+## 2 January 2027 — U-270 third-party actor parent and nested participation units — ACCEPTED
 
-Four paragraph units map to four distinct route kinds. Threat versus completed act, violence/property disjunctions and actor/target identity conditions remain distinct. Implementation CI [53272508898](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272508898) and documentation/source CI [53272610586](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272610586) passed. Accepted coverage: 84/184 (45.65%).
+Three cumulative limbs map to outsider status, respondent nexus and participation/aiding; paragraph (c) has two nested alternatives. CI [53274057827](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274057827) and [53274147965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274147965) passed. Accepted coverage: 133/184 (72.28%).
 
-## 2 January 2027 — U-262 emotional-abuse parent and eight illustrations — ACCEPTED
+## 2 January 2027 — U-269 respondent parent and common-object continuation — ACCEPTED
 
-Eight paragraph units map to eight optional illustration kinds; six general conduct descriptors remain separate. Corrected implementation CI [53272367710](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272367710) and documentation/source CI [53272438672](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272438672) passed. Accepted coverage: 79/184 (42.93%).
+Two alternative routes map to direct commission and third-party actor use; the unnumbered common object applies to both, not as a third route. CI [53273883200](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273883200) and [53273957156](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273957156) passed. Accepted coverage: 127/184 (69.02%).
 
-## 2 January 2027 — U-261 physical-abuse parent and nested substance units — ACCEPTED
+## 2 January 2027 — U-268 sexual-abuse parent and non-limitation clause — ACCEPTED
 
-Four paragraphs map to nine mechanisms; three nested paragraph-(c) units map to three substance classes. CI [53271888949](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271888949) and [53272079545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272079545) passed. Accepted coverage: 70/184 (38.04%).
+Four effect routes remain disjunctive; the non-limitation clause proves external offence status is not a DVA qualification threshold. CI [53273726237](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273726237) and [53273957156](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273957156) passed. Accepted coverage: 123/184 (66.85%).
 
 ## 2 January 2027 — U-260 economic-abuse parent and nested coercion targets — ACCEPTED
 
