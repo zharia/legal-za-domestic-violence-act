@@ -626,7 +626,7 @@ U-139's category-specific cost model is under active implementation. Separate co
 
 The model now distinguishes all three s 5B(9) cost categories, with separate incurred flags/event identities and category-exact tariff membership. The direction gateway is conditional on furnishing/notification; removal-only costs instead bind to the protection-order complainant identity and s 5B(6)(a) removal target. Positive and negative regressions now cover category-specific provider/event/order/communication links and distinct furnishing/notification event identities.
 
-Exact-head full CI is queued at [53047132390](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53047132390) for head `bf5a7136f95cc6ed08b51aacedbd93262c0122dd`. U-139 is implementation-complete but not verification-accepted. Batch 4 remains open; Batch 5 has not started.
+Exact-head full CI is queued at [53047132390](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53047132390) for head `bf5a7136f95cc6ed08b51aacedbd93262c0122dd`. U-139 is implementation-complete but not verification-accepted. This was a historical checkpoint before later Batch 4/5 acceptance; see the accepted Batch 5 record below.
 
 
 ## 31 December 2026 — latest U-139 proof-integration checkpoint
@@ -649,7 +649,7 @@ Latest code head: `6f8e389c203053b78d67155487f6f8e270f46725`. Exact-head full CI
 
 **Batch 4 AR-031–040 — IN PROGRESS.** Remaining acceptance work: complete the nested-unit source/version audit across ss 5B–5C(2), validate every rule's actor/trigger/condition/identity/timing/exception, and finish reverse traceability for every source row and model/test. U-136–U-140 have exact-head executable verification, but this does not close the semantic batch.
 
-**Batch 5 AR-041–050 — NOT STARTED / GATED.** Begins at s 5C(3), then s 6 and s 6A. It starts only after Batch 4 acceptance.
+**Historical checkpoint — Batch 5 AR-041–050 was then NOT STARTED / GATED.** This status was superseded by the accepted Batch 5 record below.
 
 **Whole-Act gates still open:** Stage 1 semantic/version/proof/test acceptance across 693 nested units plus 27 Preamble/Schedule units (structural source-path/reverse-ID mapping accepted); 52-term section 1 definition-consumer audit; semantic-vacuity/cross-section integrity; commencement and interpretation holds; independent South African legal review; then remaining AR-051–093 in ten-rule batches.
 
@@ -659,7 +659,7 @@ Latest code head: `6f8e389c203053b78d67155487f6f8e270f46725`. Exact-head full CI
 - [x] **AR-031–AR-040 accepted:** 69 nested units mapped to active modules and theorem/regression evidence; reverse module-to-source mapping recorded in `source/b2-ar031-ar040-nested-unit-review-2027-01-01.md`.
 - [x] **U-139 closed:** category-specific s 5B(9)–(10)(a) event model and positive/negative regression suite pass exact-head full CI.
 - [x] **Active-core composition verified:** all Batch 4 modules are reachable in the core import graph.
-- [ ] **Batch 5 AR-041–AR-050:** next active batch; s 5C(3), s 6 and s 6A continuation.
+- [x] **Historical Batch 5 AR-041–AR-050 checkpoint:** the batch was subsequently accepted; see the acceptance record below.
 - [ ] Whole-Act semantic/reverse-traceability acceptance for all 720 source rows and remaining nested units.
 - [ ] 52-term section 1 definition-consumer audit; semantic-vacuity/cross-section integrity checks.
 - [ ] Commencement/interpretation holds and independent South African legal review.
@@ -668,7 +668,7 @@ Latest code head: `6f8e389c203053b78d67155487f6f8e270f46725`. Exact-head full CI
 
 ## Batch 5 scope correction — 1 January 2027
 
-AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit nested-source slice and acceptance checklist are recorded in `docs/PROGRAM_INCREMENT_BATCH_5_AR041_AR050.md` and `source/b2-ar041-ar050-nested-unit-review-2027-01-01.md`. Batch 5 is active; exact-head CI and final nested-unit acceptance remain pending.
+AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit nested-source slice and acceptance checklist are recorded in `docs/PROGRAM_INCREMENT_BATCH_5_AR041_AR050.md` and `source/b2-ar041-ar050-nested-unit-review-2027-01-01.md`. This was a historical pre-acceptance status; Batch 5 was subsequently accepted as recorded below.
 
 
 ## Batch 5 — s 6A(3) directive coverage gap
@@ -941,10 +941,11 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [ ] A1 source-currency/visual review; U-156/U-083/U-096; commencement holds; independent South African legal review.
 
 
-## Batch 11 — A5 definition-consumer audit accepted
+## Batch 11 — A5 candidate inventory accepted; exhaustive consumer closure OPEN
 
-- [x] 52/52 section 1 definition candidates have source-first consumer dispositions and active DVA-only/explicit external or class-level mappings.
-- [x] 72/72 prescribed-use sites exact, duplicate-free, complete and operationally joined.
+- [x] 52/52 section 1 definition candidates are inventoried and have candidate-level source-first dispositions.
+- [ ] Exhaustive per-occurrence consumer mapping for all 52 terms and 184 definition-unit nodes, including source/version, active predicate/test, proof and reverse mapping.
+- [x] 72/72 prescribed-use sites are exact, duplicate-free, inventoried and operationally joined; this does not close the full A5 consumer audit.
 - [x] Functionary source scan complete; 46-hit domestic-violence consumer scan complete.
 - [x] U-155 s 3A same-incident typed-evidence link; U-156 incident/report/suspicion procedural-stage disposition.
 - [x] Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028`.
