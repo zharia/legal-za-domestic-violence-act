@@ -1,3 +1,18 @@
+## Current quantified status — 2 January 2027
+
+Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
+
+- Section 1 detailed semantic evidence: **184/184 accepted; 0 outstanding**.
+- Whole-Act unit-level evidence: **720/720 accepted; 0 in the mapped evidence denominator**. Whole-Act global semantic assurance remains a separate Batch 16 gate.
+- Section 1 structural mapping: **185/185**; whole-Act source-path mapping: **720/720**.
+- ActRule inventory: **93/93**.
+- A5 candidate inventory: **52/52**; accepted bounded per-occurrence term dispositions: **23/52**; **29/52 remain open** under U-335.
+- Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability closure remains open.
+- Batch 16A–16F: **6 packages defined; 0/6 global sweeps accepted**.
+- Seven named legal/source holds U-056/U-076/U-078/U-083/U-096/U-177/U-299 remain open, together with s 6A/commencement/effective-interval questions. Independent qualified South African legal review has not been obtained.
+
+Latest verified implementation head: `3f34edd7fdd4b38db2d77ee6288853be219ad515`; exact-head full CI [53309476159](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309476159) passed. Latest documentation changes are awaiting their own exact-head CI; do not infer those runs have passed until confirmed.
+
 ## U-311/U-312 — ACCEPTED; current section 1 semantic count 118/184
 
 U-311 emotional/verbal/psychological abuse (9 units) and U-312 spiritual abuse (4 units) are accepted. Documentation-synchronised exact-head full CI [53305333571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305333571) passed all gates, including executable model inventory. Together with accepted U-307–U-310, the 35-node tranche batch raises detailed section 1 semantic coverage from 83/184 to **118/184 (64.13%)**, leaving **66/184**.
