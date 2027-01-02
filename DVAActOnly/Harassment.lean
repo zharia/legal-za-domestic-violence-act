@@ -132,6 +132,14 @@ def DVASection1HarassmentCommunicationQualifies :
   | .communication _ usedToImpart => usedToImpart
   | .electronicCommunication facts => DVASection1ElectronicCommunicationQualifies facts
 
+example : DVASection1HarassmentCommunicationQualifies
+    (.communication .otherNonElectronicMeansOfImpartingInformationOrIdeas True) := by
+  simp [DVASection1HarassmentCommunicationQualifies]
+
+example : ¬ DVASection1HarassmentCommunicationQualifies
+    (.communication .otherNonElectronicMeansOfImpartingInformationOrIdeas False) := by
+  simp [DVASection1HarassmentCommunicationQualifies]
+
 inductive DVASection1HarassmentCommunicationEvent
   | repeatedSendingOrDeliveryOfCommunication
   | communicationLeftForDiscovery
