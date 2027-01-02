@@ -12,6 +12,8 @@ OR being in substantial contact with that person. The child and disability
 classes reuse the DVA's own definitions. The older-person qualification
 remains an opaque DVA cross-reference; no Older Persons Act content is
 imported.
+
+Canonical source unit: DVA:s1-def:L111:care-giver.
 -/
 
 structure DVASection1CareRecipientFacts where
