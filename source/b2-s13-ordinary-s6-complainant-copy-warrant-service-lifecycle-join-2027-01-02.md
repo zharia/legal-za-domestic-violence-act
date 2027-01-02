@@ -33,7 +33,7 @@ Implementation commits:
 - `69d7e51f87f3e025afd099c56b30422405f8ef4d` — active-core projection.
 - `4ebde1ee7dcf704047b1982543f671853c3e4e21` and `d91e8fcad886a066c087ddc458ea8d9b341d7c68` — corrected extraction/rejection tuple projections.
 
-Exact-head full CI is pending at active-core head `69d7e51f87f3e025afd099c56b30422405f8ef4d`, workflow [53222128742](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53222128742). Do not mark U-235 accepted until the executable model inventory and all other gates pass.
+The first exact-head run [53222128742](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53222128742) passed the full Lean build but failed in `Section13Section6LifecycleJoin`: a tuple-projection correction had also altered the existing U-228 wrong-event proof, and the new extraction theorem used tactic syntax outside a tactic block. Both proof-only defects were corrected; the U-228 event projection is restored and U-235 uses explicit conjunction projections. Corrected code head: `efbb3f1f5a8b82fba48794a238821307ca889c3e`. Exact-head full CI [53222463411](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53222463411) is pending. Do not mark U-235 accepted until the executable model inventory and all other gates pass.
 
 ## Remaining scope
 
