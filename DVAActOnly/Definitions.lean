@@ -68,6 +68,17 @@ def DVASection1ProtectedPersonQualifies :
   | .personWithDisability facts => DVASection1DisabilityQualifies facts
   | .olderPerson externalQualification => externalQualification
 
+/-- Identity-bound section 1 protected-person evidence. The status
+qualification and the person to whom it applies travel together; consumers
+must still join this identity to the subject of their statutory event. -/
+structure DVASection1ProtectedPersonFacts where
+  personIdentity : Nat
+  statusEvidence : DVASection1ProtectedPersonEvidence
+
+def DVASection1ProtectedPersonFactsQualifies
+    (facts : DVASection1ProtectedPersonFacts) : Prop :=
+  DVASection1ProtectedPersonQualifies facts.statusEvidence
+
 def DVASection1ProtectedPersonClass :
     DVASection1ProtectedPersonEvidence → DVASection1ProtectedClass
   | .child _ => .child
