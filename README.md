@@ -1,8 +1,8 @@
-## 2 January 2027 — U-289 institutional and professional definition source-unit batch — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-289 institutional and professional definition source-unit batch — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
 
 Eight unnumbered definition parents and the two cumulative children of the public-health-establishment-official definition are mapped: educator, health care personnel, integrated electronic repository, medical practitioner, SAPS member, Minister, public-health-establishment official (parent plus employment and designation children), and peace officer. Existing external qualification predicates remain opaque.
 
-Source record: `source/stage1-section1-institutional-professional-definition-source-units-2027-01-02.md`. Implementation commit: `a36777c5e2e22fb2c318b09fcd21e260424854d2`; source-record commit: `c3df109ae9cc130f2b6e4948d70bc16c3f40296d`. Exact-head full CI is pending.
+Source record: `source/stage1-section1-institutional-professional-definition-source-units-2027-01-02.md`. Implementation commit: `a36777c5e2e22fb2c318b09fcd21e260424854d2`; exact-head full CI [53283156031](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283156031) passed all stages, including executable model inventory. Source-record commit: `c3df109ae9cc130f2b6e4948d70bc16c3f40296d`; documentation-synchronised CI remains pending.
 
 **Quantification:** U-289 maps ten candidate source-unit nodes. Accepted detailed section 1 source-unit coverage is 163/184 (88.59%) after U-287 and U-288; if U-289 passes both acceptance gates, it will become 173/184 (94.02%). This is not the global A5 per-use consumer acceptance numerator.
 

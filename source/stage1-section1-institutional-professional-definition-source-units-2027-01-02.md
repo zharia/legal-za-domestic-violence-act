@@ -39,7 +39,7 @@ The batch does not import or formalise external statutory definitions or directi
 - [x] Existing DVA-only models imported without external-law expansion.
 - [x] Public-health-official parent-to-child relation and cumulative predicate theorem added.
 - [x] Active-core import and executable inventory output added.
-- [ ] Exact-head full CI including executable model inventory.
+- [x] Implementation exact-head full CI [53283156031](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283156031) passed, including executable model inventory.
 - [ ] Documentation-synchronised exact-head CI.
 
 ## Boundary
