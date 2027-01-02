@@ -1,3 +1,7 @@
+## 2 January 2027 — social-worker section 5(1A)(b) consumer disposition (U-249)
+
+The literal “social worker” hit in s 5(1A)(b) is the designated social worker expressly cross-referenced to Children's Act s 47. The current section 1 coverage disposition treats the route cumulatively with the DVA-defined social-worker qualification under Social Service Professions Act s 17. U-249 now binds both opaque external qualification records to the same designated-worker identity in `DVAActOnly/Section5ChildInvestigation.lean`. The s 17 and s 47 legal tests remain opaque; the identity join does not formalise either external enactment. Source/proof record: `source/dva-section5-designated-social-worker-identity-2027-01-02.md`. Exact-head verification remains pending.
+
 # Section 1 defined-term textual-use inventory
 
 **Review date:** 20 December 2026  
