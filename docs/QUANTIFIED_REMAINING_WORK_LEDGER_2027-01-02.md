@@ -1,3 +1,15 @@
+## U-339 — IMPLEMENTATION REPAIRED; exact-head verification pending
+
+U-336's singular/plural court locator exposed the s 5B(8)(a) and s 5B(8)(d) “courts” consumers. The prior model treated provider capability and list availability as untyped propositions. U-339 now binds:
+- each listed provider's s 5B(1)(b) information capability to every DVA-qualified court; and
+- provider-register list/amendment availability to every DVA-qualified court.
+
+Implementation: DVAActOnly/Section5BProviderRegisterAndCosts.lean; active-core projections in DomesticViolenceActCore.lean; executable inventory declarations in Main.lean. Source record: source/u339-s5b8-plural-court-recipient-formalisation-2027-01-02.md.
+
+The first exact-head CI [53312713285](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53312713285) built the full Lean project but failed the executable inventory because the new fields were not yet supplied in existing fixtures and the availability projection was incorrectly conjoined as a proposition. These defects were repaired in commits 123be01 and c24dd51. The latest exact-head run [53313077365](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53313077365) has passed the full Lean build; executable model inventory is still running. Do not mark U-339 accepted until that run succeeds.
+
+This is a bounded consumer repair, not a new A5 term. Current A5 disposition remains **27/52 accepted; 25/52 open**. U-338's protection-order term remains staged: 88 singular/plural hits, 79 operative section hits, 8 TOC hits and 1 Schedule hit.
+
 ## U-337 — ACCEPTED; related-person 20-hit disposition
 
 U-337 records all 20 located related-person hits and the associated active consumer families. Primary Gazette paragraph/page crosswalk, source-version register and consumer/proof evidence are reconciled; documentation-synchronised exact-head full CI [53311126591](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53311126591) passed. U-337 is accepted at 20/20. U-083 remains a separate interpretation hold. Current A5 term accounting is **27/52 accepted; 25/52 outstanding**.
