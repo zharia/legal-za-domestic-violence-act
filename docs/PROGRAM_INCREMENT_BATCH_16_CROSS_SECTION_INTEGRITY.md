@@ -1,3 +1,9 @@
+## U-237 — s 1 domestic-violence form inventory exhaustiveness — ACCEPTED
+
+The declared 16-form s 1 inventory is now proved duplicate-free and every constructor is proved present. This closes the internal list/type exhaustiveness gap left by the length theorem. It does not close legal exhaustiveness or the per-consumer A5/U-157 traceability audit.
+
+Implementation head: `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`; exact-head full CI [53223416421](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223416421) passed all gates, including executable model inventory. Source: `source/b2-s1-domestic-violence-form-inventory-exhaustiveness-2027-01-02.md`.
+
 ## Latest verification checkpoint — 2 January 2027: positive service-lifecycle witnesses accepted
 
 **Latest accepted code head:** `076c7c7936317800a516a4b41d1ad6264e2bfb5f`; exact-head full CI [53221500353](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53221500353) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory.
