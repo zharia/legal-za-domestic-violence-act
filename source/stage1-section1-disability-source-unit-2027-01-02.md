@@ -25,9 +25,9 @@ No external disability classification is imported. Existing identity-bound prote
 - [x] Functional/daily-activity limitation preserved.
 - [x] Impairment-causation limb preserved.
 - [x] Active-core import and executable Main inventory added.
-- [ ] Exact-head full CI including executable model inventory.
+- [x] Exact-head full CI including executable model inventory: full-repository code head `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`, run [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed.
 - [x] Documentation-synchronised exact-head CI [53278796779](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278796779) passed.
 
 ## Boundary
 
-This is a parent source-unit mapping, not global A5 consumer closure or a full external disability-law classification. Source/version/effective-interval and independent legal-review gates remain open.
+This is a parent source-unit mapping, not global A5 consumer closure or a full external disability-law classification. Source/version/effective-interval and independent legal-review gates remain open. U-346 separately closes the bounded A5 eight-occurrence term disposition; it does not claim global source/interval or legal-review closure.
