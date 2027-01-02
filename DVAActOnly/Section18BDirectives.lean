@@ -1,5 +1,6 @@
 import DVAActOnly.DirectorGeneral
 import DVAActOnly.Definitions
+import DVAActOnly.PeaceOfficer
 
 namespace DomesticViolenceAct
 
@@ -116,6 +117,66 @@ def DVASection18BChildTopicCoverageForDVAChildClass
   f.requiredTopicProvided .servicesForChildDisabledOrOlderComplainant ∧
   f.requiredTopicProvided .functionaryTreatmentToProtectChildDisabledOrOlderComplainant ∧
   f.requiredTopicProvided .sceneAssistanceBySAPSOrPeaceOfficerToComplainantAndAffectedChildren
+
+/-! ## Section 18B(2)(e): peace-officer complaint-institution subject link
+
+The public-education topic must include institutions where complaints may be
+lodged against a peace officer. This bridge keeps the directive-content
+proposition and the DVA-defined peace-officer subject class connected.
+Institution identity and procedure remain opaque; the Criminal Procedure Act
+qualification is retained as an opaque DVA section 1 input.
+-/
+
+structure DVASection18BPublicEducationPeaceOfficerComplaintFacts where
+  directiveContentFacts : DVASection18BDirectiveContentFacts
+  complaintInstitutionAvailableFor :
+    DVASection1PeaceOfficerFacts → Prop
+
+def DVASection18BPublicEducationPeaceOfficerComplaintCompliant
+    (f : DVASection18BPublicEducationPeaceOfficerComplaintFacts) : Prop :=
+  f.directiveContentFacts.requiredTopicProvided
+      .publicEducationAndCommunicationInitiative ∧
+    ∀ peaceOfficerFacts,
+      DVASection1PeaceOfficerQualifies peaceOfficerFacts →
+        f.complaintInstitutionAvailableFor peaceOfficerFacts
+
+theorem dva_s18b_2_e_public_education_includes_DVA_peace_officer_complaint_subject
+    (f : DVASection18BPublicEducationPeaceOfficerComplaintFacts)
+    (h : DVASection18BPublicEducationPeaceOfficerComplaintCompliant f)
+    (peaceOfficerFacts : DVASection1PeaceOfficerFacts)
+    (hPeaceOfficer : DVASection1PeaceOfficerQualifies peaceOfficerFacts) :
+    f.complaintInstitutionAvailableFor peaceOfficerFacts :=
+  h.2 peaceOfficerFacts hPeaceOfficer
+
+example : DVASection18BPublicEducationPeaceOfficerComplaintCompliant
+    { directiveContentFacts := { requiredTopicProvided := fun _ => True }
+      complaintInstitutionAvailableFor := fun _ => True } := by
+  constructor
+  · trivial
+  · intro peaceOfficerFacts hPeaceOfficer
+    trivial
+
+example : ¬ DVASection18BPublicEducationPeaceOfficerComplaintCompliant
+    { directiveContentFacts :=
+        { requiredTopicProvided := fun topic =>
+            topic ≠ .publicEducationAndCommunicationInitiative }
+      complaintInstitutionAvailableFor := fun _ => True } := by
+  intro h
+  exact h.1 rfl
+
+example : ¬ DVASection18BPublicEducationPeaceOfficerComplaintCompliant
+    { directiveContentFacts := { requiredTopicProvided := fun _ => True }
+      complaintInstitutionAvailableFor := fun _ => False } := by
+  intro h
+  have hQualified :
+      DVASection1PeaceOfficerQualifies
+        { personIdentity := 71
+          qualifiesAsPeaceOfficerUnderReferencedSection1 := True } := by
+    simp [DVASection1PeaceOfficerQualifies]
+  have hInstitution := h.2
+    { personIdentity := 71
+      qualifiesAsPeaceOfficerUnderReferencedSection1 := True } hQualified
+  exact hInstitution
 
 structure DVASection18BDirectiveIssuanceFacts where
   responsibleDirectorGeneralParticipates :

@@ -1562,6 +1562,15 @@ theorem act_only_core_s18b_2_d_scene_assistance_actor_uses_DVA_peace_officer_rou
   dva_s18b_2_d_scene_assistance_actor_uses_DVA_peace_officer_route f h hRoute
 
 
+theorem act_only_core_s18b_2_e_public_education_includes_DVA_peace_officer_complaint_subject
+    (f : DVASection18BPublicEducationPeaceOfficerComplaintFacts)
+    (h : DVASection18BPublicEducationPeaceOfficerComplaintCompliant f)
+    (peaceOfficerFacts : DVASection1PeaceOfficerFacts)
+    (hPeaceOfficer : DVASection1PeaceOfficerQualifies peaceOfficerFacts) :
+    f.complaintInstitutionAvailableFor peaceOfficerFacts :=
+  dva_s18b_2_e_public_education_includes_DVA_peace_officer_complaint_subject
+    f h peaceOfficerFacts hPeaceOfficer
+
 theorem act_only_core_s18b_subsection3_requires_same_person_and_adequate_steps
     (f : DVASection18BDirectiveFailureFacts)
     (h : DVASection18BSubsection3Compliant f)
