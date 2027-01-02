@@ -11,7 +11,9 @@ court assessment; this model does not invent a numeric threshold.
 
 Canonical source unit for the close-relationship parent: DVA:s1-def:L120:close-relationship.
 Its five labelled child units are L123(a), L125(b), L127(c), L129(d) and L131(e).
-Their exact legal threshold remains subject to U-083.
+Its exact legal threshold remains subject to U-083. The domestic-relationship parent is
+DVA:s1-def:L186:domestic-relationship, with six separately mapped routes L189(a),
+L192(b), L196(c), L199(d), L201(e) and L204(f).
 -/
 
 inductive DVASection1DomesticRelationshipRoute
@@ -23,6 +25,54 @@ inductive DVASection1DomesticRelationshipRoute
   | closeRelationshipAndSharedResidence
   deriving DecidableEq, Repr
 
+/-- Canonical section 1 source units for the six domestic-relationship routes. -/
+inductive DVASection1DomesticRelationshipSourceUnit
+  | paragraphA
+  | paragraphB
+  | paragraphC
+  | paragraphD
+  | paragraphE
+  | paragraphF
+  deriving DecidableEq, Repr
+
+def dvaSection1DomesticRelationshipSourceUnits :
+    List DVASection1DomesticRelationshipSourceUnit :=
+  [.paragraphA,.paragraphB,.paragraphC,.paragraphD,.paragraphE,.paragraphF]
+
+def dvaSection1DomesticRelationshipRouteForSourceUnit :
+    DVASection1DomesticRelationshipSourceUnit → DVASection1DomesticRelationshipRoute
+  | .paragraphA => .marriedUnderLawCustomOrReligion
+  | .paragraphB => .cohabitingInNatureOfMarriage
+  | .paragraphC => .parentOrParentalResponsibility
+  | .paragraphD => .familyConsanguinityAffinityOrAdoption
+  | .paragraphE => .engagedDatingCustomaryOrActualOrPerceivedIntimate
+  | .paragraphF => .closeRelationshipAndSharedResidence
+
+def dvaSection1DomesticRelationshipSourceUnitForRoute :
+    DVASection1DomesticRelationshipRoute → DVASection1DomesticRelationshipSourceUnit
+  | .marriedUnderLawCustomOrReligion => .paragraphA
+  | .cohabitingInNatureOfMarriage => .paragraphB
+  | .parentOrParentalResponsibility => .paragraphC
+  | .familyConsanguinityAffinityOrAdoption => .paragraphD
+  | .engagedDatingCustomaryOrActualOrPerceivedIntimate => .paragraphE
+  | .closeRelationshipAndSharedResidence => .paragraphF
+
+theorem dva_s1_domestic_relationship_source_unit_route_roundtrip
+    (unit : DVASection1DomesticRelationshipSourceUnit) :
+    dvaSection1DomesticRelationshipSourceUnitForRoute
+      (dvaSection1DomesticRelationshipRouteForSourceUnit unit) = unit := by
+  cases unit <;> rfl
+
+theorem dva_s1_domestic_relationship_route_source_unit_roundtrip
+    (route : DVASection1DomesticRelationshipRoute) :
+    dvaSection1DomesticRelationshipRouteForSourceUnit
+      (dvaSection1DomesticRelationshipSourceUnitForRoute route) = route := by
+  cases route <;> rfl
+
+theorem dva_s1_domestic_relationship_source_unit_inventory_has_six_entries :
+    dvaSection1DomesticRelationshipSourceUnits.length = 6 := by
+  decide
+
 def dvaSection1DomesticRelationshipRoutes :
     List DVASection1DomesticRelationshipRoute :=
   [ .marriedUnderLawCustomOrReligion
@@ -31,6 +81,13 @@ def dvaSection1DomesticRelationshipRoutes :
   , .familyConsanguinityAffinityOrAdoption
   , .engagedDatingCustomaryOrActualOrPerceivedIntimate
   , .closeRelationshipAndSharedResidence ]
+
+theorem dva_s1_domestic_relationship_routes_are_exact_source_unit_image :
+    dvaSection1DomesticRelationshipRoutes =
+      dvaSection1DomesticRelationshipSourceUnits.map
+        dvaSection1DomesticRelationshipRouteForSourceUnit := by
+  rfl
+
 
 /-- The five nested statutory source units under the section 1
 “close relationship” definition. Each paragraph is retained separately. -/
