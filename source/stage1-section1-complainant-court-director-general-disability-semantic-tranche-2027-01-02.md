@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-320–U-323 — complainant, court, Director-General and disability
 
 **Date:** 2 January 2027  
-**Status:** STAGED — exact-head full CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53306979680](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306979680) passed at `c23bd3342cc121e4d73c6e83b696d21226e61e09`, including executable model inventory.  
 **Scope:** Four unnumbered definition-parent source units.
 
 ## U-320 — complainant
@@ -41,4 +41,4 @@ The six impairment domains (physical, sensory, communication, intellectual, ment
 - [ ] Combined exact-head full CI including executable model inventory.
 - [ ] Documentation-synchronised exact-head full CI.
 
-**Accounting rule:** Do not add these four nodes to the accepted 184-node semantic or 720-unit evidence numerators until exact-head full CI passes. External statutory qualification content, commencement/effective intervals, unresolved legal interpretation holds and independent legal review remain separate.
+ **Acceptance:** U-320–U-323's four nodes are accepted. Section 1 detailed semantic evidence is 144/184; whole-Act unit-level evidence is 680/720. External statutory qualification content, commencement/effective intervals, unresolved legal interpretation holds and independent legal review remain separate.
