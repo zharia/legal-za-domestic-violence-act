@@ -28,6 +28,16 @@ inductive DVASection1FunctionaryRoute
   | additionalPersonDesignatedUnderSection2A1
   deriving DecidableEq, Repr
 
+/-- The external professional qualification remains opaque, but it is bound
+to the person identified by the functionary record. -/
+structure DVASection1SocialWorkerFacts where
+  personIdentity : Nat
+  qualifiesUnderReferencedDefinition : Prop
+
+def DVASection1SocialWorkerQualifies
+    (facts : DVASection1SocialWorkerFacts) : Prop :=
+  facts.qualifiesUnderReferencedDefinition
+
 def dvaSection1FunctionaryRoutes : List DVASection1FunctionaryRoute :=
   [ .medicalPractitioner, .healthCarePersonnel, .socialWorker
   , .publicHealthEstablishmentOfficial, .educator, .careGiver
@@ -41,7 +51,7 @@ structure DVASection1FunctionaryDetailedEvidence where
   route : DVASection1FunctionaryRoute
   medicalPractitionerEvidence : Option DVASection1MedicalPractitionerFacts
   healthCarePersonnelEvidence : Option DVASection1HealthCarePersonnelFacts
-  socialWorkerQualifies : Prop
+  socialWorkerEvidence : Option DVASection1SocialWorkerFacts
   publicHealthEstablishmentOfficialEvidence : Option DVASection1PublicHealthEstablishmentOfficialFacts
   educatorEvidence : Option DVASection1EducatorFacts
   careGiverEvidence : Option DVASection1CareGiverFacts
@@ -58,7 +68,10 @@ def DVASection1FunctionaryDetailedQualifies
       ∃ evidence, f.healthCarePersonnelEvidence = some evidence ∧
         evidence.personIdentity = f.personIdentity ∧
         DVASection1HealthCarePersonnelQualifies evidence
-  | .socialWorker => f.socialWorkerQualifies
+  | .socialWorker =>
+      ∃ evidence, f.socialWorkerEvidence = some evidence ∧
+        evidence.personIdentity = f.personIdentity ∧
+        DVASection1SocialWorkerQualifies evidence
   | .publicHealthEstablishmentOfficial =>
       ∃ evidence, f.publicHealthEstablishmentOfficialEvidence = some evidence ∧
         evidence.personIdentity = f.personIdentity ∧
@@ -75,6 +88,57 @@ def DVASection1FunctionaryDetailedQualifies
       ∃ designation, f.section2A1Designation = some designation ∧
         designation.designatedPersonIdentity = f.personIdentity ∧
         DVASection2A1DesignationValid designation
+
+theorem dva_s1_functionary_social_worker_requires_same_person
+    (f : DVASection1FunctionaryDetailedEvidence)
+    (hRoute : f.route = .socialWorker)
+    (h : DVASection1FunctionaryDetailedQualifies f) :
+    ∃ evidence, f.socialWorkerEvidence = some evidence ∧
+      evidence.personIdentity = f.personIdentity ∧
+      DVASection1SocialWorkerQualifies evidence := by
+  simpa [DVASection1FunctionaryDetailedQualifies,hRoute] using h
+
+example : DVASection1FunctionaryDetailedQualifies
+    { personIdentity := 77
+      route := .socialWorker
+      medicalPractitionerEvidence := none
+      healthCarePersonnelEvidence := none
+      socialWorkerEvidence := some {
+        personIdentity := 77
+        qualifiesUnderReferencedDefinition := True }
+      publicHealthEstablishmentOfficialEvidence := none
+      educatorEvidence := none
+      careGiverEvidence := none
+      section2A1Designation := none } := by
+  simp [DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies]
+
+example : ¬ DVASection1FunctionaryDetailedQualifies
+    { personIdentity := 77
+      route := .socialWorker
+      medicalPractitionerEvidence := none
+      healthCarePersonnelEvidence := none
+      socialWorkerEvidence := some {
+        personIdentity := 78
+        qualifiesUnderReferencedDefinition := True }
+      publicHealthEstablishmentOfficialEvidence := none
+      educatorEvidence := none
+      careGiverEvidence := none
+      section2A1Designation := none } := by
+  simp [DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies]
+
+example : ¬ DVASection1FunctionaryDetailedQualifies
+    { personIdentity := 77
+      route := .socialWorker
+      medicalPractitionerEvidence := none
+      healthCarePersonnelEvidence := none
+      socialWorkerEvidence := some {
+        personIdentity := 77
+        qualifiesUnderReferencedDefinition := False }
+      publicHealthEstablishmentOfficialEvidence := none
+      educatorEvidence := none
+      careGiverEvidence := none
+      section2A1Designation := none } := by
+  simp [DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies]
 
 theorem dva_s1_functionary_health_care_personnel_requires_both_DVA_conditions
     (f : DVASection1FunctionaryDetailedEvidence)
