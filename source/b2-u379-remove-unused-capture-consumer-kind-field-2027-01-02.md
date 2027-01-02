@@ -1,25 +1,28 @@
-# U-379 — remove unconsumed capture-consumer kind metadata
+# U-379 — capture-consumer kind: cross-module use confirmed; removal rejected
 
 **Date:** 2 January 2027  
 **Workstream:** Batch 16E — unused-field / reverse-consumer audit  
-**Status:** IMPLEMENTED; exact-head full CI pending
+**Disposition:** FALSE POSITIVE — field retained; no unused-field defect accepted.
 
-## Finding
+## Initial candidate
 
-`DVASection1CaptureConsumerFacts.consumerKind` was declared and populated by the private fixture constructor, but `DVASection1CaptureConsumerLinked` never read it. The field was therefore disconnected metadata: it could vary without changing whether the capture consumer was compliant.
+A same-module occurrence scan of `DVAActOnly/CaptureConsumers.lean` found `DVASection1CaptureConsumerFacts.consumerKind` only at its declaration and in the fixture constructor. The local predicate `DVASection1CaptureConsumerLinked` does not itself read this field. The first proposed correction removed the field and fixture parameter.
 
-The enclosing structures already identify the statutory role of each capture fact (for example, the s 4 supporting-affidavit capture, s 5 order capture, and s 6 final-order/warrant/return capture). The consumer-kind enum and its exhaustive source-use-site inventory are separately maintained by `dvaSection1CaptureStatutoryUseSiteConsumerKinds` and the exact-map theorems.
+## Cross-module consumer discovered
 
-## Correction
+The exact-head Lean build rejected that removal and identified consumers in other active modules:
 
-- Removed the unconsumed `consumerKind` field from `DVASection1CaptureConsumerFacts`.
-- Removed the corresponding `kind` parameter and record assignment from the private `captureConsumerFixture` helper.
-- Removed the redundant explicit field assignment in `Section13Section5LifecycleJoin.lean`.
-- Retained the consumer-kind inductive, exact source-use-site mapping, no-duplicate theorem and every consumer inventory theorem.
-- Preserved the substantive clerk qualification, document identity, DVA capture qualification, repository identity, and prescribed manner/format evidence predicates.
+- `DVAActOnly/Section4CaptureLifecycle.lean` reads `f.applicationCapture.consumerKind` and each capture's `consumerKind` to bind the facts to the correct s 4 application, s 4A monitoring notice and s 4 supporting-affidavit lifecycle slots. It also reads the field in the corresponding extraction/compliance projections.
+- `DVAActOnly/Section13Section5LifecycleJoin.lean` sets and relies on `.section5InterimProtectionOrder` for the s 5 interim-order capture used by the s 13/s 5 lifecycle join.
 
-This removes a non-semantic label from the compliance facts rather than adding a tautological predicate to consume it.
+The field therefore carries cross-module semantic context even though the local consumer predicate does not consume it.
 
-## Verification boundary
+## Correction and disposition
 
-The full DVA-only build and executable model inventory must pass at the exact resulting main head. This is a bounded unused-field correction, not completion of the global 201-module semantic-vacuity audit or U-157 reverse-consumer denominator.
+- Restored `consumerKind` on `DVASection1CaptureConsumerFacts`.
+- Restored the private fixture helper's `kind` parameter and record assignment.
+- Restored the explicit s 5 consumer-kind assignment in `Section13Section5LifecycleJoin.lean`.
+- Retained the U-375 explicit clerk-qualification and stored-repository-identity arguments.
+- No statutory predicate or source mapping was changed.
+
+**Conclusion:** the original same-module static scan was insufficient to establish field non-use. U-379 is closed as a false positive, not as a code defect. This finding strengthens the U-157 rule: every candidate unused field must be searched across the complete active import graph before removal. The global 201-module audit remains open.
