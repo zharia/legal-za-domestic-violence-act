@@ -1,3 +1,14 @@
+## U-303 — 2 January 2027 — peace-officer 14-occurrence audit and s 18B(2)(e) consumer repair
+
+**Status:** implementation committed; exact-head full CI running.  
+**Implementation head:** `b3dda585e5d91694cad278891fe0281f1d7db1e7`.
+
+The current consolidated Act transcription contains 14 literal “peace officer” occurrences: 4 non-operative/definition/heading occurrences (Arrangement line 74, s 1 definition line 466 twice, s 3 heading line 696) and 10 operative occurrences (s 3(1) lines 698–699; s 3(2) line 702; s 3(3) line 707; s 5(3)(a) line 956; s 6(5) line 1390; s 7(2)(a)(ii) line 1514; s 13(1) line 1835; s 18B(2)(d) line 2045; s 18B(2)(e) line 2052).
+
+The audit found a missing typed link for s 18B(2)(e): the public-education topic names institutions where complaints may be lodged against a peace officer, but the directive topic inventory previously treated that matter as an opaque Boolean. Added `DVASection18BPublicEducationPeaceOfficerComplaintFacts`, a predicate requiring the public-education topic and an institution-availability proposition for every DVA-qualified peace-officer subject. Added positive and negative regressions, an extraction theorem, active-core projection and executable inventory entry. Institution identity/procedure and the Criminal Procedure Act qualification remain opaque. Existing s 18B(2)(d) scene-assistance actor linking remains separate.
+
+Source record: `source/a5-peace-officer-fourteen-occurrence-disposition-2027-01-02.md`. Do not mark accepted until exact-head full CI passes the complete Lean build and executable model inventory.
+
 # DVA section 1 sheriff and peace-officer definition consumers — 29 December 2026
 
 **A5 scope:** Act 116 of 1998 only, including the DVA's own definitions and operative provisions.  
@@ -98,3 +109,8 @@ The final-order service model now consumes typed DVA section 1 sheriff and peace
 ## U-178 — shared s 5/s 6 directed-service actor projection (1 January 2027)
 
 The active core now exposes all three actor alternatives for the shared s 5(3)(a)/s 6(5) directed-service model: clerk, sheriff and peace officer. U-178 adds the previously missing sheriff and peace-officer projections, preserving DVA section 1 actor qualification, exact actor identity and same directing-court identity for the peace-officer route. Positive/negative regressions and full CI passed at `47e8fc53ba73f450cd5e6e5ef0733f519464f55e` [53144326307](https://github.com/zharia/legal-za-domestic-violence-act).
+
+
+## U-303 source-use and consumer closure — 2 January 2027
+
+A direct current-text scan found 14 literal occurrences: arrangement, definition/self-reference and heading locators plus operative uses in ss 3, 5, 6, 7, 13 and 18B(2)(d)–(e). Existing typed consumers cover the arrest/assistance, court-directed interim/final-order service, accompaniment, ordinary service and s 18B(2)(d) scene-assistance routes. U-303 adds the missing s 18B(2)(e) public-education complaint-institution subject link to the DVA peace-officer definition. Implementation head `b3dda585e5d91694cad278891fe0281f1d7db1e7`; exact-head full CI pending.

@@ -1,3 +1,14 @@
+## U-303 — 2 January 2027 — peace-officer 14-occurrence audit and s 18B(2)(e) consumer repair
+
+**Status:** implementation committed; exact-head full CI running.  
+**Implementation head:** `b3dda585e5d91694cad278891fe0281f1d7db1e7`.
+
+The current consolidated Act transcription contains 14 literal “peace officer” occurrences: 4 non-operative/definition/heading occurrences (Arrangement line 74, s 1 definition line 466 twice, s 3 heading line 696) and 10 operative occurrences (s 3(1) lines 698–699; s 3(2) line 702; s 3(3) line 707; s 5(3)(a) line 956; s 6(5) line 1390; s 7(2)(a)(ii) line 1514; s 13(1) line 1835; s 18B(2)(d) line 2045; s 18B(2)(e) line 2052).
+
+The audit found a missing typed link for s 18B(2)(e): the public-education topic names institutions where complaints may be lodged against a peace officer, but the directive topic inventory previously treated that matter as an opaque Boolean. Added `DVASection18BPublicEducationPeaceOfficerComplaintFacts`, a predicate requiring the public-education topic and an institution-availability proposition for every DVA-qualified peace-officer subject. Added positive and negative regressions, an extraction theorem, active-core projection and executable inventory entry. Institution identity/procedure and the Criminal Procedure Act qualification remain opaque. Existing s 18B(2)(d) scene-assistance actor linking remains separate.
+
+Source record: `source/a5-peace-officer-fourteen-occurrence-disposition-2027-01-02.md`. Do not mark accepted until exact-head full CI passes the complete Lean build and executable model inventory.
+
 ## U-302 — 2 January 2027 — nested functionary-role occurrence audit
 
 **Status:** source-first occurrence classification complete; documentation-synchronised CI pending.  
