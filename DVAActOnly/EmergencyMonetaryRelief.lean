@@ -66,7 +66,7 @@ structure DVASection1EmergencyMaintenanceFacts where
   beneficiaryIdentity : Nat
   beneficiaryEvidenceIdentity : Nat
   beneficiaryKind : DVASection1EmergencyMaintenanceBeneficiary
-  beneficiaryEvidence : DVASection1ProtectedPersonEvidence
+  beneficiaryEvidence : DVASection1ProtectedPersonFacts
   beneficiaryInCareOfComplainant : Prop
   respondentHasDutyOfCareToBeneficiary : Prop
   /-- Opaque cross-reference to maintenance proceedings under the Act named
@@ -75,22 +75,27 @@ structure DVASection1EmergencyMaintenanceFacts where
 
 def DVASection1EmergencyMaintenanceBeneficiaryClassMatches
     (kind : DVASection1EmergencyMaintenanceBeneficiary)
-    (evidence : DVASection1ProtectedPersonEvidence) : Prop :=
-  match evidence with
+    (evidence : DVASection1ProtectedPersonFacts) : Prop :=
+  match evidence.statusEvidence with
   | .child _ => kind = .child
   | .personWithDisability _ => kind = .personWithDisability
   | .olderPerson _ => kind = .olderPerson
 
 def DVASection1EmergencyMaintenanceBeneficiaryQualifies
     (kind : DVASection1EmergencyMaintenanceBeneficiary)
-    (evidence : DVASection1ProtectedPersonEvidence) : Prop :=
+    (evidence : DVASection1ProtectedPersonFacts) : Prop :=
   DVASection1EmergencyMaintenanceBeneficiaryClassMatches kind evidence ∧
-    DVASection1ProtectedPersonQualifies evidence
+    DVASection1ProtectedPersonFactsQualifies evidence
 
-def DVASection1EmergencyMaintenanceQualifies
+def DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked
     (f : DVASection1EmergencyMaintenanceFacts) : Prop :=
   DVASection1EmergencyMaintenanceBeneficiaryQualifies
     f.beneficiaryKind f.beneficiaryEvidence ∧
+  f.beneficiaryEvidence.personIdentity = f.beneficiaryEvidenceIdentity
+
+def DVASection1EmergencyMaintenanceQualifies
+    (f : DVASection1EmergencyMaintenanceFacts) : Prop :=
+  DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked f ∧
   f.beneficiaryEvidenceIdentity = f.beneficiaryIdentity ∧
   f.beneficiaryInCareOfComplainant ∧
   f.respondentHasDutyOfCareToBeneficiary ∧
@@ -119,6 +124,12 @@ theorem dva_s1_emergency_maintenance_binds_same_beneficiary_and_evidence
     f.beneficiaryEvidenceIdentity = f.beneficiaryIdentity :=
   h.2.1
 
+theorem dva_s1_emergency_maintenance_binds_status_evidence_to_evidence_identity
+    (f : DVASection1EmergencyMaintenanceFacts)
+    (h : DVASection1EmergencyMaintenanceQualifies f) :
+    f.beneficiaryEvidence.personIdentity = f.beneficiaryEvidenceIdentity :=
+  h.1.2
+
 theorem dva_s1_emergency_maintenance_requires_beneficiary_care_and_duty
     (f : DVASection1EmergencyMaintenanceFacts)
     (h : DVASection1EmergencyMaintenanceQualifies f) :
@@ -137,10 +148,10 @@ theorem dva_s1_emergency_maintenance_child_beneficiary_requires_under_18
   cases hEvidence : f.beneficiaryEvidence with
   | child ageInYears =>
       refine ⟨ageInYears, rfl, ?_⟩
-      simpa [DVASection1ProtectedPersonQualifies, hEvidence] using h.1.2
+      simpa [DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies, hEvidence] using h.1.2
   | personWithDisability facts =>
       have hImpossible : False := by
-        simpa [DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+        simpa [DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
           hChildClass, hEvidence] using h.1.1
       exact False.elim hImpossible
   | olderPerson qualification =>
@@ -196,7 +207,7 @@ example : DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 7
         beneficiaryEvidenceIdentity := 7
         beneficiaryKind := .olderPerson
-        beneficiaryEvidence := .olderPerson True
+        beneficiaryEvidence := { personIdentity := 7, statusEvidence := .olderPerson True }
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -213,7 +224,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 10
         beneficiaryEvidenceIdentity := 10
         beneficiaryKind := .child
-        beneficiaryEvidence := .child 17
+        beneficiaryEvidence := { personIdentity := 10, statusEvidence := .child 17
         beneficiaryInCareOfComplainant := False
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -230,11 +241,11 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 13
         beneficiaryEvidenceIdentity := 13
         beneficiaryKind := .personWithDisability
-        beneficiaryEvidence := .personWithDisability
+        beneficiaryEvidence := { personIdentity := 13, statusEvidence := .personWithDisability
           { impairment := .physical
             limitationSeverity := .moderate
             limitationOfFunctionOrDailyActivities := True
-            impairmentCausesLimitationOfFunctionOrDailyActivities := True }
+            impairmentCausesLimitationOfFunctionOrDailyActivities := True } }
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := False
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -252,7 +263,7 @@ example : DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 16
         beneficiaryEvidenceIdentity := 16
         beneficiaryKind := .child
-        beneficiaryEvidence := .child 17
+        beneficiaryEvidence := { personIdentity := 16, statusEvidence := .child 17
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -269,7 +280,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 22
         beneficiaryEvidenceIdentity := 22
         beneficiaryKind := .child
-        beneficiaryEvidence := .child 18
+        beneficiaryEvidence := { personIdentity := 22, statusEvidence := .child 18
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -286,11 +297,11 @@ example : DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 19
         beneficiaryEvidenceIdentity := 19
         beneficiaryKind := .personWithDisability
-        beneficiaryEvidence := .personWithDisability
+        beneficiaryEvidence := { personIdentity := 19, statusEvidence := .personWithDisability
           { impairment := .sensory
             limitationSeverity := .severe
             limitationOfFunctionOrDailyActivities := True
-            impairmentCausesLimitationOfFunctionOrDailyActivities := True }
+            impairmentCausesLimitationOfFunctionOrDailyActivities := True } }
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -307,7 +318,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 22
         beneficiaryEvidenceIdentity := 22
         beneficiaryKind := .child
-        beneficiaryEvidence := .child 18
+        beneficiaryEvidence := { personIdentity := 22, statusEvidence := .child 18
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -324,11 +335,11 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 25
         beneficiaryEvidenceIdentity := 25
         beneficiaryKind := .personWithDisability
-        beneficiaryEvidence := .personWithDisability
+        beneficiaryEvidence := { personIdentity := 25, statusEvidence := .personWithDisability
           { impairment := .mental
             limitationSeverity := .moderate
             limitationOfFunctionOrDailyActivities := False
-            impairmentCausesLimitationOfFunctionOrDailyActivities := True }
+            impairmentCausesLimitationOfFunctionOrDailyActivities := True } }
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -345,7 +356,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 28
         beneficiaryEvidenceIdentity := 28
         beneficiaryKind := .olderPerson
-        beneficiaryEvidence := .olderPerson False
+        beneficiaryEvidence := { personIdentity := 28, statusEvidence := .olderPerson False }
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -362,7 +373,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 31
         beneficiaryEvidenceIdentity := 31
         beneficiaryKind := .child
-        beneficiaryEvidence := .olderPerson True
+        beneficiaryEvidence := { personIdentity := 31, statusEvidence := .olderPerson True }
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -379,7 +390,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 34
         beneficiaryEvidenceIdentity := 35
         beneficiaryKind := .child
-        beneficiaryEvidence := .child 17
+        beneficiaryEvidence := { personIdentity := 35, statusEvidence := .child 17
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -387,6 +398,28 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
+
+
+example : ¬ DVASection1EmergencyMonetaryReliefQualifies
+    (.maintenance
+      { complainantIdentity := 40
+        respondentIdentity := 41
+        beneficiaryIdentity := 42
+        beneficiaryEvidenceIdentity := 42
+        beneficiaryKind := .child
+        beneficiaryEvidence := {
+          personIdentity := 43
+          statusEvidence := .child 17 }
+        beneficiaryInCareOfComplainant := True
+        respondentHasDutyOfCareToBeneficiary := True
+        maintenanceProceedingsPendingUnderReferencedAct := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
+    DVASection1ProtectedPersonFactsQualifies,
     DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 end DomesticViolenceAct
