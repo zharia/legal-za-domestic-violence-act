@@ -1,10 +1,12 @@
-## 2 January 2027 — U-239 s 10(3) outcome notice / s 13(1)(a) ordinary-service composition — CI PENDING
+## 2 January 2027 — U-239 s 10(3) outcome notice / s 13(1)(a) ordinary-service composition — ACCEPTED
 
 Added `DVASection10Section13OutcomeNoticeServiceCompliant`. When a s 10(3) varied/set-aside outcome triggers the clerk's notice to both parties, each s 13(1)(a) ordinary-service record must use that exact notice and the correct complainant/respondent recipient. Each service record independently satisfies the s 13 actor qualification and prescribed-manner requirements. The s 10(3) prescribed-notice evidence is bound to the same notice facts. The clerk's s 10(3) responsibility to cause service is not misread as requiring the clerk personally to perform both s 13 services; the statutory clerk, sheriff or peace-officer service routes remain available. Separate service event identities are retained without imposing an unsupported same-event or distinct-event rule. No s 13 service requirement is imposed when the s 10(3) trigger is absent.
 
-Source record: `source/b2-s10-3-outcome-notice-s13-ordinary-service-lifecycle-join-2027-01-02.md`. Code commits: `c1e84fcf` initial composition; `a46af392` source-accurate actor correction; `efc796b8` corrected active-core projection. Workflow [53234222897](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53234222897) exposed a stale core projection still naming the removed clerk-only theorem; this was corrected in `efc796b8`. The corrected active-core exact-head workflow [53234234828](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53234234828) is pending its executable model inventory. The documentation-synchronised exact-head workflow [53234355306](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53234355306) is also pending. U-239 remains **pending** until corrected code and final documentation exact-head workflows pass all gates.
+Source record: `source/b2-s10-3-outcome-notice-s13-ordinary-service-lifecycle-join-2027-01-02.md`. Code commits: `c1e84fcf` initial composition; `a46af392` source-accurate actor correction; `efc796b8` corrected active-core projection. Corrected exact-head full CI [53234234828](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53234234828) passed every gate, including executable model inventory. The initial stale-projection failure [53234222897](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53234222897) is retained as repair history, not acceptance evidence. The s 1 clerk consumer matrix and A5 service-actor reconciliation record now include the s 10(3) consumer.
 
 Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Batch 16A–16F global assurance, U-157 nested-unit reverse traceability, statutory interpretation/commencement holds and independent qualified South African legal review remain open.
+
+---
 
 ---
 
