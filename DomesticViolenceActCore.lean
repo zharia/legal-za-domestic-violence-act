@@ -315,8 +315,10 @@ theorem act_only_core_s1_child_source_unit_is_strict_under_eighteen :
   dva_s1_child_source_unit_is_strictly_under_eighteen
 
 theorem act_only_core_s1_complainant_source_unit_has_two_distinct_routes :
-    dvaSection1ComplainantRouteKinds.length = 2 :=
-  dva_s1_complainant_definition_has_two_model_routes
+    dvaSection1ComplainantRouteKinds =
+      dvaSection1ComplainantSourceUnits.flatMap
+        dvaSection1ComplainantRouteKindsForSourceUnit :=
+  dva_s1_complainant_source_unit_is_exact_two_route_image
 
 theorem act_only_core_s1_physical_abuse_nested_source_units_preserve_substance_classes :
     dvaSection1PhysicalAbuseSubstanceClasses =

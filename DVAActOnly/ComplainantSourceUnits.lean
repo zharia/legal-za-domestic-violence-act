@@ -28,6 +28,10 @@ def dvaSection1ComplainantRouteKinds :
     List DVASection1ComplainantRouteKind :=
   [ .directComplainant, .childInCareOfComplainant ]
 
+def dvaSection1ComplainantRouteKindsForSourceUnit :
+    DVASection1ComplainantSourceUnit → List DVASection1ComplainantRouteKind
+  | .unnumberedDefinition => [ .directComplainant, .childInCareOfComplainant ]
+
 def dvaSection1ComplainantSourceUnitId :
     DVASection1ComplainantSourceUnit → String
   | .unnumberedDefinition => "DVA:s1-def:L142:complainant"
@@ -42,6 +46,12 @@ theorem dva_s1_complainant_source_unit_inventory_has_one_entry :
 theorem dva_s1_complainant_definition_has_two_model_routes :
     dvaSection1ComplainantRouteKinds.length = 2 := by
   decide
+
+theorem dva_s1_complainant_source_unit_is_exact_two_route_image :
+    dvaSection1ComplainantRouteKinds =
+      dvaSection1ComplainantSourceUnits.flatMap
+        dvaSection1ComplainantRouteKindsForSourceUnit := by
+  rfl
 
 theorem dva_s1_complainant_child_in_care_route_does_not_add_child_relationship_or_violence
     (facts : DVASection1ChildInCareOfComplainantFacts)
