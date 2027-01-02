@@ -104,6 +104,12 @@ def dvaSection1CloseRelationshipCriteria :
   , .frequencyOfContact
   , .degreeOfIntimacy ]
 
+theorem dva_s1_close_relationship_criterion_inventory_is_exact_image :
+    dvaSection1CloseRelationshipCriteria =
+      dvaSection1CloseRelationshipSourceUnits.map
+        dvaSection1CloseRelationshipCriterionForSourceUnit := by
+  rfl
+
 theorem dva_s1_close_relationship_has_five_criteria :
     dvaSection1CloseRelationshipCriteria.length = 5 := by decide
 
