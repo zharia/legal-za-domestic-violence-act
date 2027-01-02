@@ -282,7 +282,7 @@ Global Batch 16A–16F, U-157 substantive reverse traceability, retained legal i
 
 **Open issue U-124:** the s 3(3)(b) prescribed list, notice and explanation facts are not yet explicitly recipient-bound to the same DVA-defined complainant; the explanation is not explicitly bound to the same notice. The current actor/assistance interpretation is documented in the AR-010 review. U-124 requires identity-bound recipient and same-notice regressions before AR-010 can be treated as fully closed at the consumer-identity level.
 
-**Remaining work:** continue AR-011–AR-020 (s 3A, s 4 and s 4A), then ten-rule batches through AR-093; complete the remaining section 1 definition-consumer audit beyond “prescribed”; reconcile all 693 nested units to predicates/proofs/tests and the 720-row reverse traceability register; finish semantic-vacuity and cross-section identity review; resolve bounded commencement/interpretation holds; obtain independent South African legal review. A successful Lean build is not legal completeness.
+**Remaining work:** continue AR-011–AR-020 (s 3A, s 4 and s 4A), then ten-rule batches through AR-093; complete the remaining section 1 definition-consumer audit beyond “prescribed”; complete Stage 1 semantic/version/proof/test acceptance across all 720 source units; structural source-path and reverse-ID mapping are already accepted; finish semantic-vacuity and cross-section identity review; resolve bounded commencement/interpretation holds; obtain independent South African legal review. A successful Lean build is not legal completeness.
 
 # Current amended Act aggregate status, controlling completion plan, and acceptance contract
 
@@ -993,7 +993,7 @@ Batch 3 now has a dedicated source/semantic review at `source/b2-ar021-ar030-sem
 
 The active s 5 court predicates now include the current s 1 court definition; both child-investigation routes and interim-order court identity are explicit. The s 5(2) compliance consequence has been propagated into capture consumers. Multiple CI runs exposed and prompted repairs to proof projections, fixture court facts and regression simplification. **Batch 3 is not accepted as a semantic batch:** exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed, including executable model inventory. The full nested-unit source/semantic and reverse-traceability review remains open.
 
-Next: complete the full s 4A(7)–(12) and s 5(1)–(9) nested-unit source/semantic review, especially expiry/delegate identity, prescribed form, ten-day/24-hour return-date boundaries, service/capture propagation and order-effect links; then proceed to AR-031–040. Continue ten-rule batches through AR-093. The wider 693 nested-unit acceptance, 720-row reverse traceability, section 1 consumer audit, commencement/interpretation holds and independent South African legal review remain open.
+Next: complete the full s 4A(7)–(12) and s 5(1)–(9) nested-unit source/semantic review, especially expiry/delegate identity, prescribed form, ten-day/24-hour return-date boundaries, service/capture propagation and order-effect links; then proceed to AR-031–040. Continue ten-rule batches through AR-093. The wider Stage 1 semantic/version/proof/test acceptance across 720 source units, section 1 consumer audit, commencement/interpretation holds and independent South African legal review remain open.
 
 
 ## 31 December 2026 — Batch 4 AR-031–040 active
@@ -1210,7 +1210,7 @@ Batch 9 AR-081–AR-090: 62/62 unique nested units, corrected active module/pred
 
 Batch 10 AR-091–AR-093: 22 combined source units (13 nested-register IDs plus nine supplemental Schedule group/operation IDs) mapped to `DVAActOnly.Schedule` and `DVAActOnly.ClosingProvisions`, with source/version dispositions, semantic regressions and reverse traceability. U-154 binds s 22 presidential fixing and Gazette publication to the same proclamation identity.
 
-Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703]). This closes AR-081–AR-093's remaining batch-level source/model/test worklist, but **does not** close whole-Act 720-row semantic acceptance, 693-row reverse traceability, the 52-term s 1 definition-consumer audit, semantic-vacuity/cross-section identity assurance, A1 source-currency/visual review, unresolved interpretations, commencement holds or independent legal review.
+Exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703]). This closes AR-081–AR-093's remaining batch-level source/model/test worklist, but **does not** close whole-Act Stage 1 semantic/version/proof/test acceptance across 720 source units; structural source-path and reverse-ID mapping are accepted, the 52-term s 1 definition-consumer audit, semantic-vacuity/cross-section identity assurance, A1 source-currency/visual review, unresolved interpretations, commencement holds or independent legal review.
 
 
 ## Batch 9 U-153 — reporting cadence correction verified (1 January 2027)
@@ -1224,26 +1224,26 @@ AR-001–AR-093 batch work is accepted through Batch 10. The next work package i
 
 Batch 11 remains active for the complete 52/52 occurrence/disposition matrix, the detailed s 1 domestic-violence umbrella consumer map and reverse term-to-consumer traceability. See `docs/PROGRAM_INCREMENT_BATCH_11_A5_DEFINITION_CONSUMERS.md`.
 
-A1 source currency/effective intervals, whole-Act 720-row semantic and 693-row reverse traceability, semantic-vacuity/cross-section identity assurance, unresolved interpretations, commencement holds and independent South African legal review remain separate gates.
+A1 source currency/effective intervals, whole-Act Stage 1 semantic/version/proof/test acceptance across 720 source units; structural source-path and reverse-ID mapping are accepted, semantic-vacuity/cross-section identity assurance, unresolved interpretations, commencement holds and independent South African legal review remain separate gates.
 
 ## 1 January 2027 — all 93 ActRule batches accepted; global assurance remains
 
 Batch 12 AR-011–AR-020 is accepted for 49/49 nested units (s 3A, s 4, s 4A(1)–(8)). Batch 13 AR-021–AR-030 is accepted for 66 source-unit occurrences (s 4A(7)–(12), s 5, s 5A and s 17(2)); seven s 4A units overlap Batch 12 and s 17(2) overlaps Batch 8. Each unit occurrence is mapped to active DVA-only modules, predicate/test evidence and reverse module-to-source traceability. U-155 closes the s 3A typed-evidence/same-incident identity gap. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
 
-**AR-001–AR-093 batch-level source/model/test acceptance is complete.** The programme is not yet whole-Act complete: Batch 11 A5 (52 terms) remains active; the global 720-row/693-unit source semantic/reverse-traceability audit, semantic-vacuity/cross-section identity assurance, A1 source-currency/visual review, U-156, U-083/U-096, commencement intervals and independent South African legal review remain open.
+**AR-001–AR-093 batch-level source/model/test acceptance is complete.** The programme is not yet whole-Act complete: Batch 11 A5 (52 terms) remains active; the global Stage 1 semantic/version/proof/test acceptance across 720 source units; structural mapping and reverse-ID traceability are accepted, semantic-vacuity/cross-section identity assurance, A1 source-currency/visual review, U-156, U-083/U-096, commencement intervals and independent South African legal review remain open.
 
 
 ## Batch 11 accepted — section 1 definition-consumer audit
 
 All 52 section 1 definition candidates now have a source-first consumer disposition and active DVA-only module/predicate/test or explicit class-level/external/no-use mapping. The 72 prescribed-use sites are closed as a complete duplicate-free sub-inventory. The functionary and 46-hit domestic-violence scans are complete; U-155/U-156 are closed. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
 
-**AR-001–AR-093 batch-level source/model/test acceptance and A5 definition-consumer mapping are complete.** Remaining global gates: A1/B1 source-currency/effective-interval and Gazette visual review; 720-row/693-unit source-path semantic and reverse-traceability assurance (including Preamble/Arrangement residuals); semantic-vacuity/cross-section identity integrity; U-083/U-096 interpretation; commencement holds; external/delegated content; and independent South African legal review.
+**AR-001–AR-093 batch-level source/model/test acceptance and A5 definition-consumer mapping are complete.** Remaining global gates: A1/B1 source-currency/effective-interval and Gazette visual review; 720-source-unit Stage 1 semantic/version/proof/test assurance; structural path and reverse-ID mapping are accepted (including Preamble/Arrangement residuals); semantic-vacuity/cross-section identity integrity; U-083/U-096 interpretation; commencement holds; external/delegated content; and independent South African legal review.
 
 ## Batch 14 accepted — Preamble and Arrangement (1 January 2027)
 
 The remaining 18 front-matter/Arrangement source units are accepted. The active DVA-only Preamble includes exact long-title/enacting-formula constants and a total 15-item typed Preamble inventory. The new Arrangement module records 33 numbered headings plus Schedule (34 unique entries), with count and Schedule-last proofs, and is imported by the active core. Exact-head full CI passed at `085000b6a33b2141c6a8e10bb1ba8db727d0f794` ([53111730949](https://github.com/zharia/legal-za-domestic-violence-act)).
 
-Combined with Batch 10's nine Schedule parent/operative IDs, the full 27-row Preamble/Schedule register is mapped. Global 720-row/693-unit semantic/reverse traceability, A1 source-currency/effective-interval and Gazette visual review, semantic-vacuity/cross-section integrity, interpretation/commencement holds and independent legal review remain open.
+Combined with Batch 10's nine Schedule parent/operative IDs, the full 27-row Preamble/Schedule register is mapped. Global Stage 1 semantic/version/proof/test acceptance across 720 source units; structural mapping and reverse-ID traceability are accepted, A1 source-currency/effective-interval and Gazette visual review, semantic-vacuity/cross-section integrity, interpretation/commencement holds and independent legal review remain open.
 
 ## Batch 15B accepted — section 1 source hierarchy (1 January 2027)
 
