@@ -118,7 +118,7 @@ example : ¬ DVASection1CareGiverQualifies
         impairment := .physical
         limitationSeverity := .severe
         limitationOfFunctionOrDailyActivities := False
-        impairmentCausesLimitationOfFunctionOrDailyActivities := True } }
+        impairmentCausesLimitationOfFunctionOrDailyActivities := True } } }
       takesResponsibilityForMeetingDailyNeeds := True
       isInSubstantialContact := False } := by
   simp [DVASection1CareGiverQualifies,
