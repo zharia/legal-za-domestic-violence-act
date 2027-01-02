@@ -98,6 +98,7 @@ def dvaSection1HarassmentRelevantPlaces :
 theorem dva_s1_harassment_has_five_relevant_place_classes :
     dvaSection1HarassmentRelevantPlaces.length = 5 := by decide
 
+/-! Canonical section 1 source unit: `DVA:s1-def:L138:communication`. -/
 /-! The DVA defines "communication" as anything used to impart information or
 ideas, includes the listed media, and expressly excludes an electronic
 communication. The electronic-communication classification is a separate
