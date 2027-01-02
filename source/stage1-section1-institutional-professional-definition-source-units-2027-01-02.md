@@ -40,8 +40,11 @@ The batch does not import or formalise external statutory definitions or directi
 - [x] Public-health-official parent-to-child relation and cumulative predicate theorem added.
 - [x] Active-core import and executable inventory output added.
 - [x] Implementation exact-head full CI [53283156031](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283156031) passed, including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Documentation-synchronised exact-head full CI [53283422903](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283422903) passed.
 
 ## Boundary
 
 This is source-unit mapping only. It does not by itself close A5's exhaustive per-use audit, A1 version/effective-interval reconciliation, delegated-instrument verification or independent legal review.
+
+
+U-289 is accepted. Implementation exact-head CI [53283156031](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283156031) and documentation-synchronised exact-head CI [53283422903](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283422903) passed, including executable model inventory.
