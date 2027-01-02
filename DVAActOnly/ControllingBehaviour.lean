@@ -5,6 +5,8 @@ namespace DomesticViolenceAct
 /-!
 # DVA section 1: controlling behaviour
 
+Canonical source unit: `DVA:s1-def:L146:controlling-behaviour` (Act 14 of 2021, s 2).
+
 This module formalises the DVA definition of "controlling behaviour" inserted
 by Act 14 of 2021, section 2. The opening dependence/subservience effect is
 the qualification gateway. The four "includes" examples are illustrative,
@@ -30,6 +32,58 @@ inductive DVASection1ControllingBehaviourIllustration
   | deprivingMeansForIndependenceResistanceOrEscape
   | regulatingEverydayBehaviour
   deriving DecidableEq, Repr
+
+/-- The four nested source units for the enacted “includes” illustrations.
+The opening dependence/subservience effects remain in the parent definition. -/
+inductive DVASection1ControllingBehaviourSourceUnit
+  | paragraphA
+  | paragraphB
+  | paragraphC
+  | paragraphD
+  deriving DecidableEq, Repr
+
+def dvaSection1ControllingBehaviourSourceUnits :
+    List DVASection1ControllingBehaviourSourceUnit :=
+  [.paragraphA,.paragraphB,.paragraphC,.paragraphD]
+
+def dvaSection1ControllingBehaviourIllustrationForSourceUnit :
+    DVASection1ControllingBehaviourSourceUnit →
+      DVASection1ControllingBehaviourIllustration
+  | .paragraphA => .isolatingFromSourcesOfSupport
+  | .paragraphB => .exploitingResourcesOrCapacitiesForPersonalGain
+  | .paragraphC => .deprivingMeansForIndependenceResistanceOrEscape
+  | .paragraphD => .regulatingEverydayBehaviour
+
+def dvaSection1ControllingBehaviourSourceUnitForIllustration :
+    DVASection1ControllingBehaviourIllustration →
+      DVASection1ControllingBehaviourSourceUnit
+  | .isolatingFromSourcesOfSupport => .paragraphA
+  | .exploitingResourcesOrCapacitiesForPersonalGain => .paragraphB
+  | .deprivingMeansForIndependenceResistanceOrEscape => .paragraphC
+  | .regulatingEverydayBehaviour => .paragraphD
+
+theorem dva_s1_controlling_behaviour_source_unit_illustration_roundtrip
+    (unit : DVASection1ControllingBehaviourSourceUnit) :
+    dvaSection1ControllingBehaviourSourceUnitForIllustration
+      (dvaSection1ControllingBehaviourIllustrationForSourceUnit unit) = unit := by
+  cases unit <;> rfl
+
+theorem dva_s1_controlling_behaviour_illustration_source_unit_roundtrip
+    (illustration : DVASection1ControllingBehaviourIllustration) :
+    dvaSection1ControllingBehaviourIllustrationForSourceUnit
+      (dvaSection1ControllingBehaviourSourceUnitForIllustration illustration) =
+        illustration := by
+  cases illustration <;> rfl
+
+theorem dva_s1_controlling_behaviour_source_units_are_exact_illustration_image :
+    dvaSection1ControllingBehaviourIllustrations =
+      dvaSection1ControllingBehaviourSourceUnits.map
+        dvaSection1ControllingBehaviourIllustrationForSourceUnit := by
+  rfl
+
+theorem dva_s1_controlling_behaviour_source_unit_inventory_has_four_entries :
+    dvaSection1ControllingBehaviourSourceUnits.length = 4 := by
+  decide
 
 def dvaSection1ControllingBehaviourIllustrations :
     List DVASection1ControllingBehaviourIllustration :=
