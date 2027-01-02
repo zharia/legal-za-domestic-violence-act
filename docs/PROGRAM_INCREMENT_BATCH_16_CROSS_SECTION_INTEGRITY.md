@@ -25,7 +25,7 @@ The active-core civil-judgment-effect projection previously accepted the local r
 
 ## U-379 — remove unconsumed capture-consumer kind metadata — 2 January 2027
 
-**Rejected as an unused-field finding (false positive).** The same-module scan found only the declaration and fixture assignment, but cross-module consumers exist: `Section4CaptureLifecycle.lean` uses `consumerKind` to bind application, monitoring-notice and supporting-affidavit captures to their statutory lifecycle slots; `Section13Section5LifecycleJoin.lean` binds the s 5 interim-order capture to `.section5InterimProtectionOrder`. The field and fixture argument are restored. This is recorded as a cross-module consumer-edge audit lesson; no field removal is accepted. Source: `source/b2-u379-remove-unused-capture-consumer-kind-field-2027-01-02.md`.
+**Rejected as an unused-field finding (false positive).** The same-module scan found only the declaration and fixture assignment, but cross-module consumers exist: `Section4CaptureLifecycle.lean` uses `consumerKind` to bind application, monitoring-notice and supporting-affidavit captures to their statutory lifecycle slots; `Section13Section5LifecycleJoin.lean` binds the s 5 interim-order capture to `.section5InterimProtectionOrder`. The field and fixture argument are restored. This is recorded as a cross-module consumer-edge audit lesson; no field removal is accepted. The field restoration and cross-module consumers passed exact-head full CI [53354177557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53354177557). Source: `source/b2-u379-remove-unused-capture-consumer-kind-field-2027-01-02.md`.
 
 
 

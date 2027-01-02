@@ -2,7 +2,7 @@
 
 **Date:** 2 January 2027  
 **Workstream:** Batch 16E — unused-field / reverse-consumer audit  
-**Disposition:** FALSE POSITIVE — field retained; no unused-field defect accepted.
+**Disposition:** FALSE POSITIVE — field retained; no unused-field defect accepted. Restoration and all cross-module consumers verified by exact-head full CI [53354177557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53354177557) at `cc72d95c8230e57cac454a59dea3e2737afce607`.
 
 ## Initial candidate
 

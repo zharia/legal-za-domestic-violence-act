@@ -210,7 +210,11 @@ structure DVASection1HarassmentFacts where
 
   repeatedElectronicServiceContactOccurred : Prop := False
   contactByDVAElectronicCommunicationsService : Prop := False
+  /-- Non-gating s 1 harassment paragraph (b) source fact: the DVA applies
+  irrespective of whether a conversation ensues. -/
   conversationEnsued : Prop := False
+  /-- Non-gating s 1 harassment paragraph (b) source fact: the DVA applies
+  irrespective of whether information is conveyed to the complainant. -/
   informationWasConveyed : Prop := False
 
   repeatedSendingOrDeliveryOfPackagesOrOtherObjects : Prop := False

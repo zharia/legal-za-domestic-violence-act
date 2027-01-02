@@ -2,7 +2,7 @@
 
 **Date:** 2 January 2027  
 **Workstream:** Batch 16E — semantic-vacuity / missing-conjunct audit  
-**Status:** IMPLEMENTED; exact-head full CI pending
+**Status:** ACCEPTED — exact-head full CI [53354177557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53354177557) passed at `cc72d95c8230e57cac454a59dea3e2737afce607`
 
 ## Finding
 
@@ -25,4 +25,4 @@ The source-sensitive s 5/s 6 lifecycle model and its legal interpretation are re
 
 ## Verification
 
-**Acceptance condition:** exact-head full DVA-only CI, including import-boundary, proof-hygiene, pinned Lean/Lake, complete 408-target build and executable model inventory, must pass after these changes.
+**Verification:** exact-head full DVA-only CI [53354177557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53354177557) passed the import boundary, proof-hygiene scan, pinned Lean/Lake resolution, full 408-target build and executable model inventory.
