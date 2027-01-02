@@ -58,6 +58,33 @@ The consumer audit records no additional operative “related person” use in s
 **U-083 remains open.** This per-occurrence disposition does not resolve the legal meaning of “with regard to” and the five close-relationship criteria. The formal model retains the existing alternatives and court-assessment input without inventing a cumulative statutory test.
 
 
+## Primary-source occurrence crosswalk
+
+| Locator | Exact statutory marker | Primary Gazette collation |
+|---:|---|---|
+| 230 | s 1(1)(fB), defined-term label “related person abuse” | Act 14/2021 s 2, printed pp. 14–16; section-1 Minister-through-sexual-harassment exact collation |
+| 379 | s 1(1), harassment (a)(ii) | Act 14/2021 s 2, printed pp. 10–12; harassment/intimidation/physical-abuse exact collation |
+| 412 | s 1(1), harassment (h)(iii) | Act 14/2021 s 2, printed pp. 10–12; same collation |
+| 424 | s 1(1), harassment (i)(iv) | Act 14/2021 s 2, printed pp. 10–12; same collation |
+| 495 | s 1(1), “related person” definition parent | Act 14/2021 s 2, printed pp. 14–16; Minister-through-sexual-harassment exact collation |
+| 498 | s 1(1), defined-term label “related person abuse” | Act 14/2021 s 2, printed pp. 14–16; same collation |
+| 501 | s 1(1), related person abuse (a) | Act 14/2021 s 2, printed pp. 14–16; same collation |
+| 503 | s 1(1), related person abuse (b) | Act 14/2021 s 2, printed pp. 14–16; same collation |
+| 506 | s 1(1), related person abuse (c) | Act 14/2021 s 2, printed pp. 14–16; same collation |
+| 541 | s 1(1), sexual harassment (b)(ii) | Act 14/2021 s 2, printed pp. 14–16; same collation |
+| 1563 | s 7(5)(a) | Act 14/2021 s 13(c), printed folio 48; section-7 exact Gazette collation |
+| 1567 | s 7(5)(b) | Act 14/2021 s 13(c), printed folio 48; same collation |
+| 1572 | s 7(5)(c), first related-person occurrence | Act 14/2021 s 13(c), printed folio 48; same collation |
+| 1573 | s 7(5)(c), second related-person occurrence | Act 14/2021 s 13(c), printed folio 48; same collation |
+| 1657 | s 8(5)(a) | Act 14/2021 s 14(b), printed pp. 48–50; section-8 exact Gazette collation |
+| 1665 | s 8(5)(d) | Act 14/2021 s 14(b), printed pp. 48–50; same collation |
+| 1683 | s 9(1)(a) | Act 14/2021 s 15, printed pp. 50 and 52; section-9 exact Gazette collation |
+| 1687 | s 9(1)(b) | Act 14/2021 s 15, printed pp. 50 and 52; same collation |
+| 1946 | s 18(1)(b)(i) | Act 14/2021 s 23(a), printed pp. 56–58; section-18 exact Gazette collation |
+| 1948 | s 18(1)(b)(ii) | Act 14/2021 s 23(a), printed pp. 56–58; same collation |
+
+The line numbers are locators in the repository transcription; the statutory marker and Gazette operation/page group are the source crosswalk. The existing exact-text collations reproduce the enacted wording and record their transcription comparison. This crosswalk does not determine commencement/effective intervals, which remain subject to the project mandate.
+
 ## Primary Gazette collation map
 
 The exact enacted wording for each section group is available in the repository's Gazette collations:
@@ -81,7 +108,8 @@ These are the controlling Gazette text records for the relevant statutory groups
 - [x] Existing positive/negative consumer regressions identified.
 - [x] U-083 interpretation hold explicitly retained.
 - [x] Controlling Gazette collation identified for each of the five statutory section groups.
-- [ ] Each of the 20 line locators mapped to its exact Gazette paragraph and source-manifest entry.
+- [x] Each of the 20 line locators mapped to its exact statutory subsection/paragraph and controlling Gazette operation/page group.
+- [ ] Source-manifest/effective-interval record reconciled for each amended paragraph.
 - [ ] Exact-head documentation-synchronised full CI for this U-337 record.
 
 **Accounting:** U-337 is staged and adds zero to the accepted A5 term numerator until the two remaining gates pass. Current baseline remains 24/52 accepted and 28/52 open.
