@@ -1,3 +1,16 @@
+## U-325–U-328 — ACCEPTED; 16 detailed section 1 nodes
+
+- **U-325 (6 nodes):** third-party actor definition and nested participation units. Corrected paragraph (c)(i) source ID from L573:i to L572:i against B1/B2; exact-ID theorem, active-core projection and Main inventory updated. Documentation-synchronised full CI [53307508754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307508754) passed.
+- **U-326 (4 nodes):** respondent parent, direct-act/third-party-use alternatives and shared common-object continuation. Full CI [53307508754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307508754) passed.
+- **U-327 (3 nodes):** weapon parent, six opaque FCA classes and residual-object alternative with grievous-bodily-harm OR dangerous-wound threshold. Full CI [53307508754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307508754) passed.
+- **U-328 (3 nodes):** capture parent and conjunctive manner/format children; 17 named consumer kinds and same-clerk/document identity links. Full CI [53307538778](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307538778) passed.
+
+**Quantified update:** section 1 detailed semantic evidence advances from 151/184 to **167/184 (90.76%)**, leaving **17/184**. Whole-Act unit-level evidence advances from 687/720 to **703/720**, leaving **17/720**. These are evidence-accounting measures, not legal-completeness percentages. Structural source-path mapping remains 720/720.
+
+## U-329 — STAGED; 11 remaining contextual/definition nodes
+
+U-329 covers the section 1(1) contextual qualifier, prescribed, protection order and s 6 exclusion, related person, residence and its two internal units, sheriff, social worker and “this Act”. Existing predicates and exact source mappings are inventoried in `source/stage1-section1-remaining-contextual-definitions-eleven-unit-semantic-tranche-2027-01-02.md`. Exact-head full CI [53307727796](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307727796) is running; do not count U-329 until executable model inventory passes.
+
 ## U-319–U-324 — ACCEPTED; 15 additional detailed section 1 nodes
 
 - **U-319:** four electronic definition parents (electronic communication, network, service and service provider), accepted at documentation-synchronised full CI [53306874492](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306874492).
