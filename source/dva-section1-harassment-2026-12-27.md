@@ -57,3 +57,8 @@ The module is imported into `DomesticViolenceActCore`; core inventory theorems e
 ## Verification state
 
 The standalone harassment module passed exact-head workflow 52168338726 at commit `03c424082a3ac84ca2fa1423094cfedf04a76648`. Core integration and executable inventory are in workflows 52168358415 and 52168373412. These must pass at the final code head before the harassment increment is accepted. Source corrections and documentation updates are recorded separately; no acceptance is claimed solely from the module build.
+
+
+## Superseding current-Act semantic acceptance — 2 January 2027
+
+The earlier verification-state paragraph records the initial module integration and is superseded for the current Act-only model by U-265 source-unit acceptance and U-306's 21-unit semantic tranche. Documentation-synchronised exact-head full CI [53304206928](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304206928) passed, including full Lean build and executable model inventory. U-078 remains an explicit legal interpretation hold; no effective date is asserted from excluded proclamation material.

@@ -64,3 +64,8 @@ The section 1 harassment parent has nine top-level paragraphs and eleven nested 
 The unresolved paragraph (a) trailing belief-clause scope remains represented by both existing readings and is not decided by this source mapping. This preserves U-078 for legal/source resolution.
 
 Implementation: `DVAActOnly/HarassmentSourceUnits.lean`, active-core exact-image projections and executable Main inventory. Exact-head full CI pending.
+
+
+## Superseding U-265/U-306 verification — 2 January 2027
+
+The earlier pending-CI checkbox above is historical and superseded. U-265 source-unit mapping passed documentation-synchronised full CI [53273554055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273554055). The 21-unit U-306 semantic tranche, including current full-model integration, passed documentation-synchronised exact-head full CI [53304206928](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304206928). U-078 remains open; no paragraph (a) belief-clause construction is selected.

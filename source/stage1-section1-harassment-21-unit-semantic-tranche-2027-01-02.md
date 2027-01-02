@@ -1,7 +1,7 @@
 # Stage 1 section 1 semantic tranche — harassment (21 source units) — U-306
 
 **Date:** 2 January 2027  
-**Status:** ACCEPTED — source, model, proof/test, active-core and exact-head CI gates passed  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53304206928](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304206928) passed  
 **Parent:** `DVA:s1-def:L361:harassment`  
 **Source hierarchy:** `source/stage1-section1-harassment-source-units-2027-01-02.md`  
 **Semantic source record:** `source/dva-section1-harassment-2026-12-27.md`  
@@ -50,7 +50,7 @@ U-078 remains open: the trailing “which inspires the belief” clause in parag
 
 ## Verification
 
-U-265 source hierarchy and mapping passed documentation-synchronised full CI [53273554055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273554055). The current whole-repository code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean toolchain, complete Lean build and executable model inventory. The final documentation-synchronised head for this tranche must pass the same full workflow.
+U-265 source hierarchy and mapping passed documentation-synchronised full CI [53273554055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273554055). The current whole-repository code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean toolchain, complete Lean build and executable model inventory. The documentation-synchronised head `9cb8c5e9809139064a93af70d8e998840fcf4e3a` passed exact-head full CI [53304206928](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304206928), including executable model inventory. U-306 is accepted.
 
 ## Quantification
 
