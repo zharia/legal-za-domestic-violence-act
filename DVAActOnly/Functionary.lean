@@ -226,7 +226,7 @@ example : ¬ DVASection1FunctionaryDetailedQualifies
 
 example : DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .socialWorker False False False True False False False) := by
-  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies,DVASection1PublicHealthEstablishmentOfficialQualifies,DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
+  simp [functionaryFixture,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,DVASection1MedicalPractitionerQualifies,DVASection1HealthCarePersonnelQualifies,DVASection1PublicHealthEstablishmentOfficialQualifies,DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : DVASection1FunctionaryDetailedQualifies
     (functionaryFixture .publicHealthEstablishmentOfficial False False False False True True False) := by
