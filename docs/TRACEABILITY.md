@@ -1,6 +1,21 @@
+## Current quantified status — 2 January 2027
+
+Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
+
+- Section 1 detailed semantic evidence: **184/184 accepted; 0 outstanding**.
+- Whole-Act unit-level evidence: **720/720 accepted; 0 in the mapped evidence denominator**. Whole-Act global semantic assurance remains a separate Batch 16 gate.
+- Section 1 structural mapping: **185/185**; whole-Act source-path mapping: **720/720**.
+- ActRule inventory: **93/93**.
+- A5 candidate inventory: **52/52**; accepted bounded per-occurrence term dispositions: **23/52**; **29/52 remain open** under U-335.
+- Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability closure remains open.
+- Batch 16A–16F: **6 packages defined; 0/6 global sweeps accepted**.
+- Seven named legal/source holds U-056/U-076/U-078/U-083/U-096/U-177/U-299 remain open, together with s 6A/commencement/effective-interval questions. Independent qualified South African legal review has not been obtained.
+
+Latest verified implementation head: `3f34edd7fdd4b38db2d77ee6288853be219ad515`; exact-head full CI [53309476159](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309476159) passed. Latest documentation changes are awaiting their own exact-head CI; do not infer those runs have passed until confirmed.
+
 ## A5 per-occurrence closure — U-335 inventory
 
-The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **24/52 terms have accepted bounded per-occurrence dispositions and 28/52 remain open**. The remaining 28 are enumerated with existing evidence and required closure in `source/a5-remaining-28-term-occurrence-closure-register-2027-01-02.md`.
+The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **23/52 terms have accepted bounded per-occurrence dispositions and 29/52 remain open**. The remaining 29 are enumerated with existing evidence and required closure in `source/a5-remaining-29-term-occurrence-closure-register-2027-01-02.md`.
 
 The secondary consolidated-text index records 1,114 raw exact-string hits across the 29 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
 
@@ -20,9 +35,9 @@ The 184-node section 1 semantic/proof/test/consumer audit is now closed. Whole-A
 
 **Remaining work is no longer the 184-node section 1 semantic tranche.** Global A5 per-occurrence consumer closure, whole-Act Batch 16A–16F assurance, source/effective-interval reconciliation, the eight legal/source interpretation holds, and independent qualified South African legal review remain open.
 
-## Accounting reconciliation — 2 January 2027
+## Historical accounting reconciliation — superseded by U-330–U-334
 
-A denominator audit found that three later semantic revalidation batches had been added to the numerator a second time: U-313/U-314 re-audit nodes already counted under U-254/U-255; U-316/U-317 re-audit nodes already counted under U-252/U-253; and U-324 re-audits the seven domestic-relationship nodes already counted under U-256. Their proof/test improvements remain accepted, but they add **zero new source nodes**. The previous 178/184 and 714/720 totals were therefore overstated by 17. The corrected current totals are **161/184 detailed semantic nodes** and **697/720 unit-level evidence nodes**, leaving **23** in each accounting denominator. The source-path mapping remains 720/720. This correction does not discard any implementation or proof work.
+A denominator audit found that three later semantic revalidation batches had been added to the numerator a second time: U-313/U-314 re-audit nodes already counted under U-254/U-255; U-316/U-317 re-audit nodes already counted under U-252/U-253; and U-324 re-audits the seven domestic-relationship nodes already counted under U-256. Their proof/test improvements remain accepted, but they add **zero new source nodes**. The previous 178/184 and 714/720 totals were therefore overstated by 17. The corrected interim totals were 161/184 and 697/720. U-330–U-334 subsequently accepted the final 23 unique nodes, bringing the current totals to 184/184 and 720/720. The source-path mapping remains 720/720. This correction does not discard any implementation or proof work.
 
 ## U-329 — ACCEPTED; 11 contextual/definition source units
 
