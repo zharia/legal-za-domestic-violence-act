@@ -25,9 +25,9 @@ The 184-node section 1 semantic/proof/test/consumer audit is now closed. Whole-A
 
 **Remaining work is no longer the 184-node section 1 semantic tranche.** Global A5 per-occurrence consumer closure, whole-Act Batch 16A–16F assurance, source/effective-interval reconciliation, the eight legal/source interpretation holds, and independent qualified South African legal review remain open.
 
-## Accounting reconciliation — 2 January 2027
+## Historical accounting reconciliation — 2 January 2027 (superseded by U-330–U-334)
 
-A denominator audit found that three later semantic revalidation batches had been added to the numerator a second time: U-313/U-314 re-audit nodes already counted under U-254/U-255; U-316/U-317 re-audit nodes already counted under U-252/U-253; and U-324 re-audits the seven domestic-relationship nodes already counted under U-256. Their proof/test improvements remain accepted, but they add **zero new source nodes**. The previous 178/184 and 714/720 totals were therefore overstated by 17. The corrected current totals are **161/184 detailed semantic nodes** and **697/720 unit-level evidence nodes**, leaving **23** in each accounting denominator. The source-path mapping remains 720/720. This correction does not discard any implementation or proof work.
+A denominator audit found that three later semantic revalidation batches had been added to the numerator a second time: U-313/U-314 re-audit nodes already counted under U-254/U-255; U-316/U-317 re-audit nodes already counted under U-252/U-253; and U-324 re-audits the seven domestic-relationship nodes already counted under U-256. Their proof/test improvements remain accepted, but they add zero new source nodes. The corrected interim totals were 161/184 and 697/720. U-330–U-334 subsequently closed the final 23 unique nodes. Current totals are 184/184 and 720/720; see the current execution snapshot at the top of the quantified ledger.
 
 ## U-329 — ACCEPTED; 11 contextual/definition source units
 
