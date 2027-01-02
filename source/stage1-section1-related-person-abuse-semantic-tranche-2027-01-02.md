@@ -54,4 +54,4 @@ The current section 1 definition derives from Act 14 of 2021, s 2. Commencement 
 - [x] Exact-head full CI including executable model inventory — CI 53305993210.
 - [x] Documentation-synchronised exact-head full CI — CI 53305993210.
 
-**Acceptance:** U-315's five nodes are accepted at documentation-synchronised head `f31d3247`: section 1 detailed semantic evidence 131/184; whole-Act unit-level evidence 667/720. These are evidence-accounting measures, not legal-completeness percentages. This does not close global A5 per-occurrence assurance, Batch 16A–16F, U-083 or other legal/source holds, or independent legal review.
+**Acceptance:** U-315's five nodes are accepted at documentation-synchronised head `f31d3247`. U-315 adds five new nodes to the baseline: detailed semantic evidence advances from 118/184 to 123/184; whole-Act unit-level evidence advances from 654/720 to 659/720. This does not close global A5 per-occurrence assurance, Batch 16A–16F, U-083 or other legal/source holds, or independent legal review.
