@@ -5046,12 +5046,33 @@ example : ¬ DVASection6CrossExaminationRestrictionPermittedUnder
   simp [DVASection6CrossExaminationRestrictionPermittedUnder]
 
 example : ¬ DVASection6CrossExaminationRestrictionPermittedUnder
+    .ordinaryRelationalMeaning
+    { complainantIdentity := 20
+      respondentIdentity := 10
+      requestingPartyIdentity := some 30
+      externalSections51A51CApply := False
+      initiator := .ordinaryDomesticRelationshipWitnessRequest
+        { witnessIdentity := 30
+          respondentIdentity := 11
+          relationshipEstablished := True }
+      respondentHasLegalRepresentative := False
+      interestsOfJustice := True
+      courtOrdersRestriction := True
+      respondentDirectCrossExaminationPermitted := False
+      respondentMustPutQuestionsToCourt := True
+      courtRepeatsQuestionAccurately := True } := by
+  simp [DVASection6CrossExaminationRestrictionPermittedUnder]
+
+example : ¬ DVASection6CrossExaminationRestrictionPermittedUnder
     .section1DefinedTerm
     { complainantIdentity := 20
       respondentIdentity := 10
       requestingPartyIdentity := some 30
       externalSections51A51CApply := False
-      initiator := .ordinaryDomesticRelationshipWitnessRequest 30 True
+      initiator := .ordinaryDomesticRelationshipWitnessRequest
+        { witnessIdentity := 30
+          respondentIdentity := 10
+          relationshipEstablished := True }
       respondentHasLegalRepresentative := False
       interestsOfJustice := True
       courtOrdersRestriction := True
