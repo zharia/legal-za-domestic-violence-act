@@ -23,7 +23,7 @@ Added a one-entry parent inventory, canonical source ID, exact two-role image th
 - [x] No external identity/numbering scheme imported.
 - [x] Active-core import and executable Main inventory added.
 - [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Documentation-synchronised exact-head CI [53279616900](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279616900) passed.
 
 ## Boundary
 
