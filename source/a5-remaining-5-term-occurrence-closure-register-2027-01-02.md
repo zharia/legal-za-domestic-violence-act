@@ -18,9 +18,9 @@ The accepted numerator is now **48/52**, with **4/52 open**: child, clerk of the
 - Terms with a bounded, accepted per-occurrence disposition: **48/52**.
 - Terms still requiring complete per-occurrence disposition: **4/52**.
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
-- The secondary consolidated-text occurrence index records **81 raw singular exact-string hits** across these 4 terms (including overlapping electronic-communications compounds and non-operative matches). These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
+- The secondary consolidated-text occurrence index records **72 raw singular exact-string hits** across the four remaining terms (including overlapping electronic-communications compounds and non-operative matches). These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
-## Accepted per-occurrence disposition baseline — 47 terms
+## Accepted per-occurrence disposition baseline — 48 terms
 
 U-291 closes the 12 domestic-violence component terms: coercive behaviour; controlling behaviour; damage to property; economic abuse; elder abuse; emotional, verbal or psychological abuse; intimidation; physical abuse; related person abuse; sexual abuse; sexual harassment; spiritual abuse.
 
@@ -62,7 +62,9 @@ Further accepted per-occurrence dispositions:
 - Integrated electronic repository — U-363 classifies all 26 hits across s 1, ss 5–6 and s 6A; distinguishes 24 operative references from two headings, preserves same-repository identity and the s 6A(3)(i) capture/retention hierarchy, and does not infer commencement or operational availability.
 
 
-**Harassment is not counted as closed:** U-265 classifies all 12/12 literal hits, but U-078's paragraph (a) scope interpretation remains an open legal hold; the term is excluded from the 47/52 accepted numerator until that hold is resolved.\n\n
+- Capture — U-340/U-366/U-082: all nine lexical occurrences mapped; 17 statutory source-use-site classes bijectively mapped to 17 DVA-only consumers, with completeness, uniqueness, reverse-coverage proofs and exact-head full CI. External operational evidence is excluded; s 6A commencement remains unresolved.
+
+**Harassment is not counted as closed:** U-265 classifies all 12/12 literal hits, but U-078's paragraph (a) scope interpretation remains an open legal hold; the term remains excluded from the 48/52 accepted numerator until that hold is resolved.\n\n
 
 ## Remaining term-level closure queue
 
@@ -70,7 +72,6 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 
 | Term | Secondary raw hits | Existing bounded evidence | Remaining closure requirement |
 |---|---:|---|---|
-| capture | 9 | U-340/U-366 establish a 17-site source-use-site/consumer bijection; full CI passed | ACCEPTED within Act-only scope; s 6A commencement remains unresolved, external operational evidence excluded |
 | child | 25 singular + 4 plural-form matches | U-341 maps all 29 lexical locators to the definition and ss 2A, 2B, 4, 5, 7, 18B and 19 contexts | exact current primary-source paragraph reconciliation, Act 14/2021 s 2 effective-interval disposition, and per-use reverse-traceability acceptance remain open |
 | clerk of court | 31 | U-342 maps all 31 hits across s 1 and ss 4, 4A, 5, 6, 7, 8, 9, 10, 13 and 18A to DVA-only consumer families; two-role inventory has duplicate-free and exhaustive proofs; exact-head CI passed | exact current-source/version/effective-interval acceptance and independent legal review; external Magistrates' Courts Act s 13 appointment test remains opaque |
 | close relationship | 4 | U-343 maps all four hits to the s 1 definition parent/conclusion, domestic-relationship paragraph (f), and related-person definition; five criterion source units are mapped to the active DVA-only model | U-083 legal interpretation of “with regard to the following criteria” and terminal “or”, plus source/version and independent review |

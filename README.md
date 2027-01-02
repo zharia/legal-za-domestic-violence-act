@@ -19,7 +19,7 @@
 - A5 candidate terms: **52/52 inventoried; 48/52 accepted; 4/52 open**
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability assurance remains open.
 - Batch 16A–16F: **0/6 global sweeps accepted**.
-- U-340: nine “capture” occurrences mapped to 17 unique, exhaustive DVA-only consumer kinds; U-082 remains open.
+- U-340/U-366: nine “capture” occurrences mapped to 17 statutory source-use-site classes and 17 consumer kinds; U-082 accepted within Act-only scope. s 6A commencement remains unresolved.
 - U-341: 25 singular “child” hits plus four “children” inflection matches classified; primary-source/effective-interval and per-use acceptance remain open.
 - U-342: 31 “clerk of the court” occurrences mapped to DVA-only consumer families; role inventory has duplicate-free and exhaustive proofs; exact-head CI passed.
 - U-343: all four “close relationship” hits mapped to the definition, domestic-relationship and related-person contexts; U-083 remains open.

@@ -11,7 +11,7 @@ U-366 adds a 17-entry statutory source-use-site inventory, a total map to the ex
 
 ## U-366 — capture source-use-site bijection — 2 January 2027
 
-**Implementation commit:** 4b442c824ce9a720e582cd910e26b20d324a8230. Added a 17-entry statutory source-use-site inventory and a total mapping to the existing 17 consumer kinds. The formal checks cover exact count, duplicate-free site constructors, duplicate-free provision identifiers and exact mapped-list equality; the active core and executable inventory expose the result. **CI is pending** at this checkpoint. U-082's source-review and s 6A establishment/availability evidence remain open; A5 remains 47/52 accepted, 5/52 open.
+**Implementation commit:** 4b442c824ce9a720e582cd910e26b20d324a8230. Added a 17-entry statutory source-use-site inventory and a total mapping to the existing 17 consumer kinds. The formal checks cover exact count, duplicate-free site constructors, duplicate-free provision identifiers and exact mapped-list equality; the active core and executable inventory expose the result. **CI is pending** at this checkpoint. U-082 is accepted within the Act-only scope; s 6A commencement remains separately unresolved. External establishment/availability evidence is excluded; A5 is 48/52 accepted, 4/52 open.
 
 
 
