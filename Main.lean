@@ -200,6 +200,7 @@ def main : IO Unit := do
   IO.println s!"Section 18B Cabinet consultation portfolios: {dvaSection18BCabinetPortfolios.length}"
   IO.println s!"Section 18B other consultation offices: {dvaSection18BConsultationOffices.length}"
   IO.println "Section 18B(2)(e) public-education complaint subject: DVA-defined peace-officer identity link"
+  IO.println s!"Section 18B(2)(e) complaint-subject routes: {dvaSection18BComplaintSubjectRoutes.length}"
   IO.println s!"Section 2B protected-person classes: {dvaSection2BProtectedClasses.length}"
   IO.println s!"Section 17(2) imprisonment ceiling (months): {DVASection17Subsection2Penalty.maximumImprisonmentMonths}"
   IO.println s!"Section 17(4) imprisonment ceiling (months): {DVASection17Subsection4Penalty.maximumImprisonmentMonths}"

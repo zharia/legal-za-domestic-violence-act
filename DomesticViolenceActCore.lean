@@ -62,6 +62,7 @@ import DVAActOnly.ThisActDefinition
 import DVAActOnly.RemainingSection1SourceUnits
 import DVAActOnly.Educator
 import DVAActOnly.Functionary
+import DVAActOnly.Section18BPublicEducationComplaintSubjects
 import DVAActOnly.FunctionarySourceUnits
 import DVAActOnly.HealthCarePersonnel
 import DVAActOnly.IntegratedElectronicRepository
@@ -1570,6 +1571,15 @@ theorem act_only_core_s18b_2_e_public_education_includes_DVA_peace_officer_compl
     f.complaintInstitutionAvailableFor peaceOfficerFacts :=
   dva_s18b_2_e_public_education_includes_DVA_peace_officer_complaint_subject
     f h peaceOfficerFacts hPeaceOfficer
+
+theorem act_only_core_s18b_2_e_public_education_covers_all_DVA_complaint_subject_classes
+    (f : DVASection18BPublicEducationComplaintInstitutionFacts)
+    (h : DVASection18BPublicEducationComplaintInstitutionsCompliant f)
+    (subject : DVASection18BComplaintSubjectFacts)
+    (hSubject : DVASection18BComplaintSubjectQualifies subject) :
+    f.complaintInstitutionAvailableFor subject :=
+  dva_s18b_2_e_public_education_covers_all_DVA_complaint_subject_classes
+    f h subject hSubject
 
 theorem act_only_core_s18b_subsection3_requires_same_person_and_adequate_steps
     (f : DVASection18BDirectiveFailureFacts)
