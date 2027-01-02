@@ -21,3 +21,10 @@ The respondent definition has a distinct domestic-relationship gateway and two a
 ## Verification
 
 Exact-head full CI [52175049149](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52175049149) passed at `97c624f2652471dd934037ba06188d65d1286325`.
+
+
+## U-269 source-unit mapping — 2 January 2027
+
+The respondent definition parent has two alternative child routes: direct commission/alleged commission and use/alleged use of a third-party actor. The unnumbered common-object continuation (“an act of domestic violence against the complainant”) applies to both and is not a third route. Both alternatives retain the shared domestic-relationship gateway.
+
+Implementation: `DVAActOnly/RespondentSourceUnits.lean`, route-kind mappings, exact-image theorem, shared-gateway projection and executable Main inventory. Exact-head full CI pending.

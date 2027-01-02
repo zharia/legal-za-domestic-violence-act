@@ -33,5 +33,5 @@ The six conduct kinds, explicit/implicit expression modes, implied/expressed pro
 - [x] Two nested paragraph-(b) units preserved.
 - [x] Paragraph (b)(ii) maps to distinct complainant and related-person content natures.
 - [x] Exact-image proofs, active-core projections and executable inventory.
-- [ ] Exact-head full CI including executable model inventory.
+- [x] Exact-head full CI [53273657580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273657580) passed at implementation head `171709cc3899c2b83317ec5af5e9095228c8273d`, including executable model inventory.
 - [ ] Documentation-synchronised exact-head CI.
