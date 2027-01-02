@@ -1,3 +1,9 @@
+## 2 January 2027 — documentation and verification checkpoint
+
+U-242–U-246 are accepted at code head `e442ec32c7f88d80d2c121bfab09726fc48be143`; exact-head full CI [53239381599](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53239381599) passed. The A5 source record was corrected to distinguish the accepted 52-term candidate inventory/72-site prescribed-use slice from the still-open exhaustive 184-definition-unit per-occurrence consumer/proof/test audit. Stale U-242–U-246 verification-pending headings were corrected. Documentation head `e1f0752009339a6e75d0e45da5a672f530cddd6a` passed full exact-head CI [53241874023](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53241874023), including executable model inventory. Whole-project status remains **IN PROGRESS — NOT COMPLETE**.
+
+---
+
 ## 2 January 2027 — U-239 s 10(3) outcome notice / s 13(1)(a) ordinary-service composition — ACCEPTED
 
 Added `DVASection10Section13OutcomeNoticeServiceCompliant`. When a s 10(3) varied/set-aside outcome triggers the clerk's notice to both parties, each s 13(1)(a) ordinary-service record must use that exact notice and the correct complainant/respondent recipient. Each service record independently satisfies the s 13 actor qualification and prescribed-manner requirements. The s 10(3) prescribed-notice evidence is bound to the same notice facts. The clerk's s 10(3) responsibility to cause service is not misread as requiring the clerk personally to perform both s 13 services; the statutory clerk, sheriff or peace-officer service routes remain available. Separate service event identities are retained without imposing an unsupported same-event or distinct-event rule. No s 13 service requirement is imposed when the s 10(3) trigger is absent.
