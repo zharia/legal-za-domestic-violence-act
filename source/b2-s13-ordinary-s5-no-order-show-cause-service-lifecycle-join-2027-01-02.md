@@ -34,3 +34,7 @@ The first exact-head run [53220076621](https://github.com/zharia/legal-za-domest
 ## Remaining scope
 
 This is one bounded s 5/s 13 no-order ordinary-service composition. It does not close global Batch 16A–16F, U-157 substantive reverse traceability, statutory interpretation/commencement holds or independent qualified South African legal review. Whole-project status remains **IN PROGRESS — NOT COMPLETE**.
+
+## Related packet-service composition — U-236
+
+The application and supporting-affidavit packet is now separately joined to its s 13(1)(a) ordinary-service record by U-236, using the s 5 application identity as the packet identity and preserving the same respondent, clerk and service event. No per-affidavit identity is invented. U-236 is accepted at exact-head CI [53223034438](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223034438); see `source/b2-s13-ordinary-s5-no-order-application-packet-service-lifecycle-join-2027-01-02.md`.
