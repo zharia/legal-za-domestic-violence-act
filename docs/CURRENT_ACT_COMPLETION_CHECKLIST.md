@@ -1,3 +1,7 @@
+## Batch 10 acceptance update — 2 January 2027
+
+AR-091–AR-093 and the nine supplemental Schedule units are now accepted after full code-head CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454). ActRule semantic review is **93/93 accepted**; AR nested source-unit evidence is **507/507 accepted** after deduplicating eight shared edges; supplemental Schedule units are **9/9 accepted**. The detailed section 1 semantic tranche remains **62/184**, leaving **122/184**; 184/184 mapping and 185/185 structural mapping are already complete. See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`. The overall project remains incomplete because A5 global per-use closure, Batch 16 global assurance, the 122 section 1 semantic units, legal/commencement holds and independent legal review remain open.
+
 ## Controlling quantified checkpoint — 2 January 2027
 
 See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md` for denominator reconciliation and acceptance rules.
