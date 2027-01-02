@@ -10,7 +10,7 @@
 - Terms with a bounded, accepted per-occurrence disposition: **43/52**.
 - Terms still requiring complete per-occurrence disposition: **9/52**.
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
-- The secondary consolidated-text occurrence index records **185 raw singular exact-string hits** across these 9 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
+- The secondary consolidated-text occurrence index records **190 raw singular exact-string hits** across these 9 terms (including overlapping electronic-communications compounds and non-operative matches). These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
 ## Accepted per-occurrence disposition baseline — 43 terms
 
@@ -50,7 +50,7 @@ Further accepted per-occurrence dispositions:
 - Prescribed — U-359 reconciles all 67 literal hits to the 72 distinct operative use-site inventory, event/matter identity links, exact-length/no-duplicate/completeness proofs and explicit s 19 non-consumer dispositions.
 
 
-**Harassment is not counted as closed:** U-265 classifies all 12/12 literal hits, but U-078's paragraph (a) scope interpretation remains an open legal hold; the term is excluded from the 30/52 accepted numerator until that hold is resolved.\n\n**Functionary is not counted as closed:** U-297 adds all-seven-route s 18B(3) end-to-end consumer tests, but it is not a complete literal per-occurrence disposition for the ten occurrences of the term “functionary”.
+**Harassment is not counted as closed:** U-265 classifies all 12/12 literal hits, but U-078's paragraph (a) scope interpretation remains an open legal hold; the term is excluded from the 43/52 accepted numerator until that hold is resolved.\n\n
 
 ## Remaining term-level closure queue
 
@@ -68,12 +68,12 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 
 
 
-| domestic violence | 74 | U-257 and U-291 component routes | classify generic umbrella uses versus component-specific uses and preserve section-specific scope |
+
 | electronic communication | 27 | U-282/U-319 | classify communication representation, disclosure, storage, link, evidence and recipient uses |
 
 
-| electronic communications service | 34 | U-285/U-319 | classify conveyance, network and broadcasting exclusion uses |
-| electronic communications service provider | 22 | U-286/U-319 | classify person/entity and licensed/exempted provider routes at each use |
+| electronic communications service | 34 | U-285/U-319; U-360 maps all 34 literal hits to the s 1, s 5B and s 17 service/provider contexts | final bounded acceptance pending exact-head CI; preserve singular network wording and opaque broadcasting/network conditions |
+| electronic communications service provider | 22 | U-286/U-319; U-361 maps all 22 literal hits to s 1, s 5B and s 17 provider/employee roles | final bounded acceptance pending exact-head CI; keep Chapter 3 licence/exemption opaque and directed/host/employee identities distinct |
 
 
 
@@ -85,7 +85,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 
 
 
-| respondent | 108 | U-269/U-326/U-337 | U-337 line-indexes and section-classifies all 108 operative hits; final per-occurrence closure pending CI |
+
 
 
 
@@ -102,4 +102,4 @@ A term closes only when the repository contains:
 
 Do not use the secondary hit counts as acceptance denominators. Do not infer an operative consumer merely from a lexical match. Keep external enactments, delegated instruments, commencement and effective-interval questions opaque/open where the repository's source evidence does not establish them.
 
-**Next batch order:** finish U-336 complainant/respondent/protection-order occurrence closure and reverse traceability; complete U-337 domestic-violence consumer reconciliation and preserve the separate U-083 interpretation hold; complete U-338 prescribed-term occurrence closure; complete U-339 electronic-communications family and remaining institutional actors; then address integrated electronic repository. U-340–U-343 have recorded bounded capture/child/clerk/close-relationship mappings, with explicit legal/source holds remaining open where stated. U-338 and U-344–U-359 are accepted A5 term closures.
+**Next batch order:** complete staged U-360/U-361 electronic-service/provider dispositions after exact-head CI; then close the 27-hit electronic-communication term (U-362) while preserving the s 15(2)(d)/U-076 reference. Next address integrated electronic repository/s 6A and capture/U-082, then child, clerk and close-relationship/U-083 source/legal holds, and harassment/U-078. U-359 (prescribed) is accepted; U-340–U-343 remain bounded mappings with their stated legal/source holds. U-344–U-359 are accepted A5 term closures.
