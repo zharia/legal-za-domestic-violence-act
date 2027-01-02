@@ -480,6 +480,242 @@ theorem dva_s13_s5_ordinary_service_rejects_wrong_service_actor
 
 
 
+
+/-! U-233 positive witness: the s 5 respondent-service and s 13 ordinary
+service records are jointly satisfiable with the same sheriff, order,
+respondent and service event. -/
+
+private def u233Relationship : DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := 90
+    respondentIdentity := 20
+    route := .familyConsanguinityAffinityOrAdoption
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := True
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
+private def u233PhysicalAbuse : DVASection1DomesticViolenceFacts :=
+  { complainantIdentity := 90
+    form := .physicalAbuse
+    evidence := .physicalAbuse {
+      complainantIdentity := 90
+      mechanism := .physicalViolence
+      directedAtComplainant := True
+      substanceClass := none
+      substanceAdministrationWithoutConsent := False } }
+
+private def u233OrderFacts : DVASection5InterimProtectionOrderFacts :=
+  { applicationSubmittedUnderSection4_1_b := True
+    applicationComplainantIdentity := 90
+    applicationRespondentIdentity := 20
+    respondentNoticeGiven := True
+    respondentDomesticViolenceEvidenceLink := {
+      respondentFacts := {
+        respondentIdentity := 20
+        complainantIdentity := 90
+        domesticRelationshipEvidence := u233Relationship
+        respondentCommittedOrAllegedlyCommittedActOfDomesticViolenceAgainstComplainant := True
+        respondentUsedOrAllegedlyUsedThirdPartyActor := False
+        thirdPartyActorEvidence := none }
+      complainantEvidence := .direct {
+        personIdentity := 90
+        respondentIdentity := 20
+        isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+        domesticRelationshipEvidence := u233Relationship
+        domesticViolenceFacts := u233PhysicalAbuse }
+      domesticViolenceFacts := u233PhysicalAbuse }
+    courtSatisfiedPrimaFacieEvidenceOfDomesticViolence := True
+    complainantSufferingOrMaySufferHarmAsResult := True
+    issuingProtectionOrderImmediatelyNecessaryToProtectAgainstHarm := True
+    applicationCourtFacts := {
+      courtIdentity := 70
+      magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+    applicationCourtIdentity := 70
+    interimProtectionOrderIssued := True
+    interimOrderIdentity := 600
+    interimProtectionOrderInPrescribedForm := True }
+
+private def u233OrderCaptureConsumer : DVASection1CaptureConsumerFacts :=
+  { consumerKind := .section5InterimProtectionOrder
+    documentIdentity := 600
+    capturingClerkIdentity := 50
+    clerkFacts := {
+      personIdentity := 50
+      role := .clerk
+      appointedUnderReferencedMagistratesCourtsActSection13 := True }
+    captureFacts := {
+      documentIdentity := 600
+      repositoryFacts := {
+        repositoryIdentity := 10
+        establishedInTermsOfDVASection6A := True
+        establishedForDomesticViolenceProtectionOrders := True }
+      storedRepositoryIdentity := 10
+      documentStoredInRepository := True
+      mannerProvidedForInDVASection6A3iDirective := True
+      formatProvidedForInDVASection6A3iDirective := True } }
+
+private def u233LifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts :=
+  { orderFacts := u233OrderFacts
+    notificationFacts := {
+      clerkIdentity := 50
+      clerkFacts := u233OrderCaptureConsumer.clerkFacts
+      interimOrderIssued := True
+      complainantNotifiedImmediately := True
+      notificationInPrescribedFormAndManner := True
+      notificationEventIdentity := 610
+      interimOrderIdentity := 600 }
+    notificationComplainantIdentity := 90
+    orderIdentity := 600
+    orderCapture := u233OrderCaptureConsumer }
+
+private def u233OrderPrescribedLink : DVASection5InterimOrderPrescribedLinkFacts :=
+  { orderFacts := u233OrderFacts
+    formEvidence := {
+      useSite := .section5InterimOrderForm
+      eventIdentity := 600
+      matterIdentity := 600
+      prescribedMatter := {
+        matterIdentity := 600
+        providedForBySection19Regulation := True } } }
+
+private def u233NotificationPrescribedLink : DVASection5InterimNotificationPrescribedLinkFacts :=
+  { notificationFacts := u233LifecycleFacts.notificationFacts
+    formEvidence := {
+      useSite := .section5InterimOrderNotificationForm
+      eventIdentity := 610
+      matterIdentity := 600
+      prescribedMatter := {
+        matterIdentity := 600
+        providedForBySection19Regulation := True } }
+    mannerEvidence := {
+      useSite := .section5InterimOrderNotificationManner
+      eventIdentity := 610
+      matterIdentity := 600
+      prescribedMatter := {
+        matterIdentity := 600
+        providedForBySection19Regulation := True } } }
+
+private def u233RespondentServicePrescribedLink : DVASection5RespondentServicePrescribedLinkFacts :=
+  { serviceFacts := {
+      serviceActorFacts := {
+        route := .sheriff
+        actorIdentity := 30
+        clerkFacts := none
+        sheriffFacts := some {
+          personIdentity := 30
+          appointedUnderSheriffsActSection2 := True
+          actingSheriffAppointedUnderSection5 := False }
+        peaceOfficerFacts := none
+        peaceOfficerIdentifyingCourtIdentity := none }
+      directingCourtIdentity := 70
+      courtDirectedService := True
+      statutoryDocumentsServed := True
+      serviceEffectedInPrescribedManner := True
+      serviceEventIdentity := 620
+      servedMatterIdentity := 600
+      servedRespondentIdentity := 20 }
+    mannerEvidence := {
+      useSite := .section5RespondentServiceManner
+      eventIdentity := 620
+      matterIdentity := 600
+      prescribedMatter := {
+        matterIdentity := 600
+        providedForBySection19Regulation := True } } }
+
+private def u233EffectFacts : DVASection5InterimOrderEffectFacts :=
+  { orderFacts := u233OrderFacts
+    orderIdentity := 600
+    issuedOrderIdentity := 600
+    servedOrderIdentity := 600
+    servedRespondentIdentity := 20
+    orderIssued := True
+    noticeOfExistenceAndContentServedOnRespondent := True
+    serviceDateYYYYMMDD := 20270102
+    effectiveDateYYYYMMDD := 20270102
+    orderEffective := True }
+
+private def u233OrdinaryServiceFacts : DVASection13AffectedRecipientFacts :=
+  { serviceFacts := {
+      serviceActorFacts := {
+        route := .sheriff
+        actorIdentity := 30
+        clerkFacts := none
+        sheriffFacts := some {
+          personIdentity := 30
+          appointedUnderSheriffsActSection2 := True
+          actingSheriffAppointedUnderSection5 := False }
+        peaceOfficerFacts := none }
+      personAffectedIdentity := 20
+      documentIdentity := 600
+      serviceEventIdentity := 620
+      serviceLocation := .residence
+      serviceEffectedImmediately := True
+      serviceInPrescribedManner := True }
+    peaceOfficerFacts := none
+    servedPersonIdentity := some 20 }
+
+private def u233PositiveFixture : DVASection13Section5OrdinaryServiceLifecycleFacts :=
+  { lifecycleFacts := u233LifecycleFacts
+    orderPrescribedLinkFacts := u233OrderPrescribedLink
+    notificationPrescribedLinkFacts := u233NotificationPrescribedLink
+    respondentServicePrescribedLinkFacts := u233RespondentServicePrescribedLink
+    effectFacts := u233EffectFacts
+    ordinaryServiceFacts := u233OrdinaryServiceFacts }
+
+example : DVASection13Section5OrdinaryServiceLifecycleCompliant u233PositiveFixture := by
+  simp [DVASection13Section5OrdinaryServiceLifecycleCompliant,
+    DVASection5InterimOrderFullPrescribedLifecycleCompliant,
+    DVASection5InterimOrderPrescribedCaptureNotificationCompliant,
+    DVASection5InterimOrderCaptureNotificationLinked,
+    DVASection5InterimOrderPrescribedLinked,
+    DVASection5InterimNotificationPrescribedLinked,
+    DVASection5InterimOrderIssuanceCompliant,
+    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderCompliant,
+    DVASection5ClerkInterimOrderNotificationSatisfied,
+    DVASection5RespondentServicePrescribedLinked,
+    DVASection5And6DirectedServiceCompliant,
+    DVASection5And6ServiceActorQualifies,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection13AffectedRecipientCompliant,
+    DVASection13ServiceActorDefinitionLinkedQualifies,
+    DVASection13ServiceActorQualifies,
+    DVASection13ActorRouteMatchesSection5,
+    DVASection1CourtQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1DomesticViolenceEvidenceActorIdentity,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1PrescribedUseEvidenceQualifies,
+    DVASection1PrescribedQualifies,
+    DVASection1SheriffQualifies,
+    u233PositiveFixture,u233LifecycleFacts,u233OrderFacts,
+    u233OrderCaptureConsumer,u233OrderPrescribedLink,
+    u233NotificationPrescribedLink,u233RespondentServicePrescribedLink,
+    u233EffectFacts,u233OrdinaryServiceFacts,u233Relationship,u233PhysicalAbuse]
+
+
 /-! ## U-234 — ordinary immediate service of the s 5(4)(a) show-cause notice
 
 The no-interim-order branch has a distinct clerk-directed show-cause notice.
