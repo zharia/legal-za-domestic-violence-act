@@ -346,7 +346,7 @@ theorem dva_s2a_trigger_requires_same_protected_person_identity
     (f : DVASection2AFunctionaryReportingFacts)
     (h : DVASection2AReportingTrigger f) :
     f.protectedPersonEvidence.personIdentity = f.protectedPersonIdentity :=
-  (dva_s2a_trigger_requires_evaluated_reasonable_grounds f h).1
+  (dva_s2a_trigger_requires_evaluated_reasonable_grounds f h).1.1
 
 theorem dva_s2a_compliance_requires_report_and_risk_assessment
     (f : DVASection2AFunctionaryReportingFacts)
