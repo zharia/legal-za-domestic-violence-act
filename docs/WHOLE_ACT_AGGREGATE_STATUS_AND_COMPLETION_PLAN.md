@@ -1,3 +1,9 @@
+## Batch 10 — AR-091–AR-093 and Schedule source units — ACCEPTED
+
+The final 22-unit Batch 10 worklist is now accepted: 13 nested IDs covering s 20, Schedule, s 21 and s 22, plus nine supplemental Schedule parent/operative IDs. The unit-by-unit source/model/test matrix and reverse module mapping were already recorded; the current code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including the executable model inventory. The documentation-synchronised head must pass full CI before this status update is finalised.
+
+**Updated denominator:** AR-001–AR-093 **93/93 accepted**; unique AR nested source IDs **507/507** accepted; the nine supplemental Schedule units are accepted. Detailed section 1 semantic tranches remain **62/184**, with **122/184** still outstanding. Whole-Act source-path mapping remains 720/720. See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
+
 ## Controlling quantified checkpoint — 2 January 2027
 
 See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md` for denominator reconciliation and acceptance rules.
