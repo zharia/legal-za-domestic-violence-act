@@ -1,41 +1,16 @@
-# Current project checkpoint — 2 January 2027
+# A5 Act-only definition-to-operative-use audit — current status — 2 January 2027
 
-**Repository HEAD:** `c961306f2e10742fc4a117a84b998de5242743a8`; preceding implementation exact-head full CI [53339522281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53339522281) passed, including the full Lean build and executable model inventory. This commit synchronises status documentation; verify its own exact-head CI before treating the new documentation head as fully validated.
+**Verified baseline:** `5ae593fae7cfa693524e12e0a9a612b3cf896f30`; exact-head full CI [53347667182](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53347667182) passed.
 
-**A5:** 50/52 accepted (96.15%); 2/52 open (close relationship/U-083; harassment/U-078). Capture, child and clerk-of-the-court source/consumer dispositions are accepted within the Act-only corpus. The two interpretation-sensitive definitions retain explicit alternatives and unresolved legal holds.
+**A5:** 52/52 candidates inventoried; 50/52 per-occurrence term dispositions accepted; 2/52 open (U-078 harassment and U-083 close relationship). The 72/72 prescribed-use sites are inventoried and operationally joined. This does not establish a complete unique use-site/consumer-edge denominator or close every U-157 consumer/proof/test/reverse-declaration link.
 
-**Whole-Act outstanding gates:** U-157 substantive source-unit-to-predicate/proof/test or reasoned non-formalisation acceptance; Batch 16A–16F global cross-section assurance 0/6; unresolved commencement/interpretation holds; independent qualified South African legal review. The 720/720 source-path mapping, 693-node structural register and 93/93 ActRule inventory are structural routing results, not semantic acceptance. Do not combine overlapping workstream denominators into one completion percentage.
+**Other accepted evidence:** section 1 detailed semantic tranche 184/184; whole-Act unit-level evidence 720/720; source-path mapping 720/720; nested register 693/693 plus 27/27 Preamble/Schedule units; ActRule inventory 93/93; active-core reachability 154/154. These are bounded and overlapping evidence inventories, not an overall completion percentage.
 
-**Scope:** only the DVA and amending-Act text that amends it. External instruments, regulations, directives and other statutes remain opaque; proclamation-dependent commencement dates not established by the permitted corpus remain unresolved.
+Capture/U-082, child/U-367, clerk/U-368 and other accepted terms are closed within their documented Act-only source/consumer scopes. U-078 and U-083 retain explicit alternative formal interpretations pending qualified legal determination. External instruments and commencement dates absent from the permitted Act/amending-Act corpus remain opaque or unresolved.
 
----
-
-# Current project checkpoint — 2 January 2027
-
-**Last verified code head:** `a38450628ebb5b87d53c54f7f6c5254933491b82`; exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed the DVA-only import boundary, proof-shortcut scan, pinned Lean/Lake resolution, 408-target Lean build and executable model inventory.
-
-**A5:** 52/52 candidates inventoried; 50/52 per-occurrence dispositions accepted. U-078 (harassment belief-scope) and U-083 (close-relationship criteria) remain qualified legal-interpretation holds; both alternatives are represented. The 72/72 prescribed-use sites are inventoried and operationally joined. The detailed section 1 semantic tranche is 184/184 accepted.
-
-**Whole-Act evidence:** unit-level evidence 720/720; source-path mapping 720/720; structural nested-source register 693/693 plus 27/27 Preamble/Schedule units; ActRule inventory 93/93; active-core module reachability 154/154. These accepted bounded results do not establish global semantic non-vacuity or that every reachable declaration/field is consumed.
-
-**Remaining global gates:** U-157 / Batch 16E semantic-vacuity, unused-fact, declaration/field-consumption and reverse-use audit; Batch 16B–16F package-level cross-section assurance (1/6 packages accepted; Batch 16A closed); A3 commencement holds including s 6A; U-056/U-076/U-078/U-083/U-096/U-177/U-299 legal interpretation holds; and independent qualified South African legal review.
-
-**Scope:** current DVA 116 of 1998 and only amending-Act provisions that amend it. Regulations, forms, directives, other statutes, case law and external instruments remain opaque. Proclamation-dependent dates not established by the permitted enacted text remain unresolved.
+**Remaining A5/U-157 work:** complete per-occurrence consumer, proof, regression and reverse-declaration closure for every operative definition use; establish a unique use-site/consumer-edge denominator; reconcile every declaration/field to exact DVA text; retain explicit source/version/effective-interval boundaries. Batch 16A is accepted (1/6); Batch 16B–16F remain open (0/5). Independent qualified South African legal review remains external.
 
 ---
-
-## U-336 — STAGED; high-volume complainant/respondent/court/protection-order terms
-
-U-336 consolidates existing DVA-only models and consumer links for four high-volume candidate terms. Its source record is `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. The secondary comparison index reports 210/108/196/83 raw hits; these are discovery locators, not authoritative denominators. U-336's high-volume term family is closed under U-355/U-356/U-357: complainant 210/210, respondent 108/108 and protection order 88/88; court was already closed separately. Full code-head CI [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed; primary-source per-occurrence reconciliation and reverse traceability remain open for the other staged terms. The current bounded A5 baseline remains 23/52 terms accepted and 29/52 outstanding.
-## 2 January 2027 — U-301–U-304 A5 occurrence checkpoint — ACCEPTED
-
-U-301 Minister: 10/10 literal occurrences classified, 9/9 operative uses linked. U-302 nested functionary roles: 19/19 occurrences classified across six terms, seven functionary routes represented and tested. U-303 peace officer: 14/14 literal occurrences classified, 10/10 operative uses typed. U-304 sheriff: 6/6 literal occurrences classified, with three operative section groups consuming identity-bound sheriff evidence. Documentation-synchronised exact-head full CI [53302920232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53302920232) passed all gates, including executable model inventory. Source records are linked in the A5 audit and execution handoff.
-
-## 2 January 2027 — U-301 to U-303 occurrence closure checkpoint
-
-U-301 Minister: 10/10 literal occurrences classified; 9/9 operative occurrences linked. U-302 nested functionary roles: 19/19 occurrences classified across 6/52 terms, with all seven functionary routes represented and tested. Implementation head 3f2dc781afb837beecd9dca10f8b78e79c11e4f8 passed full CI [53298290000](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53298290000). U-303 peace officer: 14/14 literal occurrences classified; 10/10 operative uses have typed consumer dispositions; exact-head full CI [53300234866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53300234866) passed. Documentation-synchronised acceptance for U-301/U-302 remains pending; U-303 implementation acceptance is complete.
-
-**Remaining work is not reducible to one honest percentage.** Accepted mapping/inventory denominators are not semantic acceptance denominators. Outstanding assurance remains: (1) exhaustive A5 per-occurrence consumer/proof/test/reverse-declaration closure across 52 candidate terms and 184 detailed definition units; (2) Stage 1 semantic/version/proof/test acceptance for 720 mapped source units; (3) whole-Act semantic assurance for 93 ActRule rows; (4) global Batch 16A–16F cross-section vacuity, identity, chronology and reverse-traceability review; (5) bounded statutory interpretation and commencement holds U-056/U-076/U-078/U-083/U-096/U-177/U-299 and s 6A; and (6) independent qualified South African legal review. These workstreams overlap and must not be added as if they were disjoint counts.
 
 # Section 1 A5 definition-to-operative-use audit — Act-only pass — 28 December 2026
 

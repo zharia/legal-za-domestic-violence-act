@@ -17,7 +17,7 @@ Earlier 0/6 package-count statements below are historical checkpoints and are su
 - Replaced the s 9(1) negative regression's `simpa ... using` pattern with `simp ... at hQualified`; the simplifier already closes the contradiction, so the redundant subsequent tactic was removed.
 - No statutory predicate, qualification, identity join, fixture value or regression assertion was weakened.
 
-**U-373 ACCEPTED** as proof/linter hygiene only. Whole-core Batch 16E vacuity/unused-fact audit remains open; Batch 16A–16F global acceptance remains 0/6. Project remains **IN PROGRESS — NOT COMPLETE**.
+**U-373 ACCEPTED** as proof/linter hygiene only. Whole-core Batch 16E vacuity/unused-fact audit remains open; current Batch 16 position is 1/6 accepted (16A) and 0/5 accepted (16B–16F). Project remains **IN PROGRESS — NOT COMPLETE**.
 
 ## U-372 — multiline proof-shortcut scan gap closed — 2 January 2027
 

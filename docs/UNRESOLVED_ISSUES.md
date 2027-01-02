@@ -1,14 +1,35 @@
-## Current status correction — 2 January 2027
+## Current status — 2 January 2027
 
-U-330–U-334 subsequently completed the final 23 unique section 1 detailed semantic nodes. The earlier status text below saying Stage 1 semantic acceptance across 720 units remains outstanding is superseded for the documented 720-unit evidence denominator: **184/184 detailed section 1 semantic units and 720/720 whole-Act unit-level evidence records are accepted**, with source-path mapping 720/720. The remaining technical assurance is global A5 per-occurrence closure (**23/52 terms accepted; 29/52 open**), Batch 16A–16F global assurance (**0/6 global sweeps accepted**), source/effective-interval reconciliation and legal/source holds. Independent qualified South African legal review has not been obtained. U-299 remains open.
+**Verified baseline:** `main` at `5ae593fae7cfa693524e12e0a9a612b3cf896f30`; exact-head full CI [53347667182](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53347667182) passed.
 
-## U-299 — section 6(3)(b) witness and “domestic relationship” definition scope — OPEN
+- Section 1 detailed semantic tranche: **184/184 accepted**.
+- Whole-Act unit-level evidence: **720/720 accepted**; source-path mapping: **720/720**.
+- A5 candidates: **52/52 inventoried; 50/52 dispositions accepted; 2/52 open** (U-078 harassment and U-083 close relationship).
+- Prescribed-use sites: **72/72 inventoried and operationally joined**; U-157's unique consumer-edge and reverse-declaration completeness remains a separate audit.
+- DVA-only module reachability: **154/154**.
+- Batch 16A actor/protected-person continuity: **1/1 accepted**. Batch 16B–16F: **0/5 accepted**.
 
-Section 1 defines “domestic relationship” as a relationship between a complainant and respondent. Section 6(3)(b) permits a request by a witness who is in a domestic relationship with the respondent. The scope of the defined term when the requester is a witness distinct from the complainant is unresolved. The current model represents the requester as the complainant party in typed relationship evidence; this is provisional, not a legal determination.
+The 184/184, 720/720 and 154/154 results are bounded evidence inventories; they do not establish whole-core semantic non-vacuity or prove that every reachable declaration/field is consumed. No aggregate completion percentage is claimed.
 
-**Required:** qualified South African legal interpretation of the witness wording in its s 6 context. If the witness can be a distinct person, revise the model without falsely assigning complainant status. Do not close this issue by compilation.
+**Accepted hygiene work:** U-372 removed 26 proof-shortcut tactic uses and hardened the CI scan; U-373 removed the two resulting unused binders and a redundant s 9 proof command. Code CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed the full 408-target build and model inventory with zero Lean compiler warnings.
 
-Source: `source/dva-section6-3-b-witness-domestic-relationship-definition-scope-hold-2027-01-02.md`.
+**Still open:** U-157 / Batch 16E whole-core declaration/field consumption, semantic-vacuity and reverse-use audit; Batch 16B–16F global sweeps; U-056/U-076/U-078/U-083/U-096/U-177/U-299 interpretation holds; U-055/s 6A and other commencement intervals; independent qualified South African legal review.
+
+---
+
+## U-299 — section 6(3)(b) witness and “domestic relationship” scope — OPEN
+
+Section 6(3)(b) permits a request by a witness who is in a domestic relationship with the respondent. The unresolved question is whether “domestic relationship” imports the section 1 complainant/respondent defined-term structure or is used in its ordinary relational sense where the witness is distinct from the complainant in the proceeding.
+
+U-371 represents both interpretations in `DVASection6DomesticRelationshipWitnessInterpretation`:
+- `section1DefinedTerm`: the witness occupies the complainant-side role in typed section 1 relationship evidence, joined to the proceeding respondent.
+- `ordinaryRelationalMeaning`: a separate witness identity and respondent identity are carried; the request must identify that witness and the evidence must identify the proceeding respondent. The witness need not be the proceeding complainant. The relationship proposition remains opaque and imports no external test.
+
+The section 1 reading remains the provisional compatibility default. Neither reading is selected as law. Positive/negative regressions cover witness/requester identity, respondent identity and relationship qualification.
+
+**Required:** qualified South African legal interpretation of the phrase in its s 6 context. U-299 remains OPEN until that interpretation is obtained and documented. Compilation does not close this issue.
+
+Source: `source/dva-section6-3-b-witness-domestic-relationship-definition-scope-hold-2027-01-02.md` and `source/a5-u371-section6-3-b-witness-scope-alternatives-2027-01-02.md`.
 
 ## 2 January 2027 — U-292 to U-298 technical closures; U-299 legal hold
 
