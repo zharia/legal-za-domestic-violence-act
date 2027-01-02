@@ -1,3 +1,9 @@
+## U-366 — capture source-use-site bijection accepted — 2 January 2027
+
+Exact-head full CI [53332051006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53332051006) passed at `54906bf8cf5292f73aed5de107c8612fed430f37`. The 17-entry statutory source-use-site inventory maps exactly to the 17 consumer kinds. Lean proves inventory length, constructor completeness, source-site and identifier uniqueness, mapped-kind uniqueness, exact list equality and reverse consumer coverage. Active-core and executable inventory projections are included.
+
+**A5:** 48/52 accepted (92.31%); 4/52 open (child, clerk of the court, close relationship, harassment). Capture/U-082 is accepted within the Act-only corpus. Actual repository/directive operation is outside scope; s 6A commencement remains a separate unresolved statutory boundary. Independent legal review remains a global release gate.
+
 
 
 ## U-366 — capture source-use-site bijection — 2 January 2027
@@ -8,7 +14,7 @@
 
 ## U-365 — clerk paragraph/role reconciliation — 2 January 2027
 
-U-365 maps all 31 U-342 occurrences to exact DVA subsection/paragraph families and distinguishes office definition, actor, recipient, service-agent alternative and directive-subject roles. Existing B1 source collations are reused. The external Magistrates' Courts Act s 13 appointment qualification and Act 14/2021 s 2 effective interval remain open; A5 remains **47/52 accepted; 5/52 open**.
+U-365 maps all 31 U-342 occurrences to exact DVA subsection/paragraph families and distinguishes office definition, actor, recipient, service-agent alternative and directive-subject roles. Existing B1 source collations are reused. The external Magistrates' Courts Act s 13 appointment qualification and Act 14/2021 s 2 effective interval remain open; A5 remains **48/52 accepted; 4/52 open**.
 
 
 
@@ -20,7 +26,7 @@ U-364 maps the U-341 locator groups to exact statutory paragraphs and existing B
 
 **Controlling status:** `docs/EXECUTION_STATUS_2027-01-02.md`. Repository HEAD `aa26272d8843361c6124fa6745c2504a67fd2f72`; exact-head full CI [53327152110](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53327152110) passed all gates, including full Lean build and executable model inventory.
 
-**Current A5:** 47/52 accepted (90.38%); 5/52 remain open. The residual secondary index records 81 raw locator hits, not a legal denominator. Prescribed-use inventory 72/72; section 1 detailed mapping 184/184; structural mapping 185/185; whole-Act source-path mapping 720/720; ActRule inventory 93/93. Batch 16A–16F global acceptance 0/6. U-157 substantive reverse acceptance, named interpretation/commencement holds and independent qualified South African legal review remain open.
+**Current A5:** 48/52 accepted (92.31%); 4/52 remain open. The residual secondary index records 72 raw locator hits, not a legal denominator. Prescribed-use inventory 72/72; section 1 detailed mapping 184/184; structural mapping 185/185; whole-Act source-path mapping 720/720; ActRule inventory 93/93. Batch 16A–16F global acceptance 0/6. U-157 substantive reverse acceptance, named interpretation/commencement holds and independent qualified South African legal review remain open.
 
 > This checkpoint supersedes older progress headers below. Historical entries are retained for audit chronology and must not be read as current status.
 

@@ -1,3 +1,14 @@
+## Latest execution — 2 January 2027
+
+**HEAD:** `54906bf8cf5292f73aed5de107c8612fed430f37`; exact-head full CI [53332051006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53332051006) passed.
+
+- A5 per-occurrence term dispositions: **48/52 accepted; 4/52 open**.
+- U-366 accepts the capture source-use-site/consumer bijection: 17 statutory source-use-site classes map exactly to 17 consumer kinds, with completeness, uniqueness and reverse-coverage proofs.
+- U-082 Act-only formalisation accepted. The s 6A commencement boundary remains unresolved; actual repository/directive operation is outside the project scope and acceptance denominator.
+- Remaining A5 terms: child, clerk of the court, close relationship and harassment.
+- Whole-Act Batch 16A–16F global sweeps remain **0/6 accepted**; U-157 reverse acceptance and independent qualified South African legal review remain outstanding.
+- The legal subject remains the current DVA text only. See `docs/DVA_SCOPE_MANDATE.md` and the quantified ledger.
+
 ## Current execution — 2 January 2027
 
 **Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  

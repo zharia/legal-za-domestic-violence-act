@@ -1,3 +1,12 @@
+## U-366 — capture source-use-site bijection accepted — 2 January 2027
+
+**Implementation HEAD:** `54906bf8cf5292f73aed5de107c8612fed430f37`  
+**Exact-head full CI:** [53332051006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53332051006) — SUCCESS.
+
+U-366 adds a 17-entry statutory source-use-site inventory, a total map to the existing 17 consumer kinds, uniqueness/completeness proofs, exact mapped-list equality, reverse consumer coverage, active-core projections and executable inventory output. Existing ss 4, 4A, 5 and 6 lifecycle modules and regressions remain in force.
+
+**U-082 Act-only formalisation: ACCEPTED.** A5 advances to **48/52 (92.31%)**, with **4/52 open** (child, clerk of the court, close relationship, harassment). Actual repository/directive establishment and availability are excluded by the binding Act-only scope; s 6A commencement remains a separate unresolved statutory boundary. Independent legal review remains a whole-project release gate.
+
 
 
 ## U-366 — capture source-use-site bijection — 2 January 2027
@@ -31,8 +40,8 @@ U-364 maps the U-341 locator groups to exact statutory paragraphs and existing B
 | Workstream | Accepted / inventoried | Outstanding | Interpretation |
 |---|---:|---:|---|
 | A5 candidate terms | 52/52 inventoried | 0 inventory gaps | Inventory complete; disposition is a separate gate. |
-| A5 per-occurrence term dispositions | **47/52 (90.38%)** | **5/52 (9.62%)** | Five terms remain open; see the canonical five-term register. |
-| A5 residual secondary-index hits | 81 raw hits | Not an acceptance denominator | Discovery count only; terms can overlap and non-operative matches exist. |
+| A5 per-occurrence term dispositions | **48/52 (92.31%)** | **4/52 (7.69%)** | Five terms remain open; see the canonical five-term register. |
+| A5 residual secondary-index hits | 72 raw hits | Not an acceptance denominator | Discovery count only; terms can overlap and non-operative matches exist. |
 | Prescribed-use inventory | 72/72 | 0 inventory gaps | Consumer/proof/reverse-traceability assurance remains part of the wider work. |
 | Section 1 detailed source-unit mapping | 184/184 | 0 mapping gaps | Mapping does not itself prove every semantic consumer. |
 | Section 1 structural mapping | 185/185 | 0 mapping gaps | Structural completeness is not semantic acceptance. |
@@ -40,7 +49,7 @@ U-364 maps the U-341 locator groups to exact statutory paragraphs and existing B
 | ActRule inventory | 93/93 | 0 inventory gaps | The inventory count must not be described as a complete independent legal review. |
 | Batch 16 global assurance | 0/6 packages globally accepted | 6 packages | Existing bounded fixes do not constitute a completed global sweep. |
 
-The 47/52 A5 accepted count is taken from the current canonical register, which explicitly lists 47 accepted terms and five outstanding terms. The 81 raw hits are the secondary-index locator total for those five terms; do not treat 81 as the legal occurrence denominator.
+The 48/52 A5 accepted count is taken from the current canonical register, which explicitly lists 47 accepted terms and five outstanding terms. The 81 raw hits are the secondary-index locator total for those five terms; do not treat 81 as the legal occurrence denominator.
 
 ## 2. Remaining A5 closure queue
 

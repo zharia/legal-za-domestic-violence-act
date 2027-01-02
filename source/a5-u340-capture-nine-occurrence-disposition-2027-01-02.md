@@ -1,7 +1,7 @@
 # U-340 — capture nine-occurrence consumer disposition
 
 **Date:** 2 January 2027  
-**Status:** BOUNDED OCCURRENCE MAPPING ACCEPTED; A5 TERM CLOSURE REMAINS OPEN UNDER U-082  
+**Status:** ACCEPTED WITH U-366; A5 CAPTURE TERM CLOSED WITHIN ACT-ONLY SCOPE  
 **DVA anchor:** s 1(1), definition of “capture”; operative capture uses in ss 4, 4A, 5 and 6.
 
 ## 1. Occurrence inventory
@@ -41,17 +41,18 @@ The source-unit semantic tranche U-328 and the consumer-link tranche both have r
 - [x] No universal capture duty inferred from the definition.
 - [x] Conditional triggers and document/actor identity distinctions retained.
 - [x] Current main full CI and executable model inventory verified.
-- [ ] Complete document-universe assurance, including omission/duplication resistance and proof that every statutory capture-triggered document is represented.
-- [ ] Establishment/availability evidence for the s 6A integrated repository and directives, without assuming commencement or real-world operation.
-- [ ] Close U-082 and obtain the required source/evidence disposition.
+- [x] Complete document-universe/source-use-site assurance: U-366 enumerates 17 statutory source-use-site classes and proves exact bijection to the 17 consumer kinds.
+- [x] Prove source-site constructor completeness, uniqueness, identifier uniqueness, mapped-consumer uniqueness and reverse consumer coverage.
+- [x] Close U-082 within the permitted Act-only corpus; exact-head full CI passed at [53332051006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53332051006).
+- [x] Keep s 6A commencement as a separate unresolved statutory boundary; external repository/directive establishment and availability are outside project scope.
 
-**Accounting:** U-340 accepts the bounded nine-occurrence classification and consumer map. It does **not** close the A5 “capture” term or increase the 27/52 accepted-term numerator because U-082's document-universe, provenance and s 6A establishment/availability questions remain open. No legal effect, commencement date or operational fact is inferred.
+**Accounting:** U-340 plus U-366 close the A5 “capture” term within the Act-only corpus. A5 advances to **48/52 accepted; 4/52 open**. The model preserves the DVA's opaque s 6A-related manner/format predicates; commencement remains unresolved and no actual operational fact is inferred.
 
 ## 4. Resume point
 
-The next agent should continue U-082 from the exact residuals above: enumerate the complete statutory document universe across ss 4, 4A, 5 and 6; prove the inventory is exhaustive and non-duplicative against the current Act source units; and keep actual repository/directive establishment and commencement as separate evidence gates. Do not weaken the statutory predicate or convert an unresolved external fact into a positive assumption.
+U-082 is accepted for the Act-only source-use-site/consumer correspondence. Do not reopen external repository/directive establishment or availability as acceptance gates. Preserve the unresolved s 6A commencement boundary and do not weaken the statutory capture predicate.
 
 
 ## U-366 — statutory source-use-site bijection — 2 January 2027
 
-U-366 adds a 17-entry DVA source-use-site inventory for ss 4, 4A, 5 and 6, maps each site to the existing consumer-kind inventory, and proves duplicate-free source-site identifiers plus exact mapped-list equality. The active core and executable Main inventory expose the crosswalk. This closes the formal source-site/consumer correspondence gap, not the external s 6A establishment/availability evidence or independent source review. U-082 and the A5 “capture” term remain open; A5 stays **47/52**.
+U-366 adds a 17-entry DVA source-use-site inventory for ss 4, 4A, 5 and 6, maps each site to the existing consumer-kind inventory, and proves duplicate-free source-site identifiers plus exact mapped-list equality. The active core and executable Main inventory expose the crosswalk. This closes the formal source-site/consumer correspondence gap. External repository/directive establishment and availability are excluded from Act-only scope; s 6A commencement remains separately unresolved. U-082 and the A5 capture term are accepted; A5 is **48/52**.

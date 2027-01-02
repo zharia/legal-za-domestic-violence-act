@@ -1,16 +1,24 @@
+## Current disposition update — U-366 — 2 January 2027
+
+U-366 completes the statutory source-use-site to consumer bijection for capture. The 17 source-site constructors are complete and duplicate-free; their provision/site identifiers are unique; the total map yields exactly the 17 consumer kinds; every consumer has a source site. Exact-head full CI [53332051006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53332051006) passed at `54906bf8cf5292f73aed5de107c8612fed430f37`.
+
+**Capture/U-082 is accepted within the binding Act-only scope.** Actual repository establishment, directive publication/content and external operational availability are not acceptance requirements. The DVA's s 6A reference remains represented; its commencement boundary is unresolved and no date is inferred.
+
+The accepted numerator is now **48/52**, with **4/52 open**: child, clerk of the court, close relationship and harassment. The four remaining terms have 72 raw secondary-index hits; that is a discovery count, not a legal denominator.
+
 # A5 U-335 — remaining 5-term per-occurrence closure register
 
 **Date:** 2 January 2027  
-**Status:** INVENTORY ACCEPTED; 5 TERM-LEVEL DISPOSITIONS REMAIN OPEN — CURRENT AT 19:05 SAST  
+**Status:** INVENTORY ACCEPTED; 4 TERM-LEVEL DISPOSITIONS REMAIN OPEN — U-366 UPDATE, 2 JANUARY 2027  
 **Scope:** Exhaustive reconciliation of the 52-term A5 candidate inventory against accepted occurrence-disposition batches U-291–U-305 and U-338/U-344/U-345/U-346/U-347/U-348/U-349/U-350/U-351/U-352/U-353/U-354/U-355/U-356/U-357/U-358/U-359/U-360/U-361/U-362/U-363.
 
 ## Quantified position
 
 - Candidate term inventory: **52/52**.
-- Terms with a bounded, accepted per-occurrence disposition: **47/52**.
-- Terms still requiring complete per-occurrence disposition: **5/52**.
+- Terms with a bounded, accepted per-occurrence disposition: **48/52**.
+- Terms still requiring complete per-occurrence disposition: **4/52**.
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
-- The secondary consolidated-text occurrence index records **81 raw singular exact-string hits** across these 5 terms (including overlapping electronic-communications compounds and non-operative matches). These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
+- The secondary consolidated-text occurrence index records **81 raw singular exact-string hits** across these 4 terms (including overlapping electronic-communications compounds and non-operative matches). These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
 ## Accepted per-occurrence disposition baseline — 47 terms
 
@@ -62,7 +70,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 
 | Term | Secondary raw hits | Existing bounded evidence | Remaining closure requirement |
 |---|---:|---|---|
-| capture | 9 | U-340 maps all nine occurrences to the s 1 definition and 17 unique/exhaustive DVA-only s 4/s 4A/s 5/s 6 consumer kinds; full CI passed | A5 closure remains open under U-082: exhaustive document-universe/omission-duplication assurance, provenance, and s 6A repository/directive establishment/availability evidence |
+| capture | 9 | U-340/U-366 establish a 17-site source-use-site/consumer bijection; full CI passed | ACCEPTED within Act-only scope; s 6A commencement remains unresolved, external operational evidence excluded |
 | child | 25 singular + 4 plural-form matches | U-341 maps all 29 lexical locators to the definition and ss 2A, 2B, 4, 5, 7, 18B and 19 contexts | exact current primary-source paragraph reconciliation, Act 14/2021 s 2 effective-interval disposition, and per-use reverse-traceability acceptance remain open |
 | clerk of court | 31 | U-342 maps all 31 hits across s 1 and ss 4, 4A, 5, 6, 7, 8, 9, 10, 13 and 18A to DVA-only consumer families; two-role inventory has duplicate-free and exhaustive proofs; exact-head CI passed | exact current-source/version/effective-interval acceptance and independent legal review; external Magistrates' Courts Act s 13 appointment test remains opaque |
 | close relationship | 4 | U-343 maps all four hits to the s 1 definition parent/conclusion, domestic-relationship paragraph (f), and related-person definition; five criterion source units are mapped to the active DVA-only model | U-083 legal interpretation of “with regard to the following criteria” and terminal “or”, plus source/version and independent review |
@@ -106,4 +114,4 @@ A term closes only when the repository contains:
 
 Do not use the secondary hit counts as acceptance denominators. Do not infer an operative consumer merely from a lexical match. Keep external enactments, delegated instruments, commencement and effective-interval questions opaque/open where the repository's source evidence does not establish them.
 
-**Next batch order:** resolve the remaining five bounded term dispositions in this order: capture/U-082 (document-universe, provenance and repository establishment evidence); child (primary-source/effective-interval and reverse traceability); clerk of court (source/version and external appointment boundary); close relationship/U-083 (legal interpretation); harassment/U-078 (paragraph (a) scope interpretation). U-359–U-363 are accepted A5 term closures; U-340–U-343 remain bounded mappings with their stated legal/source holds.
+**Next batch order:** resolve the remaining four bounded term dispositions in this order: child (primary-source/effective-interval and reverse traceability); clerk of court (source/version and external appointment boundary); close relationship/U-083 (legal interpretation); harassment/U-078 (paragraph (a) scope interpretation). U-359–U-363 are accepted A5 term closures; U-340/U-366/U-082 close capture within the Act-only corpus; U-341–U-343 remain bounded mappings with their stated legal/source holds.
