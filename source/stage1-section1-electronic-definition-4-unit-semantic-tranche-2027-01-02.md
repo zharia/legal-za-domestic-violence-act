@@ -27,4 +27,4 @@ The source-unit mappings U-282/U-284/U-285/U-286 have their own documentation-sy
 
 ## Quantification
 
-U-319's four electronic-definition parent nodes are accepted. Section 1 detailed semantic evidence is 140/184; whole-Act unit-level evidence is 676/720. These are evidence-accounting measures, not legal-completeness percentages.
+U-319's four electronic-definition parent nodes are accepted. They add four new nodes: detailed semantic evidence advances from 126/184 to 130/184; whole-Act unit-level evidence advances from 662/720 to 666/720.
