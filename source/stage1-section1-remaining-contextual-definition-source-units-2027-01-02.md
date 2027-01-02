@@ -43,9 +43,14 @@ Sheriff appointment and social-worker registration qualifications remain externa
 - [x] Related-person alternatives and no-shared-residence boundary preserved.
 - [x] Prescribed and “this Act” external-reference boundaries preserved.
 - [x] Active-core import and executable inventory output added.
-- [ ] Exact-head full CI including executable model inventory.
+- [x] Exact-head full CI [53283612137](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283612137) passed, including executable model inventory.
 - [ ] Documentation-synchronised exact-head CI.
 
 ## Boundary
 
 This batch completes the detailed section 1 source-unit worklist only if both CI gates pass. It does not itself close the global A5 per-use consumer audit, A1 source/version/effective-interval reconciliation, legal commencement holds, or independent South African legal review.
+
+
+## Verification repair history
+
+The initial source-unit draft at `3ec257ba` passed the Lean build but failed the executable model inventory. The malformed type signature and the related-person projection were corrected in `e9914571`; the source-to-predicate projection was strengthened in `65a2425b`. Exact-head full CI [53283612137](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283612137) passed every gate, including executable model inventory. Project-wide documentation synchronisation remains pending.
