@@ -3,7 +3,7 @@
 **Issue:** U-250  
 **Date:** 2 January 2027  
 **Implementation:** `DVAActOnly/Section5ChildInvestigation.lean`  
-**Status:** Implemented; exact-head verification pending.
+**Status:** ACCEPTED — exact-head full CI passed.
 
 ## Source and statutory boundary
 
@@ -41,4 +41,4 @@ Existing child, application-court and investigation conditions remain unchanged.
 
 This is a bounded DVA section 5(1A)(a) identity and territorial-context correction. It does not formalise the Mediation in Certain Divorce Matters Act, determine its current version/effective interval, or resolve any legal interpretation hold. It does not close A5/U-157, whole-Act Stage 1, Batch 16A–16F, statutory/source/commencement holds or independent South African legal review.
 
-Implementation commits: `bf92ee43` (identity-bearing records and predicate joins), `56fc08b8` (correct qualification projection), `6fa2d306` (additional negative regressions and area-condition extraction). Exact-head full CI for the current implementation is pending. Do not accept U-250 until the executable model inventory and documentation-synchronised exact-head CI pass.
+Implementation commits: `bf92ee43` (identity-bearing records and predicate joins), `56fc08b8` (correct qualification projection), `6fa2d306` (additional negative regressions and area-condition extraction). Exact-head full CI [53249985648](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249985648) passed at implementation head `6fa2d30698efa452c3ca4d270657bd2a0d489dcf`, including executable model inventory. Documentation-synchronised exact-head CI remains the final acceptance gate.
