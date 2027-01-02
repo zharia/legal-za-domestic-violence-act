@@ -1,10 +1,14 @@
+## U-311/U-312 — ACCEPTED; current section 1 semantic count 118/184
+
+U-311 emotional/verbal/psychological abuse (9 units) and U-312 spiritual abuse (4 units) are accepted. Documentation-synchronised exact-head full CI [53305333571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305333571) passed all gates, including executable model inventory. Together with accepted U-307–U-310, the 35-node tranche batch raises detailed section 1 semantic coverage from 83/184 to **118/184 (64.13%)**, leaving **66/184**.
+
 ## U-307–U-310 — ACCEPTED; U-311/U-312 — DOCUMENTATION CI PENDING
 
 U-307 sexual harassment (7 units), U-308 sexual abuse (2), U-309 physical abuse (8), and U-310 intimidation (5) are accepted. Documentation-synchronised exact-head full CI [53304941455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304941455) passed all stages, including executable model inventory. These 22 units raise detailed section 1 semantic tranches from 83/184 to **105/184 (57.07%)**, leaving **79/184**.
 
 U-311 emotional/verbal/psychological abuse (9 units) and U-312 spiritual abuse (4 units) have source/model/test reconciliation complete; final documentation-synchronised CI is pending. If accepted, they add 13 units, moving the tranche count to 118/184 and leaving 66/184.
 
-## U-307–U-312 — six section 1 semantic tranches — DOCUMENTATION CI PENDING
+## U-307–U-312 — six section 1 semantic tranches — ACCEPTED
 
 - U-307 sexual harassment: 7 units; four routes, six paragraph-(b) conduct kinds and three content-nature alternatives.
 - U-308 sexual abuse: 2 units; four disjunctive effects and external-offence non-limitation.
@@ -13,7 +17,7 @@ U-311 emotional/verbal/psychological abuse (9 units) and U-312 spiritual abuse (
 - U-311 emotional/verbal/psychological abuse: 9 units; six general conduct descriptors, mental/psychological harm and eight optional illustrations with their own qualifiers.
 - U-312 spiritual abuse: 4 units; three disjunctive routes, six paragraph-(b) freedom interests, actor/respondent continuity and route-specific cumulative conditions.
 
-Source records: `source/stage1-section1-sexual-harassment-7-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-sexual-abuse-2-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-physical-abuse-8-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-intimidation-5-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-emotional-abuse-9-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-spiritual-abuse-4-unit-semantic-tranche-2027-01-02.md`. Existing mapping CIs and current full code CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454) passed. The combined 35 nodes are not counted as accepted until documentation-synchronised full CI passes. If accepted, detailed semantic coverage advances from 83/184 to 118/184, leaving 66/184.
+Source records: `source/stage1-section1-sexual-harassment-7-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-sexual-abuse-2-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-physical-abuse-8-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-intimidation-5-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-emotional-abuse-9-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-spiritual-abuse-4-unit-semantic-tranche-2027-01-02.md`. Existing mapping CIs and current full code CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454) passed. The combined 35 nodes are accepted at documentation-synchronised exact-head full CI [53305333571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305333571). Detailed semantic coverage advances from 83/184 to 118/184, leaving 66/184.
 
 ## U-307–U-311 — five section 1 semantic tranches — DOCUMENTATION CI PENDING
 
@@ -23,9 +27,9 @@ Source records: `source/stage1-section1-sexual-harassment-7-unit-semantic-tranch
 - U-310 intimidation: 5 units; eight route kinds and shared compulsion-intent/lawful-right gates.
 - U-311 emotional, verbal or psychological abuse: 9 units; six general conduct descriptors, mental/psychological harm, and eight optional illustrations with route-specific qualifiers.
 
-Source records: `source/stage1-section1-sexual-harassment-7-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-sexual-abuse-2-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-physical-abuse-8-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-intimidation-5-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-emotional-abuse-9-unit-semantic-tranche-2027-01-02.md`. Existing source mapping CIs and current full code CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454) passed. The combined 31 nodes are not counted as accepted until documentation-synchronised full CI passes. If accepted, detailed semantic coverage advances from 83/184 to 114/184, leaving 70/184.
+Source records: `source/stage1-section1-sexual-harassment-7-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-sexual-abuse-2-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-physical-abuse-8-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-intimidation-5-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-emotional-abuse-9-unit-semantic-tranche-2027-01-02.md`. Existing source mapping CIs and current full code CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454) passed. The 31 nodes in U-307–U-311 are accepted at documentation-synchronised exact-head full CI [53305333571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305333571). U-312 adds four further accepted nodes. Detailed semantic coverage is 118/184, leaving 66/184.
 
-## U-307–U-310 — four section 1 semantic tranches — DOCUMENTATION CI PENDING
+## U-307–U-310 — four section 1 semantic tranches — ACCEPTED
 
 - U-307 sexual harassment: 7 units, four routes, six paragraph-(b) conduct kinds, explicit/implicit modes, three content-nature alternatives and actor/target identity.
 - U-308 sexual abuse: 2 units, four disjunctive effects and external-offence non-limitation theorem.

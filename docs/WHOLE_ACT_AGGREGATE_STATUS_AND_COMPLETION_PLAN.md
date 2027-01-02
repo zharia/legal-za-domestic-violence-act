@@ -1,3 +1,7 @@
+## U-311/U-312 — ACCEPTED; current section 1 semantic count 118/184
+
+U-311 emotional/verbal/psychological abuse (9 units) and U-312 spiritual abuse (4 units) are accepted. Documentation-synchronised exact-head full CI [53305333571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305333571) passed all gates, including executable model inventory. Together with accepted U-307–U-310, the 35-node tranche batch raises detailed section 1 semantic coverage from 83/184 to **118/184 (64.13%)**, leaving **66/184**.
+
 ## U-307–U-310 — ACCEPTED; U-311/U-312 — DOCUMENTATION CI PENDING
 
 U-307 sexual harassment (7 units), U-308 sexual abuse (2), U-309 physical abuse (8), and U-310 intimidation (5) are accepted. Documentation-synchronised exact-head full CI [53304941455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304941455) passed all stages, including executable model inventory. These 22 units raise detailed section 1 semantic tranches from 83/184 to **105/184 (57.07%)**, leaving **79/184**.
