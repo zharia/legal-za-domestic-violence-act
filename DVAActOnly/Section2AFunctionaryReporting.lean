@@ -297,7 +297,7 @@ example : ¬ DVASection2AMayProvideOrRefer
         functionaryEvidence := functionarySocialWorker 1
         informationObtainedInCourseOfDuties := True
         protectedPersonIdentity := 1
-      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 10 }
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 10 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := True
@@ -420,11 +420,11 @@ example : DVASection2ACompliant
       functionaryEvidence := functionaryMedical 77
       informationObtainedInCourseOfDuties := True
       protectedPersonIdentity := 1
-      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .personWithDisability {
+      protectedPersonEvidence := DVASection1ProtectedPersonFacts.ofDisability 1 {
         impairment := .physical
         limitationSeverity := .moderate
         limitationOfFunctionOrDailyActivities := True
-        impairmentCausesLimitationOfFunctionOrDailyActivities := True })
+        impairmentCausesLimitationOfFunctionOrDailyActivities := True }
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := True
@@ -556,7 +556,7 @@ example : DVASection2AFullCompliance
         functionaryEvidence := functionaryMedical 77
         informationObtainedInCourseOfDuties := True
         protectedPersonIdentity := 1
-      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := True
@@ -589,7 +589,7 @@ example : ¬ DVASection2AFullCompliance
         functionaryEvidence := functionaryMedical 77
         informationObtainedInCourseOfDuties := True
         protectedPersonIdentity := 1
-      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := True
