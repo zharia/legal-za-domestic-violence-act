@@ -24,7 +24,7 @@ Added a one-entry source-unit inventory, canonical ID, exact two-route image the
 - [x] Express computer-system inclusion preserved as a separate alternative.
 - [x] No external ECA content imported.
 - [x] Active-core import and executable Main inventory added.
-- [ ] Exact-head full CI including executable model inventory.
+- [x] Exact-head full CI [53279749467](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279749467) passed, including executable model inventory.
 - [ ] Documentation-synchronised exact-head CI.
 
 ## Boundary
