@@ -30,4 +30,4 @@ Implementation commit: `062db1bac9e3a677be8f24094820c10054ea4cb9`. Exact-head fu
 
 ## Remaining scope
 
-This closes no statutory interpretation or commencement hold. U-096 and the remaining U-056/U-076/U-078/U-083/U-177 holds remain subject to authoritative-source reconciliation and qualified review. Global Batch 16A–16F, A5/U-157 and independent qualified South African legal review remain open. Whole-project status remains **IN PROGRESS — NOT COMPLETE**.
+This closes no statutory interpretation or commencement hold. The s 11(2) commencement interval remains separately unresolved under the permitted-source boundary. U-096 is a distinct s 18(1) trailing-authorisation interpretation question. Global Batch 16A–16F, A5/U-157 and independent qualified South African legal review remain open. Whole-project status remains **IN PROGRESS — NOT COMPLETE**.
