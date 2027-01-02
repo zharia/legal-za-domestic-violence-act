@@ -71,3 +71,8 @@ The existing nested source-unit register already contains the canonical parent c
 ## Act-only formalisation acceptance — 28 December 2026
 
 `DVAActOnly/ClerkOfCourt.lean` is integrated into `DomesticViolenceActCore` and the executable inventory. Both the clerk and expressly included assistant clerk require appointment under the DVA's referenced Magistrates' Courts Act s 13; the external appointment rule remains opaque. Exact-head full CI [52194164712](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52194164712) passed at `6e4b4d21a0edc1b846e3a224acc496e3cb9d15f8`, including the full DVA-only Lean build and executable inventory.
+
+
+## Binding commencement-scope correction — 2 January 2027
+
+The earlier 15 December 1999 and 14 April 2023 effective intervals assigned under Proclamations 97/R.117 are superseded. Under the binding DVA source reclassification in `source/primary-source-instrument-manifest.md`, proclamations are historical provenance only and are excluded from the permitted substantive corpus. The original Act s 22 and Act 14/2021 s 28(1) are proclamation-dependent; both effective intervals are **unresolved**. The enacted text and source unit `DVA:s1-def:L117:clerk-of-the-court` remain validated. Do not import proclamation-derived dates.

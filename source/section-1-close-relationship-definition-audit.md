@@ -90,3 +90,7 @@ CloseRelationshipJudicialAssessment now records the assessed complainant and oth
 ## DVA-only Lean alignment — 28 December 2026
 
 The current `DVAActOnly/Relationships.lean` implementation now has five criteria, with dependence and commitment combined as paragraph (b). It separates evidence, criteria considered and the court's conclusion; uses a non-empty selection provisionally; does not require all criteria or positive evidence for each; binds the assessment to the same parties; and keeps shared residence confined to s 1(1)(f). Exact-head full CI [52227809782](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227809782) passed at `80da50a78da224a1a2af8b9eab8ee598f556ef81`. U-083 remains unresolved.
+
+## Active DVA-only model and U-083 boundary — 2 January 2027
+
+The active current-law model is `DVAActOnly/Relationships.lean`: `DVASection1CloseRelationshipCriterion`, `DVASection1CloseRelationshipAssessment`, `DVASection1CloseRelationshipAssessmentConcernsParties` and `DVASection1CloseRelationshipAssessmentValid`. Parent source unit: `DVA:s1-def:L120:close-relationship`; children: L123(a), L125(b), L127(c), L129(d), L131(e). The legacy `DomesticViolence/Model.lean` is not current-law acceptance evidence. U-083 remains open; the non-empty-factor/court-conclusion treatment is provisional, not a final legal interpretation.

@@ -82,3 +82,8 @@ The existing nested register already contains the canonical candidate `DVA:s1-de
 ## Act-only formalisation and consumer acceptance — 28 December 2026
 
 `DVAActOnly/CareGiver.lean` now preserves the strict older-than-18 condition, the three DVA recipient classes, and daily-needs responsibility OR substantial contact. The recipient identity is bound to the same recipient's DVA class evidence. Child/disability definitions reuse DVA-only predicates; older-person qualification remains opaque. The functionary care-giver route consumes the nested typed record and binds its person identity to the functionary identity; section 2A reporting regressions cover valid and mismatched identities. Exact-head full CI [52193812557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52193812557) passed at `8530ceb03aefb0284bdda952318436147ef74632`.
+
+
+## Binding commencement-scope correction — 2 January 2027
+
+The earlier 14 April 2023 date assigned under Proclamation R.117 is superseded. Under the binding DVA source reclassification in `source/primary-source-instrument-manifest.md`, proclamations are historical provenance only and are excluded from the permitted substantive corpus. Act 14/2021 s 28(1) makes commencement of s 2 proclamation-dependent; the effective date for this definition is **unresolved**. The enacted text and source unit `DVA:s1-def:L111:care-giver` remain validated. Do not import R.117 to assign an effective date.
