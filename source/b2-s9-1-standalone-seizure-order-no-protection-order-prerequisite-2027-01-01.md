@@ -1,3 +1,5 @@
+> **Current acceptance — 2 January 2027:** U-219 is accepted. Exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed at `a38450628ebb5b87d53c54f7f6c5254933491b82`, including the executable model inventory. The pending status and “do not close” wording below are historical checkpoint text and are superseded by this verification.
+
 # Batch 16B/16E — Section 9(1) standalone weapon-seizure order
 
 **Date:** 1 January 2027  

@@ -2,7 +2,7 @@
 
 **Date:** 2 January 2027  
 **Status:** ACCEPTED — bounded technical identity-continuity package  
-**Package accounting:** 1/6 accepted (16.67%); Batch 16B–16F remain open.  
+**Package accounting:** 1/6 accepted (16.67%); Batch 16C–16F remain open.  
 **Verification baseline:** `a38450628ebb5b87d53c54f7f6c5254933491b82`, exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed, including the 408-target Lean build and executable model inventory.
 
 ## 1. Acceptance scope
@@ -58,5 +58,5 @@ The model tests only DVA-defined role identity, source-unit links and statutory 
 - [x] U-177, U-078 and U-083 interpretation holds are preserved without selecting a reading.
 - [x] External professional and statutory qualifications remain opaque.
 
-**Disposition: BATCH 16A ACCEPTED.** This closes the technical actor/protected-person continuity review. It does not settle U-177's legal meaning, close Batch 16B–16F, establish global semantic non-vacuity or constitute independent legal review. The overall Batch 16 package count advances to **1/6 accepted (16.67%)**.
+**Disposition: BATCH 16A ACCEPTED.** This closes the technical actor/protected-person continuity review. It does not settle U-177's legal meaning, close Batch 16C–16F, establish global semantic non-vacuity or constitute independent legal review. The overall Batch 16 package count advances to **1/6 accepted (16.67%)**.
 

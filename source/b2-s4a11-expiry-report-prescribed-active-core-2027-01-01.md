@@ -3,7 +3,7 @@
 **Date:** 1 January 2027  
 **Batch:** 16C / 16F — reporting integrity  
 **Issue:** U-212  
-**Status:** Implemented; exact-head full CI pending.
+**Status:** ACCEPTED — exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed at `a38450628ebb5b87d53c54f7f6c5254933491b82`, including the 408-target Lean build and executable model inventory.
 
 ## Finding
 
@@ -23,7 +23,7 @@ Existing negative theorems reject a wrong information use-site, wrong informatio
 
 Code commit: `976908f0088c905f23b43082224beac252dcfccf`.
 
-Exact-head full CI is pending. Acceptance requires the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, complete Lean build and executable model inventory.
+Exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed the DVA-only import boundary, whitespace, proof-shortcut scan, pinned Lean/Lake resolution, full 408-target build and executable model inventory.
 
 ## Remaining work
 

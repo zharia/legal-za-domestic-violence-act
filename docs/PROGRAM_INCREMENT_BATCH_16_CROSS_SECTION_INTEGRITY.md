@@ -1,11 +1,11 @@
-## 2 January 2027 — Batch 16A ACCEPTED
+## 2 January 2027 — Batch 16A and 16B ACCEPTED
 
-**Package count:** 1/6 accepted (16.67%); Batch 16B–16F remain open.  
-**Audit:** `source/b2-batch16a-actor-protected-person-continuity-2027-01-02.md`.
+**Package count:** 2/6 accepted (33.33%); Batch 16C–16F remain open.  
+**Audits:** `source/b2-batch16a-actor-protected-person-continuity-2027-01-02.md` and `source/b2-batch16b-order-court-proceeding-continuity-2027-01-02.md`.
 
-The actor/protected-person continuity review covers 10/10 actor-role groups and all 3/3 DVA protected-person classes, with accepted A5 occurrence/consumer records and cross-section identity joins U-172, U-174–U-179 and U-239–U-250. U-177's same-actor/separate-actor interpretation remains explicitly unresolved; both arrangements are represented. This is a technical package acceptance, not legal resolution.
+Batch 16A accepts 10/10 actor-role groups and 3/3 DVA protected-person classes. Batch 16B accepts 12/12 order/court/proceeding lifecycle families across ss 4–17. U-177's same-actor interpretation, U-076's s 15 cross-reference issue and U-055 commencement holds remain explicit; none is silently resolved.
 
-Earlier 0/6 package-count statements below are historical checkpoints and are superseded by this dated acceptance.
+Earlier 0/6 and 1/6 package-count statements below are historical checkpoints and are superseded by these dated acceptance records.
 
 ---
 
@@ -216,7 +216,7 @@ Source records:
 
 **Remaining project gates:** global Batch 16A–16F assurance; U-157 substantive reverse traceability; statutory interpretation/commencement holds U-056/U-076/U-078/U-083/U-096/U-177 and s 6A; independent qualified South African legal review; and exact-head CI after this documentation synchronization. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
-## U-219 — s 9(1) standalone seizure-order metadata correction — CI PENDING
+## U-219 — s 9(1) standalone seizure-order metadata correction — CLOSED; EXACT-HEAD FULL CI VERIFIED
 
 **Finding:** `DVASection9WeaponSeizureOrderFacts.protectionOrderIdentity` was never consumed by the s 9(1) predicate, s 9(2) custody/referral compositions or s 9(4) lifecycle. It was disconnected metadata.
 
@@ -224,13 +224,13 @@ Source records:
 
 **Correction:** Removed the unused field and its fixture value; added named positive regression `dva_s9_1_standalone_seizure_order_has_no_protection_order_prerequisite`. No new statutory condition was introduced. The s 9(4) trigger and s 6 order/court/respondent continuity remain unchanged.
 
-**Source record:** `source/b2-s9-1-standalone-seizure-order-no-protection-order-prerequisite-2027-01-01.md`. Code commits: `3992e1c3669b2987520a0264a7855429ef474fa0`, `90052201b2afb9bbad2f3dce76df6205219124cb`. Exact-head full CI [53209085304](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53209085304) was pending at checkpoint time. **Do not close U-219 until the executable model inventory and all other gates pass.**
+**Source record:** `source/b2-s9-1-standalone-seizure-order-no-protection-order-prerequisite-2027-01-01.md`. Code commits: `3992e1c3669b2987520a0264a7855429ef474fa0`, `90052201b2afb9bbad2f3dce76df6205219124cb`. Exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed at `a38450628ebb5b87d53c54f7f6c5254933491b82`, including the executable model inventory. U-219 is accepted for this bounded standalone-order correction.
 
 This is one bounded Batch 16B/16E correction; it does not close global Batch 16 or U-157.
 
 # Program Increment — Batch 16: Cross-section semantic integrity and vacuity review
 
-**Status:** Active  
+**Status:** Active — 2/6 packages accepted; Batch 16C–16F remain open.  
 **Date:** 1 January 2027  
 **Predecessor:** Batch 15 section 1 source hierarchy accepted at `2930621000a5ae708a8dfe12ed1b10a6c4043e5e` ([53112271359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53112271359)).  
 **Target:** Current DVA-only core and accepted source-unit mappings.
@@ -269,7 +269,7 @@ For every confirmed defect, update the model, active-core projection, regression
 ## Acceptance checklist
 
 - [x] Actor/protected-person identity continuity reviewed across all mapped consumers.
-- [ ] Order/court/proceeding identity continuity reviewed across cross-section compositions.
+- [x] Order/court/proceeding identity continuity reviewed across cross-section compositions.
 - [ ] Incident/communication/document/service/notification identity and chronology reviewed.
 - [ ] Alternatives, conditions, exceptions and discretion reviewed for under/over-constraint.
 - [ ] Semantic-vacuity, unused facts, duplicate definitions and active-core reachability reviewed.
@@ -787,9 +787,9 @@ The section 2B(1) report and reporter, section 2B(2) procedure, and section 2B(3
 
 The section 2A(2)–(3) reporting/procedure/protection composition already existed in `ReportingProtection.lean`, but the active core lacked a corresponding projection. Added `act_only_core_s2a_reporting_protection_uses_same_report_and_procedure`, projecting the existing report/reporter identity equalities, reporting trigger and both existing status/chronology equivalences without strengthening the predicate. Source: `source/b2-s2a-reporting-protection-active-core-projection-2027-01-01.md`. The initial projection was corrected to expose the exact linked conditions. Exact-head full CI passed at `43ae059778b42e70350738dad44c67399d6bea02`, [workflow 53202981139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53202981139), including the complete Lean build and executable model inventory. **U-211 closed** for this bounded active-core projection.
 
-## U-212 — section 4A(11) expiry-report prescribed information/manner active-core projection — IMPLEMENTED; CI PENDING
+## U-212 — section 4A(11) expiry-report prescribed information/manner active-core projection — CLOSED; EXACT-HEAD FULL CI VERIFIED
 
-The expiry-report prescribed-information and prescribed-manner composition already existed in `Section4APrescribedLink.lean`, with each evidence record bound to the same report identity and negative mismatch theorems. The active core exposed the base expiry-report notice/clerk lifecycle but not this composed prescribed-use link. Added `act_only_core_s4a_11_expiry_report_uses_prescribed_information_and_manner` to expose the existing predicate unchanged. Source: `source/b2-s4a11-expiry-report-prescribed-active-core-2027-01-01.md`. Code commit: `976908f0088c905f23b43082224beac252dcfccf`; exact-head full CI is pending. Do not close U-212 until all gates, including executable model inventory, pass.
+The expiry-report prescribed-information and prescribed-manner composition already existed in `Section4APrescribedLink.lean`, with each evidence record bound to the same report identity and negative mismatch theorems. The active core exposed the base expiry-report notice/clerk lifecycle but not this composed prescribed-use link. Added `act_only_core_s4a_11_expiry_report_uses_prescribed_information_and_manner` to expose the existing predicate unchanged. Source: `source/b2-s4a11-expiry-report-prescribed-active-core-2027-01-01.md`. Code commit: `976908f0088c905f23b43082224beac252dcfccf`; exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed at `a38450628ebb5b87d53c54f7f6c5254933491b82`, including the executable model inventory. U-212 is accepted for this bounded active-core projection.
 
 
 
