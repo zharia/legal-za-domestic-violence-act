@@ -4603,6 +4603,29 @@ theorem act_only_core_s8_2_issued_warrant_has_positive_identity
     0 < f.warrantIdentity :=
   dva_s8_2_issued_warrant_requires_positive_identity f h hWarrant
 
+theorem act_only_core_s6_3_b_witness_interpretation_inventory_is_exact :
+    dvaSection6DomesticRelationshipWitnessInterpretations.length = 2 ∧
+      dvaSection6DomesticRelationshipWitnessInterpretations.Nodup :=
+  ⟨dva_s6_3_b_witness_interpretations_are_two,
+   dva_s6_3_b_witness_interpretations_are_nodup⟩
+
+theorem act_only_core_s6_3_b_witness_default_is_provisional_defined_term_reading
+    (f : DVASection6CrossExaminationRestrictionFacts) :
+    DVASection6CrossExaminationRestrictionPermitted f =
+      DVASection6CrossExaminationRestrictionPermittedUnder
+        .section1DefinedTerm f :=
+  dva_s6_3_b_witness_default_preserves_defined_term_reading f
+
+theorem act_only_core_s6_3_b_ordinary_witness_binds_request_to_witness
+    (f : DVASection6CrossExaminationRestrictionFacts)
+    (h : DVASection6CrossExaminationRestrictionPermittedUnder
+      .ordinaryRelationalMeaning f) :
+    ∃ witnessIdentity relation,
+      f.initiator =
+        .ordinaryDomesticRelationshipWitnessRequest witnessIdentity relation ∧
+      f.requestingPartyIdentity = some witnessIdentity ∧ relation :=
+  dva_s6_3_b_ordinary_witness_requires_same_requester_identity_and_relationship f h
+
 theorem act_only_core_s6_final_order_uses_contextual_protection_order_definition
     (f : DVASection6ProtectionOrderDefinitionLinkFacts)
     (h : DVASection6ProtectionOrderDefinitionLinked f) :

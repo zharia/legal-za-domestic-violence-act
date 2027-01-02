@@ -504,11 +504,33 @@ def DVASection6Section5_4NoShowRouteQualifies
       f.notificationInPrescribedFormAndManner
   | .dischargeMatter => f.matterDischarged
 
+/-- U-299 preserves two candidate constructions of the phrase
+"a witness who is in a domestic relationship with the respondent":
+the section 1 defined-term reading, or an ordinary relational reading.
+Neither is declared settled law. -/
+inductive DVASection6DomesticRelationshipWitnessInterpretation
+  | section1DefinedTerm
+  | ordinaryRelationalMeaning
+  deriving DecidableEq, Repr
+
+def dvaSection6DomesticRelationshipWitnessInterpretations :
+    List DVASection6DomesticRelationshipWitnessInterpretation :=
+  [ .section1DefinedTerm, .ordinaryRelationalMeaning ]
+
+theorem dva_s6_3_b_witness_interpretations_are_two :
+    dvaSection6DomesticRelationshipWitnessInterpretations.length = 2 := by decide
+
+theorem dva_s6_3_b_witness_interpretations_are_nodup :
+    dvaSection6DomesticRelationshipWitnessInterpretations.Nodup := by decide
+
 inductive DVASection6CrossExaminationRestrictionInitiator
   | courtOwnAccord
   | complainantRequest
   | domesticRelationshipWitnessRequest
       (witnessRelationshipFacts : DVASection1DomesticRelationshipEvidence)
+  | ordinaryDomesticRelationshipWitnessRequest
+      (witnessIdentity : Nat)
+      (domesticRelationshipWithRespondent : Prop)
 
 inductive DVASection6FinalOrderServiceActor
   | clerkOfCourt
@@ -883,7 +905,8 @@ structure DVASection6CrossExaminationRestrictionFacts where
   respondentMustPutQuestionsToCourt : Prop
   courtRepeatsQuestionAccurately : Prop
 
-def DVASection6CrossExaminationRestrictionPermitted
+def DVASection6CrossExaminationRestrictionPermittedUnder
+    (interpretation : DVASection6DomesticRelationshipWitnessInterpretation)
     (f : DVASection6CrossExaminationRestrictionFacts) : Prop :=
   ¬ f.externalSections51A51CApply ∧
   ¬ f.respondentHasLegalRepresentative ∧
@@ -893,9 +916,48 @@ def DVASection6CrossExaminationRestrictionPermitted
   | .complainantRequest =>
       f.requestingPartyIdentity = some f.complainantIdentity
   | .domesticRelationshipWitnessRequest witnessRelationshipFacts =>
-      f.requestingPartyIdentity = some witnessRelationshipFacts.complainantIdentity ∧
-      witnessRelationshipFacts.respondentIdentity = f.respondentIdentity ∧
-      DVASection1DomesticRelationshipEstablished witnessRelationshipFacts
+      match interpretation with
+      | .section1DefinedTerm =>
+          f.requestingPartyIdentity = some witnessRelationshipFacts.complainantIdentity ∧
+          witnessRelationshipFacts.respondentIdentity = f.respondentIdentity ∧
+          DVASection1DomesticRelationshipEstablished witnessRelationshipFacts
+      | .ordinaryRelationalMeaning => False
+  | .ordinaryDomesticRelationshipWitnessRequest witnessIdentity relation =>
+      match interpretation with
+      | .section1DefinedTerm => False
+      | .ordinaryRelationalMeaning =>
+          f.requestingPartyIdentity = some witnessIdentity ∧ relation
+
+/-- Compatibility alias: the existing section 1 defined-term construction
+remains the provisional default pending qualified interpretation of U-299. -/
+def DVASection6CrossExaminationRestrictionPermitted
+    (f : DVASection6CrossExaminationRestrictionFacts) : Prop :=
+  DVASection6CrossExaminationRestrictionPermittedUnder
+    .section1DefinedTerm f
+
+theorem dva_s6_3_b_witness_default_preserves_defined_term_reading
+    (f : DVASection6CrossExaminationRestrictionFacts) :
+    DVASection6CrossExaminationRestrictionPermitted f =
+      DVASection6CrossExaminationRestrictionPermittedUnder
+        .section1DefinedTerm f := rfl
+
+theorem dva_s6_3_b_ordinary_witness_requires_same_requester_identity_and_relationship
+    (f : DVASection6CrossExaminationRestrictionFacts)
+    (h : DVASection6CrossExaminationRestrictionPermittedUnder
+      .ordinaryRelationalMeaning f) :
+    ∃ witnessIdentity relation,
+      f.initiator =
+        .ordinaryDomesticRelationshipWitnessRequest witnessIdentity relation ∧
+      f.requestingPartyIdentity = some witnessIdentity ∧ relation := by
+  rcases h with ⟨_,_,_,hInitiator⟩
+  cases hInit : f.initiator with
+  | courtOwnAccord => simp [hInit] at hInitiator
+  | complainantRequest => simp [hInit] at hInitiator
+  | domesticRelationshipWitnessRequest facts =>
+      simp [hInit, DVASection6CrossExaminationRestrictionPermittedUnder] at hInitiator
+  | ordinaryDomesticRelationshipWitnessRequest witnessIdentity relation =>
+      simp [hInit, DVASection6CrossExaminationRestrictionPermittedUnder] at hInitiator
+      exact ⟨witnessIdentity, relation, hInit, hInitiator.1, hInitiator.2⟩
 
 def DVASection6CrossExaminationRestrictionCompliant
     (f : DVASection6CrossExaminationRestrictionFacts) : Prop :=
@@ -4912,5 +4974,87 @@ example : DVASection5InterimProtectionOrderDutyApplies
     DVASection1DomesticViolenceEvidenceQualifies,
     DVASection1CoerciveBehaviourQualifies,
     DVASection1ControllingBehaviourQualifies]
+
+/-! U-299 alternatives: the ordinary-relational reading permits a witness
+distinct from the proceeding complainant, but binds the request to that
+witness identity and keeps the relationship proposition explicit/opaque. -/
+
+example : DVASection6CrossExaminationRestrictionPermittedUnder
+    .ordinaryRelationalMeaning
+    { complainantIdentity := 20
+      respondentIdentity := 10
+      requestingPartyIdentity := some 30
+      externalSections51A51CApply := False
+      initiator := .ordinaryDomesticRelationshipWitnessRequest 30 True
+      respondentHasLegalRepresentative := False
+      interestsOfJustice := True
+      courtOrdersRestriction := True
+      respondentDirectCrossExaminationPermitted := False
+      respondentMustPutQuestionsToCourt := True
+      courtRepeatsQuestionAccurately := True } := by
+  simp [DVASection6CrossExaminationRestrictionPermittedUnder]
+
+example : ¬ DVASection6CrossExaminationRestrictionPermittedUnder
+    .ordinaryRelationalMeaning
+    { complainantIdentity := 20
+      respondentIdentity := 10
+      requestingPartyIdentity := some 31
+      externalSections51A51CApply := False
+      initiator := .ordinaryDomesticRelationshipWitnessRequest 30 True
+      respondentHasLegalRepresentative := False
+      interestsOfJustice := True
+      courtOrdersRestriction := True
+      respondentDirectCrossExaminationPermitted := False
+      respondentMustPutQuestionsToCourt := True
+      courtRepeatsQuestionAccurately := True } := by
+  simp [DVASection6CrossExaminationRestrictionPermittedUnder]
+
+example : ¬ DVASection6CrossExaminationRestrictionPermittedUnder
+    .ordinaryRelationalMeaning
+    { complainantIdentity := 20
+      respondentIdentity := 10
+      requestingPartyIdentity := some 30
+      externalSections51A51CApply := False
+      initiator := .ordinaryDomesticRelationshipWitnessRequest 30 False
+      respondentHasLegalRepresentative := False
+      interestsOfJustice := True
+      courtOrdersRestriction := True
+      respondentDirectCrossExaminationPermitted := False
+      respondentMustPutQuestionsToCourt := True
+      courtRepeatsQuestionAccurately := True } := by
+  simp [DVASection6CrossExaminationRestrictionPermittedUnder]
+
+example : ¬ DVASection6CrossExaminationRestrictionPermittedUnder
+    .section1DefinedTerm
+    { complainantIdentity := 20
+      respondentIdentity := 10
+      requestingPartyIdentity := some 30
+      externalSections51A51CApply := False
+      initiator := .ordinaryDomesticRelationshipWitnessRequest 30 True
+      respondentHasLegalRepresentative := False
+      interestsOfJustice := True
+      courtOrdersRestriction := True
+      respondentDirectCrossExaminationPermitted := False
+      respondentMustPutQuestionsToCourt := True
+      courtRepeatsQuestionAccurately := True } := by
+  simp [DVASection6CrossExaminationRestrictionPermittedUnder]
+
+example : ¬ DVASection6CrossExaminationRestrictionPermittedUnder
+    .ordinaryRelationalMeaning
+    { complainantIdentity := 20
+      respondentIdentity := 10
+      requestingPartyIdentity := some 30
+      externalSections51A51CApply := False
+      initiator := .domesticRelationshipWitnessRequest s6DomesticRelationshipWitnessFacts
+      respondentHasLegalRepresentative := False
+      interestsOfJustice := True
+      courtOrdersRestriction := True
+      respondentDirectCrossExaminationPermitted := False
+      respondentMustPutQuestionsToCourt := True
+      courtRepeatsQuestionAccurately := True } := by
+  simp [DVASection6CrossExaminationRestrictionPermittedUnder,
+    s6DomesticRelationshipWitnessFacts,
+    DVASection1DomesticRelationshipEstablished]
+
 
 end DomesticViolenceAct
