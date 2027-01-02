@@ -166,7 +166,7 @@ Latest accepted code head `685c9ee2c69ec71cc08bb82625053f7669555ede` passed exac
 
 # Unresolved issues register
 
-**Last reviewed:** 1 January 2027  
+**Last reviewed:** 2 January 2027  
 **Overall status:** Open — the current-Act formalisation is incomplete. Historical-version and external-instrument tasks are excluded from the completion denominator. Historical out-of-scope work is quarantined and excluded from the completion denominator; see `docs/OUT_OF_SCOPE_QUARANTINE_REGISTER_2026-12-29.md`.
 
 **Current-Act update — 30 December 2026:** AR-050 / s 7(1)(d) had a concrete same-residence identity defect: the model stored the shared-residence identity but did not bind the specified part to that exact residence. The active predicate now requires equality between the specified-part parent residence and the order's shared-residence identity, with a negative mismatched-parent regression. Source: `source/dva-section7-1d-shared-residence-identity-2026-12-30.md`. Exact-head full CI [52684144367](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52684144367) passed all gates, including executable inventory. This does not close AR-050 or U-001/U-002.
