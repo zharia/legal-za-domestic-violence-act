@@ -1,3 +1,29 @@
+## 2 January 2027 — U-261 physical-abuse parent, four paragraphs and three nested substance units — IMPLEMENTED; VERIFICATION PENDING
+
+The section 1 parent `DVA:s1-def:L460:physical-abuse` maps four top-level paragraphs to the nine existing physical-abuse mechanisms. Paragraph (c) remains the parent of three nested source units mapped to the three DVA-listed substance classes. The open-ended `otherIncluded` mechanism remains separate from the nine enumerated mechanisms.
+
+Added four top-level source-unit constructors, three nested substance source-unit constructors, canonical ID projections, exact-image proofs for the nine mechanisms and three substance classes, active-core projections and executable Main inventory. Existing complainant-direction, substance qualification, non-consent and medication-withholding conditions remain unchanged.
+
+Source record: `source/stage1-section1-physical-abuse-source-units-2027-01-02.md`. Implementation commit: `4081aba88a977797b639634c6347b6b0e773a17e`. Exact-head full CI [53271888949](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271888949) has passed the import-boundary, whitespace, proof-hole, toolchain and complete Lean build stages; executable model inventory is still running. Final acceptance requires that gate and documentation-synchronised exact-head CI.
+
+**Quantification:** U-261 maps eight additional definition-unit nodes. If accepted, coverage will rise from 62/184 (33.70%) to 70/184 (38.04%). This is not the global A5 consumer acceptance numerator.
+
+## 2 January 2027 — U-260 economic-abuse parent and nested coercion targets — ACCEPTED
+
+The parent maps four numbered routes; paragraph (d) maps to two nested coercion targets. The non-exhaustive `otherIncluded` route is not counted as a fifth numbered paragraph. Exact-image proofs, route projection and active-core/Main inventory are recorded.
+
+Source: `source/stage1-section1-economic-abuse-source-units-2027-01-02.md`. Implementation CI [53271702259](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271702259) and documentation/source synchronisation CI [53271793139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271793139) passed. U-260 is accepted.
+
+**Quantification:** 62/184 nodes (33.70%) in accepted detailed tranches; 122/184 outside them. This is not the global A5 acceptance numerator.
+
+## 2 January 2027 — U-259 functionary parent and two paragraph source units — ACCEPTED
+
+Paragraph (a) maps to six direct occupational/care routes; paragraph (b) maps to the separate s 2A(1) designation route. Exact-image proof, active-core projection and executable inventory passed CI [53271484060](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271484060) and [53271564378](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271564378).
+
+## 2 January 2027 — U-258 child-exposure parent and two paragraph source units — ACCEPTED
+
+Paragraph (a) maps to seeing OR hearing; paragraph (b) maps to experiencing effects. CI [53271279969](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271279969) and [53271372350](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271372350) passed.
+
 ## 2 January 2027 — U-257 domestic-violence parent, sixteen forms and two nested entry units — ACCEPTED
 
 The section 1 parent `DVA:s1-def:L206:domestic-violence` is mapped to the existing sixteen-form DVA-only inventory. Sixteen top-level source units (a)–(j), including the inserted fA/fB and hA–hD labels, map bijectively to the sixteen `DVASection1DomesticViolenceForm` constructors. Paragraph (i) remains the parent of two nested units: residence entry and workplace/place-of-study entry. Those nested units map to the two existing premises groups; they are not flattened into top-level siblings.
