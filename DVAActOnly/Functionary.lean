@@ -190,7 +190,9 @@ private def functionaryFixture
       personIdentity := 77
       qualifiesUnderReferencedDefinition := health
       belongsToCategoryOrClassDesignatedAsFunctionaryUnderDVASection18BDirective := healthDesignated }
-    socialWorkerQualifies := socialWorker
+    socialWorkerEvidence := some {
+      personIdentity := 77
+      qualifiesUnderReferencedDefinition := socialWorker }
     publicHealthEstablishmentOfficialEvidence := some {
       personIdentity := 77
       employedByPublicHealthEstablishmentUnderReferencedDefinition := employed
@@ -240,7 +242,7 @@ example : DVASection1FunctionaryDetailedQualifies
       route := .additionalPersonDesignatedUnderSection2A1
       medicalPractitionerEvidence := none
       healthCarePersonnelEvidence := none
-      socialWorkerQualifies := False
+      socialWorkerEvidence := none
       publicHealthEstablishmentOfficialEvidence := none
       educatorEvidence := none
       careGiverEvidence := none
