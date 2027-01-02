@@ -147,7 +147,7 @@ theorem dva_s1_emergency_maintenance_child_beneficiary_requires_under_18
       f.beneficiaryEvidence.statusEvidence = .child ageInYears ∧ ageInYears < 18 := by
   cases hEvidence : f.beneficiaryEvidence.statusEvidence with
   | child ageInYears =>
-      refine ⟨ageInYears, hEvidence, ?_⟩
+      refine ⟨ageInYears, rfl, ?_⟩
       simpa [DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies, hEvidence] using h.1.1.2
   | personWithDisability facts =>
       have hImpossible : False := by
@@ -215,7 +215,7 @@ example : DVASection1EmergencyMonetaryReliefQualifies
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
-    DVASection1ProtectedPersonQualifies]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies]
 
 example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     (.maintenance
@@ -241,8 +241,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 13
         beneficiaryEvidenceIdentity := 13
         beneficiaryKind := .personWithDisability
-        beneficiaryEvidence := { personIdentity := 13, statusEvidence := .personWithDisability
-          { impairment := .physical
+        beneficiaryEvidence := { personIdentity := 13, statusEvidence := .personWithDisability { impairment := .physical
             limitationSeverity := .moderate
             limitationOfFunctionOrDailyActivities := True
             impairmentCausesLimitationOfFunctionOrDailyActivities := True } }
@@ -297,8 +296,7 @@ example : DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 19
         beneficiaryEvidenceIdentity := 19
         beneficiaryKind := .personWithDisability
-        beneficiaryEvidence := { personIdentity := 19, statusEvidence := .personWithDisability
-          { impairment := .sensory
+        beneficiaryEvidence := { personIdentity := 19, statusEvidence := .personWithDisability { impairment := .sensory
             limitationSeverity := .severe
             limitationOfFunctionOrDailyActivities := True
             impairmentCausesLimitationOfFunctionOrDailyActivities := True } }
@@ -335,8 +333,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 25
         beneficiaryEvidenceIdentity := 25
         beneficiaryKind := .personWithDisability
-        beneficiaryEvidence := { personIdentity := 25, statusEvidence := .personWithDisability
-          { impairment := .mental
+        beneficiaryEvidence := { personIdentity := 25, statusEvidence := .personWithDisability { impairment := .mental
             limitationSeverity := .moderate
             limitationOfFunctionOrDailyActivities := False
             impairmentCausesLimitationOfFunctionOrDailyActivities := True } }
@@ -364,7 +361,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
-    DVASection1ProtectedPersonQualifies]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies]
 
 example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     (.maintenance
@@ -381,7 +378,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
-    DVASection1ProtectedPersonQualifies]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies]
 
 example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     (.maintenance
