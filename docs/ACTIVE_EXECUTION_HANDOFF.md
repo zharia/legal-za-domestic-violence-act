@@ -1,8 +1,8 @@
-## 2 January 2027 — U-288 capture parent and two conjunctive children — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-288 capture parent and two conjunctive children — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
 
 The canonical parent `DVA:s1-def:L103:capture` maps to the two cumulative enacted children: directive-provided manner (a) AND format (b). The shared integrated-repository/directive qualifier applies to both and is not a third sibling. Directive contents remain opaque; s 6A's commencement exception remains open.
 
-Source record: `source/stage1-section1-capture-source-units-2027-01-02.md`. Implementation commit: `4eec8124129aa82b5f0d0e33b26e8b791efe8a68`; documentation/source record commit: `900e88854c0cf75a7218e1475b6b08a96b1360a9`. Exact-head full CI is pending.
+Source record: `source/stage1-section1-capture-source-units-2027-01-02.md`. Implementation commit: `4eec8124129aa82b5f0d0e33b26e8b791efe8a68`; implementation exact-head full CI [53282611492](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282611492) passed all stages, including executable model inventory. Source-record CI [53282632474](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282632474) passed; final project-wide documentation-synchronised CI remains pending.
 
 **Quantification:** U-288 maps three source-unit nodes. U-287 is now accepted, bringing accepted detailed section 1 source-unit coverage to 160/184 (86.96%). U-288's three nodes remain pending; if U-288 passes, coverage will become 163/184 (88.59%). This is not the global A5 per-use consumer acceptance numerator.
 

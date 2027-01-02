@@ -32,5 +32,5 @@ This source-unit mapping does not import directive content, infer that s 6A comm
 - [x] Conjunctive manner AND format relationship preserved.
 - [x] Shared repository/directive qualifier not misrepresented as a third child.
 - [x] Active-core import and executable Main inventory added.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Implementation exact-head full CI [53282611492](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282611492) passed, including executable model inventory.
+- [x] Source-record exact-head CI [53282632474](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282632474) passed. Project-wide documentation synchronisation remains pending.
