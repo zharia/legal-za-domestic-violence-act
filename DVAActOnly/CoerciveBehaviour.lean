@@ -5,6 +5,8 @@ namespace DomesticViolenceAct
 /-!
 # DVA section 1: coercive behaviour
 
+Canonical source unit: `DVA:s1-def:L135:coercive-behaviour` (Act 14 of 2021, s 2).
+
 This module formalises only the two alternatives in the DVA definition of
 "coercive behaviour", inserted by Act 14 of 2021, section 2. The complainant's
 lawful-right status remains an opaque factual/legal qualification; no external
