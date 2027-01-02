@@ -1,34 +1,34 @@
-## 2 January 2027 — U-264 spiritual-abuse parent and three paragraph units — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-264 spiritual-abuse parent and three paragraph units — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
 
 The section 1 parent `DVA:s1-def:L551:spiritual-abuse` maps three paragraph source units to three distinct mechanisms: advocacy of hatred constituting incitement; prevention of constitutional freedom; and manipulation of beliefs to justify or rationalise abuse. The six freedom interests remain internal to paragraph (b), not six additional paragraph units.
 
 Added source IDs, forward/reverse mappings, round-trip proofs, exact-image theorem, active-core projection and executable inventory. Existing incitement, prevention/freedom-interest and manipulation conditions remain unchanged.
 
-Source record: `source/stage1-section1-spiritual-abuse-source-units-2027-01-02.md`. Implementation commit: `7e7ac557dea63036188a005fd4425c3a342f3a79`. Exact-head full CI is pending.
+Source record: `source/stage1-section1-spiritual-abuse-source-units-2027-01-02.md`. Implementation commit: `7e7ac557dea63036188a005fd4425c3a342f3a79`. Exact-head full CI [53272661524](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272661524) passed, including executable model inventory. Documentation-synchronised exact-head CI is pending.
 
-**Quantification:** U-264 maps four definition-unit nodes (parent + three children). If accepted after U-263, coverage will rise from 84/184 (45.65%) to 88/184 (47.83%). This is not the global A5 consumer acceptance numerator.
+**Quantification:** U-264 maps four definition-unit nodes. Accepted coverage is 84/184 (45.65%); if U-264 documentation acceptance passes, it will rise to 88/184 (47.83%). This is not the global A5 consumer acceptance numerator.
 
-## 2 January 2027 — U-263 related-person-abuse parent and four routes — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-263 related-person-abuse parent and four routes — ACCEPTED
 
-The parent `DVA:s1-def:L490:related-person-abuse` maps four paragraph units bijectively to four distinct route kinds. Threat routes remain distinct from the completed-act route; violence/property-damage alternatives remain disjunctive; actor, complainant and related-person identity links remain unchanged.
+The parent maps four paragraph units bijectively to four distinct route kinds. Threat routes remain distinct from the completed-act route; violence/property-damage alternatives remain disjunctive; actor, complainant and related-person identity links remain unchanged.
 
-Source record: `source/stage1-section1-related-person-abuse-source-units-2027-01-02.md`. Implementation commit: `0e831b7ade70a5dfa76bc93f43d71b1bf1c1f793`. Exact-head full CI [53272508898](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272508898) passed, including executable model inventory. Documentation-synchronised exact-head CI is pending.
+Source record: `source/stage1-section1-related-person-abuse-source-units-2027-01-02.md`. Implementation CI [53272508898](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272508898) and documentation-synchronised CI [53272610586](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272610586) passed.
 
-**Quantification:** U-263 maps five nodes. If accepted, coverage will rise from 79/184 (42.93%) to 84/184 (45.65%). This is not the global A5 consumer acceptance numerator.
+**Quantification:** accepted coverage is 84/184 nodes (45.65%); 100/184 remain outside the accepted detailed tranches. This is not the global A5 consumer acceptance numerator.
 
 ## 2 January 2027 — U-262 emotional, verbal or psychological abuse parent and eight illustrations — ACCEPTED
 
-The parent `DVA:s1-def:L324:emotional-verbal-or-psychological-abuse` maps eight labelled examples to eight optional illustration kinds. The six general conduct descriptors remain a separate inventory; none of the examples becomes a mandatory qualification condition.
+The parent maps eight labelled examples to eight optional illustration kinds. The six general conduct descriptors remain a separate inventory; none of the examples becomes a mandatory qualification condition.
 
-Source record: `source/stage1-section1-emotional-abuse-source-units-2027-01-02.md`. Initial executable-inventory failure at Main's recursion-depth limit was corrected by scoped `maxRecDepth` setting in `Main.lean`. Corrected implementation CI [53272367710](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272367710) and documentation/source-synchronised CI [53272438672](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272438672) passed. U-262 is accepted.
+Source record: `source/stage1-section1-emotional-abuse-source-units-2027-01-02.md`. The initial executable-inventory failure at Main's recursion-depth limit was corrected by a scoped `maxRecDepth` setting. Corrected implementation CI [53272367710](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272367710) and documentation/source CI [53272438672](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272438672) passed.
 
-**Quantification:** 79/184 nodes (42.93%) in accepted detailed tranches; 105/184 outside them. This is not the global A5 acceptance numerator.
+**Quantification:** 79/184 nodes (42.93%) after U-262; this is not the global A5 acceptance numerator.
 
-## 2 January 2027 — U-261 physical-abuse parent, four paragraphs and three nested substance units — ACCEPTED
+## 2 January 2027 — U-261 physical-abuse parent and nested substance units — ACCEPTED
 
-The parent `DVA:s1-def:L460:physical-abuse` maps four top-level paragraphs to nine mechanisms. Paragraph (c)'s three nested source units map to three substance classes. The open-ended `otherIncluded` route remains separate; medication withholding does not inherit the substance non-consent condition.
+Four paragraphs map to nine mechanisms; three nested paragraph-(c) units map to three substance classes. The open-ended `otherIncluded` route remains separate; medication withholding does not inherit the substance non-consent condition.
 
-Source record: `source/stage1-section1-physical-abuse-source-units-2027-01-02.md`. Implementation CI [53271888949](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271888949) and documentation-synchronised CI [53272079545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272079545) passed. U-261 is accepted.
+Source record: `source/stage1-section1-physical-abuse-source-units-2027-01-02.md`. Implementation CI [53271888949](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271888949) and documentation-synchronised CI [53272079545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272079545) passed.
 
 **Quantification:** 70/184 nodes (38.04%) after U-261; this is not the global A5 acceptance numerator.
 
