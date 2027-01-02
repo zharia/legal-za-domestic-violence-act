@@ -22,20 +22,21 @@ This specification is governed by the repository's mandatory [AGENTS.md scope lo
 
 ### Current gate disposition — 2 January 2027
 
-- **A1 — principal Act source evidence:** technical source-evidence closure was recorded on 1 January 2027. The 35-component / 49-operation provision-version register, targeted Gazette page-image coverage, consolidated discrepancy register and 720/720 B1 source-path mapping are recorded. Independent qualified legal review remains a separate external gate.
+- **A1 — principal Act source evidence:** technical source-evidence closure was recorded on 1 January 2027. The 35-component / 49-operation provision-version register, targeted Gazette page-image coverage and discrepancy dispositions are recorded. Independent qualified legal review remains a separate external gate.
 - **A2 — amendment chronology/version indexing:** complete within the identified five-amending-Act corpus. The permitted-text interval register records dates only where the Acts themselves provide them; other proclamation-dependent or unstated intervals remain unresolved.
 - **A3 — commencement:** s 6A (U-055) and other effective intervals not established by the permitted Act/amending-Act text remain unresolved. This is a documented source-boundary limitation, not authority to search or import excluded proclamations.
-- **A5 — definitions:** 50/52 per-occurrence term dispositions are accepted. U-078 (harassment) and U-083 (close relationship) remain open for qualified legal interpretation; both candidate readings are represented. The 184/184 detailed section 1 semantic tranche is accepted. Per-occurrence definition-use consumer closure and prescribed-use consumer/proof/reverse assurance remain open.
-- **Whole-Act unit-level evidence:** 720/720 accepted. This is distinct from Batch 16 global cross-section semantic assurance, which remains 0/6.
+- **A5 — definitions:** all 52 candidates are inventoried; 50/52 per-occurrence dispositions are accepted. U-078 (harassment) and U-083 (close relationship) remain open for qualified legal interpretation; both candidate readings are represented. The 72/72 prescribed-use sites are inventoried and operationally joined.
+- **Bounded semantic/source evidence:** section 1 detailed semantic tranche 184/184; whole-Act unit-level evidence 720/720; section 1 structural mapping 185/185; ActRule inventory 93/93; DVA-only active-core module reachability 154/154.
+- **Global assurance:** Batch 16A–16F remains 0/6 accepted. U-157/Batch16E residual concerns semantic non-vacuity, actual declaration/field consumption, disconnected/redundant facts and reverse-use traceability. The 720/720 unit-evidence and 154/154 reachability results do not prove that global property.
 - **External acceptance:** independent qualified South African legal review remains outstanding and cannot be replaced by Lean compilation or CI.
 
 ### Required execution order from this checkpoint
 
-1. Preserve A1/A2 as technically closed; do not recreate completed source collations without a specific newly identified discrepancy.
-2. Keep A3 commencement/effective-interval questions explicitly unresolved where the permitted texts do not supply a date. Record the exact blocker and continue with independent work.
-3. Finish A5's per-occurrence definition-use consumer and prescribed-use consumer/proof/reverse assurance. Establish a unique use-site/consumer-edge denominator before claiming a percentage; do not reopen the accepted 184/184 semantic tranche or 720/720 unit-evidence denominator.
-4. Complete Batch 16A–16F global cross-section integrity sweeps and their positive/negative/boundary regressions.
-5. Resolve issue-specific legal holds only through qualified interpretation; preserve alternative readings until determined.
+1. Preserve A1/A2 and the accepted bounded evidence denominators; do not recreate completed source collations or unit inventories without a specific newly identified defect.
+2. Keep A3 commencement/effective-interval questions explicitly unresolved where the permitted texts do not supply a date.
+3. Complete U-157/Batch16E semantic-vacuity and unused-fact review across all reachable DVA-only modules; verify active declarations and structure fields are semantically consumed and reverse-linked to source/use evidence.
+4. Complete Batch 16A–16D and 16F global cross-section audits and their positive/negative/boundary regressions. Focused U-158–U-246 corrections do not substitute for package-level acceptance.
+5. Obtain qualified interpretations for U-078, U-083, U-056, U-076, U-096, U-177 and U-299; preserve alternatives until determined.
 6. Obtain independent qualified South African legal review.
 7. Reconcile documentation and verify exact-HEAD CI before any completion claim.
 

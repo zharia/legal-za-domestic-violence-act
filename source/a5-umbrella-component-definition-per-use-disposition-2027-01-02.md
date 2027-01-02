@@ -43,6 +43,6 @@ The generic downstream consumer path is the DVA-defined domestic-violence eviden
 
 - The literal occurrence search is against a secondary comparison transcription, not an authoritative current consolidation.
 - Source wording and legal effect still require the A1/B1 primary-source and effective-interval gates.
-- The remaining 40 A5 candidate terms still require their own per-use disposition; the whole 52-term audit remains open.
+- The whole-Act A5 term audit now records 50/52 per-occurrence dispositions accepted; only U-078 (harassment) and U-083 (close relationship) remain open for qualified legal interpretation. This bounded 12-term umbrella-component disposition is accepted and does not decide either remaining interpretation.
 - The 72/72 prescribed-use inventory, 185/185 structural source map and 184/184 detailed section 1 source-unit mapping are separate completed gates.
 - No conclusion is drawn about independent legal review or unresolved commencement/interpretation questions.

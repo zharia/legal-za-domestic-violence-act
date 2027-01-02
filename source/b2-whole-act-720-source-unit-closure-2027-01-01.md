@@ -37,9 +37,10 @@ Every module named in the source-unit matrices is imported by the active DVA-onl
 
 **Status: ACCEPTED.** 720/720 source paths have a source-unit-to-model/disposition mapping and reverse traceability.** The 693 nested-unit denominator and 27 Preamble/Schedule denominator reconcile exactly.
 
-This closure does **not** claim that every cross-section logical relationship is free of semantic vacuity, that all source-version/commencement intervals are resolved, or that external legal review is complete. The 720/720 unit-level evidence acceptance and source-path mapping are closed bounded deliverables. Separate remaining gates are:
-- A5 definition-use consumer and prescribed-use consumer/proof/reverse assurance; do not reopen the accepted 184/184 section 1 semantic tranche or 720/720 unit-level evidence denominator;
-- Batch 16A–16F global cross-section identity, chronology, conditionality and semantic-vacuity assurance;
-- U-078/U-083 and other named statutory interpretation holds;
+This closure does **not** claim that every cross-section logical relationship is free of semantic vacuity, that every reachable declaration/field is consumed, that all source-version/commencement intervals are resolved, or that external legal review is complete. The 720/720 unit-level evidence acceptance and source-path mapping are closed bounded deliverables. Separate remaining gates are:
+- U-157 / Batch 16E semantic-vacuity, unused-fact, declaration/field-consumption and reverse-use audit across the reachable active core;
+- Batch 16A–16D and 16F global cross-section actor, order, chronology, conditionality and correction assurance;
+- A5 U-078/U-083 qualified interpretation holds (50/52 per-occurrence dispositions accepted); the 72/72 prescribed-use sites are operationally joined;
+- U-056/U-076/U-096/U-177/U-299 issue-specific interpretation holds;
 - A3 commencement/effective-interval holds, including s 6A, where the permitted enacted texts do not supply a date;
 - independent qualified South African legal review.

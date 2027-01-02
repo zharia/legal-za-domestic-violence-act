@@ -3,7 +3,7 @@
 **Generated:** 23 December 2026  
 **Source:** `source/domestic-violence-act-116-of-1998.md`, SAFLII comparison transcription updated 3 April 2024.  
 **Authority boundary:** structural worklist derived from the comparison transcription; Gazette source authority remains in the A1 registers.  
-**Status:** corrected provisional hierarchy extraction with extensive targeted primary-source hierarchy dispositions. The register now contains **693 distinct source-unit IDs**: the existing 686-row hierarchy/source-version register plus seven separately registered unnumbered operative units (s 2 opening clause; s 11(1)(a) proviso; s 12(1) conclusion; s 16 operative sentence; two s 17 consequence connectors; and s 20 operative sentence). The 720-row B1 locator ledger now maps one-to-one to all 693 nested-register rows and all 27 rows in the separate Preamble/Schedule register. The 37 s 1 definition parents and s 2(c) previously absent from the locator ledger have been integrated there. The 720-row crosswalk now supplies unique canonical statutory path locators and bounded permitted-source acceptance for every nested-register node and every Preamble/Schedule node; zero candidate statutory paths remain. This closes structural row-set reconciliation and source-path verification, not semantic acceptance, amendment-effect analysis, active Lean mapping, proof/test coverage or independent legal review. The B1–B2 join's 676-row processing counter is a separately reconstructed historical input subset, not a statutory-unit denominator. Eight rows retain exact-head CI-pending notes for semantic/model increments. Section 18 has 16 labelled units plus two separately tracked unnumbered units (shared scope clause and trailing authorisation qualifier). The Schedule's four amendment rows are separately validated in the locator ledger; the nested register records its four labelled PHA child units.
+**Status:** structural source-unit register accepted: 693/693 nested IDs plus 27/27 Preamble/Schedule units reconcile to the 720/720 source-path ledger; whole-Act unit-level evidence is 720/720 accepted. A1 technical source evidence and A2 chronology/version indexing are closed within their stated scope. This register is not a substitute for Batch 16 global semantic-vacuity, active declaration/field consumption or independent legal review. U-157 / Batch 16E remains the residual semantic-consumption and reverse-use audit; A3 commencement and named legal-interpretation holds remain explicit.
 
 ## 1. Extraction result
 
@@ -672,12 +672,12 @@ These context-specific rules prevent repeated labels from being collapsed into o
 | 1001 | `(7)(c), on the complainant, the clerk of the court must—` | Cross-reference continuation, not a new statutory label. |
 | 1551 | `(a), be produced at the said enquiry as evidence.` | Cross-reference continuation, not a new statutory label. |
 
-## 5. Current remaining work — use-site and cross-section assurance
+## 5. Current remaining work — global semantic and cross-section assurance
 
-The structural register and whole-Act unit-level evidence are accepted at **720/720**. The original extraction-stage task list below is superseded by the A1 technical source-evidence closure, the 720/720 B1 source-path reconciliation and the 720/720 unit-level evidence acceptance. Do not repeat completed structural, semantic-tranche or Gazette-collation work without a specifically identified defect.
+The structural register, source-path mapping and whole-Act unit-level evidence are accepted at **720/720**. The original extraction-stage task list is superseded by the A1 technical source-evidence closure, A2 chronology/version closure and later 720/720 evidence acceptance. Do not repeat completed structural, source-version or Gazette-collation work without a specifically identified defect.
 
-1. Complete the remaining A5 definition-use consumer and prescribed-use consumer/proof/reverse assurance. Bind each operative use-site to its exact DVA paragraph, active predicate, positive/negative/boundary regression and reverse declaration path. Establish a unique use-site/consumer-edge denominator before reporting completion.
-2. Complete Batch 16A–16F global cross-section assurance: actor/protected-person continuity; order/court/proceeding continuity; incident/communication/document chronology; statutory alternatives and conditionality; semantic vacuity/unused facts/reachability; correction and reverse traceability.
+1. Complete U-157 / Batch 16E: audit every reachable declaration and structure field for actual semantic consumption, non-vacuous predicates, disconnected/redundant facts and reverse-use traceability to the accepted source-unit/use evidence.
+2. Complete Batch 16A–16D and 16F global cross-section assurance: actor/protected-person continuity; order/court/proceeding continuity; incident/communication/document chronology; statutory alternatives and conditionality; correction and reverse traceability.
 3. Preserve explicit unresolved legal interpretation and commencement boundaries; do not fill them with external instruments or inferred law.
 4. Reconcile any newly discovered discrepancy against the permitted enacted text and update the A1 discrepancy register with exact evidence.
 5. Obtain independent qualified South African legal review as a separate external acceptance gate.
@@ -686,7 +686,7 @@ The structural register and whole-Act unit-level evidence are accepted at **720/
 
 **Accepted:** 693/693 nested source-unit IDs and 27/27 Preamble/Schedule source units reconcile to the 720/720 B1 source-path ledger; whole-Act unit-level evidence is 720/720; A1 technical source evidence and A2 chronology/version indexing are complete within their stated scope.
 
-**Not implied by these acceptances:** global cross-section semantic integrity, exhaustive definition-use consumer closure, settled statutory interpretation, resolved commencement or independent legal approval. Those remain the A5 per-use consumer gate, Batch 16A–16F, A3 commencement holds, issue-specific legal holds and independent-review gate. The register's comparison transcription is a structural locator aid, not substantive legal authority; only the enacted Act and permitted amending-Act provisions supply legal propositions.
+**Not implied by these acceptances:** global cross-section semantic integrity, actual consumption of every declaration/field, non-vacuity of every cross-section predicate, settled statutory interpretation, resolved commencement or independent legal approval. Those remain U-157 / Batch 16E, Batch 16A–16D/16F, A3 commencement holds, issue-specific legal holds and independent-review gate. The register's comparison transcription is a structural locator aid, not substantive legal authority; only the enacted Act and permitted amending-Act provisions supply legal propositions.
 
 ## Source-line refresh after Preamble marginal line-number correction — 23 December 2026
 

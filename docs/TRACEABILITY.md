@@ -1,49 +1,40 @@
 # Current execution checkpoint — 2 January 2027
 
-**Last verified baseline before this documentation reconciliation:** `main` at `4cf18058ba8392d48c2a8db15322ee9dd55d591b`; exact-head CI [53345717727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53345717727) passed. The run includes the DVA-only import boundary, pinned Lean/Lake setup, whitespace and proof-shortcut checks, full Lean build and executable model inventory. This documentation batch requires its own exact-head CI before acceptance.
+**Last verified code baseline before this documentation reconciliation:** `main` at `a38450628ebb5b87d53c54f7f6c5254933491b82`; exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed, including the DVA-only import boundary, proof-shortcut scan, pinned Lean/Lake setup, full 408-target build and executable model inventory. This documentation batch requires its own exact-head CI before acceptance.
 
-## Source-gate position
+## Accepted source and model evidence
 
-| Gate | Current disposition | Remaining work |
-|---|---|---|
-| A1 — current Act source evidence | **Technical source-evidence closure recorded 1 January 2027** | Independent legal review remains external; do not reopen completed collations absent a specific discrepancy. |
-| A2 — amendment chronology/version index | **Complete within the identified five-amending-Act corpus** | Intervals not established by permitted enacted text remain explicitly unresolved. |
-| A3 — commencement/currency | **Blocked where permitted Act text supplies no commencement date** | U-055 / s 6A and other proclamation-dependent intervals remain unresolved. No proclamation may be imported as proof. |
-| A5 — section 1 definitions | **50/52 per-occurrence dispositions accepted** | U-083 close relationship and U-078 harassment remain qualified legal-interpretation holds. |
-| Section 1 detailed semantic tranche | **184/184 accepted** | Distinct from the remaining A5 definition-use consumer audit. |
-| Whole-Act unit-level evidence | **720/720 accepted** | No outstanding units in this bounded evidence denominator. Batch 16 global assurance remains separate. |
+| Deliverable | Accepted | Remaining |
+|---|---:|---:|
+| A1 current-Act technical source evidence | Complete | Independent legal review only; no identified source-collation gap. |
+| A2 amendment chronology/version index | Complete within five identified amending Acts | Intervals not stated by permitted enacted text remain unresolved. |
+| Section 1 detailed semantic tranche | 184/184 | 0 |
+| Section 1 structural mapping | 185/185 | 0 |
+| Whole-Act unit-level evidence | 720/720 | 0 |
+| Whole-Act source-path mapping | 720/720 | 0 |
+| ActRule inventory | 93/93 | 0 |
+| DVA-only module reachability | 154/154 | 0 orphan modules |
+| A5 definition candidates | 52/52 inventoried; 50/52 dispositions accepted | U-078 and U-083 remain legal-interpretation holds. |
+| Prescribed-use sites | 72/72 inventoried and operationally joined | 0 inventory/operational-join gaps. |
+| Batch 16 global assurance | 0/6 packages accepted | Six global cross-section sweeps remain. |
 
-A1's technical closure is supported by the 35-component / 49-operation provision-version register, targeted Gazette page-image coverage, consolidated discrepancy register and 720/720 B1 source-path map. A2's source chronology and provision-version indexing are complete within the identified corpus. A3 is not an invitation to search excluded proclamations: commencement dates absent from the permitted Act/amending-Act text remain unresolved. The only commencement date established by that corpus is s 19A's publication commencement on 28 January 2022.
+These are separate, overlapping denominators; **no aggregate completion percentage is claimed**. The 720/720 unit-level evidence result and 154/154 module reachability do not establish global semantic non-vacuity or prove that every reachable declaration/field is consumed.
 
-## Quantified position
+A1 technical closure is supported by the 35-component / 49-operation provision-version register, targeted Gazette page-image coverage and discrepancy dispositions. A2 chronology/version indexing is complete within the identified corpus. A3 commencement remains unresolved where the permitted Act/amending-Act text supplies no date, particularly U-055 / s 6A; no proclamation is imported or inferred. The only commencement date established by that corpus is s 19A's publication commencement on 28 January 2022.
 
-| Workstream | Accepted / inventoried | Outstanding | Acceptance meaning |
-|---|---:|---:|---|
-| A5 definition candidates | 52/52 inventoried | 0 inventory gaps | Candidate inventory only. |
-| A5 per-occurrence dispositions | **50/52 (96.15%)** | **2/52** | U-083 and U-078 remain legally unresolved. |
-| Section 1 detailed semantic tranche | 184/184 | 0 | Bounded semantic/proof/test tranche accepted. |
-| Section 1 structural mapping | 185/185 | 0 | Structural mapping, not legal approval. |
-| Whole-Act unit-level evidence | **720/720** | **0** | Accepted evidence accounting; not global cross-section assurance. |
-| Whole-Act source-path mapping | 720/720 | 0 mapping gaps | Structural source-path mapping accepted. |
-| ActRule inventory | 93/93 | 0 inventory gaps | Inventory, not a substitute for cross-section assurance. |
-| Prescribed-use inventory | 72/72 | 0 inventory gaps | Per-use consumer/proof/reverse assurance remains open; edge denominator not yet established. |
-| Batch 16A–16F global assurance | 0/6 | 6 packages | No global sweep has been accepted. |
+## Remaining work — ordered queue
 
-These denominators overlap and measure different deliverables. **No aggregate completion percentage is claimed.**
-
-## Remaining work — ordered execution queue
-
-1. **A5/U-157 definition-use consumer closure:** finish the per-occurrence consumer map for the 52 definition candidates and 72 prescribed-use sites. Bind every operative use to its exact DVA paragraph, active predicate, source/version disposition, positive/negative/boundary proof and regression test; establish a unique use-site/consumer-edge denominator before reporting a percentage. Do not reopen the accepted 184/184 semantic tranche or 720/720 unit-evidence denominator.
-2. **Batch 16A–16F:** complete all six global sweeps: actor/protected-person continuity; order/court/proceeding continuity; incident/communication/document chronology; statutory alternatives and conditionality; semantic vacuity/unused facts/reachability; correction and reverse traceability. Bounded U-158–U-246 fixes do not close these global packages.
-3. **A5 legal holds:** obtain qualified interpretations for U-078 (harassment belief-scope) and U-083 (close-relationship criteria). Preserve represented alternatives until determination.
+1. **U-157 / Batch 16E residual semantic assurance:** audit declarations and structure fields across the 154 reachable DVA-only modules for non-vacuous predicates, actual semantic consumption, disconnected/redundant facts and source-to-declaration/reverse-use traceability. The 720/720 unit-evidence and 154/154 reachability results are accepted prerequisites, not proof of this global property.
+2. **Batch 16A–16D and 16F:** complete global actor/protected-person continuity; order/court/proceeding continuity; incident/communication/document chronology; statutory alternatives and conditionality; and correction/reverse-traceability acceptance. Numerous focused U-158–U-246 sub-gates are accepted, but the package-level checklist remains 0/6.
+3. **A5 legal holds:** obtain qualified interpretations for U-078 (harassment paragraph (a) belief-scope) and U-083 (close-relationship criteria). Both alternatives are represented; neither is to be silently selected.
 4. **Other interpretation holds:** U-056 transitional applicability; U-076 s 15(2)(c)–(d) cross-reference anomaly; U-096 s 18(1) authorisation proviso; U-177 s 6(5) common-actor question; U-299 s 6(3)(b) witness scope.
 5. **Commencement/effective intervals:** retain U-055 / s 6A and other Act 14/2021 s 28(1) boundaries as unresolved where the permitted enacted text does not supply the date. Do not import proclamations or infer commencement.
 6. **Independent legal review:** obtain qualified independent South African legal review. This external gate cannot be self-certified by engineering or CI.
-7. **Final reconciliation:** synchronise controlling documents, inspect remaining issues, run exact-HEAD CI and verify no contradictory current-status claims.
+7. **Final reconciliation:** synchronise controlling records, inspect every remaining issue, run exact-HEAD CI and verify no contradictory current-status claims.
 
 ## Scope and execution controls
 
-The sole legal subject is the current operative Domestic Violence Act 116 of 1998 and only those provisions of amending Acts that amend it. Regulations, forms, directives, other statutes, case law and operational instruments remain excluded; external references stay uninterpreted where necessary. Preserve historical execution records but do not treat stale checkpoints as current. Work directly on `main`; no branch or PR is authorised or required.
+The sole legal subject is the current operative Domestic Violence Act 116 of 1998 and only those provisions of amending Acts that amend it. Regulations, forms, directives, other statutes, case law and operational instruments remain excluded; external references stay uninterpreted where necessary. Preserve historical checkpoints but do not treat them as current. Work directly on `main`; no branch or PR is authorised or required.
 
 **Project status: IN PROGRESS — NOT COMPLETE.** A successful build proves compilation and configured CI gates, not complete legal fidelity or independent legal acceptance.
 
@@ -380,37 +371,15 @@ U-336 closes court under the existing bounded court-definition consumer closure.
 Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
 
 - Section 1 detailed semantic evidence: **184/184 accepted; 0 outstanding**.
-- Whole-Act unit-level evidence: **720/720 accepted; 0 in the mapped evidence denominator**. Whole-Act global semantic assurance remains a separate Batch 16 gate.
-- Section 1 structural mapping: **185/185**; whole-Act source-path mapping: **720/720**.
-- ActRule inventory: **93/93**.
-- A5 candidate inventory: **52/52**; accepted bounded per-occurrence term dispositions: **43/52**; **9/52 remain open** under U-335.
-- Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability closure remains open.
-- Batch 16A–16F: **6 packages defined; 0/6 global sweeps accepted**.
-- Seven named legal/source holds U-056/U-076/U-078/U-083/U-096/U-177/U-299 remain open, together with s 6A/commencement/effective-interval questions. Independent qualified South African legal review has not been obtained.
+- Whole-Act unit-level evidence: **720/720 accepted; 0 outstanding**; source-path mapping also 720/720.
+- Section 1 structural mapping: **185/185**; ActRule inventory: **93/93**.
+- DVA-only active-core module reachability: **154/154**; no orphan modules.
+- A5 candidate inventory: **52/52**; per-occurrence dispositions **50/52 accepted**, with U-078 and U-083 held for qualified legal interpretation.
+- Prescribed-use inventory: **72/72**; operational consumer joins and bounded identity regressions accepted.
+- Batch 16A–16F: **six packages defined; 0/6 global sweeps accepted**. U-157/Batch16E residual semantic-vacuity and unused-fact review remains separate from the accepted 720/720 unit evidence.
+- A3 commencement/effective-interval holds and the other named interpretation issues remain unresolved; independent qualified South African legal review remains outstanding.
 
-Latest verified exact head: `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`; full CI [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed, including the complete Lean build and executable model inventory.
-
-## A5 per-occurrence closure — U-335 inventory
-
-The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **43/52 terms have accepted bounded per-occurrence dispositions and 9/52 remain open**. The remaining 9 are enumerated with existing evidence and required closure in `source/a5-remaining-9-term-occurrence-closure-register-2027-01-02.md`.
-
-The secondary consolidated-text index records 185 raw singular exact-string hits across the 9 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
-
-## U-330–U-334 — ACCEPTED; final 23 detailed section 1 nodes
-
-- **U-330 (1):** elder-abuse parent; Older Persons Act reference remains opaque.
-- **U-331 (1):** electronic communications identity number; corrected vacuous predicate to reject empty technical labels while retaining origin OR destination.
-- **U-332 (10):** emergency monetary relief parent, compensation/maintenance routes and seven numbered compensation categories. Added the open residual “other monetary loss” positive case, no-loss negative and non-pending maintenance negative.
-- **U-333 (10):** eight institutional/professional definition parents and the two cumulative public-health-official children.
-- **U-334 (1):** electronic-disclosure parent; common DVA-service condition and three route alternatives, with U-318 child mapping retained.
-
-Documentation-synchronised exact-head full CI [53309086250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309086250) passed all gates, including the complete Lean build and executable model inventory, at `f8c2cff8ab67bf2c83e1b59b7ae9d3690e886adc`.
-
-<badge color="success">184/184 detailed semantic nodes accepted</badge>
-
-The 184-node section 1 semantic/proof/test/consumer audit is now closed. Whole-Act unit-level evidence is **720/720**. The source-path mapping is also 720/720. These are formalisation and evidence-completeness results, not a certification of legal correctness or whole-project completion.
-
-**Remaining work is no longer the 184-node section 1 semantic tranche.** Global A5 per-occurrence consumer closure, whole-Act Batch 16A–16F assurance, source/effective-interval reconciliation, the eight legal/source interpretation holds, and independent qualified South African legal review remain open.
+These denominators overlap and are not combined into a single project-completion percentage. The current status is **IN PROGRESS — NOT COMPLETE**.
 
 ## Historical accounting reconciliation — superseded by U-330–U-334
 
