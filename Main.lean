@@ -65,6 +65,8 @@ def main : IO Unit := do
   IO.println "Section 1 electronic-disclosure parent source unit: DVA:s1-def:L168:disclose-by-means-of-an-electronic-communications-service"
   IO.println s!"Section 1 electronic-disclosure source-unit inventory: {dvaSection1DisclosureSourceUnits.length}"
   IO.println s!"Section 1 electronic-disclosure route count: {dvaSection1DisclosureSourceUnitRouteKinds.length}"
+  IO.println "Section 1 electronic-disclosure paragraph source IDs: DVA:s-1:L170:a; DVA:s-1:L173:b; DVA:s-1:L176:c"
+  IO.println s!"Section 1 electronic-disclosure paragraph source-unit inventory: {dvaSection1DisclosureParagraphSourceUnits.length}"
   IO.println s!"Section 1 emergency monetary relief named compensation categories: {dvaSection1EmergencyCompensationCategories.length - 1}"
   IO.println "Section 1 definition-unit mapping: DVA:s1-def:L111:care-giver; L115:child; L117:clerk-of-the-court; L120:close-relationship parent"
   IO.println "Section 1 protected-person evidence: child, disability and older-person status bound to the same subject identity across ss 2A, 2B, care-recipient and s 7(4)(b) consumers"
