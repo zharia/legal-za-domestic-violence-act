@@ -31,3 +31,25 @@ No regulation, National Instruction, external statute or case-law proposition is
 ## Verification
 
 Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`, commit `99f69b69e052daeaefe17af40bda1b4127d9c225`. Exact-head full CI [52413972369](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52413972369) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at code head `99f69b69e052daeaefe17af40bda1b4127d9c225`. Accepted.
+
+## A5 literal occurrence disposition — 12/12
+
+The current repository consolidated transcription contains **12** literal hits for “harassment”: seven in s 1 and five in appended Schedule/Laws Amended text. All are classified:
+
+| Transcription line | Context | Disposition |
+|---:|---|---|
+| 146 | s 1 communication definition refers to the harassment definition | cross-reference to the harassment-only communication class |
+| 226 | s 1 domestic-violence component “harassment” | operative component; section 1 umbrella is the direct consumer |
+| 228 | s 1 “sexual harassment” component | separate sexual-harassment definition, not an additional harassment-predicate consumer |
+| 369 | s 1 harassment definition head | definition source unit |
+| 530 | s 1 sexual-harassment definition | separate defined term; not the harassment predicate |
+| 598 | s 1 reference to the Protection from Harassment Act 17 of 2011 | external-Act cross-reference; external qualification remains opaque |
+| 600 | s 1 “harassment in terms of that Act” | external-Act classification; no DVA predicate imported |
+| 2185 | Schedule/Laws Amended | amendment text, not DVA operative use |
+| 2187 (two hits) | Schedule/Laws Amended | amendment title and Act title, not DVA operative use |
+| 2193 | Schedule/Laws Amended | amendment text, not DVA operative use |
+| 2205 | Schedule/Laws Amended | amendment text, not DVA operative use |
+
+The single operative DVA predicate consumer remains the section 1 domestic-violence umbrella; its generic downstream complainant/respondent, s 4 and ss 5–6 consumers are not misrepresented as independent harassment-specific predicates. The paragraph (a) relative-clause ambiguity remains an explicit legal interpretation hold, but it does not leave an occurrence unclassified: both readings remain represented in the model.
+
+**A5 status:** per-occurrence disposition staged for exact-head documentation CI. This closes the 12/12 literal occurrence classification for the comparison transcription; it does not close the paragraph (a) legal interpretation hold.
