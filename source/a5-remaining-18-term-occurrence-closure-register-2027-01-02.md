@@ -1,0 +1,96 @@
+# A5 U-335 — remaining 18-term per-occurrence closure register
+
+**Date:** 2 January 2027  
+**Status:** INVENTORY ACCEPTED; 18 TERM-LEVEL DISPOSITIONS REMAIN OPEN  
+**Scope:** Exhaustive reconciliation of the 52-term A5 candidate inventory against accepted occurrence-disposition batches U-291–U-305 and U-344/U-345/U-346/U-347/U-348/U-349/U-350.
+
+## Quantified position
+
+- Candidate term inventory: **52/52**.
+- Terms with a bounded, accepted per-occurrence disposition: **34/52**.
+- Terms still requiring complete per-occurrence disposition: **18/52**.
+- Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
+- The secondary consolidated-text occurrence index records **816 raw singular exact-string hits** across these 18 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
+
+## Accepted per-occurrence disposition baseline — 34 terms
+
+U-291 closes the 12 domestic-violence component terms: coercive behaviour; controlling behaviour; damage to property; economic abuse; elder abuse; emotional, verbal or psychological abuse; intimidation; physical abuse; related person abuse; sexual abuse; sexual harassment; spiritual abuse.
+
+Further accepted per-occurrence dispositions:
+- Director-General — U-292.
+- Educator — U-293, supplemented by U-302's 2/2 nested-role occurrences.
+- Care giver — U-302 (2/2).
+- Health care personnel — U-302 (4/4).
+- Medical practitioner — U-302 (3/3).
+- Official in the employ of a public health establishment — U-302 (1/1).
+- Social worker — U-302 (7/7).
+- Minister — U-301.
+- Peace officer — U-303.
+- Sheriff — U-304.
+- Weapon — U-305.
+- Domestic relationship — U-294/U-295/U-298 classify all 10/10 literal hits across s 1, s 6(3)(b), s 8(5)(d), s 9(2)(a)–(b) and s 18(1)(b).
+- Court — `source/section-1-court-definition-consumer-closure-2026-12-25.md` classifies all identified operative DVA court uses in the 3 April 2024 comparison snapshot; U-336's updated singular/plural locator records 206 raw court/courts hits: 192 operative DVA section hits, 4 TOC hits, 2 s 16 amendment-text hits and 8 Schedule/Laws Amended hits. The non-operative groups are excluded from operative DVA consumer classification.
+- Related person — `source/dva-section1-related-person-act-only-consumer-audit-2026-12-29.md` classifies all 20/20 hits: 10 in s 1, four in s 7, two in s 8, two in s 9 and two in s 18. U-083 remains an interpretation hold.
+- Expose a child to domestic violence — U-258 classifies the exact 2/2 hits: s 1(1)(hD) and the definition head; both flow through the umbrella and s 5(2) regression.
+- Disclose by means of an electronic communications service — U-344 reconciles the single s 1 parent occurrence with the three separately mapped child routes, the active DVA-only parent predicate and its electronic-communication consumer.
+- Communication — U-345 classifies all 40 singular exact-string hits and the broader 105/105 singular/plural line-level audit; the defined non-electronic class is limited to typed harassment branches (c), (d), (h) and (i), while electronic and generic uses remain distinct.
+- Disability — U-346 maps all eight occurrences to the s 1 definition, s 1 care-giver, s 2A, s 2B, s 7(4), s 18B(2)(a)–(b) and s 19(1)(c) consumers; the s 2B protected-person union's disability branch is explicitly traced.
+- Electronic communications network — U-347 maps all four hits to the s 1 definition and disclosure store/link routes, with the external ECA reference opaque and the DVA computer-system inclusion direct.
+- Electronic communications identity number — U-348 maps the single s 1 definition occurrence and four s 5B occurrences to origin/destination roles, assigned-person particulars and same-communication identity links.
+- Emergency monetary relief — U-349 maps the s 1 compensation/maintenance definition and s 7(4) order power, preserving seven named compensation categories, open residual scope and maintenance beneficiary/care/duty/pending conditions.
+- Functionary — U-350 maps all ten hits to the seven-route s 1 definition, s 1 public-health-official cross-references, s 2A reporting/designation/immunity, s 4 on-behalf application and s 18B directive/compliance topics.
+
+
+**Harassment is not counted as closed:** U-265 classifies all 12/12 literal hits, but U-078's paragraph (a) scope interpretation remains an open legal hold; the term is excluded from the 30/52 accepted numerator until that hold is resolved.\n\n**Functionary is not counted as closed:** U-297 adds all-seven-route s 18B(3) end-to-end consumer tests, but it is not a complete literal per-occurrence disposition for the ten occurrences of the term “functionary”.
+
+## Remaining term-level closure queue
+
+The raw exact-string hit counts below come from `source/a5-secondary-consolidation-literal-occurrence-index-2027-01-02.md`. They are provisional discovery counts, not final occurrence denominators.
+
+| Term | Secondary raw hits | Existing bounded evidence | Remaining closure requirement |
+|---|---:|---|---|
+| capture | 9 | U-340 maps all nine occurrences to the s 1 definition and 17 unique/exhaustive DVA-only s 4/s 4A/s 5/s 6 consumer kinds; full CI passed | A5 closure remains open under U-082: exhaustive document-universe/omission-duplication assurance, provenance, and s 6A repository/directive establishment/availability evidence |
+| child | 25 singular + 4 plural-form matches | U-341 maps all 29 lexical locators to the definition and ss 2A, 2B, 4, 5, 7, 18B and 19 contexts | exact current primary-source paragraph reconciliation, Act 14/2021 s 2 effective-interval disposition, and per-use reverse-traceability acceptance remain open |
+| clerk of court | 31 | U-342 maps all 31 hits across s 1 and ss 4, 4A, 5, 6, 7, 8, 9, 10, 13 and 18A to DVA-only consumer families; two-role inventory has duplicate-free and exhaustive proofs; exact-head CI passed | exact current-source/version/effective-interval acceptance and independent legal review; external Magistrates' Courts Act s 13 appointment test remains opaque |
+| close relationship | 4 | U-343 maps all four hits to the s 1 definition parent/conclusion, domestic-relationship paragraph (f), and related-person definition; five criterion source units are mapped to the active DVA-only model | U-083 legal interpretation of “with regard to the following criteria” and terminal “or”, plus source/version and independent review |
+
+| complainant | 210 | U-320/U-336 | U-336 has line-indexed all 210 hits, separated 2 TOC + 2 Schedule hits, 94 s 1 definition hits and 112 operative section hits; per-occurrence disposition staged pending exact-head CI |
+
+
+
+
+| domestic violence | 74 | U-257 and U-291 component routes | classify generic umbrella uses versus component-specific uses and preserve section-specific scope |
+| electronic communication | 27 | U-282/U-319 | classify communication representation, disclosure, storage, link, evidence and recipient uses |
+
+
+| electronic communications service | 34 | U-285/U-319 | classify conveyance, network and broadcasting exclusion uses |
+| electronic communications service provider | 22 | U-286/U-319 | classify person/entity and licensed/exempted provider routes at each use |
+
+
+
+| harassment | 12 | U-265 classifies all 12/12 literal hits across s 1 and Schedule/Laws Amended | U-078 paragraph (a) scope interpretation remains open; do not count as accepted until the legal hold is resolved |
+
+| integrated electronic repository | 26 | U-289/U-333 | classify each s 6A capture/repository use; do not infer commencement |
+| member of the South African Police Service | 11 | U-289/U-333 | classify definition, actor, peace-officer and other operative references |
+| prescribed | 67 | U-290/U-329; 72/72 prescribed-use inventory | classify all 72 prescribed-use entries by prescribed instrument, actor, information, manner and proof/consumer path |
+| protection order | 83 singular (88 incl. plural) | U-290/U-329/U-338 | U-338 line-indexes 88 singular/plural hits, classifies 79 operative section hits and separates 8 TOC + 1 Schedule hit; final per-occurrence closure pending CI |
+
+| residence | 29 | U-290/U-329 | classify residence/private residence, shared residence, place identity and each section-specific use |
+| respondent | 108 | U-269/U-326/U-337 | U-337 line-indexes and section-classifies all 108 operative hits; final per-occurrence closure pending CI |
+| third party actor | 5 | U-270/U-325 | classify actor, outsider, respondent nexus, participation/aiding and attribution uses |
+| this Act | 39 | U-290/U-329 | classify each reference and distinguish DVA-only references from other enactments/regulations |
+
+## Acceptance protocol for each remaining term
+
+A term closes only when the repository contains:
+1. a primary-source-backed occurrence list, with every hit assigned to a statutory section/subsection and classified as definition, operative use, cross-reference, heading/metadata or non-operative text;
+2. the exact source unit and current amended wording for each operative occurrence;
+3. a typed predicate/consumer mapping, including identity joins and route-specific conditions;
+4. positive and negative proof/test evidence for each materially distinct route;
+5. reverse traceability from each predicate and test back to its source unit and from each source occurrence forward to its consumer;
+6. explicit disposition of duplicate, superseded, cross-reference and non-operative hits; and
+7. exact-head full CI including executable model inventory.
+
+Do not use the secondary hit counts as acceptance denominators. Do not infer an operative consumer merely from a lexical match. Keep external enactments, delegated instruments, commencement and effective-interval questions opaque/open where the repository's source evidence does not establish them.
+
+**Next batch order:** finish U-336 complainant/respondent/protection-order occurrence closure and reverse traceability; complete U-337 domestic relationship/domestic violence/related-person consumer reconciliation; complete U-338 prescribed-term occurrence closure; complete U-339 electronic-communications family and remaining institutional actors; then address disability, residence, third-party actor, functionary, integrated repository, SAPS member, and “this Act”. U-340–U-343 have recorded bounded capture/child/clerk/close-relationship mappings, with explicit legal/source holds remaining open where stated. U-344–U-350 are accepted A5 term closures.
