@@ -2,7 +2,7 @@
 
 U-336 line-indexed complainant (210), respondent (108), court (196) and protection order (83) occurrences in the repository consolidated transcription, with section-level counts and every hit line. Front-matter/TOC and Schedule/Laws Amended hits are separated as non-operative DVA text. The 597 raw hits are not an authoritative or unique denominator. The section-level consumer classification and primary-source reconciliation queue are recorded in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md` and `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`.
 
-U-336 closes no additional A5 term yet. The four terms remain in the 27/52 open queue until each line is reconciled to the current primary source, subsection, typed consumer, proof/test and reverse source traceability.
+U-336 closes court under the existing bounded court-definition consumer closure; complainant per-occurrence disposition is staged pending exact-head CI, while respondent and protection order remain open. Complainant, respondent and protection order remain in the 26/52 open queue; court is accepted under the bounded 3 April 2024 snapshot. until each line is reconciled to the current primary source, subsection, typed consumer, proof/test and reverse source traceability.
 
 ## Current quantified status — 2 January 2027
 
@@ -12,7 +12,7 @@ Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
 - Whole-Act unit-level evidence: **720/720 accepted; 0 in the mapped evidence denominator**. Whole-Act global semantic assurance remains a separate Batch 16 gate.
 - Section 1 structural mapping: **185/185**; whole-Act source-path mapping: **720/720**.
 - ActRule inventory: **93/93**.
-- A5 candidate inventory: **52/52**; accepted bounded per-occurrence term dispositions: **25/52**; **27/52 remain open** under U-335.
+- A5 candidate inventory: **52/52**; accepted bounded per-occurrence term dispositions: **26/52**; **26/52 remain open** under U-335.
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability closure remains open.
 - Batch 16A–16F: **6 packages defined; 0/6 global sweeps accepted**.
 - Seven named legal/source holds U-056/U-076/U-078/U-083/U-096/U-177/U-299 remain open, together with s 6A/commencement/effective-interval questions. Independent qualified South African legal review has not been obtained.
