@@ -1,7 +1,7 @@
 # A5 — DVA-defined complainant operative-consumer audit
 
 **Date:** 29 December 2026  
-**Status:** U-336 per-occurrence disposition staged; final exact-head CI pending  
+**Status:** U-336 per-occurrence disposition staged; exact-head full CI passed; primary-source line-level reconciliation and reverse traceability remain open  
 **Scope:** DVA Act 116/1998 and its amendments only. No external enactment supplies the definition or any additional complainant test.
 
 ## Source-first discovery boundary

@@ -383,7 +383,7 @@ The successful run 53313415045 verified the implementation before the latest add
 | Source/legal holds | 7 named holds | U-056, U-076, U-078, U-083, U-096, U-177 and commencement/source-effective-date questions remain |
 | Independent legal review | Not obtained | Qualified South African legal review outstanding |
 
-The 612 U-336 raw locator hits are a discovery index only: complainant 210, respondent 108, court 206, protection order 88. They are not a statutory denominator. Court is closed under the bounded court-definition audit; complainant remains staged; respondent and protection order remain open. U-338 remains staged for protection order: 88 raw singular/plural hits, with its per-occurrence disposition and primary-source reconciliation still to be accepted. U-339 is a bounded consumer-model repair and does not change the A5 numerator.
+The 612 U-336 raw locator hits are a discovery index only: complainant 210, respondent 108, court 206, protection order 88. They are not a statutory denominator. Court is closed under the bounded court-definition audit; complainant remains staged; respondent and protection order remain open. Full code-head CI [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed; the remaining gate is primary-source per-occurrence disposition and reverse traceability, not compilation. U-339 is a bounded consumer-model repair and does not change the A5 numerator.
 
 **No overall completion claim is made.** Structural mapping, inventory completion and successful compilation do not establish whole-Act semantic closure or independent legal approval.
 

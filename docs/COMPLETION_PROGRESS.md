@@ -406,7 +406,7 @@ U-336 closes court under the existing bounded court-definition consumer closure.
 
 ## U-336 — STAGED; four high-volume A5 terms
 
-U-336 consolidates the existing DVA-only definition and consumer evidence for complainant, respondent, court and protection order. Source record: `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. Secondary-index raw hits (210/108/196/83) are discovery locators only, not accepted denominators. U-336 is not accepted and adds zero to the A5 numerator. Current A5 term disposition remains **33/52 accepted; 19/52 outstanding**.
+U-336 consolidates the existing DVA-only definition and consumer evidence for complainant, respondent, court and protection order. Source record: `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. Secondary-index raw hits (210/108/196/83) are discovery locators only, not accepted denominators. U-336 is not accepted and adds zero to the A5 numerator. Full code-head CI [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed; primary-source per-occurrence reconciliation and reverse traceability remain open. Current A5 term disposition is **38/52 accepted; 14/52 outstanding**.
 ## A5 per-occurrence closure — U-335 inventory
 
 The 184-node section 1 semantic audit is complete, and the distinct A5 per-occurrence audit remains active. The 52-term candidate inventory is complete; **38/52 terms have accepted bounded per-occurrence dispositions and 14/52 remain open**. The remaining 14 are enumerated with existing evidence and required closure in `source/a5-remaining-14-term-occurrence-closure-register-2027-01-02.md`.

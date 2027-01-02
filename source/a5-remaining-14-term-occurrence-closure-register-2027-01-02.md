@@ -58,7 +58,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 | clerk of court | 31 | U-342 maps all 31 hits across s 1 and ss 4, 4A, 5, 6, 7, 8, 9, 10, 13 and 18A to DVA-only consumer families; two-role inventory has duplicate-free and exhaustive proofs; exact-head CI passed | exact current-source/version/effective-interval acceptance and independent legal review; external Magistrates' Courts Act s 13 appointment test remains opaque |
 | close relationship | 4 | U-343 maps all four hits to the s 1 definition parent/conclusion, domestic-relationship paragraph (f), and related-person definition; five criterion source units are mapped to the active DVA-only model | U-083 legal interpretation of “with regard to the following criteria” and terminal “or”, plus source/version and independent review |
 
-| complainant | 210 | U-320/U-336 | U-336 has line-indexed all 210 hits, separated 2 TOC + 2 Schedule hits, 94 s 1 definition hits and 112 operative section hits; per-occurrence disposition staged pending exact-head CI |
+| complainant | 210 | U-320/U-336 | U-336 has line-indexed all 210 hits, separated 2 TOC + 2 Schedule hits, 94 s 1 definition hits and 112 operative section hits; per-occurrence disposition staged; full code-head CI passed; primary-source occurrence reconciliation and reverse traceability remain open |
 
 
 
@@ -77,7 +77,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 | integrated electronic repository | 26 | U-289/U-333 | classify each s 6A capture/repository use; do not infer commencement |
 
 | prescribed | 67 | U-290/U-329; 72/72 prescribed-use inventory | classify all 72 prescribed-use entries by prescribed instrument, actor, information, manner and proof/consumer path |
-| protection order | 83 singular (88 incl. plural) | U-290/U-329/U-338 | U-338 line-indexes 88 singular/plural hits, classifies 79 operative section hits and separates 8 TOC + 1 Schedule hit; final per-occurrence closure pending CI |
+| protection order | 83 singular (88 incl. plural) | U-290/U-329/U-338 | U-338 line-indexes 88 singular/plural hits, classifies 79 operative section hits and separates 8 TOC + 1 Schedule hit; final per-occurrence closure pending primary-source reconciliation and reverse traceability |
 
 
 | respondent | 108 | U-269/U-326/U-337 | U-337 line-indexes and section-classifies all 108 operative hits; final per-occurrence closure pending CI |
