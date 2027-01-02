@@ -1,3 +1,7 @@
+## U-305 — weapon 15/15 occurrence disposition — ACCEPTED
+
+U-305 classifies all 15 literal “weapon” occurrences: s 1 (1), s 7(2) (1), ss 9(1)–(3) (12), and s 18(1) (1). The direct consumers preserve the DVA definition, same-weapon identity through seizure/custody/forfeiture, respondent possession/control and the optional s 18 weapon-threat evidence route. Source: `source/a5-weapon-fifteen-occurrence-disposition-2027-01-02.md`. Documentation-synchronised exact-head full CI [53303402543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53303402543) passed all gates, including executable model inventory. U-305 is accepted as a bounded term-specific occurrence disposition.
+
 ## Batch 10 acceptance update — 2 January 2027
 
 AR-091–AR-093 and the nine supplemental Schedule units are now accepted after full code-head CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454). ActRule semantic review is **93/93 accepted**; AR nested source-unit evidence is **507/507 accepted** after deduplicating eight shared edges; supplemental Schedule units are **9/9 accepted**. The detailed section 1 semantic tranche remains **62/184**, leaving **122/184**; 184/184 mapping and 185/185 structural mapping are already complete. See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`. The overall project remains incomplete because A5 global per-use closure, Batch 16 global assurance, the 122 section 1 semantic units, legal/commencement holds and independent legal review remain open.
