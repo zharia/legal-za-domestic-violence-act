@@ -358,3 +358,16 @@ U-156 is closed by provision-specific source disposition: ss 2, 2A, 2B and 3 use
 **Remaining A5 work:** exhaustive per-occurrence mapping for all 52 terms and 184 definition-unit nodes, including exact source/version, every operative use, active DVA-only consumer, predicate/theorem/regression, active-core reachability, and reverse declaration-to-source/source-to-consumer traceability. The 720-source-unit Stage 1 semantic/version/proof/test gate is separately open.
 
 **Other separate open gates:** U-083 close-relationship interpretation; U-096 s 18(1) interpretation; A1/B1 authoritative source-version/effective-interval and Gazette visual review; external statutory qualifications and delegated instrument contents; commencement intervals excluded by the source mandate; semantic-vacuity/cross-section integrity; and Stage 10 independent South African legal review.
+
+
+## Detailed source-unit mapping closure — 2 January 2027
+
+U-287 through U-290 close the detailed section 1 source-unit mapping worklist. The accepted additions are:
+- U-287: 10 emergency-monetary-relief parent/child source nodes.
+- U-288: 3 capture parent/child source nodes.
+- U-289: 10 institutional/professional definition nodes.
+- U-290: 11 remaining contextual and definition nodes.
+
+All four increments passed implementation and documentation-synchronised full CI. U-290's final documentation head passed [53284042983](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53284042983). The detailed section 1 source-unit worklist is **184/184 (100%)**; the separate structural matrix remains **185/185**.
+
+**This does not close the A5 per-use consumer audit.** The 52/52 definition candidates remain inventoried, and 72/72 prescribed-use sites remain accepted, but exhaustive per-occurrence reconciliation across all current-Act uses is still open. The remaining work is to prove that each in-scope occurrence is either (a) linked to an active DVA-only predicate, theorem and regression test with reverse source/consumer traceability, or (b) given a source-backed class-level, external-opaque, literal-reference or no-additional-use disposition. Source/version/effective-interval reconciliation remains under A1/B1; independent legal review remains a separate gate.
