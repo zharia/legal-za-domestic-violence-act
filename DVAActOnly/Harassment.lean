@@ -110,7 +110,7 @@ inductive DVASection1CommunicationMedium
   | photo
   | videoRecording
   | audioRecording
-  | otherMeansOfImpartingInformationOrIdeas
+  | otherNonElectronicMeansOfImpartingInformationOrIdeas
   deriving DecidableEq, Repr
 
 def dvaSection1CommunicationIllustrations :
