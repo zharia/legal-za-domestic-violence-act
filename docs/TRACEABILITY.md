@@ -21,9 +21,9 @@ Latest verified implementation head: `3f34edd7fdd4b38db2d77ee6288853be219ad515`;
 
 ## A5 per-occurrence closure — U-335 inventory
 
-The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **25/52 terms have accepted bounded per-occurrence dispositions and 27/52 remain open**. The remaining 27 are enumerated with existing evidence and required closure in `source/a5-remaining-27-term-occurrence-closure-register-2027-01-02.md`.
+The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **26/52 terms have accepted bounded per-occurrence dispositions and 26/52 remain open**. The remaining 26 are enumerated with existing evidence and required closure in `source/a5-remaining-26-term-occurrence-closure-register-2027-01-02.md`.
 
-The secondary consolidated-text index records 908 raw exact-string hits across the 27 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
+The secondary consolidated-text index records 888 raw exact-string hits across the 27 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
 
 ## U-330–U-334 — ACCEPTED; final 23 detailed section 1 nodes
 
