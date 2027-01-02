@@ -1,3 +1,9 @@
+## U-237 — accepted s 1 domestic-violence form inventory
+
+The current s 1 16-form type and inventory map to `DVASection1DomesticViolenceEvidence` and `DVASection1DomesticViolenceQualifies`. The list-length theorem is complemented by duplicate-free theorem `dva_s1_domestic_violence_forms_are_nodup` and exhaustive-membership theorem `dva_s1_every_domestic_violence_form_is_in_inventory`. Exact-head full CI [53223416421](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223416421) passed at `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`. Source record: `source/b2-s1-domestic-violence-form-inventory-exhaustiveness-2027-01-02.md`.
+
+This proves structural enumeration of the declared type, not statutory correctness/exhaustiveness of the type, completeness of every constituent predicate, or every consumer's reverse mapping. A5/U-157 remains partial.
+
 ## U-237 — section 1 domestic-violence form inventory
 
 Source unit: current s 1 definition of “domestic violence” (16 statutory forms). Active model: `DVASection1DomesticViolenceForm`, `dvaSection1DomesticViolenceForms` in `DVAActOnly/DomesticViolenceForms.lean`; typed evidence sum and dispatch predicate in `DVAActOnly/DomesticViolenceUmbrella.lean`. The existing length theorem is now complemented by `dva_s1_domestic_violence_forms_are_nodup` and `dva_s1_every_domestic_violence_form_is_in_inventory`. Consumers include complainant, respondent, s 2, s 3A, s 4A, s 5/s 6, s 7, s 12 and s 18 routes. See the expanded section 1 coverage matrix and `source/b2-s1-domestic-violence-form-inventory-exhaustiveness-2027-01-02.md`.
