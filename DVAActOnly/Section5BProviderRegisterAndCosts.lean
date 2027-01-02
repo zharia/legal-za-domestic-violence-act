@@ -589,6 +589,17 @@ private def s5bRegisterEntryWithoutAllCourtCapability :
     canProvideInformationToCourt := fun _ => False }
 
 example : ¬ DVASection5BProviderRegisterEntryQualifies
+    { s5bRegisterEntryFixture with
+      canProvideInformationToCourt := fun _ => False } := by
+  intro hEntry
+  have hCourt : DVASection1CourtQualifies s5bQualifiedCourtFixture := by
+    simp [DVASection1CourtQualifies, s5bQualifiedCourtFixture]
+  have hAvailable :=
+    dva_s5b8_register_entry_requires_information_for_every_DVA_court
+      _ hEntry s5bQualifiedCourtFixture hCourt
+  exact hAvailable
+
+example : ¬ DVASection5BProviderRegisterEntryQualifies
     s5bRegisterEntryWithoutAllCourtCapability := by
   intro hEntry
   have hCourt : DVASection1CourtQualifies s5bQualifiedCourtFixture := by
