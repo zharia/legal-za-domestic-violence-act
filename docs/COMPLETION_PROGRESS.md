@@ -39,11 +39,11 @@ Exact-head full CI [53223416421](https://github.com/zharia/legal-za-domestic-vio
 
 **Still open:** A5/U-157 exhaustive definition-consumer and reverse traceability; global Batch 16A–16F semantic-vacuity/identity/chronology audit; U-056/U-076/U-078/U-083/U-096/U-177 and s 6A source/commencement holds; independent qualified South African legal review; final exact-head CI after documentation synchronization. Project remains **IN PROGRESS — NOT COMPLETE**.
 
-## 2 January 2027 — U-237: s 1 domestic-violence form inventory exhaustiveness — CI PENDING
+## U-237 verification detail — ACCEPTED
 
 Added `dva_s1_domestic_violence_forms_are_nodup` and `dva_s1_every_domestic_violence_form_is_in_inventory` in `DVAActOnly/DomesticViolenceForms.lean`. Together with the existing length theorem, these prove the inventory is a duplicate-free enumeration of every constructor in the declared 16-form type. The matrix now describes the typed umbrella and its same-complainant/constituent-predicate composition.
 
-Implementation: `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`; source record: `source/b2-s1-domestic-violence-form-inventory-exhaustiveness-2027-01-02.md`; matrix update: `fe43d676c266ef66ca01767381e75403bb3cc68f`. Exact-head full CI workflow 53223416421 is running for the code head. U-237 remains pending until all gates, including executable model inventory, pass. This is internal enumeration assurance, not proof of legal completeness or closure of U-157.
+Implementation: `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`; source record: `source/b2-s1-domestic-violence-form-inventory-exhaustiveness-2027-01-02.md`; matrix update: `fe43d676c266ef66ca01767381e75403bb3cc68f`. Exact-head full CI [53223416421](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223416421) passed all gates, including executable model inventory. U-237 is accepted for internal enumeration assurance only, not proof of legal completeness or closure of U-157.
 
 ## Latest verification checkpoint — 2 January 2027: positive service-lifecycle witnesses accepted
 
