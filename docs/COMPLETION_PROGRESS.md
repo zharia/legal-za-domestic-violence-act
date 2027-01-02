@@ -221,7 +221,7 @@ The active DVA-only definition now records that a matter is prescribed only wher
 - ss 21–22: active mapping corrected to `DVAActOnly/ClosingProvisions.lean`; no proclamation-derived commencement date is assigned.
 - Current-source records for ss 17–18B distinguish enacted wording from commencement intervals not established by the permitted Act corpus.
 
-## Remaining work — authoritative controlling gates (1 January 2027)
+## Remaining work — authoritative controlling gates (2 January 2027)
 
 Accepted work is no longer pending: AR-001–AR-093 were accepted across Batches 1–10; A5's 52-term candidate inventory and source-first dispositions were accepted in Batch 11; exhaustive per-use consumer closure remains open; AR-011–AR-030 were accepted in Batches 12–13; Preamble/Arrangement's 18 units were accepted in Batch 14; Section 1's 185 nested units were mapped in Batch 15. The 72 prescribed-use sites and 720/720 locator paths are also closed structural inventories.
 
