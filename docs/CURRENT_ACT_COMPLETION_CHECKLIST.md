@@ -1,3 +1,9 @@
+## U-306 — harassment 21-unit semantic tranche — ACCEPTED
+
+The section 1 harassment parent, nine paragraphs and eleven nested units are accepted as a 21-unit semantic tranche. Source/model mapping, typed communication classes and same-item identity, paragraph-specific conditions, disclosure-effect alternatives, positive/negative regressions and active-core inventory are reconciled in `source/stage1-section1-harassment-21-unit-semantic-tranche-2027-01-02.md`. U-078 remains open with both paragraph (a) belief-scope readings represented. Documentation-synchronised exact-head full CI [53304206928](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304206928) passed all gates, including executable model inventory.
+
+**Section 1 detailed semantic tranche:** 83/184 accepted; 101/184 remain. **Whole-Act unit-level evidence accounting:** 619/720 accepted; 101/720 remain. See the quantified ledger for partition arithmetic.
+
 ## Current quantified acceptance — 2 January 2027
 
 Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.

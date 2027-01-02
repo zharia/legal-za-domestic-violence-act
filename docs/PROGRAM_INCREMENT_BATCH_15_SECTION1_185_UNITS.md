@@ -1,5 +1,11 @@
 ## U-306 — harassment 21-unit semantic tranche — ACCEPTED
 
+The section 1 harassment parent, nine paragraphs and eleven nested units are accepted as a 21-unit semantic tranche. Source/model mapping, typed communication classes and same-item identity, paragraph-specific conditions, disclosure-effect alternatives, positive/negative regressions and active-core inventory are reconciled in `source/stage1-section1-harassment-21-unit-semantic-tranche-2027-01-02.md`. U-078 remains open with both paragraph (a) belief-scope readings represented. Documentation-synchronised exact-head full CI [53304206928](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304206928) passed all gates, including executable model inventory.
+
+**Section 1 detailed semantic tranche:** 83/184 accepted; 101/184 remain. **Whole-Act unit-level evidence accounting:** 619/720 accepted; 101/720 remain. See the quantified ledger for partition arithmetic.
+
+## U-306 — harassment 21-unit semantic tranche — ACCEPTED
+
 The section 1 harassment definition's parent, nine paragraphs and eleven nested Roman units are now accepted as one 21-unit detailed semantic tranche. The review reconciles the nine statutory paragraphs/ten operative mechanisms, communication class and event identity, repetition, consent, permission, property nexus, disclosure-effect alternatives, same complainant/target identity, and the paragraph (a) belief-scope parameter. Positive/negative regressions, exact-image source-unit proofs and active-core/Main inventory are recorded in `source/stage1-section1-harassment-21-unit-semantic-tranche-2027-01-02.md`. U-265 source mapping CI [53273554055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273554055) and current full code CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454) passed. U-078 remains open; both paragraph (a) readings remain represented, not adjudicated. Documentation-synchronised acceptance is pending.
 
 **Updated section 1 detailed semantic tranche count:** 83/184 (45.11%); 101/184 remain. This is distinct from 184/184 detailed mapping and 185/185 structural mapping.
