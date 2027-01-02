@@ -1,3 +1,11 @@
+## 2 January 2027 — continuation verification checkpoint
+
+Live `main` head at pre-update inspection: `69a6f9a926183a8087e79ff0055026c1feab9d21`. Exact-head GitHub Actions run [53242137080](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53242137080) completed successfully; its `build` job passed. This verifies the repository tree at that head, including the import-boundary, whitespace, proof-hole, pinned-toolchain, full-build and executable-model-inventory workflow. The next documentation commit must receive its own exact-head run before it is described as verified.
+
+**Bounded status:** U-242–U-246 are ACCEPTED. The 52-term A5 inventory and 72/72 prescribed-use inventory are accepted as bounded inventories, not exhaustive definition-consumer closure. The 184 section 1 definition-unit consumer/proof/test audit, all-unit Stage 1 semantic acceptance, global Batch 16A–16F assurance, statutory/source holds and independent qualified South African legal review remain OPEN. Whole project: **IN PROGRESS — NOT COMPLETE**.
+
+---
+
 ## 2 January 2027 — U-239 s 10(3) outcome notice / s 13(1)(a) ordinary-service composition — ACCEPTED
 
 Added `DVASection10Section13OutcomeNoticeServiceCompliant`. When a s 10(3) varied/set-aside outcome triggers the clerk's notice to both parties, each s 13(1)(a) ordinary-service record must use that exact notice and the correct complainant/respondent recipient. Each service record independently satisfies the s 13 actor qualification and prescribed-manner requirements. The s 10(3) prescribed-notice evidence is bound to the same notice facts. The clerk's s 10(3) responsibility to cause service is not misread as requiring the clerk personally to perform both s 13 services; the statutory clerk, sheriff or peace-officer service routes remain available. Separate service event identities are retained without imposing an unsupported same-event or distinct-event rule. No s 13 service requirement is imposed when the s 10(3) trigger is absent.
@@ -1640,7 +1648,7 @@ Code head: `c8b5b5208c852fa2bf0925219923770a036ab1c4`. Documentation-synchronise
 Source/model record: `source/b2-s7-protection-order-and-emergency-relief-lifecycle-join-2027-01-01.md`. The global Batch 16A–16F review and U-157 substantive assurance remain open; this focused acceptance is not whole-Act completion.
 
 
-## 2 January 2027 — U-242 s 6(5)(b) complainant copy/warrant prescribed-manner composition — VERIFICATION PENDING
+## 2 January 2027 — U-242 s 6(5)(b) complainant copy/warrant prescribed-manner composition — ACCEPTED
 
 U-235 joined s 13(1)(a) ordinary service of the s 6(5)(b) certified final-order copy and original warrant to the correct complainant, final-order lifecycle, event and effective actor, but represented the two service records only as affected-recipient facts. That left the typed s 1 prescribed-manner evidence unjoined for this pair. U-242 adds separate `DVASection13OrdinaryServicePrescribedLinkFacts` records for the copy and warrant, requires each to be compliant and exactly equal to its corresponding service facts, and exposes the typed prescribed-use site, service-event and document identities through extraction theorems and the active core. Detached copy/warrant prescribed facts are rejected. The U-177 same-actor/separate-actor interpretation remains deliberately unresolved.
 
@@ -1649,7 +1657,7 @@ Source record: `source/b2-s13-ordinary-s6-complainant-copy-warrant-prescribed-se
 Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Global Batch 16A–16F assurance, A5/U-157 semantic and reverse mapping, statutory interpretation/commencement holds, U-177 legal interpretation and independent qualified South African legal review remain open.
 
 
-## 2 January 2027 — U-243–U-246 s 5/s 6 ordinary-service prescribed-evidence sweep — VERIFICATION PENDING
+## 2 January 2027 — U-243–U-246 s 5/s 6 ordinary-service prescribed-evidence sweep — ACCEPTED
 
 The earlier s 5/s 6 ordinary-service joins already bound document, party, event and actor identities, but four paths lacked typed s 1 prescribed-manner evidence. Added `DVASection13OrdinaryServicePrescribedLifecycleSweep.lean` with four wrappers: U-243 s 6(5)(a) respondent original order; U-244 s 5(2)/(3)(a) respondent interim order; U-245 s 5(4)(a) clerk-directed show-cause notice; and U-246 s 5(4)(a) application/affidavit packet. Each wrapper binds prescribed-use evidence to the exact service facts; the two s 5(4)(a) paths remain conditional on the clerk-service trigger and do not invent a service where none is directed. Detached prescribed-link facts are rejected. Active-core projections expose all four evidence paths.
 
