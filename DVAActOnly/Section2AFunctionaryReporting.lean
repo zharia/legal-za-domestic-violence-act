@@ -424,7 +424,7 @@ example : DVASection2ACompliant
         impairment := .physical
         limitationSeverity := .moderate
         limitationOfFunctionOrDailyActivities := True
-        impairmentCausesLimitationOfFunctionOrDailyActivities := True } }
+        impairmentCausesLimitationOfFunctionOrDailyActivities := True })
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := True
