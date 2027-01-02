@@ -85,17 +85,12 @@ The current section 1 text yields 52 candidate defined terms. This inventory rec
 | this Act | `DVASection1ThisActExternalReference` records the current literal cross-reference as an opaque symbol only; no external regulation content is defined or imported. |
 | weapon | `WeaponClass`; `IsDvaWeapon`; `Section7WeaponDefinitionLink` (s 7(2)(a)(i)); `Section9WeaponDefinitionLink` (ss 9(2)–(3)); `Section18AggravatingFacts.WeaponThreatDefinitionLinked` and `.WeaponThreatEvidenceQualified` (s 18(1)(b)(ii)); theorems `section18_weapon_threat_requires_dva_weapon` and `section18_no_weapon_threat_no_dva_weapon_evidence` |
 
-## Remaining qualification
+## Remaining Act-only qualification
 
-1. **Incorporated enactments:** the National Health Act, Children's Act, Older Persons Act, Health Professions Act, Social Service Professions Act, SAPS Act, ECTA/ECA and education-sector enactments still require current-version and effective-interval verification. See `source/external-dependency-interface-register.md`.
-2. **Cross-section usage:** each definition must be traced to every operative use in the Act, Schedule, Regulations, forms, section 18A/18B directives and National Instruction. A defined term's existence in `Definitions.lean` does not close that traceability task.
-3. **Judicial/evidential standards:** court assessments (close relationship, disability, harm, related-person status) are modelled as evidence-sensitive predicates; the model does not replace adjudication or infer facts.
-4. **Source consolidation:** the working consolidated Act is dated 3 April 2024. Proportionate current-source reconciliation and section-level source verification remain open; a character-by-character historical Gazette comparison is not a completion requirement.
+1. **Definition-to-use closure:** finish the per-occurrence mapping from each current s 1 definition to every operative use in Act 116, including exact subsection/paragraph, actor, trigger, modality, condition, exception and consequence. A definition's existence in Lean does not establish that every statutory use is faithfully represented.
+2. **Source-unit and reverse traceability:** for each applicable source unit, identify the active DVA predicate or a reasoned non-formalisation, positive/negative/boundary regressions, and the reverse path from the declaration/test to the exact operative Act text. Structural IDs and source-path mappings alone do not close semantic acceptance.
+3. **Interpretive and evidential limits:** preserve open-textured judicial assessments and unresolved statutory constructions as explicit evidence inputs or competing readings. Do not convert them into an ungrounded Boolean oracle or claim that compilation resolves their meaning.
+4. **Current-source/effective-interval qualification:** reconcile only Act 116 and the amendment provisions that alter it. Where the permitted enacted text does not establish commencement or an effective interval, retain an explicit unresolved status; do not import a proclamation, another statute, regulation, form, directive, National Instruction, case law or secondary commentary.
+5. **Scope boundary:** references in the DVA to external enactments or instruments remain uninterpreted symbols where needed to preserve the DVA's own wording. Their contents and legal operation are not part of this project's acceptance denominator.
 
-A5 is therefore **PARTIAL**: 52 current-definition candidates are inventoried, but not every active DVA-only definition consumer or reverse trace is accepted. External-law current-status verification and cross-section reconciliation remain open under E2, A1 and B1–B10.
-
-
-## Cross-reference discovery
-
-The 52-term candidate textual-use index is recorded in `source/section-1-defined-term-textual-use-inventory.md`. Its literal hits are discovery leads, not yet validated operative uses. The index therefore does not alter the partial status recorded above.
-
+The 52-term inventory, 184-node section 1 semantic tranche, 72 prescribed-use sites and 720 source-path map are distinct bounded outputs. Their counts must not be combined into a single completion percentage. Whole-Act semantic and cross-section acceptance remains open under U-157 and Batch 16A–16F.
