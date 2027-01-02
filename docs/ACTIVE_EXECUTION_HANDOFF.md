@@ -18,6 +18,13 @@ Source record: `source/b2-s4a-8-notice-s13-ordinary-service-lifecycle-join-2027-
 Whole-project status remains **IN PROGRESS — NOT COMPLETE**. The quantified remaining-work ledger is in `docs/WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md`; global Batch 16A–16F, A5/U-157, source/version and commencement holds, and independent qualified South African legal review remain open.
 
 
+## 2 January 2027 — U-241 s 5(7)(c) complainant-side order/warrant / s 13(1)(a) ordinary-service composition — CI PENDING
+
+Added `DVASection5ComplainantOrdinaryServiceLifecycleCompliant`. The s 5(7)(c) certified interim-order copy and original warrant are represented as separate s 13(1)(a) ordinary-service documents. Both are bound to the complainant from the same s 5 application and to the same s 5(7)(c) service event. Each s 13 service independently requires a qualified permitted actor and typed prescribed-manner evidence. The s 5 clerk's responsibility to cause service is retained without imposing an unsupported same-actor requirement. The s 13(1)(b)(ii) shared-residence and s 13(1)(c) alternative-service routes remain separate.
+
+Source record: `source/b2-s5-7-c-complainant-order-warrant-s13-ordinary-service-join-2027-01-02.md`. Code commits: `47cb7bf3` initial composition; `6a4d5685` typed prescribed-use evidence; `b12f72c2` projection repair; `9fe160ce` positive-fixture and extraction repair; `68e5384c` active-core projection. Corrected module exact-head workflow [53235905038](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53235905038) had completed the full Lean build and was executing model inventory at checkpoint time. U-241 remains **pending** until corrected module/core exact-head CI passes every gate.
+
+
 ---
 ---
 
