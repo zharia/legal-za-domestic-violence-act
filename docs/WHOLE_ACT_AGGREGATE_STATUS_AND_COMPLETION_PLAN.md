@@ -1,7 +1,7 @@
 # Current execution checkpoint — 2 January 2027
 
 **Repository:** `zharia/legal-za-domestic-violence-act`  
-**Verified main head:** `6e71a7b9f781c0619141b35783a9b07a4edde888`; exact-head full CI [53355087351](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53355087351) passed.
+**Verified code baseline:** `6e71a7b9f781c0619141b35783a9b07a4edde888`; exact-head full CI [53355087351](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53355087351) passed.
 
 ## Current quantified position
 
