@@ -21,6 +21,8 @@ def DVASection1SheriffQualifies
   f.appointedUnderSheriffsActSection2 ∨
   f.actingSheriffAppointedUnderSection5
 
+/-- Canonical source unit: DVA:s1-def:L115:child. The enacted definition is
+  the under-18 test; external child-law classifications are not imported. -/
 def DVASection1Child (ageInYears : Nat) : Prop :=
   ageInYears < 18
 
