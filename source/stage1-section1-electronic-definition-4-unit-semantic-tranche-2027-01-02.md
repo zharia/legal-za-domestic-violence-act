@@ -1,7 +1,7 @@
 # Stage 1 section 1 semantic tranche — electronic definition parents (4 units) — U-319
 
 **Date:** 2 January 2027  
-**Status:** source/model/test reconciliation complete; documentation-synchronised CI pending  
+**Status:** ACCEPTED — exact-head full CI [53306874492](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306874492) passed  
 **Scope:** four unnumbered section 1 definition parents: electronic communication, electronic communications network, electronic communications service and electronic communications service provider.
 
 ## Unit-by-unit semantic disposition
@@ -23,7 +23,7 @@ The external Electronic Communications Act network definition, broadcasting-serv
 
 ## Verification
 
-The source-unit mappings U-282/U-284/U-285/U-286 have their own documentation-synchronised exact-head full CI evidence: [53279400676](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279400676), [53279897061](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279897061), [53280021455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280021455) and [53280731564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280731564). Current whole-repository full CI [53306468780](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306468780) passed the full Lean build and executable model inventory at head `4dc4e5d54406b9437ef84b4697145e7192a82e02`. Documentation-synchronised full CI for U-319 remains pending.
+The source-unit mappings U-282/U-284/U-285/U-286 have their own documentation-synchronised exact-head full CI evidence: [53279400676](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279400676), [53279897061](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279897061), [53280021455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280021455) and [53280731564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280731564). Current whole-repository full CI [53306468780](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306468780) passed the full Lean build and executable model inventory at head `4dc4e5d54406b9437ef84b4697145e7192a82e02`. U-319 accepted: exact-head full CI [53306874492](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306874492) passed all stages, including executable model inventory.
 
 ## Quantification
 
