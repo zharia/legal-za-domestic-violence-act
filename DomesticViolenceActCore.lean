@@ -15,6 +15,7 @@ import DVAActOnly.Section4AConsideration
 import DVAActOnly.Section4AIssuanceLifecycle
 import DVAActOnly.Section4A7MonitoringDirections
 import DVAActOnly.Section4A8NoticeService
+import DVAActOnly.Section4ASection13ServiceJoin
 import DVAActOnly.Section4A10Execution
 import DVAActOnly.Section4A11ExpiryReport
 import DVAActOnly.Section4APrescribedLink
@@ -4605,6 +4606,30 @@ theorem act_only_core_s10_s13_outcome_notice_service_uses_same_notice_recipients
   exact ⟨
     dva_s10_3_notice_service_uses_same_notice_and_both_recipients f h hTriggered,
     dva_s10_3_notice_service_retains_section13_actor_qualification f h hTriggered⟩
+
+
+theorem act_only_core_s4a_8_notice_service_uses_same_document_recipients_events_and_qualified_actors
+    (f : DVASection4ASection13NoticeServiceFacts)
+    (h : DVASection4ASection13NoticeServiceCompliant f) :
+    (f.stationCommanderServiceFacts.serviceFacts.serviceFacts.documentIdentity =
+        f.noticeFacts.noticeDocumentIdentity ∧
+      f.stationCommanderServiceFacts.serviceFacts.serviceFacts.personAffectedIdentity =
+        f.noticeFacts.stationCommanderServiceRecipientIdentity ∧
+      f.stationCommanderServiceFacts.serviceFacts.serviceFacts.serviceEventIdentity =
+        f.noticeFacts.stationCommanderServiceEventIdentity ∧
+      f.respondentServiceFacts.serviceFacts.serviceFacts.documentIdentity =
+        f.noticeFacts.noticeDocumentIdentity ∧
+      f.respondentServiceFacts.serviceFacts.serviceFacts.personAffectedIdentity =
+        f.noticeFacts.respondentServiceRecipientIdentity ∧
+      f.respondentServiceFacts.serviceFacts.serviceFacts.serviceEventIdentity =
+        f.noticeFacts.respondentServiceEventIdentity) ∧
+    (DVASection13AffectedRecipientCompliant
+        f.stationCommanderServiceFacts.serviceFacts ∧
+      DVASection13AffectedRecipientCompliant
+        f.respondentServiceFacts.serviceFacts) := by
+  exact ⟨
+    dva_s4a_8_notice_service_uses_same_document_recipients_and_events f h,
+    dva_s4a_8_notice_service_retains_qualified_section13_actors f h⟩
 
 
 
