@@ -10,7 +10,7 @@
 - Terms with a bounded, accepted per-occurrence disposition: **27/52**.
 - Terms still requiring complete per-occurrence disposition: **25/52**.
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
-- The secondary consolidated-text occurrence index records **886 raw exact-string hits** across these 25 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
+- The secondary consolidated-text occurrence index records **886 raw singular exact-string hits** across these 25 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
 ## Accepted per-occurrence disposition baseline — 27 terms
 
@@ -64,7 +64,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 | integrated electronic repository | 26 | U-289/U-333 | classify each s 6A capture/repository use; do not infer commencement |
 | member of the South African Police Service | 11 | U-289/U-333 | classify definition, actor, peace-officer and other operative references |
 | prescribed | 67 | U-290/U-329; 72/72 prescribed-use inventory | classify all 72 prescribed-use entries by prescribed instrument, actor, information, manner and proof/consumer path |
-| protection order | 83 | U-290/U-329/U-338 | U-338 line-indexes 83 hits, classifies 76 operative section hits and separates 6 TOC + 1 Schedule hit; final per-occurrence closure pending CI |
+| protection order | 83 singular (88 incl. plural) | U-290/U-329/U-338 | U-338 line-indexes 88 singular/plural hits, classifies 79 operative section hits and separates 8 TOC + 1 Schedule hit; final per-occurrence closure pending CI |
 
 | residence | 29 | U-290/U-329 | classify residence/private residence, shared residence, place identity and each section-specific use |
 | respondent | 108 | U-269/U-326/U-337 | U-337 line-indexes and section-classifies all 108 operative hits; final per-occurrence closure pending CI |
