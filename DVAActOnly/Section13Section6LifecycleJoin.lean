@@ -487,7 +487,7 @@ theorem dva_s13_s6_complainant_ordinary_service_uses_same_copy_warrant_recipient
   rcases h with
     ⟨_, _, _, hCopyDocument, hWarrantDocument, _, _, hCopyRecipient,
       hWarrantRecipient, _, _, hCopyActor, hWarrantActor, hCopyRoute,
-      hWarrantRoute⟩
+      hWarrantRoute, _, _, _, _⟩
   exact ⟨hCopyDocument, hWarrantDocument, hCopyRecipient,
     hWarrantRecipient, hCopyActor, hWarrantActor, hCopyRoute, hWarrantRoute⟩
 
@@ -522,12 +522,9 @@ theorem dva_s13_s6_complainant_ordinary_service_requires_copy_prescribed_evidenc
       f.complainantCopyPrescribedLinkFacts.prescribedMannerEvidence.matterIdentity =
         f.complainantCopyServiceFacts.serviceFacts.documentIdentity := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hCopyLinked, _, hCopySame, _⟩
-  have hLinkedImmediate :
-      f.complainantCopyPrescribedLinkFacts.serviceFacts.serviceFacts.serviceEffectedImmediately := by
-    rw [← hCopySame]
-    exact hImmediate
+  cases hCopySame
   exact dva_s13_1_a_service_requires_prescribed_manner_evidence
-    f.complainantCopyPrescribedLinkFacts hCopyLinked hLinkedImmediate
+    f.complainantCopyPrescribedLinkFacts hCopyLinked hImmediate
 
 theorem dva_s13_s6_complainant_ordinary_service_requires_warrant_prescribed_evidence
     (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
@@ -540,12 +537,9 @@ theorem dva_s13_s6_complainant_ordinary_service_requires_warrant_prescribed_evid
       f.complainantWarrantPrescribedLinkFacts.prescribedMannerEvidence.matterIdentity =
         f.complainantWarrantServiceFacts.serviceFacts.documentIdentity := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hWarrantLinked, _, hWarrantSame⟩
-  have hLinkedImmediate :
-      f.complainantWarrantPrescribedLinkFacts.serviceFacts.serviceFacts.serviceEffectedImmediately := by
-    rw [← hWarrantSame]
-    exact hImmediate
+  cases hWarrantSame
   exact dva_s13_1_a_service_requires_prescribed_manner_evidence
-    f.complainantWarrantPrescribedLinkFacts hWarrantLinked hLinkedImmediate
+    f.complainantWarrantPrescribedLinkFacts hWarrantLinked hImmediate
 
 theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_copy_document
     (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
