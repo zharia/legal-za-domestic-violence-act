@@ -686,7 +686,7 @@ The structural register, source-path mapping and whole-Act unit-level evidence a
 
 **Accepted:** 693/693 nested source-unit IDs and 27/27 Preamble/Schedule source units reconcile to the 720/720 B1 source-path ledger; whole-Act unit-level evidence is 720/720; A1 technical source evidence and A2 chronology/version indexing are complete within their stated scope.
 
-**Not implied by these acceptances:** global cross-section semantic integrity, actual consumption of every declaration/field, non-vacuity of every cross-section predicate, settled statutory interpretation, resolved commencement or independent legal approval. Those remain U-157 / Batch 16E, Batch 16A–16D/16F, A3 commencement holds, issue-specific legal holds and independent-review gate. The register's comparison transcription is a structural locator aid, not substantive legal authority; only the enacted Act and permitted amending-Act provisions supply legal propositions.
+**Not implied by these acceptances:** global cross-section semantic integrity, actual consumption of every declaration/field, non-vacuity of every cross-section predicate, settled statutory interpretation, resolved commencement or independent legal approval. Those remain U-157 / Batch 16E, Batch 16B–16D/16F, A3 commencement holds, issue-specific legal holds and independent-review gate. The register's comparison transcription is a structural locator aid, not substantive legal authority; only the enacted Act and permitted amending-Act provisions supply legal propositions.
 
 ## Source-line refresh after Preamble marginal line-number correction — 23 December 2026
 

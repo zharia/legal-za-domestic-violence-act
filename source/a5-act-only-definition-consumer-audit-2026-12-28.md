@@ -18,7 +18,7 @@
 
 **Whole-Act evidence:** unit-level evidence 720/720; source-path mapping 720/720; structural nested-source register 693/693 plus 27/27 Preamble/Schedule units; ActRule inventory 93/93; active-core module reachability 154/154. These accepted bounded results do not establish global semantic non-vacuity or that every reachable declaration/field is consumed.
 
-**Remaining global gates:** U-157 / Batch 16E semantic-vacuity, unused-fact, declaration/field-consumption and reverse-use audit; Batch 16A–16D and 16F package-level cross-section assurance (0/6 global packages accepted); A3 commencement holds including s 6A; U-056/U-076/U-078/U-083/U-096/U-177/U-299 legal interpretation holds; and independent qualified South African legal review.
+**Remaining global gates:** U-157 / Batch 16E semantic-vacuity, unused-fact, declaration/field-consumption and reverse-use audit; Batch 16B–16F package-level cross-section assurance (1/6 packages accepted; Batch 16A closed); A3 commencement holds including s 6A; U-056/U-076/U-078/U-083/U-096/U-177/U-299 legal interpretation holds; and independent qualified South African legal review.
 
 **Scope:** current DVA 116 of 1998 and only amending-Act provisions that amend it. Regulations, forms, directives, other statutes, case law and external instruments remain opaque. Proclamation-dependent dates not established by the permitted enacted text remain unresolved.
 

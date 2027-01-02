@@ -1,3 +1,14 @@
+## 2 January 2027 — Batch 16A ACCEPTED
+
+**Package count:** 1/6 accepted (16.67%); Batch 16B–16F remain open.  
+**Audit:** `source/b2-batch16a-actor-protected-person-continuity-2027-01-02.md`.
+
+The actor/protected-person continuity review covers 10/10 actor-role groups and all 3/3 DVA protected-person classes, with accepted A5 occurrence/consumer records and cross-section identity joins U-172, U-174–U-179 and U-239–U-250. U-177's same-actor/separate-actor interpretation remains explicitly unresolved; both arrangements are represented. This is a technical package acceptance, not legal resolution.
+
+Earlier 0/6 package-count statements below are historical checkpoints and are superseded by this dated acceptance.
+
+---
+
 ## U-373 — s 5B/s 9 Lean warning cleanup — 2 January 2027
 
 **Accepted:** exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed at `a38450628ebb5b87d53c54f7f6c5254933491b82`, including the full 408-target Lean build and executable model inventory. The final job log contains **zero Lean compiler warnings**.
@@ -257,7 +268,7 @@ For every confirmed defect, update the model, active-core projection, regression
 
 ## Acceptance checklist
 
-- [ ] Actor/protected-person identity continuity reviewed across all mapped consumers.
+- [x] Actor/protected-person identity continuity reviewed across all mapped consumers.
 - [ ] Order/court/proceeding identity continuity reviewed across cross-section compositions.
 - [ ] Incident/communication/document/service/notification identity and chronology reviewed.
 - [ ] Alternatives, conditions, exceptions and discretion reviewed for under/over-constraint.

@@ -39,7 +39,7 @@ Every module named in the source-unit matrices is imported by the active DVA-onl
 
 This closure does **not** claim that every cross-section logical relationship is free of semantic vacuity, that every reachable declaration/field is consumed, that all source-version/commencement intervals are resolved, or that external legal review is complete. The 720/720 unit-level evidence acceptance and source-path mapping are closed bounded deliverables. Separate remaining gates are:
 - U-157 / Batch 16E semantic-vacuity, unused-fact, declaration/field-consumption and reverse-use audit across the reachable active core;
-- Batch 16A–16D and 16F global cross-section actor, order, chronology, conditionality and correction assurance;
+- Batch 16B–16D and 16F global cross-section order, chronology, conditionality and correction assurance; Batch 16A actor/protected-person continuity is accepted;
 - A5 U-078/U-083 qualified interpretation holds (50/52 per-occurrence dispositions accepted); the 72/72 prescribed-use sites are operationally joined;
 - U-056/U-076/U-096/U-177/U-299 issue-specific interpretation holds;
 - A3 commencement/effective-interval holds, including s 6A, where the permitted enacted texts do not supply a date;

@@ -1,7 +1,7 @@
 # DVA protected-person identity-bound evidence across reporting and care consumers — 2 January 2027
 
 **Issue:** U-248  
-**Status:** Implemented; exact-head verification pending  
+**Status:** ACCEPTED — implementation head `9274c502efa62326b3782819a19da4910c47fb9c` passed exact-head full CI [53247920356](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53247920356); documentation-synchronised head `1d57b13c0255c7d6097052d728a92e008b290a9f` passed exact-head full CI [53248355700](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53248355700).  
 **Primary DVA anchors:** s 1(1) protected-person classes; s 2A(2); s 2B(1); s 1(1) care-giver; s 7(4)(b).
 
 ## Defect

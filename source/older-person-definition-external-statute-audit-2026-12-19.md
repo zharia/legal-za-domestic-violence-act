@@ -1,3 +1,5 @@
+> **SCOPE QUARANTINE — OUTSIDE THIS PROJECT'S LEGAL CORPUS.** This historical document discusses the Older Persons Act and external commencement material. It is retained only as provenance of an earlier out-of-scope investigation; none of its external legal propositions, thresholds, amendment dates or status claims may be used as DVA authority, model input, acceptance evidence or completion criteria. For this DVA-only project, the DVA reference to “older person” is represented as an opaque external qualification. No Older Persons Act definition or age threshold is imported.
+
 # Older-person definition — external statutory dependency audit
 
 **Audit date:** 19 December 2026  
