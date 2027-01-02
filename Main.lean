@@ -57,6 +57,7 @@ def main : IO Unit := do
   IO.println s!"Section 1 child-exposure modes: {dvaSection1ChildExposureModes.length}"
   IO.println s!"Section 1 controlling-behaviour effects: {dvaSection1ControllingBehaviourEffects.length}"
   IO.println s!"Section 1 controlling-behaviour illustrations: {dvaSection1ControllingBehaviourIllustrations.length}"
+  IO.println "Section 1 coercive-behaviour source unit: DVA:s1-def:L135:coercive-behaviour"
   IO.println s!"Section 1 coercive-behaviour alternatives: {dvaSection1CoerciveBehaviourMechanisms.length}"
   IO.println s!"Section 1 elder-abuse routes: {dvaSection1ElderAbuseRouteLabels.length}"
   IO.println s!"Section 1 damage-to-property mechanisms: {dvaSection1DamageToPropertyMechanisms.length}"
