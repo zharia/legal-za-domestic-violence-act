@@ -34,7 +34,7 @@ Code commits:
 - `5409b1fa83f6031050e12369c2a7d2f6271a2f4b` — s 4A(8)/s 13 composition.
 - `a2b8ac4803defb13362eb4ea8aace44a92977135` — active-core projection.
 
-Exact-head full CI is pending. Do not mark U-240 accepted until both the module and active-core exact-head workflows pass every gate, including executable model inventory.
+The first active-core workflow [53234750549](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53234750549) exposed a tuple-projection error in the actor-qualification extraction theorem; the complete formalisation build otherwise reached that module. Corrected the conjunction projection in repair commit `b3807683d40b62ca2a84f28b483ba6f2e2eff1f1`. Corrected module exact-head CI [53234898809](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53234898809) is running. U-240 remains pending until the corrected module/core and final documentation exact-head workflows pass every gate, including executable model inventory.
 
 ## Remaining scope
 
