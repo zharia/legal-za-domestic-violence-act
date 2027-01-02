@@ -26,7 +26,7 @@ The source-first reading identifies these uses in the section 1 harassment defin
 - distinct event constructors for each statutory branch;
 - event identity continuity between the harassment evidence record and the communication record.
 
-The event predicate does not permit the electronic-communication class to satisfy a non-electronic “communication” event, or the non-electronic class to satisfy an electronic-communication event. New negative regressions explicitly exercise this separation.
+The event predicate does not permit the electronic-communication class to satisfy a non-electronic “communication” event, or the non-electronic class to satisfy an electronic-communication event. The residual non-electronic medium is explicitly typed as `otherNonElectronicMeansOfImpartingInformationOrIdeas`; positive and negative fixtures cover the residual branch rather than leaving “other means” open to an electronic reading. New negative regressions explicitly exercise this separation.
 
 ## Other occurrence: section 7(1)(gA)
 
@@ -36,4 +36,4 @@ Section 7(1)(gA) refers to “making available any communication” as may be sp
 
 No external communications legislation, electronic-service test, regulation, prescribed form or non-DVA definition is imported. The electronic branch uses only the DVA's own electronic-communication definition and its typed disclosure predicate.
 
-**Verification:** the new non-electronic/electronic cross-class regressions, harassment model and section 7 consumer passed exact-head full CI [run 52283035544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52283035544), including the executable model inventory.
+**Verification:** the new non-electronic/electronic cross-class regressions, harassment model and section 7 consumer passed exact-head full CI [run 52283035544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52283035544), including the executable model inventory. The strengthened residual-medium classification and U-253 source-unit output are separately awaiting exact-head CI.
