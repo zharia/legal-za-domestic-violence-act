@@ -1,3 +1,9 @@
+## U-318 — ACCEPTED; three electronic-disclosure paragraph source units
+
+U-318 maps s 1 definition “disclose by means of an electronic communications service” paragraphs (a), (b) and (c) to send, store and link routes. The implementation adds canonical child IDs, forward/reverse bijection, round-trip proofs, exact-image theorem, active-core exports and executable inventory. Documentation-synchronised exact-head full CI [53306468780](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306468780) passed all gates, including executable model inventory, at `4dc4e5d54406b9437ef84b4697145e7192a82e02`. Source: `source/stage1-section1-electronic-disclosure-paragraph-semantic-tranche-2027-01-02.md`.
+
+**Quantified update:** section 1 detailed semantic evidence advances from 133/184 to **136/184 (73.91%)**, leaving **48/184**. Whole-Act unit-level evidence advances from 669/720 to **672/720**, leaving **48/720**. The parent disclosure node remains separately mapped under U-278; U-318 counts only the three child nodes.
+
 ## U-316/U-317 — ACCEPTED; two definition-parent nodes
 
 U-316 coercive behaviour and U-317 communication are accepted. Documentation-synchronised exact-head full CI [53306270670](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306270670) passed all gates, including executable model inventory, at `632d9aa6fa0c86d638431c30933f237a7d89b09c`. The source/model/consumer evidence is in `source/stage1-section1-coercive-behaviour-and-communication-semantic-tranche-2027-01-02.md`.
