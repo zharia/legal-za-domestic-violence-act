@@ -68,3 +68,10 @@ This tranche changes no Lean declarations, executable model or tests. It records
 - [ ] Obtain independent South African legal review.
 
 **This closes one bounded section 1 B1 definition-parent tranche only. It does not close A1, B1, B2, A5 or the Act as a whole.**
+
+
+## U-272 source-unit mapping — 2 January 2027
+
+The unnumbered child definition parent `DVA:s1-def:L115:child` is a single source unit: a person under 18 years. The model predicate is strictly `ageInYears < 18`; age 17 qualifies and age 18 does not. No external child-law classification is imported.
+
+Implementation: `DVAActOnly/ChildSourceUnits.lean`, one-entry source inventory, exact iff theorem, explicit 17/18 boundary theorems, active-core projection and executable Main inventory. Exact-head full CI pending.

@@ -28,4 +28,4 @@ No weapon qualification predicate or external classification was changed. The re
 - [x] Paragraph (b) maps to one residual-object class excluding paragraph (a).
 - [x] Exact-image theorem, active-core projection and executable inventory.
 - [x] Exact-head full CI [53274227702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274227702) passed, including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Documentation-synchronised exact-head CI [53274415271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274415271) passed. U-271 accepted.
