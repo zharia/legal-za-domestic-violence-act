@@ -24,8 +24,8 @@ Added a one-entry source-unit inventory, canonical source ID, source-unit qualif
 - [x] Former family-court alternative not reintroduced.
 - [x] External Magistrates' Courts Act content remains opaque.
 - [x] Active-core import and executable Main inventory added.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Exact-head full CI [53277592573](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277592573) passed, including executable model inventory.
+- [x] Documentation-synchronised exact-head CI [53277800825](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277800825) passed.
 
 ## Boundary
 
