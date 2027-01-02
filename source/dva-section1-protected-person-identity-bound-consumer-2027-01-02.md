@@ -12,12 +12,12 @@ This was a model-level identity-continuity defect. It does not establish that an
 
 ## Correction
 
-Added DVASection1ProtectedPersonFacts in DVAActOnly/Definitions.lean. It carries personIdentity alongside the underlying DVASection1ProtectedPersonEvidence status evidence. The external Older Persons Act qualification remains opaque.
+Added DVASection1ProtectedPersonFacts in DVAActOnly/Definitions.lean. It carries personIdentity alongside the underlying DVASection1ProtectedPersonEvidence status evidence. The canonical ofDisability constructor keeps disability status and identity in one value. The external Older Persons Act qualification remains opaque.
 
 - **s 2A(2):** DVASection2AFunctionaryReportingFacts now carries protectedPersonIdentity and identity-bound protectedPersonEvidence. DVASection2AProtectedPersonEvidenceLinked requires the evidence identity to equal the report-subject identity and the status evidence to qualify. An extraction theorem exposes the equality.
-- **s 2B(1)–(4):** DVASection2BFailureFacts now carries protectedPersonIdentity and identity-bound evidence. DVASection2BProtectedPersonEvidenceLinked is required by the residual offence predicate. The s 2A exclusion remains a same-reporter exclusion; no unsupported same-subject condition is added across the two independent facts records. An extraction theorem exposes the equality.
+- **s 2B(1)–(4):** DVASection2BFailureFacts now carries protectedPersonIdentity and identity-bound evidence. DVASection2BProtectedPersonEvidenceLinked is required by the residual offence predicate, the s 2B procedure link and the s 2B recipient-definition link. The s 2A exclusion remains a same-reporter exclusion; no unsupported same-subject condition is added across the two independent facts records. An extraction theorem exposes the equality.
 - **Care-giver / care recipient:** DVASection1CareRecipientFacts now uses identity-bound status evidence and requires its identity to equal personIdentity. The care-giver projection theorem exposes this equality. The section 2A care-giver consumer and section 4 application fixture use the same wrapper.
-- **s 7(4)(b) emergency maintenance:** DVASection1EmergencyMaintenanceFacts now carries identity-bound beneficiary evidence. Its nested evidence identity must equal beneficiaryEvidenceIdentity, which must equal beneficiaryIdentity. A theorem exposes the nested evidence join; the prior beneficiary/evidence equality is retained.
+- **s 7(4)(b) emergency maintenance:** DVASection1EmergencyMaintenanceFacts now carries identity-bound beneficiary evidence. Its nested evidence identity must equal beneficiaryEvidenceIdentity, which must equal beneficiaryIdentity. A theorem exposes the nested evidence join; the prior beneficiary/evidence equality is retained. Section7EmergencyMonetaryRelief and DomesticViolenceActCore projections were updated.
 
 ## Regression and proof surface
 
@@ -27,7 +27,7 @@ Positive child, disability and older-person examples continue to exercise all th
 - care-recipient identity different from status-evidence identity; and
 - emergency-maintenance evidence identity different from beneficiaryEvidenceIdentity, even when the remaining beneficiary conditions are met.
 
-Identity extraction theorems are present for s 2A, s 2B, care-recipient/care-giver and emergency maintenance. The base status predicates and external Older Persons Act qualification remain otherwise unchanged.
+Identity extraction theorems are present for s 2A, s 2B, care-recipient/care-giver and emergency maintenance. The base status predicates and external Older Persons Act qualification remain otherwise unchanged. ReportingProtection and Section2BRecipientDefinitionLink now require the identity-bound predicate in their s 2B link paths; Functionary, Section2AFunctionaryReporting, Section4Applications and section 7/core projections were migrated. Main.lean's executable inventory now prints the protected-person and social-worker identity-bound consumer paths.
 
 ## Source and scope boundary
 
@@ -37,4 +37,4 @@ No Older Persons Act definition, age threshold, maintenance rule or external evi
 
 ## Acceptance
 
-Implementation head: 762581d55c919016eb3cc70c39d16a77e1d2f591. Exact-head full CI [53245389929](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53245389929) is running; the import-boundary, whitespace, proof-hole, toolchain and complete Lean build stages have passed, while executable model inventory is pending. Do not accept U-248 until the final documentation-synchronized head passes all stages.
+Implementation snapshot: 406eb0985e3bde97482523b03bfd111ce1a9a548. Exact-head full CI [53246905345](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53246905345) is running; import-boundary, whitespace, proof-hole, pinned toolchain and complete Lean build have passed, while executable model inventory is pending. Earlier runs 53245389929, 53245946692 and 53246517326 exposed proof-script/fixture construction defects in the new wrapper consumers; those defects were corrected in subsequent commits. Do not accept U-248 until the final documentation-synchronized head passes all stages.
