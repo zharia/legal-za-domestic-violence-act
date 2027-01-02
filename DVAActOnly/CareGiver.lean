@@ -16,11 +16,12 @@ imported.
 
 structure DVASection1CareRecipientFacts where
   personIdentity : Nat
-  statusEvidence : DVASection1ProtectedPersonEvidence
+  statusEvidence : DVASection1ProtectedPersonFacts
 
 def DVASection1CareRecipientQualifies
     (f : DVASection1CareRecipientFacts) : Prop :=
-  DVASection1ProtectedPersonQualifies f.statusEvidence
+  f.statusEvidence.personIdentity = f.personIdentity ∧
+    DVASection1ProtectedPersonFactsQualifies f.statusEvidence
 
 structure DVASection1CareGiverFacts where
   personIdentity : Nat
@@ -59,61 +60,61 @@ example : DVASection1CareGiverQualifies
     { personIdentity := 1
       personAgeInYears := 19
       careRecipientIdentity := 2
-      careRecipientFacts := { personIdentity := 2, statusEvidence := .child 12 }
+      careRecipientFacts := { personIdentity := 2, statusEvidence := { personIdentity := 2, statusEvidence := .child 12 } }
       takesResponsibilityForMeetingDailyNeeds := True
       isInSubstantialContact := False } := by
   simp [DVASection1CareGiverQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies,DVASection1Child]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies,DVASection1Child]
 
 example : DVASection1CareGiverQualifies
     { personIdentity := 3
       personAgeInYears := 35
       careRecipientIdentity := 4
-      careRecipientFacts := { personIdentity := 4, statusEvidence := .personWithDisability {
+      careRecipientFacts := { personIdentity := 4, statusEvidence := { personIdentity := 4, statusEvidence := .personWithDisability {
         impairment := .sensory
         limitationSeverity := .moderate
         limitationOfFunctionOrDailyActivities := True
-        impairmentCausesLimitationOfFunctionOrDailyActivities := True } }
+        impairmentCausesLimitationOfFunctionOrDailyActivities := True } } } }
       takesResponsibilityForMeetingDailyNeeds := False
       isInSubstantialContact := True } := by
   simp [DVASection1CareGiverQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies,DVASection1DisabilityQualifies]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies,DVASection1DisabilityQualifies]
 
 example : DVASection1CareGiverQualifies
     { personIdentity := 5
       personAgeInYears := 70
       careRecipientIdentity := 6
-      careRecipientFacts := { personIdentity := 6, statusEvidence := .olderPerson True }
+      careRecipientFacts := { personIdentity := 6, statusEvidence := { personIdentity := 6, statusEvidence := .olderPerson True } }
       takesResponsibilityForMeetingDailyNeeds := True
       isInSubstantialContact := False } := by
   simp [DVASection1CareGiverQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies]
 
 example : ¬ DVASection1CareGiverQualifies
     { personIdentity := 7
       personAgeInYears := 18
       careRecipientIdentity := 8
-      careRecipientFacts := { personIdentity := 8, statusEvidence := .child 10 }
+      careRecipientFacts := { personIdentity := 8, statusEvidence := { personIdentity := 8, statusEvidence := .child 10 } }
       takesResponsibilityForMeetingDailyNeeds := True
       isInSubstantialContact := True } := by
   simp [DVASection1CareGiverQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies,DVASection1Child]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies,DVASection1Child]
 
 example : ¬ DVASection1CareGiverQualifies
     { personIdentity := 9
       personAgeInYears := 21
       careRecipientIdentity := 10
-      careRecipientFacts := { personIdentity := 10, statusEvidence := .child 17 }
+      careRecipientFacts := { personIdentity := 10, statusEvidence := { personIdentity := 10, statusEvidence := .child 17 } }
       takesResponsibilityForMeetingDailyNeeds := False
       isInSubstantialContact := False } := by
   simp [DVASection1CareGiverQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection1CareGiverQualifies
     { personIdentity := 11
       personAgeInYears := 21
       careRecipientIdentity := 12
-      careRecipientFacts := { personIdentity := 12, statusEvidence := .personWithDisability {
+      careRecipientFacts := { personIdentity := 12, statusEvidence := { personIdentity := 12, statusEvidence := .personWithDisability {
         impairment := .physical
         limitationSeverity := .severe
         limitationOfFunctionOrDailyActivities := False
@@ -121,18 +122,34 @@ example : ¬ DVASection1CareGiverQualifies
       takesResponsibilityForMeetingDailyNeeds := True
       isInSubstantialContact := False } := by
   simp [DVASection1CareGiverQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies,DVASection1DisabilityQualifies]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies,DVASection1DisabilityQualifies]
 
 
 example : ¬ DVASection1CareGiverQualifies
     { personIdentity := 13
       personAgeInYears := 30
       careRecipientIdentity := 14
-      careRecipientFacts := { personIdentity := 15, statusEvidence := .child 8 }
+      careRecipientFacts := { personIdentity := 15, statusEvidence := { personIdentity := 15, statusEvidence := .child 8 } }
       takesResponsibilityForMeetingDailyNeeds := True
       isInSubstantialContact := False } := by
   simp [DVASection1CareGiverQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1CareRecipientQualifies,
+    DVASection1Child]
+
+
+example : ¬ DVASection1CareGiverQualifies
+    { personIdentity := 20
+      personAgeInYears := 30
+      careRecipientIdentity := 21
+      careRecipientFacts := {
+        personIdentity := 21
+        statusEvidence := {
+          personIdentity := 22
+          statusEvidence := .child 10 } }
+      takesResponsibilityForMeetingDailyNeeds := True
+      isInSubstantialContact := False } := by
+  simp [DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
 end DomesticViolenceAct
