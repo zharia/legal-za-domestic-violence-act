@@ -1,7 +1,7 @@
 # A5 U-337 — related-person 20-hit occurrence disposition
 
 **Date:** 2 January 2027
-**Status:** STAGED — documentation-synchronised exact-head CI pending
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53311126591](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53311126591) passed at `e8ca3595c5fd08b67bdf8328c724105db68dd554`.
 **Candidate term:** related person
 **Secondary locator:** 20 raw hits in the consolidated transcription. The hit list is used only to locate source occurrences; the source authority and legal meaning remain those in the admitted DVA/Gazette collations.
 
@@ -110,6 +110,6 @@ These are the controlling Gazette text records for the relevant statutory groups
 - [x] Controlling Gazette collation identified for each of the five statutory section groups.
 - [x] Each of the 20 line locators mapped to its exact statutory subsection/paragraph and controlling Gazette operation/page group.
 - [x] Source-manifest/version record reconciled for s 1, s 7(5), s 8(5), s 9(1) and s 18(1) via source/dva-provision-version-interval-register.md; proclamation-dependent effective intervals are explicitly unresolved under the project mandate and are not inferred.
-- [ ] Exact-head documentation-synchronised full CI for this U-337 record.
+- [x] Exact-head documentation-synchronised full CI for this U-337 record — run 53311126591 passed all gates, including executable model inventory.
 
-**Accounting:** U-337 is staged and adds zero to the accepted A5 term numerator until the two remaining gates pass. Current baseline remains 24/52 accepted and 28/52 open.
+**Acceptance:** U-337 closes the related-person candidate term: all 20 located occurrences are classified, including the two definition-label substring hits, and the operative use groups are linked to their DVA-only consumers. The current A5 baseline advances from 25/52 to **26/52 accepted; 26/52 remain open**. U-083 remains a separate legal interpretation hold.
