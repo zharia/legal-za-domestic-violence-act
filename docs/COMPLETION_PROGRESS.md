@@ -2,7 +2,7 @@
 
 Added three named theorems to `DVAActOnly/Section11AttendancePublication.lean`: `dva_s11_no_direction_does_not_require_qualified_court`, `dva_s11_no_publication_does_not_trigger_identity_prohibition`, and `dva_s11_identity_prohibition_applies_without_court_direction`. They exercise the independent s 11(2)(a) identity-publication rule and conditional s 11(2)(b) direction rule without changing either compliance predicate.
 
-Source record: `source/b2-s11-publication-independent-trigger-regressions-2027-01-02.md`. Code head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head full CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) completed successfully; all gates passed, including the executable model inventory. U-238 is accepted for this bounded regression. The s 11(2) commencement interval/The s 11(2) commencement interval remains separately unresolved; U-096 is a distinct s 18(1) interpretation hold.
+Source record: `source/b2-s11-publication-independent-trigger-regressions-2027-01-02.md`. Code head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head full CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) completed successfully; all gates passed, including the executable model inventory. U-238 is accepted for this bounded regression. The s 11(2) commencement interval remains separately unresolved; U-096 is a distinct s 18(1) interpretation hold.
 
 ## U-237 — ACCEPTED
 
