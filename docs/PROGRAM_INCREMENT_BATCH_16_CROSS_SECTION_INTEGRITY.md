@@ -1,11 +1,11 @@
-## 2 January 2027 — Batch 16A and 16B ACCEPTED
+## 2 January 2027 — Batch 16A, 16B and 16C ACCEPTED
 
-**Package count:** 2/6 accepted (33.33%); Batch 16C–16F remain open.  
-**Audits:** `source/b2-batch16a-actor-protected-person-continuity-2027-01-02.md` and `source/b2-batch16b-order-court-proceeding-continuity-2027-01-02.md`.
+**Package count:** 3/6 accepted (50%); Batch 16D–16F remain open.  
+**Audits:** `source/b2-batch16a-actor-protected-person-continuity-2027-01-02.md`, `source/b2-batch16b-order-court-proceeding-continuity-2027-01-02.md` and `source/b2-batch16c-incident-communication-evidence-continuity-2027-01-02.md`.
 
-Batch 16A accepts 10/10 actor-role groups and 3/3 DVA protected-person classes. Batch 16B accepts 12/12 order/court/proceeding lifecycle families across ss 4–17. U-177's same-actor interpretation, U-076's s 15 cross-reference issue and U-055 commencement holds remain explicit; none is silently resolved.
+Batch 16A accepts 10/10 actor-role groups and 3/3 DVA protected-person classes. Batch 16B accepts 12/12 order/court/proceeding lifecycle families. Batch 16C accepts 12/12 incident/communication/evidence chronology families. U-177, U-076, U-078/U-083, U-299 and U-055 holds remain explicit; none is silently resolved.
 
-Earlier 0/6 and 1/6 package-count statements below are historical checkpoints and are superseded by these dated acceptance records.
+Earlier 0/6, 1/6 and 2/6 package-count statements below are historical checkpoints and are superseded by these dated acceptance records.
 
 ---
 
@@ -36,7 +36,7 @@ The workflow's prior expression detected `by trivial` and `by assumption` only w
 
 ### Acceptance boundary
 
-U-372 closes the identified CI scanner blind spot and the 26 proof-script occurrences. It does not close Batch 16E globally: the whole-core semantic-vacuity, unused-fact, disconnected-metadata, duplicate-declaration and reachability audit remains open. Batch 16A–16F remains **0/6 globally accepted**. No A5 or statutory interpretation count changes.
+U-372 closes the identified CI scanner blind spot and the 26 proof-script occurrences. It does not close Batch 16E globally: the whole-core semantic-vacuity, unused-fact, disconnected-metadata, duplicate-declaration and reachability audit remains open. Batch 16A–16C are accepted; Batch 16D–16F remain 0/3 globally accepted. No A5 or statutory interpretation count changes.
 
 ## U-371 — section 6(3)(b) witness-scope alternatives formalised — 2 January 2027
 
@@ -46,7 +46,7 @@ Positive/negative regressions cover a distinct witness, requester-identity misma
 
 Exact-head full CI [53342301075](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53342301075) passed all stages, including the 408-target Lean build and executable model inventory, at code head `4d76ebea67c5bc45f10c687f9040456a27f1bfb1`.
 
-**U-299 remains OPEN** for qualified South African legal interpretation. This increment does not decide which reading is correct and does not change A5 (50/52 accepted; U-083 and U-078 remain open). Batch 16A–16F global acceptance remains 0/6.
+**U-299 remains OPEN** for qualified South African legal interpretation. This increment does not decide which reading is correct and does not change A5 (50/52 accepted; U-083 and U-078 remain open). Batch 16A–16C are accepted; Batch 16D–16F global acceptance remains 0/3.
 
 ## U-370 — harassment paragraph (a) belief-scope active-core projection — ACCEPTED (2 January 2027)
 
@@ -230,7 +230,7 @@ This is one bounded Batch 16B/16E correction; it does not close global Batch 16 
 
 # Program Increment — Batch 16: Cross-section semantic integrity and vacuity review
 
-**Status:** Active — 2/6 packages accepted; Batch 16C–16F remain open.  
+**Status:** Active — 3/6 packages accepted; Batch 16D–16F remain open.  
 **Date:** 1 January 2027  
 **Predecessor:** Batch 15 section 1 source hierarchy accepted at `2930621000a5ae708a8dfe12ed1b10a6c4043e5e` ([53112271359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53112271359)).  
 **Target:** Current DVA-only core and accepted source-unit mappings.
@@ -270,7 +270,7 @@ For every confirmed defect, update the model, active-core projection, regression
 
 - [x] Actor/protected-person identity continuity reviewed across all mapped consumers.
 - [x] Order/court/proceeding identity continuity reviewed across cross-section compositions.
-- [ ] Incident/communication/document/service/notification identity and chronology reviewed.
+- [x] Incident/communication/document/service/notification identity and chronology reviewed.
 - [ ] Alternatives, conditions, exceptions and discretion reviewed for under/over-constraint.
 - [ ] Semantic-vacuity, unused facts, duplicate definitions and active-core reachability reviewed.
 - [ ] Every confirmed defect corrected with source-backed tests and active-core exposure.
@@ -284,7 +284,7 @@ For every confirmed defect, update the model, active-core projection, regression
 
 **Correction:** Added `dva_s8_1_2_lifecycle_binds_order_and_warrant`, a positive lifecycle fixture, and negative regressions for (i) a different protection-order identity and (ii) a different warrant identity. The active `DomesticViolenceActCore.lean` now exposes `act_only_core_s8_1_2_warrant_lifecycle_uses_same_order_and_warrant`.
 
-**Exact-head verification:** pending at code head `048e2539364019e5c95a075045ef044a963b42e3`; do not mark this work accepted until the complete workflow, including the full Lean build and executable model inventory, succeeds.
+**Superseding acceptance:** the focused s 8 warrant/affidavit/order lifecycle work was completed under U-213–U-218. Exact-head full CI [53206570859](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206570859) passed the full Lean build and executable model inventory. The earlier pending note is historical and superseded.
 
 **Batch 16 status:** focused s 8(1)–(2) order/warrant continuity correction implemented; 16A actor continuity, the remainder of 16B, 16C chronology/evidence, 16D statutory alternatives, 16E semantic-vacuity/unused-fact review and 16F global correction/acceptance remain open. U-083 and U-096 remain interpretation holds.
 
@@ -847,7 +847,7 @@ Further source-sensitive s 5(2)/s 6 party/order-lifecycle joins and affidavit pr
 
 ### U-215 verification repair note
 
-The initial positive composed fixture contained a name not present in the DVA-only namespace; full Lean compilation completed but the executable model inventory failed on that fixture. The invalid simp identifier was removed in repair commit `3674058da052e3541d266077e2352bf4ce90d69c`. The repaired exact-head CI is pending. This is a verification repair, not an acceptance; U-215 remains open until the full inventory passes.
+The initial positive composed fixture contained a name not present in the DVA-only namespace; full Lean compilation completed but the executable model inventory failed on that fixture. The invalid simp identifier was removed in repair commit `3674058da052e3541d266077e2352bf4ce90d69c`. Repaired exact-head full CI [53206570859](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53206570859) passed the executable model inventory. U-215 and U-216 are closed for their bounded prior-warrant/affidavit compositions. This paragraph is retained as the historical repair record.
 
 
 ## U-216 — s 8(3) prescribed affidavit bound to the existing-warrant lifecycle — CLOSED; EXACT-HEAD FULL CI PASSED

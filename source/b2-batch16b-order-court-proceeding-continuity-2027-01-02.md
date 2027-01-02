@@ -2,7 +2,7 @@
 
 **Date:** 2 January 2027  
 **Status:** ACCEPTED — bounded technical lifecycle-identity package  
-**Package accounting:** 2/6 accepted (33.33%); Batch 16C–16F remain open.  
+**Package accounting:** 2/6 accepted (33.33%); Batch 16D–16F remain open.  
 **Verification baseline:** `a38450628ebb5b87d53c54f7f6c5254933491b82`, exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed, including the 408-target Lean build and executable model inventory.
 
 ## 1. Acceptance scope
@@ -57,5 +57,5 @@ The active module DVAActOnly/Section16AppealReviewCrossReference.lean is current
 - [x] U-076 and commencement holds remain explicit.
 - [x] Exact-head full CI passes at the accepted code baseline.
 
-**Disposition: BATCH 16B ACCEPTED.** This closes the bounded order/court/proceeding identity review. It does not settle U-076, U-055, external appeal/review procedures, Batch 16C–16F, global semantic non-vacuity or independent legal review. Overall Batch 16 progress is **2/6 accepted (33.33%)**.
+**Disposition: BATCH 16B ACCEPTED.** This closes the bounded order/court/proceeding identity review. It does not settle U-076, U-055, external appeal/review procedures, Batch 16D–16F, global semantic non-vacuity or independent legal review. Overall Batch 16 progress is **2/6 accepted (33.33%)**.
 

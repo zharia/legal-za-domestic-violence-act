@@ -1,21 +1,25 @@
 ## Current status — 2 January 2027
 
-**Verified baseline:** `main` at `5ae593fae7cfa693524e12e0a9a612b3cf896f30`; exact-head full CI [53347667182](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53347667182) passed.
+**Last verified code baseline:** `a38450628ebb5b87d53c54f7f6c5254933491b82`; exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed.
 
 - Section 1 detailed semantic tranche: **184/184 accepted**.
 - Whole-Act unit-level evidence: **720/720 accepted**; source-path mapping: **720/720**.
 - A5 candidates: **52/52 inventoried; 50/52 dispositions accepted; 2/52 open** (U-078 harassment and U-083 close relationship).
 - Prescribed-use sites: **72/72 inventoried and operationally joined**; U-157's unique consumer-edge and reverse-declaration completeness remains a separate audit.
 - DVA-only module reachability: **154/154**.
-- Batch 16A actor/protected-person continuity: **1/1 accepted**. Batch 16B–16F: **0/5 accepted**.
+- Batch 16A actor/protected-person continuity: **1/1 accepted**.
+- Batch 16B order/court/proceeding continuity: **1/1 accepted**.
+- Batch 16C incident/communication/evidence chronology: **1/1 accepted**.
+- Batch 16D–16F: **0/3 accepted; three packages remain**.
 
 The 184/184, 720/720 and 154/154 results are bounded evidence inventories; they do not establish whole-core semantic non-vacuity or prove that every reachable declaration/field is consumed. No aggregate completion percentage is claimed.
 
 **Accepted hygiene work:** U-372 removed 26 proof-shortcut tactic uses and hardened the CI scan; U-373 removed the two resulting unused binders and a redundant s 9 proof command. Code CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed the full 408-target build and model inventory with zero Lean compiler warnings.
 
-**Still open:** U-157 / Batch 16E whole-core declaration/field consumption, semantic-vacuity and reverse-use audit; Batch 16B–16F global sweeps; U-056/U-076/U-078/U-083/U-096/U-177/U-299 interpretation holds; U-055/s 6A and other commencement intervals; independent qualified South African legal review.
+**Still open:** U-157 / Batch 16E whole-core declaration/field consumption, semantic-vacuity and reverse-use audit; Batch 16D and 16F global sweeps; U-056/U-076/U-078/U-083/U-096/U-177/U-299 interpretation holds; U-055/s 6A and other commencement intervals; independent qualified South African legal review.
 
 ---
+
 
 ## U-299 — section 6(3)(b) witness and “domestic relationship” scope — OPEN
 

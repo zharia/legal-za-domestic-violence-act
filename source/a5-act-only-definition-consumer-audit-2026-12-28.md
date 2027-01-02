@@ -8,7 +8,7 @@
 
 Capture/U-082, child/U-367, clerk/U-368 and other accepted terms are closed within their documented Act-only source/consumer scopes. U-078 and U-083 retain explicit alternative formal interpretations pending qualified legal determination. External instruments and commencement dates absent from the permitted Act/amending-Act corpus remain opaque or unresolved.
 
-**Remaining A5/U-157 work:** complete per-occurrence consumer, proof, regression and reverse-declaration closure for every operative definition use; establish a unique use-site/consumer-edge denominator; reconcile every declaration/field to exact DVA text; retain explicit source/version/effective-interval boundaries. Batch 16A and 16B are accepted (2/6); Batch 16C–16F remain open (0/4). Independent qualified South African legal review remains external.
+**Remaining A5/U-157 work:** complete per-occurrence consumer, proof, regression and reverse-declaration closure for every operative definition use; establish a unique use-site/consumer-edge denominator; reconcile every declaration/field to exact DVA text; retain explicit source/version/effective-interval boundaries. Batch 16A–16C are accepted (3/6); Batch 16D–16F remain open (0/3). Independent qualified South African legal review remains external.
 
 ---
 

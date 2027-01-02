@@ -1,6 +1,6 @@
 # Current execution checkpoint — 2 January 2027
 
-**Last verified code baseline before this documentation reconciliation:** `main` at `a38450628ebb5b87d53c54f7f6c5254933491b82`; exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed, including the DVA-only import boundary, proof-shortcut scan, pinned Lean/Lake setup, 408-target build and executable model inventory. Batch 16A and 16B are accepted as bounded technical packages; this documentation batch requires its own exact-head CI.
+**Last verified code baseline before this documentation reconciliation:** `main` at `a38450628ebb5b87d53c54f7f6c5254933491b82`; exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed, including the DVA-only import boundary, proof-shortcut scan, pinned Lean/Lake setup, 408-target build and executable model inventory. Batch 16A–16C are accepted as bounded technical packages; this documentation batch requires its own exact-head CI.
 
 ## Accepted source and model evidence
 
@@ -18,7 +18,8 @@
 | Prescribed-use sites | 72/72 inventoried and operationally joined | 0 inventory/operational-join gaps; U-157 consumer-edge/reverse-declaration completeness remains separate. |
 | Batch 16A actor/protected-person continuity | **1/1 package accepted** | U-177 same-actor interpretation remains explicit; both arrangements are modelled. |
 | Batch 16B order/court/proceeding continuity | **1/1 package accepted** | U-076 cross-reference and U-055 commencement holds remain explicit. |
-| Batch 16C–16F global assurance | 0/4 packages accepted | Four global sweeps remain. |
+| Batch 16C incident/communication/evidence chronology | **1/1 package accepted** | U-078/U-083 and U-157 residuals remain explicit. |
+| Batch 16D–16F global assurance | 0/3 packages accepted | Three global sweeps remain. |
 
 These are separate, overlapping denominators; **no aggregate completion percentage is claimed**. The 720/720 unit-level evidence result and 154/154 module reachability do not establish global semantic non-vacuity or prove that every reachable declaration/field is consumed.
 
@@ -27,7 +28,7 @@ A1 technical closure is supported by the 35-component / 49-operation provision-v
 ## Remaining work — ordered queue
 
 1. **U-157 / Batch 16E residual semantic assurance:** complete per-occurrence consumer/proof/test/reverse-declaration closure for every operative definition use; establish the unique use-site/consumer-edge denominator; audit declarations and structure fields across the 154 reachable DVA-only modules for non-vacuous predicates, actual semantic consumption and disconnected/redundant facts. The 720/720 unit-evidence and 154/154 reachability results are accepted prerequisites, not proof of this global property.
-2. **Batch 16C–16D and 16F:** complete incident/communication/document/service/notification chronology; statutory alternatives and conditionality; and correction/reverse-traceability acceptance. Focused U-158–U-246 sub-gates are not substitutes for package-level acceptance.
+2. **Batch 16D and 16F:** complete statutory alternatives/conditionality review and global correction/reverse-traceability acceptance. Focused U-158–U-246 sub-gates are not substitutes for package-level acceptance.
 3. **A5 legal holds:** obtain qualified interpretations for U-078 (harassment paragraph (a) belief-scope) and U-083 (close-relationship criteria). Both alternatives are represented; neither is to be silently selected.
 4. **Other interpretation holds:** U-056 transitional applicability; U-076 s 15(2)(c)–(d) cross-reference anomaly; U-096 s 18(1) authorisation proviso; U-177 s 6(5) common-actor question; U-299 s 6(3)(b) witness scope.
 5. **Commencement/effective intervals:** retain U-055 / s 6A and other Act 14/2021 s 28(1) boundaries as unresolved where the permitted enacted text does not supply the date. Do not import proclamations or infer commencement.
