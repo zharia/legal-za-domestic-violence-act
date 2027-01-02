@@ -1,3 +1,11 @@
+## U-157 / A5 status clarification — 2 January 2027
+
+The 52 section 1 definition candidates have been inventoried and given source-first, candidate-level dispositions; the 185-node section 1 source hierarchy is mapped; and the 72/72 prescribed-use slice is operationally joined. These are accepted bounded outputs, **not proof that every definition has every active consumer linked**. The section 1 coverage matrix correctly remains marked **A5 PARTIAL**. The remaining U-002/U-157 work is exhaustive per-use consumer reconciliation for the definition units, active DVA-only predicate/proof/test mapping, source/version disposition and reverse declaration-to-source coverage, together with global cross-section semantic-vacuity/identity assurance.
+
+A new bounded service-actor consumer tranche is recorded in `source/a5-section1-service-actor-definition-consumer-reconciliation-2027-01-02.md`: the clerk, sheriff and peace-officer service routes are reconciled across ss 5, 6 and 13 (U-232–U-234). This does **not** close A5 or U-157 globally.
+
+---
+
 ## Superseding continuation — 2 January 2027: U-231–U-234 accepted; Section 13 ordinary/shared/alternative service lifecycle integrity
 
 **Latest accepted code head:** `30c2caa18b7ec101d3779429d951faeffcc8a7c2`; exact-head full CI [53220304543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53220304543) passed all gates, including the executable model inventory. U-231 [53218995490](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218995490), U-232 [53219431882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219431882), and U-233 [53219806612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219806612) also passed exact-head CI. U-231–U-234 are accepted bounded corrections.
@@ -139,7 +147,7 @@ Global Batch 16A–16F, U-157 substantive reverse traceability, retained legal i
 
 **Main code head:** `c8b5b5208c852fa2bf0925219923770a036ab1c4`; exact-head full CI passed [53203950384](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203950384). Current documentation/main head `89f7b827cad0d42dad11513adb62e5ff090b98b9` passed [53204519055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53204519055).
 
-**Completed foundation:** AR-001–AR-093 (Batches 1–10); A5's 52 definition-consumer candidates and 72 prescribed-use sites (Batch 11); AR-011–AR-030 (Batches 12–13); 18 Preamble/Arrangement units (Batch 14); 185 section 1 source units (Batch 15); 720/720 source-path locator mapping; and A1 technical source-evidence acceptance. Focused Batch 16 closures include U-158–U-201, with U-188/U-189/U-190 accepted by exact-head full CI.
+**Completed foundation:** AR-001–AR-093 (Batches 1–10); A5's 52-term candidate inventory/source-first dispositions and 72 prescribed-use sites (Batch 11; exhaustive per-use consumer closure remains open); AR-011–AR-030 (Batches 12–13); 18 Preamble/Arrangement units (Batch 14); 185 section 1 source units (Batch 15); 720/720 source-path locator mapping; and A1 technical source-evidence acceptance. Focused Batch 16 closures include U-158–U-201, with U-188/U-189/U-190 accepted by exact-head full CI.
 
 **Active:** Batch 16 global semantic integrity, cross-section actor/protected-person and order/court/proceeding continuity, incident/document chronology, statutory alternatives/conditionality, semantic-vacuity/unused-fact review and final reverse traceability. U-157 remains partially closed. U-177's model supports same-actor and separately qualified actor arrangements, but its legal interpretation remains open.
 
