@@ -26,9 +26,13 @@ Added a one-entry parent source-unit inventory, canonical source ID, exact four-
 - [x] External Chapter 3 qualification remains opaque.
 - [x] Provided service must qualify under DVA s 1.
 - [x] Active-core import and executable Main inventory added.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Implementation exact-head full CI [53280559041](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280559041) passed, including executable model inventory.
+- [x] Documentation-synchronised exact-head full CI [53280731564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280731564) passed.
 
 ## Boundary
 
 This source-unit mapping does not import external licensing criteria or resolve A5 consumer closure, source/version/effective-interval reconciliation or independent legal review.
+
+## Acceptance status
+
+U-286 accepted. Implementation commit `b18b71dd18325a21c5e93358b65e01922033abd6`; documentation and A5 reconciliation commits `bc8e56be`, `4e71f3d6` and `da1b88ec`. Final documentation-synchronised full workflow passed at head `e0ec18ca5d3806b35f2b802fa9734806c62e8161` (run 53280731564). Detailed section 1 source-unit coverage is now 150/184 (81.52%). This is not global A5 per-use consumer closure.
