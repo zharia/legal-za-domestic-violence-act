@@ -170,7 +170,9 @@ private def s2RecipientSocialWorker (identity : Nat) :
     route := .socialWorker
     medicalPractitionerEvidence := none
     healthCarePersonnelEvidence := none
-    socialWorkerQualifies := True
+    socialWorkerEvidence := some {
+      personIdentity := identity
+      qualifiesUnderReferencedDefinition := True }
     publicHealthEstablishmentOfficialEvidence := none
     educatorEvidence := none
     careGiverEvidence := none
