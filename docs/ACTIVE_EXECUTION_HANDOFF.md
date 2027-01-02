@@ -1,3 +1,12 @@
+## U-325–U-328 — STAGED; 16 detailed section 1 nodes; CI pending
+
+- **U-325 (6 nodes):** third-party actor definition and nested participation units. Corrected paragraph (c)(i) source ID from L573:i to L572:i against B1/B2; exact-ID theorem, active-core projection and Main inventory updated.
+- **U-326 (4 nodes):** respondent parent, direct-act/third-party-use alternatives and shared common-object continuation.
+- **U-327 (3 nodes):** weapon parent, six opaque FCA classes and residual-object alternative with grievous-bodily-harm OR dangerous-wound threshold.
+- **U-328 (3 nodes):** capture parent and conjunctive manner/format children; 17 named consumer kinds and same-clerk/document identity links.
+
+Source records: `source/stage1-section1-third-party-actor-six-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-respondent-four-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-weapon-three-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-capture-three-unit-semantic-tranche-2027-01-02.md`. A5 and B2 matrix records now distinguish these staged nodes from accepted evidence. The current accepted numerator remains **151/184** and **687/720**; the 16 staged nodes are not counted. If all pass, the evidence counts become 167/184 and 703/720, leaving 17 nodes. Do not treat this as a legal-completeness percentage.
+
 ## U-319–U-324 — ACCEPTED; 15 additional detailed section 1 nodes
 
 - **U-319:** four electronic definition parents (electronic communication, network, service and service provider), accepted at documentation-synchronised full CI [53306874492](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306874492).
