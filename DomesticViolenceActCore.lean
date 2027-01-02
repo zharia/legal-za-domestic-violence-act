@@ -455,6 +455,18 @@ theorem act_only_core_s1_disclosure_route_inventory :
     dvaSection1DisclosureRouteKinds.length = 3 :=
   dva_s1_disclosure_has_three_statutory_routes
 
+theorem act_only_core_s1_disclosure_paragraph_source_units_are_exact_route_image :
+    dvaSection1DisclosureRouteKinds =
+      dvaSection1DisclosureParagraphSourceUnits.map
+        dvaSection1DisclosureRouteKindForParagraphSourceUnit :=
+  dva_s1_disclosure_paragraph_source_units_are_exact_route_image
+
+theorem act_only_core_s1_disclosure_paragraph_source_unit_roundtrips
+    (unit : DVASection1DisclosureParagraphSourceUnit) :
+    dvaSection1DisclosureParagraphSourceUnitForRouteKind
+      (dvaSection1DisclosureRouteKindForParagraphSourceUnit unit) = unit :=
+  dva_s1_disclosure_paragraph_source_unit_route_roundtrip unit
+
 theorem act_only_core_s1_disclosure_storage_requires_DVA_network
     (f : DVASection1DisclosureFacts)
     (h : DVASection1DisclosureQualifies f)
