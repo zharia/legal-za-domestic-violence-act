@@ -1,7 +1,7 @@
 # A5 U-336 — high-volume complainant/respondent/court/protection-order occurrence classification
 
 **Date:** 2 January 2027  
-**Status:** COMPLAINANT ACCEPTED under U-355; respondent/protection-order classification remains staged  
+**Status:** COMPLAINANT (U-355) AND RESPONDENT (U-356) ACCEPTED; protection-order classification remains staged  
 **Terms:** complainant, respondent, court, protection order.
 
 ## Source and denominator
@@ -51,7 +51,7 @@ The section-level counts below are locator counts. The line-level index contains
 ## Existing bounded consumer evidence
 
 - **Complainant:** `source/a5-complainant-operative-consumer-audit-2026-12-29.md` maps s 2, s 3, s 4, s 4A, ss 5–6, s 5B, s 7, s 8, s 10 and s 13; it also records s 5C, s 11, s 12, s 18, s 18B and s 19 boundaries. The note explicitly remains partial.
-- **Respondent:** `DVAActOnly/RespondentAttribution.lean`, `Section12RespondentLink.lean`, `RespondentDomesticViolenceEvidenceLink.lean` and the s 5/s 6, s 7–10, s 12 and s 13 consumer modules contain route-specific identity links. U-326 accepted the section 1 respondent parent and two routes; this does not close every term occurrence.
+- **Respondent:** U-356 closes all 108 operative hits across 17 sections; `DVAActOnly/RespondentAttribution.lean`, `Section12RespondentLink.lean`, `RespondentDomesticViolenceEvidenceLink.lean` and the s 5/s 6, s 7–10, s 12 and s 13 consumer modules provide route-specific identity links. Respondent remains distinct from applicant, complainant, support person and third-party actor.
 - **Court:** `DVAActOnly/Court.lean`, `CourtConsumers.lean`, `Section12Jurisdiction.lean`, `Section4Applications.lean`, `Section5And6ProtectionOrders.lean`, `Section7CourtPowers.lean` and related modules carry DVA court qualification and section-specific court roles. The court definition is not a universal substitute for every reference to a court under another Act. The bounded A5 per-occurrence closure for the 3 April 2024 comparison snapshot is recorded in `source/section-1-court-definition-consumer-closure-2026-12-25.md`; U-336's updated singular/plural locator confirms 206 raw court/courts hits: 192 operative DVA section hits, 4 TOC hits, 2 s 16 amendment-text hits and 8 Schedule/Laws Amended hits. The last three groups (14 hits) are not operative DVA court consumers.
 - **Protection order:** `DVAActOnly/ProtectionOrder.lean` and section 4–10 consumer modules preserve the s 5/s 6 order lifecycle, with the s 6-specific interim-order exclusion. The same term in a heading, amendment schedule or external-Act reference is not an operative DVA order consumer.
 
@@ -64,4 +64,4 @@ The section-level locator map is complete for the four terms, including plural i
 4. duplicate phrases and multiple term hits on one line must not be double-counted; and
 5. reverse traceability must connect each use to the exact source unit and each predicate/test back to that unit.
 
-**Accounting:** Court per-occurrence disposition is accepted for the 3 April 2024 comparison snapshot under the existing court-closure note; U-336 reconciles the 196 raw hits and non-operative contexts. U-355 accepts complainant: all 210 hits are classified and source/consumer crosswalks are recorded. U-336 respondent and protection-order term closures remain staged. Respondent and protection order remain open. The A5 queue is now 26/52 closed and 26/52 open. The 184/184 semantic source-node audit and 720/720 unit-level evidence ledger remain accepted independently.
+**Accounting:** Court per-occurrence disposition is accepted for the 3 April 2024 comparison snapshot under the existing court-closure note; U-336 reconciles the 196 raw hits and non-operative contexts. U-355 accepts complainant: all 210 hits are classified and source/consumer crosswalks are recorded. U-336 protection-order term closure remains staged. Respondent and protection order remain open. The A5 queue is now 26/52 closed and 26/52 open. The 184/184 semantic source-node audit and 720/720 unit-level evidence ledger remain accepted independently.

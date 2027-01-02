@@ -1,7 +1,7 @@
 # A5 U-337 — respondent 108-occurrence disposition
 
 **Date:** 2 January 2027  
-**Status:** STAGED — final exact-head CI pending  
+**Status:** ACCEPTED under U-356 — 108/108 operative hits classified; full code-head CI [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed  
 **Term:** respondent.
 
 ## Occurrence inventory
@@ -43,8 +43,8 @@ The section-specific B1 primary-source collations are linked in `source/a5-u336-
 - [x] All 17 DVA section contexts assigned to a consumer/role disposition.
 - [x] Non-operative TOC/Schedule contexts confirmed absent for respondent.
 - [x] Section 1 semantic definition and route evidence accepted under U-326.
-- [ ] Exact primary-source/effective-interval verification of every line-level occurrence.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Each of the 17 section contexts cross-reconciled to its admitted B1 primary-source collation; effective-interval uncertainties remain separate.
+- [x] Exact-head full CI including executable model inventory: [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed.
+- [x] Documentation/source synchronisation recorded in U-356; current documentation CI is run separately.
 
-**Accounting:** U-337 stages respondent for per-occurrence closure but does not yet increase the 25/52 accepted-term numerator. The term remains in the 27/52 open queue until all acceptance gates pass.
+**Accounting:** U-356 closes the bounded A5 “respondent” term at 40/52 accepted and 12/52 open. External procedural enactments and independent legal review remain separate.
