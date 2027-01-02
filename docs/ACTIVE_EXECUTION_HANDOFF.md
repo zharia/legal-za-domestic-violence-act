@@ -1,3 +1,7 @@
+## 2 January 2027 — U-301–U-304 A5 occurrence checkpoint — ACCEPTED
+
+U-301 Minister: 10/10 literal occurrences classified, 9/9 operative uses linked. U-302 nested functionary roles: 19/19 occurrences classified across six terms, with seven functionary routes represented and tested. U-303 peace officer: 14/14 literal occurrences classified and 10/10 operative uses typed. U-304 sheriff: 6/6 literal occurrences classified; three operative section groups consume identity-bound sheriff evidence. Exact-head full CI [53302920232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53302920232) passed all gates, including executable model inventory, at documentation head `cbbba4a76336ef7f6b2f0b2fe5796d0639d826ac`. Source records: `source/a5-minister-ten-occurrence-disposition-2027-01-02.md`, `source/a5-functionary-nested-role-occurrence-disposition-2027-01-02.md`, `source/a5-peace-officer-fourteen-occurrence-disposition-2027-01-02.md`, `source/a5-sheriff-six-occurrence-disposition-2027-01-02.md`.
+
 ## U-303 — 2 January 2027 — peace-officer 14-occurrence audit and s 18B(2)(e) consumer repair
 
 **Status:** ACCEPTED — exact-head full CI [53300234866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53300234866) passed.  
