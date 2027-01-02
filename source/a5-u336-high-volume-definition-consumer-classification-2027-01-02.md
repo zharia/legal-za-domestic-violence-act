@@ -62,4 +62,4 @@ The section-level locator map is complete for the four terms. This is not yet an
 4. duplicate phrases and multiple term hits on one line must not be double-counted; and
 5. reverse traceability must connect each use to the exact source unit and each predicate/test back to that unit.
 
-**Accounting:** U-336 closes no additional term in the 24/52 per-occurrence numerator. The four terms remain in the 28/52 open queue until the above gates pass. The 184/184 semantic source-node audit and 720/720 unit-level evidence ledger remain accepted independently.
+**Accounting:** U-336 stages the complainant term for per-occurrence closure; the final exact-head CI and source reconciliation are pending. Respondent, court and protection order remain open. Until complainant is accepted, all four remain in the 28/52 open queue. The 184/184 semantic source-node audit and 720/720 unit-level evidence ledger remain accepted independently.
