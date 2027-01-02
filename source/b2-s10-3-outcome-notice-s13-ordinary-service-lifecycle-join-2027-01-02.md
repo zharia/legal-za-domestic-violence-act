@@ -21,7 +21,7 @@ Added `DVASection10Section13OutcomeNoticeServiceFacts` and `DVASection10Section1
 - complainant-side and respondent-side s 13 ordinary-service records to use the exact s 10(3) notice identity;
 - each affected-person identity to match the corresponding s 10(3) recipient;
 - both s 13 service records to use the clerk route;
-- both service actors to be the same DVA-defined clerk identity and qualification facts already used by s 10(3);
+- both service actors to be a DVA-qualified actor permitted by s 13(1)(a);
 - the s 10(3) prescribed-notice record to be attached to the exact same s 10(3) notice facts.
 
 The two recipient service events remain independently identified. No equality or inequality between those event identities is imposed because the Act does not prescribe whether the two services must share an event. The conditional s 10(3) trigger is preserved: absent a variation/set-aside outcome, the composition imposes no s 13 service requirement for this notice.
