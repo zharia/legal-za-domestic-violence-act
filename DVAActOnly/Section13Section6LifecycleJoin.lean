@@ -388,4 +388,128 @@ theorem dva_s13_s6_ordinary_service_rejects_wrong_s6_actor
   exact hWrong h.2.2.2.2.2.2.1
 
 
+
+/-! ## U-235 — ordinary s 13 service of the s 6(5)(b) complainant documents
+
+The s 6(5)(b) certified order copy and original warrant are served on the
+complainant. This composition gives each document its own s 13(1)(a)
+affected-recipient record, while preserving U-177's same-actor or
+recipient-specific override alternatives.
+-/
+
+def DVASection6ComplainantServiceActorIdentity
+    (f : DVASection6FinalOrderServiceFacts) : Nat :=
+  match f.complainantServiceActorOverride with
+  | none => f.serviceActorIdentity
+  | some actorEvidence => actorEvidence.actorIdentity
+
+def DVASection13ActorRouteMatchesSection6ComplainantService
+    (f : DVASection6FinalOrderServiceFacts)
+    (section13Route : DVASection13ServiceActorRoute) : Prop :=
+  match f.complainantServiceActorOverride with
+  | none => DVASection13ActorRouteMatchesSection6 f.serviceActor section13Route
+  | some actorEvidence =>
+      match actorEvidence.route, section13Route with
+      | .clerkOfCourt, .clerk => True
+      | .sheriff, .sheriff => True
+      | .peaceOfficerIdentifiedByCourt, .peaceOfficer => True
+      | _, _ => False
+
+structure DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts where
+  section6LifecycleFacts : DVASection6FinalOrderCaptureLifecycleFacts
+  section6ServicePrescribedLinkFacts : DVASection6FinalOrderServicePrescribedLinkFacts
+  section6ForwardingPrescribedLinkFacts : DVASection6PoliceForwardingPrescribedLinkFacts
+  section6FinalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts
+  complainantCopyServiceFacts : DVASection13AffectedRecipientFacts
+  complainantWarrantServiceFacts : DVASection13AffectedRecipientFacts
+
+def DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant
+    (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts) : Prop :=
+  DVASection6FinalOrderFormPrescribedCaptureLifecycleCompliant
+    f.section6LifecycleFacts f.section6ServicePrescribedLinkFacts
+    f.section6ForwardingPrescribedLinkFacts f.section6FinalOrderPrescribedLinkFacts ∧
+  DVASection13AffectedRecipientCompliant f.complainantCopyServiceFacts ∧
+  DVASection13AffectedRecipientCompliant f.complainantWarrantServiceFacts ∧
+  f.complainantCopyServiceFacts.serviceFacts.documentIdentity =
+    f.section6LifecycleFacts.complainantServiceOrderIdentity ∧
+  f.complainantWarrantServiceFacts.serviceFacts.documentIdentity =
+    f.section6LifecycleFacts.complainantServiceWarrantIdentity ∧
+  f.complainantCopyServiceFacts.serviceFacts.personAffectedIdentity =
+    f.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+  f.complainantWarrantServiceFacts.serviceFacts.personAffectedIdentity =
+    f.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+  f.complainantCopyServiceFacts.servedPersonIdentity =
+    some f.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+  f.complainantWarrantServiceFacts.servedPersonIdentity =
+    some f.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+  f.complainantCopyServiceFacts.serviceFacts.serviceEventIdentity =
+    f.section6LifecycleFacts.serviceFacts.serviceEventIdentity ∧
+  f.complainantWarrantServiceFacts.serviceFacts.serviceEventIdentity =
+    f.section6LifecycleFacts.serviceFacts.serviceEventIdentity ∧
+  f.complainantCopyServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+    DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts ∧
+  f.complainantWarrantServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+    DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts ∧
+  DVASection13ActorRouteMatchesSection6ComplainantService
+    f.section6LifecycleFacts.serviceFacts
+    f.complainantCopyServiceFacts.serviceFacts.serviceActorFacts.route ∧
+  DVASection13ActorRouteMatchesSection6ComplainantService
+    f.section6LifecycleFacts.serviceFacts
+    f.complainantWarrantServiceFacts.serviceFacts.serviceActorFacts.route
+
+theorem dva_s13_s6_complainant_ordinary_service_uses_same_copy_warrant_recipient_and_effective_actor
+    (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
+    (h : DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f) :
+    f.complainantCopyServiceFacts.serviceFacts.documentIdentity =
+        f.section6LifecycleFacts.complainantServiceOrderIdentity ∧
+      f.complainantWarrantServiceFacts.serviceFacts.documentIdentity =
+        f.section6LifecycleFacts.complainantServiceWarrantIdentity ∧
+      f.complainantCopyServiceFacts.servedPersonIdentity =
+        some f.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+      f.complainantWarrantServiceFacts.servedPersonIdentity =
+        some f.section6LifecycleFacts.serviceFacts.complainantIdentity ∧
+      f.complainantCopyServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts ∧
+      f.complainantWarrantServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts :=
+  ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1⟩
+
+theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_copy_document
+    (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
+    (hWrong :
+      f.complainantCopyServiceFacts.serviceFacts.documentIdentity ≠
+        f.section6LifecycleFacts.complainantServiceOrderIdentity) :
+    ¬ DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.1
+
+theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_warrant_document
+    (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
+    (hWrong :
+      f.complainantWarrantServiceFacts.serviceFacts.documentIdentity ≠
+        f.section6LifecycleFacts.complainantServiceWarrantIdentity) :
+    ¬ DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.2.1
+
+theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_recipient
+    (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
+    (hWrong :
+      f.complainantCopyServiceFacts.servedPersonIdentity ≠
+        some f.section6LifecycleFacts.serviceFacts.complainantIdentity) :
+    ¬ DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.2.2.1
+
+theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_effective_actor
+    (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
+    (hWrong :
+      f.complainantCopyServiceFacts.serviceFacts.serviceActorFacts.actorIdentity ≠
+        DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts) :
+    ¬ DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong h.2.2.2.2.2.2.2.1
+
+
 end DomesticViolenceAct
