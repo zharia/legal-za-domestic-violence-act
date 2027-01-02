@@ -1,3 +1,7 @@
+## U-294 proof repair — 2 January 2027 — IMPLEMENTED; CI PENDING
+
+Exact-head run 53295586128 passed the 406-target formalisation build but failed executable model inventory at two positive section 9 examples because their simp sets did not unfold the new relationship evidence fixture. Both proof scripts now explicitly unfold DVASection1DomesticRelationshipEstablished and s9DomesticRelationshipEvidence. No qualification condition was relaxed. Fresh exact-head full CI pending.
+
 ## 2 January 2027 — U-295 section 8(5)(d) prior-harm relationship context — IMPLEMENTED; CI PENDING
 
 The s 8(5)(d) prior-harm assessment previously had no respondent identity or section 1 domestic-relationship evidence, and the breach-response wrapper could not bind its context to the respondent in the warrant handover. U-295 adds same-pair typed relationship evidence to the harm-assessment record, requires the DVA six-route relationship predicate, and binds its respondent to the handover respondent. Negative regressions reject a substituted respondent and a detached assessment. All four s 8(5) factors remain required.

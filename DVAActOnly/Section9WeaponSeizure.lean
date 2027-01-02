@@ -1521,7 +1521,7 @@ example : DVASection9ThreatTargetQualifies
       kind := .personInDomesticRelationship
       relatedPersonEvidence := none
       domesticRelationshipEvidence := some s9DomesticRelationshipEvidence } := by
-  simp [DVASection9ThreatTargetQualifies]
+  simp [DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence]
 
 example : DVASection9BestInterestsSubjectQualifies
     { respondentIdentity := 3
@@ -1530,7 +1530,7 @@ example : DVASection9BestInterestsSubjectQualifies
       kind := .personInDomesticRelationship
       relatedPersonEvidence := none
       domesticRelationshipEvidence := some s9DomesticRelationshipEvidence } := by
-  simp [DVASection9BestInterestsSubjectQualifies]
+  simp [DVASection9BestInterestsSubjectQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence]
 
 example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     { s9ParagraphBWeaponCustody with

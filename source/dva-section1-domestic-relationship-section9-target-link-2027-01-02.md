@@ -25,3 +25,7 @@ This correction does not assert that the threat must be made by means of the sei
 ## Verification
 
 Implementation head is recorded in the commit containing this source note. U-294 remains unaccepted until exact-head full CI passes the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full Lean build and executable model inventory.
+
+## First CI attempt and proof correction
+
+The first exact-head run, [53295586128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53295586128), passed the DVA-only import boundary, whitespace, proof-hole scan, toolchain/Lake resolution and full formalisation build (406 targets). The executable model inventory failed because two positive end-of-file examples did not explicitly unfold the new relationship fixture. The two proof scripts now unfold both the DVA relationship predicate and the fixture. No model condition was removed or weakened. This repair is separately committed and requires a fresh exact-head full CI run.
