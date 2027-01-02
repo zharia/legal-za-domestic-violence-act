@@ -217,9 +217,9 @@ example : DVASection2AReportRecipientDefinitionLinked
   simp [DVASection2AReportRecipientDefinitionLinked,
     DVASection2AFullCompliance,DVASection2AReportProcedureCompliant,
     DVASection2AReportingComplianceLinked,DVASection2ACompliant,
-    DVASection2AReportingTrigger,DVASection2AReportRecipientQualifies,
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection2AReportRecipientQualifies,
     DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,s2RecipientSection2AFacts,
-    s2RecipientSocialWorker,s2RecipientMember,DVASection1ProtectedPersonQualifies,
+    s2RecipientSocialWorker,s2RecipientMember,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
 example : ¬ DVASection2AReportRecipientDefinitionLinked
@@ -239,9 +239,9 @@ example : ¬ DVASection2AReportRecipientDefinitionLinked
         socialWorkerEvidence := s2RecipientSocialWorker 41
         sapsMemberEvidence := s2RecipientMember 41 } } := by
   simp [DVASection2AReportRecipientDefinitionLinked,
-    DVASection2AReportingTrigger,DVASection2AReportRecipientQualifies,
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection2AReportRecipientQualifies,
     DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,s2RecipientSection2AFacts,
-    s2RecipientSocialWorker,s2RecipientMember,DVASection1ProtectedPersonQualifies,
+    s2RecipientSocialWorker,s2RecipientMember,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
 example : DVASection2BRecipientDefinitionLinked
@@ -280,8 +280,8 @@ example : DVASection2BRecipientDefinitionLinked
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
     s2RecipientSection2AFacts,s2RecipientSocialWorker,s2RecipientMember,
-    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection2BRecipientDefinitionLinked
     { reportFacts := {
@@ -321,8 +321,8 @@ example : ¬ DVASection2BRecipientDefinitionLinked
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
     s2RecipientSection2AFacts,s2RecipientSocialWorker,s2RecipientMember,
-    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : DVASection2BRecipientDefinitionLinked
     { reportFacts := {
@@ -360,8 +360,8 @@ example : DVASection2BRecipientDefinitionLinked
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
     s2RecipientSection2AFacts,s2RecipientSocialWorker,s2RecipientMember,
-    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 
 example : DVASection2AReportRecipientDefinitionLinked
@@ -382,10 +382,10 @@ example : DVASection2AReportRecipientDefinitionLinked
         sapsMemberEvidence := s2RecipientMember 41 } } := by
   simp [DVASection2AReportRecipientDefinitionLinked,
     DVASection2AFullCompliance,DVASection2AReportingComplianceLinked,
-    DVASection2AReportingTrigger,DVASection2ACompliant,
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection2ACompliant,
     DVASection2AReportProcedureCompliant,DVASection2AReportRecipientQualifies,
     DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,s2RecipientSection2AFacts,
-    s2RecipientSocialWorker,s2RecipientMember,DVASection1ProtectedPersonQualifies,
+    s2RecipientSocialWorker,s2RecipientMember,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
 example : DVASection2BRecipientDefinitionLinked
@@ -425,8 +425,8 @@ example : DVASection2BRecipientDefinitionLinked
     DVASection2BSubmissionRecipientQualifies,
     DVASection2BReportProcedureCompliant,
     s2RecipientSection2AFacts,s2RecipientSocialWorker,s2RecipientMember,
-    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 
 example : ¬ DVASection2AReportRecipientDefinitionLinked
@@ -448,9 +448,9 @@ example : ¬ DVASection2AReportRecipientDefinitionLinked
   simp [DVASection2AReportRecipientDefinitionLinked,
     DVASection2AFullCompliance,DVASection2AReportProcedureCompliant,
     DVASection2AReportingComplianceLinked,DVASection2ACompliant,
-    DVASection2AReportingTrigger,DVASection2AReportRecipientQualifies,
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection2AReportRecipientQualifies,
     DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,s2RecipientSection2AFacts,
-    s2RecipientSocialWorker,s2RecipientMember,DVASection1ProtectedPersonQualifies,
+    s2RecipientSocialWorker,s2RecipientMember,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
 example : ¬ DVASection2BRecipientDefinitionLinked
@@ -489,8 +489,8 @@ example : ¬ DVASection2BRecipientDefinitionLinked
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
     s2RecipientSection2AFacts,s2RecipientSocialWorker,s2RecipientMember,
-    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection2BRecipientDefinitionLinked
     { reportFacts := {
@@ -528,8 +528,8 @@ example : ¬ DVASection2BRecipientDefinitionLinked
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
     s2RecipientSection2AFacts,s2RecipientSocialWorker,s2RecipientMember,
-    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 
 example : ¬ DVASection2BRecipientDefinitionLinked
@@ -568,8 +568,8 @@ example : ¬ DVASection2BRecipientDefinitionLinked
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
     s2RecipientSection2AFacts,s2RecipientSocialWorker,s2RecipientMember,
-    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection2BRecipientDefinitionLinked
     { reportFacts := {
@@ -607,8 +607,8 @@ example : ¬ DVASection2BRecipientDefinitionLinked
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
     s2RecipientSection2AFacts,s2RecipientSocialWorker,s2RecipientMember,
-    DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection2AReportRecipientDefinitionLinked
     { reportingFacts := s2RecipientSection2AFacts
@@ -629,9 +629,9 @@ example : ¬ DVASection2AReportRecipientDefinitionLinked
   simp [DVASection2AReportRecipientDefinitionLinked,
     DVASection2AFullCompliance,DVASection2AReportProcedureCompliant,
     DVASection2AReportingComplianceLinked,DVASection2ACompliant,
-    DVASection2AReportingTrigger,DVASection2AReportRecipientQualifies,
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection2AReportRecipientQualifies,
     DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,s2RecipientSection2AFacts,
-    s2RecipientSocialWorker,s2RecipientMember,DVASection1ProtectedPersonQualifies,
+    s2RecipientSocialWorker,s2RecipientMember,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
 end DomesticViolenceAct
