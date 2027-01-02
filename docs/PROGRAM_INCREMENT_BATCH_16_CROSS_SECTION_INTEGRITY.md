@@ -13,7 +13,7 @@ Batch 16E bounded corrections **U-374 and U-375 ACCEPTED**. U-374 removed implic
 
 ## U-376 — conditional event-identity sentinel audit — 2 January 2027
 
-Bounded 16E review of 5/5 high-risk sentinel-zero event identity families (ss 3, 4, 4A, 8 and 13). The existing predicates require positive identity only when the corresponding application/service/notice/affidavit/execution event is triggered; untriggered routes retain no artificial identity obligation. Added the missing explicit s 4A(10) negative regression rejecting zero execution-event identity when execution occurs. Source: `source/b2-u376-conditional-event-identity-sentinel-audit-2027-01-02.md`. Exact-head CI pending; global 201-module audit remains open.
+Bounded 16E review of 11/11 high-risk sentinel-zero event identity families across ss 2, 3, 4, 4A, 5, 7, 8 and 13. The reviewed predicates require positive identity only when the corresponding application/service/notice/affidavit/execution event is triggered; untriggered routes retain no artificial identity obligation. Added explicit zero-identity negative regressions for s 4A(10) and s 5(2). Source: `source/b2-u376-conditional-event-identity-sentinel-audit-2027-01-02.md`. Exact-head CI pending; global 201-module audit remains open.
 
 
 ## U-375 — explicit capture-consumer fixture assumptions — 2 January 2027

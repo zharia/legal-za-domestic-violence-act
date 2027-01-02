@@ -118,6 +118,16 @@ theorem dva_s5_2_issuance_compliance_requires_form_and_positive_order_identity
       0 < f.interimOrderIdentity :=
   ⟨h.2.1,h.2.2.1,h.2.2.2⟩
 
+theorem dva_s5_2_rejects_zero_interim_order_identity
+    (f : DVASection5InterimProtectionOrderFacts)
+    (hZero : f.interimOrderIdentity = 0) :
+    ¬ DVASection5InterimOrderIssuanceCompliant f := by
+  intro h
+  have hPositive :=
+    (dva_s5_2_issuance_compliance_requires_form_and_positive_order_identity f h).2.2
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
 theorem dva_s5_2_interim_order_binds_defined_complainant_and_application
     (f : DVASection5InterimProtectionOrderFacts)
     (h : DVASection5InterimProtectionOrderDutyApplies f) :
