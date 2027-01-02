@@ -208,7 +208,7 @@ The structural 720/720 locator mapping is accepted. Remaining work is substantiv
 
 # Current Act completion checklist
 
-**Review date:** 1 January 2027  
+**Review date:** 2 January 2027  
 **Sole target:** the current operative text of South Africa's Domestic Violence Act 116 of 1998, as amended and updated.  
 **Binding scope:** [DVA Scope Mandate](DVA_SCOPE_MANDATE.md) and [Current Act baseline](CURRENT_ACT_BASELINE.md).  
 **Status:** IN PROGRESS — NOT COMPLETE.
