@@ -1,3 +1,36 @@
+# Execution update — 2 January 2027, 16:57 SAST
+
+**Latest verified code head:** `161507c27fd289a2d46d2dc7d98b732e8e03bae7`  
+**Exact-head full CI:** [53313680974](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53313680974) — **passed**, including DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full Lean build and executable model inventory.  
+**Subsequent documentation heads:** U-339 acceptance and corrected U-336 counts are being verified by their own exact-head CI runs.
+
+## U-339 — accepted
+
+s 5B(8)(a) now requires each provider-register entry to be able to furnish the s 5B(1)(b) information to every court qualifying under the DVA s 1 definition. Section 5B(8)(d) requires register/list availability to every such court, in the prescribed manner and without undue delay. Active-core projections, executable inventory reporting, positive fixtures and negative regressions are present. Source record: `source/u339-s5b8-plural-court-recipient-formalisation-2027-01-02.md`.
+
+The earlier failed runs were caused by incomplete fixture updates and an incorrect projection proof. Those defects were corrected; the successful exact-head run above verifies the final implementation and inventory.
+
+## Quantified outstanding work
+
+| Workstream | Accepted / inventoried | Remaining |
+|---|---:|---:|
+| Section 1 detailed semantic units | 184/184 | 0 |
+| Section 1 structural source/model matrix | 185/185 | 0 mapping gaps; semantic assurance is separate |
+| Whole-Act source-path mapping | 720/720 | 0 mapping gaps; stage-1 semantic/proof/test acceptance remains |
+| ActRule inventory | 93/93 | 0 mapping gaps; global semantic assurance remains |
+| A5 definition candidates | 52/52 inventoried; 27/52 term dispositions accepted | 25 term dispositions open |
+| Prescribed-use inventory | 72/72 | 0 inventory gaps; per-use semantic/proof/reverse-traceability acceptance remains |
+| Batch 16A–16F | 6/6 packages defined | 6/6 still require whole-Act cross-section acceptance |
+| Source/legal holds | 7 named holds | U-056, U-076, U-078, U-083, U-096, U-177 and commencement/source-effective-date questions remain |
+| Independent legal review | Not obtained | Qualified South African legal review outstanding |
+
+U-336's 612 raw locator hits are discovery evidence, not a statutory denominator: complainant 210, respondent 108, court 206, protection order 88. Court is closed under the bounded court-definition audit; complainant remains staged; respondent and protection order remain open. U-338 remains staged for protection order: its 88 hits are line-indexed and assigned to section-level consumer families, but per-occurrence primary-source/effective-interval reconciliation and acceptance remain outstanding. U-339 is a bounded consumer-model repair and does not change the A5 numerator.
+
+**Overall project completion is not claimed.** Inventory and structural mapping are not semantic closure. The outstanding counts above are the current quantified work ledger, not a forecast of legal-review effort.
+
+
+---
+
 # Execution update — 2 January 2027, 16:55 SAST
 
 **Current main:** `161507c27fd289a2d46d2dc7d98b732e8e03bae7`  
