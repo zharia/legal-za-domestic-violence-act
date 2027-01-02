@@ -533,7 +533,7 @@ example : DVASection5BProviderRegisterAvailabilityDutySatisfied
       listProvisionIdentity := 200
       listAndSubsequentAmendmentsAvailableToAllCourts := True
       listAvailableToCourt := fun _ => True
-      allDvaCourtsHaveList := by intro courtFacts hCourt; exact True.intro
+      allDvaCourtsHaveList := by intro courtFacts _; exact True.intro
       inPrescribedManner := True
       withoutUndueDelay := True } := by
   simp [DVASection5BProviderRegisterAvailabilityDutySatisfied,
@@ -545,7 +545,7 @@ example : ¬ DVASection5BProviderRegisterAvailabilityDutySatisfied
       listProvisionIdentity := 200
       listAndSubsequentAmendmentsAvailableToAllCourts := False
       listAvailableToCourt := fun _ => True
-      allDvaCourtsHaveList := by intro courtFacts hCourt; exact True.intro
+      allDvaCourtsHaveList := by intro courtFacts _; exact True.intro
       inPrescribedManner := True
       withoutUndueDelay := True } := by
   simp [DVASection5BProviderRegisterAvailabilityDutySatisfied,
