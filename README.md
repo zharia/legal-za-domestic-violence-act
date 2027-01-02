@@ -4,7 +4,7 @@
 
 **Accepted tranche:** U-242–U-246, five of five bounded s 5/s 6/s 13 ordinary-service prescribed-evidence corrections. Each record binds typed s 1 prescribed-manner evidence to the exact service facts, event and document. The s 5(4)(a) show-cause and application-packet paths preserve their conditional clerk-service trigger. Source records: `source/b2-s13-ordinary-s6-complainant-copy-warrant-prescribed-service-join-2027-01-02.md` and `source/b2-s13-s5-s6-ordinary-service-prescribed-evidence-sweep-2027-01-02.md`.
 
-**Documentation and source updates:** Batch 16B aggregate ledger, s 13 completion checklist, Section 1 clerk/sheriff/peace-officer consumer matrix and U-055 commencement recheck have been updated. Latest documentation synchronization CI is being run on the final documentation head; do not treat documentation verification as complete until it passes.
+**Documentation corrections in this continuation:** corrected the historical A5 record so it no longer overstates the 52-term candidate inventory as exhaustive per-use acceptance; clarified that the 184 definition-unit consumer/proof/test audit remains open; and corrected stale U-242–U-246 “verification pending” headings to ACCEPTED in the unresolved-issues and Batch 16 records. The final documentation head must pass the full Lean workflow before this synchronization is considered verified.
 
 **Remaining project gates:** global Batch 16A–16F assurance; A5/U-157 exhaustive per-use definition-consumer and semantic reverse traceability; source/version and commencement holds (including U-055/s 6A); interpretation holds U-056/U-076/U-078/U-083/U-096/U-177; independent qualified South African legal review; final exact-head CI. Whole-project status remains **IN PROGRESS — NOT COMPLETE**.
 
