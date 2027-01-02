@@ -29,9 +29,9 @@ The active DVA-only core now exposes both prescribed evidence bindings. The chan
 Code commits:
 - `2dce34dc` — add separate typed prescribed-link records and lifecycle bindings.
 - `d190bf3c` — expose the prescribed-manner evidence extraction in the active core.
-- `05be963a` — correct the immediate-service proof inputs to the prescribed-link records.
-
-Exact-head full CI is **pending** at the time of this record. Do not treat U-242 as accepted until the DVA-only import boundary, whitespace check, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory pass on the final code head.
+- `05be963a` — first correction of the immediate-service proof inputs; full formalisation build passed, but executable model inventory exposed tuple projection and dependent-rewrite proof defects (workflow [53238792736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53238792736)).
+- `b3fc9b94` — extended the original lifecycle extraction to account for the four appended conjuncts; full build passed, but the executable inventory exposed dependent-elimination failures (workflow [53238792736](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53238792736)).
+- `d7f65b9f` — replaced dependent elimination with explicit equality rewriting for both document paths. Exact-head full CI [53238935125](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53238935125) has passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution and full formalisation build; executable model inventory remains in progress. Do not treat U-242 as accepted until that final gate passes.
 
 ## Remaining scope
 
