@@ -17,5 +17,5 @@ Added a one-entry source-unit inventory, canonical ID, exact iff theorem, explic
 - [x] Strict under-18 predicate linked.
 - [x] Age 17 accepted and age 18 rejected.
 - [x] Active-core projection and executable inventory.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Exact-head full CI [53274639105](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274639105) passed at implementation head `091375890ed1db977a153cf62668d985ed6a7ffe`, including executable model inventory.
+- [x] Documentation-synchronised exact-head CI [53274707667](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274707667) passed. U-272 accepted.

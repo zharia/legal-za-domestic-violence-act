@@ -40,3 +40,10 @@ The s 4 regression fixtures now supply an evidence-backed marriage relationship.
 
 
 **Disposition — RESOLVED (bounded section 4 complainant consumer), 24 December 2026.** Exact-head full CI [51650965786](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51650965786) passed at code head `83f370734b3e3d0d7d2e1ed8812ed1bc47c79cf2`, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The section 4(1) complainant consumer now requires a same-party, route-matched, evidence-backed domestic relationship; all six statutory route branches have positive evidence regressions, and the close-relationship route has negative court-assessment and shared-residence boundary regressions. U-085 is closed for this bounded consumer. This does not close the full s 1 consumer audit, independent legal review or the distinct third-party actor outsider-evidence issue U-086.
+
+
+## U-273 source-unit mapping — 2 January 2027
+
+The complainant definition remains one unnumbered source unit. The model's direct complainant and child-in-care routes are two interpretations of that single definition, not enacted paragraph children. The child-in-care extension requires the child to be under 18 and in the complainant's care, and requires the primary complainant to qualify. It does not impose a separate domestic-relationship or domestic-violence qualification on the child.
+
+Implementation: `DVAActOnly/ComplainantSourceUnits.lean`, one-entry source inventory, two-route inventory, child-in-care qualification projection and executable Main inventory. Exact-head full CI pending.
