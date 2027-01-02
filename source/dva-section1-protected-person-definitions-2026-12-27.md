@@ -35,4 +35,4 @@ The base DVASection1ProtectedPersonEvidence remains the status-class evidence (c
 - Section 7(4)(b): nested beneficiary evidence identity must equal beneficiaryEvidenceIdentity, which must equal beneficiaryIdentity.
 - Section 4 on-behalf care-recipient fixture uses the identity-bound record.
 
-Positive class tests remain for child, disability and older person. Negative mismatched-identity regressions and extraction theorems are in the active DVA-only modules. The Older Persons Act qualification remains opaque. Full details: source/dva-section1-protected-person-identity-bound-consumer-2027-01-02.md. Exact-head CI pending.
+Positive class tests remain for child, disability and older person. Negative mismatched-identity regressions and extraction theorems are in the active DVA-only modules. The Older Persons Act qualification remains opaque. Full details: source/dva-section1-protected-person-identity-bound-consumer-2027-01-02.md. Implementation snapshot 406eb0985e3bde97482523b03bfd111ce1a9a548; full CI run 53246905345 has passed the complete Lean build and is executing model inventory. Final documentation-synchronized acceptance remains pending.
