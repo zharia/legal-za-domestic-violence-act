@@ -3,6 +3,7 @@ import DVAActOnly.Section5And6ProtectionOrders
 import DVAActOnly.ClerkConsumersSections5And6
 import DVAActOnly.CaptureConsumers
 import DVAActOnly.Section5PrescribedLink
+import DVAActOnly.Section13ServiceAndFees
 
 namespace DomesticViolenceAct
 
@@ -1454,5 +1455,206 @@ example : ¬ DVASection5InterimOrderFullPrescribedLifecycleCompliant
     (by simp [s5InterimRespondentServiceWrongRespondentFixture,
       s5InterimRespondentServicePrescribedLinkFixture,
       s5CaptureNotificationLinkFixture,s5CaptureOrderFacts])
+
+
+/-! ## U-241 — s 5(7)(c) complainant-side ordinary service of the certified order and original warrant
+
+The post-respondent-service clerk lifecycle requires the certified interim
+order and original warrant to be served on the complainant. The s 13(1)(b)
+shared-residence route and alternative-service route do not replace ordinary
+s 13(1)(a) service. This composition represents the order and warrant as
+separate documents, bound to the same complainant and the s 5(7)(c) service
+event. The s 13 actor for each document is independently qualified; the
+clerk's responsibility to cause service is not converted into an unsupported
+same-actor requirement.
+-/
+
+structure DVASection5ComplainantOrdinaryServiceLifecycleFacts where
+  orderLifecycleFacts : DVASection5InterimOrderCaptureNotificationFacts
+  orderPrescribedLinkFacts : DVASection5InterimOrderPrescribedLinkFacts
+  notificationPrescribedLinkFacts : DVASection5InterimNotificationPrescribedLinkFacts
+  respondentServicePrescribedLinkFacts : DVASection5RespondentServicePrescribedLinkFacts
+  effectFacts : DVASection5InterimOrderEffectFacts
+  serviceReturnFacts : DVASection5ServiceReturnLifecycleFacts
+  postRespondentServicePrescribedLinkFacts : DVASection5PostRespondentServicePrescribedLinkFacts
+  certifiedOrderServiceFacts : DVASection13AffectedRecipientFacts
+  originalWarrantServiceFacts : DVASection13AffectedRecipientFacts
+
+def DVASection5ComplainantOrdinaryServiceLifecycleCompliant
+    (f : DVASection5ComplainantOrdinaryServiceLifecycleFacts) : Prop :=
+  DVASection5InterimOrderFullPrescribedLifecycleCompliant
+    f.orderLifecycleFacts f.orderPrescribedLinkFacts
+    f.notificationPrescribedLinkFacts f.respondentServicePrescribedLinkFacts
+    f.effectFacts ∧
+  DVASection5ServiceReturnLifecycleCompliant f.serviceReturnFacts ∧
+  DVASection5PostRespondentServicePrescribedLinked
+    f.postRespondentServicePrescribedLinkFacts ∧
+  f.postRespondentServicePrescribedLinkFacts.serviceFacts =
+    f.serviceReturnFacts.postRespondentServiceFacts ∧
+  f.serviceReturnFacts.interimOrderIdentity =
+    f.orderLifecycleFacts.orderIdentity ∧
+  f.serviceReturnFacts.captureClerkIdentity =
+    f.orderLifecycleFacts.orderCapture.capturingClerkIdentity ∧
+  0 < f.serviceReturnFacts.warrantIdentity ∧
+  DVASection13AffectedRecipientCompliant f.certifiedOrderServiceFacts ∧
+  DVASection13AffectedRecipientCompliant f.originalWarrantServiceFacts ∧
+  f.certifiedOrderServiceFacts.serviceFacts.documentIdentity =
+    f.orderLifecycleFacts.orderIdentity ∧
+  f.originalWarrantServiceFacts.serviceFacts.documentIdentity =
+    f.serviceReturnFacts.warrantIdentity ∧
+  f.certifiedOrderServiceFacts.serviceFacts.personAffectedIdentity =
+    f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+  f.originalWarrantServiceFacts.serviceFacts.personAffectedIdentity =
+    f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+  f.certifiedOrderServiceFacts.servedPersonIdentity =
+    some f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+  f.originalWarrantServiceFacts.servedPersonIdentity =
+    some f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+  f.certifiedOrderServiceFacts.serviceFacts.serviceEventIdentity =
+    f.serviceReturnFacts.postRespondentServiceFacts.serviceEventIdentity ∧
+  f.originalWarrantServiceFacts.serviceFacts.serviceEventIdentity =
+    f.serviceReturnFacts.postRespondentServiceFacts.serviceEventIdentity
+
+theorem dva_s5_7_c_ordinary_service_uses_same_complainant_order_warrant_and_event
+    (f : DVASection5ComplainantOrdinaryServiceLifecycleFacts)
+    (h : DVASection5ComplainantOrdinaryServiceLifecycleCompliant f) :
+    f.certifiedOrderServiceFacts.serviceFacts.documentIdentity =
+        f.orderLifecycleFacts.orderIdentity ∧
+      f.originalWarrantServiceFacts.serviceFacts.documentIdentity =
+        f.serviceReturnFacts.warrantIdentity ∧
+      f.certifiedOrderServiceFacts.serviceFacts.personAffectedIdentity =
+        f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+      f.certifiedOrderServiceFacts.servedPersonIdentity =
+        some f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+      f.originalWarrantServiceFacts.serviceFacts.personAffectedIdentity =
+        f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+      f.originalWarrantServiceFacts.servedPersonIdentity =
+        some f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+      f.certifiedOrderServiceFacts.serviceFacts.serviceEventIdentity =
+        f.serviceReturnFacts.postRespondentServiceFacts.serviceEventIdentity ∧
+      f.originalWarrantServiceFacts.serviceFacts.serviceEventIdentity =
+        f.serviceReturnFacts.postRespondentServiceFacts.serviceEventIdentity := by
+  rcases h with ⟨_,_,_,_,_,_,_,_,hOrderDoc,hWarrantDoc,
+    hOrderPerson,hOrderServed,hWarrantPerson,hWarrantServed,
+    hOrderEvent,hWarrantEvent⟩
+  exact ⟨hOrderDoc,hWarrantDoc,hOrderPerson,hOrderServed,
+    hWarrantPerson,hWarrantServed,hOrderEvent,hWarrantEvent⟩
+
+theorem dva_s5_7_c_ordinary_service_rejects_wrong_warrant
+    (f : DVASection5ComplainantOrdinaryServiceLifecycleFacts)
+    (hWrong :
+      f.originalWarrantServiceFacts.serviceFacts.documentIdentity ≠
+        f.serviceReturnFacts.warrantIdentity) :
+    ¬ DVASection5ComplainantOrdinaryServiceLifecycleCompliant f := by
+  intro h
+  have hSame := dva_s5_7_c_ordinary_service_uses_same_complainant_order_warrant_and_event f h
+  rcases hSame with ⟨_,hWarrantDoc,_,_,_,_,_,_⟩
+  exact hWrong hWarrantDoc
+
+theorem dva_s5_7_c_ordinary_service_rejects_wrong_complainant
+    (f : DVASection5ComplainantOrdinaryServiceLifecycleFacts)
+    (hWrong :
+      f.originalWarrantServiceFacts.servedPersonIdentity ≠
+        some f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity) :
+    ¬ DVASection5ComplainantOrdinaryServiceLifecycleCompliant f := by
+  intro h
+  have hSame := dva_s5_7_c_ordinary_service_uses_same_complainant_order_warrant_and_event f h
+  rcases hSame with ⟨_,_,_,_,_,hWarrantServed,_,_⟩
+  exact hWrong hWarrantServed
+
+private def u241CertifiedOrderServiceFacts : DVASection13AffectedRecipientFacts :=
+  { serviceFacts := {
+      serviceActorFacts := {
+        route := .clerk
+        actorIdentity := 50
+        clerkFacts := some s5ServiceReturnLifecycleFixture.postRespondentServiceFacts.clerkFacts
+        sheriffFacts := none
+        peaceOfficerFacts := none }
+      personAffectedIdentity := 90
+      documentIdentity := 600
+      serviceEventIdentity := 511
+      serviceLocation := .residence
+      serviceEffectedImmediately := True
+      serviceInPrescribedManner := True }
+    peaceOfficerFacts := none
+    servedPersonIdentity := some 90 }
+
+private def u241OriginalWarrantServiceFacts : DVASection13AffectedRecipientFacts :=
+  { serviceFacts := {
+      serviceActorFacts := {
+        route := .clerk
+        actorIdentity := 50
+        clerkFacts := some s5ServiceReturnLifecycleFixture.postRespondentServiceFacts.clerkFacts
+        sheriffFacts := none
+        peaceOfficerFacts := none }
+      personAffectedIdentity := 90
+      documentIdentity := 700
+      serviceEventIdentity := 511
+      serviceLocation := .residence
+      serviceEffectedImmediately := True
+      serviceInPrescribedManner := True }
+    peaceOfficerFacts := none
+    servedPersonIdentity := some 90 }
+
+private def u241PositiveFixture : DVASection5ComplainantOrdinaryServiceLifecycleFacts :=
+  { orderLifecycleFacts := s5CaptureNotificationLinkFixture
+    orderPrescribedLinkFacts := s5CaptureOrderPrescribedLinkFixture
+    notificationPrescribedLinkFacts := s5CaptureNotificationPrescribedLinkFixture
+    respondentServicePrescribedLinkFacts := s5InterimRespondentServicePrescribedLinkFixture
+    effectFacts := s5InterimOrderEffectFixture
+    serviceReturnFacts := s5ServiceReturnLifecycleFixture
+    postRespondentServicePrescribedLinkFacts := s5PostRespondentServicePrescribedLinkFixture
+    certifiedOrderServiceFacts := u241CertifiedOrderServiceFacts
+    originalWarrantServiceFacts := u241OriginalWarrantServiceFacts }
+
+example : DVASection5ComplainantOrdinaryServiceLifecycleCompliant
+    u241PositiveFixture := by
+  simp [DVASection5ComplainantOrdinaryServiceLifecycleCompliant,
+    DVASection5InterimOrderFullPrescribedLifecycleCompliant,
+    DVASection5InterimOrderPrescribedCaptureNotificationCompliant,
+    DVASection5InterimOrderCaptureNotificationLinked,
+    DVASection5InterimOrderPrescribedLinked,
+    DVASection5InterimNotificationPrescribedLinked,
+    DVASection5InterimOrderIssuanceCompliant,
+    DVASection5InterimProtectionOrderDutyApplies,
+    DVASection5InterimProtectionOrderCompliant,
+    DVASection1CourtQualifies,
+    DVASection5ClerkInterimOrderNotificationSatisfied,
+    DVASection5RespondentServicePrescribedLinked,
+    DVASection5And6DirectedServiceCompliant,
+    DVASection5And6ServiceActorQualifies,
+    DVASection1SheriffQualifies,
+    DVASection5InterimOrderEffectQualifies,
+    DVASection5ServiceReturnLifecycleCompliant,
+    DVASection5ClerkPostRespondentServiceSatisfied,
+    DVASection5ClerkForwardCopiesSatisfied,
+    DVASection5PostRespondentServicePrescribedLinked,
+    DVASection13AffectedRecipientCompliant,
+    DVASection13ServiceActorDefinitionLinkedQualifies,
+    DVASection13ServiceActorQualifies,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1PrescribedUseEvidenceQualifies,
+    DVASection1PrescribedQualifies,
+    DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
+    DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    u241PositiveFixture,u241CertifiedOrderServiceFacts,u241OriginalWarrantServiceFacts,
+    s5CaptureNotificationLinkFixture,s5CaptureOrderFacts,s5CaptureOrderConsumer,
+    s5CaptureOrderPrescribedLinkFixture,s5CaptureNotificationPrescribedLinkFixture,
+    s5InterimRespondentServicePrescribedLinkFixture,s5InterimOrderEffectFixture,
+    s5ServiceReturnLifecycleFixture,s5PostRespondentServicePrescribedLinkFixture,
+    s5CaptureRelationship,s5CapturePhysicalAbuse]
+
 
 end DomesticViolenceAct
