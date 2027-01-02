@@ -1,5 +1,7 @@
 # Section 1 definition-unit semantic evidence tranche 2 — 2 January 2027
 
+**Status:** ACCEPTED — exact-head full CI [53250874850](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53250874850) passed at `b403f7be08a7f0143d5658c7e2a818a686f63d16`.
+
 ## Scope and accounting
 
 This tranche enriches the 185-row section 1 source-unit matrix with source, predicate, proof/test, consumer and reverse-traceability evidence for four definition parents:
