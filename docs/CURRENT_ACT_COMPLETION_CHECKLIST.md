@@ -33,11 +33,11 @@ Three named regression theorems now cover the s 11(2)(a)/(b) trigger distinction
 
 Code head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head full CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) passed all gates, including executable model inventory. U-238 is accepted for this bounded regression. The s 11(2) commencement interval remains separately unresolved; U-096 is a distinct s 18(1) interpretation hold.
 
-## Latest checkpoint — 2 January 2027: U-237 accepted; s 1 form inventory exhaustiveness
+## Historical checkpoint — 2 January 2027: U-237 s 1 form inventory exhaustiveness
 
 **Accepted code head:** `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`; exact-head full CI [53223416421](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223416421) passed every gate, including executable model inventory. The declared 16-form s 1 domestic-violence inventory is now proved duplicate-free and exhaustive over the declared form type. The section 1 matrix and source record were updated; the proof's limits are explicit: it does not establish that the declared type is legally exhaustive or close every definition consumer.
 
-**Accepted bounded work now recorded through U-237**, including the U-219–U-221 s 9 model-integrity corrections and U-232–U-236 s 13/service-actor consumer joins. The latest code acceptance head above is the U-237 increment; later documentation-only commits are subject to exact-head CI.
+At this historical checkpoint, bounded work was recorded through U-237. Subsequent accepted increments U-238–U-240 are documented in the current checkpoints above. U-237's exact code head and CI remain recorded here as historical acceptance evidence.
 
 **Remaining completion gates (not waived):**
 1. **A5/U-157:** exhaustive reconciliation of all 52 section 1 definition candidates and every operative use, including current-source/version disposition, active DVA-only consumer, exact predicate/proof/test, and reverse declaration-to-source mapping. The 185-node section 1 source hierarchy and 72/72 prescribed-use slice are accepted bounded outputs, not completion of U-157.
@@ -216,7 +216,7 @@ All four are bounded technical closures, not global Batch 16 acceptance. The ver
 - [ ] A5/U-157 exhaustive consumer closure: every operative use of each definition linked to its active DVA-only predicate, proof/test and source/version record, with reverse declaration-to-source coverage. Candidate inventory and prescribed-use closure are not full consumer closure.
 - [x] B1 whole-Act source hierarchy: 693/693 nested IDs and 27/27 Preamble/Schedule units reconciled; 720/720 locator paths mapped.
 - [x] A1 technical source-evidence tranche: 35 current components / 49 version-operation rows, targeted Gazette image review and discrepancy dispositions accepted. Only the independent legal-review and source-boundary holds remain.
-- [x] Batch 16 focused closures U-158–U-237, including actor/order/event identity corrections, semantic-vacuity dispositions, service lifecycle joins and the duplicate-free/exhaustive s 1 form inventory, as individually recorded in the Batch 16 increment.
+- [x] Batch 16 focused closures U-158–U-240, including actor/order/event identity corrections, semantic-vacuity dispositions, service lifecycle joins and the duplicate-free/exhaustive s 1 form inventory, as individually recorded in the Batch 16 increment.
 - [x] U-027 closed for current-Act s 4/s 4A model and traceability scope against accepted Batches 12 and 13.
 
 ## Active technical work
