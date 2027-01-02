@@ -46,7 +46,7 @@ The harassment definition is consumed through the DVA domestic-violence umbrella
 
 ## Interpretation and commencement boundary
 
-U-078 remains open: the trailing “which inspires the belief” clause in paragraph (a) has two recorded syntactic readings (common scope over both paragraph-(a) alternatives, or nearest-antecedent scope over loitering only). The model exposes both; this tranche does not choose between them. No proclamation-derived effective date is asserted. External service qualification and other delegated/external content remain opaque under the DVA-only boundary.
+U-078 remains open: the trailing “which inspires the belief” clause in paragraph (a) has two recorded syntactic readings (common scope over both paragraph-(a) alternatives, or nearest-antecedent scope over loitering only). The model exposes both; this tranche does not choose between them. The Act 14/2021 s 2 commencement interval remains unresolved under the permitted Act-only corpus; no proclamation-derived effective date is asserted. External service qualification and other delegated/external content remain opaque under the DVA-only boundary.
 
 ## Verification
 
