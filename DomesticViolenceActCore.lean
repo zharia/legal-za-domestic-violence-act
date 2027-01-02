@@ -80,6 +80,7 @@ import DVAActOnly.Section5PrescribedLink
 import DVAActOnly.Section6PrescribedLink
 import DVAActOnly.Section8PrescribedLink
 import DVAActOnly.Section9To13PrescribedLink
+import DVAActOnly.Section10Section13ServiceJoin
 import DVAActOnly.Section5APrescribedLink
 import DVAActOnly.Section5CExistingAndReciprocalOrders
 import DVAActOnly.Section6ARepositoryGovernance
@@ -4584,6 +4585,34 @@ theorem act_only_core_s8_s6_further_warrant_prescribed_lifecycle_uses_same_sourc
       f.prescribedLifecycleFacts.lifecycleFacts =
         f.sourceLifecycleFacts.furtherWarrantFacts :=
   dva_s8_s6_further_warrant_prescribed_lifecycle_uses_same_source_facts f h
+
+theorem act_only_core_s10_s13_outcome_notice_service_uses_same_notice_recipients_and_clerk
+    (f : DVASection10Section13OutcomeNoticeServiceFacts)
+    (h : DVASection10Section13OutcomeNoticeServiceCompliant f)
+    (hTriggered : f.noticeFacts.baseFacts.protectionOrderVariedOrSetAside) :
+    (f.complainantServiceFacts.serviceFacts.serviceFacts.documentIdentity =
+        f.noticeFacts.baseFacts.noticeIdentity ∧
+      f.complainantServiceFacts.serviceFacts.serviceFacts.personAffectedIdentity =
+        f.noticeFacts.noticeComplainantIdentity ∧
+      f.respondentServiceFacts.serviceFacts.serviceFacts.documentIdentity =
+        f.noticeFacts.baseFacts.noticeIdentity ∧
+      f.respondentServiceFacts.serviceFacts.serviceFacts.personAffectedIdentity =
+        f.noticeFacts.noticeRespondentIdentity) ∧
+    (f.complainantServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
+      f.respondentServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
+      f.complainantServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        f.noticeFacts.baseFacts.clerkIdentity ∧
+      f.respondentServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        f.noticeFacts.baseFacts.clerkIdentity ∧
+      f.complainantServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.clerkFacts =
+        some f.noticeFacts.baseFacts.clerkFacts ∧
+      f.respondentServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.clerkFacts =
+        some f.noticeFacts.baseFacts.clerkFacts) := by
+  exact ⟨
+    dva_s10_3_notice_service_uses_same_notice_and_both_recipients f h hTriggered,
+    dva_s10_3_notice_service_uses_same_clerk_actor f h hTriggered⟩
+
+
 
 
 end DomesticViolenceAct
