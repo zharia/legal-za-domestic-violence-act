@@ -140,6 +140,7 @@ import DVAActOnly.EconomicAbuse
 import DVAActOnly.EconomicAbuseSourceUnits
 import DVAActOnly.SexualAbuse
 import DVAActOnly.EmotionalVerbalPsychologicalAbuse
+import DVAActOnly.EmotionalAbuseSourceUnits
 import DVAActOnly.Intimidation
 import DVAActOnly.Harassment
 import DVAActOnly.SexualHarassment
@@ -218,6 +219,19 @@ theorem act_only_core_s1_physical_abuse_source_units_preserve_mechanisms :
       dvaSection1PhysicalAbuseSourceUnits.flatMap
         dvaSection1PhysicalAbuseMechanismsForSourceUnit :=
   dva_s1_physical_abuse_source_units_are_exact_mechanism_image
+
+theorem act_only_core_s1_emotional_abuse_source_units_map_to_illustrations :
+    [ DVASection1EmotionalAbuseIllustrationKind.insultsRidiculeOrNameCalling
+    , .threatsToCauseEmotionalPain
+    , .obsessivePossessivenessOrJealousy
+    , .wilfulPropertyDamageInCloseVicinity
+    , .harmOrThreatToAnimal
+    , .nonConsensualDisclosureOfPrivateInformation
+    , .threatAgainstAnotherPersonOrTheirProperty
+    , .threatOfSuicideOrSelfHarm ] =
+      dvaSection1EmotionalAbuseSourceUnits.map
+        dvaSection1EmotionalAbuseIllustrationKindForSourceUnit :=
+  dva_s1_emotional_abuse_source_units_are_exact_illustration_image
 
 theorem act_only_core_s1_physical_abuse_nested_source_units_preserve_substance_classes :
     dvaSection1PhysicalAbuseSubstanceClasses =
