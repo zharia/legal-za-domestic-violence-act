@@ -1,7 +1,7 @@
 # Stage 1 section 1 semantic tranche — spiritual abuse (4 source units) — U-312
 
 **Date:** 2 January 2027  
-**Status:** source/model/test reconciliation complete; documentation-synchronised CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53305333571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305333571) passed  
 **Parent:** `DVA:s1-def:L551:spiritual-abuse`  
 **Source hierarchy:** `source/stage1-section1-spiritual-abuse-source-units-2027-01-02.md`  
 **Semantic model:** `DVAActOnly/SpiritualAbuse.lean`  
@@ -28,7 +28,7 @@ No external constitutional, religious, policy, administrative or case-law test i
 
 ## Verification
 
-U-264 source-unit mapping passed exact-head full CI [53272661524](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272661524) and documentation-synchronised full CI [53272968522](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272968522). The current whole-repository code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including full Lean build and executable model inventory. Documentation-synchronised full CI for U-312 remains pending.
+U-264 source-unit mapping passed exact-head full CI [53272661524](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272661524) and documentation-synchronised full CI [53272968522](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272968522). The current whole-repository code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including full Lean build and executable model inventory. U-312 accepted: documentation-synchronised full CI [53305333571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305333571) passed.
 
 ## Quantification
 

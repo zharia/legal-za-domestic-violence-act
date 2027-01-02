@@ -1,7 +1,7 @@
 # Stage 1 section 1 semantic tranche — emotional, verbal or psychological abuse (9 source units) — U-311
 
 **Date:** 2 January 2027  
-**Status:** source/model/test reconciliation complete; documentation-synchronised CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53305333571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305333571) passed  
 **Parent:** `DVA:s1-def:L324:emotional-verbal-or-psychological-abuse`  
 **Source hierarchy:** `source/stage1-section1-emotional-abuse-source-units-2027-01-02.md`  
 **Primary-source reconciliation:** `source/b1-primary-source-reconciliation-section-1-emotional-verbal-psychological-abuse-2026-12-25.md`  
@@ -35,7 +35,7 @@ The parent definition maps to the DVA domestic-violence form inventory and flows
 
 ## Verification
 
-U-262 source-unit mapping passed corrected exact-head full CI [53272367710](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272367710) and documentation-synchronised full CI [53272438672](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272438672). The current whole-repository code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including full Lean build and executable model inventory. Documentation-synchronised full CI for U-311 remains pending.
+U-262 source-unit mapping passed corrected exact-head full CI [53272367710](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272367710) and documentation-synchronised full CI [53272438672](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272438672). The current whole-repository code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including full Lean build and executable model inventory. U-311 accepted: documentation-synchronised full CI [53305333571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305333571) passed.
 
 ## Quantification
 
