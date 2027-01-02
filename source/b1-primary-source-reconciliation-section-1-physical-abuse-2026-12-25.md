@@ -3,7 +3,7 @@
 **Review date:** 25 December 2026  
 **DVA anchor:** s 1(1), definition of “physical abuse”  
 **Primary source:** Act 14 of 2021 s 2, GG 45824, printed p. 14  
-**Commencement:** 14 April 2023 under Proclamation R.117/2023  
+**Commencement:** unresolved within the permitted source corpus; Act 14/2021 s 28(1) makes commencement proclamation-dependent, and proclamations are excluded from substantive source use  
 **Status:** four inclusive limbs represented; substance/consent distinctions retained; complainant identity linked to incident target; exact-head CI pending.
 
 ## 1. Enacted structure
@@ -37,3 +37,12 @@ Existing positive and negative tests continue to cover physical violence, direct
 - [ ] Independent South African legal review.
 
 **This is a bounded B1 semantic increment, not closure of the full definition or the Act.**
+
+
+## U-261 source-unit mapping — 2 January 2027
+
+The parent `DVA:s1-def:L460:physical-abuse` has four top-level paragraph units (a)–(d). They map to the nine existing mechanisms in four groups: physical violence/threat; deprivation of liberty/threat; administration/attempt/threat of a qualifying substance; and withholding/threatening to withhold medication. Paragraph (c) has three nested source units, each mapped to its own DVA-listed substance class.
+
+The open-ended `otherIncluded` mechanism remains separate from the nine enumerated mechanisms. The no-consent condition remains confined to the paragraph-(c) substance route; it is not applied to medication withholding. Existing complainant-direction and same-target joins remain unchanged.
+
+Implementation commit: `4081aba88a977797b639634c6347b6b0e773a17e`. Exact-head full CI pending.
