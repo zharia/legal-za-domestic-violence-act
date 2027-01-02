@@ -11,8 +11,8 @@ Working occurrence locators: `source/a5-u336-high-volume-occurrence-locator-inde
 The consolidated transcription contains:
 - complainant: 210 raw hits = 2 TOC + 94 s 1 + 112 across operative sections + 2 Schedule/Laws Amended hits;
 - respondent: 108 raw hits = 108 in operative sections;
-- court: 196 raw hits = 3 TOC + 187 across operative sections + 6 Schedule/Laws Amended hits;
-- protection order: 83 raw hits = 6 TOC + 76 across operative sections + 1 Schedule/Laws Amended hit.
+- court/courts: 206 raw hits = 4 TOC + 192 operative DVA section hits + 2 s 16 amendment-text hits + 8 Schedule/Laws Amended hits;
+- protection order(s): 88 raw hits = 8 TOC + 79 operative DVA section hits + 1 Schedule/Laws Amended hit.
 
 The section-level counts below are locator counts. The line-level index contains every hit line and per-line multiplicity.
 
@@ -20,7 +20,7 @@ The section-level counts below are locator counts. The line-level index contains
 
 | DVA section/context | Complainant | Respondent | Court | Protection order | Primary-source reconciliation / consumer family |
 |---|---:|---:|---:|---:|---|
-| s 1 | 94 | 11 | 6 | 4 | `source/b2-section1-185-unit-definition-model-matrix-2027-01-01.md` and the per-definition B1 records in `source/`; definition and typed identity predicates |
+| s 1 | 94 | 11 | 8 | 5 | `source/b2-section1-185-unit-definition-model-matrix-2027-01-01.md` and the per-definition B1 records in `source/`; definition and typed identity predicates |
 | s 2 | 6 | 0 | 0 | 0 | `source/b1-primary-source-reconciliation-sections-2-to-3a-2026-12-24.md`; `Section2Assistance` |
 | s 2A | 2 | 0 | 0 | 0 | same source record; `Section2AFunctionaryReporting` |
 | s 3 | 8 | 4 | 0 | 2 | same source record; `Section3ArrestAssistance` |
@@ -28,9 +28,9 @@ The section-level counts below are locator counts. The line-level index contains
 | s 4A | 12 | 7 | 14 | 5 | same source record; `Section4AResidenceDefinitionLink` and safety-monitoring notice |
 | s 5 | 9 | 12 | 21 | 16 | `source/b1-primary-source-reconciliation-sections-5-and-5a-2026-12-24.md`; interim-order application/decision |
 | s 5A | 0 | 0 | 5 | 0 | same source record; witness attendance and court role |
-| s 5B | 5 | 6 | 35 | 3 | `source/b1-primary-source-reconciliation-sections-5b-and-5c-2026-12-24.md`; `Section5BDirectedParticulars` |
+| s 5B | 5 | 6 | 37 | 3 | `source/b1-primary-source-reconciliation-sections-5b-and-5c-2026-12-24.md`; `Section5BDirectedParticulars` |
 | s 5C | 2 | 1 | 7 | 5 | same source record; `Section5CExistingAndReciprocalOrders` |
-| s 6 | 16 | 19 | 23 | 14 | `source/b1-primary-source-reconciliation-section-6-2026-12-24.md`; final-order route and s 6 interim-order exclusion |
+| s 6 | 16 | 19 | 24 | 14 | `source/b1-primary-source-reconciliation-section-6-2026-12-24.md`; final-order route and s 6 interim-order exclusion |
 | s 7 | 16 | 14 | 22 | 7 | `source/b1-primary-source-reconciliation-section-7-2026-12-24.md`; prohibition/relief and court powers |
 | s 8 | 9 | 12 | 6 | 6 | `source/b1-primary-source-reconciliation-section-8-2026-12-24.md`; warrant lifecycle |
 | s 9 | 0 | 9 | 11 | 1 | `source/b1-primary-source-reconciliation-section-9-2026-12-24.md`; seizure/custody and weapon links |
@@ -43,8 +43,10 @@ The section-level counts below are locator counts. The line-level index contains
 | s 18A | 0 | 0 | 3 | 0 | `source/b1-primary-source-reconciliation-section-18a-2026-12-24.md`; clerk directives |
 | s 18B | 6 | 0 | 0 | 0 | `source/b1-primary-source-reconciliation-section-18b-2026-12-24.md`; complainant as directive subject-matter class |
 | s 19 | 2 | 2 | 0 | 1 | `source/b1-primary-source-reconciliation-sections-19-and-19a-2026-12-24.md`; regulations and recipient categories |
-| Schedule/Laws Amended | 2 | 0 | 6 | 1 | `source/b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`; other-Act amendment text, not DVA operative use |
-| Front matter/TOC | 2 | 0 | 3 | 6 | `source/b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`; non-operative contents headings |
+| s 6A | 0 | 0 | 0 | 2 | `source/b1-primary-source-reconciliation-section-6a-2026-12-25.md`; integrated electronic repository and protection-order record purpose |
+| s 16 | 0 | 0 | 2 | 0 | `source/b1-primary-source-reconciliation-section-16-2026-12-24.md`; amendment text, not a DVA court consumer |
+| Schedule/Laws Amended | 2 | 0 | 8 | 1 | `source/b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`; other-Act amendment text, not DVA operative use |
+| Front matter/TOC | 2 | 0 | 4 | 8 | `source/b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`; non-operative contents headings |
 
 ## Existing bounded consumer evidence
 
@@ -55,7 +57,7 @@ The section-level counts below are locator counts. The line-level index contains
 
 ## Current disposition
 
-The section-level locator map is complete for the four terms. This is not yet an accepted per-occurrence closure because:
+The section-level locator map is complete for the four terms, including plural inflections and the s 6A/s 16 additions. This is not yet an accepted per-occurrence closure because:
 1. every line-level hit still needs a primary-source/source-manifest check, including the exact subsection/paragraph and any amendment/effective interval;
 2. each hit must be classified as definition, operative consumer, cross-reference, heading/metadata, Schedule/Laws Amended or annotation;
 3. the exact consumer predicate, identity join and proof/test must be recorded for each operative use;
