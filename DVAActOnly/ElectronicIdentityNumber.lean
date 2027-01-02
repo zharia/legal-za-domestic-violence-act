@@ -21,8 +21,13 @@ structure DVASection1ElectronicCommunicationsIdentityNumberFacts where
   role : DVASection1ElectronicIdentityNumberRole
 
 def DVASection1ElectronicCommunicationsIdentityNumberQualifies
-    (_f : DVASection1ElectronicCommunicationsIdentityNumberFacts) : Prop :=
-  True
+    (f : DVASection1ElectronicCommunicationsIdentityNumberFacts) : Prop :=
+  f.technicalIdentificationLabel ≠ ""
+
+theorem dva_s1_electronic_identity_number_requires_nonempty_technical_label
+    (f : DVASection1ElectronicCommunicationsIdentityNumberFacts)
+    (h : DVASection1ElectronicCommunicationsIdentityNumberQualifies f) :
+    f.technicalIdentificationLabel ≠ "" := h
 
 theorem dva_s1_electronic_identity_number_represents_origin_or_destination
     (f : DVASection1ElectronicCommunicationsIdentityNumberFacts) :
@@ -31,10 +36,14 @@ theorem dva_s1_electronic_identity_number_represents_origin_or_destination
 
 example : DVASection1ElectronicCommunicationsIdentityNumberQualifies
     { technicalIdentificationLabel := "origin-label", role := .origin } := by
-  trivial
+  simp [DVASection1ElectronicCommunicationsIdentityNumberQualifies]
 
 example : DVASection1ElectronicCommunicationsIdentityNumberQualifies
     { technicalIdentificationLabel := "destination-label", role := .destination } := by
-  trivial
+  simp [DVASection1ElectronicCommunicationsIdentityNumberQualifies]
+
+example : ¬ DVASection1ElectronicCommunicationsIdentityNumberQualifies
+    { technicalIdentificationLabel := "", role := .origin } := by
+  simp [DVASection1ElectronicCommunicationsIdentityNumberQualifies]
 
 end DomesticViolenceAct
