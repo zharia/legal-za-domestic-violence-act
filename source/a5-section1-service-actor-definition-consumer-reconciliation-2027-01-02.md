@@ -13,6 +13,7 @@ This tranche reconciles the three DVA-defined service-actor classes against the 
 ### Clerk of the court
 
 - The s 5(4)(a) clerk-directed show-cause route consumes the DVA clerk qualification and binds the clerk facts to the clerk identity.
+- U-239 joins the s 10(3) varied/set-aside outcome notice to s 13(1)(a) ordinary service on both parties. The s 10(3) clerk remains responsible for causing the notice to be served; each actual s 13 service independently uses a qualified clerk, sheriff or peace officer. The composition binds the same notice document and correct recipient and preserves the s 10(3) clerk facts. Exact-head full CI [53234234828](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53234234828) passed.
 - U-234 joins the triggered s 13(1)(a) ordinary-service record to the exact same clerk facts and actor identity. The no-directed-service branch remains conditional.
 - U-234 active-core projection: `act_only_core_s13_s5_no_order_ordinary_service_uses_same_notice_respondent_event_and_clerk`.
 
