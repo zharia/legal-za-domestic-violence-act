@@ -22,8 +22,8 @@ Added a one-entry source-unit inventory, canonical ID, exact mapping to the exis
 - [x] Domestic-relationship party identities preserved.
 - [x] External Older Persons Act content remains opaque.
 - [x] Active-core import and executable Main inventory added.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Exact-head full CI [53278940742](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278940742) passed, including executable model inventory.
+- [x] Documentation-synchronised exact-head CI [53279033268](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279033268) passed.
 
 ## Boundary
 
