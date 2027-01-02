@@ -21,3 +21,7 @@ The model does not decide whether the s 18(1)(b) trailing authorisation proviso 
 ## Verification
 
 U-298 remains unaccepted until exact-head full CI passes the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full Lean build and executable model inventory.
+
+## Exact-head acceptance
+
+U-298 is accepted. Exact-head full CI [53297161329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297161329) passed all gates, including the full Lean build and executable model inventory, at implementation head `986b753a1e04d613acb9e2982d159c94348b8126`.

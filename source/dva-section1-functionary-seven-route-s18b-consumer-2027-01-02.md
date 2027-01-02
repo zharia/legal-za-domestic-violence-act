@@ -18,3 +18,7 @@ External professional/occupational qualifications, the s 18B directive's designa
 ## Verification
 
 U-297 remains unaccepted until exact-head full CI passes the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full Lean build and executable model inventory.
+
+## Exact-head acceptance
+
+U-297 is accepted. Exact-head full CI [53296897363](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296897363) passed all gates, including the full Lean build and executable model inventory, at implementation head `458cedbed7a227d9e5ffea02b81961c254e94049`.
