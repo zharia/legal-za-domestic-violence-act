@@ -181,7 +181,7 @@ example : DVASection2AReportingProtectionProcedureLinked
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
-  simp [DVASection2AReportingProtectionProcedureLinked,
+  simp [functionaryBase, DVASection2AReportingProtectionProcedureLinked,
     DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,
     DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection2AReportProcedureCompliant]
@@ -218,7 +218,7 @@ example : ¬ DVASection2AReportingProtectionProcedureLinked
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
-  simp [DVASection2AReportingProtectionProcedureLinked,
+  simp [functionaryBase, DVASection2AReportingProtectionProcedureLinked,
     DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,
     DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection2AReportProcedureCompliant]
@@ -360,7 +360,7 @@ example : ¬ DVASection2AReportingProtectionLinked
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
-  simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
+  simp [functionaryBase, DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
     DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
@@ -389,7 +389,7 @@ example : ¬ DVASection2AReportingProtectionLinked
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
-  simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
+  simp [functionaryBase, DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
     DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
@@ -456,7 +456,7 @@ example : DVASection2AReportingProtectionLinked
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
-  simp [DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
+  simp [functionaryBase, DVASection2AReportingProtectionLinked,DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
     DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child]
 
@@ -523,7 +523,7 @@ example : DVASection2AReportingImmunity
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
-  simp [DVASection2AReportingImmunity,DVASection2AReportingProtectionLinked,
+  simp [functionaryBase, DVASection2AReportingImmunity,DVASection2AReportingProtectionLinked,
     DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,
     DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVAReportingGoodFaithImmunity]
@@ -552,7 +552,7 @@ example : ¬ DVASection2AReportingImmunity
         reportMadeInGoodFaith := True
         identityDisclosureRequiredByInterestsOfJustice := False
         identityKeptConfidential := True } } := by
-  simp [DVASection2AReportingImmunity,DVASection2AReportingProtectionLinked,
+  simp [functionaryBase, DVASection2AReportingImmunity,DVASection2AReportingProtectionLinked,
     DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,
     DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVAReportingGoodFaithImmunity]

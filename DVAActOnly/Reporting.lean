@@ -176,7 +176,7 @@ example : DVASection2BFailureOffence
       reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
-  simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
+  simp [functionaryBase, DVASection2BFailureOffence,DVASection2BAdultReporter,
     DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection2BFailureOffence
@@ -201,7 +201,7 @@ example : ¬ DVASection2BFailureOffence
       reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
-  simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
+  simp [functionaryBase, DVASection2BFailureOffence,DVASection2BAdultReporter,
     DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection2BFailureOffence
@@ -226,7 +226,7 @@ example : ¬ DVASection2BFailureOffence
       reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
-  simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
+  simp [functionaryBase, DVASection2BFailureOffence,DVASection2BAdultReporter,
     DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 
@@ -253,7 +253,7 @@ example : ¬ DVASection2BFailureOffence
       reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
-  simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
+  simp [functionaryBase, DVASection2BFailureOffence,DVASection2BAdultReporter,
     DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,
     DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
@@ -279,7 +279,7 @@ example : DVASection2BFailureOffence
       reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
-  simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
+  simp [functionaryBase, DVASection2BFailureOffence,DVASection2BAdultReporter,
     DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,
     DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
@@ -309,7 +309,7 @@ example : ¬ DVASection2BFailureOffence
       reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
-  simp [DVASection2BFailureOffence,DVASection2BProtectedPersonEvidenceLinked,
+  simp [functionaryBase, DVASection2BFailureOffence,DVASection2BProtectedPersonEvidenceLinked,
     DVASection2BAdultReporter,DVASection2BReportingTrigger,
     DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,
     DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
