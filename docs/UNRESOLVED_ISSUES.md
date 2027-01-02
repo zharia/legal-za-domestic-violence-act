@@ -1,3 +1,7 @@
+## Current status correction — 2 January 2027
+
+U-330–U-334 subsequently completed the final 23 unique section 1 detailed semantic nodes. The earlier status text below saying Stage 1 semantic acceptance across 720 units remains outstanding is superseded for the documented 720-unit evidence denominator: **184/184 detailed section 1 semantic units and 720/720 whole-Act unit-level evidence records are accepted**, with source-path mapping 720/720. The remaining technical assurance is global A5 per-occurrence closure (**23/52 terms accepted; 29/52 open**), Batch 16A–16F global assurance (**0/6 global sweeps accepted**), source/effective-interval reconciliation and legal/source holds. Independent qualified South African legal review has not been obtained. U-299 remains open.
+
 ## U-299 — section 6(3)(b) witness and “domestic relationship” definition scope — OPEN
 
 Section 1 defines “domestic relationship” as a relationship between a complainant and respondent. Section 6(3)(b) permits a request by a witness who is in a domestic relationship with the respondent. The scope of the defined term when the requester is a witness distinct from the complainant is unresolved. The current model represents the requester as the complainant party in typed relationship evidence; this is provisional, not a legal determination.
