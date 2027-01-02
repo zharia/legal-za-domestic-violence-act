@@ -471,11 +471,19 @@ theorem dva_s13_s6_complainant_ordinary_service_uses_same_copy_warrant_recipient
       f.complainantCopyServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
         DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts ∧
       f.complainantWarrantServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
-        DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts := by
-  exact ⟨h.2.2.2.1, h.2.2.2.2.1,
-    h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1,
-    h.2.2.2.2.2.2.2.2.2.2.2.1,
-    h.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+        DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts ∧
+      DVASection13ActorRouteMatchesSection6ComplainantService
+        f.section6LifecycleFacts.serviceFacts
+        f.complainantCopyServiceFacts.serviceFacts.serviceActorFacts.route ∧
+      DVASection13ActorRouteMatchesSection6ComplainantService
+        f.section6LifecycleFacts.serviceFacts
+        f.complainantWarrantServiceFacts.serviceFacts.serviceActorFacts.route := by
+  rcases h with
+    ⟨_, _, _, hCopyDocument, hWarrantDocument, _, _, hCopyRecipient,
+      hWarrantRecipient, _, _, hCopyActor, hWarrantActor, hCopyRoute,
+      hWarrantRoute⟩
+  exact ⟨hCopyDocument, hWarrantDocument, hCopyRecipient,
+    hWarrantRecipient, hCopyActor, hWarrantActor, hCopyRoute, hWarrantRoute⟩
 
 theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_copy_document
     (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
