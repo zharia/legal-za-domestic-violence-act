@@ -92,6 +92,8 @@ def main : IO Unit := do
   IO.println "Section 1 capture: document stored in DVA repository using s 6A(3)(i) directive manner AND format (opaque)"
   IO.println s!"Section 1 institutional definition source-unit inventory: {dvaSection1InstitutionalDefinitionSourceUnits.length}"
   IO.println s!"Section 1 remaining definition source-unit inventory: {dvaRemainingSection1SourceUnits.length}"
+  IO.println s!"A5 umbrella-only component definition inventory: {dvaSection1A5UmbrellaComponents.length}"
+  IO.println s!"A5 umbrella-only component source IDs: {dvaSection1A5UmbrellaSourceUnitIds}"
   IO.println s!"Section 1 remaining protection-order/residence child units: {dvaRemainingSection1NestedChildUnits.length}"
   IO.println s!"Section 1 public-health-official cumulative child units: {dvaSection1PublicHealthOfficialChildSourceUnits.length}"
   IO.println "Section 1 capture parent source unit: DVA:s1-def:L103:capture"

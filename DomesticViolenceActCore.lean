@@ -185,6 +185,7 @@ import DVAActOnly.Section3PrescribedLink
 import DVAActOnly.Section3Section18BAssistanceLink
 import DVAActOnly.ResidualConduct
 import DVAActOnly.DomesticViolenceUmbrella
+import DVAActOnly.A5UmbrellaComponentAudit
 import DVAActOnly.Complainant
 import DVAActOnly.ComplainantSourceUnits
 import DVAActOnly.ParentChildRelationshipComplainantLink
