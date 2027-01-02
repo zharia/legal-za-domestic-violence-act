@@ -26,7 +26,7 @@ These are regression witnesses over the existing statutory predicates. No condit
 
 ## Verification
 
-Implementation commit: `062db1bac9e3a677be8f24094820c10054ea4cb9`. Exact-head full CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) was running when this record was created. Do not mark U-238 accepted until all gates, including executable model inventory, pass.
+Implementation commit: `062db1bac9e3a677be8f24094820c10054ea4cb9`. Exact-head full CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) completed successfully. All gates passed, including executable model inventory. U-238 is accepted for this bounded trigger-independence regression.
 
 ## Remaining scope
 
