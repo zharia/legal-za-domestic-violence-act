@@ -1,6 +1,6 @@
 # Program Increment — Batch 11: Section 1 definition-consumer audit (A5)
 
-**Status:** Accepted (1 January 2027)  
+**Status:** Candidate inventory accepted; exhaustive definition-consumer closure remains OPEN (2 January 2027)  
 **Date:** 1 January 2027  
 **Repository:** `zharia/legal-za-domestic-violence-act`  
 **Predecessor:** AR-001–AR-093 batch work accepted through Batch 10; exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c`.
@@ -54,14 +54,15 @@ Complete the DVA-only source-first definition-to-operative-use audit for all 52 
 
 ## Acceptance checklist
 
-- [x] 52/52 terms have source-first occurrence scans and explicit dispositions.
-- [x] Every operative consumer maps to an active DVA-only module and proof/test evidence or a source-backed class-level/external/no-use disposition.
-- [x] All class-level, literal, external and no-use dispositions are explicit and source-backed.
+- [x] 52/52 definition candidates have been inventoried and given candidate-level source-first dispositions.
+- [ ] Exhaustive per-occurrence consumer reconciliation for all 52 terms, including every operative use, remains open; do not infer closure from the candidate-level disposition or 72-site prescribed-use sub-inventory.
+- [ ] Every operative use must be mapped to an active DVA-only module, exact predicate/proof/test and active-core reachability, or a source-backed class-level/external/no-use disposition.
+- [ ] Reverse declaration-to-source and source-to-consumer mappings must be reconciled across all in-scope occurrences.
 - [x] Prescribed-use sub-inventory: 72/72 exact, duplicate-free, complete and operationally joined.
 - [x] s 12 complainant/respondent links and s 2A/s 2B recipient links compile in the exact-head full DVA-only workflow.
 - [x] Functionary direct-use scan and class-level versus individual-actor distinctions recorded in the A5 matrix.
 - [x] Domestic-violence umbrella: 46-hit source-first scan complete; U-155/U-156 closed.
-- [x] Reverse term-to-consumer traceability complete in the 52-row A5 matrix.
+- [ ] Exhaustive per-use reverse term-to-consumer traceability is not complete; the 52-row matrix remains a candidate inventory and bounded consumer map.
 - [x] Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
 - [x] Documentation and whole-programme remaining-work matrix updated.
 
@@ -72,4 +73,4 @@ A1 source-currency/visual review, whole-Act 720-row source-path semantic accepta
 
 ## Acceptance record — 1 January 2027
 
-Batch 11 A5 is accepted for all 52 section 1 definition candidates and their in-scope DVA consumers. The 72 prescribed-use sites are closed as a separate exact/complete/duplicate-free sub-inventory. The 46-hit domestic-violence scan and U-155/U-156 incident-stage dispositions are complete. U-083 and U-096 remain explicit interpretation holds; A1 source-currency/effective-interval review, external/delegated content, commencement and independent legal review remain separate gates. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
+Batch 11 is accepted only for the 52-term candidate inventory, candidate-level source-first dispositions, the 72-site prescribed-use sub-inventory, the 46-hit domestic-violence scan and the bounded U-155/U-156 incident-stage dispositions. It is **not** accepted as exhaustive per-occurrence definition-consumer closure. The full 52-term/184-node definition-unit semantic, source-version, active-consumer, proof/test and reverse-mapping reconciliation remains open, as does the wider 720-unit source-path / 693-unit reverse-traceability programme. U-083 and U-096 remain explicit interpretation holds; A1 source-currency/effective-interval review, external/delegated content, commencement and independent legal review remain separate gates. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
