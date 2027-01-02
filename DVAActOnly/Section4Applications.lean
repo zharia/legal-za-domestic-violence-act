@@ -719,7 +719,7 @@ example : DVASection4OnBehalfApplicationQualifies
     section4FunctionaryCareGiver,
     DVASection1FunctionaryDetailedQualifies,
     DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : DVASection4OnBehalfApplicationQualifies
     { complainantIdentity := 90
@@ -740,7 +740,7 @@ example : DVASection4OnBehalfApplicationQualifies
     section4FunctionaryCareGiver,
     DVASection1FunctionaryDetailedQualifies,
     DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection4OnBehalfApplicationQualifies
     { complainantIdentity := 90
@@ -759,7 +759,7 @@ example : ¬ DVASection4OnBehalfApplicationQualifies
     section4FunctionaryCareGiver,
     DVASection1FunctionaryDetailedQualifies,
     DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : DVASection4ChildIndependentApplicationPermitted
     { childIdentity := 20
@@ -894,7 +894,7 @@ example : DVASection4OnBehalfApplicationQualifies
     section4FunctionaryCareGiver,
     DVASection1FunctionaryDetailedQualifies,
     DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection4OnBehalfApplicationQualifies
     { complainantIdentity := 90
@@ -915,7 +915,7 @@ example : ¬ DVASection4OnBehalfApplicationQualifies
     section4FunctionaryCareGiver,
     DVASection1FunctionaryDetailedQualifies,
     DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 
 private def section4ComplainantRelationship
