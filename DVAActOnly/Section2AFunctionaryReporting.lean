@@ -305,9 +305,9 @@ example : ¬ DVASection2AMayProvideOrRefer
         riskAssessmentEvaluatedBeforeFurtherServices := False
         furtherServicesProvided := True
         referralMade := False } := by
-    simp [DVASection2AReportingTrigger, functionarySocialWorker,
+    simp [DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked, functionarySocialWorker,
       functionaryMedical, DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
-      DVASection2AProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection2AProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
+      DVASection2AProtectedPersonEvidenceLinked,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection2AProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
       DVASection1Child]
   have hAction : (True ∨ False) := Or.inl True.intro
   have hEval := h hTrigger hAction
@@ -409,10 +409,10 @@ example : DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger, DVASection2ACompliant,
+  simp [DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked, DVASection2ACompliant,
     DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,DVASection1MedicalPractitionerQualifies, functionaryMedical,
     functionarySocialWorker, functionaryDesignated,
-    DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
+    DVASection2A1DesignationValid, DVASection2AProtectedPersonEvidenceLinked,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
 
 example : DVASection2ACompliant
@@ -431,10 +431,10 @@ example : DVASection2ACompliant
       riskAssessmentConducted := True
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger, DVASection2ACompliant,
+  simp [DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked, DVASection2ACompliant,
     DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,DVASection1MedicalPractitionerQualifies, functionaryMedical,
     functionarySocialWorker, functionaryDesignated,
-    DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
+    DVASection2A1DesignationValid, DVASection2AProtectedPersonEvidenceLinked,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
 
 example : ¬ DVASection2AReportingTrigger
@@ -449,10 +449,10 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger, DVASection2ACompliant,
+  simp [DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked, DVASection2ACompliant,
     DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,DVASection1MedicalPractitionerQualifies, functionaryMedical,
     functionarySocialWorker, functionaryDesignated,
-    DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
+    DVASection2A1DesignationValid, DVASection2AProtectedPersonEvidenceLinked,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
 
 
@@ -469,10 +469,10 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger, DVASection2ACompliant,
+  simp [DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked, DVASection2ACompliant,
     DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,DVASection1MedicalPractitionerQualifies, functionaryMedical,
     functionarySocialWorker, functionaryDesignated,
-    DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
+    DVASection2A1DesignationValid, DVASection2AProtectedPersonEvidenceLinked,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
 
 
@@ -494,10 +494,10 @@ example : DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger, DVASection2ACompliant,
+  simp [DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked, DVASection2ACompliant,
     DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,DVASection1MedicalPractitionerQualifies, functionaryMedical,
     functionarySocialWorker, functionaryDesignated,
-    DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
+    DVASection2A1DesignationValid, DVASection2AProtectedPersonEvidenceLinked,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
 
 example : ¬ DVASection2AReportingTrigger
@@ -518,10 +518,10 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger, DVASection2ACompliant,
+  simp [DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked, DVASection2ACompliant,
     DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,DVASection1MedicalPractitionerQualifies, functionaryMedical,
     functionarySocialWorker, functionaryDesignated,
-    DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
+    DVASection2A1DesignationValid, DVASection2AProtectedPersonEvidenceLinked,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
 
 example : ¬ DVASection2AReportingTrigger
@@ -542,10 +542,10 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger, DVASection2ACompliant,
+  simp [DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked, DVASection2ACompliant,
     DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,DVASection1MedicalPractitionerQualifies, functionaryMedical,
     functionarySocialWorker, functionaryDesignated,
-    DVASection2A1DesignationValid, DVASection1ProtectedPersonQualifies,
+    DVASection2A1DesignationValid, DVASection2AProtectedPersonEvidenceLinked,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
 
 
@@ -622,8 +622,8 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger, DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,DVASection1MedicalPractitionerQualifies,
-    functionaryMedical, DVASection1ProtectedPersonQualifies, DVASection1Child]
+  simp [DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked, DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,DVASection1MedicalPractitionerQualifies,
+    functionaryMedical, DVASection2AProtectedPersonEvidenceLinked,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies, DVASection1Child]
 
 
 example : DVASection2AReportingTrigger
@@ -646,10 +646,10 @@ example : DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger,
+  simp [DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
     DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
     DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child,
+    DVASection2AProtectedPersonEvidenceLinked,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,
     functionaryCareGiver,functionaryMedical]
 
 example : ¬ DVASection2AReportingTrigger
@@ -672,10 +672,10 @@ example : ¬ DVASection2AReportingTrigger
       riskAssessmentConducted := False
       furtherServicesProvided := False
       referralMade := False } := by
-  simp [DVASection2AReportingTrigger,
+  simp [DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
     DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
     DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child,
+    DVASection2AProtectedPersonEvidenceLinked,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,
     functionaryCareGiver,functionaryMedical]
 
 
@@ -696,6 +696,6 @@ example : ¬ DVASection2AReportingTrigger
   simp [DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
     DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,
     functionaryMedical,DVASection1ProtectedPersonFactsQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2AProtectedPersonEvidenceLinked,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 end DomesticViolenceAct
