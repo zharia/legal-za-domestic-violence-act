@@ -1,3 +1,19 @@
+## U-330–U-334 — ACCEPTED; final 23 detailed section 1 nodes
+
+- **U-330 (1):** elder-abuse parent; Older Persons Act reference remains opaque.
+- **U-331 (1):** electronic communications identity number; corrected vacuous predicate to reject empty technical labels while retaining origin OR destination.
+- **U-332 (10):** emergency monetary relief parent, compensation/maintenance routes and seven numbered compensation categories. Added the open residual “other monetary loss” positive case, no-loss negative and non-pending maintenance negative.
+- **U-333 (10):** eight institutional/professional definition parents and the two cumulative public-health-official children.
+- **U-334 (1):** electronic-disclosure parent; common DVA-service condition and three route alternatives, with U-318 child mapping retained.
+
+Documentation-synchronised exact-head full CI [53309086250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309086250) passed all gates, including the complete Lean build and executable model inventory, at `f8c2cff8ab67bf2c83e1b59b7ae9d3690e886adc`.
+
+<badge color="success">184/184 detailed semantic nodes accepted</badge>
+
+The 184-node section 1 semantic/proof/test/consumer audit is now closed. Whole-Act unit-level evidence is **720/720**. The source-path mapping is also 720/720. These are formalisation and evidence-completeness results, not a certification of legal correctness or whole-project completion.
+
+**Remaining work is no longer the 184-node section 1 semantic tranche.** Global A5 per-occurrence consumer closure, whole-Act Batch 16A–16F assurance, source/effective-interval reconciliation, the eight legal/source interpretation holds, and independent qualified South African legal review remain open.
+
 ## Accounting reconciliation — 2 January 2027
 
 A denominator audit found that three later semantic revalidation batches had been added to the numerator a second time: U-313/U-314 re-audit nodes already counted under U-254/U-255; U-316/U-317 re-audit nodes already counted under U-252/U-253; and U-324 re-audits the seven domestic-relationship nodes already counted under U-256. Their proof/test improvements remain accepted, but they add **zero new source nodes**. The previous 178/184 and 714/720 totals were therefore overstated by 17. The corrected current totals are **161/184 detailed semantic nodes** and **697/720 unit-level evidence nodes**, leaving **23** in each accounting denominator. The source-path mapping remains 720/720. This correction does not discard any implementation or proof work.
@@ -83,14 +99,14 @@ The reconciled denominator is 720 source paths:
 |---|---:|---:|---:|
 | AR-001–AR-090 nested source units | 494 unique IDs | 494 | 0 in the accepted Batch 1–9 source/model/test and reverse-traceability slices |
 | AR-091–AR-093 nested source units | 13 unique IDs | 13 | 0 — Batch 10 accepted after exact-head full CI |
-| Section 1 detailed definition units | 184 | 161 in accepted detailed semantic tranches | 23 pending detailed semantic/proof/test acceptance |
+| Section 1 detailed definition units | 184 | 184 in accepted detailed semantic tranches | 0 pending detailed semantic/proof/test acceptance |
 | Section 1 structural component node | 1 | 1 | 0 |
 | Preamble/Arrangement content units | 18 | 18 | 0 |
 | Preamble component node | 1 | 1 | 0 |
 | Supplemental Schedule source units | 9 | 9 | 0 — Batch 10 accepted after exact-head full CI |
-| **Total** | **720** | **697** | **23** |
+| **Total** | **720** | **720** | **0** |
 
-**Arithmetic and provenance:** AR Batches 1–9 record 502 source-unit occurrences across the nine ten-rule batches (40, 49, 66, 70, 83, 56, 47, 29 and 62). Eight shared source edges are duplicated across batches, leaving 494 unique accepted AR nested IDs. Batch 10 accepts 13 nested IDs plus nine supplemental Schedule units after exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454). Section 1 has 185 structural units, of which the 184 detailed definition units have 161 accepted detailed semantic tranches and 23 still outstanding; U-306 accepts the 21-node harassment parent/paragraph/nested-unit slice. The component node is structurally accepted. The Preamble/Arrangement review accepts 18/18 content units plus its separately registered component node.
+**Arithmetic and provenance:** AR Batches 1–9 record 502 source-unit occurrences across the nine ten-rule batches (40, 49, 66, 70, 83, 56, 47, 29 and 62). Eight shared source edges are duplicated across batches, leaving 494 unique accepted AR nested IDs. Batch 10 accepts 13 nested IDs plus nine supplemental Schedule units after exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454). Section 1 has 185 structural units, of which the 184 detailed definition units have 184 accepted detailed semantic tranches and 0 still outstanding; U-306 accepts the 21-node harassment parent/paragraph/nested-unit slice. The component node is structurally accepted. The Preamble/Arrangement review accepts 18/18 content units plus its separately registered component node.
 
 The 720/720 source-path locator mapping is accepted. The 697/720 figure above is a unit-level evidence accounting across the specifically documented acceptance slices, not a claim that the whole Act is legally complete or that all work packages use identical acceptance criteria. Do not collapse it into a single “legal correctness percentage”.
 
@@ -132,7 +148,7 @@ Independent qualified South African legal review has not been obtained and remai
 
 ## 6. Next execution order — refreshed 2 January 2027
 
-1. Complete the remaining 23 detailed section 1 semantic nodes with source-to-predicate/proof/test/consumer/reverse-traceability evidence; then reconcile the final 720-unit ledger in enacted order, in bounded batches with source-to-predicate/proof/test/consumer/reverse-traceability evidence.
+1. Close the global A5 per-occurrence consumer audit across all 52 candidate terms and all use sites; then complete Batch 16A–16F global assurance in enacted order, in bounded batches with source-to-predicate/proof/test/consumer/reverse-traceability evidence.
 2. Continue the remaining 58 detailed section 1 semantic nodes in enacted order, in bounded batches with source-to-predicate/proof/test/consumer/reverse-traceability evidence.
 3. Reconcile every occurrence of all 52 A5 candidate terms against the current Act source, active predicate, proof/test, reverse source ID and effective interval. Maintain a defensible global denominator; do not infer one from candidate or prescribed-use inventories.
 4. Complete Batch 16A–16F global cross-section sweeps for actor/protected-person, order/court/proceeding, incident/communication/evidence, statutory alternatives, semantic vacuity and reverse traceability.
