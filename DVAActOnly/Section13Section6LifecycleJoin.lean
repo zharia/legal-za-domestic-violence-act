@@ -422,6 +422,8 @@ structure DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts where
   section6FinalOrderPrescribedLinkFacts : DVASection6FinalOrderPrescribedLinkFacts
   complainantCopyServiceFacts : DVASection13AffectedRecipientFacts
   complainantWarrantServiceFacts : DVASection13AffectedRecipientFacts
+  complainantCopyPrescribedLinkFacts : DVASection13OrdinaryServicePrescribedLinkFacts
+  complainantWarrantPrescribedLinkFacts : DVASection13OrdinaryServicePrescribedLinkFacts
 
 def DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant
     (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts) : Prop :=
@@ -455,7 +457,11 @@ def DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant
     f.complainantCopyServiceFacts.serviceFacts.serviceActorFacts.route ∧
   DVASection13ActorRouteMatchesSection6ComplainantService
     f.section6LifecycleFacts.serviceFacts
-    f.complainantWarrantServiceFacts.serviceFacts.serviceActorFacts.route
+    f.complainantWarrantServiceFacts.serviceFacts.serviceActorFacts.route ∧
+  DVASection13OrdinaryServicePrescribedLinked f.complainantCopyPrescribedLinkFacts ∧
+  DVASection13OrdinaryServicePrescribedLinked f.complainantWarrantPrescribedLinkFacts ∧
+  f.complainantCopyPrescribedLinkFacts.serviceFacts = f.complainantCopyServiceFacts ∧
+  f.complainantWarrantPrescribedLinkFacts.serviceFacts = f.complainantWarrantServiceFacts
 
 theorem dva_s13_s6_complainant_ordinary_service_uses_same_copy_warrant_recipient_and_effective_actor
     (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
@@ -484,6 +490,56 @@ theorem dva_s13_s6_complainant_ordinary_service_uses_same_copy_warrant_recipient
       hWarrantRoute⟩
   exact ⟨hCopyDocument, hWarrantDocument, hCopyRecipient,
     hWarrantRecipient, hCopyActor, hWarrantActor, hCopyRoute, hWarrantRoute⟩
+
+theorem dva_s13_s6_complainant_ordinary_service_rejects_detached_copy_prescribed_facts
+    (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
+    (hDetached :
+      f.complainantCopyPrescribedLinkFacts.serviceFacts ≠
+        f.complainantCopyServiceFacts) :
+    ¬ DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hCopySame, _⟩
+  exact hDetached hCopySame
+
+theorem dva_s13_s6_complainant_ordinary_service_rejects_detached_warrant_prescribed_facts
+    (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
+    (hDetached :
+      f.complainantWarrantPrescribedLinkFacts.serviceFacts ≠
+        f.complainantWarrantServiceFacts) :
+    ¬ DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hWarrantSame⟩
+  exact hDetached hWarrantSame
+
+theorem dva_s13_s6_complainant_ordinary_service_requires_copy_prescribed_evidence
+    (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
+    (h : DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f)
+    (hImmediate : f.complainantCopyServiceFacts.serviceFacts.serviceEffectedImmediately) :
+    f.complainantCopyPrescribedLinkFacts.prescribedMannerEvidence.useSite =
+        .section13OrdinaryServiceManner ∧
+      f.complainantCopyPrescribedLinkFacts.prescribedMannerEvidence.eventIdentity =
+        f.complainantCopyServiceFacts.serviceFacts.serviceEventIdentity ∧
+      f.complainantCopyPrescribedLinkFacts.prescribedMannerEvidence.matterIdentity =
+        f.complainantCopyServiceFacts.serviceFacts.documentIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hCopyLinked, _, hCopySame, _⟩
+  rw [← hCopySame] at hCopyLinked
+  exact dva_s13_1_a_service_requires_prescribed_manner_evidence
+    f.complainantCopyPrescribedLinkFacts hCopyLinked hImmediate
+
+theorem dva_s13_s6_complainant_ordinary_service_requires_warrant_prescribed_evidence
+    (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
+    (h : DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f)
+    (hImmediate : f.complainantWarrantServiceFacts.serviceFacts.serviceEffectedImmediately) :
+    f.complainantWarrantPrescribedLinkFacts.prescribedMannerEvidence.useSite =
+        .section13OrdinaryServiceManner ∧
+      f.complainantWarrantPrescribedLinkFacts.prescribedMannerEvidence.eventIdentity =
+        f.complainantWarrantServiceFacts.serviceFacts.serviceEventIdentity ∧
+      f.complainantWarrantPrescribedLinkFacts.prescribedMannerEvidence.matterIdentity =
+        f.complainantWarrantServiceFacts.serviceFacts.documentIdentity := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hWarrantLinked, _, hWarrantSame⟩
+  rw [← hWarrantSame] at hWarrantLinked
+  exact dva_s13_1_a_service_requires_prescribed_manner_evidence
+    f.complainantWarrantPrescribedLinkFacts hWarrantLinked hImmediate
 
 theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_copy_document
     (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
