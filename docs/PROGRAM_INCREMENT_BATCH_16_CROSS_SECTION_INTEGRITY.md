@@ -1,3 +1,22 @@
+## U-372 — multiline proof-shortcut scan gap closed — 2 January 2027
+
+**Status:** ACCEPTED — exact-head full CI [53345609531](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53345609531) passed at `d9df91cb69210f5ffc414fe16f8aef5e58716d1a`, including proof-shortcut rejection, pinned toolchain/Lake resolution, full Lean build and executable model inventory.
+
+### Finding
+
+The workflow's prior expression detected `by trivial` and `by assumption` only when the tactic followed `by` on the same line. It missed tactic invocations on subsequent tactic lines and after semicolon sequencing. The active source contained 26 such `trivial` invocations: three in `DVAActOnly/Section18BDirectives.lean`, one in `DVAActOnly/Section18BPublicEducationComplaintSubjects.lean`, and 22 in `DVAActOnly/Section5BProviderRegisterAndCosts.lean`.
+
+### Correction
+
+- Replaced all 26 `trivial` tactic invocations with explicit `True.intro` constructions or explicit elimination from `False`.
+- Preserved the existing predicates, fixtures, statutory conditions and negative regressions; this is proof-script hygiene, not a change in legal semantics.
+- Strengthened `.github/workflows/lean.yml` to detect shortcut tactics at the beginning of tactic lines and after sequencing/branch separators, in addition to same-line `by` forms.
+- Verified the three affected Lean modules contain zero remaining `trivial` or `assumption` tokens at the accepted code head.
+
+### Acceptance boundary
+
+U-372 closes the identified CI scanner blind spot and the 26 proof-script occurrences. It does not close Batch 16E globally: the whole-core semantic-vacuity, unused-fact, disconnected-metadata, duplicate-declaration and reachability audit remains open. Batch 16A–16F remains **0/6 globally accepted**. No A5 or statutory interpretation count changes.
+
 ## U-371 — section 6(3)(b) witness-scope alternatives formalised — 2 January 2027
 
 U-299 now has two explicit candidate interpretations: the section 1 defined-term reading and an ordinary-relational reading. The latter uses typed witness evidence with separate witness and respondent identities, binds the request to the same witness, and binds the evidence to the respondent in the proceeding. It does not require the witness to be the proceeding complainant. The relationship conclusion remains an opaque proposition; no external relational test is imported.
