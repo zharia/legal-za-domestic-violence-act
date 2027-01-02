@@ -1,7 +1,7 @@
 # U-363 — integrated electronic repository 26-occurrence A5 disposition
 
 **Date:** 2 January 2027  
-**Status:** STAGED — bounded occurrence/consumer disposition complete; exact-head documentation-synchronised full CI pending  
+**Status:** ACCEPTED — bounded A5 term closure  
 **DVA anchor:** s 1(1), definition “integrated electronic repository”; ss 5, 6 and 6A.
 
 ## 1. Exact occurrence accounting
@@ -72,6 +72,6 @@ Act 14/2021 s 28(1) makes the relevant amendments proclamation-dependent. The pe
 - [x] s 6A(3)(i) capture remains a sibling of (h) retention; hierarchy correction retained.
 - [x] Commencement and actual establishment remain explicitly unresolved.
 - [x] Existing positive/negative model regressions and full Lean build evidence identified.
-- [ ] Documentation-synchronised exact-head full CI, including executable model inventory.
+- [x] Exact-head documentation-synchronised full CI [53326690938](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53326690938) passed at head `8b0f79438f9d4a213e1b111f20368ee7abe899aa`, including DVA-only import boundary, whitespace/proof-hole checks, full Lean build and executable model inventory.
 
-**Accounting if accepted:** U-363 closes the bounded A5 “integrated electronic repository” term. The accepted-term count would advance from **43/52 to 44/52**, and the remaining queue would decrease from **9/52 to 8/52**.
+**Accounting:** U-363 closes the bounded A5 “integrated electronic repository” term. The accepted-term count would advance from **43/52 to 44/52**, and the remaining queue would decrease from **9/52 to 8/52**.

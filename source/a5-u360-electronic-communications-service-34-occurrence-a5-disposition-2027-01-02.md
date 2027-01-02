@@ -75,4 +75,4 @@ Act 14/2021 s 28(1) makes the relevant commencement proclamation-dependent; the 
 - [x] Positive/negative model regressions and existing full Lean build evidence identified.
 - [x] Exact-head documentation-synchronised full CI [53326305708](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53326305708) passed at head `eeb7d428961274ef43ef44f4476e03a057d00f12`, including DVA-only import boundary, whitespace/proof-hole checks, full Lean build and executable model inventory.
 
-**Accounting:** U-360 closes the bounded A5 “electronic communications service” term. The accepted-term count would advance from **43/52 to 44/52**, and the remaining queue would decrease from **9/52 to 8/52**.
+**Accounting:** U-360 closes the bounded A5 “electronic communications service” term. The accepted-term count advances from **43/52 to 44/52**, and the remaining queue decreases from **9/52 to 8/52**.
