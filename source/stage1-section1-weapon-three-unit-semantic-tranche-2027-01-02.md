@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-327 — weapon parent and two alternatives
 
 **Date:** 2 January 2027  
-**Status:** STAGED — exact-head full CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53307508754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307508754) passed at `05b053f7866c31b2289acd78f52d0e26a039dbf8`, including executable model inventory.
 **Scope:** Three source units: unnumbered parent and two alternative paragraphs.
 
 ## Canonical source units
@@ -34,7 +34,7 @@ Paragraph (a) contains six opaque external classification routes: airgun, ammuni
 - [x] Paragraph-(b) grievous-bodily-harm OR dangerous-wound threshold retained.
 - [x] Positive and negative qualification fixtures inventoried.
 - [x] Existing identity-sensitive s 7/s 9/s 18 consumer evidence reconciled.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Exact-head full CI including executable model inventory — CI 53307508754.
+- [x] Documentation-synchronised exact-head full CI — CI 53307508754.
 
 **Accounting:** U-327's three nodes are not counted in the accepted 184-node semantic or 720-unit evidence numerator until exact-head full CI passes. External Firearms Control Act classification remains opaque; independent legal review and source/effective-interval gates remain separate.
