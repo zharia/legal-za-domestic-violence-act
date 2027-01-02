@@ -1,7 +1,7 @@
 # U-360 — electronic communications service 34-occurrence A5 disposition
 
 **Date:** 2 January 2027  
-**Status:** STAGED — bounded occurrence/consumer disposition complete; exact-head documentation-synchronised full CI pending  
+**Status:** ACCEPTED — bounded A5 term closure  
 **DVA anchor:** s 1(1), definition “electronic communications service”; ss 5B and 17.
 
 ## 1. Exact occurrence accounting
@@ -73,6 +73,6 @@ Act 14/2021 s 28(1) makes the relevant commencement proclamation-dependent; the 
 - [x] Harassment repeated-contact route distinguished from electronic-communication object routes.
 - [x] Provider, service, communication and employee identities remain distinct and joined only where the DVA requires.
 - [x] Positive/negative model regressions and existing full Lean build evidence identified.
-- [ ] Documentation-synchronised exact-head full CI, including executable model inventory.
+- [x] Exact-head documentation-synchronised full CI [53326305708](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53326305708) passed at head `eeb7d428961274ef43ef44f4476e03a057d00f12`, including DVA-only import boundary, whitespace/proof-hole checks, full Lean build and executable model inventory.
 
-**Accounting if accepted:** U-360 closes the bounded A5 “electronic communications service” term. The accepted-term count would advance from **43/52 to 44/52**, and the remaining queue would decrease from **9/52 to 8/52**.
+**Accounting:** U-360 closes the bounded A5 “electronic communications service” term. The accepted-term count would advance from **43/52 to 44/52**, and the remaining queue would decrease from **9/52 to 8/52**.
