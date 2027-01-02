@@ -241,10 +241,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 13
         beneficiaryEvidenceIdentity := 13
         beneficiaryKind := .personWithDisability
-        beneficiaryEvidence := DVASection1ProtectedPersonFacts.ofDisability 13 ({ impairment := .physical
-            limitationSeverity := .moderate
-            limitationOfFunctionOrDailyActivities := True
-            impairmentCausesLimitationOfFunctionOrDailyActivities := True })
+        beneficiaryEvidence := DVASection1ProtectedPersonFacts.ofDisability 13 (DVASection1DisabilityFacts.mk .physical .moderate True True)
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := False
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -296,10 +293,7 @@ example : DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 19
         beneficiaryEvidenceIdentity := 19
         beneficiaryKind := .personWithDisability
-        beneficiaryEvidence := DVASection1ProtectedPersonFacts.ofDisability 19 ({ impairment := .sensory
-            limitationSeverity := .severe
-            limitationOfFunctionOrDailyActivities := True
-            impairmentCausesLimitationOfFunctionOrDailyActivities := True })
+        beneficiaryEvidence := DVASection1ProtectedPersonFacts.ofDisability 19 (DVASection1DisabilityFacts.mk .sensory .moderate True True)
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -333,10 +327,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 25
         beneficiaryEvidenceIdentity := 25
         beneficiaryKind := .personWithDisability
-        beneficiaryEvidence := DVASection1ProtectedPersonFacts.ofDisability 25 ({ impairment := .mental
-            limitationSeverity := .moderate
-            limitationOfFunctionOrDailyActivities := False
-            impairmentCausesLimitationOfFunctionOrDailyActivities := True })
+        beneficiaryEvidence := DVASection1ProtectedPersonFacts.ofDisability 25 (DVASection1DisabilityFacts.mk .mental .severe True True)
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
