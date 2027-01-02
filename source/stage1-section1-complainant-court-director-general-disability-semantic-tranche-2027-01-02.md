@@ -41,4 +41,4 @@ The six impairment domains (physical, sensory, communication, intellectual, ment
 - [ ] Combined exact-head full CI including executable model inventory.
 - [ ] Documentation-synchronised exact-head full CI.
 
- **Acceptance:** U-320–U-323's four nodes are accepted. Section 1 detailed semantic evidence is 144/184; whole-Act unit-level evidence is 680/720. External statutory qualification content, commencement/effective intervals, unresolved legal interpretation holds and independent legal review remain separate.
+**Acceptance:** U-320–U-323's four nodes are accepted. They add four new nodes: detailed semantic evidence advances from 130/184 to 134/184; whole-Act unit-level evidence advances from 666/720 to 670/720. U-324 is a supplemental revalidation of seven nodes already counted under U-256 and adds no new nodes. External statutory qualification content, commencement/effective intervals, unresolved legal interpretation holds and independent legal review remain separate.
