@@ -1,3 +1,9 @@
+## U-329 — ACCEPTED; 11 contextual/definition source units
+
+U-329 covers the section 1(1) contextual qualifier; prescribed; protection order and s 6 interim-order exclusion; related person; residence, inclusive examples and natural-person-use condition; sheriff; social worker; and “this Act”. Documentation-synchronised exact-head full CI [53307727796](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307727796) passed all gates, including executable model inventory, at `9dc88b46a6593272cafc3f3f5c29e06870604353`. Source record: `source/stage1-section1-remaining-contextual-definitions-eleven-unit-semantic-tranche-2027-01-02.md`.
+
+**Quantified update:** section 1 detailed semantic evidence advances from 167/184 to **178/184 (96.74%)**, leaving **6/184**. Whole-Act unit-level evidence advances from 703/720 to **714/720**, leaving **6/720**. Structural source-path mapping remains 720/720. These are evidence-accounting counts, not legal-completeness percentages.
+
 ## U-325–U-328 — ACCEPTED; 16 detailed section 1 nodes
 
 - **U-325 (6 nodes):** third-party actor definition and nested participation units. Corrected paragraph (c)(i) source ID from L573:i to L572:i against B1/B2; exact-ID theorem, active-core projection and Main inventory updated. Documentation-synchronised full CI [53307508754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307508754) passed.
