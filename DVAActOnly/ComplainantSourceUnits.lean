@@ -47,9 +47,8 @@ theorem dva_s1_complainant_child_in_care_route_does_not_add_child_relationship_o
     (facts : DVASection1ChildInCareOfComplainantFacts)
     (qualifies : DVASection1ComplainantQualifies (.childInCare facts)) :
     DVASection1Child facts.childAgeInYears ∧
-      facts.childInCareOfPrimaryComplainant ∧
-      DVASection1DirectComplainantQualifies facts.primaryComplainantFacts :=
-  dva_s1_child_in_care_complainant_requires_primary_qualification_and_care
-    facts qualifies
+      DVASection1DirectComplainantQualifies facts.primaryComplainantFacts ∧
+      facts.childInCareOfPrimaryComplainant :=
+  ⟨qualifies.1, qualifies.2.1, qualifies.2.2⟩
 
 end DomesticViolenceAct
