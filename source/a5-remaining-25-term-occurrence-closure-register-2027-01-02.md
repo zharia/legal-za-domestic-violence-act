@@ -42,7 +42,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 
 | Term | Secondary raw hits | Existing bounded evidence | Remaining closure requirement |
 |---|---:|---|---|
-| capture | 9 | U-288/U-328; 17 named consumer kinds | classify every literal occurrence by operative consumer and document identity/proof path |
+| capture | 9 | U-340 maps all nine occurrences to the s 1 definition and existing s 4/s 4A/s 5/s 6 document-specific consumers; current-head full CI passed | A5 closure remains open under U-082: exhaustive document-universe/omission-duplication assurance, provenance, and s 6A repository/directive establishment/availability evidence |
 | child | 25 | U-248/U-272/U-320 | classify each definition, status, care, age and operative consumer use |
 | clerk of court | 31 | U-275; capture clerk identity links | classify each clerk occurrence and distinguish office, actor and captured-document roles |
 | close relationship | 4 | U-083/U-251/U-276/U-324 | resolve per-use context; retain U-083 legal interpretation hold |
@@ -85,4 +85,4 @@ A term closes only when the repository contains:
 
 Do not use the secondary hit counts as acceptance denominators. Do not infer an operative consumer merely from a lexical match. Keep external enactments, delegated instruments, commencement and effective-interval questions opaque/open where the repository's source evidence does not establish them.
 
-**Next batch order:** U-336 complainant/respondent/protection-order high-volume occurrence classification (court is already closed under its bounded audit); U-337 domestic relationship/domestic violence/related person/close relationship; U-338 prescribed/emergency monetary relief/capture; U-339 electronic communications family and remaining institutional actors; U-340 child/care giver/clerk/functionary/residence/this Act and final reconciliation. Reorder only when the primary-source inventory demonstrates a more efficient complete batch.
+**Next batch order:** U-336 complainant/respondent/protection-order high-volume occurrence classification (court is already closed under its bounded audit); U-337 domestic relationship/domestic violence/related person/close relationship; U-338 prescribed/emergency monetary relief; U-339 electronic communications family and remaining institutional actors; U-340 child/care giver/clerk/functionary/residence/this Act and final reconciliation. Capture's nine occurrence-to-consumer mappings are recorded in U-340, but the A5 term remains open under U-082 pending document-universe and s 6A evidence. Reorder only when the primary-source inventory demonstrates a more efficient complete batch.
