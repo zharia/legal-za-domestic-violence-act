@@ -360,6 +360,10 @@ U-156 is closed by provision-specific source disposition: ss 2, 2A, 2B and 3 use
 **Other separate open gates:** U-083 close-relationship interpretation; U-096 s 18(1) interpretation; A1/B1 authoritative source-version/effective-interval and Gazette visual review; external statutory qualifications and delegated instrument contents; commencement intervals excluded by the source mandate; semantic-vacuity/cross-section integrity; and Stage 10 independent South African legal review.
 
 
+## Literal occurrence discovery index
+
+A provisional literal-string occurrence index for all 52 A5 terms has been added at `source/a5-secondary-consolidation-literal-occurrence-index-2027-01-02.md`. It records comparison-text line numbers and section groups to support source-first review. It is explicitly based on the secondary 3 April 2024 comparison transcription, not authoritative current law; no occurrence is accepted solely because it appears in that index.
+
 ## Detailed source-unit mapping closure — 2 January 2027
 
 U-287 through U-290 close the detailed section 1 source-unit mapping worklist. The accepted additions are:
