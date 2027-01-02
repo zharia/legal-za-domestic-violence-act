@@ -67,3 +67,9 @@ The s 17 offence model in `DVAActOnly/Offences.lean` composes the s 11 court-pub
 ## 2B. Bounded disposition reaffirmed
 
 The current Act-only symbol search confirms the provision grouping in section 2. The bounded closure remains: all identified operative court uses in the 3 April 2024 comparison snapshot are linked and passed the combined full CI [51825814800](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/51825814800). It does not certify a later authoritative consolidation or close A1/B1 current-source verification.
+
+## U-336 singular/plural occurrence reconciliation
+
+The expanded U-336 locator now searches both `court` and `courts` and records **206** raw singular/plural hits in the repository consolidated transcription: **4** front-matter/TOC hits, **192** operative DVA section hits, **2** section 16 amendment-text hits and **8** appended Schedule/Laws Amended hits. The s 16 and Schedule/Laws Amended references amend or reproduce other enactments and are not DVA court consumers; the TOC entries are non-operative. The 192 operative DVA section hits are within the section-specific consumer families mapped in the existing audit and U-336 section table, including the s 18A “clerk of the court” office references, which are not misclassified as the DVA-defined judicial court. The exact line-level locators and nearest marker paths are in `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`.
+
+**A5 disposition:** the court/courts term-level occurrence disposition is closed for the 3 April 2024 comparison snapshot. This does not waive current-source/effective-interval or independent legal-review holds elsewhere in the project.
