@@ -10,9 +10,9 @@
 - Terms with a bounded, accepted per-occurrence disposition: **23/52**.
 - Terms still requiring complete per-occurrence disposition: **29/52**.
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
-- The secondary consolidated-text occurrence index records **1,114 raw exact-string hits** across these 29 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
+- The secondary consolidated-text occurrence index records **1,114 raw exact-string hits** across these 28 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
-## Accepted per-occurrence disposition baseline — 23 terms
+## Accepted per-occurrence disposition baseline — 24 terms
 
 U-291 closes the 12 domestic-violence component terms: coercive behaviour; controlling behaviour; damage to property; economic abuse; elder abuse; emotional, verbal or psychological abuse; intimidation; physical abuse; related person abuse; sexual abuse; sexual harassment; spiritual abuse.
 
@@ -28,6 +28,7 @@ Further accepted per-occurrence dispositions:
 - Peace officer — U-303.
 - Sheriff — U-304.
 - Weapon — U-305.
+- Domestic relationship — U-294/U-295/U-298 classify all 10/10 literal hits across s 1, s 6(3)(b), s 8(5)(d), s 9(2)(a)–(b) and s 18(1)(b).
 
 **Functionary is not counted as closed:** U-297 adds all-seven-route s 18B(3) end-to-end consumer tests, but it is not a complete literal per-occurrence disposition for the ten occurrences of the term “functionary”.
 
@@ -46,7 +47,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 | court | 196 | U-277/U-321 | classify court type, jurisdiction, evaluative role, application/issuance/variation and non-operative references |
 | disclose by means of an electronic communications service | 1 | U-278/U-318/U-334 | classify the single parent occurrence and its three child routes/consumer paths |
 | disability | 8 | U-248/U-280/U-323 | classify status evidence, functional limitation, severity and all protected-person/functionary uses |
-| domestic relationship | 10 | U-083/U-294/U-295/U-298/U-324 | close every occurrence, including s 8, s 9, s 18 and the close-relationship legal hold |
+
 | domestic violence | 74 | U-257 and U-291 component routes | classify generic umbrella uses versus component-specific uses and preserve section-specific scope |
 | electronic communication | 27 | U-282/U-319 | classify communication representation, disclosure, storage, link, evidence and recipient uses |
 | electronic communications identity number | 5 | U-283/U-331 | classify origin/destination and each operative identity-number use |
