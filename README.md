@@ -1,3 +1,13 @@
+## Latest continuation — 2 January 2027: U-238 s 11 publication trigger independence
+
+U-238 adds three named regressions for the separate s 11(2)(a) identity-publication prohibition and s 11(2)(b) discretionary non-publication direction. They prove that no direction means no additional court-qualification/interests-of-justice gate; no publication means no identity-publication breach; and the identity restriction remains operative without a direction. No statutory predicate was strengthened or weakened, and the unresolved s 11(2) commencement interval is not decided.
+
+Code head: `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head full CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) was running when this checkpoint was written. Source: `source/b2-s11-publication-independent-trigger-regressions-2027-01-02.md`. U-238 remains pending until all CI gates pass; documentation requires a subsequent exact-head CI run.
+
+Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Outstanding: A5/U-157 exhaustive per-definition consumer and reverse mapping; global Batch 16A–16F semantic-vacuity/identity/chronology assurance; U-056/U-076/U-078/U-083/U-096/U-177 and s 6A commencement/source holds; independent qualified South African legal review; final exact-head CI.
+
+---
+
 ## Latest checkpoint — 2 January 2027: U-237 accepted; s 1 form inventory exhaustiveness
 
 **Accepted code head:** `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`; exact-head full CI [53223416421](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223416421) passed every gate, including executable model inventory. The declared 16-form s 1 domestic-violence inventory is now proved duplicate-free and exhaustive over the declared form type. The section 1 matrix and source record were updated; the proof's limits are explicit: it does not establish that the declared type is legally exhaustive or close every definition consumer.
