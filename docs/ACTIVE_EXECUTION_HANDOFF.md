@@ -1,3 +1,9 @@
+## U-306 — harassment 21-unit semantic tranche — ACCEPTED
+
+The section 1 harassment definition's parent, nine paragraphs and eleven nested Roman units are now accepted as one 21-unit detailed semantic tranche. The review reconciles the nine statutory paragraphs/ten operative mechanisms, communication class and event identity, repetition, consent, permission, property nexus, disclosure-effect alternatives, same complainant/target identity, and the paragraph (a) belief-scope parameter. Positive/negative regressions, exact-image source-unit proofs and active-core/Main inventory are recorded in `source/stage1-section1-harassment-21-unit-semantic-tranche-2027-01-02.md`. U-265 source mapping CI [53273554055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273554055) and current full code CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454) passed. U-078 remains open; both paragraph (a) readings remain represented, not adjudicated. Documentation-synchronised acceptance is pending.
+
+**Updated section 1 detailed semantic tranche count:** 83/184 (45.11%); 101/184 remain. This is distinct from 184/184 detailed mapping and 185/185 structural mapping.
+
 ## U-305 — weapon 15/15 occurrence disposition — ACCEPTED
 
 U-305 classifies all 15 literal “weapon” occurrences: s 1 (1), s 7(2) (1), ss 9(1)–(3) (12), and s 18(1) (1). The direct consumers preserve the DVA definition, same-weapon identity through seizure/custody/forfeiture, respondent possession/control and the optional s 18 weapon-threat evidence route. Source: `source/a5-weapon-fifteen-occurrence-disposition-2027-01-02.md`. Documentation-synchronised exact-head full CI [53303402543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53303402543) passed all gates, including executable model inventory. U-305 is accepted as a bounded term-specific occurrence disposition.
