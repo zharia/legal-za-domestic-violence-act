@@ -822,4 +822,160 @@ theorem dva_s13_s5_no_order_ordinary_service_rejects_wrong_clerk
   exact hWrong (h.2 hDirected).2.2.2.2.2.1
 
 
+
+/-! U-234 positive witness: triggered ordinary s 5(4)(a) clerk service and
+the s 13(1)(a) record share the same show-cause notice, respondent, event
+and exact DVA-defined clerk facts. -/
+
+private def u234NoOrderApplicationFacts : DVASection4DirectApplicationFacts :=
+  { applicantIdentity := 90
+    applicationIdentity := 500
+    complainantEvidence := .direct {
+      personIdentity := 90
+      respondentIdentity := 20
+      isOrHasBeenSubjectedOrAllegedlySubjectedToAct := True
+      domesticRelationshipEvidence := u233Relationship
+      domesticViolenceFacts := u233PhysicalAbuse }
+    applicationMade := True
+    applicationMadeExParte := True
+    prescribedFormAndMannerRequirementSatisfied := True }
+
+private def u234NoOrderReturnConsumer : DVASection1CaptureConsumerFacts :=
+  { consumerKind := .section5NoInterimOrderReturnOfService
+    documentIdentity := 700
+    capturingClerkIdentity := 50
+    clerkFacts := {
+      personIdentity := 50
+      role := .clerk
+      appointedUnderReferencedMagistratesCourtsActSection13 := True }
+    captureFacts := {
+      documentIdentity := 700
+      repositoryFacts := {
+        repositoryIdentity := 10
+        establishedInTermsOfDVASection6A := True
+        establishedForDomesticViolenceProtectionOrders := True }
+      storedRepositoryIdentity := 10
+      documentStoredInRepository := True
+      mannerProvidedForInDVASection6A3iDirective := True
+      formatProvidedForInDVASection6A3iDirective := True } }
+
+private def u234NoOrderReturnCaptureFacts : DVASection5NoInterimOrderReturnCaptureFacts :=
+  { applicationFacts := u234NoOrderApplicationFacts
+    applicationIdentity := 500
+    notificationFacts := {
+      clerkIdentity := 50
+      clerkFacts := u234NoOrderReturnConsumer.clerkFacts
+      interimOrderNotIssued := True
+      complainantNotifiedOfNonIssue := True
+      returnDateNotified := True
+      notificationInPrescribedFormAndManner := True
+      notificationEventIdentity := 521
+      applicationIdentity := 500 }
+    notificationComplainantIdentity := 90
+    returnOfServiceExists := True
+    returnIdentity := 700
+    returnCapture := u234NoOrderReturnConsumer }
+
+private def u234NoOrderServicePrescribedLinkFacts : DVASection5NoOrderServicePrescribedLinkFacts :=
+  { applicationIdentity := 500
+    serviceFacts := {
+      clerkIdentity := 50
+      clerkFacts := u234NoOrderReturnConsumer.clerkFacts
+      courtDirectedClerkToCauseRespondentService := True
+      certifiedApplicationAndSupportingAffidavitsServed := True
+      prescribedShowCauseNoticeServed := True
+      serviceEffectedInPrescribedManner := True
+      serviceEventIdentity := 520
+      showCauseNoticeIdentity := 501 }
+    noticeEvidence := {
+      useSite := .section5NoOrderShowCauseNotice
+      eventIdentity := 501
+      matterIdentity := 501
+      prescribedMatter := {
+        matterIdentity := 501
+        providedForBySection19Regulation := True } }
+    mannerEvidence := {
+      useSite := .section5NoOrderServiceManner
+      eventIdentity := 520
+      matterIdentity := 501
+      prescribedMatter := {
+        matterIdentity := 501
+        providedForBySection19Regulation := True } } }
+
+private def u234NoOrderNotificationPrescribedLinkFacts : DVASection5NoOrderNotificationPrescribedLinkFacts :=
+  { notificationFacts := u234NoOrderReturnCaptureFacts.notificationFacts
+    formEvidence := {
+      useSite := .section5NoOrderNotificationForm
+      eventIdentity := 521
+      matterIdentity := 500
+      prescribedMatter := {
+        matterIdentity := 500
+        providedForBySection19Regulation := True } }
+    mannerEvidence := {
+      useSite := .section5NoOrderNotificationManner
+      eventIdentity := 521
+      matterIdentity := 500
+      prescribedMatter := {
+        matterIdentity := 500
+        providedForBySection19Regulation := True } } }
+
+private def u234OrdinaryServiceFacts : DVASection13AffectedRecipientFacts :=
+  { serviceFacts := {
+      serviceActorFacts := {
+        route := .clerk
+        actorIdentity := 50
+        clerkFacts := some u234NoOrderReturnConsumer.clerkFacts
+        sheriffFacts := none
+        peaceOfficerFacts := none }
+      personAffectedIdentity := 20
+      documentIdentity := 501
+      serviceEventIdentity := 520
+      serviceLocation := .residence
+      serviceEffectedImmediately := True
+      serviceInPrescribedManner := True }
+    peaceOfficerFacts := none
+    servedPersonIdentity := some 20 }
+
+private def u234PositiveFixture : DVASection13Section5NoOrderOrdinaryServiceLifecycleFacts :=
+  { lifecycleFacts := u234NoOrderReturnCaptureFacts
+    servicePrescribedLinkFacts := u234NoOrderServicePrescribedLinkFacts
+    notificationPrescribedLinkFacts := u234NoOrderNotificationPrescribedLinkFacts
+    ordinaryServiceFacts := u234OrdinaryServiceFacts }
+
+example : DVASection13Section5NoOrderOrdinaryServiceLifecycleCompliant
+    u234PositiveFixture := by
+  simp [DVASection13Section5NoOrderOrdinaryServiceLifecycleCompliant,
+    DVASection5NoOrderPrescribedReturnLifecycleCompliant,
+    DVASection5NoInterimOrderReturnCaptureLinked,
+    DVASection5NoOrderServicePrescribedLinked,
+    DVASection5NoOrderNotificationPrescribedLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection5ClerkNoInterimOrderNotificationSatisfied,
+    DVASection5ClerkCauseRespondentServiceSatisfied,
+    DVASection13AffectedRecipientCompliant,
+    DVASection13ServiceActorDefinitionLinkedQualifies,
+    DVASection13ServiceActorQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1PrescribedUseEvidenceQualifies,
+    DVASection1PrescribedQualifies,
+    u234PositiveFixture,u234NoOrderReturnCaptureFacts,
+    u234NoOrderApplicationFacts,u234NoOrderReturnConsumer,
+    u234NoOrderServicePrescribedLinkFacts,
+    u234NoOrderNotificationPrescribedLinkFacts,
+    u234OrdinaryServiceFacts,u233Relationship,u233PhysicalAbuse]
+
+
 end DomesticViolenceAct
