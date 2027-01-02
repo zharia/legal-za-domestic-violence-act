@@ -698,7 +698,7 @@ private def section4FunctionaryCareGiver
       careRecipientIdentity := 90
       careRecipientFacts := {
         personIdentity := 90
-        statusEvidence := .child 12 }
+        statusEvidence := { personIdentity := 90, statusEvidence := .child 12 } }
       takesResponsibilityForMeetingDailyNeeds := True
       isInSubstantialContact := False }
     section2A1Designation := none }
