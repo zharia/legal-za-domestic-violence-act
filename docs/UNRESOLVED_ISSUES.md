@@ -399,6 +399,8 @@ The Lean commencement evidence gate was also hardened: all five evidence locator
 
 **Current-status re-check — 31 December 2026:** the official Justice consolidated Act PDF continues to mark s 6A as pending insertion/commencement with the date not determined; Proclamation R.117/2023 expressly excepts s 6A; and the Minister's 3 December 2025 National Assembly reply still describes s 6A as outstanding and identifies proclamation as a remaining step. A targeted official-domain search on 31 December 2026 found no later commencement proclamation. This is bounded negative-search evidence, not proof that no later Gazette instrument exists. Source record: `source/current-act-currency-check-2026-12-31.md`. U-055 remains open; do not assign an effective date absent the primary Gazette instrument.
 
+**Official-source recheck — 2 January 2027:** rechecked the official Justice consolidated Act, the official R.117/2023 Gazette, the South African Government Act 14 page and the Minister's 3 December 2025 parliamentary reply. No later s 6A commencement proclamation was located; the Justice Domestic Violence page continues to link the Act and 2023 regulations but does not identify a later commencement instrument. This remains bounded negative evidence only. Source record: `source/section-6a-commencement-status-recheck-2027-01-02.md`. U-055 remains OPEN.
+
 ## U-056 — Transitional application to pending DVA proceedings requires legal qualification (20 December 2026)
 
 **Severity:** High  
