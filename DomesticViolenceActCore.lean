@@ -139,6 +139,7 @@ import DVAActOnly.DomesticViolenceSourceUnits
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.EconomicAbuseSourceUnits
 import DVAActOnly.SexualAbuse
+import DVAActOnly.SexualAbuseSourceUnits
 import DVAActOnly.EmotionalVerbalPsychologicalAbuse
 import DVAActOnly.EmotionalAbuseSourceUnits
 import DVAActOnly.Intimidation
@@ -279,6 +280,11 @@ theorem act_only_core_s1_sexual_harassment_nested_units_preserve_content_natures
       dvaSection1SexualHarassmentParagraphBSourceUnits.flatMap
         dvaSection1SexualHarassmentContentNaturesForSourceUnit :=
   dva_s1_sexual_harassment_nested_units_preserve_three_content_natures
+
+theorem act_only_core_s1_sexual_abuse_parent_preserves_four_effect_routes :
+    dvaSection1SexualAbuseEffects =
+      dvaSection1SexualAbuseEffectKinds.map dvaSection1SexualAbuseEffectText :=
+  dva_s1_sexual_abuse_parent_preserves_four_effect_routes
 
 theorem act_only_core_s1_physical_abuse_nested_source_units_preserve_substance_classes :
     dvaSection1PhysicalAbuseSubstanceClasses =
