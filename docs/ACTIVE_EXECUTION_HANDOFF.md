@@ -22,16 +22,16 @@ U-305 classifies all 15 literal “weapon” occurrences: s 1 (1), s 7(2) (1), s
 
 The final 22-unit Batch 10 worklist is now accepted: 13 nested IDs covering s 20, Schedule, s 21 and s 22, plus nine supplemental Schedule parent/operative IDs. The unit-by-unit source/model/test matrix and reverse module mapping were already recorded; the current code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including the executable model inventory. The documentation-synchronised head must pass full CI before this status update is finalised.
 
-**Updated denominator:** AR-001–AR-093 **93/93 accepted**; unique AR nested source IDs **507/507** accepted; the nine supplemental Schedule units are accepted. Detailed section 1 semantic tranches remain **83/184**, with **101/184** still outstanding. Whole-Act source-path mapping remains 720/720. See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
+**Updated denominator:** AR-001–AR-093 **93/93 accepted**; unique AR nested source IDs **507/507** accepted; the nine supplemental Schedule units are accepted. Detailed section 1 semantic tranches remain **62/184**, with **122/184** still outstanding. Whole-Act source-path mapping remains 720/720. See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
 
 ## Quantified remaining-work checkpoint — 2 January 2027
 
 Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
 
 - Whole-Act source-path mapping: **720/720 accepted**.
-- Unit-level evidence ledger: **619/720 accounted as accepted; 101/720 remain** under the stated batch/unit acceptance rules. This is not a legal-completeness percentage.
+- Unit-level evidence ledger: **576/720 accounted as accepted; 144/720 remain** under the stated batch/unit acceptance rules. This is not a legal-completeness percentage.
 - ActRule review: **90/93 accepted; AR-091–AR-093 (3/93) remain** for final Batch 10 acceptance.
-- Section 1 detailed semantic tranches: **83/184 accepted; 101/184 remain**. The separate 184/184 mapping and 185/185 structural matrix are complete.
+- Section 1 detailed semantic tranches: **62/184 accepted; 122/184 remain**. The separate 184/184 mapping and 185/185 structural matrix are complete.
 - A5 candidate inventory: **52/52**; prescribed-use sites **72/72**. Exhaustive global per-occurrence consumer/proof/test/reverse-declaration acceptance still has no defensible consolidated numerator.
 - Batch 16A–16F global cross-section assurance remains open despite many accepted bounded increments.
 - Seven named legal interpretation holds (U-056/U-076/U-078/U-083/U-096/U-177/U-299), s 6A/other commencement holds, and independent qualified South African legal review remain outstanding.
