@@ -5,7 +5,7 @@
 **Parent source unit:** `DVA:s1-def:L159:damage-to-property`  
 **Nested source units:** `DVA:s-1:L161:a`, `DVA:s-1:L163:b`  
 **Implementation:** `DVAActOnly/DamageToProperty.lean`, `DomesticViolenceActCore.lean`, `Main.lean`  
-**Status:** Implemented; exact-head verification pending.
+**Status:** Implementation/source exact-head full CI passed; documentation-synchronised verification pending.
 
 ## Source and mapping
 
@@ -34,4 +34,4 @@ The four property-nexus alternatives remain separately represented by `DVASectio
 
 This maps one parent and its two numbered mechanism children. It does not close the complete per-occurrence A5 consumer audit, determine commencement/effective interval for Act 14/2021 s 2, or certify independent legal review. No extra property ownership requirement, actor category, or threat threshold is introduced.
 
-Implementation commits: `a3d74ecb` (source-unit/mechanism bijection), `fba7395a` (active-core projection), `2adef914` (executable inventory output). Exact-head full CI pending; do not accept U-255 until the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain, full Lean build and executable model inventory pass on implementation and documentation-synchronised heads.
+Implementation commits: `a3d74ecb` (source-unit/mechanism bijection), `fba7395a` (active-core projection), `2adef914` (executable inventory output). Exact-head full CI [53253620066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53253620066) passed at source/matrix head `190ccc87b426110467b3e1d0a92ef62a1a0ae2ae`, including executable model inventory. Documentation-synchronised exact-head CI remains required before U-255 is accepted.
