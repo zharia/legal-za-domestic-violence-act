@@ -547,6 +547,8 @@ example : DVASection1DomesticRelationshipEstablished
       sharedOrFormerlySharedResidence := True } := by
   simp [DVASection1DomesticRelationshipEstablished,
     DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties]
 
 example : ¬ DVASection1DomesticRelationshipEstablished
@@ -568,6 +570,8 @@ example : ¬ DVASection1DomesticRelationshipEstablished
       sharedOrFormerlySharedResidence := True } := by
   simp [DVASection1DomesticRelationshipEstablished,
     DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties]
 
 example : DVASection1RelatedPersonEstablished
@@ -584,6 +588,8 @@ example : DVASection1RelatedPersonEstablished
         courtDeterminesCloseRelationship := True } } := by
   simp [DVASection1RelatedPersonEstablished,
     DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties]
 
 
@@ -593,7 +599,9 @@ example : ¬ DVASection1CloseRelationshipAssessmentValid
       evidenceForCriterion := fun _ => False
       criteriaConsidered := []
       courtDeterminesCloseRelationship := True } := by
-  simp [DVASection1CloseRelationshipAssessmentValid]
+  simp [DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied]
 
 example : DVASection1CloseRelationshipAssessmentValid
     { complainantIdentity := 1
@@ -601,7 +609,9 @@ example : DVASection1CloseRelationshipAssessmentValid
       evidenceForCriterion := fun _ => False
       criteriaConsidered := [.dependenceAndCommitment]
       courtDeterminesCloseRelationship := True } := by
-  simp [DVASection1CloseRelationshipAssessmentValid]
+  simp [DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied]
 
 
 
