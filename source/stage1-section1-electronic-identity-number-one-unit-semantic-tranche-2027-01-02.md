@@ -6,7 +6,7 @@
 
 ## Canonical source unit
 
-`DVA:s1-def:L285:electronic-communications-identity-number`.
+`DVA:s1-def:L286:electronic-communications-identity-number`.
 
 ## Semantic defect found and corrected
 
