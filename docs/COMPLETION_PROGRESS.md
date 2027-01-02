@@ -13,9 +13,9 @@ U-336 closes no additional A5 term yet. The four terms remain in the 27/52 open 
 U-336 consolidates the existing DVA-only definition and consumer evidence for complainant, respondent, court and protection order. Source record: `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. Secondary-index raw hits (210/108/196/83) are discovery locators only, not accepted denominators. U-336 is not accepted and adds zero to the A5 numerator. Current A5 term disposition remains **25/52 accepted; 27/52 outstanding**.
 ## A5 per-occurrence closure — U-335 inventory
 
-The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **25/52 terms have accepted bounded per-occurrence dispositions and 27/52 remain open**. The remaining 27 are enumerated with existing evidence and required closure in `source/a5-remaining-27-term-occurrence-closure-register-2027-01-02.md`.
+The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **26/52 terms have accepted bounded per-occurrence dispositions and 26/52 remain open**. The remaining 26 are enumerated with existing evidence and required closure in `source/a5-remaining-26-term-occurrence-closure-register-2027-01-02.md`.
 
-The secondary consolidated-text index records 908 raw exact-string hits across the 27 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
+The secondary consolidated-text index records 888 raw exact-string hits across the 27 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
 
 ## U-330–U-334 — ACCEPTED; final 23 detailed section 1 nodes
 
