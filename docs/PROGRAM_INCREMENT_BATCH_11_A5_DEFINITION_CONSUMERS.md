@@ -74,3 +74,10 @@ A1 source-currency/visual review, whole-Act Stage 1 semantic/version/proof/test 
 ## Acceptance record — 1 January 2027
 
 Batch 11 is accepted only for the 52-term candidate inventory, candidate-level source-first dispositions, the 72-site prescribed-use sub-inventory, the 46-hit domestic-violence scan and the bounded U-155/U-156 incident-stage dispositions. It is **not** accepted as exhaustive per-occurrence definition-consumer closure. The full 52-term/184-node definition-unit semantic, source-version, active-consumer, proof/test and reverse-mapping reconciliation remains open, as does the wider 720-unit Stage 1 semantic/version/proof/test acceptance programme (693 nested + 27 Preamble/Schedule; structural source-path/reverse-ID mapping is accepted). U-083 and U-096 remain explicit interpretation holds; A1 source-currency/effective-interval review, external/delegated content, commencement and independent legal review remain separate gates. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
+
+
+## 2 January 2027 — social-worker functionary identity continuity correction
+
+The active DVA-only functionary model previously represented the social-worker route with an uncorrelated `Prop`. Replaced it with `DVASection1SocialWorkerFacts`, carrying the person identity and an opaque external registration qualification. The functionary predicate now requires same-person equality. Updated the ss 2A, 2B, 4(3) and 18B(3) consumers and added positive, mismatch-negative and failed-qualification regressions plus an extraction theorem.
+
+Source: `source/dva-section1-social-worker-identity-bound-functionary-2027-01-02.md`. Implementation commits: `2d53c312`, `1a8fd892`, `382831bd`, `17beff97`, `9ef50df0`, `bb0f7885`; source/A5 audit commit: `03f7ab80`. Exact-head full CI is pending. This is one bounded consumer correction; it does not close A5/U-157 or the 184-node definition-unit audit.
