@@ -1,3 +1,9 @@
+## U-237 — s 1 domestic-violence form inventory (verification pending)
+
+The declared 16-form inventory now has a duplicate-free proof and a theorem that every constructor occurs in the list. This closes the narrow internal list/type completeness gap left by the prior length theorem. Implementation: `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`; source: `source/b2-s1-domestic-violence-form-inventory-exhaustiveness-2027-01-02.md`; matrix: `source/section-1-definitions-coverage-matrix.md`.
+
+Exact-head CI workflow 53223416421 is pending. Keep this bounded technical item open until all gates pass. It does not resolve the wider U-157/A5 work: every definition's source/version, every active consumer, predicate/proof/test mapping, and reverse declaration-to-source coverage remain to be reconciled. Legal interpretation and independent review are separate holds.
+
 ## Latest verification checkpoint — 2 January 2027: positive service-lifecycle witnesses accepted
 
 **Latest accepted code head:** `076c7c7936317800a516a4b41d1ad6264e2bfb5f`; exact-head full CI [53221500353](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53221500353) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory.
