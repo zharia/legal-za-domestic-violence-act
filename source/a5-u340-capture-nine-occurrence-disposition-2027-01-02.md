@@ -1,0 +1,54 @@
+# U-340 — capture nine-occurrence consumer disposition
+
+**Date:** 2 January 2027  
+**Status:** BOUNDED OCCURRENCE MAPPING ACCEPTED; A5 TERM CLOSURE REMAINS OPEN UNDER U-082  
+**DVA anchor:** s 1(1), definition of “capture”; operative capture uses in ss 4, 4A, 5 and 6.
+
+## 1. Occurrence inventory
+
+The secondary consolidated-text locator records nine exact-string occurrences:
+
+| Transcription line | DVA context | Classification and consumer |
+|---:|---|---|
+| 111 | s 1(1), definition | Definition parent; manner and format are cumulative children, with the integrated-repository/directive phrase applying to both. B1 source: `source/b1-primary-source-reconciliation-section-1-capture-2026-12-24.md`. |
+| 806 | s 4(7)(a) | Operative capture of the application/affidavit/prescribed-information document set; `Section4RepositoryCaptureEvidence` and its document-specific event records. |
+| 891 | s 4A | Operative capture within the s 4A notice/return lifecycle; separate document events and conditional return records are retained. |
+| 965 | s 5 | Operative capture of the s 5 order/document event; event, clerk and order-document identity are joined. |
+| 978 | s 5 | Operative capture route for the relevant s 5 document event; conditional trigger is preserved. |
+| 988 | s 5 | Operative capture route for the relevant s 5 document event; conditional trigger is preserved. |
+| 996 | s 5 | Operative capture route for the relevant s 5 document event; conditional trigger is preserved. |
+| 1011 | s 5 | Operative capture route for the relevant s 5 document event; conditional trigger is preserved. |
+| 1397 | s 6 | Operative capture in the final-order lifecycle; document identity and qualified clerk/event continuity are represented in the s 6 lifecycle evidence. |
+
+The transcription line numbers are discovery locators, not independent legal authority. The controlling source reconciliation is the section-specific B1 record and the existing primary-source collations it cites. The exact locator group is independently listed in `source/a5-secondary-consolidation-literal-occurrence-index-2027-01-02.md`, row 1.
+
+## 2. Model and consumer correspondence
+
+The shared definition in `DomesticViolence/Definitions.lean` is represented by `CaptureQualification` and `IsDvaCapture`. The definition requires the integrated repository condition, prescribed manner, prescribed format and storage in that repository; manner and format are conjunctive. It does not create a universal duty to capture.
+
+The operative event evidence `DvaCaptureEventEvidence` binds the statutory section, responsible actor, document identity, event occurrence, capture-duty status and the corresponding `CaptureQualification`. Existing document-specific consumers are:
+
+- **s 4(7)(a):** `Section4RepositoryCaptureEvidence` enumerates the application, supporting affidavits and prescribed-information documents with explicit document identities and counts.
+- **s 4A:** separate application, notice, respondent-return, station-commander-return and other prescribed-information records are activated by their own statutory triggers.
+- **s 5:** section-specific wrappers cover the order, anticipated-date notice and service-return capture paths; they preserve the no-order and conditional-service boundaries.
+- **s 6:** the final-order lifecycle carries document-specific capture evidence and clerk/event identity continuity.
+
+The corresponding implementation and historical exact-head verification records are linked from the B1 capture record and the section 1 definitions coverage matrix. The current main head has subsequently passed the full Lean workflow, including executable model inventory: [workflow 53314133997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53314133997), head `54b7ca35bf31a6980b8e2a65d80adec315ac442d`.
+
+## 3. What this increment accepts — and does not accept
+
+- [x] All nine secondary-index locators assigned to the definition or an operative DVA section.
+- [x] Definition hierarchy and cumulative manner/format semantics reconciled to the B1 source record.
+- [x] Operative consumers assigned to the existing s 4, s 4A, s 5 and s 6 document-specific model families.
+- [x] No universal capture duty inferred from the definition.
+- [x] Conditional triggers and document/actor identity distinctions retained.
+- [x] Current main full CI and executable model inventory verified.
+- [ ] Complete document-universe assurance, including omission/duplication resistance and proof that every statutory capture-triggered document is represented.
+- [ ] Establishment/availability evidence for the s 6A integrated repository and directives, without assuming commencement or real-world operation.
+- [ ] Close U-082 and obtain the required source/evidence disposition.
+
+**Accounting:** U-340 accepts the bounded nine-occurrence classification and consumer map. It does **not** close the A5 “capture” term or increase the 27/52 accepted-term numerator because U-082's document-universe, provenance and s 6A establishment/availability questions remain open. No legal effect, commencement date or operational fact is inferred.
+
+## 4. Resume point
+
+The next agent should continue U-082 from the exact residuals above: enumerate the complete statutory document universe across ss 4, 4A, 5 and 6; prove the inventory is exhaustive and non-duplicative against the current Act source units; and keep actual repository/directive establishment and commencement as separate evidence gates. Do not weaken the statutory predicate or convert an unresolved external fact into a positive assumption.
