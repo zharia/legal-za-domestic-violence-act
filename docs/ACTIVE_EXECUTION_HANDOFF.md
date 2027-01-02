@@ -3519,3 +3519,7 @@ The earlier s 5/s 6 ordinary-service joins already bound document, party, event 
 Source record: `source/b2-s13-s5-s6-ordinary-service-prescribed-evidence-sweep-2027-01-02.md`. Code commits: `220384dc` (four wrappers and regressions), `e442ec32c7f88d80d2c121bfab09726fc48be143` (active-core projections). Exact-head full CI [53239381599](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53239381599) passed every gate, including executable model inventory. **U-243–U-246 are ACCEPTED** for these bounded prescribed-evidence compositions.
 
 Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Global Batch 16A–16F, A5/U-157 semantic and reverse mapping, statutory interpretation/commencement holds, U-177 legal interpretation and independent qualified South African legal review remain open.
+
+## U-304 — sheriff six-occurrence disposition — 2 January 2027
+
+The secondary comparison transcription contains six literal sheriff hits: the section 1 defined term, two external appointment-reference limbs, and operative service uses in ss 5(3)(a), 6(5)(a)–(b) and 13(1)(a)–(b). All 6/6 are classified. Existing DVA-only predicates bind appointed/acting-sheriff qualification evidence to the selected service actor identity; external Sheriffs Act tests remain opaque. Source: `source/a5-sheriff-six-occurrence-disposition-2027-01-02.md`. Current code head c534b48 passed full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454); U-304 documentation-synchronised CI pending.
