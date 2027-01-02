@@ -5,7 +5,7 @@
 **Parent source unit:** `DVA:s1-def:L186:domestic-relationship`  
 **Nested source units:** `DVA:s-1:L189:a`, `DVA:s-1:L192:b`, `DVA:s-1:L196:c`, `DVA:s-1:L199:d`, `DVA:s-1:L201:e`, `DVA:s-1:L204:f`  
 **Implementation:** `DVAActOnly/Relationships.lean`, `DVAActOnly/ResidenceDefinition.lean`, `DVAActOnly/Section1DomesticRelationshipResidenceLink.lean`, `DomesticViolenceActCore.lean`, `Main.lean`  
-**Status:** Implemented; exact-head verification pending.
+**Status:** Implementation/source exact-head full CI passed; documentation-synchronised verification pending.
 
 ## Source and mapping
 
@@ -37,4 +37,4 @@ Existing route predicates and tests remain unchanged. They preserve the exact ma
 
 This maps one definition parent and its six numbered route children. It does not close the complete per-occurrence A5 consumer audit, resolve U-083's close-relationship threshold, reconcile the effective interval for Act 14/2021 s 2, or certify independent legal review.
 
-Implementation commits: `131d5041` (source-unit/route bijection), `d352302c` (active-core projection), `4c7d9688` (executable inventory output). Exact-head full CI pending; do not accept U-256 until the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain, full Lean build and executable model inventory pass on implementation and documentation-synchronised heads.
+Implementation commits: `131d5041` (source-unit/route bijection), `d352302c` (active-core projection), `4c7d9688` (executable inventory output). Exact-head full CI [53254109991](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53254109991) passed at source/matrix head `a022628502f4fcadc576706c9443f3eb283a5f21`, including executable model inventory. Documentation-synchronised exact-head CI remains required before U-256 is accepted.
