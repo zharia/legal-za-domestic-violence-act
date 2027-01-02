@@ -1,3 +1,22 @@
+# Execution update — 2 January 2027, 17:48 SAST
+
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **31/52 (59.62%)**.
+- Remaining term dispositions: **21/52 (40.38%)**.
+- Raw singular exact-string discovery hits across the remaining terms: **833** (overlapping term hits; not a unique statutory denominator).
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-347 — electronic communications network four-occurrence A5 closure — ACCEPTED
+
+U-347 classifies all four literal occurrences: two disclosure-route uses (store and link) and the two appearances within the s 1 network definition parent. It preserves the opaque external ECA reference OR the DVA's express computer-system inclusion. The disclosure routes and s 5B host/disclosure consumer retain their network/access and identity requirements.
+
+Source: `source/a5-u347-electronic-network-four-occurrence-a5-closure-2027-01-02.md`. A5 advances to **31/52 accepted; 21/52 open**. External ECA source currency and independent legal review remain separate.
+
 # Execution update — 2 January 2027, 17:43 SAST
 
 **Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
