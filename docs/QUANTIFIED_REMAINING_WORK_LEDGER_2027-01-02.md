@@ -28,7 +28,7 @@ U-336 closes no additional A5 term yet. The four terms remain in the 28/52 open 
 
 The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **25/52 terms have accepted bounded per-occurrence dispositions and 27/52 remain open**. The remaining 27 are enumerated with existing evidence and required closure in `source/a5-remaining-27-term-occurrence-closure-register-2027-01-02.md`.
 
-The secondary consolidated-text index records 1,114 raw exact-string hits across the 29 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
+The secondary consolidated-text index records 908 raw exact-string hits across the 27 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
 
 ## U-330–U-334 — ACCEPTED; final 23 detailed section 1 nodes
 
@@ -159,7 +159,7 @@ The 720/720 source-path mapping and unit-level evidence accounting are accepted.
 | Detailed section 1 semantic tranches | **184/184** | **0** | U-330–U-334 close the final 23 unique nodes; exact-head full CI [53309086250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309086250) passed; later exact-head CI [53309476159](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309476159) also passed. |
 | Structural section 1 source/model matrix | 185/185 | 0 mapping gaps | Structural mapping only. |
 | Prescribed-use sites | 72/72 | 0 inventory/join gaps | Does not close the other 51 candidate terms. |
-| Global A5 per-occurrence consumer/proof/test/reverse-declaration audit | 24/52 terms closed | 28/52 terms open | U-335 records the 28-term queue and 1,114 provisional secondary-transcription hits; primary-source reconciliation and occurrence-by-occurrence consumer/proof/reverse-traceability closure remain outstanding. |
+| Global A5 per-occurrence consumer/proof/test/reverse-declaration audit | 24/52 terms closed | 28/52 terms open | U-335 records the 28-term queue and 908 provisional secondary-transcription hits; primary-source reconciliation and occurrence-by-occurrence consumer/proof/reverse-traceability closure remain outstanding. |
 
 Recent bounded A5 occurrence dispositions: Director-General 13/13; domestic relationship 10/10; Minister 10/10; nested functionary roles 19/19 across six terms; peace officer 14/14; sheriff 6/6; weapon 15/15. These are separate term-specific slices and must not be added as if they were disjoint statutory consumers. U-155/U-156 also record the 46-hit domestic-violence umbrella scan. These results do not create a global A5 acceptance numerator.
 
