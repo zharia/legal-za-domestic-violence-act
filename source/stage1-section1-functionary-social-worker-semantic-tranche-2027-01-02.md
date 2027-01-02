@@ -35,6 +35,10 @@ The model modules carry the canonical source-unit IDs in their module comments. 
 
 This tranche maps 4 additional nodes. It does not close the full 184-node audit, the 52-term per-occurrence consumer audit, or Stage 1. The remaining definition units still require the same source/version, semantic, active-predicate, positive/negative/boundary, proof/test and reverse-traceability disposition. Actual external registration, s 18B directive contents and s 2A designation notices remain opaque dependencies. Global Batch 16 assurance, other source/commencement holds and independent qualified South African legal review remain open.
 
-**Implementation commits:** 2d53c312, 1a8fd892, 382831bd, 17beff97, 9ef50df0, bb0f7885, 9653ce15, c5e3a9bc, 0706dc78, 7197407f, 243143e0, 3ebca747.
+**Implementation commits:** 2d53c312, 1a8fd892, 382831bd, 17beff97, 9ef50df0, bb0f7885, 9653ce15, c5e3a9bc, 0706dc78, 7197407f, 243143e0, 3ebca747, 564716b6.
 
 **Verification:** exact-head full CI pending. No Stage 1 acceptance is claimed until the documentation-synchronized head passes all CI gates, including executable model inventory.
+
+## Verification repair history
+
+Exact-head workflow [53243340133](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53243340133) passed the import-boundary, whitespace, proof-hole, pinned-toolchain and complete Lean build stages, but its executable model inventory failed on the positive social-worker fixture: the proof script had not unfolded the newly shared DVASection1SocialWorkerQualifies predicate. This was a proof-script omission, not a model counterexample. Commit 564716b6 adds the missing unfolding to that fixture. The corrected exact-head workflow is pending; acceptance remains withheld until all stages, including executable model inventory, pass.
