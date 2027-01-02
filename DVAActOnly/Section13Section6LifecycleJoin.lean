@@ -503,7 +503,8 @@ theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_recipient
         some f.section6LifecycleFacts.serviceFacts.complainantIdentity) :
     ¬ DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f := by
   intro h
-  exact hWrong h.2.2.2.2.2.1
+  rcases h with ⟨_, _, _, _, _, _, _, hServed, _, _, _, _, _, _, _⟩
+  exact hWrong hServed
 
 theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_effective_actor
     (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
@@ -512,7 +513,8 @@ theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_effective_actor
         DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts) :
     ¬ DVASection13Section6ComplainantOrdinaryServiceLifecycleCompliant f := by
   intro h
-  exact hWrong h.2.2.2.2.2.2.2.1
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hActor, _, _, _⟩
+  exact hWrong hActor
 
 
 end DomesticViolenceAct
