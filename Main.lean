@@ -86,6 +86,8 @@ def main : IO Unit := do
   IO.println s!"Section 1 economic-abuse resource kinds: {dvaSection1EconomicResourceKinds.length}"
   IO.println s!"Section 1 economic-abuse property kinds: {dvaSection1EconomicPropertyKinds.length}"
   IO.println s!"Section 1 economic-abuse coercion targets: {dvaSection1EconomicCoercionTargets.length}"
+  IO.println "Section 1 domestic-relationship source units: DVA:s1-def:L186:domestic-relationship; DVA:s-1:L189:a; DVA:s-1:L192:b; DVA:s-1:L196:c; DVA:s-1:L199:d; DVA:s-1:L201:e; DVA:s-1:L204:f"
+  IO.println s!"Section 1 domestic-relationship child source-unit inventory: {dvaSection1DomesticRelationshipSourceUnits.length}"
   IO.println s!"Section 1 domestic-relationship routes: {dvaSection1DomesticRelationshipRoutes.length}"
   IO.println s!"Section 1 close-relationship criteria: {dvaSection1CloseRelationshipCriteria.length}"
   IO.println "Section 1 close-relationship child source units: DVA:s-1:L123:a; DVA:s-1:L125:b; DVA:s-1:L127:c; DVA:s-1:L129:d; DVA:s-1:L131:e"
