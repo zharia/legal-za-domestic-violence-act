@@ -3,6 +3,7 @@ import DVAActOnly.Relationships
 import DVAActOnly.Weapon
 import DVAActOnly.ClerkConsumersSections7To13
 import DVAActOnly.Section6CaptureLifecycle
+import DVAActOnly.MemberOfSAPS
 
 namespace DomesticViolenceAct
 
@@ -143,6 +144,7 @@ structure DVASection9WeaponSeizureOrderFacts where
   seizureOrderMade : Prop
   orderDirectsSAPSMemberToSeize : Prop
   seizureOrderNotLimitedByEmploymentRequirements : Prop
+  seizingMemberFacts : DVASection1MemberOfSAPSFact
 
 /-- The s 9(1) mandatory-order trigger: a qualifying DVA court is
 satisfied on evidence placed before it that a qualifying weapon is in the
@@ -156,6 +158,10 @@ def DVASection9WeaponSeizureOrderRequired
     f.weaponInPossessionOrControlOfRespondent ∧
     DVASection9WeaponSeizureGroundQualifies
       f.respondentIdentity f.complainantIdentity f.groundFacts
+
+def DVASection9SeizingMemberQualifies
+    (f : DVASection9WeaponSeizureOrderFacts) : Prop :=
+  DVASection1MemberOfSAPSQualifies f.seizingMemberFacts
 
 def DVASection9WeaponSeizureOrderCompliant
     (f : DVASection9WeaponSeizureOrderFacts) : Prop :=
@@ -174,7 +180,17 @@ def DVASection9WeaponSeizureOrderCompliant
         DVASection9WeaponSeizureGroundQualifies
           f.respondentIdentity f.complainantIdentity f.groundFacts ∧
         f.orderDirectsSAPSMemberToSeize ∧
-        f.seizureOrderNotLimitedByEmploymentRequirements))
+        f.seizureOrderNotLimitedByEmploymentRequirements ∧
+        DVASection9SeizingMemberQualifies f))
+
+theorem dva_s9_1_order_requires_DVA_defined_SAPS_member
+    (f : DVASection9WeaponSeizureOrderFacts)
+    (h : DVASection9WeaponSeizureOrderCompliant f)
+    (hOrder : f.seizureOrderMade) :
+    DVASection1MemberOfSAPSQualifies f.seizingMemberFacts := by
+  rcases (h.2 hOrder) with
+    ⟨_,_,_,_,_,_,_,_,_,_,_,_,hMember⟩
+  exact hMember
 
 theorem dva_s9_1_mandatory_trigger_requires_seizure_order
     (f : DVASection9WeaponSeizureOrderFacts)
@@ -542,7 +558,10 @@ private def s9SeizureOrder : DVASection9WeaponSeizureOrderFacts :=
         }
     seizureOrderMade := True
     orderDirectsSAPSMemberToSeize := True
-    seizureOrderNotLimitedByEmploymentRequirements := True }
+    seizureOrderNotLimitedByEmploymentRequirements := True
+    seizingMemberFacts :=
+      { personIdentity := 51
+        qualifiesAsMemberUnderReferencedDefinition := True } }
 
 
 example : ¬ DVASection9WeaponSeizureOrderCompliant
@@ -568,6 +587,16 @@ example : DVASection9WeaponSeizureOrderCompliant
     DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9WeaponSeizureOrderCompliant
+    { s9SeizureOrder with
+      seizingMemberFacts :=
+        { personIdentity := 51
+          qualifiesAsMemberUnderReferencedDefinition := False } } := by
+  intro h
+  have hQualified := dva_s9_1_order_requires_DVA_defined_SAPS_member
+    _ h (by simp [s9SeizureOrder])
+  simpa [DVASection1MemberOfSAPSQualifies] using hQualified
 
 example : DVASection9WeaponSeizureOrderCompliant s9SeizureOrder := by
   simp [DVASection9WeaponSeizureOrderCompliant,

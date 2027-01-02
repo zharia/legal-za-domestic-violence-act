@@ -3647,6 +3647,13 @@ theorem act_only_core_s9_1_weapon_seizure_requires_DVA_weapon_and_ground
         f.respondentIdentity f.complainantIdentity f.groundFacts :=
   dva_s9_1_seizure_order_requires_weapon_and_statutory_ground f h hOrder
 
+theorem act_only_core_s9_1_order_requires_DVA_defined_SAPS_member
+    (f : DVASection9WeaponSeizureOrderFacts)
+    (h : DVASection9WeaponSeizureOrderCompliant f)
+    (hOrder : f.seizureOrderMade) :
+    DVASection1MemberOfSAPSQualifies f.seizingMemberFacts :=
+  dva_s9_1_order_requires_DVA_defined_SAPS_member f h hOrder
+
 theorem act_only_core_s9_2_paragraph_a_weapon_retention_and_record_referral
     (f : DVASection9ParagraphAWeaponHandlingFacts)
     (h : DVASection9ParagraphAWeaponHandlingCompliant f)

@@ -139,9 +139,11 @@ example : ¬ DVASection18BPublicEducationComplaintInstitutionsCompliant
     { directiveContentFacts := { requiredTopicProvided := fun _ => True }
       complaintInstitutionAvailableFor := fun _ => False } := by
   intro h
-  have hSubject := by
-    simp [DVASection18BComplaintSubjectQualifies,s18b2eSAPSSubject,
-      DVASection1MemberOfSAPSQualifies]
+  have hSubject : DVASection18BComplaintSubjectQualifies s18b2eSAPSSubject := by
+    unfold DVASection18BComplaintSubjectQualifies s18b2eSAPSSubject
+    exact ⟨{ personIdentity := 72
+             qualifiesAsMemberUnderReferencedDefinition := True },
+      rfl, rfl, True.intro⟩
   have hInstitution := h.2 s18b2eSAPSSubject hSubject
   exact hInstitution
 
