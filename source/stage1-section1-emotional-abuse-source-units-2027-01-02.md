@@ -37,3 +37,8 @@ Existing qualification conditions and tests remain unchanged: conduct towards th
 - [x] Active-core projection and executable inventory.
 - [ ] Exact-head full CI including executable model inventory.
 - [ ] Documentation-synchronised exact-head CI.
+
+
+## Verification repair history — U-262
+
+The initial exact-head run [53272168429](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272168429) passed the complete Lean build but failed the executable model inventory because elaboration of `Main.lean` reached the recursion-depth limit at the final inventory output. This was not a proof failure or a semantic regression. A scoped `maxRecDepth` setting was added to the executable `main` definition in commit `a822e45a50c895bc0bd4740fac74a26a04587f39`. The corrected exact-head run is [53272367710](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272367710); executable model inventory is still running. U-262 remains unaccepted pending that gate and documentation-synchronised CI.

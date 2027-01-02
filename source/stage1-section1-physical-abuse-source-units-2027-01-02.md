@@ -37,5 +37,5 @@ Act 14/2021 s 2 substitutes section 1. Its effective date is not established by 
 - [x] Three nested substance units mapped to three substance classes.
 - [x] Open-ended “includes” route remains separate from enumerated mechanisms.
 - [x] Exact-image proofs, active-core projections and executable inventory.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Exact-head full CI [53271888949](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271888949) passed at implementation head `4081aba88a977797b639634c6347b6b0e773a17e`, including executable model inventory.
+- [x] Documentation-synchronised exact-head CI [53272079545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272079545) passed. U-261 accepted.
