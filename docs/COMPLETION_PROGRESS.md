@@ -227,7 +227,7 @@ All four are bounded technical closures, not global Batch 16 acceptance. The ver
 
 **Semantic batch 1:** AR-001–AR-010 is accepted at the exact-head CI above. The batch corrected s 2A discretionary further-service semantics, designation identity/route evidence, s 2A/s 2B report and recipient identity links, s 2A(3) report-linked immunity, s 3 arrest/assistance separation, and s 3A suspicion identity continuity. The s 13 shared-residence end-to-end model now binds immediate service and personal hand-service to one service-event identity. The full review is recorded in source/b2-ar001-ar010-semantic-review-2026-12-31.md.
 
-**Open issue U-124:** the s 3(3)(b) prescribed list, notice and explanation facts are not yet explicitly recipient-bound to the same DVA-defined complainant; the explanation is not explicitly bound to the same notice. The current actor/assistance interpretation is documented in the AR-010 review. U-124 requires identity-bound recipient and same-notice regressions before AR-010 can be treated as fully closed at the consumer-identity level.
+**U-124 — CLOSED:** the s 3(3)(b) prescribed-list recipient, notice recipient and explanation recipient are bound to the same DVA-defined complainant, and the explanation is bound to the same notice. Four negative regressions reject wrong list recipient, notice recipient, explained notice and explanation recipient. Exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114) passed every stage, including executable model inventory. The earlier open-issue wording below is superseded; the wider AR/Stage 1 semantic and reverse-traceability gates remain separate.
 
 **Historical worklist (superseded):** at this checkpoint the next step was AR-011–AR-020. Subsequent AR-001–AR-093 batch-level source/model/test acceptance is now complete. Current remaining work is the Stage 1 semantic/version/proof/test gate across 720 source units (structural path/reverse-ID mapping accepted), exhaustive A5 per-use definition-consumer closure across 52 terms/184 definition nodes, global Batch 16A–16F assurance, A1 source-currency/effective-interval review, statutory interpretation/commencement holds and independent South African legal review. A successful Lean build is not legal completeness.
 
@@ -271,7 +271,7 @@ Section 5A(1)'s prescribed subpoena-issuance manner is joined to the same subpoe
 
 ### Whole-Act semantic review — AR-001–AR-010
 
-The first ten-rule semantic batch is accepted at code head `f16444dfcf8a8bac001ea86560e98d95026770ac`, exact-head CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564). It corrected s 2A discretionary service/referral semantics, designation/person identity, s 2A/s 2B report/recipient links, report-linked immunity, s 3 arrest/assistance separation, and s 3A information-holder/residence suspicion identity. The detailed rule-by-rule review is in `source/b2-ar001-ar010-semantic-review-2026-12-31.md`. U-124 remains open for s 3(3)(b) recipient and same-notice identity continuity.
+The first ten-rule semantic batch is accepted at code head `f16444dfcf8a8bac001ea86560e98d95026770ac`, exact-head CI [53033913564](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53033913564). It corrected s 2A discretionary service/referral semantics, designation/person identity, s 2A/s 2B report/recipient links, report-linked immunity, s 3 arrest/assistance separation, and s 3A information-holder/residence suspicion identity. The detailed rule-by-rule review is in `source/b2-ar001-ar010-semantic-review-2026-12-31.md`. U-124 is closed for s 3(3)(b) recipient and same-notice identity continuity by exact-head CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114).
 
 ### Section 1 — “prescribed” definition and section 5B source-use inventory
 
@@ -403,7 +403,7 @@ The U-124/U-125 code commits are under exact-head full CI, including model inven
 
 The s 3(3)(b) recipient-identity review has now been carried through to four negative regression cases: wrong prescribed-list recipient, wrong notice recipient, wrong explained-notice identity and wrong explanation recipient. The active predicate already binds each of these to the DVA-defined complainant and same notice where the corresponding statutory possibility condition applies. The final regression proof projections were corrected in commit `f68bd7321967`.
 
-U-124 is implementation-complete but remains verification-pending until exact-head full CI passes, including the executable model inventory. The s 4A corrections U-125 (nonempty action selection) and U-126 (no unsupported distinct-service-event requirement) likewise remain subject to exact-head CI and continued AR-011–020 review.
+Historical verification checkpoint: U-124, U-125 and U-126 were subsequently accepted at exact-head full CI [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114), including executable model inventory. The earlier pending status is superseded.
 
 
 ## 31 December 2026 — U-127 s 4A(8) Annexure confidentiality
