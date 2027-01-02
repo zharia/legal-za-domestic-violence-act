@@ -1,0 +1,27 @@
+# DVA section 1 domestic relationship — section 9(2) target/subject identity closure
+
+**Issue:** U-294  
+**Date:** 2 January 2027  
+**Definition source unit:** `DVA:s1-def:L186:domestic-relationship`
+
+## Source occurrence and statutory use
+
+The secondary comparison-transcription occurrence index records “domestic relationship” in s 9(2)(a) and (b): the weapon-threat target may be a person in the domestic relationship, and the best-interests subject may be a person in the domestic relationship. These are two distinct consumer branches. The s 1 definition is a relationship between the complainant and respondent, with six alternative statutory routes.
+
+## Defect found
+
+`DVASection9ThreatTargetQualifies` and `DVASection9BestInterestsSubjectQualifies` previously accepted the `personInDomesticRelationship` constructor solely when the target/subject identity equalled the complainant identity. The existing positive regressions explicitly used `relatedPersonEvidence := none` and no domestic-relationship evidence. Thus the model accepted this defined-term route without proving that the complainant and respondent had a DVA-defined domestic relationship.
+
+## Correction
+
+U-294 adds optional typed `DVASection1DomesticRelationshipEvidence` to both target/subject records. The `personInDomesticRelationship` branch now requires the evidence to be present, to identify the same complainant and respondent as the consumer facts, and to satisfy `DVASection1DomesticRelationshipEstablished`. The respondent-self, related-person and other-person alternatives are not given this extra condition.
+
+Positive threat and best-interests fixtures now carry the same relationship evidence. Negative regressions reject absent evidence and evidence for a different respondent. Existing target/subject identity checks remain intact.
+
+## Boundary
+
+This correction does not assert that the threat must be made by means of the seized weapon, does not change the alternative grounds in s 9(2), and does not add relationship evidence to the distinct related-person or other-person routes. The six DVA domestic-relationship routes and U-083 close-relationship interpretation hold remain unchanged. External-law content is not imported.
+
+## Verification
+
+Implementation head is recorded in the commit containing this source note. U-294 remains unaccepted until exact-head full CI passes the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full Lean build and executable model inventory.

@@ -1,3 +1,9 @@
+## 2 January 2027 — U-294 section 9 domestic-relationship target binding — IMPLEMENTED; CI PENDING
+
+The s 9(2)(a) threat-target and s 9(2)(b) best-interests-subject branches for a “person in the domestic relationship” previously accepted complainant identity alone, with no DVA-defined relationship evidence. U-294 now requires typed relationship evidence matching the same complainant/respondent pair and satisfying the six-route DVA relationship predicate. Positive fixtures were migrated; negative regressions reject absent evidence and respondent substitution. Respondent-self, related-person and other-person alternatives remain distinct.
+
+Source: `source/dva-section1-domestic-relationship-section9-target-link-2027-01-02.md`. Exact-head full CI pending; do not accept before executable model inventory passes.
+
 ## 2 January 2027 — U-293 educator route through functionary and s 18B(3) — IMPLEMENTED; CI PENDING
 
 The DVA educator definition is a constituent route of the seven-route functionary definition. The existing generic functionary and s 18B(3) consumer bridges did not have an educator-specific end-to-end regression. Added positive functionary educator evidence, wrong-person rejection, positive s 18B(3) educator-failure evidence, and negative s 18B(3) regressions for nested identity substitution and failed school qualification. No external education enactment content is imported.

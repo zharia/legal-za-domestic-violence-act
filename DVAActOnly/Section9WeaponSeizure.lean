@@ -27,6 +27,7 @@ structure DVASection9ThreatTargetFacts where
   targetIdentity : Nat
   kind : DVASection9ThreatTargetKind
   relatedPersonEvidence : Option DVASection1RelatedPersonEvidence
+  domesticRelationshipEvidence : Option DVASection1DomesticRelationshipEvidence := none
 
 def DVASection9ThreatTargetQualifies
     (f : DVASection9ThreatTargetFacts) : Prop :=
@@ -34,7 +35,11 @@ def DVASection9ThreatTargetQualifies
   | .respondentSelf =>
       f.targetIdentity = f.respondentIdentity
   | .personInDomesticRelationship =>
-      f.targetIdentity = f.complainantIdentity
+      f.targetIdentity = f.complainantIdentity ∧
+      ∃ relationship, f.domesticRelationshipEvidence = some relationship ∧
+        relationship.complainantIdentity = f.complainantIdentity ∧
+        relationship.respondentIdentity = f.respondentIdentity ∧
+        DVASection1DomesticRelationshipEstablished relationship
   | .relatedPerson =>
       ∃ relatedFacts,
         f.relatedPersonEvidence = some relatedFacts ∧
@@ -55,6 +60,7 @@ structure DVASection9BestInterestsSubjectFacts where
   subjectIdentity : Nat
   kind : DVASection9BestInterestsSubjectKind
   relatedPersonEvidence : Option DVASection1RelatedPersonEvidence
+  domesticRelationshipEvidence : Option DVASection1DomesticRelationshipEvidence := none
 
 def DVASection9BestInterestsSubjectQualifies
     (f : DVASection9BestInterestsSubjectFacts) : Prop :=
@@ -62,7 +68,11 @@ def DVASection9BestInterestsSubjectQualifies
   | .respondent =>
       f.subjectIdentity = f.respondentIdentity
   | .personInDomesticRelationship =>
-      f.subjectIdentity = f.complainantIdentity
+      f.subjectIdentity = f.complainantIdentity ∧
+      ∃ relationship, f.domesticRelationshipEvidence = some relationship ∧
+        relationship.complainantIdentity = f.complainantIdentity ∧
+        relationship.respondentIdentity = f.respondentIdentity ∧
+        DVASection1DomesticRelationshipEstablished relationship
   | .relatedPerson =>
       ∃ relatedFacts,
         f.relatedPersonEvidence = some relatedFacts ∧
@@ -487,6 +497,18 @@ private def s9WeaponEvidence : DVASection1WeaponEvidence :=
     weaponClass := .otherObject
     likelyToInflictGrievousBodilyHarmIfUsedToCommitAssault := True }
 
+private def s9DomesticRelationshipEvidence : DVASection1DomesticRelationshipEvidence :=
+  { complainantIdentity := 2
+    respondentIdentity := 3
+    route := .familyConsanguinityAffinityOrAdoption
+    marriedUnderLawCustomOrReligion := False
+    cohabitedInNatureOfMarriage := False
+    parentOrHadParentalResponsibility := False
+    familyRelatedByConsanguinityAffinityOrAdoption := True
+    engagedDatingCustomaryOrActualOrPerceivedIntimateRelationship := False
+    closeRelationshipAssessment := none
+    sharedOrFormerlySharedResidence := False }
+
 private def s9ThreatTarget : DVASection9ThreatTargetFacts :=
   { respondentIdentity := 3
     complainantIdentity := 2
@@ -530,7 +552,7 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
@@ -543,7 +565,7 @@ example : DVASection9WeaponSeizureOrderCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
@@ -553,7 +575,7 @@ example : DVASection9WeaponSeizureOrderCompliant s9SeizureOrder := by
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
@@ -565,7 +587,7 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
@@ -586,7 +608,7 @@ example : DVASection9WeaponSeizureOrderCompliant
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence]
 
 example : DVASection9WeaponSeizureOrderCompliant
@@ -607,7 +629,7 @@ example : DVASection9WeaponSeizureOrderCompliant
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9BestInterestsSubjectQualifies,
+    DVASection9BestInterestsSubjectQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence]
 
 
@@ -620,7 +642,8 @@ example : DVASection9WeaponSeizureOrderCompliant
               complainantIdentity := 2
               targetIdentity := 2
               kind := .personInDomesticRelationship
-              relatedPersonEvidence := none }
+              relatedPersonEvidence := none
+              domesticRelationshipEvidence := some s9DomesticRelationshipEvidence }
           respondentThreatenedOrExpressedIntentionToKillOrInjure := True
           } } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
@@ -628,8 +651,8 @@ example : DVASection9WeaponSeizureOrderCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
-    DVASection9BestInterestsSubjectQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
+    DVASection9BestInterestsSubjectQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
@@ -650,8 +673,8 @@ example : DVASection9WeaponSeizureOrderCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
-    DVASection9BestInterestsSubjectQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
+    DVASection9BestInterestsSubjectQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
@@ -664,7 +687,8 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
               complainantIdentity := 2
               targetIdentity := 8
               kind := .personInDomesticRelationship
-              relatedPersonEvidence := none }
+              relatedPersonEvidence := none
+              domesticRelationshipEvidence := some s9DomesticRelationshipEvidence }
           respondentThreatenedOrExpressedIntentionToKillOrInjure := True
           } } := by
   simp [DVASection9WeaponSeizureOrderCompliant,
@@ -672,8 +696,8 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
-    DVASection9BestInterestsSubjectQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
+    DVASection9BestInterestsSubjectQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
@@ -686,7 +710,8 @@ example : DVASection9WeaponSeizureOrderCompliant
               complainantIdentity := 2
               subjectIdentity := 2
               kind := .personInDomesticRelationship
-              relatedPersonEvidence := none }
+              relatedPersonEvidence := none
+              domesticRelationshipEvidence := some s9DomesticRelationshipEvidence }
           possessionNotInBestInterestsOfSubject := True
           ground := .inclinationToViolence
           groundIsAttributableToRespondent := True } } := by
@@ -695,8 +720,8 @@ example : DVASection9WeaponSeizureOrderCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
-    DVASection9BestInterestsSubjectQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
+    DVASection9BestInterestsSubjectQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
@@ -713,7 +738,8 @@ theorem dva_s9_1_standalone_seizure_order_has_no_protection_order_prerequisite :
                 complainantIdentity := 2
                 subjectIdentity := 2
                 kind := .personInDomesticRelationship
-                relatedPersonEvidence := none }
+                relatedPersonEvidence := none
+                domesticRelationshipEvidence := some s9DomesticRelationshipEvidence }
             possessionNotInBestInterestsOfSubject := True
             ground := .inclinationToViolence
             groundIsAttributableToRespondent := True } } := by
@@ -722,8 +748,8 @@ theorem dva_s9_1_standalone_seizure_order_has_no_protection_order_prerequisite :
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
-    DVASection9BestInterestsSubjectQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
+    DVASection9BestInterestsSubjectQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
@@ -737,8 +763,8 @@ theorem dva_s9_1_threat_route_does_not_require_use_of_seized_weapon :
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
-    DVASection9BestInterestsSubjectQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
+    DVASection9BestInterestsSubjectQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
@@ -767,8 +793,8 @@ example : DVASection9WeaponSeizureOrderCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
-    DVASection9BestInterestsSubjectQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
+    DVASection9BestInterestsSubjectQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
@@ -795,8 +821,8 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
-    DVASection9BestInterestsSubjectQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
+    DVASection9BestInterestsSubjectQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
@@ -808,8 +834,8 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
-    DVASection9BestInterestsSubjectQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
+    DVASection9BestInterestsSubjectQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
@@ -822,8 +848,8 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
-    DVASection9BestInterestsSubjectQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
+    DVASection9BestInterestsSubjectQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9SeizureOrder,s9CourtFacts,s9WeaponEvidence,s9ThreatTarget]
 
@@ -866,7 +892,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
@@ -880,7 +906,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
@@ -937,7 +963,7 @@ example : DVASection9ParagraphAWeaponHandlingCompliant
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     DVASection9ClerkRecordReferralSatisfied,
     DVASection1ClerkOfCourtQualifies,
@@ -953,7 +979,7 @@ example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     DVASection9ClerkRecordReferralSatisfied,
     DVASection1ClerkOfCourtQualifies,
@@ -1128,7 +1154,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
 
@@ -1141,7 +1167,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
 
@@ -1154,7 +1180,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
 
@@ -1170,7 +1196,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
 
@@ -1187,7 +1213,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
 
@@ -1203,7 +1229,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
@@ -1222,7 +1248,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
@@ -1241,7 +1267,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1WeaponQualifies,
     dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,
     DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
@@ -1254,7 +1280,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
 
@@ -1267,7 +1293,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
 
@@ -1283,7 +1309,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
 
@@ -1299,7 +1325,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
 
@@ -1310,7 +1336,7 @@ example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     DVASection9ClerkRecordReferralSatisfied,DVASection1ClerkOfCourtQualifies,
     s9ParagraphAHandling,s9ParagraphASeizureOrder,
     s9ParagraphAWeaponEvidence,s9ParagraphAClerkFacts,
@@ -1324,7 +1350,7 @@ example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     DVASection9ClerkRecordReferralSatisfied,DVASection1ClerkOfCourtQualifies,
     s9ParagraphAHandling,s9ParagraphASeizureOrder,
     s9ParagraphAWeaponEvidence,s9ParagraphAClerkFacts,
@@ -1339,7 +1365,7 @@ example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     DVASection9ClerkRecordReferralSatisfied,DVASection1ClerkOfCourtQualifies,
     s9ParagraphAHandling,s9ParagraphASeizureOrder,
     s9ParagraphAWeaponEvidence,s9ParagraphAClerkFacts,
@@ -1355,7 +1381,7 @@ example : ¬ DVASection9ParagraphAWeaponHandlingCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     DVASection9ClerkRecordReferralSatisfied,DVASection1ClerkOfCourtQualifies,
     s9ParagraphAHandling,s9ParagraphASeizureOrder,
     s9ParagraphAWeaponEvidence,s9ParagraphAClerkFacts,
@@ -1375,7 +1401,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
 
@@ -1392,7 +1418,7 @@ example : DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
 
@@ -1408,7 +1434,7 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
 
@@ -1475,7 +1501,8 @@ example : ¬ DVASection9ThreatTargetQualifies
       complainantIdentity := 2
       targetIdentity := 8
       kind := .personInDomesticRelationship
-      relatedPersonEvidence := none } := by
+      relatedPersonEvidence := none
+      domesticRelationshipEvidence := some s9DomesticRelationshipEvidence } := by
   simp [DVASection9ThreatTargetQualifies]
 
 example : ¬ DVASection9BestInterestsSubjectQualifies
@@ -1483,7 +1510,8 @@ example : ¬ DVASection9BestInterestsSubjectQualifies
       complainantIdentity := 2
       subjectIdentity := 8
       kind := .personInDomesticRelationship
-      relatedPersonEvidence := none } := by
+      relatedPersonEvidence := none
+      domesticRelationshipEvidence := some s9DomesticRelationshipEvidence } := by
   simp [DVASection9BestInterestsSubjectQualifies]
 
 example : DVASection9ThreatTargetQualifies
@@ -1491,7 +1519,8 @@ example : DVASection9ThreatTargetQualifies
       complainantIdentity := 2
       targetIdentity := 2
       kind := .personInDomesticRelationship
-      relatedPersonEvidence := none } := by
+      relatedPersonEvidence := none
+      domesticRelationshipEvidence := some s9DomesticRelationshipEvidence } := by
   simp [DVASection9ThreatTargetQualifies]
 
 example : DVASection9BestInterestsSubjectQualifies
@@ -1499,7 +1528,8 @@ example : DVASection9BestInterestsSubjectQualifies
       complainantIdentity := 2
       subjectIdentity := 2
       kind := .personInDomesticRelationship
-      relatedPersonEvidence := none } := by
+      relatedPersonEvidence := none
+      domesticRelationshipEvidence := some s9DomesticRelationshipEvidence } := by
   simp [DVASection9BestInterestsSubjectQualifies]
 
 example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
@@ -1515,8 +1545,44 @@ example : ¬ DVASection9ParagraphBWeaponCustodyCompliant
     DVASection1CourtQualifies,
     DVASection1WeaponQualifies,dvaSection1FCAWeaponClasses,
     DVASection9WeaponSeizureGroundQualifies,
-    DVASection9ThreatTargetQualifies,DVASection1RelatedPersonEstablished,
+    DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     s9ParagraphBWeaponCustody,s9SeizureOrder,s9CourtFacts,
     s9WeaponEvidence,s9ThreatTarget]
+
+example : ¬ DVASection9ThreatTargetQualifies
+    { respondentIdentity := 3
+      complainantIdentity := 2
+      targetIdentity := 2
+      kind := .personInDomesticRelationship
+      relatedPersonEvidence := none } := by
+  simp [DVASection9ThreatTargetQualifies]
+
+example : ¬ DVASection9BestInterestsSubjectQualifies
+    { respondentIdentity := 3
+      complainantIdentity := 2
+      subjectIdentity := 2
+      kind := .personInDomesticRelationship
+      relatedPersonEvidence := none } := by
+  simp [DVASection9BestInterestsSubjectQualifies]
+
+example : ¬ DVASection9ThreatTargetQualifies
+    { respondentIdentity := 3
+      complainantIdentity := 2
+      targetIdentity := 2
+      kind := .personInDomesticRelationship
+      relatedPersonEvidence := none
+      domesticRelationshipEvidence := some
+        { s9DomesticRelationshipEvidence with respondentIdentity := 99 } } := by
+  simp [DVASection9ThreatTargetQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence]
+
+example : ¬ DVASection9BestInterestsSubjectQualifies
+    { respondentIdentity := 3
+      complainantIdentity := 2
+      subjectIdentity := 2
+      kind := .personInDomesticRelationship
+      relatedPersonEvidence := none
+      domesticRelationshipEvidence := some
+        { s9DomesticRelationshipEvidence with respondentIdentity := 99 } } := by
+  simp [DVASection9BestInterestsSubjectQualifies,DVASection1DomesticRelationshipEstablished,s9DomesticRelationshipEvidence]
 
 end DomesticViolenceAct
