@@ -1,4 +1,4 @@
-# Stage 1 section 1 semantic tranche — related person abuse (5 source units) — U-313
+# Stage 1 section 1 semantic tranche — related person abuse (5 source units) — U-315
 
 **Date:** 2 January 2027  
 **Status:** source/model/test reconciliation complete; documentation-synchronised CI pending  
@@ -31,8 +31,8 @@ U-083's interpretive question about the close-relationship criteria remains open
 
 ## Verification
 
-U-263 source-unit mapping is integrated into the active core and executable inventory. The current whole-repository code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including full Lean build and executable model inventory. Existing related-person consumer tests passed full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603). Documentation-synchronised full CI for U-313 remains pending.
+U-263 source-unit mapping is integrated into the active core and executable inventory. The current whole-repository code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including full Lean build and executable model inventory. Existing related-person consumer tests passed full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603). Documentation-synchronised full CI for U-315 remains pending.
 
 ## Quantification
 
-U-313 adds five detailed semantic source units. Together with the pending U-307–U-312 tranche batch (35 units), the seven increments would add 40 nodes to the accepted 83/184 baseline, yielding 123/184 and 61 remaining once all pass documentation-synchronised full CI.
+U-315 adds five detailed semantic source units. Together with the pending U-307–U-312 tranche batch (35 units), the seven increments would add 40 nodes to the accepted 83/184 baseline, yielding 123/184 and 61 remaining once all pass documentation-synchronised full CI.
