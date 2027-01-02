@@ -6,7 +6,7 @@
 
 ## Occurrence inventory
 
-The repository consolidated transcription records **88** singular/plural hits: **8** front-matter/TOC hits, **79** operative DVA section hits, and **1** appended Schedule/Laws Amended hit. The TOC and Schedule hit are non-operative DVA text. The exact line-level locators, nearest subsection/paragraph marker paths, singular/plural forms, excerpts and per-line multiplicity are in `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`.
+The repository consolidated transcription records **88** singular/plural hits: **8** front-matter/TOC hits, **79** operative DVA section hits, and **1** appended Schedule/Laws Amended hit. The TOC and Schedule hit are non-operative DVA text. The exact line-level locators, nearest subsection/paragraph marker paths, singular/plural forms, excerpts and per-line multiplicity are in `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`. The filename retains the original 83-hit working title; its contents and this disposition use the corrected 88-hit singular/plural count.
 
 | DVA section | Hits | Per-use consumer/role disposition |
 |---|---:|---|
@@ -33,7 +33,7 @@ The s 1 definition is not a generic “any order” predicate. A s 5 interim ord
 
 ## Primary-source and consumer traceability
 
-The section-level B1 source reconciliations are cross-referenced in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. The exact line-level index and the 93-row ActRule/source-path crosswalk locate every transcription hit within the source-reconciled section. The 5 s 1 hits are covered by the accepted 184/184 semantic source-node audit. The 74 operative non-section-1 hits are assigned to the section-specific consumer modules above. The one Schedule hit and six TOC hits are non-operative.
+The section-level B1 source reconciliations are cross-referenced in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. The exact line-level index and the 93-row ActRule/source-path crosswalk locate every transcription hit within the source-reconciled section. The 5 s 1 hits are covered by the accepted 184/184 semantic source-node audit. The 74 operative non-section-1 hits are assigned to the section-specific consumer modules above. The one Schedule hit and all eight TOC hits are non-operative.
 
 ## Acceptance gates
 
