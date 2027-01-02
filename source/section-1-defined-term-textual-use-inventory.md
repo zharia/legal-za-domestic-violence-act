@@ -432,3 +432,10 @@ This closes the bounded per-occurrence disposition for this one term in the seco
 - Domestic relationship: all 10 literal hits in the secondary comparison index classified. U-294 adds same-party DVA relationship evidence to both s 9(2) person-in-relationship branches; U-295 adds the same-pair relationship context and respondent continuity to s 8(5)(d). Combined exact-head CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed. U-083 remains open.
 
 These are bounded term-level closures only. Global A5/U-157 exhaustive per-use closure and Stage 1 semantic/source-version/reverse-traceability acceptance remain open.
+## 2 January 2027 — U-297/U-298 consumer closures and U-299 legal hold
+
+- U-297: all seven section 1 functionary routes have positive end-to-end consumer coverage through s 18B(3). The five additional route tests (medical practitioner, social worker, public-health-establishment official, care giver and s 2A(1)-designated person) passed exact-head full CI [53296897363](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296897363).
+- U-298: s 18(1)(b) offence-victim identity is bound to one of the parties in the DVA relationship carried by complainant evidence. Child-in-care complainant cases use the primary complainant/respondent pair. Unrelated third-party victim identity is rejected. Exact-head full CI [53297161329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297161329) passed.
+- U-299: s 6(3)(b) witness/domestic-relationship definition scope is recorded as an open legal interpretation hold; the current model's treatment is not self-certified. See `source/dva-section6-3-b-witness-domestic-relationship-definition-scope-hold-2027-01-02.md`.
+
+These are bounded per-use/consumer closures. Global A5/U-157 and Stage 1 semantic/source-version/reverse-traceability acceptance remain open.
