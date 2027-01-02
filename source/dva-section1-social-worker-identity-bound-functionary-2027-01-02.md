@@ -44,4 +44,4 @@ This closes the identified identity-binding defect for the social-worker route i
 
 **Implementation commits:** `2d53c312`, `1a8fd892`, `382831bd`, `17beff97`, `9ef50df0`, `bb0f7885`, `9653ce15`, `c5e3a9bc`, `0706dc78`, `7197407f`, `243143e0`, `3ebca747`, `564716b6`, `d2f3720c`, `de984411`.
 
-**Verification:** exact-head full CI is pending. Do not mark this increment accepted until the exact final `main` head passes the complete Lean workflow, including executable model inventory.
+**Verification:** implementation/source/docs head de984411b396a613777d1129b1257d84a247e251 passed exact-head full CI 53244045092; documentation-synchronised U-247 head 7d5c58ae1b5314b1df499b0e76556a8ab46489ed passed exact-head full CI 53244562174, including executable model inventory. U-247 is accepted.
