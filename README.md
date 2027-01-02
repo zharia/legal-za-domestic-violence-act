@@ -2,7 +2,7 @@
 
 - Unit-level evidence accounting: **619/720 accepted; 101/720 remain**. This is not a legal-completeness percentage.
 - ActRule semantic review: **93/93 accepted**; Batch 10 exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454) passed.
-- Section 1 detailed semantic tranches: **83/184 accepted; 101/184 remain**. U-306 contributes the 21-unit harassment semantic tranche; its documentation-synchronised CI is pending.
+- Section 1 detailed semantic tranches: **83/184 accepted; 101/184 remain**. U-306 contributes the 21-unit harassment semantic tranche and is accepted by documentation-synchronised exact-head full CI [53304206928](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304206928).
 - Section 1 detailed mapping 184/184; structural mapping 185/185; A5 candidate inventory 52/52; prescribed-use inventory 72/72; whole-Act source-path mapping 720/720.
 - A5 global per-occurrence acceptance still has no consolidated numerator; Batch 16 global cross-section assurance and seven named legal interpretation holds plus s 6A/commencement and independent legal review remain open.
 
