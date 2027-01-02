@@ -5,6 +5,8 @@ namespace DomesticViolenceAct
 /-!
 # DVA section 1: damage to property
 
+Canonical source unit: `DVA:s1-def:L159:damage-to-property` (Act 14 of 2021, s 2).
+
 This module formalises only the DVA section 1 definition of "damage to
 property", as substituted by Act 14 of 2021, section 2. It preserves the
 actual-damage/threat alternatives and all four property-nexus alternatives.
@@ -15,9 +17,52 @@ inductive DVASection1DamageToPropertyMechanism
   | threatToDamageOrDestroy
   deriving DecidableEq, Repr
 
+/-- The two nested source units in the s 1 “damage to property” definition. -/
+inductive DVASection1DamageToPropertySourceUnit
+  | paragraphA
+  | paragraphB
+  deriving DecidableEq, Repr
+
+def dvaSection1DamageToPropertySourceUnits :
+    List DVASection1DamageToPropertySourceUnit :=
+  [.paragraphA,.paragraphB]
+
+def dvaSection1DamageToPropertyMechanismForSourceUnit :
+    DVASection1DamageToPropertySourceUnit → DVASection1DamageToPropertyMechanism
+  | .paragraphA => .wilfulDamageOrDestruction
+  | .paragraphB => .threatToDamageOrDestroy
+
+def dvaSection1DamageToPropertySourceUnitForMechanism :
+    DVASection1DamageToPropertyMechanism → DVASection1DamageToPropertySourceUnit
+  | .wilfulDamageOrDestruction => .paragraphA
+  | .threatToDamageOrDestroy => .paragraphB
+
+theorem dva_s1_damage_to_property_source_unit_mechanism_roundtrip
+    (unit : DVASection1DamageToPropertySourceUnit) :
+    dvaSection1DamageToPropertySourceUnitForMechanism
+      (dvaSection1DamageToPropertyMechanismForSourceUnit unit) = unit := by
+  cases unit <;> rfl
+
+theorem dva_s1_damage_to_property_mechanism_source_unit_roundtrip
+    (mechanism : DVASection1DamageToPropertyMechanism) :
+    dvaSection1DamageToPropertyMechanismForSourceUnit
+      (dvaSection1DamageToPropertySourceUnitForMechanism mechanism) = mechanism := by
+  cases mechanism <;> rfl
+
+theorem dva_s1_damage_to_property_source_unit_inventory_has_two_entries :
+    dvaSection1DamageToPropertySourceUnits.length = 2 := by
+  decide
+
 def dvaSection1DamageToPropertyMechanisms :
     List DVASection1DamageToPropertyMechanism :=
   [.wilfulDamageOrDestruction,.threatToDamageOrDestroy]
+
+theorem dva_s1_damage_to_property_mechanisms_are_exact_source_unit_image :
+    dvaSection1DamageToPropertyMechanisms =
+      dvaSection1DamageToPropertySourceUnits.map
+        dvaSection1DamageToPropertyMechanismForSourceUnit := by
+  rfl
+
 
 theorem dva_s1_damage_to_property_has_two_mechanisms :
     dvaSection1DamageToPropertyMechanisms.length = 2 := by decide
