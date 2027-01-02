@@ -18,7 +18,7 @@ The definition parent, two alternative limbs and seven nested compensation subpa
 
 ---
 
-## 2 January 2027 — U-271 weapon parent and two alternatives — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-271 weapon parent and two alternatives — ACCEPTED; documentation-synchronised CI [53274415271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274415271) passed.
 
 Two paragraph units map to seven weapon classes: six opaque Firearms Control Act classes in (a), and the residual-object class in (b), which excludes (a) and retains the grievous-bodily-harm OR dangerous-wound threshold. Implementation CI [53274227702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274227702) passed; documentation CI pending. Three nodes added; accepted coverage 133/184 (72.28%).
 

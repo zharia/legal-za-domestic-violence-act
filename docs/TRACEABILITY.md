@@ -56,7 +56,7 @@ The single unnumbered parent `DVA:s1-def:L293:electronic-communications-service`
 
 Source record: `source/stage1-section1-electronic-service-source-unit-2027-01-02.md`. Implementation exact-head full CI [53280077239](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280077239) and documentation-synchronised exact-head CI [53280021455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280021455) passed. U-285 is accepted.
 
-## 2 January 2027 — U-285 electronic-service parent and five cumulative conditions — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-285 electronic-service parent and five cumulative conditions — ACCEPTED; latest exact-head documentation CI [53297530698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297530698) passed.
 
 The single unnumbered parent `DVA:s1-def:L293:electronic-communications-service` maps to five conditions: wholly OR mainly conveyance; conveyance by any means; conveys electronic communication; over an electronic communication network; and exclusion of a broadcasting service under the opaque referenced definition. The singular network wording is preserved; no unsupported equivalence is imposed.
 
@@ -76,7 +76,7 @@ The single unnumbered parent `DVA:s1-def:L286:electronic-communications-identity
 
 Source record: `source/stage1-section1-electronic-identity-number-source-unit-2027-01-02.md`. Implementation exact-head full CI [53279550103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279550103) and documentation-synchronised exact-head CI [53279616900](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279616900) passed. U-283 is accepted.
 
-## 2 January 2027 — U-284 electronic-network parent and two alternative routes — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-284 electronic-network parent and two alternative routes — ACCEPTED; documentation-synchronised CI [53279897061](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279897061) passed.
 
 The single unnumbered parent `DVA:s1-def:L289:electronic-communications-network` maps to the opaque referenced ECA s 1 network definition OR the DVA's express computer-system inclusion. The external ECA predicate remains opaque and the computer-system route is independently accepted by the DVA model.
 
@@ -92,7 +92,7 @@ Source record: `source/stage1-section1-electronic-identity-number-source-unit-20
 
 **Quantification:** U-283 adds one accepted parent node. Accepted detailed section 1 coverage is 148/184 (80.43%) after U-271–U-283. This is not the global A5 per-use consumer acceptance numerator.
 
-## 2 January 2027 — U-284 electronic-network parent and two alternative routes — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-284 electronic-network parent and two alternative routes — ACCEPTED; documentation-synchronised CI [53279897061](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279897061) passed.
 
 The single unnumbered parent `DVA:s1-def:L289:electronic-communications-network` maps to the opaque referenced ECA s 1 network definition OR the DVA's express computer-system inclusion. The external ECA predicate remains opaque and the computer-system route is independently accepted by the DVA model.
 
@@ -100,7 +100,7 @@ Source record: `source/stage1-section1-electronic-network-source-unit-2027-01-02
 
 **Quantification:** U-284 adds one parent node under verification. Accepted detailed section 1 coverage remains 147/184 (79.89%) after U-271–U-283; if U-284 passes both acceptance gates, it will become 148/184 (80.43%). This is not the global A5 per-use consumer acceptance numerator.
 
-## 2 January 2027 — U-283 electronic identity-number parent and two alternative roles — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-283 electronic identity-number parent and two alternative roles — ACCEPTED; latest exact-head documentation CI [53297530698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297530698) passed.
 
 The single unnumbered parent `DVA:s1-def:L286:electronic-communications-identity-number` maps to the two existing technical label roles: origin OR destination. The label remains unrestricted and is not narrowed to a telephone number or natural-person identifier. No external identity or numbering scheme is imported.
 
@@ -108,7 +108,7 @@ Source record: `source/stage1-section1-electronic-identity-number-source-unit-20
 
 **Quantification:** U-283 adds one parent node under verification. Accepted detailed section 1 coverage remains 147/184 (79.89%) after U-271–U-282; if U-283 passes documentation acceptance, it will become 148/184 (80.43%).
 
-## 2 January 2027 — U-283 electronic identity-number parent and two alternative roles — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-283 electronic identity-number parent and two alternative roles — ACCEPTED; latest exact-head documentation CI [53297530698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297530698) passed.
 
 The single unnumbered parent `DVA:s1-def:L286:electronic-communications-identity-number` maps to the two existing technical label roles: origin OR destination. The label remains unrestricted and is not narrowed to a telephone number or natural-person identifier. No external identity or numbering scheme is imported.
 
@@ -124,7 +124,7 @@ Source record: `source/stage1-section1-electronic-communication-source-unit-2027
 
 **Quantification:** U-282 adds one accepted parent node. Accepted detailed section 1 coverage is 147/184 (79.89%) after U-271–U-282. This is not the global A5 per-use consumer acceptance numerator.
 
-## 2 January 2027 — U-282 electronic-communication parent and open representation inventory — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-282 electronic-communication parent and open representation inventory — ACCEPTED; latest exact-head documentation CI [53297530698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297530698) passed.
 
 The single unnumbered parent `DVA:s1-def:L281:electronic-communication` maps to the existing 13-entry explicit/open representation inventory. The “in any form” and “includes without limitation” wording remains open-textured; the list is not treated as exhaustive. The information-representation condition and same disclosed-communication identity are preserved.
 
