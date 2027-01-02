@@ -42,3 +42,10 @@ The model does not decide whether a belief is genuinely religious or spiritual, 
 - [ ] Independent South African legal review.
 
 **This closes one bounded B1 definition hierarchy/model increment only. It does not close A1, B1, A5 or the Act as a whole.**
+
+
+## U-264 source-unit mapping — 2 January 2027
+
+The parent `DVA:s1-def:L551:spiritual-abuse` and three paragraph children are mapped bijectively to the three existing DVA-only mechanisms: advocacy of hatred constituting incitement; prevention of constitutional freedom; and manipulation of beliefs to justify or rationalise abuse. The six freedom interests remain a typed qualification inventory within paragraph (b), not six additional source units.
+
+Implementation: `DVAActOnly/SpiritualAbuseSourceUnits.lean`, active-core exact-image projection and executable Main inventory. Exact-head full CI pending.
