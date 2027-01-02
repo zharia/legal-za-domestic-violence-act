@@ -154,7 +154,7 @@ private def s7MaintenanceFixture (complainant respondent : Nat) :
       beneficiaryIdentity := 30
       beneficiaryEvidenceIdentity := 30
       beneficiaryKind := .child
-      beneficiaryEvidence := .child 17
+      beneficiaryEvidence := { personIdentity := 30, statusEvidence := .child 17 }
       beneficiaryInCareOfComplainant := True
       respondentHasDutyOfCareToBeneficiary := True
       maintenanceProceedingsPendingUnderReferencedAct := True }
@@ -211,8 +211,8 @@ example : DVASection7EmergencyMonetaryReliefOrderIssued
     s7MaintenanceFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
-    DVASection1ProtectedPersonQualifies,DVASection1Child,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
     DVASection1CourtQualifies,
@@ -250,8 +250,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     s7MaintenanceFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
-    DVASection1ProtectedPersonQualifies,DVASection1Child,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
     DVASection1CourtQualifies,
@@ -351,7 +351,7 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
           beneficiaryIdentity := 30
           beneficiaryEvidenceIdentity := 31
           beneficiaryKind := .child
-          beneficiaryEvidence := .child 17
+          beneficiaryEvidence := { personIdentity := 31, statusEvidence := .child 17 }
           beneficiaryInCareOfComplainant := True
           respondentHasDutyOfCareToBeneficiary := True
           maintenanceProceedingsPendingUnderReferencedAct := True })
@@ -363,8 +363,8 @@ example : ¬ DVASection7EmergencyMonetaryReliefOrderMayBeMade
     s7MaintenanceFixture,DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
-    DVASection1ProtectedPersonQualifies,DVASection1Child,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child,
     DVASection1EmergencyMonetaryReliefComplainantIdentity,
     DVASection1EmergencyMonetaryReliefRespondentMatches,
     DVASection1CourtQualifies,
