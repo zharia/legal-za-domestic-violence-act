@@ -68,3 +68,10 @@ The source notes provide section-level Gazette reconciliation. The 25 lexical hi
 - [ ] Complete exact-head and reverse-traceability acceptance for every consumer route where the existing evidence is not already covered by an accepted code gate.
 
 **Accounting:** U-341 records a complete bounded 25-hit classification and existing consumer map. It does not close the A5 “child” term or increase the accepted-term numerator while the exact source/effective-interval and per-use acceptance gates remain open. No external child-law definition is imported.
+
+
+## U-364 — paragraph-level source reconciliation — 2 January 2027
+
+U-364 adds the paragraph-level map for every U-341 locator, including the Preamble and s 1 definition contexts, ss 2A–2B, s 4(3)(b)(i)/4(4), s 5(1A)(a)–(b), s 7(5)(c)/7(6), s 18B(2)(a), (b), (d), and s 19(1)(c). It distinguishes singular-substring and plural-form search classes and does not add overlapping hits into a false occurrence denominator.
+
+The existing B1 primary-source collation records are reused. No fresh Gazette image review or effective date is claimed. U-364 closes the paragraph locator layer only; the Act 14/2021 s 2 proclamation-dependent effective interval and consumer-by-consumer reverse acceptance remain open. The A5 numerator remains **47/52**.
