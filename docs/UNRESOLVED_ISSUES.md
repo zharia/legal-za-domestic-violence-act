@@ -40,9 +40,9 @@ U-299 remains OPEN: the statutory scope of “a witness who is in a domestic rel
 
 Two paragraph units map to seven weapon classes: six opaque Firearms Control Act classes in (a), and the residual-object class in (b), which excludes (a) and retains the grievous-bodily-harm OR dangerous-wound threshold. Implementation CI [53274227702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274227702) and documentation-synchronised exact-head CI [53274415271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274415271) passed, including executable model inventory. U-271 is accepted.
 
-## U-325 — third-party actor paragraph (c)(i) source-ID reconciliation — STAGED; CI PENDING
+## U-325 — third-party actor paragraph (c)(i) source-ID reconciliation — CLOSED
 
-The B1 nested-unit register and B2 matrix identify paragraph (c)(i) as `DVA:s-1:L572:i`. The previously accepted U-270 module and source note used `DVA:s-1:L573:i`. The source-unit ID, exact-ID theorem, active-core projection and Main inventory have been corrected to L572:i; the correction is recorded in `source/stage1-section1-third-party-actor-six-unit-semantic-tranche-2027-01-02.md`. This correction reopens the source-ID evidence gate only; the third-party actor's substantive cumulative limbs and alternatives are unchanged. Do not count U-325's six nodes until corrected exact-head full CI and documentation-synchronised exact-head full CI pass.
+The B1 nested-unit register and B2 matrix identify paragraph (c)(i) as `DVA:s-1:L572:i`. The previously accepted U-270 module and source note used `DVA:s-1:L573:i`. The source-unit ID, exact-ID theorem, active-core projection and Main inventory were corrected to L572:i. Documentation-synchronised exact-head full CI [53307508754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307508754) passed, including executable model inventory. U-325 is closed; the substantive third-party actor cumulative limbs and alternatives remain unchanged.
 
 ## 2 January 2027 — U-270 third-party actor parent and nested participation units — ACCEPTED
 
