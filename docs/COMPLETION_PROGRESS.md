@@ -24,7 +24,8 @@ Source: `source/a5-u344-electronic-disclosure-parent-three-route-a5-closure-2027
 
 # Execution update — 2 January 2027, 17:36 SAST
 
-**Current main:** documentation update in progress; exact-head CI will be recorded after commit.
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including the DVA-only import boundary, whitespace/proof-hole checks, full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only; no Lean source changed after this verified code head.
 
 ## A5 quantified position
 
@@ -238,7 +239,7 @@ U-336 closes court under the existing bounded court-definition consumer closure.
 U-336 consolidates the existing DVA-only definition and consumer evidence for complainant, respondent, court and protection order. Source record: `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. Secondary-index raw hits (210/108/196/83) are discovery locators only, not accepted denominators. U-336 is not accepted and adds zero to the A5 numerator. Current A5 term disposition remains **27/52 accepted; 25/52 outstanding**.
 ## A5 per-occurrence closure — U-335 inventory
 
-The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **28/52 terms have accepted bounded per-occurrence dispositions and 24/52 remain open**. The remaining 24 are enumerated with existing evidence and required closure in `source/a5-remaining-24-term-occurrence-closure-register-2027-01-02.md`.
+The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **28/52 terms have accepted bounded per-occurrence dispositions and 24/52 remain open**. The remaining 24 are enumerated with existing evidence and required closure in `source/a5-remaining-23-term-occurrence-closure-register-2027-01-02.md`.
 
 The secondary consolidated-text index records 886 raw exact-string hits across the 27 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
 
