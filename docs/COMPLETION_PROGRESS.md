@@ -1745,3 +1745,7 @@ Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Global Batch 16A�
 ## U-304 — sheriff six-occurrence disposition — 2 January 2027
 
 The secondary comparison transcription contains six literal sheriff hits: the section 1 defined term, two external appointment-reference limbs, and operative service uses in ss 5(3)(a), 6(5)(a)–(b) and 13(1)(a)–(b). All 6/6 are classified. Existing DVA-only predicates bind appointed/acting-sheriff qualification evidence to the selected service actor identity; external Sheriffs Act tests remain opaque. Source: `source/a5-sheriff-six-occurrence-disposition-2027-01-02.md`. Current code head c534b48 passed full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454); U-304 documentation-synchronised CI pending.
+
+## U-305 — weapon fifteen-occurrence disposition — 2 January 2027
+
+The current comparison transcription contains 15 literal “weapon” occurrences: s 1 definition 1; s 7(2) 1; ss 9(1)–(3) 12; and s 18(1) 1. All 15/15 are classified against the DVA-only weapon predicate and the direct s 7, s 9 and s 18 consumer groups. The s 9 lifecycle and Ministerial value threshold preserve weapon identity; s 18's optional weapon evidence is definition-qualified. Source: `source/a5-weapon-fifteen-occurrence-disposition-2027-01-02.md`. Existing code head c534b48 passed full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454); U-305 documentation-synchronised CI pending.
