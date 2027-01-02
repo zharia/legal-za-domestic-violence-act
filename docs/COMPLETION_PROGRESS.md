@@ -1,3 +1,7 @@
+## U-307 — sexual harassment seven-unit semantic tranche — IMPLEMENTATION ACCEPTED; documentation CI pending
+
+The section 1 sexual-harassment parent, four statutory paragraphs and two nested paragraph-(b) source units are reconciled to the four-route model, six paragraph-(b) conduct kinds, explicit/implicit modes, three content-nature alternatives, same actor/respondent and target/complainant identities, request/refusal links and electronic disclosure qualification. Positive/negative regression evidence and exact-image source-unit mappings are recorded in `source/stage1-section1-sexual-harassment-7-unit-semantic-tranche-2027-01-02.md`. Source-unit CI [53273657580](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273657580) and current full code CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454) passed. Documentation-synchronised full CI is pending. The proposed tranche increment is seven nodes: 90/184 if accepted, 94 remaining; do not add it to the accepted numerator until documentation CI passes.
+
 ## Updated quantified completion position — 2 January 2027
 
 - Unit-level evidence accounting: **619/720 accepted; 101/720 remain**. This is not a legal-completeness percentage.
