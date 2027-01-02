@@ -1,3 +1,9 @@
+## 2 January 2027 — U-237: s 1 domestic-violence form inventory exhaustiveness — CI PENDING
+
+Added `dva_s1_domestic_violence_forms_are_nodup` and `dva_s1_every_domestic_violence_form_is_in_inventory` in `DVAActOnly/DomesticViolenceForms.lean`. Together with the existing length theorem, these prove the inventory is a duplicate-free enumeration of every constructor in the declared 16-form type. The matrix now describes the typed umbrella and its same-complainant/constituent-predicate composition.
+
+Implementation: `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`; source record: `source/b2-s1-domestic-violence-form-inventory-exhaustiveness-2027-01-02.md`; matrix update: `fe43d676c266ef66ca01767381e75403bb3cc68f`. Exact-head full CI workflow 53223416421 is running for the code head. U-237 remains pending until all gates, including executable model inventory, pass. This is internal enumeration assurance, not proof of legal completeness or closure of U-157.
+
 ## Latest verification checkpoint — 2 January 2027: positive service-lifecycle witnesses accepted
 
 **Latest accepted code head:** `076c7c7936317800a516a4b41d1ad6264e2bfb5f`; exact-head full CI [53221500353](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53221500353) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory.
