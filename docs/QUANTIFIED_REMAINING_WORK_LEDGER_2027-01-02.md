@@ -16,14 +16,14 @@ The reconciled denominator is 720 source paths:
 |---|---:|---:|---:|
 | AR-001–AR-090 nested source units | 494 unique IDs | 494 | 0 in the accepted Batch 1–9 source/model/test and reverse-traceability slices |
 | AR-091–AR-093 nested source units | 13 unique IDs | 13 | 0 — Batch 10 accepted after exact-head full CI |
-| Section 1 detailed definition units | 184 | 62 in accepted detailed semantic tranches | 122 pending detailed semantic/proof/test acceptance |
+| Section 1 detailed definition units | 184 | 83 in accepted detailed semantic tranches | 101 pending detailed semantic/proof/test acceptance |
 | Section 1 structural component node | 1 | 1 | 0 |
 | Preamble/Arrangement content units | 18 | 18 | 0 |
 | Preamble component node | 1 | 1 | 0 |
 | Supplemental Schedule source units | 9 | 9 | 0 — Batch 10 accepted after exact-head full CI |
-| **Total** | **720** | **598** | **122** |
+| **Total** | **720** | **619** | **101** |
 
-**Arithmetic and provenance:** AR Batches 1–9 record 502 source-unit occurrences across the nine ten-rule batches (40, 49, 66, 70, 83, 56, 47, 29 and 62). Eight shared source edges are duplicated across batches, leaving 494 unique accepted AR nested IDs. Batch 10 accepts 13 nested IDs plus nine supplemental Schedule units after exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454). Section 1 has 185 structural units, of which the 184 detailed definition units have 62 accepted detailed semantic tranches and 122 still outstanding; the component node is structurally accepted. The Preamble/Arrangement review accepts 18/18 content units plus its separately registered component node.
+**Arithmetic and provenance:** AR Batches 1–9 record 502 source-unit occurrences across the nine ten-rule batches (40, 49, 66, 70, 83, 56, 47, 29 and 62). Eight shared source edges are duplicated across batches, leaving 494 unique accepted AR nested IDs. Batch 10 accepts 13 nested IDs plus nine supplemental Schedule units after exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454). Section 1 has 185 structural units, of which the 184 detailed definition units have 83 accepted detailed semantic tranches and 101 still outstanding; U-306 accepts the 21-node harassment parent/paragraph/nested-unit slice. The component node is structurally accepted. The Preamble/Arrangement review accepts 18/18 content units plus its separately registered component node.
 
 The 720/720 source-path locator mapping is accepted. The 598/720 figure above is a unit-level evidence accounting across the specifically documented acceptance slices, not a claim that the whole Act is legally complete or that all work packages use identical acceptance criteria. Do not collapse it into a single “legal correctness percentage”.
 
@@ -41,7 +41,7 @@ The 720/720 source-path locator mapping is accepted. The 598/720 figure above is
 |---|---:|---:|---|
 | Section 1 candidate term inventory | 52/52 | 0 inventory gaps | Candidate inventory is not exhaustive per-use closure. |
 | Detailed definition source-unit mapping | 184/184 | 0 mapping gaps | Semantic/proof/test acceptance is separately tracked. |
-| Detailed section 1 semantic tranches | 62/184 | 122/184 | U-257–U-260 provide the latest explicit accepted detailed semantic-tranche numerator; U-271–U-290 primarily close source-unit mapping, not this semantic numerator. |
+| Detailed section 1 semantic tranches | 83/184 | 101/184 | U-257–U-260 and U-306 provide the accepted detailed semantic-tranche numerator; U-271–U-290 primarily close source-unit mapping, not this semantic numerator. |
 | Structural section 1 source/model matrix | 185/185 | 0 mapping gaps | Structural mapping only. |
 | Prescribed-use sites | 72/72 | 0 inventory/join gaps | Does not close the other 51 candidate terms. |
 | Global A5 per-occurrence consumer/proof/test/reverse-declaration audit | No defensible aggregate numerator yet | Open | Candidate-level and bounded term-specific work exists; the denominator requires consolidated primary-source per-occurrence reconciliation. |
